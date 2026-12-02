@@ -1,0 +1,43 @@
+import Foundation
+
+/// Text for durations and days, matching the original template's wording.
+enum TimeFormat {
+    /// "45 min", "1h", "1h 20m".
+    static func minutes(_ minutes: Int) -> String {
+        let total = max(0, minutes)
+        if total < 60 { return "\(total) min" }
+        let hours = total / 60
+        let rest = total % 60
+        return rest == 0 ? "\(hours)h" : "\(hours)h \(rest)m"
+    }
+
+    /// "24:59", rounding up so a running dial never shows 00:00.
+    static func clock(_ interval: TimeInterval) -> String {
+        let seconds = Int(max(0, interval).rounded(.up))
+        return "\(twoDigits(seconds / 60)):\(twoDigits(seconds % 60))"
+    }
+
+    /// For VoiceOver: "12 minutes left" rather than "12 colon 04".
+    static func spokenRemaining(_ interval: TimeInterval) -> String {
+        let minutes = Int((max(0, interval) / 60).rounded(.up))
+        return minutes == 1 ? "1 minute left" : "\(minutes) minutes left"
+    }
+
+    static func time(_ date: Date) -> String {
+        date.formatted(date: .omitted, time: .shortened)
+    }
+
+    /// "Today", "Yesterday", or a short weekday and date.
+    static func day(_ day: Date, today: Date, calendar: Calendar = .current) -> String {
+        if calendar.isDate(day, inSameDayAs: today) { return "Today" }
+        if let yesterday = calendar.date(byAdding: .day, value: -1, to: today),
+           calendar.isDate(day, inSameDayAs: yesterday) {
+            return "Yesterday"
+        }
+        return day.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+    }
+
+    private static func twoDigits(_ value: Int) -> String {
+        value < 10 ? "0\(value)" : "\(value)"
+    }
+}
