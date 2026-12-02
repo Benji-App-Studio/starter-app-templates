@@ -192,8 +192,6 @@ xcodegen generate                # only after editing project.yml
   asset catalog, fonts listed under `UIAppFonts`, the `LaunchBackground` launch colour), Liquid Glass
   rendering and tint contrast, notification delivery and the hold gesture feel have not been checked
   on screen.
-- The React Native source (`app/`, `src/`, `assets/`, `package.json`) is still in the folder for
-  reference; the Swift app does not use it.
 
 ### Ideas for version two
 

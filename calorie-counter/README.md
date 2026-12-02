@@ -196,9 +196,6 @@ scripts/check.sh                   swiftc type-check for iOS, no simulator
 scripts/rebrand.sh                 display name, bundle id, accent
 ```
 
-The React Native source (`app/`, `src/`, `assets/`, `package.json` and friends, `DESIGN-NOTES.md`)
-is still in the folder for reference and is not part of the Xcode project.
-
 ## Checks and notes
 
 ```bash

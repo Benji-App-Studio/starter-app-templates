@@ -2,8 +2,6 @@
 
 Clearstreak: a native SwiftUI quit tracker. iOS 26, Swift 6 with MainActor default isolation, SwiftData,
 StoreKit via RevenueCat. Read `README.md`, then `../DESIGN-SWIFT.md` if this app lives in the templates repo.
-The React Native files next to it (`app/`, `src/`, `package.json` …) are the old version and are not used
-by the Xcode project.
 
 ## Commands
 

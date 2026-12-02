@@ -29,8 +29,6 @@ Do not boot simulators from scripts. The owner runs the app.
 - `Sources/State/AppModel.swift` holds what the root view routes on. Drinks and per-day goals live
   in SwiftData (`Data/`); hydration preferences in UserDefaults.
 - `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
-- The React Native folders (`app/`, `src/`, `assets/`, `package.json`) are the original template and
-  are not part of the Swift app.
 
 ## Rules
 

@@ -24,8 +24,6 @@ Do not boot simulators from scripts. The owner runs the app.
 - `Sources/State/AppModel.swift` holds what the root view routes on. Sessions live in SwiftData
   (`Data/FocusSession.swift`); timer state and focus preferences in UserDefaults.
 - `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
-- The React Native folders (`app/`, `src/`, `assets/`, `package.json`) are the original template and
-  are not part of the Swift app.
 
 ## Rules
 

@@ -1,9 +1,7 @@
-node_modules/
-.expo/
-dist/
-ios/
-android/
-.env
-*.log
+xcuserdata/
+DerivedData/
+.build/
+*.xcuserstate
+Config/Secrets.xcconfig
 .DS_Store
-expo-env.d.ts
+*.log

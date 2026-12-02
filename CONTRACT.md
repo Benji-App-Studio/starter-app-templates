@@ -1,161 +1,107 @@
 # Template contract
 
-Every niche template in this repo is a fork of `base/`. These rules keep the ten templates
-identical where it does not matter and different only where the niche lives, so one set of
-docs, one rebrand prompt and one review checklist cover all of them.
+Every niche template in this repo starts from `base/`. These rules keep the plumbing identical where it
+does not matter, so one set of docs, one rebrand script and one review checklist cover all of them. The
+look is the opposite: each template is designed on its own (see `DESIGN-SWIFT.md`).
 
 ## 1. Making a template
 
 ```bash
-cp -R base <niche>            # e.g. habit-tracker
+cp -R base <niche>                       # e.g. habit-tracker
 cd <niche>
-rm -rf node_modules ios android   # generated folders never travel with a template
-node scripts/rebrand.mjs --name "<App Name>" --slug <niche> --bundle com.example.<niche-no-dashes> --color "#RRGGBB"
-npm install
+# rename the target in project.yml (name + target), StarterApp.swift → <AppName>App.swift
+scripts/rebrand.sh --name "<App Name>" --bundle com.example.<niche-no-dashes> --accent "#RRGGBB"
+xcodegen generate                        # regenerate the committed .xcodeproj
+scripts/check.sh
 ```
 
-The bundle id stays under `com.example.` in the repo; the buyer runs the rebrand script again
-with their own name and bundle id.
+The bundle id stays under `com.example.` in the repo; the buyer runs the rebrand script with their own.
 
 ## 2. Folder layout (fixed)
 
 ```
-app/                 routes only; thin files that render a component from src/features
-src/components/      shared building blocks; add to them, do not fork them per screen
-src/config/          everything a non-coder edits: app.ts, onboarding.ts, paywall.ts
-src/db/              index.ts, migrations.ts, one file per table
-src/features/        one folder per feature; the niche's core feature lives here
-src/purchases/       the only module that talks to RevenueCat
-src/state/           appState.ts
-src/theme/           theme.ts (the only place colors, spacing, radii, type styles are defined)
-scripts/rebrand.mjs
-assets/
+project.yml, <AppName>.xcodeproj
+Config/                 App.xcconfig (display name), Secrets.example.xcconfig (RevenueCat key)
+Sources/
+  <AppName>App.swift    entry, model container, environment
+  RootView.swift        onboarding → paywall → app
+  Config/               AppConfig, OnboardingConfig, PaywallConfig: everything a non-coder edits
+  State/AppModel.swift  persisted routing state and onboarding answers
+  Purchases/            the only code that talks to RevenueCat
+  Theme/                the only place colors, spacing, radii, type and motion are defined
+  Data/                 SwiftData models, one file per model
+  Features/<feature>/   one folder per feature; the niche's core feature lives here
+  Resources/            Assets.xcassets, Info.plist, Fonts/, Sounds/
+scripts/check.sh, scripts/rebrand.sh
 ```
 
-Do not add top-level folders. Do not move files between these folders.
+Do not add top-level folders. Do not move code between these folders.
 
 ## 3. What a niche may change
 
-- `src/features/home/` — replace entirely with the core feature. Add more feature folders
-  under `src/features/` if the niche needs several screens.
-- `app/(tabs)/` — add tabs for the niche's screens. Keep `index` (Home) and `settings`.
-  Three to four tabs at most.
-- `src/config/onboarding.ts`, `src/config/paywall.ts`, `src/config/app.ts` — rewrite the
-  copy and options. Keep the types.
-- `src/db/migrations.ts` — append migrations. `src/db/` — add one file per table following
-  `entries.ts`. Delete `entries.ts` and its migration only if the niche does not use it and
-  nothing imports it (rewrite migration 1 rather than leaving an unused table).
-- `src/components/` — add components the niche needs if they are reusable. Style them from
-  `useTheme()` only.
-- `src/theme/theme.ts` — change `PRIMARY_COLOR` (via the script). Other values stay unless
-  the niche has a reason (e.g. a reading app wants a serif body font).
-- `assets/` — icon, splash image, Android icon layers, onboarding illustrations.
-- `app.json` — only through the rebrand script, plus plugins the niche genuinely needs
-  (e.g. `expo-notifications` config for reminders).
-- README.md — update the first paragraph, the feature list and the folder map for the niche.
+- `Sources/Features/` — replace Home with the core feature; add feature folders as needed.
+- `MainView` — tabs for the niche's screens (three or four at most), or no tab bar when the niche is one
+  screen. Settings stays reachable.
+- `Sources/Config/` — rewrite copy and options; keep the types.
+- `Sources/Data/` — the niche's SwiftData models; register them in the app's `modelContainer`.
+- `Sources/Theme/` — palette (light and dark), type scale, fonts, motion tempo.
+- Onboarding and paywall views — designed per niche, within the behaviour rules below.
+- `project.yml` — Info.plist keys and capabilities the niche needs (background audio, fonts).
 
 ## 4. What must stay
 
-- The root routing in `app/_layout.tsx`: first launch → onboarding; onboarding done →
-  paywall until entitled → tabs. Protected routes decide; screens never navigate to the
-  paywall or the tabs themselves, they change `appState`.
-- The paywall is hard: no close button, no "continue free" link, no skip in development
-  that could ship. The mock purchase exists only when no RevenueCat key is set.
-- `src/purchases/` API: `configurePurchases()`, `getEntitlement()`, `getPlans()`,
-  `purchase(planId)`, `restore()`, `getManagementUrl()`. Screens import from
-  `@/purchases` only; never from `react-native-purchases` directly (the paywall route is
-  the one exception for `RevenueCatUI.Paywall`).
-- Entitlement id `pro`, default offering, package ids `$rc_weekly` and `$rc_annual`.
-  Plan ids stay `weekly` and `yearly`.
-- `src/state/appState.ts` shape: `hydrated`, `onboardingDone`, `onboardingAnswers`,
-  `entitled`. Add fields if the niche needs app-wide flags; never store feature data here
-  (that goes in SQLite).
-- Settings rows: Theme, Status, Restore purchases, Manage subscription, Terms, Privacy,
-  Rate the app, Contact us, Version. Add rows; do not remove these.
-- Stack: Expo SDK as in base, Expo Router, StyleSheet (no Tailwind, no UI kit), AsyncStorage
-  for settings, expo-sqlite for data, RevenueCat for billing. No backend, no auth, no
-  analytics SDK, no ads.
-- Path alias `@/` → `src/`. Imports from `app/` into `src/` only; `src/` never imports `app/`.
+- Root routing in `RootView`: first launch → onboarding; onboarding done → paywall until entitled →
+  app. Screens never navigate to the paywall or the app themselves; they change `AppModel`.
+- The paywall is hard: no close button, no "continue free", no skip that could ship. The mock purchase
+  exists only when no RevenueCat key is set.
+- `PurchaseService` / `PurchaseStore` API. Screens never import RevenueCat (the dashboard paywall view is
+  the one exception for `RevenueCatUI`).
+- Entitlement id `pro`, default offering, package ids `$rc_weekly` and `$rc_annual`. Plan ids `weekly`
+  and `yearly`.
+- `AppModel`: `onboardingDone`, `answers`, `entitled`, `appearance`. Add app-wide flags if needed; feature
+  data goes in SwiftData.
+- Settings rows: Theme, Status, Restore purchases, Manage subscription, Terms, Privacy, Rate the app,
+  Contact us, Version, and Reset app in debug builds. Add rows; do not remove these.
+- Stack: SwiftUI, SwiftData, UserDefaults for settings, RevenueCat for billing. No backend, no auth, no
+  analytics SDK, no ads, no third-party UI libraries.
 
-## 5. Onboarding config shape
+## 5. Onboarding behaviour
 
-```ts
-type OnboardingStep = {
-  id: string;
-  title: string;
-  body: string;
-  icon: IconName;                 // Ionicons name, used when image is absent
-  image?: ImageSourcePropType;    // optional illustration
-  question?: {
-    id: string;                   // key in appState.onboardingAnswers
-    options: { id: string; label: string }[];
-  };
-};
-```
-
-Exactly 4 steps: welcome, question, question, closing. The last step's button says
-"Get started" and sets `onboardingDone`. Read answers with
-`useAppState().onboardingAnswers[questionId]` to personalise the feature.
+Four config steps (welcome, question, question, closing) plus an optional computed "your plan" step.
+One screen: the header and primary button never move; each step appears in place (fade, at most a
+12 pt rise), never pushed. The button is disabled until the question is answered; the last one says
+"Get started" and sets `onboardingDone`. Read answers with `model.answer("<questionID>")`.
 
 ## 6. Paywall behaviour
 
-- Shown whenever `onboardingDone && !entitled`. Nothing else in the app shows a paywall.
-- With `EXPO_PUBLIC_REVENUECAT_IOS_KEY` set and `paywallConfig.ui === 'revenuecat'`, the
-  screen renders `RevenueCatUI.Paywall`. Otherwise it renders `CustomPaywall`.
-- `CustomPaywall` shows: headline, subheadline, 4 benefits, two plan cards (yearly selected,
-  "Best value" badge), the CTA, the footnote, Restore purchases, Terms, Privacy.
-- Purchase and restore outcomes update `appState.entitled`; the root layout does the rest.
-- User cancellation is silent; errors show an `Alert` with plain wording.
+- Shown whenever `onboardingDone && !entitled`. Nothing else shows a paywall.
+- With a key and `PaywallConfig.style == .revenueCat` the RevenueCat dashboard paywall is shown,
+  otherwise the custom one.
+- The custom paywall shows the headline, benefits, both plans (yearly preselected with its weekly price
+  and savings), trial wording when a trial exists, one pinned primary button, the footnote, Restore,
+  Terms, Privacy.
+- Purchase and restore outcomes update `AppModel.entitled`; the root does the rest. A cancelled purchase
+  is silent; errors show a plain alert.
 
-## 7. Naming
+## 7. Code quality bar
 
-- Files: components `PascalCase.tsx`, everything else `camelCase.ts`. Route files follow
-  Expo Router (`_layout.tsx`, `index.tsx`, `[param].tsx`, `(group)/`).
-- Database: tables and columns `snake_case`; TypeScript row types `camelCase` with a `toX`
-  mapper, as in `entries.ts`.
-- App name in `app.json` is the display name ("Habit Pal"); slug and package name are the
-  dashed form (`habit-pal`); scheme and bundle id have no dashes.
-- No `utils/` or `helpers/` grab bags. A function lives next to the feature that uses it,
-  or in `src/components/` / `src/db/` if shared.
+- Swift 6 language mode, MainActor default isolation, no warnings you can fix, no force unwraps except
+  constant URLs.
+- Modern SwiftUI (see `swiftui-pro`): `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`; no
+  `AnyView`, no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file, folders by feature.
+- Motion without bounce, Reduce Motion respected, Dynamic Type and VoiceOver supported.
+- No TODO/FIXME, no placeholder copy, no commented-out code, no `print`.
+- Copy is written for the buyer's user: short, plain, no superlatives, no exclamation marks.
 
-## 8. Code quality bar
+## 8. README sections (in this order)
 
-- TypeScript strict. No `any`, no `@ts-ignore`, no non-null assertions to silence errors.
-- No TODO/FIXME comments, no lorem ipsum, no commented-out code, no console.log.
-- No unused files, exports, dependencies or assets. Delete what the niche does not use.
-- Every screen uses `Screen` and `useTheme()`. No hard-coded colors, sizes from `spacing`
-  and `radii`.
-- Copy is written for the buyer's user: short, plain, no marketing superlatives.
-- Comments explain a decision, not what the code does.
+1. Title + one paragraph  2. Features  3. Screens  4. Design decisions  5. Run it  6. Connect RevenueCat
+7. Rebrand  8. Ship it  9. Folder map  10. Checks and notes
 
-## 9. README sections (in this order)
+## 9. Definition of done
 
-1. Title + one paragraph: what the app does, who it is for
-2. Feature list
-3. Run it
-4. Connect RevenueCat
-5. Rebrand (script + the agent prompt, adapted to the niche)
-6. Ship it
-7. Folder map
-8. Checks and notes
-
-## 10. Definition of done
-
-From the template folder, all of these pass:
-
-```bash
-rm -rf node_modules && npm install   # clean install works
-npx tsc --noEmit                     # no errors
-npx expo-doctor                      # no failed checks
-npx expo export --platform ios       # completes
-```
-
-Plus, by reading:
-
-- Every dependency in `package.json` is imported somewhere (except `react-dom`, `expo-font`
-  and `expo-linking`, which are peer requirements of Expo Router and vector icons).
-- `expo-notifications` is either used or still present and unused as in base (it stays so
-  the native module is ready for reminders). Do not add other unused native modules.
-- README is complete per section 9 and mentions nothing that is not in the code.
-- Running the app in the simulator from a fresh install walks onboarding → paywall → mock
-  purchase → tabs, and "Reset app" in Settings brings it back to onboarding.
+- `scripts/check.sh` passes (swiftc type-check for iOS, no simulator).
+- The project opens in Xcode, resolves RevenueCat and builds for a generic iOS destination.
+- README complete per section 8 and mentions nothing that is not in the code.
+- Running the app from a fresh install walks onboarding → paywall → mock purchase → app, and "Reset app"
+  in Settings brings it back to onboarding.

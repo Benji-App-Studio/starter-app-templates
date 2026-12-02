@@ -184,10 +184,6 @@ scripts/check.sh            type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh          display name, bundle id, accent color
 ```
 
-The React Native files (`app/`, `src/`, `assets/`, `package.json`, `DESIGN-NOTES.md`,
-`screenshots/`, `scripts/rebrand.mjs`) are still in the folder for reference and are not used by
-the Swift project.
-
 ## Checks and what is untested
 
 - `scripts/check.sh` passes: it type-checks every Swift file for iOS 26 with Swift 6 and MainActor

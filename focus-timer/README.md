@@ -205,9 +205,6 @@ scripts/check.sh                type-check every Swift file for iOS, no simulato
 scripts/rebrand.sh              display name, bundle id, accent color
 ```
 
-The React Native files (`app/`, `src/`, `assets/`, `package.json` and friends) are still in this
-folder from the original template and are not used by the Swift app.
-
 ## Checks and notes
 
 ```bash

@@ -10,6 +10,7 @@
 		03676C5E9E49DF425ECEA376 /* RevenueCatPurchaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18186A9606EDF85E8270C5FE /* RevenueCatPurchaseService.swift */; };
 		22ACA20AB2D26D7E73C3BD32 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = D09623EDC0328D9E34AEEDCA /* RevenueCat */; };
 		266F557C33784FAE14282E94 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A19F814B9A64D3A08D20F255 /* AppConfig.swift */; };
+		2CF3C352A159C67ADFC572BE /* Notice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 194D440B1D70C21D5B367E8C /* Notice.swift */; };
 		35DE850CB17B1F3C6CD62CD5 /* PurchaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB30604B0960A2D081D9DD04 /* PurchaseService.swift */; };
 		524CA016301A91EEC7D04173 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C901DEC73449D500E4F4836B /* OnboardingView.swift */; };
 		5DCB8CDBB9171612CDDF4143 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AE4E078D8A63904186A75DA /* RootView.swift */; };
@@ -39,6 +40,7 @@
 		128026FB4579EFD7C1BBDF01 /* PaywallConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallConfig.swift; sourceTree = "<group>"; };
 		18186A9606EDF85E8270C5FE /* RevenueCatPurchaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevenueCatPurchaseService.swift; sourceTree = "<group>"; };
 		18F9FBB3CF2F501EA44CDE93 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		194D440B1D70C21D5B367E8C /* Notice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notice.swift; sourceTree = "<group>"; };
 		1C9DD221E7558418C47BC2F6 /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
 		2E7B192A7E41A481649D70F9 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		3AE4E078D8A63904186A75DA /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
@@ -129,6 +131,7 @@
 			isa = PBXGroup;
 			children = (
 				B04DF3784C66E401E5FE7602 /* Motion.swift */,
+				194D440B1D70C21D5B367E8C /* Notice.swift */,
 				1C9DD221E7558418C47BC2F6 /* PrimaryButton.swift */,
 				9516CEA9287AF31A7068539F /* Theme.swift */,
 			);
@@ -297,6 +300,7 @@
 				ED383C27AD74D560751641B1 /* HomeView.swift in Sources */,
 				74AB6AD0815CBE0E4D824651 /* MockPurchaseService.swift in Sources */,
 				9D1C093BA29790916AEAA39E /* Motion.swift in Sources */,
+				2CF3C352A159C67ADFC572BE /* Notice.swift in Sources */,
 				AFA22FA5D0914C62411AADFE /* OnboardingConfig.swift in Sources */,
 				524CA016301A91EEC7D04173 /* OnboardingView.swift in Sources */,
 				C9C6B5E16804DC5B5BC98AF9 /* OptionRow.swift in Sources */,

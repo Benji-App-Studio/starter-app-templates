@@ -213,9 +213,6 @@ the habit). Streaks are computed from these on the fly in `Features/Habits/Strea
 same rules as the React Native version: a streak counts scheduled days only, ending today or
 yesterday; today counts once it is done.
 
-The React Native version (`app/`, `src/`, `assets/`, `package.json` and friends) is still in this
-folder for reference; the Swift project does not use it.
-
 ## Checks and notes
 
 ```bash
