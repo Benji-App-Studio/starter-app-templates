@@ -142,7 +142,7 @@ Each row is a direction, not a layout to copy. Keep the app's RN features and da
 - **World**: a glass of water on a sunny windowsill. **Character**: fresh, gentle, light.
 - **Type**: SF Rounded throughout (semibold numerals).
 - **Palette**: `#EEF6FB`, ink `#0F2A3D`, secondary `#5E7A8C`, accent `#1E8FCB`, water `#7FD3F5`. Dark: `#0A1A26` / `#11283A`.
-- **Surfaces**: airy, almost no containers; the glass is drawn with `Canvas` (two slow sine layers via `TimelineView`, the one ambient loop).
+- **Surfaces**: airy, almost no containers, hairline rows on the page; the glass is drawn with `Canvas` (two slow sine layers via `TimelineView`, the one ambient loop) with its measuring scale printed beside it, and the goal stands under it as 250 ml glasses on a sill, the next one a row to pour. History shows the week as seven still glasses on a windowsill; Settings is plain rows with one raised goal panel and a reminder timeline. Empty screens keep that shape with every glass empty.
 - **Navigation**: `TabView` — Today, History, Settings — with cup buttons in a `tabViewBottomAccessory` so pouring is one tap from anywhere.
 - **Signature**: tapping a cup raises the level over 0.8 s; the wave amplitude rises and decays calmly (damped, no bounce) with a soft haptic.
 - **Onboarding**: the glass is the progress indicator, filling a quarter with each step; the daily goal step computes litres and reminder times.

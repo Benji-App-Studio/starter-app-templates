@@ -12,7 +12,7 @@ struct HistoryFigure: View {
                 .font(Theme.Typeface.subheadline)
                 .foregroundStyle(Theme.secondary)
             Text(value)
-                .font(Theme.Typeface.numeral)
+                .font(Theme.Typeface.numeralLarge)
                 .monospacedDigit()
                 .foregroundStyle(Theme.ink)
                 .lineLimit(1)

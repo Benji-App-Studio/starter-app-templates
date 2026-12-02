@@ -12,8 +12,13 @@ enum Theme {
         light: HexColor.mix(AppConfig.accentLight, towards: Palette.inkLight, by: 0.3),
         dark: HexColor.mix(AppConfig.accentDark, towards: 0xFFFFFF, by: 0.2)
     )
-    /// Light water: the back wave and the bars of days that missed the goal.
-    static let water = Color(light: 0x7FD3F5, dark: 0x5CC2E8)
+    /// Light water: the back wave, and the part of the day a drink row sits on.
+    static let water = Color(light: Palette.waterLight, dark: Palette.waterDark)
+    /// A pale pool of water on the page: the one-tap glass rows that log the next glass.
+    static let pool = Color(
+        light: HexColor.mix(Palette.pageLight, towards: Palette.waterLight, by: 0.22),
+        dark: HexColor.mix(Palette.pageDark, towards: Palette.waterDark, by: 0.12)
+    )
 
     /// The page every screen sits on.
     static let background = Color(light: Palette.pageLight, dark: Palette.pageDark)
@@ -41,6 +46,8 @@ enum Theme {
         static let pageDark: UInt32 = 0x0A1A26
         static let inkLight: UInt32 = 0x0F2A3D
         static let inkDark: UInt32 = 0xE6F1F8
+        static let waterLight: UInt32 = 0x7FD3F5
+        static let waterDark: UInt32 = 0x5CC2E8
     }
 
     /// The glass itself: its clear inside, its rim and the light on its left wall.
@@ -67,15 +74,22 @@ enum Theme {
     enum Radius {
         /// Buttons, the amount field, the accessory's cups.
         static let control: CGFloat = 16
-        /// Bars in the week chart.
-        static let bar: CGFloat = 6
+        /// The goal panel in Settings, the one raised object there.
+        static let panel: CGFloat = 24
     }
 
     enum Stroke {
         static let hairline: CGFloat = 1
         static let selected: CGFloat = 1.5
-        /// The week chart's goal line.
-        static let goalDash: [CGFloat] = [4, 5]
+        /// The sill the day's and the week's glasses stand on.
+        static let sill: CGFloat = 2
+        /// The measuring scale's ticks beside Today's glass.
+        static let tick: CGFloat = 1
+        /// The track under each logged drink.
+        static let pourTrack: CGFloat = 4
+        /// The reminder timeline in Settings: the waking day, and the stretch reminders cover.
+        static let dayLine: CGFloat = 2
+        static let windowLine: CGFloat = 4
     }
 
     enum Opacity {
@@ -106,23 +120,33 @@ enum Theme {
         static let todayGlass: CGFloat = 176
         static let onboardingGlass: CGFloat = 64
         static let paywallGlass: CGFloat = 120
-        static let emptyGlass: CGFloat = 64
+        /// The day's glasses under Today's hero: at most eight to a row, so a row fits 320 pt.
+        static let dayGlass: CGFloat = 28
+        static let dayGlassesPerRow = 8
+        /// The week's seven glasses on History grow up to this width.
+        static let weekGlassMax: CGFloat = 44
+        /// The small glass at the start of each day row on History.
+        static let rowGlass: CGFloat = 24
+        /// The full glass in Settings' goal panel.
+        static let panelGlass: CGFloat = 56
+        /// The measuring scale printed beside Today's glass: its width and its tick length.
+        static let scaleWidth: CGFloat = 76
+        static let scaleTick: CGFloat = 8
+        /// The reminder timeline in Settings: its height, the line's height in it, and a dot's size.
+        static let timelineHeight: CGFloat = 44
+        static let timelineLineY: CGFloat = 10
+        static let timelineDot: CGFloat = 8
         /// The app mark in the example reminder.
         static let reminderGlass: CGFloat = 32
         /// The cup glyph in the accessory and in log rows; taller cups are drawn taller.
         static let cupGlyph: CGFloat = 24
         static let cupButtonWidth: CGFloat = 64
         static let stepper: CGFloat = 48
-        static let dayTrack = CGSize(width: 72, height: 8)
-        static let weekChart: CGFloat = 176
-        /// Bar width as a share of each day's slot in the week chart.
-        static let barRatio = 0.56
         static let symbolColumn: CGFloat = 24
     }
 
-    /// How full the still glasses in empty states and the example reminder are drawn.
+    /// How full the still glass in the example reminder is drawn.
     enum Fill {
-        static let history = 0.3
         static let reminder = 0.6
     }
 
@@ -199,18 +223,23 @@ enum Theme {
     }
 
     enum Typeface {
-        static let display = Font.system(.largeTitle, design: .rounded, weight: .semibold)
+        /// Screen titles: big, bold and rounded, like a word written on a fogged window. Scales
+        /// with Dynamic Type.
+        static let display = Font.system(.largeTitle, design: .rounded, weight: .bold).scaled(by: 1.25)
+        /// Section titles inside a screen.
+        static let section = Font.system(.title3, design: .rounded, weight: .semibold)
         static let title = Font.system(.title2, design: .rounded, weight: .semibold)
         static let headline = Font.system(.headline, design: .rounded)
         static let body = Font.system(.body, design: .rounded)
         static let callout = Font.system(.callout, design: .rounded)
         static let subheadline = Font.system(.subheadline, design: .rounded)
         static let caption = Font.system(.footnote, design: .rounded)
+        /// The printed scale beside Today's glass and the labels under the week's glasses.
+        static let scale = Font.system(.caption, design: .rounded, weight: .medium)
 
         /// Semibold rounded numerals. The hero is today's total and the plan's goal.
         static let numeralHero = Font.system(.largeTitle, design: .rounded, weight: .semibold).scaled(by: 1.8)
         static let numeralLarge = Font.system(.largeTitle, design: .rounded, weight: .semibold)
-        static let numeral = Font.system(.title2, design: .rounded, weight: .semibold)
         static let numeralRow = Font.system(.body, design: .rounded, weight: .semibold)
     }
 }

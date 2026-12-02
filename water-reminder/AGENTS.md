@@ -1,7 +1,7 @@
 # Notes for AI coding agents
 
 Sipwell, a water reminder. Native SwiftUI app: iOS 26, Swift 6 with MainActor default isolation,
-SwiftData, Swift Charts, UserNotifications, StoreKit via RevenueCat. Read `README.md`, then
+SwiftData, UserNotifications, StoreKit via RevenueCat. Read `README.md`, then
 `../DESIGN-SWIFT.md` if this app lives in the templates repo (its "Sipwell" entry is this app's design
 direction).
 

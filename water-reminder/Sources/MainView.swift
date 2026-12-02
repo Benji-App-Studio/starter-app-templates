@@ -20,7 +20,7 @@ struct MainView: View {
                 TodayView(onShowReminders: showSettings)
             }
             Tab("History", systemImage: "chart.bar", value: .history) {
-                HistoryView(onShowToday: showToday)
+                HistoryView()
             }
             Tab("Settings", systemImage: "gearshape", value: .settings) {
                 SettingsView()
@@ -69,9 +69,5 @@ struct MainView: View {
 
     private func showSettings() {
         tab = .settings
-    }
-
-    private func showToday() {
-        tab = .today
     }
 }

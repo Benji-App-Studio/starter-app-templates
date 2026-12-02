@@ -36,10 +36,17 @@ mock paywall shows these; real prices come from App Store Connect through Revenu
   750 ml) and weather (up to 500 ml), rounded to 50 ml, kept between 1 and 6 litres. Set your own goal
   in Settings or go back to the recommended one at any time. The goal that applied each day is stored
   with that day, so History stays right after you change it.
-- **Today's log.** Every drink with its cup and time; remove one with its button or a swipe, and undo
+- **A measuring glass and the day's glasses.** Today's glass has its scale printed beside it (a
+  quarter, half and three quarters of your goal, and the goal itself), and under it the goal stands
+  as standard glasses on a sill ("About 9 glasses of 250 ml") that fill one after another, the last
+  one holding what is left of the goal. The next glass
+  is a row you tap ("Pour glass 4 of 9"), so an empty day already shows the whole plan.
+- **Today's log.** Every drink with its cup and time, and a track of where it took the day with the
+  running total ("1,250 ml so far", "goal met"); remove one with its button or a swipe, and undo
   that from the shelf too.
-- **History.** This week's bars against a dashed goal line, your streak (today counts once it is
-  reached), goal days and the daily average, and the last 30 days with how full each glass got.
+- **History.** This week as seven glasses on a windowsill, each filled to its share of that day's
+  goal; your streak (today counts once it is reached), goal days and the daily average; and the last
+  30 days, each with a small glass, its share and a word for where it landed.
 - **Reminders.** Repeating local notifications from a first to a last reminder at an interval you
   pick. Switching them on (in Settings or on the plan step) first shows the app's own explanation:
   an example reminder, how many come and between which times, "Allow notifications" or "Not now".
@@ -50,8 +57,8 @@ mock paywall shows these; real prices come from App Store Connect through Revenu
   yearly plans (RevenueCat, with a built-in mock so it runs without any keys), Settings, light and dark
   designed together, SwiftData storage, a rebrand script.
 
-Stack: SwiftUI, iOS 26, Swift 6 (MainActor by default), SwiftData, Swift Charts, UserNotifications,
-RevenueCat (Swift Package). No other dependencies.
+Stack: SwiftUI, iOS 26, Swift 6 (MainActor by default), SwiftData, UserNotifications, RevenueCat
+(Swift Package). No other dependencies; every drawing is `Canvas`.
 
 ## Screens
 
@@ -70,16 +77,34 @@ RevenueCat (Swift Package). No other dependencies.
    the button, and one 44 pt row of Restore, Terms, Privacy. Onboarding keeps the same 44 pt row empty
    under its button, so the button sits at exactly the same height when onboarding crossfades into
    the paywall.
-3. **Today** tab: "Today" with the date and a quiet "8 reminders" capsule (a tap opens Settings), the
-   glass, today's total large with its unit and one line ("52% of 2,300 ml, 1,100 ml to go", or "Goal
-   of 2,300 ml reached"), then "Logged today". Empty: a small empty glass, one sentence, "Log a glass
-   (250 ml)".
-4. **History** tab: "This week" with "4 of 7 days on goal" over the chart, then Streak, Goal days and
-   Average as three figures on the page, then day by day. Empty: a glass, one sentence, "Go to today".
-5. **Settings** tab: daily goal (opens the amount sheet; "Use recommended" when you set your own),
-   units, Remind me to drink, first reminder (5:00 to 12:00), last reminder (16:00 to 23:00), how
-   often (every 1, 1.5, 2 or 3 hours), theme, status, restore, manage subscription, terms, privacy,
-   rate, contact, version, Delete all drinks, and in debug builds Load sample data and Reset app.
+3. **Today** tab: "Today" in a big bold rounded title with the date and a quiet "8 reminders"
+   capsule (a tap opens Settings). The glass with its measuring scale printed on the right (575,
+   1,150, 1,725 and "2,300 ml" at the goal line, in your unit), today's total large with its unit and
+   one line ("52% of 2,300 ml, 1,100 ml to go", "Goal reached, 500 ml over"). Then "About 9 glasses
+   of 250 ml" with "3 full": the goal as glasses standing on a sill, at most eight to a row and balanced
+   (9 stand as 5 and 4), filling in order. Under them the next glass as a row in a pale pool of water,
+   "Pour glass 4 of 9, 250 ml", gone once the goal is reached. Then "Logged today" with the count:
+   each drink with its cup, amount and time, and under it a track (what came before in light water,
+   this drink in deep water) with "1,250 ml so far" or "2,350 ml, goal met". **Empty:** the same
+   screen with nothing poured: the scale shows the goal and its quarters, "2,300 ml to go, about 9
+   glasses", nine empty glasses on the sill and "Pour your first glass".
+4. **History** tab: "This week" with "4 of 7 days on goal", then the week as seven glasses on a
+   windowsill (oldest left, today right), each filled to its share of that day's goal with the share
+   printed above ("82%", accent ink once reached) and the weekday under the sill, and "A full glass is
+   that day's goal". Streak, Goal days and Average as three large figures, then "Day by day": each day
+   with a small glass, "1,800 of 2,300 ml", and on the right its share with "Goal met", "300 ml over",
+   "450 ml short" or, for today, "500 ml to go". **Empty:** the same seven glasses standing empty on
+   the sill and "Pour today's first glass", which pours from there and fills today's glass on the sill.
+5. **Settings** tab, in the app's own surfaces instead of a grouped form: the title, then the goal as
+   the one raised panel (a full glass, "Daily goal 2,300 ml", "About 9 glasses of 250 ml", where it
+   came from, "Change goal" which opens the amount sheet, and "Use 2,550 ml" when you set your own).
+   Then sections straight on the page with rounded titles and hairline rows: Reminders (the reminder
+   times drawn across the waking day, a bead per reminder with the first and last times under them,
+   deep water when on and muted when off; Remind me to drink; first reminder 5:00 to 12:00; last
+   reminder 16:00 to 23:00; how often, every 1, 1.5, 2 or 3 hours), Display (units, theme),
+   Subscription (status, restore, manage), About (terms, privacy, rate, contact, version), Data
+   (Delete all drinks, with a confirmation), and in debug builds Development (Load sample data, Reset
+   app).
 6. **Cup shelf** (the tab bar's accessory, on every tab) and the **amount sheet** (type an amount or
    step it by 50 ml or 2 oz; the line under the field gives the allowed range, or says why an amount
    is not accepted: zero, more than 2,000 ml for one drink, or a goal outside 1,000 to 6,000 ml).
@@ -103,9 +128,20 @@ RevenueCat (Swift Package). No other dependencies.
   semibold rounded numerals with monospaced digits; the hero number is large title scaled by 1.8 so it
   still follows Dynamic Type. Screen titles are drawn in the content, because the system's large
   navigation titles are not rounded; the tab bar's labels are drawn by the system in SF Pro.
-- **Surfaces.** Airy, almost no containers. Today and History are plain lists straight on the page,
-  rows split by hairlines; History's figures sit on the page with no tiles. The raised things are the
-  Settings rows, the amount sheet and the system's accessory capsule.
+- **Surfaces.** Airy, almost no containers. Every screen sits straight on the page, rows split by
+  hairlines; History's figures sit on the page with no tiles. The raised things are Settings' goal
+  panel, the amount sheet and the system's accessory capsule. One more surface, `Theme.pool` (the page
+  moved a fifth of the way to light water), marks the rows that pour the next glass.
+- **One world object per screen, carrying data.** Today: the measuring glass (its printed scale
+  shows the goal even when empty) and the goal's glasses on the sill. History: the week's seven
+  glasses on the windowsill in place of a bar chart, the rim of each glass being that day's goal.
+  Settings: the goal panel with its full glass, and the reminder timeline. Rows carry one small
+  picture of their data: a drink's track toward the goal, a day's small glass. Over the goal is
+  always said in words ("500 ml over", "goal met"), never only coloured. The empty state of each
+  screen is the same screen with nothing poured, and its empty slot (the next glass) is the action.
+- **Titles.** Screen titles are large title rounded bold scaled by 1.25; section titles are title 3
+  rounded semibold (`Theme.Typeface.display`, `.section`), so the screens speak in the glass's
+  rounded voice instead of the system's.
 - **Navigation.** `TabView` with Today, History, Settings and the cup shelf in `tabViewBottomAccessory`.
   No navigation stacks: every screen is one page, pickers are menus, the goal is a sheet. `RootView`
   crossfades onboarding, paywall and app; nothing is pushed.
@@ -119,8 +155,9 @@ RevenueCat (Swift Package). No other dependencies.
   goes through `DrinkLog`, which saves the drink and today's goal, stamps `lastPour` (the glass reads
   it) and keeps the change for Undo; `.sensoryFeedback(.impact(flexibility: .soft))` fires on the
   same stamp. Under Reduce Motion the timeline pauses, the surface holds still and each new level
-  crossfades in. Empty states use `StillGlass`, the same drawing without a timeline, so only one glass
-  per screen keeps the ambient loop.
+  crossfades in. Every other glass (the day's glasses, the week's, the day rows', the goal panel's)
+  is `StillGlass`, the same drawing without a timeline, so only Today's glass keeps the ambient loop;
+  the still glasses rise to a new level with the pour's 0.8 s curve, and at once under Reduce Motion.
 - **Onboarding form.** One `OnboardingView`: back button, the glass with the goal so far, the
   question, the button. Each answer is a plain row with a drop that fills when chosen. Steps fade out
   and the next fades in rising 8 pt. The plan step's build moment is real: the glass pours full while
@@ -194,12 +231,12 @@ Sources/
   State/                        AppModel (onboarding, answers, entitlement, appearance), Appearance
   Purchases/                    PurchaseService protocol, mock, RevenueCat, PurchaseStore, Plan
   Theme/                        Theme (colors, spacing, sizes, glass and wave, type), Motion,
-                                HexColor, PrimaryButton, PressStyle, Notice
+                                HexColor, PrimaryButton, QuietButton, PressStyle, Notice
   Data/                         SwiftData models: Drink, DayGoal
   Features/
     Glass/                      WaterGlass (timeline), GlassDrawing (Canvas), GlassGeometry,
-                                StillGlass, CupGlyph
-    Hydration/                  GoalMath, GoalBreakdown, Volume, VolumeUnit, DayKey,
+                                StillGlass, GlassScale (the printed scale), CupGlyph
+    Hydration/                  GoalMath, GoalBreakdown, GlassPlan, Volume, VolumeUnit, DayKey,
                                 HydrationSettings, DrinkLog, DrinkChange, HydrationStats,
                                 DaySummary, Reminders, NotificationAccess, ReminderSchedule,
                                 SampleData (debug)
@@ -207,15 +244,17 @@ Sources/
                                 ReminderPreview, ReminderPromptMode, SystemSettings
     Shelf/                      CupShelf, CupRow, CupButton, ShelfConfirmation, AmountSheet,
                                 FieldMessage
-    Today/                      TodayView, TodayContent, TodayHeader, TodayHero, DrinkRow,
-                                ReminderChip, EmptyLogView
-    History/                    HistoryView, HistoryContent, WeekSection, WeekChart, figures,
-                                DayRow, LevelTrack, EmptyHistoryView
+    Today/                      TodayView, TodayContent, TodayHeader, TodayHero, DayGlasses,
+                                DrinkRow, PourTrack, ReminderChip
+    History/                    HistoryView, HistoryContent, WeekSection, WeekSill, SillDay,
+                                figures, DayRow
     Onboarding/                 OnboardingView, header, GoalPreview, step view, options,
                                 WelcomeLines, PlanSummary, BreakdownLine
     Paywall/                    PaywallView, CustomPaywall, hero, plan rows, PlansUnavailable, footer
-    Settings/                   SettingsView, SettingsValueRow
-    Shared/                     ReminderToggle, ReminderBlockedLine, ScreenTitle, PlainLine, PlainRow
+    Settings/                   SettingsView, SettingsSection, SettingsRow, GoalPanel,
+                                ReminderTimeline, OutboundMark
+    Shared/                     ReminderToggle, ReminderBlockedLine, ScreenTitle, SectionHeader,
+                                NextGlassRow, PlainLine, PlainRow
   Resources/                    Assets (icon, accent, launch color), Info.plist
 scripts/check.sh                type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh              fills in Config/App.xcconfig from the command line
@@ -236,8 +275,16 @@ xcodegen generate     # only after editing project.yml
   `View` whose body is a `Canvas` inside a `TimelineView`; the accessory's height, how the cup shelf
   scrolls inside it, whether list content clears it, and what it looks like if the system shows it
   inline; the SwiftData predicates that compare day keys as strings in History; whether the plain
-  `List` rows sit exactly on the 20 pt gutter; notifications firing; Swift Charts' bar styling;
+  `List` rows sit exactly on the 20 pt gutter; notifications firing;
   `Font.scaled(by:)` at the largest Dynamic Type sizes.
+- **"Make it interesting" pass** (Dec 2 2026): the measuring scale and the day's glasses on Today,
+  the week's glasses on the sill on History (the bar chart and Swift Charts are gone), drink rows with
+  a track and running total, day rows with a small glass and a word for the result, the next glass
+  as a row to tap on both empty screens, bigger rounded titles, and Settings out of the grouped form
+  (goal panel, reminder timeline, hairline rows). Not built or run: check the scale's labels line up
+  with the glass's quarter marks, the sill rows at 4, 9 and 24 glasses on a 320 pt screen, the week's
+  glasses and weekday labels at 320 pt, the menu pickers' look outside a `Form`, the hairline after
+  the reminder timeline, and the goal panel in dark mode.
 - **Polish pass** (Dec 2026):
   - One setup file: `Config/App.xcconfig` holds the name, bundle id, version, build, team, support
     email, links and both accents; `AppConfig` reads them through Info.plist, `Theme.accent` and the

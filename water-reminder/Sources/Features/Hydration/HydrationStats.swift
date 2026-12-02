@@ -48,10 +48,4 @@ struct HydrationStats {
         let total = days.reduce(0) { $0 + $1.totalMl }
         return Int((Double(total) / Double(days.count)).rounded())
     }
-
-    /// Top of the week chart: the goal plus 15 %, or the biggest day if it went past that.
-    var chartTopMl: Int {
-        let goal = week.last?.goalMl ?? 0
-        return max(Int(Double(goal) * 1.15), week.map(\.totalMl).max() ?? 0, 1)
-    }
 }

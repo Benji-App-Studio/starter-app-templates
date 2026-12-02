@@ -5,6 +5,8 @@ enum Volume {
     static let mlPerOz = 29.5735
     /// The standard glass used in copy ("about 9 glasses a day") and the empty state's button.
     static let glassMl = 250
+    /// How far past the goal a day must go before it is called "over" in words.
+    static let overNoticeMl = 50
 
     static func toOz(_ ml: Int) -> Double {
         Double(ml) / mlPerOz

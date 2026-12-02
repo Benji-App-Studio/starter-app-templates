@@ -1,10 +1,14 @@
 import SwiftUI
 
-/// One day: its name, how much against its goal, a small level bar and a check when reached.
+/// One day: a small glass filled to its share of that day's goal, its name and amount, and on the
+/// right the share with a word for where it landed ("Goal met", "300 ml over", "450 ml short").
+/// At accessibility text sizes the share moves under the name.
 struct DayRow: View {
     let summary: DaySummary
     let today: String
     let unit: VolumeUnit
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var title: String {
         if summary.day == today { return "Today" }
@@ -12,34 +16,55 @@ struct DayRow: View {
         return DayKey.date(for: summary.day).formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
     }
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
     private var percent: Int { Int((Double(summary.totalMl) / Double(max(1, summary.goalMl)) * 100).rounded()) }
+
+    private var status: String {
+        let difference = abs(summary.totalMl - summary.goalMl)
+        if summary.reached {
+            return difference >= Volume.overNoticeMl ? "\(Volume.amount(difference, in: unit)) over" : "Goal met"
+        }
+        let left = Volume.amount(difference, in: unit)
+        return summary.day == today ? "\(left) to go" : "\(left) short"
+    }
 
     var body: some View {
         HStack(spacing: Theme.Spacing.md) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text(title)
-                    .font(Theme.Typeface.body.weight(.medium))
-                    .foregroundStyle(Theme.ink)
-                Text("\(Volume.amount(summary.totalMl, in: unit)) of \(Volume.amount(summary.goalMl, in: unit))")
-                    .font(Theme.Typeface.subheadline)
-                    .monospacedDigit()
-                    .foregroundStyle(Theme.secondary)
+            StillGlass(level: summary.fraction)
+                .frame(width: Theme.Size.rowGlass)
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xs))
+                : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+            layout {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    Text(title)
+                        .font(Theme.Typeface.body.weight(.medium))
+                        .foregroundStyle(Theme.ink)
+                    Text("\(Volume.amount(summary.totalMl, in: unit)) of \(Volume.amount(summary.goalMl, in: unit))")
+                        .font(Theme.Typeface.subheadline)
+                        .monospacedDigit()
+                        .foregroundStyle(Theme.secondary)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                        .minimumScaleFactor(Theme.Scale.line)
+                }
+                if !dynamicTypeSize.isAccessibilitySize {
+                    Spacer(minLength: Theme.Spacing.xs)
+                }
+                VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing, spacing: Theme.Spacing.xxs) {
+                    Text("\(percent)%")
+                        .font(Theme.Typeface.numeralRow)
+                        .monospacedDigit()
+                        .foregroundStyle(summary.reached ? Theme.accentInk : Theme.ink)
+                    Text(status)
+                        .font(Theme.Typeface.caption.weight(summary.reached ? .semibold : .regular))
+                        .monospacedDigit()
+                        .foregroundStyle(summary.reached ? Theme.accentInk : Theme.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(Theme.Scale.line)
+                }
             }
-            Spacer(minLength: Theme.Spacing.xs)
-            // The bar is a picture of the line beside it; at accessibility sizes the text needs the room.
-            if !dynamicTypeSize.isAccessibilitySize {
-                LevelTrack(fraction: summary.fraction, reached: summary.reached)
-            }
-            Image(systemName: "checkmark.circle.fill")
-                .foregroundStyle(Theme.accentInk)
-                .opacity(summary.reached ? 1 : 0)
-                .frame(width: Theme.Size.symbolColumn)
-                .accessibilityHidden(true)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.vertical, Theme.Spacing.sm)
         .accessibilityElement(children: .combine)
-        .accessibilityValue(summary.reached ? "\(percent) percent, goal reached" : "\(percent) percent")
     }
 }

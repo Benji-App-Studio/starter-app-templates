@@ -2,9 +2,10 @@ import StoreKit
 import SwiftData
 import SwiftUI
 
-/// Goal and units, reminders, then the rows every template keeps: Theme, Status, Restore, Manage
-/// subscription, Terms, Privacy, Rate, Contact, Version; Delete all drinks; and in debug builds
-/// Load sample data and Reset app.
+/// Settings in the app's own surfaces, straight on the page: the goal as a raised panel with its
+/// glass, then Reminders (with the day's reminder times drawn as a timeline), Display, and the rows
+/// every template keeps: Status, Restore, Manage subscription, Terms, Privacy, Rate, Contact,
+/// Version; Delete all drinks; and in debug builds Load sample data and Reset app.
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(HydrationSettings.self) private var settings
@@ -25,122 +26,159 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var settings = settings
         @Bindable var model = model
-        List {
-            Section {
-                ScreenTitle(title: "Settings")
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: Theme.Spacing.xs, leading: 0, bottom: 0, trailing: 0))
-            }
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.section) {
+                ScreenTitle(title: "Settings", subtitle: "Your goal, reminders and plan")
 
-            Section("Water") {
-                SettingsValueRow(
-                    title: "Daily goal",
-                    systemImage: "target",
-                    subtitle: settings.customGoalMl == nil ? "Recommended from your answers" : "Set by you",
-                    value: Volume.amount(goalMl, in: settings.unit),
-                    action: editGoal
+                GoalPanel(
+                    goalMl: goalMl,
+                    recommendedMl: recommendedMl,
+                    isCustom: settings.customGoalMl != nil,
+                    unit: settings.unit,
+                    onChange: editGoal,
+                    onUseRecommended: useRecommended
                 )
-                Picker(selection: $settings.unit) {
-                    ForEach(VolumeUnit.allCases) { unit in
-                        Text(unit.title).tag(unit)
-                    }
-                } label: {
-                    Label("Units", systemImage: "ruler")
-                }
-            }
 
-            Section("Reminders") {
-                ReminderToggle()
-                Picker(selection: $settings.reminderStartHour) {
-                    ForEach(ReminderConfig.startHours, id: \.self) { hour in
-                        Text(ReminderSchedule.hourText(hour)).tag(hour)
+                SettingsSection(title: "Reminders") {
+                    ReminderTimeline(schedule: settings.schedule, isOn: settings.remindersEnabled)
+                        .padding(.vertical, Theme.Spacing.xs)
+                    HStack(spacing: Theme.Spacing.sm) {
+                        Image(systemName: "bell")
+                            .font(Theme.Typeface.body)
+                            .foregroundStyle(Theme.secondary)
+                            .frame(width: Theme.Size.symbolColumn)
+                            .accessibilityHidden(true)
+                        ReminderToggle()
                     }
-                } label: {
-                    Label("First reminder", systemImage: "sunrise")
-                }
-                Picker(selection: $settings.reminderEndHour) {
-                    ForEach(ReminderConfig.endHours, id: \.self) { hour in
-                        Text(ReminderSchedule.hourText(hour)).tag(hour)
+                    .padding(.vertical, Theme.Spacing.xs)
+                    .frame(minHeight: Theme.Size.row)
+                    SettingsRow(title: "First reminder", systemImage: "sunrise", controlSaysTitle: true) {
+                        Picker("First reminder", selection: $settings.reminderStartHour) {
+                            ForEach(ReminderConfig.startHours, id: \.self) { hour in
+                                Text(ReminderSchedule.hourText(hour)).tag(hour)
+                            }
+                        }
                     }
-                } label: {
-                    Label("Last reminder", systemImage: "moon")
-                }
-                Picker(selection: $settings.reminderIntervalMinutes) {
-                    ForEach(ReminderConfig.intervals) { interval in
-                        Text(interval.title).tag(interval.minutes)
+                    SettingsRow(title: "Last reminder", systemImage: "moon", controlSaysTitle: true) {
+                        Picker("Last reminder", selection: $settings.reminderEndHour) {
+                            ForEach(ReminderConfig.endHours, id: \.self) { hour in
+                                Text(ReminderSchedule.hourText(hour)).tag(hour)
+                            }
+                        }
                     }
-                } label: {
-                    Label("How often", systemImage: "timer")
+                    SettingsRow(title: "How often", systemImage: "timer", controlSaysTitle: true) {
+                        Picker("How often", selection: $settings.reminderIntervalMinutes) {
+                            ForEach(ReminderConfig.intervals) { interval in
+                                Text(interval.title).tag(interval.minutes)
+                            }
+                        }
+                    }
                 }
-            }
 
-            Section("Appearance") {
-                Picker(selection: $model.appearance) {
-                    ForEach(Appearance.allCases) { appearance in
-                        Text(appearance.title).tag(appearance)
+                SettingsSection(title: "Display") {
+                    SettingsRow(title: "Units", systemImage: "ruler", controlSaysTitle: true) {
+                        Picker("Units", selection: $settings.unit) {
+                            ForEach(VolumeUnit.allCases) { unit in
+                                Text(unit.title).tag(unit)
+                            }
+                        }
                     }
-                } label: {
-                    Label("Theme", systemImage: "circle.lefthalf.filled")
+                    SettingsRow(title: "Theme", systemImage: "circle.lefthalf.filled", controlSaysTitle: true) {
+                        Picker("Theme", selection: $model.appearance) {
+                            ForEach(Appearance.allCases) { appearance in
+                                Text(appearance.title).tag(appearance)
+                            }
+                        }
+                    }
                 }
-            }
 
-            Section("Subscription") {
-                LabeledContent {
-                    Text(model.entitled ? "Active" : "Not subscribed")
-                        .foregroundStyle(Theme.secondary)
-                } label: {
-                    Label("Status", systemImage: "checkmark.seal")
-                }
-                Button(store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise", action: restore)
+                SettingsSection(title: "Subscription") {
+                    SettingsRow(title: "Status", systemImage: "checkmark.seal") {
+                        Text(model.entitled ? "Active" : "Not subscribed")
+                            .font(Theme.Typeface.body)
+                            .foregroundStyle(Theme.secondary)
+                    }
+                    .accessibilityElement(children: .combine)
+                    Button(action: restore) {
+                        SettingsRow(title: store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
+                    }
+                    .buttonStyle(PressStyle())
                     .disabled(store.isWorking)
-                Button("Manage subscription", systemImage: "creditcard", action: showManage)
-            }
-
-            Section("About") {
-                Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
-                Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
-                Button("Rate the app", systemImage: "star") { requestReview() }
-                Button("Contact us", systemImage: "envelope", action: contact)
-                LabeledContent {
-                    Text("\(AppConfig.version) (\(AppConfig.build))")
-                        .monospacedDigit()
-                        .foregroundStyle(Theme.secondary)
-                } label: {
-                    Label("Version", systemImage: "info.circle")
+                    Button(action: showManage) {
+                        SettingsRow(title: "Manage subscription", systemImage: "creditcard")
+                    }
+                    .buttonStyle(PressStyle())
                 }
-            }
 
-            Section("Data") {
-                Button("Delete all drinks", systemImage: "trash", role: .destructive, action: askDelete)
-                    .foregroundStyle(Theme.destructive)
+                SettingsSection(title: "About") {
+                    Button(action: openTerms) {
+                        SettingsRow(title: "Terms of use", systemImage: "doc.text") { OutboundMark() }
+                    }
+                    .buttonStyle(PressStyle())
+                    Button(action: openPrivacy) {
+                        SettingsRow(title: "Privacy policy", systemImage: "hand.raised") { OutboundMark() }
+                    }
+                    .buttonStyle(PressStyle())
+                    Button(action: rate) {
+                        SettingsRow(title: "Rate the app", systemImage: "star")
+                    }
+                    .buttonStyle(PressStyle())
+                    Button(action: contact) {
+                        SettingsRow(title: "Contact us", systemImage: "envelope") { OutboundMark() }
+                    }
+                    .buttonStyle(PressStyle())
+                    SettingsRow(title: "Version", systemImage: "info.circle") {
+                        Text("\(AppConfig.version) (\(AppConfig.build))")
+                            .font(Theme.Typeface.body)
+                            .monospacedDigit()
+                            .foregroundStyle(Theme.secondary)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+
+                SettingsSection(title: "Data") {
+                    Button(action: askDelete) {
+                        SettingsRow(
+                            title: "Delete all drinks",
+                            systemImage: "trash",
+                            subtitle: "Your goal and reminders stay",
+                            isDestructive: true
+                        )
+                    }
+                    .buttonStyle(PressStyle())
                     .confirmationDialog("Delete every drink?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                         Button("Delete all drinks", role: .destructive, action: deleteAll)
                     } message: {
                         Text("Your history is removed from this phone. Your goal and reminders stay.")
                     }
-            }
+                }
 
-            #if DEBUG
-            Section("Development") {
-                Button("Load sample data", systemImage: "square.stack.3d.up", action: loadSamples)
-                Button("Reset app", systemImage: "arrow.counterclockwise", role: .destructive, action: askReset)
-                    .foregroundStyle(Theme.destructive)
+                #if DEBUG
+                SettingsSection(title: "Development") {
+                    Button(action: loadSamples) {
+                        SettingsRow(title: "Load sample data", systemImage: "square.stack.3d.up", subtitle: "Three weeks of drinks, ending today")
+                    }
+                    .buttonStyle(PressStyle())
+                    Button(action: askReset) {
+                        SettingsRow(title: "Reset app", systemImage: "arrow.counterclockwise", isDestructive: true)
+                    }
+                    .buttonStyle(PressStyle())
                     .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
                         Button("Reset", role: .destructive, action: reset)
                     } message: {
                         Text("Clears onboarding, settings and the mock subscription. Your drinks stay.")
                     }
+                }
+                #endif
             }
-            #endif
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.xs)
+            .padding(.bottom, Theme.Spacing.xl)
         }
-        .listStyle(.insetGrouped)
-        .textCase(nil)
-        .font(Theme.Typeface.body)
-        .foregroundStyle(Theme.ink)
-        .tint(Theme.accent)
-        .scrollContentBackground(.hidden)
-        .background(Theme.background)
         .pickerStyle(.menu)
+        .tint(Theme.accentInk)
+        .scrollEdgeEffectStyle(.hard, for: .top)
+        .background(Theme.background)
         .sheet(isPresented: $editsGoal) {
             AmountSheet(
                 title: "Daily goal",
@@ -186,6 +224,18 @@ struct SettingsView: View {
 
     private func contact() {
         openURL(contactURL)
+    }
+
+    private func openTerms() {
+        openURL(AppConfig.termsURL)
+    }
+
+    private func openPrivacy() {
+        openURL(AppConfig.privacyURL)
+    }
+
+    private func rate() {
+        requestReview()
     }
 
     private func askDelete() {
