@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A routine in Home's start table: name, what is in it, when it was last done, and a play cell.
+/// A routine in Home's start table: name, what is in it, when it was last done, its planned set
+/// blocks, and a play cell.
 struct RoutineStartRow: View {
     let routine: Routine
     let isNext: Bool
@@ -23,6 +24,8 @@ struct RoutineStartRow: View {
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
                         .lineLimit(2)
+                    SetBlocks(groups: BlockGroups.planned(routine))
+                        .padding(.top, Theme.Spacing.xxs)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "play.fill")

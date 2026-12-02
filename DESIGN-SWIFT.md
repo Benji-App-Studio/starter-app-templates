@@ -151,9 +151,9 @@ Each row is a direction, not a layout to copy. Keep the app's RN features and da
 
 ### Setlog — workout log (`workout-log`, target `Setlog`)
 - **World**: the gym floor: chalk, steel plates, a scoreboard. **Character**: dense, serious, fast. Dark is the default appearance.
-- **Type**: Barlow Condensed (semibold/bold) for numbers and headings; Barlow for body.
+- **Type**: Barlow Condensed (semibold/bold) for numbers and headings, screen titles as a 48 pt condensed masthead; Barlow for body.
 - **Palette**: `#0F1012`, surface `#1A1C20`, ink `#F2F2F0`, muted `#8E9096`, accent chalk amber `#F2A93B`, PR red `#E5484D`. Light: concrete `#F1F1EF`, accent `#B9740F`.
-- **Surfaces**: tables, not cards: hairline grid, 8 pt corners, sticky section headers, no shadows.
+- **Surfaces**: tables, not cards: hairline grid, 8 pt corners, sticky section headers, no shadows. Home prints the week as a set table (one numbered row per planned session, each with its set blocks) above a week board (sets, volume and time against their targets, each with a meter); every routine and session carries a row of set blocks (PRs red); dashed add rows; Settings is steel tables.
 - **Navigation**: `TabView` — Home, Routines, History, Settings; the active workout is a full-screen cover.
 - **Signature**: the live set table: weight and reps steppers you can also drag sideways to scrub, a check that completes the set and starts the rest timer whose bar drains; PR badge fades in when beaten.
 - **Onboarding**: rapid chip answers; a small set table at the top previews the plan and updates with each answer.

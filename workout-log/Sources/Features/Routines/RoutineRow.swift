@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A routine in the Routines table; tapping it opens the editor.
+/// A routine in the Routines table, with its planned set blocks; tapping it opens the editor.
 struct RoutineRow: View {
     let routine: Routine
 
@@ -15,6 +15,8 @@ struct RoutineRow: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
                     .lineLimit(2)
+                SetBlocks(groups: BlockGroups.planned(routine))
+                    .padding(.top, Theme.Spacing.xxs)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Text("Edit")

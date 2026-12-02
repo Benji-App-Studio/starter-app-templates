@@ -71,6 +71,11 @@ enum Formats {
         return "\(Int((Double(days) / 7).rounded())) weeks ago"
     }
 
+    /// "This week", or "Week of 24 Nov" for History's week sections.
+    static func weekTitle(_ start: Date, isCurrent: Bool) -> String {
+        isCurrent ? "This week" : "Week of \(shortDate(start))"
+    }
+
     /// "12 Nov" for chart labels.
     static func shortDate(_ date: Date) -> String {
         date.formatted(.dateTime.day().month(.abbreviated))

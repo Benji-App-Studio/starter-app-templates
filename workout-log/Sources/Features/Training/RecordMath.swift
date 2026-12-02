@@ -114,4 +114,21 @@ enum RecordMath {
                 )
             }
     }
+
+    /// Each exercise's top checked weight per finished workout, oldest first, the last `limit`
+    /// sessions only: the record rows' trend. Sets without a weight are left out.
+    static func topSetTrends(in workouts: [Workout], limit: Int) -> [String: [Double]] {
+        var trends: [String: [Double]] = [:]
+        for workout in workouts.filter({ $0.finishedAt != nil }).sorted(by: { $0.startedAt < $1.startedAt }) {
+            var top: [String: Double] = [:]
+            for set in workout.sets where set.completed {
+                guard let weight = set.weightKg else { continue }
+                top[set.exerciseID] = max(top[set.exerciseID] ?? weight, weight)
+            }
+            for (id, weight) in top {
+                trends[id, default: []].append(weight)
+            }
+        }
+        return trends.mapValues { Array($0.suffix(limit)) }
+    }
 }

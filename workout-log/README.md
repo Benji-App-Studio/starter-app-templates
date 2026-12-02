@@ -37,9 +37,16 @@ Sources: [45] apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350 ·
   Lower); days a week sets the goal on the week ring.
 - **Home**: the week ring hero (seven arcs that fill on the days you trained, around sessions done
   against the goal), a line saying what is left and which routine is up next, the open workout with
-  its clock running, one-tap start for every routine ("Up next" is the one that has waited longest)
-  and Empty workout. Starting while a workout is open asks: Resume, Discard and start new, or Cancel.
-- **Routines**: the routine up next with a Start button, the table of routines, and an editor (name,
+  its clock running, then the week as a set table: every session done this week (amber number and
+  check, day, length, volume, PRs, a block per checked set) and every session still to do up to the
+  goal (counted by days trained, like the ring), each with the routine the rotation puts there (the
+  one that has waited longest first, then the next longest) and its planned set blocks; the first is "Up next" and a tap starts it. Under it
+  the week board: sets done of the sets planned, volume and time against last week, each a figure set
+  large with a meter and the comparison in words ("1,200 over last week"). Then one-tap start for the
+  routines not already in the week, and Empty workout. An empty week still prints the whole plan.
+  Starting while a workout is open asks: Resume, Discard and start new, or Cancel.
+- **Routines**: the program card for the routine up next (every exercise with its muscle, target
+  sets and last time's top set, and Start), the table of routines with their set blocks, and an editor (name,
   exercises in order, target sets 1–10 per exercise, delete). Save stays off with a line saying what is
   missing; once something changed, Back becomes Cancel and asks before discarding.
 - **Exercise library and picker**: 40 built-in exercises grouped by muscle under pinned headers,
@@ -62,10 +69,14 @@ Sources: [45] apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350 ·
 - **Workout summary**: total volume, time, sets, exercises and records, the records it set, every set,
   delete. A finished session lands here with "Workout saved".
 - **History**: Workouts (this week's volume, an 8-week bar chart with this week in amber, every
-  session with its PR count) and Records (every exercise's heaviest set and estimated 1RM, Epley).
+  session under its week's pinned header with the week's sessions and volume, each with a block per
+  checked set and its PR count) and Records (every exercise's heaviest set and estimated 1RM, Epley,
+  with a trend of its top set over the last eight sessions). Empty, both keep their shape: the zero,
+  the chart frame and an add row; Records lists the exercises in your routines with a dash.
 - **Exercise detail**: heaviest set, est. 1RM, sessions, sets, a line chart of the top set per session
   (last 12) and the session log.
-- **Settings**: units (kg / lb, stored in kg; 2.5 kg or 5 lb steps), rest timer length, weekly goal,
+- **Settings** (steel tables like the rest of the app, not a stock form): units (kg / lb, stored in
+  kg; 2.5 kg or 5 lb steps), rest timer length and weekly goal set large with − / + cells,
   theme, subscription status, restore, manage subscription, terms, privacy, rate, contact, version,
   delete all workouts; in debug builds, load five weeks of sample data and reset app.
 - **Paywall**: hard (no close). A scoreboard read off your plan ("156 workouts a year on your Push /
@@ -90,15 +101,15 @@ you come back to the app; it does not send a notification.
 |---|---|
 | Onboarding | Back and four set numbers; the plan table (split, week, routines, rest); the question with chips (two columns for experience, four numerals for days) or the plan summary; Continue / Get started pinned |
 | Paywall | Scoreboard (workouts a year, sessions a week, routines, rest); headline; benefit table; plan rows (redacted while loading, or "Plans did not load" with Try again); footnote, button, Restore, Terms, Privacy row |
-| Home | "This week" and the date range; week ring; status line; resume row; "Start a workout" table; Empty workout |
-| Routines | Title with a + button; Up next panel with Start; "All routines" table; empty state with New routine |
+| Home | "This week" masthead and the date range; week ring; status line; resume row; Sessions table (done and still-to-do sessions up to the goal, numbered like sets, with set blocks and a start on each pending one); "Against last week" board (sets, volume, time with meters); other routines or "Bonus session"; Empty workout; no routines: a "Build a routine" add row |
+| Routines | Masthead with a + button; program card (Up next, set blocks, every exercise with sets and last top set, Start); "All routines" table with set blocks; no routines: a "New routine" add row in the table's place |
 | Routine editor | Name field and what is missing to save; exercises table with order number, muscle, remove and a sets stepper (keyboard Next / Done); delete; Cancel (once edited) and Save in the bar; Add exercises pinned |
 | Exercise picker (sheet) | Search; Create row; muscle sections with check rows; no-match empty state with Create "<name>"; "Add n exercises" pinned |
 | Active workout (cover) | Leave (Keep for later or Discard), name, Finish (confirms with what it saves); stats strip and progress bar; per exercise a pinned header (name, last time, best, menu) and the set table (Set, weight, Reps, Done, Add set); Add exercise; the rest panel, or a one-row rest strip while the keyboard is up |
 | Workout summary | "Workout saved", name and time; total volume; Time / Sets / Exercises / Records; records table; every exercise's sets; delete |
-| History | Segmented Workouts / Records; volume hero and chart, Sessions table; or records hero and Heaviest sets table; designed empty states |
+| History | Masthead; segment bar with counts; volume hero, chart, sessions by week under pinned headers; or records hero and Heaviest sets with trends. Empty: zero hero, chart frame, add row; Records adds "In your routines" with a dash per exercise |
 | Exercise detail | Name and muscle; heaviest set in red; Est. 1RM / Sessions / Sets; top set chart; Sessions log |
-| Settings | Training, Appearance, Subscription, About, Data, Development (debug) |
+| Settings | Masthead; Training panel (units cells, rest timer and weekly goal figures with − / +); Appearance (theme cells); Subscription, About, Data, Development (debug) as steel tables |
 
 ## Design decisions
 
@@ -108,12 +119,17 @@ you come back to the app; it does not send a notification.
   `#8E9096`, chalk amber `#F2A93B` for the one thing that matters on a screen, record red `#E5484D`
   for PRs only. Light is concrete `#F1F1EF` with white tables and the amber darkened to `#B9740F` so
   it reads as text; text on amber is near-black in both modes (white on amber is under 4.5:1).
-- **Type**: Barlow Condensed (SemiBold, Bold) for numbers, headings and buttons; Barlow (Regular,
-  Medium, SemiBold) for body. Every number is `monospacedDigit()`, one line, and shrinks instead of
+- **Type**: Barlow Condensed (SemiBold, Bold) for numbers, headings and buttons, with the four tab
+  screens titled in a 48 pt condensed masthead (pushed screens keep 36 pt so long names wrap); Barlow
+  (Regular, Medium, SemiBold) for body. Every number is `monospacedDigit()`, one line, and shrinks instead of
   wrapping. All faces scale with Dynamic Type (`Font.custom(_:size:relativeTo:)`).
 - **Surfaces**: tables, not cards. Rows sit on 8 pt-corner tables with a hairline edge and hairlines
   between rows; section headers are pinned (`LazyVStack(pinnedViews: .sectionHeaders)`), including each
-  exercise's header in the live workout. No shadows anywhere; depth is surface steps.
+  exercise's header in the live workout. No shadows anywhere; depth is surface steps. Rows carry one
+  small mark that is data: set blocks (one per set, grouped by exercise: steel planned, amber done
+  this week, grey earlier, red for a record), a meter toward a target, or a top-set trend. Empty slots
+  are dashed add rows, like an unfilled set, so the empty slot is the action. Settings, segments and
+  choices use the same steel track with the chosen cell raised onto the table surface.
 - **Navigation**: `TabView` with Home, Routines, History and Settings. The active workout is a
   `fullScreenCover` driven by `Navigator.showsWorkout`, so the tab bar never shows during a session;
   exercise history and past workouts push inside it.
@@ -208,22 +224,28 @@ Sources/
   Purchases/                    PurchaseService, mock, RevenueCat, PurchaseStore
   Theme/                        Theme (palette, spacing, radii, sizes, icon weights, type), Motion,
                                 buttons, ActionDock, ScreenHeader, TablePanel, TableDivider,
-                                TableSectionHeader, AdaptiveRow, RecordBadge, Notice
+                                TableSectionHeader, AdaptiveRow, RecordBadge, Notice, Meter,
+                                SetBlocks (+ SetBlock), AddRow
   Data/                         SwiftData models (Routine, RoutineEntry, Workout, WorkoutSet,
                                 CustomExercise), ExerciseIndex, actions, starter seeding, sample data
   Features/
-    Training/                   dates, formats, the record rule, records, sessions, weekly volume
+    Training/                   dates, formats, the record rule, records, sessions, weekly volume,
+                                WeekPlan (+ WeekSlot: the week's sessions and board numbers),
+                                BlockGroups, ProgramLine, SessionWeek, top-set trends
     Onboarding/                 OnboardingView, header, plan table, chips, plan summary
     Paywall/                    PaywallView, CustomPaywall, scoreboard, benefit table, plan rows,
                                 plans-unavailable row
-    Home/                       HomeView, WeekRing, resume and start rows
-    Routines/                   RoutinesView, Up next panel, RoutineEditorView
+    Home/                       HomeView, WeekRing, week table rows (WeekSlotRow, DoneSlot,
+                                PendingSlot), WeekBoard (+ row), resume and start rows
+    Routines/                   RoutinesView, Up next program card (+ ProgramLineRow), RoutineEditorView
     Exercises/                  ExercisePickerView, ExerciseDetailView, TopSetChart
     Workout/                    WorkoutCover, ActiveWorkoutView, SetRowView, Scrubber, SetField,
                                 ScrubGesture, CheckCell, RestTimer, RestPanel, RestStrip,
                                 PendingRemoval, WorkoutDetailView
-    History/                    HistoryView, workouts and records panes, WeeklyVolumeChart
-    Settings/                   SettingsView
+    History/                    HistoryView, segment bar, workouts and records panes,
+                                WeeklyVolumeChart, TopSetSpark, PlannedRecordRow
+    Settings/                   SettingsView, TrainingPanel, SettingsStepperRow, StepCell,
+                                ChoiceCells, SettingsRow, SettingsLabel
     Shared/                     empty states, stat cells, hero number, start-workout alert
   Resources/                    Assets (icon, accent, launch color), Info.plist, Fonts
 scripts/check.sh                type-check every Swift file for iOS, no simulator
@@ -266,6 +288,11 @@ xcodegen generate                # after editing project.yml or adding files
   model.
 - There is no standalone exercise library screen (the RN app had none): the library is the picker,
   and each exercise's page opens from a workout, a record or a session.
+- Interest pass (Dec 2 2026): the four tab screens got the 48 pt masthead and one content-carrying
+  object each: Home the week as a set table plus the week board against last week, Routines the
+  program card, History sessions by week with set blocks and record trends, Settings the training
+  panel in steel tables instead of a stock `Form`. Empty states keep each screen's shape with dashed
+  add rows. The stopwatch empty drawing went with History's old empty state.
 - Polish pass (Dec 2026):
   - One setup file: `Config/App.xcconfig` holds name, bundle id, version, team, support email, links
     and accent; `AppConfig` reads them through Info.plist and `Theme.accent` (and its tint) derive from
@@ -281,7 +308,7 @@ xcodegen generate                # after editing project.yml or adding files
     Save is off, Cancel with a discard question, an inline message if the save fails, sets fields
     with Next / Done.
   - Empty states: Home, Records and the empty workout gained their next action, the empty routine
-    editor got the drawn mark, eight weeks without volume says so instead of drawing a flat chart. The plan step
+    editor got the drawn mark, eight weeks without volume keep the chart frame with no numbers on its axis (the interest pass replaced the line that said so). The plan step
     shows its routine rows redacted while writing them instead of a spinner.
   - Craft: rows wrap to two lines, stat strips stack and row figures drop under their label at
     accessibility sizes, buttons grow instead of clipping; the stats bar and the volume count-up

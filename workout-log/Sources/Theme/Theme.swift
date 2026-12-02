@@ -27,6 +27,10 @@ enum Theme {
     static let accentTint = accent.opacity(Opacity.tint)
     /// Past weeks on the volume chart.
     static let chartQuiet = Color(light: 0xC9C9C3, dark: 0x3A3D44)
+    /// A planned set block not done yet, the trend line and dashed add rows: steel that still reads on a table.
+    static let blockQuiet = Color(light: 0xB4B4AE, dark: 0x4A4D55)
+    /// The track under a meter: one step above the table.
+    static let track = Color(light: 0xE8E8E4, dark: 0x2A2D33)
 
     enum Spacing {
         /// Vertical padding inside the small badges (PR, Save 77%) and between a title and its detail line.
@@ -47,6 +51,8 @@ enum Theme {
         static let table: CGFloat = 8
         /// Badges and the check inside a cell.
         static let small: CGFloat = 4
+        /// A set block's corner, at most half its width.
+        static let block: CGFloat = 1.5
     }
 
     enum Size {
@@ -77,6 +83,20 @@ enum Theme {
         static let chart: CGFloat = 176
         static let emptyMark: CGFloat = 88
         static let iconCell: CGFloat = 28
+        /// A meter toward a goal (the week board) and the goal ticks in Settings.
+        static let meter: CGFloat = 6
+        /// Set blocks under a routine or session row: one block per set.
+        static let blockHeight: CGFloat = 10
+        static let blockWidth: CGFloat = 6
+        static let blockGap: CGFloat = 2
+        /// Space between one exercise's blocks and the next.
+        static let blockGroupGap: CGFloat = 6
+        /// The top-set trend beside a record.
+        static let sparkWidth: CGFloat = 56
+        static let sparkHeight: CGFloat = 24
+        static let sparkDot: CGFloat = 5
+        /// The trend draws at most this many sessions.
+        static let sparkSessions = 8
         static let swatch: CGFloat = 12
         /// The onboarding plan table: compact rows and a fixed label column.
         static let planRow: CGFloat = 40
@@ -120,6 +140,8 @@ enum Theme {
         static let hairline: CGFloat = 1
         static let chart: CGFloat = 2.5
         static let dash: [CGFloat] = [4, 4]
+        /// The top-set trend's line.
+        static let spark: CGFloat = 1.5
     }
 
     /// SF Symbol weights, on text styles so the glyphs scale with Dynamic Type next to their labels.
@@ -156,7 +178,9 @@ enum Theme {
         static let numeralSmall = Font.custom(condensedSemibold, size: 24, relativeTo: .title3).monospacedDigit()
         /// The number inside a set-table field.
         static let stepper = Font.custom(condensedBold, size: 22, relativeTo: .title3).monospacedDigit()
-        /// Screen titles.
+        /// The four tab screens' titles: the gym floor's scoreboard face at full size.
+        static let masthead = Font.custom(condensedBold, size: 48, relativeTo: .largeTitle)
+        /// Pushed screens' titles (long exercise names wrap here).
         static let display = Font.custom(condensedBold, size: 36, relativeTo: .largeTitle)
         /// Onboarding, paywall and editor titles.
         static let title = Font.custom(condensedBold, size: 32, relativeTo: .title)

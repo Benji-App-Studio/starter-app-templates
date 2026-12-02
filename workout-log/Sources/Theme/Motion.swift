@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Setlog is the fastest of the templates: one smooth (critically damped) family between 0.15 and
-/// 0.22 s, no bounce anywhere, nothing that pops or scales. Two things run linearly because they show
+/// 0.22 s, nothing overshoots, pops or scales. Two things run linearly because they show
 /// time: the rest bar draining and the onboarding plan build.
 enum Motion {
     /// Root changes: onboarding to paywall to app.

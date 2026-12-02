@@ -1,23 +1,26 @@
 import SwiftUI
 
 /// The title block at the top of a screen: a condensed title, a quiet line under it and an optional
-/// trailing control.
+/// trailing control. The four tab screens set `masthead`, the full-size scoreboard face; pushed
+/// screens keep the smaller display size so long exercise names can wrap.
 struct ScreenHeader<Trailing: View>: View {
     let title: String
     var subtitle: String?
+    var masthead = false
     @ViewBuilder let trailing: Trailing
 
     var body: some View {
         HStack(alignment: .center, spacing: Theme.Spacing.sm) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            VStack(alignment: .leading, spacing: masthead ? 0 : Theme.Spacing.xxs) {
                 Text(title)
-                    .font(Theme.Typeface.display)
+                    .font(masthead ? Theme.Typeface.masthead : Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
-                    .lineLimit(2)
+                    .lineLimit(masthead ? 1 : 2)
+                    .minimumScaleFactor(masthead ? Theme.Fit.button : 1)
                     .accessibilityAddTraits(.isHeader)
                 if let subtitle {
                     Text(subtitle)
-                        .font(Theme.Typeface.caption)
+                        .font(masthead ? Theme.Typeface.label : Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
                         .lineLimit(1)
                 }
@@ -30,7 +33,7 @@ struct ScreenHeader<Trailing: View>: View {
 }
 
 extension ScreenHeader where Trailing == EmptyView {
-    init(title: String, subtitle: String? = nil) {
-        self.init(title: title, subtitle: subtitle) { EmptyView() }
+    init(title: String, subtitle: String? = nil, masthead: Bool = false) {
+        self.init(title: title, subtitle: subtitle, masthead: masthead) { EmptyView() }
     }
 }

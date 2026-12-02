@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A finished workout in History: name, day, length and sets, volume and records on the right.
+/// A finished workout in History: name, day, length and sets, a block per checked set (amber this
+/// week, steel before, red for a record), volume and records on the right.
 struct SessionRow: View {
     let workout: Workout
     let units: WeightUnit
@@ -16,6 +17,8 @@ struct SessionRow: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
                     .lineLimit(2)
+                SetBlocks(groups: BlockGroups.session(workout))
+                    .padding(.top, Theme.Spacing.xxs)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         } trailing: {

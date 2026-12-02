@@ -2,10 +2,13 @@ import Charts
 import SwiftUI
 
 /// Volume per week for the last eight weeks: past weeks in quiet steel, this week in chalk amber, on
-/// a dashed grid labelled with condensed numbers.
+/// a dashed grid labelled with condensed numbers. With nothing logged the frame stays (week labels
+/// and grid) without numbers on the axis.
 struct WeeklyVolumeChart: View {
     let weeks: [WeekVolume]
     let units: WeightUnit
+
+    private var isEmpty: Bool { weeks.allSatisfy { $0.volumeKg == 0 } }
 
     var body: some View {
         Chart(weeks) { week in
@@ -36,7 +39,7 @@ struct WeeklyVolumeChart: View {
                 AxisGridLine(stroke: StrokeStyle(lineWidth: Theme.Line.hairline, dash: Theme.Line.dash))
                     .foregroundStyle(Theme.hairline)
                 AxisValueLabel {
-                    if let number = value.as(Double.self) {
+                    if !isEmpty, let number = value.as(Double.self) {
                         Text(Int(number.rounded()).formatted(.number.notation(.compactName)))
                             .font(Theme.Typeface.axis)
                             .foregroundStyle(Theme.muted)
@@ -51,6 +54,7 @@ struct WeeklyVolumeChart: View {
     }
 
     private var summary: String {
-        weeks.map { "\(Formats.shortDate($0.start)): \(Formats.volume($0.volumeKg, units)) \(units.rawValue)" }.joined(separator: ", ")
+        guard !isEmpty else { return "Nothing logged in the last eight weeks" }
+        return weeks.map { "\(Formats.shortDate($0.start)): \(Formats.volume($0.volumeKg, units)) \(units.rawValue)" }.joined(separator: ", ")
     }
 }

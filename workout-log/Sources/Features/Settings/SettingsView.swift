@@ -2,7 +2,8 @@ import StoreKit
 import SwiftData
 import SwiftUI
 
-/// Training (units, rest timer, weekly goal), then the rows every template keeps: Theme, Status,
+/// Settings in the app's own steel tables, not a stock form: the training panel (units, rest timer
+/// and weekly goal set large with − / + cells), then the rows every template keeps: Theme, Status,
 /// Restore, Manage subscription, Terms, Privacy, Rate, Contact, Version; Delete all workouts; and in
 /// debug builds Load sample data and Reset app.
 struct SettingsView: View {
@@ -20,118 +21,141 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var model = model
         NavigationStack {
-            Form {
-                Section {
-                    ScreenHeader(title: "Settings")
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                }
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
+                    ScreenHeader(title: "Settings", masthead: true)
+                        .padding(.horizontal, Theme.Spacing.gutter)
 
-                Section("Training") {
-                    LabeledContent {
-                        Picker("Units", selection: $model.units) {
-                            ForEach(WeightUnit.allCases) { Text($0.rawValue).tag($0) }
+                    Section {
+                        TrainingPanel(units: $model.units, restSeconds: $model.restSeconds, weeklyGoal: $model.weeklyGoal)
+                            .padding(.horizontal, Theme.Spacing.gutter)
+                    } header: {
+                        TableSectionHeader(title: "Training")
+                    }
+
+                    Section {
+                        TablePanel {
+                            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                                SettingsLabel(title: "Theme", detail: "Dark is the gym-floor default", symbol: "circle.lefthalf.filled")
+                                ChoiceCells(items: Appearance.allCases, selection: $model.appearance) { $0.title }
+                            }
+                            .padding(Theme.Spacing.md)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        .pickerStyle(.segmented)
-                        .fixedSize()
-                    } label: {
-                        SettingsLabel(title: "Units", detail: "Weights are kept in kg and converted", symbol: "scalemass")
+                        .padding(.horizontal, Theme.Spacing.gutter)
+                    } header: {
+                        TableSectionHeader(title: "Appearance")
                     }
-                    Picker(selection: $model.restSeconds) {
-                        ForEach(TrainingOptions.restSeconds, id: \.self) { Text("\($0) s").tag($0) }
-                    } label: {
-                        SettingsLabel(title: "Rest timer", detail: "Starts when you check a set", symbol: "timer")
-                    }
-                    .pickerStyle(.menu)
-                    Picker(selection: $model.weeklyGoal) {
-                        ForEach(TrainingOptions.weeklyGoals, id: \.self) { Text(Formats.count($0, "day")).tag($0) }
-                    } label: {
-                        SettingsLabel(title: "Weekly goal", detail: "Sessions on the week ring", symbol: "circle.dashed")
-                    }
-                    .pickerStyle(.menu)
-                }
 
-                Section("Appearance") {
-                    Picker(selection: $model.appearance) {
-                        ForEach(Appearance.allCases) { Text($0.title).tag($0) }
-                    } label: {
-                        SettingsLabel(title: "Theme", symbol: "circle.lefthalf.filled")
+                    Section {
+                        TablePanel {
+                            SettingsRow(title: "Status", symbol: "checkmark.seal") {
+                                Text(model.entitled ? "Active" : "Not subscribed")
+                                    .font(Theme.Typeface.label)
+                                    .foregroundStyle(model.entitled ? Theme.accent : Theme.muted)
+                            }
+                            .accessibilityElement(children: .combine)
+                            TableDivider()
+                            Button(action: restore) {
+                                SettingsRow(title: store.isWorking ? "Restoring…" : "Restore purchases", symbol: "arrow.clockwise", showsChevron: false)
+                            }
+                            .buttonStyle(PressStyle())
+                            .disabled(store.isWorking)
+                            TableDivider()
+                            Button { showsManage = true } label: {
+                                SettingsRow(title: "Manage subscription", symbol: "creditcard")
+                            }
+                            .buttonStyle(PressStyle())
+                        }
+                        .padding(.horizontal, Theme.Spacing.gutter)
+                    } header: {
+                        TableSectionHeader(title: "Subscription")
                     }
-                }
 
-                Section("Subscription") {
-                    LabeledContent {
-                        Text(model.entitled ? "Active" : "Not subscribed")
-                            .foregroundStyle(model.entitled ? Theme.accent : Theme.muted)
-                    } label: {
-                        SettingsLabel(title: "Status", symbol: "checkmark.seal")
+                    Section {
+                        TablePanel {
+                            Button { openURL(AppConfig.termsURL) } label: {
+                                SettingsRow(title: "Terms of use", symbol: "doc.text")
+                            }
+                            .buttonStyle(PressStyle())
+                            TableDivider()
+                            Button { openURL(AppConfig.privacyURL) } label: {
+                                SettingsRow(title: "Privacy policy", symbol: "hand.raised")
+                            }
+                            .buttonStyle(PressStyle())
+                            TableDivider()
+                            Button { requestReview() } label: {
+                                SettingsRow(title: "Rate the app", symbol: "star")
+                            }
+                            .buttonStyle(PressStyle())
+                            TableDivider()
+                            Button { openURL(contactURL) } label: {
+                                SettingsRow(title: "Contact us", symbol: "envelope")
+                            }
+                            .buttonStyle(PressStyle())
+                            TableDivider()
+                            SettingsRow(title: "Version", symbol: "info.circle") {
+                                Text("\(AppConfig.version) (\(AppConfig.build))")
+                                    .font(Theme.Typeface.label)
+                                    .foregroundStyle(Theme.muted)
+                                    .monospacedDigit()
+                            }
+                            .accessibilityElement(children: .combine)
+                        }
+                        .padding(.horizontal, Theme.Spacing.gutter)
+                    } header: {
+                        TableSectionHeader(title: "About")
                     }
-                    Button(action: restore) {
-                        SettingsLabel(title: store.isWorking ? "Restoring…" : "Restore purchases", symbol: "arrow.clockwise")
-                    }
-                    .disabled(store.isWorking)
-                    Button { showsManage = true } label: {
-                        SettingsLabel(title: "Manage subscription", symbol: "creditcard")
-                    }
-                }
 
-                Section("About") {
-                    Button { openURL(AppConfig.termsURL) } label: {
-                        SettingsLabel(title: "Terms of use", symbol: "doc.text")
+                    Section {
+                        TablePanel {
+                            Button(role: .destructive) { confirmsDeleteAll = true } label: {
+                                SettingsRow(title: "Delete all workouts", detail: "Routines stay", symbol: "trash", isDestructive: true, showsChevron: false)
+                            }
+                            .buttonStyle(PressStyle())
+                            .confirmationDialog("Delete all workouts?", isPresented: $confirmsDeleteAll, titleVisibility: .visible) {
+                                Button("Delete workouts", role: .destructive, action: deleteAll)
+                            } message: {
+                                Text("Every logged session and record goes. Routines stay. This cannot be undone.")
+                            }
+                        }
+                        .padding(.horizontal, Theme.Spacing.gutter)
+                    } header: {
+                        TableSectionHeader(title: "Data")
                     }
-                    Button { openURL(AppConfig.privacyURL) } label: {
-                        SettingsLabel(title: "Privacy policy", symbol: "hand.raised")
-                    }
-                    Button { requestReview() } label: {
-                        SettingsLabel(title: "Rate the app", symbol: "star")
-                    }
-                    Button { openURL(contactURL) } label: {
-                        SettingsLabel(title: "Contact us", symbol: "envelope")
-                    }
-                    LabeledContent {
-                        Text("\(AppConfig.version) (\(AppConfig.build))")
-                            .foregroundStyle(Theme.muted)
-                            .monospacedDigit()
-                    } label: {
-                        SettingsLabel(title: "Version", symbol: "info.circle")
-                    }
-                }
 
-                Section("Data") {
-                    Button(role: .destructive) { confirmsDeleteAll = true } label: {
-                        SettingsLabel(title: "Delete all workouts", symbol: "trash", isDestructive: true)
+                    #if DEBUG
+                    Section {
+                        TablePanel {
+                            Button { confirmsSample = true } label: {
+                                SettingsRow(title: "Load sample data", detail: "Five weeks of workouts for screenshots", symbol: "bolt", showsChevron: false)
+                            }
+                            .buttonStyle(PressStyle())
+                            .confirmationDialog("Load sample data?", isPresented: $confirmsSample, titleVisibility: .visible) {
+                                Button("Load", action: loadSample)
+                            } message: {
+                                Text("Adds five weeks of finished workouts over your routines.")
+                            }
+                            TableDivider()
+                            Button(role: .destructive) { confirmsReset = true } label: {
+                                SettingsRow(title: "Reset app", symbol: "arrow.counterclockwise", isDestructive: true, showsChevron: false)
+                            }
+                            .buttonStyle(PressStyle())
+                            .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                                Button("Reset", role: .destructive, action: resetApp)
+                            } message: {
+                                Text("Clears onboarding, the mock subscription, routines and workouts.")
+                            }
+                        }
+                        .padding(.horizontal, Theme.Spacing.gutter)
+                    } header: {
+                        TableSectionHeader(title: "Development")
                     }
-                    .confirmationDialog("Delete all workouts?", isPresented: $confirmsDeleteAll, titleVisibility: .visible) {
-                        Button("Delete workouts", role: .destructive, action: deleteAll)
-                    } message: {
-                        Text("Every logged session and record goes. Routines stay. This cannot be undone.")
-                    }
+                    #endif
                 }
-
-                #if DEBUG
-                Section("Development") {
-                    Button { confirmsSample = true } label: {
-                        SettingsLabel(title: "Load sample data", detail: "Five weeks of workouts for screenshots", symbol: "bolt")
-                    }
-                    .confirmationDialog("Load sample data?", isPresented: $confirmsSample, titleVisibility: .visible) {
-                        Button("Load", action: loadSample)
-                    } message: {
-                        Text("Adds five weeks of finished workouts over your routines.")
-                    }
-                    Button(role: .destructive) { confirmsReset = true } label: {
-                        SettingsLabel(title: "Reset app", symbol: "arrow.counterclockwise", isDestructive: true)
-                    }
-                    .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
-                        Button("Reset", role: .destructive, action: resetApp)
-                    } message: {
-                        Text("Clears onboarding, the mock subscription, routines and workouts.")
-                    }
-                }
-                #endif
+                .padding(.bottom, Theme.Spacing.section)
             }
-            .font(Theme.Typeface.body)
-            .foregroundStyle(Theme.ink)
-            .scrollContentBackground(.hidden)
+            .scrollEdgeEffectStyle(.hard, for: .top)
             .background(Theme.background)
             .toolbar(.hidden, for: .navigationBar)
             .manageSubscriptionsSheet(isPresented: $showsManage)
