@@ -9,9 +9,13 @@ struct TimerSheet: View {
     @Environment(Mixer.self) private var mixer
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private static let quickPicks: [Int?] = [nil, 15, 30, 45, 60, 90]
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: 3)
+    /// Three picks a row; two at the largest text sizes so "90 min" stays whole.
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: dynamicTypeSize.isAccessibilitySize ? 2 : 3)
+    }
 
     init(target: TimerTarget, initialMinutes: Int?) {
         self.target = target
@@ -25,6 +29,7 @@ struct TimerSheet: View {
                     Text(target == .tonight ? "Sleep timer" : "Default sleep timer")
                         .font(Theme.Typeface.title)
                         .foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
                     Text(target == .tonight
                          ? "The mix fades out and stops when the time is up."
                          : "Every mix starts with this timer. You can still change it for the night.")

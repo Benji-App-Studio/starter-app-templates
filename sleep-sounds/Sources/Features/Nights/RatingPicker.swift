@@ -15,6 +15,13 @@ struct RatingPicker: View {
                 prompt
                 choices
             }
+            // The largest text sizes: one choice per line.
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                prompt
+                ForEach(Rating.allCases) { rating in
+                    RatingChoice(rating: rating) { onRate(rating) }
+                }
+            }
         }
     }
 
@@ -27,16 +34,7 @@ struct RatingPicker: View {
     private var choices: some View {
         HStack(spacing: Theme.Spacing.xs) {
             ForEach(Rating.allCases) { rating in
-                Button { onRate(rating) } label: {
-                    Text(rating.title)
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.ink)
-                        .padding(.horizontal, Theme.Spacing.sm)
-                        .frame(minHeight: Theme.Size.tapTarget)
-                        .background(Theme.surfaceRaised, in: .capsule)
-                        .contentShape(.capsule)
-                }
-                .buttonStyle(PressStyle())
+                RatingChoice(rating: rating) { onRate(rating) }
             }
         }
     }

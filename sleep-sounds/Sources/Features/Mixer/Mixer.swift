@@ -5,11 +5,21 @@ import SwiftData
 /// The audio engine and the only code that touches AVFoundation: one looping player per sound in
 /// the mix, the sleep timer on wall-clock time, the fade-out over its last stretch, and the night
 /// logged to SwiftData when the mix stops. Screens read its state and call its methods.
+///
+/// A call, an alarm or another app *holds* the mix rather than stopping it: the players pause, the
+/// timer keeps its wall-clock end, the night so far is saved, and when the interruption ends (or
+/// the person presses play) the same night carries on.
 @Observable
 final class Mixer {
     /// The sounds in the mix, in the order they were added.
     private(set) var sounds: [MixSound] = []
     private(set) var isPlaying = false
+    /// Paused by the system (a call, another app, headphones out), not by the person.
+    private(set) var isHeld = false
+    /// Why the mix is held or did not start, for the line under the play button.
+    private(set) var note: PlaybackNote?
+    /// The mix just cleared, until the next change, so it can be put back.
+    private(set) var cleared: ClearedMix?
     /// Minutes until the fade-out ends, or nil to play until stopped.
     private(set) var timerMinutes: Int?
     /// When the mix falls silent, while playing with a timer.
@@ -19,12 +29,21 @@ final class Mixer {
 
     /// A stretch shorter than this is a false start, not a night, and is not logged.
     static let minimumLoggedSession: TimeInterval = 60
+    /// A hold longer than this ended the night: play starts a new one, and a late "resume" from
+    /// iOS is ignored so sound never starts on its own hours later.
+    static let holdLimit: TimeInterval = 30 * 60
 
     @ObservationIgnored private var players: [SoundID: AVAudioPlayer] = [:]
     @ObservationIgnored private var ticker: Task<Void, Never>?
     @ObservationIgnored private var sessionStartedAt: Date?
+    /// The night already written to SwiftData when the mix was held; updated, not duplicated, when
+    /// the same night carries on.
+    @ObservationIgnored private var loggedSession: NightSession?
+    @ObservationIgnored private var heldStartedAt: Date?
+    @ObservationIgnored private var heldAt: Date?
     @ObservationIgnored private var isSeeded = false
     @ObservationIgnored private var interruptionObserver: (any NSObjectProtocol)?
+    @ObservationIgnored private var routeObserver: (any NSObjectProtocol)?
     @ObservationIgnored private let model: AppModel
     @ObservationIgnored private let context: ModelContext
 
@@ -33,9 +52,26 @@ final class Mixer {
         self.context = context
         timerMinutes = model.timerMinutes
         observeInterruptions()
+        observeRouteChanges()
     }
 
     var hasSounds: Bool { !sounds.isEmpty }
+    /// Playing, or held by the system with the night still open.
+    private var isRunning: Bool { isPlaying || isHeld }
+
+    /// A hold that can no longer carry on the same night: its timer ran out, or it has lasted
+    /// longer than `holdLimit`.
+    private var holdHasLapsed: Bool {
+        guard isHeld else { return false }
+        if let endsAt, endsAt <= .now { return true }
+        return heldAt.map { Date.now.timeIntervalSince($0) > Self.holdLimit } ?? false
+    }
+
+    /// Ends a hold that has lapsed, so the screen stops saying "paused" about a night that is over.
+    /// Called when the app comes back to the front.
+    func endLapsedHold() {
+        if holdHasLapsed { pause() }
+    }
 
     func volume(of id: SoundID) -> Double? {
         sounds.first { $0.id == id }?.volume
@@ -48,6 +84,7 @@ final class Mixer {
 
     /// Adds a sound at the default level, or takes it out of the mix.
     func toggle(_ id: SoundID) {
+        cleared = nil
         if sounds.contains(where: { $0.id == id }) {
             players[id]?.stop()
             players[id] = nil
@@ -70,9 +107,9 @@ final class Mixer {
 
     func setTimer(_ minutes: Int?) {
         timerMinutes = minutes
-        endsAt = isPlaying ? minutes.map { Date.now.addingTimeInterval(Double($0) * 60) } : nil
+        endsAt = isRunning ? minutes.map { Date.now.addingTimeInterval(Double($0) * 60) } : nil
         remainingSeconds = nil
-        if isPlaying {
+        if isRunning {
             applyLevels(factor: 1)
             startTicker()
         }
@@ -89,6 +126,7 @@ final class Mixer {
 
     /// Replaces the whole mix, e.g. from a saved mix. Keeps playing if it was playing.
     func load(_ mix: [MixSound], timerMinutes minutes: Int?) {
+        cleared = nil
         for (id, player) in players where !mix.contains(where: { $0.id == id }) {
             player.stop()
             players[id] = nil
@@ -102,12 +140,19 @@ final class Mixer {
         setTimer(minutes)
     }
 
+    /// Starts the mix, or carries on a held one. If the sound cannot start, says so and stays put.
     func play() {
         guard hasSounds, !isPlaying else { return }
-        activateAudioSession()
-        for entry in sounds {
-            player(for: entry)?.play()
+        if isHeld {
+            // A hold that lapsed ended that night; pressing play starts a new one.
+            if holdHasLapsed {
+                pause()
+            } else {
+                resume()
+                return
+            }
         }
+        guard startPlayers() else { return }
         let now = Date.now
         sessionStartedAt = now
         endsAt = timerMinutes.map { now.addingTimeInterval(Double($0) * 60) }
@@ -115,29 +160,99 @@ final class Mixer {
         startTicker()
     }
 
+    /// The person stops the mix: the night is logged and the timer resets.
     func pause() {
-        guard isPlaying else { return }
+        guard isRunning else { return }
         ticker?.cancel()
         ticker = nil
         // Log first: when the timer ends with the screen off, the app may be suspended soon after
         // the players stop.
-        endSession(at: .now)
+        if isPlaying {
+            endSession(at: .now)
+        }
         for player in players.values {
             player.pause()
         }
         applyLevels(factor: 1)
         isPlaying = false
+        endHold()
         endsAt = nil
         remainingSeconds = nil
     }
 
+    /// Empties the mixer, keeping what was there for Undo.
     func clear() {
+        let previous = ClearedMix(sounds: sounds, timerMinutes: timerMinutes)
         pause()
         for player in players.values {
             player.stop()
         }
         players.removeAll()
         sounds = []
+        note = nil
+        cleared = previous.sounds.isEmpty ? nil : previous
+    }
+
+    /// Puts the cleared mix back, stopped, with its timer.
+    func undoClear() {
+        guard let cleared else { return }
+        load(cleared.sounds, timerMinutes: cleared.timerMinutes)
+    }
+
+    // MARK: - Held by the system
+
+    /// A call or another app took the sound: pause the players, keep the timer's end, save the
+    /// night so far in case the app is not woken again.
+    private func hold(_ reason: PlaybackNote) {
+        guard isPlaying else { return }
+        heldStartedAt = sessionStartedAt
+        heldAt = .now
+        endSession(at: .now)
+        for player in players.values {
+            player.pause()
+        }
+        isPlaying = false
+        isHeld = true
+        note = reason
+    }
+
+    /// The same night carries on. If the timer ran out meanwhile, the night is already over.
+    private func resume() {
+        guard isHeld else { return }
+        if holdHasLapsed {
+            pause()
+            return
+        }
+        guard startPlayers() else { return }
+        sessionStartedAt = heldStartedAt ?? .now
+        heldStartedAt = nil
+        heldAt = nil
+        isHeld = false
+        isPlaying = true
+        startTicker()
+    }
+
+    private func endHold() {
+        isHeld = false
+        heldStartedAt = nil
+        heldAt = nil
+        loggedSession = nil
+        if note != .couldNotStart {
+            note = nil
+        }
+    }
+
+    /// Activates the session and starts every loop. False (with a note) when the sound cannot start.
+    private func startPlayers() -> Bool {
+        let started = activateAudioSession()
+            && sounds.compactMap { player(for: $0) }.map { $0.play() }.contains(true)
+        if started {
+            note = nil
+            cleared = nil
+        } else {
+            note = .couldNotStart
+        }
+        return started
     }
 
     // MARK: - Players
@@ -170,25 +285,66 @@ final class Mixer {
         }
     }
 
-    private func activateAudioSession() {
+    /// True when the session is ready to play. It fails while a call holds the audio.
+    private func activateAudioSession() -> Bool {
         let session = AVAudioSession.sharedInstance()
-        // Playback keeps the mix going in silent mode and with the screen locked
-        // (UIBackgroundModes audio in project.yml); no options means other audio stops.
-        try? session.setCategory(.playback, mode: .default, options: [])
-        try? session.setActive(true)
+        do {
+            // Playback keeps the mix going in silent mode and with the screen locked
+            // (UIBackgroundModes audio in project.yml); no options means other audio stops.
+            try session.setCategory(.playback, mode: .default, options: [])
+            try session.setActive(true)
+            return true
+        } catch {
+            return false
+        }
     }
 
-    /// A call or an alarm stops the players; the mixer follows so its state stays true.
+    /// A call, an alarm or another app holds the mix; when it ends with "should resume", the mix
+    /// carries on by itself, otherwise the note asks the person to press play.
     private func observeInterruptions() {
         interruptionObserver = NotificationCenter.default.addObserver(
             forName: AVAudioSession.interruptionNotification,
             object: AVAudioSession.sharedInstance(),
             queue: .main
         ) { [weak self] notification in
-            let raw = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
-            guard raw == AVAudioSession.InterruptionType.began.rawValue else { return }
+            // Read the values here: the notification itself is not Sendable.
+            let type = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+            let options = notification.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
             MainActor.assumeIsolated {
-                self?.pause()
+                self?.handleInterruption(type: type, options: options)
+            }
+        }
+    }
+
+    private func handleInterruption(type: UInt?, options: UInt) {
+        switch type {
+        case AVAudioSession.InterruptionType.began.rawValue:
+            hold(.interrupted)
+        case AVAudioSession.InterruptionType.ended.rawValue:
+            guard isHeld else { return }
+            if holdHasLapsed {
+                pause()
+            } else if AVAudioSession.InterruptionOptions(rawValue: options).contains(.shouldResume) {
+                resume()
+            } else {
+                note = .tookOver
+            }
+        default:
+            break
+        }
+    }
+
+    /// Headphones or a Bluetooth speaker going away pauses the mix instead of playing it out loud.
+    private func observeRouteChanges() {
+        routeObserver = NotificationCenter.default.addObserver(
+            forName: AVAudioSession.routeChangeNotification,
+            object: AVAudioSession.sharedInstance(),
+            queue: .main
+        ) { [weak self] notification in
+            let reason = notification.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
+            guard reason == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue else { return }
+            MainActor.assumeIsolated {
+                self?.hold(.outputRemoved)
             }
         }
     }
@@ -209,12 +365,15 @@ final class Mixer {
         }
     }
 
-    /// Runs on wall-clock time, so the timer still ends on time if the app was suspended.
+    /// Runs on wall-clock time, so the timer still ends on time if the app was suspended. While the
+    /// mix is held the countdown keeps going, and the night ends at the timer as planned.
     private func tick() {
         guard let endsAt else { return }
         let remaining = max(0, Int(endsAt.timeIntervalSinceNow.rounded(.up)))
         let fade = Double(max(1, model.fadeSeconds))
-        applyLevels(factor: min(1, Double(remaining) / fade), ramp: 1)
+        if isPlaying {
+            applyLevels(factor: min(1, Double(remaining) / fade), ramp: 1)
+        }
         if remaining <= 0 {
             pause()
             return
@@ -222,11 +381,20 @@ final class Mixer {
         remainingSeconds = remaining
     }
 
+    /// Writes the night, or extends the one already written when a held mix carried on.
     private func endSession(at endedAt: Date) {
         guard let startedAt = sessionStartedAt else { return }
         sessionStartedAt = nil
-        guard endedAt.timeIntervalSince(startedAt) >= Self.minimumLoggedSession else { return }
-        context.insert(NightSession(startedAt: startedAt, endedAt: endedAt, timerMinutes: timerMinutes, sounds: sounds))
+        if let loggedSession {
+            loggedSession.endedAt = endedAt
+            loggedSession.soundsData = MixSound.encode(sounds)
+            loggedSession.timerMinutes = timerMinutes
+        } else {
+            guard endedAt.timeIntervalSince(startedAt) >= Self.minimumLoggedSession else { return }
+            let session = NightSession(startedAt: startedAt, endedAt: endedAt, timerMinutes: timerMinutes, sounds: sounds)
+            context.insert(session)
+            loggedSession = session
+        }
         try? context.save()
     }
 }

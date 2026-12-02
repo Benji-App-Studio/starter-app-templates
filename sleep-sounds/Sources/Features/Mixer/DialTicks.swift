@@ -5,12 +5,13 @@ nonisolated struct DialTicks: Shape {
     var major: Bool
     /// How far in from the edge the ticks start, past the ring.
     var inset: CGFloat
+    /// How long each tick is (`Theme.Size.tickLengthMajor` / `tickLengthMinor`).
+    var length: CGFloat
 
     func path(in rect: CGRect) -> Path {
         var path = Path()
         let center = CGPoint(x: rect.midX, y: rect.midY)
         let outer = min(rect.width, rect.height) / 2 - inset
-        let length: CGFloat = major ? 12 : 6
         for index in 0...DialGeometry.stepCount where (index % 3 == 0) == major {
             let minutes = DialGeometry.range.lowerBound + index * DialGeometry.step
             let radians = DialGeometry.angle(for: minutes) * .pi / 180

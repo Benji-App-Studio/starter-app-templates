@@ -19,14 +19,14 @@ struct NightsChart: View {
                 y: .value("Minutes", bar.minutes),
                 width: .ratio(0.5)
             )
-            .foregroundStyle(bar.isTonight ? Theme.accent : Theme.accent.opacity(0.32))
+            .foregroundStyle(bar.isTonight ? Theme.accent : Theme.accent.opacity(Theme.Tint.restingBar))
             .accessibilityLabel(bar.isTonight ? "Tonight" : bar.night.formatted(.dateTime.weekday(.wide)))
             .accessibilityValue(bar.minutes == 0 ? "Nothing" : NightFormat.duration(Double(bar.minutes) * 60))
         }
         .chartYScale(domain: 0...top)
         .chartYAxis {
             AxisMarks(position: .leading, values: [0, top / 2, top]) { value in
-                AxisGridLine(stroke: StrokeStyle(lineWidth: 1, dash: [2, 4]))
+                AxisGridLine(stroke: StrokeStyle(lineWidth: Theme.Stroke.hairline, dash: Theme.Stroke.gridDash))
                     .foregroundStyle(Theme.hairline)
                 AxisValueLabel {
                     if let minutes = value.as(Int.self), minutes > 0 {
@@ -45,6 +45,19 @@ struct NightsChart: View {
             }
         }
         .frame(height: Theme.Size.chartHeight)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Listening, last 7 nights")
+        .accessibilityValue(summary)
+    }
+
+    /// One sentence for VoiceOver before the bars: how many nights, the total and the longest.
+    private var summary: String {
+        let listened = bars.filter { $0.minutes > 0 }
+        guard let longest = listened.max(by: { $0.minutes < $1.minutes }) else { return "Nothing played" }
+        let total = NightFormat.duration(Double(listened.reduce(0) { $0 + $1.minutes }) * 60)
+        let day = longest.isTonight ? "tonight" : longest.night.formatted(.dateTime.weekday(.wide))
+        let nights = listened.count == 1 ? "1 night" : "\(listened.count) nights"
+        return "\(nights), \(total) in all. Longest \(day), \(NightFormat.duration(Double(longest.minutes) * 60))"
     }
 
     /// "30m", "1h", "1.5h".

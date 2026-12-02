@@ -7,6 +7,7 @@ struct NightRow: View {
 
     @Environment(\.modelContext) private var context
     @State private var confirmsRemove = false
+    @State private var notice: Notice?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
@@ -44,21 +45,33 @@ struct NightRow: View {
         .contextMenu {
             Button("Remove night", systemImage: "trash", role: .destructive) { confirmsRemove = true }
         }
+        .accessibilityAction(named: "Remove night") { confirmsRemove = true }
         .confirmationDialog("Remove this night?", isPresented: $confirmsRemove, titleVisibility: .visible) {
             Button("Remove", role: .destructive, action: remove)
         } message: {
             Text("It will disappear from the log and the chart.")
         }
         .sensoryFeedback(.selection, trigger: session.ratingValue)
+        .noticeAlert($notice)
     }
 
     private func rate(_ rating: Rating) {
         session.rating = rating
-        try? context.save()
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            notice = Notice(title: "Rating not saved", message: "Tap how the night went again to save it.")
+        }
     }
 
     private func remove() {
         context.delete(session)
-        try? context.save()
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            notice = Notice(title: "Could not remove", message: "The night is still in the log. Try again.")
+        }
     }
 }

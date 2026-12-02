@@ -1,9 +1,18 @@
+import SwiftData
 import SwiftUI
 
-/// "Tonight" and the mix's name, with the button that saves it.
+/// "Tonight" and the mix's name, with the button that saves it. The bookmark fills once a saved
+/// mix holds these sounds and this timer, so saving shows where it went.
 struct MixHeader: View {
     @Environment(Mixer.self) private var mixer
+    @Query private var savedMixes: [SavedMix]
     @Binding var sheet: MixSheet?
+
+    private var isSaved: Bool {
+        mixer.hasSounds && savedMixes.contains {
+            $0.timerMinutes == mixer.timerMinutes && MixSound.sameSounds($0.sounds, mixer.sounds)
+        }
+    }
 
     var body: some View {
         HStack(alignment: .center, spacing: Theme.Spacing.sm) {
@@ -20,9 +29,11 @@ struct MixHeader: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            RoundIconButton(title: "Save mix", systemImage: "bookmark") { sheet = .save }
+            RoundIconButton(title: "Save mix", systemImage: isSaved ? "bookmark.fill" : "bookmark") { sheet = .save }
+                .contentTransition(.symbolEffect(.replace))
                 .disabled(!mixer.hasSounds)
                 .opacity(mixer.hasSounds ? 1 : Theme.disabledOpacity)
+                .accessibilityValue(isSaved ? "Saved" : "")
         }
     }
 }

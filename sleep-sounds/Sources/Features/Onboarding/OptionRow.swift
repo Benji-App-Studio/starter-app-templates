@@ -30,11 +30,11 @@ struct OptionRow: View {
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.sm)
             .frame(minHeight: Theme.Size.primaryButton)
-            .background(isSelected ? Theme.accent.opacity(0.16) : .clear, in: .rect(cornerRadius: Theme.Radius.control))
+            .background(isSelected ? Theme.accent.opacity(Theme.Tint.selection) : .clear, in: .rect(cornerRadius: Theme.Radius.control))
             .background(Theme.scrim, in: .rect(cornerRadius: Theme.Radius.control))
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.Radius.control)
-                    .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: 1)
+                    .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: Theme.Stroke.hairline)
             }
         }
         .buttonStyle(PressStyle())

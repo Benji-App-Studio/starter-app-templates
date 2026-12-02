@@ -13,6 +13,7 @@ struct QuickPick: View {
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
+                .padding(.horizontal, Theme.Spacing.xs)
                 .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
                 .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
                 .background(isSelected ? Theme.accent : Theme.surfaceRaised, in: .capsule)

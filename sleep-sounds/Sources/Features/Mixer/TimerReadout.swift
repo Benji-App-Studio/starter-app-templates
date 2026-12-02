@@ -9,10 +9,11 @@ struct TimerReadout: View {
     let onTap: () -> Void
 
     private enum Mode: Hashable {
-        case countdown, allNight, setting
+        case countdown, allNight, held, setting
     }
 
     private var mode: Mode {
+        if mixer.isHeld { return .held }
         guard mixer.isPlaying else { return .setting }
         return mixer.remainingSeconds == nil ? .allNight : .countdown
     }
@@ -27,7 +28,7 @@ struct TimerReadout: View {
             }
             .id(mode)
             .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-            .frame(maxWidth: .infinity, minHeight: numeralSize * 1.6)
+            .frame(maxWidth: .infinity, minHeight: numeralSize * Theme.Proportion.readoutHeight)
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
@@ -48,8 +49,22 @@ struct TimerReadout: View {
                 .numeralStyle()
         case .allNight:
             Text("All night")
-                .font(Theme.Typeface.numeral(numeralSize * 0.6))
+                .font(Theme.Typeface.numeral(numeralSize * Theme.Proportion.readoutWord))
                 .numeralStyle()
+        case .held:
+            if let seconds = mixer.remainingSeconds {
+                // The timer keeps its wall-clock end while the mix is paused by a call.
+                Text(NightFormat.countdown(seconds))
+                    .font(Theme.Typeface.numeral(numeralSize))
+                    .monospacedDigit()
+                    .contentTransition(.numericText(countsDown: true))
+                    .animation(Motion.quick, value: seconds)
+                    .numeralStyle()
+            } else {
+                Text("Paused")
+                    .font(Theme.Typeface.numeral(numeralSize * Theme.Proportion.readoutWord))
+                    .numeralStyle()
+            }
         case .setting:
             Text(mixer.timerMinutes.map(String.init) ?? "∞")
                 .font(Theme.Typeface.numeral(numeralSize))
@@ -64,6 +79,7 @@ struct TimerReadout: View {
         switch mode {
         case .countdown: "until it fades out"
         case .allNight: "until you stop it"
+        case .held: mixer.remainingSeconds == nil ? "press play to carry on" : "left on the timer, paused for now"
         case .setting: mixer.timerMinutes == nil ? "plays all night" : "minutes, then silence"
         }
     }
@@ -72,6 +88,7 @@ struct TimerReadout: View {
         switch mode {
         case .countdown: "\(NightFormat.duration(Double(mixer.remainingSeconds ?? 0))) until it fades out"
         case .allNight: "Plays until you stop it"
+        case .held: mixer.remainingSeconds.map { "Paused, \(NightFormat.duration(Double($0))) left on the timer" } ?? "Paused"
         case .setting: mixer.timerMinutes == nil ? "Off, plays all night" : NightFormat.timer(mixer.timerMinutes)
         }
     }

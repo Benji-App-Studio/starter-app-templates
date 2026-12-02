@@ -1,10 +1,14 @@
 import SwiftUI
 
-/// The eight sounds in two rows of four.
+/// The eight sounds in two rows of four; four rows of two at the largest text sizes, so the
+/// names stay whole.
 struct SoundGrid: View {
     @Environment(Mixer.self) private var mixer
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: 4)
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: dynamicTypeSize.isAccessibilitySize ? 2 : 4)
+    }
 
     var body: some View {
         LazyVGrid(columns: columns, spacing: Theme.Spacing.lg) {

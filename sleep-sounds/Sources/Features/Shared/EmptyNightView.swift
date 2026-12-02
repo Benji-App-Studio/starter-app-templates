@@ -11,7 +11,7 @@ struct EmptyNightView: View {
         ContentUnavailableView {
             VStack(spacing: Theme.Spacing.xl) {
                 CrescentShape()
-                    .fill(Theme.accent.opacity(0.8))
+                    .fill(Theme.accent.opacity(Theme.Tint.emptyArt))
                     .frame(width: Theme.Size.emptyArt, height: Theme.Size.emptyArt)
                     .accessibilityHidden(true)
                 Text(title)

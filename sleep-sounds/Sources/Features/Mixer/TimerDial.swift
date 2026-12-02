@@ -14,9 +14,9 @@ struct TimerDial: View {
         ZStack {
             ring(to: DialGeometry.sweep / 360, color: Theme.surfaceRaised)
             ring(to: DialGeometry.sweep / 360 * DialGeometry.fraction(for: value), color: Theme.accent)
-            DialTicks(major: true, inset: Theme.Size.dialKnob + Theme.Spacing.xxs)
+            DialTicks(major: true, inset: Theme.Size.dialKnob + Theme.Spacing.xxs, length: Theme.Size.tickLengthMajor)
                 .stroke(Theme.muted, style: StrokeStyle(lineWidth: Theme.Size.tickMajor, lineCap: .round))
-            DialTicks(major: false, inset: Theme.Size.dialKnob + Theme.Spacing.xxs)
+            DialTicks(major: false, inset: Theme.Size.dialKnob + Theme.Spacing.xxs, length: Theme.Size.tickLengthMinor)
                 .stroke(Theme.hairline, style: StrokeStyle(lineWidth: Theme.Size.tickMinor, lineCap: .round))
 
             VStack(spacing: Theme.Spacing.xs) {

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Today, the reminder, the first charge: the trial with no surprise at the end.
+/// Today, the last days to cancel, the first charge: the trial with no surprise at the end.
 struct TrialTimeline: View {
     let days: Int
 
@@ -9,7 +9,7 @@ struct TrialTimeline: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             TrialLine(symbol: "lock.open", title: "Today", detail: "Full access, nothing charged")
-            TrialLine(symbol: "bell", title: "Day \(reminderDay)", detail: "A reminder before the trial ends")
+            TrialLine(symbol: "calendar", title: "Day \(reminderDay)", detail: "Still free. Cancel in Settings before day \(days) to pay nothing")
             TrialLine(symbol: "creditcard", title: "Day \(days)", detail: "First charge, cancel anytime before")
         }
     }

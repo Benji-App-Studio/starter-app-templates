@@ -5,6 +5,8 @@ struct StatFigure: View {
     let value: String
     let number: Double
     let label: String
+    /// What VoiceOver says for the figure when the shown value is a placeholder like "—".
+    var spokenValue: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
@@ -22,6 +24,8 @@ struct StatFigure: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(spokenValue ?? value)
     }
 }

@@ -9,6 +9,8 @@ struct CustomPaywall: View {
     @Environment(\.openURL) private var openURL
     @State private var selected = PaywallConfig.defaultPlan
     @State private var notice: Notice?
+    @State private var isRestoring = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var plan: NightPlan { NightPlanner.plan(for: model.answers) }
     private var selectedPlan: Plan? { store.plans.first { $0.id == selected } }
@@ -57,21 +59,44 @@ struct CustomPaywall: View {
                 }
 
                 VStack(spacing: Theme.Spacing.sm) {
-                    ForEach(store.plans) { candidate in
-                        PlanCapsule(
-                            plan: candidate,
-                            badge: PaywallConfig.plans.first { $0.id == candidate.id }?.badge,
-                            savingsPercent: candidate.id == .yearly ? savingsPercent : nil,
-                            isSelected: candidate.id == selected
-                        ) {
-                            selected = candidate.id
+                    if store.plans.isEmpty && store.plansFailed && !store.isLoadingPlans {
+                        PlansUnavailable(retry: reloadPlans)
+                    } else if store.plans.isEmpty {
+                        // The same capsules, redacted, so nothing moves when the prices arrive.
+                        ForEach(PaywallConfig.plans, id: \.id) { config in
+                            PlanCapsule(plan: .placeholder(for: config), badge: config.badge, savingsPercent: nil, isSelected: config.id == selected) {}
+                                .redacted(reason: .placeholder)
+                                .disabled(true)
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Loading plans")
+                    } else {
+                        ForEach(store.plans) { candidate in
+                            PlanCapsule(
+                                plan: candidate,
+                                badge: PaywallConfig.plans.first { $0.id == candidate.id }?.badge,
+                                savingsPercent: candidate.id == .yearly ? savingsPercent : nil,
+                                isSelected: candidate.id == selected
+                            ) {
+                                selected = candidate.id
+                            }
                         }
                     }
                 }
+                .animation(Motion.step, value: store.plans.isEmpty)
+                .animation(Motion.step, value: store.plansFailed)
 
                 if let days = selectedPlan?.trialDays {
                     TrialTimeline(days: days)
                         .transition(.opacity)
+                }
+
+                if dynamicTypeSize.isAccessibilitySize {
+                    // At the largest text sizes the terms move into the page, so the pinned footer
+                    // keeps room for the scrolling content above it.
+                    Text(footnote)
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.muted)
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
@@ -88,8 +113,9 @@ struct CustomPaywall: View {
         .safeAreaInset(edge: .bottom) {
             PaywallFooter(
                 ctaTitle: ctaTitle,
-                footnote: footnote,
-                isWorking: store.isWorking,
+                footnote: dynamicTypeSize.isAccessibilitySize ? nil : footnote,
+                isPurchasing: store.isWorking && !isRestoring,
+                isRestoring: isRestoring,
                 canPurchase: selectedPlan != nil,
                 onPurchase: purchase,
                 onRestore: restore,
@@ -110,6 +136,14 @@ struct CustomPaywall: View {
     }
 
     private func restore() {
-        Task { notice = await store.restore() }
+        isRestoring = true
+        Task {
+            notice = await store.restore()
+            isRestoring = false
+        }
+    }
+
+    private func reloadPlans() {
+        Task { await store.loadPlans() }
     }
 }

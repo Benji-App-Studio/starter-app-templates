@@ -14,7 +14,7 @@ struct LevelBars: View {
                     .fill(Color(hex: SoundLibrary.sound(entry.id).hue))
                     .frame(
                         width: Theme.Size.levelBarWidth,
-                        height: Theme.Size.levelBar * (0.35 + 0.65 * entry.volume)
+                        height: Theme.Size.levelBar * (Theme.Proportion.levelBarFloor + (1 - Theme.Proportion.levelBarFloor) * entry.volume)
                     )
             }
         }

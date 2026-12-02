@@ -20,6 +20,8 @@ struct RootView: View {
             }
         }
         .animation(Motion.screen, value: model.stage)
+        // The purchase or restore that opens the app is the one commit worth feeling.
+        .sensoryFeedback(.success, trigger: model.stage) { old, new in old == .paywall && new == .app }
         .preferredColorScheme(model.appearance.colorScheme)
         .tint(Theme.accent)
     }

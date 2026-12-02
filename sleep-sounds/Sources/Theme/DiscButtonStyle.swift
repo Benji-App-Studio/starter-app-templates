@@ -12,8 +12,8 @@ struct DiscButtonStyle: ButtonStyle {
             .frame(width: diameter, height: diameter)
             .background(fill, in: .circle)
             .contentShape(.circle)
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .opacity(configuration.isPressed ? 0.8 : 1)
+            .scaleEffect(configuration.isPressed ? Theme.Press.scale : 1)
+            .opacity(configuration.isPressed ? Theme.Press.opacity : 1)
             .animation(Motion.quick, value: configuration.isPressed)
     }
 }

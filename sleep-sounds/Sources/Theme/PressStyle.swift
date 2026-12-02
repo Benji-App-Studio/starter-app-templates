@@ -4,8 +4,8 @@ import SwiftUI
 struct PressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .opacity(configuration.isPressed ? 0.8 : 1)
+            .scaleEffect(configuration.isPressed ? Theme.Press.scale : 1)
+            .opacity(configuration.isPressed ? Theme.Press.opacity : 1)
             .animation(Motion.quick, value: configuration.isPressed)
     }
 }

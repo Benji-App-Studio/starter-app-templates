@@ -10,6 +10,8 @@ struct RoundIconButton: View {
         Button(title, systemImage: systemImage, action: action)
             .labelStyle(.iconOnly)
             .font(Theme.Typeface.headline)
+            // The disc has a fixed size, so its glyph stops growing at the first accessibility size.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .buttonStyle(DiscButtonStyle(diameter: Theme.Size.roundButton))
     }
 }

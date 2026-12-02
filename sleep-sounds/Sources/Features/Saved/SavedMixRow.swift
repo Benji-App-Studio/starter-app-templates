@@ -10,6 +10,7 @@ struct SavedMixRow: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @State private var confirmsDelete = false
+    @State private var notice: Notice?
 
     private var isPlayingThis: Bool { mixer.isPlaying && mixer.isCurrent(mix.sounds) }
 
@@ -52,12 +53,15 @@ struct SavedMixRow: View {
         .contextMenu {
             Button("Delete", systemImage: "trash", role: .destructive) { confirmsDelete = true }
         }
+        // The context menu needs a long press; VoiceOver gets the same action in its Actions rotor.
+        .accessibilityAction(named: "Delete") { confirmsDelete = true }
         .confirmationDialog("Delete “\(mix.name)”?", isPresented: $confirmsDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive, action: delete)
         } message: {
             Text("The sounds stay in the library; only the saved mix goes.")
         }
         .sensoryFeedback(.impact(weight: .medium), trigger: isPlayingThis)
+        .noticeAlert($notice)
     }
 
     private func play() {
@@ -72,6 +76,11 @@ struct SavedMixRow: View {
 
     private func delete() {
         context.delete(mix)
-        try? context.save()
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            notice = Notice(title: "Could not delete", message: "“\(mix.name)” is still in your saved mixes. Try again.")
+        }
     }
 }

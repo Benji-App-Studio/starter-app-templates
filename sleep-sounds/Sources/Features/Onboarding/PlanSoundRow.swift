@@ -5,6 +5,8 @@ struct PlanSoundRow: View {
     let entry: MixSound
     let isRevealed: Bool
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     private var sound: Sound { SoundLibrary.sound(entry.id) }
     private var percent: Int { isRevealed ? Int((entry.volume * 100).rounded()) : 0 }
 
@@ -30,7 +32,9 @@ struct PlanSoundRow: View {
                 .overlay(alignment: .leading) {
                     Capsule()
                         .fill(Color(hex: sound.hue))
-                        .scaleEffect(x: isRevealed ? entry.volume : 0.001, anchor: .leading)
+                        // Under Reduce Motion the bar is drawn at its level and fades in instead of growing.
+                        .scaleEffect(x: isRevealed || reduceMotion ? entry.volume : 0.001, anchor: .leading)
+                        .opacity(reduceMotion && !isRevealed ? 0 : 1)
                 }
         }
         .accessibilityElement(children: .ignore)

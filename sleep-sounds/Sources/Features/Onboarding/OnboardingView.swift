@@ -62,7 +62,6 @@ struct OnboardingView: View {
                 .ignoresSafeArea()
         }
         .background(Theme.background)
-        .sensoryFeedback(.impact(weight: .light), trigger: index)
         .sensoryFeedback(.success, trigger: isBuilding) { old, new in old && !new }
     }
 

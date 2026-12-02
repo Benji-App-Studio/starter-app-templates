@@ -4,8 +4,10 @@ import SwiftUI
 /// The button lands exactly where the onboarding button was.
 struct PaywallFooter: View {
     let ctaTitle: String
-    let footnote: String
-    let isWorking: Bool
+    /// Nil at the largest text sizes, where the paywall shows the terms in the page instead.
+    let footnote: String?
+    let isPurchasing: Bool
+    let isRestoring: Bool
     let canPurchase: Bool
     let onPurchase: () -> Void
     let onRestore: () -> Void
@@ -14,25 +16,33 @@ struct PaywallFooter: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text(footnote)
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.muted)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.bottom, Theme.Spacing.sm)
-            PrimaryButton(title: ctaTitle, isLoading: isWorking, isEnabled: canPurchase, action: onPurchase)
+            if let footnote {
+                Text(footnote)
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.muted)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.bottom, Theme.Spacing.sm)
+            }
+            PrimaryButton(title: ctaTitle, isLoading: isPurchasing, isEnabled: canPurchase && !isRestoring, action: onPurchase)
             // Same height as the empty row under the onboarding button, so the button does not move.
-            HStack(spacing: Theme.Spacing.lg) {
-                FooterLink(title: "Restore purchases", action: onRestore)
-                FooterLink(title: "Terms", action: onTerms)
-                FooterLink(title: "Privacy", action: onPrivacy)
+            // At the largest text sizes the three links stack instead of clipping.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.Spacing.lg) { links }
+                VStack(spacing: 0) { links }
             }
             .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.linksRow)
-            .disabled(isWorking)
+            .frame(minHeight: Theme.Size.linksRow)
+            .disabled(isPurchasing || isRestoring)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.sm)
         .background(Theme.background)
+    }
+
+    @ViewBuilder private var links: some View {
+        FooterLink(title: isRestoring ? "Restoring…" : "Restore purchases", action: onRestore)
+        FooterLink(title: "Terms", action: onTerms)
+        FooterLink(title: "Privacy", action: onPrivacy)
     }
 }

@@ -13,6 +13,9 @@ struct PrimaryButton: View {
             ZStack {
                 Text(title)
                     .font(Theme.Typeface.headline)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
                     .contentTransition(.opacity)
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {
@@ -20,14 +23,17 @@ struct PrimaryButton: View {
                         .tint(Theme.onAccent)
                 }
             }
+            .padding(.horizontal, Theme.Spacing.lg)
             .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.primaryButton)
+            // A fixed height at normal sizes; it only grows when large text needs two lines.
+            .frame(minHeight: Theme.Size.primaryButton)
             .foregroundStyle(Theme.onAccent)
             .background(Theme.accent, in: .capsule)
             .opacity(isEnabled ? 1 : Theme.disabledOpacity)
         }
         .buttonStyle(PressStyle())
         .disabled(!isEnabled || isLoading)
+        .accessibilityValue(isLoading ? "In progress" : "")
         .animation(Motion.quick, value: isEnabled)
         .animation(Motion.step, value: title)
     }

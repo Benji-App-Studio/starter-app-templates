@@ -1,13 +1,23 @@
 import SwiftUI
 
 /// One plan as a glass capsule: title and trial on the left with the price under it, the badge and
-/// the saving on the right. The selected plan takes the accent's edge and a filled check.
+/// the saving on the right. The selected plan takes the accent's edge and a filled check. At the
+/// largest text sizes the capsule becomes a rounded panel and the badge moves under the price, so
+/// nothing is squeezed into a pill.
 struct PlanCapsule: View {
     let plan: Plan
     let badge: String?
     let savingsPercent: Int?
     let isSelected: Bool
     let action: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var isLarge: Bool { dynamicTypeSize.isAccessibilitySize }
+
+    private var shape: AnyShape {
+        isLarge ? AnyShape(.rect(cornerRadius: Theme.Radius.control)) : AnyShape(.capsule)
+    }
 
     private var priceLine: String {
         plan.id == .yearly
@@ -25,7 +35,10 @@ struct PlanCapsule: View {
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    HStack(spacing: Theme.Spacing.xs) {
+                    let titleLayout = isLarge
+                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+                        : AnyLayout(HStackLayout(spacing: Theme.Spacing.xs))
+                    titleLayout {
                         Text(plan.title)
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.ink)
@@ -39,33 +52,27 @@ struct PlanCapsule: View {
                         .font(Theme.Typeface.caption)
                         .monospacedDigit()
                         .foregroundStyle(Theme.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if isLarge {
+                        PlanTags(badge: badge, savingsPercent: savingsPercent, alignment: .leading)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                if badge != nil || savingsPercent != nil {
-                    VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
-                        if let badge {
-                            Text(badge)
-                                .font(Theme.Typeface.caption.weight(.medium))
-                                .foregroundStyle(Theme.ink)
-                        }
-                        if let savingsPercent {
-                            Text("Save \(savingsPercent)%")
-                                .font(Theme.Typeface.caption)
-                                .monospacedDigit()
-                                .foregroundStyle(Theme.secondary)
-                        }
-                    }
+                if !isLarge {
+                    PlanTags(badge: badge, savingsPercent: savingsPercent, alignment: .trailing)
                 }
             }
             .padding(.leading, Theme.Spacing.md)
             .padding(.trailing, Theme.Spacing.lg)
             .padding(.vertical, Theme.Spacing.sm)
             .frame(minHeight: Theme.Size.primaryButton + Theme.Spacing.xs)
-            .glassEffect(.regular.interactive(), in: .capsule)
+            .glassEffect(.regular.interactive(), in: shape)
             .overlay {
-                Capsule()
-                    .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? 1.5 : 1)
+                shape.stroke(
+                    isSelected ? Theme.accent : Theme.hairline,
+                    lineWidth: isSelected ? Theme.Stroke.selected : Theme.Stroke.hairline
+                )
             }
         }
         .buttonStyle(.plain)

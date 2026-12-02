@@ -26,6 +26,7 @@ struct OnboardingHeader: View {
             Button("Back", systemImage: "chevron.left", action: onBack)
                 .labelStyle(.iconOnly)
                 .font(Theme.Typeface.headline)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .buttonStyle(DiscButtonStyle(diameter: Theme.Size.tapTarget, fill: .clear))
                 .opacity(index == 0 ? 0 : 1)
                 .disabled(index == 0)
@@ -35,6 +36,7 @@ struct OnboardingHeader: View {
 
             Image(systemName: phase)
                 .font(.title2)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .foregroundStyle(Theme.ink)
                 .contentTransition(.opacity)
                 .animation(Motion.step, value: phase)
