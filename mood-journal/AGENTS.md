@@ -1,43 +1,36 @@
 # Notes for AI coding agents
 
-This is an Expo (SDK 58) + Expo Router + TypeScript app: a mood and gratitude journal. Read
-`README.md` first, then the rules in `../CONTRACT.md` if this app lives inside the templates repo.
+Native SwiftUI app: iOS 26, Swift 6 with MainActor default isolation, SwiftData, StoreKit via RevenueCat.
+Read `README.md`, then `../DESIGN-SWIFT.md` if this app lives in the templates repo.
 
 ## Commands
 
 ```bash
-npx expo install <package>   # always, instead of npm install <package>: picks the SDK-compatible version
-npx expo run:ios             # development build (needed: native modules). Press r to reload.
-npx tsc --noEmit             # typecheck; must be clean before you finish
-npx expo-doctor              # dependency and config check; must have no errors
-npx expo export --platform ios   # proves the app bundles
+scripts/check.sh                 # type-check every Swift file; must pass before you finish
+xcodegen generate                # only after editing project.yml (targets, packages, Info.plist keys)
 ```
+
+Do not boot simulators from scripts. The owner runs the app.
 
 ## Where things live
 
-- `app/` is routes only. Each file is a screen or a layout; keep them thin and put the
-  real code in `src/features/<feature>/`.
-- `src/config/` holds the copy and options a non-coder edits: onboarding steps, paywall
-  text and plans, support email and legal links.
-- `src/theme/theme.ts` is the only place for colors (light and dark, plus the five mood
-  colors), fonts, spacing, radii and type styles. Use `useTheme()`; never hard-code a color,
-  a font size or a spacing number.
-- Lay screens out with `Screen` (gutter, safe areas, large title, `tab` for tab-bar padding,
-  `footer` for the pinned button) and space siblings with `Stack` / `Row` / `Section` gaps,
-  never margins on children.
-- `src/components/` are the shared building blocks. `Icon` maps a meaning to an SF Symbol
-  (iOS) and an Ionicon (Android); add new icons to `src/components/icons.ts`.
-- `src/features/journal/` is the product: `MoodDial` (the drag interaction), `MoodFace`
-  (the SVG face), `Plant` (the streak companion), `YearPixels`, `TrendLine`, and the
-  Today / Journal / Trends / Day screens.
-- `src/db/` is the SQLite layer: `migrations.ts` (append, never edit) and one file per table.
-- `src/purchases/` is the only module that talks to RevenueCat.
-- `src/state/appState.ts` is the tiny persisted store the root layout routes on.
+- `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans, links.
+- `Sources/Theme/` is the only place for colors, spacing, radii, type and motion.
+- `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
+- `Sources/State/AppModel.swift` holds what the root view routes on. Feature data goes in SwiftData.
+- `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
+- `Sources/Config/JournalConfig.swift` holds the mood words, tags, prompts and reminder text. It reads
+  the onboarding answers by question id (`focus`, `checkInTime`) and option id; change both together.
+- `Sources/Features/MoodDial/` is the signature interaction. The face follows the finger continuously;
+  the screen wash (`Theme/MoodWash.swift`) is keyed to the discrete mood and crossfades.
+- Check-ins live in SwiftData (`CheckIn`, `CheckInTag`); write them through `ModelContext.saveCheckIn`
+  so a day never has two.
 
 ## Rules
 
-- Expo APIs change every release. Check `node_modules/<package>/build/*.d.ts` or
-  https://docs.expo.dev/versions/v58.0.0/ rather than memory.
-- `ios/` and `android/` are generated. Configure native behaviour in `app.json`.
-- Animations use Reanimated springs and respect `useReducedMotion()`.
-- No TODO comments, placeholder text, or unused code in finished work.
+- Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
+  no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file.
+- Motion has no bounce and nothing loops. Use the curves in `Theme/Motion.swift` and respect Reduce Motion.
+- The look is a paper journal: no cards, no shadows, colour only from the moods and the one accent.
+- The paywall stays hard: no close button, no skip.
+- No TODO comments, placeholder text or unused code in finished work.

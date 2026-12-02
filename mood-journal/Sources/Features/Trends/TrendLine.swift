@@ -1,0 +1,92 @@
+import SwiftUI
+
+/// The mood line, hand-drawn: a soft ink line through the logged days, each dot in its mood's
+/// colour, today ringed. A missed day ends a run, so gaps stay gaps.
+struct TrendLine: View {
+    let points: [TrendPoint]
+    let today: String
+
+    var body: some View {
+        Canvas { context, size in
+            let plotLeft = TrendMetrics.side + TrendMetrics.labelGutter
+            let plotWidth = size.width - plotLeft - TrendMetrics.side
+            let plotHeight = size.height - TrendMetrics.top - TrendMetrics.bottom
+            let step = points.count > 1 ? plotWidth / CGFloat(points.count - 1) : 0
+            let x = { (index: Int) in plotLeft + CGFloat(index) * step }
+            let y = { (score: Double) in TrendMetrics.top + CGFloat((5 - score) / 4) * plotHeight }
+            let label = Font.system(size: TrendMetrics.labelSize, weight: .medium)
+
+            for mood in [Mood.great, .okay, .awful] {
+                var rule = Path()
+                rule.move(to: CGPoint(x: plotLeft, y: y(Double(mood.rawValue))))
+                rule.addLine(to: CGPoint(x: size.width - TrendMetrics.side, y: y(Double(mood.rawValue))))
+                context.stroke(rule, with: .color(Theme.hairline), style: StrokeStyle(lineWidth: Theme.Size.hairline, dash: mood == .okay ? TrendMetrics.dashes : []))
+                context.draw(
+                    Text(mood.label).font(label).foregroundStyle(Theme.muted),
+                    at: CGPoint(x: plotLeft - TrendMetrics.labelGap, y: y(Double(mood.rawValue))),
+                    anchor: .trailing
+                )
+            }
+
+            var runs: [[CGPoint]] = []
+            var run: [CGPoint] = []
+            for (index, point) in points.enumerated() {
+                if let score = point.score {
+                    run.append(CGPoint(x: x(index), y: y(score)))
+                } else if !run.isEmpty {
+                    runs.append(run)
+                    run = []
+                }
+            }
+            if !run.isEmpty { runs.append(run) }
+            for run in runs where run.count > 1 {
+                context.stroke(SmoothPath.path(through: run), with: .color(Theme.ink.opacity(TrendMetrics.lineOpacity)), style: StrokeStyle(lineWidth: TrendMetrics.lineWidth, lineCap: .round))
+            }
+
+            let dense = points.count > 14
+            let radius = points.count <= 7 ? TrendMetrics.dotWeek : (points.count <= 31 ? TrendMetrics.dotMonth : TrendMetrics.dotQuarter)
+            for (index, point) in points.enumerated() {
+                guard let score = point.score else { continue }
+                let isToday = point.day == today
+                let center = CGPoint(x: x(index), y: y(score))
+                let color = Theme.mood(Mood(average: score))
+                let r = dense && !isToday ? TrendMetrics.dotDense : (isToday ? radius + TrendMetrics.todayGrowth : radius)
+                let dot = Path(ellipseIn: CGRect(x: center.x - r, y: center.y - r, width: r * 2, height: r * 2))
+                context.fill(dot, with: .color(color))
+                if isToday {
+                    context.stroke(dot, with: .color(Theme.ink), lineWidth: TrendMetrics.todayRing)
+                } else if !dense {
+                    context.stroke(dot, with: .color(Theme.paper), lineWidth: TrendMetrics.dotRing)
+                }
+            }
+
+            let every = points.count <= 7 ? 1 : Int((Double(points.count) / 5).rounded(.up))
+            for (index, point) in points.enumerated() {
+                let isLast = index == points.count - 1
+                let clears = CGFloat(points.count - 1 - index) * step >= TrendMetrics.lastLabelClearance
+                guard isLast || (index % every == 0 && clears) else { continue }
+                let isToday = point.day == today
+                let text = points.count <= 7 ? DayKey.weekday(point.day) : DayKey.short(point.day)
+                let anchor: UnitPoint = index == 0 ? .bottomLeading : (isLast ? .bottomTrailing : .bottom)
+                context.draw(
+                    Text(text)
+                        .font(isToday ? label.weight(.semibold) : label)
+                        .foregroundStyle(isToday ? Theme.ink : Theme.muted),
+                    at: CGPoint(x: x(index), y: size.height - TrendMetrics.baseline),
+                    anchor: anchor
+                )
+            }
+        }
+        .frame(height: TrendMetrics.height)
+        .accessibilityElement()
+        .accessibilityLabel("Mood line")
+        .accessibilityValue(summary)
+    }
+
+    private var summary: String {
+        let logged = points.compactMap(\.score)
+        guard !logged.isEmpty else { return "No days logged" }
+        let average = logged.reduce(0, +) / Double(logged.count)
+        return "\(logged.count) points, mostly \(Mood(average: average).label.lowercased())"
+    }
+}
