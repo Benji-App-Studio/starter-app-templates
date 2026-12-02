@@ -114,7 +114,7 @@ struct SettingsView: View {
                 Button { requestReview() } label: {
                     SettingsLabel(title: "Rate the app", symbol: "star")
                 }
-                Button { openURL(contactURL) } label: {
+                Button(action: contact) {
                     SettingsLabel(title: "Contact us", symbol: "envelope")
                 }
                 LabeledContent {
@@ -168,13 +168,25 @@ struct SettingsView: View {
         .noticeAlert($notice)
     }
 
-    private var contactURL: URL {
+    /// Opens a mail draft; with no mail account on the phone, says where to write instead.
+    private func contact() {
         let subject = "\(AppConfig.name) feedback".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        return URL(string: "mailto:\(AppConfig.supportEmail)?subject=\(subject)") ?? AppConfig.termsURL
+        let noMail = Notice(title: "No mail app set up", message: "Write to \(AppConfig.supportEmail) from any email app.")
+        guard let url = URL(string: "mailto:\(AppConfig.supportEmail)?subject=\(subject)") else {
+            notice = noMail
+            return
+        }
+        openURL(url) { accepted in
+            if !accepted { notice = noMail }
+        }
     }
 
     private func deleteAll() {
-        LedgerStore.deleteAll(context, reseedWith: model.plan)
+        do {
+            try LedgerStore.deleteAll(context, reseedWith: model.plan)
+        } catch {
+            notice = Notice(title: "Could not delete", message: "Your expenses are still here. Try again, and if it keeps failing, close and reopen the app.")
+        }
     }
 
     private func loadSample() {
@@ -184,7 +196,12 @@ struct SettingsView: View {
     }
 
     private func resetApp() {
-        LedgerStore.deleteAll(context, reseedWith: nil)
+        do {
+            try LedgerStore.deleteAll(context, reseedWith: nil)
+        } catch {
+            notice = Notice(title: "Could not reset", message: "Your data could not be cleared. Try again.")
+            return
+        }
         store.resetMock()
         model.reset()
     }

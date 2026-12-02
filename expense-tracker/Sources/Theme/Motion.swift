@@ -13,6 +13,8 @@ enum Motion {
     static let quick = Animation.smooth(duration: 0.3)
     /// How long each line of the plan waits before it is written in.
     static let planLineDelay = Duration.milliseconds(280)
+    /// How long delete is held before it clears the whole amount.
+    static let holdToClear: Double = 0.5
 
     /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {

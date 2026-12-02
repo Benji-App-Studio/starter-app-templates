@@ -6,9 +6,9 @@ import SwiftUI
 struct StatementPaywall: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
-    @Environment(\.openURL) private var openURL
     @State private var selected = PaywallConfig.defaultPlan
     @State private var notice: Notice?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var selectedPlan: Plan? { store.plans.first { $0.id == selected } }
 
@@ -21,6 +21,11 @@ struct StatementPaywall: View {
     private var footnote: String {
         guard let plan = selectedPlan, let days = plan.trialDays else { return PaywallConfig.footnote }
         return "Free for \(days) days, then \(plan.displayPrice) a \(plan.period). \(PaywallConfig.footnote)"
+    }
+
+    /// The trial the preselected plan is configured with, for the redacted lines while prices load.
+    private var placeholderTrialDays: Int? {
+        PaywallConfig.plans.first { $0.id == selected }?.trialDays
     }
 
     private var savingsPercent: Int? {
@@ -52,57 +57,42 @@ struct StatementPaywall: View {
                     }
                 }
 
-                StatementSection(title: "Choose a plan") {
-                    if store.plans.isEmpty {
-                        ProgressView()
-                            .frame(maxWidth: .infinity, minHeight: Theme.Size.row)
-                    } else {
-                        ForEach(store.plans) { plan in
-                            PlanStatementLine(
-                                plan: plan,
-                                savingsPercent: plan.id == .yearly ? savingsPercent : nil,
-                                isSelected: plan.id == selected
-                            ) {
-                                selected = plan.id
-                            }
-                            Rule()
-                        }
-                    }
-                }
+                PlanChoice(selected: $selected, savingsPercent: savingsPercent)
 
                 if let plan = selectedPlan, let days = plan.trialDays {
                     TrialStatement(trialDays: days, price: plan.displayPrice)
                         .transition(.opacity)
+                } else if store.plans.isEmpty && (!store.plansFailed || store.isLoadingPlans), let days = placeholderTrialDays {
+                    TrialStatement(trialDays: days, price: "$00.00")
+                        .redacted(reason: .placeholder)
+                        .accessibilityHidden(true)
+                }
+
+                // At accessibility sizes the footnote reads in the page, so the pinned area stays small.
+                if dynamicTypeSize.isAccessibilitySize {
+                    footnoteText
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.md)
             .padding(.bottom, Theme.Spacing.xl)
             .animation(Motion.step, value: selected)
+            .animation(Motion.step, value: store.plans.isEmpty)
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.hidden)
         .background(Theme.paper)
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 0) {
-                Text(footnote)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.bottom, Theme.Spacing.sm)
+                if !dynamicTypeSize.isAccessibilitySize {
+                    footnoteText
+                        .multilineTextAlignment(.center)
+                        .padding(.bottom, Theme.Spacing.sm)
+                }
                 PrimaryButton(title: ctaTitle, isLoading: store.isWorking, isEnabled: selectedPlan != nil, action: purchase)
                 // Same height as the empty row under the onboarding button, so the button does not move.
-                HStack(spacing: Theme.Spacing.lg) {
-                    Button("Restore", action: restore)
-                    Button("Terms") { openURL(AppConfig.termsURL) }
-                    Button("Privacy") { openURL(AppConfig.privacyURL) }
-                }
-                .font(Theme.Typeface.caption.weight(.medium))
-                .foregroundStyle(Theme.secondary)
-                .frame(maxWidth: .infinity)
-                .frame(height: Theme.Size.hit)
-                .disabled(store.isWorking)
+                PaywallLinks(onRestore: restore)
+                    .disabled(store.isWorking)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.sm)
@@ -110,6 +100,13 @@ struct StatementPaywall: View {
         }
         .noticeAlert($notice)
         .sensoryFeedback(.selection, trigger: selected)
+    }
+
+    private var footnoteText: some View {
+        Text(footnote)
+            .font(Theme.Typeface.caption)
+            .foregroundStyle(Theme.secondary)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private func purchase() {
@@ -123,4 +120,5 @@ struct StatementPaywall: View {
     private func restore() {
         Task { notice = await store.restore() }
     }
+
 }

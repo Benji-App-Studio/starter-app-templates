@@ -48,6 +48,8 @@ struct PeriodChart: View {
                             .allowsHitTesting(false)
                     }
                 }
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel(chartSummary)
             }
 
             if budgetCents > 0 {
@@ -65,6 +67,19 @@ struct PeriodChart: View {
             }
         }
         .sensoryFeedback(.selection, trigger: selectedIndex)
+    }
+
+    /// What VoiceOver says before the bars: the busiest month and how many went over the budget.
+    private var chartSummary: String {
+        var parts = ["Spending for the last \(history.count) months"]
+        if let top = history.max(by: { $0.spentCents < $1.spentCents }), top.spentCents > 0 {
+            parts.append("most in \(top.period.monthName), \(Money.format(top.spentCents, currency: currency))")
+        }
+        if budgetCents > 0 {
+            let over = history.count { $0.spentCents > budgetCents }
+            parts.append(over == 0 ? "no month over budget" : over == 1 ? "1 month over budget" : "\(over) months over budget")
+        }
+        return parts.joined(separator: ", ")
     }
 
     private func color(at index: Int) -> Color {

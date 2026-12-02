@@ -8,6 +8,7 @@ struct AllowanceHero: View {
     let todayIndex: Int
     let edgeLabels: (start: String, end: String)
     let currency: String
+    let openBudgets: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
@@ -21,12 +22,25 @@ struct AllowanceHero: View {
                     font: Theme.Typeface.numeral,
                     color: allowance.isOver ? Theme.over : Theme.ink
                 )
-                .accessibilityAddTraits(.isHeader)
                 Text(subline)
                     .font(Theme.Typeface.body)
                     .foregroundStyle(allowance.isOver ? Theme.over : Theme.secondary)
                     .monospacedDigit()
                     .fixedSize(horizontal: false, vertical: true)
+            }
+            // Label, number and subline read as one sentence.
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+
+            if !allowance.hasBudget {
+                Button(action: openBudgets) {
+                    Text("Set limits in Budgets")
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(Theme.accent)
+                        .frame(minHeight: Theme.Size.hit)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(PressStyle())
             }
 
             DayRunway(
@@ -38,24 +52,39 @@ struct AllowanceHero: View {
             )
 
             if allowance.hasBudget {
-                HStack {
-                    Text("Spent \(Money.format(allowance.spentCents, currency: currency))")
-                    Spacer(minLength: Theme.Spacing.md)
-                    Text("Daily plan \(Money.format(allowance.dailyPlanCents, currency: currency))")
+                // One line when it fits, two at the largest text sizes.
+                ViewThatFits(in: .horizontal) {
+                    HStack {
+                        Text(spentText)
+                        Spacer(minLength: Theme.Spacing.md)
+                        Text(planText)
+                    }
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                        Text(spentText)
+                        Text(planText)
+                    }
                 }
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)
                 .monospacedDigit()
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
+                .accessibilityElement(children: .combine)
             }
         }
+    }
+
+    private var spentText: String {
+        "Spent \(Money.format(allowance.spentCents, currency: currency))"
+    }
+
+    private var planText: String {
+        "Daily plan \(Money.format(allowance.dailyPlanCents, currency: currency))"
     }
 
     private var subline: String {
         let left = Money.format(abs(allowance.leftCents), currency: currency)
         if !allowance.hasBudget {
-            return "Set a monthly budget to see a daily number."
+            return "Give a category a limit and this becomes what you can spend each day."
         }
         if allowance.isOver {
             return "Over by \(left) this month"

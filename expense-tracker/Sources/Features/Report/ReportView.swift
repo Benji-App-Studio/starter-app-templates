@@ -11,7 +11,6 @@ struct ReportView: View {
     @State private var selectedIndex = Self.monthsShown - 1
     @State private var now = Date.now
     @State private var sheet: ExpenseSheetItem?
-    @State private var savedCount = 0
 
     static let monthsShown = 6
 
@@ -30,7 +29,7 @@ struct ReportView: View {
                 ScreenHeader(title: "Report", subtitle: selected.label)
 
                 if expenses.isEmpty {
-                    EmptyReport { sheet = ExpenseSheetItem() }
+                    EmptyReport(onAdd: add)
                 } else {
                     VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                         PeriodChart(
@@ -44,13 +43,17 @@ struct ReportView: View {
                         }
                     }
 
-                    CategoryBreakdown(summary: summary, currency: model.currency)
+                    CategoryBreakdown(
+                        summary: summary,
+                        currency: model.currency,
+                        isCurrentMonth: selectedIndex == Self.monthsShown - 1,
+                        onAdd: add,
+                        onShowCurrent: showCurrent
+                    )
 
                     let monthExpenses = expenses.filter { selected.contains($0.spentAt) }
                     if !monthExpenses.isEmpty {
-                        ExpenseList(expenses: monthExpenses, now: now, currency: model.currency, title: "Every expense") { expense in
-                            sheet = ExpenseSheetItem(expense: expense)
-                        }
+                        ExpenseList(expenses: monthExpenses, now: now, currency: model.currency, title: "Every expense", onOpen: open)
                     }
                 }
             }
@@ -60,12 +63,21 @@ struct ReportView: View {
         }
         .scrollIndicators(.hidden)
         .background(Theme.paper)
-        .sheet(item: $sheet) { item in
-            ExpenseSheet(item: item, defaultCategoryID: model.plan.topCategoryID) { savedCount += 1 }
-        }
-        .sensoryFeedback(.success, trigger: savedCount)
+        .expenseSheet($sheet, defaultCategoryID: model.plan.topCategoryID, currency: model.currency)
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { now = .now }
         }
+    }
+
+    private func add() {
+        sheet = ExpenseSheetItem()
+    }
+
+    private func open(_ expense: Expense) {
+        sheet = ExpenseSheetItem(expense: expense)
+    }
+
+    private func showCurrent() {
+        selectedIndex = Self.monthsShown - 1
     }
 }

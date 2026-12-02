@@ -11,7 +11,7 @@ struct MainView: View {
     var body: some View {
         TabView(selection: $tab) {
             Tab("Today", systemImage: "book.closed", value: AppTab.today) {
-                TodayView()
+                TodayView(openBudgets: openBudgets)
             }
             Tab("Budgets", systemImage: "chart.pie", value: AppTab.budgets) {
                 BudgetsView()

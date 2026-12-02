@@ -10,6 +10,7 @@ struct BudgetsLedger: View {
     @Query private var expenses: [Expense]
     @Query(sort: \CategoryBudget.position) private var budgets: [CategoryBudget]
     @State private var editing: LimitEditorItem?
+    @State private var savedCount = 0
 
     init(period: BudgetPeriod, currency: String, startedAt: Date?) {
         self.period = period
@@ -35,10 +36,13 @@ struct BudgetsLedger: View {
                             RingCenter(spentCents: summary.spentCents, budgetCents: summary.budgetCents, isOver: isOver, currency: currency)
                                 .padding(Theme.Stroke.ring * 2.5)
                         }
-                    Text("Each arc is a category's limit. Tap a category to change it.")
+                    Text(summary.budgetCents > 0
+                        ? "Each arc is a category's limit. Tap a category to change it."
+                        : "No limits yet. Tap a category below to give it one.")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
                         .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(maxWidth: .infinity)
 
@@ -63,14 +67,18 @@ struct BudgetsLedger: View {
         }
         .scrollIndicators(.hidden)
         .sheet(item: $editing) { item in
-            LimitEditorSheet(item: item)
+            LimitEditorSheet(item: item, onSaved: limitSaved)
         }
-        .sensoryFeedback(.success, trigger: budgets.map(\.limitCents))
+        .sensoryFeedback(.success, trigger: savedCount)
     }
 
     private func subtitle(_ summary: PeriodSummary) -> String {
         let amount = Money.format(summary.budgetCents, currency: currency)
         return "\(period.label), \(amount) \(summary.firstDayIndex > 0 ? "this month" : "a month")"
+    }
+
+    private func limitSaved() {
+        savedCount += 1
     }
 
     private func edit(_ category: SpendingCategory, summary: PeriodSummary) {

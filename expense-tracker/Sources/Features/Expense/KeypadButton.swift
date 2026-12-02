@@ -15,7 +15,7 @@ struct KeypadButton: View {
                 case .digit(let digit):
                     Text(String(digit))
                 case .decimal:
-                    Text(".")
+                    Text(AmountInput.decimalSeparator)
                 case .backspace:
                     Image(systemName: "delete.left")
                 }
@@ -27,7 +27,7 @@ struct KeypadButton: View {
         }
         .buttonStyle(RowPressStyle())
         .simultaneousGesture(
-            LongPressGesture(minimumDuration: 0.5).onEnded { _ in
+            LongPressGesture(minimumDuration: Motion.holdToClear).onEnded { _ in
                 if key == .backspace { onClear() }
             },
             isEnabled: key == .backspace
@@ -44,7 +44,7 @@ struct KeypadButton: View {
     private var accessibilityLabel: String {
         switch key {
         case .digit(let digit): String(digit)
-        case .decimal: "Decimal point"
+        case .decimal: AmountInput.decimalSeparator == "," ? "Decimal comma" : "Decimal point"
         case .backspace: "Delete"
         }
     }

@@ -25,14 +25,10 @@ struct PlanStatementLine: View {
                             .monospacedDigit()
                             .lineLimit(1)
                     }
-                    HStack(spacing: Theme.Spacing.xs) {
-                        Text(detail)
-                            .foregroundStyle(Theme.secondary)
-                        if let savingsPercent {
-                            Text("Save \(savingsPercent)%")
-                                .foregroundStyle(Theme.accent)
-                                .bold()
-                        }
+                    // Side by side when it fits, the saving under the detail at the largest sizes.
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: Theme.Spacing.xs) { detailTexts }
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) { detailTexts }
                     }
                     .font(Theme.Typeface.caption)
                     .monospacedDigit()
@@ -45,6 +41,17 @@ struct PlanStatementLine: View {
         .animation(Motion.quick, value: isSelected)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    @ViewBuilder private var detailTexts: some View {
+        Text(detail)
+            .foregroundStyle(Theme.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+        if let savingsPercent {
+            Text("Save \(savingsPercent)%")
+                .foregroundStyle(Theme.accent)
+                .bold()
+        }
     }
 
     private var detail: String {

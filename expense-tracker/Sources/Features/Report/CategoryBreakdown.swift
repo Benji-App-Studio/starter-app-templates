@@ -5,6 +5,10 @@ import SwiftUI
 struct CategoryBreakdown: View {
     let summary: PeriodSummary
     let currency: String
+    /// True when the selected month is the one running now, so the empty state can offer to log.
+    let isCurrentMonth: Bool
+    let onAdd: () -> Void
+    let onShowCurrent: () -> Void
 
     var body: some View {
         let items = BreakdownItem.make(from: summary)
@@ -16,9 +20,20 @@ struct CategoryBreakdown: View {
                 .accessibilityAddTraits(.isHeader)
 
             if items.isEmpty {
-                Text("Nothing was logged in \(summary.period.label).")
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.secondary)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    Text(isCurrentMonth ? "Nothing logged in \(summary.period.label) yet." : "Nothing was logged in \(summary.period.label).")
+                        .font(Theme.Typeface.body)
+                        .foregroundStyle(Theme.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button(action: isCurrentMonth ? onAdd : onShowCurrent) {
+                        Text(isCurrentMonth ? "Add an expense" : "Show this month")
+                            .font(Theme.Typeface.headline)
+                            .foregroundStyle(Theme.accent)
+                            .frame(minHeight: Theme.Size.hit)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(PressStyle())
+                }
             } else {
                 VStack(spacing: 0) {
                     Rule()

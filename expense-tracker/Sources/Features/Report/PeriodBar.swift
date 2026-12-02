@@ -12,8 +12,7 @@ struct PeriodBar: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    /// A month with spending never draws shorter than this, so it reads as a bar.
-    private static let minHeight: CGFloat = 4
+    private static let minHeight = Theme.Size.minBar
 
     var body: some View {
         Button(action: action) {

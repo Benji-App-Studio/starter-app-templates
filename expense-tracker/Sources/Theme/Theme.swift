@@ -3,7 +3,8 @@ import SwiftUI
 /// The only place colors, spacing, radii, sizes and type are defined. The world is a paper ledger:
 /// ink on paper, hairline rules, one ledger green used rarely. Light and dark are designed together.
 enum Theme {
-    static let accent = Color(light: 0x1F6F5F, dark: 0x6FB59E)
+    /// Ledger green. Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK).
+    static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
     static let onAccent = Color(light: 0xFFFFFF, dark: 0x0C1714)
     /// Over budget and destructive actions.
     static let over = Color(light: 0xB8452E, dark: 0xE38A73)
@@ -18,8 +19,16 @@ enum Theme {
     static let rule = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.12)
     /// The empty part of a column, meter or arc.
     static let track = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.07)
+    /// The days still to come on the runway: fainter than a track.
+    static let trackFaint = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.035)
     /// A pressed key or row.
     static let pressed = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.06)
+    /// The runway's dotted daily-plan line.
+    static let planLine = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.5)
+    /// Outlines of the small drawn objects in empty states (the receipt, the waiting bars).
+    static let sketch = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.3)
+    /// Ruled lines drawn inside those objects.
+    static let sketchFaint = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.18)
 
     /// One muted tint per category, indexed by `SpendingCategory.tint`. Used only where categories
     /// must be told apart: the budget ring, its rows and the report breakdown.
@@ -36,6 +45,11 @@ enum Theme {
 
     static func tint(for category: SpendingCategory) -> Color {
         categoryTints[category.tint % categoryTints.count]
+    }
+
+    /// The unspent part of a category's arc on the budget ring.
+    static func faintTint(for category: SpendingCategory) -> Color {
+        tint(for: category).opacity(0.28)
     }
 
     enum Spacing {
@@ -62,6 +76,12 @@ enum Theme {
         static let today: CGFloat = 1.5
         static let ring: CGFloat = 14
         static let meter: CGFloat = 3
+        /// Outlines in the drawn empty-state objects.
+        static let sketch: CGFloat = 1.25
+        /// The written lines on the drawn receipt.
+        static let sketchLine: CGFloat = 3
+        /// An outlined bar or cell that is waiting for data.
+        static let outline: CGFloat = 1.5
         /// Dotted leaders, the runway's daily plan and the report's budget line.
         static let dotted = StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [0.1, 5])
     }
@@ -80,6 +100,16 @@ enum Theme {
         static let chart: CGFloat = 180
         static let illustration: CGFloat = 88
         static let progressRule: CGFloat = 2
+        /// Gap between two days on the runway.
+        static let runwayGap: CGFloat = 3
+        /// Width of the start, Today and end labels under the runway.
+        static let runwayLabel: CGFloat = 72
+        /// Gap between two arcs on the budget ring, measured along the ring.
+        static let ringGap: CGFloat = 4
+        /// The shortest a report bar with any spending draws, so it still reads as a bar.
+        static let minBar: CGFloat = 4
+        /// The ledger-green dot on the drawn receipt.
+        static let sketchDot: CGFloat = 12
     }
 
     enum Typeface {

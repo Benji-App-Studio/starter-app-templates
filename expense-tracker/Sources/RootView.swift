@@ -20,6 +20,10 @@ struct RootView: View {
             }
         }
         .animation(Motion.screen, value: model.stage)
+        // A purchase or restore that lets the person in.
+        .sensoryFeedback(trigger: model.stage) { old, new in
+            old == .paywall && new == .app ? .success : nil
+        }
         .preferredColorScheme(model.appearance.colorScheme)
         .tint(Theme.accent)
     }

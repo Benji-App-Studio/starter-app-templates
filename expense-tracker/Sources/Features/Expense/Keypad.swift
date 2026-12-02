@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// The in-app keypad: a ledger calculator, keys separated by hairline rules instead of buttons on
-/// cards. No system keyboard, so the sheet never jumps. Holding delete clears the amount.
+/// cards. No system keyboard, so the sheet never jumps. Holding delete clears the amount. The key
+/// faces stop growing at the first accessibility text size so the digits never outgrow their rows.
 struct Keypad: View {
     let onKey: (KeypadKey) -> Void
     let onClear: () -> Void
@@ -31,5 +32,6 @@ struct Keypad: View {
                 .frame(height: Theme.Size.key)
             }
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }

@@ -15,7 +15,10 @@ Do not boot simulators from scripts. The owner runs the app.
 
 ## Where things live
 
-- `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans, links.
+- `Config/App.xcconfig` is the one setup file: name, bundle id, version, team, support email, Terms
+  and Privacy links, accent colours. `Sources/Config/AppConfig.swift` reads it through Info.plist;
+  never hard-code those values in Swift.
+- `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans.
 - `Sources/Features/Ledger/` is the budget maths (periods, the plan from the answers, proration,
   the daily allowance, keypad input, money formatting). It is Foundation-only on purpose, so it can
   be compiled and checked on its own. Keep SwiftUI and SwiftData out of it.

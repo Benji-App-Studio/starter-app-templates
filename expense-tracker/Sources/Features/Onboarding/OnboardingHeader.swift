@@ -8,14 +8,18 @@ struct OnboardingHeader: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Button("Back", systemImage: "chevron.left", action: onBack)
-                .labelStyle(.iconOnly)
-                .font(Theme.Typeface.headline)
-                .foregroundStyle(Theme.ink)
-                .frame(width: Theme.Size.hit, height: Theme.Size.hit)
-                .contentShape(.rect)
-                .opacity(index == 0 ? 0 : 1)
-                .disabled(index == 0)
+            Button(action: onBack) {
+                Label("Back", systemImage: "chevron.left")
+                    .labelStyle(.iconOnly)
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: Theme.Size.hit, height: Theme.Size.hit)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(PressStyle())
+            .opacity(index == 0 ? 0 : 1)
+            .disabled(index == 0)
+            .accessibilityHidden(index == 0)
 
             HStack(spacing: Theme.Spacing.xxs) {
                 ForEach(0..<count, id: \.self) { item in

@@ -12,7 +12,7 @@ struct WaitingBars: View {
                 let rect = CGRect(x: x, y: baseline - size.height * share, width: width, height: size.height * share)
                 let bar = Path(roundedRect: rect, cornerRadius: Theme.Radius.cell)
                 if index == heights.count - 1 {
-                    context.stroke(bar, with: .color(Theme.accent), lineWidth: 1.5)
+                    context.stroke(bar, with: .color(Theme.accent), lineWidth: Theme.Stroke.outline)
                 } else {
                     context.fill(bar, with: .color(Theme.track))
                 }
@@ -20,7 +20,7 @@ struct WaitingBars: View {
             var axis = Path()
             axis.move(to: CGPoint(x: size.width * 0.08, y: baseline))
             axis.addLine(to: CGPoint(x: size.width * 0.92, y: baseline))
-            context.stroke(axis, with: .color(Theme.ink.opacity(0.3)), lineWidth: 1.25)
+            context.stroke(axis, with: .color(Theme.sketch), lineWidth: Theme.Stroke.sketch)
         }
         .accessibilityHidden(true)
     }

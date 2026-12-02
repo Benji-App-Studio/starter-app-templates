@@ -19,7 +19,7 @@ struct BlankReceipt: View {
             }
             outline.closeSubpath()
             context.fill(outline, with: .color(Theme.raised))
-            context.stroke(outline, with: .color(Theme.ink.opacity(0.3)), lineWidth: 1.25)
+            context.stroke(outline, with: .color(Theme.sketch), lineWidth: Theme.Stroke.sketch)
 
             let inset = paper.width * 0.2
             for (index, share) in [0.7, 0.45, 0.55].enumerated() {
@@ -27,9 +27,10 @@ struct BlankReceipt: View {
                 var line = Path()
                 line.move(to: CGPoint(x: paper.minX + inset, y: y))
                 line.addLine(to: CGPoint(x: paper.minX + inset + (paper.width - inset * 2) * share, y: y))
-                context.stroke(line, with: .color(Theme.ink.opacity(0.18)), style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                context.stroke(line, with: .color(Theme.sketchFaint), style: StrokeStyle(lineWidth: Theme.Stroke.sketchLine, lineCap: .round))
             }
-            let dot = CGRect(x: paper.maxX - inset - 6, y: paper.minY + paper.height * 0.62 - 6, width: 12, height: 12)
+            let radius = Theme.Size.sketchDot / 2
+            let dot = CGRect(x: paper.maxX - inset - radius, y: paper.minY + paper.height * 0.62 - radius, width: Theme.Size.sketchDot, height: Theme.Size.sketchDot)
             context.fill(Path(ellipseIn: dot), with: .color(Theme.accent))
         }
         .accessibilityHidden(true)

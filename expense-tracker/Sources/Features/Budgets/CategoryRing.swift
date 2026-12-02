@@ -5,8 +5,7 @@ import SwiftUI
 struct CategoryRing: View {
     let summary: PeriodSummary
 
-    /// Gap between two arcs, measured along the ring.
-    private static let gap: CGFloat = 4
+    private static let gap = Theme.Size.ringGap
 
     var body: some View {
         Canvas { context, size in
@@ -36,7 +35,7 @@ struct CategoryRing: View {
 
                 var arc = Path()
                 arc.addArc(center: center, radius: radius, startAngle: .radians(start), endAngle: .radians(start + drawn), clockwise: false)
-                context.stroke(arc, with: .color(tint.opacity(0.28)), lineWidth: stroke)
+                context.stroke(arc, with: .color(Theme.faintTint(for: category)), lineWidth: stroke)
 
                 if filled > 0 {
                     var fill = Path()

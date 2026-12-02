@@ -7,7 +7,7 @@ struct RunwayColumn: View {
 
     var body: some View {
         RoundedRectangle(cornerRadius: Theme.Radius.cell)
-            .fill(day.phase == .future ? Theme.track.opacity(0.5) : Theme.track)
+            .fill(day.phase == .future ? Theme.trackFaint : Theme.track)
             .overlay(alignment: .bottom) {
                 RoundedRectangle(cornerRadius: Theme.Radius.cell)
                     .fill(day.isOver ? Theme.over : Theme.accent)

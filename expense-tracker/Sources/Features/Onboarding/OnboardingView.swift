@@ -79,7 +79,6 @@ struct OnboardingView: View {
             .padding(.top, Theme.Spacing.sm)
         }
         .background(Theme.paper)
-        .sensoryFeedback(.impact(weight: .light), trigger: index)
     }
 
     private func advance() {

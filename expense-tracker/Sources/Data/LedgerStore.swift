@@ -13,8 +13,9 @@ enum LedgerStore {
         try? context.save()
     }
 
-    /// Sets one category's monthly limit, adding the row when it does not exist yet.
-    static func setLimit(_ cents: Int, for categoryID: String, in context: ModelContext) {
+    /// Sets one category's monthly limit, adding the row when it does not exist yet. Throws when it
+    /// could not be saved, with nothing changed.
+    static func setLimit(_ cents: Int, for categoryID: String, in context: ModelContext) throws {
         let descriptor = FetchDescriptor<CategoryBudget>(predicate: #Predicate { $0.categoryID == categoryID })
         if let existing = try? context.fetch(descriptor).first {
             existing.limitCents = cents
@@ -22,11 +23,17 @@ enum LedgerStore {
             let position = SpendingCategory.all.firstIndex { $0.id == categoryID } ?? SpendingCategory.all.count
             context.insert(CategoryBudget(categoryID: categoryID, limitCents: cents, position: position))
         }
-        try? context.save()
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
     }
 
-    /// Deletes every expense and limit; the limits come back from the onboarding plan.
-    static func deleteAll(_ context: ModelContext, reseedWith plan: BudgetPlan?) {
+    /// Deletes every expense and limit; the limits come back from the onboarding plan. Throws when
+    /// it could not be saved, with nothing deleted.
+    static func deleteAll(_ context: ModelContext, reseedWith plan: BudgetPlan?) throws {
         // One object at a time rather than a batch delete, so open screens holding these models
         // and their queries see the change.
         for expense in (try? context.fetch(FetchDescriptor<Expense>())) ?? [] {
@@ -35,7 +42,12 @@ enum LedgerStore {
         for budget in (try? context.fetch(FetchDescriptor<CategoryBudget>())) ?? [] {
             context.delete(budget)
         }
-        try? context.save()
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
         if let plan {
             seedBudgetsIfNeeded(context, plan: plan)
         }

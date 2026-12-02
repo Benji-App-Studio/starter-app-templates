@@ -12,10 +12,14 @@ struct EmptyReport: View {
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("Add an expense", action: onAdd)
-                .font(Theme.Typeface.headline)
-                .foregroundStyle(Theme.accent)
-                .frame(minHeight: Theme.Size.hit)
+            Button(action: onAdd) {
+                Text("Add an expense")
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.accent)
+                    .frame(minHeight: Theme.Size.hit)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(PressStyle())
         }
         .padding(.top, Theme.Spacing.xs)
     }

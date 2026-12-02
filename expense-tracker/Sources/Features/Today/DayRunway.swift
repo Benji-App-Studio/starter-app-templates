@@ -14,8 +14,8 @@ struct DayRunway: View {
     @State private var width: CGFloat = 0
     @ScaledMetric(relativeTo: .footnote) private var labelHeight: CGFloat = 20
 
-    private static let gap: CGFloat = 3
-    private static let labelWidth: CGFloat = 72
+    private static let gap = Theme.Size.runwayGap
+    private static let labelWidth = Theme.Size.runwayLabel
     /// A spent day never draws shorter than this share, so small purchases still show.
     private static let minFill = 0.04
 
@@ -52,7 +52,7 @@ struct DayRunway: View {
             .overlay(alignment: .top) {
                 if dailyPlanCents > 0 {
                     DottedLine()
-                        .stroke(Theme.ink.opacity(0.5), style: Theme.Stroke.dotted)
+                        .stroke(Theme.planLine, style: Theme.Stroke.dotted)
                         .frame(height: Theme.Spacing.hairline)
                         .offset(y: height - height * Double(dailyPlanCents) / scale - 1)
                 }

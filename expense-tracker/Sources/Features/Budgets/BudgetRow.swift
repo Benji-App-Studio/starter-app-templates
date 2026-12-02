@@ -9,6 +9,8 @@ struct BudgetRow: View {
     let currency: String
     let action: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     private var hasLimit: Bool { limitCents > 0 }
     private var isOver: Bool { hasLimit && spentCents > limitCents }
 
@@ -30,14 +32,16 @@ struct BudgetRow: View {
                             .foregroundStyle(Theme.secondary)
                             .monospacedDigit()
                             .lineLimit(1)
+                        // At accessibility sizes what is left goes under the label instead of squeezing it.
+                        if dynamicTypeSize.isAccessibilitySize {
+                            statusText
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    Text(status)
-                        .font(hasLimit ? Theme.Typeface.money : Theme.Typeface.callout)
-                        .foregroundStyle(isOver ? Theme.over : hasLimit ? Theme.ink : Theme.secondary)
-                        .monospacedDigit()
-                        .lineLimit(1)
-                        .layoutPriority(1)
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        statusText
+                            .layoutPriority(1)
+                    }
                 }
                 RuleMeter(progress: hasLimit ? Double(spentCents) / Double(limitCents) : 0, color: isOver ? Theme.over : Theme.tint(for: category))
                     .padding(.leading, Theme.Size.leadingColumn + Theme.Spacing.sm)
@@ -51,6 +55,14 @@ struct BudgetRow: View {
         .accessibilityValue(detail)
         .accessibilityHint("Opens the monthly limit")
         .accessibilityAddTraits(.isButton)
+    }
+
+    private var statusText: some View {
+        Text(status)
+            .font(hasLimit ? Theme.Typeface.money : Theme.Typeface.callout)
+            .foregroundStyle(isOver ? Theme.over : hasLimit ? Theme.ink : Theme.secondary)
+            .monospacedDigit()
+            .lineLimit(1)
     }
 
     private var detail: String {

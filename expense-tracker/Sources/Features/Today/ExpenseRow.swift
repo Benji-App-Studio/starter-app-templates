@@ -6,6 +6,8 @@ struct ExpenseRow: View {
     let currency: String
     let action: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
@@ -23,14 +25,16 @@ struct ExpenseRow: View {
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
                         .lineLimit(1)
+                    // At accessibility sizes the amount goes under the title instead of squeezing it.
+                    if dynamicTypeSize.isAccessibilitySize {
+                        amount
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Text(Money.format(expense.amountCents, currency: currency))
-                    .font(Theme.Typeface.money)
-                    .foregroundStyle(Theme.ink)
-                    .monospacedDigit()
-                    .lineLimit(1)
-                    .layoutPriority(1)
+                if !dynamicTypeSize.isAccessibilitySize {
+                    amount
+                        .layoutPriority(1)
+                }
             }
             .padding(.vertical, Theme.Spacing.sm)
             .frame(minHeight: Theme.Size.row)
@@ -39,6 +43,14 @@ struct ExpenseRow: View {
         .buttonStyle(RowPressStyle())
         .accessibilityLabel("\(expense.title), \(Money.format(expense.amountCents, currency: currency))")
         .accessibilityHint("Opens the expense to edit")
+    }
+
+    private var amount: some View {
+        Text(Money.format(expense.amountCents, currency: currency))
+            .font(Theme.Typeface.money)
+            .foregroundStyle(Theme.ink)
+            .monospacedDigit()
+            .lineLimit(1)
     }
 
     /// The category when a note names the expense, otherwise the time it was logged.

@@ -9,16 +9,18 @@ struct TodayLedger: View {
     let currency: String
     let startedAt: Date?
     let onOpen: (Expense) -> Void
+    let openBudgets: () -> Void
 
     @Query private var expenses: [Expense]
     @Query(sort: \CategoryBudget.position) private var budgets: [CategoryBudget]
 
-    init(period: BudgetPeriod, now: Date, currency: String, startedAt: Date?, onOpen: @escaping (Expense) -> Void) {
+    init(period: BudgetPeriod, now: Date, currency: String, startedAt: Date?, onOpen: @escaping (Expense) -> Void, openBudgets: @escaping () -> Void) {
         self.period = period
         self.now = now
         self.currency = currency
         self.startedAt = startedAt
         self.onOpen = onOpen
+        self.openBudgets = openBudgets
         let start = period.start
         let end = period.end
         _expenses = Query(
@@ -51,7 +53,8 @@ struct TodayLedger: View {
                     spentByDay: summary.spentByDay,
                     todayIndex: todayIndex,
                     edgeLabels: period.edgeLabels,
-                    currency: currency
+                    currency: currency,
+                    openBudgets: openBudgets
                 )
                 if expenses.isEmpty {
                     EmptyLedger()

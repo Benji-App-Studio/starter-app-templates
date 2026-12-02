@@ -12,6 +12,9 @@ struct PrimaryButton: View {
             ZStack {
                 Text(title)
                     .font(Theme.Typeface.headline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, Theme.Spacing.md)
                     .contentTransition(.opacity)
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {
