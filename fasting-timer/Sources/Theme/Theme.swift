@@ -58,6 +58,20 @@ enum Theme {
         /// A day in the week chart with some hours that did not reach the goal.
         static let partialDay: Double = 0.4
         static let goalLine: Double = 0.5
+        /// A row that cannot be used right now (Restore while a restore runs).
+        static let disabled: Double = 0.5
+    }
+
+    /// The moon that stands for one night: lit by the share of its goal, full and gold once reached.
+    nonisolated enum Moon {
+        /// A night short of its goal never looks full, so a full moon always means a reached goal.
+        static let partialCap: Double = 0.8
+        /// The dawn ring around today's moon, and the gap between it and the disc.
+        static let todayRing: CGFloat = 1.5
+        static let todayGap: CGFloat = 2
+        /// The dashed outline of the empty slot in History ("Log a past fast").
+        static let slotStroke: CGFloat = 1.5
+        static let slotDash: [CGFloat] = [3, 3]
     }
 
     enum Size {
@@ -66,8 +80,12 @@ enum Theme {
         /// The links row under the primary button (Restore, Terms, Privacy), reserved on onboarding.
         static let linksRow: CGFloat = 44
         static let tapTarget: CGFloat = 44
-        /// The streak line above the ring; reserved even when there is no streak.
-        static let streakLine: CGFloat = 32
+        /// The title line of the week above the ring.
+        static let weekTitle: CGFloat = 20
+        /// One night in the week above the ring, today's dawn ring included.
+        static let weekMoon: CGFloat = 28
+        /// The moon at the start of a History row.
+        static let rowMoon: CGFloat = 28
         /// The dial inside the hold button.
         static let holdDial: CGFloat = 32
         static let chipHeight: CGFloat = 60
@@ -75,9 +93,16 @@ enum Theme {
         static let optionHeight: CGFloat = 56
         /// History rows.
         static let listRow: CGFloat = 64
+        /// Settings rows.
+        static let settingsRow: CGFloat = 52
+        /// The fixed column for a row's symbol in Settings, so every title starts on one line.
+        static let iconColumn: CGFloat = 28
         static let onboardingRing: CGFloat = 152
         static let paywallRing: CGFloat = 128
-        static let emptyArt: CGFloat = 112
+        /// The 24-hour dial of the plan in Settings.
+        static let planDial: CGFloat = 136
+        /// The colour key beside "Fasting" and "Eating" under the plan dial.
+        static let swatch: CGFloat = 8
         static let promptArt: CGFloat = 120
         static let weekChart: CGFloat = 168
         /// The value and weekday bands above and below the week chart's bars.
@@ -104,6 +129,8 @@ enum Theme {
     }
 
     enum Typeface {
+        /// Sheet titles ("History", "Settings"): Sora Light at display size, scaling with text size.
+        static let display = Font.custom("Sora-Light", size: 34, relativeTo: .largeTitle)
         /// The running clock and the plan ratio inside the ring.
         static let timer = Font.custom("Sora-Light", size: 64, relativeTo: .largeTitle)
         /// Onboarding questions and the paywall headline.

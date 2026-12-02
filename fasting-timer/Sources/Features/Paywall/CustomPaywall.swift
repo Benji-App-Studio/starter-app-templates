@@ -58,7 +58,8 @@ struct CustomPaywall: View {
                             .foregroundStyle(Theme.gold)
                     }
                     .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+                    // The small ring's hole is narrow; the labels shrink rather than touch the arc.
+                    .minimumScaleFactor(0.4)
                 }
                 .frame(width: Theme.Size.paywallRing, height: Theme.Size.paywallRing)
                 .frame(maxWidth: .infinity)

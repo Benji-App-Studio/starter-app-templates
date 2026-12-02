@@ -131,9 +131,9 @@ Each row is a direction, not a layout to copy. Keep the app's RN features and da
 - **World**: the night sky over an observatory; a slow dawn. **Character**: quiet, nocturnal, patient. Dark is the default appearance.
 - **Type**: Sora (light for the big timer, semibold for labels); system SF body.
 - **Palette**: night `#0B0F1E`, surface `#141A2E`, ink `#EEF1FA`, muted `#8D93AD`, accent dawn blue `#5B86F2`, goal gold `#F2B84B`. Light: pale dawn `#F3F4F8`, accent `#2F5FD0`.
-- **Surfaces**: one deep background with a single-hue vertical tone shift; controls in Liquid Glass (`glassEffect`) floating over it, nothing else raised.
+- **Surfaces**: one deep background with a single-hue vertical tone shift; controls in Liquid Glass (`glassEffect`) floating over it, nothing else raised. History and Settings lay rows on the sky with hairlines and a symbol column, titled in Sora Light at display size.
 - **Navigation**: no tab bar. One timer screen; History and Settings open as sheets from glass toolbar buttons.
-- **Signature**: hold to start (a ring fills under the finger in 0.8 s); hour ticks around the ring; the elapsed arc turns gold at the goal marker. Phase labels by time only ("Hour 12"), no physiology claims.
+- **Signature**: hold to start (a ring fills under the finger in 0.8 s); hour ticks around the ring; the elapsed arc turns gold at the goal marker; each night is a moon lit by its share of the goal, full and gold only when reached. Phase labels by time only ("Hour 12"), no physiology claims.
 - **Onboarding**: the ring stays at the top and answers move it (picking 16:8 sweeps the arc to a 16-hour window); questions change beneath it.
 - **Paywall**: the ring in its gold, goal-reached state, personalised ("Your 16:8 plan"); plans as glass capsules.
 - **Tempo**: slow, 0.5–0.6 s ease-out.

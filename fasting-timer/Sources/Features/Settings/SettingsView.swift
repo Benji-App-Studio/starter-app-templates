@@ -1,16 +1,15 @@
-import StoreKit
 import SwiftData
 import SwiftUI
 
-/// Plan, reminders and start time first, then the rows every template keeps: Theme, Status,
-/// Restore, Manage subscription, Terms, Privacy, Rate, Contact, Version, and Reset app in debug.
+/// Settings on the night sky, not a grouped form: the plan drawn as a 24-hour dial first, then
+/// reminders and the rows every template keeps: Theme, Status, Restore, Manage subscription, Terms,
+/// Privacy, Rate, Contact, Version, Reset data, and in debug builds Load sample data and Reset app.
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @Environment(FastingPreferences.self) private var preferences
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @Query(filter: #Predicate<Fast> { $0.endedAt == nil }) private var running: [Fast]
@@ -24,85 +23,94 @@ struct SettingsView: View {
     @State private var confirmsResetData = false
     @State private var confirmsResetApp = false
 
+    private var subtitle: String {
+        let start = FastCalendar.time(hour: preferences.startHour, minute: preferences.startMinute)
+        return "\(preferences.plan.id) plan, fasting from \(FastFormat.time(start))"
+    }
+
     var body: some View {
         @Bindable var model = model
         NavigationStack {
-            Form {
-                Section("Fasting plan") {
-                    ProtocolPicker(selection: preferences.protocolID, inset: 0, onSelect: selectPlan)
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                }
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.section) {
+                    SheetTitle(title: "Settings", subtitle: subtitle)
+                        .padding(.horizontal, Theme.Spacing.gutter)
 
-                Section {
-                    Toggle(isOn: $goalAlert) {
-                        SettingsLabel(title: "Alert when the fast ends", detail: "The moment the ring reaches its goal")
-                    }
-                    Toggle(isOn: $startReminder) {
-                        SettingsLabel(title: "Daily start reminder", detail: "When your last meal is usually over")
-                    }
-                    StartTimeControl()
-                } header: {
-                    Text("Reminders")
-                } footer: {
-                    if permission == .needsSettings {
-                        NotificationsOffNote(onOpenSettings: openSystemSettings)
-                    }
-                }
-                .listRowBackground(Theme.surface)
+                    SettingsPlanSection()
 
-                Section("Appearance") {
-                    Picker("Theme", selection: $model.appearance) {
-                        ForEach(Appearance.allCases) { Text($0.title).tag($0) }
-                    }
-                }
-                .listRowBackground(Theme.surface)
-
-                Section("Subscription") {
-                    LabeledContent("Status", value: model.entitled ? "Active" : "Not subscribed")
-                    Button(store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise", action: restore)
-                        .disabled(store.isWorking)
-                    Button("Manage subscription", systemImage: "creditcard") { showsManage = true }
-                }
-                .listRowBackground(Theme.surface)
-
-                Section("About") {
-                    Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
-                    Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
-                    Button("Rate the app", systemImage: "star") { requestReview() }
-                    Button("Contact us", systemImage: "envelope", action: contact)
-                    LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
-                }
-                .listRowBackground(Theme.surface)
-
-                Section("Data") {
-                    Button("Reset data", systemImage: "trash", role: .destructive) { confirmsResetData = true }
-                        .confirmationDialog("Reset data?", isPresented: $confirmsResetData, titleVisibility: .visible) {
-                            Button("Reset", role: .destructive, action: resetData)
-                        } message: {
-                            Text("Deletes every fast, your plan and reminders. This cannot be undone.")
+                    Group {
+                        SettingsSection(title: "Reminders") {
+                            Toggle(isOn: $goalAlert) {
+                                HStack(spacing: Theme.Spacing.sm) {
+                                    SettingsIcon(symbol: "bell")
+                                    SettingsLabel(title: "Alert when the fast ends", detail: "The moment the ring reaches its goal")
+                                }
+                            }
+                            .settingsRow()
+                            Toggle(isOn: $startReminder) {
+                                HStack(spacing: Theme.Spacing.sm) {
+                                    SettingsIcon(symbol: "moon")
+                                    SettingsLabel(title: "Daily start reminder", detail: "When your last meal is usually over")
+                                }
+                            }
+                            .settingsRow()
+                        } footer: {
+                            if permission == .needsSettings {
+                                NotificationsOffNote(onOpenSettings: openSystemSettings)
+                            }
                         }
-                }
-                .listRowBackground(Theme.surface)
 
-                #if DEBUG
-                Section("Development") {
-                    Button("Load sample data", systemImage: "chart.bar", action: loadSampleData)
-                    Button("Reset app", systemImage: "arrow.counterclockwise", role: .destructive) { confirmsResetApp = true }
-                        .confirmationDialog("Reset app?", isPresented: $confirmsResetApp, titleVisibility: .visible) {
-                            Button("Reset", role: .destructive, action: resetApp)
-                        } message: {
-                            Text("Clears onboarding and the mock subscription. Your fasts stay.")
+                        SettingsSection(title: "Appearance") {
+                            HStack(spacing: Theme.Spacing.sm) {
+                                SettingsIcon(symbol: "circle.lefthalf.filled")
+                                Text("Theme")
+                                    .font(Theme.Typeface.body)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                Picker("Theme", selection: $model.appearance) {
+                                    ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                                }
+                                .pickerStyle(.menu)
+                                .labelsHidden()
+                            }
+                            .settingsRow()
                         }
+
+                        SettingsSubscriptionSection(notice: $notice, showsManage: $showsManage)
+
+                        SettingsAboutSection()
+
+                        SettingsSection(title: "Data") {
+                            SettingsButton(title: "Reset data", symbol: "trash", isDestructive: true, action: askResetData)
+                                .confirmationDialog("Reset data?", isPresented: $confirmsResetData, titleVisibility: .visible) {
+                                    Button("Reset", role: .destructive, action: resetData)
+                                } message: {
+                                    Text("Deletes every fast, your plan and reminders. This cannot be undone.")
+                                }
+                        }
+
+                        #if DEBUG
+                        SettingsSection(title: "Development") {
+                            SettingsButton(title: "Load sample data", symbol: "chart.bar", action: loadSampleData)
+                            SettingsButton(title: "Reset app", symbol: "arrow.counterclockwise", isDestructive: true, action: askResetApp)
+                                .confirmationDialog("Reset app?", isPresented: $confirmsResetApp, titleVisibility: .visible) {
+                                    Button("Reset", role: .destructive, action: resetApp)
+                                } message: {
+                                    Text("Clears onboarding and the mock subscription. Your fasts stay.")
+                                }
+                        }
+                        #endif
+                    }
+                    .padding(.horizontal, Theme.Spacing.gutter)
                 }
-                .listRowBackground(Theme.surface)
-                #endif
+                .padding(.top, Theme.Spacing.xs)
+                .padding(.bottom, Theme.Spacing.section)
             }
-            .textCase(nil)
-            .scrollContentBackground(.hidden)
-            .background(NightSky())
+            .scrollIndicators(.hidden)
+            // A solid edge under the Done button, so rows never scroll beneath it.
+            .scrollEdgeEffectStyle(.hard, for: .top)
+            .tint(Theme.accent)
             .foregroundStyle(Theme.ink)
-            .navigationTitle("Settings")
+            .background(NightSky())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -124,10 +132,6 @@ struct SettingsView: View {
         .onChange(of: startReminder) { _, on in applyStartReminder(on) }
     }
 
-    private func contact() {
-        if let url = AppConfig.contactURL { openURL(url) }
-    }
-
     private func openSystemSettings() {
         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
     }
@@ -145,11 +149,6 @@ struct SettingsView: View {
     private func syncToggles() {
         goalAlert = preferences.endAlert
         startReminder = preferences.startReminder
-    }
-
-    private func selectPlan(_ plan: FastingProtocol) {
-        // Settings sets the plan for the next fast; the timer's chips also move a running one.
-        preferences.protocolID = plan.id
     }
 
     private func applyGoalAlert(_ on: Bool) {
@@ -175,8 +174,8 @@ struct SettingsView: View {
         }
     }
 
-    private func restore() {
-        Task { notice = await store.restore() }
+    private func askResetData() {
+        confirmsResetData = true
     }
 
     private func resetData() {
@@ -186,6 +185,10 @@ struct SettingsView: View {
 
     private func loadSampleData() {
         SampleData.load(into: context, startHour: preferences.startHour)
+    }
+
+    private func askResetApp() {
+        confirmsResetApp = true
     }
 
     private func resetApp() {

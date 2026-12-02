@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// One finished fast: how long, on which plan, when, and whether it reached the goal.
+/// One finished fast: its moon (lit by the share of its goal, full and gold once reached), how
+/// long, on which plan, when, and whether it reached the goal in words.
 struct FastRow: View {
     let fast: Fast
     let now: Date
@@ -16,15 +17,12 @@ struct FastRow: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
             : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
         layout {
-            Image(systemName: reached ? "checkmark.circle.fill" : "circle.dashed")
-                .font(Theme.Typeface.headline)
-                .foregroundStyle(reached ? Theme.gold : Theme.muted)
-                .frame(width: Theme.Spacing.xl)
-                .accessibilityHidden(true)
+            Moon(kind: reached ? .reached : .partial(fast.progress(at: now)))
+                .frame(width: Theme.Size.rowMoon, height: Theme.Size.rowMoon)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
                     Text(FastFormat.duration(fast.duration(at: now)))
-                        .font(Theme.Typeface.label)
+                        .font(Theme.Typeface.ratio)
                         .monospacedDigit()
                         .foregroundStyle(Theme.ink)
                     Text("\(fast.protocolID) plan")

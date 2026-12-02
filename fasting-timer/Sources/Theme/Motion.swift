@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Lean Hours moves slowly, like the night: one easing family (ease-out), 0.5 to 0.6 s for anything
-/// that changes, 0.2 s for press feedback. Nothing bounces, overshoots or loops.
+/// that changes, 0.2 s for press feedback. Nothing overshoots, springs back or loops.
 enum Motion {
     /// Root changes: onboarding to paywall to app.
     static let screen = Animation.easeOut(duration: 0.6)

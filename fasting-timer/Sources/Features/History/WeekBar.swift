@@ -1,16 +1,16 @@
 import SwiftUI
 
-/// One day: its hours above the bar (when it reached the goal, or it is today), the bar, the weekday.
+/// One day: its hours above the bar (when it reached the goal, or it is today), the bar, the
+/// weekday. A day whose fast reached its own goal is gold; today short of it is dawn blue.
 struct WeekBar: View {
     let day: DayHours
-    let goalHours: Int
     let maxHours: Double
 
-    private var reached: Bool { day.hours >= Double(goalHours) }
+    private var reached: Bool { day.reached }
 
     private var fill: Color {
+        if reached { return Theme.gold }
         if day.isToday { return Theme.accent }
-        if reached { return Theme.muted }
         return day.hours > 0 ? Theme.muted.opacity(Theme.Tint.partialDay) : Theme.track
     }
 

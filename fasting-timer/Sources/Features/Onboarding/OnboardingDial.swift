@@ -38,7 +38,8 @@ struct OnboardingDial: View {
                     .foregroundStyle(isReady ? Theme.gold : Theme.muted)
             }
             .lineLimit(1)
-            .minimumScaleFactor(0.7)
+            // "8:00 PM" is wide in Sora; it shrinks rather than touch the arc.
+            .minimumScaleFactor(0.45)
             .contentTransition(.opacity)
             .animation(Motion.step, value: value)
             .animation(Motion.step, value: detail)

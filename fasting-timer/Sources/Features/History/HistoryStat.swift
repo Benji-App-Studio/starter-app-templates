@@ -5,6 +5,8 @@ struct HistoryStat: View {
     let value: String
     let label: String
     var highlighted = false
+    /// Read instead of the number and label when the number is a dash for "nothing yet".
+    var spoken: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
@@ -20,6 +22,7 @@ struct HistoryStat: View {
                 .lineLimit(2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spoken ?? "\(value) \(label)")
     }
 }

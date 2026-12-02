@@ -1,8 +1,9 @@
 import SwiftData
 import SwiftUI
 
-/// The one screen: the streak, the ring, two facts, the plan chips and the action that fits the
-/// moment. The ring and the digits tick from the stored start date through `TimelineView`.
+/// The one screen: the week of moons with the streak, the ring, two facts, the plan chips and the
+/// action that fits the moment. The ring and the digits tick from the stored start date through
+/// `TimelineView`.
 struct TimerView: View {
     @Environment(FastingPreferences.self) private var preferences
     @Query(sort: \Fast.startedAt, order: .reverse) private var fasts: [Fast]
@@ -13,7 +14,8 @@ struct TimerView: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            StreakLine(fasts: fasts)
+            WeekMoons(fasts: fasts, active: active)
+                .padding(.horizontal, Theme.Spacing.gutter)
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
 
             TimelineView(.periodic(from: .now, by: 1)) { timeline in

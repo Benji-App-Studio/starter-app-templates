@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Hours fasted per day for the last seven days, drawn by hand: today in dawn blue, other days in
-/// neutral steps, the goal as a dashed line across. Days that reached the goal show their hours.
+/// Hours fasted per day for the last seven days, drawn by hand: days that reached their goal in
+/// gold with their hours above, today in dawn blue, other days in neutral steps, and the current
+/// plan's goal as a dashed line across. With no fasts the frame and the goal line still show.
 struct WeekChart: View {
     let days: [DayHours]
     let goalHours: Int
@@ -41,7 +42,7 @@ struct WeekChart: View {
                     .offset(y: WeekChartMetrics.valueHeight + Theme.Spacing.xs + WeekChartMetrics.plotHeight * (1 - Double(goalHours) / maxHours))
                 HStack(alignment: .bottom, spacing: Theme.Spacing.xs) {
                     ForEach(days) { day in
-                        WeekBar(day: day, goalHours: goalHours, maxHours: maxHours)
+                        WeekBar(day: day, maxHours: maxHours)
                     }
                 }
             }
@@ -51,6 +52,6 @@ struct WeekChart: View {
         .accessibilityLabel("Last 7 days, \(caption)")
         .accessibilityValue(isEmptyWeek
             ? "No hours fasted"
-            : days.map { "\($0.label) \(FastFormat.duration($0.hours * 3600))" }.joined(separator: ", "))
+            : days.map(\.spoken).joined(separator: ", "))
     }
 }

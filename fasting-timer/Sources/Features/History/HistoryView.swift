@@ -1,8 +1,9 @@
 import SwiftData
 import SwiftUI
 
-/// Streaks and the week at the top, every saved fast below. Tap a fast to edit or delete it; a
-/// delete can be undone for a few seconds.
+/// Streaks and the week at the top, every saved fast below, the same shape whether or not anything
+/// is saved. Tap a fast to edit or delete it (the running one opens its start time); a delete can
+/// be undone for a few seconds.
 struct HistoryView: View {
     @Environment(FastingPreferences.self) private var preferences
     @Environment(\.dismiss) private var dismiss
@@ -20,17 +21,14 @@ struct HistoryView: View {
     var body: some View {
         NavigationStack {
             TimelineView(.everyMinute) { timeline in
-                if finished.isEmpty {
-                    EmptyHistory(hasRunningFast: active != nil, onLog: logPastFast)
-                } else {
-                    HistoryList(
-                        fasts: finished,
-                        active: active,
-                        goalHours: active?.goalHours ?? preferences.plan.fastHours,
-                        now: timeline.date,
-                        onSelect: edit
-                    )
-                }
+                HistoryList(
+                    fasts: finished,
+                    active: active,
+                    goalHours: active?.goalHours ?? preferences.plan.fastHours,
+                    now: timeline.date,
+                    onSelect: edit,
+                    onLog: logPastFast
+                )
             }
             .safeAreaInset(edge: .bottom) {
                 if let deleted {
@@ -39,9 +37,10 @@ struct HistoryView: View {
                 }
             }
             .animation(Motion.step, value: deleted)
+            // A solid edge under the toolbar buttons, so rows never scroll beneath them.
+            .scrollEdgeEffectStyle(.hard, for: .top)
             .task(id: deleted?.id) { await expireUndo() }
             .background(NightSky())
-            .navigationTitle("History")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

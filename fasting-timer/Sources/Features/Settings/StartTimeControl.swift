@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Usual start time" moved in 30-minute steps; the daily reminder follows it.
+/// "Usual start time" moved in 30-minute steps; the plan dial and the daily reminder follow it.
 struct StartTimeControl: View {
     @Environment(FastingPreferences.self) private var preferences
 
@@ -8,7 +8,12 @@ struct StartTimeControl: View {
 
     var body: some View {
         let time = FastCalendar.time(hour: preferences.startHour, minute: preferences.startMinute)
-        LabeledContent("Usual start time") {
+        HStack(spacing: Theme.Spacing.sm) {
+            SettingsIcon(symbol: "clock")
+            Text("Usual start time")
+                .font(Theme.Typeface.body)
+                .foregroundStyle(Theme.ink)
+                .frame(maxWidth: .infinity, alignment: .leading)
             HStack(spacing: 0) {
                 StepButton(title: "Earlier by 30 minutes", symbol: "minus", action: earlier)
                 StartTimeValue(time: time)

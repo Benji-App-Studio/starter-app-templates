@@ -42,16 +42,20 @@ The mock plans follow that pattern at the simple end: $4.99 a week, $39.99 a yea
   0.8 s to start (a short tap does nothing). Plan chips switch the plan, even mid-fast (the goal and its
   alert move with it). Ending early asks first. "Edit start time" opens the fast sheet. Until the first
   fast has started, a short tap shows "Hold until the ring fills" in the button for a moment.
+- The week as moons: above the ring, the last seven nights as moons, each lit by the share of its
+  goal and full and gold only when the goal was reached, under the streak.
 - History (sheet): current and longest streak, fasts that reached their goal, hours per day for the last
-  seven days (drawn by hand, goal line included), every fast as a row. Tap a row to edit or delete it
-  (Undo stays on screen for six seconds after a delete); "Log a past fast" adds fasts done before the app.
+  seven days (drawn by hand, goal line included), the running fast and every finished fast as a row with
+  its moon. Tap a row to edit or delete it (Undo stays on screen for six seconds after a delete); the
+  open "Log a past fast" slot at the end adds fasts done before the app.
 - Notifications: an alert when the running fast reaches its goal, and a daily reminder at the usual start
   time. Both are off until switched on, from the timer ("Alert me when it ends") or Settings. The first
   time, the app's own pre-prompt says what it sends and when; only its "Allow notifications" button shows
   the iOS prompt. If notifications were turned off before, it says so and offers Open Settings, and
   Settings shows the same note under the switches. Alerts show as banners while the app is open.
-- Settings (sheet): plan, reminders and usual start time, theme, subscription (status, restore, manage),
-  terms, privacy, rate, contact, version, reset data. Debug builds only: load sample data, reset app.
+- Settings (sheet): plan (drawn as a 24-hour dial with its fasting and eating windows), usual start
+  time, reminders, theme, subscription (status, restore, manage), terms, privacy, rate, contact,
+  version, reset data. Debug builds only: load sample data, reset app.
 - Dark by default, with a light theme designed alongside it. The theme can be System, Light or Dark.
 - SwiftData (one model, `Fast`), plan and reminder settings in `UserDefaults`.
 - One setup file (`Config/App.xcconfig`) for name, bundle id, team, version, links and accent, plus a
@@ -64,11 +68,11 @@ The mock plans follow that pattern at the simple end: $4.99 a week, $39.99 a yea
 | Onboarding | Back and a waxing moon with "2 of 4" at the top; the ring as a 24-hour dial under it; the question, its answers as glass rows (the last-meal times two to a row); Continue pinned at the bottom with an empty 44 pt row under it. |
 | Your plan (last onboarding step) | Three lines computed from the answers arrive over about 1.2 s (plan, fasting window, reminder time) while the dial turns gold; then "Get started" wakes. |
 | Paywall | The gold ring with "16:8, 16 hours, done", "Your 16:8 plan is ready", one line under it, four one-line benefits, the two plans as glass capsules (yearly preselected with its weekly price and saving), the footnote, the button, then Restore, Terms, Privacy. While prices load the capsules show redacted in place; if the App Store cannot be reached, a glass note with Try again takes their height. |
-| Timer | Glass toolbar buttons for History and Settings with today's date between them; the streak in gold; the ring filling the free height; Started and Goal (or Usual start and If you start now); plan chips; the hold button and the alert switch, or End fast and Edit start time. |
+| Timer | Glass toolbar buttons for History and Settings with today's date between them; the week: "6-day streak" in gold (or "This week") with "4 of 7 nights at goal" (or, before any, "A full moon is a reached goal") over seven moons spread across the width, today on the right in a dawn ring; the ring filling the free height; Started and Goal (or Usual start and If you start now); plan chips; the hold button and the alert switch, or End fast and Edit start time. A first launch shows seven dark moons, the plan in the ring and both times, so the empty screen still shows the week and the plan. |
 | Fast sheet | Plan chips, Started and Ended pickers (Started only for the running fast), the length against the goal, Delete or Discard (both confirm). A time in the future, an end before the start or a fast over seven days is explained right under its picker, and Save waits until it is fixed. |
 | Notification pre-prompt | Sheet on the night sky: the ring showing the moment in question (gold for the goal alert, the fasting window for the reminder), a title, one line, what is sent and when, then Allow notifications and Not now. Off state: "Notifications are off" and Open Settings. |
-| History | Add (log a past fast) and Done in the toolbar; three numbers, the week chart, every finished fast. Empty state: a quiet ring with a crescent, one sentence, "Log a past fast". A week with no fasts says so above the chart. |
-| Settings | Plan chips; reminders with a 30-minute start-time stepper; theme; subscription; about; reset data; development rows in debug builds. |
+| History | Add (log a past fast) and Done in the toolbar; "History" in Sora Light at display size with a line under it ("12 fasts, 196 hours in all"); three numbers; the week chart (days that reached their own goal in gold with their hours, today in dawn blue, the goal as a dashed line); "All fasts": the running fast on top (its moon in dawn blue, "Running, hour 3 of 16", tap to edit the start time), every finished fast with its moon, length, plan, times and "Goal" or how far short, then a dashed "Log a past fast" slot. Empty: the same shape, with dashes in the numbers, the chart frame with its goal line ("No fasts this week yet") and the slot as the only row. |
+| Settings | On the sky, not a grouped form: "Settings" in Sora Light with the plan and start time under it; "Your plan": the chips, the plan as a 24-hour dial (the fasting window as the dawn arc from the usual start time, "16:8 Classic" in the middle) beside "Fasting, 16 hours 8:00 PM to 12:00 PM" and "Eating, 8 hours", and the 30-minute start-time stepper that turns the dial; then reminders, theme, subscription, about, reset data and development rows in debug builds, each a row with a symbol column and a hairline above it. |
 
 ## Design decisions
 
@@ -76,11 +80,13 @@ The mock plans follow that pattern at the simple end: $4.99 a week, $39.99 a yea
   7 AM, so nothing on it shouts.
 - **Palette** (`Sources/Theme/Theme.swift`): night `#0B0F1E`, ink `#EEF1FA`, muted `#8D93AD`, dawn
   blue `#5B86F2` for the arc and the one primary action, goal gold `#F2B84B` only for a reached goal
-  (marker, arc, streak, "Goal" in History). Light is a pale dawn (`#F3F4F8`, accent `#2F5FD0`, gold
-  deepened to `#946508` for contrast), not an inverted night.
+  (marker, arc, streak, full moons, reached days in the week chart, "Goal" in History). Light is a
+  pale dawn (`#F3F4F8`, accent `#2F5FD0`, gold deepened to `#946508` for contrast), not an inverted
+  night.
 - **Surface**: one background (`NightSky`), a single hue darker at the top than at the horizon. The
   horizon lifts toward dawn as a fast runs and as onboarding advances, so a long fast ends on a lighter
-  sky. Controls are Liquid Glass (`glassEffect`) floating over it; nothing else is raised. No cards.
+  sky. Controls are Liquid Glass (`glassEffect`) floating over it; nothing else is raised. No cards,
+  in Settings and History too.
 - **Type**: Sora Light for the clock, the plan ratio, titles and numbers; Sora SemiBold for labels;
   SF for body text. Every number that changes uses tabular figures (Sora has them).
 - **Navigation**: no tab bar. One timer screen; History and Settings are sheets from glass toolbar
@@ -89,6 +95,16 @@ The mock plans follow that pattern at the simple end: $4.99 a week, $39.99 a yea
   0.8, onPressingChanged:)`: on press a small ring in the button fills clockwise in 0.8 s (ease-out);
   at 0.8 s the fast starts with a success haptic. Released early, the ring drains back over 0.5 s and
   nothing happens. VoiceOver gets a plain default action; Reduce Motion fades the ring in instead.
+- **The moon** (`Features/Moon`): the one small detail used everywhere a night is counted (the week
+  above the ring, every History row). A dark disc lit from the right by the share of that night's
+  goal; a night short of its goal stops at 80%, so only a reached goal is a full moon, and only a
+  full moon is gold. Dawn blue while the fast runs. Each fast is held to its own goal, as the streak
+  is. VoiceOver reads the week as one element ("Mon, goal reached, Tue, 13h 12m of 16h ...").
+- **Sheets**: History and Settings open with their name in Sora Light at display size and one line of
+  status, and lay their rows straight on the sky with hairlines and a fixed symbol column. Settings
+  is not a stock grouped `Form`; it keeps every row and behaviour of one.
+- **Empty states keep the shape**: no centred placeholder. The timer shows seven dark moons and the
+  plan; History shows dashes, the chart frame with its goal line, and the open slot as the action.
 - **The ring** (`Features/Ring`): animatable shapes sharing one geometry (track, arc, four tick
   layers, marker) and a `Layout` that puts the centre labels in the square inside the hole. Ticks light
   up with the arc because they read the same animated values. The timer digits and the arc tick from
@@ -164,20 +180,25 @@ Sources/
   State/                           AppModel (routing, answers, appearance), Appearance
   Purchases/                       The only code that talks to RevenueCat; mock without a key
   Theme/                           Theme (palette, spacing, radii, strokes, type), Motion, NightSky,
-                                   PrimaryButton, QuietButton, ActionFooter
+                                   PrimaryButton, QuietButton, ActionFooter, SheetTitle, SectionTitle,
+                                   Hairline
   Data/                            Fast (SwiftData model), SampleData
   Features/Fasting/                Plans, preferences, stats (Streaks, DayHours, Totals), formatting,
                                    FastActions, Reminders and permission, the notification presenter,
                                    FastDraft, DeletedFast (undo)
   Features/Ring/                   FastingRing and its shapes and layout
-  Features/Timer/                  TimerView, the ring centre, facts, plan chips, footer, HoldButton
+  Features/Moon/                   Moon (one night), MoonPhase (the lit shape), MoonKind
+  Features/Timer/                  TimerView, WeekMoons, the ring centre, facts, plan chips, footer,
+                                   HoldButton
   Features/Editor/                 FastEditorView (the fast sheet), field problems
-  Features/History/                HistoryView, stats, WeekChart, rows, empty state, undo bar
+  Features/History/                HistoryView, stats, WeekChart, rows (finished, running, the open
+                                   slot), undo bar
   Features/Notifications/          NotificationPrompt (the pre-prompt) and its ring
   Features/Onboarding/             OnboardingView, header, dial, answers, plan build
   Features/Paywall/                PaywallView, CustomPaywall, plan capsules, skeleton, plans-unavailable
                                    note, DashboardPaywall
-  Features/Settings/               SettingsView, start-time stepper, notifications-off note
+  Features/Settings/               SettingsView and its sections and rows, PlanDial, start-time
+                                   stepper, notifications-off note
   Resources/                       Assets (icon, accent, launch colour), Fonts (Sora), Info.plist
 scripts/check.sh                   Type-check for iOS, no simulator
 scripts/rebrand.sh                 Fills in Config/App.xcconfig from the command line
@@ -191,8 +212,9 @@ xcodegen generate                # only after editing project.yml
 ```
 
 - Data: one model, `Fast` (plan id, goal hours snapshot, started at, ended at; a nil end is the running
-  fast). Streaks count days on which a fast reached its goal and ended. The week chart counts a fast on
-  the day it ended, plus the running fast on today.
+  fast). Streaks count days on which a fast reached its goal and ended. The week chart and the
+  moons count a fast on the day it ended, plus the running fast on today, and hold each fast to its
+  own goal.
 - Settings (plan, start time, reminder switches) live in `UserDefaults` under `fasting.*`; until changed,
   each comes from the onboarding answers. "Reset data" removes them with every fast.
 ### Polish pass
