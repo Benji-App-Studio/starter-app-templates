@@ -32,13 +32,15 @@ Finch's onboarding asks what you want help with, your current mood and your remi
   short build moment shows the journal set up from those answers
 - Hard paywall with weekly and yearly plans, the yearly one with a 7-day trial (RevenueCat, with a
   mock so it runs without keys)
-- Today: the mood dial (the face's mouth and eyes morph as you drag, the page's wash crossfades to the
-  mood), twelve tags, a gratitude or free line with your own prompt, then the saved day as a page
-  with a streak and a plant that grows with it
+- Today: the week so far as seven watercolour dabs, the mood dial (the face's mouth and eyes morph
+  as you drag, the page's wash crossfades to the mood), twelve tags, a gratitude or free line with
+  your own prompt, then the saved day as a page with a streak and a plant that grows with it
 - Journal: a year in pixels (tap a past square to open or add that day), a year switcher, the days
-  as entries
-- Trends: a hand-drawn mood line for 7, 30 or 90 days (90 as weekly means), the average and the
-  streak, the mix of moods, and the tags that lift you or weigh on you
+  as diary entries under month headings, each month with its strip of moods; a blank today leads
+  the list as the way to write it
+- Trends: a hand-drawn mood line over five faint mood washes for 7, 30 or 90 days (90 as weekly
+  means), the average and the streak, the mix of moods, and the tags that lift you or weigh on you
+  with a bar for how often each came up. The page keeps this shape from the first day
 - Optional daily reminder at a chosen hour with UserNotifications. Turning it on (from the Settings
   switch or the reminder time sheet) first shows the app's own pre-prompt with the reminder exactly as
   it will arrive; only "Allow notifications" shows the system prompt, and a refusal shows how to turn
@@ -62,22 +64,37 @@ Finch's onboarding asks what you want help with, your current mood and your remi
   computed from the prices); three things the subscription keeps; the trial as three moments (today
   nothing charged, a reminder on day 5, billed on day 7). Above the button the trial line and the
   store's small print; below it Restore, Terms and Privacy in one 44 pt row. No close button.
-- **Today**: the date and "How are you today?", the dial with the mood word (tap a mood on the arc or
+- **Today**: the date in the serif's italic and "How are you today?" set large in the serif, then
+  **this week as seven dabs of paint** (weekday letter, the day number on the dab, an ink dot under
+  today): a written day is a translucent wash of its mood with a darker pooled edge, a missed day a
+  dashed outline, days to come faint patches. It reads saved days only. Then the dial with the mood word (tap a mood on the arc or
   drag the face), the tags, "Grateful for" or "On my mind" with your prompt as the placeholder, Save
   (disabled until a mood is picked). Words typed but not saved are kept as a draft ("Draft kept"). Once
   saved: "A good day", the dial resting at that mood, the tags in the mood's colour, your line in the
   serif with a mood-coloured margin rule, when it was saved, the streak with the plant and how far it
   is to the next stage, and Edit today ("Continue editing" when a draft is waiting) / See the year.
+  Today's dab in the week strip fills with the mood once saved.
 - **Day sheet** (from Journal): "Edit check-in" or "Add a check-in", the day, remove (with a
   confirmation) and close; the same editor and wash. Days still to come cannot be written. After a
   remove, the Journal shows "Removed …" with Undo above the tab bar for six seconds.
 - **Journal**: "Journal" with how many days the year holds and a year switcher, the year in pixels
-  (future days outlined, today ringed), a legend, and the entries: face, mood, date, two lines of
-  the note, the tags. An empty year shows an open-journal drawing, one sentence and "Check in today".
-- **Trends**: a 7 / 30 / 90 day switch, the mood line (dots in their mood's colour, gaps kept, today
-  ringed, date labels that never collide), the average with its face and the streak with the best
-  run, the mix of moods as thin bars, and "Lifts you" / "Weighs on you" from tags used at least
-  twice. Fewer than two days shows a drawing, one sentence and "Check in today".
+  (future days outlined, today ringed), a legend, then the entries grouped by month. Each month has
+  its name in the serif, how many days were written and a thin strip of its moods (awful to great,
+  each as long as its share). Each entry is set like a diary page: the day number painted over in
+  the day's mood in the margin with the weekday under it, then the mood, two lines of the note in
+  the serif and the tags, with a hairline under it. While today is blank, its slot leads the list:
+  a dashed dab with a plus, "Write today" and the date, which opens Today. An empty year keeps the
+  whole grid and shows only that slot ("Your first check-in becomes the first colored square"); an
+  empty past year says "Nothing written in 2025, tap a square above to add a day from memory".
+- **Trends**: "Trends" with how many of the range's days are written, the 7 / 30 / 90 days switch as
+  three words (the chosen one in ink and underlined, like the note switch), the mood line over five
+  faint washes, one per mood band (dots in their mood's colour, gaps kept, today ringed, date labels
+  that never collide), the average with its face and the streak with the best run, the mix of moods
+  as thin bars, and "Lifts you" / "Weighs on you" from tags used at least twice, each tag with its
+  face, its count and a thin bar of that count in the colour of its average. With fewer than two
+  days nothing is swapped for a placeholder: the washes, rules and dates still show the range, a
+  "Check in today" slot sits under the line (or "One day so far" once today is written), the
+  average waits as a blank dab with "No average yet", and the mix shows empty bars.
 - **Reminder time** (sheet from Settings): hours from 6 AM to 11 PM; picking one saves it and
   reschedules the reminder when it is on. When the reminder is off, the sheet turns into the
   pre-prompt in place.
@@ -86,10 +103,14 @@ Finch's onboarding asks what you want help with, your current mood and your remi
   8:00 PM"; "Allow notifications" (or "Turn on reminder" when notifications are already allowed)
   and "Not now". When notifications are refused it says so and offers Open Settings, and coming back
   with them allowed turns the reminder on.
-- **Settings**: a serif title; Journal (daily reminder switch, reminder time, and "Allow
-  notifications in iOS Settings" when the reminder is on but iOS blocks it); Appearance (theme);
-  Subscription (status, restore, manage); About (terms, privacy, rate, contact, version); Data
-  (erase all check-ins); Development in debug builds (load sample data, reset app).
+- **Settings**: set on the journal page, not a stock form: the title large in the serif, serif
+  section headings, and ruled lines (a symbol column, the title, a value or a chevron or an arrow
+  for links that leave the app, a hairline under each). Journal leads with the reminder exactly as
+  it will arrive, on its slip of paper at the chosen hour, then the daily reminder switch (rose),
+  reminder time, and "Allow notifications in iOS Settings" when the reminder is on but iOS blocks
+  it; Appearance (theme menu); Subscription (status, restore, manage); About (terms, privacy, rate,
+  contact, version); Data (erase all check-ins, in brick red, with a confirmation); Development in
+  debug builds (load sample data, reset app).
 
 ## Design decisions
 
@@ -101,13 +122,27 @@ Finch's onboarding asks what you want help with, your current mood and your remi
   near-black paper `#1A1614` with a lifted `#241F1C`, ink `#F3ECE5`, a lighter rose `#E08AA3` and
   slightly calmer mood colours so a year of pixels does not glow. The primary button is ink on paper
   (paper on ink in dark), so the mood colours stay the only colour on a page; the rose marks
-  selection, the plan icons, the trial and the plant's flower.
+  selection, the plan icons, the trial, the reminder switch and the plant's flower. Brick red
+  `#A63D2C` (`#E8907F` in dark) appears only on the erase and reset rows.
 - **Type**: Newsreader (Regular, Italic, Medium) for titles, mood words, the person's own words and
-  the journal's prompts (italic); SF for controls, labels and numbers in rows. Custom sizes go through
+  the journal's prompts (italic); SF for controls, labels and numbers in rows. Screen titles are
+  Newsreader Medium at 36 pt with the line above them (the date, a count) in the italic; every
+  section heading (What shaped it, The mix, a month, Settings groups) is Newsreader Medium 20, so
+  the page speaks in the journal's voice and only controls are in SF. Custom sizes go through
   `Font.custom(_:size:relativeTo:)` so they follow Dynamic Type.
 - **Surfaces**: paper with the 20 pt gutter and generous vertical rhythm (24–32 pt between parts).
-  Only the writing patch, the plans and the reply chips sit on a faint lifted layer with a hairline.
-  No shadows, no gradients except the dial's colour field itself.
+  Only the writing patch, the plans, the reply chips and the reminder slip sit on a faint lifted
+  layer with a hairline. Rows are ruled with hairlines, never boxed. No shadows, no gradients except
+  the dial's colour field itself.
+- **Watercolour dabs** (`Theme/DabShape`, `Theme/DayDab`): the world's mark for a day. A soft,
+  slightly uneven round (eight points on a circle, each nudged by a repeatable value from the day,
+  joined by a closed Catmull-Rom curve), filled with the mood at 40 % (50 % in dark) and stroked at
+  85–90 % so the edge reads like pigment pooling as it dries. A blank day is the same shape dashed,
+  a day to come a faint patch. Used in the week strip, journal entries and blank-day slots, so a day
+  looks the same wherever it appears. Colour on them always means a mood.
+- **Empty is the plan, not a placeholder**: Today always shows the week; the Journal keeps the
+  whole year grid and puts today's blank slot where its entry will go; Trends keeps its chart frame
+  and figures. The empty slot itself is the action.
 - **Navigation**: a `TabView` with Today, Journal, Trends, Settings; days and the reminder hour open
   as sheets; the root crossfades onboarding → paywall → app.
 - **Signature interaction**: the mood dial (`Features/MoodDial`). An arc from 198° to 342° is stroked
@@ -209,14 +244,14 @@ Sources/
   Features/
     MoodDial/                    MoodDial, DialGeometry, DialArc, DialTrack, DialFaceToken,
                                  MoodFace, MouthShape, EyesShape, metrics
-    Today/                       TodayView, CheckInEditor, MoodReadout, TagPicker, TagChip,
+    Today/                       TodayView, WeekStrip, CheckInEditor, MoodReadout, TagPicker, TagChip,
                                  NoteKindSwitch, NoteField, SavedDayView, CheckInSummary,
                                  StreakPanel, StreakPlant (PlantGrowth, PlantPot, PlantLeaf)
     Journal/                     JournalView, YearPixels, PixelGrid, MoodLegend, MoodScale,
-                                 YearSwitcher, EntryRow, DaySheet, DaySheetHeader, UndoRemoveBar,
-                                 empty state and drawing
-    Trends/                      TrendsView, TrendsContent, TrendLine, TrendPoint, SmoothPath,
-                                 TrendFigures, MoodMix, TagColumn, empty state and drawing
+                                 YearSwitcher, EntryMonth, MonthHeading, MonthMoodStrip, EntryRow,
+                                 DaySheet, DaySheetHeader, UndoRemoveBar
+    Trends/                      TrendsView, RangeSwitch, TrendsContent, TrendLine, TrendPoint,
+                                 SmoothPath, TrendFigures, MoodMix, TagColumn, metrics
     Reminders/                   ReminderTimeSheet, HourList, ReminderPermissionView (pre-prompt
                                  and denied state), ReminderPermissionMode, ReminderPreview
     Onboarding/                  OnboardingView, OnboardingHeader, AnsweredLine, OnboardingTitle,
@@ -224,12 +259,13 @@ Sources/
                                  PlanPrompt (PlanLine)
     Paywall/                     PaywallView, JournalPaywall, PaywallYear, PlanChoiceRow,
                                  BenefitLine, TrialTimeline, PlansUnavailable, DashboardPaywall
-    Settings/                    SettingsView
+    Settings/                    SettingsView, SettingsGroup, SettingsLine, SettingsRow, SettingsValue
   Purchases/                     PurchaseService, PurchaseStore, mock and RevenueCat services
   Theme/                         Theme (palette, spacing, radii, sizes, type, mood hex), MoodColors,
                                  ColorHex, Motion, MoodWash, BottomActionBar, PrimaryButton,
                                  SecondaryButton, TextLink, PageHeader, SectionLabel, BarShape,
-                                 FlowLayout, AdaptiveStack, PressStyle, Notice
+                                 DabShape, DayDab, BlankDayRow, FlowLayout, AdaptiveStack,
+                                 PressStyle, Notice
   Resources/                     Assets (AppIcon, AccentColor, LaunchBackground), Fonts (Newsreader),
                                  Info.plist
 scripts/check.sh                 swiftc type-check for iOS, no simulator
@@ -266,14 +302,17 @@ xcodegen generate                # after editing project.yml or adding files
   to iOS Settings; the redacted plan rows swapping to real prices; the Undo line sitting above the tab
   bar and clearing after six seconds; a draft surviving a quit; the Newsreader PostScript names
   (`Newsreader-Regular`, `Newsreader-Italic`, `Newsreader-Medium`); the reminder banner while the app
-  is open; and the paywall fitting both plans above the button on a 4.7-inch screen.
+  is open; the paywall fitting both plans above the button on a 4.7-inch screen; the watercolour
+  dabs' shapes and edges in light and dark; the week strip fitting seven dabs at 320 pt; the hard
+  scroll edge over Today's mood wash; the Settings switch and theme menu rows; and the five mood
+  washes behind the mood line.
 - Kept from the original on purpose, changed by the Swift design rules: the last onboarding button
   says "Get started" (template contract); the paywall hero is the filling year rather than the dial;
   plans sit above the benefits so they fit small phones; the "Best value" pill, the trend line's
   gradient fill and the sun's glow are gone; every spring became a `.smooth` curve.
-- Drawing coordinates for the plant, the sky and the two empty-state drawings are kept as the
-  original SVG's box coordinates inside those drawing types; every other size lives in `Theme` or a
-  metrics type.
+- Drawing coordinates for the plant and the sky are kept as the original SVG's box coordinates
+  inside those drawing types, and the dab's point count and wobble live in `DabShape`; every other
+  size lives in `Theme` or a metrics type.
 
 ### Polish pass
 
@@ -302,7 +341,7 @@ xcodegen generate                # after editing project.yml or adding files
   direction and the high and low days (weekly averages for 90 days); the hidden Back on the first
   onboarding page is skipped; journal entries say they open the day.
 - **Dynamic Type**: the saved day's two buttons, the streak figure, the Trends figures, the tag
-  columns, the trial moments, the entry header and the paywall's plan rows (price under the name) stack at
+  columns, the trial moments and the paywall's plan rows (price under the name) stack at
   accessibility sizes (`AdaptiveStack`); the
   legend's hint drops under the scale; long replies wrap inside the flow layout; the mood mix labels
   scale; titles take a third line; the primary button and the links row scale their text inside their
@@ -315,6 +354,6 @@ xcodegen generate                # after editing project.yml or adding files
   streak, mood mix); the two header
   buttons in the day sheet sit 8 pt apart.
 - **Tokens**: the namespaces match base (`Theme.Spacing`, `Theme.Radius`, `Motion`) with Daymood's own
-  values; the last stray literals (outline and sketch opacities, drawing sizes, the undo window, the
+  values; the last stray literals (outline and band opacities, drawing sizes, the undo window, the
   keyboard delay) moved into `Theme` and `Motion`. There is no elevation token on purpose: the journal
   has no shadows.

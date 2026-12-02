@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A screen's serif title with a quiet line above it (a date, a count). Leading, like a journal page.
+/// A screen's title set large in the journal's serif, with a quiet line above it in the journal's
+/// italic (a date, a count). Leading, like the head of a journal page.
 struct PageHeader<Accessory: View>: View {
     var overline: String?
     let title: String
@@ -11,12 +12,13 @@ struct PageHeader<Accessory: View>: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 if let overline {
                     Text(overline)
-                        .font(Theme.Typeface.caption)
+                        .font(Theme.Typeface.promptSmall)
                         .foregroundStyle(Theme.secondary)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
                 Text(title)
-                    .font(Theme.Typeface.title)
+                    .font(Theme.Typeface.page)
                     .foregroundStyle(Theme.ink)
                     .lineLimit(3)
                     .minimumScaleFactor(0.8)

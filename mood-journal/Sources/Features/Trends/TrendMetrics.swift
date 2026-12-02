@@ -24,6 +24,9 @@ nonisolated enum TrendMetrics {
     static let todayGrowth: CGFloat = 2
     static let labelSize: CGFloat = 11
     static let dashes: [CGFloat] = [3, 5]
+    /// How far the mood bands reach past the top and bottom rules, and their corner.
+    static let bandOverhang: CGFloat = 8
+    static let bandRadius: CGFloat = 8
     /// A change in mean score smaller than this reads as steady in the VoiceOver summary.
     static let steadyBand = 0.3
 }

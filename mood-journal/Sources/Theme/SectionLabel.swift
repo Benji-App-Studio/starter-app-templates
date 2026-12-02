@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A section's small title in sentence case, with an optional quiet detail on the right.
+/// A section's heading in the journal's serif, sentence case, with an optional quiet detail (a
+/// count) on the right in the interface's own type.
 struct SectionLabel: View {
     let title: String
     var detail: String?
@@ -8,8 +9,8 @@ struct SectionLabel: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
             Text(title)
-                .font(Theme.Typeface.label)
-                .foregroundStyle(Theme.secondary)
+                .font(Theme.Typeface.section)
+                .foregroundStyle(Theme.ink)
             Spacer(minLength: Theme.Spacing.xs)
             if let detail {
                 Text(detail)

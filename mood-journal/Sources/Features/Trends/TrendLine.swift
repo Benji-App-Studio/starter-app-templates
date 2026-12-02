@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// The mood line, hand-drawn: a soft ink line through the logged days, each dot in its mood's
-/// colour, today ringed. A missed day ends a run, so gaps stay gaps.
+/// The mood line, hand-drawn over five faint washes, one per mood (great at the top, awful at the
+/// bottom), so the height of a day reads as a colour too: a soft ink line through the logged days,
+/// each dot in its mood's colour, today ringed. A missed day ends a run, so gaps stay gaps. With
+/// nothing written the washes, rules and dates still show the range waiting to be filled.
 struct TrendLine: View {
     let points: [TrendPoint]
     let range: TrendRange
@@ -16,11 +18,24 @@ struct TrendLine: View {
             let x = { (index: Int) in plotLeft + CGFloat(index) * step }
             let y = { (score: Double) in TrendMetrics.top + CGFloat((5 - score) / 4) * plotHeight }
             let label = Font.system(size: TrendMetrics.labelSize, weight: .medium)
+            let right = size.width - TrendMetrics.side
+
+            let bandTop = TrendMetrics.top - TrendMetrics.bandOverhang
+            let bandBottom = TrendMetrics.top + plotHeight + TrendMetrics.bandOverhang
+            context.drawLayer { layer in
+                layer.clip(to: Path(roundedRect: CGRect(x: plotLeft, y: bandTop, width: right - plotLeft, height: bandBottom - bandTop), cornerRadius: TrendMetrics.bandRadius))
+                for mood in Mood.allCases {
+                    let score = Double(mood.rawValue)
+                    let top = max(bandTop, y(score + 0.5))
+                    let bottom = min(bandBottom, y(score - 0.5))
+                    layer.fill(Path(CGRect(x: plotLeft, y: top, width: right - plotLeft, height: bottom - top)), with: .color(Theme.mood(mood).opacity(Theme.Opacity.band)))
+                }
+            }
 
             for mood in [Mood.great, .okay, .awful] {
                 var rule = Path()
                 rule.move(to: CGPoint(x: plotLeft, y: y(Double(mood.rawValue))))
-                rule.addLine(to: CGPoint(x: size.width - TrendMetrics.side, y: y(Double(mood.rawValue))))
+                rule.addLine(to: CGPoint(x: right, y: y(Double(mood.rawValue))))
                 context.stroke(rule, with: .color(Theme.hairline), style: StrokeStyle(lineWidth: Theme.Size.hairline, dash: mood == .okay ? TrendMetrics.dashes : []))
                 context.draw(
                     Text(mood.label).font(label).foregroundStyle(Theme.muted),

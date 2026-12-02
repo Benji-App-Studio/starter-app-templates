@@ -28,6 +28,16 @@ extension Theme {
         )
     }
 
+    /// The translucent body of a watercolour dab in a mood's colour.
+    static func dabFill(_ mood: Mood) -> Color {
+        Color(light: Hex.moodLight[mood.index], dark: Hex.moodDark[mood.index], lightAlpha: Hex.dabLight, darkAlpha: Hex.dabDark)
+    }
+
+    /// The pooled edge of a dab, where the pigment gathers as it dries.
+    static func dabEdge(_ mood: Mood) -> Color {
+        Color(light: Hex.moodLight[mood.index], dark: Hex.moodDark[mood.index], lightAlpha: Hex.dabEdgeLight, darkAlpha: Hex.dabEdgeDark)
+    }
+
     private static func blend(_ stops: [UInt32], at progress: Double) -> UInt32 {
         let position = Swift.min(1, Swift.max(0, progress)) * Double(stops.count - 1)
         let lower = Int(position.rounded(.down))

@@ -2,8 +2,10 @@ import StoreKit
 import SwiftData
 import SwiftUI
 
-/// The journal's own rows (the daily reminder and its hour, erasing data) above the rows every
-/// template keeps: Theme, Status, Restore, Manage subscription, Terms, Privacy, Rate, Contact, Version.
+/// Settings set on the journal page, not in a stock form: serif headings with ruled lines under
+/// them. The journal's own part leads with the daily reminder exactly as it will arrive, then its
+/// switch and hour; below come the rows every template keeps (Theme, Status, Restore, Manage
+/// subscription, Terms, Privacy, Rate, Contact, Version), erasing data, and debug tools.
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
@@ -24,78 +26,108 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var model = model
         let hour = reminders.hour(answer: model.answer("checkInTime"))
-        Form {
-            Section {
-                Toggle(isOn: $reminderOn) {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text("Daily reminder")
-                        Text(reminderDetail(hour: hour))
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.secondary)
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.section) {
+                PageHeader(title: "Settings")
+
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    SectionLabel(title: "Journal")
+                    ReminderPreview(hour: hour)
+                    VStack(alignment: .leading, spacing: 0) {
+                        SettingsLine(systemImage: reminders.isEnabled ? "bell" : "bell.slash") {
+                            Toggle(isOn: $reminderOn) {
+                                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                                    Text("Daily reminder")
+                                    Text(reminderDetail(hour: hour))
+                                        .font(Theme.Typeface.caption)
+                                        .foregroundStyle(Theme.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                            .tint(Theme.accent)
+                            .disabled(isTurningOn)
+                        }
+                        if reminders.isEnabled && reminders.access == .denied {
+                            SettingsRow(title: "Allow notifications in iOS Settings", systemImage: "gear", trailingImage: "arrow.up.right", action: openSystemSettings)
+                        }
+                        SettingsRow(title: "Reminder time", systemImage: "clock", value: DayKey.hour(hour), trailingImage: "chevron.right") {
+                            showsReminderTime = true
+                        }
                     }
                 }
-                .disabled(isTurningOn)
-                if reminders.isEnabled && reminders.access == .denied {
-                    Button("Allow notifications in iOS Settings", systemImage: "bell.slash", action: openSystemSettings)
-                }
-                Button { showsReminderTime = true } label: {
-                    LabeledContent("Reminder time", value: DayKey.hour(hour))
-                }
-            } header: {
-                VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    Text("Settings")
-                        .font(Theme.Typeface.title)
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    Text("Journal")
-                }
-                .textCase(nil)
-            }
 
-            Section("Appearance") {
-                Picker("Theme", selection: $model.appearance) {
-                    ForEach(Appearance.allCases) { Text($0.title).tag($0) }
-                }
-            }
-
-            Section("Subscription") {
-                LabeledContent("Status", value: model.entitled ? "Active" : "Not subscribed")
-                Button(store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise", action: restore)
-                    .disabled(store.isWorking)
-                Button("Manage subscription", systemImage: "creditcard") { showsManage = true }
-            }
-
-            Section("About") {
-                Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
-                Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
-                Button("Rate the app", systemImage: "star") { requestReview() }
-                Button("Contact us", systemImage: "envelope", action: contact)
-                LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
-            }
-
-            Section("Data") {
-                Button("Erase all check-ins", systemImage: "eraser", role: .destructive) { confirmsErase = true }
-                    .confirmationDialog("Erase every check-in?", isPresented: $confirmsErase, titleVisibility: .visible) {
-                        Button("Erase", role: .destructive, action: eraseAll)
-                    } message: {
-                        Text("All moods, tags and notes on this device are deleted. This cannot be undone.")
+                SettingsGroup(title: "Appearance") {
+                    SettingsLine(systemImage: "circle.lefthalf.filled") {
+                        HStack(spacing: Theme.Spacing.xs) {
+                            Text("Theme")
+                                .accessibilityHidden(true)
+                            Spacer(minLength: Theme.Spacing.xs)
+                            // A menu with its own label, so the value and its symbol end on the same
+                            // right edge as every other row's value (a menu Picker pads itself inward).
+                            Menu {
+                                Picker("Theme", selection: $model.appearance) {
+                                    ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                                }
+                            } label: {
+                                HStack(spacing: Theme.Spacing.xs) {
+                                    Text(model.appearance.title)
+                                        .font(Theme.Typeface.callout)
+                                        .foregroundStyle(Theme.secondary)
+                                        .lineLimit(1)
+                                    Image(systemName: "chevron.up.chevron.down")
+                                        .font(Theme.Typeface.caption.weight(.semibold))
+                                        .foregroundStyle(Theme.muted)
+                                }
+                                .frame(minHeight: Theme.Size.tapTarget)
+                                .contentShape(.rect)
+                            }
+                            .accessibilityLabel("Theme")
+                            .accessibilityValue(model.appearance.title)
+                        }
                     }
-            }
+                }
 
-            #if DEBUG
-            Section("Development") {
-                Button("Load sample data", systemImage: "square.grid.3x3") { SampleData.load(into: context) }
-                Button("Reset app", systemImage: "arrow.counterclockwise", role: .destructive) { confirmsReset = true }
-                    .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
-                        Button("Reset", role: .destructive, action: reset)
-                    } message: {
-                        Text("Clears onboarding and the mock subscription. Your check-ins stay.")
-                    }
+                SettingsGroup(title: "Subscription") {
+                    SettingsValue(title: "Status", systemImage: "checkmark.seal", value: model.entitled ? "Active" : "Not subscribed")
+                    SettingsRow(title: store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise", action: restore)
+                        .disabled(store.isWorking)
+                    SettingsRow(title: "Manage subscription", systemImage: "creditcard", trailingImage: "chevron.right") { showsManage = true }
+                }
+
+                SettingsGroup(title: "About") {
+                    SettingsRow(title: "Terms of use", systemImage: "doc.text", trailingImage: "arrow.up.right") { openURL(AppConfig.termsURL) }
+                    SettingsRow(title: "Privacy policy", systemImage: "hand.raised", trailingImage: "arrow.up.right") { openURL(AppConfig.privacyURL) }
+                    SettingsRow(title: "Rate the app", systemImage: "star") { requestReview() }
+                    SettingsRow(title: "Contact us", systemImage: "envelope", trailingImage: "arrow.up.right", action: contact)
+                    SettingsValue(title: "Version", systemImage: "info.circle", value: "\(AppConfig.version) (\(AppConfig.build))")
+                }
+
+                SettingsGroup(title: "Data") {
+                    SettingsRow(title: "Erase all check-ins", systemImage: "eraser", isDestructive: true) { confirmsErase = true }
+                        .confirmationDialog("Erase every check-in?", isPresented: $confirmsErase, titleVisibility: .visible) {
+                            Button("Erase", role: .destructive, action: eraseAll)
+                        } message: {
+                            Text("All moods, tags and notes on this device are deleted. This cannot be undone.")
+                        }
+                }
+
+                #if DEBUG
+                SettingsGroup(title: "Development") {
+                    SettingsRow(title: "Load sample data", systemImage: "square.grid.3x3") { SampleData.load(into: context) }
+                    SettingsRow(title: "Reset app", systemImage: "arrow.counterclockwise", isDestructive: true) { confirmsReset = true }
+                        .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                            Button("Reset", role: .destructive, action: reset)
+                        } message: {
+                            Text("Clears onboarding and the mock subscription. Your check-ins stay.")
+                        }
+                }
+                #endif
             }
-            #endif
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.md)
+            .padding(.bottom, Theme.Spacing.page)
         }
-        .foregroundStyle(Theme.ink)
-        .scrollContentBackground(.hidden)
+        .scrollEdgeEffectStyle(.hard, for: .top)
         .background(Theme.paper)
         .onAppear { reminderOn = reminders.isEnabled }
         .task { await reminders.refreshAccess() }

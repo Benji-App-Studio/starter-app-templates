@@ -1,8 +1,9 @@
 import SwiftData
 import SwiftUI
 
-/// What the days add up to: the mood line, the average and streak, the mix of moods, and which
-/// tags travel with the good days and the hard ones.
+/// What the days add up to: the mood line over its five mood washes, the average and streak, the
+/// mix of moods, and which tags travel with the good days and the hard ones. The page keeps this
+/// shape from the first day; nothing is replaced by a placeholder.
 struct TrendsView: View {
     @Binding var tab: AppTab
 
@@ -15,27 +16,21 @@ struct TrendsView: View {
         let inRange = checkIns.filter { $0.day >= from && $0.day <= today }
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                PageHeader(overline: inRange.count >= 2 ? "\(inRange.count) of the last \(range.days) days" : nil, title: "Trends")
-                Picker("Range", selection: $range) {
-                    ForEach(TrendRange.allCases) { Text($0.label).tag($0) }
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    PageHeader(overline: "\(inRange.count) of the last \(range.days) days written", title: "Trends")
+                    RangeSwitch(selection: $range)
                 }
-                .pickerStyle(.segmented)
 
-                Group {
-                    if inRange.count < 2 {
-                        TrendsEmptyState(range: range) { tab = .today }
-                    } else {
-                        TrendsContent(checkIns: inRange, allDays: checkIns.map(\.day), range: range, today: today)
-                    }
-                }
-                .id(range)
-                .transition(.opacity)
+                TrendsContent(checkIns: inRange, allDays: checkIns.map(\.day), range: range, today: today) { tab = .today }
+                    .id(range)
+                    .transition(.opacity)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.md)
             .padding(.bottom, Theme.Spacing.page)
             .animation(Motion.step, value: range)
         }
+        .scrollEdgeEffectStyle(.hard, for: .top)
         .background(Theme.paper)
         .sensoryFeedback(.selection, trigger: range)
     }

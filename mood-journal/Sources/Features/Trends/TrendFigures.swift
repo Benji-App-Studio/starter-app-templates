@@ -1,24 +1,36 @@
 import SwiftUI
 
 /// The average mood and the streak, side by side as plain figures on the page (stacked at
-/// accessibility text sizes).
+/// accessibility text sizes). With nothing written yet the average waits as a blank dab.
 struct TrendFigures: View {
-    let average: Double
+    /// Nil when the range has no days written.
+    let average: Double?
     let streak: Int
     let best: Int
 
     var body: some View {
-        let mood = Mood(average: average)
         AdaptiveStack(verticalAlignment: .top, spacing: Theme.Spacing.md) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                MoodFace(progress: mood.progress, size: Theme.Size.smallFace)
-                Text(mood.label)
-                    .font(Theme.Typeface.heading)
-                    .foregroundStyle(Theme.ink)
-                Text("Average \(average.formatted(.number.precision(.fractionLength(1)))) of 5")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
-                    .monospacedDigit()
+                if let average {
+                    let mood = Mood(average: average)
+                    MoodFace(progress: mood.progress, size: Theme.Size.smallFace)
+                    Text(mood.label)
+                        .font(Theme.Typeface.heading)
+                        .foregroundStyle(Theme.ink)
+                    Text("Average \(average.formatted(.number.precision(.fractionLength(1)))) of 5")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.secondary)
+                        .monospacedDigit()
+                } else {
+                    DayDab(mood: nil, seed: streak + best)
+                        .frame(width: Theme.Size.smallFace, height: Theme.Size.smallFace)
+                    Text("No average yet")
+                        .font(Theme.Typeface.heading)
+                        .foregroundStyle(Theme.ink)
+                    Text("It appears with the first day")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.secondary)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)

@@ -1,8 +1,9 @@
 import SwiftData
 import SwiftUI
 
-/// The year in pixels, then that year's days as journal entries, newest first. A day removed from
-/// its sheet leaves an Undo line above the tab bar for a few seconds.
+/// The year in pixels, then that year's days as journal entries under month headings, newest first.
+/// While today is blank its slot leads the page, above the year, as the way to write it. A day removed from its
+/// sheet leaves an Undo line above the tab bar for a few seconds.
 struct JournalView: View {
     @Binding var tab: AppTab
 
@@ -26,6 +27,22 @@ struct JournalView: View {
                     YearSwitcher(year: $year, currentYear: currentYear)
                 }
 
+                if year == currentYear && !entries.contains(where: { $0.day == today }) {
+                    BlankDayRow(
+                        day: today,
+                        title: "Write today",
+                        detail: entries.isEmpty
+                            ? "Your first check-in becomes the first colored square"
+                            : "\(DayKey.long(today)) is still blank",
+                        action: { tab = .today }
+                    )
+                } else if entries.isEmpty {
+                    BlankDayRow(
+                        day: DayKey.key(year: year, month: 1, day: 1),
+                        title: "Nothing written in \(String(year))",
+                        detail: "Tap a square below to add a day from memory"
+                    )
+                }
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     YearPixels(
                         year: year,
@@ -36,18 +53,20 @@ struct JournalView: View {
                     MoodLegend()
                 }
 
-                if entries.isEmpty {
-                    JournalEmptyState(year: year, isCurrentYear: year == currentYear) { tab = .today }
-                } else {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        SectionLabel(title: "Entries")
-                        LazyVStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                            ForEach(entries) { entry in
-                                Button { openDay = DayRoute(day: entry.day) } label: {
-                                    EntryRow(checkIn: entry)
+                VStack(alignment: .leading, spacing: Theme.Spacing.section) {
+                    LazyVStack(alignment: .leading, spacing: Theme.Spacing.section) {
+                        ForEach(EntryMonth.group(entries)) { month in
+                            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                                MonthHeading(month: month)
+                                VStack(alignment: .leading, spacing: 0) {
+                                    ForEach(month.entries) { entry in
+                                        Button { openDay = DayRoute(day: entry.day) } label: {
+                                            EntryRow(checkIn: entry)
+                                        }
+                                        .buttonStyle(PressStyle())
+                                        .accessibilityHint("Opens this day")
+                                    }
                                 }
-                                .buttonStyle(PressStyle())
-                                .accessibilityHint("Opens this day")
                             }
                         }
                     }
@@ -57,6 +76,7 @@ struct JournalView: View {
             .padding(.top, Theme.Spacing.md)
             .padding(.bottom, Theme.Spacing.page)
         }
+        .scrollEdgeEffectStyle(.hard, for: .top)
         .background(Theme.paper)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if let removed {

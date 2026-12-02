@@ -8,7 +8,7 @@ struct PixelGrid {
 
     init(width: CGFloat) {
         self.width = width
-        cell = max(1, (width - PixelMetrics.rowLabels - PixelMetrics.gap * 11) / 12)
+        cell = max(1, (width - PixelMetrics.rowLabels - PixelMetrics.trailingInset - PixelMetrics.gap * 11) / 12)
         height = PixelMetrics.header + 31 * (cell + PixelMetrics.gap)
     }
 

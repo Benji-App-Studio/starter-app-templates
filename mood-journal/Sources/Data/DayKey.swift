@@ -55,11 +55,39 @@ enum DayKey {
         date(from: key).formatted(.dateTime.weekday(.abbreviated))
     }
 
+    /// "T"
+    static func weekdayInitial(_ key: String) -> String {
+        date(from: key).formatted(.dateTime.weekday(.narrow))
+    }
+
     /// "Today", "Yesterday" or the long date.
     static func relative(_ key: String) -> String {
         if key == today { return "Today" }
         if key == adding(-1, to: today) { return "Yesterday" }
         return long(key)
+    }
+
+    /// The day of the month, 1–31.
+    static func dayOfMonth(_ key: String) -> Int {
+        Int(key.suffix(2)) ?? 1
+    }
+
+    /// A number that is the same for a day every time, so its watercolour dab keeps its shape.
+    static func seed(_ key: String) -> Int {
+        key.split(separator: "-").compactMap { Int($0) }.reduce(0) { $0 * 37 + $1 }
+    }
+
+    /// "November" for a `yyyy-MM` month.
+    static func monthName(_ month: String) -> String {
+        date(from: "\(month)-01").formatted(.dateTime.month(.wide))
+    }
+
+    /// The seven days of the week that holds `key`, starting on the calendar's first weekday.
+    static func week(of key: String, calendar: Calendar = .current) -> [String] {
+        let weekday = calendar.component(.weekday, from: date(from: key, calendar: calendar))
+        let offset = (weekday - calendar.firstWeekday + 7) % 7
+        let start = adding(-offset, to: key, calendar: calendar)
+        return (0..<7).map { adding($0, to: start, calendar: calendar) }
     }
 
     /// "8:00 PM" for an hour of the day.

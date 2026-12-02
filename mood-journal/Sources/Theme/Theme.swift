@@ -20,6 +20,8 @@ enum Theme {
     static let hairline = Color(light: 0x2A2320, dark: 0xF3ECE5, lightAlpha: 0.1, darkAlpha: 0.15)
     /// Days that were not written: a quiet square in the year grid.
     static let emptyDay = Color(light: 0x2A2320, dark: 0xF3ECE5, lightAlpha: 0.08, darkAlpha: 0.11)
+    /// Erasing data: a brick red that keeps 4.5:1 on both papers. Only on destructive rows.
+    static let danger = Color(light: 0xA63D2C, dark: 0xE8907F)
 
     /// The streak plant.
     static let leaf = Color(light: 0x6E9B6A, dark: 0x86AE80)
@@ -47,8 +49,8 @@ enum Theme {
         static let emptyBar = 0.25
         /// The secondary button's outline.
         static let outline = 0.2
-        /// The dashed line in the empty Trends drawing.
-        static let sketch = 0.5
+        /// The five faint mood bands behind the mood line.
+        static let band = 0.09
     }
 
     /// Paper, wide margins and soft serif headings. All spacing is on an 8 pt grid with 4 pt steps.
@@ -87,11 +89,19 @@ enum Theme {
         static let selectedStroke: CGFloat = 1.5
         static let streakBar: CGFloat = 6
         static let mixBar: CGFloat = 10
-        /// Width of the single action under an empty state.
-        static let emptyAction: CGFloat = 220
-        /// The drawings above the Journal and Trends empty states.
-        static let journalDrawing = CGSize(width: 128, height: 96)
-        static let trendDrawing = CGSize(width: 128, height: 76)
+        /// A day painted in its mood: beside a journal entry, a blank day, and in the week strip.
+        static let dab: CGFloat = 44
+        static let weekDab: CGFloat = 32
+        /// The pooled edge of a watercolour dab, and the dashes of a blank one.
+        static let dabEdge: CGFloat = 1.2
+        static let dabDash: [CGFloat] = [3, 3]
+        /// The small ink dot under today in the week strip.
+        static let todayDot: CGFloat = 4
+        /// A month's mood strip in the Journal, and a tag's frequency bar in Trends.
+        static let monthStrip: CGFloat = 6
+        static let tagBar: CGFloat = 4
+        /// The symbol column of a Settings row, scaled with Dynamic Type.
+        static let settingsSymbol: CGFloat = 28
         static let noteMinLines = 4
         /// The note's character count appears once this close to the limit.
         static let noteCountFrom = 200
@@ -103,9 +113,15 @@ enum Theme {
     /// Newsreader carries the journal's voice: headings, mood words, the person's own words.
     /// Controls, labels and numbers in rows stay in SF so the chrome is quiet.
     enum Typeface {
+        /// Screen titles: Today's question, Journal, Trends, Settings.
+        static let page = Font.custom(FontName.medium, size: 36, relativeTo: .largeTitle)
         static let display = Font.custom(FontName.medium, size: 40, relativeTo: .largeTitle)
         static let title = Font.custom(FontName.medium, size: 30, relativeTo: .title)
         static let heading = Font.custom(FontName.medium, size: 22, relativeTo: .title2)
+        /// Section headings on every page, and the day number on a journal entry's dab.
+        static let section = Font.custom(FontName.medium, size: 20, relativeTo: .title3)
+        /// The day number inside a week-strip dab.
+        static let dayNumber = Font.custom(FontName.medium, size: 15, relativeTo: .subheadline)
         static let journal = Font.custom(FontName.regular, size: 19, relativeTo: .body)
         static let journalSmall = Font.custom(FontName.regular, size: 17, relativeTo: .body)
         /// Prompts and answered onboarding lines: the journal asking, not the person writing.
@@ -140,5 +156,10 @@ enum Theme {
         static let washLight = 0.17
         static let washDark = 0.2
         static let faceInk = 0.55
+        /// A watercolour dab: a translucent fill with a stronger pooled edge, like pigment drying.
+        static let dabLight = 0.4
+        static let dabDark = 0.5
+        static let dabEdgeLight = 0.85
+        static let dabEdgeDark = 0.9
     }
 }

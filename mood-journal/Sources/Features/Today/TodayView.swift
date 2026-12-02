@@ -1,8 +1,9 @@
 import SwiftData
 import SwiftUI
 
-/// Today: slide to the mood (the whole page takes on a faint wash of it), name what shaped it,
-/// write a line. Once saved, the day reads back as a page with the streak plant.
+/// Today: the week so far as seven dabs of paint, then slide to the mood (the whole page takes on a
+/// faint wash of it), name what shaped it, write a line. Once saved, today's dab fills with the mood
+/// and the day reads back as a page with the streak plant.
 struct TodayView: View {
     @Binding var tab: AppTab
 
@@ -18,7 +19,10 @@ struct TodayView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                    PageHeader(overline: DayKey.long(today), title: title(for: showsPage ? saved : nil))
+                    VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                        PageHeader(overline: DayKey.long(today), title: title(for: showsPage ? saved : nil))
+                        WeekStrip(today: today, moods: weekMoods(today: today))
+                    }
                     if let saved, showsPage {
                         SavedDayView(
                             checkIn: saved,
@@ -48,6 +52,7 @@ struct TodayView: View {
                 .id(Self.top)
             }
             .scrollDismissesKeyboard(.interactively)
+            .scrollEdgeEffectStyle(.hard, for: .top)
             .sensoryFeedback(.success, trigger: saved?.updatedAt)
             .background { MoodWash(mood: showsPage ? saved?.mood : editorWash).ignoresSafeArea() }
         }
@@ -58,6 +63,15 @@ struct TodayView: View {
     private func title(for saved: CheckIn?) -> String {
         guard let saved else { return "How are you today?" }
         return "A \(saved.mood.label.lowercased()) day"
+    }
+
+    /// Saved moods for this week's days only.
+    private func weekMoods(today: String) -> [String: Mood] {
+        let week = Set(DayKey.week(of: today))
+        return Dictionary(
+            checkIns.filter { week.contains($0.day) }.map { ($0.day, $0.mood) },
+            uniquingKeysWith: { first, _ in first }
+        )
     }
 
     private func edit() {
