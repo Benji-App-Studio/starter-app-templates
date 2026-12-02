@@ -10,7 +10,7 @@ look is the opposite: each template is designed on its own (see `DESIGN-SWIFT.md
 cp -R base <niche>                       # e.g. habit-tracker
 cd <niche>
 # rename the target in project.yml (name + target), StarterApp.swift → <AppName>App.swift
-scripts/rebrand.sh --name "<App Name>" --bundle com.example.<niche-no-dashes> --accent "#RRGGBB"
+scripts/rebrand.sh --name "<App Name>" --bundle com.example.<niche-no-dashes> --accent "#RRGGBB"   # writes Config/App.xcconfig
 xcodegen generate                        # regenerate the committed .xcodeproj
 scripts/check.sh
 ```
@@ -21,7 +21,8 @@ The bundle id stays under `com.example.` in the repo; the buyer runs the rebrand
 
 ```
 project.yml, <AppName>.xcodeproj
-Config/                 App.xcconfig (display name), Secrets.example.xcconfig (RevenueCat key)
+Config/                 App.xcconfig (the one setup file: name, bundle id, team, links, accent),
+                        Secrets.example.xcconfig (RevenueCat key)
 Sources/
   <AppName>App.swift    entry, model container, environment
   RootView.swift        onboarding → paywall → app
@@ -46,7 +47,8 @@ Do not add top-level folders. Do not move code between these folders.
 - `Sources/Data/` — the niche's SwiftData models; register them in the app's `modelContainer`.
 - `Sources/Theme/` — palette (light and dark), type scale, fonts, motion tempo.
 - Onboarding and paywall views — designed per niche, within the behaviour rules below.
-- `project.yml` — Info.plist keys and capabilities the niche needs (background audio, fonts).
+- `project.yml` — Info.plist keys and capabilities the niche needs (background audio, fonts). Identity
+  (name, bundle id, version, team, links, accent) is never hard-coded: it comes from `Config/App.xcconfig`.
 
 ## 4. What must stay
 

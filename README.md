@@ -35,8 +35,10 @@ template follows, so they all work the same way.
 Everything runs without any keys: the paywall uses a built-in mock purchase so you can click through
 the whole app. Each app's README covers the rest:
 
-1. **Rebrand**: `scripts/rebrand.sh --name "Your App" --bundle com.you.yourapp --accent "#RRGGBB"`,
-   then paste the AI rebrand prompt from the README into Claude Code, Cursor or Codex.
+1. **Make it yours**: every app has one setup file, `Config/App.xcconfig` (name, bundle id, Apple team,
+   support email, Terms and Privacy links, accent colours). Edit it, or run
+   `scripts/rebrand.sh --name "Your App" --bundle com.you.yourapp --accent "#RRGGBB"`, then paste the
+   AI prompt from the README into Claude Code, Cursor or Codex.
 2. **Charge**: create the products and the `pro` entitlement in RevenueCat, copy
    `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` and add your public iOS key.
 3. **Ship**: set your team in Signing & Capabilities, archive, upload to App Store Connect and follow
