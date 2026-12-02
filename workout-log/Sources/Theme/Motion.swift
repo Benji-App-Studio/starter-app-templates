@@ -26,11 +26,19 @@ enum Motion {
     /// The onboarding plan build: two rows checked over 1.2 s while the routines are written.
     static let planBuildInterval = Duration.milliseconds(600)
 
+    /// How far new content rises while it fades in.
+    static let rise: CGFloat = 8
+    /// The keyboard's Next waits this long after scrolling, so a row the lazy table had not built yet
+    /// exists before it takes focus.
+    static let focusHandoff = Duration.milliseconds(60)
+    /// A rest that ended longer ago than this (the app was away) closes quietly, without "Go".
+    static let restStale: TimeInterval = 3
+
     /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
         reduceMotion
             ? .opacity
-            : .asymmetric(insertion: .opacity.combined(with: .offset(y: 8)), removal: .opacity)
+            : .asymmetric(insertion: .opacity.combined(with: .offset(y: rise)), removal: .opacity)
     }
 
     /// The rest panel comes up from the bottom edge; under Reduce Motion it only fades.

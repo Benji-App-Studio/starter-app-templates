@@ -10,11 +10,11 @@ struct SettingsLabel: View {
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
             Image(systemName: symbol)
-                .font(.body)
+                .font(Theme.Icon.row)
                 .foregroundStyle(isDestructive ? Theme.danger : Theme.muted)
                 .frame(width: Theme.Size.iconCell)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs / 2) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.hair) {
                 Text(title)
                     .font(Theme.Typeface.body)
                     .foregroundStyle(isDestructive ? Theme.danger : Theme.ink)

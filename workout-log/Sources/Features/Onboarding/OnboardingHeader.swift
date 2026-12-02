@@ -10,7 +10,7 @@ struct OnboardingHeader: View {
         HStack(spacing: Theme.Spacing.sm) {
             Button("Back", systemImage: "chevron.left", action: onBack)
                 .labelStyle(.iconOnly)
-                .font(.body.weight(.semibold))
+                .font(Theme.Icon.bar)
                 .foregroundStyle(Theme.ink)
                 .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                 .contentShape(.rect)

@@ -6,18 +6,19 @@ struct SessionRow: View {
     let units: WeightUnit
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
+        AdaptiveRow {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(workout.name)
                     .font(Theme.Typeface.heading)
                     .foregroundStyle(Theme.ink)
-                    .lineLimit(1)
+                    .lineLimit(2)
                 Text("\(Formats.relativeDate(workout.startedAt)), \(Formats.duration(workout.duration)), \(Formats.count(workout.completedSets.count, "set"))")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
-                    .lineLimit(1)
+                    .lineLimit(2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+        } trailing: {
             VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
                 Text(Formats.volume(workout.volumeKg, units))
                     .font(Theme.Typeface.numeralSmall)

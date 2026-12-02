@@ -16,13 +16,14 @@ struct SecondaryButton: View {
                 }
                 Text(title)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                    .minimumScaleFactor(Theme.Fit.button)
             }
             .font(Theme.Typeface.button)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             .foregroundStyle(Theme.ink)
             .padding(.horizontal, Theme.Spacing.md)
             .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.primaryButton)
+            .frame(minHeight: Theme.Size.primaryButton)
             .background(Theme.raised, in: .rect(cornerRadius: Theme.Radius.table))
             .opacity(isEnabled ? 1 : Theme.Opacity.disabled)
         }

@@ -10,6 +10,7 @@ struct WorkoutDetailView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query private var customExercises: [CustomExercise]
     @State private var shownVolume: Double = 0
     @State private var confirmsDelete = false
@@ -99,9 +100,9 @@ struct WorkoutDetailView: View {
         .onAppear(perform: showVolume)
     }
 
-    /// The saved screen counts the volume up once; anywhere else it is simply shown.
+    /// The saved screen counts the volume up once; anywhere else, or under Reduce Motion, it is simply shown.
     private func showVolume() {
-        guard celebrate else {
+        guard celebrate, !reduceMotion else {
             shownVolume = workout.volumeKg
             return
         }

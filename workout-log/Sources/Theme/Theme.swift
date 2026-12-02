@@ -5,7 +5,8 @@ import SwiftUI
 /// matters on a screen, and a red kept for personal records. Dark is designed first; light is
 /// concrete with the amber darkened so it reads as text.
 enum Theme {
-    static let accent = Color(light: 0xB9740F, dark: 0xF2A93B)
+    /// Chalk amber, set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK). Everything amber reads this.
+    static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
     /// Text and marks on an amber fill: near-black in both modes (white on amber is under 4.5:1).
     static let onAccent = Color(light: 0x0F1012, dark: 0x0F1012)
     static let background = Color(light: 0xF1F1EF, dark: 0x0F1012)
@@ -23,11 +24,13 @@ enum Theme {
     static let onRecord = Color(light: 0xFFFFFF, dark: 0x0F1012)
     static let danger = Color(light: 0xD13438, dark: 0xE5484D)
     /// A checked set's row, a selected chip or plan: amber at low strength.
-    static let accentTint = Color(light: 0xF2A93B, dark: 0xF2A93B).opacity(0.18)
+    static let accentTint = accent.opacity(Opacity.tint)
     /// Past weeks on the volume chart.
     static let chartQuiet = Color(light: 0xC9C9C3, dark: 0x3A3D44)
 
     enum Spacing {
+        /// Vertical padding inside the small badges (PR, Save 77%) and between a title and its detail line.
+        static let hair: CGFloat = 2
         static let xxs: CGFloat = 4
         static let xs: CGFloat = 8
         static let sm: CGFloat = 12
@@ -95,12 +98,47 @@ enum Theme {
         static let disabled: Double = 0.4
         /// A checked set's numbers sit back a little.
         static let done: Double = 0.6
+        /// Amber at low strength under a checked row, a selected chip or plan.
+        static let tint: Double = 0.18
+    }
+
+    /// How far a one-line number or label may shrink before it would wrap or clip.
+    enum Fit {
+        /// Hero numbers and stat values.
+        static let number: CGFloat = 0.5
+        /// The number inside a set-table field.
+        static let field: CGFloat = 0.6
+        /// Column labels and the paywall links row.
+        static let label: CGFloat = 0.7
+        /// Button titles.
+        static let button: CGFloat = 0.75
+        /// Chip titles and plan-table values.
+        static let chip: CGFloat = 0.8
     }
 
     enum Line {
         static let hairline: CGFloat = 1
         static let chart: CGFloat = 2.5
         static let dash: [CGFloat] = [4, 4]
+    }
+
+    /// SF Symbol weights, on text styles so the glyphs scale with Dynamic Type next to their labels.
+    enum Icon {
+        /// Disclosure chevrons at the end of a row.
+        static let chevron = Font.footnote.weight(.semibold)
+        /// Small glyphs inside a cell: play, remove, the plan check.
+        static let cell = Font.footnote.weight(.bold)
+        /// The − and + of a stepper and the plan-table check.
+        static let step = Font.caption.weight(.bold)
+        /// The set check, the one glyph that should read from arm's length.
+        static let check = Font.body.weight(.bold)
+        /// Back, options and other bar glyphs.
+        static let bar = Font.body.weight(.semibold)
+        /// Leading glyphs of settings and benefit rows.
+        static let row = Font.body
+        /// The add button beside a screen title and the picker's check boxes.
+        static let large = Font.title3.weight(.semibold)
+        static let box = Font.title3
     }
 
     enum Typeface {

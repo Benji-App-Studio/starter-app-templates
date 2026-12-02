@@ -39,7 +39,7 @@ struct WeekRing: View {
                             .foregroundStyle(Theme.muted)
                     }
                     .lineLimit(1)
-                    .minimumScaleFactor(0.5)
+                    .minimumScaleFactor(Theme.Fit.number)
                     .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                     Text(reached ? "Goal reached" : "This week")
                         .font(Theme.Typeface.label)

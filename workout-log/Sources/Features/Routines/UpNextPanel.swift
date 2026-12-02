@@ -19,7 +19,7 @@ struct UpNextPanel: View {
                     Text(RoutineMeta.line(routine))
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
-                        .lineLimit(1)
+                        .lineLimit(2)
                 }
                 PrimaryButton(title: "Start \(routine.name)", systemImage: "play.fill", action: onStart)
             }

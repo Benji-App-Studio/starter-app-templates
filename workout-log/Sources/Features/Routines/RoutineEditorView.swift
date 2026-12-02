@@ -2,7 +2,9 @@ import SwiftData
 import SwiftUI
 
 /// New or edit routine: a big name field, the exercises in the order you do them with target sets,
-/// "Add exercises" pinned at the bottom, and delete at the end. Saved all at once.
+/// "Add exercises" pinned at the bottom, and delete at the end. Saved all at once. While Save is off a
+/// line under the name says why; once anything changed, Back becomes Cancel and asks before the
+/// changes go.
 struct RoutineEditorView: View {
     let routine: Routine?
 
@@ -11,10 +13,16 @@ struct RoutineEditorView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query private var customExercises: [CustomExercise]
     @State private var draft = RoutineDraft()
+    @State private var original = RoutineDraft()
     @State private var loaded = false
     @State private var showsPicker = false
     @State private var confirmsDelete = false
+    @State private var confirmsCancel = false
+    @State private var saveFailed = false
     @FocusState private var nameFocused: Bool
+    @FocusState private var setsFocus: String?
+
+    private var hasChanges: Bool { loaded && draft != original }
 
     var body: some View {
         let index = ExerciseIndex(custom: customExercises)
@@ -29,23 +37,37 @@ struct RoutineEditorView: View {
                         .foregroundStyle(Theme.ink)
                         .focused($nameFocused)
                         .submitLabel(.done)
+                        .onSubmit { nameFocused = false }
                         .onChange(of: draft.name) { _, new in
                             if new.count > TrainingOptions.routineNameLimit { draft.name = String(new.prefix(TrainingOptions.routineNameLimit)) }
                         }
                         .padding(.vertical, Theme.Spacing.xs)
                     TableDivider()
-                    if !draft.items.isEmpty {
+                    if let missing = draft.missing, hasChanges || routine != nil {
+                        Text(missing)
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.muted)
+                            .transition(.opacity)
+                    } else if !draft.items.isEmpty {
                         Text("\(Formats.count(draft.items.count, "exercise")), \(Formats.count(draft.setCount, "set"))")
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.muted)
                             .contentTransition(.numericText())
                     }
+                    if saveFailed {
+                        Text("The routine was not saved. Try Save again; if it keeps failing, restart the app.")
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.danger)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
 
                 if draft.items.isEmpty {
-                    Text("Add the exercises in the order you do them. Three sets each to start.")
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.muted)
+                    EmptyState(
+                        mark: .rack,
+                        title: "No exercises yet",
+                        message: "Add them in the order you do them, with Add exercises below. Three sets each to start."
+                    )
                 } else {
                     TablePanel {
                         ForEach(draft.items.enumerated(), id: \.element.id) { offset, item in
@@ -54,6 +76,7 @@ struct RoutineEditorView: View {
                                 number: offset + 1,
                                 info: index.info(item.exerciseID),
                                 targetSets: item.targetSets,
+                                focus: $setsFocus,
                                 onSetsChange: { sets in setSets(sets, for: item.exerciseID) },
                                 onRemove: { remove(item.exerciseID) }
                             )
@@ -78,6 +101,7 @@ struct RoutineEditorView: View {
             .padding(.top, Theme.Spacing.xs)
             .padding(.bottom, Theme.Spacing.section)
             .animation(reduceMotion ? nil : Motion.step, value: draft.items)
+            .animation(reduceMotion ? nil : Motion.step, value: draft.missing)
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Theme.background)
@@ -88,12 +112,33 @@ struct RoutineEditorView: View {
                 .background(Theme.background)
         }
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(hasChanges)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            if hasChanges {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { confirmsCancel = true }
+                        .font(Theme.Typeface.label)
+                        .foregroundStyle(Theme.ink)
+                        .confirmationDialog("Discard your changes?", isPresented: $confirmsCancel, titleVisibility: .visible) {
+                            Button("Discard changes", role: .destructive) { dismiss() }
+                            Button("Keep editing", role: .cancel) {}
+                        } message: {
+                            Text(routine == nil ? "This routine has not been saved." : "The routine keeps its last saved version.")
+                        }
+                }
+            }
+            ToolbarItem(placement: .confirmationAction) {
                 Button("Save", action: save)
                     .font(Theme.Typeface.label)
                     .foregroundStyle(draft.canSave ? Theme.accent : Theme.muted)
                     .disabled(!draft.canSave)
+            }
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Next", action: nextSetsField)
+                    .disabled(nextField(after: setsFocus) == nil)
+                Button("Done", action: closeKeyboard)
+                    .bold()
             }
         }
         .sheet(isPresented: $showsPicker) {
@@ -106,12 +151,28 @@ struct RoutineEditorView: View {
 
     private func load() {
         guard !loaded else { return }
-        loaded = true
         if let routine {
             draft = RoutineDraft(routine)
         } else {
             nameFocused = true
         }
+        original = draft
+        loaded = true
+    }
+
+    private func nextField(after id: String?) -> String? {
+        guard let id, let position = draft.items.firstIndex(where: { $0.exerciseID == id }),
+              position + 1 < draft.items.count else { return nil }
+        return draft.items[position + 1].exerciseID
+    }
+
+    private func closeKeyboard() {
+        setsFocus = nil
+        nameFocused = false
+    }
+
+    private func nextSetsField() {
+        setsFocus = nextField(after: setsFocus)
     }
 
     private func setSets(_ sets: Int, for id: String) {
@@ -125,7 +186,10 @@ struct RoutineEditorView: View {
 
     private func save() {
         guard draft.canSave else { return }
-        RoutineActions.save(draft, to: routine, in: context)
+        guard RoutineActions.save(draft, to: routine, in: context) else {
+            saveFailed = true
+            return
+        }
         dismiss()
     }
 

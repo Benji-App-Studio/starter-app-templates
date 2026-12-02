@@ -5,13 +5,16 @@ struct RecordsPane: View {
     let records: [ExerciseRecord]
     let index: ExerciseIndex
     let units: WeightUnit
+    let onStart: () -> Void
 
     var body: some View {
         if records.isEmpty {
             EmptyState(
                 mark: .plates,
                 title: "No records yet",
-                message: "Your heaviest set of every exercise lands here. Finish a workout with weights to start."
+                message: "Your heaviest set of every exercise lands here. Finish a workout with weights to start.",
+                actionTitle: "Start a workout",
+                action: onStart
             )
             .padding(.horizontal, Theme.Spacing.gutter)
         } else {

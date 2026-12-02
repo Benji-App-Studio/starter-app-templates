@@ -22,8 +22,16 @@ private struct StartWorkoutAlert: ViewModifier {
                 Button("Discard and start new", role: .destructive) { replace(start) }
                 Button("Cancel", role: .cancel) { pending = nil }
             } message: { start in
-                Text("\(start.activeName) is still open. Finish it or discard it first.")
+                Text(message(for: start))
             }
+    }
+
+    private func message(for start: PendingStart) -> String {
+        let next = start.routine?.name ?? "an empty workout"
+        guard start.activeChecked > 0 else {
+            return "\(start.activeName) is still open with nothing checked off. Resume it, or discard it and start \(next)."
+        }
+        return "\(start.activeName) is still open with \(Formats.count(start.activeChecked, "checked set")). Resume and finish it to save them, or discard them and start \(next)."
     }
 
     private func resume() {

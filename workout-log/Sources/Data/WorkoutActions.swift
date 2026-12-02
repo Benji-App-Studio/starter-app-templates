@@ -63,14 +63,22 @@ enum WorkoutActions {
         try? context.save()
     }
 
-    /// Drops the rows never checked off, flags the records and closes the workout.
-    static func finish(_ workout: Workout, history: [Workout], in context: ModelContext) {
+    /// Drops the rows never checked off, flags the records and closes the workout. Returns false when
+    /// the store could not write it; the workout then stays open so nothing checked is lost.
+    @discardableResult
+    static func finish(_ workout: Workout, history: [Workout], in context: ModelContext) -> Bool {
         let unchecked = workout.sets.filter { !$0.completed }
         workout.sets.removeAll { !$0.completed }
         for set in unchecked { context.delete(set) }
         RecordMath.markRecords(on: workout, all: history)
         workout.finishedAt = .now
-        try? context.save()
+        do {
+            try context.save()
+            return true
+        } catch {
+            workout.finishedAt = nil
+            return false
+        }
     }
 
     static func delete(_ workout: Workout, in context: ModelContext) {

@@ -19,10 +19,11 @@ struct PrimaryButton: View {
                     }
                     Text(title)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.75)
+                        .minimumScaleFactor(Theme.Fit.button)
                         .contentTransition(.opacity)
                 }
                 .font(Theme.Typeface.button)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .opacity(isLoading ? 0 : 1)
                 if isLoading {
                     ProgressView()
@@ -31,7 +32,7 @@ struct PrimaryButton: View {
             }
             .padding(.horizontal, Theme.Spacing.md)
             .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.primaryButton)
+            .frame(minHeight: Theme.Size.primaryButton)
             .foregroundStyle(Theme.onAccent)
             .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.table))
             .opacity(isEnabled ? 1 : Theme.Opacity.disabled)

@@ -15,7 +15,7 @@ struct ChoiceChip: View {
                     .font(isNumber ? Theme.Typeface.numeralMedium : Theme.Typeface.heading)
                     .foregroundStyle(isSelected ? Theme.accent : Theme.ink)
                     .lineLimit(2)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(Theme.Fit.chip)
                 if let detail {
                     Text(detail)
                         .font(Theme.Typeface.caption)

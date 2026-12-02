@@ -28,7 +28,7 @@ struct PickerRow: View {
                         .foregroundStyle(Theme.muted)
                 } else {
                     Image(systemName: isSelected ? "checkmark.square.fill" : "square")
-                        .font(.title3)
+                        .font(Theme.Icon.box)
                         .foregroundStyle(isSelected ? Theme.accent : Theme.hairline)
                         .accessibilityHidden(true)
                 }

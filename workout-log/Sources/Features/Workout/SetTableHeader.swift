@@ -14,7 +14,7 @@ struct SetTableHeader: View {
         .font(Theme.Typeface.column)
         .foregroundStyle(Theme.muted)
         .lineLimit(1)
-        .minimumScaleFactor(0.7)
+        .minimumScaleFactor(Theme.Fit.label)
         .padding(.horizontal, Theme.Spacing.xs)
         .padding(.vertical, Theme.Spacing.xs)
         .accessibilityHidden(true)

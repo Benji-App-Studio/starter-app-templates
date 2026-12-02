@@ -18,7 +18,7 @@ struct LoggedBlockHeader: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
+                    .font(Theme.Icon.chevron)
                     .foregroundStyle(Theme.muted)
                     .accessibilityHidden(true)
             }

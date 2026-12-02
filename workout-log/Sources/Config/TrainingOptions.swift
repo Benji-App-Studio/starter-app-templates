@@ -14,5 +14,7 @@ enum TrainingOptions {
     /// Target sets per exercise in the routine editor.
     static let targetSetsRange: ClosedRange<Double> = 1...10
     static let routineNameLimit = 40
+    /// Longest name a custom exercise keeps; longer typed names are cut here when created.
+    static let exerciseNameLimit = 40
     static let weeksPerYear = 52
 }

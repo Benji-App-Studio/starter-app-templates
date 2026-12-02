@@ -40,17 +40,25 @@ Sources: [45] apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350 ·
   its clock running, one-tap start for every routine ("Up next" is the one that has waited longest)
   and Empty workout. Starting while a workout is open asks: Resume, Discard and start new, or Cancel.
 - **Routines**: the routine up next with a Start button, the table of routines, and an editor (name,
-  exercises in order, target sets 1–10 per exercise, delete).
+  exercises in order, target sets 1–10 per exercise, delete). Save stays off with a line saying what is
+  missing; once something changed, Back becomes Cancel and asks before discarding.
 - **Exercise library and picker**: 40 built-in exercises grouped by muscle under pinned headers,
-  search, multi-select, and "Create" for your own exercise with its muscle group.
+  search, multi-select, and "Create" for your own exercise with its muscle group. A search with no
+  match shows the empty state with one action, Create "<what you typed>".
 - **Active workout** (full-screen cover, the signature): a live header (clock, sets done of planned,
   volume, progress bar) over one set table per exercise under a pinned header with last session's sets
   and the best weight in red. Weight and reps are steppers you tap (− / +), type into, or drag sideways
   to scrub, with a tick per step. Checking a set fills blanks from last time, tints the row amber, lands
   with a firm haptic (the success pattern for a record), fades a red PR badge in over the set number
   when the weight beats the exercise's best, and brings up the rest panel whose bar drains in real time
-  (−15 s / +15 s / Skip, swipe down to dismiss; it never blocks the table). Add or remove sets and
-  exercises; discard or finish.
+  (−15 s / +15 s / Skip, swipe down to dismiss; it never blocks the table). The number pad's toolbar
+  has Next (weight, reps, then the next set's weight, scrolling the row into view) and Done; while the
+  keyboard is up the rest panel shrinks to one row so it never covers the field. Checking a set without
+  reps puts the cursor in its reps field with a line saying what is missing. Add or remove sets and
+  exercises (removing checked sets asks first). Finish asks first and says what it saves (sets,
+  exercises, volume, records) and how many unchecked rows are left out. The close button offers Keep
+  for later (the workout stays open on Home and the rest timer keeps running) or Discard, with the
+  number of checked sets that would go.
 - **Workout summary**: total volume, time, sets, exercises and records, the records it set, every set,
   delete. A finished session lands here with "Workout saved".
 - **History**: Workouts (this week's volume, an 8-week bar chart with this week in amber, every
@@ -62,9 +70,12 @@ Sources: [45] apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350 ·
   delete all workouts; in debug builds, load five weeks of sample data and reset app.
 - **Paywall**: hard (no close). A scoreboard read off your plan ("156 workouts a year on your Push /
   Pull / Legs plan"), the headline, three benefits, and both plans as two rows of the set table with the
-  per-week price and the saving computed from the store prices.
+  per-week price and the saving computed from the store prices. While prices load the two rows show
+  redacted in place; if the App Store cannot be reached, a row says so with Try again.
 
-No reminders: the RN template had none either (a set logger does not need notifications).
+No reminders: the RN template had none either (a set logger does not need notifications), so the app
+never asks for notification permission. The rest timer runs on a wall-clock end time and is shown when
+you come back to the app; it does not send a notification.
 
 ### Onboarding answers and where they are used
 
@@ -78,12 +89,12 @@ No reminders: the RN template had none either (a set logger does not need notifi
 | Screen | What is on it |
 |---|---|
 | Onboarding | Back and four set numbers; the plan table (split, week, routines, rest); the question with chips (two columns for experience, four numerals for days) or the plan summary; Continue / Get started pinned |
-| Paywall | Scoreboard (workouts a year, sessions a week, routines, rest); headline; benefit table; plan rows; footnote, button, Restore, Terms, Privacy row |
+| Paywall | Scoreboard (workouts a year, sessions a week, routines, rest); headline; benefit table; plan rows (redacted while loading, or "Plans did not load" with Try again); footnote, button, Restore, Terms, Privacy row |
 | Home | "This week" and the date range; week ring; status line; resume row; "Start a workout" table; Empty workout |
 | Routines | Title with a + button; Up next panel with Start; "All routines" table; empty state with New routine |
-| Routine editor | Name field; exercises table with order number, muscle, remove and a sets stepper; delete; Save in the bar; Add exercises pinned |
-| Exercise picker (sheet) | Search; Create row; muscle sections with check rows; "Add n exercises" pinned |
-| Active workout (cover) | Discard, name, Finish; stats strip and progress bar; per exercise a pinned header (name, last time, best, menu) and the set table (Set, weight, Reps, Done, Add set); Add exercise; the rest panel |
+| Routine editor | Name field and what is missing to save; exercises table with order number, muscle, remove and a sets stepper (keyboard Next / Done); delete; Cancel (once edited) and Save in the bar; Add exercises pinned |
+| Exercise picker (sheet) | Search; Create row; muscle sections with check rows; no-match empty state with Create "<name>"; "Add n exercises" pinned |
+| Active workout (cover) | Leave (Keep for later or Discard), name, Finish (confirms with what it saves); stats strip and progress bar; per exercise a pinned header (name, last time, best, menu) and the set table (Set, weight, Reps, Done, Add set); Add exercise; the rest panel, or a one-row rest strip while the keyboard is up |
 | Workout summary | "Workout saved", name and time; total volume; Time / Sets / Exercises / Records; records table; every exercise's sets; delete |
 | History | Segmented Workouts / Records; volume hero and chart, Sessions table; or records hero and Heaviest sets table; designed empty states |
 | Exercise detail | Name and muscle; heaviest set in red; Est. 1RM / Sessions / Sets; top set chart; Sessions log |
@@ -111,11 +122,17 @@ No reminders: the RN template had none either (a set logger does not need notifi
   `UIGestureRecognizerRepresentable` pan that only begins when the finger moves more sideways than
   vertically and that the scroll view waits on, so vertical swipes still scroll; every 14 pt is one step
   with a selection haptic. Typing goes into a text field that commits on every keystroke, so tapping
-  the check right after typing uses the number; a keyboard Done button closes the number pad. VoiceOver
-  reaches − and + as labelled buttons. The record rule lives once in `RecordMath.personalRecords` and serves the
-  live badge, the commit haptic and the saved flag. The rest timer (`RestTimer`) keys on a wall-clock
-  end time; `RestPanel` redraws the clock and the linearly draining bar in a `TimelineView`, sits in a
-  bottom `safeAreaInset` so the table scrolls above it, and holds "Go" for 0.9 s at zero.
+  the check right after typing uses the number. `ActiveWorkoutView` owns one `@FocusState` of
+  `SetField` (set + weight or reps); the number pad's toolbar moves Next along the table, scrolling the
+  next row to the middle first because the lazy table may not have built it yet. For VoiceOver each
+  field is one adjustable element (swipe up or down to step, double-tap to type) whose value says
+  "Empty, last time 60" when blank. The record rule lives once in `RecordMath.personalRecords` and
+  serves the live badge, the commit haptic and the saved flag. The rest timer (`RestTimer`, held by
+  `Navigator` so leaving the workout for later keeps it) keys on a wall-clock end time, so it stays
+  right in the background; a rest that ran out while the app was away closes quietly when you come
+  back. `RestPanel` redraws the clock and the linearly draining bar in a `TimelineView`, sits in a
+  bottom `safeAreaInset` so the table scrolls above it, holds "Go" for 0.9 s at zero, and gives way to
+  the one-row `RestStrip` while a field has the keyboard.
 - **Onboarding form**: one view. The header (back and four set numbers) and the plan table under it
   never move; each answer writes its table row in place; only the question below fades, the new one
   rising 8 pt. The button sits in `ActionDock` with an empty 44 pt links row beneath it.
@@ -127,90 +144,90 @@ No reminders: the RN template had none either (a set logger does not need notifi
   linearly because they show time. Under Reduce Motion everything falls back to fades and the ring,
   rows and chart change without movement. No looping animation.
 - **Haptics**: selection on chips, steps and scrubs; heavy impact on a checked set, success on a
-  record, at rest over, at the end of the plan build and on finish.
+  record, at rest over, at the end of the plan build, on finish and when a purchase goes through.
 
-## Run it
+## Set up in five minutes
 
-Open `Setlog.xcodeproj` in Xcode 26 or later, pick an iPhone simulator or your phone, press Run.
-Xcode fetches the RevenueCat package the first time. No key is needed: the paywall uses the mock
-purchase, so you can walk onboarding → paywall → app right away. In Settings › Development (debug
-builds) there is "Load sample data" (five weeks of workouts) and "Reset app".
+1. **Open it.** Double-click `Setlog.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press Run.
+   Xcode fetches RevenueCat the first time. No key is needed: the paywall uses a built-in mock purchase,
+   so you can walk onboarding → paywall → app right away. In Settings › Development (debug builds)
+   there is "Load sample data" (five weeks of workouts) and "Reset app".
+2. **Make it yours.** Open `Config/App.xcconfig`, the only setup file, and fill in the name, bundle id,
+   version, Apple team id, support email, Terms and Privacy links, and the light and dark accent. Or run:
+   ```bash
+   scripts/rebrand.sh --name "Repbook" --bundle com.yourname.repbook --accent "#B9740F" --accent-dark "#F2A93B" --email you@yourapp.com
+   ```
+   Everything amber (buttons, checked rows, the hero) reads the accent; text on it is near-black, so
+   keep the accent light enough for 4.5:1. Replace
+   `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024, no text).
+3. **Connect RevenueCat.** In App Store Connect create two auto-renewable subscriptions (weekly and
+   yearly) in one group. In RevenueCat create the `pro` entitlement and a default offering with
+   `$rc_weekly` and `$rc_annual` packages attached to them. Copy `Config/Secrets.example.xcconfig` to
+   `Config/Secrets.xcconfig` (git-ignored) and paste your public iOS key (`appl_…`). Keep the built-in
+   paywall (it shows the user's plan and computes the saving from the store prices), or set
+   `PaywallConfig.style` to `.revenueCat` for the paywall designed in the RevenueCat dashboard. Test
+   purchases on a device with a Sandbox account or with a StoreKit configuration.
+4. **Change the words.** Onboarding questions, paywall copy and plans, the starter routines, the 40
+   built-in exercises and the rest and goal options are in `Sources/Config/`.
+5. **Hand the rest to your AI tool.** Use the prompt below. The core feature lives in
+   `Sources/Features/Workout/` (the live set table) and `Sources/Features/Training/` (the maths).
 
-## Connect RevenueCat
-
-1. In App Store Connect create two auto-renewable subscriptions (weekly and yearly) in one group.
-2. In RevenueCat create the `pro` entitlement, a default offering with `$rc_weekly` and
-   `$rc_annual` packages, and attach the products.
-3. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (keep it out of git) and paste
-   your public iOS key (`appl_…`).
-4. Keep the built-in paywall (recommended: it shows the user's plan and computes the saving from the
-   store prices), or set `PaywallConfig.style` to `.revenueCat` to show the dashboard paywall.
-5. Test purchases on a device with a Sandbox account or with a StoreKit configuration.
-
-## Rebrand
-
-```bash
-scripts/rebrand.sh --name "Repbook" --bundle com.yourname.repbook --accent "#B9740F"
-```
-
-This sets the home-screen name, the bundle id and the light accent (in `Theme/Theme.swift` and the
-AccentColor asset). Tune the dark accent and `accentTint` in `Theme.swift` by hand, replace
-`Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024, no text), and set the
-support email and legal links in `Sources/Config/AppConfig.swift`.
-
-Prompt for your AI coding tool, run in this folder:
+### Prompt for your AI coding tool
 
 > Rebrand this workout log as `<App Name>`. Read README.md, AGENTS.md and, if present, ../DESIGN-SWIFT.md first.
-> 1. Run `scripts/rebrand.sh --name "<App Name>" --bundle <com.company.app> --accent "<#hex>"` and set a matching dark accent and `accentTint` in `Sources/Theme/Theme.swift` (text on the accent must stay 4.5:1).
+> 1. Fill in `Config/App.xcconfig` (name, bundle id, team, support email, links, light and dark accent), or run `scripts/rebrand.sh --name "<App Name>" --bundle <com.company.app> --accent "<#hex>" --accent-dark "<#hex>" --email <address>`. Text on the accent must stay 4.5:1.
 > 2. Rewrite the onboarding copy in `Sources/Config/OnboardingConfig.swift` for <who the app is for>. Keep the four steps and the question ids `experience` and `daysPerWeek`.
 > 3. If the brand wants different starter routines or exercises, edit `Sources/Config/StarterPlans.swift` and `Sources/Config/ExerciseLibrary.swift` (ids are stable slugs; logged sets refer to them).
 > 4. Rewrite the headline, subheadline and benefits in `Sources/Config/PaywallConfig.swift`. Keep the plan ids and package ids.
-> 5. Set the support email and legal URLs in `Sources/Config/AppConfig.swift`.
-> 6. For another typeface, add its .ttf files to `Sources/Resources/Fonts`, list them under `UIAppFonts` in `project.yml`, use their PostScript names in `Theme.Typeface`, and run `xcodegen generate`.
-> 7. Keep the set table, the pinned button position and the no-bounce motion. Finish with `scripts/check.sh` passing with zero warnings. No TODOs, placeholder text or unused code.
+> 5. For another typeface, add its .ttf files to `Sources/Resources/Fonts`, list them under `UIAppFonts` in `project.yml`, use their PostScript names in `Theme.Typeface`, and run `xcodegen generate`.
+> 6. Keep the set table, the pinned button position and the no-bounce motion. Finish with `scripts/check.sh` passing with zero warnings. No TODOs, placeholder text or unused code.
 
 ## Ship it
 
-1. Join the Apple Developer Program, then set your team in Signing & Capabilities.
+1. Join the Apple Developer Program, then set `APP_TEAM_ID` and `APP_BUNDLE_ID` in `Config/App.xcconfig`
+   (or pick the team in Signing & Capabilities).
 2. Create the app in App Store Connect with the same bundle id, and the two subscriptions.
 3. Product › Archive, then Distribute App to upload the build.
 4. Fill in the listing (screenshots: load the sample data in a debug build; description; privacy
    policy URL; Apple asks for a terms-of-use link for subscription apps, the same URL as
-   `AppConfig.termsURL`), test the paywall with a Sandbox tester and submit for review.
+   `TERMS_URL` in `Config/App.xcconfig`), test the paywall with a Sandbox tester and submit for review.
 
 ## Folder map
 
 ```
 project.yml, Setlog.xcodeproj   XcodeGen spec and the generated project
-Config/                         App.xcconfig (display name), Secrets.example.xcconfig (RevenueCat key)
+Config/                         App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
 Sources/
   SetlogApp.swift               entry, model container, environment
   RootView.swift                onboarding → paywall → app, crossfaded
   MainView.swift, AppTab.swift  the four tabs and the workout cover
   Config/                       copy and options: onboarding, paywall, plans, starter plans,
-                                exercise library, training options, links
+                                exercise library, training options; AppConfig reads App.xcconfig
   State/                        AppModel (routing, answers, units, rest, goal), Appearance,
-                                WeightUnit, Navigator (tab, workout cover, starting a workout)
+                                WeightUnit, Navigator (tab, workout cover, rest timer, starting a workout)
   Purchases/                    PurchaseService, mock, RevenueCat, PurchaseStore
-  Theme/                        Theme, Motion, buttons, ActionDock, ScreenHeader, TablePanel,
-                                TableDivider, TableSectionHeader, RecordBadge, Notice
+  Theme/                        Theme (palette, spacing, radii, sizes, icon weights, type), Motion,
+                                buttons, ActionDock, ScreenHeader, TablePanel, TableDivider,
+                                TableSectionHeader, AdaptiveRow, RecordBadge, Notice
   Data/                         SwiftData models (Routine, RoutineEntry, Workout, WorkoutSet,
                                 CustomExercise), ExerciseIndex, actions, starter seeding, sample data
   Features/
     Training/                   dates, formats, the record rule, records, sessions, weekly volume
     Onboarding/                 OnboardingView, header, plan table, chips, plan summary
-    Paywall/                    PaywallView, CustomPaywall, scoreboard, benefit table, plan rows
+    Paywall/                    PaywallView, CustomPaywall, scoreboard, benefit table, plan rows,
+                                plans-unavailable row
     Home/                       HomeView, WeekRing, resume and start rows
     Routines/                   RoutinesView, Up next panel, RoutineEditorView
     Exercises/                  ExercisePickerView, ExerciseDetailView, TopSetChart
-    Workout/                    WorkoutCover, ActiveWorkoutView, SetRowView, Scrubber,
-                                ScrubGesture, CheckCell, RestTimer, RestPanel, WorkoutDetailView
+    Workout/                    WorkoutCover, ActiveWorkoutView, SetRowView, Scrubber, SetField,
+                                ScrubGesture, CheckCell, RestTimer, RestPanel, RestStrip,
+                                PendingRemoval, WorkoutDetailView
     History/                    HistoryView, workouts and records panes, WeeklyVolumeChart
     Settings/                   SettingsView
     Shared/                     empty states, stat cells, hero number, start-workout alert
   Resources/                    Assets (icon, accent, launch color), Info.plist, Fonts
 scripts/check.sh                type-check every Swift file for iOS, no simulator
-scripts/rebrand.sh              display name, bundle id, accent color
+scripts/rebrand.sh              fills in Config/App.xcconfig from the command line
 ```
 
 Models: `Routine` (name, order) with `RoutineEntry` rows (exercise id, position, target sets);
@@ -227,11 +244,17 @@ xcodegen generate                # after editing project.yml or adding files
 - `scripts/check.sh` passes with zero warnings. RevenueCat files are compiled by Xcode, not by the
   script.
 - Untested: nothing was run in a simulator or built with `xcodebuild`. Things to check first on a
-  device: that the sideways scrub and vertical scrolling share the table well (`ScrubGesture`), the
-  keyboard Done button on the number fields (one per field, shown while it has focus), the pinned
-  headers in the live workout and in History (its sections come from the pane views), a rightward
-  scrub in the routine editor next to the back swipe, and that the Barlow fonts load (PostScript names
-  were read from the files).
+  device: that the sideways scrub and vertical scrolling share the table well (`ScrubGesture`); the
+  number pad's Next and Done, including Next onto a row that was off screen (the lazy table scrolls it
+  in, then focuses it after `Motion.focusHandoff`), above all Next from one exercise's last reps to the
+  next exercise; the one-row rest strip above the keyboard on a
+  small phone; VoiceOver's adjustable fields (swipe to step, double-tap to type); the pinned headers in
+  the live workout and in History (its sections come from the pane views); a rightward scrub in the
+  routine editor next to the back swipe; the editor's Cancel replacing Back once edited; and that the
+  Barlow fonts load (PostScript names were read from the files).
+- The − and + of each number field are 28 × 44 pt, under the 44 × 44 pt minimum, on purpose: two
+  44 pt buttons would leave about 17 pt for a weight like 102.5 on a 375 pt phone. The whole field is
+  a sideways scrub target, a tap types, and VoiceOver adjusts it, so no value depends on hitting them.
 - The live table recomputes best weights and "last time" from history on each change; fine for years
   of normal logging, the first place to cache if a very long history ever feels slow while scrubbing.
 - Weights are stored in kilograms; units convert on display and input (2.5 kg or 5 lb steps).
@@ -243,6 +266,28 @@ xcodegen generate                # after editing project.yml or adding files
   model.
 - There is no standalone exercise library screen (the RN app had none): the library is the picker,
   and each exercise's page opens from a workout, a record or a session.
+- Polish pass (Dec 2026):
+  - One setup file: `Config/App.xcconfig` holds name, bundle id, version, team, support email, links
+    and accent; `AppConfig` reads them through Info.plist and `Theme.accent` (and its tint) derive from
+    it; `scripts/rebrand.sh` fills it in.
+  - Paywall: redacted plan rows while prices load, "Plans did not load" with Try again, purchase
+    errors say how to fix them, a success haptic when the subscription goes through.
+  - Active workout: keyboard Next / Done across weight, reps and sets; a one-row rest strip while
+    typing; adjustable fields for VoiceOver; missing reps focus the field with a line under the row;
+    Finish and Leave confirm with what is saved or lost; Keep for later; removing checked sets asks;
+    a failed save says so and keeps the workout open; the rest timer survives leaving and closes
+    quietly if it ran out while away.
+  - Picker: no-match empty state that creates the typed name (capped at 40 characters). Editor: why
+    Save is off, Cancel with a discard question, an inline message if the save fails, sets fields
+    with Next / Done.
+  - Empty states: Home, Records and the empty workout gained their next action, the empty routine
+    editor got the drawn mark, eight weeks without volume says so instead of drawing a flat chart. The plan step
+    shows its routine rows redacted while writing them instead of a spinner.
+  - Craft: rows wrap to two lines, stat strips stack and row figures drop under their label at
+    accessibility sizes, buttons grow instead of clipping; the stats bar and the volume count-up
+    respect Reduce Motion; icon weights, shrink limits, badge padding and the step rise are Theme /
+    Motion tokens;
+    the "start while open" alert says how many checked sets discarding would delete.
 - Changed from the RN template on purpose (DESIGN-SWIFT.md): onboarding's welcome step shows the plan
   table instead of a live set-table slice, the plan step lists the routines it wrote instead of five
   computed rows (split, week and rest are rows of the table above it), nothing pops or springs (the PR

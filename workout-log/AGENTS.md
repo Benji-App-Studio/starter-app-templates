@@ -15,8 +15,11 @@ Do not boot simulators from scripts. The owner runs the app.
 
 ## Where things live
 
+- `Config/App.xcconfig` is the one setup file: name, bundle id, version, team, support email, links,
+  accent. `Sources/Config/AppConfig.swift` reads it through Info.plist and `Theme.accent` reads
+  `AppConfig`; never hard-code those values.
 - `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans, the
-  starter plans per experience, the 40 built-in exercises, rest and goal options, links.
+  starter plans per experience, the 40 built-in exercises, rest and goal options.
 - `Sources/Features/Training/` is the maths: Monday-first weeks (`DateMath`), every printed number
   and date (`Formats`), and `RecordMath` (the personal-record rule, "last time", records, sessions).
   Keep SwiftUI out of it.
@@ -29,7 +32,8 @@ Do not boot simulators from scripts. The owner runs the app.
 - `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
 - `Sources/State/AppModel.swift` holds what the root view routes on, the onboarding answers and the
   training preferences (units, rest seconds, weekly goal, seeded flag). Routines and workouts go in
-  SwiftData. `Navigator` holds the tab and whether the workout cover is up.
+  SwiftData. `Navigator` holds the tab, whether the workout cover is up, and the rest timer (so it
+  survives leaving the workout for later).
 - `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
 
 ## Rules
@@ -39,6 +43,10 @@ Do not boot simulators from scripts. The owner runs the app.
 - Weights are stored in kilograms; convert with `WeightUnit` at the edges only.
 - SwiftData relationships are unordered: read sets through `Workout.orderedSets` and entries through
   `Routine.orderedEntries`; routines sort by `order`.
+- The live table's keyboard focus is one `@FocusState` of `SetField` in `ActiveWorkoutView`; a
+  `Scrubber` only says which field it is. Add new number fields to `SetField.order` so Next reaches
+  them. While a field is focused the rest timer shows as the one-row `RestStrip`, never the full panel.
+- Anything that deletes checked sets or a whole workout asks first and says how many sets go.
 - Leave a screen before deleting the model it shows (see `WorkoutDetailView.delete`), and bump
   `AppModel.dataGeneration` before bulk deletes so open stacks pop.
 - Onboarding and the paywall both pin `ActionDock` with `safeAreaInset(edge: .bottom)`, so their

@@ -28,7 +28,7 @@ struct ActionDock<Links: View>: View {
             }
             .font(Theme.Typeface.caption)
             .lineLimit(1)
-            .minimumScaleFactor(0.7)
+            .minimumScaleFactor(Theme.Fit.label)
             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .frame(maxWidth: .infinity)
             .frame(height: Theme.Size.linksRow)

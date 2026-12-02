@@ -19,7 +19,7 @@ struct StatCell: View {
                     .foregroundStyle(tint)
                     .contentTransition(.numericText())
                     .lineLimit(1)
-                    .minimumScaleFactor(0.5)
+                    .minimumScaleFactor(Theme.Fit.number)
                 if let unit {
                     Text(unit)
                         .font(Theme.Typeface.caption)

@@ -1,10 +1,14 @@
 import SwiftUI
 
 /// A number field of the set table: tap − / + for one step, tap the number to type, or drag sideways
-/// anywhere on it to scrub, with a selection tick per step. The − / + targets are 28 × 44 so two of
-/// them and a weight like 102.5 fit a set row on a 375 pt phone; the whole field is also a drag
-/// target, so nothing depends on hitting them exactly.
-struct Scrubber: View {
+/// anywhere on it to scrub, with a selection tick per step. The screen owns the keyboard focus (so its
+/// toolbar can offer Next and Done); this field only says which `field` it is.
+///
+/// The − / + buttons are 28 pt wide and 44 pt tall so two of them and a weight like 102.5 fit a set
+/// row on a 375 pt phone; the whole field is also a drag target, so nothing depends on hitting them
+/// exactly. VoiceOver reads the field as one adjustable element: swipe up or down to step, double-tap
+/// to type.
+struct Scrubber<Field: Hashable>: View {
     /// The value in display units, nil when the field is empty.
     let value: Double?
     /// Shown faintly when there is no value: last session's number.
@@ -15,13 +19,16 @@ struct Scrubber: View {
     /// "Set 2 weight in kg".
     let label: String
     var isDone = false
+    let focus: FocusState<Field?>.Binding
+    let field: Field
     let onChange: (Double?) -> Void
 
     @State private var text = ""
     @State private var dragBase: Double?
     @State private var lastSteps = 0
     @State private var ticks = 0
-    @FocusState private var isFocused: Bool
+
+    private var isFocused: Bool { focus.wrappedValue == field }
 
     var body: some View {
         HStack(spacing: 0) {
@@ -31,9 +38,9 @@ struct Scrubber: View {
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
                 .keyboardType(fractionDigits > 0 ? .decimalPad : .numberPad)
-                .focused($isFocused)
+                .focused(focus, equals: field)
                 .lineLimit(1)
-                .minimumScaleFactor(0.6)
+                .minimumScaleFactor(Theme.Fit.field)
                 .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             stepButton("Increase \(label)", systemImage: "plus", direction: 1)
         }
@@ -57,20 +64,24 @@ struct Scrubber: View {
         .onChange(of: isFocused) { _, focused in
             if !focused { text = format(value) }
         }
-        .toolbar {
-            if isFocused {
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Done") { isFocused = false }
-                }
-            }
-        }
-        .accessibilityElement(children: .contain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(spokenValue)
+        .accessibilityHint("Swipe up or down to change it, or double-tap to type.")
+        .accessibilityAdjustableAction(adjust)
+        .accessibilityAction { focus.wrappedValue = field }
     }
 
     private var prompt: Text {
         Text(placeholder.map(format) ?? "–")
             .foregroundStyle(Theme.muted)
+    }
+
+    /// "60", or "Empty, last time 60".
+    private var spokenValue: String {
+        if let value { return format(value) }
+        guard let placeholder else { return "Empty" }
+        return "Empty, last time \(format(placeholder))"
     }
 
     private func format(_ number: Double?) -> String {
@@ -92,7 +103,7 @@ struct Scrubber: View {
     private func stepButton(_ title: String, systemImage: String, direction: Double) -> some View {
         Button(title, systemImage: systemImage) { nudge(direction) }
             .labelStyle(.iconOnly)
-            .font(.caption.weight(.bold))
+            .font(Theme.Icon.step)
             .foregroundStyle(Theme.muted)
             .frame(width: Theme.Size.stepButton, height: Theme.Size.fieldHeight)
             .contentShape(.rect)
@@ -104,14 +115,26 @@ struct Scrubber: View {
         return min(range.upperBound, max(range.lowerBound, (raw * factor).rounded() / factor))
     }
 
+    private func releaseFocus() {
+        if isFocused { focus.wrappedValue = nil }
+    }
+
     private func nudge(_ direction: Double) {
-        isFocused = false
+        releaseFocus()
         ticks += 1
         onChange(clamp((value ?? placeholder ?? 0) + direction * step))
     }
 
+    private func adjust(_ direction: AccessibilityAdjustmentDirection) {
+        switch direction {
+        case .increment: nudge(1)
+        case .decrement: nudge(-1)
+        @unknown default: break
+        }
+    }
+
     private func beginScrub() {
-        isFocused = false
+        releaseFocus()
         dragBase = value ?? placeholder ?? 0
         lastSteps = 0
     }

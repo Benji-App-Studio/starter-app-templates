@@ -40,7 +40,13 @@ struct CustomPaywall: View {
 
                 BenefitTable()
 
-                PlanTableRows(plans: store.plans, selected: $selected)
+                PlanTableRows(
+                    plans: store.plans,
+                    isLoading: store.isLoadingPlans,
+                    failed: store.plansFailed,
+                    selected: $selected,
+                    retry: retryPlans
+                )
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.xl)
@@ -78,6 +84,10 @@ struct CustomPaywall: View {
                 notice = Notice(title: "Purchase failed", message: message)
             }
         }
+    }
+
+    private func retryPlans() {
+        Task { await store.loadPlans() }
     }
 
     private func restore() {

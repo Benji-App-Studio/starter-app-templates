@@ -14,7 +14,7 @@ struct Scoreboard: View {
                     .font(Theme.Typeface.numeral)
                     .foregroundStyle(Theme.accent)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.5)
+                    .minimumScaleFactor(Theme.Fit.number)
                     .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 Text("workouts a year on your \(plan.splitName) plan")
                     .font(Theme.Typeface.label)

@@ -8,11 +8,11 @@ struct BenefitTable: View {
                 if offset > 0 { TableDivider() }
                 HStack(spacing: Theme.Spacing.sm) {
                     Image(systemName: benefit.symbol)
-                        .font(.body)
+                        .font(Theme.Icon.row)
                         .foregroundStyle(Theme.muted)
                         .frame(width: Theme.Size.iconCell)
                         .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs / 2) {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.hair) {
                         Text(benefit.title)
                             .font(Theme.Typeface.label)
                             .foregroundStyle(Theme.ink)

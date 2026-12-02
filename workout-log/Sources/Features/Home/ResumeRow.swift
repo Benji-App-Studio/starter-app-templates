@@ -17,11 +17,11 @@ struct ResumeRow: View {
                     Text(workout.name)
                         .font(Theme.Typeface.heading)
                         .foregroundStyle(Theme.ink)
-                        .lineLimit(1)
+                        .lineLimit(2)
                     Text("\(Formats.count(setsDone, "set")) done, tap to go back")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
-                        .lineLimit(1)
+                        .lineLimit(2)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Text(timerInterval: workout.startedAt...Date.distantFuture, countsDown: false)

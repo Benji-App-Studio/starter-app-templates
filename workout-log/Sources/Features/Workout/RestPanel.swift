@@ -27,7 +27,7 @@ struct RestPanel: View {
                             .font(Theme.Typeface.numeral)
                             .foregroundStyle(timer.isDone ? Theme.accent : Theme.ink)
                             .lineLimit(1)
-                            .minimumScaleFactor(0.5)
+                            .minimumScaleFactor(Theme.Fit.number)
                             .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                             .accessibilityLabel("\(Int(remaining.rounded(.up))) seconds of rest left")
                     }
@@ -36,14 +36,15 @@ struct RestPanel: View {
                         .font(Theme.Typeface.button)
                         .foregroundStyle(Theme.onAccent)
                         .padding(.horizontal, Theme.Spacing.lg)
-                        .frame(height: Theme.Size.primaryButton)
+                        .frame(minHeight: Theme.Size.primaryButton)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                         .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.table))
                         .buttonStyle(PressStyle())
                 }
                 DrainBar(fraction: timer.fraction(at: context.date), isDone: timer.isDone)
                 HStack(spacing: Theme.Spacing.sm) {
-                    adjustButton("−15 s", seconds: -15)
-                    adjustButton("+15 s", seconds: 15)
+                    adjustButton("−15 s", spoken: "15 seconds less", seconds: -15)
+                    adjustButton("+15 s", spoken: "15 seconds more", seconds: 15)
                 }
             }
         }
@@ -61,12 +62,13 @@ struct RestPanel: View {
         .accessibilityAction(named: "Skip rest", onDismiss)
     }
 
-    private func adjustButton(_ title: String, seconds: Int) -> some View {
+    private func adjustButton(_ title: String, spoken: String, seconds: Int) -> some View {
         Button(title) { timer.adjust(by: seconds) }
+            .accessibilityLabel(spoken)
             .font(Theme.Typeface.label)
             .foregroundStyle(Theme.ink)
             .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.tapTarget)
+            .frame(minHeight: Theme.Size.tapTarget)
             .background(Theme.raised, in: .rect(cornerRadius: Theme.Radius.table))
             .buttonStyle(PressStyle())
             .disabled(timer.isDone)

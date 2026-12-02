@@ -20,6 +20,9 @@ struct RootView: View {
             }
         }
         .animation(Motion.screen, value: model.stage)
+        .sensoryFeedback(.success, trigger: model.entitled) { old, new in
+            !old && new && model.onboardingDone
+        }
         .preferredColorScheme(model.appearance.colorScheme)
         .tint(Theme.accent)
     }

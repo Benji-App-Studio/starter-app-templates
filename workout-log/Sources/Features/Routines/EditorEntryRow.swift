@@ -6,6 +6,8 @@ struct EditorEntryRow: View {
     let number: Int
     let info: ExerciseInfo
     let targetSets: Int
+    /// The editor's keyboard focus; this row's sets field is keyed by its exercise id.
+    let focus: FocusState<String?>.Binding
     let onSetsChange: (Int) -> Void
     let onRemove: () -> Void
 
@@ -20,7 +22,7 @@ struct EditorEntryRow: View {
                     Text(info.name)
                         .font(Theme.Typeface.heading)
                         .foregroundStyle(Theme.ink)
-                        .lineLimit(1)
+                        .lineLimit(2)
                     Text(info.muscle.rawValue)
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
@@ -28,7 +30,7 @@ struct EditorEntryRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Button("Remove \(info.name)", systemImage: "xmark", action: onRemove)
                     .labelStyle(.iconOnly)
-                    .font(.footnote.weight(.bold))
+                    .font(Theme.Icon.cell)
                     .foregroundStyle(Theme.muted)
                     .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                     .contentShape(.rect)
@@ -45,7 +47,9 @@ struct EditorEntryRow: View {
                     step: 1,
                     range: TrainingOptions.targetSetsRange,
                     fractionDigits: 0,
-                    label: "\(info.name) sets"
+                    label: "\(info.name) sets",
+                    focus: focus,
+                    field: info.id
                 ) { value in
                     onSetsChange(Int(value ?? 1))
                 }

@@ -24,11 +24,11 @@ struct ExerciseBlockHeader: View {
                     Text(info.name)
                         .font(Theme.Typeface.heading)
                         .foregroundStyle(Theme.ink)
-                        .lineLimit(1)
+                        .lineLimit(2)
                     Text(lastLine)
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
-                        .lineLimit(1)
+                        .lineLimit(2)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(.rect)
@@ -59,7 +59,7 @@ struct ExerciseBlockHeader: View {
             } label: {
                 Label("\(info.name) options", systemImage: "ellipsis")
                     .labelStyle(.iconOnly)
-                    .font(.body.weight(.semibold))
+                    .font(Theme.Icon.bar)
                     .foregroundStyle(Theme.muted)
                     .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                     .contentShape(.rect)

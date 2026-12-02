@@ -31,7 +31,7 @@ struct HistoryView: View {
                     case .workouts:
                         WorkoutsPane(workouts: workouts, units: model.units) { navigator.tab = .home }
                     case .records:
-                        RecordsPane(records: RecordMath.records(in: workouts), index: index, units: model.units)
+                        RecordsPane(records: RecordMath.records(in: workouts), index: index, units: model.units) { navigator.tab = .home }
                     }
                 }
                 .padding(.bottom, Theme.Spacing.section)

@@ -38,7 +38,12 @@ struct HomeView: View {
                 Section {
                     VStack(spacing: Theme.Spacing.sm) {
                         if routines.isEmpty {
-                            EmptyState(mark: .rack, title: "No routines yet", message: "Build one in the Routines tab, or start an empty workout.")
+                            EmptyState(
+                                mark: .rack,
+                                title: "No routines yet",
+                                message: "A routine is the list you repeat each session. Build one, or start an empty workout below.",
+                                actionTitle: "Build a routine"
+                            ) { navigator.tab = .routines }
                                 .padding(.vertical, Theme.Spacing.md)
                         } else {
                             TablePanel {

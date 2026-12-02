@@ -16,40 +16,43 @@ struct PlanRow: View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
                 Image(systemName: "checkmark")
-                    .font(.footnote.weight(.bold))
+                    .font(Theme.Icon.cell)
                     .foregroundStyle(isSelected ? Theme.onAccent : Theme.muted)
                     .frame(width: Theme.Size.iconCell, height: Theme.Size.iconCell)
                     .background(isSelected ? Theme.accent : Theme.raised, in: .rect(cornerRadius: Theme.Radius.small))
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    HStack(spacing: Theme.Spacing.xs) {
-                        Text(plan.title)
-                            .font(Theme.Typeface.heading)
-                            .foregroundStyle(Theme.ink)
-                        if let savingsPercent {
-                            Text("Save \(savingsPercent)%")
-                                .font(Theme.Typeface.badge)
-                                .foregroundStyle(Theme.onAccent)
-                                .padding(.horizontal, Theme.Spacing.xs)
-                                .padding(.vertical, Theme.Spacing.xxs / 2)
-                                .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.small))
+                AdaptiveRow {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                        HStack(spacing: Theme.Spacing.xs) {
+                            Text(plan.title)
+                                .font(Theme.Typeface.heading)
+                                .foregroundStyle(Theme.ink)
+                            if let savingsPercent {
+                                Text("Save \(savingsPercent)%")
+                                    .font(Theme.Typeface.badge)
+                                    .foregroundStyle(Theme.onAccent)
+                                    .padding(.horizontal, Theme.Spacing.xs)
+                                    .padding(.vertical, Theme.Spacing.hair)
+                                    .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.small))
+                            }
                         }
+                        Text(detail)
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.muted)
+                            .lineLimit(2)
                     }
-                    Text(detail)
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.muted)
-                        .lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } trailing: {
+                    VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
+                        Text(plan.displayPrice)
+                            .font(Theme.Typeface.numeralSmall)
+                            .foregroundStyle(Theme.ink)
+                        Text("per \(plan.period)")
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.muted)
+                    }
+                    .fixedSize()
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
-                    Text(plan.displayPrice)
-                        .font(Theme.Typeface.numeralSmall)
-                        .foregroundStyle(Theme.ink)
-                    Text("per \(plan.period)")
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.muted)
-                }
-                .fixedSize()
             }
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.sm)

@@ -27,8 +27,17 @@ struct WorkoutsPane: View {
                     caption: "Volume this week, \(Formats.count(sessions, "session"))"
                 )
                 TablePanel {
-                    WeeklyVolumeChart(weeks: weeks, units: units)
-                        .padding(Theme.Spacing.md)
+                    if weeks.allSatisfy({ $0.volumeKg == 0 }) {
+                        Text("No volume logged in the last eight weeks. Your next workout starts the chart again.")
+                            .font(Theme.Typeface.body)
+                            .foregroundStyle(Theme.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(Theme.Spacing.md)
+                    } else {
+                        WeeklyVolumeChart(weeks: weeks, units: units)
+                            .padding(Theme.Spacing.md)
+                    }
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)

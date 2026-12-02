@@ -19,7 +19,7 @@ struct RoutinesView: View {
                         ScreenHeader(title: "Routines", subtitle: routines.isEmpty ? nil : "\(routines.count) saved") {
                             Button("New routine", systemImage: "plus") { path.append(.new) }
                                 .labelStyle(.iconOnly)
-                                .font(.title3.weight(.semibold))
+                                .font(Theme.Icon.large)
                                 .foregroundStyle(Theme.accent)
                                 .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                                 .contentShape(.rect)

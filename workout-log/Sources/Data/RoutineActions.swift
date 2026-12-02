@@ -4,7 +4,9 @@ import SwiftData
 /// Saving and deleting routines from the editor.
 enum RoutineActions {
     /// Writes the editor's draft: a new routine, or the existing one renamed with its list replaced.
-    static func save(_ draft: RoutineDraft, to routine: Routine?, in context: ModelContext) {
+    /// Returns false when the store could not write it.
+    @discardableResult
+    static func save(_ draft: RoutineDraft, to routine: Routine?, in context: ModelContext) -> Bool {
         let name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
         let target: Routine
         if let routine {
@@ -23,7 +25,12 @@ enum RoutineActions {
             context.insert(entry)
             entry.routine = target
         }
-        try? context.save()
+        do {
+            try context.save()
+            return true
+        } catch {
+            return false
+        }
     }
 
     /// Past workouts logged from it stay in history.

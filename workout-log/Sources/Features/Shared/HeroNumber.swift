@@ -15,7 +15,7 @@ struct HeroNumber: View {
                     .foregroundStyle(tint)
                     .contentTransition(.numericText())
                     .lineLimit(1)
-                    .minimumScaleFactor(0.5)
+                    .minimumScaleFactor(Theme.Fit.number)
                     .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 if let unit {
                     Text(unit)

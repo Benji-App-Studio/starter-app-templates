@@ -8,29 +8,32 @@ struct RecordRow: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text(name)
-                    .font(Theme.Typeface.heading)
-                    .foregroundStyle(Theme.ink)
-                    .lineLimit(1)
-                Text("Est. 1RM \(Formats.weight(record.oneRepMaxKg, units)), \(Formats.count(record.sessions, "session"))")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
-                    .lineLimit(1)
+            AdaptiveRow {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    Text(name)
+                        .font(Theme.Typeface.heading)
+                        .foregroundStyle(Theme.ink)
+                        .lineLimit(2)
+                    Text("Est. 1RM \(Formats.weight(record.oneRepMaxKg, units)), \(Formats.count(record.sessions, "session"))")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.muted)
+                        .lineLimit(2)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } trailing: {
+                VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
+                    Text(Formats.weight(record.bestWeightKg, units))
+                        .font(Theme.Typeface.numeralSmall)
+                        .foregroundStyle(Theme.record)
+                        .lineLimit(1)
+                    Text("× \(record.bestReps)")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.muted)
+                }
+                .fixedSize()
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
-                Text(Formats.weight(record.bestWeightKg, units))
-                    .font(Theme.Typeface.numeralSmall)
-                    .foregroundStyle(Theme.record)
-                    .lineLimit(1)
-                Text("× \(record.bestReps)")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
-            }
-            .fixedSize()
             Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
+                .font(Theme.Icon.chevron)
                 .foregroundStyle(Theme.muted)
                 .accessibilityHidden(true)
         }

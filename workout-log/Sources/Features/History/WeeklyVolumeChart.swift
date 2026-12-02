@@ -26,7 +26,7 @@ struct WeeklyVolumeChart: View {
                             .font(Theme.Typeface.axis)
                             .foregroundStyle(label == weeks.last.map { Formats.shortDate($0.start) } ? Theme.accent : Theme.muted)
                             .lineLimit(1)
-                            .minimumScaleFactor(0.7)
+                            .minimumScaleFactor(Theme.Fit.label)
                     }
                 }
             }
