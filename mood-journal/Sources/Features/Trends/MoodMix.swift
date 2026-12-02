@@ -4,6 +4,10 @@ import SwiftUI
 struct MoodMix: View {
     let counts: [Mood: Int]
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .footnote) private var labelWidth = Theme.Size.mixLabel
+    @ScaledMetric(relativeTo: .footnote) private var countWidth = Theme.Size.mixCount
+
     var body: some View {
         let most = max(1, counts.values.max() ?? 1)
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
@@ -14,7 +18,8 @@ struct MoodMix: View {
                     Text(mood.label)
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
-                        .frame(width: Theme.Size.tapTarget + Theme.Spacing.xs, alignment: .leading)
+                        .lineLimit(1)
+                        .frame(width: labelWidth, alignment: .leading)
                     BarShape(fraction: max(0.04, Double(count) / Double(most)))
                         .fill(Theme.mood(mood).opacity(count == 0 ? Theme.Opacity.emptyBar : 1))
                         .frame(height: Theme.Size.mixBar)
@@ -23,12 +28,12 @@ struct MoodMix: View {
                         .foregroundStyle(Theme.ink)
                         .monospacedDigit()
                         .contentTransition(.numericText(value: Double(count)))
-                        .frame(width: Theme.Spacing.xl, alignment: .trailing)
+                        .frame(width: countWidth, alignment: .trailing)
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(mood.label), \(count) \(count == 1 ? "day" : "days")")
             }
         }
-        .animation(Motion.step, value: counts)
+        .animation(reduceMotion ? nil : Motion.step, value: counts)
     }
 }

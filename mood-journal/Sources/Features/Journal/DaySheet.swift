@@ -1,9 +1,12 @@
 import SwiftData
 import SwiftUI
 
-/// A past (or present) day in a sheet: edit it, add it if it was missed, or remove it.
+/// A past (or present) day in a sheet: edit it, add it if it was missed, or remove it. Removing
+/// hands the day back to the Journal, which offers Undo once the sheet has closed.
 struct DaySheet: View {
     let day: String
+    var onSaved: () -> Void = {}
+    var onRemoved: (CheckInSnapshot) -> Void = { _ in }
 
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
@@ -12,8 +15,10 @@ struct DaySheet: View {
     @State private var wash: Mood?
     @State private var confirmsDelete = false
 
-    init(route: DayRoute) {
+    init(route: DayRoute, onSaved: @escaping () -> Void = {}, onRemoved: @escaping (CheckInSnapshot) -> Void = { _ in }) {
         day = route.day
+        self.onSaved = onSaved
+        self.onRemoved = onRemoved
         let day = route.day
         _matches = Query(filter: #Predicate<CheckIn> { $0.day == day })
     }
@@ -41,7 +46,7 @@ struct DaySheet: View {
                                 saveTitle: checkIn == nil ? "Save this day" : "Save changes",
                                 wash: $wash,
                                 onNoteFocus: { scrollToSave(proxy) },
-                                onSaved: { dismiss() }
+                                onSaved: saved
                             )
                         } else {
                             Text("This day has not happened yet.")
@@ -62,16 +67,21 @@ struct DaySheet: View {
         .presentationCornerRadius(Theme.Radius.sheet)
     }
 
+    private func saved() {
+        onSaved()
+        dismiss()
+    }
+
     private func delete() {
         if let checkIn {
-            context.deleteCheckIn(checkIn)
+            onRemoved(context.removeCheckIn(checkIn))
         }
         dismiss()
     }
 
     private func scrollToSave(_ proxy: ScrollViewProxy) {
         Task {
-            try? await Task.sleep(for: .milliseconds(350))
+            try? await Task.sleep(for: Motion.keyboardRise)
             withAnimation(Motion.step) { proxy.scrollTo(CheckInEditor.saveAnchor, anchor: .bottom) }
         }
     }

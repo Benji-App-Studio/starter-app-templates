@@ -34,20 +34,30 @@ struct JournalPaywall: View {
                 }
 
                 VStack(spacing: Theme.Spacing.xs) {
-                    if store.plans.isEmpty {
-                        ProgressView()
-                            .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButton * 2)
-                    }
-                    ForEach(store.plans) { plan in
-                        PlanChoiceRow(
-                            plan: plan,
-                            savingsPercent: plan.id == .yearly ? savingsPercent : nil,
-                            isSelected: plan.id == selected
-                        ) {
-                            selected = plan.id
+                    if store.plans.isEmpty && store.plansFailed && !store.isLoadingPlans {
+                        PlansUnavailable { Task { await store.loadPlans() } }
+                    } else if store.plans.isEmpty {
+                        // Same rows, redacted, so nothing moves when the prices arrive.
+                        ForEach(PaywallConfig.plans, id: \.id) { config in
+                            PlanChoiceRow(plan: .placeholder(for: config), savingsPercent: nil, isSelected: config.id == selected) {}
+                                .redacted(reason: .placeholder)
+                                .disabled(true)
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Loading plans")
+                    } else {
+                        ForEach(store.plans) { plan in
+                            PlanChoiceRow(
+                                plan: plan,
+                                savingsPercent: plan.id == .yearly ? savingsPercent : nil,
+                                isSelected: plan.id == selected
+                            ) {
+                                selected = plan.id
+                            }
                         }
                     }
                 }
+                .animation(Motion.step, value: store.plans.isEmpty)
 
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     ForEach(PaywallConfig.benefits) { BenefitLine(benefit: $0) }

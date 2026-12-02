@@ -6,6 +6,7 @@ struct QuestionPrompt: View {
     let question: OnboardingQuestion
 
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let answer = model.answer(question.id)
@@ -28,7 +29,7 @@ struct QuestionPrompt: View {
                     isNight: answer == "night",
                     tone: tone(for: answer)
                 )
-                .animation(Motion.step, value: answer)
+                .animation(reduceMotion ? nil : Motion.step, value: answer)
             default:
                 EmptyView()
             }

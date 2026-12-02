@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The average mood and the streak, side by side as plain figures on the page.
+/// The average mood and the streak, side by side as plain figures on the page (stacked at
+/// accessibility text sizes).
 struct TrendFigures: View {
     let average: Double
     let streak: Int
@@ -8,7 +9,7 @@ struct TrendFigures: View {
 
     var body: some View {
         let mood = Mood(average: average)
-        HStack(alignment: .top, spacing: Theme.Spacing.md) {
+        AdaptiveStack(verticalAlignment: .top, spacing: Theme.Spacing.md) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 MoodFace(progress: mood.progress, size: Theme.Size.smallFace)
                 Text(mood.label)
@@ -27,6 +28,8 @@ struct TrendFigures: View {
                     .font(Theme.Typeface.stat)
                     .foregroundStyle(Theme.ink)
                     .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
                     .contentTransition(.numericText(value: Double(streak)))
                     .frame(height: Theme.Size.smallFace, alignment: .bottom)
                 Text(streak == 1 ? "day in a row" : "days in a row")

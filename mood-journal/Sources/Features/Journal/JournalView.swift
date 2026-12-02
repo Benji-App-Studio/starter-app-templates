@@ -1,13 +1,19 @@
 import SwiftData
 import SwiftUI
 
-/// The year in pixels, then that year's days as journal entries, newest first.
+/// The year in pixels, then that year's days as journal entries, newest first. A day removed from
+/// its sheet leaves an Undo line above the tab bar for a few seconds.
 struct JournalView: View {
     @Binding var tab: AppTab
 
+    @Environment(\.modelContext) private var context
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(sort: \CheckIn.day, order: .reverse) private var checkIns: [CheckIn]
     @State private var year = DayKey.year(of: DayKey.today)
     @State private var openDay: DayRoute?
+    @State private var removed: CheckInSnapshot?
+    @State private var saves = 0
+    @State private var notice: Notice?
 
     var body: some View {
         let today = DayKey.today
@@ -41,6 +47,7 @@ struct JournalView: View {
                                     EntryRow(checkIn: entry)
                                 }
                                 .buttonStyle(PressStyle())
+                                .accessibilityHint("Opens this day")
                             }
                         }
                     }
@@ -51,6 +58,43 @@ struct JournalView: View {
             .padding(.bottom, Theme.Spacing.page)
         }
         .background(Theme.paper)
-        .sheet(item: $openDay, content: DaySheet.init)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if let removed {
+                UndoRemoveBar(day: removed.day) { undo(removed) }
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.bottom, Theme.Spacing.xs)
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: Motion.rise)))
+            }
+        }
+        .animation(Motion.step, value: removed)
+        .sheet(item: $openDay) { route in
+            DaySheet(route: route, onSaved: { saves += 1 }, onRemoved: remember)
+        }
+        .task(id: removed?.id) { await expireUndo() }
+        .sensoryFeedback(.success, trigger: saves)
+        .noticeAlert($notice)
+    }
+
+    private func remember(_ snapshot: CheckInSnapshot) {
+        removed = snapshot
+        AccessibilityNotification.Announcement("Removed \(DayKey.relative(snapshot.day)). Undo is available.").post()
+    }
+
+    private func undo(_ snapshot: CheckInSnapshot) {
+        removed = nil
+        do {
+            try context.restore(snapshot)
+            saves += 1
+        } catch {
+            notice = Notice(title: "Could not put the day back", message: "The day was not restored. Add it again from the year above; nothing else changed.")
+        }
+    }
+
+    /// Undo is offered for a short while, then the line fades away.
+    private func expireUndo() async {
+        guard removed != nil else { return }
+        try? await Task.sleep(for: Motion.undoWindow)
+        guard !Task.isCancelled else { return }
+        removed = nil
     }
 }

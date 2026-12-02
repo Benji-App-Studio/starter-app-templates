@@ -22,6 +22,10 @@ enum Motion {
     static let fill = Animation.smooth(duration: 1.6)
     /// The pause between plan lines on the last onboarding step (four lines, about 1.5 s).
     static let planLineDelay = Duration.milliseconds(380)
+    /// How long Undo stays offered after a day is removed.
+    static let undoWindow = Duration.seconds(6)
+    /// How long the keyboard takes to rise before the note and Save are scrolled above it.
+    static let keyboardRise = Duration.milliseconds(350)
     /// How far new content rises as it fades in. Old content only fades.
     static let rise: CGFloat = 10
     /// The face lifts slightly while held.

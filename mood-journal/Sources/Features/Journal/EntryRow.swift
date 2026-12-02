@@ -8,7 +8,7 @@ struct EntryRow: View {
         HStack(alignment: .top, spacing: Theme.Spacing.md) {
             MoodFace(progress: checkIn.mood.progress, size: Theme.Size.smallFace)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
+                AdaptiveStack(verticalAlignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
                     Text(checkIn.mood.label)
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.ink)

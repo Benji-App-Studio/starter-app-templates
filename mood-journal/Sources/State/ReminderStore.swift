@@ -2,12 +2,15 @@ import Observation
 import UserNotifications
 
 /// The optional daily reminder: one local notification at a chosen hour. Off until the person turns
-/// it on in Settings; permission is asked at that moment, never on first launch.
+/// it on. The system permission prompt is never shown cold: `ReminderPermissionView` explains the
+/// reminder first, and only its "Allow notifications" button calls `requestAccess()`.
 @Observable
 final class ReminderStore {
     private(set) var isEnabled: Bool { didSet { defaults.set(isEnabled, forKey: Keys.enabled) } }
     /// Nil until the person picks an hour; until then the onboarding answer decides.
     private(set) var chosenHour: Int? { didSet { defaults.set(chosenHour, forKey: Keys.hour) } }
+    /// Refreshed with `refreshAccess()` when Settings appears and when the app comes back from iOS Settings.
+    private(set) var access = ReminderAccess.notAsked
 
     private let defaults: UserDefaults
     private let center = UNUserNotificationCenter.current()
@@ -24,11 +27,25 @@ final class ReminderStore {
         chosenHour ?? JournalConfig.defaultReminderHour(forAnswer: answer)
     }
 
-    /// Asks for permission if needed, then schedules the reminder. False when permission was refused.
-    func enable(hour: Int) async -> Bool {
+    /// Reads where permission stands without asking.
+    func refreshAccess() async {
+        access = switch await center.notificationSettings().authorizationStatus {
+        case .notDetermined: .notAsked
+        case .denied: .denied
+        default: .allowed
+        }
+    }
+
+    /// Shows the system prompt. Only the pre-prompt's "Allow notifications" calls this.
+    func requestAccess() async -> Bool {
         let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
-        guard granted else { return false }
-        await schedule(hour: hour)
+        await refreshAccess()
+        return granted
+    }
+
+    /// Schedules the reminder at `hour` and turns it on. False when iOS would not take it.
+    func turnOn(hour: Int) async -> Bool {
+        guard await schedule(hour: hour) else { return false }
         chosenHour = hour
         isEnabled = true
         return true
@@ -39,22 +56,26 @@ final class ReminderStore {
         isEnabled = false
     }
 
-    /// Saves the hour; reschedules only when the reminder is on.
-    func setHour(_ hour: Int) async {
+    /// Saves the hour and reschedules when the reminder is on. False when rescheduling failed.
+    func setHour(_ hour: Int) async -> Bool {
         chosenHour = hour
-        if isEnabled {
-            await schedule(hour: hour)
-        }
+        guard isEnabled else { return true }
+        return await schedule(hour: hour)
     }
 
-    private func schedule(hour: Int) async {
+    private func schedule(hour: Int) async -> Bool {
         center.removePendingNotificationRequests(withIdentifiers: [Self.identifier])
         let content = UNMutableNotificationContent()
         content.title = JournalConfig.reminderTitle
         content.body = JournalConfig.reminderBody
         let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: hour, minute: 0), repeats: true)
         let request = UNNotificationRequest(identifier: Self.identifier, content: content, trigger: trigger)
-        try? await center.add(request)
+        do {
+            try await center.add(request)
+            return true
+        } catch {
+            return false
+        }
     }
 
     private enum Keys {

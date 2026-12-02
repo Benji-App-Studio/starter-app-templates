@@ -13,6 +13,9 @@ struct PrimaryButton: View {
             ZStack {
                 Text(title)
                     .font(Theme.Typeface.headline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .padding(.horizontal, Theme.Spacing.md)
                     .contentTransition(.opacity)
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {
@@ -27,6 +30,8 @@ struct PrimaryButton: View {
             .opacity(isEnabled ? 1 : Theme.Opacity.disabled)
         }
         .buttonStyle(PressStyle())
+        // The button's height never changes, so its label stops growing at the second accessibility size.
+        .dynamicTypeSize(...Theme.Size.fixedControlType)
         .disabled(!isEnabled || isLoading)
         .animation(Motion.quick, value: isEnabled)
         .animation(Motion.quick, value: title)

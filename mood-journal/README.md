@@ -39,8 +39,11 @@ Finch's onboarding asks what you want help with, your current mood and your remi
   as entries
 - Trends: a hand-drawn mood line for 7, 30 or 90 days (90 as weekly means), the average and the
   streak, the mix of moods, and the tags that lift you or weigh on you
-- Optional daily reminder at a chosen hour with UserNotifications; permission is asked when you
-  turn it on in Settings, never on first launch
+- Optional daily reminder at a chosen hour with UserNotifications. Turning it on (from the Settings
+  switch or the reminder time sheet) first shows the app's own pre-prompt with the reminder exactly as
+  it will arrive; only "Allow notifications" shows the system prompt, and a refusal shows how to turn
+  notifications on in iOS Settings
+- Unsaved check-ins are kept as a draft per day, and a removed day can be put back with Undo
 - Sample data and reset in debug builds; light and dark designed together
 - SwiftUI, SwiftData, Swift 6, iOS 26, RevenueCat. No other packages
 
@@ -59,13 +62,15 @@ Finch's onboarding asks what you want help with, your current mood and your remi
   computed from the prices); three things the subscription keeps; the trial as three moments (today
   nothing charged, a reminder on day 5, billed on day 7). Above the button the trial line and the
   store's small print; below it Restore, Terms and Privacy in one 44 pt row. No close button.
-- **Today**: the date and "How are you today?", the dial with the mood word, the tags, "Grateful for"
-  or "On my mind" with your prompt as the placeholder, Save (disabled until the face is moved). Once
+- **Today**: the date and "How are you today?", the dial with the mood word (tap a mood on the arc or
+  drag the face), the tags, "Grateful for" or "On my mind" with your prompt as the placeholder, Save
+  (disabled until a mood is picked). Words typed but not saved are kept as a draft ("Draft kept"). Once
   saved: "A good day", the dial resting at that mood, the tags in the mood's colour, your line in the
   serif with a mood-coloured margin rule, when it was saved, the streak with the plant and how far it
-  is to the next stage, and Edit today / See the year.
+  is to the next stage, and Edit today ("Continue editing" when a draft is waiting) / See the year.
 - **Day sheet** (from Journal): "Edit check-in" or "Add a check-in", the day, remove (with a
-  confirmation) and close; the same editor and wash. Days still to come cannot be written.
+  confirmation) and close; the same editor and wash. Days still to come cannot be written. After a
+  remove, the Journal shows "Removed …" with Undo above the tab bar for six seconds.
 - **Journal**: "Journal" with how many days the year holds and a year switcher, the year in pixels
   (future days outlined, today ringed), a legend, and the entries: face, mood, date, two lines of
   the note, the tags. An empty year shows an open-journal drawing, one sentence and "Check in today".
@@ -74,8 +79,15 @@ Finch's onboarding asks what you want help with, your current mood and your remi
   run, the mix of moods as thin bars, and "Lifts you" / "Weighs on you" from tags used at least
   twice. Fewer than two days shows a drawing, one sentence and "Check in today".
 - **Reminder time** (sheet from Settings): hours from 6 AM to 11 PM; picking one saves it and
-  reschedules the reminder when it is on.
-- **Settings**: a serif title; Journal (daily reminder switch, reminder time); Appearance (theme);
+  reschedules the reminder when it is on. When the reminder is off, the sheet turns into the
+  pre-prompt in place.
+- **Reminder pre-prompt** (sheet from the Settings switch, or in place in Reminder time): the
+  reminder as a slip of paper with the face, the app name, the hour and the real text; "A nudge at
+  8:00 PM"; "Allow notifications" (or "Turn on reminder" when notifications are already allowed)
+  and "Not now". When notifications are refused it says so and offers Open Settings, and coming back
+  with them allowed turns the reminder on.
+- **Settings**: a serif title; Journal (daily reminder switch, reminder time, and "Allow
+  notifications in iOS Settings" when the reminder is on but iOS blocks it); Appearance (theme);
   Subscription (status, restore, manage); About (terms, privacy, rate, contact, version); Data
   (erase all check-ins); Development in debug builds (load sample data, reset app).
 
@@ -83,8 +95,9 @@ Finch's onboarding asks what you want help with, your current mood and your remi
 
 - **World**: a paper journal with watercolour washes of the day. Character: warm, personal,
   reflective. Every screen is the page; nothing is a card.
-- **Palette** (`Theme.swift`): paper `#FBF7F2`, ink `#2A2320`, secondary `#7A6F68`, accent rose
-  `#B94E6E`; mood scale `#5B6CC8` `#7FA7D9` `#A9A28C` `#E9A54B` `#E2685A`. Dark is a warm
+- **Palette** (`Theme.swift`): paper `#FBF7F2`, ink `#2A2320`, secondary `#6F645D` (a step darker
+  than the design doc's `#7A6F68`, so captions keep contrast under the mood washes), accent rose
+  `#B94E6E` (set in `Config/App.xcconfig`); mood scale `#5B6CC8` `#7FA7D9` `#A9A28C` `#E9A54B` `#E2685A`. Dark is a warm
   near-black paper `#1A1614` with a lifted `#241F1C`, ink `#F3ECE5`, a lighter rose `#E08AA3` and
   slightly calmer mood colours so a year of pixels does not glow. The primary button is ink on paper
   (paper on ink in dark), so the mood colours stay the only colour on a page; the rose marks
@@ -100,14 +113,18 @@ Finch's onboarding asks what you want help with, your current mood and your remi
 - **Signature interaction**: the mood dial (`Features/MoodDial`). An arc from 198° to 342° is stroked
   with the five mood colours over a soft band, with a dot at each mood; its radius is capped so the
   face stays inside the width at both ends. A `DragGesture(minimumDistance: 0)` maps the finger's x
-  between the arc's ends to a position from 0 to 1, and the face rides the arc at that point. The face
+  between the arc's ends to a position from 0 to 1, and the face rides the arc at that point. Only the
+  face picks up a drag, so a vertical swipe that starts on the arc still scrolls the page; a tap
+  anywhere on the arc (a `SpatialTapGesture`) sends the face to the nearest mood, so the dial works
+  without dragging. The face
   is drawn from two `@Animatable` shapes, `MouthShape` (one quadratic curve whose bend runs from a
   frown to a smile) and `EyesShape` (eyes that droop low and squint high), plus a disc whose colour is
   blended along the scale, so it changes continuously under the finger. Crossing into a new mood
   ticks a selection haptic; on release the face settles onto the nearest mood with `.smooth` (no
   overshoot) and a success haptic. The screen's wash is keyed to the discrete mood, not the finger:
   `MoodWash` stacks one layer per mood and crossfades opacity over 0.45 s, so the colour moves in calm
-  steps while the face follows the finger exactly. VoiceOver reads it as an adjustable "Mood" control.
+  steps while the face follows the finger exactly. VoiceOver reads it as one adjustable "Mood" control whose values are the five moods ("Not chosen
+  yet" until one is picked), with an action per mood and double-tap to keep the current one.
 - **Year in pixels**: a `Canvas` grid of twelve month columns, today ringed in ink, days to come
   outlined; a tap is mapped back to the day. On the paywall a short 12 × 31 band fills once through an
   `@Animatable` reveal value, with a soft edge so colour arrives day by day.
@@ -125,54 +142,37 @@ Finch's onboarding asks what you want help with, your current mood and your remi
   the paywall year fills once over 1.6 s. Nothing loops. Reduce Motion turns the face's lift off,
   snaps the dial without animation, fills the paywall at once and turns rises into plain fades.
 
-## Run it
+## Set up in five minutes
 
-Open `Daymood.xcodeproj` in Xcode 26 or later, pick an iPhone simulator and run. Xcode resolves the
-RevenueCat package on first open. Without a RevenueCat key the app uses the built-in paywall and a
-mock purchase, so you can walk onboarding → paywall → app at once. In Settings (debug builds), "Load
-sample data" fills ten weeks of days and "Reset app" returns to the first launch.
-
-## Connect RevenueCat
-
-1. Create a project at [app.revenuecat.com](https://app.revenuecat.com) and add your iOS app with
-   the bundle id from `project.yml` (or the one you set with `scripts/rebrand.sh`).
-2. In App Store Connect create two auto-renewable subscriptions (weekly and yearly) in one group.
-   Give the yearly one a 7-day free introductory offer, or remove `trialDays` from
-   `Sources/Config/PaywallConfig.swift`. Add both products to RevenueCat.
-3. Create the entitlement `pro` and attach both products.
-4. Create an offering, make it the **default**, and add the packages **Weekly** (`$rc_weekly`) and
-   **Annual** (`$rc_annual`) with the matching products.
-5. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your
-   public iOS key (`appl_…`). Build again; purchases are real now (sandbox while testing).
-6. The journal paywall in `Features/Paywall` is the default (`PaywallConfig.style = .custom`) and
-   sells through RevenueCat once the key is set. To show a paywall designed in the RevenueCat
-   dashboard instead, publish one for the offering and set `.revenueCat`.
-
-## Rebrand
-
-```bash
-scripts/rebrand.sh --name "Moodling" --bundle com.yourname.moodling --accent "#B94E6E"
-```
-
-This sets the home-screen name, the bundle id and the light accent. Then tune the dark accent in
-`Sources/Theme/Theme.swift`, replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png`
-(1024×1024), and set the support email and legal links in `Sources/Config/AppConfig.swift`. The mood
-colours are `Theme.Hex.moodLight` and `moodDark`; the mood words, tags, prompts and reminder text are
-in `Sources/Config/JournalConfig.swift`.
-
-### Prompt for Claude Code or Cursor
-
-> Rebrand this mood journal as `<App Name>` for `<audience>`. Read README.md, AGENTS.md and
-> ../DESIGN-SWIFT.md (if present) first.
-> 1. Run `scripts/rebrand.sh --name "<App Name>" --bundle <com.company.app> --accent "<#hex>"`, then set the dark accent in `Sources/Theme/Theme.swift` (lighter, less saturated; keep 4.5:1 on the dark paper).
-> 2. In `Sources/Config/OnboardingConfig.swift` rewrite the copy in the new brand's voice. Keep the four steps, the question ids `focus` and `checkInTime` and their option ids, because `Sources/Config/JournalConfig.swift` reads them for the daily prompt and the reminder hour; or change both together.
-> 3. In `Sources/Config/JournalConfig.swift` adjust the mood words, the twelve tags (SF Symbols), the four prompts and the reminder text for `<audience>`. Renaming a tag splits its history in Trends.
-> 4. In `Sources/Config/PaywallConfig.swift` rewrite the headline, subheadline and three benefits. Keep the plan ids and package ids; set `trialDays` to match the App Store introductory offer.
-> 5. Set the support email and legal URLs in `Sources/Config/AppConfig.swift`.
-> 6. If the brand wants different mood colours, change only `Theme.Hex.moodLight` / `moodDark` (five each, cool to warm) and check the face ink still reads on each.
-> 7. Replace the app icon with `<your glyph>` (no text in the icon).
-> 8. Keep the journal look: paper, serif headings, one wash of the mood per screen, no cards, no shadows, no new colours outside `Theme`, motion without bounce.
-> 9. Finish with `scripts/check.sh` passing with zero warnings, and `xcodegen generate` if you added files. No TODOs, placeholder text or unused code.
+1. **Open it.** Double-click `Daymood.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press
+   Run. Xcode fetches RevenueCat the first time. No key is needed: the paywall uses a built-in mock
+   purchase, so you can walk onboarding → paywall → app at once. In Settings (debug builds), "Load
+   sample data" fills ten weeks of days and "Reset app" returns to the first launch.
+2. **Make it yours.** Open `Config/App.xcconfig`, the only setup file, and fill in the name, bundle id,
+   version, Apple team id, support email, Terms and Privacy links, and the accent rose (light and dark;
+   keep the dark one at 4.5:1 on the dark paper `#1A1614`). Or run:
+   ```bash
+   scripts/rebrand.sh --name "Moodling" --bundle com.you.moodling --accent "#B94E6E" --accent-dark "#E08AA3" --email you@moodling.com
+   ```
+   Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024) with your icon.
+3. **Connect RevenueCat.** In App Store Connect create a weekly and a yearly auto-renewable
+   subscription in one group, and give the yearly one a 7-day free introductory offer (or remove
+   `trialDays` from `Sources/Config/PaywallConfig.swift`). In RevenueCat add your app with the bundle id
+   from `Config/App.xcconfig`, create the `pro` entitlement and a **default** offering with
+   `$rc_weekly` and `$rc_annual` packages attached to those products. Copy
+   `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your public
+   iOS key (`appl_…`). The journal paywall sells through RevenueCat once the key is set; set
+   `PaywallConfig.style` to `.revenueCat` if you want the paywall designed in the dashboard.
+4. **Change the words.** Onboarding questions, paywall copy, benefits and plans are in
+   `Sources/Config/`. The mood words, the twelve tags, the daily prompts and the reminder text are in
+   `Sources/Config/JournalConfig.swift`. Keep the question ids `focus` and `checkInTime` and their
+   option ids, because `JournalConfig` reads them for the prompt and the reminder hour (or change both
+   together). Renaming a tag splits its history in Trends. The mood colours are `Theme.Hex.moodLight`
+   and `moodDark`.
+5. **Hand the rest to your AI tool.** "Read AGENTS.md and ../DESIGN-SWIFT.md. Rewrite the copy in
+   Sources/Config for <audience>, keep the journal look (paper, serif headings, one wash of the mood per
+   screen, no cards, no shadows, no colours outside Theme, motion without bounce) and the onboarding,
+   paywall and Settings contracts. Finish with scripts/check.sh passing with zero warnings."
 
 ## Ship it
 
@@ -181,8 +181,8 @@ in `Sources/Config/JournalConfig.swift`.
    signing.
 3. In [App Store Connect](https://appstoreconnect.apple.com) create the app with the same bundle id
    and the two subscriptions, and fill in the listing (screenshots, description, privacy policy URL).
-   Apple asks for a terms-of-use link in the description of subscription apps; use the URL from
-   `AppConfig.termsURL`.
+   Apple asks for a terms-of-use link in the description of subscription apps; use your `TERMS_URL` from
+   `Config/App.xcconfig`.
 4. Set `Config/Secrets.xcconfig` with your RevenueCat key, then Product → Archive and upload from the
    Organizer.
 5. Test the paywall with a Sandbox account in TestFlight, then submit for review.
@@ -191,7 +191,7 @@ in `Sources/Config/JournalConfig.swift`.
 
 ```
 project.yml, Daymood.xcodeproj   XcodeGen spec and the generated project (open this)
-Config/                          App.xcconfig (display name), Secrets.example.xcconfig (RevenueCat key)
+Config/                          App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
 Sources/
   DaymoodApp.swift               entry, SwiftData container, environment, notification delegate
   RootView.swift                 onboarding → paywall → app, crossfaded
@@ -199,10 +199,12 @@ Sources/
   Config/                        AppConfig, OnboardingConfig (+ step, kind, question, option types),
                                  PaywallConfig (+ plan, benefit, style types), JournalConfig (mood
                                  words, tags, prompts, reminder hours and text), TagOption, NotePrompt
-  State/                         AppModel (routing, answers), Appearance, ReminderStore (daily
-                                 reminder, UserNotifications), NotificationPresenter
+  State/                         AppModel (routing, answers), Appearance, ReminderStore and
+                                 ReminderAccess (daily reminder, UserNotifications), NotificationPresenter,
+                                 DraftStore and CheckInDraft (unsaved check-ins per day)
   Data/                          CheckIn and CheckInTag (@Model), CheckInWriting (one check-in per
-                                 day), Mood, NoteKind, DayKey (local yyyy-MM-dd days), Streak,
+                                 day, remove and restore), CheckInSnapshot (Undo), Mood, NoteKind,
+                                 DayKey (local yyyy-MM-dd days), Streak,
                                  GrowthStage, TagStat, SampleData
   Features/
     MoodDial/                    MoodDial, DialGeometry, DialArc, DialTrack, DialFaceToken,
@@ -210,26 +212,28 @@ Sources/
     Today/                       TodayView, CheckInEditor, MoodReadout, TagPicker, TagChip,
                                  NoteKindSwitch, NoteField, SavedDayView, CheckInSummary,
                                  StreakPanel, StreakPlant (PlantGrowth, PlantPot, PlantLeaf)
-    Journal/                     JournalView, YearPixels, PixelGrid, MoodLegend, YearSwitcher,
-                                 EntryRow, DaySheet, DaySheetHeader, empty state and drawing
+    Journal/                     JournalView, YearPixels, PixelGrid, MoodLegend, MoodScale,
+                                 YearSwitcher, EntryRow, DaySheet, DaySheetHeader, UndoRemoveBar,
+                                 empty state and drawing
     Trends/                      TrendsView, TrendsContent, TrendLine, TrendPoint, SmoothPath,
                                  TrendFigures, MoodMix, TagColumn, empty state and drawing
-    Reminders/                   ReminderTimeSheet
+    Reminders/                   ReminderTimeSheet, HourList, ReminderPermissionView (pre-prompt
+                                 and denied state), ReminderPermissionMode, ReminderPreview
     Onboarding/                  OnboardingView, OnboardingHeader, AnsweredLine, OnboardingTitle,
                                  WelcomePrompt, QuestionPrompt (ReplyChip, PromptPreview, SkyArc),
                                  PlanPrompt (PlanLine)
     Paywall/                     PaywallView, JournalPaywall, PaywallYear, PlanChoiceRow,
-                                 BenefitLine, TrialTimeline, DashboardPaywall
+                                 BenefitLine, TrialTimeline, PlansUnavailable, DashboardPaywall
     Settings/                    SettingsView
   Purchases/                     PurchaseService, PurchaseStore, mock and RevenueCat services
   Theme/                         Theme (palette, spacing, radii, sizes, type, mood hex), MoodColors,
                                  ColorHex, Motion, MoodWash, BottomActionBar, PrimaryButton,
                                  SecondaryButton, TextLink, PageHeader, SectionLabel, BarShape,
-                                 FlowLayout, PressStyle, Notice
+                                 FlowLayout, AdaptiveStack, PressStyle, Notice
   Resources/                     Assets (AppIcon, AccentColor, LaunchBackground), Fonts (Newsreader),
                                  Info.plist
 scripts/check.sh                 swiftc type-check for iOS, no simulator
-scripts/rebrand.sh               display name, bundle id, accent
+scripts/rebrand.sh               fills in Config/App.xcconfig from the command line
 ```
 
 ## Checks and notes
@@ -248,16 +252,21 @@ xcodegen generate                # after editing project.yml or adding files
   "Lifts you" / "Weighs on you" use tags picked on at least two days in the range, top three by mean
   mood, ties by name.
 - The daily reminder is one repeating `UNCalendarNotificationTrigger` at the chosen hour. Changing
-  the hour reschedules it only when it is on. A refused permission turns the switch back off and
-  offers iOS Settings.
+  the hour reschedules it only when it is on. Permission is read with `notificationSettings()` when
+  Settings appears and whenever the app becomes active, so a reminder blocked later in iOS Settings
+  shows that it cannot arrive. A schedule that iOS refuses is reported, not swallowed.
 - Sample data matches the original template: 70 days back with a few gaps, ten notes, two tags a
   day; existing days are overwritten.
 - **Untested**: nothing was run in a simulator or built with `xcodebuild`; the code passes the swiftc
-  type-check only. Worth checking on first run: dragging the dial inside the Today scroll view and the
-  day sheet (the drag should win over scrolling only on the dial), the keyboard scrolling the note
-  and Save into view, the Newsreader PostScript names (`Newsreader-Regular`, `Newsreader-Italic`,
-  `Newsreader-Medium`, read from the files with CoreText), the reminder banner while the app is open, whether the note's placeholder takes the serif italic (it is set on the prompt `Text`),
-  and the paywall fitting both plans above the button on a 4.7-inch screen (worked out by arithmetic).
+  type-check only. Worth checking on first run: only the face picking up a drag inside the Today scroll
+  view and the day sheet (a tap on the arc should pick a mood and a swipe from the arc should scroll);
+  the keyboard scrolling the note and Save into view and the Done button above it (also in the day
+  sheet); the pre-prompt opening from the Settings switch and in place inside Reminder time, the system
+  prompt only after "Allow notifications", and the denied state turning the reminder on after a trip
+  to iOS Settings; the redacted plan rows swapping to real prices; the Undo line sitting above the tab
+  bar and clearing after six seconds; a draft surviving a quit; the Newsreader PostScript names
+  (`Newsreader-Regular`, `Newsreader-Italic`, `Newsreader-Medium`); the reminder banner while the app
+  is open; and the paywall fitting both plans above the button on a 4.7-inch screen.
 - Kept from the original on purpose, changed by the Swift design rules: the last onboarding button
   says "Get started" (template contract); the paywall hero is the filling year rather than the dial;
   plans sit above the benefits so they fit small phones; the "Best value" pill, the trend line's
@@ -265,3 +274,47 @@ xcodegen generate                # after editing project.yml or adding files
 - Drawing coordinates for the plant, the sky and the two empty-state drawings are kept as the
   original SVG's box coordinates inside those drawing types; every other size lives in `Theme` or a
   metrics type.
+
+### Polish pass
+
+- **Setup**: `Config/App.xcconfig` is the one setup file (name, bundle id, version, build, team,
+  support email, Terms, Privacy, accent light and dark); `AppConfig` reads it through Info.plist and
+  `Theme.accent` follows it. `scripts/rebrand.sh` (from `base/`) fills it in. Contact us builds its
+  mail link safely and says where to write when no mail app is set up.
+- **Paywall**: redacted plan rows of the same shape while prices load; "Plans did not load" with Try
+  again on the same paper patch; purchase and restore errors say what to check.
+- **Reminder**: the system prompt is never shown cold. The Settings switch and the reminder time
+  sheet open the pre-prompt (the real reminder on a slip of paper, "Allow notifications", "Not now");
+  a refusal, now or earlier, shows the denied state with Open Settings; Settings says when iOS blocks
+  a reminder that is on, and picking a new hour then opens the denied state instead of failing; a schedule iOS refuses is reported.
+- **Dial**: tap a mood on the arc or drag the face (only the face takes a drag, so the page still
+  scrolls); VoiceOver reads one adjustable "Mood" with the five moods, "Not chosen yet" until one is
+  picked, an action per mood and double-tap to keep the current one. Tapping okay in the middle now
+  enables Save.
+- **Note**: placeholder in the secondary ink (5.6:1 on the writing patch, 6.7:1 in dark); Done above the keyboard; a count
+  under the field near the 2,000-character limit, and a plain line (and a VoiceOver announcement) at
+  it; a per-day draft (mood, tags, note type, words) that survives switching tabs, swiping the day
+  sheet away and quitting, cleared on save, remove, erase and reset.
+- **Errors and undo**: a failed save keeps the words and says so under Save; removing a day confirms,
+  then offers Undo for six seconds and puts it back with its original dates.
+- **VoiceOver**: the year in pixels reads days written, the most common mood, the count of each and
+  today's square, with an Open today action; the mood line reads the range, days written, average,
+  direction and the high and low days (weekly averages for 90 days); the hidden Back on the first
+  onboarding page is skipped; journal entries say they open the day.
+- **Dynamic Type**: the saved day's two buttons, the streak figure, the Trends figures, the tag
+  columns, the trial moments, the entry header and the paywall's plan rows (price under the name) stack at
+  accessibility sizes (`AdaptiveStack`); the
+  legend's hint drops under the scale; long replies wrap inside the flow layout; the mood mix labels
+  scale; titles take a third line; the primary button and the links row scale their text inside their
+  fixed heights and stop growing at the second accessibility size.
+- **Colour**: secondary text `#6F645D` (was `#7A6F68`) and muted `#82776F` / `#958A81` so captions and
+  chart labels keep contrast on the paper and under the washes; dark hairlines and empty days a step
+  stronger so they read on the near-black paper.
+- **Feel**: haptics on the purchase unlocking the app, a day saved from the Journal, Undo and the
+  reminder turning on; Reduce Motion also drops the press scale, the sun's travel and the bar fills (progress line,
+  streak, mood mix); the two header
+  buttons in the day sheet sit 8 pt apart.
+- **Tokens**: the namespaces match base (`Theme.Spacing`, `Theme.Radius`, `Motion`) with Daymood's own
+  values; the last stray literals (outline and sketch opacities, drawing sizes, the undo window, the
+  keyboard delay) moved into `Theme` and `Motion`. There is no elevation token on purpose: the journal
+  has no shadows.

@@ -15,7 +15,7 @@ struct SecondaryButton: View {
                 .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget + Theme.Spacing.xxs)
                 .overlay {
                     RoundedRectangle(cornerRadius: Theme.Radius.control)
-                        .strokeBorder(Theme.ink.opacity(0.2), lineWidth: Theme.Size.hairline)
+                        .strokeBorder(Theme.ink.opacity(Theme.Opacity.outline), lineWidth: Theme.Size.hairline)
                 }
                 .contentShape(.rect)
         }

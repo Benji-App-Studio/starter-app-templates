@@ -7,6 +7,10 @@ import SwiftUI
 final class PurchaseStore {
     private(set) var plans: [Plan] = []
     private(set) var isWorking = false
+    /// True while plans are being fetched; the paywall shows placeholder rows instead of jumping.
+    private(set) var isLoadingPlans = false
+    /// True when the store could not be reached; the paywall offers a retry.
+    private(set) var plansFailed = false
 
     private let service: any PurchaseService
     private weak var model: AppModel?
@@ -31,8 +35,14 @@ final class PurchaseStore {
     }
 
     func loadPlans() async {
-        if let plans = try? await service.plans(), !plans.isEmpty {
+        isLoadingPlans = true
+        defer { isLoadingPlans = false }
+        do {
+            let plans = try await service.plans()
             self.plans = plans
+            plansFailed = plans.isEmpty
+        } catch {
+            plansFailed = true
         }
     }
 
@@ -46,7 +56,7 @@ final class PurchaseStore {
             }
             return nil
         } catch {
-            return "The purchase did not go through. \(error.localizedDescription)"
+            return "The purchase did not go through and nothing was charged. Check that you are online and signed in to the App Store, then try again. (\(error.localizedDescription))"
         }
     }
 
@@ -61,7 +71,7 @@ final class PurchaseStore {
                 ? Notice(title: "Purchases restored", message: "Your subscription is active.")
                 : Notice(title: "Nothing to restore", message: "No active subscription was found for this Apple ID.")
         } catch {
-            return Notice(title: "Restore failed", message: "Check your connection and try again.")
+            return Notice(title: "Restore failed", message: "The App Store could not be reached. Check that you are online and signed in with the Apple ID you subscribed with, then try again.")
         }
     }
 

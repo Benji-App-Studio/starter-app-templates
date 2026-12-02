@@ -4,17 +4,22 @@ import SwiftUI
 /// dark is a warm near-black paper, not an inverted light, and its mood colors are a little calmer so
 /// a full year of pixels does not glow.
 enum Theme {
-    static let accent = Color(light: 0xB94E6E, dark: 0xE08AA3)
+    /// Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK). The AccentColor asset follows it.
+    static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
     /// The journal page every screen sits on.
     static let paper = Color(light: Hex.paperLight, dark: Hex.paperDark)
     /// One step up from the paper: the halo around the dial's face, sheets, settings rows.
     static let lifted = Color(light: 0xFFFFFF, dark: 0x241F1C)
     static let ink = Color(light: 0x2A2320, dark: 0xF3ECE5)
-    static let secondary = Color(light: 0x7A6F68, dark: 0xADA299)
-    static let muted = Color(light: 0x9A8F87, dark: 0x83786F)
-    static let hairline = Color(light: 0x2A2320, dark: 0xF3ECE5).opacity(0.1)
+    /// A step darker than the design doc's #7A6F68 so captions keep 4.5:1 on the paper and close to it
+    /// under the strongest mood wash.
+    static let secondary = Color(light: 0x6F645D, dark: 0xADA299)
+    /// Small labels around drawings (month letters, chart axes): at least 4:1 on the paper.
+    static let muted = Color(light: 0x82776F, dark: 0x958A81)
+    /// Dark needs a stronger hairline to read on the near-black paper.
+    static let hairline = Color(light: 0x2A2320, dark: 0xF3ECE5, lightAlpha: 0.1, darkAlpha: 0.15)
     /// Days that were not written: a quiet square in the year grid.
-    static let emptyDay = Color(light: 0x2A2320, dark: 0xF3ECE5).opacity(0.08)
+    static let emptyDay = Color(light: 0x2A2320, dark: 0xF3ECE5, lightAlpha: 0.08, darkAlpha: 0.11)
 
     /// The streak plant.
     static let leaf = Color(light: 0x6E9B6A, dark: 0x86AE80)
@@ -40,6 +45,10 @@ enum Theme {
         static let stepDot = 0.9
         /// A mood with no days in the mix.
         static let emptyBar = 0.25
+        /// The secondary button's outline.
+        static let outline = 0.2
+        /// The dashed line in the empty Trends drawing.
+        static let sketch = 0.5
     }
 
     /// Paper, wide margins and soft serif headings. All spacing is on an 8 pt grid with 4 pt steps.
@@ -66,6 +75,8 @@ enum Theme {
     enum Size {
         /// Height of the primary button. Never changes between screens.
         static let primaryButton: CGFloat = 54
+        /// The largest text size inside controls with a fixed height (the primary button, the links row).
+        static let fixedControlType = DynamicTypeSize.accessibility2
         /// Apple's minimum tap area, and the height of the links row under the primary button.
         static let tapTarget: CGFloat = 44
         static let hairline: CGFloat = 1
@@ -78,7 +89,15 @@ enum Theme {
         static let mixBar: CGFloat = 10
         /// Width of the single action under an empty state.
         static let emptyAction: CGFloat = 220
+        /// The drawings above the Journal and Trends empty states.
+        static let journalDrawing = CGSize(width: 128, height: 96)
+        static let trendDrawing = CGSize(width: 128, height: 76)
         static let noteMinLines = 4
+        /// The note's character count appears once this close to the limit.
+        static let noteCountFrom = 200
+        /// Width of a mood word and of a count in the mix rows, scaled with Dynamic Type.
+        static let mixLabel: CGFloat = 52
+        static let mixCount: CGFloat = 28
     }
 
     /// Newsreader carries the journal's voice: headings, mood words, the person's own words.

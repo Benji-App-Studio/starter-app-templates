@@ -55,8 +55,32 @@ struct YearPixels: View {
         }
         .accessibilityElement()
         .accessibilityLabel("Year \(String(year)) in pixels")
-        .accessibilityValue("\(moods.count) \(moods.count == 1 ? "day" : "days") written")
-        .accessibilityHint("Days are also listed below")
+        .accessibilityValue(summary)
+        .accessibilityHint("Each day is also listed below")
         .accessibilityAddTraits(.isImage)
+        .accessibilityActions {
+            if today.hasPrefix("\(year)-") {
+                Button("Open today") { onSelect(today) }
+            }
+        }
+    }
+
+    /// What the grid shows, for VoiceOver: how many days, the most common mood, the count of each,
+    /// and today's square when this is the current year.
+    private var summary: String {
+        guard !moods.isEmpty else { return "No days written yet" }
+        let counts = Dictionary(grouping: moods.values, by: { $0 }).mapValues(\.count)
+        let written = "\(moods.count) \(moods.count == 1 ? "day" : "days") written"
+        let mostly = counts.max { $0.value != $1.value ? $0.value < $1.value : $0.key < $1.key }.map { "mostly \($0.key.label.lowercased())" }
+        let each = Mood.allCases.reversed().compactMap { mood in
+            counts[mood].map { "\($0) \(mood.label.lowercased())" }
+        }
+        var parts = [written]
+        if let mostly { parts.append(mostly) }
+        parts.append(each.formatted(.list(type: .and)))
+        if today.hasPrefix("\(year)-") {
+            parts.append(moods[today].map { "today is \($0.label.lowercased())" } ?? "today is not written yet")
+        }
+        return parts.joined(separator: ". ")
     }
 }

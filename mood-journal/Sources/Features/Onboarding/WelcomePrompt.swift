@@ -12,10 +12,10 @@ struct WelcomePrompt: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
             OnboardingTitle(title: step.title, detail: step.body)
             VStack(spacing: Theme.Spacing.xs) {
-                MoodDial(progress: $progress, onCommit: onCommit)
+                MoodDial(progress: $progress, valueLabel: mood == nil ? "Not chosen yet" : nil, onCommit: onCommit)
                 MoodReadout(
                     mood: mood,
-                    hint: mood == nil ? "Drag the face along the arc" : "The whole page takes on your mood"
+                    hint: mood == nil ? "Tap a mood on the arc, or drag the face" : "The whole page takes on your mood"
                 )
             }
         }

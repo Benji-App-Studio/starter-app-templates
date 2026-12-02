@@ -25,7 +25,7 @@ enum SampleData {
             if back % 11 == 6 || back % 17 == 13 { continue }
             let sample = notes[(back * 7) % notes.count]
             let pair = [tags[(back * 3) % tags.count], tags[(back * 5 + 1) % tags.count]]
-            context.saveCheckIn(
+            _ = try? context.saveCheckIn(
                 day: DayKey.adding(-back, to: today),
                 mood: Mood(score: sample.score),
                 note: back % 3 == 0 ? "" : sample.note,

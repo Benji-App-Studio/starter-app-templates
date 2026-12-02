@@ -25,7 +25,7 @@ enum OnboardingConfig {
         OnboardingStep(
             id: "checkInTime",
             title: "When is a good moment to check in?",
-            body: "Your reminder is set for this time. You can change it in Settings.",
+            body: "It sets the hour of your reminder. Turn the reminder on in Settings whenever you want it.",
             kind: .question(OnboardingQuestion(id: "checkInTime", options: [
                 OnboardingOption(id: "morning", label: "Morning, with coffee"),
                 OnboardingOption(id: "midday", label: "Around lunch"),

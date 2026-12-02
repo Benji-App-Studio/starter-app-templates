@@ -24,4 +24,6 @@ nonisolated enum TrendMetrics {
     static let todayGrowth: CGFloat = 2
     static let labelSize: CGFloat = 11
     static let dashes: [CGFloat] = [3, 5]
+    /// A change in mean score smaller than this reads as steady in the VoiceOver summary.
+    static let steadyBand = 0.3
 }

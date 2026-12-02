@@ -26,7 +26,7 @@ struct EmptyJournalDrawing: View {
                 context.fill(Path(roundedRect: CGRect(x: x * s, y: y * s, width: 12 * s, height: 12 * s), cornerRadius: 3.5 * s), with: .color(color))
             }
         }
-        .frame(width: 128, height: 96)
+        .frame(width: Theme.Size.journalDrawing.width, height: Theme.Size.journalDrawing.height)
         .accessibilityHidden(true)
     }
 }

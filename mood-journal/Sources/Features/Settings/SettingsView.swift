@@ -11,9 +11,11 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var scenePhase
     @State private var reminderOn = false
+    @State private var isTurningOn = false
     @State private var showsReminderTime = false
-    @State private var showsDenied = false
+    @State private var permission: ReminderPermissionMode?
     @State private var showsManage = false
     @State private var notice: Notice?
     @State private var confirmsErase = false
@@ -27,10 +29,14 @@ struct SettingsView: View {
                 Toggle(isOn: $reminderOn) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                         Text("Daily reminder")
-                        Text(reminders.isEnabled ? "Every day at \(DayKey.hour(hour))" : "A quiet nudge to check in")
+                        Text(reminderDetail(hour: hour))
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.secondary)
                     }
+                }
+                .disabled(isTurningOn)
+                if reminders.isEnabled && reminders.access == .denied {
+                    Button("Allow notifications in iOS Settings", systemImage: "bell.slash", action: openSystemSettings)
                 }
                 Button { showsReminderTime = true } label: {
                     LabeledContent("Reminder time", value: DayKey.hour(hour))
@@ -63,14 +69,14 @@ struct SettingsView: View {
                 Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
                 Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
                 Button("Rate the app", systemImage: "star") { requestReview() }
-                Button("Contact us", systemImage: "envelope") { openURL(contactURL) }
+                Button("Contact us", systemImage: "envelope", action: contact)
                 LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
             }
 
             Section("Data") {
                 Button("Erase all check-ins", systemImage: "eraser", role: .destructive) { confirmsErase = true }
                     .confirmationDialog("Erase every check-in?", isPresented: $confirmsErase, titleVisibility: .visible) {
-                        Button("Erase", role: .destructive) { context.deleteAllCheckIns() }
+                        Button("Erase", role: .destructive, action: eraseAll)
                     } message: {
                         Text("All moods, tags and notes on this device are deleted. This cannot be undone.")
                     }
@@ -92,36 +98,79 @@ struct SettingsView: View {
         .scrollContentBackground(.hidden)
         .background(Theme.paper)
         .onAppear { reminderOn = reminders.isEnabled }
+        .task { await reminders.refreshAccess() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await reminders.refreshAccess() } }
+        }
         .onChange(of: reminderOn) { _, isOn in toggleReminder(isOn, hour: hour) }
-        .sheet(isPresented: $showsReminderTime) { ReminderTimeSheet() }
+        .sensoryFeedback(.success, trigger: reminders.isEnabled) { old, new in !old && new }
+        .sheet(isPresented: $showsReminderTime, onDismiss: syncSwitch) { ReminderTimeSheet() }
+        .sheet(item: $permission, onDismiss: syncSwitch) { mode in
+            ReminderPermissionView(hour: hour, mode: mode) { _ in permission = nil }
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+                .presentationBackground(Theme.paper)
+        }
         .manageSubscriptionsSheet(isPresented: $showsManage)
         .noticeAlert($notice)
-        .alert("Notifications are off", isPresented: $showsDenied) {
-            Button("Open Settings", action: openSystemSettings)
-            Button("Not now", role: .cancel) {}
-        } message: {
-            Text("Allow notifications for \(AppConfig.name) in iOS Settings to get a daily reminder.")
+    }
+
+    private func reminderDetail(hour: Int) -> String {
+        guard reminders.isEnabled else { return "A quiet nudge to check in" }
+        if reminders.access == .denied {
+            return "Set for \(DayKey.hour(hour)), but notifications are off in iOS Settings, so it cannot arrive"
+        }
+        return "Every day at \(DayKey.hour(hour))"
+    }
+
+    /// Opens a mail to the support address from `Config/App.xcconfig`; with no mail app, says where to write.
+    private func contact() {
+        var parts = URLComponents()
+        parts.scheme = "mailto"
+        parts.path = AppConfig.supportEmail
+        parts.queryItems = [URLQueryItem(name: "subject", value: "\(AppConfig.name) feedback")]
+        let fallback = Notice(title: "No mail app found", message: "Write to \(AppConfig.supportEmail) from any mail app.")
+        guard let url = parts.url else {
+            notice = fallback
+            return
+        }
+        openURL(url) { accepted in
+            if !accepted { notice = fallback }
         }
     }
 
-    private var contactURL: URL {
-        let subject = "\(AppConfig.name) feedback".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        return URL(string: "mailto:\(AppConfig.supportEmail)?subject=\(subject)")!
-    }
-
-    /// Turning the switch on asks for permission; a refusal turns it back off and explains why.
+    /// Turning the switch on never shows the system prompt cold. With notifications already allowed
+    /// it schedules at once; otherwise the pre-prompt (or the denied state) opens, and the switch
+    /// follows whatever the person decides there.
     private func toggleReminder(_ isOn: Bool, hour: Int) {
         guard isOn != reminders.isEnabled else { return }
         guard isOn else {
             reminders.disable()
             return
         }
+        isTurningOn = true
         Task {
-            if await !reminders.enable(hour: hour) {
+            defer { isTurningOn = false }
+            await reminders.refreshAccess()
+            guard reminders.access == .allowed else {
+                permission = ReminderPermissionMode(access: reminders.access)
+                return
+            }
+            if await !reminders.turnOn(hour: hour) {
                 reminderOn = false
-                showsDenied = true
+                notice = Notice(title: "Reminder not set", message: "iOS did not take the reminder. Turn the switch on again in a moment.")
             }
         }
+    }
+
+    /// After a reminder sheet closes, the switch shows what actually happened.
+    private func syncSwitch() {
+        reminderOn = reminders.isEnabled
+    }
+
+    private func eraseAll() {
+        context.deleteAllCheckIns()
+        DraftStore.clearAll()
     }
 
     private func restore() {
@@ -131,6 +180,7 @@ struct SettingsView: View {
     private func reset() {
         store.resetMock()
         model.reset()
+        DraftStore.clearAll()
     }
 
     private func openSystemSettings() {

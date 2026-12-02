@@ -23,6 +23,7 @@ struct TodayView: View {
                         SavedDayView(
                             checkIn: saved,
                             streak: Streak.current(days: Set(checkIns.map(\.day)), today: today),
+                            hasDraft: DraftStore.draft(for: today) != nil,
                             onEdit: edit,
                             onSeeYear: { tab = .journal }
                         )
@@ -73,7 +74,7 @@ struct TodayView: View {
     /// Lets the keyboard finish rising, then brings the note and Save above it.
     private func scrollToSave(_ proxy: ScrollViewProxy) {
         Task {
-            try? await Task.sleep(for: .milliseconds(350))
+            try? await Task.sleep(for: Motion.keyboardRise)
             withAnimation(Motion.step) { proxy.scrollTo(CheckInEditor.saveAnchor, anchor: .bottom) }
         }
     }

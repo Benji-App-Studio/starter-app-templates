@@ -4,6 +4,7 @@ import SwiftUI
 /// colour, today ringed. A missed day ends a run, so gaps stay gaps.
 struct TrendLine: View {
     let points: [TrendPoint]
+    let range: TrendRange
     let today: String
 
     var body: some View {
@@ -83,10 +84,33 @@ struct TrendLine: View {
         .accessibilityValue(summary)
     }
 
+    /// The line in words, for VoiceOver: the range, how much of it was written, the average, which
+    /// way it went (first half against second half), and the high and low points.
     private var summary: String {
-        let logged = points.compactMap(\.score)
-        guard !logged.isEmpty else { return "No days logged" }
-        let average = logged.reduce(0, +) / Double(logged.count)
-        return "\(logged.count) points, mostly \(Mood(average: average).label.lowercased())"
+        let logged = points.filter { $0.score != nil }
+        let scores = logged.compactMap(\.score)
+        guard !scores.isEmpty else { return "Last \(range.label), nothing written" }
+        let unit = range == .quarter ? "weeks" : "days"
+        let average = scores.reduce(0, +) / Double(scores.count)
+        var parts = [
+            range == .quarter ? "Last \(range.label) as weekly averages" : "Last \(range.label)",
+            "\(scores.count) of \(points.count) \(unit) written",
+            "average \(Mood(average: average).label.lowercased())",
+        ]
+        if scores.count >= 4 {
+            let half = scores.count / 2
+            let first = scores.prefix(half).reduce(0, +) / Double(half)
+            let second = scores.suffix(half).reduce(0, +) / Double(half)
+            let change = second - first
+            parts.append(abs(change) < TrendMetrics.steadyBand
+                ? "steady"
+                : "\(change > 0 ? "rising" : "falling") from \(Mood(average: first).label.lowercased()) to \(Mood(average: second).label.lowercased())")
+        }
+        if let high = logged.max(by: { ($0.score ?? 0) < ($1.score ?? 0) }), let low = logged.min(by: { ($0.score ?? 0) < ($1.score ?? 0) }),
+           let highScore = high.score, let lowScore = low.score, highScore != lowScore {
+            parts.append("highest \(Mood(average: highScore).label.lowercased()) on \(DayKey.short(high.day))")
+            parts.append("lowest \(Mood(average: lowScore).label.lowercased()) on \(DayKey.short(low.day))")
+        }
+        return parts.joined(separator: ", ")
     }
 }

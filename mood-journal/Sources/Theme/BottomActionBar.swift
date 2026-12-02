@@ -26,6 +26,9 @@ struct BottomActionBar<Links: View>: View {
             }
             .font(Theme.Typeface.caption.weight(.medium))
             .foregroundStyle(Theme.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .dynamicTypeSize(...Theme.Size.fixedControlType)
             .frame(maxWidth: .infinity)
             .frame(height: Theme.Size.tapTarget)
         }

@@ -1,16 +1,18 @@
 import SwiftUI
 
 /// One plan: its name and what it works out to, the price on the right. The chosen one is outlined
-/// in ink; there is no radio dot.
+/// in ink; there is no radio dot. At accessibility text sizes the price drops under the name.
 struct PlanChoiceRow: View {
     let plan: Plan
     let savingsPercent: Int?
     let isSelected: Bool
     let action: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Theme.Spacing.sm) {
+            AdaptiveStack(spacing: Theme.Spacing.sm) {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(plan.title)
                         .font(Theme.Typeface.headline)
@@ -19,15 +21,15 @@ struct PlanChoiceRow: View {
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
                         .monospacedDigit()
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.85)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: Theme.Spacing.xs)
-                VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
+                VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing, spacing: Theme.Spacing.xxs) {
                     Text(plan.displayPrice)
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.ink)
                         .monospacedDigit()
+                        .lineLimit(1)
                     Text("per \(plan.period)")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)

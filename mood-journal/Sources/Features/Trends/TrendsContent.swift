@@ -16,7 +16,7 @@ struct TrendsContent: View {
         let weighs = frequent.sorted { $0.averageScore != $1.averageScore ? $0.averageScore < $1.averageScore : $0.tag < $1.tag }.prefix(3)
 
         VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-            TrendLine(points: TrendPoint.points(for: checkIns, range: range, today: today), today: today)
+            TrendLine(points: TrendPoint.points(for: checkIns, range: range, today: today), range: range, today: today)
             TrendFigures(
                 average: average,
                 streak: Streak.current(days: Set(allDays), today: today),
@@ -30,7 +30,7 @@ struct TrendsContent: View {
                         .font(Theme.Typeface.callout)
                         .foregroundStyle(Theme.secondary)
                 } else {
-                    HStack(alignment: .top, spacing: Theme.Spacing.xl) {
+                    AdaptiveStack(verticalAlignment: .top, spacing: Theme.Spacing.xl) {
                         TagColumn(title: "Lifts you", stats: Array(lifts))
                         TagColumn(title: "Weighs on you", stats: Array(weighs))
                     }

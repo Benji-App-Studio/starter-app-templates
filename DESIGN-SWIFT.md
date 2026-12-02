@@ -174,7 +174,7 @@ Each row is a direction, not a layout to copy. Keep the app's RN features and da
 ### Daymood — mood journal (`mood-journal`, target `Daymood`)
 - **World**: a paper journal with watercolour washes of the day. **Character**: warm, personal, reflective.
 - **Type**: Newsreader (serif) for headings and journal text; system SF for controls.
-- **Palette**: `#FBF7F2`, ink `#2A2320`, secondary `#7A6F68`, accent rose `#B94E6E`; mood scale `#5B6CC8` `#7FA7D9` `#A9A28C` `#E9A54B` `#E2685A`. Dark: `#1A1614` / `#241F1C`.
+- **Palette**: `#FBF7F2`, ink `#2A2320`, secondary `#6F645D`, accent rose `#B94E6E`; mood scale `#5B6CC8` `#7FA7D9` `#A9A28C` `#E9A54B` `#E2685A`. Dark: `#1A1614` / `#241F1C`.
 - **Surfaces**: paper with wide margins, no cards; the moment is the whole screen taking a faint wash of the current mood.
 - **Navigation**: `TabView` — Today, Journal, Trends, Settings.
 - **Signature**: drag a handle along a curved arc; the drawn face's mouth morphs and the screen's wash crossfades to the mood. Year in pixels on Trends.

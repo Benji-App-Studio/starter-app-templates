@@ -7,6 +7,14 @@ extension Color {
             UIColor(rgb: traits.userInterfaceStyle == .dark ? dark : light)
         })
     }
+
+    /// A translucent color whose strength differs by appearance (hairlines read weaker on dark paper).
+    init(light: UInt32, dark: UInt32, lightAlpha: Double, darkAlpha: Double) {
+        self.init(uiColor: UIColor { traits in
+            let isDark = traits.userInterfaceStyle == .dark
+            return UIColor(rgb: isDark ? dark : light).withAlphaComponent(isDark ? darkAlpha : lightAlpha)
+        })
+    }
 }
 
 extension UInt32 {

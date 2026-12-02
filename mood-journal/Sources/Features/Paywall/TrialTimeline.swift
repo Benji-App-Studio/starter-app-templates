@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The trial as three dated moments: today nothing is charged, a reminder before the end, the
-/// first charge on the last day.
+/// first charge on the last day. Stacked at accessibility text sizes.
 struct TrialTimeline: View {
     let days: Int
     let price: String?
@@ -12,7 +12,7 @@ struct TrialTimeline: View {
             (title: "Day \(max(1, days - 2))", detail: "Reminder sent"),
             (title: "Day \(days)", detail: price.map { "\($0) billed" } ?? "First charge"),
         ]
-        HStack(alignment: .top, spacing: Theme.Spacing.sm) {
+        AdaptiveStack(verticalAlignment: .top, spacing: Theme.Spacing.sm) {
             ForEach(moments.enumerated(), id: \.offset) { index, moment in
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     HStack(spacing: Theme.Spacing.xs) {

@@ -18,7 +18,8 @@ struct PageHeader<Accessory: View>: View {
                 Text(title)
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)
-                    .lineLimit(2)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.8)
                     .contentTransition(.opacity)
                     .accessibilityAddTraits(.isHeader)
             }
