@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The hero: the serif "left today" number over the month runway. Everything else on Today is
-/// quieter than this.
+/// The hero: the serif "left today" number over the month runway and its legend. Everything else
+/// on Today is quieter than this.
 struct AllowanceHero: View {
     let allowance: Allowance
     let spentByDay: [Int]
@@ -43,57 +43,34 @@ struct AllowanceHero: View {
                 .buttonStyle(PressStyle())
             }
 
-            DayRunway(
-                spentByDay: spentByDay,
-                dailyPlanCents: allowance.hasBudget ? allowance.dailyPlanCents : 0,
-                todayIndex: todayIndex,
-                startLabel: edgeLabels.start,
-                endLabel: edgeLabels.end
-            )
-
-            if allowance.hasBudget {
-                // One line when it fits, two at the largest text sizes.
-                ViewThatFits(in: .horizontal) {
-                    HStack {
-                        Text(spentText)
-                        Spacer(minLength: Theme.Spacing.md)
-                        Text(planText)
-                    }
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text(spentText)
-                        Text(planText)
-                    }
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                DayRunway(
+                    spentByDay: spentByDay,
+                    dailyPlanCents: allowance.hasBudget ? allowance.dailyPlanCents : 0,
+                    todayIndex: todayIndex,
+                    startLabel: edgeLabels.start,
+                    endLabel: edgeLabels.end
+                )
+                if allowance.hasBudget {
+                    RunwayLegend(dailyPlanCents: allowance.dailyPlanCents, currency: currency)
                 }
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.secondary)
-                .monospacedDigit()
-                .lineLimit(1)
-                .accessibilityElement(children: .combine)
             }
         }
     }
 
-    private var spentText: String {
-        "Spent \(Money.format(allowance.spentCents, currency: currency))"
-    }
-
-    private var planText: String {
-        "Daily plan \(Money.format(allowance.dailyPlanCents, currency: currency))"
-    }
-
+    /// The pace against plan. The amounts themselves are printed in the sum under the runway, so
+    /// this line only says how the month is going.
     private var subline: String {
-        let left = Money.format(abs(allowance.leftCents), currency: currency)
         if !allowance.hasBudget {
             return "Give a category a limit and this becomes what you can spend each day."
         }
         if allowance.isOver {
-            return "Over by \(left) this month"
+            return "The month is over budget"
         }
         if allowance.spentCents == 0 {
-            return allowance.daysLeft == 1 ? "\(left) to spend today" : "\(left) to spend over \(allowance.daysLeft) days"
+            return "Nothing spent yet this month"
         }
         let pace = Money.format(abs(allowance.paceCents), currency: currency)
-        let paceText = allowance.paceCents >= 0 ? "\(pace) under plan" : "\(pace) over plan"
-        return "\(left) left this month, \(paceText)"
+        return allowance.paceCents >= 0 ? "\(pace) under plan so far" : "\(pace) over plan so far"
     }
 }

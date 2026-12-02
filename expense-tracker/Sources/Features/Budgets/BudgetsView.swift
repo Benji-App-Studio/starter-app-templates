@@ -7,7 +7,7 @@ struct BudgetsView: View {
     @State private var now = Date.now
 
     var body: some View {
-        BudgetsLedger(period: model.period(at: now), currency: model.currency, startedAt: model.startedAt)
+        BudgetsLedger(period: model.period(at: now), now: now, currency: model.currency, startedAt: model.startedAt)
             .background(Theme.paper)
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { now = .now }

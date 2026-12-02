@@ -9,17 +9,19 @@ struct TodayLedger: View {
     let currency: String
     let startedAt: Date?
     let onOpen: (Expense) -> Void
+    let onAdd: () -> Void
     let openBudgets: () -> Void
 
     @Query private var expenses: [Expense]
     @Query(sort: \CategoryBudget.position) private var budgets: [CategoryBudget]
 
-    init(period: BudgetPeriod, now: Date, currency: String, startedAt: Date?, onOpen: @escaping (Expense) -> Void, openBudgets: @escaping () -> Void) {
+    init(period: BudgetPeriod, now: Date, currency: String, startedAt: Date?, onOpen: @escaping (Expense) -> Void, onAdd: @escaping () -> Void, openBudgets: @escaping () -> Void) {
         self.period = period
         self.now = now
         self.currency = currency
         self.startedAt = startedAt
         self.onOpen = onOpen
+        self.onAdd = onAdd
         self.openBudgets = openBudgets
         let start = period.start
         let end = period.end
@@ -46,7 +48,7 @@ struct TodayLedger: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                 ScreenHeader(
                     title: period.label,
-                    subtitle: daysLeft == 1 ? "Last day of the month" : "\(daysLeft) days left"
+                    subtitle: daysLeft == 1 ? "Last day of the month" : "Day \(todayIndex + 1) of \(period.days)"
                 )
                 AllowanceHero(
                     allowance: allowance,
@@ -56,16 +58,28 @@ struct TodayLedger: View {
                     currency: currency,
                     openBudgets: openBudgets
                 )
-                if expenses.isEmpty {
-                    EmptyLedger()
-                } else {
-                    ExpenseList(expenses: expenses, now: now, currency: currency, title: "Spending", onOpen: onOpen)
+                if allowance.hasBudget {
+                    DailySum(allowance: allowance, summary: summary, currency: currency)
                 }
+                ExpenseList(
+                    expenses: expenses,
+                    now: now,
+                    currency: currency,
+                    title: "Spending",
+                    dailyPlanCents: allowance.hasBudget ? allowance.dailyPlanCents : 0,
+                    emptyToday: EmptyToday(
+                        title: expenses.isEmpty ? "Add your first expense" : "Add today's first expense",
+                        detail: allowance.hasBudget && !allowance.isOver ? "\(Money.format(allowance.dailyCents, currency: currency)) to spend" : nil,
+                        action: onAdd
+                    ),
+                    onOpen: onOpen
+                )
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.md)
             .padding(.bottom, Theme.Spacing.xl)
         }
         .scrollIndicators(.hidden)
+        .scrollEdgeEffectStyle(.hard, for: .top)
     }
 }

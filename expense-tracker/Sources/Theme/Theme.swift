@@ -25,10 +25,6 @@ enum Theme {
     static let pressed = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.06)
     /// The runway's dotted daily-plan line.
     static let planLine = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.5)
-    /// Outlines of the small drawn objects in empty states (the receipt, the waiting bars).
-    static let sketch = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.3)
-    /// Ruled lines drawn inside those objects.
-    static let sketchFaint = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.18)
 
     /// One muted tint per category, indexed by `SpendingCategory.tint`. Used only where categories
     /// must be told apart: the budget ring, its rows and the report breakdown.
@@ -76,12 +72,8 @@ enum Theme {
         static let today: CGFloat = 1.5
         static let ring: CGFloat = 14
         static let meter: CGFloat = 3
-        /// Outlines in the drawn empty-state objects.
-        static let sketch: CGFloat = 1.25
-        /// The written lines on the drawn receipt.
-        static let sketchLine: CGFloat = 3
-        /// An outlined bar or cell that is waiting for data.
-        static let outline: CGFloat = 1.5
+        /// The ink tick that marks where spending should be by today on the ring and meters.
+        static let paceMark: CGFloat = 1.5
         /// Dotted leaders, the runway's daily plan and the report's budget line.
         static let dotted = StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [0.1, 5])
     }
@@ -98,7 +90,6 @@ enum Theme {
         static let runway: CGFloat = 112
         static let ring: CGFloat = 248
         static let chart: CGFloat = 180
-        static let illustration: CGFloat = 88
         static let progressRule: CGFloat = 2
         /// Gap between two days on the runway.
         static let runwayGap: CGFloat = 3
@@ -108,8 +99,10 @@ enum Theme {
         static let ringGap: CGFloat = 4
         /// The shortest a report bar with any spending draws, so it still reads as a bar.
         static let minBar: CGFloat = 4
-        /// The ledger-green dot on the drawn receipt.
-        static let sketchDot: CGFloat = 12
+        /// The shortest the selected report bar draws as category slices; shorter bars stay one color.
+        static let minStackedBar: CGFloat = 24
+        /// Height of the pace tick across a meter; on the ring it runs this far past each side of the arc.
+        static let paceMark: CGFloat = 11
     }
 
     enum Typeface {
@@ -121,10 +114,8 @@ enum Theme {
         static let numeralSheet = Font.custom(serif, size: 64, relativeTo: .largeTitle)
         /// Hero numbers inside onboarding and the paywall.
         static let numeralCompact = Font.custom(serif, size: 56, relativeTo: .largeTitle)
-        /// Onboarding and paywall headlines, the ring centre, the report month.
+        /// Screen titles, onboarding and paywall headlines, the ring centre, the report month.
         static let display = Font.custom(serif, size: 40, relativeTo: .largeTitle)
-        /// Screen titles.
-        static let title = Font.custom(serif, size: 34, relativeTo: .title)
         /// Question titles in onboarding.
         static let question = Font.custom(serif, size: 30, relativeTo: .title)
         /// Amounts in the right-hand column of a row.

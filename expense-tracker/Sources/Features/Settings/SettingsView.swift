@@ -4,7 +4,8 @@ import SwiftUI
 
 /// Budget settings first (monthly total, reset day, currency, delete all), then the rows every
 /// template keeps: Theme, Status, Restore, Manage subscription, Terms, Privacy, Rate, Contact, Version.
-/// The page is ruled like the rest of the ledger, no grouped cards.
+/// The page is ruled like the rest of the ledger: a serif masthead, serif section titles, ruled rows
+/// with one symbol column, and the monthly budget written out as the sum of its limits.
 struct SettingsView: View {
     let openBudgets: () -> Void
 
@@ -23,149 +24,132 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var model = model
 
-        List {
-            ScreenHeader(title: "Settings")
-                .listRowSeparator(.hidden)
-                .listRowInsets(EdgeInsets(top: Theme.Spacing.md, leading: Theme.Spacing.gutter, bottom: Theme.Spacing.xs, trailing: Theme.Spacing.gutter))
-                .listRowBackground(Theme.paper)
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.section) {
+                ScreenHeader(title: "Settings", subtitle: AppConfig.name)
 
-            Section {
-                Button(action: openBudgets) {
-                    HStack(spacing: Theme.Spacing.sm) {
-                        VStack(alignment: .leading, spacing: Theme.Spacing.hairline) {
-                            SettingsLabel(title: "Monthly budget", symbol: "wallet.bifold")
-                            Text("The sum of your category limits")
-                                .font(Theme.Typeface.caption)
-                                .foregroundStyle(Theme.secondary)
-                                .padding(.leading, Theme.Size.leadingColumn + Theme.Spacing.sm)
+                SettingsSection(title: "Budget") {
+                    BudgetLimits(budgets: budgets, currency: model.currency, openBudgets: openBudgets)
+
+                    SettingsRow(title: "Month starts on", symbol: "calendar", speaksTitle: false) {
+                        Picker("Month starts on", selection: $startDay) {
+                            ForEach(BudgetPeriod.startDays, id: \.self) { day in
+                                Text("The \(BudgetPeriod.ordinal(day))").tag(day)
+                            }
                         }
-                        Spacer(minLength: Theme.Spacing.md)
-                        MoneyText(cents: budgets.reduce(0) { $0 + $1.limitCents }, currency: model.currency)
+                        .settingsMenu()
+                    }
+
+                    SettingsRow(title: "Currency", symbol: "banknote", speaksTitle: false) {
+                        Picker("Currency", selection: $model.currency) {
+                            ForEach(Money.currencies, id: \.self) { code in
+                                Text("\(Money.symbol(code)) \(code)").tag(code)
+                            }
+                        }
+                        .settingsMenu()
+                    }
+
+                    Button { confirmsDeleteAll = true } label: {
+                        SettingsRow(title: "Delete all expenses", symbol: "trash", isDestructive: true)
+                    }
+                    .buttonStyle(RowPressStyle())
+                    .confirmationDialog("Delete all expenses?", isPresented: $confirmsDeleteAll, titleVisibility: .visible) {
+                        Button("Delete", role: .destructive, action: deleteAll)
+                    } message: {
+                        Text("Every expense goes, and budgets return to your onboarding plan.")
                     }
                 }
-                .accessibilityHint("Opens Budgets")
 
-                Picker(selection: $startDay) {
-                    ForEach(BudgetPeriod.startDays, id: \.self) { day in
-                        Text("The \(BudgetPeriod.ordinal(day))").tag(day)
+                SettingsSection(title: "Appearance") {
+                    SettingsRow(title: "Theme", symbol: "circle.lefthalf.filled", speaksTitle: false) {
+                        Picker("Theme", selection: $model.appearance) {
+                            ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                        }
+                        .settingsMenu()
                     }
-                } label: {
-                    SettingsLabel(title: "Month starts on", symbol: "calendar")
                 }
 
-                Picker(selection: $model.currency) {
-                    ForEach(Money.currencies, id: \.self) { code in
-                        Text("\(Money.symbol(code)) \(code)").tag(code)
+                SettingsSection(title: "Subscription") {
+                    SettingsRow(title: "Status", symbol: "checkmark.seal") {
+                        Text(model.entitled ? "Active" : "Not subscribed")
+                            .font(Theme.Typeface.body)
+                            .foregroundStyle(model.entitled ? Theme.accent : Theme.secondary)
                     }
-                } label: {
-                    SettingsLabel(title: "Currency", symbol: "banknote")
+                    .accessibilityElement(children: .combine)
+
+                    Button(action: restore) {
+                        SettingsRow(title: store.isWorking ? "Restoring" : "Restore purchases", symbol: "arrow.clockwise")
+                    }
+                    .buttonStyle(RowPressStyle())
+                    .disabled(store.isWorking)
+
+                    Button { showsManage = true } label: {
+                        SettingsRow(title: "Manage subscription", symbol: "creditcard")
+                    }
+                    .buttonStyle(RowPressStyle())
                 }
 
-                Button { confirmsDeleteAll = true } label: {
-                    SettingsLabel(title: "Delete all expenses", symbol: "trash", isDestructive: true)
-                }
-                .confirmationDialog("Delete all expenses?", isPresented: $confirmsDeleteAll, titleVisibility: .visible) {
-                    Button("Delete", role: .destructive, action: deleteAll)
-                } message: {
-                    Text("Every expense goes, and budgets return to your onboarding plan.")
-                }
-            } header: {
-                SettingsSectionTitle(title: "Budget")
-            }
-            .listRowBackground(Theme.paper)
-
-            Section {
-                Picker(selection: $model.appearance) {
-                    ForEach(Appearance.allCases) { Text($0.title).tag($0) }
-                } label: {
-                    SettingsLabel(title: "Theme", symbol: "circle.lefthalf.filled")
-                }
-            } header: {
-                SettingsSectionTitle(title: "Appearance")
-            }
-            .listRowBackground(Theme.paper)
-
-            Section {
-                LabeledContent {
-                    Text(model.entitled ? "Active" : "Not subscribed")
-                        .foregroundStyle(model.entitled ? Theme.accent : Theme.secondary)
-                } label: {
-                    SettingsLabel(title: "Status", symbol: "checkmark.seal")
-                }
-                Button { Task { notice = await store.restore() } } label: {
-                    SettingsLabel(title: store.isWorking ? "Restoring" : "Restore purchases", symbol: "arrow.clockwise")
-                }
-                .disabled(store.isWorking)
-                Button { showsManage = true } label: {
-                    SettingsLabel(title: "Manage subscription", symbol: "creditcard")
-                }
-            } header: {
-                SettingsSectionTitle(title: "Subscription")
-            }
-            .listRowBackground(Theme.paper)
-
-            Section {
-                Button { openURL(AppConfig.termsURL) } label: {
-                    SettingsLabel(title: "Terms of use", symbol: "doc.text")
-                }
-                Button { openURL(AppConfig.privacyURL) } label: {
-                    SettingsLabel(title: "Privacy policy", symbol: "hand.raised")
-                }
-                Button { requestReview() } label: {
-                    SettingsLabel(title: "Rate the app", symbol: "star")
-                }
-                Button(action: contact) {
-                    SettingsLabel(title: "Contact us", symbol: "envelope")
-                }
-                LabeledContent {
-                    Text("\(AppConfig.version) (\(AppConfig.build))")
-                        .foregroundStyle(Theme.secondary)
-                        .monospacedDigit()
-                } label: {
-                    SettingsLabel(title: "Version", symbol: "info.circle")
-                }
-            } header: {
-                SettingsSectionTitle(title: "About")
-            }
-            .listRowBackground(Theme.paper)
-
-            #if DEBUG
-            Section {
-                Button(action: loadSample) {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.hairline) {
-                        SettingsLabel(title: "Load sample data", symbol: "tray.and.arrow.down")
-                        Text("Six months of expenses, for screenshots")
-                            .font(Theme.Typeface.caption)
+                SettingsSection(title: "About") {
+                    Button { openURL(AppConfig.termsURL) } label: {
+                        SettingsRow(title: "Terms of use", symbol: "doc.text")
+                    }
+                    .buttonStyle(RowPressStyle())
+                    Button { openURL(AppConfig.privacyURL) } label: {
+                        SettingsRow(title: "Privacy policy", symbol: "hand.raised")
+                    }
+                    .buttonStyle(RowPressStyle())
+                    Button { requestReview() } label: {
+                        SettingsRow(title: "Rate the app", symbol: "star")
+                    }
+                    .buttonStyle(RowPressStyle())
+                    Button(action: contact) {
+                        SettingsRow(title: "Contact us", symbol: "envelope")
+                    }
+                    .buttonStyle(RowPressStyle())
+                    SettingsRow(title: "Version", symbol: "info.circle") {
+                        Text("\(AppConfig.version) (\(AppConfig.build))")
+                            .font(Theme.Typeface.body)
                             .foregroundStyle(Theme.secondary)
-                            .padding(.leading, Theme.Size.leadingColumn + Theme.Spacing.sm)
+                            .monospacedDigit()
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+
+                #if DEBUG
+                SettingsSection(title: "Development") {
+                    Button(action: loadSample) {
+                        SettingsRow(title: "Load sample data", symbol: "tray.and.arrow.down", detail: "Six months of expenses, for screenshots")
+                    }
+                    .buttonStyle(RowPressStyle())
+                    Button { confirmsReset = true } label: {
+                        SettingsRow(title: "Reset app", symbol: "arrow.counterclockwise", isDestructive: true)
+                    }
+                    .buttonStyle(RowPressStyle())
+                    .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                        Button("Reset", role: .destructive, action: resetApp)
+                    } message: {
+                        Text("Clears onboarding, the mock subscription, expenses and settings.")
                     }
                 }
-                Button { confirmsReset = true } label: {
-                    SettingsLabel(title: "Reset app", symbol: "arrow.counterclockwise", isDestructive: true)
-                }
-                .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
-                    Button("Reset", role: .destructive, action: resetApp)
-                } message: {
-                    Text("Clears onboarding, the mock subscription, expenses and settings.")
-                }
-            } header: {
-                SettingsSectionTitle(title: "Development")
+                #endif
             }
-            .listRowBackground(Theme.paper)
-            #endif
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.md)
+            .padding(.bottom, Theme.Spacing.xl)
         }
-        .listStyle(.grouped)
-        .scrollContentBackground(.hidden)
-        .listRowSeparatorTint(Theme.rule)
-        .listSectionSeparatorTint(Theme.rule)
+        .scrollIndicators(.hidden)
+        .scrollEdgeEffectStyle(.hard, for: .top)
         .background(Theme.paper)
-        .tint(Theme.ink)
         .onAppear { startDay = model.startDay }
         .onChange(of: startDay) { _, day in
             if day != model.startDay { model.periodStartDay = day }
         }
         .manageSubscriptionsSheet(isPresented: $showsManage)
         .noticeAlert($notice)
+    }
+
+    private func restore() {
+        Task { notice = await store.restore() }
     }
 
     /// Opens a mail draft; with no mail account on the phone, says where to write instead.

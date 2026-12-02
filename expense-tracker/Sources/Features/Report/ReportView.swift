@@ -28,33 +28,39 @@ struct ReportView: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                 ScreenHeader(title: "Report", subtitle: selected.label)
 
-                if expenses.isEmpty {
-                    EmptyReport(onAdd: add)
-                } else {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                        PeriodChart(
-                            history: history,
-                            budgetCents: summary.budgetCents,
-                            selectedIndex: $selectedIndex,
-                            currency: model.currency
-                        )
-                        if summary.budgetCents > 0 {
-                            BudgetDifference(summary: summary, currency: model.currency)
-                        }
-                    }
-
-                    CategoryBreakdown(
-                        summary: summary,
-                        currency: model.currency,
-                        isCurrentMonth: selectedIndex == Self.monthsShown - 1,
-                        onAdd: add,
-                        onShowCurrent: showCurrent
+                // An empty ledger keeps the report's shape: six empty months on their budget line,
+                // and the add line where the categories will be listed.
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    PeriodChart(
+                        history: history,
+                        budgetCents: summary.budgetCents,
+                        segments: BarSegment.make(from: summary),
+                        selectedIndex: $selectedIndex,
+                        currency: model.currency
                     )
-
-                    let monthExpenses = expenses.filter { selected.contains($0.spentAt) }
-                    if !monthExpenses.isEmpty {
-                        ExpenseList(expenses: monthExpenses, now: now, currency: model.currency, title: "Every expense", onOpen: open)
+                    if summary.budgetCents > 0 {
+                        BudgetDifference(summary: summary, currency: model.currency)
                     }
+                }
+
+                CategoryBreakdown(
+                    summary: summary,
+                    currency: model.currency,
+                    isCurrentMonth: selectedIndex == Self.monthsShown - 1,
+                    onAdd: add,
+                    onShowCurrent: showCurrent
+                )
+
+                let monthExpenses = expenses.filter { selected.contains($0.spentAt) }
+                if !monthExpenses.isEmpty {
+                    ExpenseList(
+                        expenses: monthExpenses,
+                        now: now,
+                        currency: model.currency,
+                        title: "Every expense",
+                        dailyPlanCents: summary.dailyPlanCents,
+                        onOpen: open
+                    )
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
@@ -62,6 +68,7 @@ struct ReportView: View {
             .padding(.bottom, Theme.Spacing.xl)
         }
         .scrollIndicators(.hidden)
+        .scrollEdgeEffectStyle(.hard, for: .top)
         .background(Theme.paper)
         .expenseSheet($sheet, defaultCategoryID: model.plan.topCategoryID, currency: model.currency)
         .onChange(of: scenePhase) { _, phase in

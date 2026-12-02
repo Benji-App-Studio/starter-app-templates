@@ -98,9 +98,9 @@ Each row is a direction, not a layout to copy. Keep the app's RN features and da
 - **World**: a paper ledger and a bank statement; ink, ruled lines, a fountain pen. **Character**: calm, exact, adult.
 - **Type**: DM Serif Display for money and screen titles; system SF for everything else.
 - **Palette**: paper `#F4F2EC`, ink `#14211D`, secondary `#5E6A64`, accent ledger green `#1F6F5F`, over budget `#B8452E`. Dark: `#101614` / lifted `#18201D`, accent `#6FB59E`.
-- **Surfaces**: cardless. Content sits on the paper separated by hairline rules like ledger lines; amounts align right in one tabular column. The only raised object is the keypad sheet.
+- **Surfaces**: cardless. Content sits on the paper separated by hairline rules like ledger lines; amounts align right in one tabular column. Every tab opens with a serif masthead over a double rule; totals are written as sums; empty pages keep their ruled lines, with an add line where the first entry goes. The only raised object is the keypad sheet.
 - **Navigation**: `TabView` — Today, Budgets, Report, Settings.
-- **Signature**: the "left today" serif number over a month runway; adding an expense on a custom keypad (no system keyboard) with a category strip; on save the number counts down with `numericText`.
+- **Signature**: the "left today" serif number over a month runway; adding an expense on a custom keypad (no system keyboard) with a category strip; on save the number counts down with `numericText`. The daily number is written as a sum under the runway; an ink tick on each Budgets arc and meter marks where spending should be by today.
 - **Onboarding**: the page is a ledger. Each answered question collapses into one ruled line at the top ("Monthly budget ........ $2,750"), and the next question is written in below it. Last step: "Your daily number" computed from the answers.
 - **Paywall**: a printed statement: dotted leaders between plan and price, trial dates as statement lines (Today / Day 5 reminder / Day 7 billed).
 - **Tempo**: calm, 0.30–0.40 s smooth.

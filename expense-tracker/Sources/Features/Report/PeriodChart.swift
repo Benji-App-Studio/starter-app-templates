@@ -5,6 +5,8 @@ import SwiftUI
 struct PeriodChart: View {
     let history: [PeriodTotal]
     let budgetCents: Int
+    /// The selected month's categories, drawn as slices of its bar.
+    let segments: [BarSegment]
     @Binding var selectedIndex: Int
     let currency: String
 
@@ -31,6 +33,7 @@ struct PeriodChart: View {
                             total: history[index],
                             share: Double(history[index].spentCents) / maxCents,
                             color: color(at: index),
+                            segments: index == selectedIndex && !isOver(index) ? segments : [],
                             isSelected: index == selectedIndex,
                             height: height,
                             currency: currency
@@ -82,8 +85,12 @@ struct PeriodChart: View {
         return parts.joined(separator: ", ")
     }
 
+    private func isOver(_ index: Int) -> Bool {
+        budgetCents > 0 && history[index].spentCents > budgetCents
+    }
+
     private func color(at index: Int) -> Color {
-        if budgetCents > 0 && history[index].spentCents > budgetCents { return Theme.over }
+        if isOver(index) { return Theme.over }
         return index == selectedIndex ? Theme.accent : Theme.rule
     }
 }

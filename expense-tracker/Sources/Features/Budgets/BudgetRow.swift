@@ -6,6 +6,8 @@ struct BudgetRow: View {
     let category: SpendingCategory
     let spentCents: Int
     let limitCents: Int
+    /// Share of the month that should be spent by today; places the tick on the meter.
+    let paceShare: Double
     let currency: String
     let action: () -> Void
 
@@ -43,7 +45,11 @@ struct BudgetRow: View {
                             .layoutPriority(1)
                     }
                 }
-                RuleMeter(progress: hasLimit ? Double(spentCents) / Double(limitCents) : 0, color: isOver ? Theme.over : Theme.tint(for: category))
+                RuleMeter(
+                    progress: hasLimit ? Double(spentCents) / Double(limitCents) : 0,
+                    color: isOver ? Theme.over : Theme.tint(for: category),
+                    mark: hasLimit ? paceShare : nil
+                )
                     .padding(.leading, Theme.Size.leadingColumn + Theme.Spacing.sm)
             }
             .padding(.vertical, Theme.Spacing.md)
@@ -52,7 +58,7 @@ struct BudgetRow: View {
         .buttonStyle(RowPressStyle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(category.label), \(status)")
-        .accessibilityValue(detail)
+        .accessibilityValue(hasLimit ? "\(detail), \(Money.format(plannedCents, currency: currency)) planned by today" : detail)
         .accessibilityHint("Opens the monthly limit")
         .accessibilityAddTraits(.isButton)
     }
@@ -60,9 +66,13 @@ struct BudgetRow: View {
     private var statusText: some View {
         Text(status)
             .font(hasLimit ? Theme.Typeface.money : Theme.Typeface.callout)
-            .foregroundStyle(isOver ? Theme.over : hasLimit ? Theme.ink : Theme.secondary)
+            .foregroundStyle(isOver ? Theme.over : hasLimit ? Theme.ink : Theme.accent)
             .monospacedDigit()
             .lineLimit(1)
+    }
+
+    private var plannedCents: Int {
+        Int(BudgetPlan.roundHalfUp(Double(limitCents) * paceShare))
     }
 
     private var detail: String {

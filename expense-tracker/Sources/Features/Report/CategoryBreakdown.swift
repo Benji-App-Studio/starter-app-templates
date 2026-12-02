@@ -20,19 +20,21 @@ struct CategoryBreakdown: View {
                 .accessibilityAddTraits(.isHeader)
 
             if items.isEmpty {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                    Text(isCurrentMonth ? "Nothing logged in \(summary.period.label) yet." : "Nothing was logged in \(summary.period.label).")
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Button(action: isCurrentMonth ? onAdd : onShowCurrent) {
-                        Text(isCurrentMonth ? "Add an expense" : "Show this month")
-                            .font(Theme.Typeface.headline)
-                            .foregroundStyle(Theme.accent)
-                            .frame(minHeight: Theme.Size.hit)
-                            .contentShape(.rect)
+                VStack(alignment: .leading, spacing: 0) {
+                    if !isCurrentMonth {
+                        Text("Nothing was logged in \(summary.period.monthName).")
+                            .font(Theme.Typeface.body)
+                            .foregroundStyle(Theme.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.bottom, Theme.Spacing.sm)
                     }
-                    .buttonStyle(PressStyle())
+                    Rule()
+                    if isCurrentMonth {
+                        AddLine(title: "Add the first expense of \(summary.period.monthName)", action: onAdd)
+                    } else {
+                        AddLine(title: "Show this month", symbol: "arrow.uturn.forward", action: onShowCurrent)
+                    }
+                    Rule()
                 }
             } else {
                 VStack(spacing: 0) {

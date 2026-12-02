@@ -18,6 +18,7 @@ struct TodayView: View {
             currency: model.currency,
             startedAt: model.startedAt,
             onOpen: open,
+            onAdd: add,
             openBudgets: openBudgets
         )
         .background(Theme.paper)
