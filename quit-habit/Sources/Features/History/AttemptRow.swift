@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// One run: how long it lasted, when, what it kept, and the note left with the slip.
+/// One run: how long it lasted, when, what it kept, the furthest milestone it reached, and the note
+/// left with the slip.
 struct AttemptRow: View {
     let attempt: Attempt
     let now: Date
@@ -26,7 +27,7 @@ struct AttemptRow: View {
                     if attempt.isCurrent {
                         Text("Now")
                             .font(Theme.Typeface.caption.weight(.semibold))
-                            .foregroundStyle(Theme.accent)
+                            .foregroundStyle(Theme.accentInk)
                     }
                 }
                 Text(dateRange)
@@ -35,10 +36,15 @@ struct AttemptRow: View {
                 Text("\(currency.format(savings.money, fractionDigits: 0)) kept, \(habit.units(savings.units)) \(habit.avoidedLabel)")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
+                if let furthest = MilestoneProgress(startedAt: attempt.startedAt, now: attempt.endedAt ?? now).reached.last {
+                    Label("Reached \(furthest.title)", systemImage: "flag")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.secondary)
+                }
                 if let note = attempt.note {
                     Label(note, systemImage: "text.quote")
                         .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.muted)
+                        .foregroundStyle(Theme.secondary)
                         .lineLimit(2)
                         .padding(.top, Theme.Spacing.xxs)
                 }

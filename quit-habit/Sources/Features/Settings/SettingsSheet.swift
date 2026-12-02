@@ -1,8 +1,8 @@
 import Foundation
 
-/// The pickers Settings opens as sheets.
+/// The sheets Settings opens: the two pickers and the two typed amounts.
 enum SettingsSheet: String, Identifiable {
-    case habit, currency
+    case habit, currency, units, cost
 
     var id: String { rawValue }
 }

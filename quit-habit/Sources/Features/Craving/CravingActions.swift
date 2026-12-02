@@ -9,7 +9,7 @@ struct CravingActions: View {
     let onStop: () -> Void
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.xxs) {
+        VStack(spacing: Theme.Spacing.xs) {
             switch stage {
             case .trigger:
                 PrimaryButton(title: "Breathe for a minute", systemImage: "wind", action: onBreathe)

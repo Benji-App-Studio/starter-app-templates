@@ -13,6 +13,7 @@ struct CravingView: View {
     @State private var breathedSeconds = 0
     @State private var finishedRounds = 0
     @State private var logged = false
+    @State private var saveFailed = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -37,6 +38,11 @@ struct CravingView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 
+            if saveFailed {
+                FieldMessage(text: CounterStore.saveFailedMessage, isProblem: true)
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.top, Theme.Spacing.sm)
+            }
             CravingActions(stage: stage, isSaving: logged, onBreathe: startBreathing, onLog: logPassed, onStop: stopBreathing)
         }
         .background(Theme.background)
@@ -81,9 +87,13 @@ struct CravingView: View {
             dismiss()
             return
         }
-        CounterStore.logCraving(trigger: trigger, breathingSeconds: stage == .done ? breathedSeconds : 0, attempt: attempt, in: context)
-        logged = true
-        dismiss()
+        do {
+            try CounterStore.logCraving(trigger: trigger, breathingSeconds: stage == .done ? breathedSeconds : 0, attempt: attempt, in: context)
+            logged = true
+            dismiss()
+        } catch {
+            saveFailed = true
+        }
     }
 
     private func close() {

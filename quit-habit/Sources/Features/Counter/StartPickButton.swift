@@ -11,7 +11,7 @@ struct StartPickButton: View {
                 .font(Theme.Typeface.label)
                 .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
+                .minimumScaleFactor(Theme.Scale.label)
                 .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget + Theme.Spacing.xxs)
                 .background(isSelected ? Theme.accent : Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
                 .overlay {

@@ -16,7 +16,12 @@ struct CounterStats: View {
             : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Spacing.md))
         let units = Int(savings.units.rounded(.down))
         layout {
-            StatFigure(value: currency.format(savings.money), caption: "Kept", tick: savings.money)
+            StatFigure(
+                value: currency.format(savings.money),
+                caption: "Kept",
+                tick: savings.money,
+                spokenValue: currency.format(savings.money, fractionDigits: 0)
+            )
             StatFigure(value: units.formatted(), caption: habit.unitsAvoidedCaption, tick: Double(units))
             StatFigure(value: cravings.formatted(), caption: "Cravings beaten", tick: Double(cravings))
         }

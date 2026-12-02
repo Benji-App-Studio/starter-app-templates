@@ -10,13 +10,18 @@ enum Theme {
     static let surface = Color(light: 0xFFFFFF, dark: 0x16221E)
     /// Wells and tracks: the ring's track, the trail line, stepper wells.
     static let sunken = Color(light: 0xE6EDE9, dark: 0x22312B)
-    static let ink = Color(light: 0x12251D, dark: 0xEAF2EE)
+    static let ink = Color(light: Palette.inkLight, dark: 0xEAF2EE)
     static let secondary = Color(light: 0x5D6F67, dark: 0xA0B1A9)
     static let muted = Color(light: 0x74857D, dark: 0x7D8E86)
-    static let hairline = Color(light: 0x12251D, dark: 0xEAF2EE).opacity(0.09)
+    /// A little stronger in dark mode, where thin lines fade first.
+    static let hairline = Color(light: 0x12251D, dark: 0xEAF2EE, lightOpacity: 0.09, darkOpacity: 0.14)
 
     /// Trail green: the ring's arc, the trail's fill, the primary button, selection.
-    static let accent = Color(light: 0x0F8A5F, dark: 0x3DAE87)
+    /// Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK).
+    static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
+    /// The accent as small text on the page ("Now", a reached date, "Active"): darkened towards ink in
+    /// light mode so it keeps 4.5:1 on the background; the dark accent already does.
+    static let accentInk = Color(light: HexColor.mix(AppConfig.accentLight, towards: Palette.inkLight, by: 0.3), dark: AppConfig.accentDark)
     static let onAccent = Color(light: 0xFFFFFF, dark: 0x08170F)
     static let accentWash = accent.opacity(0.1)
     /// Milestone gold: the next marker only.
@@ -39,6 +44,11 @@ enum Theme {
     static let shadowContact = Color(light: 0x0B1712, dark: 0x000000, lightOpacity: 0.08, darkOpacity: 0.5)
     static let shadowAmbient = Color(light: 0x0B1712, dark: 0x000000, lightOpacity: 0.07, darkOpacity: 0.35)
 
+    /// Hex values other colours are worked out from.
+    enum Palette {
+        static let inkLight: UInt32 = 0x12251D
+    }
+
     /// The two layers of `Elevation`.
     enum Shadow {
         static let contactRadius: CGFloat = 1
@@ -52,12 +62,13 @@ enum Theme {
         static let xs: CGFloat = 8
         static let sm: CGFloat = 12
         static let md: CGFloat = 16
+        static let lg: CGFloat = 20
         static let xl: CGFloat = 24
         static let section: CGFloat = 32
         /// Left and right margin for all screen content.
-        static let gutter: CGFloat = 20
+        static let gutter: CGFloat = lg
         /// Inside the counter panel.
-        static let panel: CGFloat = 20
+        static let panel: CGFloat = lg
         /// Inside the craving card, so its button nests at `Radius.control`.
         static let card: CGFloat = 16
     }
@@ -74,13 +85,35 @@ enum Theme {
     enum Fade {
         static let disabled = 0.4
         static let busy = 0.5
+        static let pressed = 0.85
+    }
+
+    /// Scale factors: the press response, and how far text may shrink before it truncates.
+    enum Scale {
+        static let pressed = 0.98
+        /// The counter's hero number and the History total.
+        static let hero = 0.5
+        /// Figures in a row and the onboarding preview's days.
+        static let figure = 0.6
+        /// A run's duration on the slip sheet.
+        static let title = 0.7
+        /// Button titles, short labels and dates.
+        static let label = 0.8
+    }
+
+    /// The breathing circle at rest, between breaths.
+    enum Breath {
+        /// The disc's size after the out-breath, as a share of the full circle.
+        static let restingScale = 0.58
+        /// The halo's opacity while the disc is small.
+        static let haloRest = 0.4
     }
 
     enum Radius {
         /// Buttons, option rows, plan rows, fields.
         static let control: CGFloat = 12
-        /// The two elevated surfaces.
-        static let panel: CGFloat = 28
+        /// The two elevated surfaces, the onboarding preview and sheets.
+        static let card: CGFloat = 28
     }
 
     enum Size {

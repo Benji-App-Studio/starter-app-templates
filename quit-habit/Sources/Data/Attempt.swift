@@ -24,6 +24,10 @@ final class Attempt {
 
     var isCurrent: Bool { endedAt == nil }
 
+    /// False once the run has been deleted, so a screen never reads it in the moment before its
+    /// query catches up (undoing a restart, deleting counter data).
+    var isLive: Bool { !isDeleted && modelContext != nil }
+
     /// Money and units this attempt kept, at `now` or when it ended.
     func savings(at now: Date) -> Savings {
         Savings(startedAt: startedAt, endedAt: endedAt, unitsPerDay: unitsPerDay, costPerDay: costPerDay, now: now)

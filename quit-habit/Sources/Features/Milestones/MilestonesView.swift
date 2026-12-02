@@ -12,7 +12,7 @@ struct MilestonesView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if let attempt = current.first {
+                if let attempt = current.first(where: \.isLive) {
                     TimelineView(.periodic(from: .now, by: Self.refresh)) { context in
                         MilestonesContent(startedAt: attempt.startedAt, now: context.date)
                     }

@@ -6,6 +6,8 @@ struct StatFigure: View {
     let caption: String
     /// The raw value, so the figure rolls when it changes.
     let tick: Double
+    /// What VoiceOver reads instead of `value` when that changes every second (money kept).
+    var spokenValue: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
@@ -14,7 +16,7 @@ struct StatFigure: View {
                 .foregroundStyle(Theme.ink)
                 .monospacedDigit()
                 .lineLimit(1)
-                .minimumScaleFactor(0.6)
+                .minimumScaleFactor(Theme.Scale.figure)
                 .animation(Motion.tick, value: tick)
             Text(caption)
                 .font(Theme.Typeface.caption)
@@ -22,6 +24,8 @@ struct StatFigure: View {
                 .lineLimit(2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(caption)
+        .accessibilityValue(spokenValue ?? value)
     }
 }

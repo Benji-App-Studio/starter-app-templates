@@ -3,6 +3,7 @@ import SwiftUI
 struct CounterContent: View {
     @Environment(AppModel.self) private var model
     let attempt: Attempt
+    let onRestart: (RestartUndo) -> Void
     @State private var showsCraving = false
     @State private var showsSlip = false
 
@@ -31,7 +32,7 @@ struct CounterContent: View {
             CravingView(attempt: attempt)
         }
         .sheet(isPresented: $showsSlip) {
-            SlipView(attempt: attempt)
+            SlipView(attempt: attempt, onRestart: onRestart)
         }
     }
 

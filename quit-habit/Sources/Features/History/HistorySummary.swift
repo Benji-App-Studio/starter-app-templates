@@ -32,4 +32,14 @@ struct HistorySummary {
     }
 
     var peak: Int { days.map(\.count).max() ?? 0 }
+
+    /// "9 this week. Most on Tuesday, 3. Today 1."
+    var chartSummary: String {
+        let total = days.reduce(0) { $0 + $1.count }
+        let busiest = days.max { $0.count < $1.count }
+        let today = days.last?.count ?? 0
+        guard let busiest, busiest.count > 0 else { return "None this week." }
+        let weekday = busiest.day.formatted(.dateTime.weekday(.wide))
+        return "\(total) this week. Most on \(weekday), \(busiest.count). Today \(today)."
+    }
 }

@@ -18,7 +18,7 @@ struct TimeFreeCounter: View {
         VStack(spacing: Theme.Spacing.xs) {
             Text(label)
                 .font(Theme.Typeface.label)
-                .foregroundStyle(Theme.accent)
+                .foregroundStyle(Theme.accentInk)
                 .lineLimit(1)
             VStack(spacing: 0) {
                 Text(hero, format: .number)
@@ -36,7 +36,7 @@ struct TimeFreeCounter: View {
         }
         .monospacedDigit()
         .lineLimit(1)
-        .minimumScaleFactor(0.5)
+        .minimumScaleFactor(Theme.Scale.hero)
         .animation(Motion.tick, value: tick)
     }
 }

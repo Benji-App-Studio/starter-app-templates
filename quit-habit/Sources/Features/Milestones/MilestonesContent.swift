@@ -11,7 +11,7 @@ struct MilestonesContent: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     Text("\(progress.reached.count) of \(Milestone.all.count) reached")
                         .font(Theme.Typeface.labelStrong)
-                        .foregroundStyle(Theme.accent)
+                        .foregroundStyle(Theme.accentInk)
                         .monospacedDigit()
                     Text(progress.next == nil
                         ? "A full year. Every marker on this trail is yours."

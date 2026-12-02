@@ -19,7 +19,7 @@ struct CounterPreview: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(habit?.freeLabel ?? "Time free")
                         .font(Theme.Typeface.label)
-                        .foregroundStyle(Theme.accent)
+                        .foregroundStyle(Theme.accentInk)
                         .contentTransition(.opacity)
                     HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
                         Text(days, format: .number)
@@ -32,7 +32,7 @@ struct CounterPreview: View {
                             .foregroundStyle(Theme.secondary)
                     }
                     .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+                    .minimumScaleFactor(Theme.Scale.figure)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 CounterRing(progress: isBuilt ? 1 : 0, isComplete: isBuilt, lineWidth: Theme.Size.dot, fillAnimation: Motion.build) {
@@ -62,9 +62,9 @@ struct CounterPreview: View {
             }
         }
         .padding(Theme.Spacing.panel)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.panel))
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
         .overlay {
-            RoundedRectangle(cornerRadius: Theme.Radius.panel)
+            RoundedRectangle(cornerRadius: Theme.Radius.card)
                 .strokeBorder(Theme.hairline, lineWidth: Theme.Stroke.hairline)
         }
         .animation(Motion.step, value: answers)

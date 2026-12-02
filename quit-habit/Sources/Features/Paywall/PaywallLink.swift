@@ -9,6 +9,8 @@ struct PaywallLink: View {
             Text(title)
                 .font(Theme.Typeface.caption.weight(.medium))
                 .foregroundStyle(Theme.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(Theme.Scale.label)
                 .padding(.horizontal, Theme.Spacing.sm)
                 .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.linksRow)
                 .contentShape(.rect)

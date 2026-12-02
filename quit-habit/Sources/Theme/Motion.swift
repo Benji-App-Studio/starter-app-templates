@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Clearstreak's tempo is steady: one smooth curve family around 0.35 s, no bounce anywhere.
+/// The tempo is steady: one smooth curve family around 0.35 s, no bounce anywhere.
 /// Motion answers an action and settles.
 enum Motion {
     /// Root changes: onboarding to paywall to app.
@@ -18,6 +18,15 @@ enum Motion {
     static let buildDuration: Duration = .milliseconds(1_200)
     /// Hold to reset: the fill tracks the finger at a constant pace.
     static let holdDuration: Double = 1.2
+    /// Slack when telling a completed hold from an early release.
+    static let holdTolerance: Double = 0.1
+    /// How long "Keep holding" stays after an early release.
+    static let holdNudge: Duration = .seconds(2)
+    /// A sheet's closing slide, waited out before VoiceOver focus moves to what it left behind.
+    static let sheetSettle: Duration = .milliseconds(600)
+    /// How long Undo stays after a restart, and longer when VoiceOver or Switch Control is on.
+    static let undoWindow: Duration = .seconds(8)
+    static let undoWindowAssistive: Duration = .seconds(20)
 
     /// New content rises 12 pt as it fades in; old content only fades. Plain crossfade under Reduce Motion.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {

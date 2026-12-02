@@ -20,6 +20,8 @@ struct RootView: View {
             }
         }
         .animation(Motion.screen, value: model.stage)
+        // The paywall is gone by the time a purchase lands, so the success tap lives here.
+        .sensoryFeedback(.success, trigger: model.stage) { old, new in old == .paywall && new == .app }
         .preferredColorScheme(model.appearance.colorScheme)
         .tint(Theme.accent)
     }

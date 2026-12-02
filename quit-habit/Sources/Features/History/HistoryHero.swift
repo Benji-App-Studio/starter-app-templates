@@ -18,14 +18,14 @@ struct HistoryHero: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text("Time free in all")
                     .font(Theme.Typeface.label)
-                    .foregroundStyle(Theme.accent)
+                    .foregroundStyle(Theme.accentInk)
                 HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
                     Text(big.value, format: .number)
                         .font(Theme.Typeface.numeral)
                         .foregroundStyle(Theme.ink)
                         .monospacedDigit()
                         .lineLimit(1)
-                        .minimumScaleFactor(0.5)
+                        .minimumScaleFactor(Theme.Scale.hero)
                     Text(big.unit)
                         .font(Theme.Typeface.title)
                         .foregroundStyle(Theme.secondary)

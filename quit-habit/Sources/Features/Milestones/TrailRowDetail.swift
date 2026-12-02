@@ -13,16 +13,19 @@ struct TrailRowDetail: View {
             case (.planned, _):
                 Text(reachDate, format: .dateTime.weekday(.abbreviated).month(.abbreviated).day())
                     .foregroundStyle(state == .next ? Theme.goldInk : Theme.secondary)
+                    .accessibilityLabel("On \(reachDate.formatted(.dateTime.weekday(.wide).month(.wide).day())) if you start today")
             case (.live, .reached):
                 Text(reachDate, format: .dateTime.month(.abbreviated).day())
-                    .foregroundStyle(Theme.accent)
+                    .foregroundStyle(Theme.accentInk)
+                    .accessibilityLabel("Reached \(reachDate.formatted(.dateTime.month(.wide).day()))")
             case (.live, .next):
                 Text("in \(DurationText.long(reachDate.timeIntervalSince(now)))")
                     .foregroundStyle(Theme.goldInk)
+                    .accessibilityLabel("Next, in \(DurationText.long(reachDate.timeIntervalSince(now)))")
             case (.live, .locked):
                 Image(systemName: "lock")
                     .foregroundStyle(Theme.muted)
-                    .accessibilityLabel("Locked")
+                    .accessibilityLabel("Not reached yet")
             }
         }
         .font(Theme.Typeface.caption)

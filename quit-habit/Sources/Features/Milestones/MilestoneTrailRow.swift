@@ -1,6 +1,9 @@
 import SwiftUI
 
+/// One marker: its title and line, and on the right the date or time to it. At accessibility text
+/// sizes the date moves under the line instead of squeezing it.
 struct MilestoneTrailRow: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let milestone: Milestone
     let state: TrailNodeState
     let topFill: Double
@@ -11,7 +14,10 @@ struct MilestoneTrailRow: View {
     let labels: TrailLabels
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.md) {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+        layout {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(milestone.title)
                     .font(Theme.Typeface.labelStrong)

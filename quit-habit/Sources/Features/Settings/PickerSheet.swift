@@ -30,7 +30,7 @@ struct PickerSheet: View {
         .background(Theme.background)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .presentationCornerRadius(Theme.Radius.panel)
+        .presentationCornerRadius(Theme.Radius.card)
     }
 
     private func choose(_ id: String) {

@@ -5,9 +5,9 @@ import SwiftUI
 struct Elevation: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.panel))
+            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
             .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.panel)
+                RoundedRectangle(cornerRadius: Theme.Radius.card)
                     .strokeBorder(Theme.hairline, lineWidth: Theme.Stroke.hairline)
             }
             .shadow(color: Theme.shadowContact, radius: Theme.Shadow.contactRadius, y: Theme.Shadow.contactY)

@@ -5,10 +5,12 @@ import SwiftUI
 struct CravingsChart: View {
     let days: [DayCount]
     let peak: Int
+    /// One sentence VoiceOver reads for the whole chart.
+    let summary: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            Text(peak > 0 ? "Peak \(peak) a day" : "None logged this week")
+            Text("Peak \(peak) a day")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)
             Chart(days) { day in
@@ -23,7 +25,7 @@ struct CravingsChart: View {
                     if day.count > 0 {
                         Text(day.count, format: .number)
                             .font(Theme.Typeface.caption.weight(.semibold))
-                            .foregroundStyle(day.isToday ? Theme.accent : Theme.secondary)
+                            .foregroundStyle(day.isToday ? Theme.accentInk : Theme.secondary)
                     }
                 }
             }
@@ -42,7 +44,9 @@ struct CravingsChart: View {
                 }
             }
             .frame(height: Theme.Size.chart)
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel("Cravings per day, last \(HistorySummary.chartDays) days")
+            .accessibilityValue(summary)
         }
     }
 }

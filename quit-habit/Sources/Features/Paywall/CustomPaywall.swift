@@ -32,15 +32,6 @@ struct CustomPaywall: View {
         return "\(days) days free, then \(plan.displayPrice) a \(plan.period). \(PaywallConfig.footnote)"
     }
 
-    private var savingsPercent: Int? {
-        guard let weekly = store.plans.first(where: { $0.id == .weekly }),
-              let yearly = store.plans.first(where: { $0.id == .yearly }),
-              weekly.price > 0 else { return nil }
-        let ratio = NSDecimalNumber(decimal: yearly.pricePerWeek / weekly.price).doubleValue
-        let percent = Int(((1 - ratio) * 100).rounded())
-        return percent > 0 ? percent : nil
-    }
-
     var body: some View {
         let first = MilestoneProgress(startedAt: startDate, now: startDate)
         ScrollView {
@@ -74,21 +65,13 @@ struct CustomPaywall: View {
                     }
                 }
 
-                VStack(spacing: Theme.Spacing.xs) {
-                    if store.plans.isEmpty {
-                        ProgressView()
-                            .frame(maxWidth: .infinity, minHeight: Theme.Size.optionRow * 2)
-                    }
-                    ForEach(store.plans) { plan in
-                        PlanRow(
-                            plan: plan,
-                            savingsPercent: plan.id == .yearly ? savingsPercent : nil,
-                            isSelected: plan.id == selected
-                        ) {
-                            selected = plan.id
-                        }
-                    }
-                }
+                PlanRows(
+                    plans: store.plans,
+                    isLoading: store.isLoadingPlans,
+                    failed: store.plansFailed,
+                    selected: $selected,
+                    onRetry: retryPlans
+                )
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.section)
@@ -108,9 +91,13 @@ struct CustomPaywall: View {
     private func purchase() {
         Task {
             if let message = await store.purchase(selected) {
-                notice = Notice(title: "Purchase failed", message: message)
+                notice = Notice(title: "The purchase did not go through", message: message)
             }
         }
+    }
+
+    private func retryPlans() {
+        Task { await store.loadPlans() }
     }
 
     private func restore() {

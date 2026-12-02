@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// One plan: title, the saving for the yearly plan, what it works out to, and the price.
+/// One plan: title, the saving for the yearly plan, what it works out to, and the price. At
+/// accessibility text sizes the price moves under the title instead of squeezing it.
 struct PlanRow: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let plan: Plan
     let savingsPercent: Int?
     let isSelected: Bool
@@ -15,28 +17,18 @@ struct PlanRow: View {
                     .foregroundStyle(isSelected ? Theme.accent : Theme.unselected)
                     .contentTransition(.symbolEffect(.replace))
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    HStack(spacing: Theme.Spacing.xs) {
-                        Text(plan.title)
-                            .font(Theme.Typeface.labelStrong)
-                            .foregroundStyle(Theme.ink)
-                        if let savingsPercent {
-                            Text("Save \(savingsPercent)%")
-                                .font(Theme.Typeface.caption.weight(.semibold))
-                                .foregroundStyle(Theme.goldInk)
-                        }
+                if typeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                        PlanRowTitle(plan: plan, savingsPercent: savingsPercent)
+                        PlanRowPrice(price: plan.displayPrice)
                     }
-                    Text(plan.id == .yearly ? "\(plan.displayPricePerWeek) a week, billed yearly" : "Billed every \(plan.period)")
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    PlanRowTitle(plan: plan, savingsPercent: savingsPercent)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    PlanRowPrice(price: plan.displayPrice)
+                        .layoutPriority(1)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Text(plan.displayPrice)
-                    .font(Theme.Typeface.figure)
-                    .foregroundStyle(Theme.ink)
-                    .monospacedDigit()
-                    .lineLimit(1)
-                    .layoutPriority(1)
             }
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.sm)

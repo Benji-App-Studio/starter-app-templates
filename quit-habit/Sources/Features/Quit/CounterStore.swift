@@ -1,24 +1,49 @@
 import Foundation
 import SwiftData
 
-/// Every write to the counter's data, so views stay layout only.
+/// Every write to the counter's data, so views stay layout only. Writes that a person makes on
+/// purpose save at once; if the save fails the context is rolled back and the error is thrown, so
+/// the screen can say so instead of pretending it worked.
 enum CounterStore {
+    /// What a screen shows when a write could not be saved.
+    static let saveFailedMessage = "This could not be saved. Your phone may be low on storage: free some space, then try again."
+
     /// Starts a run with the profile's current rates copied onto it.
-    static func startAttempt(at date: Date, profile: QuitProfile, in context: ModelContext) {
-        context.insert(Attempt(startedAt: date, unitsPerDay: Double(profile.unitsPerDay), costPerDay: profile.costPerDay))
+    static func startAttempt(at date: Date, profile: QuitProfile, in context: ModelContext) throws {
+        insertAttempt(at: date, profile: profile, in: context)
+        try save(context)
     }
 
     /// Logs a slip: the run is kept in history with its note and a new counter starts now.
-    static func logSlip(ending attempt: Attempt, note: String, profile: QuitProfile, in context: ModelContext) {
+    /// Returns the new run, so the restart can be undone.
+    @discardableResult
+    static func logSlip(ending attempt: Attempt, note: String, profile: QuitProfile, in context: ModelContext) throws -> Attempt {
         let now = Date.now
         let trimmed = note.trimmingCharacters(in: .whitespacesAndNewlines)
         attempt.endedAt = now
         attempt.note = trimmed.isEmpty ? nil : trimmed
-        startAttempt(at: now, profile: profile, in: context)
+        let fresh = insertAttempt(at: now, profile: profile, in: context)
+        try save(context)
+        return fresh
     }
 
-    static func logCraving(trigger: String?, breathingSeconds: Int, attempt: Attempt, in context: ModelContext) {
+    /// Takes a restart back: the ended run counts on as if the slip was never logged, cravings logged
+    /// since move back onto it, and the fresh run is removed.
+    static func undoSlip(ended: Attempt, started: Attempt, in context: ModelContext) throws {
+        let moved = started.cravings
+        started.cravings = []
+        for craving in moved {
+            craving.attempt = ended
+        }
+        ended.endedAt = nil
+        ended.note = nil
+        context.delete(started)
+        try save(context)
+    }
+
+    static func logCraving(trigger: String?, breathingSeconds: Int, attempt: Attempt, in context: ModelContext) throws {
         context.insert(Craving(trigger: trigger, breathingSeconds: breathingSeconds, attempt: attempt))
+        try save(context)
     }
 
     /// Keeps the live counter in step with rates edited in Settings. Past runs keep their own.
@@ -31,19 +56,15 @@ enum CounterStore {
     }
 
     /// Deletes every attempt and, through the cascade, every craving. Settings stay.
-    static func clearAll(in context: ModelContext) {
-        for attempt in (try? context.fetch(FetchDescriptor<Attempt>())) ?? [] {
-            context.delete(attempt)
-        }
-        for craving in (try? context.fetch(FetchDescriptor<Craving>())) ?? [] {
-            context.delete(craving)
-        }
+    static func clearAll(in context: ModelContext) throws {
+        deleteAll(in: context)
+        try save(context)
     }
 
     /// Development only: two finished attempts and a current one with a week of cravings, so every
     /// screen can be seen populated (and shot for the App Store) without waiting.
-    static func loadSample(profile: QuitProfile, in context: ModelContext, now: Date = .now) {
-        clearAll(in: context)
+    static func loadSample(profile: QuitProfile, in context: ModelContext, now: Date = .now) throws {
+        deleteAll(in: context)
         let units = Double(profile.unitsPerDay)
         let cost = profile.costPerDay
         let day = DurationParts.day
@@ -72,6 +93,32 @@ enum CounterStore {
             let base = now - Double(craving.daysAgo) * day
             let date = calendar.date(bySettingHour: craving.hour, minute: 12, second: 0, of: base) ?? base
             context.insert(Craving(createdAt: date, trigger: craving.trigger, breathingSeconds: craving.seconds, attempt: current))
+        }
+        try save(context)
+    }
+
+    @discardableResult
+    private static func insertAttempt(at date: Date, profile: QuitProfile, in context: ModelContext) -> Attempt {
+        let attempt = Attempt(startedAt: date, unitsPerDay: Double(profile.unitsPerDay), costPerDay: profile.costPerDay)
+        context.insert(attempt)
+        return attempt
+    }
+
+    private static func deleteAll(in context: ModelContext) {
+        for attempt in (try? context.fetch(FetchDescriptor<Attempt>())) ?? [] {
+            context.delete(attempt)
+        }
+        for craving in (try? context.fetch(FetchDescriptor<Craving>())) ?? [] {
+            context.delete(craving)
+        }
+    }
+
+    private static func save(_ context: ModelContext) throws {
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
         }
     }
 }

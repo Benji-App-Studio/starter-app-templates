@@ -16,7 +16,7 @@ struct CravingCard: View {
                     .foregroundStyle(Theme.secondary)
             }
             .padding(.horizontal, Theme.Spacing.xxs)
-            VStack(spacing: Theme.Spacing.xxs) {
+            VStack(spacing: Theme.Spacing.xs) {
                 PrimaryButton(title: "I have a craving", systemImage: "wind", action: onCraving)
                 QuietButton(title: "I slipped", action: onSlip)
             }

@@ -2,10 +2,12 @@ import SwiftUI
 
 /// One screen for the whole flow. The header, the counter preview and the button never move; each
 /// question appears in place under the preview, and every answer fills in a line of what the person
-/// will keep. Nothing is pushed and nothing slides across.
+/// will keep. Nothing is pushed and nothing slides across. At accessibility text sizes the preview
+/// scrolls with the question, so it can never crowd the options off the screen.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var index = 0
     /// The plan step has run the preview to 30 days.
     @State private var isBuilt = false
@@ -26,14 +28,36 @@ struct OnboardingView: View {
         VStack(spacing: Theme.Spacing.md) {
             OnboardingHeader(count: steps.count, index: index, onBack: back)
                 .padding(.horizontal, Theme.Spacing.xs)
-            CounterPreview(answers: model.answers, isBuilt: isBuilt)
-                .padding(.horizontal, Theme.Spacing.gutter)
-            ZStack {
-                OnboardingStepContent(step: step, isReady: isReady)
-                    .id(step.id)
-                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+            if typeSize.isAccessibilitySize {
+                // The new question scrolls into view, so it never starts below the fold.
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                            CounterPreview(answers: model.answers, isBuilt: isBuilt)
+                            ZStack {
+                                OnboardingStepBody(step: step, isReady: isReady)
+                                    .id(step.id)
+                                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                            }
+                        }
+                        .padding(.horizontal, Theme.Spacing.gutter)
+                        .padding(.bottom, Theme.Spacing.xl)
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                    .onChange(of: index) {
+                        proxy.scrollTo(step.id, anchor: .top)
+                    }
+                }
+            } else {
+                CounterPreview(answers: model.answers, isBuilt: isBuilt)
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                ZStack {
+                    OnboardingStepContent(step: step, isReady: isReady)
+                        .id(step.id)
+                        .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .background(Theme.background)
         .safeAreaInset(edge: .bottom, spacing: 0) {

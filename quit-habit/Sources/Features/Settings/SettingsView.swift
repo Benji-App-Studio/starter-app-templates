@@ -35,7 +35,7 @@ struct SettingsView: View {
                 Section("Subscription") {
                     LabeledContent {
                         Text(model.entitled ? "Active" : "Not subscribed")
-                            .foregroundStyle(model.entitled ? Theme.accent : Theme.secondary)
+                            .foregroundStyle(model.entitled ? Theme.accentInk : Theme.secondary)
                     } label: {
                         Label("Status", systemImage: "checkmark.seal")
                     }
@@ -66,7 +66,7 @@ struct SettingsView: View {
                         .confirmationDialog("Delete counter data?", isPresented: $confirmsClear, titleVisibility: .visible) {
                             Button("Delete", role: .destructive, action: clearData)
                         } message: {
-                            Text("Every attempt and craving is removed. Your settings stay.")
+                            Text("Every attempt and craving is removed, along with History and the running counter. This cannot be undone. Your settings stay.")
                         }
                 }
                 .listRowBackground(Theme.surface)
@@ -137,12 +137,20 @@ struct SettingsView: View {
     }
 
     private func clearData() {
-        CounterStore.clearAll(in: context)
+        do {
+            try CounterStore.clearAll(in: context)
+        } catch {
+            notice = Notice(title: "Nothing was deleted", message: CounterStore.saveFailedMessage)
+        }
     }
 
     private func loadSample() {
-        CounterStore.loadSample(profile: model.profile, in: context)
-        loadedSample += 1
+        do {
+            try CounterStore.loadSample(profile: model.profile, in: context)
+            loadedSample += 1
+        } catch {
+            notice = Notice(title: "Sample data did not load", message: CounterStore.saveFailedMessage)
+        }
     }
 
     private func askReset() {
@@ -150,7 +158,7 @@ struct SettingsView: View {
     }
 
     private func resetApp() {
-        CounterStore.clearAll(in: context)
+        try? CounterStore.clearAll(in: context)
         store.resetMock()
         model.reset()
     }

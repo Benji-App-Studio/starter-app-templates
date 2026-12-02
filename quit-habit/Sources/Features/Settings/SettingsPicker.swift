@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The habit or currency picker, built from the presets and saved to the profile.
+/// The habit or currency picker, built from the presets, or a typed amount; all saved to the profile.
 struct SettingsPicker: View {
     @Environment(AppModel.self) private var model
     let sheet: SettingsSheet
@@ -25,6 +25,10 @@ struct SettingsPicker: View {
                 selectedID: model.profile.currency.rawValue,
                 onSelect: selectCurrency
             )
+        case .units:
+            AmountSheet(amount: .units)
+        case .cost:
+            AmountSheet(amount: .cost)
         }
     }
 
