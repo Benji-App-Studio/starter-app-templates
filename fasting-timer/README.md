@@ -1,13 +1,13 @@
 # Lean Hours
 
-An intermittent fasting timer for iPhone. Pick a plan (12:12, 14:10, 16:8, 18:6, 20:4 or one meal a
-day), hold the ring to start a fast, watch the hours fill in, and end it when the marker turns gold.
-Every fast is saved on the phone with streaks, hours per day and an alert the moment the goal is
-reached. For people who want the timer and the ring without meal logging, courses or a community.
+An intermittent fasting timer for iPhone, built natively in SwiftUI. Pick a plan (12:12, 14:10, 16:8,
+18:6, 20:4 or one meal a day), hold to start a fast, watch the hours fill the ring, and end it when the
+marker turns gold. Every fast is saved on the phone with streaks, a week chart and an alert the moment
+the goal is reached. For people who want the timer and the ring without meal logging, courses or a
+community.
 
-Stack: Expo SDK 58, Expo Router, TypeScript, React Native StyleSheet, RevenueCat, expo-sqlite,
-react-native-svg, react-native-reanimated, react-native-gesture-handler, expo-symbols,
-expo-notifications. Typeface: Sora.
+Stack: SwiftUI (iOS 26, Swift 6, MainActor by default), SwiftData, UserNotifications, Liquid Glass,
+RevenueCat. Typeface: Sora (Light and SemiBold) with SF for body text.
 
 ## Why this niche
 
@@ -33,183 +33,169 @@ The mock plans follow that pattern at the simple end: $4.99 a week, $39.99 a yea
 
 ## Features
 
-- Onboarding (4 steps): welcome, fasting experience, usual last meal, then "Your plan" built from the
-  two answers. The experience answer sets the starting plan; the last-meal answer sets the hour the
-  fast starts, the eating window shown on the timer and the daily reminder time.
+- Onboarding on one screen: welcome, fasting experience, usual last meal, then "Your plan" built from
+  the two answers. The experience answer sets the starting plan; the last-meal answer sets the hour the
+  fast starts, the eating window and the daily reminder time.
 - Hard paywall with weekly and yearly plans (RevenueCat, with a built-in mock so it runs without keys).
-  The custom paywall shows the ring in its finished state, personalized with the plan from onboarding.
-- Timer tab: the ring with hour ticks, a glowing elapsed arc and a goal marker that turns gold. Hold
-  the button to start (a short tap does nothing). Plan chips switch the plan, even mid-fast. Ending
-  early asks first. "Edit start time" opens the fast sheet.
-- History tab: current and longest streak, fasts completed, hours per day for the last seven days
-  (drawn by hand, goal line included), every fast as a row. Tap a row to edit or delete it. "Log a
-  past fast" for fasts done before the app.
-- Reminders: an alert when the running fast reaches its goal, and a daily reminder at the usual
-  start time. Both are off until turned on in Settings, which is where permission is asked.
-- Settings: plan, reminders and start time, theme, subscription (status, restore, manage), terms,
-  privacy, rate, contact, version, reset data. Development only: load sample data, reset app.
-- Light and dark theme from one file. Dark is the designed-first palette.
-- A local SQLite database (one table, `fasts`) with migrations.
+  The custom paywall shows the ring in its gold, finished state with the plan from onboarding.
+- Timer: the ring with hour ticks, an elapsed arc and a goal marker that turns gold. Hold the button for
+  0.8 s to start (a short tap does nothing). Plan chips switch the plan, even mid-fast (the goal and its
+  alert move with it). Ending early asks first. "Edit start time" opens the fast sheet.
+- History (sheet): current and longest streak, fasts that reached their goal, hours per day for the last
+  seven days (drawn by hand, goal line included), every fast as a row. Tap a row to edit or delete it;
+  "Log a past fast" adds fasts done before the app.
+- Notifications: an alert when the running fast reaches its goal, and a daily reminder at the usual start
+  time. Both are off until switched on, from the timer ("Alert me when it ends") or Settings; that is the
+  moment iOS asks for permission, never at first launch. Alerts show as banners while the app is open.
+- Settings (sheet): plan, reminders and usual start time, theme, subscription (status, restore, manage),
+  terms, privacy, rate, contact, version, reset data. Debug builds only: load sample data, reset app.
+- Dark by default, with a light theme designed alongside it. The theme can be System, Light or Dark.
+- SwiftData (one model, `Fast`), plan and reminder settings in `UserDefaults`.
 - A one-command rebrand script.
 
-## Screenshots
+## Screens
 
-Taken on the iPhone 17 Pro Max simulator during the visual QA pass, in the order of a first run.
+| Screen | What is on it |
+|---|---|
+| Onboarding | Back and a waxing moon with "2 of 4" at the top; the ring as a 24-hour dial under it; the question, its answers as glass rows (the last-meal times two to a row); Continue pinned at the bottom with an empty 44 pt row under it. |
+| Your plan (last onboarding step) | Three lines computed from the answers arrive over about 1.2 s (plan, fasting window, reminder time) while the dial turns gold; then "Get started" wakes. |
+| Paywall | The gold ring with "16:8, 16 hours, done", "Your 16:8 plan is ready", one line under it, four one-line benefits, the two plans as glass capsules (yearly preselected with its weekly price and saving), the footnote, the button, then Restore, Terms, Privacy. |
+| Timer | Glass toolbar buttons for History and Settings with today's date between them; the streak in gold; the ring filling the free height; Started and Goal (or Usual start and If you start now); plan chips; the hold button and the alert switch, or End fast and Edit start time. |
+| Fast sheet | Plan chips, Started and Ended pickers (Started only for the running fast), the length against the goal, Delete or Discard. Save is disabled with a plain reason when the times do not make sense. |
+| History | Add (log a past fast) and Done in the toolbar; three numbers, the week chart, every finished fast. Empty state: a quiet ring with a crescent, one sentence, "Log a past fast". |
+| Settings | Plan chips; reminders with a 30-minute start-time stepper; theme; subscription; about; reset data; development rows in debug builds. |
 
-| # | Screen | File |
-|---|---|---|
-| 01 | Onboarding: welcome with the live ring (dark, the app's home mode) | [`01-onboarding-welcome.png`](screenshots/01-onboarding-welcome.png) |
-| 02 | Onboarding: fasting experience (the ring previews the plan) | [`02-onboarding-experience.png`](screenshots/02-onboarding-experience.png) |
-| 03 | Onboarding: last meal (the 24-hour strip) | [`03-onboarding-last-meal.png`](screenshots/03-onboarding-last-meal.png) |
-| 04 | Your plan, ring turned gold | [`04-onboarding-plan.png`](screenshots/04-onboarding-plan.png) |
-| 05 | Paywall | [`05-paywall.png`](screenshots/05-paywall.png) |
-| 06 | Timer, ready to hold-start, dark | [`06-timer-ready-dark.png`](screenshots/06-timer-ready-dark.png) |
-| 07 | Timer, ready, light | [`07-timer-ready.png`](screenshots/07-timer-ready.png) |
-| 08 | A fast in hour 12, dark | [`08-timer-running-dark.png`](screenshots/08-timer-running-dark.png) |
-| 09 | A fast in hour 12, light | [`09-timer-running.png`](screenshots/09-timer-running.png) |
-| 10 | Edit start time sheet, dark | [`10-edit-start-dark.png`](screenshots/10-edit-start-dark.png) |
-| 11 | Goal reached: the marker and arc turn gold | [`11-timer-goal-reached.png`](screenshots/11-timer-goal-reached.png) |
-| 12 | Timer with sample data (streak pill) | [`12-timer.png`](screenshots/12-timer.png) |
-| 13 | Timer with sample data, dark | [`13-timer-dark.png`](screenshots/13-timer-dark.png) |
-| 14 | History: streaks, last 7 days, all fasts | [`14-history.png`](screenshots/14-history.png) |
-| 15 | History, dark | [`15-history-dark.png`](screenshots/15-history-dark.png) |
-| 16 | Settings | [`16-settings.png`](screenshots/16-settings.png) |
-| 17 | Settings, dark | [`17-settings-dark.png`](screenshots/17-settings-dark.png) |
+## Design decisions
+
+- **World**: the night sky over an observatory and a slow dawn. The app is checked at 11 PM and at
+  7 AM, so nothing on it shouts.
+- **Palette** (`Sources/Theme/Theme.swift`): night `#0B0F1E`, ink `#EEF1FA`, muted `#8D93AD`, dawn
+  blue `#5B86F2` for the arc and the one primary action, goal gold `#F2B84B` only for a reached goal
+  (marker, arc, streak, "Goal" in History). Light is a pale dawn (`#F3F4F8`, accent `#2F5FD0`, gold
+  deepened to `#946508` for contrast), not an inverted night.
+- **Surface**: one background (`NightSky`), a single hue darker at the top than at the horizon. The
+  horizon lifts toward dawn as a fast runs and as onboarding advances, so a long fast ends on a lighter
+  sky. Controls are Liquid Glass (`glassEffect`) floating over it; nothing else is raised. No cards.
+- **Type**: Sora Light for the clock, the plan ratio, titles and numbers; Sora SemiBold for labels;
+  SF for body text. Every number that changes uses tabular figures (Sora has them).
+- **Navigation**: no tab bar. One timer screen; History and Settings are sheets from glass toolbar
+  buttons; the fast sheet opens from the timer or a History row.
+- **Signature interaction**: hold to start. `HoldButton` uses `onLongPressGesture(minimumDuration:
+  0.8, onPressingChanged:)`: on press a small ring in the button fills clockwise in 0.8 s (ease-out);
+  at 0.8 s the fast starts with a success haptic. Released early, the ring drains back over 0.5 s and
+  nothing happens. VoiceOver gets a plain default action; Reduce Motion fades the ring in instead.
+- **The ring** (`Features/Ring`): animatable shapes sharing one geometry (track, arc, four tick
+  layers, marker) and a `Layout` that puts the centre labels in the square inside the hole. Ticks light
+  up with the arc because they read the same animated values. The timer digits and the arc tick from
+  the stored start date inside a `TimelineView`; the digits roll with `numericText`.
+- **Onboarding form**: one screen. The header, the ring and the button stay put; answers move the ring
+  (the experience answer sweeps the arc to the plan's window on a 24-hour dial, the last-meal answer
+  turns the window to start at that hour). The question below fades out while the next fades in rising
+  8 pt. Four steps as in the original app; the fourth is the closing step and hosts the plan build.
+- **Paywall form**: the ring in its gold state, personalised with the plan; plans as glass capsules.
+  The button sits at exactly the onboarding button's height: both use `ActionFooter` (caption slot,
+  button, 44 pt links row, same bottom inset). The plans and footer are a `safeAreaBar`, so content
+  that scrolls under it on a small phone gets the system's scroll-edge treatment.
+- **Motion tempo** (`Sources/Theme/Motion.swift`): slow, ease-out only. 0.5 to 0.6 s for anything that
+  changes, 0.2 s for press feedback, 0.8 s for the hold. No bounce, no loops, no staggered entrances.
+- **Copy**: phase labels by time only ("Hour 12"); no claims about the body.
 
 ## Run it
 
-You need a Mac with [Xcode](https://apps.apple.com/app/xcode/id497799835) and Node 22.
-
-```bash
-npm install
-npx expo start
-```
-
-Press `i` to open the iOS simulator. Without a RevenueCat key the app uses the built-in paywall and a
-mock purchase, so you can click through onboarding → paywall → tabs right away. In Settings there is
-a "Reset app" row (development only) to go back to the first launch, and "Load sample data" to fill
-History for screenshots.
-
-This app uses native modules (reanimated, gesture handler, SVG, SF Symbols, notifications), so it
-needs a development build rather than Expo Go:
-
-```bash
-npx expo run:ios
-```
+Open `LeanHours.xcodeproj` in Xcode 26, let it resolve the RevenueCat package, pick an iPhone
+simulator and run. Without a RevenueCat key the app uses the built-in paywall and a mock purchase, so
+you can walk onboarding, paywall and timer right away. In Settings, debug builds show "Load sample
+data" (two weeks of fasts, streak 6) and "Reset app" (back to the first launch).
 
 ## Connect RevenueCat
 
-1. Create a project at [app.revenuecat.com](https://app.revenuecat.com) and add your iOS app
-   (bundle id must match `ios.bundleIdentifier` in `app.json`).
-2. In App Store Connect create two auto-renewable subscriptions (weekly and yearly) in one
-   subscription group. Add both products to RevenueCat.
-3. In RevenueCat create an entitlement with the identifier `pro` and attach both products.
-4. Create an offering and make it the **default**. Add two packages: **Weekly** (`$rc_weekly`)
-   and **Annual** (`$rc_annual`) and attach the matching products.
-5. Copy the iOS public API key (starts with `appl_`) and put it in a `.env` file:
-
-   ```bash
-   cp .env.example .env
-   # EXPO_PUBLIC_REVENUECAT_IOS_KEY=appl_xxx
-   ```
-
-6. Rebuild: `npx expo run:ios`. The paywall still uses the built-in design (`ui: 'custom'` in
-   `src/config/paywall.ts`) but the plans, prices and purchases are real (sandbox while testing).
-
-Prefer a paywall designed in the RevenueCat dashboard? Publish one for the offering and set
-`ui: 'revenuecat'` in `src/config/paywall.ts`.
+1. In RevenueCat create the `pro` entitlement, a default offering with `$rc_weekly` and `$rc_annual`
+   packages, and attach your App Store products (two auto-renewable subscriptions in one group).
+2. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your
+   public iOS key. Set `PaywallConfig.style` to `.revenueCat` to show the dashboard paywall instead of
+   the custom one.
+3. Test purchases on a device or with a StoreKit configuration.
 
 ## Rebrand
 
-One command renames the app, slug, bundle id and brand color:
-
 ```bash
-node scripts/rebrand.mjs --name "Window" --slug window-fasting --bundle com.yourname.window --color "#2F6FE0"
+scripts/rebrand.sh --name "Window" --bundle com.yourname.window --accent "#2F6FE0"
 ```
 
-Then replace the images in `assets/` (`icon.png` 1024×1024, `splash-icon.png`, and the three
-Android icon layers) and edit `src/config/app.ts` (support email, terms and privacy URLs). The
-palette, type scale and spacing live in `src/theme/theme.ts`; the plans in
-`src/features/fasting/protocols.ts`.
+That changes the home-screen name, the bundle id and the light accent (tune the dark accent in
+`Sources/Theme/Theme.swift`). Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png`
+(1024 x 1024, no transparency) and set the support email and legal links in `Sources/Config/AppConfig.swift`.
 
 ### Prompt for Claude Code or Cursor
 
-Paste this into your AI coding agent, in the app folder, and fill in the angle brackets:
-
-> Rebrand this fasting timer app. Read README.md, AGENTS.md and DESIGN-NOTES.md first.
-> 1. Run `node scripts/rebrand.mjs --name "<App Name>" --slug <app-slug> --bundle <com.company.app> --color "<#hex>"`.
-> 2. Rewrite the copy in `src/config/onboarding.ts` in the voice of `<brand>`. Keep the four steps, the question ids `experience` and `lastMeal`, and the option ids: the timer reads them.
-> 3. Rewrite the headline, subheadline and the four benefits in `src/config/paywall.ts`. Keep the plan ids and package ids.
-> 4. Set the support email and legal URLs in `src/config/app.ts`.
-> 5. If the brand wants different plans, edit `src/features/fasting/protocols.ts` (id, name, fasting and eating hours, one-line note). Everything else reads from that list.
-> 6. Replace the images in `assets/` with the brand's icon (1024×1024, no transparency) and splash glyph.
-> 7. If you add or change a screen, build it from `Screen`, `Stack`, `Row`, `Section` and `Card` with spacing, colors and type from `src/theme/theme.ts` only; no raw numbers or hex values in components.
-> 8. Finish with `npx tsc --noEmit`, `npx expo-doctor` and `npx expo export --platform ios`, all clean. No TODOs, placeholder text or unused code.
+> Rebrand this fasting timer. Read README.md and AGENTS.md first.
+> 1. Run `scripts/rebrand.sh --name "<App Name>" --bundle <com.company.app> --accent "<#hex>"`.
+> 2. Rewrite the copy in `Sources/Config/OnboardingConfig.swift` in the voice of `<brand>`. Keep the
+>    four steps, the question ids `experience` and `lastMeal`, and the option ids: the timer reads them.
+> 3. Rewrite the headline, subheadline and four benefits in `Sources/Config/PaywallConfig.swift`. Keep
+>    the plan ids and package ids. Make no claims about health or the body.
+> 4. If the brand wants different plans, edit `FastingProtocol.all` in
+>    `Sources/Features/Fasting/FastingProtocol.swift`; everything else reads from that list.
+> 5. Set the support email and legal URLs in `Sources/Config/AppConfig.swift` and replace the app icon.
+> 6. Colors, spacing, type and motion live only in `Sources/Theme/`. Keep motion without bounce.
+> 7. Finish with `scripts/check.sh` passing with no warnings. No TODOs, placeholder text or unused code.
 
 ## Ship it
 
-1. Create an [Apple Developer](https://developer.apple.com/programs/) account ($99/year) and an
-   [Expo](https://expo.dev) account.
-2. Install EAS: `npm install -g eas-cli`, then `eas login` and `eas build:configure`.
-3. Put your RevenueCat key in EAS so the production build has it:
-   `eas env:create --name EXPO_PUBLIC_REVENUECAT_IOS_KEY --value appl_xxx --environment production`
-4. Build: `eas build --platform ios --profile production`. EAS creates the certificates for you.
-5. In [App Store Connect](https://appstoreconnect.apple.com) create the app with the same
-   bundle id, fill in the listing (screenshots, description, privacy policy URL, the two
-   subscriptions), then `eas submit --platform ios` uploads the build.
-6. Test the paywall with a Sandbox tester account, then submit for review. Apple asks for a
-   terms-of-use link in the app description for subscription apps; `src/config/app.ts` holds
-   the same URL used inside the app. The app makes no health claims; keep it that way in the listing.
+1. Set your team in Signing & Capabilities and the bundle id you registered.
+2. In App Store Connect create the app, the two subscriptions and the listing (screenshots, privacy
+   policy URL, terms link in the description).
+3. Product > Archive in Xcode, then upload. Test the paywall with a Sandbox account before review.
+   The app makes no health claims; keep it that way in the listing.
 
 ## Folder map
 
 ```
-app/                      Routes. Thin files that render a screen from src/features.
-  _layout.tsx             Root: loads Sora, hydrates state, decides onboarding → paywall → tabs
-  paywall.tsx             RevenueCat paywall, or the built-in one
-  (onboarding)/           index (step 0) and [step] (1..3)
-  (tabs)/                 index (Timer), history, settings
-  fast/                   Form sheet: new (log a past fast) and [id] (edit a fast)
-src/
-  components/             Layout: Screen (safe areas, 20 pt gutter, pinned footer), Stack and Row
-                          (token gaps), Section (title 12 pt above content). Parts: Button, Card,
-                          ListRow, Icon, Stepper, ProgressBar, EmptyState, LargeTitle, Text
-  config/                 app.ts (email, links, entitlement), onboarding.ts, paywall.ts
-  db/                     index.ts (open + migrate), migrations.ts, fasts.ts
-  features/fasting/       protocols, time, stats, preferences, notifications, actions, useFasting,
-                          FastingRing (hero), HoldButton, ProtocolPicker, WeekChart, EmptyArt,
-                          TimerScreen, HistoryScreen, FastEditorScreen, sampleData (dev only)
-  features/onboarding/    OnboardingScreen + OnboardingVisual (live ring previews, plan build)
-  features/paywall/       CustomPaywall
-  features/settings/      SettingsScreen
-  purchases/              getEntitlement / purchase / restore; RevenueCat or mock behind it
-  state/appState.ts       Persisted store: onboardingDone, answers, entitled
-  theme/theme.ts          Palette (light + dark), spacing, radii, type scale, fonts; useTheme()
-scripts/rebrand.mjs       Rename app, slug, bundle id, brand color
-assets/                   Icon, splash glyph, Android icon layers
-DESIGN-NOTES.md           Palette, type scale, the hold-to-start interaction, layout rules, review
+project.yml, LeanHours.xcodeproj   XcodeGen spec and the generated project (committed)
+Config/                            App.xcconfig (display name), Secrets.example.xcconfig (RevenueCat key)
+Sources/
+  LeanHoursApp.swift               Entry: model container, AppModel, FastingPreferences, purchases, notifications
+  RootView.swift                   Onboarding, paywall, app (crossfade)
+  MainView.swift, MainSheet.swift  The timer in a NavigationStack, History and Settings sheets
+  Config/                          AppConfig, OnboardingConfig, PaywallConfig and their types
+  State/                           AppModel (routing, answers, appearance), Appearance
+  Purchases/                       The only code that talks to RevenueCat; mock without a key
+  Theme/                           Theme (palette, spacing, type), Motion, NightSky, PrimaryButton, ActionFooter
+  Data/                            Fast (SwiftData model), SampleData
+  Features/Fasting/                Plans, preferences, stats (Streaks, DayHours, Totals), formatting,
+                                   FastActions, Reminders, the notification presenter, FastDraft
+  Features/Ring/                   FastingRing and its shapes and layout
+  Features/Timer/                  TimerView, the ring centre, facts, plan chips, footer, HoldButton
+  Features/Editor/                 FastEditorView (the fast sheet)
+  Features/History/                HistoryView, stats, WeekChart, rows, empty state
+  Features/Onboarding/             OnboardingView, header, dial, answers, plan build
+  Features/Paywall/                PaywallView, CustomPaywall, plan capsules, DashboardPaywall
+  Features/Settings/               SettingsView, start-time stepper
+  Resources/                       Assets (icon, accent, launch colour), Fonts (Sora), Info.plist
+scripts/check.sh                   Type-check for iOS, no simulator
+scripts/rebrand.sh                 Name, bundle id, accent
 ```
 
 ## Checks and notes
 
 ```bash
-npx tsc --noEmit                 # types
-npx expo-doctor                  # dependencies and config
-npx expo export --platform ios   # the app bundles
+scripts/check.sh                 # swiftc type-check of every file for iOS 26; passes with no warnings
+xcodegen generate                # only after editing project.yml
 ```
 
-Notes:
-
-- Data model: one table, `fasts` (protocol id, goal hours snapshot, started at, ended at; a null
-  `ended_at` is the running fast). Streaks count days on which a fast reached its goal and ended.
-  The week chart counts a fast on the day it ended, plus the running fast on today.
-- Preferences (plan, start time, reminder switches) live in AsyncStorage under
-  `fasting-preferences/v1`; until the user changes one, its value comes from the onboarding answers.
-- `expo-dev-client` is included so `npx expo start` opens the development build. `react-dom` is pinned
-  only to satisfy Expo Router's dependency tree with npm; the app has no web target.
-- `supportsTablet` is `false`, so App Store Connect only asks for iPhone screenshots.
+- Data: one model, `Fast` (plan id, goal hours snapshot, started at, ended at; a nil end is the running
+  fast). Streaks count days on which a fast reached its goal and ended. The week chart counts a fast on
+  the day it ended, plus the running fast on today.
+- Settings (plan, start time, reminder switches) live in `UserDefaults` under `fasting.*`; until changed,
+  each comes from the onboarding answers. "Reset data" removes them with every fast.
+- Untested: nothing has been run in a simulator or on a device. The Xcode build (RevenueCat package,
+  asset catalog, fonts listed under `UIAppFonts`, the `LaunchBackground` launch colour), Liquid Glass
+  rendering and tint contrast, notification delivery and the hold gesture feel have not been checked
+  on screen.
+- The React Native source (`app/`, `src/`, `assets/`, `package.json`) is still in the folder for
+  reference; the Swift app does not use it.
 
 ### Ideas for version two
 
-From the research's "leave out of version one": weight log with a target line, water tracking, meal
-notes, a widget and Live Activity for the running fast, custom fasting hours, challenges and courses.
+Weight log with a target line, water tracking, meal notes, a widget and Live Activity for the running
+fast, custom fasting hours.
