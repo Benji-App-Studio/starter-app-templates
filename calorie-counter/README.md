@@ -33,6 +33,7 @@ The mock plans follow that pattern: $5.99 a week, $39.99 a year with a 3-day tri
   (name, calories, optional grams). Pick the meal; past days can be filled in too.
 - The calories-left ring with three macro rings inside that trim to their new value on every log.
 - A week strip with a tiny ring per day; past days open in full.
+- A Nutrition Facts panel under the ring with the share of the plan for calories and each macro.
 - History: a two-week bar chart against the target line, average, days logged, days on target, and
   every logged day of the last 90.
 - A hard paywall, RevenueCat or a mock purchase, restore, manage subscription.
@@ -54,24 +55,33 @@ The mock plans follow that pattern: $5.99 a week, $39.99 a year with a 3-day tri
   columns (Today, last free day, billed) when the plan has one, then the pinned button. While prices
   load the plan lines show redacted in place; if the App Store cannot be reached, "Plans did not load"
   with Try again. No close button.
-- **Today**: "Today" and the date over a heavy rule, the week strip, the 272 pt ring (calories left
-  or over, "eaten of target"), the macro legend, then meals (Breakfast, Lunch, Dinner, Snacks) each
-  with its total and an add button, foods as ruled lines with servings, grams and calories. Swipe a
-  food to delete it; "Deleted Banana" with Undo prints above the pinned button for five seconds (ten with
-  VoiceOver). Empty day: a drawn plate and one sentence. "Log food" is pinned at the bottom.
+- **Today**: "Today" in a compressed black masthead with the date over a heavy rule, the week strip,
+  the 272 pt ring (calories left or over in compressed black, "eaten of target"), then a boxed
+  **Nutrition Facts** panel: calories, protein, carbs and fat, each with its share of the plan and a
+  bar that fills in the ring's color ("over by …" in the over color past the goal), and a footnote
+  that prints the plan in full. Then all four meals, always: a logged meal shows its total, an add
+  button and its foods as ruled lines (servings, grams, calories, and a short bar showing where the
+  calories come from); an empty meal is one dashed "Add breakfast" row with its suggested share of
+  the day ("about 380 kcal"). So an empty day still shows the whole plan and the day's shape. Swipe a
+  food to delete it; "Deleted Banana" with Undo prints above the pinned button for five seconds (ten
+  with VoiceOver). "+ Log food" is pinned at the bottom.
 - **Log food** (sheet): meal picker, search with up to eight results, "Enter by hand"; a picked food
   shows the servings stepper and live kcal / protein / carbs / fat; the by-hand form takes name,
   calories and grams. A search with no match says so and offers "Add “…” by hand" with the typed name
   carried over. Return and the keyboard bar's Next move through the form, Done puts the keyboard away,
   and a value that cannot be used is explained under its field. "Add to lunch" saves and closes;
   closing with typed numbers asks first.
-- **Day**: any past day with its own 220 pt ring, legend and meals, editable like Today, with "Log
+- **Day**: any past day with its own 220 pt ring, Nutrition Facts panel and meals, editable like Today, with "Log
   food for this day".
 - **History**: the two-week chart (today in the accent, past days in ink, only the part above the
-  target printed in the over color), the three stats, then every logged day with items, grams and
-  calories. Empty: a drawn plate, one sentence, "Log food".
-- **Settings**: daily target stepper (1,200–5,000 in steps of 50) with "Back to the suggested …",
-  macro split, theme, subscription status, restore, manage, terms, privacy, rate, contact, version,
+  target printed in the over color), average, days logged and on target in a ruled box with
+  compressed black figures, then every logged day with items, grams, calories and a bar filled toward
+  the target. Empty: the same shape, the chart with only its target line, dashes in the box and one
+  "Log your first meal" row.
+- **Settings**: printed like the label (masthead, heavy section titles, ruled rows). The daily target
+  is a boxed plan card: the calories in compressed black with − and + squares (1,200–5,000 in steps
+  of 50, adjustable with VoiceOver), protein, carbs and fat in grams, and "Back to the suggested …"
+  when you have changed it. Then theme, subscription status, restore, manage, terms, privacy, rate, contact, version,
   delete all food logs. Debug builds add "Load sample data" (twelve days ending today) and "Reset app".
 
 ## Design decisions
@@ -83,11 +93,15 @@ The mock plans follow that pattern: $5.99 a week, $39.99 a year with a 3-day tri
   protein `#2F6FD6`, carbs `#C98E14`, fat `#2E9A63`, over target `#B3261E`. Dark: `#0A0A0A` with
   sheets at `#161616`, ink `#F2F2EE`, macro colors lifted so they keep contrast. Macro colors are
   never text: they key ink text with a small printed square.
-- **Type**: system SF Pro only. Black for titles and figures, heavy for meal names, SF Mono for
+- **Type**: system SF Pro only. Compressed black (`.width(.compressed)`) for the mastheads, the ring
+  numeral, "Nutrition Facts" and the big figures, like the type on a printed label; black for other
+  titles and figures, heavy for meal names, SF Mono for
   grams and small numbers (the label's gram column). Numbers are monospaced digits and roll with
   `numericText`.
 - **Surfaces**: flat print. No cards and no shadows: an 8 pt heavy rule under titles and at the foot
-  of a label, 3 pt rules between groups, 1 pt hairlines between rows. Buttons and fields have a 6 pt
+  of a label, 3 pt rules between groups, 1 pt hairlines between rows. Three things are boxed in a
+  2 pt ink frame, as a real label is: the Nutrition Facts panel, the History stat row and the plan
+  card. Empty slots are dashed squares with a plus (`AddRow`), so the empty slot is the action. Buttons and fields have a 6 pt
   corner; everything else is square. The primary button is an ink block, so the accent stays rare.
 - **Navigation**: `TabView` with Today, History, Settings; logging in a sheet; days pushed with
   `navigationDestination`. The root crossfades onboarding → paywall → app.
@@ -174,18 +188,21 @@ Sources/
     Paywall/                       PaywallView, LabelPaywall, BenefitLine, PlanOptionLine, PlanSkeleton,
                                    PlansUnavailable, TrialColumns, DashboardPaywall
     Diary/                         TodayView, DayDetailView, DayLabel (the shared day screen),
-                                   CalorieRings, RingArc, RingGeometry, readouts, MacroLegend,
-                                   WeekStrip, MealHeader, LogRow, GramsLine, empty states, PlateDrawing,
+                                   CalorieRings, RingArc, RingGeometry, readouts, NutritionPanel
+                                   (+ row, PanelBar), WeekStrip, MealHeader, LogRow, MacroSplitBar,
+                                   GramsLine, EmptyMealRow,
                                    UndoDeleteBar and DeletedFood (undo a delete)
     LogFood/                       LogFoodSheet, MealPicker, search and NoFoodMatch, SelectedFoodPanel,
                                    ServingStepper, ManualEntry (parsing and checks), ManualEntryForm,
                                    LabeledField, FieldError, FoodScanner (version-two hook)
-    History/                       HistoryView, TwoWeekPanel, DailyBarChart (Swift Charts), DayTotalRow
-    Settings/                      SettingsView
+    History/                       HistoryView, TwoWeekPanel, DailyBarChart (Swift Charts), DayTotalRow,
+                                   HistoryStat, StatDivider
+    Settings/                      SettingsView, PlanCard (+ PlanMacroLine, StepSquare), SettingsHeading,
+                                   SettingsLine, SettingsRow
   Purchases/                       PurchaseService, PurchaseStore, mock and RevenueCat services
   Theme/                           Theme (palette, spacing, rules, sizes, type), Motion, PrimaryButton,
                                    BottomBar, LabelRule, ColorKey, AdaptiveStack, ReadableColor, press
-                                   styles, list row style, Notice
+                                   styles, list row style, Notice, AddRow
   Resources/                       Assets (AppIcon, AccentColor, LaunchBackground), Info.plist
 scripts/check.sh                   swiftc type-check for iOS, no simulator
 scripts/rebrand.sh                 fills in Config/App.xcconfig from the command line

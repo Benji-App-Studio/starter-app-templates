@@ -29,8 +29,9 @@ struct RingGeometry {
 
     /// Point size for the number in the middle, set compressed. A four-digit number with its comma
     /// ("2,450") takes about three quarters of the hole, so it never touches the inner ring.
-    var numeralSize: CGFloat { (hole * 0.4).rounded() }
+    var numeralSize: CGFloat { (hole * 0.36).rounded() }
 
-    /// Width given to the text in the middle, leaving a margin inside the hole.
-    var centerWidth: CGFloat { hole * 0.86 }
+    /// Width given to the text in the middle. The lines under the number sit where the circle is
+    /// already narrowing, so this leaves a clear margin to the inner ring even on the small rings.
+    var centerWidth: CGFloat { hole * 0.78 }
 }

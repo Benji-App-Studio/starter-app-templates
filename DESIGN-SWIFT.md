@@ -118,9 +118,9 @@ Each row is a direction, not a layout to copy. Keep the app's RN features and da
 
 ### BiteCount — calorie counter (`calorie-counter`, target `BiteCount`)
 - **World**: the Nutrition Facts label: heavy black rules, bold numerals, grams in a column. **Character**: blunt, confident, clean.
-- **Type**: system SF Pro (heavy/black for numbers, tight) with SF Mono for gram values.
+- **Type**: system SF Pro: compressed black for mastheads, the ring numeral and big figures (the label's own type), heavy/black elsewhere, SF Mono for gram values.
 - **Palette**: `#FAFAF8`, ink `#0E0E0E`, secondary `#6B6B66`, accent `#E0532F`; protein `#2F6FD6`, carbs `#C98E14`, fat `#2E9A63`. Dark: `#0A0A0A` / `#161616`.
-- **Surfaces**: printed and flat: a thick rule under section titles, 1 pt rules between rows, no shadows anywhere.
+- **Surfaces**: printed and flat: a thick rule under section titles, 1 pt rules between rows, no shadows anywhere. A boxed Nutrition Facts panel under the ring (share of the plan per row), a boxed stat row on History and a boxed plan card in Settings; empty slots are dashed plus squares, and an empty day still prints every meal with its suggested budget.
 - **Navigation**: `TabView` — Today, History, Settings; logging in a sheet.
 - **Signature**: calories-left ring with three macro rings inside that trim to their new value on every log; week strip with a tiny ring per day.
 - **Onboarding**: each question is a new label section with its heavy rule drawing across once. Plan step: your daily targets set as a full nutrition label.
