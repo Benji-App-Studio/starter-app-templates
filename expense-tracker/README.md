@@ -1,11 +1,10 @@
-# Tallyo — budget and expense tracker
+# Tallyo — budget and expense tracker (native SwiftUI)
 
 Tallyo turns a monthly budget into one daily number. You log what you spend on an in-app keypad in
-three taps, and the "left today" amount on the home screen drops with every entry. Budgets per
-category, a monthly report, a hard paywall and onboarding that builds the user's plan are all in the
-box. Everything is stored on the phone: no bank connection, no account, no backend.
-
-It is for people who want to know what they can still spend this month without linking a bank.
+three taps, and the "left today" amount on the first tab counts down with every entry. Budgets per
+category, a six-month report, a hard paywall and an onboarding that builds the person's plan are all
+in the box. Everything stays on the phone: no bank connection, no account, no backend. It is for
+people who want to know what they can still spend this month without linking a bank.
 
 ## Why this niche
 
@@ -26,211 +25,182 @@ to $250–310K/month ([ScreensDesign](https://screensdesign.com/showcase/copilot
 
 ## Features
 
-- Onboarding: budget band, biggest spending category, payday. The last step builds the user's plan
-  from the answers (monthly total, daily allowance, reset day, category budgets).
-- Hard paywall with weekly and yearly plans (RevenueCat, with a built-in mock so it runs without keys).
-  The custom paywall shows the plan the user just built, per-week prices, the saving on yearly and a
-  trial timeline.
-- Today: the daily allowance in a large serif numeral above the month runway (one column per day,
-  filled with what that day cost, today outlined, a dashed daily-plan line), spending grouped by day.
-- Add expense: form sheet with an in-app keypad, category strip, note and day. The allowance springs
-  down on save.
+- Onboarding on one ledger page: monthly budget, biggest spending category, payday. Each answer
+  collapses into a ruled line ("Monthly budget ........ $2,750"), the daily number under the answers
+  is rewritten as you pick, and the last step writes the plan in line by line from the answers.
+- Hard paywall as a printed statement: the daily number from the plan, what is included, weekly and
+  yearly plans with dotted leaders to their prices, the weekly price and the saving on yearly, and
+  the trial as dated statement lines. RevenueCat, with a built-in mock so it runs without keys.
+- Today: the daily allowance in a large serif numeral over the month runway (one ruled cell per day,
+  filled with what that day cost, today outlined, a dotted daily-plan line), then spending grouped
+  by day. The add button is pinned above the tab bar.
+- Add and edit expense: a sheet with an in-app keypad (no system keyboard), a category strip, a note
+  and today or yesterday. Hold delete to clear. On save the Today number counts down.
 - Budgets: a ring where each category owns an arc as long as its limit and fills it as it spends,
-  then one grouped list with a meter per category; limits are edited on the same keypad.
-- Report: six months of rounded bars against the budget line, breakdown by category, every expense
-  of the selected month.
+  then one ruled line per category with what is left and a meter rule. Limits are edited on the
+  same keypad.
+- Report: six months of bars against the budget line, the selected month by category, every expense
+  of that month.
 - Settings: monthly budget, reset day, currency, delete all expenses, theme (system, light, dark),
-  restore, manage
-  subscription, terms, privacy, rate, contact, version. In development: load sample data, reset app.
-- Light and dark themes designed separately; DM Serif Display for money, DM Sans for text; SF
-  Symbols on iOS.
-
-Stack: Expo SDK 58, Expo Router, TypeScript, React Native StyleSheet, react-native-svg, Reanimated,
-RevenueCat, expo-sqlite.
+  status, restore, manage subscription, terms, privacy, rate, contact, version. In debug builds:
+  load sample data (six months) and reset app.
+- The budget maths of the React Native version, line for line: daily allowance, pace against plan,
+  the first month prorated from the day onboarding finished, budget months that start on the 1st,
+  15th or 25th (clamped in short months), category limits seeded from the answers.
 
 ## Screens
 
-| Screen | What it shows |
+| Screen | What is on it |
 |---|---|
-| Onboarding (5 steps) | Welcome, then budget, top category and payday questions with a live preview of the daily number, then "Your plan" built line by line |
-| Paywall | The user's daily number on day one, four benefits, weekly and yearly plans with per-week price and saving, the trial timeline |
-| Today | "Left today" numeral, month runway, spending by day, Add expense |
-| Add / edit expense | Form sheet: amount on the in-app keypad, category strip, note, today or yesterday |
-| Budgets | Category ring with the month's spend in the middle, one row per category |
-| Category limit | Form sheet: the limit on the same keypad, spent so far |
-| Report | Six months of bars against the budget line, breakdown by category, every expense of the month |
-| Settings | Budget, reset day, currency, theme, subscription, legal, contact, version |
+| Onboarding (5 steps on one screen) | Back and progress rules fixed at the top, the ledger page heading (name, date, double rule), answered questions as ruled lines, the running "Your daily number" line, the current question with its answers as ruled lines; Continue fixed at the bottom |
+| Your plan (last onboarding step) | Days in this month and the three biggest category budgets written in one after another, then the daily number set under a double rule; Get started enables when the plan is built |
+| Paywall | Page heading, "Your plan is ready", the daily number and three included items as statement lines, the two plans with leaders and the saving, the trial as Today / Day 5 / Day 7 lines with dates; the button, footnote, Restore, Terms and Privacy pinned at the bottom |
+| Today | Month as the title and days left, "Left today" numeral, the subline (left this month and under or over plan), the runway, spent and daily plan, spending by day; Add expense pinned |
+| Add / edit expense | Typed amount, category strip, note on a ruled line, day choice, the keypad, Add expense or Save changes; Close, and Delete with a confirmation when editing |
+| Budgets | Title with the month and budget, the category ring with the month's spend in the middle, one line per category with a meter |
+| Category limit | Category symbol, "Monthly limit", the typed limit, what was spent this month, the keypad, Save limit; Remove limit with a confirmation |
+| Report | "Spent in November" in serif, six tappable bars and the dotted budget line with a legend, under or over the budget, by category with shares, every expense of the month |
+| Settings | A ruled page: Budget, Appearance, Subscription, About, and Development in debug builds |
 
-## Screenshots
+## Design decisions
 
-Taken on the iPhone 17 Pro Max simulator during the visual QA pass, in the order of a first run.
-
-| # | Screen | File |
-|---|---|---|
-| 01 | Onboarding: welcome | [`01-onboarding-welcome.png`](screenshots/01-onboarding-welcome.png) |
-| 02 | Onboarding: monthly budget (the daily number previews it) | [`02-onboarding-budget.png`](screenshots/02-onboarding-budget.png) |
-| 03 | Onboarding: where most of it goes | [`03-onboarding-category.png`](screenshots/03-onboarding-category.png) |
-| 04 | Onboarding: when the money month starts | [`04-onboarding-reset.png`](screenshots/04-onboarding-reset.png) |
-| 05 | Building the plan | [`05-onboarding-building.png`](screenshots/05-onboarding-building.png) |
-| 06 | Your plan | [`06-onboarding-plan.png`](screenshots/06-onboarding-plan.png) |
-| 07 | Paywall | [`07-paywall.png`](screenshots/07-paywall.png) |
-| 08 | Paywall, dark | [`08-paywall-dark.png`](screenshots/08-paywall-dark.png) |
-| 09 | Today on day one, mid-month (budget covers only the days left) | [`09-home-empty.png`](screenshots/09-home-empty.png) |
-| 10 | Add expense sheet: keypad and category chips | [`10-add-expense.png`](screenshots/10-add-expense.png) |
-| 11 | Today after the first expense | [`11-home-after-add.png`](screenshots/11-home-after-add.png) |
-| 12 | Today with sample data | [`12-home.png`](screenshots/12-home.png) |
-| 13 | Today, dark | [`13-home-dark.png`](screenshots/13-home-dark.png) |
-| 14 | Budgets: the category ring and limits | [`14-budgets.png`](screenshots/14-budgets.png) |
-| 15 | Budgets, dark | [`15-budgets-dark.png`](screenshots/15-budgets-dark.png) |
-| 16 | Report: six months and categories | [`16-report.png`](screenshots/16-report.png) |
-| 17 | Report, dark | [`17-report-dark.png`](screenshots/17-report-dark.png) |
-| 18 | Settings | [`18-settings.png`](screenshots/18-settings.png) |
-| 19 | Settings, dark | [`19-settings-dark.png`](screenshots/19-settings-dark.png) |
+- **World**: a paper ledger and a bank statement: ink on paper, hairline rules, dotted leaders, one
+  ledger green. Character: calm, exact, adult.
+- **Palette** (`Theme.swift`): paper `#F4F2EC`, ink `#14211D`, secondary `#5E6A64`, ledger green
+  `#1F6F5F`, over budget `#B8452E`. Dark: paper `#101614`, the raised sheet `#18201D`, green `#6FB59E`,
+  over `#E38A73`. Eight muted category tints appear only where categories must be told apart (the
+  ring, its rows, the report breakdown); everywhere else a category is its SF Symbol in the
+  secondary color.
+- **Type**: DM Serif Display for money and screen titles (`Font.custom(_:size:relativeTo:)`, so it
+  scales with Dynamic Type), system SF for everything else. Every number uses tabular figures,
+  one line and a minimum scale factor.
+- **Surfaces**: cardless. Content sits on the paper separated by hairline rules like ledger lines,
+  amounts align right in one column. The only raised object is the keypad sheet (a lifted paper).
+  No shadows, no gradients.
+- **Navigation**: `TabView` with the `Tab` API: Today, Budgets, Report, Settings. Sheets for the
+  expense and the category limit. `RootView` crossfades onboarding → paywall → app.
+- **Signature interaction**: the "left today" numeral over the runway, and the keypad sheet.
+  `TodayLedger` builds a SwiftData query for the current budget month; `PeriodSummary` and
+  `Allowance` turn it into the number. The numeral is `MoneyText`, which uses
+  `.contentTransition(.numericText(value:))` with the smooth `Motion.count` curve, so when the sheet
+  saves and dismisses the number counts down to its new value while today's runway cell grows to
+  its new height. The keypad is a ledger calculator: digits separated by hairline rules, a pressed
+  key only darkens the paper under it. The success haptic fires on save.
+- **Onboarding form**: one `OnboardingView`. The header (back, progress rules) and the button never
+  move. Answered questions are rows of a `ForEach` above the question slot and appear with an opacity
+  transition, so each answer collapses into its ruled line; the question slot is a `ZStack` whose
+  content is keyed by step id with `Motion.stepTransition` (old content fades in place, new content
+  fades in rising 10 pt). Nothing is pushed or paged. The plan step's build moment writes four lines
+  and then the total, 280 ms apart (about 1.4 s), from the real answers; Reduce Motion shows it at once.
+- **Paywall form**: a printed statement on the same paper, with the pinned button where the
+  onboarding button was.
+- **Motion tempo**: calm. One curve family, `.smooth`, 0.30–0.40 s; no bounce, no looping animation.
+  Under Reduce Motion numbers crossfade instead of counting, bars and cells change without moving and
+  step changes are plain fades.
 
 ## Run it
 
-You need a Mac with [Xcode](https://apps.apple.com/app/xcode/id497799835) and Node 22.
-
-```bash
-npm install
-npx expo start
-```
-
-Press `i` to open the iOS simulator. Without a RevenueCat key the app uses the built-in paywall and
-a mock purchase, so you can click through onboarding → paywall → tabs right away. In Settings there
-is a "Load sample data" row (development only) that fills six months of expenses, and a "Reset app"
-row to go back to the first launch.
-
-The native libraries (SVG, Reanimated, SF Symbols) need a development build instead of Expo Go:
-
-```bash
-npx expo run:ios
-```
+Open `Tallyo.xcodeproj` in Xcode 26 or later, pick an iPhone simulator or your phone, press Run.
+Xcode fetches the RevenueCat package the first time. No key is needed: the paywall uses the mock
+purchase, so you can walk onboarding → paywall → tabs straight away. In Settings, debug builds have
+"Load sample data" (six months of expenses) and "Reset app" (back to the first launch).
 
 ## Connect RevenueCat
 
-1. Create a project at [app.revenuecat.com](https://app.revenuecat.com) and add your iOS app
-   (bundle id must match `ios.bundleIdentifier` in `app.json`).
-2. In App Store Connect create two auto-renewable subscriptions (weekly and yearly) in one
-   subscription group. Give the yearly one a 7-day free trial introductory offer. Add both products
-   to RevenueCat.
-3. In RevenueCat create an entitlement with the identifier `pro` and attach both products.
-4. Create an offering and make it the **default**. Add two packages: **Weekly** (`$rc_weekly`)
-   and **Annual** (`$rc_annual`) and attach the matching products.
-5. Design a paywall for that offering in RevenueCat → Paywalls and publish it, or set
-   `ui: 'custom'` in `src/config/paywall.ts` to keep the built-in paywall (it reads the real prices
-   and trial from the products).
-6. Copy the iOS public API key (starts with `appl_`) and put it in a `.env` file:
-
-   ```bash
-   cp .env.example .env
-   # EXPO_PUBLIC_REVENUECAT_IOS_KEY=appl_xxx
-   ```
-
-7. Rebuild: `npx expo run:ios`. The purchases are now real (sandbox while testing).
+1. In App Store Connect create two auto-renewable subscriptions (weekly and yearly) in one group;
+   give the yearly one a 7-day free trial.
+2. In RevenueCat create the `pro` entitlement, a default offering with `$rc_weekly` and `$rc_annual`
+   packages, and attach the products.
+3. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your
+   public iOS key (starts with `appl_`). The statement paywall then shows the real prices and trial.
+   Set `PaywallConfig.style` to `.revenueCat` to show a paywall designed in the RevenueCat dashboard
+   instead.
+4. Test purchases on a device with a Sandbox account or with a StoreKit configuration.
 
 ## Rebrand
 
-One command renames the app, slug, bundle id and brand color:
-
 ```bash
-node scripts/rebrand.mjs --name "Pennywise" --slug pennywise --bundle com.yourname.pennywise --color "#1F6F5F"
+scripts/rebrand.sh --name "Pennywise" --bundle com.yourname.pennywise --accent "#1F6F5F"
 ```
 
-Then replace the images in `assets/` (`icon.png` 1024×1024, `splash-icon.png`, and the three
-Android icon layers) and edit `src/config/app.ts` (support email, terms and privacy URLs).
+It sets the home-screen name, the bundle id and the light accent (tune the dark accent in
+`Sources/Theme/Theme.swift`). Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png`
+(1024 × 1024, opaque) and set the support email and legal links in `Sources/Config/AppConfig.swift`.
 
-### Prompt for Claude Code or Cursor
+Prompt for your AI coding agent, run in this folder:
 
-Paste this into your AI coding agent, in the app folder, and fill in the angle brackets:
-
-> Rebrand this expense tracker. Read README.md, AGENTS.md and DESIGN-NOTES.md first.
-> 1. Run `node scripts/rebrand.mjs --name "<App Name>" --slug <app-slug> --bundle <com.company.app> --color "<#hex>"`.
-> 2. In `src/config/onboarding.ts` rewrite the copy for `<my audience>` and keep the three question
->    ids (`budget`, `topCategory`, `payday`); their option ids map to amounts and days in
->    `src/features/expenses/budgetPlan.ts`, so change those two files together if you change options.
-> 3. Rewrite `src/config/paywall.ts` (headline, subheadline, the four benefits). Keep the plan ids
->    and package ids.
-> 4. Set the support email and legal URLs in `src/config/app.ts`.
-> 5. Edit the categories (labels, icons, default shares) in `src/features/expenses/categories.ts`;
->    icons come from `src/components/Icon.tsx`.
-> 6. Replace the five images in `assets/` with my logo. Keep `icon.png` opaque.
-> 7. Finish with `npx tsc --noEmit`, `npx expo-doctor` and `npx expo export --platform ios`, all
->    clean. No TODOs, placeholder text or unused code.
+> Rebrand this expense tracker. Read README.md and AGENTS.md first.
+> 1. Run `scripts/rebrand.sh --name "<App Name>" --bundle <com.company.app> --accent "<#hex>"`.
+> 2. In `Sources/Config/OnboardingConfig.swift` rewrite the copy for `<my audience>` and keep the
+>    three question ids (`budget`, `topCategory`, `payday`). Their option ids map to amounts and days
+>    in `Sources/Features/Ledger/BudgetPlan.swift`; change those two files together.
+> 3. Rewrite the headline, subheadline and three benefits in `Sources/Config/PaywallConfig.swift`.
+>    Keep the plan ids and package ids.
+> 4. Edit the categories (labels, SF Symbols, default shares) in
+>    `Sources/Features/Ledger/SpendingCategory.swift`, and their tints in `Theme.categoryTints`.
+> 5. Set the support email and legal URLs in `Sources/Config/AppConfig.swift`, and replace the icon.
+> 6. Keep the ledger look: paper, hairline rules, one accent, serif only for money and titles.
+> 7. Finish with `scripts/check.sh` passing, and `xcodegen generate` if you added files. No TODOs,
+>    placeholder text or unused code.
 
 ## Ship it
 
-1. Create an [Apple Developer](https://developer.apple.com/programs/) account ($99/year) and an
-   [Expo](https://expo.dev) account.
-2. Install EAS: `npm install -g eas-cli`, then `eas login` and `eas build:configure`.
-3. Put your RevenueCat key in EAS so the production build has it:
-   `eas env:create --name EXPO_PUBLIC_REVENUECAT_IOS_KEY --value appl_xxx --environment production`
-4. Build: `eas build --platform ios --profile production`. EAS creates the certificates for you.
-5. In [App Store Connect](https://appstoreconnect.apple.com) create the app with the same
-   bundle id, fill in the listing (screenshots, description, privacy policy URL, the two
-   subscriptions), then `eas submit --platform ios` uploads the build.
-6. Test the paywall with a Sandbox tester account, then submit for review. Apple asks for a
-   terms-of-use link in the app description for subscription apps; `src/config/app.ts` holds
-   the same URL used inside the app.
+1. Join the [Apple Developer Program](https://developer.apple.com/programs/) ($99/year).
+2. In Xcode set your team under Signing & Capabilities.
+3. In [App Store Connect](https://appstoreconnect.apple.com) create the app with the same bundle id,
+   fill in the listing (screenshots, description, privacy policy URL, the two subscriptions).
+4. Product › Archive, then Distribute App to upload the build.
+5. Test the paywall with a Sandbox account, then submit for review. Apple asks for a terms-of-use
+   link in the description of subscription apps; `AppConfig.termsURL` is the same link used in the app.
 
 ## Folder map
 
 ```
-app/                      Routes. Thin files that render a screen from src/features.
-  _layout.tsx             Root: loads fonts, hydrates state, decides onboarding → paywall → tabs
-  paywall.tsx             RevenueCat paywall, or the built-in one without a key
-  expense.tsx             Form sheet: add or edit an expense (?id=)
-  budget.tsx              Form sheet: a category's monthly limit (?categoryId=)
-  (onboarding)/           index (step 0) and [step] (1..n)
-  (tabs)/                 index (Today), budgets, report, settings
-src/
-  components/             Screen (large title, gutters, pinned CTA), Stack and Row (gaps from the
-                          8-pt grid), Button, Card, Chip, Keypad, Icon, ListRow, MeterBar,
-                          SheetHeader, EmptyState, Text
-  config/                 app.ts (email, links, entitlement), onboarding.ts, paywall.ts
-  db/                     index.ts (open + migrate), migrations.ts, expenses.ts, budgets.ts
-  features/
-    expenses/             Today screen, add/edit sheet, hero, day runway, list, and the domain:
-                          categories, money, period (budget month), preferences, budgetPlan, data hooks
-    budgets/              Budgets screen, limit editor sheet, category ring
-    report/               Report screen, six-month bar chart
-    onboarding/           Onboarding screen, live plan preview, plan step
-    paywall/              Built-in paywall
-    settings/             Settings screen
-  purchases/              getEntitlement / purchase / restore; RevenueCat or mock behind it
-  state/appState.ts       Persisted store: onboardingDone, answers, entitled
-  theme/theme.ts          Palette (light and dark), type scale, spacing, radii; useTheme()
-scripts/rebrand.mjs       Rename app, slug, bundle id, brand color
-assets/                   Icon, splash image, Android icon layers
-DESIGN-NOTES.md           Palette, type scale, the signature interaction, critique rounds
+project.yml                 XcodeGen spec the .xcodeproj was generated from
+Tallyo.xcodeproj            open this
+Config/                     App.xcconfig (display name), Secrets.example.xcconfig (RevenueCat key)
+Sources/
+  TallyoApp.swift           app entry, model container, environment
+  RootView.swift            onboarding → paywall → app, crossfaded
+  MainView.swift, AppTab    the four tabs; seeds category limits from the plan
+  Config/                   AppConfig, onboarding steps, paywall copy and plans
+  State/                    AppModel (routing, answers, currency, reset day, start date), Appearance
+  Purchases/                PurchaseService protocol, mock, RevenueCat, PurchaseStore
+  Theme/                    Theme (palette, spacing, sizes, type), Motion, Rule, LeaderRow,
+                            DottedLeader, MoneyText, ScreenHeader, PrimaryButton, press styles, alerts
+  Data/                     Expense and CategoryBudget models, LedgerStore, SampleData
+  Features/
+    Ledger/                 the budget maths (Foundation only): periods, plan, proration, allowance,
+                            summary, categories, keypad input, money
+    Today/                  Today tab, hero, runway, expense list
+    Expense/                add/edit sheet, keypad, category strip, day choice
+    Budgets/                Budgets tab, category ring, rows, limit editor sheet
+    Report/                 Report tab, six-month chart, category breakdown
+    Onboarding/             the ledger onboarding and the plan step
+    Paywall/                statement paywall, RevenueCat dashboard paywall
+    Settings/               Settings
+  Resources/                Assets (icon, accent, launch background), Fonts, Info.plist
+scripts/check.sh            type-check every Swift file for iOS, no simulator
+scripts/rebrand.sh          display name, bundle id, accent color
 ```
 
-## Checks and notes
+The React Native files (`app/`, `src/`, `assets/`, `package.json`, `DESIGN-NOTES.md`,
+`screenshots/`, `scripts/rebrand.mjs`) are still in the folder for reference and are not used by
+the Swift project.
 
-```bash
-npx tsc --noEmit                 # types
-npx expo-doctor                  # dependencies and config
-npx expo export --platform ios   # the app bundles
-```
+## Checks and what is untested
 
-Notes:
-
-- Data model: `expenses` (amount in cents, category, note, time) and `budgets` (one limit per
-  category). A budget month runs from the reset day to the next; `periodContaining()` in
-  `src/features/expenses/period.ts` is the only place that decides it.
-- The onboarding answers are used, not just stored: the budget band seeds the category limits on
-  first load, the top category gets 30% and is the default in the add sheet, and the payday answer is
-  the reset day until Settings overrides it.
-- `expo-notifications` is installed but not used, so an end-of-day reminder can be added without a
-  new native dependency. `react-dom` is pinned only to satisfy Expo Router's dependency tree with
-  npm; the app has no web target.
-- Layout is built from tokens only: spacing from the 8-pt grid in `theme.spacing` (20 pt screen
-  gutter), text from `theme.typography`, colors from the light and dark palettes. Keep it that way
-  when you add screens and the app stays consistent.
-- `supportsTablet` is `false`, so App Store Connect only asks for iPhone screenshots.
-
-## Ideas for version two
-
-Left out on purpose, per the research: bank sync (Plaid cost and review risk), shared budgets,
-receipt scanning. Also worth considering: recurring expenses, an optional end-of-day reminder, CSV
-export, and budgets that change month to month.
+- `scripts/check.sh` passes: it type-checks every Swift file for iOS 26 with Swift 6 and MainActor
+  default isolation. The RevenueCat files are skipped by `#if canImport` there and compile in Xcode
+  once the package resolves.
+- The budget maths in `Features/Ledger/` was compiled on the Mac and checked against the React
+  Native numbers: the plan for the $2,000–3,500 band with food on top ($830, $360, $240, $360, $480,
+  $240, $120, $120), a start on Nov 27 with $2,750 giving $366.67 for the month and $91.66 left
+  today, short-month start days, keypad input and formatting.
+- Nothing was run in a simulator or built with `xcodebuild`. Untested at runtime: the layout on
+  small phones and at accessibility text sizes, the per-month SwiftData queries, the custom font
+  registration (`UIAppFonts` lists `DMSerifDisplay_400Regular.ttf`; the code uses the PostScript
+  name `DMSerifDisplay-Regular`), the keypad long-press, and the RevenueCat path.
+- Data: `Expense` (amount in cents, category id, note, time) and `CategoryBudget` (one monthly limit
+  per category; 0 means no limit). A budget month runs from the reset day to the next;
+  `BudgetPeriod.containing(_:startDay:)` is the only place that decides it.
