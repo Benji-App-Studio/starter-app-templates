@@ -30,8 +30,8 @@ Skills this bar is built from (load them before you write code): `swiftui-pro` (
   `NavigationStack` push, never a horizontal page slide, never a `TabView(.page)` swipe.
 - The button label may change ("Continue" → "Get started") with a crossfade; its frame never moves.
   Disabled until the question is answered. Back is in the header, never a second bottom button.
-- Exactly four config steps (welcome, question, question, closing) plus, where the app has one, a
-  computed "your plan" step shown before the paywall with a 1–1.5 s build moment that shows real
+- A welcome, two or three questions (only as many as the app's maths needs) and a closing step; where
+  the app has one, the closing step is a computed "your plan" step shown before the paywall with a 1–1.5 s build moment that shows real
   numbers from the answers (no fake progress theatre).
 
 **Root and paywall.** `RootView` crossfades onboarding → paywall → app; nothing is pushed. The paywall is

@@ -67,7 +67,8 @@ Do not add top-level folders. Do not move code between these folders.
 
 ## 5. Onboarding behaviour
 
-Four config steps (welcome, question, question, closing) plus an optional computed "your plan" step.
+A welcome, two or three questions (as many as the app's maths needs), and a closing step, which is
+usually a computed "your plan" step.
 One screen: the header and primary button never move; each step appears in place (fade, at most a
 12 pt rise), never pushed. The button is disabled until the question is answered; the last one says
 "Get started" and sets `onboardingDone`. Read answers with `model.answer("<questionID>")`.
