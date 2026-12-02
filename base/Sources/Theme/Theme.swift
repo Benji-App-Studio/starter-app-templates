@@ -2,7 +2,8 @@ import SwiftUI
 
 /// The only place colors, spacing, radii and type are defined. Light and dark are designed together.
 enum Theme {
-    static let accent = Color(light: 0x2F5D50, dark: 0x7FB8A6)
+    /// Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK).
+    static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
     static let onAccent = Color(light: 0xFFFFFF, dark: 0x0E1A16)
     static let background = Color(light: 0xF5F5F2, dark: 0x111312)
     static let surface = Color(light: 0xFFFFFF, dark: 0x1B1E1C)

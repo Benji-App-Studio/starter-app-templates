@@ -11,6 +11,7 @@
 		22ACA20AB2D26D7E73C3BD32 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = D09623EDC0328D9E34AEEDCA /* RevenueCat */; };
 		266F557C33784FAE14282E94 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A19F814B9A64D3A08D20F255 /* AppConfig.swift */; };
 		2CF3C352A159C67ADFC572BE /* Notice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 194D440B1D70C21D5B367E8C /* Notice.swift */; };
+		30E8E5B00065BBCDA0C744CA /* PlansUnavailable.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE30CB4F144311C651B6DC89 /* PlansUnavailable.swift */; };
 		35DE850CB17B1F3C6CD62CD5 /* PurchaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB30604B0960A2D081D9DD04 /* PurchaseService.swift */; };
 		524CA016301A91EEC7D04173 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C901DEC73449D500E4F4836B /* OnboardingView.swift */; };
 		5DCB8CDBB9171612CDDF4143 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AE4E078D8A63904186A75DA /* RootView.swift */; };
@@ -55,6 +56,7 @@
 		A19F814B9A64D3A08D20F255 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
 		B04DF3784C66E401E5FE7602 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
 		C901DEC73449D500E4F4836B /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		CE30CB4F144311C651B6DC89 /* PlansUnavailable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansUnavailable.swift; sourceTree = "<group>"; };
 		D524C982802E175B3776DB78 /* MockPurchaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockPurchaseService.swift; sourceTree = "<group>"; };
 		DEBBE61F717A586874188C1C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E438C0B27998BDD36F7D77FE /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
@@ -213,6 +215,7 @@
 			children = (
 				6FCB4AAC2B5E98A6647D3679 /* DashboardPaywall.swift */,
 				18F9FBB3CF2F501EA44CDE93 /* PaywallView.swift */,
+				CE30CB4F144311C651B6DC89 /* PlansUnavailable.swift */,
 			);
 			path = Paywall;
 			sourceTree = "<group>";
@@ -251,7 +254,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					DD7CD0B49157D9A1E67ED286 = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = "$(APP_TEAM_ID)";
 					};
 				};
 			};
@@ -306,6 +309,7 @@
 				C9C6B5E16804DC5B5BC98AF9 /* OptionRow.swift in Sources */,
 				CDF3E7AF1F66821F27358D52 /* PaywallConfig.swift in Sources */,
 				8A69415200B7957AAB33C8C6 /* PaywallView.swift in Sources */,
+				30E8E5B00065BBCDA0C744CA /* PlansUnavailable.swift in Sources */,
 				FE649272D05E2AD2E6CBF395 /* PrimaryButton.swift in Sources */,
 				35DE850CB17B1F3C6CD62CD5 /* PurchaseService.swift in Sources */,
 				6BD7A432D67627CCA391DF26 /* PurchaseStore.swift in Sources */,
@@ -390,16 +394,16 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				CURRENT_PROJECT_VERSION = "$(APP_BUILD)";
+				DEVELOPMENT_TEAM = "$(APP_TEAM_ID)";
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = Sources/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.starter;
+				MARKETING_VERSION = "$(APP_VERSION)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
 				SDKROOT = iphoneos;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -472,16 +476,16 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				CURRENT_PROJECT_VERSION = "$(APP_BUILD)";
+				DEVELOPMENT_TEAM = "$(APP_TEAM_ID)";
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = Sources/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.starter;
+				MARKETING_VERSION = "$(APP_VERSION)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
 				SDKROOT = iphoneos;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;

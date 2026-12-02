@@ -14,28 +14,22 @@ in the repo; copy the plumbing, then design the screens for your niche (see `../
 - Settings: Theme, Status, Restore purchases, Manage subscription (native sheet), Terms, Privacy, Rate,
   Contact, Version, and Reset app in debug builds
 
-## Run it
+## Set up in five minutes
 
-Open `Starter.xcodeproj` in Xcode 26 or later, pick an iPhone simulator or your phone, press Run.
-Xcode fetches the RevenueCat package the first time. No key is needed: the paywall uses the mock purchase.
-
-## Connect RevenueCat
-
-1. In RevenueCat create the `pro` entitlement, a default offering with `$rc_weekly` and `$rc_annual`
-   packages, and attach your App Store products.
-2. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your
-   public iOS key. Set `PaywallConfig.style` to `.revenueCat` to show the dashboard paywall instead of the custom one.
-3. Test purchases on a device or with a StoreKit configuration.
-
-## Rebrand
-
-```bash
-scripts/rebrand.sh --name "Your App" --bundle com.you.yourapp --accent "#1F6F5F"
-```
-
-Then ask your AI coding tool: "Read AGENTS.md and ../DESIGN-SWIFT.md. Rename the copy in
-Sources/Config to fit <your niche>, replace Features/Home with <your core feature>, and keep the
-onboarding, paywall and Settings contracts."
+1. **Open it.** Double-click `Starter.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press Run.
+   Xcode fetches RevenueCat the first time. No key is needed: the paywall uses a built-in mock purchase.
+2. **Make it yours.** Open `Config/App.xcconfig`, the only setup file, and fill in the name, bundle id,
+   Apple team id, support email, Terms and Privacy links, and accent colours. Or run:
+   ```bash
+   scripts/rebrand.sh --name "Your App" --bundle com.you.yourapp --accent "#1F6F5F" --email you@yourapp.com
+   ```
+3. **Connect RevenueCat.** In RevenueCat create the `pro` entitlement and a default offering with
+   `$rc_weekly` and `$rc_annual` packages attached to your App Store products. Copy
+   `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your public iOS key.
+   Set `PaywallConfig.style` to `.revenueCat` if you want the paywall designed in the RevenueCat dashboard.
+4. **Change the words.** Onboarding questions, paywall copy and plans are in `Sources/Config/`.
+5. **Hand the rest to your AI tool.** "Read AGENTS.md and ../DESIGN-SWIFT.md. Replace Features/Home with
+   <your core feature>, keep the onboarding, paywall and Settings contracts."
 
 ## Ship it
 
@@ -45,7 +39,7 @@ Set your team in Signing & Capabilities, archive (Product › Archive) and uploa
 
 ```
 project.yml               XcodeGen spec the .xcodeproj was generated from
-Config/                   App.xcconfig (display name), Secrets.example.xcconfig (RevenueCat key)
+Config/                   App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
 Sources/
   StarterApp.swift        app entry, model container, environment
   RootView.swift          onboarding → paywall → app, crossfaded; MainView tabs
@@ -57,7 +51,7 @@ Sources/
   Features/               Onboarding, Paywall, Home, Settings
   Resources/              Assets, Info.plist
 scripts/check.sh          type-check every Swift file for iOS, no simulator
-scripts/rebrand.sh        display name, bundle id, accent color
+scripts/rebrand.sh        fills in Config/App.xcconfig from the command line
 ```
 
 ## Checks and notes
