@@ -9,6 +9,8 @@ struct MilestoneTrail: View {
     let startedAt: Date
     let now: Date
     let labels: TrailLabels
+    /// What each marker is worth at the run's rates, shown under its line when given.
+    var worth: ((Milestone) -> String)?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -21,7 +23,8 @@ struct MilestoneTrail: View {
                     isLast: index == milestones.count - 1,
                     reachDate: startedAt.addingTimeInterval(milestone.after),
                     now: now,
-                    labels: labels
+                    labels: labels,
+                    worth: worth?(milestone)
                 )
             }
         }

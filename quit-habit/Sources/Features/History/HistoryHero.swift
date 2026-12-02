@@ -1,11 +1,13 @@
 import SwiftUI
 
-/// Time free across every attempt as the big number, then the three totals.
+/// Time free across every attempt as the big number, the strip of every run on the calendar under
+/// it, then the three totals.
 struct HistoryHero: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     let totals: Savings
     let longest: TimeInterval
-    let attemptCount: Int
+    let attempts: [Attempt]
+    let now: Date
     let habit: Habit
     let currency: QuitCurrency
 
@@ -30,11 +32,12 @@ struct HistoryHero: View {
                         .font(Theme.Typeface.title)
                         .foregroundStyle(Theme.secondary)
                 }
-                Text("Across ^[\(attemptCount) attempt](inflect: true), slips included.")
+                Text("Across ^[\(attempts.count) attempt](inflect: true), slips included.")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
             }
             .accessibilityElement(children: .combine)
+            RunsTimeline(attempts: attempts, now: now)
             layout {
                 StatFigure(value: DurationText.short(longest), caption: "Longest run", tick: longest)
                 StatFigure(value: currency.format(totals.money, fractionDigits: 0), caption: "Kept in all", tick: totals.money)

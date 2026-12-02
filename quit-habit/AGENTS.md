@@ -19,7 +19,8 @@ Do not boot simulators from scripts. The owner runs the app.
   Info.plist; never hard-code those values in Swift.
 - `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans.
 - `Sources/Theme/` is the only place for colors, spacing, radii, type and motion. `Elevation.swift` is
-  the only file that draws a shadow; use `.elevated()` for the counter panel and the craving card only.
+  the only file that draws a shadow; use `.elevated()` for the counter panel and the craving card only
+  (before the counter starts, the start card sits in the craving card's place and is raised instead).
 - `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
 - `Sources/State/AppModel.swift` holds what the root view routes on, plus the habit profile (settings).
 - `Sources/Features/Quit/` holds the pure logic (habits, durations, savings, milestones, breathing) and

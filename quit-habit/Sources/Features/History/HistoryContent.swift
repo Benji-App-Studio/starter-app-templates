@@ -21,14 +21,24 @@ struct HistoryContent: View {
         let habit = profile.habit.habit
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-                HistoryHero(totals: summary.totals, longest: summary.longest, attemptCount: attempts.count, habit: habit, currency: profile.currency)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                    Masthead(title: "History")
+                    HistoryHero(totals: summary.totals, longest: summary.longest, attempts: attempts, now: now, habit: habit, currency: profile.currency)
+                }
 
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     SectionTitle(title: "Cravings, last \(HistorySummary.chartDays) days", accessory: "\(cravings.count) beaten in all")
                     if summary.peak > 0 {
                         CravingsChart(days: summary.days, peak: summary.peak, summary: summary.chartSummary)
                     } else {
-                        CravingsEmpty(onCraving: cravingAction)
+                        CravingsEmpty(days: summary.days, onCraving: cravingAction)
+                    }
+                }
+
+                if !cravings.isEmpty {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                        SectionTitle(title: "What sets it off")
+                        TriggerBreakdown(cravings: cravings)
                     }
                 }
 
@@ -36,7 +46,14 @@ struct HistoryContent: View {
                     SectionTitle(title: "Attempts", accessory: "\(attempts.count) so far")
                     VStack(spacing: 0) {
                         ForEach(attempts) { attempt in
-                            AttemptRow(attempt: attempt, now: now, habit: habit, currency: profile.currency, isFirst: attempt.id == attempts.first?.id)
+                            AttemptRow(
+                                attempt: attempt,
+                                now: now,
+                                habit: habit,
+                                currency: profile.currency,
+                                longest: summary.longest,
+                                isFirst: attempt.id == attempts.first?.id
+                            )
                         }
                     }
                 }
@@ -56,6 +73,7 @@ struct HistoryContent: View {
             .padding(.vertical, Theme.Spacing.md)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .scrollEdgeEffectStyle(.hard, for: .top)
         .fullScreenCover(isPresented: $showsCraving) {
             CravingView(attempt: current)
         }

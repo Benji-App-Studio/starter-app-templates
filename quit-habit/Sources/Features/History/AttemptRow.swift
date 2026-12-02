@@ -1,12 +1,14 @@
 import SwiftUI
 
-/// One run: how long it lasted, when, what it kept, the furthest milestone it reached, and the note
-/// left with the slip.
+/// One run: how long it lasted, with a bar against the longest run, when, what it kept, the furthest
+/// milestone it reached, and the note left with the slip.
 struct AttemptRow: View {
     let attempt: Attempt
     let now: Date
     let habit: Habit
     let currency: QuitCurrency
+    /// The longest run so far, which the bar measures against.
+    let longest: TimeInterval
     let isFirst: Bool
 
     var body: some View {
@@ -30,6 +32,12 @@ struct AttemptRow: View {
                             .foregroundStyle(Theme.accentInk)
                     }
                 }
+                MeterBar(
+                    value: longest > 0 ? savings.elapsed / longest : 0,
+                    tint: attempt.isCurrent ? Theme.accent : Theme.pastRun,
+                    height: Theme.Size.thinBar
+                )
+                .padding(.vertical, Theme.Spacing.xxs)
                 Text(dateRange)
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)

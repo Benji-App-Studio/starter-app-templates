@@ -184,11 +184,11 @@ Each row is a direction, not a layout to copy. Keep the app's RN features and da
 
 ### Clearstreak — quit habit (`quit-habit`, target `Clearstreak`)
 - **World**: clean air and a trail with milestone markers. **Character**: steady, encouraging, clear.
-- **Type**: Manrope (bold for the counter, medium for labels); system SF body.
+- **Type**: Manrope (bold for the counter and 36 pt screen titles, medium for labels); system SF body.
 - **Palette**: `#F4F7F5`, ink `#12251D`, secondary `#5D6F67`, accent `#0F8A5F`, milestone gold `#C9922E`. Dark: `#0E1714` / `#16221E`.
-- **Surfaces**: the "elevation" app: large 28 pt panels with a two-layer neutral shadow (tight contact + soft ambient), used for the counter and the craving card only.
+- **Surfaces**: the "elevation" app: large 28 pt panels with a two-layer neutral shadow (tight contact + soft ambient), used for the counter and the craving card only; before a run the start card takes that elevation and leads the Counter screen. Settings symbols sit in sunken wells.
 - **Navigation**: `TabView` — Counter, Milestones, History, Settings.
-- **Signature**: a live time-free counter whose digits roll each second; money kept counting up; milestones on a vertical trail that fills with time; a craving button opening a full-screen breathing circle (the one ambient loop, while open).
+- **Signature**: a live time-free counter whose digits roll each second; money kept counting up; milestones on a vertical trail that fills with time, each marker showing what it is worth at your own rates; the route of all ten markers in the counter panel; every run as a strip on History; a craving button opening a full-screen breathing circle (the one ambient loop, while open).
 - **Onboarding**: a counter preview at the top waits at 0; each answer adds a line of what you will save beneath it.
 - **Paywall**: your first four milestones dated from today on the trail.
 - **Tempo**: steady, 0.35 s.

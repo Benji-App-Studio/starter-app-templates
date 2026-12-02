@@ -1,25 +1,26 @@
 import SwiftUI
 
-/// The next marker on the trail and how far along the way to it this run is. The time to it moves
-/// under the title when both no longer fit on one line.
+/// The next marker, the time to it, and the route of all ten under them. The time moves under the
+/// title when both no longer fit on one line. Sits inside the counter panel, which speaks for it.
 struct NextMilestoneRow: View {
     let progress: MilestoneProgress
+    var isStarted = true
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
-                    NextMilestoneTitle(next: progress.next)
+                    NextMilestoneTitle(next: progress.next, isStarted: isStarted)
                     Spacer(minLength: Theme.Spacing.xs)
-                    NextMilestoneRemaining(progress: progress)
+                    NextMilestoneRemaining(progress: progress, isStarted: isStarted)
                 }
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    NextMilestoneTitle(next: progress.next)
-                    NextMilestoneRemaining(progress: progress)
+                    NextMilestoneTitle(next: progress.next, isStarted: isStarted)
+                    NextMilestoneRemaining(progress: progress, isStarted: isStarted)
                 }
             }
-            MeterBar(value: progress.progress, tint: Theme.gold)
+            TrailRoute(progress: progress, isStarted: isStarted)
         }
-        .accessibilityElement(children: .combine)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

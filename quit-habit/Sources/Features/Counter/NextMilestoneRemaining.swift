@@ -2,9 +2,10 @@ import SwiftUI
 
 struct NextMilestoneRemaining: View {
     let progress: MilestoneProgress
+    var isStarted = true
 
     var body: some View {
-        if progress.next != nil {
+        if isStarted, progress.next != nil {
             Text("in \(DurationText.long(progress.remaining))")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.goldInk)

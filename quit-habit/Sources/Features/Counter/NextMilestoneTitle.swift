@@ -2,10 +2,11 @@ import SwiftUI
 
 struct NextMilestoneTitle: View {
     let next: Milestone?
+    var isStarted = true
 
     var body: some View {
         Label {
-            Text(next.map { "Next: \($0.title)" } ?? "Every milestone reached")
+            Text(title)
                 .font(Theme.Typeface.labelStrong)
                 .foregroundStyle(Theme.ink)
         } icon: {
@@ -15,5 +16,10 @@ struct NextMilestoneTitle: View {
                 .accessibilityHidden(true)
         }
         .labelStyle(.titleAndIcon)
+    }
+
+    private var title: String {
+        guard let next else { return "Every milestone reached" }
+        return isStarted ? "Next: \(next.title)" : "First marker: \(next.title)"
     }
 }

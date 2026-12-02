@@ -18,4 +18,8 @@ nonisolated struct CravingTrigger: Identifiable, Hashable {
     static func label(for id: String?) -> String? {
         all.first { $0.id == id }?.label
     }
+
+    static func symbol(for id: String?) -> String? {
+        all.first { $0.id == id }?.symbol
+    }
 }

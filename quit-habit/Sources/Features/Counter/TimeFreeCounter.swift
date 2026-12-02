@@ -1,11 +1,10 @@
 import SwiftUI
 
 /// Days as the hero number once the first day is done, hours before that, with hh:mm:ss under it.
-/// Every digit rolls to its next value as the second turns.
+/// Every digit rolls to its next value as the second turns. What is counted is named in the masthead.
 struct TimeFreeCounter: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let elapsed: TimeInterval
-    let label: String
 
     var body: some View {
         let parts = DurationParts(elapsed)
@@ -16,10 +15,6 @@ struct TimeFreeCounter: View {
         let clock = parts.clock(showsHours: showsDays)
 
         VStack(spacing: Theme.Spacing.xs) {
-            Text(label)
-                .font(Theme.Typeface.label)
-                .foregroundStyle(Theme.accentInk)
-                .lineLimit(1)
             VStack(spacing: 0) {
                 Text(hero, format: .number)
                     .font(Theme.Typeface.numeral)

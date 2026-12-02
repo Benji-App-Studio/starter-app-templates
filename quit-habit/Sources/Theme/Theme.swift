@@ -38,6 +38,8 @@ enum Theme {
     static let unselected = muted.opacity(0.5)
     /// Chart bars for days other than today.
     static let chartRest = muted.opacity(0.55)
+    /// Runs that ended: still time free, so still green, but quieter than the run going now.
+    static let pastRun = accent.opacity(0.45)
 
     /// The two-layer elevation of the counter panel and the craving card: a tight contact shadow
     /// and a soft ambient one, both neutral.
@@ -80,6 +82,11 @@ enum Theme {
         static let node: CGFloat = 3
         /// The line between onboarding's progress markers.
         static let progress: CGFloat = 2
+    }
+
+    /// Letter spacing, only ever tightened on large display type.
+    enum Tracking {
+        static let masthead: CGFloat = -0.6
     }
 
     enum Fade {
@@ -136,10 +143,25 @@ enum Theme {
         /// The round drawn object on the craving done step.
         static let emblem: CGFloat = 96
         static let chart: CGFloat = 150
+        /// How far the cravings chart's scale reaches past its peak, so the peak's count fits inside.
+        static let chartHeadroom: Double = 1.3
         static let chartBar: CGFloat = 20
         /// The counter ring and breathing circle never grow past this on large phones.
         static let heroMax: CGFloat = 300
         static let previewRing: CGFloat = 64
+        /// The route of all ten markers inside the counter panel.
+        static let routeNode: CGFloat = 10
+        static let routeNextNode: CGFloat = 14
+        static let routeStart: CGFloat = 8
+        /// The History strip of every run on the calendar.
+        static let timeline: CGFloat = 14
+        /// The gap cut between two runs on that strip, where a slip ended one.
+        static let timelineCut: CGFloat = 4
+        /// The round well behind a Settings symbol.
+        static let settingsWell: CGFloat = 32
+        static let settingsRow: CGFloat = 56
+        /// The thin bars on attempt rows and trigger rows.
+        static let thinBar: CGFloat = 4
     }
 
     enum Typeface {
@@ -150,8 +172,12 @@ enum Theme {
         static let numeral = Font.custom(bold, size: 84, relativeTo: .largeTitle)
         /// hh:mm:ss under the counter, the breathing countdown.
         static let numeralSmall = Font.custom(bold, size: 26, relativeTo: .title2)
-        /// The onboarding preview's days.
+        /// The onboarding preview's days and the big counts on Milestones.
         static let previewNumeral = Font.custom(bold, size: 56, relativeTo: .largeTitle)
+        /// Screen titles, set in the app's own face instead of the system navigation title.
+        static let masthead = Font.custom(bold, size: 36, relativeTo: .largeTitle)
+        /// Settings group headings and sub-headings inside a section.
+        static let heading = Font.custom(bold, size: 18, relativeTo: .headline)
         static let display = Font.custom(bold, size: 32, relativeTo: .largeTitle)
         static let title = Font.custom(bold, size: 24, relativeTo: .title2)
         /// Stat values and prices.

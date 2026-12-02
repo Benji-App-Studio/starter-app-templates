@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The tempo is steady: one smooth curve family around 0.35 s, no bounce anywhere.
+/// The tempo is steady: one smooth curve family around 0.35 s; nothing overshoots.
 /// Motion answers an action and settles.
 enum Motion {
     /// Root changes: onboarding to paywall to app.

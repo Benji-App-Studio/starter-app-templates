@@ -16,15 +16,15 @@ struct CounterView: View {
     @State private var notice: Notice?
 
     var body: some View {
-        Group {
-            if let attempt = current.first(where: \.isLive) {
-                CounterContent(attempt: attempt, onRestart: offerUndo)
-            } else {
-                EmptyTrail(
-                    title: "Ready when you are",
-                    message: "The counter starts the moment you say so. Every hour after that adds to your time and your money."
-                )
+        NavigationStack {
+            Group {
+                if let attempt = current.first(where: \.isLive) {
+                    CounterContent(attempt: attempt, onRestart: offerUndo)
+                } else {
+                    CounterIdle()
+                }
             }
+            .toolbar(.hidden, for: .navigationBar)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if restart != nil {

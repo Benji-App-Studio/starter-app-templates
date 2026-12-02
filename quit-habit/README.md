@@ -44,9 +44,14 @@ Sources: [64] apps.apple.com/us/app/i-am-sober/id672904239 · [65] apps.apple.co
 - **Hard paywall** with the first four milestones dated from today on the trail, four benefits, weekly
   ($5.99) and yearly ($39.99) plans with the per-week price and "Save NN%" computed, trial wording when
   the store product has a trial, RevenueCat behind it and a mock purchase when no key is set.
-- **Counter**: a raised panel with the ring filling toward the next milestone and the time free inside
-  it (days, or hours on day one, over a rolling hh:mm:ss); money kept, units not had and cravings
-  beaten; the next milestone and the time to it; a raised craving card with "I slipped" under it.
+- **Counter**: the habit's own name as the masthead ("Smoke-free", since when); a raised panel read
+  like a trailhead board, with the ring filling toward the next milestone and the time free inside it
+  (days, or hours on day one, over a rolling hh:mm:ss), then the next marker, the time to it and the
+  route of all ten markers, each stretch filling in green as the run gets there; money kept, units not
+  had and cravings beaten, each with what keeps it growing ("+$7.20 a day", "3 this week"); a raised
+  craving card with "I slipped" under it. Before anything has started, the same screen waits at 0: a
+  start card leads under the title, then the empty ring and route with the first marker ahead and what
+  the first month and year keep at your rates.
 - **Start sheet**: when did you stop? Just now, yesterday, 3 days ago, a week ago, or any day up to ten
   years back with the stepper.
 - **Craving** (full screen): name what set it off (optional), breathe for a minute with a circle that
@@ -55,17 +60,23 @@ Sources: [64] apps.apple.com/us/app/i-am-sober/id672904239 · [65] apps.apple.co
   characters, counted under the field), and a hold-to-restart button (1.2 s; VoiceOver asks in a
   dialog instead). The run goes to History with the note and a new counter starts; the Counter screen
   then offers Undo for 8 seconds (20 with VoiceOver or Switch Control). "Keep counting" changes nothing.
-- **Milestones**: ten markers on a vertical trail that fills with the current run, with reached dates,
-  the time to the next marker and a lock on the rest.
-- **History**: time free across every attempt, longest run, money kept and units not had in all;
-  cravings per day for the last week (Swift Charts), or a short empty state with a way into the
-  craving screen when none were logged; every attempt with its dates, totals, the furthest milestone
-  it reached and its note; the latest cravings with their trigger and breathing time.
-- **Settings**: habit (sheet), units per day and daily spend (a sheet each: type the number or step it
-  with − and +, with the allowed range or the problem written under the field; saving also updates the
-  live counter), currency (sheet), delete counter data, the base rows (theme, subscription status, restore,
-  manage subscription, terms, privacy, rate, contact, version) and, in debug builds, "Load sample data"
-  and "Reset app".
+- **Milestones**: the count reached set large, then ten markers on a vertical trail that fills with the
+  current run, with reached dates, the time to the next marker (on a gold wash) and a lock on the rest;
+  under each marker what it is worth at the run's rates ("$36 kept, 50 cigarettes not smoked").
+  Before the counter starts, all ten are dated as if you start today, with the start button above.
+- **History**: time free across every attempt, with a strip of every run on the calendar under it
+  (green stretches, a cut where a slip ended one); longest run, money kept and units not had in all;
+  cravings per day for the last week (Swift Charts), which keeps its frame and baseline in a week with
+  none and offers the craving screen; what sets the cravings off, ranked with thin bars; every attempt
+  with a bar against the longest run, its dates, totals, the furthest milestone it reached and its
+  note; the latest cravings with their trigger's symbol and breathing time. Before the first run it
+  keeps that shape, and the attempts list's first row is "Start my counter".
+- **Settings**: not a stock grouped form. A habit panel at the top: the habit (sheet), units per day
+  and daily spend (a sheet each: type the number or step it with − and +, with the allowed range or the
+  problem written under the field; saving also updates the live counter), currency (sheet), and what
+  those rates add up to in a year. Then flat groups of rows with the symbol in a round sunken well:
+  theme, subscription status, restore, manage subscription, terms, privacy, rate, contact, version,
+  delete counter data and, in debug builds, "Load sample data" and "Reset app".
 - Light and dark designed together, Manrope for figures and headings, SF for body text, SF Symbols,
   everything stored on the device (SwiftData for attempts and cravings, UserDefaults for settings).
 - No reminders: the original template shipped without them, and so does this one.
@@ -76,16 +87,18 @@ Sources: [64] apps.apple.com/us/app/i-am-sober/id672904239 · [65] apps.apple.co
 |---|---|
 | Onboarding (5 steps) | Back and a five-marker trail as progress; the counter preview (label, days, small ring, three reserved lines that fill in); the question with large option rows; the pinned button over an empty 44 pt row |
 | Paywall | "Your counter is ready", the daily saving from the answers, the first four milestones dated from today, four benefits, two plan rows; the trial or footnote line, the pinned button, Restore, Terms, Privacy |
-| Counter | Raised counter panel ("Since …", ring, time free), three figures, next milestone with a gold bar, raised craving card with "I have a craving" and "I slipped" |
-| Counter, nothing started | The drawn trail, "Ready when you are", one sentence, "Start my counter" |
+| Counter | "Smoke-free" masthead with "Since …"; raised counter panel (ring and time free, then "Next: 2 weeks", the time to it and the route of all ten markers); three figures with their daily rate or this week's count; raised craving card with "I have a craving" and "I slipped" |
+| Counter, nothing started | The same masthead with "Not started yet"; a raised start card ("When did you stop?", "Start my counter") right under it; the panel at 0 with the first marker gold on the route; what the first 30 days and the first year keep |
 | Start sheet | "When did you stop?", four quick picks, a day stepper, "Start my counter" |
 | Craving | Trigger list; the breathing circle with the phase, a countdown and "Round 2 of 4" (under Reduce Motion three still rows, in 4, hold 4, out 6, the current one marked and counting down); "Still here. Still free." with "It passed" and "Breathe again" |
 | Slip | "A slip, not the end", what restarting keeps, this run on a sunken well (time, money, units, milestones reached), the optional note with its count, hold to restart, keep counting |
 | Counter, just restarted | The new counter with "Counter restarted, the last run is in History" and Undo above the tab bar |
 | Amount sheet | "On a typical day" or "Daily spend": − / field / +, one line under the field, Save pinned above the keyboard |
-| Milestones | "3 of 10 reached", one line, the trail |
-| History | Time free in all as the big number, three totals, the week's cravings chart, attempts, recent cravings |
-| Settings | Your habit, appearance, subscription, about, data, development (debug) |
+| Milestones | "Milestones" masthead, "3 of 10 reached" set large, one line, the trail with each marker's worth and the next one on a gold wash |
+| Milestones, nothing started | "10 markers ahead" set large, one line, "Start my counter", the trail dated from today with each marker's worth at your rates |
+| History | "History" masthead, time free in all as the big number, the runs strip, three totals, the week's cravings chart, what sets it off, attempts with their length bars, recent cravings |
+| History, nothing started | The masthead, "Time free in all" with the bare runs strip, the week's chart frame, and "Start my counter" as the first attempts row |
+| Settings | "Settings" masthead, the habit panel with the year's figure, then appearance, subscription, about, data, development (debug) |
 
 Run the app, open Settings and tap "Load sample data" (debug builds) to see every screen populated:
 two past attempts, a current one 12 days in and a week of cravings. That is also the quickest way to
@@ -104,11 +117,25 @@ take App Store screenshots.
   system SF for body and captions. Every Manrope size goes through `Font.custom(_:size:relativeTo:)`, so
   it scales with Dynamic Type. Changing numbers use monospaced digits.
 - **Surfaces**: elevation is this app's identity, and it is spent on two things only: the counter panel
-  and the craving card. Both are 28 pt panels on a two-layer neutral
+  and the craving card (before the counter starts, the start card takes its elevation and leads the screen). Both are 28 pt panels on a two-layer neutral
   shadow, a tight contact shadow (1 pt) and a soft ambient one (24 pt, 12 pt down), defined once in
   `Theme/Elevation.swift`, the only file that draws a shadow. Everything else is flat on the background:
-  the onboarding preview on a plain panel with a hairline, figures without tiles, lists separated by
-  hairlines, the slip's run summary on a sunken well.
+  the onboarding preview and the Settings habit panel on a plain panel with a hairline, figures
+  without tiles, lists separated by hairlines, the slip's run summary on a sunken well, Settings
+  symbols in small round sunken wells.
+- **Titles**: every tab sets its own title in Manrope Bold at 36 pt (`Masthead`, scaled with Dynamic
+  Type, tracking tightened only at that size) instead of the system navigation title. The bars stay
+  hidden and each scroll view uses a hard top scroll edge, so rows never sit under the clock. Counter's
+  title is what is counted ("Smoke-free"), with the start date under it.
+- **One rich object per screen**: Counter's panel carries the route of all ten markers (evenly spaced
+  stops, a route map rather than a time scale, so the day-one stretches read as clearly as the long
+  ones); Milestones puts what each marker is worth under it; History draws every run on the calendar
+  as a strip; Settings sets what the rates add up to in a year. Rows carry one small visual where it is
+  data: a bar against the longest run, a thin bar per trigger, a trigger symbol per craving.
+- **Empty states keep the screen's shape**: nothing started still shows the ring, the route, the
+  trail, the chart frame and the list, with the first empty slot as the action (the start card, the
+  start button above the trail, "Start my counter" as the first attempts row, "I have a craving now"
+  under an empty week).
 - **Navigation**: `TabView` with the `Tab` API: Counter, Milestones, History, Settings. Craving is a
   full-screen cover (it needs the whole screen and the person's attention); Slip, Start and the Settings
   pickers are sheets.
@@ -142,6 +169,10 @@ take App Store screenshots.
   ready". The button sits at exactly the height of the onboarding button: both screens put the same
   `ActionDock` (note above, button, one 44 pt links row) in a bottom safe-area inset; on onboarding the
   links row is reserved and empty.
+- **Colour meaning**: green is the run (the ring, the route and trail fills, the run going now on the
+  History strip and attempt bars, the top trigger, rates that grow a figure); ended runs are the same
+  green, quieter (`Theme.pastRun`); gold is only ever the next marker (the gold stop on the route, the
+  gold wash behind the next trail row).
 - **Motion tempo**: steady, one smooth curve family around 0.35 s (`Theme/Motion.swift`): 0.2 s for
   presses and selection, 0.35 s for steps and digit rolls, 0.6 s for the ring and the trail, 1.2 s for
   the plan build. No bounce anywhere; under Reduce Motion movement becomes a crossfade or a jump.
@@ -200,20 +231,24 @@ Sources/
   State/                        AppModel (routing, answers, entitlement, appearance, profile), Appearance
   Purchases/                    PurchaseService, mock, RevenueCat, PurchaseStore
   Theme/                        palette, spacing, type, motion, elevation, the action dock, buttons,
-                                option rows, the drawn trail mark
+                                option rows, the masthead, the meter bar
   Data/                         Attempt and Craving (SwiftData)
   Features/
     Quit/                       the logic: habits, profile, currency, durations, savings, milestones,
                                 breathing clock, triggers, CounterStore (every write, sample data)
-    Counter/                    counter screen, panel, ring, time-free counter, figures, craving card,
-                                start sheet, empty state
+    Counter/                    counter screen, panel, ring, time-free counter, route of the ten
+                                markers, figures, craving card, start sheet, the not-started screen
+                                (idle figures, start card)
     Craving/                    trigger list, breathing circle, done message
     Slip/                       slip sheet, run summary, hold to confirm (Undo lives in Counter/)
-    Milestones/                 the tab and the trail (rows, rail, segments, nodes)
-    History/                    the tab, totals, cravings chart, attempt and craving rows
+    Milestones/                 the tab, the hero counts, the not-started trail and the trail (rows,
+                                rail, segments, nodes)
+    History/                    the tab, totals, runs strip, cravings chart, trigger ranking, attempt
+                                and craving rows, the not-started screen
     Onboarding/                 the one-screen flow, header trail, counter preview, plan details
     Paywall/                    custom paywall, plan rows, links, the RevenueCat dashboard paywall
-    Settings/                   settings, habit section, value rows, picker sheets, amount sheet
+    Settings/                   settings, habit panel and year figure, groups, row layout and button
+                                row, picker sheets, amount sheet
   Resources/                    Assets (icon, accent), Fonts (Manrope Medium and Bold), Info.plist
 scripts/check.sh                type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh              fills in Config/App.xcconfig from the command line
@@ -260,11 +295,11 @@ scripts/check.sh 2>&1 | grep -c warning:   # prints 0
     a failed save rolls back and says so where it happened instead of closing as if it worked.
   - Amounts: typed in a sheet (number pad, decimal pad that accepts "7,5"), − and + keys, the range or
     the problem under the field, Save pinned above the keyboard, keyboard Done, Return on a hardware keyboard saves.
-  - VoiceOver: the counter is one element whose value changes at most once a minute (duration, start,
-    percent to the next milestone); money kept is read in whole units; the breathing circle reads the
+  - VoiceOver: the counter is one element whose value changes at most once a minute (duration,
+    markers reached, the next marker and the time to it; the start date is read once, in the masthead); money kept is read in whole units; the breathing circle reads the
     phase and announces each change once; the week chart has a one-sentence summary; trail dates say
     "Reached …" or "Next, in …".
-  - Empty week chart: the breath symbol, one sentence, "I have a craving now".
+  - Empty week chart: the chart frame on its baseline, one sentence, "I have a craving now".
   - Accessibility text sizes: the next-milestone row, section titles, trail rows, craving rows, preview
     lines, quick picks (one column), primary and hold buttons (two lines) rearrange instead of
     clipping; on onboarding the counter preview scrolls with the question.
@@ -272,6 +307,15 @@ scripts/check.sh 2>&1 | grep -c warning:   # prints 0
     `secondary`; the dark hairline is stronger. Buttons stacked under each other are 8 pt apart.
   - Tokens match base's names (`Theme.Spacing.lg`, `Theme.Radius.card`); shrink factors, press values
     and the breathing circle's rest values moved into `Theme`.
+- **"Make it interesting" pass** (Dec 2026): Manrope mastheads instead of system titles; the route of
+  all ten markers inside the counter panel; daily rates under the counter's figures; what each marker
+  is worth on the trail; the runs strip, trigger ranking and attempt bars on History; Settings rebuilt
+  from the stock form into a habit panel and flat groups; every empty state redrawn as the screen
+  waiting at 0 with its first slot as the action. The drawn trail mark and the centred empty state are
+  gone. Onboarding and the paywall are unchanged (the trail's new worth line and gold wash only appear
+  on the Milestones tab). Untested on a device: the hidden bars with the hard scroll edge on all four
+  tabs, the route at 320 pt, the runs strip's Canvas colours in dark mode, the Theme menu in its row,
+  and VoiceOver on the reorganised Settings rows.
 - **Untested after the polish pass**: nothing was built with `xcodebuild` or run. Check on a device: the
   keyboard Done on the slip sheet (a sheet with no navigation stack), the amount sheet with the number
   and decimal pads, the Undo bar above the tab bar and VoiceOver focus landing on it after the slip

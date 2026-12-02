@@ -14,17 +14,14 @@ struct MilestonesView: View {
             Group {
                 if let attempt = current.first(where: \.isLive) {
                     TimelineView(.periodic(from: .now, by: Self.refresh)) { context in
-                        MilestonesContent(startedAt: attempt.startedAt, now: context.date)
+                        MilestonesContent(attempt: attempt, now: context.date)
                     }
                 } else {
-                    EmptyTrail(
-                        title: "Ten markers along the way",
-                        message: "From the first 12 hours to a full year. They fill in on their own once the counter runs."
-                    )
+                    MilestonesIdle()
                 }
             }
             .background(Theme.background)
-            .navigationTitle("Milestones")
+            .toolbar(.hidden, for: .navigationBar)
         }
     }
 }

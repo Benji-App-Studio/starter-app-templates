@@ -10,13 +10,13 @@ struct CravingsChart: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            Text("Peak \(peak) a day")
+            Text(peak > 0 ? "Peak \(peak) a day" : "None this week")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)
             Chart(days) { day in
                 BarMark(
                     x: .value("Day", day.day, unit: .day),
-                    y: .value("Cravings", day.count),
+                    y: .value("Cravings", Double(day.count)),
                     width: .fixed(Theme.Size.chartBar)
                 )
                 .foregroundStyle(day.isToday ? Theme.accent : Theme.chartRest)
@@ -29,7 +29,8 @@ struct CravingsChart: View {
                     }
                 }
             }
-            .chartYScale(domain: 0...max(1, peak))
+            // Headroom above the tallest bar so its count sits inside the chart, clear of the line above.
+            .chartYScale(domain: 0...(Double(max(1, peak)) * Theme.Size.chartHeadroom))
             .chartYAxis(.hidden)
             .chartXAxis {
                 AxisMarks(values: .stride(by: .day)) { _ in

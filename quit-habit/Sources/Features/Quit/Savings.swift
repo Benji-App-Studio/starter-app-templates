@@ -9,6 +9,8 @@ nonisolated struct Savings: Equatable {
     static let zero = Savings(elapsed: 0, money: 0, units: 0)
     /// The stretch the onboarding plan projects: the first month.
     static let firstMonthDays = 30
+    /// The stretch Settings and the not-started Counter put a year's figure on.
+    static let yearDays = 365
 
     init(elapsed: TimeInterval, money: Double, units: Double) {
         self.elapsed = elapsed

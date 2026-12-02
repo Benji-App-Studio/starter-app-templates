@@ -11,22 +11,34 @@ struct CounterContent: View {
         let habit = model.profile.habit.habit
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                Masthead(
+                    title: habit.freeLabel,
+                    subtitle: "Since \(attempt.startedAt.formatted(.dateTime.month(.abbreviated).day().hour().minute()))"
+                )
                 // One clock for the whole screen, aligned to the run's start so digits turn on whole seconds.
                 TimelineView(.periodic(from: attempt.startedAt, by: 1)) { context in
                     let savings = attempt.savings(at: context.date)
-                    let milestone = MilestoneProgress(startedAt: attempt.startedAt, now: context.date)
+                    let weekAgo = context.date.addingTimeInterval(-Double(HistorySummary.chartDays) * DurationParts.day)
                     VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                        CounterPanel(startedAt: attempt.startedAt, elapsed: savings.elapsed, progress: milestone.progress, habit: habit)
-                        CounterStats(savings: savings, cravings: attempt.cravings.count, habit: habit, currency: model.profile.currency)
-                        NextMilestoneRow(progress: milestone)
+                        CounterPanel(startedAt: attempt.startedAt, elapsed: savings.elapsed, habit: habit)
+                        CounterStats(
+                            savings: savings,
+                            unitsPerDay: attempt.unitsPerDay,
+                            costPerDay: attempt.costPerDay,
+                            cravings: attempt.cravings.count,
+                            cravingsThisWeek: attempt.cravings.count { $0.createdAt >= weekAgo },
+                            habit: habit,
+                            currency: model.profile.currency
+                        )
                     }
                 }
                 CravingCard(onCraving: openCraving, onSlip: openSlip)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.xl)
+            .padding(.vertical, Theme.Spacing.md)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .scrollEdgeEffectStyle(.hard, for: .top)
         .background(Theme.background)
         .fullScreenCover(isPresented: $showsCraving) {
             CravingView(attempt: attempt)
