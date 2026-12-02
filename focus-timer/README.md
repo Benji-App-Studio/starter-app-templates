@@ -38,9 +38,10 @@ for Cat on Chair.
   the phone, switch apps, even quit: the session finishes on time and is saved when you come back.
 - **Labels.** Type what you are working on or tap a suggestion; your own recent labels lead the list.
 - **Breaks.** When the dial runs out the session is saved and a break is offered, with its own length.
-- **History.** This week's focused time over a week chart, today against your goal, a streak of days,
-  and every session grouped by day. Delete any session (it asks first, then offers Undo for six seconds).
-- **Daily goal.** A number of sessions that makes a full day; the Focus screen shows the dots filling.
+- **History.** This week's focused time as session blocks under the daily goal, sessions and streak,
+  and every session grouped by day, each day measured against the goal. Delete any session (it asks first, then offers Undo for six seconds).
+- **Daily goal.** A number of sessions that makes a full day; the Focus screen shows one small dial
+  per planned session filling in, and History measures every day against it.
 - **Alerts.** A notification when a session or break ends, shown even while the app is open. Never
   asked on launch: the first Start (or the Settings switch) shows the app's own pre-prompt, a dial
   with a bell on its cap that says exactly what is sent and when, with "Allow notifications" and
@@ -50,7 +51,7 @@ for Cat on Chair.
   yearly plans (RevenueCat, with a built-in mock so it runs without any keys), Settings, light and dark
   designed together, SwiftData storage, a rebrand script.
 
-Stack: SwiftUI, iOS 26, Swift 6 (MainActor by default), SwiftData, Swift Charts, UserNotifications,
+Stack: SwiftUI, iOS 26, Swift 6 (MainActor by default), SwiftData, UserNotifications,
 RevenueCat (Swift Package). No other dependencies.
 
 ## Screens
@@ -66,19 +67,35 @@ RevenueCat (Swift Package). No other dependencies.
    the bottom: the trial wording, the button, and one 44 pt row of Restore, Terms, Privacy. Onboarding
    keeps the same 44 pt row empty under its button, so the button sits at exactly the same height when
    onboarding crossfades into the paywall.
-3. **Focus** tab: today's goal dots and streak, the dial, the label field with suggestions, Start.
+3. **Focus** tab: "Today" with where the day stands against its plan ("1h 40m planned" before the
+   first session, then "50 min so far, 2 to go", then "Goal met" in green) and the streak; under them one
+   small dial per planned session, finished ones showing the wedge of their own length in the
+   accent, open ones dashed. Then the dial, with its minutes printed on the rim (0, 5 … 55) like a
+   real kitchen timer, the label field with suggestions, Start.
    Running: the tab bar steps away, the screen deepens, the countdown sits on the dial's cap, one
    line says when it ends, and only Pause stands out (End is quiet text and asks first). Done: the
    dial full and green with a check, what went into History, and the break offer.
-4. **History** tab: "Focused this week" in large Unbounded over a week chart (today in the accent),
-   Today and Streak as two figures, then sessions by day, each led by a small dial turned to its
-   length. Swipe or long-press a session to delete it. Empty: a dial at zero, one sentence, "Set the dial".
+4. **History** tab: "History" set in Unbounded with the week's dates under it, then "Focused this
+   week" in large Unbounded over the week as stacked blocks: every finished session is one block on
+   its day (today's in the accent), with the daily goal dashed across at its planned minutes (goal
+   sessions times the focus length) and named under the days ("Daily goal, 4 × 25 min"). Sessions
+   this week and the streak as two figures. Then the days, today always first: each day's header
+   says what it added up to and how many of the goal's sessions it held ("50 min, 2 of 4") over a
+   thin bar filling toward the goal ("Goal met" and green once it is reached), and its sessions
+   follow, each led by a small dial turned to its length. Today ends with its next open session as a
+   dashed row ("Session 3 of 4", "25 min"), which opens the Focus tab. Swipe or long-press a session
+   to delete it. Empty: the same page, with the week's empty slots, the goal line, zeros, and "Your
+   first session" as the one row to tap.
 5. **Alerts pre-prompt** (a sheet, once, on the first Start or from the Settings switch): the dial at
    your length with a bell on its cap, "Hear the dial run out", the three things it will and will not
    send, "Allow notifications" pinned with "Not now" under it. The session starts when it closes.
-6. **Settings** tab: focus length, break length, daily goal, end-of-session alerts, theme, status,
-   restore, manage subscription, terms, privacy, rate, contact, version, Delete all sessions, and in
-   debug builds Load sample data and Reset app.
+6. **Settings** tab: "Settings" in Unbounded, then "Your dial", the one raised card: the dial at
+   your focus length, the day it adds up to ("1h 40m of focus a day, in 4 sessions") and the break
+   as a small green dial; under them focus length, break length and daily goal, each with minus and
+   plus keys (one adjustable element each for VoiceOver). Then ruled rows on the paper, no cards:
+   end-of-session alerts, theme as three chips, status, restore, manage subscription, terms,
+   privacy, rate, contact, version, Delete all sessions, and in debug builds Load sample data and
+   Reset app.
 
 ## Design decisions
 
@@ -89,13 +106,21 @@ RevenueCat (Swift Package). No other dependencies.
   accent burnt orange `#C2410C`, break green `#2E7D6B`, raised face `#FFFDF9`; during a session the
   paper deepens to `#F1E6D8`. Dark: `#17120E` with raised `#211A15`, a session at `#0E0A07`, accent
   lifted to `#E2692F` so it keeps contrast on near-black. The orange is spent on one thing per
-  screen: the wedge, Start, today's bar.
-- **Type.** Unbounded (Medium, SemiBold) for numbers that mean something: the dial's minutes and
-  countdown, the week total, the figures in History. SF Pro for everything else. Large Unbounded is
+  screen: the wedge, Start, today's blocks.
+- **Type.** Unbounded (Medium, SemiBold) for numbers that mean something (the dial's minutes and
+  countdown, the rim numerals, the week total, the figures in History) and for the screen titles,
+  History and Settings, which replace the system navigation titles. SF Pro for everything else. Large Unbounded is
   set big and scaled down to fit the dial's cap, so it fills any dial size without touching the wedge.
-- **Surfaces.** Nearly none. The dial is the screen; History is cardless (figures and rows on paper);
-  the only raised objects are the dial face and cap, the label field and the Settings rows. One tight
-  neutral contact shadow sits under the cap so it reads as a knob.
+- **Surfaces.** Nearly none. The dial is the screen; History and Settings are cardless (figures and
+  ruled rows on paper); the only raised objects are the dial face and cap, the label field and the
+  Settings plan card. One tight neutral contact shadow sits under the cap so it reads as a knob.
+- **Empty is designed first.** A new day prints its plan ("1h 40m planned") and its open session
+  slots as dashed dials; an empty History keeps the week's frame, the goal line and today's header,
+  and its one action is the open slot itself, not a centred placeholder. Dashed always means "not
+  yet", the accent wedge "done", green "goal met" (always with those words).
+- **Data drawings.** Session blocks stacked per day in the week (a `Canvas`), a bar toward the goal
+  under each day, a small dial per session. Each drawing is one VoiceOver element with a label and a
+  value; the week also gives Audio Graphs its days.
 - **Navigation.** `TabView` with Focus, History, Settings; the tab bar hides while a session runs.
   `RootView` crossfades onboarding, paywall and app; nothing is pushed.
 - **Signature interaction: the dial** (`Features/Focus/Dial/`). Ticks are a `Canvas`, the wedge an
@@ -186,13 +211,14 @@ Sources/
       Engine/                   FocusTimer (end-time engine), TimerState, FocusPreferences,
                                 FocusSettings, SessionAlerts, AlertPresenter
     Stats/                      FocusStats (day, week, streak, axis), DailyTotal, TimeFormat
-    History/                    HistoryView, WeekSummary, WeekChart (+ VoiceOver descriptor), session
-                                rows, empty states, UndoBar
+    History/                    HistoryView, HistoryList, WeekSummary, WeekBlocks (+ VoiceOver descriptor,
+                                goal legend), WeekFigures, DayHeader, session rows, NextSessionRow, UndoBar
     Onboarding/                 OnboardingView, header, dial, step, option rows, plan summary
     Paywall/                    PaywallView, CustomPaywall, hero, plan rows (+ loading skeleton and
                                 "Plans did not load"), trial line, footer
-    Settings/                   SettingsView, SampleData
-    Shared/                     GoalDots, MiniDial
+    Settings/                   SettingsView, PlanCard (+ PlanStepperRow, StepButton), SettingsGroup,
+                                SettingsRow, AppearanceChips, AlertsOffNote, SampleData
+    Shared/                     GoalDots, MiniDial, EmptySlot, GoalBar, ScreenTitle, Rule
   Resources/                    Assets (icon, accent, launch color), Fonts (Unbounded), Info.plist
 scripts/check.sh                type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh              fills in Config/App.xcconfig from the command line
@@ -212,9 +238,12 @@ xcodegen generate     # only after editing project.yml
   haptics on a device, the Unbounded fonts loading (PostScript names `Unbounded-Medium` and
   `Unbounded-SemiBold`, read from the files; a wrong name would quietly fall back to SF), whether
   Unbounded's tabular figures stop the countdown from shifting, the tab bar hiding during a session,
-  notifications firing and showing in the foreground, Swift Charts' bar styling, a new dial
+  notifications firing and showing in the foreground, a new dial
   appearing at full size on its first frame (it measures itself with `onGeometryChange`), and the
-  largest Dynamic Type sizes on the Focus screen, which does not scroll.
+  largest Dynamic Type sizes on the Focus screen, which does not scroll. From the "make it
+  interesting" pass, also unseen: the rim numerals' fit on small phones (they sit where the knob
+  passes, by design), the week blocks and goal line in light and dark, the pinned day headers under
+  the clock with the hidden navigation bar, and the Settings plan card at accessibility sizes.
 - `PaywallConfig.style` is `.custom`, so the built-in paywall shows even with a RevenueCat key; the
   original template defaulted to the dashboard paywall when a key was set.
 - The timer never counts ticks. `FocusTimer` stores `endsAt`; a task sleeping until then, the app
@@ -226,8 +255,8 @@ xcodegen generate     # only after editing project.yml
   the timer reads all three answers (labels, length, daily goal).
 - The trial line says "Reminder sent" on day 5, as the original template did; the app sends no such
   reminder itself, so change the wording if you do not add one.
-- The week chart leaves days without sessions empty; the original drew dashed outlines for them. A
-  week with no sessions yet shows one line and "Set the dial" over the empty bars.
+- The week chart leaves days without sessions empty on the baseline, under the goal line; there is
+  no separate empty-week state. The goal line uses the current goal and focus length for every day.
 
 ### Polish pass
 

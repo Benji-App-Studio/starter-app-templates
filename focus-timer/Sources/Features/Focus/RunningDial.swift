@@ -22,7 +22,8 @@ struct RunningDial: View {
                 tint: active.phase == .focus ? Theme.accent : Theme.breakTone,
                 animation: nil,
                 spokenLabel: active.phase == .focus ? "Time left" : "Break left",
-                spokenValue: TimeFormat.spokenRemaining(left)
+                spokenValue: TimeFormat.spokenRemaining(left),
+                showsNumerals: true
             ) {
                 DialReading(number: TimeFormat.clock(left), caption: "of \(active.minutes) min")
             }

@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// Picks what the dial shows for each timer state: turnable when idle, unwinding while a session
-/// runs (the countdown sits on the cap), full and green when a session was saved.
+/// runs (the countdown sits on the cap), full and green when a session was saved. In every state
+/// it is the large dial with its minutes printed on the rim.
 struct FocusDial: View {
     let state: TimerState
     let minutes: Int
@@ -11,7 +12,7 @@ struct FocusDial: View {
         ZStack {
             switch state {
             case .idle:
-                DialView(minutes: Double(minutes), onSet: onSet) {
+                DialView(minutes: Double(minutes), showsNumerals: true, onSet: onSet) {
                     DialReading(number: "\(minutes)", caption: "minutes", numericValue: Double(minutes))
                 }
                 .transition(.opacity)
@@ -24,7 +25,8 @@ struct FocusDial: View {
                     tint: active.phase == .focus ? Theme.accent : Theme.breakTone,
                     animation: nil,
                     spokenLabel: "Paused",
-                    spokenValue: TimeFormat.spokenRemaining(remaining)
+                    spokenValue: TimeFormat.spokenRemaining(remaining),
+                    showsNumerals: true
                 ) {
                     DialReading(number: TimeFormat.clock(remaining), caption: "Paused", dimmed: true)
                 }
@@ -34,7 +36,8 @@ struct FocusDial: View {
                     minutes: Double(minutes),
                     tint: Theme.breakTone,
                     spokenLabel: "Session saved",
-                    spokenValue: TimeFormat.spokenMinutes(minutes)
+                    spokenValue: TimeFormat.spokenMinutes(minutes),
+                    showsNumerals: true
                 ) {
                     DoneReading(minutes: minutes)
                 }

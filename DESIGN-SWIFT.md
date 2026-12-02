@@ -195,9 +195,9 @@ Each row is a direction, not a layout to copy. Keep the app's RN features and da
 
 ### Deepflow — focus timer (`focus-timer`, target `Deepflow`)
 - **World**: a kitchen timer under a warm desk lamp. **Character**: tactile, minimal, warm.
-- **Type**: Unbounded for the timer digits; system SF for the rest.
+- **Type**: Unbounded for the timer digits, the rim numerals, the figures and the screen titles (History, Settings); system SF for the rest.
 - **Palette**: `#FAF6F1`, ink `#1D1712`, secondary `#7A6E64`, accent burnt orange `#C2410C`, break `#2E7D6B`. Dark: `#17120E` / `#211A15`.
-- **Surfaces**: nearly none; the dial is the screen. During a session the background deepens and every control except pause recedes.
+- **Surfaces**: nearly none; the dial is the screen, its minutes printed on the rim. During a session the background deepens and every control except pause recedes. Today's plan sits above the dial as one small dial per session, dashed until done; History is the week as stacked session blocks under a dashed goal line; Settings is ruled rows on paper with one raised "Your dial" plan card.
 - **Navigation**: `TabView` — Focus, History, Settings — with the tab bar hidden while a session runs.
 - **Signature**: drag around the dial to set minutes with a detent tick (haptic) per minute; the dial unwinds as time passes.
 - **Onboarding**: the dial stays on screen and turns to the length you pick; the other questions change beneath it.

@@ -13,6 +13,8 @@ struct DialView<Content: View>: View {
     var spokenLabel = ""
     /// What VoiceOver reads as its value ("12 minutes left").
     var spokenValue = ""
+    /// Prints 0, 5, 10 … 55 on the rim. Only the large Focus dial has the room for it.
+    var showsNumerals = false
     /// Called with whole minutes as the dial is turned. Nil makes the dial read-only.
     var onSet: ((Int) -> Void)?
     @ViewBuilder var content: Content
@@ -33,7 +35,7 @@ struct DialView<Content: View>: View {
 
     var body: some View {
         ZStack {
-            DialTicks()
+            DialTicks(numerals: showsNumerals)
 
             Circle()
                 .fill(Theme.raised)

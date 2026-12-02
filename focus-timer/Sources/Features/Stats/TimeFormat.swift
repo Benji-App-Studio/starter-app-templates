@@ -42,6 +42,13 @@ enum TimeFormat {
         return day.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
     }
 
+    /// "Nov 30 to Dec 6", for the week under History's title.
+    static func week(_ days: [Date]) -> String? {
+        guard let first = days.first, let last = days.last else { return nil }
+        let style = Date.FormatStyle.dateTime.month(.abbreviated).day()
+        return "\(first.formatted(style)) to \(last.formatted(style))"
+    }
+
     private static func twoDigits(_ value: Int) -> String {
         value < 10 ? "0\(value)" : "\(value)"
     }

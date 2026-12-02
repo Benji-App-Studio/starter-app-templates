@@ -54,6 +54,8 @@ enum Theme {
         static let outline = 0.3
         /// Ticks for days still to come in the trial timeline.
         static let futureTick = 0.35
+        /// Dashed outlines of sessions still to come today.
+        static let slot = 0.45
     }
 
     /// How a pressed control answers: a little smaller and dimmer, never bigger.
@@ -72,6 +74,10 @@ enum Theme {
         static let control: CGFloat = 16
         /// Option rows in onboarding.
         static let row: CGFloat = 14
+        /// The plan card in Settings, the one raised object there: control radius plus its inset.
+        static let card: CGFloat = 20
+        /// Each session block in the week chart.
+        static let block: CGFloat = 4
     }
 
     enum Size {
@@ -106,11 +112,32 @@ enum Theme {
         static let goalGlyphPerRow = 4
         static let progressTick = CGSize(width: 3, height: 14)
         static let weekChart: CGFloat = 168
-        /// Each day's bar as a share of its slot.
+        /// Each day's stack of blocks as a share of its slot.
         static let weekBarWidth = 0.5
-        static let emptyDial: CGFloat = 120
-        /// The dial at zero that stands in for the week chart on a new week.
-        static let emptyWeekDial: CGFloat = 56
+        /// Paper left between two session blocks stacked on one day.
+        static let blockGap: CGFloat = 2
+        /// A block never draws thinner than this, so a short session still shows.
+        static let blockMin: CGFloat = 3
+        /// The daily goal's dashed line in the week chart, and its legend glyph.
+        static let goalDash: [CGFloat] = [4, 3]
+        static let goalLegend = CGSize(width: 16, height: 1)
+        /// Today's session slots on the Focus screen: one small dial per planned session.
+        static let slot: CGFloat = 16
+        static let slotGap: CGFloat = 6
+        /// Most slots shown in one row; past that the rest are counted in text.
+        static let slotsMax = 12
+        /// A session row's leading glyph and the dashed slot that invites the next session.
+        static let rowGlyph: CGFloat = 28
+        /// The bar under a day in History, filling toward the daily goal.
+        static let goalBar: CGFloat = 4
+        /// Settings and History rows.
+        static let row: CGFloat = 52
+        /// Leading icon column in Settings rows, so every title starts on one line.
+        static let rowIcon: CGFloat = 24
+        /// The value between minus and plus in the plan card, wide enough for "60 min".
+        static let stepValue: CGFloat = 56
+        /// The read-only dial in the Settings plan card.
+        static let planDial: CGFloat = 112
         /// Room the idle controls need (field, chip strip at tap height, button and the gaps between), kept while a
         /// session runs so the dial never jumps between states.
         static let controls: CGFloat = field + hit + primaryButton + Spacing.md * 2
@@ -130,7 +157,7 @@ enum Theme {
         static let knobStroke = 0.013
         static let faceStroke = 1.0
         /// The square the cap's reading may fill, as a fraction of the cap.
-        static let capContent = 0.82
+        static let capContent = 0.7
         /// Inset of the wedge inside a mini dial's ring.
         static let miniInset = 0.12
         static let minKnobStroke: CGFloat = 2
@@ -138,6 +165,15 @@ enum Theme {
         static let deadZone = 0.08
         /// Minutes in one full turn, like a kitchen timer.
         static let maxMinutes = 60
+        /// The Focus dial prints its minutes on the rim, every fifth minute, like a real timer.
+        /// To make room the ticks there are shorter; the face keeps its size. The numerals sit at
+        /// this distance from the centre, clear of the face and of the 15 and 45 ticks.
+        static let numeralEvery = 5
+        static let numeralSize = 0.03
+        static let numeralMinSize: CGFloat = 9
+        static let numeralRadius = 0.414
+        static let numeralMajorTick = 0.026
+        static let numeralMinorTick = 0.014
     }
 
     enum Typeface {
@@ -154,6 +190,10 @@ enum Theme {
         static let numeralLarge = Font.custom(FontName.semibold, size: 44, relativeTo: .largeTitle)
         static let numeral = Font.custom(FontName.medium, size: 26, relativeTo: .title)
         static let numeralRow = Font.custom(FontName.medium, size: 20, relativeTo: .title3)
+        /// Screen titles (History, Settings): Unbounded at display size, the timer's own face.
+        static let screenTitle = Font.custom(FontName.medium, size: 34, relativeTo: .largeTitle)
+        static let titleTracking: CGFloat = -0.5
+        static let titleFit = 0.7
         /// How far numbers may shrink to stay on one line: the dial's cap reading starts very large
         /// and is meant to shrink a lot; figures and short captions only a little.
         static let capFit = 0.2

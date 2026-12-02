@@ -9,10 +9,12 @@ struct FocusStats {
     init(sessions: [FocusSession], calendar: Calendar = .current) {
         self.calendar = calendar
         var totals: [Date: DailyTotal] = [:]
-        for session in sessions {
+        // Oldest first, so each day's lengths read in the order the sessions ended.
+        for session in sessions.sorted(by: { $0.endedAt < $1.endedAt }) {
             let day = calendar.startOfDay(for: session.endedAt)
             totals[day, default: DailyTotal(day: day)].minutes += session.minutes
             totals[day, default: DailyTotal(day: day)].sessions += 1
+            totals[day, default: DailyTotal(day: day)].lengths.append(session.minutes)
         }
         self.totals = totals
     }
@@ -35,6 +37,10 @@ struct FocusStats {
         weekDays(containing: date).reduce(0) { $0 + total(on: $1).minutes }
     }
 
+    func weekSessions(containing date: Date) -> Int {
+        weekDays(containing: date).reduce(0) { $0 + total(on: $1).sessions }
+    }
+
     /// Consecutive days with at least one finished session, counting back from today. Today
     /// without a session yet does not break the streak until it ends.
     func streak(endingOn date: Date) -> Int {
@@ -50,10 +56,11 @@ struct FocusStats {
         return streak
     }
 
-    /// The top of the week chart's axis: the busiest day rounded up to a multiple of 30 minutes,
-    /// never less than 30.
-    static func axisTop(for minutes: [Int]) -> Int {
-        let peak = max(minutes.max() ?? 0, 30)
+    /// The top of the week chart's axis: the busiest day or the daily goal, whichever is higher,
+    /// rounded up to a multiple of 30 minutes and never less than 30, so the goal line is always on
+    /// the chart.
+    static func axisTop(for minutes: [Int], goal: Int) -> Int {
+        let peak = max(minutes.max() ?? 0, goal, 30)
         return Int((Double(peak) / 30).rounded(.up)) * 30
     }
 }

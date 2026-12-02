@@ -3,8 +3,9 @@ import SwiftData
 import SwiftUI
 import UIKit
 
-/// Focus preferences first, then the rows every template keeps: Theme, Status, Restore, Manage
-/// subscription, Terms, Privacy, Rate, Contact, Version. Then Delete all sessions, and in debug
+/// Settings printed on the paper like History: an Unbounded title, the plan card (your dial, its
+/// break and daily goal, each with minus and plus), then ruled rows: alerts, theme, status, restore,
+/// manage subscription, terms, privacy, rate, contact, version, Delete all sessions, and in debug
 /// builds sample data and Reset app.
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
@@ -26,103 +27,142 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var model = model
         @Bindable var preferences = preferences
-        NavigationStack {
-            Form {
-                Section {
-                    Stepper(value: $preferences.focusMinutes, in: FocusSettings.focusRange, step: FocusSettings.focusStep) {
-                        SettingsValueRow(title: "Focus length", detail: "Where the dial starts", value: "\(preferences.focusMinutes) min")
-                    }
-                    Stepper(value: $preferences.breakMinutes, in: FocusSettings.breakRange, step: FocusSettings.breakStep) {
-                        SettingsValueRow(title: "Break length", value: "\(preferences.breakMinutes) min")
-                    }
-                    Stepper(value: $preferences.dailyGoal, in: FocusSettings.goalRange) {
-                        SettingsValueRow(title: "Daily goal", detail: "Sessions that make a full day", value: "\(preferences.dailyGoal)")
-                    }
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.section) {
+                ScreenTitle(title: "Settings")
+
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    Text("Your dial")
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    PlanCard(preferences: preferences)
+                }
+
+                SettingsGroup(title: "Alerts") {
                     Toggle(isOn: $preferences.alerts) {
                         SettingsValueRow(title: "Alert when the dial runs out", detail: "At the end of each session and break")
                     }
-                } header: {
-                    Text("Focus")
-                } footer: {
+                    .frame(minHeight: Theme.Size.row)
+                    .padding(.vertical, Theme.Spacing.xxs)
+                } note: {
                     if permission == .needsSettings {
                         AlertsOffNote(onOpenSettings: openSystemSettings)
                     }
                 }
-                .listRowBackground(Theme.raised)
 
-                Section("Appearance") {
-                    Picker("Theme", selection: $model.appearance) {
-                        ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                SettingsGroup(title: "Appearance") {
+                    AppearanceChips(appearance: $model.appearance)
+                }
+
+                SettingsGroup(title: "Subscription") {
+                    SettingsRow(title: "Status", systemImage: "checkmark.seal", value: model.entitled ? "Active" : "Not subscribed")
+                    Button(action: restore) {
+                        SettingsRow(title: store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
+                    }
+                    .disabled(store.isWorking)
+                    .opacity(store.isWorking ? Theme.Opacity.disabled : 1)
+                    Button(action: manage) {
+                        SettingsRow(title: "Manage subscription", systemImage: "creditcard", trailingSymbol: "chevron.right")
                     }
                 }
-                .listRowBackground(Theme.raised)
 
-                Section("Subscription") {
-                    LabeledContent("Status", value: model.entitled ? "Active" : "Not subscribed")
-                    Button(store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise", action: restore)
-                        .disabled(store.isWorking)
-                    Button("Manage subscription", systemImage: "creditcard") { showsManage = true }
+                SettingsGroup(title: "About") {
+                    Button(action: openTerms) {
+                        SettingsRow(title: "Terms of use", systemImage: "doc.text", trailingSymbol: "arrow.up.right")
+                    }
+                    Button(action: openPrivacy) {
+                        SettingsRow(title: "Privacy policy", systemImage: "hand.raised", trailingSymbol: "arrow.up.right")
+                    }
+                    Button(action: rate) {
+                        SettingsRow(title: "Rate the app", systemImage: "star")
+                    }
+                    Button(action: contact) {
+                        SettingsRow(title: "Contact us", systemImage: "envelope", trailingSymbol: "arrow.up.right")
+                    }
+                    SettingsRow(title: "Version", systemImage: "info.circle", value: "\(AppConfig.version) (\(AppConfig.build))")
                 }
-                .listRowBackground(Theme.raised)
 
-                Section("About") {
-                    Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
-                    Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
-                    Button("Rate the app", systemImage: "star") { requestReview() }
-                    Button("Contact us", systemImage: "envelope") { openURL(contactURL) }
-                    LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
+                SettingsGroup(title: "Data") {
+                    Button(action: askToDelete) {
+                        SettingsRow(title: "Delete all sessions", systemImage: "trash", tint: Theme.destructive)
+                    }
+                    .confirmationDialog("Delete all sessions?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                        Button("Delete", role: .destructive, action: deleteAllSessions)
+                    } message: {
+                        Text("Your history, totals and streak start from zero. This cannot be undone.")
+                    }
                 }
-                .listRowBackground(Theme.raised)
-
-                Section("Data") {
-                    Button("Delete all sessions", systemImage: "trash", role: .destructive) { confirmsDelete = true }
-                        .foregroundStyle(Theme.destructive)
-                        .confirmationDialog("Delete all sessions?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                            Button("Delete", role: .destructive, action: deleteAllSessions)
-                        } message: {
-                            Text("Your history, totals and streak start from zero. This cannot be undone.")
-                        }
-                }
-                .listRowBackground(Theme.raised)
 
                 #if DEBUG
-                Section("Development") {
-                    Button("Load sample data", systemImage: "tray.and.arrow.down", action: loadSampleData)
-                    Button("Reset app", systemImage: "arrow.counterclockwise", role: .destructive) { confirmsReset = true }
-                        .foregroundStyle(Theme.destructive)
-                        .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
-                            Button("Reset", role: .destructive, action: resetApp)
-                        } message: {
-                            Text("Clears onboarding, the mock subscription and your focus settings. Sessions are kept.")
-                        }
+                SettingsGroup(title: "Development") {
+                    Button(action: loadSampleData) {
+                        SettingsRow(title: "Load sample data", systemImage: "tray.and.arrow.down")
+                    }
+                    Button(action: askToReset) {
+                        SettingsRow(title: "Reset app", systemImage: "arrow.counterclockwise", tint: Theme.destructive)
+                    }
+                    .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                        Button("Reset", role: .destructive, action: resetApp)
+                    } message: {
+                        Text("Clears onboarding, the mock subscription and your focus settings. Sessions are kept.")
+                    }
                 }
-                .listRowBackground(Theme.raised)
                 #endif
             }
-            .scrollContentBackground(.hidden)
-            .background(Theme.background)
-            .foregroundStyle(Theme.ink)
-            .navigationTitle("Settings")
-            .manageSubscriptionsSheet(isPresented: $showsManage)
-            .noticeAlert($notice)
-            .sensoryFeedback(.selection, trigger: preferences.focusMinutes)
-            .sensoryFeedback(.selection, trigger: preferences.breakMinutes)
-            .sensoryFeedback(.selection, trigger: preferences.dailyGoal)
-            .onChange(of: preferences.alerts) { _, isOn in
-                if isOn { Task { await confirmAlerts() } }
-            }
-            .sheet(isPresented: $offersAlerts, onDismiss: refreshAlerts) {
-                AlertsPrompt()
-            }
-            .task(id: scenePhase) {
-                if scenePhase == .active { await recheckAlerts() }
-            }
+            .buttonStyle(PressStyle())
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.bottom, Theme.Spacing.section)
+        }
+        .scrollEdgeEffectStyle(.hard, for: .top)
+        .background(Theme.background)
+        .manageSubscriptionsSheet(isPresented: $showsManage)
+        .noticeAlert($notice)
+        .sensoryFeedback(.selection, trigger: preferences.focusMinutes)
+        .sensoryFeedback(.selection, trigger: preferences.breakMinutes)
+        .sensoryFeedback(.selection, trigger: preferences.dailyGoal)
+        .onChange(of: preferences.alerts) { _, isOn in
+            if isOn { Task { await confirmAlerts() } }
+        }
+        .sheet(isPresented: $offersAlerts, onDismiss: refreshAlerts) {
+            AlertsPrompt()
+        }
+        .task(id: scenePhase) {
+            if scenePhase == .active { await recheckAlerts() }
         }
     }
 
     private var contactURL: URL {
         let subject = "\(AppConfig.name) feedback".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
         return URL(string: "mailto:\(AppConfig.supportEmail)?subject=\(subject)") ?? AppConfig.termsURL
+    }
+
+    private func manage() {
+        showsManage = true
+    }
+
+    private func openTerms() {
+        openURL(AppConfig.termsURL)
+    }
+
+    private func openPrivacy() {
+        openURL(AppConfig.privacyURL)
+    }
+
+    private func rate() {
+        requestReview()
+    }
+
+    private func contact() {
+        openURL(contactURL)
+    }
+
+    private func askToDelete() {
+        confirmsDelete = true
+    }
+
+    private func askToReset() {
+        confirmsReset = true
     }
 
     private func restore() {

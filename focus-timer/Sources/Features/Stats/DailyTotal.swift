@@ -6,4 +6,6 @@ struct DailyTotal: Equatable {
     let day: Date
     var minutes = 0
     var sessions = 0
+    /// Each finished session's length, in the order they ended.
+    var lengths: [Int] = []
 }

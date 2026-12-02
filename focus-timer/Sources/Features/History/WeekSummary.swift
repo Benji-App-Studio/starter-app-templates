@@ -1,19 +1,22 @@
-import Charts
 import SwiftUI
 
-/// The hero of History: minutes focused this week in Unbounded over a chart of each day.
+/// The hero of History: minutes focused this week in Unbounded over the week's session blocks, the
+/// daily goal dashed across them and named in a legend under the days.
 struct WeekSummary: View {
     let stats: FocusStats
     let today: Date
-    /// Offered over the empty chart when nothing is saved yet this week.
-    let onSetDial: () -> Void
+    /// The daily goal's planned minutes (goal sessions times the focus length), for the dashed line.
+    let goalMinutes: Int
+    /// Sessions in the daily goal.
+    let goalSessions: Int
 
     var body: some View {
         let calendar = Calendar.current
         let days = stats.weekDays(containing: today).map { date in
-            WeekDay(date: date, minutes: stats.total(on: date).minutes, isToday: calendar.isDate(date, inSameDayAs: today))
+            let total = stats.total(on: date)
+            return WeekDay(date: date, minutes: total.minutes, lengths: total.lengths, isToday: calendar.isDate(date, inSameDayAs: today))
         }
-        let week = days.reduce(0) { $0 + $1.minutes }
+        let week = stats.weekMinutes(containing: today)
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text("Focused this week")
@@ -29,13 +32,17 @@ struct WeekSummary: View {
                     .numericTransition(Double(week))
             }
             .accessibilityElement(children: .combine)
-            if week == 0 {
-                // A new week takes the chart's place rather than drawing empty bars, and grows with the text.
-                EmptyWeekNote(onSetDial: onSetDial)
-                    .frame(maxWidth: .infinity, minHeight: Theme.Size.weekChart)
-            } else {
-                WeekChart(days: days)
+
+            WeekBlocks(days: days, goalMinutes: goalMinutes, goalSessions: goalSessions)
+
+            HStack(spacing: Theme.Spacing.xs) {
+                GoalLegendMark()
+                Text("Daily goal, \(goalSessions) × \(TimeFormat.minutes(goalMinutes / max(goalSessions, 1)))")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
+                    .monospacedDigit()
             }
+            .accessibilityHidden(true)
         }
     }
 }

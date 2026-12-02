@@ -28,7 +28,13 @@ struct FocusView: View {
     var body: some View {
         let stats = FocusStats(sessions: sessions)
         VStack(spacing: 0) {
-            FocusHeader(state: timer.state, today: stats.total(on: .now), goal: preferences.dailyGoal, streak: stats.streak(endingOn: .now))
+            FocusHeader(
+                state: timer.state,
+                today: stats.total(on: .now),
+                goal: preferences.dailyGoal,
+                focusMinutes: preferences.focusMinutes,
+                streak: stats.streak(endingOn: .now)
+            )
 
             FocusDial(state: timer.state, minutes: dialMinutes) { minutes = $0 }
                 // At accessibility text sizes the screen scrolls, so the dial needs a size of its own.

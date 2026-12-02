@@ -1,8 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// The History tab: this week over a chart, today and the streak, then every session by day.
-/// A deleted session can be put back for a few seconds.
+/// The History tab: this week as session blocks, sessions and streak, then every session by day,
+/// today first with its next open slot. A deleted session can be put back for a few seconds.
 struct HistoryView: View {
     @Environment(\.modelContext) private var context
     @Environment(FocusPreferences.self) private var preferences
@@ -13,32 +13,29 @@ struct HistoryView: View {
     let onSetDial: () -> Void
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if sessions.isEmpty {
-                    EmptyHistoryView(onSetDial: onSetDial)
-                } else {
-                    HistoryList(sessions: sessions, goal: preferences.dailyGoal, onDelete: delete, onSetDial: onSetDial)
-                }
+        HistoryList(
+            sessions: sessions,
+            goal: preferences.dailyGoal,
+            focusMinutes: preferences.focusMinutes,
+            onDelete: delete,
+            onSetDial: onSetDial
+        )
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.background)
+        .safeAreaInset(edge: .bottom) {
+            if let lastDeleted {
+                UndoBar(deleted: lastDeleted, onUndo: undo)
+                    .transition(.opacity)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Theme.background)
-            .safeAreaInset(edge: .bottom) {
-                if let lastDeleted {
-                    UndoBar(deleted: lastDeleted, onUndo: undo)
-                        .transition(.opacity)
-                }
-            }
-            .animation(Motion.step, value: lastDeleted)
-            .task(id: lastDeleted?.id) {
-                guard lastDeleted != nil else { return }
-                try? await Task.sleep(for: Motion.undoWindow)
-                guard !Task.isCancelled else { return }
-                lastDeleted = nil
-            }
-            .navigationTitle("History")
-            .noticeAlert($notice)
         }
+        .animation(Motion.step, value: lastDeleted)
+        .task(id: lastDeleted?.id) {
+            guard lastDeleted != nil else { return }
+            try? await Task.sleep(for: Motion.undoWindow)
+            guard !Task.isCancelled else { return }
+            lastDeleted = nil
+        }
+        .noticeAlert($notice)
     }
 
     private func delete(_ session: FocusSession) {
