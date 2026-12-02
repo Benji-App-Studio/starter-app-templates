@@ -2,6 +2,7 @@ import StoreKit
 import SwiftData
 import SwiftUI
 
+/// Printed like the rest of the label: the daily target as a boxed plan card, then ruled groups.
 /// Rows every template keeps (Theme, Status, Restore, Manage subscription, Terms, Privacy, Rate,
 /// Contact, Version, Reset in debug), plus the daily target, the macro split and deleting the logs.
 struct SettingsView: View {
@@ -20,89 +21,105 @@ struct SettingsView: View {
         @Bindable var model = model
         let macros = model.macroTargets
         NavigationStack {
-            Form {
-                Section {
-                    Stepper(value: $targetDraft, in: TargetMath.minimum...TargetMath.maximum, step: TargetMath.step) {
-                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                            Text("Calories a day")
-                            Text(targetDraft, format: .number)
-                                .font(Theme.Typeface.figure)
-                                .monospacedDigit()
-                                .contentTransition(.numericText(value: Double(targetDraft)))
-                            Text(model.isCustomTarget ? "Set by you" : "Suggested from your answers")
-                                .font(Theme.Typeface.caption)
-                                .foregroundStyle(Theme.secondary)
-                        }
-                    }
-                    .accessibilityValue("\(targetDraft) kilocalories")
-                    LabeledContent("Macro split") {
-                        HStack(spacing: Theme.Spacing.sm) {
-                            Text("P \(Int(macros.protein))")
-                            Text("C \(Int(macros.carbs))")
-                            Text("F \(Int(macros.fat))")
-                        }
-                        .font(Theme.Typeface.gramsSmall)
-                        .foregroundStyle(Theme.secondary)
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("Protein \(Int(macros.protein)) grams, carbs \(Int(macros.carbs)) grams, fat \(Int(macros.fat)) grams")
-                    }
-                    if model.isCustomTarget {
-                        Button("Back to the suggested \(model.suggestedTarget.formatted()) kcal", systemImage: "arrow.uturn.backward", action: useSuggestedTarget)
-                    }
-                } header: {
-                    Text("Daily target")
-                } footer: {
-                    Text("Protein, carbs and fat follow a \(TargetMath.split.protein), \(TargetMath.split.carbs) and \(TargetMath.split.fat) percent split of your calories.")
-                }
+            List {
+                DiaryHeader(title: "Settings")
+                    .labelRow(top: Theme.Spacing.xs)
 
-                Section("Appearance") {
+                PlanCard(
+                    target: $targetDraft,
+                    macros: macros,
+                    isCustom: model.isCustomTarget,
+                    suggested: model.suggestedTarget,
+                    onUseSuggested: useSuggestedTarget
+                )
+                .labelRow(top: Theme.Spacing.lg)
+
+                SettingsHeading(title: "Appearance")
+                    .labelRow(top: Theme.Spacing.xl)
+                SettingsLine(systemImage: "circle.lefthalf.filled") {
+                    Text("Theme")
+                } trailing: {
                     Picker("Theme", selection: $model.appearance) {
                         ForEach(Appearance.allCases) { Text($0.title).tag($0) }
                     }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                    .tint(Theme.ink)
                 }
+                .labelRow()
 
-                Section("Subscription") {
-                    LabeledContent("Status", value: model.entitled ? "Active" : "Not subscribed")
-                    Button(store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise", action: restore)
-                        .disabled(store.isWorking)
-                    Button("Manage subscription", systemImage: "creditcard") { showsManage = true }
+                SettingsHeading(title: "Subscription")
+                    .labelRow(top: Theme.Spacing.xl)
+                SettingsLine(systemImage: "checkmark.seal") {
+                    Text("Status")
+                } trailing: {
+                    Text(model.entitled ? "Active" : "Not subscribed")
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
                 }
+                .accessibilityElement(children: .combine)
+                .labelRow()
+                SettingsRow(title: store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise", action: restore)
+                    .disabled(store.isWorking)
+                    .labelRow()
+                SettingsRow(title: "Manage subscription", systemImage: "creditcard", trailingImage: "chevron.right") { showsManage = true }
+                    .labelRow()
 
-                Section("About") {
-                    Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
-                    Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
-                    Button("Rate the app", systemImage: "star") { requestReview() }
-                    Button("Contact us", systemImage: "envelope") { openURL(AppConfig.contactURL) }
-                    LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
+                SettingsHeading(title: "About")
+                    .labelRow(top: Theme.Spacing.xl)
+                SettingsRow(title: "Terms of use", systemImage: "doc.text", trailingImage: "arrow.up.right") { openURL(AppConfig.termsURL) }
+                    .labelRow()
+                SettingsRow(title: "Privacy policy", systemImage: "hand.raised", trailingImage: "arrow.up.right") { openURL(AppConfig.privacyURL) }
+                    .labelRow()
+                SettingsRow(title: "Rate the app", systemImage: "star") { requestReview() }
+                    .labelRow()
+                SettingsRow(title: "Contact us", systemImage: "envelope", trailingImage: "arrow.up.right") { openURL(AppConfig.contactURL) }
+                    .labelRow()
+                SettingsLine(systemImage: "info.circle") {
+                    Text("Version")
+                } trailing: {
+                    Text("\(AppConfig.version) (\(AppConfig.build))")
+                        .font(Theme.Typeface.gramsSmall)
+                        .foregroundStyle(Theme.secondary)
                 }
+                .accessibilityElement(children: .combine)
+                .labelRow()
 
-                Section("Data") {
-                    Button("Delete all food logs", systemImage: "trash", role: .destructive) { confirmsDelete = true }
-                        .confirmationDialog("Delete every food log?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                            Button("Delete", role: .destructive, action: deleteLogs)
-                        } message: {
-                            Text("Your target and settings stay. This cannot be undone.")
-                        }
-                }
+                SettingsHeading(title: "Data")
+                    .labelRow(top: Theme.Spacing.xl)
+                SettingsRow(title: "Delete all food logs", systemImage: "trash", isDestructive: true) { confirmsDelete = true }
+                    .confirmationDialog("Delete every food log?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                        Button("Delete", role: .destructive, action: deleteLogs)
+                    } message: {
+                        Text("Your target and settings stay. This cannot be undone.")
+                    }
+                    .labelRow()
 
                 #if DEBUG
-                Section("Development") {
-                    Button("Load sample data", systemImage: "tray.and.arrow.down", action: loadSampleData)
-                    Button("Reset app", systemImage: "arrow.counterclockwise", role: .destructive) { confirmsReset = true }
-                        .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
-                            Button("Reset", role: .destructive, action: reset)
-                        } message: {
-                            Text("Clears onboarding, your target and the mock subscription. Your food logs stay.")
-                        }
-                }
+                SettingsHeading(title: "Development")
+                    .labelRow(top: Theme.Spacing.xl)
+                SettingsRow(title: "Load sample data", systemImage: "tray.and.arrow.down", action: loadSampleData)
+                    .labelRow()
+                SettingsRow(title: "Reset app", systemImage: "arrow.counterclockwise", isDestructive: true) { confirmsReset = true }
+                    .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                        Button("Reset", role: .destructive, action: reset)
+                    } message: {
+                        Text("Clears onboarding, your target and the mock subscription. Your food logs stay.")
+                    }
+                    .labelRow()
                 #endif
+
+                Color.clear
+                    .frame(height: Theme.Spacing.xl)
+                    .labelRow()
             }
-            .headerProminence(.increased)
-            .textCase(nil)
-            .foregroundStyle(Theme.ink)
+            .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .background(Theme.paper)
-            .navigationTitle("Settings")
+            .environment(\.defaultMinListRowHeight, 1)
+            // A solid paper edge under the status bar, so scrolled rows never show behind the clock.
+            .scrollEdgeEffectStyle(.hard, for: .top)
+            .toolbar(.hidden, for: .navigationBar)
             .manageSubscriptionsSheet(isPresented: $showsManage)
             .noticeAlert($notice)
             .onAppear { targetDraft = model.dailyTarget }
