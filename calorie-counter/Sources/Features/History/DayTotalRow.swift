@@ -14,7 +14,7 @@ struct DayTotalRow: View {
                 Text(DayKey.title(for: total.day))
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
-                HStack(spacing: Theme.Spacing.sm) {
+                AdaptiveStack(rowAlignment: .firstTextBaseline, stackedSpacing: Theme.Spacing.xxs) {
                     Text("^[\(total.totals.entries) item](inflect: true)")
                         .font(Theme.Typeface.caption)
                     GramsLine(protein: total.totals.protein, carbs: total.totals.carbs, fat: total.totals.fat)

@@ -24,7 +24,8 @@ struct WeekStrip: View {
 
     var body: some View {
         let calories = caloriesByDay
-        HStack(spacing: Theme.Spacing.xxs) {
+        // No gaps: each day's hit area runs edge to edge so it stays near 44 pt on small screens.
+        HStack(spacing: 0) {
             ForEach(DayKey.week(of: today), id: \.self) { day in
                 WeekDayCell(
                     day: day,
@@ -37,5 +38,7 @@ struct WeekStrip: View {
                 }
             }
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("This week")
     }
 }

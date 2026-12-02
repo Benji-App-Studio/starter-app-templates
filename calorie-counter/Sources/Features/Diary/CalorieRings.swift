@@ -8,6 +8,7 @@ struct CalorieRings<Center: View>: View {
     let totals: Totals
     let target: Int
     let macroTargets: Macros
+    var reading = RingReading.progress
     @ViewBuilder let center: Center
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -52,7 +53,7 @@ struct CalorieRings<Center: View>: View {
         .frame(width: size, height: size)
         .animation(Motion.ring(reduceMotion: reduceMotion), value: totals)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Calories")
+        .accessibilityLabel(reading == .progress ? "Calories" : "Daily target")
         .accessibilityValue(accessibilityValue)
     }
 
@@ -61,11 +62,27 @@ struct CalorieRings<Center: View>: View {
     }
 
     private var accessibilityValue: String {
-        let left = target - totals.calories
-        let status = left >= 0 ? "\(left.formatted()) left" : "\(abs(left).formatted()) over"
-        return "\(totals.calories.formatted()) of \(target.formatted()) eaten, \(status). "
-            + "Protein \(Int(totals.protein.rounded())) of \(Int(macroTargets.protein)) grams, "
-            + "carbs \(Int(totals.carbs.rounded())) of \(Int(macroTargets.carbs)) grams, "
-            + "fat \(Int(totals.fat.rounded())) of \(Int(macroTargets.fat)) grams."
+        switch reading {
+        case .target:
+            return "\(target.formatted()) calories a day. Protein \(Int(macroTargets.protein)) grams, "
+                + "carbs \(Int(macroTargets.carbs)) grams, fat \(Int(macroTargets.fat)) grams."
+        case .progress:
+            let left = target - totals.calories
+            let calories = left >= 0
+                ? "\(left.formatted()) of \(target.formatted()) calories left"
+                : "\(abs(left).formatted()) calories over your \(target.formatted()) target"
+            return "\(calories), \(totals.calories.formatted()) eaten. "
+                + Self.macroPhrase("Protein", eaten: totals.protein, target: macroTargets.protein) + ". "
+                + Self.macroPhrase("Carbs", eaten: totals.carbs, target: macroTargets.carbs) + ". "
+                + Self.macroPhrase("Fat", eaten: totals.fat, target: macroTargets.fat) + "."
+        }
+    }
+
+    /// "Protein 51 of 113 grams left" or "Fat 6 grams over 63".
+    static func macroPhrase(_ name: String, eaten: Double, target: Double) -> String {
+        let left = Int((target - eaten).rounded())
+        return left >= 0
+            ? "\(name) \(left) of \(Int(target)) grams left"
+            : "\(name) \(abs(left)) grams over \(Int(target))"
     }
 }

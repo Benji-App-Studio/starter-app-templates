@@ -7,7 +7,7 @@ import SwiftUI
 /// The rings show `shown`, not the live query: logging happens in a sheet, so the totals settle
 /// while the sheet is still on screen. While `isLogging` is set (from opening the sheet until its
 /// `onDismiss`), `shown` holds still; it catches up in `onDismiss`, so the rings visibly trim to
-/// their new value. A swipe-delete updates them at once.
+/// their new value. A swipe-delete updates them at once and offers Undo above the pinned button.
 struct DayLabel: View {
     let day: Int
     let isToday: Bool
@@ -20,6 +20,14 @@ struct DayLabel: View {
     @State private var request: LogRequest?
     @State private var isLogging = false
     @State private var notice: Notice?
+    /// The food deleted last, while Undo is offered.
+    @State private var deleted: DeletedFood?
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
+
+    /// How long Undo stays. Longer with VoiceOver, so there is time to reach it.
+    private var undoWindow: Duration { voiceOverEnabled ? .seconds(10) : .seconds(5) }
 
     init(day: Int, isToday: Bool, onOpenDay: @escaping (Int) -> Void = { _ in }) {
         self.day = day
@@ -103,10 +111,26 @@ struct DayLabel: View {
         .background(Theme.paper)
         .environment(\.defaultMinListRowHeight, 1)
         .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: isToday ? "Log food" : "Log food for this day") { open(Meal.forTime()) }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.xs)
-                .background(Theme.paper)
+            VStack(spacing: Theme.Spacing.xs) {
+                if let deleted {
+                    UndoDeleteBar(name: deleted.name, onUndo: undoDelete)
+                        .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                }
+                PrimaryButton(title: isToday ? "Log food" : "Log food for this day") { open(Meal.forTime()) }
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.vertical, Theme.Spacing.xs)
+            .background(Theme.paper)
+            .animation(Motion.step, value: deleted)
+        }
+        .task(id: deleted?.id) {
+            guard deleted != nil else { return }
+            do {
+                try await Task.sleep(for: undoWindow)
+            } catch {
+                return
+            }
+            deleted = nil
         }
         .sheet(item: $request, onDismiss: catchUp) { request in
             LogFoodSheet(request: request)
@@ -132,11 +156,28 @@ struct DayLabel: View {
     }
 
     private func delete(_ log: FoodLog) {
+        let snapshot = DeletedFood(log)
         context.delete(log)
         do {
             try context.save()
+            deleted = snapshot
+            AccessibilityNotification.Announcement("Deleted \(snapshot.name). Undo is below.").post()
         } catch {
-            notice = Notice(title: "Could not delete", message: "The food is still in your log. Try again.")
+            context.rollback()
+            notice = Notice(title: "Could not delete", message: "\(snapshot.name) is still in your log. Swipe it again to delete.")
+        }
+    }
+
+    private func undoDelete() {
+        guard let food = deleted else { return }
+        deleted = nil
+        let log = food.makeLog()
+        context.insert(log)
+        do {
+            try context.save()
+        } catch {
+            context.delete(log)
+            notice = Notice(title: "Could not undo", message: "\(food.name) was not put back. Add it to \(food.meal.label.lowercased()) again.")
         }
     }
 }

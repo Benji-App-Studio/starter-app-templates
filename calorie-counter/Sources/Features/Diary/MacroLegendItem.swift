@@ -22,7 +22,14 @@ struct MacroLegendItem: View {
                 .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(name), \(Int(eaten.rounded())) of \(Int(target)) grams")
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(name)
+        .accessibilityValue(spokenValue)
+    }
+
+    /// "62 of 113 grams eaten, 51 left".
+    private var spokenValue: String {
+        let rest = Int(abs(target - eaten).rounded())
+        return "\(Int(eaten.rounded())) of \(Int(target)) grams eaten, \(rest) \(eaten <= target ? "left" : "over")"
     }
 }

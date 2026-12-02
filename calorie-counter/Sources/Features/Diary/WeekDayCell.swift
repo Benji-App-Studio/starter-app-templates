@@ -10,13 +10,12 @@ struct WeekDayCell: View {
     let isFuture: Bool
     let action: () -> Void
 
-    @State private var taps = 0
-
     private var date: Date { DayKey.date(for: day) }
 
     var body: some View {
         Button {
-            taps += 1
+            // Only past days open; today is already on screen and later days are disabled.
+            guard opensDetail else { return }
             action()
         } label: {
             VStack(spacing: Theme.Spacing.xxs) {
@@ -46,10 +45,23 @@ struct WeekDayCell: View {
         }
         .buttonStyle(RowPressStyle())
         .disabled(isFuture)
-        .sensoryFeedback(.selection, trigger: taps)
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-        .accessibilityLabel(date.formatted(.dateTime.weekday(.wide).day()))
-        .accessibilityValue("\(calories.formatted()) calories")
+        .accessibilityLabel(isToday ? "Today, \(dayName)" : dayName)
+        .accessibilityValue(spokenValue)
+        .accessibilityHint(opensDetail ? "Opens this day" : "")
         .accessibilityAddTraits(isToday ? .isSelected : [])
+    }
+
+    private var opensDetail: Bool { !isToday && !isFuture }
+
+    private var dayName: String { date.formatted(.dateTime.weekday(.wide).day()) }
+
+    /// "1,450 of 1,900 calories, 450 left", "120 over", or "nothing logged".
+    private var spokenValue: String {
+        if isFuture { return "" }
+        if calories == 0 { return "Nothing logged" }
+        let left = target - calories
+        let rest = left >= 0 ? "\(left.formatted()) left" : "\(abs(left).formatted()) over"
+        return "\(calories.formatted()) of \(target.formatted()) calories, \(rest)"
     }
 }

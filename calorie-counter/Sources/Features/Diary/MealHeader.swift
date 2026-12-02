@@ -14,6 +14,9 @@ struct MealHeader: View {
                 Text(meal.label)
                     .font(Theme.Typeface.section)
                     .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .layoutPriority(1)
                 Spacer(minLength: Theme.Spacing.sm)
                 if hasLogs {
                     Text("\(calories.formatted()) kcal")
@@ -21,6 +24,7 @@ struct MealHeader: View {
                         .foregroundStyle(Theme.secondary)
                         .contentTransition(.numericText(value: Double(calories)))
                         .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                 }
                 IconButton(title: "Add to \(meal.label.lowercased())", systemImage: "plus", action: onAdd)
             }

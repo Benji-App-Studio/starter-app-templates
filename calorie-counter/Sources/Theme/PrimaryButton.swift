@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// The one primary action on a screen: an ink block, like the label's heavy bar.
-/// Same height and place everywhere it appears.
+/// Same height and place everywhere it appears; at large text sizes the title scales down to fit
+/// rather than growing the block.
 struct PrimaryButton: View {
     let title: String
     var isLoading = false
@@ -13,6 +14,9 @@ struct PrimaryButton: View {
             ZStack {
                 Text(title)
                     .font(Theme.Typeface.headline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .padding(.horizontal, Theme.Spacing.md)
                     .contentTransition(.opacity)
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {

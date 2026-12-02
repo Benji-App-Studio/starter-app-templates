@@ -45,7 +45,6 @@ struct OnboardingView: View {
                 // Reserved, so the button sits exactly where the paywall's does.
             }
         }
-        .sensoryFeedback(.impact(weight: .light), trigger: index)
     }
 
     private func advance() {

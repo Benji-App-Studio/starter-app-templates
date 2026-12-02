@@ -26,7 +26,7 @@ struct PlanOptionLine: View {
                                 .foregroundStyle(Theme.secondary)
                         }
                     }
-                    HStack(spacing: Theme.Spacing.sm) {
+                    AdaptiveStack(rowAlignment: .firstTextBaseline, stackedSpacing: Theme.Spacing.xxs) {
                         Text("\(plan.displayPrice) a \(plan.period)")
                         if plan.id == .yearly {
                             Text("\(plan.displayPricePerWeek) a week")

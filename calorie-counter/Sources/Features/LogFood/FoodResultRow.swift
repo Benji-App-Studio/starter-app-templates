@@ -12,7 +12,7 @@ struct FoodResultRow: View {
                     Text(food.name)
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.ink)
-                        .lineLimit(1)
+                        .lineLimit(2)
                     Text(food.serving)
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)

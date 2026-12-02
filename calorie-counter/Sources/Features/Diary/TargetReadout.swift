@@ -8,9 +8,9 @@ struct TargetReadout: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.xxs) {
             Text(target, format: .number)
-                .font(.system(size: RingGeometry(size: ringSize).numeralSize, weight: .black))
+                .font(Theme.Typeface.ringNumeral(size: RingGeometry(size: ringSize).numeralSize))
                 .monospacedDigit()
-                .tracking(-1)
+                .tracking(Theme.Typeface.numeralTracking)
                 .foregroundStyle(Theme.ink)
                 .contentTransition(.numericText(value: Double(target)))
                 .lineLimit(1)

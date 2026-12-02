@@ -52,7 +52,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Daily target")
                 } footer: {
-                    Text("Protein, carbs and fat follow a 30, 40 and 30 percent split of your calories.")
+                    Text("Protein, carbs and fat follow a \(TargetMath.split.protein), \(TargetMath.split.carbs) and \(TargetMath.split.fat) percent split of your calories.")
                 }
 
                 Section("Appearance") {
@@ -72,7 +72,7 @@ struct SettingsView: View {
                     Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
                     Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
                     Button("Rate the app", systemImage: "star") { requestReview() }
-                    Button("Contact us", systemImage: "envelope") { openURL(contactURL) }
+                    Button("Contact us", systemImage: "envelope") { openURL(AppConfig.contactURL) }
                     LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
                 }
 
@@ -112,11 +112,6 @@ struct SettingsView: View {
             }
             .sensoryFeedback(.selection, trigger: model.calorieTarget)
         }
-    }
-
-    private var contactURL: URL {
-        let subject = "\(AppConfig.name) feedback".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        return URL(string: "mailto:\(AppConfig.supportEmail)?subject=\(subject)")!
     }
 
     private func useSuggestedTarget() {

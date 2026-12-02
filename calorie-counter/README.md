@@ -51,15 +51,20 @@ The mock plans follow that pattern: $5.99 a week, $39.99 a year with a 3-day tri
 - **Paywall**: the finished ring with the target, "Your 1,500 kcal plan is ready", four benefits as
   label lines with values in the right column, weekly and yearly plans as label lines (yearly
   preselected, with its weekly price and "Save NN%" computed from the prices), the trial as three
-  columns (Today, last free day, billed) when the plan has one, then the pinned button. No close
-  button.
+  columns (Today, last free day, billed) when the plan has one, then the pinned button. While prices
+  load the plan lines show redacted in place; if the App Store cannot be reached, "Plans did not load"
+  with Try again. No close button.
 - **Today**: "Today" and the date over a heavy rule, the week strip, the 272 pt ring (calories left
   or over, "eaten of target"), the macro legend, then meals (Breakfast, Lunch, Dinner, Snacks) each
   with its total and an add button, foods as ruled lines with servings, grams and calories. Swipe a
-  food to delete it. Empty day: a drawn plate and one sentence. "Log food" is pinned at the bottom.
+  food to delete it; "Deleted Banana" with Undo prints above the pinned button for five seconds (ten with
+  VoiceOver). Empty day: a drawn plate and one sentence. "Log food" is pinned at the bottom.
 - **Log food** (sheet): meal picker, search with up to eight results, "Enter by hand"; a picked food
   shows the servings stepper and live kcal / protein / carbs / fat; the by-hand form takes name,
-  calories and grams. "Add to lunch" saves and closes.
+  calories and grams. A search with no match says so and offers "Add “…” by hand" with the typed name
+  carried over. Return and the keyboard bar's Next move through the form, Done puts the keyboard away,
+  and a value that cannot be used is explained under its field. "Add to lunch" saves and closes;
+  closing with typed numbers asks first.
 - **Day**: any past day with its own 220 pt ring, legend and meals, editable like Today, with "Log
   food for this day".
 - **History**: the two-week chart (today in the accent, past days in ink, only the part above the
@@ -73,7 +78,8 @@ The mock plans follow that pattern: $5.99 a week, $39.99 a year with a 3-day tri
 
 - **World**: the Nutrition Facts label. **Character**: blunt, confident, clean.
 - **Palette** (`Theme/Theme.swift`): paper `#FAFAF8`, ink `#0E0E0E`, secondary `#6B6B66`, accent
-  `#E0532F` for the calorie ring and today only (`#C4471F` when it is small text, for 4.5:1),
+  `#E0532F` (set in `Config/App.xcconfig`) for the calorie ring and today only; as small text it is
+  stepped darker in code until it keeps 4.5:1 (`ReadableColor`),
   protein `#2F6FD6`, carbs `#C98E14`, fat `#2E9A63`, over target `#B3261E`. Dark: `#0A0A0A` with
   sheets at `#161616`, ink `#F2F2EE`, macro colors lifted so they keep contrast. Macro colors are
   never text: they key ink text with a small printed square.
@@ -102,61 +108,46 @@ The mock plans follow that pattern: $5.99 a week, $39.99 a year with a 3-day tri
   for the root crossfade, 0.4 s for a rule drawing across, 0.6 s for the rings. No bounce, no loops.
   Under Reduce Motion steps only fade, rules appear drawn, and rings settle in 0.16 s.
 
-## Run it
+## Set up in five minutes
 
-Open `BiteCount.xcodeproj` in Xcode 26 or later, pick an iPhone simulator and run. Xcode resolves
-the RevenueCat package on first open. Without a RevenueCat key the app uses the built-in paywall and
-a mock purchase, so you can walk onboarding → paywall → app at once. In Settings (debug builds),
-"Load sample data" fills twelve days of meals and "Reset app" returns to the first launch.
-
-## Connect RevenueCat
-
-1. Create a project at [app.revenuecat.com](https://app.revenuecat.com) and add your iOS app with
-   the bundle id from `project.yml` (or the one you set with `scripts/rebrand.sh`).
-2. In App Store Connect create two auto-renewable subscriptions (weekly and yearly) in one group.
-   Give the yearly one a 3-day free trial if you want the trial columns on the paywall. Add both
-   products to RevenueCat.
-3. Create the entitlement `pro` and attach both products.
-4. Create an offering, make it the **default**, and add the packages **Weekly** (`$rc_weekly`) and
-   **Annual** (`$rc_annual`) with the matching products.
-5. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your
-   public iOS key (`appl_…`). Build again; purchases are real now (sandbox while testing).
-6. The label paywall in `Features/Paywall` is the default (`PaywallConfig.style = .custom`) and
-   sells through RevenueCat once the key is set. To show a paywall designed in the RevenueCat
-   dashboard instead, publish one for the offering and set `.revenueCat`.
-
-## Rebrand
-
-```bash
-scripts/rebrand.sh --name "Plate Count" --bundle com.yourname.platecount --accent "#E0532F"
-```
-
-This sets the home-screen name, the bundle id and the light accent (the ring and today). Then tune
-the dark accent and `accentInk` in `Sources/Theme/Theme.swift`, replace
-`Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024), and set the support
-email and legal links in `Sources/Config/AppConfig.swift`.
-
-### Prompt for Claude Code or Cursor
-
-> Rebrand this calorie counter. Read README.md, AGENTS.md and ../DESIGN-SWIFT.md (if present) first.
-> 1. Run `scripts/rebrand.sh --name "<App Name>" --bundle <com.company.app> --accent "<#hex>"`, then set the dark accent and `accentInk` in `Sources/Theme/Theme.swift` (keep 4.5:1 for `accentInk` on paper).
-> 2. In `Sources/Config/OnboardingConfig.swift` rewrite the copy for `<audience>`. Keep the question ids `goal` and `activity` and their option ids, because `Sources/State/TargetMath.swift` reads them; or change both together.
-> 3. In `Sources/Config/PaywallConfig.swift` rewrite the headline, subheadline and four benefits (text and value) for `<audience>`. Keep the plan ids and package ids.
-> 4. Set the support email and legal URLs in `Sources/Config/AppConfig.swift`.
-> 5. Edit the food list in `Sources/Data/FoodCatalog.swift` for `<cuisine or diet>`, keeping the same shape, and update the ids in `Sources/Data/SampleData.swift` if you remove foods it uses.
-> 6. Replace the app icon with `<your glyph>` in the accent color.
-> 7. Keep the label look: ink on paper, heavy rules, no shadows, no new colors outside `Theme`.
-> 8. Finish with `scripts/check.sh` passing with zero warnings, and `xcodegen generate` if you added files. No TODOs, placeholder text or unused code.
+1. **Open it.** Double-click `BiteCount.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press
+   Run. Xcode fetches RevenueCat the first time. No key is needed: the paywall uses a built-in mock
+   purchase, so you can walk onboarding → paywall → app at once. In Settings (debug builds), "Load
+   sample data" fills twelve days of meals and "Reset app" returns to the first launch.
+2. **Make it yours.** Open `Config/App.xcconfig`, the only setup file, and fill in the name, bundle id,
+   Apple team id, support email, Terms and Privacy links, and the accent (the calorie ring and today,
+   light and dark). The small-text version of the accent is worked out from it, so it always keeps
+   4.5:1 on the paper. Or run:
+   ```bash
+   scripts/rebrand.sh --name "Plate Count" --bundle com.you.platecount --accent "#E0532F" --email you@platecount.com
+   ```
+   Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024) with your icon.
+3. **Connect RevenueCat.** In App Store Connect create a weekly and a yearly auto-renewable
+   subscription in one group (give the yearly one a 3-day free trial if you want the trial columns).
+   In RevenueCat add your app with the bundle id from `Config/App.xcconfig`, create the `pro`
+   entitlement and a **default** offering with `$rc_weekly` and `$rc_annual` packages attached to those
+   products. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and
+   paste your public iOS key (`appl_…`). The label paywall sells through RevenueCat once the key is
+   set; set `PaywallConfig.style` to `.revenueCat` if you want the paywall designed in the dashboard.
+4. **Change the words.** Onboarding questions, paywall copy, benefits and plans are in
+   `Sources/Config/`. Keep the question ids `goal` and `activity` and their option ids, because
+   `Sources/State/TargetMath.swift` reads them (or change both together). The food list is
+   `Sources/Data/FoodCatalog.swift`; keep its shape, and update `Sources/Data/SampleData.swift` if you
+   remove foods it uses.
+5. **Hand the rest to your AI tool.** "Read AGENTS.md and ../DESIGN-SWIFT.md. Rewrite the copy in
+   Sources/Config and the food list for <audience or cuisine>, keep the label look (ink on paper, heavy
+   rules, no shadows, no colors outside Theme) and the onboarding, paywall and Settings contracts. Finish
+   with scripts/check.sh passing with zero warnings."
 
 ## Ship it
 
 1. Join the [Apple Developer Program](https://developer.apple.com/programs/) ($99/year).
-2. In Xcode, select the BiteCount target → Signing & Capabilities, pick your team and let Xcode
-   manage signing.
+2. Put your team id in `APP_TEAM_ID` in `Config/App.xcconfig` (or pick the team in Xcode under the
+   BiteCount target → Signing & Capabilities) and let Xcode manage signing.
 3. In [App Store Connect](https://appstoreconnect.apple.com) create the app with the same bundle id
    and the two subscriptions, and fill in the listing (screenshots, description, privacy policy URL).
-   Apple asks for a terms-of-use link in the description of subscription apps; use the URL from
-   `AppConfig.termsURL`.
+   Apple asks for a terms-of-use link in the description of subscription apps; use `TERMS_URL` from
+   `Config/App.xcconfig`. Raise `APP_BUILD` there for every upload.
 4. Set `Config/Secrets.xcconfig` with your RevenueCat key, then Product → Archive and upload from the
    Organizer.
 5. Test the paywall with a Sandbox account in TestFlight, then submit for review.
@@ -165,12 +156,13 @@ email and legal links in `Sources/Config/AppConfig.swift`.
 
 ```
 project.yml, BiteCount.xcodeproj   XcodeGen spec and the generated project (open this)
-Config/                            App.xcconfig (display name), Secrets.example.xcconfig (RevenueCat key)
+Config/                            App.xcconfig (the one setup file: name, bundle id, team, links,
+                                   accent), Secrets.example.xcconfig (RevenueCat key)
 Sources/
   BiteCountApp.swift               entry, SwiftData container, environment
   RootView.swift                   onboarding → paywall → app, crossfaded
   MainView.swift, AppTab.swift     Today, History, Settings tabs
-  Config/                          AppConfig, OnboardingConfig (+ step, question, option types),
+  Config/                          AppConfig (reads App.xcconfig), OnboardingConfig (+ step, question, option types),
                                    PaywallConfig (+ plan, benefit, style types)
   State/                           AppModel (routing, answers, calorie target override), Appearance,
                                    TargetMath (answers → target, macro split), Macros
@@ -179,21 +171,24 @@ Sources/
   Features/
     Onboarding/                    OnboardingView, header, step content, StepHeading, Welcome,
                                    Question (OptionLine, TargetLine) and Plan (PlanLine) steps
-    Paywall/                       PaywallView, LabelPaywall, BenefitLine, PlanOptionLine,
-                                   TrialColumns, DashboardPaywall
+    Paywall/                       PaywallView, LabelPaywall, BenefitLine, PlanOptionLine, PlanSkeleton,
+                                   PlansUnavailable, TrialColumns, DashboardPaywall
     Diary/                         TodayView, DayDetailView, DayLabel (the shared day screen),
                                    CalorieRings, RingArc, RingGeometry, readouts, MacroLegend,
-                                   WeekStrip, MealHeader, LogRow, GramsLine, empty states, PlateDrawing
-    LogFood/                       LogFoodSheet, MealPicker, search, SelectedFoodPanel,
-                                   ServingStepper, ManualEntryForm, FoodScanner (version-two hook)
+                                   WeekStrip, MealHeader, LogRow, GramsLine, empty states, PlateDrawing,
+                                   UndoDeleteBar and DeletedFood (undo a delete)
+    LogFood/                       LogFoodSheet, MealPicker, search and NoFoodMatch, SelectedFoodPanel,
+                                   ServingStepper, ManualEntry (parsing and checks), ManualEntryForm,
+                                   LabeledField, FieldError, FoodScanner (version-two hook)
     History/                       HistoryView, TwoWeekPanel, DailyBarChart (Swift Charts), DayTotalRow
     Settings/                      SettingsView
   Purchases/                       PurchaseService, PurchaseStore, mock and RevenueCat services
   Theme/                           Theme (palette, spacing, rules, sizes, type), Motion, PrimaryButton,
-                                   BottomBar, LabelRule, ColorKey, press styles, list row style, Notice
+                                   BottomBar, LabelRule, ColorKey, AdaptiveStack, ReadableColor, press
+                                   styles, list row style, Notice
   Resources/                       Assets (AppIcon, AccentColor, LaunchBackground), Info.plist
 scripts/check.sh                   swiftc type-check for iOS, no simulator
-scripts/rebrand.sh                 display name, bundle id, accent
+scripts/rebrand.sh                 fills in Config/App.xcconfig from the command line
 ```
 
 ## Checks and notes
@@ -211,12 +206,43 @@ xcodegen generate                # after editing project.yml or adding files
 - One SwiftData model, `FoodLog`, keyed by a local `yyyymmdd` day so a late snack stays on its day.
   "Delete all food logs" and "Load sample data" delete row by row so every list updates.
 - The by-hand fields are text parsed on every change (a number pad has no Return key to commit a
-  formatted value), so "Add" enables as soon as the calories are above zero.
+  formatted value). `ManualEntry` range-checks before converting (up to 9,999 kcal and 999 g for one
+  food), so pasted digits never overflow; "Add" stays enabled and a failed Add flags every field that
+  needs work, moves to the first one and reads the reason with VoiceOver.
 - `Features/LogFood/FoodScanner.swift` is the photo-logging hook from the original template, off in
   this version: set `FoodScanning.scanner` and add `NSCameraUsageDescription`, and the sheet grows a
   scan button that fills the by-hand form. No camera code or permission ships today.
 - No reminders: calorie logging did not have them in the original template either.
 - **Untested**: nothing was run in a simulator or built with `xcodebuild`. The code passes the swiftc
   type-check only. Worth checking on first run: the 0.6 s ring trim after the sheet closes, SwiftData
-  `#Predicate` day-range queries, the Swift Charts axis labels, and the sheet's 70% detent with the
-  pinned "Add" button.
+  `#Predicate` day-range queries, the Swift Charts axis labels, the log sheet growing to full height
+  when a field is focused (Add stays above the keyboard), the redacted plan lines swapping to real
+  prices, and the Undo line after a swipe-delete.
+
+### Polish pass
+
+- **Setup**: `Config/App.xcconfig` is the one setup file (name, bundle id, version, build, team,
+  support email, Terms, Privacy, accent light and dark); `AppConfig` reads it through Info.plist and
+  `Theme.accent` / `Theme.accentInk` follow it. `scripts/rebrand.sh` fills it in.
+- **Paywall**: redacted plan lines (and trial columns) while prices load; "Plans did not load" with
+  Try again when the store cannot be reached; a purchase error says how to recover.
+- **Log sheet**: no-match state with "Add “…” by hand" carrying the name over (so does "Enter by
+  hand"); a hint over the list when the search is empty; Return on search picks a single match or
+  goes to the by-hand form; Next (and a Previous arrow) and Done above the keyboard; errors under the field instead of
+  alerts; the sheet grows to full height on focus and scrolls the field into view; closing with
+  typed numbers asks first.
+- **Undo**: a swipe-delete prints "Deleted …" with Undo above the pinned button; Undo puts the food
+  back at its original time.
+- **VoiceOver**: the rings read "820 of 1,900 calories left, 1,080 eaten" and each macro's grams
+  left; preview rings read the target; week days read calories against the target and only past days
+  say they open; the servings stepper is one adjustable element; the chart summary includes the average.
+- **Dynamic Type**: the macro legend, totals, grams fields, two-week stats, trial columns and row
+  meta lines stack at accessibility sizes (`AdaptiveStack`); the meal picker goes two by two; food
+  names wrap to two lines; the primary button, the Restore / Terms / Privacy row and meal headings
+  scale their text down instead of breaking their fixed heights.
+- **Tokens**: the namespaces match base (`Theme.Spacing`, `Theme.Radius`, `Motion`) with BiteCount's
+  own values. There is no `Spacing.section`, `Radius.card` or elevation token on purpose: the label
+  has no cards and no shadows, and `Spacing.xl` (32) is the section gap.
+- **Feel**: haptics only on commits (log saved or undone, delete, purchase unlocking the app,
+  selection ticks, a failed Add); week days run edge to edge for bigger hit areas; dark hairlines a
+  step lighter; stray literals moved into `Theme`.

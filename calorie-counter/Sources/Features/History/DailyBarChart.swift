@@ -39,7 +39,7 @@ struct DailyBarChart: View {
             }
             RuleMark(y: .value("Target", target))
                 .foregroundStyle(Theme.secondary)
-                .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 4]))
+                .lineStyle(Theme.Chart.targetLine)
         }
         .chartYScale(domain: 0...maxValue)
         .chartYAxis {
@@ -72,7 +72,10 @@ struct DailyBarChart: View {
 
     private var summary: String {
         let logged = days.filter { $0.calories > 0 }
+        guard !logged.isEmpty else { return "Nothing logged yet." }
         let over = logged.count(where: { $0.calories > target })
-        return "\(logged.count) days logged, \(over) over the \(target.formatted()) kcal target."
+        let average = logged.reduce(0) { $0 + $1.calories } / logged.count
+        return "\(logged.count) days logged, averaging \(average.formatted()) calories. "
+            + "\(over) over the \(target.formatted()) calorie target."
     }
 }

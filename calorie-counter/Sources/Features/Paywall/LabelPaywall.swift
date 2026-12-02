@@ -44,7 +44,8 @@ struct LabelPaywall: View {
                         size: Theme.Size.paywallRing,
                         totals: Totals(calories: target, protein: macros.protein, carbs: macros.carbs, fat: macros.fat),
                         target: target,
-                        macroTargets: macros
+                        macroTargets: macros,
+                        reading: .target
                     ) {
                         TargetReadout(target: target, ringSize: Theme.Size.paywallRing)
                     }
@@ -74,9 +75,10 @@ struct LabelPaywall: View {
                         .foregroundStyle(Theme.ink)
                         .accessibilityAddTraits(.isHeader)
                     LabelRule(weight: Theme.Rule.medium)
-                    if store.plans.isEmpty {
-                        ProgressView()
-                            .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButton)
+                    if store.plans.isEmpty && store.plansFailed && !store.isLoadingPlans {
+                        PlansUnavailable(retry: retryPlans)
+                    } else if store.plans.isEmpty {
+                        PlanSkeleton(selected: selected)
                     } else {
                         VStack(spacing: 0) {
                             ForEach(store.plans) { plan in
@@ -89,16 +91,17 @@ struct LabelPaywall: View {
                                 }
                             }
                         }
-                    }
-                    if let plan = selectedPlan, let days = plan.trialDays {
-                        TrialColumns(days: days, price: plan.displayPrice)
-                            .padding(.top, Theme.Spacing.xs)
-                            .transition(.opacity)
+                        if let plan = selectedPlan, let days = plan.trialDays {
+                            TrialColumns(days: days, price: plan.displayPrice)
+                                .padding(.top, Theme.Spacing.xs)
+                                .transition(.opacity)
+                        }
                     }
                     LabelRule(weight: Theme.Rule.heavy)
                         .padding(.top, Theme.Spacing.xs)
                 }
                 .animation(Motion.step, value: selected)
+                .animation(Motion.step, value: store.plans.isEmpty)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.lg)
@@ -131,5 +134,9 @@ struct LabelPaywall: View {
 
     private func restore() {
         Task { notice = await store.restore() }
+    }
+
+    private func retryPlans() {
+        Task { await store.loadPlans() }
     }
 }

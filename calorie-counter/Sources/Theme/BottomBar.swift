@@ -24,6 +24,11 @@ struct BottomBar<Links: View>: View {
             }
             .font(Theme.Typeface.caption.weight(.medium))
             .foregroundStyle(Theme.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            // The row keeps its fixed height so the button never moves; past this size the
+            // three links would no longer fit side by side.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .frame(maxWidth: .infinity)
             .frame(height: Theme.Size.linksRow)
         }

@@ -30,7 +30,7 @@ struct SelectedFoodPanel: View {
             LabelRule(weight: Theme.Rule.heavy)
             ServingStepper(servings: $servings)
             LabelRule(color: Theme.hairline)
-            HStack(alignment: .bottom, spacing: Theme.Spacing.sm) {
+            AdaptiveStack(rowAlignment: .bottom) {
                 TotalCell(value: Int((Double(food.calories) * servings).rounded()).formatted(), name: "kcal", isLarge: true)
                 TotalCell(value: grams(food.protein), name: "protein", key: Theme.protein)
                 TotalCell(value: grams(food.carbs), name: "carbs", key: Theme.carbs)

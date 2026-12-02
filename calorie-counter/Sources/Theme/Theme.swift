@@ -4,10 +4,14 @@ import SwiftUI
 /// Nutrition Facts label: ink on paper, heavy rules, no shadows. Light and dark are designed together.
 enum Theme {
     /// The calorie ring and today. Used rarely; the chrome stays ink.
-    static let accent = Color(light: 0xE0532F, dark: 0xEE6A45)
-    /// The accent when it is small text on paper (keeps 4.5:1 contrast).
-    static let accentInk = Color(light: 0xC4471F, dark: 0xEE6A45)
-    static let paper = Color(light: 0xFAFAF8, dark: 0x0A0A0A)
+    /// Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK).
+    static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
+    /// The accent when it is small text on paper: the same hue, stepped until it keeps 4.5:1.
+    static let accentInk = Color(
+        light: ReadableColor.adjusted(AppConfig.accentLight, on: paperLight),
+        dark: ReadableColor.adjusted(AppConfig.accentDark, on: paperDark)
+    )
+    static let paper = Color(light: paperLight, dark: paperDark)
     /// The face of the drawn plate: one step lighter than paper.
     static let surface = Color(light: 0xFFFFFF, dark: 0x161616)
     static let ink = Color(light: 0x0E0E0E, dark: 0xF2F2EE)
@@ -16,7 +20,7 @@ enum Theme {
     static let secondary = Color(light: 0x6B6B66, dark: 0xA3A39C)
     static let muted = Color(light: 0x8A8A84, dark: 0x7A7A74)
     /// 1 pt rules between rows.
-    static let hairline = Color(light: 0xD4D4CE, dark: 0x2C2C2A)
+    static let hairline = Color(light: 0xD4D4CE, dark: 0x333331)
     /// Empty ring and bar tracks.
     static let track = Color(light: 0xE9E9E4, dark: 0x232321)
     /// Over the daily target. Always paired with the words "over".
@@ -25,6 +29,9 @@ enum Theme {
     static let protein = Color(light: 0x2F6FD6, dark: 0x6A9BEA)
     static let carbs = Color(light: 0xC98E14, dark: 0xE0AE45)
     static let fat = Color(light: 0x2E9A63, dark: 0x4FBF85)
+
+    private static let paperLight: UInt32 = 0xFAFAF8
+    private static let paperDark: UInt32 = 0x0A0A0A
 
     enum Spacing {
         static let xxs: CGFloat = 4
@@ -65,6 +72,8 @@ enum Theme {
         static let headroom = 1.2
         /// A day with nothing logged gets a stub this share of the axis tall.
         static let stub = 0.012
+        /// The dashed target line.
+        static let targetLine = StrokeStyle(lineWidth: Rule.hair, dash: [3, 4])
     }
 
     enum Radius {
@@ -114,6 +123,14 @@ enum Theme {
         /// Gram values and small numbers, as in the label's gram column.
         static let grams = Font.system(.subheadline, design: .monospaced)
         static let gramsSmall = Font.system(.footnote, design: .monospaced)
+        /// Tight tracking for the big black numeral inside a ring (display size only).
+        static let numeralTracking: CGFloat = -1
+
+        /// The number in the middle of a ring. Sized from the ring, not Dynamic Type: the ring is a
+        /// fixed drawing and the number scales down to fit it.
+        static func ringNumeral(size: CGFloat) -> Font {
+            .system(size: size, weight: .black)
+        }
     }
 }
 

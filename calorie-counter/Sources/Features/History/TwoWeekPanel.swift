@@ -25,10 +25,17 @@ struct TwoWeekPanel: View {
             DailyBarChart(days: days, target: target, today: today)
                 .padding(.top, Theme.Spacing.xs)
             LabelRule(color: Theme.hairline)
-            HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-                HistoryStat(value: average.formatted(), name: "average")
-                HistoryStat(value: logged.count.formatted(), name: logged.count == 1 ? "day logged" : "days logged")
-                HistoryStat(value: "\(onTarget) of \(logged.count)", name: "on target")
+            if logged.isEmpty {
+                Text("Nothing logged in the last two weeks. Your older days are listed below.")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                AdaptiveStack {
+                    HistoryStat(value: average.formatted(), name: "average")
+                    HistoryStat(value: logged.count.formatted(), name: logged.count == 1 ? "day logged" : "days logged")
+                    HistoryStat(value: "\(onTarget) of \(logged.count)", name: "on target")
+                }
             }
         }
     }

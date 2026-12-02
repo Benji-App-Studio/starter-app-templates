@@ -20,7 +20,7 @@ struct WelcomeStep: View {
         )
 
         VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-            CalorieRings(size: Theme.Size.welcomeRing, totals: preview, target: target, macroTargets: macros) {
+            CalorieRings(size: Theme.Size.welcomeRing, totals: preview, target: target, macroTargets: macros, reading: .target) {
                 TargetReadout(target: target, ringSize: Theme.Size.welcomeRing)
             }
             .frame(maxWidth: .infinity)

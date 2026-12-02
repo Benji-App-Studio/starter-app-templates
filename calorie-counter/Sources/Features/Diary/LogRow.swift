@@ -16,8 +16,8 @@ struct LogRow: View {
                 Text(log.name)
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
-                    .lineLimit(1)
-                HStack(spacing: Theme.Spacing.sm) {
+                    .lineLimit(2)
+                AdaptiveStack(rowAlignment: .firstTextBaseline, stackedSpacing: Theme.Spacing.xxs) {
                     Text(servingsText)
                         .font(Theme.Typeface.caption)
                     GramsLine(protein: log.protein, carbs: log.carbs, fat: log.fat)

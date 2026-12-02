@@ -12,9 +12,9 @@ struct RemainingReadout: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.xxs) {
             Text(abs(remaining), format: .number)
-                .font(.system(size: RingGeometry(size: ringSize).numeralSize, weight: .black))
+                .font(Theme.Typeface.ringNumeral(size: RingGeometry(size: ringSize).numeralSize))
                 .monospacedDigit()
-                .tracking(-1)
+                .tracking(Theme.Typeface.numeralTracking)
                 .foregroundStyle(isOver ? Theme.over : Theme.ink)
                 .contentTransition(.numericText(value: Double(remaining)))
                 .lineLimit(1)

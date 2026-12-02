@@ -13,22 +13,35 @@ struct ServingStepper: View {
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            StepButton(title: "Fewer servings", systemImage: "minus", isEnabled: servings > Self.range.lowerBound) {
-                servings = max(Self.range.lowerBound, servings - Self.step)
-            }
+            StepButton(title: "Fewer servings", systemImage: "minus", isEnabled: servings > Self.range.lowerBound, action: decrement)
             Text(servings, format: .number.precision(.fractionLength(0...1)))
                 .font(Theme.Typeface.figure)
                 .monospacedDigit()
                 .foregroundStyle(Theme.ink)
                 .contentTransition(.numericText(value: servings))
                 .frame(minWidth: Theme.Size.stepperValue)
-            StepButton(title: "More servings", systemImage: "plus", isEnabled: servings < Self.range.upperBound) {
-                servings = min(Self.range.upperBound, servings + Self.step)
-            }
+            StepButton(title: "More servings", systemImage: "plus", isEnabled: servings < Self.range.upperBound, action: increment)
         }
         .animation(Motion.quick, value: servings)
         .sensoryFeedback(.selection, trigger: servings)
-        .accessibilityElement(children: .contain)
-        .accessibilityValue("\(servings.formatted()) servings")
+        // One adjustable element for VoiceOver: swipe up or down to change the servings.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Servings")
+        .accessibilityValue(servings.formatted(.number.precision(.fractionLength(0...1))))
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment: increment()
+            case .decrement: decrement()
+            @unknown default: break
+            }
+        }
+    }
+
+    private func increment() {
+        servings = min(Self.range.upperBound, servings + Self.step)
+    }
+
+    private func decrement() {
+        servings = max(Self.range.lowerBound, servings - Self.step)
     }
 }

@@ -4,6 +4,7 @@ import SwiftUI
 struct FoodSearchField: View {
     @Binding var query: String
     var focus: FocusState<LogField?>.Binding
+    let onSubmit: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
@@ -18,6 +19,7 @@ struct FoodSearchField: View {
                     .font(Theme.Typeface.body)
                     .autocorrectionDisabled()
                     .submitLabel(.search)
+                    .onSubmit(onSubmit)
                     .focused(focus, equals: .search)
                 if !query.isEmpty {
                     IconButton(title: "Clear search", systemImage: "xmark.circle.fill", font: Theme.Typeface.body, color: Theme.muted) {
