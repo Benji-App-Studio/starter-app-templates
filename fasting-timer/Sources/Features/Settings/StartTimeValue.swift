@@ -5,7 +5,7 @@ struct StartTimeValue: View {
     let time: Date
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @ScaledMetric(relativeTo: .body) private var width: CGFloat = 84
+    @ScaledMetric(relativeTo: .body) private var width: CGFloat = Theme.Size.startTimeValue
 
     var body: some View {
         Text(FastFormat.time(time))

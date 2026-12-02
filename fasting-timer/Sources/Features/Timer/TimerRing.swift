@@ -17,6 +17,20 @@ struct TimerRing: View {
                 ReadyCenter(plan: plan)
             }
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(active == nil ? "Ready to fast" : "Fast in progress")
+        .accessibilityValue(accessibilityValue)
+    }
+
+    /// One reading per minute instead of the per-second clock, so VoiceOver is not flooded.
+    private var accessibilityValue: String {
+        guard let active else {
+            return "\(plan.id) plan, \(plan.fastHours) hours fasting, \(plan.eatHours) eating"
+        }
+        let elapsed = active.duration(at: now)
+        if active.isGoalReached(at: now) {
+            return "Goal reached. \(FastFormat.duration(elapsed)) so far, \(FastFormat.duration(elapsed - active.goalInterval)) past \(active.goalHours) hours"
+        }
+        return "Hour \(Int(elapsed / 3600) + 1). \(FastFormat.duration(elapsed)) so far, \(FastFormat.duration(active.goalInterval - elapsed)) to go"
     }
 }

@@ -4,7 +4,8 @@ import SwiftUI
 /// with one hue shifting in tone, dawn blue for the hero arc and the one primary action, and gold
 /// only for a reached goal. Light is a pale dawn, not an inverted night.
 enum Theme {
-    static let accent = Color(light: 0x2F5FD0, dark: 0x5B86F2)
+    /// Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK). Everything dawn blue reads this.
+    static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
     static let onAccent = Color(light: 0xFFFFFF, dark: 0xFFFFFF)
     /// The goal: the marker, the arc and the streak once a goal is reached. Never decoration.
     static let gold = Color(light: 0x946508, dark: 0xF2B84B)
@@ -23,7 +24,8 @@ enum Theme {
     static let muted = Color(light: 0x5C6480, dark: 0x8D93AD)
     /// The empty ring and the hour ticks not yet passed.
     static let track = Color(light: 0xDCE1EE, dark: 0x1F2744)
-    static let hairline = Color(light: 0x0E1326, dark: 0xEEF1FA).opacity(0.1)
+    /// Dividers. Solid, so they stay visible on the night sky as well as on the surface rows.
+    static let hairline = Color(light: 0xD8DCE8, dark: 0x2A3150)
 
     enum Spacing {
         static let xxs: CGFloat = 4
@@ -40,6 +42,22 @@ enum Theme {
     enum Radius {
         /// Onboarding answers and other glass rows.
         static let row: CGFloat = 24
+    }
+
+    /// Line weights that are not part of the ring.
+    nonisolated enum Stroke {
+        static let hairline: CGFloat = 1
+        /// The dashed goal line across the week chart.
+        static let goalLine: CGFloat = 1
+        static let goalDash: [CGFloat] = [4, 5]
+    }
+
+    /// How strongly the dawn blue tints a selected glass control, and the quieter neutral steps.
+    enum Tint {
+        static let selected: Double = 0.3
+        /// A day in the week chart with some hours that did not reach the goal.
+        static let partialDay: Double = 0.4
+        static let goalLine: Double = 0.5
     }
 
     enum Size {
@@ -60,7 +78,15 @@ enum Theme {
         static let onboardingRing: CGFloat = 152
         static let paywallRing: CGFloat = 128
         static let emptyArt: CGFloat = 112
+        static let promptArt: CGFloat = 120
         static let weekChart: CGFloat = 168
+        /// The value and weekday bands above and below the week chart's bars.
+        static let chartLabel: CGFloat = 20
+        static let weekBar: CGFloat = 20
+        /// A day with no hours still shows a stub of bar.
+        static let emptyBar: CGFloat = 4
+        /// Width the start time keeps between its minus and plus buttons (scales with text size).
+        static let startTimeValue: CGFloat = 84
     }
 
     nonisolated enum Ring {

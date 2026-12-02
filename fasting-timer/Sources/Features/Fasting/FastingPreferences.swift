@@ -16,6 +16,8 @@ final class FastingPreferences {
     var endAlert: Bool { didSet { defaults.set(endAlert, forKey: Keys.endAlert) } }
     /// A daily notification at the usual start time.
     var startReminder: Bool { didSet { defaults.set(startReminder, forKey: Keys.startReminder) } }
+    /// False until the first hold-to-start succeeds; until then a short tap explains the hold.
+    var hasStartedFast: Bool { didSet { defaults.set(hasStartedFast, forKey: Keys.hasStartedFast) } }
 
     init(model: AppModel, defaults: UserDefaults = .standard) {
         self.model = model
@@ -25,6 +27,7 @@ final class FastingPreferences {
         savedStartMinute = defaults.object(forKey: Keys.startMinute) as? Int
         endAlert = defaults.bool(forKey: Keys.endAlert)
         startReminder = defaults.bool(forKey: Keys.startReminder)
+        hasStartedFast = defaults.bool(forKey: Keys.hasStartedFast)
     }
 
     var protocolID: String {
@@ -46,13 +49,14 @@ final class FastingPreferences {
         savedStartMinute = minute
     }
 
-    /// Back to the onboarding-derived defaults with both notifications off.
+    /// Back to the onboarding-derived defaults with both notifications off and the hold hint back.
     func reset() {
         savedProtocolID = nil
         savedStartHour = nil
         savedStartMinute = nil
         endAlert = false
         startReminder = false
+        hasStartedFast = false
     }
 
     /// Onboarding "Have you fasted before?" to a starting plan.
@@ -81,5 +85,6 @@ final class FastingPreferences {
         static let startMinute = "fasting.startMinute"
         static let endAlert = "fasting.endAlert"
         static let startReminder = "fasting.startReminder"
+        static let hasStartedFast = "fasting.hasStartedFast"
     }
 }

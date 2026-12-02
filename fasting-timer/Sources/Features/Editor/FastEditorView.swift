@@ -2,10 +2,13 @@ import SwiftData
 import SwiftUI
 
 /// The sheet for logging a past fast, fixing a saved one, or moving the start of the running one.
-/// It edits a draft; nothing is written until Save.
+/// It edits a draft; nothing is written until Save. A time that does not make sense is explained
+/// right under its picker, and Save waits until it is fixed.
 struct FastEditorView: View {
     let target: EditorTarget
     private let preferences: FastingPreferences
+    /// Called with a copy of the fast after Delete, so the screen underneath can offer Undo.
+    private let onDeleted: ((DeletedFast) -> Void)?
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -13,12 +16,15 @@ struct FastEditorView: View {
     @State private var startedAt: Date
     @State private var endedAt: Date
     @State private var confirmsDelete = false
+    @State private var storeProblem: String?
+    @State private var isSaving = false
     @State private var saves = 0
     private let isRunning: Bool
 
-    init(target: EditorTarget, preferences: FastingPreferences) {
+    init(target: EditorTarget, preferences: FastingPreferences, onDeleted: ((DeletedFast) -> Void)? = nil) {
         self.target = target
         self.preferences = preferences
+        self.onDeleted = onDeleted
         let draft = target.fast.map(FastDraft.init(fast:)) ?? FastDraft(newFrom: preferences)
         isRunning = target.fast?.isRunning ?? false
         _protocolID = State(initialValue: draft.protocolID)
@@ -48,20 +54,28 @@ struct FastEditorView: View {
                     }
 
                     Section {
-                        DatePicker("Started", selection: $startedAt, in: ...timeline.date)
-                        if !isRunning {
-                            DatePicker("Ended", selection: $endedAt, in: ...timeline.date)
+                        DatePicker("Started", selection: $startedAt)
+                        if let problem = draft.startProblem(at: timeline.date) {
+                            FieldProblem(text: problem)
+                                .listRowSeparator(.hidden, edges: .top)
                         }
-                    } footer: {
-                        if let problem = draft.problem(at: timeline.date) {
-                            Text(problem)
-                                .foregroundStyle(Theme.danger)
+                        if !isRunning {
+                            DatePicker("Ended", selection: $endedAt)
+                            if let problem = draft.endProblem(at: timeline.date) {
+                                FieldProblem(text: problem)
+                                    .listRowSeparator(.hidden, edges: .top)
+                            }
                         }
                     }
                     .listRowBackground(Theme.surface)
+                    .animation(Motion.quick, value: draft.problem(at: timeline.date))
 
                     Section {
                         DraftSummary(draft: draft, isRunning: isRunning, now: timeline.date)
+                    } footer: {
+                        if let storeProblem {
+                            FieldProblem(text: storeProblem)
+                        }
                     }
                     .listRowBackground(Theme.surface)
 
@@ -89,7 +103,7 @@ struct FastEditorView: View {
                     }
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Save", systemImage: "checkmark", role: .confirm, action: save)
-                            .disabled(draft.problem(at: timeline.date) != nil)
+                            .disabled(draft.problem(at: timeline.date) != nil || isSaving)
                     }
                 }
             }
@@ -110,16 +124,27 @@ struct FastEditorView: View {
     private func save() {
         guard draft.problem(at: .now) == nil else { return }
         let draft = draft
-        saves += 1
+        storeProblem = nil
+        isSaving = true
         Task {
-            await FastActions.save(draft, into: target.fast, context: context, preferences: preferences)
-            dismiss()
+            let saved = await FastActions.save(draft, into: target.fast, context: context, preferences: preferences)
+            isSaving = false
+            if saved {
+                saves += 1
+                dismiss()
+            } else {
+                storeProblem = "The fast could not be saved. Try Save again; if it keeps failing, close and reopen the app."
+            }
         }
     }
 
     private func delete() {
         guard let fast = target.fast else { return }
-        FastActions.delete(fast, context: context)
+        guard let copy = FastActions.delete(fast, context: context) else {
+            storeProblem = "The fast could not be deleted. Try again; if it keeps failing, close and reopen the app."
+            return
+        }
+        onDeleted?(copy)
         dismiss()
     }
 }

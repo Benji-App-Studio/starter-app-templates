@@ -28,7 +28,7 @@ struct PlanBuildView: View {
                 if index < lines.count - 1 {
                     Rectangle()
                         .fill(Theme.hairline)
-                        .frame(height: 1)
+                        .frame(height: Theme.Stroke.hairline)
                         .opacity(index < revealed - 1 ? 1 : 0)
                 }
             }

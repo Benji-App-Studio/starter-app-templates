@@ -12,11 +12,13 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @Query(filter: #Predicate<Fast> { $0.endedAt == nil }) private var running: [Fast]
 
     @State private var goalAlert = false
     @State private var startReminder = false
-    @State private var showsDenied = false
+    @State private var prompt: ReminderKind?
+    @State private var permission: NotificationPermission?
     @State private var showsManage = false
     @State private var notice: Notice?
     @State private var confirmsResetData = false
@@ -32,7 +34,7 @@ struct SettingsView: View {
                         .listRowBackground(Color.clear)
                 }
 
-                Section("Reminders") {
+                Section {
                     Toggle(isOn: $goalAlert) {
                         SettingsLabel(title: "Alert when the fast ends", detail: "The moment the ring reaches its goal")
                     }
@@ -40,6 +42,12 @@ struct SettingsView: View {
                         SettingsLabel(title: "Daily start reminder", detail: "When your last meal is usually over")
                     }
                     StartTimeControl()
+                } header: {
+                    Text("Reminders")
+                } footer: {
+                    if permission == .needsSettings {
+                        NotificationsOffNote(onOpenSettings: openSystemSettings)
+                    }
                 }
                 .listRowBackground(Theme.surface)
 
@@ -62,7 +70,7 @@ struct SettingsView: View {
                     Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
                     Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
                     Button("Rate the app", systemImage: "star") { requestReview() }
-                    Button("Contact us", systemImage: "envelope") { openURL(contactURL) }
+                    Button("Contact us", systemImage: "envelope", action: contact)
                     LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
                 }
                 .listRowBackground(Theme.surface)
@@ -103,16 +111,35 @@ struct SettingsView: View {
             }
             .manageSubscriptionsSheet(isPresented: $showsManage)
             .noticeAlert($notice)
-            .notificationsDeniedAlert(isPresented: $showsDenied)
+            .sheet(item: $prompt, onDismiss: promptClosed) { kind in
+                NotificationPrompt(kind: kind)
+            }
         }
         .onAppear(perform: syncToggles)
+        .task { await readPermission() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await readPermission() } }
+        }
         .onChange(of: goalAlert) { _, on in applyGoalAlert(on) }
         .onChange(of: startReminder) { _, on in applyStartReminder(on) }
     }
 
-    private var contactURL: URL {
-        let subject = "\(AppConfig.name) feedback".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        return URL(string: "mailto:\(AppConfig.supportEmail)?subject=\(subject)")!
+    private func contact() {
+        if let url = AppConfig.contactURL { openURL(url) }
+    }
+
+    private func openSystemSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+    }
+
+    private func readPermission() async {
+        permission = await Reminders.currentPermission()
+    }
+
+    /// The pre-prompt may have switched a reminder on; show what now applies.
+    private func promptClosed() {
+        syncToggles()
+        Task { await readPermission() }
     }
 
     private func syncToggles() {
@@ -130,8 +157,9 @@ struct SettingsView: View {
         Task {
             let applied = await FastActions.setGoalAlert(on, active: running.first, preferences: preferences)
             if applied != on {
-                goalAlert = applied
-                showsDenied = true
+                // Needs permission first: the switch stays off and the pre-prompt explains.
+                goalAlert = false
+                prompt = .goalAlert
             }
         }
     }
@@ -141,8 +169,8 @@ struct SettingsView: View {
         Task {
             let applied = await FastActions.setStartReminder(on, preferences: preferences)
             if applied != on {
-                startReminder = applied
-                showsDenied = true
+                startReminder = false
+                prompt = .startReminder
             }
         }
     }

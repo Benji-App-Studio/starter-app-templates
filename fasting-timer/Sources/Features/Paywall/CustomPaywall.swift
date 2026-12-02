@@ -24,6 +24,12 @@ struct CustomPaywall: View {
             .replacing("{period}", with: selectedPlan.period)
     }
 
+    /// The button at accessibility text sizes, where the full title would not fit on one line.
+    private var ctaShortTitle: String {
+        guard let selectedPlan else { return "Continue" }
+        return selectedPlan.trialDays == nil ? "Start for \(selectedPlan.displayPrice)" : "Start free trial"
+    }
+
     private var caption: String {
         guard let selectedPlan, let days = selectedPlan.trialDays else { return PaywallConfig.footnote }
         return "Free for \(days) days, then \(selectedPlan.displayPrice) a \(selectedPlan.period). \(PaywallConfig.footnote)"
@@ -83,23 +89,11 @@ struct CustomPaywall: View {
         .background(NightSky(dawn: 1))
         .safeAreaBar(edge: .bottom, spacing: 0) {
             VStack(spacing: 0) {
-                GlassEffectContainer(spacing: Theme.Spacing.xs) {
-                    VStack(spacing: Theme.Spacing.xs) {
-                        ForEach(store.plans) { plan in
-                            PlanCapsule(
-                                plan: plan,
-                                savingsPercent: plan.id == .yearly ? savingsPercent : nil,
-                                isSelected: plan.id == selected
-                            ) {
-                                selected = plan.id
-                            }
-                        }
-                    }
-                }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.sm)
+                PlanOptions(savingsPercent: savingsPercent, selected: $selected)
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.top, Theme.Spacing.sm)
 
-                ActionFooter(title: ctaTitle, isLoading: store.isWorking, isEnabled: selectedPlan != nil, action: purchase) {
+                ActionFooter(title: ctaTitle, shortTitle: ctaShortTitle, isLoading: store.isWorking, isEnabled: selectedPlan != nil, action: purchase) {
                     Text(caption)
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)

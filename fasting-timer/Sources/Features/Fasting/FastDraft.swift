@@ -35,11 +35,26 @@ struct FastDraft: Equatable {
 
     /// Why the draft cannot be saved, or nil when it can.
     func problem(at now: Date) -> String? {
-        let length = duration(at: now)
-        if startedAt > now { return "The start is in the future." }
-        if let endedAt, endedAt > now { return "The end is in the future." }
-        if length <= 0 { return "The end must come after the start." }
-        if length > Self.maximumLength { return "A fast longer than seven days is probably a typo." }
+        startProblem(at: now) ?? endProblem(at: now)
+    }
+
+    /// What is wrong with the start and how to fix it, shown under the Started picker.
+    func startProblem(at now: Date) -> String? {
+        if startedAt > now { return "The start is in the future. Pick a time before now." }
+        if endedAt == nil, duration(at: now) > Self.maximumLength {
+            return "That makes a fast longer than seven days. Check the date."
+        }
+        return nil
+    }
+
+    /// What is wrong with the end and how to fix it, shown under the Ended picker.
+    func endProblem(at now: Date) -> String? {
+        guard let endedAt else { return nil }
+        if endedAt > now { return "The end is in the future. Pick a time before now." }
+        if endedAt <= startedAt {
+            return "The end comes before the start (\(FastFormat.day(startedAt, now: now)), \(FastFormat.time(startedAt))). Pick a later end."
+        }
+        if duration(at: now) > Self.maximumLength { return "That makes a fast longer than seven days. Check the dates." }
         return nil
     }
 }

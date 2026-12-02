@@ -3,7 +3,8 @@ import SwiftUI
 
 /// The bottom of the timer. Before a fast: the hold button and the goal-alert switch. During a
 /// fast: End fast (the primary action once the goal is reached) and Edit start time. Both
-/// states have the same height, so the ring above never resizes.
+/// states have the same height, so the ring above never resizes. Turning the alert on opens the
+/// notification pre-prompt unless iOS already allows notifications.
 struct TimerFooter: View {
     @Environment(\.modelContext) private var context
     @Environment(FastingPreferences.self) private var preferences
@@ -11,8 +12,11 @@ struct TimerFooter: View {
     let plan: FastingProtocol
     let onEditStart: () -> Void
 
+    @Environment(\.scenePhase) private var scenePhase
     @State private var confirmsEarlyEnd = false
-    @State private var showsDenied = false
+    @State private var prompt: ReminderKind?
+    /// Nil until read. The alert line only claims "on" while iOS can deliver it.
+    @State private var permission: NotificationPermission?
     @State private var finishedFasts = 0
 
     var body: some View {
@@ -28,8 +32,14 @@ struct TimerFooter: View {
                 .transition(.opacity)
             } else {
                 VStack(spacing: Theme.Spacing.sm) {
-                    HoldButton(title: "Hold to start a \(plan.fastHours)-hour fast", onCommit: start)
-                    GoalAlertLine(isOn: preferences.endAlert, onTurnOn: turnOnAlert)
+                    HoldButton(
+                        title: "Hold to start a \(plan.fastHours)-hour fast",
+                        shortTitle: "Hold to start",
+                        accessibilityTitle: "Start a \(plan.fastHours)-hour fast",
+                        showsHint: !preferences.hasStartedFast,
+                        onCommit: start
+                    )
+                    GoalAlertLine(isOn: preferences.endAlert && permission != .needsSettings, onTurnOn: turnOnAlert)
                 }
                 .transition(.opacity)
             }
@@ -42,7 +52,13 @@ struct TimerFooter: View {
         } message: { fast in
             Text(earlyEndMessage(for: fast))
         }
-        .notificationsDeniedAlert(isPresented: $showsDenied)
+        .sheet(item: $prompt, onDismiss: refreshPermission) { kind in
+            NotificationPrompt(kind: kind)
+        }
+        .task { await readPermission() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { refreshPermission() }
+        }
     }
 
     private func start() {
@@ -66,9 +82,17 @@ struct TimerFooter: View {
     private func turnOnAlert() {
         Task {
             if await !FastActions.setGoalAlert(true, active: active, preferences: preferences) {
-                showsDenied = true
+                prompt = .goalAlert
             }
         }
+    }
+
+    private func refreshPermission() {
+        Task { await readPermission() }
+    }
+
+    private func readPermission() async {
+        permission = await Reminders.currentPermission()
     }
 
     private func earlyEndMessage(for fast: Fast) -> String {

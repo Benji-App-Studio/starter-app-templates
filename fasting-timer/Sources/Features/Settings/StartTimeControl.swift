@@ -16,6 +16,19 @@ struct StartTimeControl: View {
             }
         }
         .sensoryFeedback(.selection, trigger: preferences.startHour * 60 + preferences.startMinute)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Usual start time")
+        .accessibilityValue(FastFormat.time(time))
+        .accessibilityHint("Swipe up or down to move it by 30 minutes.")
+        .accessibilityAdjustableAction(adjust)
+    }
+
+    private func adjust(_ direction: AccessibilityAdjustmentDirection) {
+        switch direction {
+        case .increment: later()
+        case .decrement: earlier()
+        @unknown default: break
+        }
     }
 
     private func earlier() {

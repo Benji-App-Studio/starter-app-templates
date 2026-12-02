@@ -11,7 +11,7 @@ struct WeekBar: View {
     private var fill: Color {
         if day.isToday { return Theme.accent }
         if reached { return Theme.muted }
-        return day.hours > 0 ? Theme.muted.opacity(0.4) : Theme.track
+        return day.hours > 0 ? Theme.muted.opacity(Theme.Tint.partialDay) : Theme.track
     }
 
     var body: some View {

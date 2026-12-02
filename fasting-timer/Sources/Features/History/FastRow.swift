@@ -5,10 +5,17 @@ struct FastRow: View {
     let fast: Fast
     let now: Date
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         let reached = fast.isGoalReached(at: now)
         let endedAt = fast.endedAt ?? now
-        HStack(spacing: Theme.Spacing.sm) {
+        // At accessibility sizes the goal note moves under the details instead of squeezing them.
+        let large = dynamicTypeSize.isAccessibilitySize
+        let layout = large
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+        layout {
             Image(systemName: reached ? "checkmark.circle.fill" : "circle.dashed")
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(reached ? Theme.gold : Theme.muted)
@@ -28,8 +35,10 @@ struct FastRow: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
             }
-            .lineLimit(1)
-            Spacer(minLength: Theme.Spacing.xs)
+            .lineLimit(large ? nil : 1)
+            if !large {
+                Spacer(minLength: Theme.Spacing.xs)
+            }
             Text(reached ? "Goal" : "\(FastFormat.duration(fast.goalInterval - fast.duration(at: now))) short")
                 .font(Theme.Typeface.caption)
                 .monospacedDigit()

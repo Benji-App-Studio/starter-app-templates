@@ -15,7 +15,10 @@ Do not boot simulators from scripts. The owner runs the app.
 
 ## Where things live
 
-- `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans, links.
+- `Config/App.xcconfig` is the one setup file: name, bundle id, version, team, support email, links,
+  accent. `Sources/Config/AppConfig.swift` reads it through Info.plist; never hard-code those values.
+- `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans, the
+  notification pre-prompt.
   Keep the question ids `experience` and `lastMeal` and their option ids; the timer reads them.
 - `Sources/Theme/` is the only place for colors, spacing, radii, type and motion.
 - `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
@@ -23,6 +26,9 @@ Do not boot simulators from scripts. The owner runs the app.
   reminder settings in `FastingPreferences` (UserDefaults overrides on top of the onboarding answers).
 - `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
 - Writes that affect notifications go through `FastActions`, so the goal alert stays in step.
+- Never ask iOS for notification permission directly. `FastActions.set…` returns false when permission
+  is missing; open `NotificationPrompt` for that reminder. Only its Allow button calls
+  `Reminders.requestPermission()`.
 - The plans are `FastingProtocol.all`; everything else reads from that list.
 
 ## Rules

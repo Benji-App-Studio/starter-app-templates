@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Under the hold button: a one-tap way to get the goal alert (this is when notification
-/// permission is first asked), or a quiet note that it is on.
+/// Under the hold button: a one-tap way to get the goal alert (the first time it opens the
+/// notification pre-prompt), or a quiet note that it is on and iOS will deliver it.
 struct GoalAlertLine: View {
     let isOn: Bool
     let onTurnOn: () -> Void

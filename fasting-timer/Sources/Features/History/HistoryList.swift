@@ -19,6 +19,8 @@ struct HistoryList: View {
                         goalHours: goalHours,
                         averageHours: totals.averageHours
                     )
+                    // The bars and labels sit in fixed bands; VoiceOver reads the whole week instead.
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 }
                 .padding(.vertical, Theme.Spacing.md)
                 .listRowBackground(Color.clear)

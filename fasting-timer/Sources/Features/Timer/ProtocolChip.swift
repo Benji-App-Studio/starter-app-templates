@@ -22,7 +22,7 @@ struct ProtocolChip: View {
             .frame(minHeight: Theme.Size.chipHeight)
             .contentShape(.rect(cornerRadius: Theme.Radius.row))
             .glassEffect(
-                .regular.tint(isSelected ? Theme.accent.opacity(0.35) : nil).interactive(),
+                .regular.tint(isSelected ? Theme.accent.opacity(Theme.Tint.selected) : nil).interactive(),
                 in: .rect(cornerRadius: Theme.Radius.row)
             )
         }

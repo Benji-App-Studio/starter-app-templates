@@ -7,6 +7,8 @@ struct PlanCapsule: View {
     let isSelected: Bool
     let action: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     private var detail: String {
         guard plan.id == .yearly else { return "Billed every \(plan.period)" }
         let perWeek = "\(plan.displayPricePerWeek) a week"
@@ -30,8 +32,10 @@ struct PlanCapsule: View {
                         .monospacedDigit()
                         .foregroundStyle(Theme.muted)
                 }
-                .lineLimit(1)
+                // At accessibility sizes the detail wraps to a second line instead of truncating.
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
                 .minimumScaleFactor(0.8)
+                .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: Theme.Spacing.xs)
                 Text(plan.displayPrice)
                     .font(Theme.Typeface.ratio)
@@ -43,7 +47,7 @@ struct PlanCapsule: View {
             .frame(minHeight: Theme.Size.optionHeight)
             .contentShape(.capsule)
             .glassEffect(
-                .regular.tint(isSelected ? Theme.accent.opacity(0.3) : nil).interactive(),
+                .regular.tint(isSelected ? Theme.accent.opacity(Theme.Tint.selected) : nil).interactive(),
                 in: .capsule
             )
         }

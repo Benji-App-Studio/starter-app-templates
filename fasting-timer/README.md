@@ -40,18 +40,22 @@ The mock plans follow that pattern at the simple end: $4.99 a week, $39.99 a yea
   The custom paywall shows the ring in its gold, finished state with the plan from onboarding.
 - Timer: the ring with hour ticks, an elapsed arc and a goal marker that turns gold. Hold the button for
   0.8 s to start (a short tap does nothing). Plan chips switch the plan, even mid-fast (the goal and its
-  alert move with it). Ending early asks first. "Edit start time" opens the fast sheet.
+  alert move with it). Ending early asks first. "Edit start time" opens the fast sheet. Until the first
+  fast has started, a short tap shows "Hold until the ring fills" in the button for a moment.
 - History (sheet): current and longest streak, fasts that reached their goal, hours per day for the last
-  seven days (drawn by hand, goal line included), every fast as a row. Tap a row to edit or delete it;
-  "Log a past fast" adds fasts done before the app.
+  seven days (drawn by hand, goal line included), every fast as a row. Tap a row to edit or delete it
+  (Undo stays on screen for six seconds after a delete); "Log a past fast" adds fasts done before the app.
 - Notifications: an alert when the running fast reaches its goal, and a daily reminder at the usual start
-  time. Both are off until switched on, from the timer ("Alert me when it ends") or Settings; that is the
-  moment iOS asks for permission, never at first launch. Alerts show as banners while the app is open.
+  time. Both are off until switched on, from the timer ("Alert me when it ends") or Settings. The first
+  time, the app's own pre-prompt says what it sends and when; only its "Allow notifications" button shows
+  the iOS prompt. If notifications were turned off before, it says so and offers Open Settings, and
+  Settings shows the same note under the switches. Alerts show as banners while the app is open.
 - Settings (sheet): plan, reminders and usual start time, theme, subscription (status, restore, manage),
   terms, privacy, rate, contact, version, reset data. Debug builds only: load sample data, reset app.
 - Dark by default, with a light theme designed alongside it. The theme can be System, Light or Dark.
 - SwiftData (one model, `Fast`), plan and reminder settings in `UserDefaults`.
-- A one-command rebrand script.
+- One setup file (`Config/App.xcconfig`) for name, bundle id, team, version, links and accent, plus a
+  script that fills it in.
 
 ## Screens
 
@@ -59,10 +63,11 @@ The mock plans follow that pattern at the simple end: $4.99 a week, $39.99 a yea
 |---|---|
 | Onboarding | Back and a waxing moon with "2 of 4" at the top; the ring as a 24-hour dial under it; the question, its answers as glass rows (the last-meal times two to a row); Continue pinned at the bottom with an empty 44 pt row under it. |
 | Your plan (last onboarding step) | Three lines computed from the answers arrive over about 1.2 s (plan, fasting window, reminder time) while the dial turns gold; then "Get started" wakes. |
-| Paywall | The gold ring with "16:8, 16 hours, done", "Your 16:8 plan is ready", one line under it, four one-line benefits, the two plans as glass capsules (yearly preselected with its weekly price and saving), the footnote, the button, then Restore, Terms, Privacy. |
+| Paywall | The gold ring with "16:8, 16 hours, done", "Your 16:8 plan is ready", one line under it, four one-line benefits, the two plans as glass capsules (yearly preselected with its weekly price and saving), the footnote, the button, then Restore, Terms, Privacy. While prices load the capsules show redacted in place; if the App Store cannot be reached, a glass note with Try again takes their height. |
 | Timer | Glass toolbar buttons for History and Settings with today's date between them; the streak in gold; the ring filling the free height; Started and Goal (or Usual start and If you start now); plan chips; the hold button and the alert switch, or End fast and Edit start time. |
-| Fast sheet | Plan chips, Started and Ended pickers (Started only for the running fast), the length against the goal, Delete or Discard. Save is disabled with a plain reason when the times do not make sense. |
-| History | Add (log a past fast) and Done in the toolbar; three numbers, the week chart, every finished fast. Empty state: a quiet ring with a crescent, one sentence, "Log a past fast". |
+| Fast sheet | Plan chips, Started and Ended pickers (Started only for the running fast), the length against the goal, Delete or Discard (both confirm). A time in the future, an end before the start or a fast over seven days is explained right under its picker, and Save waits until it is fixed. |
+| Notification pre-prompt | Sheet on the night sky: the ring showing the moment in question (gold for the goal alert, the fasting window for the reminder), a title, one line, what is sent and when, then Allow notifications and Not now. Off state: "Notifications are off" and Open Settings. |
+| History | Add (log a past fast) and Done in the toolbar; three numbers, the week chart, every finished fast. Empty state: a quiet ring with a crescent, one sentence, "Log a past fast". A week with no fasts says so above the chart. |
 | Settings | Plan chips; reminders with a 30-minute start-time stepper; theme; subscription; about; reset data; development rows in debug builds. |
 
 ## Design decisions
@@ -100,49 +105,46 @@ The mock plans follow that pattern at the simple end: $4.99 a week, $39.99 a yea
   changes, 0.2 s for press feedback, 0.8 s for the hold. No bounce, no loops, no staggered entrances.
 - **Copy**: phase labels by time only ("Hour 12"); no claims about the body.
 
-## Run it
+## Set up in five minutes
 
-Open `LeanHours.xcodeproj` in Xcode 26, let it resolve the RevenueCat package, pick an iPhone
-simulator and run. Without a RevenueCat key the app uses the built-in paywall and a mock purchase, so
-you can walk onboarding, paywall and timer right away. In Settings, debug builds show "Load sample
-data" (two weeks of fasts, streak 6) and "Reset app" (back to the first launch).
-
-## Connect RevenueCat
-
-1. In RevenueCat create the `pro` entitlement, a default offering with `$rc_weekly` and `$rc_annual`
-   packages, and attach your App Store products (two auto-renewable subscriptions in one group).
-2. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your
-   public iOS key. Set `PaywallConfig.style` to `.revenueCat` to show the dashboard paywall instead of
-   the custom one.
-3. Test purchases on a device or with a StoreKit configuration.
-
-## Rebrand
-
-```bash
-scripts/rebrand.sh --name "Window" --bundle com.yourname.window --accent "#2F6FE0"
-```
-
-That changes the home-screen name, the bundle id and the light accent (tune the dark accent in
-`Sources/Theme/Theme.swift`). Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png`
-(1024 x 1024, no transparency) and set the support email and legal links in `Sources/Config/AppConfig.swift`.
+1. **Open it.** Double-click `LeanHours.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press Run.
+   Xcode fetches RevenueCat the first time. No key is needed: the paywall uses a built-in mock purchase,
+   so you can walk onboarding, paywall and timer right away. In Settings, debug builds show "Load sample
+   data" (two weeks of fasts, streak 6) and "Reset app" (back to the first launch).
+2. **Make it yours.** Open `Config/App.xcconfig`, the only setup file, and fill in the name, bundle id,
+   Apple team id, support email, Terms and Privacy links, and the light and dark accent. Or run:
+   ```bash
+   scripts/rebrand.sh --name "Window" --bundle com.yourname.window --accent "#2F6FE0" --accent-dark "#6B93F5" --email you@yourapp.com
+   ```
+   Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024 x 1024, no transparency).
+3. **Connect RevenueCat.** In RevenueCat create the `pro` entitlement and a default offering with
+   `$rc_weekly` and `$rc_annual` packages attached to your App Store products (two auto-renewable
+   subscriptions in one group). Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig`
+   (git-ignored) and paste your public iOS key. Set `PaywallConfig.style` to `.revenueCat` if you want the
+   paywall designed in the RevenueCat dashboard. Test purchases on a device or with a StoreKit configuration.
+4. **Change the words.** Onboarding questions, paywall copy and plans, and the notification pre-prompt are
+   in `Sources/Config/`. The fasting plans are `FastingProtocol.all` in `Sources/Features/Fasting/`.
+5. **Hand the rest to your AI tool.** Use the prompt below.
 
 ### Prompt for Claude Code or Cursor
 
 > Rebrand this fasting timer. Read README.md and AGENTS.md first.
-> 1. Run `scripts/rebrand.sh --name "<App Name>" --bundle <com.company.app> --accent "<#hex>"`.
+> 1. Fill in `Config/App.xcconfig` (name, bundle id, team, support email, links, accent), or run
+>    `scripts/rebrand.sh --name "<App Name>" --bundle <com.company.app> --accent "<#hex>" --email <address>`.
 > 2. Rewrite the copy in `Sources/Config/OnboardingConfig.swift` in the voice of `<brand>`. Keep the
 >    four steps, the question ids `experience` and `lastMeal`, and the option ids: the timer reads them.
-> 3. Rewrite the headline, subheadline and four benefits in `Sources/Config/PaywallConfig.swift`. Keep
->    the plan ids and package ids. Make no claims about health or the body.
+> 3. Rewrite the headline, subheadline and four benefits in `Sources/Config/PaywallConfig.swift`, and the
+>    pre-prompt words in `Sources/Config/NotificationsConfig.swift`. Keep the plan ids and package ids.
+>    Make no claims about health or the body.
 > 4. If the brand wants different plans, edit `FastingProtocol.all` in
 >    `Sources/Features/Fasting/FastingProtocol.swift`; everything else reads from that list.
-> 5. Set the support email and legal URLs in `Sources/Config/AppConfig.swift` and replace the app icon.
-> 6. Colors, spacing, type and motion live only in `Sources/Theme/`. Keep motion without bounce.
-> 7. Finish with `scripts/check.sh` passing with no warnings. No TODOs, placeholder text or unused code.
+> 5. Replace the app icon. Colors, spacing, type and motion live only in `Sources/Theme/`. Keep motion
+>    without bounce.
+> 6. Finish with `scripts/check.sh` passing with no warnings. No TODOs, placeholder text or unused code.
 
 ## Ship it
 
-1. Set your team in Signing & Capabilities and the bundle id you registered.
+1. Set `APP_TEAM_ID` and `APP_BUNDLE_ID` in `Config/App.xcconfig` (or pick the team in Signing & Capabilities).
 2. In App Store Connect create the app, the two subscriptions and the listing (screenshots, privacy
    policy URL, terms link in the description).
 3. Product > Archive in Xcode, then upload. Test the paywall with a Sandbox account before review.
@@ -152,28 +154,33 @@ That changes the home-screen name, the bundle id and the light accent (tune the 
 
 ```
 project.yml, LeanHours.xcodeproj   XcodeGen spec and the generated project (committed)
-Config/                            App.xcconfig (display name), Secrets.example.xcconfig (RevenueCat key)
+Config/                            App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
 Sources/
   LeanHoursApp.swift               Entry: model container, AppModel, FastingPreferences, purchases, notifications
   RootView.swift                   Onboarding, paywall, app (crossfade)
   MainView.swift, MainSheet.swift  The timer in a NavigationStack, History and Settings sheets
-  Config/                          AppConfig, OnboardingConfig, PaywallConfig and their types
+  Config/                          AppConfig (reads App.xcconfig), OnboardingConfig, PaywallConfig,
+                                   NotificationsConfig and their types
   State/                           AppModel (routing, answers, appearance), Appearance
   Purchases/                       The only code that talks to RevenueCat; mock without a key
-  Theme/                           Theme (palette, spacing, type), Motion, NightSky, PrimaryButton, ActionFooter
+  Theme/                           Theme (palette, spacing, radii, strokes, type), Motion, NightSky,
+                                   PrimaryButton, QuietButton, ActionFooter
   Data/                            Fast (SwiftData model), SampleData
   Features/Fasting/                Plans, preferences, stats (Streaks, DayHours, Totals), formatting,
-                                   FastActions, Reminders, the notification presenter, FastDraft
+                                   FastActions, Reminders and permission, the notification presenter,
+                                   FastDraft, DeletedFast (undo)
   Features/Ring/                   FastingRing and its shapes and layout
   Features/Timer/                  TimerView, the ring centre, facts, plan chips, footer, HoldButton
-  Features/Editor/                 FastEditorView (the fast sheet)
-  Features/History/                HistoryView, stats, WeekChart, rows, empty state
+  Features/Editor/                 FastEditorView (the fast sheet), field problems
+  Features/History/                HistoryView, stats, WeekChart, rows, empty state, undo bar
+  Features/Notifications/          NotificationPrompt (the pre-prompt) and its ring
   Features/Onboarding/             OnboardingView, header, dial, answers, plan build
-  Features/Paywall/                PaywallView, CustomPaywall, plan capsules, DashboardPaywall
-  Features/Settings/               SettingsView, start-time stepper
+  Features/Paywall/                PaywallView, CustomPaywall, plan capsules, skeleton, plans-unavailable
+                                   note, DashboardPaywall
+  Features/Settings/               SettingsView, start-time stepper, notifications-off note
   Resources/                       Assets (icon, accent, launch colour), Fonts (Sora), Info.plist
 scripts/check.sh                   Type-check for iOS, no simulator
-scripts/rebrand.sh                 Name, bundle id, accent
+scripts/rebrand.sh                 Fills in Config/App.xcconfig from the command line
 ```
 
 ## Checks and notes
@@ -188,10 +195,30 @@ xcodegen generate                # only after editing project.yml
   the day it ended, plus the running fast on today.
 - Settings (plan, start time, reminder switches) live in `UserDefaults` under `fasting.*`; until changed,
   each comes from the onboarding answers. "Reset data" removes them with every fast.
+### Polish pass
+
+- One setup file: `Config/App.xcconfig` feeds the bundle id, version, team, support email, links and
+  both accents through Info.plist into `AppConfig`; `Theme.accent` reads it.
+- Paywall: redacted plan capsules while prices load, "Plans did not load" with Try again at the same
+  height, so the pinned button never moves.
+- Notifications: a pre-prompt in front of every way to turn a reminder on; the iOS prompt is shown from
+  one place only (`Reminders.requestPermission`). Denied state with Open Settings; the timer stops saying
+  "You will get an alert" when iOS would not deliver it; Settings explains under the switches.
+- Hold to start: VoiceOver and Switch Control default action labelled "Start a 16-hour fast" with Voice
+  Control input labels; a short tap shows a quiet hint until the first fast; the label shortens at large
+  text sizes instead of truncating.
+- Fast sheet: each invalid time is explained under its own picker with the fix; save and delete failures
+  are said in the sheet. Deletes from History can be undone for six seconds.
+- Craft: the ring is one VoiceOver element with a per-minute reading; the start-time stepper is
+  adjustable; History rows and stats stack at accessibility sizes; solid hairlines visible in dark;
+  stray literals moved to `Theme.Stroke` and `Theme.Tint`; the primary button sits on solid dawn blue in
+  light mode and with Increase Contrast; one success haptic when a purchase or restore unlocks the app.
+
 - Untested: nothing has been run in a simulator or on a device. The Xcode build (RevenueCat package,
   asset catalog, fonts listed under `UIAppFonts`, the `LaunchBackground` launch colour), Liquid Glass
-  rendering and tint contrast, notification delivery and the hold gesture feel have not been checked
-  on screen.
+  rendering and tint contrast (in particular the selected-chip tint and the solid light-mode button),
+  the pre-prompt round trip through iOS Settings, notification delivery, the hold hint timing and the
+  hold gesture feel have not been checked on screen.
 
 ### Ideas for version two
 

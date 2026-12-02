@@ -5,6 +5,7 @@ import SwiftUI
 /// onboarding), with the same bottom inset.
 struct ActionFooter<Caption: View, Links: View>: View {
     let title: String
+    var shortTitle: String?
     var isLoading = false
     var isEnabled = true
     let action: () -> Void
@@ -14,7 +15,7 @@ struct ActionFooter<Caption: View, Links: View>: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {
             caption
-            PrimaryButton(title: title, isLoading: isLoading, isEnabled: isEnabled, action: action)
+            PrimaryButton(title: title, shortTitle: shortTitle, isLoading: isLoading, isEnabled: isEnabled, action: action)
             HStack(spacing: Theme.Spacing.xl) {
                 links
             }

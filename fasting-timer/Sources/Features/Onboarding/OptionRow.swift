@@ -31,7 +31,7 @@ struct OptionRow: View {
             .frame(minHeight: Theme.Size.optionHeight)
             .contentShape(.rect(cornerRadius: Theme.Radius.row))
             .glassEffect(
-                .regular.tint(isSelected ? Theme.accent.opacity(0.3) : nil).interactive(),
+                .regular.tint(isSelected ? Theme.accent.opacity(Theme.Tint.selected) : nil).interactive(),
                 in: .rect(cornerRadius: Theme.Radius.row)
             )
         }

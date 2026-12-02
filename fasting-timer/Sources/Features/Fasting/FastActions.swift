@@ -6,6 +6,7 @@ enum FastActions {
     static func start(plan: FastingProtocol, at date: Date = .now, context: ModelContext, preferences: FastingPreferences) async {
         let fast = Fast(protocolID: plan.id, goalHours: plan.fastHours, startedAt: date)
         context.insert(fast)
+        preferences.hasStartedFast = true
         await syncGoalAlert(active: fast, preferences: preferences)
     }
 
@@ -23,8 +24,8 @@ enum FastActions {
         await syncGoalAlert(active: active, preferences: preferences)
     }
 
-    /// Saves the editor's draft into a new or an existing fast.
-    static func save(_ draft: FastDraft, into fast: Fast?, context: ModelContext, preferences: FastingPreferences) async {
+    /// Saves the editor's draft into a new or an existing fast. False when the store refused the write.
+    static func save(_ draft: FastDraft, into fast: Fast?, context: ModelContext, preferences: FastingPreferences) async -> Bool {
         let plan = FastingProtocol.with(id: draft.protocolID)
         let target: Fast
         if let fast {
@@ -40,23 +41,43 @@ enum FastActions {
         if target.isRunning {
             await syncGoalAlert(active: target, preferences: preferences)
         }
+        return persist(context)
     }
 
-    static func delete(_ fast: Fast, context: ModelContext) {
+    /// Deletes a fast and returns a copy Undo can put back, or nil when the store refused.
+    static func delete(_ fast: Fast, context: ModelContext) -> DeletedFast? {
+        let copy = DeletedFast(fast)
         if fast.isRunning { Reminders.cancelGoal() }
         context.delete(fast)
+        return persist(context) ? copy : nil
     }
 
-    /// Settings toggle. Returns the value that now applies (false when permission was refused).
+    /// Undo for a delete. A running fast only comes back when no other fast has started since.
+    static func restore(_ deleted: DeletedFast, context: ModelContext, preferences: FastingPreferences) async {
+        if deleted.endedAt == nil {
+            let running = (try? context.fetchCount(FetchDescriptor<Fast>(predicate: #Predicate { $0.endedAt == nil }))) ?? 0
+            guard running == 0 else { return }
+        }
+        let fast = deleted.restored()
+        context.insert(fast)
+        if fast.isRunning {
+            await syncGoalAlert(active: fast, preferences: preferences)
+        }
+        _ = persist(context)
+    }
+
+    /// Turns the goal alert on or off. Never asks iOS: returns false when turning on needs
+    /// permission first, and the caller opens the pre-prompt.
     static func setGoalAlert(_ on: Bool, active: Fast?, preferences: FastingPreferences) async -> Bool {
-        if on, await !Reminders.ensurePermission() { return false }
+        if on, await Reminders.currentPermission() != .granted { return false }
         preferences.endAlert = on
         await syncGoalAlert(active: active, preferences: preferences)
         return on
     }
 
+    /// Same contract as `setGoalAlert`.
     static func setStartReminder(_ on: Bool, preferences: FastingPreferences) async -> Bool {
-        if on, await !Reminders.ensurePermission() { return false }
+        if on, await Reminders.currentPermission() != .granted { return false }
         preferences.startReminder = on
         if on {
             await Reminders.scheduleStart(hour: preferences.startHour, minute: preferences.startMinute)
@@ -82,6 +103,25 @@ enum FastActions {
         preferences.reset()
         Reminders.cancelGoal()
         Reminders.cancelStart()
+    }
+
+    @discardableResult
+    static func turnOn(_ kind: ReminderKind, active: Fast?, preferences: FastingPreferences) async -> Bool {
+        switch kind {
+        case .goalAlert: await setGoalAlert(true, active: active, preferences: preferences)
+        case .startReminder: await setStartReminder(true, preferences: preferences)
+        }
+    }
+
+    private static func persist(_ context: ModelContext) -> Bool {
+        do {
+            try context.save()
+            return true
+        } catch {
+            // Put the store back as it was, so what the screen shows matches what is saved.
+            context.rollback()
+            return false
+        }
     }
 
     private static func syncGoalAlert(active: Fast?, preferences: FastingPreferences) async {

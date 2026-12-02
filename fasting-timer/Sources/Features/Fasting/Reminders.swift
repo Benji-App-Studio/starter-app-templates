@@ -2,23 +2,29 @@ import Foundation
 import UserNotifications
 
 /// The two notifications: an alert the moment the running fast reaches its goal, and a daily nudge
-/// at the usual start time. Both are off until switched on; permission is asked only then.
+/// at the usual start time. Both are off until switched on. iOS is asked for permission only from
+/// the app's own pre-prompt (`NotificationPrompt`), never cold and never at first launch.
 enum Reminders {
     private static let goalID = "fast-goal"
     private static let startID = "fast-start-reminder"
     private static var center: UNUserNotificationCenter { .current() }
 
-    /// True when notifications are allowed. Asks only when the person has not answered yet.
-    static func ensurePermission() async -> Bool {
-        let settings = await center.notificationSettings()
-        switch settings.authorizationStatus {
-        case .authorized, .provisional, .ephemeral:
-            return true
-        case .notDetermined:
-            return (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
-        default:
-            return false
+    /// Reads the current state without asking.
+    static func currentPermission() async -> NotificationPermission {
+        switch await center.notificationSettings().authorizationStatus {
+        case .authorized, .provisional, .ephemeral: .granted
+        case .denied: .needsSettings
+        default: .notAsked
         }
+    }
+
+    /// Shows the system prompt if iOS can still ask; otherwise reports where things stand.
+    /// Only the pre-prompt's "Allow notifications" button calls this.
+    static func requestPermission() async -> NotificationPermission {
+        let current = await currentPermission()
+        guard current == .notAsked else { return current }
+        let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+        return granted ? .granted : .denied
     }
 
     /// One alert at the moment the running fast reaches its goal. Replaces any earlier one.
