@@ -1,10 +1,12 @@
 import SwiftUI
 
-/// The ring, the done count in its middle and the perfect-days chip under it.
+/// The ring, the done count in its middle and the perfect-days chip under it. With no habits yet
+/// it stays on screen as a dotted ring, so the shape of the day is there before the first key.
 struct TodayHero: View {
     let due: Int
     let done: Int
     let perfectDays: Int
+    var hasHabits = true
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
@@ -27,7 +29,7 @@ struct TodayHero: View {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Today")
-            .accessibilityValue(due == 0 ? "Nothing due" : "\(done) of \(due) habits done")
+            .accessibilityValue(due == 0 ? (hasHabits ? "Nothing due" : "No habits yet") : "\(done) of \(due) habits done")
 
             if perfectDays > 0 {
                 StreakChip(text: perfectDays == 1 ? "1 perfect day" : "\(perfectDays) perfect days")
@@ -39,6 +41,7 @@ struct TodayHero: View {
     }
 
     private var caption: String {
+        if !hasHabits { return "no habits yet" }
         if due == 0 { return "nothing due today" }
         return done == due ? "all done today" : "of \(due) today"
     }

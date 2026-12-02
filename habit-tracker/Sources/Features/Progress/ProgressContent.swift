@@ -1,10 +1,13 @@
 import SwiftUI
 
-/// Everything on Progress once there is at least one habit.
+/// Everything on Progress. With no habits the screen keeps its shape: the perfect-days number at
+/// zero, the board with its days and empty rows, the week chart's frame, and one socket that adds
+/// the first habit.
 struct ProgressContent: View {
     let habits: [Habit]
     let weeks: Int
     let onOpen: (Habit) -> Void
+    let onAdd: () -> Void
 
     var body: some View {
         let today = Date.now
@@ -21,26 +24,36 @@ struct ProgressContent: View {
                     : "Finish everything due today to start one."
             )
 
+            HabitPegboard(habits: habits, records: records, today: today)
+
             CardSection(title: "Completion by week") {
                 WeeklyBars(weeks: StreakMath.weeklyRates(records, today: today, weeks: weeks))
             }
 
-            StatRow {
-                StatTile(
-                    value: StreakMath.overallRate30(records, today: today).formatted(.percent.precision(.fractionLength(0))),
-                    label: "last 30 days"
+            if habits.isEmpty {
+                AddSocket(
+                    title: "Add your first habit",
+                    detail: "Check it off on Today and the board starts to fill",
+                    action: onAdd
                 )
-                StatTile(value: stats.reduce(0) { $0 + $1.total }.formatted(), label: "check-ins")
-                StatTile(value: (stats.map(\.bestStreak).max() ?? 0).formatted(), label: "best streak")
-            }
+            } else {
+                StatRow {
+                    StatTile(
+                        value: StreakMath.overallRate30(records, today: today).formatted(.percent.precision(.fractionLength(0))),
+                        label: "last 30 days"
+                    )
+                    StatTile(value: stats.reduce(0) { $0 + $1.total }.formatted(), label: "check-ins")
+                    StatTile(value: (stats.map(\.bestStreak).max() ?? 0).formatted(), label: "best streak")
+                }
 
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                Text("Habits")
-                    .font(Theme.Typeface.heading)
-                    .foregroundStyle(Theme.ink)
-                    .accessibilityAddTraits(.isHeader)
-                ForEach(Array(zip(habits, stats)), id: \.0.id) { habit, stat in
-                    HabitProgressRow(habit: habit, stats: stat, today: today) { onOpen(habit) }
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                    Text("Habits")
+                        .font(Theme.Typeface.heading)
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    ForEach(Array(zip(habits, stats)), id: \.0.id) { habit, stat in
+                        HabitProgressRow(habit: habit, stats: stat) { onOpen(habit) }
+                    }
                 }
             }
         }

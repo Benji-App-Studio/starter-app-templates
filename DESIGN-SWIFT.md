@@ -107,11 +107,11 @@ Each row is a direction, not a layout to copy. Keep the app's RN features and da
 
 ### Daily Dots — habit tracker (`habit-tracker`, target `DailyDots`)
 - **World**: a pegboard of dots; a wall calendar you fill in. **Character**: playful, precise, tactile.
-- **Type**: Bricolage Grotesque (display, semibold/bold); SF Rounded for body.
+- **Type**: Bricolage Grotesque (display, semibold/bold; screen titles at 40 pt); SF Rounded for body.
 - **Palette**: `#F7F6FB`, ink `#17152B`, secondary `#6E6A86`, accent violet `#5B4BDB`, streak amber `#E59A2F`. Dark: `#121120` / `#1C1A2E`, violet `#9C90FF`.
-- **Surfaces**: chunky habit tiles that feel like keys set into a board: continuous 22 pt corners, a hairline edge and a short, tight neutral shadow under them (y 2, radius 1) — physical, not floaty.
+- **Surfaces**: chunky habit tiles that feel like keys set into a board: continuous 22 pt corners, a hairline edge and a short, tight neutral shadow under them (y 2, radius 1) — physical, not floaty. Empty slots are dashed sockets a step below the board and are themselves the action; Settings groups are keys, never a stock grouped form.
 - **Navigation**: `TabView` — Today, Progress, Settings.
-- **Signature**: press and hold a tile; a ring fills over ~0.6 s with rising haptic ticks and completes with a check symbol replace (no pop). Year grid per habit on the detail screen.
+- **Signature**: press and hold a tile; a ring fills over ~0.6 s with rising haptic ticks and completes with a check symbol replace (no pop). Every key carries this week as pegs; Progress has a two-week pegboard (seated peg = done, open hole = missed, pinhole = not due). Year grid per habit on the detail screen.
 - **Onboarding**: four dots at the top are the progress and fill as you go. Questions are answered by choosing tiles in a two-column grid (tiles turn to their selected state). Plan step: your four habits laid out as a small board.
 - **Paywall**: a month of dots that fills in once, in sequence, as the one entrance; plans as two tiles side by side.
 - **Tempo**: crisp, 0.20–0.28 s.

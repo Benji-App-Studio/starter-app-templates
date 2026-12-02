@@ -1,7 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// Progress: perfect days in a row, completion by week, the headline numbers and each habit's week.
+/// Progress: perfect days in a row, the pegboard of the last two weeks, completion by week, the
+/// headline numbers and each habit's last 30 days.
 struct ProgressScreen: View {
     @Environment(AppModel.self) private var model
     @Query(sort: \Habit.createdAt) private var habits: [Habit]
@@ -15,16 +16,18 @@ struct ProgressScreen: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     ScreenHeader(title: "Progress", subtitle: subtitle)
-                    if habits.isEmpty {
-                        EmptyProgress { editor = .new }
-                    } else {
-                        ProgressContent(habits: habits, weeks: Self.weeks) { path.append($0) }
-                    }
+                    ProgressContent(
+                        habits: habits,
+                        weeks: Self.weeks,
+                        onOpen: { path.append($0) },
+                        onAdd: { editor = .new }
+                    )
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.section)
             }
             .background(Theme.background)
+            .scrollEdgeEffectStyle(.hard, for: .top)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Habit.self) { habit in
                 HabitDetailView(habit: habit)

@@ -1,38 +1,37 @@
 import SwiftUI
 
-/// The empty Today: the starter habits for the chosen focus, one tap each, or write your own.
+/// Today with no habits: the board is still there, as empty sockets. The four starters for the
+/// chosen focus sit in the sockets, one tap each, and a wide socket below writes your own.
 struct FirstHabits: View {
     let starters: [Starter]
     let onAdd: (Starter) -> Void
     let onCreate: () -> Void
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                DotsMark(filled: 0, size: Theme.Size.emptyMark)
-                Text("Your grid is empty. Add a habit and today becomes the first dot.")
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.secondary)
-            }
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                Text("Quick add")
+    var body: some View {
+        let columns = Array(
+            repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm, alignment: .top),
+            count: dynamicTypeSize.isAccessibilitySize ? 1 : 2
+        )
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                Text("Fill your board")
                     .font(Theme.Typeface.heading)
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
+                Text("Tap a socket to add the habit. Each one repeats every day.")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
                 ForEach(starters, id: \.self) { starter in
-                    StarterRow(starter: starter) { onAdd(starter) }
+                    AddSocket(title: starter.name, symbol: starter.symbol, isTile: true) { onAdd(starter) }
+                        .accessibilityLabel("Add \(starter.name)")
                 }
             }
-
-            Button(action: onCreate) {
-                Text("Write my own")
-                    .font(Theme.Typeface.button)
-                    .foregroundStyle(Theme.accent)
-                    .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButton)
-                    .background(Theme.sunken, in: .rect(cornerRadius: Theme.Radius.control))
-            }
-            .buttonStyle(PressStyle())
+            AddSocket(title: "Write my own", detail: "Any name, any days", symbol: "pencil", action: onCreate)
         }
     }
 }

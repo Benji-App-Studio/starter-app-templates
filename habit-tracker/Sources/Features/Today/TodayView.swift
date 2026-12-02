@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Today: the ring of what is due, and a board of habit keys to hold.
+/// Today: the ring of what is due, and a board of habit keys to hold, ending in an empty socket.
 struct TodayView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
@@ -24,6 +24,13 @@ struct TodayView: View {
                         AddHabitButton { editor = .new }
                     }
 
+                    TodayHero(
+                        due: due.count,
+                        done: doneCount,
+                        perfectDays: StreakMath.perfectDayStreak(records, today: today),
+                        hasHabits: !habits.isEmpty
+                    )
+
                     if habits.isEmpty {
                         FirstHabits(
                             starters: HabitStarters.starters(focus: model.answer("focus")),
@@ -31,12 +38,6 @@ struct TodayView: View {
                             onCreate: { editor = .new }
                         )
                     } else {
-                        TodayHero(
-                            due: due.count,
-                            done: doneCount,
-                            perfectDays: StreakMath.perfectDayStreak(records, today: today)
-                        )
-
                         if due.isEmpty {
                             NothingDue { editor = .new }
                         } else {
@@ -44,8 +45,10 @@ struct TodayView: View {
                                 habits: due,
                                 today: today,
                                 showsHint: showsHoldHint,
+                                remindersEnabled: model.remindersEnabled,
                                 onToggle: toggle,
-                                onOpen: { path.append($0) }
+                                onOpen: { path.append($0) },
+                                onAdd: { editor = .new }
                             )
                         }
 
@@ -68,6 +71,8 @@ struct TodayView: View {
                 .animation(Motion.step, value: nudgeTime)
             }
             .background(Theme.background)
+            // A solid edge under the status bar, so scrolled keys never sit behind the clock.
+            .scrollEdgeEffectStyle(.hard, for: .top)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Habit.self) { habit in
                 HabitDetailView(habit: habit)

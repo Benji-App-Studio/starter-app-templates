@@ -12,7 +12,10 @@ struct ScreenHeader<Trailing: View>: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(title)
                     .font(Theme.Typeface.display)
+                    .tracking(Theme.Tracking.display)
                     .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                     .accessibilityAddTraits(.isHeader)
                 if let subtitle {
                     Text(subtitle)

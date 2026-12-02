@@ -77,7 +77,23 @@ enum Theme {
         /// Space between dots on the year grid.
         static let yearGap: CGFloat = 2
         static let iconSocket: CGFloat = 40
-        static let weekDot: CGFloat = 10
+        /// The week of pegs along the bottom of a habit key.
+        static let keyPeg: CGFloat = 10
+        /// The largest peg on the Progress board; on narrow phones pegs shrink to fit 14 columns.
+        static let boardPeg: CGFloat = 14
+        /// The habit-symbol column on the Progress board.
+        static let boardSymbol: CGFloat = 24
+        /// The share of a peg an off day (not due) keeps: a pinhole in the board.
+        static let pinholeRatio: CGFloat = 0.36
+        /// An empty-socket row (add a habit) and the socket circle inside it.
+        static let socketRow: CGFloat = 64
+        static let socketCircle: CGFloat = 40
+        /// The 30-day bar in a Progress habit row.
+        static let rateBar: CGFloat = 6
+        /// A choice key in Settings (check-in time, theme).
+        static let settingsKey: CGFloat = 64
+        /// A Settings row's symbol column.
+        static let settingsSymbol: CGFloat = 28
         static let progressDot: CGFloat = 10
         static let choiceKey: CGFloat = 120
         static let planKey: CGFloat = 136
@@ -111,12 +127,21 @@ enum Theme {
         static let outline: CGFloat = 2.5
         static let timeline: CGFloat = 2
         static let gridDash: [CGFloat] = [3, 4]
+        /// Empty sockets and upcoming pegs.
         static let socketDash: [CGFloat] = [4, 4]
     }
 
     enum Shadow {
         static let radius: CGFloat = 1
         static let y: CGFloat = 2
+        /// A peg seated in the Progress board: half the key's shadow.
+        static let pegRadius: CGFloat = 0.5
+        static let pegY: CGFloat = 1
+    }
+
+    enum Tracking {
+        /// Screen titles only; small text is never tightened.
+        static let display: CGFloat = -0.6
     }
 
     enum Typeface {
@@ -127,8 +152,8 @@ enum Theme {
         static let numeral = Font.custom(bold, size: 64, relativeTo: .largeTitle)
         /// Numbers in stat tiles and rings.
         static let numeralSmall = Font.custom(bold, size: 26, relativeTo: .title2)
-        /// Screen titles.
-        static let display = Font.custom(bold, size: 34, relativeTo: .largeTitle)
+        /// Screen titles: set large and a little tight, the board's own voice.
+        static let display = Font.custom(bold, size: 40, relativeTo: .largeTitle)
         /// Onboarding and paywall titles.
         static let title = Font.custom(bold, size: 28, relativeTo: .title)
         /// Card and section headings.

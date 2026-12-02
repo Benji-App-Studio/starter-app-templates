@@ -29,14 +29,21 @@ Real prices come from your App Store Connect products through RevenueCat.
 
 - **Today**: a segmented ring with one arc per habit due today, the done count in its middle and a
   perfect-days chip under it; a board of habit keys in two columns (one at accessibility text
-  sizes); press and hold a key for 0.6 s to check it off (hold a done key to undo); tap a key to
-  open the habit; a count of habits due on other days. Until the first check-off a quiet line under
+  sizes), each carrying its streak (or, before there is one, its reminder time while reminders are on,
+  otherwise its repeat days) and
+  this week as seven pegs along the bottom; press and hold a key for 0.6 s to check it off (hold a
+  done key to undo); tap a key to open the habit. The board always ends in an empty dashed socket,
+  "Add a habit". A count of habits due on other days. Until the first check-off a quiet line under
   the board says "Press and hold a tile until its ring closes". While habits have reminder times but
-  reminders are off, a small card offers to turn them on (or can be hidden). With no habits yet: the
-  four starters for your onboarding focus, one tap each, or "Write my own".
-- **Progress**: perfect days in a row, completion per week for eight weeks as bars on a quiet grid,
-  the 30-day rate, total check-ins and best streak, and every habit with its streak and last seven
-  days as dots.
+  reminders are off, a small card offers to turn them on (or can be hidden). With no habits: the
+  ring stays as a dotted ring and the board shows four empty sockets holding the starters for your
+  onboarding focus (one tap each) and a wide "Write my own" socket.
+- **Progress**: perfect days in a row; the pegboard, a row per habit across last week and this one
+  (a peg where it was done, an open hole where a due day was missed, a pinhole where it was not due,
+  today outlined); completion per week for eight weeks as bars on a quiet grid; the 30-day rate,
+  total check-ins and best streak; every habit with its streak and its last 30 days as a bar with
+  the share printed. With no habits it keeps that shape: zero, the board with its days and three
+  empty rows, the chart's empty frame, and one "Add your first habit" socket.
 - **Habit screen**: current streak with a line on what keeps it going, a wide hold key for today,
   best streak, 30-day rate and check-ins, a year of dots (53 weeks, today outlined), the repeat
   days and reminder, edit and delete.
@@ -60,9 +67,11 @@ Real prices come from your App Store Connect products through RevenueCat.
   prices load the two plan keys stand in redacted so nothing moves; if the App Store cannot be
   reached a key-shaped "Plans did not load" message offers Try again. RevenueCat's dashboard paywall
   is one setting away.
-- **Settings**: reminders, check-in time, theme, subscription status, restore, manage subscription,
-  terms, privacy, rate, contact, version, delete all habits; in debug builds "Load sample data"
-  (five habits with months of check-ins) and "Reset app".
+- **Settings**, on the board rather than a stock form: the check-in time as four keys (Morning,
+  Midday, Evening, Night with their times) and the reminders switch under them, the theme as three
+  keys (System, Light, Dark), then groups set into keys: subscription status, restore, manage
+  subscription; terms, privacy, rate, contact, version; delete all habits; in debug builds "Load
+  sample data" (five habits with months of check-ins) and "Reset app".
 - Light and dark designed separately; Bricolage Grotesque for titles and numbers, SF Rounded for the
   rest; tabular figures; Dynamic Type (layouts switch to one column or a stack at accessibility
   sizes), VoiceOver and Reduce Motion supported.
@@ -84,13 +93,16 @@ Real prices come from your App Store Connect products through RevenueCat.
   check-ins a week). The pinned button reads Continue, then Get started.
 - **Paywall**: month of dots, headline ("Your 4 habits are ready"), check-in line, benefits, two plan
   keys, trial timeline, footnote; pinned trial line, button, and Restore / Terms / Privacy.
-- **Today**: title and date with the add key; ring hero; habit board; other-days count.
-- **Progress**: title with the habit count; perfect-days number; week bars; three stat tiles; habit
-  rows that open the habit screen.
+- **Today**: title and date with the add key; ring hero; habit board of keys with week pegs, ending
+  in the "Add a habit" socket; other-days count. Empty: dotted ring, starter sockets, "Write my own".
+- **Progress**: title with the habit count; perfect-days number; the two-week pegboard; week bars;
+  three stat tiles; habit rows with a 30-day bar that open the habit screen. Empty: the same frame
+  with empty rows and one add socket.
 - **Habit screen** (pushed from Today or Progress): streak hero, hold key, stat tiles, year of dots,
   repeat and reminder rows, delete; Edit in the toolbar.
 - **Habit editor** (sheet from Today, Progress empty state or the habit screen).
-- **Settings** (grouped form).
+- **Settings**: check-in keys and the reminders switch, theme keys, then Subscription, About, Data
+  and (debug) Development, each a group of rows set into one key.
 
 ## Design decisions
 
@@ -101,12 +113,22 @@ Real prices come from your App Store Connect products through RevenueCat.
   `#121120` with lifted surfaces `#1C1A2E` and a lighter violet `#9C90FF`; text on the accent
   flips to ink in dark because white on the lighter violet is under 4.5:1. The accent appears only
   where you act or have succeeded: done keys, the ring, the selected answer or plan.
-- **Type**: Bricolage Grotesque SemiBold and Bold for screen titles, headings and every number;
-  SF Rounded for body, labels and captions. Custom sizes use `Font.custom(_:size:relativeTo:)`
+- **Type**: Bricolage Grotesque SemiBold and Bold for screen titles (40 pt, tracked in a little),
+  headings and every number; SF Rounded for body, labels and captions. Custom sizes use `Font.custom(_:size:relativeTo:)`
   so they scale with Dynamic Type.
 - **Surfaces**: chunky keys set into a board: continuous 22 pt corners, a hairline edge and a short,
   tight neutral shadow (y 2, radius 1). A pressed key sits a point lower and loses its shadow.
-  Fields and empty sockets are a step below the surface. No glass, no gradients.
+  Fields and empty sockets are a step below the surface; an empty socket (`Features/Shared/AddSocket`)
+  has a dashed edge and is itself the action that fills it. Settings groups are keys too, not iOS
+  grouped cards. No glass, no gradients.
+- **Pegs** (`Features/Shared/Peg`, `PegState`): one drawing for a day of a habit, used on every key
+  (this week, 10 pt) and on the Progress board (two weeks, up to 14 pt, seated pegs cast half the
+  key's shadow, today outlined in amber). Done is a filled peg, a missed due day an open hole, a day
+  still to come a faint socket, a day not due a pinhole. On a done key the colors flip so the pegs
+  still read on the accent. The shapes differ, so the states never depend on color alone.
+- **Empty states keep the screen's shape**: the ring, the board and the chart frame stay on screen
+  with nothing in them, and the empty slot (a dashed socket) is the action, instead of a centred
+  drawing and a sentence.
 - **Navigation**: `TabView` with Today, Progress and Settings; the habit screen is pushed; the
   editor is a sheet.
 - **Signature interaction** (`Features/Shared/HoldToComplete.swift`): press and hold a key; the ring
@@ -197,10 +219,12 @@ Sources/
   Features/
     Habits/                calendar and streak maths: DayMath, Weekdays, ClockTime, StreakMath and its
                            value types. Foundation only.
-    Shared/                HoldToComplete (the signature interaction), HoldRing, StatTile, HeroNumber,
-                           DotsMark, StreakChip and other small pieces
-    Today/                 TodayView, TodayRing, HabitBoard, HabitTile, HoldHint, ReminderNudge, empty states
-    Progress/              ProgressScreen, WeeklyBars, WeekDots, habit rows
+    Shared/                HoldToComplete (the signature interaction), HoldRing, Peg, PegState, WeekPegs,
+                           AddSocket, StatTile, HeroNumber, DotsMark, StreakChip and other small pieces
+    Today/                 TodayView, TodayRing, HabitBoard, HabitTile, StreakLine, HoldHint, ReminderNudge,
+                           FirstHabits (the empty board), NothingDue
+    Progress/              ProgressScreen, ProgressContent, HabitPegboard, PegboardRow, WeeklyBars, habit
+                           rows with RateBar
     Detail/                HabitDetailView, HoldCard, YearGrid, schedule rows
     Editor/                HabitEditorView, SymbolGrid, RepeatPicker, field messages
     Reminders/             ReminderScheduler (UserNotifications), ReminderSetup (turn on through the
@@ -208,7 +232,8 @@ Sources/
     Onboarding/            OnboardingView, header dots, ChoiceGrid, WelcomeBoard, PlanBoard
     Paywall/               PaywallView, CustomPaywall, MonthOfDots, PlanKeys, PlansUnavailable, TrialTimeline,
                            DashboardPaywall
-    Settings/              SettingsView
+    Settings/              SettingsView, CheckinSection, CheckinKeys, AppearanceKeys, SettingsChoiceKey,
+                           SettingsGroup, SettingsHeading, SettingsLine, SettingsAboutGroup, RowArrow
   Resources/               Assets (icon, accent, launch color), Fonts (Bricolage Grotesque), Info.plist
 scripts/check.sh           type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh         fills in Config/App.xcconfig from the command line
@@ -246,8 +271,13 @@ scripts/check.sh                  # swiftc type-check for iOS 26, Swift 6, MainA
     failed saves shown in place, keyboard dismisses on scroll and Return.
   - Empty "nothing due today" gets the dots mark and an action; accessibility-size layouts for the
     board, onboarding answers, plan keys, stat tiles, presets, trial timeline, schedule and
-    progress rows; VoiceOver hears each progress row's last seven days; stronger dark hairline;
+    progress rows; VoiceOver hears each progress row's last seven days (since the interest pass, its 30-day share); stronger dark hairline;
     stray layout numbers moved into `Theme` and `Motion` (`Theme.Radius.card` now matches base).
+- **Interest pass** (Dec 2 2026): the screens stopped looking basic without changing the world.
+  Keys carry this week as pegs and their reminder time before a streak exists; the board ends in an
+  empty socket; Progress gained the two-week pegboard and 30-day bars; empty Today and Progress keep
+  their shape (dotted ring, sockets, empty board and chart frame); Settings left the stock form for
+  keys and key groups; screen titles went to 40 pt; scrolled content never shows under the clock.
 - **Untested**: nothing was built with `xcodebuild` or run in a simulator or on a device. Check
   first on a device: that a tap never fires after a completed hold, that a scroll can start on a
   key, the haptic ticks, the reminder pre-prompt → system prompt → denied → Open Settings → back

@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Daily Dots moves crisply: one smooth (critically damped) family between 0.20 and 0.28 s, with
-/// no bounce anywhere. The one exception is the hold fill, which runs linearly because it shows time.
+/// nothing overshooting. The one exception is the hold fill, which runs linearly because it shows time.
 enum Motion {
     /// Root changes: onboarding to paywall to app.
     static let screen = Animation.smooth(duration: 0.28)

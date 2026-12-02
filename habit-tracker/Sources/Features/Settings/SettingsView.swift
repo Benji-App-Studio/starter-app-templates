@@ -2,15 +2,15 @@ import StoreKit
 import SwiftData
 import SwiftUI
 
-/// Habits (reminders, check-in time), then the rows every template keeps: Theme, Status, Restore,
-/// Manage subscription, Terms, Privacy, Rate, Contact, Version; Delete all habits; and in debug
-/// builds Load sample data and Reset app.
+/// Settings on the board, not a stock form: the check-in time and the theme as keys you press,
+/// then groups set into keys for the rows every template keeps: Reminders, Status, Restore, Manage
+/// subscription, Terms, Privacy, Rate, Contact, Version; Delete all habits; and in debug builds
+/// Load sample data and Reset app.
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.scenePhase) private var scenePhase
     @State private var showsManage = false
     @State private var notice: Notice?
@@ -25,121 +25,107 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var model = model
         NavigationStack {
-            Form {
-                Section {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                     ScreenHeader(title: "Settings")
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                }
 
-                Section {
-                    Toggle(isOn: $remindersSwitch) {
-                        SettingsLabel(title: "Reminders", detail: remindersDetail, symbol: "bell.fill")
-                    }
-                    if isBlocked {
-                        Button(action: openSystemSettings) {
-                            SettingsLabel(
-                                title: "Allow notifications",
-                                detail: "Opens iOS Settings for \(AppConfig.name)",
-                                symbol: "exclamationmark.triangle.fill",
-                                isDestructive: true
-                            )
+                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                        CheckinSection(selection: $model.checkinID, time: model.checkin.formatted)
+                        SettingsGroup {
+                            SettingsLine(title: "Reminders", detail: remindersDetail, symbol: "bell.fill") {
+                                Toggle("Reminders", isOn: $remindersSwitch)
+                                    .labelsHidden()
+                                    .tint(Theme.accent)
+                            }
+                            // One element for VoiceOver: the switch, with the line under the title as its hint.
+                            .accessibilityRepresentation {
+                                Toggle("Reminders", isOn: $remindersSwitch)
+                                    .accessibilityHint(remindersDetail)
+                            }
+                            if isBlocked {
+                                Button(action: openSystemSettings) {
+                                    SettingsLine(
+                                        title: "Allow notifications",
+                                        detail: "Opens iOS Settings for \(AppConfig.name)",
+                                        symbol: "exclamationmark.triangle.fill",
+                                        isDestructive: true
+                                    ) {
+                                        RowArrow(symbol: "arrow.up.right")
+                                    }
+                                }
+                                .buttonStyle(PressStyle())
+                            }
                         }
                     }
-                    Picker(selection: $model.checkinID) {
-                        ForEach(HabitStarters.checkinTimes) { time in
-                            Text("\(time.label), \(time.formatted)").tag(time.id)
+
+                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                        SettingsHeading(title: "Theme")
+                        AppearanceKeys(selection: $model.appearance)
+                    }
+
+                    SettingsGroup(title: "Subscription") {
+                        SettingsLine(title: "Status", symbol: "checkmark.seal") {
+                            Text(model.entitled ? "Active" : "Not subscribed")
+                                .font(Theme.Typeface.label)
+                                .foregroundStyle(model.entitled ? Theme.accent : Theme.secondary)
                         }
-                    } label: {
-                        SettingsLabel(title: "Check-in time", detail: "Default reminder for new habits", symbol: "clock")
+                        .accessibilityElement(children: .combine)
+                        Button(action: restore) {
+                            SettingsLine(title: store.isWorking ? "Restoring…" : "Restore purchases", symbol: "arrow.clockwise")
+                        }
+                        .buttonStyle(PressStyle())
+                        .disabled(store.isWorking)
+                        Button { showsManage = true } label: {
+                            SettingsLine(title: "Manage subscription", symbol: "creditcard") {
+                                RowArrow(symbol: "chevron.right")
+                            }
+                        }
+                        .buttonStyle(PressStyle())
                     }
-                    .pickerStyle(.menu)
-                } header: {
-                    Text("Habits")
-                }
 
-                Section("Appearance") {
-                    Picker(selection: $model.appearance) {
-                        ForEach(Appearance.allCases) { Text($0.title).tag($0) }
-                    } label: {
-                        SettingsLabel(title: "Theme", symbol: "circle.lefthalf.filled")
-                    }
-                }
+                    SettingsAboutGroup()
 
-                Section("Subscription") {
-                    LabeledContent {
-                        Text(model.entitled ? "Active" : "Not subscribed")
-                            .foregroundStyle(model.entitled ? Theme.accent : Theme.secondary)
-                    } label: {
-                        SettingsLabel(title: "Status", symbol: "checkmark.seal")
+                    SettingsGroup(title: "Data") {
+                        Button { confirmsDeleteAll = true } label: {
+                            SettingsLine(title: "Delete all habits", symbol: "trash", isDestructive: true)
+                        }
+                        .buttonStyle(PressStyle())
+                        .confirmationDialog("Delete all habits?", isPresented: $confirmsDeleteAll, titleVisibility: .visible) {
+                            Button("Delete all", role: .destructive, action: deleteAll)
+                        } message: {
+                            Text("Every habit and check-in is removed. This cannot be undone.")
+                        }
                     }
-                    Button(action: restore) {
-                        SettingsLabel(title: store.isWorking ? "Restoring…" : "Restore purchases", symbol: "arrow.clockwise")
-                    }
-                    .disabled(store.isWorking)
-                    Button { showsManage = true } label: {
-                        SettingsLabel(title: "Manage subscription", symbol: "creditcard")
-                    }
-                }
 
-                Section("About") {
-                    Button { openURL(AppConfig.termsURL) } label: {
-                        SettingsLabel(title: "Terms of use", symbol: "doc.text")
+                    #if DEBUG
+                    SettingsGroup(title: "Development") {
+                        Button { confirmsSample = true } label: {
+                            SettingsLine(title: "Load sample data", symbol: "square.grid.3x3.fill")
+                        }
+                        .buttonStyle(PressStyle())
+                        .confirmationDialog("Load sample data?", isPresented: $confirmsSample, titleVisibility: .visible) {
+                            Button("Load", action: loadSample)
+                        } message: {
+                            Text("Replaces your habits with five sample habits and a few months of check-ins.")
+                        }
+                        Button { confirmsReset = true } label: {
+                            SettingsLine(title: "Reset app", symbol: "arrow.counterclockwise", isDestructive: true)
+                        }
+                        .buttonStyle(PressStyle())
+                        .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                            Button("Reset", role: .destructive, action: resetApp)
+                        } message: {
+                            Text("Clears onboarding, the mock subscription, reminders and all habits.")
+                        }
                     }
-                    Button { openURL(AppConfig.privacyURL) } label: {
-                        SettingsLabel(title: "Privacy policy", symbol: "hand.raised")
-                    }
-                    Button { requestReview() } label: {
-                        SettingsLabel(title: "Rate the app", symbol: "star")
-                    }
-                    Button { if let url = AppConfig.contactURL { openURL(url) } } label: {
-                        SettingsLabel(title: "Contact us", symbol: "envelope")
-                    }
-                    LabeledContent {
-                        Text("\(AppConfig.version) (\(AppConfig.build))")
-                            .foregroundStyle(Theme.secondary)
-                    } label: {
-                        SettingsLabel(title: "Version", symbol: "info.circle")
-                    }
+                    #endif
                 }
-
-                Section("Data") {
-                    Button(role: .destructive) { confirmsDeleteAll = true } label: {
-                        SettingsLabel(title: "Delete all habits", symbol: "trash", isDestructive: true)
-                    }
-                    .confirmationDialog("Delete all habits?", isPresented: $confirmsDeleteAll, titleVisibility: .visible) {
-                        Button("Delete all", role: .destructive, action: deleteAll)
-                    } message: {
-                        Text("Every habit and check-in is removed. This cannot be undone.")
-                    }
-                }
-
-                #if DEBUG
-                Section("Development") {
-                    Button { confirmsSample = true } label: {
-                        SettingsLabel(title: "Load sample data", symbol: "square.grid.3x3.fill")
-                    }
-                    .confirmationDialog("Load sample data?", isPresented: $confirmsSample, titleVisibility: .visible) {
-                        Button("Load", action: loadSample)
-                    } message: {
-                        Text("Replaces your habits with five sample habits and a few months of check-ins.")
-                    }
-                    Button(role: .destructive) { confirmsReset = true } label: {
-                        SettingsLabel(title: "Reset app", symbol: "arrow.counterclockwise", isDestructive: true)
-                    }
-                    .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
-                        Button("Reset", role: .destructive, action: resetApp)
-                    } message: {
-                        Text("Clears onboarding, the mock subscription, reminders and all habits.")
-                    }
-                }
-                #endif
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.bottom, Theme.Spacing.section)
+                .animation(Motion.step, value: isBlocked)
             }
-            .font(Theme.Typeface.body)
-            .foregroundStyle(Theme.ink)
-            .textCase(nil)
-            .scrollContentBackground(.hidden)
             .background(Theme.background)
+            .scrollEdgeEffectStyle(.hard, for: .top)
             .toolbar(.hidden, for: .navigationBar)
             .manageSubscriptionsSheet(isPresented: $showsManage)
             .noticeAlert($notice)

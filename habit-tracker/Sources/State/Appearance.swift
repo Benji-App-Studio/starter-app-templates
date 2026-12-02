@@ -13,6 +13,15 @@ enum Appearance: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The symbol on its Settings key.
+    var symbol: String {
+        switch self {
+        case .system: "circle.lefthalf.filled"
+        case .light: "sun.max.fill"
+        case .dark: "moon.fill"
+        }
+    }
+
     var colorScheme: ColorScheme? {
         switch self {
         case .system: nil
