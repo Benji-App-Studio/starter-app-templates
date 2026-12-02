@@ -1,0 +1,48 @@
+import Foundation
+
+/// The 40 built-in exercises. Custom ones are added by the user and live in SwiftData.
+/// Ids are stable slugs: starter routines, sample data and logged sets point at them.
+enum ExerciseLibrary {
+    static let all: [LibraryExercise] = [
+        LibraryExercise(id: "bench-press", name: "Bench Press", muscle: .chest),
+        LibraryExercise(id: "incline-bench-press", name: "Incline Bench Press", muscle: .chest),
+        LibraryExercise(id: "incline-dumbbell-press", name: "Incline Dumbbell Press", muscle: .chest),
+        LibraryExercise(id: "dumbbell-press", name: "Dumbbell Bench Press", muscle: .chest),
+        LibraryExercise(id: "chest-fly", name: "Chest Fly", muscle: .chest),
+        LibraryExercise(id: "push-up", name: "Push-Up", muscle: .chest),
+        LibraryExercise(id: "dip", name: "Dip", muscle: .chest),
+        LibraryExercise(id: "deadlift", name: "Deadlift", muscle: .back),
+        LibraryExercise(id: "barbell-row", name: "Barbell Row", muscle: .back),
+        LibraryExercise(id: "pull-up", name: "Pull-Up", muscle: .back),
+        LibraryExercise(id: "lat-pulldown", name: "Lat Pulldown", muscle: .back),
+        LibraryExercise(id: "seated-cable-row", name: "Seated Cable Row", muscle: .back),
+        LibraryExercise(id: "dumbbell-row", name: "Dumbbell Row", muscle: .back),
+        LibraryExercise(id: "face-pull", name: "Face Pull", muscle: .back),
+        LibraryExercise(id: "overhead-press", name: "Overhead Press", muscle: .shoulders),
+        LibraryExercise(id: "dumbbell-shoulder-press", name: "Dumbbell Shoulder Press", muscle: .shoulders),
+        LibraryExercise(id: "lateral-raise", name: "Lateral Raise", muscle: .shoulders),
+        LibraryExercise(id: "rear-delt-fly", name: "Rear Delt Fly", muscle: .shoulders),
+        LibraryExercise(id: "arnold-press", name: "Arnold Press", muscle: .shoulders),
+        LibraryExercise(id: "biceps-curl", name: "Biceps Curl", muscle: .arms),
+        LibraryExercise(id: "hammer-curl", name: "Hammer Curl", muscle: .arms),
+        LibraryExercise(id: "preacher-curl", name: "Preacher Curl", muscle: .arms),
+        LibraryExercise(id: "triceps-pushdown", name: "Triceps Pushdown", muscle: .arms),
+        LibraryExercise(id: "skull-crusher", name: "Skull Crusher", muscle: .arms),
+        LibraryExercise(id: "overhead-triceps-extension", name: "Overhead Triceps Extension", muscle: .arms),
+        LibraryExercise(id: "squat", name: "Back Squat", muscle: .legs),
+        LibraryExercise(id: "front-squat", name: "Front Squat", muscle: .legs),
+        LibraryExercise(id: "romanian-deadlift", name: "Romanian Deadlift", muscle: .legs),
+        LibraryExercise(id: "leg-press", name: "Leg Press", muscle: .legs),
+        LibraryExercise(id: "bulgarian-split-squat", name: "Bulgarian Split Squat", muscle: .legs),
+        LibraryExercise(id: "lunge", name: "Lunge", muscle: .legs),
+        LibraryExercise(id: "leg-curl", name: "Leg Curl", muscle: .legs),
+        LibraryExercise(id: "leg-extension", name: "Leg Extension", muscle: .legs),
+        LibraryExercise(id: "hip-thrust", name: "Hip Thrust", muscle: .legs),
+        LibraryExercise(id: "calf-raise", name: "Calf Raise", muscle: .legs),
+        LibraryExercise(id: "plank", name: "Plank", muscle: .core),
+        LibraryExercise(id: "hanging-knee-raise", name: "Hanging Knee Raise", muscle: .core),
+        LibraryExercise(id: "cable-crunch", name: "Cable Crunch", muscle: .core),
+        LibraryExercise(id: "ab-wheel", name: "Ab Wheel Rollout", muscle: .core),
+        LibraryExercise(id: "russian-twist", name: "Russian Twist", muscle: .core),
+    ]
+}

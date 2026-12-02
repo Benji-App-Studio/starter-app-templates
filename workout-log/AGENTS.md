@@ -1,42 +1,51 @@
 # Notes for AI coding agents
 
-This is an Expo (SDK 58) + Expo Router + TypeScript app: a strength workout log. Read `README.md`
-first, then `DESIGN-NOTES.md` (palette, type, the set-table interaction), then the rules in
-`../CONTRACT.md` if this app lives inside the templates repo.
+Setlog is a native SwiftUI workout log: iOS 26, Swift 6 with MainActor default isolation, SwiftData,
+StoreKit via RevenueCat. Read `README.md`, then `../DESIGN-SWIFT.md` (section 1 and the Setlog entry
+in section 3) if this app lives in the templates repo.
 
 ## Commands
 
 ```bash
-npx expo install <package>   # always, instead of npm install <package>: picks the SDK-compatible version
-npx expo start               # dev server (press i for the iOS simulator)
-npx tsc --noEmit             # typecheck; must be clean before you finish
-npx expo-doctor              # dependency and config check; must have no errors
-npx expo export --platform ios   # proves the app bundles
+scripts/check.sh                 # type-check every Swift file; must pass with zero warnings
+xcodegen generate                # only after editing project.yml or adding/renaming files
 ```
+
+Do not boot simulators from scripts. The owner runs the app.
 
 ## Where things live
 
-- `app/` is routes only. Each file is a screen or a layout; keep them thin and put the
-  real code in `src/features/<feature>/`.
-- `src/config/` holds the copy and options a non-coder edits: onboarding steps, paywall
-  text and plans, support email and legal links.
-- `src/theme/theme.ts` is the only place for colors, fonts, spacing, radii and type styles.
-  Use `useTheme()`; never hard-code a color in a screen. Numbers that change use a `numeral*`
-  variant (tabular figures); icons go through `src/components/Icon.tsx` (SF Symbols + fallback).
-- `src/components/` are the shared building blocks. Reuse them before writing new ones.
-  Lay screens out with `Stack` / `Row` / `Fill` / `Section` / `Group` from `Layout.tsx`: spacing
-  between siblings comes from `gap` with a `theme.spacing` key, never from margins or raw numbers.
-- `src/db/` is the SQLite layer: `migrations.ts` (append, never edit) and one file per table.
-  Weights are stored in kilograms; convert with `src/features/workout/format.ts`.
-- Motion is reanimated springs; every animated component checks `useReducedMotion()`.
-- `src/purchases/` is the only module that talks to RevenueCat. Screens call
-  `getEntitlement()`, `purchase()`, `restore()`.
-- `src/state/appState.ts` is the tiny persisted store the root layout routes on.
+- `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans, the
+  starter plans per experience, the 40 built-in exercises, rest and goal options, links.
+- `Sources/Features/Training/` is the maths: Monday-first weeks (`DateMath`), every printed number
+  and date (`Formats`), and `RecordMath` (the personal-record rule, "last time", records, sessions).
+  Keep SwiftUI out of it.
+- `Sources/Data/` holds the SwiftData models, `ExerciseIndex` (built-in plus custom exercises),
+  `WorkoutActions` and `RoutineActions` (every write), `StarterSeeder` and the development sample data.
+- `Sources/Features/Workout/` is the signature: the live set table (`SetRowView`, `Scrubber`,
+  `ScrubGesture`, `CheckCell`) and the rest timer (`RestTimer`, `RestPanel`, `DrainBar`).
+- `Sources/Theme/` is the only place for colors, spacing, radii, sizes, type and motion, plus the
+  table surface (`TablePanel`, `TableDivider`, `TableSectionHeader`), `ActionDock` and the buttons.
+- `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
+- `Sources/State/AppModel.swift` holds what the root view routes on, the onboarding answers and the
+  training preferences (units, rest seconds, weekly goal, seeded flag). Routines and workouts go in
+  SwiftData. `Navigator` holds the tab and whether the workout cover is up.
+- `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
 
 ## Rules
 
-- Expo APIs change every release. Check `node_modules/<package>/build/*.d.ts` or
-  https://docs.expo.dev/versions/v58.0.0/ rather than memory.
-- `ios/` and `android/` are generated. Configure native behaviour in `app.json`.
-- RevenueCat needs a development build (`npx expo run:ios`); Expo Go uses the mock paywall.
-- No TODO comments, placeholder text, or unused code in finished work.
+- Change the record rule only in `RecordMath.personalRecords`; the live badge, the commit haptic and
+  the saved flag all read it.
+- Weights are stored in kilograms; convert with `WeightUnit` at the edges only.
+- SwiftData relationships are unordered: read sets through `Workout.orderedSets` and entries through
+  `Routine.orderedEntries`; routines sort by `order`.
+- Leave a screen before deleting the model it shows (see `WorkoutDetailView.delete`), and bump
+  `AppModel.dataGeneration` before bulk deletes so open stacks pop.
+- Onboarding and the paywall both pin `ActionDock` with `safeAreaInset(edge: .bottom)`, so their
+  buttons sit at the same height. Put anything of variable height above the button, never below.
+- Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
+  no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file.
+- Motion has no bounce and nothing pops or scales. Use the curves in `Theme/Motion.swift` and respect
+  Reduce Motion. No looping animation.
+- The paywall stays hard: no close button, no skip.
+- No TODO comments, placeholder text or unused code in finished work.
