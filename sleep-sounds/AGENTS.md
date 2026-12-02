@@ -1,46 +1,39 @@
 # Notes for AI coding agents
 
-This is an Expo (SDK 58) + Expo Router + TypeScript app: Nightmix, a sleep-sounds mixer. Read
-`README.md` and `DESIGN-NOTES.md` first, then the rules in `../CONTRACT.md` and `the design notes` if
-this app lives inside the templates repo.
+Nightmix, a native SwiftUI sleep-sounds mixer: iOS 26, Swift 6 with MainActor default isolation,
+SwiftData, AVFoundation, StoreKit via RevenueCat. Read `README.md`, then `../DESIGN-SWIFT.md` if this
+app lives in the templates repo.
 
 ## Commands
 
 ```bash
-npx expo install <package>   # always, instead of npm install <package>: picks the SDK-compatible version
-npx expo run:ios             # development build (needed for audio in the background and RevenueCat)
-npx tsc --noEmit             # typecheck; must be clean before you finish
-npx expo-doctor              # dependency and config check; must have no errors
-npx expo export --platform ios   # proves the app bundles
-scripts/make-sounds.sh assets/sounds   # regenerate the eight loops with ffmpeg
+scripts/check.sh                              # type-check every Swift file; must pass before you finish
+xcodegen generate                             # only after editing project.yml (targets, packages, Info.plist keys)
+scripts/make-sounds.sh Sources/Resources/Sounds   # regenerate the eight loops with ffmpeg
 ```
+
+Do not boot simulators from scripts. The owner runs the app.
 
 ## Where things live
 
-- `app/` is routes only. Each file is a screen or a layout; keep them thin and put the
-  real code in `src/features/<feature>/`. `timer.tsx` and `save-mix.tsx` are form sheets.
-- `src/features/mixer/engine.ts` is the only place that touches `expo-audio`: one looping player
-  per sound in the mix, the sleep timer on wall-clock time, the fade-out, and the night logged to
-  `sessions` when the mix stops. Screens read it with `useMixer()` and call `mixer.*`.
-- `src/features/mixer/plan.ts` turns the onboarding answers into the first mix and timer. The
-  onboarding closing step, the paywall and the mixer's first launch all use it.
-- `src/config/` holds the copy and options a non-coder edits: onboarding steps, paywall
-  text and plans, support email and legal links.
-- `src/theme/theme.ts` is the only place for colors, fonts, spacing, radii and type styles.
-  Use `useTheme()`; never hard-code a color in a screen. Sound tints live in `sounds.ts`.
-- `src/components/` are the shared building blocks. `Icon` maps meaning names to SF Symbols
-  (iOS) and Ionicons (Android); add new icons to `icons.ts`, never import an icon set in a screen.
-- `src/db/` is the SQLite layer: `migrations.ts` (append, never edit) and one file per table.
-- `src/purchases/` is the only module that talks to RevenueCat. Screens call
-  `getEntitlement()`, `purchase()`, `restore()`.
-- `src/state/appState.ts` is the tiny persisted store the root layout routes on, plus the
-  default timer and fade length.
+- `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans, links.
+- `Sources/Theme/` is the only place for colors, spacing, radii, sizes, type and motion.
+- `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
+- `Sources/State/AppModel.swift` holds what the root view routes on, plus the default timer, the
+  fade-out length, the appearance (dark by default) and the selected tab. Feature data is SwiftData.
+- `Sources/Features/Mixer/Mixer.swift` is the only code that touches AVFoundation: one looping player
+  per sound, the timer on wall-clock time, the fade-out, and the night logged when the mix stops.
+- `Sources/Features/Mixer/NightPlanner.swift` turns the onboarding answers into the first mix and
+  timer; the onboarding, the paywall and the mixer's first open all use it. Its ids must match
+  `OnboardingConfig`.
+- `Sources/Features/Shared/NightMesh.swift` is the app's one ambient loop. Do not add others.
+- `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
 
 ## Rules
 
-- Expo APIs change every release. Check `node_modules/<package>/build/*.d.ts` or
-  https://docs.expo.dev/versions/v58.0.0/ rather than memory.
-- `ios/` and `android/` are generated. Configure native behaviour in `app.json`.
-- Animations use Reanimated springs and gestures use Gesture Handler; respect
-  `useReducedMotion()`. Haptics on the commit moment only.
-- No TODO comments, placeholder text, or unused code in finished work.
+- Modern SwiftUI only: `foregroundStyle`, `Tab`, `@Observable`, no `AnyView`, no `DispatchQueue`,
+  no `Binding(get:set:)` in bodies. One type per file, folders by feature.
+- Types used by SwiftData models or `Shape`s are `nonisolated` (the project is MainActor by default).
+- Motion is slow and has no bounce. Use the curves in `Theme/Motion.swift` and respect Reduce Motion.
+- The paywall stays hard: no close button, no skip.
+- No TODO comments, placeholder text or unused code in finished work.
