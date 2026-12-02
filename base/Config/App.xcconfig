@@ -1,0 +1,6 @@
+// Build settings a buyer edits. The RevenueCat key goes in Secrets.xcconfig (git-ignored),
+// copied from Secrets.example.xcconfig. With no key the app uses the built-in mock purchase.
+APP_DISPLAY_NAME = Starter App
+REVENUECAT_API_KEY =
+
+#include? "Secrets.xcconfig"
