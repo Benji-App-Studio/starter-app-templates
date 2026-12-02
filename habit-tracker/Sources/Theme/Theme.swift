@@ -148,7 +148,7 @@ extension Color {
     /// A color that follows the light/dark appearance. Hex values as 0xRRGGBB, with an optional
     /// opacity per appearance.
     init(light: UInt32, dark: UInt32, lightOpacity: Double = 1, darkOpacity: Double = 1) {
-        self.init(uiColor: UIColor { traits in
+        self.init(uiColor: UIColor { @Sendable traits in
             traits.userInterfaceStyle == .dark
                 ? UIColor(rgb: dark, alpha: darkOpacity)
                 : UIColor(rgb: light, alpha: lightOpacity)
@@ -157,7 +157,7 @@ extension Color {
 }
 
 private extension UIColor {
-    convenience init(rgb: UInt32, alpha: Double) {
+    nonisolated convenience init(rgb: UInt32, alpha: Double) {
         self.init(
             red: CGFloat((rgb >> 16) & 0xFF) / 255,
             green: CGFloat((rgb >> 8) & 0xFF) / 255,

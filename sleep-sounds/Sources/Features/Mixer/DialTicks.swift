@@ -8,7 +8,7 @@ nonisolated struct DialTicks: Shape {
     /// How long each tick is (`Theme.Size.tickLengthMajor` / `tickLengthMinor`).
     var length: CGFloat
 
-    func path(in rect: CGRect) -> Path {
+    nonisolated func path(in rect: CGRect) -> Path {
         var path = Path()
         let center = CGPoint(x: rect.midX, y: rect.midY)
         let outer = min(rect.width, rect.height) / 2 - inset

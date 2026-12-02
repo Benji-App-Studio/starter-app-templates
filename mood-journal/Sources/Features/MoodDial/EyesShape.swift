@@ -5,7 +5,7 @@ import SwiftUI
 nonisolated struct EyesShape: Shape {
     var progress: Double
 
-    func path(in rect: CGRect) -> Path {
+    nonisolated func path(in rect: CGRect) -> Path {
         let scale = rect.width / FaceMetrics.box
         let heights = FaceMetrics.eyeHeights
         let height = progress < 0.6

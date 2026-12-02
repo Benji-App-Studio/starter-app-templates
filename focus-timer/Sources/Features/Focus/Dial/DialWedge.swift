@@ -5,7 +5,7 @@ import SwiftUI
 nonisolated struct DialWedge: Shape {
     var degrees: Double
 
-    func path(in rect: CGRect) -> Path {
+    nonisolated func path(in rect: CGRect) -> Path {
         let center = CGPoint(x: rect.midX, y: rect.midY)
         let radius = min(rect.width, rect.height) / 2
         var path = Path()

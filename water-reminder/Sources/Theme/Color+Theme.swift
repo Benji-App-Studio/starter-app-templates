@@ -3,14 +3,14 @@ import SwiftUI
 extension Color {
     /// A color that follows the light/dark appearance. Hex values as 0xRRGGBB.
     init(light: UInt32, dark: UInt32) {
-        self.init(uiColor: UIColor { traits in
+        self.init(uiColor: UIColor { @Sendable traits in
             UIColor(rgb: traits.userInterfaceStyle == .dark ? dark : light)
         })
     }
 }
 
 private extension UIColor {
-    convenience init(rgb: UInt32) {
+    nonisolated convenience init(rgb: UInt32) {
         self.init(
             red: CGFloat((rgb >> 16) & 0xFF) / 255,
             green: CGFloat((rgb >> 8) & 0xFF) / 255,

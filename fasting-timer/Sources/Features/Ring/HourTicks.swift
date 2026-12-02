@@ -12,7 +12,7 @@ nonisolated struct HourTicks: Shape {
     @AnimatableIgnored var lit: Bool
     @AnimatableIgnored var major: Bool
 
-    func path(in rect: CGRect) -> Path {
+    nonisolated func path(in rect: CGRect) -> Path {
         let ring = RingGeometry(in: rect, stroke: stroke)
         var path = Path()
         guard count > 0 else { return path }

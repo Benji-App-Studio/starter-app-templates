@@ -8,7 +8,7 @@ nonisolated struct RingArc: Shape {
     var length: Double
     @AnimatableIgnored var stroke: CGFloat
 
-    func path(in rect: CGRect) -> Path {
+    nonisolated func path(in rect: CGRect) -> Path {
         let ring = RingGeometry(in: rect, stroke: stroke)
         var path = Path()
         guard length > 0.0005 else { return path }

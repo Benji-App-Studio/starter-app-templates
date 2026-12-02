@@ -4,7 +4,7 @@ import SwiftUI
 nonisolated struct DialArc: Shape {
     let geometry: DialGeometry
 
-    func path(in rect: CGRect) -> Path {
+    nonisolated func path(in rect: CGRect) -> Path {
         var path = Path()
         path.addArc(
             center: geometry.center,

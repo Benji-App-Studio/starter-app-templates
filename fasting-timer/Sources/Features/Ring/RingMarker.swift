@@ -5,7 +5,7 @@ nonisolated struct RingMarker: Shape {
     var position: Double = 0
     var stroke: CGFloat
 
-    func path(in rect: CGRect) -> Path {
+    nonisolated func path(in rect: CGRect) -> Path {
         let ring = RingGeometry(in: rect, stroke: stroke)
         let point = ring.point(at: position, radius: ring.radius)
         let size = stroke + Theme.Ring.markerBorder * 2

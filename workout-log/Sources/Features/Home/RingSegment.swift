@@ -7,7 +7,7 @@ nonisolated struct RingSegment: Shape {
     /// Degrees left empty between neighbouring arcs, before the round caps.
     let gap: Double
 
-    func path(in rect: CGRect) -> Path {
+    nonisolated func path(in rect: CGRect) -> Path {
         let span = 360.0 / Double(count)
         let start = Double(index) * span + gap / 2 - 90
         let end = Double(index + 1) * span - gap / 2 - 90

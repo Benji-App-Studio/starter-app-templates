@@ -6,7 +6,7 @@ import SwiftUI
 nonisolated struct MouthShape: Shape {
     var progress: Double
 
-    func path(in rect: CGRect) -> Path {
+    nonisolated func path(in rect: CGRect) -> Path {
         let scale = rect.width / FaceMetrics.box
         let curve = FaceMetrics.mouthCurve * (progress * 2 - 1)
         let y = FaceMetrics.mouthYLow + (FaceMetrics.mouthYHigh - FaceMetrics.mouthYLow) * progress
