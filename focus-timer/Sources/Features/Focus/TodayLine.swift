@@ -7,19 +7,18 @@ struct TodayLine: View {
     let streak: Int
 
     var body: some View {
-        HStack(alignment: .center, spacing: Theme.Spacing.md) {
+        AdaptiveStack(rowSpacing: Theme.Spacing.md) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 Text("Today")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
-                HStack(spacing: Theme.Spacing.xs) {
+                AdaptiveStack(rowSpacing: Theme.Spacing.xs) {
                     GoalDots(goal: goal, done: today.sessions)
                     Text("\(today.sessions) of \(goal), \(TimeFormat.minutes(today.minutes))")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
                         .monospacedDigit()
-                        .lineLimit(1)
-                        .contentTransition(.numericText(value: Double(today.sessions)))
+                        .numericTransition(Double(today.sessions))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

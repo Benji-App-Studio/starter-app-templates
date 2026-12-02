@@ -17,13 +17,18 @@ enum Motion {
     static let build = Animation.spring(duration: 1.2, bounce: 0)
     /// How long the plan step shows its build before the plan appears.
     static let buildPause: Duration = .milliseconds(1300)
+    /// How long Undo stays after a session is deleted.
+    static let undoWindow: Duration = .seconds(6)
+
+    /// How far new content rises as it fades in (the design limit is 12 pt).
+    static let rise: CGFloat = 10
 
     /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
         reduceMotion
             ? .opacity
             : .asymmetric(
-                insertion: .opacity.combined(with: .offset(y: 10)),
+                insertion: .opacity.combined(with: .offset(y: rise)),
                 removal: .opacity
             )
     }

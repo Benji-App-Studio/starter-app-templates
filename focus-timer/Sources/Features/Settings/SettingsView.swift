@@ -14,7 +14,11 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showsManage = false
+    /// Read on appear and on return to the app, so the note under the alerts switch stays true.
+    @State private var permission: AlertPermission?
+    @State private var offersAlerts = false
     @State private var notice: Notice?
     @State private var confirmsDelete = false
     @State private var confirmsReset = false
@@ -39,6 +43,10 @@ struct SettingsView: View {
                     }
                 } header: {
                     Text("Focus")
+                } footer: {
+                    if permission == .needsSettings {
+                        AlertsOffNote(onOpenSettings: openSystemSettings)
+                    }
                 }
                 .listRowBackground(Theme.raised)
 
@@ -97,10 +105,18 @@ struct SettingsView: View {
             .navigationTitle("Settings")
             .manageSubscriptionsSheet(isPresented: $showsManage)
             .noticeAlert($notice)
+            .sensoryFeedback(.selection, trigger: preferences.focusMinutes)
+            .sensoryFeedback(.selection, trigger: preferences.breakMinutes)
+            .sensoryFeedback(.selection, trigger: preferences.dailyGoal)
             .onChange(of: preferences.alerts) { _, isOn in
-                if isOn { Task { await enableAlerts() } }
+                if isOn { Task { await confirmAlerts() } }
             }
-            .task { await recheckAlerts() }
+            .sheet(isPresented: $offersAlerts, onDismiss: refreshAlerts) {
+                AlertsPrompt()
+            }
+            .task(id: scenePhase) {
+                if scenePhase == .active { await recheckAlerts() }
+            }
         }
     }
 
@@ -113,32 +129,45 @@ struct SettingsView: View {
         Task { notice = await store.restore() }
     }
 
-    /// Asks for permission the moment the switch is turned on. If it was declined before, iOS
-    /// never asks again, so the system Settings open instead.
-    private func enableAlerts() async {
-        switch await SessionAlerts.requestPermission() {
-        case .granted:
-            break
-        case .denied:
-            preferences.alerts = false
-            notice = Notice(title: "Alerts are off", message: "Allow notifications for this app in iOS Settings to hear when the dial runs out.")
-        case .needsSettings:
-            preferences.alerts = false
-            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-        }
+    /// The switch only stays on with permission. Without it, the switch goes back off and the app's
+    /// own pre-prompt explains the alerts before iOS asks (or points to Settings if iOS will not).
+    private func confirmAlerts() async {
+        let current = await SessionAlerts.currentPermission()
+        permission = current
+        guard current != .granted else { return }
+        preferences.alerts = false
+        offersAlerts = true
+    }
+
+    private func refreshAlerts() {
+        Task { await recheckAlerts() }
     }
 
     /// Permission can be revoked in iOS Settings; show the switch off in that case.
     private func recheckAlerts() async {
-        if preferences.alerts, await !SessionAlerts.isAuthorized() {
+        let current = await SessionAlerts.currentPermission()
+        permission = current
+        if preferences.alerts, current != .granted {
             preferences.alerts = false
         }
     }
 
+    private func openSystemSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+    }
+
     private func deleteAllSessions() {
         timer.stop()
-        try? context.delete(model: FocusSession.self)
-        try? context.save()
+        do {
+            try context.delete(model: FocusSession.self)
+            try context.save()
+        } catch {
+            context.rollback()
+            notice = Notice(
+                title: "Sessions not deleted",
+                message: "Your iPhone could not update your history, so nothing was removed. Try again in a moment."
+            )
+        }
     }
 
     private func loadSampleData() {

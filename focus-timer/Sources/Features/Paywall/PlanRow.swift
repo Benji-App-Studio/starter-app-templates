@@ -6,6 +6,10 @@ struct PlanRow: View {
     let savingsPercent: Int?
     let isSelected: Bool
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// At accessibility sizes the saving moves under the price so the name and price keep the width.
+    private var savingInline: Bool { dynamicTypeSize.isAccessibilitySize }
 
     private var detail: String {
         let price = "\(plan.displayPrice) a \(plan.period)"
@@ -25,14 +29,14 @@ struct PlanRow: View {
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
                         .monospacedDigit()
+                    if let savingsPercent, savingInline {
+                        PlanSaving(percent: savingsPercent)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .multilineTextAlignment(.leading)
-                if let savingsPercent {
-                    Text("Save \(savingsPercent)%")
-                        .font(Theme.Typeface.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.breakTone)
-                        .monospacedDigit()
+                if let savingsPercent, !savingInline {
+                    PlanSaving(percent: savingsPercent)
                         .fixedSize()
                 }
             }

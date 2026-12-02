@@ -7,7 +7,7 @@ struct PaywallHero: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            DialView(minutes: Double(minutes), accessibilityText: "Your dial, set to \(minutes) minutes") {
+            DialView(minutes: Double(minutes), spokenLabel: "Your dial", spokenValue: TimeFormat.spokenMinutes(minutes)) {
                 DialReading(number: "\(minutes)", caption: "minutes")
             }
             .frame(width: Theme.Size.paywallDial, height: Theme.Size.paywallDial)

@@ -9,6 +9,8 @@ struct PaywallFooter: View {
     let onPurchase: () -> Void
     let onRestore: () -> Void
 
+    private static let linkFont = Theme.Typeface.caption.weight(.medium)
+
     private var ctaTitle: String {
         guard let plan else { return "Continue" }
         if let days = plan.trialDays { return "Start my \(days)-day free trial" }
@@ -28,13 +30,15 @@ struct PaywallFooter: View {
                 .multilineTextAlignment(.center)
                 .padding(.bottom, Theme.Spacing.sm)
             PrimaryButton(title: ctaTitle, isLoading: store.isWorking, isEnabled: plan != nil, action: onPurchase)
-            HStack(spacing: Theme.Spacing.xl) {
-                Button("Restore", action: onRestore)
-                Button("Terms") { openURL(AppConfig.termsURL) }
-                Button("Privacy") { openURL(AppConfig.privacyURL) }
+            // One row at every text size, so the button sits exactly where onboarding's did; at the
+            // largest sizes the three links shrink a little rather than wrap.
+            HStack(spacing: Theme.Spacing.xs) {
+                TextAction(title: "Restore", tint: Theme.secondary, font: Self.linkFont, minWidth: Theme.Size.linkWidth, action: onRestore)
+                TextAction(title: "Terms", tint: Theme.secondary, font: Self.linkFont, minWidth: Theme.Size.linkWidth, action: openTerms)
+                TextAction(title: "Privacy", tint: Theme.secondary, font: Self.linkFont, minWidth: Theme.Size.linkWidth, action: openPrivacy)
             }
-            .font(Theme.Typeface.caption.weight(.medium))
-            .foregroundStyle(Theme.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(Theme.Typeface.linkScale)
             .frame(maxWidth: .infinity)
             .frame(height: Theme.Size.linksRow)
             .disabled(store.isWorking)
@@ -42,5 +46,13 @@ struct PaywallFooter: View {
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.sm)
         .background(Theme.background)
+    }
+
+    private func openTerms() {
+        openURL(AppConfig.termsURL)
+    }
+
+    private func openPrivacy() {
+        openURL(AppConfig.privacyURL)
     }
 }

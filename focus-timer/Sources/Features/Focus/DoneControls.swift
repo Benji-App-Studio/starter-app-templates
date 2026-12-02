@@ -7,14 +7,19 @@ struct DoneControls: View {
     let minutes: Int
     let breakMinutes: Int
 
+    private var note: String {
+        timer.lastSaveFailed
+            ? "Finished, but \(label) could not be saved yet. It saves with your next session; if this keeps happening, free up some storage."
+            : "\(TimeFormat.minutes(minutes)) of \(label) is in your history."
+    }
+
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            Text("\(TimeFormat.minutes(minutes)) of \(label) is in your history.")
+            Text(note)
                 .font(Theme.Typeface.subheadline)
-                .foregroundStyle(Theme.secondary)
+                .foregroundStyle(timer.lastSaveFailed ? Theme.destructive : Theme.secondary)
                 .multilineTextAlignment(.center)
-                .lineLimit(2)
-            HStack(spacing: Theme.Spacing.sm) {
+            AdaptiveStack(columnAlignment: .center) {
                 PrimaryButton(
                     title: "Start \(breakMinutes) min break",
                     systemImage: "cup.and.saucer",

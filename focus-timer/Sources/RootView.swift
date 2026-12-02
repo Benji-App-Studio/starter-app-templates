@@ -24,6 +24,10 @@ struct RootView: View {
         .animation(Motion.screen, value: model.stage)
         .preferredColorScheme(model.appearance.colorScheme)
         .tint(Theme.accent)
+        // The purchase (or restore) going through is a commit worth feeling; nothing else here is.
+        .sensoryFeedback(trigger: model.entitled) { old, new in
+            !old && new && model.onboardingDone ? .success : nil
+        }
         .onChange(of: scenePhase) { _, phase in
             // Catch up on a session that ended while the phone was down.
             if phase == .active { timer.settle() }

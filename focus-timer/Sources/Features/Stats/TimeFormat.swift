@@ -23,6 +23,11 @@ enum TimeFormat {
         return minutes == 1 ? "1 minute left" : "\(minutes) minutes left"
     }
 
+    /// For VoiceOver: "1 minute", "25 minutes".
+    static func spokenMinutes(_ minutes: Int) -> String {
+        minutes == 1 ? "1 minute" : "\(minutes) minutes"
+    }
+
     static func time(_ date: Date) -> String {
         date.formatted(date: .omitted, time: .shortened)
     }

@@ -13,7 +13,7 @@ struct TrialTimeline: View {
     }
 
     var body: some View {
-        HStack(alignment: .top, spacing: Theme.Spacing.sm) {
+        AdaptiveStack(rowAlignment: .top, columnSpacing: Theme.Spacing.md) {
             ForEach(stops.indices, id: \.self) { index in
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     Capsule()

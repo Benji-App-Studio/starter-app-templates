@@ -8,7 +8,7 @@ struct GoalDots: View {
     var tint = Theme.accent
 
     var body: some View {
-        HStack(spacing: size * 0.8) {
+        HStack(spacing: size * Theme.Size.goalDotGap) {
             ForEach(0..<goal, id: \.self) { index in
                 Circle()
                     .fill(index < done ? tint : Theme.hairline)
@@ -23,6 +23,7 @@ struct GoalDots: View {
         .animation(Motion.quick, value: done)
         .animation(Motion.quick, value: goal)
         .accessibilityElement()
-        .accessibilityLabel("\(min(done, goal)) of \(goal) sessions")
+        .accessibilityLabel("Daily goal")
+        .accessibilityValue(done > goal ? "\(done) sessions, goal \(goal)" : "\(done) of \(goal) sessions")
     }
 }

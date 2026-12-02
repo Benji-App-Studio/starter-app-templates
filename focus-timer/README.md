@@ -39,10 +39,13 @@ for Cat on Chair.
 - **Labels.** Type what you are working on or tap a suggestion; your own recent labels lead the list.
 - **Breaks.** When the dial runs out the session is saved and a break is offered, with its own length.
 - **History.** This week's focused time over a week chart, today against your goal, a streak of days,
-  and every session grouped by day. Delete any session.
+  and every session grouped by day. Delete any session (it asks first, then offers Undo for six seconds).
 - **Daily goal.** A number of sessions that makes a full day; the Focus screen shows the dots filling.
-- **Alerts.** A notification when a session or break ends, turned on from Settings (never asked on
-  first launch), shown even while the app is open.
+- **Alerts.** A notification when a session or break ends, shown even while the app is open. Never
+  asked on launch: the first Start (or the Settings switch) shows the app's own pre-prompt, a dial
+  with a bell on its cap that says exactly what is sent and when, with "Allow notifications" and
+  "Not now". Only "Allow" brings up the iOS prompt. If notifications were turned off before, it says
+  so and offers Open Settings instead, and the Settings switch carries the same note.
 - One-screen onboarding that builds your plan from three answers, a hard paywall with weekly and
   yearly plans (RevenueCat, with a built-in mock so it runs without any keys), Settings, light and dark
   designed together, SwiftData storage, a rebrand script.
@@ -70,7 +73,10 @@ RevenueCat (Swift Package). No other dependencies.
 4. **History** tab: "Focused this week" in large Unbounded over a week chart (today in the accent),
    Today and Streak as two figures, then sessions by day, each led by a small dial turned to its
    length. Swipe or long-press a session to delete it. Empty: a dial at zero, one sentence, "Set the dial".
-5. **Settings** tab: focus length, break length, daily goal, end-of-session alerts, theme, status,
+5. **Alerts pre-prompt** (a sheet, once, on the first Start or from the Settings switch): the dial at
+   your length with a bell on its cap, "Hear the dial run out", the three things it will and will not
+   send, "Allow notifications" pinned with "Not now" under it. The session starts when it closes.
+6. **Settings** tab: focus length, break length, daily goal, end-of-session alerts, theme, status,
    restore, manage subscription, terms, privacy, rate, contact, version, Delete all sessions, and in
    debug builds Load sample data and Reset app.
 
@@ -78,7 +84,8 @@ RevenueCat (Swift Package). No other dependencies.
 
 - **World.** A kitchen timer under a warm desk lamp: an enamel face, a printed rim of ticks, a
   burnt-orange wedge, a raised knob in the middle. Character: tactile, unhurried, warm.
-- **Palette** (`Sources/Theme/Theme.swift`). Paper `#FAF6F1`, ink `#1D1712`, secondary `#7A6E64`,
+- **Palette** (`Sources/Theme/Theme.swift`; the accent pair is set in `Config/App.xcconfig`).
+  Paper `#FAF6F1`, ink `#1D1712`, secondary `#7A6E64`,
   accent burnt orange `#C2410C`, break green `#2E7D6B`, raised face `#FFFDF9`; during a session the
   paper deepens to `#F1E6D8`. Dark: `#17120E` with raised `#211A15`, a session at `#0E0A07`, accent
   lifted to `#E2692F` so it keeps contrast on near-black. The orange is spent on one thing per
@@ -99,7 +106,9 @@ RevenueCat (Swift Package). No other dependencies.
   `.sensoryFeedback(.selection)`, so the detents are haptic. On release the wedge eases the last
   fraction into the exact minute with a zero-bounce spring and a light impact. Running, a
   `TimelineView(.periodic)` aligned to the end time redraws once a second; a second is a tenth of a
-  degree, so it reads as unwinding. VoiceOver gets an adjustable element ("Session length, 25 minutes").
+  degree, so it reads as unwinding. VoiceOver gets one adjustable element ("Session length, 25
+  minutes"; swipe up or down for a minute either way); read-only dials read a label and a value
+  ("Time left, 12 minutes left").
 - **Onboarding form.** One `OnboardingView`: header (back and five ticks for progress), the dial, the
   question, the button. The header, dial and button never move. Each question fades out and the next
   fades in rising 10 pt. The plan step's build moment winds a fresh dial from zero over 1.2 s.
@@ -108,59 +117,39 @@ RevenueCat (Swift Package). No other dependencies.
   tinted icon tiles, no close button.
 - **Motion tempo** (`Theme/Motion.swift`). Damped and physical: one family, `spring(bounce: 0)`, at
   0.3–0.45 s; the plan wind-up is the only longer move (1.2 s). No loops anywhere. Under Reduce Motion
-  the dial jumps instead of turning and step changes are plain crossfades.
+  the dial jumps instead of turning, a running wedge holds still and only steps on each whole minute
+  (the digits keep counting), rolling digits become crossfades, presses only dim, and step changes are
+  plain crossfades.
 
-## Run it
+## Set up in five minutes
 
-Open `Deepflow.xcodeproj` in Xcode 26 or later, pick an iPhone simulator or your phone, press Run.
-Xcode fetches the RevenueCat package the first time. No key is needed: the paywall uses the mock
-purchase, so you can click through onboarding, paywall and the tabs right away. In debug builds
-Settings has "Load sample data" and "Reset app".
-
-## Connect RevenueCat
-
-1. Create a project at [app.revenuecat.com](https://app.revenuecat.com) and add your iOS app (the
-   bundle id must match `PRODUCT_BUNDLE_IDENTIFIER` in `project.yml`, `com.example.focustimer` until you rebrand).
-2. In App Store Connect create two auto-renewable subscriptions (weekly and yearly) in one
-   subscription group. Give the yearly one a 7-day free trial as an introductory offer. Add both
-   products to RevenueCat.
-3. In RevenueCat create an entitlement with the identifier `pro` and attach both products.
-4. Create an offering and make it the **default**. Add two packages, **Weekly** (`$rc_weekly`) and
-   **Annual** (`$rc_annual`), and attach the matching products.
-5. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your
-   public iOS key (starts with `appl_`).
-6. Keep the built-in paywall (it reads the trial length from the store product, computes the weekly
-   price and the saving, and says "Start my 7-day free trial" only when the plan has a trial), or
-   design one in RevenueCat and set `PaywallConfig.style` to `.revenueCat`.
-7. Run again. Purchases are now real (sandbox while testing).
-
-## Rebrand
-
-```bash
-scripts/rebrand.sh --name "Tendtime" --bundle com.yourname.tendtime --accent "#1F6F5F"
-```
-
-This sets the home-screen name, the bundle id and the light accent (tune the dark accent in
-`Sources/Theme/Theme.swift`). Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png`
-(1024 × 1024) and set the support email and links in `Sources/Config/AppConfig.swift`.
-
-### Prompt for Claude Code or Cursor
-
-Paste this into your AI coding agent, in the app folder, and fill in the angle brackets:
-
-> Rebrand this focus-timer app. Read README.md, AGENTS.md and, if present, ../DESIGN-SWIFT.md first.
-> 1. Run `scripts/rebrand.sh --name "<App Name>" --bundle <com.company.app> --accent "<#hex>"`, then set a
->    matching dark accent in `Sources/Theme/Theme.swift` and in the AccentColor asset.
-> 2. Make a new 1024 × 1024 `icon.png` in the AppIcon set: a flat dial glyph in the new color, no text.
-> 3. Rewrite the copy in `Sources/Config/OnboardingConfig.swift` for `<who the app is for, e.g. law students>`.
->    Keep the step ids, the question ids (`purpose`, `sessionLength`, `dailyGoal`) and the option ids of
->    `sessionLength` and `dailyGoal` as numbers of minutes and sessions, because the timer reads them.
->    Change the `purpose` options and the matching labels in `Sources/Config/LabelSuggestions.swift`.
-> 4. Rewrite the subheadline and benefits in `Sources/Config/PaywallConfig.swift`. Keep the plan ids and
->    package ids.
-> 5. Set the support email and legal URLs in `Sources/Config/AppConfig.swift`.
-> 6. Keep the dial, the motion (no bounce) and the one-screen onboarding. Finish with `scripts/check.sh`
->    passing. No TODOs, placeholder text or unused code.
+1. **Open it.** Double-click `Deepflow.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press Run.
+   Xcode fetches RevenueCat the first time. No key is needed: the paywall uses a built-in mock purchase,
+   so you can click through onboarding, paywall and the tabs right away. In debug builds Settings has
+   "Load sample data" and "Reset app".
+2. **Make it yours.** Open `Config/App.xcconfig`, the only setup file, and fill in the name, bundle id,
+   Apple team id, support email, Terms and Privacy links, and accent colours (light and dark). Or run:
+   ```bash
+   scripts/rebrand.sh --name "Tendtime" --bundle com.you.tendtime --accent "#1F6F5F" --accent-dark "#6FB59E" --email you@tendtime.app
+   ```
+   Then replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024 × 1024).
+3. **Connect RevenueCat.** In App Store Connect create a weekly and a yearly auto-renewable subscription
+   in one group (give the yearly one a 7-day free trial). In RevenueCat create the `pro` entitlement and
+   a default offering with `$rc_weekly` and `$rc_annual` packages attached to those products. Copy
+   `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your public iOS
+   key (starts with `appl_`). The built-in paywall reads the trial from the store product; set
+   `PaywallConfig.style` to `.revenueCat` if you want the paywall designed in the RevenueCat dashboard.
+4. **Change the words.** Onboarding questions, label suggestions, paywall copy, plans and the alerts
+   pre-prompt are in `Sources/Config/`.
+5. **Hand the rest to your AI tool.** Paste this in the app folder and fill in the angle brackets:
+   > Read README.md, AGENTS.md and, if present, ../DESIGN-SWIFT.md. Rewrite the copy in
+   > `Sources/Config/OnboardingConfig.swift` for `<who the app is for>`, keeping the question ids
+   > (`purpose`, `sessionLength`, `dailyGoal`) and the numeric option ids of `sessionLength` and
+   > `dailyGoal`, because the timer reads them. Change the `purpose` options and the matching labels in
+   > `Sources/Config/LabelSuggestions.swift`, and the benefits in `Sources/Config/PaywallConfig.swift`.
+   > Make a new 1024 × 1024 `icon.png`: a flat dial glyph in the new accent, no text. Keep the dial, the
+   > motion (no bounce), the one-screen onboarding and the hard paywall. Finish with `scripts/check.sh`
+   > passing and no TODOs or placeholder text.
 
 ## Ship it
 
@@ -170,39 +159,43 @@ Paste this into your AI coding agent, in the app folder, and fill in the angle b
    fill in the listing (screenshots, description, privacy policy URL, the two subscriptions).
 4. Product › Archive, then Distribute App › App Store Connect.
 5. Test the paywall with a Sandbox tester, then submit for review. Apple asks for a terms-of-use link
-   in the description of subscription apps; `AppConfig.termsURL` is the same link used in the app.
+   in the description of subscription apps; use the same `TERMS_URL` you set in `Config/App.xcconfig`.
 
 ## Folder map
 
 ```
 project.yml                     XcodeGen spec the .xcodeproj was generated from
 Deepflow.xcodeproj              open this
-Config/                         App.xcconfig (display name), Secrets.example.xcconfig (RevenueCat key)
+Config/                         App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
 Sources/
   DeepflowApp.swift             app entry: model container, timer, environment
   RootView.swift                onboarding → paywall → app, crossfaded; settles the timer on return
   MainView.swift, MainTab.swift Focus, History, Settings tabs
-  Config/                       copy a non-coder edits: AppConfig, OnboardingConfig, LabelSuggestions,
-                                PaywallConfig and their small types
+  Config/                       copy a non-coder edits: OnboardingConfig, LabelSuggestions, PaywallConfig,
+                                AlertsConfig and their small types; AppConfig reads App.xcconfig
   State/                        AppModel (onboarding, answers, entitlement, appearance), Appearance
   Purchases/                    PurchaseService protocol, mock, RevenueCat, PurchaseStore, Plan
-  Theme/                        Theme (colors, spacing, sizes, dial proportions, type), Motion,
-                                PrimaryButton, QuietButton, PressStyle, Notice
+  Theme/                        Theme (colors, spacing, radii, elevation, sizes, dial proportions, type),
+                                Motion, PrimaryButton, QuietButton, PressStyle, AdaptiveStack,
+                                NumericTransition, Notice
   Data/FocusSession.swift       the SwiftData model: one finished session
   Features/
+    Alerts/                     AlertsPrompt (the notification pre-prompt) and its dial
     Focus/                      FocusView and its header, dial, controls, label field and chips
       Dial/                     DialView (gesture, haptics), DialWedge, DialTicks, DialKnob, DialReading
       Engine/                   FocusTimer (end-time engine), TimerState, FocusPreferences,
                                 FocusSettings, SessionAlerts, AlertPresenter
     Stats/                      FocusStats (day, week, streak, axis), DailyTotal, TimeFormat
-    History/                    HistoryView, WeekSummary, WeekChart, session rows, empty state
+    History/                    HistoryView, WeekSummary, WeekChart (+ VoiceOver descriptor), session
+                                rows, empty states, UndoBar
     Onboarding/                 OnboardingView, header, dial, step, option rows, plan summary
-    Paywall/                    PaywallView, CustomPaywall, hero, plan rows, trial line, footer
+    Paywall/                    PaywallView, CustomPaywall, hero, plan rows (+ loading skeleton and
+                                "Plans did not load"), trial line, footer
     Settings/                   SettingsView, SampleData
     Shared/                     GoalDots, MiniDial
   Resources/                    Assets (icon, accent, launch color), Fonts (Unbounded), Info.plist
 scripts/check.sh                type-check every Swift file for iOS, no simulator
-scripts/rebrand.sh              display name, bundle id, accent color
+scripts/rebrand.sh              fills in Config/App.xcconfig from the command line
 ```
 
 ## Checks and notes
@@ -214,7 +207,8 @@ xcodegen generate     # only after editing project.yml
 
 - `scripts/check.sh` passes. RevenueCat files sit behind `#if canImport(RevenueCat)`, so the script
   skips them; Xcode compiles them once the package is resolved.
-- **Nothing was run in a simulator or built with `xcodebuild`.** Untested: the dial gesture and its
+- **Nothing was run in a simulator or built with `xcodebuild`.** Untested (including everything in the
+  polish pass below): the dial gesture and its
   haptics on a device, the Unbounded fonts loading (PostScript names `Unbounded-Medium` and
   `Unbounded-SemiBold`, read from the files; a wrong name would quietly fall back to SF), whether
   Unbounded's tabular figures stop the countdown from shifting, the tab bar hiding during a session,
@@ -232,7 +226,35 @@ xcodegen generate     # only after editing project.yml
   the timer reads all three answers (labels, length, daily goal).
 - The trial line says "Reminder sent" on day 5, as the original template did; the app sends no such
   reminder itself, so change the wording if you do not add one.
-- The week chart leaves days without sessions empty; the original drew dashed outlines for them.
+- The week chart leaves days without sessions empty; the original drew dashed outlines for them. A
+  week with no sessions yet shows one line and "Set the dial" over the empty bars.
+
+### Polish pass
+
+- **Setup:** `Config/App.xcconfig` is the one setup file (name, bundle id, version, team, support
+  email, Terms and Privacy links, light and dark accent); `AppConfig` and `Theme.accent` read it, and
+  `scripts/rebrand.sh` fills it in.
+- **Paywall:** redacted plan rows of the real shape while prices load (no spinner, nothing jumps),
+  with the trial line redacted the same way, and "Plans did not load" with Try again in place of the
+  rows if the store cannot be reached.
+- **Alerts:** the app's own pre-prompt before the iOS prompt, offered once on the first Start and from
+  the Settings switch; a denied permission says so and offers Open Settings; the switch only stays on
+  with permission and re-checks when you come back to the app.
+- **Errors:** a session that could not be written says so on the Done screen; failed deletes and
+  restores show what happened and what to do. The label field says when it reaches 40 characters.
+- **Undo:** deleting a session asks first, then offers Undo for six seconds.
+- **Dynamic Type:** buttons, the label field and chips grow instead of clipping; side-by-side rows
+  (Pause and End, today and streak, the trial line, session rows, settings values) turn into columns
+  at accessibility sizes; the Focus screen scrolls at those sizes with a fixed-size dial.
+- **VoiceOver:** every dial is one element with a label and a value; the turnable one is adjustable
+  with a hint; the week chart has a summary and an audio graph; decorative dials are hidden.
+- **Reduce Motion:** the running wedge holds still between whole minutes, digits crossfade, presses
+  only dim.
+- **Haptics** only on commits: dial detents, Start, session done, purchase done, selection changes.
+  The per-step onboarding tap was removed.
+- **Dark mode:** hairlines and chart bars are a little heavier on dark so they stay visible.
+- **Tokens:** spacing, radii, elevation, press response, fit scales and motion all live in `Theme`
+  and `Motion`; no stray literals in views.
 
 ## Ideas for version two
 

@@ -30,7 +30,8 @@ struct OnboardingDial: View {
                 minutes: Double(shownMinutes),
                 tint: step.isPlan && !isBuilding ? Theme.breakTone : Theme.accent,
                 animation: step.isPlan ? Motion.build : Motion.dial,
-                accessibilityText: "Dial set to \(plan.focusMinutes) minutes"
+                spokenLabel: "Your dial",
+                spokenValue: TimeFormat.spokenMinutes(plan.focusMinutes)
             ) {
                 DialReading(number: "\(shownMinutes)", caption: caption, numericValue: Double(shownMinutes))
             }

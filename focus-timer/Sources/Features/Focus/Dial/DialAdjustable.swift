@@ -8,10 +8,15 @@ struct DialAdjustable: ViewModifier {
 
     func body(content: Content) -> some View {
         if let onSet {
-            content.accessibilityAdjustableAction { direction in
-                let step = direction == .increment ? 1 : -1
-                onSet((minutes + step).clamped(to: 1...Theme.Dial.maxMinutes))
-            }
+            content
+                .accessibilityHint("Swipe up or down to change it by a minute.")
+                .accessibilityAdjustableAction { direction in
+                    switch direction {
+                    case .increment: onSet((minutes + 1).clamped(to: 1...Theme.Dial.maxMinutes))
+                    case .decrement: onSet((minutes - 1).clamped(to: 1...Theme.Dial.maxMinutes))
+                    @unknown default: break
+                    }
+                }
         } else {
             content
         }

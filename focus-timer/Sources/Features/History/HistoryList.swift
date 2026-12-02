@@ -5,6 +5,7 @@ struct HistoryList: View {
     let sessions: [FocusSession]
     let goal: Int
     let onDelete: (FocusSession) -> Void
+    let onSetDial: () -> Void
 
     var body: some View {
         let today = Date.now
@@ -12,7 +13,7 @@ struct HistoryList: View {
         let sections = DaySection.group(sessions)
         List {
             Group {
-                WeekSummary(stats: stats, today: today)
+                WeekSummary(stats: stats, today: today, onSetDial: onSetDial)
                     .padding(.bottom, Theme.Spacing.xl)
                 TodayAndStreak(today: stats.total(on: today), goal: goal, streak: stats.streak(endingOn: today))
                     .padding(.bottom, Theme.Spacing.xs)

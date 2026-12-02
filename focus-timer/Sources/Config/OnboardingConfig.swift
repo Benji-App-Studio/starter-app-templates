@@ -18,7 +18,7 @@ enum OnboardingConfig {
         OnboardingStep(
             id: "welcome",
             title: "Set the dial, then put the phone down",
-            body: "Deepflow is a kitchen timer for your attention. Every session you finish is saved, so the focused hours add up where you can see them."
+            body: "\(AppConfig.name) is a kitchen timer for your attention. Every session you finish is saved, so the focused hours add up where you can see them."
         ),
         OnboardingStep(
             id: "purpose",

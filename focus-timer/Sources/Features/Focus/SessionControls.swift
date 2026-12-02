@@ -18,8 +18,7 @@ struct SessionControls: View {
                 .foregroundStyle(Theme.secondary)
                 .monospacedDigit()
                 .multilineTextAlignment(.center)
-                .lineLimit(2)
-            HStack(spacing: Theme.Spacing.sm) {
+            AdaptiveStack(columnAlignment: .center) {
                 PrimaryButton(
                     title: isPaused ? "Resume" : "Pause",
                     systemImage: isPaused ? "play.fill" : "pause.fill",

@@ -7,7 +7,7 @@ struct TodayAndStreak: View {
     let streak: Int
 
     var body: some View {
-        HStack(alignment: .top, spacing: Theme.Spacing.xl) {
+        AdaptiveStack(rowAlignment: .top, rowSpacing: Theme.Spacing.xl, columnSpacing: Theme.Spacing.md) {
             HistoryFigure(
                 caption: "Today",
                 value: TimeFormat.minutes(today.minutes),

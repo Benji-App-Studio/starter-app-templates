@@ -22,14 +22,18 @@ struct PrimaryButton: View {
                     }
                 }
                 .font(Theme.Typeface.headline)
+                .lineLimit(1)
+                .minimumScaleFactor(Theme.Typeface.buttonScale)
                 .opacity(isLoading ? 0 : 1)
                 if isLoading {
                     ProgressView()
                         .tint(onTint)
                 }
             }
+            .padding(.horizontal, Theme.Spacing.md)
             .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.primaryButton)
+            // Grows only at the largest text sizes; at every other size it is exactly this tall.
+            .frame(minHeight: Theme.Size.primaryButton)
             .foregroundStyle(onTint)
             .background(tint, in: .rect(cornerRadius: Theme.Radius.control))
             .opacity(isEnabled ? 1 : Theme.Opacity.disabled)

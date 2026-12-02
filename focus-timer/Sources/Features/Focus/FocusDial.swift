@@ -23,13 +23,19 @@ struct FocusDial: View {
                     minutes: remaining / 60,
                     tint: active.phase == .focus ? Theme.accent : Theme.breakTone,
                     animation: nil,
-                    accessibilityText: "Paused, \(TimeFormat.spokenRemaining(remaining))"
+                    spokenLabel: "Paused",
+                    spokenValue: TimeFormat.spokenRemaining(remaining)
                 ) {
                     DialReading(number: TimeFormat.clock(remaining), caption: "Paused", dimmed: true)
                 }
                 .transition(.opacity)
             case .done(_, let minutes, _):
-                DialView(minutes: Double(minutes), tint: Theme.breakTone, accessibilityText: "\(minutes) minutes saved") {
+                DialView(
+                    minutes: Double(minutes),
+                    tint: Theme.breakTone,
+                    spokenLabel: "Session saved",
+                    spokenValue: TimeFormat.spokenMinutes(minutes)
+                ) {
                     DoneReading(minutes: minutes)
                 }
                 .transition(.opacity)

@@ -15,6 +15,10 @@ final class FocusTimer {
         }
     }
 
+    /// True when the last finished session could not be written to disk. It stays in the context
+    /// and is written with the next save; the Done screen says so instead of claiming it is saved.
+    private(set) var lastSaveFailed = false
+
     @ObservationIgnored private let context: ModelContext
     @ObservationIgnored private let preferences: FocusPreferences
     @ObservationIgnored private let defaults: UserDefaults
@@ -74,7 +78,12 @@ final class FocusTimer {
         case .focus:
             state = .done(label: active.label, minutes: active.minutes, breakMinutes: preferences.settings.breakMinutes)
             context.insert(FocusSession(label: active.label, minutes: active.minutes, startedAt: active.startedAt, endedAt: endsAt))
-            try? context.save()
+            do {
+                try context.save()
+                lastSaveFailed = false
+            } catch {
+                lastSaveFailed = true
+            }
         }
     }
 

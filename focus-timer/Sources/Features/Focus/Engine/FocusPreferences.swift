@@ -9,13 +9,21 @@ final class FocusPreferences {
         didSet { save() }
     }
 
+    /// True once the alerts pre-prompt has been shown, so it is offered at most once on its own.
+    /// Kept apart from `FocusSettings` so saved settings never fail to decode.
+    var alertsOffered: Bool {
+        didSet { defaults.set(alertsOffered, forKey: Self.offeredKey) }
+    }
+
     @ObservationIgnored private let model: AppModel
     @ObservationIgnored private let defaults: UserDefaults
     private static let key = "focus.settings"
+    private static let offeredKey = "focus.alertsOffered"
 
     init(model: AppModel, defaults: UserDefaults = .standard) {
         self.model = model
         self.defaults = defaults
+        alertsOffered = defaults.bool(forKey: Self.offeredKey)
         if let data = defaults.data(forKey: Self.key) {
             custom = try? JSONDecoder().decode(FocusSettings.self, from: data)
         }
@@ -48,6 +56,7 @@ final class FocusPreferences {
     /// Back to the onboarding defaults. Used by "Reset app".
     func reset() {
         custom = nil
+        alertsOffered = false
     }
 
     private func update(_ change: (inout FocusSettings) -> Void) {

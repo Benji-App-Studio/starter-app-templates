@@ -10,6 +10,16 @@ struct CustomPaywall: View {
 
     private var selectedPlan: Plan? { store.plans.first { $0.id == selected } }
 
+    /// While prices load, the trial line stands in from the configured plan (redacted), so it does
+    /// not appear late and push the page; real plans then take over with the store's trial.
+    private var isPlaceholder: Bool { store.plans.isEmpty && !store.plansFailed }
+
+    private var trialDays: Int? {
+        if let selectedPlan { return selectedPlan.trialDays }
+        guard isPlaceholder else { return nil }
+        return PaywallConfig.plans.first { $0.id == selected }?.trialDays
+    }
+
     var body: some View {
         let settings = preferences.settings
         ScrollView {
@@ -31,10 +41,18 @@ struct CustomPaywall: View {
                     }
                 }
 
-                PlanRows(plans: store.plans, selected: $selected)
+                PlanRows(
+                    plans: store.plans,
+                    isLoading: store.isLoadingPlans,
+                    failed: store.plansFailed,
+                    onRetry: retryPlans,
+                    selected: $selected
+                )
 
-                if let days = selectedPlan?.trialDays {
+                if let days = trialDays {
                     TrialTimeline(days: days)
+                        .redacted(reason: isPlaceholder ? .placeholder : [])
+                        .accessibilityHidden(isPlaceholder)
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
@@ -57,6 +75,10 @@ struct CustomPaywall: View {
                 notice = Notice(title: "Purchase failed", message: message)
             }
         }
+    }
+
+    private func retryPlans() {
+        Task { await store.loadPlans() }
     }
 
     private func restore() {

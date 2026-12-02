@@ -7,6 +7,15 @@ extension Color {
             UIColor(rgb: traits.userInterfaceStyle == .dark ? dark : light)
         })
     }
+
+    /// The same, with an opacity per appearance, for marks that need more weight on a dark ground.
+    init(light: UInt32, lightOpacity: Double, dark: UInt32, darkOpacity: Double) {
+        self.init(uiColor: UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(rgb: dark).withAlphaComponent(darkOpacity)
+                : UIColor(rgb: light).withAlphaComponent(lightOpacity)
+        })
+    }
 }
 
 private extension UIColor {

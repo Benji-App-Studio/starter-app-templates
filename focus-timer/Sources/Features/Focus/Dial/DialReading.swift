@@ -16,16 +16,16 @@ struct DialReading: View {
                 .tracking(Theme.Typeface.numeralTracking)
                 .monospacedDigit()
                 .lineLimit(1)
-                .minimumScaleFactor(0.2)
+                .minimumScaleFactor(Theme.Typeface.capFit)
                 .foregroundStyle(Theme.ink)
                 .opacity(dimmed ? Theme.Opacity.dimmed : 1)
-                .contentTransition(.numericText(value: numericValue ?? 0))
+                .numericTransition(numericValue ?? 0)
             if let caption {
                 Text(caption)
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .minimumScaleFactor(Theme.Typeface.captionFit)
             }
         }
         .multilineTextAlignment(.center)

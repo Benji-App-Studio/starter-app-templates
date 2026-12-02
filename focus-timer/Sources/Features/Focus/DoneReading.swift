@@ -15,7 +15,7 @@ struct DoneReading: View {
                 .monospacedDigit()
                 .foregroundStyle(Theme.ink)
                 .lineLimit(1)
-                .minimumScaleFactor(0.5)
+                .minimumScaleFactor(Theme.Typeface.savedFit)
         }
     }
 }

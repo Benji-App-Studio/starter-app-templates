@@ -7,7 +7,7 @@ struct SettingsValueRow: View {
     var value: String?
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
+        AdaptiveStack(columnSpacing: Theme.Spacing.xxs) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(title)
                     .foregroundStyle(Theme.ink)

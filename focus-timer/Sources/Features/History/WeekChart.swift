@@ -11,7 +11,7 @@ struct WeekChart: View {
             BarMark(
                 x: .value("Day", day.date, unit: .day),
                 y: .value("Minutes", day.minutes),
-                width: .ratio(0.5)
+                width: .ratio(Theme.Size.weekBarWidth)
             )
             .foregroundStyle(day.isToday ? Theme.accent : Theme.chartBar)
             .clipShape(.capsule)
@@ -45,5 +45,6 @@ struct WeekChart: View {
             }
         }
         .frame(height: Theme.Size.weekChart)
+        .accessibilityChartDescriptor(WeekChartDescriptor(days: days))
     }
 }

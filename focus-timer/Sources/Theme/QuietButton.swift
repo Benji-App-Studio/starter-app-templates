@@ -7,11 +7,16 @@ struct QuietButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(title, role: role, action: action)
-            .font(Theme.Typeface.headline)
-            .foregroundStyle(Theme.secondary)
-            .frame(minWidth: Theme.Size.hit * 2, minHeight: Theme.Size.primaryButton)
-            .contentShape(.rect)
-            .buttonStyle(PressStyle())
+        Button(role: role, action: action) {
+            Text(title)
+                .font(Theme.Typeface.headline)
+                .lineLimit(1)
+                .minimumScaleFactor(Theme.Typeface.buttonScale)
+                .foregroundStyle(Theme.secondary)
+                // The target is on the label, so the whole button height takes the tap.
+                .frame(minWidth: Theme.Size.hit * 2, minHeight: Theme.Size.primaryButton)
+                .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle())
     }
 }

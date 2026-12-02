@@ -51,7 +51,6 @@ struct OnboardingView: View {
             .padding(.top, Theme.Spacing.sm)
         }
         .background(Theme.background)
-        .sensoryFeedback(.impact(weight: .light), trigger: index)
         .task(id: step.isPlan) {
             if step.isPlan {
                 await build()

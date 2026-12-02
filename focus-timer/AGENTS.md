@@ -15,8 +15,11 @@ Do not boot simulators from scripts. The owner runs the app.
 
 ## Where things live
 
+- `Config/App.xcconfig` is the one setup file: name, bundle id, version, team, support email, Terms
+  and Privacy links, light and dark accent. `AppConfig` reads it through Info.plist; never hard-code
+  those values in Swift. `scripts/rebrand.sh` fills it in from the command line.
 - `Sources/Config/` is the copy a non-coder edits: onboarding steps, label suggestions, paywall text
-  and plans, links.
+  and plans, the alerts pre-prompt.
 - `Sources/Theme/` is the only place for colors, spacing, sizes, the dial's proportions, type and motion.
 - `Sources/Features/Focus/Dial/` is the signature: the turnable dial. `Features/Focus/Engine/` is the
   timer (`FocusTimer` stores the end time, never ticks), preferences and notifications.
@@ -34,4 +37,5 @@ Do not boot simulators from scripts. The owner runs the app.
 - Keep the onboarding question ids (`purpose`, `sessionLength`, `dailyGoal`) and the numeric option
   ids; the timer reads them.
 - The paywall stays hard: no close button, no skip.
+- Never call the notification prompt directly: go through `AlertsPrompt` (the app's own pre-prompt).
 - No TODO comments, placeholder text or unused code in finished work.

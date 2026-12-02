@@ -13,12 +13,13 @@ struct LabelChip: View {
                 .lineLimit(1)
                 .foregroundStyle(isSelected ? Theme.background : Theme.ink)
                 .padding(.horizontal, Theme.Spacing.sm)
-                .frame(height: Theme.Size.chip)
+                .padding(.vertical, Theme.Spacing.xxs)
+                .frame(minHeight: Theme.Size.chip)
                 .background(isSelected ? Theme.ink : Theme.raised, in: .capsule)
                 .overlay {
                     Capsule().strokeBorder(isSelected ? .clear : Theme.hairline, lineWidth: Theme.Stroke.hairline)
                 }
-                .frame(height: Theme.Size.hit)
+                .frame(minHeight: Theme.Size.hit)
                 .contentShape(.rect)
         }
         .buttonStyle(PressStyle())

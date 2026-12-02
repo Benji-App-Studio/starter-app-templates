@@ -5,8 +5,8 @@ struct DotGrid: View {
     let count: Int
     let tint: Color
 
-    private static let perRow = 4
-    private static let dot: CGFloat = 5
+    private static let perRow = Theme.Size.goalGlyphPerRow
+    private static let dot = Theme.Size.goalGlyphDot
 
     var body: some View {
         Grid(horizontalSpacing: Self.dot / 2, verticalSpacing: Self.dot / 2) {

@@ -7,11 +7,14 @@ struct FocusView: View {
     @Environment(AppModel.self) private var model
     @Environment(FocusPreferences.self) private var preferences
     @Environment(FocusTimer.self) private var timer
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Query(sort: \FocusSession.endedAt, order: .reverse) private var sessions: [FocusSession]
 
     @State private var minutes: Int?
     @State private var label = ""
     @State private var starts = 0
+    /// The first Start offers end-of-session alerts once; the session begins when the sheet closes.
+    @State private var offersAlerts = false
 
     private var dialMinutes: Int { minutes ?? preferences.focusMinutes }
 
@@ -28,6 +31,11 @@ struct FocusView: View {
             FocusHeader(state: timer.state, today: stats.total(on: .now), goal: preferences.dailyGoal, streak: stats.streak(endingOn: .now))
 
             FocusDial(state: timer.state, minutes: dialMinutes) { minutes = $0 }
+                // At accessibility text sizes the screen scrolls, so the dial needs a size of its own.
+                .frame(
+                    width: dynamicTypeSize.isAccessibilitySize ? Theme.Size.dialScrolling : nil,
+                    height: dynamicTypeSize.isAccessibilitySize ? Theme.Size.dialScrolling : nil
+                )
                 .frame(maxWidth: Theme.Size.dialMax, maxHeight: Theme.Size.dialMax)
                 .padding(.vertical, Theme.Spacing.xl)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -44,6 +52,7 @@ struct FocusView: View {
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.xs)
         .padding(.bottom, Theme.Spacing.md)
+        .modifier(ScrollsWhenLarge(isOn: dynamicTypeSize.isAccessibilitySize))
         .background(timer.state.isInSession ? Theme.deep : Theme.background)
         .animation(Motion.tint, value: timer.state.isInSession)
         .animation(Motion.step, value: timer.state.kind)
@@ -51,6 +60,9 @@ struct FocusView: View {
         .sensoryFeedback(.impact(weight: .medium), trigger: starts)
         .sensoryFeedback(trigger: timer.state.kind) { _, new in
             new == .done ? .success : nil
+        }
+        .sheet(isPresented: $offersAlerts, onDismiss: begin) {
+            AlertsPrompt()
         }
         .onChange(of: preferences.focusMinutes) { _, new in
             // A new default in Settings moves an idle dial; a running session keeps its length.
@@ -60,9 +72,20 @@ struct FocusView: View {
 
     private func start() {
         let trimmed = label.trimmingCharacters(in: .whitespacesAndNewlines)
-        let chosen = trimmed.isEmpty ? (suggestions.first ?? LabelSuggestions.fallback) : trimmed
-        label = chosen
+        label = trimmed.isEmpty ? (suggestions.first ?? LabelSuggestions.fallback) : trimmed
+        // The moment the phone goes down is when an alert matters, so that is when it is offered.
+        if !preferences.alerts && !preferences.alertsOffered {
+            offersAlerts = true
+        } else {
+            begin()
+        }
+    }
+
+    /// Starts the session with the label and length on screen. Runs after the alerts offer closes
+    /// too, by either button or a swipe, so the offer never stands between Start and the timer.
+    private func begin() {
         starts += 1
+        let chosen = label
         let length = dialMinutes
         Task { await timer.start(label: chosen, minutes: length) }
     }

@@ -22,4 +22,10 @@ struct Plan: Identifiable, Hashable {
     var displayPricePerWeek: String {
         pricePerWeek.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
     }
+
+    /// A stand-in row with the configured shape (trial included), shown redacted while real prices load.
+    static func placeholder(for config: PlanConfig) -> Plan {
+        Plan(id: config.id, title: config.title, displayPrice: "$00.00", price: 0,
+             period: config.period, trialDays: config.trialDays, currencyCode: "USD")
+    }
 }

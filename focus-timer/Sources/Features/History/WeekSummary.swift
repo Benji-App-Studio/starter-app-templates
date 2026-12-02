@@ -5,6 +5,8 @@ import SwiftUI
 struct WeekSummary: View {
     let stats: FocusStats
     let today: Date
+    /// Offered over the empty chart when nothing is saved yet this week.
+    let onSetDial: () -> Void
 
     var body: some View {
         let calendar = Calendar.current
@@ -23,11 +25,17 @@ struct WeekSummary: View {
                     .monospacedDigit()
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                    .contentTransition(.numericText(value: Double(week)))
+                    .minimumScaleFactor(Theme.Typeface.figureFit)
+                    .numericTransition(Double(week))
             }
             .accessibilityElement(children: .combine)
-            WeekChart(days: days)
+            if week == 0 {
+                // A new week takes the chart's place rather than drawing empty bars, and grows with the text.
+                EmptyWeekNote(onSetDial: onSetDial)
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.weekChart)
+            } else {
+                WeekChart(days: days)
+            }
         }
     }
 }

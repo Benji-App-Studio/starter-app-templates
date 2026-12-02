@@ -8,7 +8,7 @@ struct SessionRow: View {
     @State private var confirmsDelete = false
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
+        AdaptiveStack {
             MiniDial(minutes: session.minutes)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(session.label)
@@ -19,7 +19,6 @@ struct SessionRow: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
                     .monospacedDigit()
-                    .lineLimit(1)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xxs) {

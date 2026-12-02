@@ -9,8 +9,10 @@ struct DialView<Content: View>: View {
     var tint = Theme.accent
     /// How changes to `minutes` animate; nil for a running session, which updates every second.
     var animation: Animation? = Motion.dial
-    /// What VoiceOver reads when the dial cannot be turned.
-    var accessibilityText = ""
+    /// What VoiceOver calls a dial that cannot be turned ("Time left", "Your dial").
+    var spokenLabel = ""
+    /// What VoiceOver reads as its value ("12 minutes left").
+    var spokenValue = ""
     /// Called with whole minutes as the dial is turned. Nil makes the dial read-only.
     var onSet: ((Int) -> Void)?
     @ViewBuilder var content: Content
@@ -45,7 +47,7 @@ struct DialView<Content: View>: View {
             Circle()
                 .fill(Theme.raised)
                 .stroke(Theme.hairline, lineWidth: Theme.Dial.faceStroke)
-                .shadow(color: Theme.capShadow, radius: Theme.Dial.capShadowRadius, y: Theme.Dial.capShadowY)
+                .shadow(color: Theme.Elevation.capShadow, radius: Theme.Elevation.capRadius, y: Theme.Elevation.capY)
                 .frame(width: capDiameter, height: capDiameter)
 
             DialKnob(tint: tint, diameter: knobDiameter, strokeWidth: max(Theme.Dial.minKnobStroke, diameter * Theme.Dial.knobStroke))
@@ -72,8 +74,8 @@ struct DialView<Content: View>: View {
         .sensoryFeedback(.selection, trigger: isInteractive ? Int(minutes.rounded()) : 0)
         .sensoryFeedback(.impact(weight: .light), trigger: releases)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(isInteractive ? "Session length" : accessibilityText)
-        .accessibilityValue(isInteractive ? "\(Int(minutes.rounded())) minutes" : "")
+        .accessibilityLabel(isInteractive ? "Session length" : spokenLabel)
+        .accessibilityValue(isInteractive ? TimeFormat.spokenMinutes(Int(minutes.rounded())) : spokenValue)
         .modifier(DialAdjustable(minutes: Int(minutes.rounded()), onSet: onSet))
     }
 
