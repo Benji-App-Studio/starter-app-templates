@@ -162,9 +162,9 @@ Each row is a direction, not a layout to copy. Keep the app's RN features and da
 
 ### Nightmix — sleep sounds (`sleep-sounds`, target `Nightmix`)
 - **World**: a dark bedroom where sound is coloured light. **Character**: soft, slow, enveloping. Dark is the default appearance.
-- **Type**: system SF Pro, ultralight/light at large sizes for display; regular for body.
+- **Type**: system SF Pro; screen and section titles and the mix name in SF Pro expanded light; ultralight for the big figures; regular for body.
 - **Palette**: `#0B0A1A`, surface `#16142B`, ink `#ECEAF7`, muted `#8C88A8`, accent lavender `#8A7CFF`; each sound owns a hue used in the mesh.
-- **Surfaces**: almost no containers; sound tiles are soft discs filled at low opacity with their hue.
+- **Surfaces**: almost no containers; sound tiles are soft discs filled at low opacity with their hue; lists and Settings are rows on the page with hairlines; colour lives in content drawn in the sounds' hues (tonight's band, mix tiles, the week on the clock); empty places are dashed slots that are the action.
 - **Navigation**: `TabView` — Mix, Saved, Nights, Settings.
 - **Signature**: a `MeshGradient` behind the player built from the mixed sounds' hues, its points drifting very slowly (the one ambient loop, static under Reduce Motion); vertical drag on a sound sets its volume arc; a fade-out timer dial. Real audio: loop the bundled `.m4a` files with AVFoundation, background audio mode, fade out at the timer.
 - **Onboarding**: full-bleed mesh behind; each answer recolours it; questions fade slowly.

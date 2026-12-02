@@ -1,9 +1,10 @@
 import SwiftData
 import SwiftUI
 
-/// The sleep log: three numbers for the week, the week's listening, and every night with how it went.
+/// The sleep log: three numbers for the week, the week on the clock, and every night with how it
+/// went. Empty, it keeps the same shape: dashes, the chart's frame with tonight outlined, and a
+/// slot that opens tonight's mix.
 struct NightsView: View {
-    @Environment(AppModel.self) private var model
     @Query(NightsView.recent) private var sessions: [NightSession]
 
     /// The newest 60 nights, as the original template kept.
@@ -17,15 +18,8 @@ struct NightsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                 ScreenTitle(title: "Nights")
-                if sessions.isEmpty {
-                    EmptyNightView(
-                        title: "No nights logged yet",
-                        message: "Press play tonight. When the mix stops, the night lands here with how long it played.",
-                        actionTitle: "Open the mixer"
-                    ) { model.tab = .mix }
-                    .padding(.top, Theme.Spacing.hero)
-                } else {
-                    NightsSummary(sessions: sessions)
+                NightsSummary(sessions: sessions)
+                if !sessions.isEmpty {
                     NightsLog(sessions: sessions)
                 }
             }
@@ -34,6 +28,7 @@ struct NightsView: View {
             .padding(.bottom, Theme.Spacing.section)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .scrollEdgeEffectStyle(.hard, for: .top)
         .background(Theme.background)
     }
 }

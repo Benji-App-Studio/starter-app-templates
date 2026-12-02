@@ -39,8 +39,8 @@ the category's 7-day pattern.
   when it ends the mix falls silent and the night is logged
 - Saved mixes: name one (empty and repeated names are explained under the field), start the same
   night again with one tap
-- Nights: minutes listened over the last seven nights, three numbers, every night with a one-tap
-  "how was the night" rating
+- Nights: the last seven nights on the clock (when each night played, lit in its sounds' hues),
+  three numbers, every night with a one-tap "how was the night" rating
 - Settings: default sleep timer, fade-out length, clear data, Theme, Status, Restore purchases, Manage
   subscription, Terms, Privacy, Rate, Contact, Version; in debug builds Load sample data and Reset app
 
@@ -58,24 +58,44 @@ the category's 7-day pattern.
   capsules (yearly first, "Best value", the saving); the trial dates (today, the reminder, the first
   charge). Pinned: the button, the terms in one line, Restore purchases, Terms, Privacy.
 - **Mix**. "Tonight" and the mix's name with a save button; the timer figure in the middle of the
-  mesh (the countdown while playing, "All night" without a timer, otherwise the minutes it will play),
-  which opens the timer; timer, play and clear, with one line under them when there is something to
-  say (Undo after a clear, why the mix paused, or why it could not start); the eight sounds as discs
-  in two rows; a slider per sound in the mix; one line on how to use them.
+  mesh (the countdown while playing, "All night" without a timer, otherwise the minutes it will play)
+  and under it **tonight's band**: the mix's hues as a band of light across the night, its end
+  tapering over the fade-out, the start and "Silent by 11:49 PM" printed under it, and while the
+  timer runs a dot at how far the night has got with the played part dimmed (no timer: the band runs
+  to the edge, "Until you stop it"). Figure and band together open the timer. Then timer, play and
+  clear, with one line under them when there is something to say (Undo after a clear, why the mix
+  paused, or why it could not start); the eight sounds as discs in two rows; a slider per sound in
+  the mix; one line on how to use them. An empty mix keeps the band's track and times, and where the
+  sliders go is a dashed slot, "Start from your night", with the onboarding plan's tile, sounds and
+  timer, one tap from loading it.
 - **Timer sheet**. The dial (5 to 120 minutes, a click every five), quick picks (Off, 15, 30, 45,
   60, 90 min) and one button that says what will happen ("Fade out after 45 minutes"). The same sheet
   sets the default timer from Settings.
 - **Save sheet**. Cancel, what is in the mix and its timer, a labelled name field filled with the
   mix's name (numbered if that name is taken) and selected so typing replaces it, the reason under
   it when the name is empty or already used, and Save riding above the keyboard.
-- **Saved**. Each mix with its levels as small bars in each sound's hue, its name, its sounds and
-  timer, and a play button; tap to play it on the mixer (tap the playing one to pause); hold to delete.
-- **Nights**. Nights this week, average night, share of rated nights you woke up rested; a bar chart
-  of the last seven nights with tonight in the accent; every night with its sounds, how long it
-  played, and Rough / Okay / Rested until it is rated; hold to remove. If nothing played in the last
-  seven nights, the chart gives way to a small moon, one line and Open the mixer.
-- **Settings**. A light title, then Nights (default timer, fade-out, clear), Appearance, Subscription,
-  About, and Development in debug builds.
+- **Saved**. An expanded light title. While tonight's mix is not saved, the first row is a dashed
+  slot, "Save tonight's mix", with its tile, sounds and timer; it opens the save sheet. Each saved
+  mix has a **tile of its own light** (a still mesh of its hues with its levels as ink bars), its
+  name, sounds and timer, and a play button; tap to play it on the mixer (tap the playing one to
+  pause); hold to delete. Empty with nothing on the mixer: a "Build a mix to keep" slot and one line
+  on what a saved mix does.
+- **Nights**. Nights this week, average night, share of rated nights you woke up rested; then
+  "When you listened": **the week on the clock**, a column per night with the hours down the left
+  (at least 10 PM to 1 AM, growing to fit, 6 PM to 6 AM at most), each stretch of listening drawn
+  from its start to its end and lit top to bottom in its sounds' hues, a dashed accent line at your
+  usual start (the middle start of the week, from two nights), and tonight, until it plays, a dashed
+  outline of the planned night (from now in the evening, otherwise from the usual start, for the
+  mixer's timer); one caption says what the dashed marks are. Then every night with its sounds, how
+  long it played with a bar in its hues against the longest night listed, and Rough / Okay / Rested
+  until it is rated; hold to remove. Empty, the screen keeps its shape: dashes in the figures, the
+  chart's frame with tonight outlined, and an "Open tonight's mix" slot under it.
+- **Settings**. The expanded title, then "A mix you start now": the band again, from now with your
+  plan's hues, the default timer and the fade-out, so changing either row redraws it. Sections with
+  expanded light titles and rows on the page between hairlines, each with a symbol column: Nights
+  (default timer, fade-out, clear, in the danger colour with a confirm), Appearance (theme menu),
+  Subscription (status, restore, manage), About (terms, privacy, rate, contact, version; rows that
+  leave the app carry a small arrow), and Development in debug builds. No grouped system form.
 
 ## Design decisions
 
@@ -87,11 +107,16 @@ the category's 7-day pattern.
   `#14122A`, `#6F6B8A`, `#5B4BD6`). Each sound owns a hue (rain `#6D8CFF`, ocean `#4FC3C7`, brown
   noise `#C98A5A` and so on in `Data/SoundLibrary.swift`); the hues only appear in the mesh, the discs,
   the level bars and the plan rows. The accent is kept for play, selection and the timer arc.
-- **Type**: system SF Pro. Ultralight for the big figures (countdown, timer, dial), light for titles
-  and questions, regular for body, medium for labels. Figures use monospaced digits and scale with
+- **Type**: system SF Pro. Screen and section titles in SF Pro **expanded** light (`Typeface.masthead`
+  at 34 pt through `@ScaledMetric`, `Typeface.section`): wide, airy letters, the room's slow voice.
+  Ultralight for the big figures (countdown, timer, dial), light for onboarding questions and the
+  paywall title, regular for body, medium for labels. Figures use monospaced digits and scale with
   Dynamic Type through `@ScaledMetric`, shrinking rather than wrapping.
 - **Surfaces**: almost no containers. Sounds are soft discs filled at low opacity with their hue;
-  lists are rows on the page with hairlines; the Nights numbers sit on the page, not in cards.
+  lists and Settings are rows on the page with hairlines; the Nights numbers sit on the page, not in
+  cards. Colour lives in content drawn from the mix: the band, the mix tiles, the night columns and
+  the length bars all use the sounds' own hues. Empty places are dashed slots that are the action
+  (`SlotRow`), never a centred placeholder.
   Onboarding answers sit on a half see-through scrim so they read over the mesh. The only glass is the
   paywall's plan capsules.
 - **Navigation**: `TabView` with the `Tab` API: Mix, Saved, Nights, Settings. Playing a saved mix
@@ -104,6 +129,10 @@ the category's 7-day pattern.
   where they are to the new palette over 1.4 s on the same clock (`MeshPalette` resolves and mixes
   them). Under Reduce Motion the timeline is paused, the points stand still and a change is a plain
   crossfade. It is the app's only ambient loop.
+- **Tonight's band** (`Shared/NightBand.swift`, laid out by `NightSpan`): the night as coloured light
+  on the clock. The same band appears under the timer, in Settings, and its idea runs through Nights
+  (stretches lit in their hues). It redraws once a minute from a `TimelineView(.everyMinute)` (a
+  clock, not an animation) and once a second from the mixer's countdown while playing.
 - **Sound discs**: tap toggles; hold for 0.18 s, then drag up or down to set the level on the
   three-quarter arc, with a selection tick every 5% and the percentage replacing the name while you
   drag (`SoundDisc.swift`: a `LongPressGesture` sequenced before a `DragGesture`, exclusive before a
@@ -193,16 +222,19 @@ Sources/
   Data/                      SoundID, Sound, SoundLibrary, MixSound, Rating, SavedMix and NightSession
                              (SwiftData), SampleData (debug)
   Features/
-    Shared/                  NightMesh, MeshDrift, MeshPalette, PrimaryButton, ScreenTitle, empty state
+    Shared/                  NightMesh, MeshDrift, MeshPalette, NightBand, NightSpan, MixTile, LevelBars,
+                             SlotRow, PrimaryButton, ScreenTitle
     Onboarding/              OnboardingView, header with the moon, step, answers, "Your night"
     Paywall/                 PaywallView, CustomPaywall, TonightHero, PlanCapsule, PlansUnavailable,
                              TrialTimeline, footer
-    Mixer/                   Mixer (AVFoundation engine), NightPlanner, NightFormat, MixView, SoundDisc,
-                             SoundLevels, MixNotice, TimerDial, TimerSheet, SaveMixSheet
-    Saved/                   SavedView, SavedMixRow, LevelBars
-    Nights/                  NightsView, NightCalendar, WeekStats, NightsChart, QuietWeek, NightRow,
-                             RatingPicker
-    Settings/                SettingsView, SettingsValueRow
+    Mixer/                   Mixer (AVFoundation engine), Mixer+Span, NightPlanner, NightFormat, MixView,
+                             TimerReadout, TonightBand, SoundDisc, SoundLevels, MixNotice, TimerDial,
+                             TimerSheet, SaveMixSheet
+    Saved/                   SavedView, SavedMixRow
+    Nights/                  NightsView, NightCalendar, NightWindow, WeekStats, NightsChart (SkyRange,
+                             HourAxis, SkyGrid, NightColumn), NightRow, NightLengthBar, RatingPicker
+    Settings/                SettingsView, DefaultNightPreview, SettingsSection, SettingsLine,
+                             SettingsValue, OutboundMark
   Resources/                 Assets (icon, accent, launch colour), Sounds (eight .m4a loops), Info.plist
 scripts/check.sh             type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
@@ -233,6 +265,19 @@ scripts/make-sounds.sh       regenerate the eight loops with ffmpeg
   "resume" from iOS is ignored. Unplugging headphones pauses the same way.
 - The eight loops are synthesized by `scripts/make-sounds.sh` (24 s, mono AAC, about 200 KB each),
   so there is no licence to clear.
+
+### "Make it interesting" pass (Dec 2)
+
+- Direction: each screen got one object from the room's light. Mix: tonight's band under the
+  figure. Saved: a tile of each mix's own light. Nights: the week on the clock, nights lit in their
+  sounds. Settings: the default night drawn as the band. Titles in SF Pro expanded light.
+- Empty states keep the screen's shape and make the empty place the action (dashed `SlotRow`s);
+  `EmptyNightView`, `QuietWeek` and `CrescentShape` are gone.
+- Settings left the grouped `Form` for rows on the page; every row and confirm is kept.
+- Not seen yet: everything above in the simulator, in both themes and at large text. In particular
+  the band's look over the mesh, the pale hues (wind, white noise) on the light background, the chart
+  labels at accessibility sizes, the menu picker inside the custom row, and how the hard top scroll
+  edge looks on Saved, Nights and Settings.
 
 ### Polish pass (Dec 2)
 

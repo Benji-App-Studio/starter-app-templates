@@ -1,9 +1,10 @@
 import SwiftUI
 
 /// The figure in the middle of the mesh: the countdown while the mix plays, otherwise the timer it
-/// will play with. Tapping it opens the timer dial.
+/// will play with, and tonight's band under it with the clock times. Tapping it opens the timer dial.
 struct TimerReadout: View {
     @Environment(Mixer.self) private var mixer
+    @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .largeTitle) private var numeralSize = Theme.Size.numeral
     let onTap: () -> Void
@@ -20,21 +21,24 @@ struct TimerReadout: View {
 
     var body: some View {
         Button(action: onTap) {
-            VStack(spacing: Theme.Spacing.xs) {
-                figure
-                Text(caption)
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.ink.secondary)
+            VStack(spacing: Theme.Spacing.xl) {
+                VStack(spacing: Theme.Spacing.xs) {
+                    figure
+                    Text(caption)
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.ink.secondary)
+                }
+                .id(mode)
+                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                .frame(maxWidth: .infinity, minHeight: numeralSize * Theme.Proportion.readoutHeight)
+                TonightBand()
             }
-            .id(mode)
-            .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-            .frame(maxWidth: .infinity, minHeight: numeralSize * Theme.Proportion.readoutHeight)
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
         .animation(Motion.step, value: mode)
         .accessibilityLabel("Sleep timer")
-        .accessibilityValue(accessibilityValue)
+        .accessibilityValue("\(accessibilityValue). \(mixer.span(fadeSeconds: model.fadeSeconds, now: .now).spoken(startWord: mixer.startWord))")
         .accessibilityHint("Opens the timer dial")
     }
 

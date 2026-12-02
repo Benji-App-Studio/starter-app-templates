@@ -27,6 +27,8 @@ enum Theme {
     /// The page color, half see-through: rows over the mesh sit on it so their text keeps its contrast.
     static let scrim = Color(light: day, dark: night).opacity(0.45)
     static let rested = Color(light: 0x16803C, dark: 0x6EE7A8)
+    /// Rows that delete data. Paired with a trash symbol and a confirm, never colour alone.
+    static let danger = Color(light: 0xB3261E, dark: 0xFF9B8F)
 
     /// A control that cannot be used yet.
     static let disabledOpacity: Double = 0.4
@@ -38,10 +40,12 @@ enum Theme {
         static let meshShade: Double = 0.48
         /// The accent wash behind a selected onboarding answer.
         static let selection: Double = 0.16
-        /// The nights other than tonight in the week chart.
-        static let restingBar: Double = 0.32
-        /// The crescent in the empty states.
-        static let emptyArt: Double = 0.8
+        /// The part of tonight's band that has already played.
+        static let elapsed: Double = 0.35
+        /// The usual-start line across the night chart.
+        static let usualLine: Double = 0.6
+        /// The level bars drawn in ink over a mix tile's light.
+        static let tileBars: Double = 0.85
     }
 
     /// Line widths for hairlines, selected edges and the chart grid.
@@ -49,6 +53,8 @@ enum Theme {
         static let hairline: CGFloat = 1
         static let selected: CGFloat = 1.5
         static let gridDash: [CGFloat] = [2, 4]
+        /// The outline of an empty slot: tonight's planned night, a mix not saved yet.
+        static let slotDash: [CGFloat] = [4, 4]
     }
 
     /// Press and hold feedback: a slight dim and settle, or a slight lift while a level is dragged.
@@ -101,11 +107,24 @@ enum Theme {
         static let levelBar: CGFloat = 28
         static let levelBarWidth: CGFloat = 6
         static let swatch: CGFloat = 8
-        static let chartHeight: CGFloat = 168
-        static let emptyArt: CGFloat = 72
-        /// The smaller moon in place of an empty week chart.
-        static let quietArt: CGFloat = 32
+        /// The plot of the night chart: one column per night, the clock running down it.
+        static let skyHeight: CGFloat = 208
+        /// Width of one night's window in the chart.
+        static let skyBar: CGFloat = 14
+        /// The clock labels to the left of the night chart, before Dynamic Type scaling.
+        static let skyAxis: CGFloat = 48
         static let symbolColumn: CGFloat = 28
+        /// Screen titles, before Dynamic Type scaling.
+        static let masthead: CGFloat = 34
+        /// Tonight's band: its thickness and the dot that marks how far the night has played.
+        static let band: CGFloat = 10
+        static let bandDot: CGFloat = 14
+        /// A saved mix's tile of light.
+        static let mixTile: CGFloat = 56
+        /// An empty slot row is at least this tall, so it reads as a place for a row.
+        static let slotRow: CGFloat = 72
+        /// The bar under a night in the log that shows how long it played.
+        static let nightBar: CGFloat = 4
     }
 
     enum Proportion {
@@ -119,6 +138,10 @@ enum Theme {
         static let readoutWord: CGFloat = 0.6
         /// A saved mix's quietest bar is still this share of the full height, so it stays visible.
         static let levelBarFloor: Double = 0.35
+        /// The fade at the end of tonight's band never draws thinner than this share of it.
+        static let fadeFloor: Double = 0.04
+        /// A night in the log never draws its bar shorter than this share of the longest.
+        static let nightBarFloor: Double = 0.04
     }
 
     enum Typeface {
@@ -130,6 +153,16 @@ enum Theme {
         static let body = Font.system(.body)
         static let callout = Font.system(.callout)
         static let caption = Font.system(.footnote)
+        /// The mix's name over the mesh: the titles' expanded voice at a size that fits two lines.
+        static let mixName = Font.system(.title2, weight: .light).width(.expanded)
+        /// Section titles inside a screen: the masthead's expanded width at a reading size.
+        static let section = Font.system(.title3, weight: .light).width(.expanded)
+
+        /// Screen titles: SF Pro expanded, light. Wide, airy letters for a slow, dark room.
+        /// `size` comes from a `@ScaledMetric`.
+        static func masthead(_ size: CGFloat) -> Font {
+            .system(size: size, weight: .light).width(.expanded)
+        }
 
         /// The ultralight figures in the hero and the dial. `size` comes from a `@ScaledMetric`.
         static func numeral(_ size: CGFloat) -> Font {

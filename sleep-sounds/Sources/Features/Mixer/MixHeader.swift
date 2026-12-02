@@ -9,9 +9,7 @@ struct MixHeader: View {
     @Binding var sheet: MixSheet?
 
     private var isSaved: Bool {
-        mixer.hasSounds && savedMixes.contains {
-            $0.timerMinutes == mixer.timerMinutes && MixSound.sameSounds($0.sounds, mixer.sounds)
-        }
+        mixer.hasSounds && savedMixes.contains { $0.holds(mixer.sounds, timerMinutes: mixer.timerMinutes) }
     }
 
     var body: some View {
@@ -21,7 +19,7 @@ struct MixHeader: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.ink.secondary)
                 Text(mixer.hasSounds ? SoundLibrary.describe(mixer.sounds) : "Pick a sound to begin")
-                    .font(Theme.Typeface.title)
+                    .font(Theme.Typeface.mixName)
                     .foregroundStyle(Theme.ink)
                     .lineLimit(2)
                     .contentTransition(.opacity)

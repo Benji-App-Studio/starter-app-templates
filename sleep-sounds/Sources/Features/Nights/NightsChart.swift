@@ -1,69 +1,73 @@
-import Charts
 import SwiftUI
 
-/// Minutes listened per night for the last week. Tonight carries the accent; the other nights sit
-/// in a quiet step of it, so the one bar that matters reads first.
+/// The last seven nights on the clock: a column per night with the clock running down the left,
+/// each stretch of listening drawn where it happened and lit in its sounds' hues, the usual start
+/// as a dashed line, and tonight's planned night as an outline until it plays. One VoiceOver
+/// element with a summary, since the drawing itself is not navigable.
 struct NightsChart: View {
     let bars: [NightBar]
+    /// Tonight's outline while nothing has played yet tonight.
+    let planned: NightWindow?
+    let usualStart: Double?
 
-    /// The axis tops out on a clean half hour.
-    private var top: Int {
-        let peak = max(30, bars.map(\.minutes).max() ?? 0)
-        return Int((Double(peak) / 30).rounded(.up)) * 30
+    @ScaledMetric(relativeTo: .footnote) private var axisWidth = Theme.Size.skyAxis
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var range: SkyRange {
+        SkyRange(windows: bars.flatMap(\.windows) + [planned].compactMap { $0 }, height: Theme.Size.skyHeight)
     }
 
     var body: some View {
-        Chart(bars) { bar in
-            BarMark(
-                x: .value("Night", bar.night.formatted(.dateTime.weekday(.abbreviated))),
-                y: .value("Minutes", bar.minutes),
-                width: .ratio(0.5)
-            )
-            .foregroundStyle(bar.isTonight ? Theme.accent : Theme.accent.opacity(Theme.Tint.restingBar))
-            .accessibilityLabel(bar.isTonight ? "Tonight" : bar.night.formatted(.dateTime.weekday(.wide)))
-            .accessibilityValue(bar.minutes == 0 ? "Nothing" : NightFormat.duration(Double(bar.minutes) * 60))
-        }
-        .chartYScale(domain: 0...top)
-        .chartYAxis {
-            AxisMarks(position: .leading, values: [0, top / 2, top]) { value in
-                AxisGridLine(stroke: StrokeStyle(lineWidth: Theme.Stroke.hairline, dash: Theme.Stroke.gridDash))
-                    .foregroundStyle(Theme.hairline)
-                AxisValueLabel {
-                    if let minutes = value.as(Int.self), minutes > 0 {
-                        Text(Self.axisLabel(minutes))
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.muted)
+        let range = range
+        VStack(spacing: Theme.Spacing.xs) {
+            HStack(alignment: .top, spacing: Theme.Spacing.xs) {
+                HourAxis(range: range, width: axisWidth)
+                ZStack(alignment: .top) {
+                    SkyGrid(range: range, usualStart: usualStart)
+                    HStack(spacing: 0) {
+                        ForEach(bars) { bar in
+                            NightColumn(windows: bar.windows, planned: bar.isTonight ? planned : nil, range: range)
+                        }
+                    }
+                }
+                .frame(height: range.height)
+            }
+            HStack(spacing: Theme.Spacing.xs) {
+                Color.clear
+                    .frame(width: axisWidth, height: 1)
+                HStack(spacing: 0) {
+                    ForEach(bars) { bar in
+                        Text(bar.night.formatted(.dateTime.weekday(dynamicTypeSize.isAccessibilitySize ? .narrow : .abbreviated)))
+                            .font(bar.isTonight ? Theme.Typeface.caption.weight(.medium) : Theme.Typeface.caption)
+                            .foregroundStyle(bar.isTonight ? Theme.accent : Theme.muted)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                            .frame(maxWidth: .infinity)
                     }
                 }
             }
         }
-        .chartXAxis {
-            AxisMarks { _ in
-                AxisValueLabel()
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
-            }
-        }
-        .frame(height: Theme.Size.chartHeight)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("Listening, last 7 nights")
+        // Seven columns share the width with the clock labels; past this size they would crowd out
+        // the nights. VoiceOver reads the summary, not the labels.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("When you listened, last 7 nights")
         .accessibilityValue(summary)
     }
 
-    /// One sentence for VoiceOver before the bars: how many nights, the total and the longest.
+    /// One sentence for VoiceOver: how many nights, the total, the longest, the usual start.
     private var summary: String {
         let listened = bars.filter { $0.minutes > 0 }
-        guard let longest = listened.max(by: { $0.minutes < $1.minutes }) else { return "Nothing played" }
+        guard let longest = listened.max(by: { $0.minutes < $1.minutes }) else {
+            return "Nothing played in the last seven nights. Tonight is outlined from your timer."
+        }
         let total = NightFormat.duration(Double(listened.reduce(0) { $0 + $1.minutes }) * 60)
         let day = longest.isTonight ? "tonight" : longest.night.formatted(.dateTime.weekday(.wide))
         let nights = listened.count == 1 ? "1 night" : "\(listened.count) nights"
-        return "\(nights), \(total) in all. Longest \(day), \(NightFormat.duration(Double(longest.minutes) * 60))"
-    }
-
-    /// "30m", "1h", "1.5h".
-    private static func axisLabel(_ minutes: Int) -> String {
-        if minutes < 60 { return "\(minutes)m" }
-        let hours = Double(minutes) / 60
-        return hours.formatted(.number.precision(.fractionLength(0...1))) + "h"
+        var sentence = "\(nights), \(total) in all. Longest \(day), \(NightFormat.duration(Double(longest.minutes) * 60))."
+        if let usualStart, let reference = bars.last?.night {
+            sentence += " Usually starts around \(NightSpan.clock(NightCalendar.date(at: usualStart, on: reference)))."
+        }
+        return sentence
     }
 }

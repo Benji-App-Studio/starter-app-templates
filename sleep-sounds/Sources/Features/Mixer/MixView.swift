@@ -30,6 +30,7 @@ struct MixView: View {
             .padding(.bottom, Theme.Spacing.section)
         }
         .scrollIndicators(.hidden)
+        .scrollEdgeEffectStyle(.hard, for: .top)
         .animation(Motion.step, value: mixer.hasSounds)
         .background(alignment: .top) {
             NightMesh(hues: mixer.sounds.map { SoundLibrary.sound($0.id).hue })

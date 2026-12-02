@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// One saved mix: its levels as small bars in each sound's hue, the name, what is in it, and play.
+/// One saved mix: its tile of light with the levels on it, the name, what is in it, and play.
 /// Tapping plays it on the mixer; tapping the mix that is playing pauses it.
 struct SavedMixRow: View {
     let mix: SavedMix
@@ -17,7 +17,7 @@ struct SavedMixRow: View {
     var body: some View {
         Button(action: play) {
             HStack(spacing: Theme.Spacing.md) {
-                LevelBars(sounds: mix.sounds)
+                MixTile(sounds: mix.sounds)
 
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(mix.name)

@@ -10,6 +10,11 @@ enum NightFormat {
         return rest == 0 ? "\(minutes / 60) h" : "\(minutes / 60) h \(rest) min"
     }
 
+    /// "fades out after 45 min" or "plays all night": how a mix with this timer ends.
+    static func ending(_ minutes: Int?) -> String {
+        minutes.map { "fades out after \(timer($0))" } ?? "plays all night"
+    }
+
     /// "44:59" or "1:29:59" for a running countdown.
     static func countdown(_ seconds: Int) -> String {
         let hours = seconds / 3600

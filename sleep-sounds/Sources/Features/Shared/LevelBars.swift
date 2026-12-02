@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// A mix at a glance: one rounded bar per sound, as tall as its level, in its own hue.
-/// The column has a fixed width so names line up whatever the mix size.
+/// A mix's levels at a glance: one rounded bar per sound, as tall as its level, drawn in one tint
+/// over the mix's light (`MixTile`). The column has a fixed width so tiles line up.
 struct LevelBars: View {
     let sounds: [MixSound]
+    let tint: Color
 
     private static let maxBars = 4
 
@@ -11,7 +12,7 @@ struct LevelBars: View {
         HStack(alignment: .bottom, spacing: Theme.Spacing.xxs) {
             ForEach(sounds.prefix(Self.maxBars), id: \.id) { entry in
                 Capsule()
-                    .fill(Color(hex: SoundLibrary.sound(entry.id).hue))
+                    .fill(tint)
                     .frame(
                         width: Theme.Size.levelBarWidth,
                         height: Theme.Size.levelBar * (Theme.Proportion.levelBarFloor + (1 - Theme.Proportion.levelBarFloor) * entry.volume)

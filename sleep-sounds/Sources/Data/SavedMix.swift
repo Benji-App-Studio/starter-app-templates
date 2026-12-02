@@ -20,4 +20,9 @@ final class SavedMix {
     var sounds: [MixSound] {
         MixSound.decode(soundsData)
     }
+
+    /// True when this saved mix holds these sounds with this timer, whatever the levels.
+    func holds(_ mix: [MixSound], timerMinutes minutes: Int?) -> Bool {
+        timerMinutes == minutes && MixSound.sameSounds(sounds, mix)
+    }
 }

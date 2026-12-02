@@ -1,9 +1,12 @@
 import SwiftData
 import SwiftUI
 
-/// One night: when, what played, how long, and a one-tap rating until it has one.
+/// One night: when, what played, how long (with a bar in its sounds' hues against the longest
+/// night listed), and a one-tap rating until it has one.
 struct NightRow: View {
     let session: NightSession
+    /// The longest night in the log, the bar's full width.
+    let longest: TimeInterval
 
     @Environment(\.modelContext) private var context
     @State private var confirmsRemove = false
@@ -29,6 +32,8 @@ struct NightRow: View {
                     .lineLimit(1)
             }
 
+            NightLengthBar(hues: session.sounds.map { SoundLibrary.sound($0.id).hue }, share: share)
+
             if let rating = session.rating {
                 Label(rating.title, systemImage: rating == .rested ? "sun.max" : "moon.zzz")
                     .font(Theme.Typeface.caption)
@@ -53,6 +58,11 @@ struct NightRow: View {
         }
         .sensoryFeedback(.selection, trigger: session.ratingValue)
         .noticeAlert($notice)
+    }
+
+    private var share: Double {
+        guard longest > 0 else { return 1 }
+        return min(1, max(Theme.Proportion.nightBarFloor, session.duration / longest))
     }
 
     private func rate(_ rating: Rating) {

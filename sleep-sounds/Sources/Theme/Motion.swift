@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Nightmix moves slowly: one ease-in-out family, long enough to feel like a room dimming.
-/// No bounce anywhere; motion answers an action and settles.
+/// Nothing overshoots; motion answers an action and settles.
 enum Motion {
     /// Root changes: onboarding to paywall to app.
     static let screen = Animation.easeInOut(duration: 0.8)
