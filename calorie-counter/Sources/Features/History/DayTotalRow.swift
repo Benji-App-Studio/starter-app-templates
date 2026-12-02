@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// One logged day: its name, items and grams, and its calories (in the over color, with the word,
-/// when above the target).
+/// One logged day: its name, items and grams, a bar filled toward the target, and its calories
+/// (in the over color, with the word, when above the target).
 struct DayTotalRow: View {
     let total: DayTotal
     let target: Int
@@ -21,6 +21,11 @@ struct DayTotalRow: View {
                 }
                 .foregroundStyle(Theme.secondary)
                 .lineLimit(1)
+                PanelBar(
+                    fraction: target > 0 ? Double(total.totals.calories) / Double(target) : 0,
+                    color: isOver ? Theme.over : Theme.ink
+                )
+                .padding(.top, Theme.Spacing.xxs)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {

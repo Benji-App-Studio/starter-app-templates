@@ -1,10 +1,14 @@
 import SwiftUI
 
-/// The last fourteen days: the bar chart, then average, days logged and days on target.
+/// The last fourteen days: the bar chart against the target, then a boxed row of average, days
+/// logged and days on target. With nothing logged yet the chart still prints its target line and
+/// the box shows dashes, so the screen keeps its shape.
 struct TwoWeekPanel: View {
     let days: [ChartDay]
     let target: Int
     let today: Int
+    /// Whether anything has ever been logged in the last 90 days.
+    var hasAnyDays = true
 
     var body: some View {
         let logged = days.filter { $0.calories > 0 }
@@ -16,6 +20,7 @@ struct TwoWeekPanel: View {
                 Text("Last two weeks")
                     .font(Theme.Typeface.section)
                     .foregroundStyle(Theme.ink)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: Theme.Spacing.sm)
                 Text("kcal a day")
                     .font(Theme.Typeface.gramsSmall)
@@ -24,18 +29,28 @@ struct TwoWeekPanel: View {
             LabelRule(weight: Theme.Rule.medium)
             DailyBarChart(days: days, target: target, today: today)
                 .padding(.top, Theme.Spacing.xs)
-            LabelRule(color: Theme.hairline)
+
+            AdaptiveStack(spacing: 0, stackedSpacing: 0) {
+                HistoryStat(value: logged.isEmpty ? "–" : average.formatted(), name: "average")
+                StatDivider()
+                HistoryStat(value: logged.count.formatted(), name: logged.count == 1 ? "day logged" : "days logged")
+                StatDivider()
+                HistoryStat(value: logged.isEmpty ? "–" : "\(onTarget) of \(logged.count)", name: "on target")
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .overlay {
+                Rectangle()
+                    .strokeBorder(Theme.ink, lineWidth: Theme.Rule.frame)
+            }
+            .padding(.top, Theme.Spacing.xs)
+
             if logged.isEmpty {
-                Text("Nothing logged in the last two weeks. Your older days are listed below.")
+                Text(hasAnyDays
+                    ? "Nothing logged in the last two weeks. Your older days are listed below."
+                    : "Log a meal and today's bar appears here, measured against your \(target.formatted()) kcal target.")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-            } else {
-                AdaptiveStack {
-                    HistoryStat(value: average.formatted(), name: "average")
-                    HistoryStat(value: logged.count.formatted(), name: logged.count == 1 ? "day logged" : "days logged")
-                    HistoryStat(value: "\(onTarget) of \(logged.count)", name: "on target")
-                }
             }
         }
     }

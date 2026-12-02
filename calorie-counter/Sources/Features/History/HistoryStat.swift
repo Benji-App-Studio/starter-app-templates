@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A big black figure over its name, one column of the stats row.
+/// A compressed black figure over its name: one cell of the History stat box.
 struct HistoryStat: View {
     let value: String
     let name: String
@@ -8,7 +8,7 @@ struct HistoryStat: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
             Text(value)
-                .font(Theme.Typeface.figure)
+                .font(Theme.Typeface.statFigure)
                 .monospacedDigit()
                 .foregroundStyle(Theme.ink)
                 .lineLimit(1)
@@ -19,6 +19,7 @@ struct HistoryStat: View {
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Theme.Spacing.sm)
         .accessibilityElement(children: .combine)
     }
 }

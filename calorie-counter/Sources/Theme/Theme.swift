@@ -12,8 +12,6 @@ enum Theme {
         dark: ReadableColor.adjusted(AppConfig.accentDark, on: paperDark)
     )
     static let paper = Color(light: paperLight, dark: paperDark)
-    /// The face of the drawn plate: one step lighter than paper.
-    static let surface = Color(light: 0xFFFFFF, dark: 0x161616)
     static let ink = Color(light: 0x0E0E0E, dark: 0xF2F2EE)
     /// Text on the ink button.
     static let onInk = Color(light: 0xFAFAF8, dark: 0x0A0A0A)
@@ -56,6 +54,8 @@ enum Theme {
         static let box: CGFloat = 1.5
         /// The frame around the Nutrition Facts panel, like the box on a printed label.
         static let frame: CGFloat = 2
+        /// The outline of an empty slot that adds something.
+        static let dashed = StrokeStyle(lineWidth: hair, dash: [3, 3])
     }
 
     enum Opacity {
@@ -105,8 +105,6 @@ enum Theme {
         static let stepperValue: CGFloat = 52
         /// The value column of the plan label.
         static let valueColumn: CGFloat = 72
-        static let plateInline: CGFloat = 64
-        static let plateLarge: CGFloat = 96
         /// The fill bar under each row of the Nutrition Facts panel.
         static let panelBar: CGFloat = 4
         /// The protein, carbs and fat split under a logged food.
@@ -149,6 +147,8 @@ enum Theme {
         }
         /// Base size for the masthead before Dynamic Type scaling.
         static let mastheadSize: CGFloat = 52
+        /// The figures in the History stat box: compressed black, like the label's big numbers.
+        static let statFigure = Font.system(.title, weight: .black).width(.compressed)
         /// "Nutrition Facts" on the panel.
         static let panelTitle = Font.system(.title, weight: .black).width(.compressed)
     }
