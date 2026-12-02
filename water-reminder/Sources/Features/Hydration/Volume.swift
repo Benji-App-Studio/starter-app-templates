@@ -1,0 +1,49 @@
+import Foundation
+
+/// Converting and formatting amounts. Everything is stored in millilitres and shown in the chosen unit.
+enum Volume {
+    static let mlPerOz = 29.5735
+    /// The standard glass used in copy ("about 9 glasses a day") and the empty state's button.
+    static let glassMl = 250
+
+    static func toOz(_ ml: Int) -> Double {
+        Double(ml) / mlPerOz
+    }
+
+    static func fromOz(_ oz: Double) -> Int {
+        Int((oz * mlPerOz).rounded())
+    }
+
+    /// The millilitres for a number typed in `unit`.
+    static func ml(from value: Int, in unit: VolumeUnit) -> Int {
+        switch unit {
+        case .ml: value
+        case .oz: fromOz(Double(value))
+        }
+    }
+
+    /// The number shown for an amount in `unit`, without the unit.
+    static func value(_ ml: Int, in unit: VolumeUnit) -> Int {
+        switch unit {
+        case .ml: ml
+        case .oz: Int(toOz(ml).rounded())
+        }
+    }
+
+    /// "1,250 ml" or "42 oz".
+    static func amount(_ ml: Int, in unit: VolumeUnit) -> String {
+        "\(value(ml, in: unit).formatted()) \(unit.symbol)"
+    }
+
+    /// Short form for headlines: "2.75 L", "2.5 L", "3 L", "750 ml" or "93 oz".
+    static func short(_ ml: Int, in unit: VolumeUnit) -> String {
+        switch unit {
+        case .oz:
+            return amount(ml, in: .oz)
+        case .ml:
+            guard ml >= 1000 else { return amount(ml, in: .ml) }
+            let litres = Double(ml) / 1000
+            return "\(litres.formatted(.number.precision(.fractionLength(0...2)))) L"
+        }
+    }
+}

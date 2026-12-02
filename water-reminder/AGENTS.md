@@ -1,36 +1,45 @@
 # Notes for AI coding agents
 
-This is an Expo (SDK 58) + Expo Router + TypeScript app. Read `README.md` first, then the
-rules in `../CONTRACT.md` if this app lives inside the templates repo.
+Sipwell, a water reminder. Native SwiftUI app: iOS 26, Swift 6 with MainActor default isolation,
+SwiftData, Swift Charts, UserNotifications, StoreKit via RevenueCat. Read `README.md`, then
+`../DESIGN-SWIFT.md` if this app lives in the templates repo (its "Sipwell" entry is this app's design
+direction).
 
 ## Commands
 
 ```bash
-npx expo install <package>   # always, instead of npm install <package>: picks the SDK-compatible version
-npx expo start               # dev server (press i for the iOS simulator)
-npx tsc --noEmit             # typecheck; must be clean before you finish
-npx expo-doctor              # dependency and config check; must have no errors
-npx expo export --platform ios   # proves the app bundles
+scripts/check.sh                 # type-check every Swift file; must pass before you finish
+xcodegen generate                # only after editing project.yml (targets, packages, Info.plist keys)
 ```
+
+Do not boot simulators from scripts. The owner runs the app.
 
 ## Where things live
 
-- `app/` is routes only. Each file is a screen or a layout; keep them thin and put the
-  real code in `src/features/<feature>/`.
-- `src/config/` holds the copy and options a non-coder edits: onboarding steps, paywall
-  text and plans, support email and legal links.
-- `src/theme/theme.ts` is the only place for colors, spacing, radii and type styles.
-  Use `useTheme()`; never hard-code a color in a screen.
-- `src/components/` are the shared building blocks. Reuse them before writing new ones.
-- `src/db/` is the SQLite layer: `migrations.ts` (append, never edit) and one file per table.
-- `src/purchases/` is the only module that talks to RevenueCat. Screens call
-  `getEntitlement()`, `purchase()`, `restore()`.
-- `src/state/appState.ts` is the tiny persisted store the root layout routes on.
+- `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans, cup
+  sizes, reminder wording and choices, links.
+- `Sources/Theme/` is the only place for colors, spacing, sizes, the glass's proportions, the wave,
+  type and motion.
+- `Sources/Features/Glass/` is the signature: the glass drawn with `Canvas` in a `TimelineView`.
+- `Sources/Features/Hydration/` is the logic: the goal maths (`GoalMath`, `GoalBreakdown`), units
+  (`Volume`), days (`DayKey`), preferences (`HydrationSettings`), the drink log with undo
+  (`DrinkLog`), stats, reminders, and the debug sample data.
+- `Sources/Features/Shelf/` is the cup shelf in the tab bar's accessory and the amount sheet.
+- `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
+- `Sources/State/AppModel.swift` holds what the root view routes on. Drinks and per-day goals live
+  in SwiftData (`Data/`); hydration preferences in UserDefaults.
+- `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
+- The React Native folders (`app/`, `src/`, `assets/`, `package.json`) are the original template and
+  are not part of the Swift app.
 
 ## Rules
 
-- Expo APIs change every release. Check `node_modules/<package>/build/*.d.ts` or
-  https://docs.expo.dev/versions/v58.0.0/ rather than memory.
-- `ios/` and `android/` are generated. Configure native behaviour in `app.json`.
-- RevenueCat needs a development build (`npx expo run:ios`); Expo Go uses the mock paywall.
-- No TODO comments, placeholder text, or unused code in finished work.
+- Modern SwiftUI only: `foregroundStyle`, `Tab`, `@Observable`, no `AnyView`, no `DispatchQueue`,
+  no `Binding(get:set:)` in bodies. One type per file, folders by feature.
+- Motion has no bounce: use the curves in `Theme/Motion.swift` (`smooth`), respect Reduce Motion.
+  The glass's `TimelineView` is the app's one ambient loop; do not add another.
+- Keep the onboarding question ids (`weight`, `activity`, `climate`) and their option ids; `GoalMath`
+  reads them.
+- Reminders ask for notification permission only when the person switches them on.
+- The paywall stays hard: no close button, no skip.
+- No TODO comments, placeholder text or unused code in finished work.
