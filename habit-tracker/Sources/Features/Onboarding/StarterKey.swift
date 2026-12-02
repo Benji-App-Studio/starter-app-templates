@@ -10,7 +10,7 @@ struct StarterKey: View {
 
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: Theme.Radius.key)
+            RoundedRectangle(cornerRadius: Theme.Radius.card)
                 .fill(Theme.sunken)
                 .strokeBorder(Theme.track, style: StrokeStyle(lineWidth: Theme.Line.mark, dash: Theme.Line.socketDash))
                 .opacity(isBuilt ? 0 : 1)

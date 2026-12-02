@@ -11,10 +11,13 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
-    @Query private var habits: [Habit]
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showsManage = false
     @State private var notice: Notice?
-    @State private var showsPermissionDenied = false
+    /// Mirrors `model.remindersEnabled`; a flip to on asks through `ReminderSetup` before it sticks.
+    @State private var remindersSwitch = false
+    @State private var access: NotificationAccess?
+    @State private var prompt: ReminderPromptMode?
     @State private var confirmsDeleteAll = false
     @State private var confirmsSample = false
     @State private var confirmsReset = false
@@ -30,12 +33,18 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Toggle(isOn: $model.remindersEnabled) {
-                        SettingsLabel(
-                            title: "Reminders",
-                            detail: model.remindersEnabled ? "At each habit's time, on its days" : "Off",
-                            symbol: "bell.fill"
-                        )
+                    Toggle(isOn: $remindersSwitch) {
+                        SettingsLabel(title: "Reminders", detail: remindersDetail, symbol: "bell.fill")
+                    }
+                    if isBlocked {
+                        Button(action: openSystemSettings) {
+                            SettingsLabel(
+                                title: "Allow notifications",
+                                detail: "Opens iOS Settings for \(AppConfig.name)",
+                                symbol: "exclamationmark.triangle.fill",
+                                isDestructive: true
+                            )
+                        }
                     }
                     Picker(selection: $model.checkinID) {
                         ForEach(HabitStarters.checkinTimes) { time in
@@ -83,7 +92,7 @@ struct SettingsView: View {
                     Button { requestReview() } label: {
                         SettingsLabel(title: "Rate the app", symbol: "star")
                     }
-                    Button { openURL(contactURL) } label: {
+                    Button { if let url = AppConfig.contactURL { openURL(url) } } label: {
                         SettingsLabel(title: "Contact us", symbol: "envelope")
                     }
                     LabeledContent {
@@ -134,35 +143,49 @@ struct SettingsView: View {
             .toolbar(.hidden, for: .navigationBar)
             .manageSubscriptionsSheet(isPresented: $showsManage)
             .noticeAlert($notice)
-            .alert("Notifications are off", isPresented: $showsPermissionDenied) {
-                Button("Not now", role: .cancel) {}
-                Button("Open Settings", action: openSystemSettings)
-            } message: {
-                Text("Allow notifications for \(AppConfig.name) in the Settings app to get reminders.")
+            .sheet(item: $prompt, onDismiss: refreshAccess) { mode in
+                ReminderPromptSheet(mode: mode)
             }
-            .onChange(of: model.remindersEnabled) { _, isOn in
-                Task { await remindersChanged(isOn) }
+            .onChange(of: remindersSwitch) { _, isOn in
+                switchFlipped(isOn)
             }
+            .onChange(of: model.remindersEnabled, initial: true) { _, isOn in
+                remindersSwitch = isOn
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { refreshAccess() }
+            }
+            .task { refreshAccess() }
         }
     }
 
-    private var contactURL: URL {
-        let subject = "\(AppConfig.name) feedback".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        return URL(string: "mailto:\(AppConfig.supportEmail)?subject=\(subject)")!
+    /// On, but iOS has notifications turned off for the app: say so instead of claiming it works.
+    private var isBlocked: Bool {
+        model.remindersEnabled && access == .denied
     }
 
-    /// Asks for permission the first time reminders are switched on; turns the switch back off when refused.
-    private func remindersChanged(_ isOn: Bool) async {
+    private var remindersDetail: String {
+        if isBlocked { return "Blocked in iOS Settings" }
+        return model.remindersEnabled ? "At each habit's time, on its days" : "Off"
+    }
+
+    /// The person moved the switch. Off turns reminders off; on goes through the pre-prompt (or the
+    /// denied state) unless permission is already there, and the switch falls back until it is.
+    private func switchFlipped(_ isOn: Bool) {
+        guard isOn != model.remindersEnabled else { return }
         guard isOn else {
-            ReminderScheduler.cancelAll()
+            ReminderSetup.disable(model: model)
             return
         }
-        guard await ReminderScheduler.requestPermission() else {
-            model.remindersEnabled = false
-            showsPermissionDenied = true
-            return
+        Task {
+            prompt = await ReminderSetup.begin(model: model, context: context)
+            if prompt != nil { remindersSwitch = false }
+            refreshAccess()
         }
-        await ReminderScheduler.syncAll(habits.map(\.reminderPlan), enabled: true)
+    }
+
+    private func refreshAccess() {
+        Task { access = await ReminderScheduler.access() }
     }
 
     private func restore() {

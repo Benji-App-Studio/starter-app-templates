@@ -9,6 +9,10 @@ import SwiftUI
 /// minimum duration retargets the fill to zero from wherever it is. A `committed` flag keeps the
 /// release that follows a commit from draining the ring or counting as a tap. With Reduce Motion the
 /// ring does not animate; the surface dims while held and the commit is instant.
+///
+/// Without the gesture: VoiceOver, Switch Control, Voice Control and Full Keyboard Access activate
+/// the surface's default action, which marks the habit done (or undoes it). Opening the habit is a
+/// named action, so nobody needs to hold anything to check off a day.
 struct HoldToComplete<Content: View>: View {
     let isDone: Bool
     let accessibilityLabel: String
@@ -27,7 +31,7 @@ struct HoldToComplete<Content: View>: View {
     var body: some View {
         content(HoldState(fill: isDone ? 1 - progress : progress, isPressing: isPressing))
             .opacity(reduceMotion && isPressing ? Theme.Opacity.held : 1)
-            .contentShape(.rect(cornerRadius: Theme.Radius.key))
+            .contentShape(.rect(cornerRadius: Theme.Radius.card))
             .onTapGesture(perform: tapped)
             .onLongPressGesture(
                 minimumDuration: Motion.holdDuration,
@@ -49,13 +53,17 @@ struct HoldToComplete<Content: View>: View {
             .accessibilityAddTraits(.isButton)
             .accessibilityAddTraits(isDone ? .isSelected : [])
             .accessibilityHint(hint)
-            .accessibilityAction(.default, defaultAction)
-            .accessibilityAction(named: isDone ? "Undo today" : "Mark done", toggleNow)
+            .accessibilityAction(.default, toggleNow)
+            .accessibilityActions {
+                if let onOpen {
+                    Button("Open habit", action: onOpen)
+                }
+            }
     }
 
     private var hint: String {
-        let toggle = isDone ? "Hold to undo." : "Hold to mark done."
-        return onOpen == nil ? toggle : "\(toggle) Tap to open."
+        let toggle = isDone ? "Undoes today's check-off." : "Marks it done for today."
+        return onOpen == nil ? toggle : "\(toggle) Open habit is in the actions."
     }
 
     private func pressingChanged(_ pressing: Bool) {
@@ -110,13 +118,5 @@ struct HoldToComplete<Content: View>: View {
             return
         }
         onOpen?()
-    }
-
-    private func defaultAction() {
-        if let onOpen {
-            onOpen()
-        } else {
-            toggleNow()
-        }
     }
 }

@@ -56,7 +56,14 @@ struct CustomPaywall: View {
 
                 BenefitList()
 
-                PlanKeys(plans: store.plans, selected: $selected, savingsPercent: PlanMath.savingsPercent(store.plans))
+                PlanKeys(
+                    plans: store.plans,
+                    selected: $selected,
+                    savingsPercent: PlanMath.savingsPercent(store.plans),
+                    isLoading: store.isLoadingPlans,
+                    failed: store.plansFailed,
+                    retry: retryPlans
+                )
 
                 if let plan = selectedPlan, let days = plan.trialDays {
                     TrialTimeline(days: days, price: plan.displayPrice, period: plan.period)
@@ -86,13 +93,13 @@ struct CustomPaywall: View {
             ) {
                 Button("Restore", action: restore)
                     .foregroundStyle(Theme.accent)
-                    .frame(minHeight: Theme.Size.tapTarget)
+                    .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
                 Button("Terms") { openURL(AppConfig.termsURL) }
                     .foregroundStyle(Theme.secondary)
-                    .frame(minHeight: Theme.Size.tapTarget)
+                    .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
                 Button("Privacy") { openURL(AppConfig.privacyURL) }
                     .foregroundStyle(Theme.secondary)
-                    .frame(minHeight: Theme.Size.tapTarget)
+                    .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
             }
             .disabled(store.isWorking)
         }
@@ -103,9 +110,13 @@ struct CustomPaywall: View {
     private func purchase() {
         Task {
             if let message = await store.purchase(selected) {
-                notice = Notice(title: "Purchase failed", message: message)
+                notice = Notice(title: "The purchase did not go through", message: message)
             }
         }
+    }
+
+    private func retryPlans() {
+        Task { await store.loadPlans() }
     }
 
     private func restore() {

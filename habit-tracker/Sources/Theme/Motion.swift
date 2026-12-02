@@ -27,12 +27,17 @@ enum Motion {
     /// The onboarding plan builds one key at a time over about 1.2 s.
     static let planBuildInterval = Duration.milliseconds(300)
 
+    /// How far new content rises as it fades in (the design bar allows at most 12 pt).
+    static let rise: CGFloat = 10
+    /// A deleted habit's screen pops first; the delete waits this long so nothing reads the gone habit.
+    static let popSettle = Duration.milliseconds(450)
+
     /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
         reduceMotion
             ? .opacity
             : .asymmetric(
-                insertion: .opacity.combined(with: .offset(y: 10)),
+                insertion: .opacity.combined(with: .offset(y: rise)),
                 removal: .opacity
             )
     }

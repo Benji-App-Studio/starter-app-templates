@@ -8,9 +8,9 @@ struct KeyStyle: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .background(fill, in: .rect(cornerRadius: Theme.Radius.key))
+            .background(fill, in: .rect(cornerRadius: Theme.Radius.card))
             .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.key)
+                RoundedRectangle(cornerRadius: Theme.Radius.card)
                     .strokeBorder(Theme.hairline, lineWidth: Theme.Line.hairline)
             }
             .shadow(

@@ -8,6 +8,8 @@ struct HabitTile: View {
     let onToggle: () -> Void
     let onOpen: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         HoldToComplete(
             isDone: isDone,
@@ -30,7 +32,8 @@ struct HabitTile: View {
                 }
                 Text(habit.name)
                     .font(Theme.Typeface.label)
-                    .lineLimit(2, reservesSpace: true)
+                    // Two reserved lines keep a row of keys even; one key a row at large sizes can grow.
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 5 : 2, reservesSpace: !dynamicTypeSize.isAccessibilitySize)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 StreakLine(streak: streak, isDone: isDone)
             }

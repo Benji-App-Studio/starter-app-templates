@@ -29,7 +29,9 @@ struct HoldRing<Center: View>: View {
                 .transaction { transaction in
                     if reduceMotion { transaction.animation = nil }
                 }
+            // The glyph grows with text a little, but never past its socket.
             center
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
         .frame(width: size, height: size)
     }

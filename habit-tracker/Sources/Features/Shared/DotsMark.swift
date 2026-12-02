@@ -8,7 +8,6 @@ struct DotsMark: View {
 
     /// Dot radius as a share of one cell.
     private static let dotRatio = 0.3
-    private static let ringWidth: CGFloat = 4
 
     var body: some View {
         Canvas { context, canvasSize in
@@ -20,7 +19,7 @@ struct DotsMark: View {
                 if index < filled {
                     context.fill(Path(ellipseIn: rect), with: .color(Theme.accent))
                 } else if index == filled {
-                    let ring = Self.ringWidth
+                    let ring = Theme.Line.ring
                     context.stroke(Path(ellipseIn: rect.insetBy(dx: ring / 2, dy: ring / 2)), with: .color(Theme.accent), lineWidth: ring)
                 } else {
                     context.fill(Path(ellipseIn: rect), with: .color(Theme.track))

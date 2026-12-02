@@ -16,6 +16,7 @@ struct OnboardingHeader: View {
                 .contentShape(.rect)
                 .opacity(index == 0 ? 0 : 1)
                 .disabled(index == 0)
+                .accessibilityHidden(index == 0)
                 .animation(Motion.quick, value: index)
 
             HStack(spacing: Theme.Spacing.xs) {

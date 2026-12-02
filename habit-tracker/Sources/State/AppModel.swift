@@ -1,8 +1,8 @@
 import Observation
 import SwiftUI
 
-/// The small persisted state the root view routes on, plus the onboarding answers and the
-/// app-wide reminders switch. Habits and check-ins never go here; they live in SwiftData.
+/// The small persisted state the root view routes on, plus the onboarding answers, the app-wide
+/// reminders switch and two first-run flags. Habits and check-ins never go here; they live in SwiftData.
 @Observable
 final class AppModel {
     enum Stage: Hashable {
@@ -15,8 +15,13 @@ final class AppModel {
     /// Last known entitlement. Refreshed by `PurchaseStore`.
     var entitled: Bool { didSet { defaults.set(entitled, forKey: Keys.entitled) } }
     var appearance: Appearance { didSet { defaults.set(appearance.rawValue, forKey: Keys.appearance) } }
-    /// Habit reminders are scheduled only while this is on. Turned on from Settings, never at launch.
+    /// Habit reminders are scheduled only while this is on. Turned on through `ReminderSetup`, which
+    /// shows the app's own pre-prompt before the system one; never at launch.
     var remindersEnabled: Bool { didSet { defaults.set(remindersEnabled, forKey: Keys.remindersEnabled) } }
+    /// Set by the first check-off; until then Today shows a one-line "press and hold" hint.
+    var holdLearned: Bool { didSet { defaults.set(holdLearned, forKey: Keys.holdLearned) } }
+    /// Set when the person hides the "turn on reminders" card on Today.
+    var reminderNudgeDismissed: Bool { didSet { defaults.set(reminderNudgeDismissed, forKey: Keys.reminderNudgeDismissed) } }
 
     /// Bumped before habits are deleted in bulk, so the tabs pop any open habit first. Not persisted.
     var dataGeneration = 0
@@ -46,6 +51,8 @@ final class AppModel {
         entitled = defaults.bool(forKey: Keys.entitled)
         appearance = Appearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
         remindersEnabled = defaults.bool(forKey: Keys.remindersEnabled)
+        holdLearned = defaults.bool(forKey: Keys.holdLearned)
+        reminderNudgeDismissed = defaults.bool(forKey: Keys.reminderNudgeDismissed)
     }
 
     func answer(_ questionID: String) -> String? {
@@ -57,6 +64,8 @@ final class AppModel {
         answers = [:]
         entitled = false
         remindersEnabled = false
+        holdLearned = false
+        reminderNudgeDismissed = false
         onboardingDone = false
     }
 
@@ -66,5 +75,7 @@ final class AppModel {
         static let entitled = "app.entitled"
         static let appearance = "app.appearance"
         static let remindersEnabled = "app.remindersEnabled"
+        static let holdLearned = "app.holdLearned"
+        static let reminderNudgeDismissed = "app.reminderNudgeDismissed"
     }
 }

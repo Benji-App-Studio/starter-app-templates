@@ -13,7 +13,9 @@ struct PrimaryButton: View {
                 Text(title)
                     .font(Theme.Typeface.button)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(0.7)
+                    // The button keeps one height everywhere; its label stops growing at AX1.
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     .contentTransition(.opacity)
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {

@@ -8,13 +8,14 @@ struct PlanBoard: View {
     @Binding var kept: Set<Int>
     let built: Int
 
-    private let columns = [
-        GridItem(.flexible(), spacing: Theme.Spacing.sm),
-        GridItem(.flexible(), spacing: Theme.Spacing.sm),
-    ]
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         let checkin = model.checkin
+        let columns = Array(
+            repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm),
+            count: dynamicTypeSize.isAccessibilitySize ? 1 : 2
+        )
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             Label("\(checkin.label) check-in, reminder at \(checkin.formatted), every day", systemImage: "bell.fill")
                 .labelStyle(ChipLabelStyle())

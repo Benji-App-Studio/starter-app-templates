@@ -5,9 +5,9 @@ import SwiftUI
 struct WeeklyBars: View {
     let weeks: [WeekRate]
 
-    private static let plotHeight: CGFloat = 120
-    private static let minBar: CGFloat = 4
-    private static let axisWidth: CGFloat = 36
+    private static let plotHeight = Theme.Size.chartHeight
+    private static let minBar = Theme.Size.chartMinBar
+    private static let axisWidth = Theme.Size.chartAxis
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xs) {
@@ -16,7 +16,7 @@ struct WeeklyBars: View {
                     .frame(width: Self.axisWidth, height: Self.plotHeight)
                 HStack(alignment: .bottom, spacing: Theme.Spacing.xs) {
                     ForEach(weeks.enumerated(), id: \.element.id) { index, week in
-                        RoundedRectangle(cornerRadius: Theme.Radius.small / 2)
+                        RoundedRectangle(cornerRadius: Theme.Radius.bar)
                             .fill(color(for: week, isCurrent: index == weeks.count - 1))
                             .frame(maxWidth: .infinity)
                             .frame(height: max(Self.minBar, (week.rate ?? 0) * Self.plotHeight))
@@ -28,7 +28,7 @@ struct WeeklyBars: View {
                 }
             }
             HStack(spacing: Theme.Spacing.xs) {
-                Color.clear.frame(width: Self.axisWidth, height: 1)
+                Color.clear.frame(width: Self.axisWidth, height: Theme.Line.hairline)
                 HStack(spacing: Theme.Spacing.xs) {
                     ForEach(weeks.enumerated(), id: \.element.id) { index, week in
                         let isCurrent = index == weeks.count - 1

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The bottom line of a habit key: the streak with a flame, or what to do.
+/// The bottom line of a habit key: the streak with a flame, or where it stands.
 struct StreakLine: View {
     let streak: Int
     let isDone: Bool
@@ -19,7 +19,7 @@ struct StreakLine: View {
             .font(Theme.Typeface.caption)
             .foregroundStyle(isDone ? Theme.onAccent : Theme.secondary)
         } else {
-            Text(isDone ? "Done today" : "Hold to check off")
+            Text(isDone ? "Done today" : "No streak yet")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(isDone ? Theme.onAccent : Theme.secondary)
         }

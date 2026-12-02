@@ -25,7 +25,7 @@ struct ProgressContent: View {
                 WeeklyBars(weeks: StreakMath.weeklyRates(records, today: today, weeks: weeks))
             }
 
-            HStack(spacing: Theme.Spacing.sm) {
+            StatRow {
                 StatTile(
                     value: StreakMath.overallRate30(records, today: today).formatted(.percent.precision(.fractionLength(0))),
                     label: "last 30 days"

@@ -28,10 +28,12 @@ Real prices come from your App Store Connect products through RevenueCat.
 ## Features
 
 - **Today**: a segmented ring with one arc per habit due today, the done count in its middle and a
-  perfect-days chip under it; a board of habit keys in two columns; press and hold a key for 0.6 s
-  to check it off (hold a done key to undo); tap a key to open the habit; a count of habits due on
-  other days. With no habits yet: the four starters for your onboarding focus, one tap each, or
-  "Write my own".
+  perfect-days chip under it; a board of habit keys in two columns (one at accessibility text
+  sizes); press and hold a key for 0.6 s to check it off (hold a done key to undo); tap a key to
+  open the habit; a count of habits due on other days. Until the first check-off a quiet line under
+  the board says "Press and hold a tile until its ring closes". While habits have reminder times but
+  reminders are off, a small card offers to turn them on (or can be hidden). With no habits yet: the
+  four starters for your onboarding focus, one tap each, or "Write my own".
 - **Progress**: perfect days in a row, completion per week for eight weeks as bars on a quiet grid,
   the 30-day rate, total check-ins and best streak, and every habit with its streak and last seven
   days as dots.
@@ -39,21 +41,31 @@ Real prices come from your App Store Connect products through RevenueCat.
   best streak, 30-day rate and check-ins, a year of dots (53 weeks, today outlined), the repeat
   days and reminder, edit and delete.
 - **Habit editor** (sheet): name (up to 40 characters), an SF Symbol from 24, repeat days with
-  Every day / Weekdays / Weekends presets and seven day keys, a reminder switch and time.
-- **Reminders** with UserNotifications: per habit, on its days, at its time. Permission is asked
-  from the Settings switch, never at first launch. A habit due every day uses one daily
-  notification, others one per weekday, so the app stays under iOS's 64 pending notifications.
+  Every day / Weekdays / Weekends presets and seven day keys, a reminder switch and time. Under the
+  name it says why Save is off while the name is empty and when the limit is reached; under the
+  days, that at least one is needed; a failed save is shown at the top and the sheet stays open.
+- **Reminders** with UserNotifications: per habit, on its days, at its time. The system prompt is
+  never shown at launch or cold: the Settings switch, the card on Today, the editor's "Turn on
+  reminders" and the habit screen all open the app's own pre-prompt first (an example reminder with
+  the habit's name and time, what is sent and when, "Allow notifications" and "Not now"). If
+  notifications were refused, now or earlier, the same sheet says so and offers Open Settings, and
+  Settings shows "Blocked in iOS Settings" instead of claiming reminders work. A habit due every day
+  uses one daily notification, others one per weekday, so the app stays under iOS's 64 pending
+  notifications.
 - **Onboarding**: one screen, four dots for progress; answers are keys in a two-column grid; the
   last step builds your plan as a small board of four starter habits you can leave out.
 - **Paywall** (custom, hard): a month of dots that fills once, the headline and line personalised
   with your habit count and check-in time, four benefits, two plan keys side by side with the yearly
-  plan preselected, its weekly price and "Save NN%", the trial as three dots on a line.
-  RevenueCat's dashboard paywall is one setting away.
+  plan preselected, its weekly price and "Save NN%", the trial as three dots on a line. While
+  prices load the two plan keys stand in redacted so nothing moves; if the App Store cannot be
+  reached a key-shaped "Plans did not load" message offers Try again. RevenueCat's dashboard paywall
+  is one setting away.
 - **Settings**: reminders, check-in time, theme, subscription status, restore, manage subscription,
   terms, privacy, rate, contact, version, delete all habits; in debug builds "Load sample data"
   (five habits with months of check-ins) and "Reset app".
 - Light and dark designed separately; Bricolage Grotesque for titles and numbers, SF Rounded for the
-  rest; tabular figures; Dynamic Type, VoiceOver and Reduce Motion supported.
+  rest; tabular figures; Dynamic Type (layouts switch to one column or a stack at accessibility
+  sizes), VoiceOver and Reduce Motion supported.
 
 ### Onboarding answers and where they are used
 
@@ -104,8 +116,9 @@ Real prices come from your App Store Connect products through RevenueCat.
   fill to zero, so the ring drains smoothly from wherever it was. Holding a done key drains the full
   ring and undoes it. A `committed` flag keeps the release after a commit from draining the ring or
   counting as a tap. Reduce Motion: the ring does not animate, the key dims while held, the commit
-  is instant. VoiceOver: the key is one button; activate opens the habit, the "Mark done" / "Undo
-  today" action toggles it.
+  is instant. Without the gesture (VoiceOver, Switch Control, Voice Control, Full Keyboard Access)
+  the key is one button whose default action marks it done or undoes it; "Open habit" is a named
+  action.
 - **Onboarding form**: one view. The header and the button are fixed; the question area fades out in
   place and the next one fades in rising 10 pt. Answers are keys that fill with the accent. The plan
   step's build moment shows the real habits from your answers.
@@ -124,45 +137,35 @@ Real prices come from your App Store Connect products through RevenueCat.
   custom hour/minute stepper is the system time picker; the paywall's closed ring is a month of dots;
   the editor's success haptic on save is not ported (the sheet closes at once).
 
-## Run it
+## Set up in five minutes
 
-Open `DailyDots.xcodeproj` in Xcode 26 or later, pick an iPhone simulator or your phone, press Run.
-Xcode fetches the RevenueCat package the first time. No key is needed: the paywall uses the mock
-purchase, so you can walk onboarding → paywall → app right away. In Settings › Development (debug
-builds) there is "Load sample data" and "Reset app".
-
-## Connect RevenueCat
-
-1. In App Store Connect create two auto-renewable subscriptions (weekly and yearly) in one group.
-   Give the yearly one a 7-day free trial if you want the trial timeline.
-2. In RevenueCat create the `pro` entitlement, a default offering with `$rc_weekly` and
-   `$rc_annual` packages, and attach the products.
-3. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste
-   your public iOS key (`appl_…`).
-4. Keep the built-in paywall, or set `PaywallConfig.style` to `.revenueCat` to show the paywall
-   designed in the RevenueCat dashboard.
-5. Test purchases on a device with a Sandbox account or with a StoreKit configuration.
-
-## Rebrand
-
-```bash
-scripts/rebrand.sh --name "Tiny Wins" --bundle com.yourname.tinywins --accent "#0EA5E9"
-```
-
-This sets the home-screen name, the bundle id and the light accent (in `Theme/Theme.swift` and the
-AccentColor asset). Tune the dark accent in `Theme.swift` by hand (lighter, less saturated), replace
-`Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024), and set the support
-email and legal links in `Sources/Config/AppConfig.swift`.
-
-Prompt for your AI coding tool, run in this folder:
-
-> Rebrand this habit tracker. Read README.md, AGENTS.md and, if present, ../DESIGN-SWIFT.md first.
-> 1. Run `scripts/rebrand.sh --name "<App Name>" --bundle <com.company.app> --accent "<#hex>"` and set a matching dark accent in `Sources/Theme/Theme.swift`.
-> 2. Rewrite the onboarding copy in `Sources/Config/OnboardingConfig.swift` for <who the app is for>. Keep the four steps and the question ids `focus` and `checkin`; change option labels and symbols, and the starter habits per focus in `Sources/Config/HabitStarters.swift`.
-> 3. Rewrite the headline, subheadline and four benefits in `Sources/Config/PaywallConfig.swift`. Keep the plan ids and package ids.
-> 4. Set the support email and legal URLs in `Sources/Config/AppConfig.swift`.
-> 5. For another typeface, add its .ttf files to `Sources/Resources/Fonts`, list them under `UIAppFonts` in `project.yml`, use their PostScript names in `Theme.Typeface`, and run `xcodegen generate`.
-> 6. Keep the hold-to-complete interaction, the pinned button position and the no-bounce motion. Finish with `scripts/check.sh` passing with zero warnings. No TODOs, placeholder text or unused code.
+1. **Open it.** Double-click `DailyDots.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press
+   Run. Xcode fetches RevenueCat the first time. No key is needed: the paywall uses a built-in mock
+   purchase, so you can walk onboarding → paywall → app right away. In Settings › Development (debug
+   builds) there is "Load sample data" and "Reset app".
+2. **Make it yours.** Open `Config/App.xcconfig`, the only setup file, and fill in the name, bundle id,
+   Apple team id, support email, Terms and Privacy links, and accent colours (light and dark; text on
+   the dark accent is ink, so keep that one light). Or run:
+   ```bash
+   scripts/rebrand.sh --name "Tiny Wins" --bundle com.you.tinywins --accent "#0EA5E9" --accent-dark "#7DD3FC" --email you@tinywins.app
+   ```
+   Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024) with your icon.
+3. **Connect RevenueCat.** In App Store Connect create a weekly and a yearly auto-renewable
+   subscription in one group (give the yearly one a 7-day free trial for the trial timeline). In
+   RevenueCat create the `pro` entitlement and a default offering with `$rc_weekly` and `$rc_annual`
+   packages attached to those products. Copy `Config/Secrets.example.xcconfig` to
+   `Config/Secrets.xcconfig` (git-ignored) and paste your public iOS key. Set `PaywallConfig.style` to
+   `.revenueCat` if you want the paywall designed in the RevenueCat dashboard. Test purchases on a
+   device with a Sandbox account or a StoreKit configuration.
+4. **Change the words.** Onboarding questions, starter habits per focus, check-in times, paywall copy
+   and plans are in `Sources/Config/` (`OnboardingConfig`, `HabitStarters`, `PaywallConfig`).
+5. **Hand the rest to your AI tool.** "Read README.md, AGENTS.md and ../DESIGN-SWIFT.md. Rewrite the
+   onboarding and paywall copy in Sources/Config for <who the app is for>, keeping the question ids
+   `focus` and `checkin` and the plan ids. Keep the hold-to-complete interaction in
+   Features/Shared, the pinned button position, the no-bounce motion, and the onboarding, paywall
+   and Settings contracts. For another typeface, add its .ttf files to Sources/Resources/Fonts, list
+   them under UIAppFonts in project.yml, use their PostScript names in Theme.Typeface and run
+   `xcodegen generate`. Finish with scripts/check.sh passing with zero warnings."
 
 ## Ship it
 
@@ -170,7 +173,7 @@ Prompt for your AI coding tool, run in this folder:
 2. Create the app in App Store Connect with the same bundle id, and the two subscriptions.
 3. Product › Archive, then Distribute App to upload the build.
 4. Fill in the listing (screenshots, description, privacy policy URL; Apple asks for a terms-of-use
-   link for subscription apps, the same URL as `AppConfig.termsURL`), test the paywall with a
+   link for subscription apps, the same URL as `TERMS_URL` in `Config/App.xcconfig`), test the paywall with a
    Sandbox tester and submit for review.
 
 ## Folder map
@@ -178,13 +181,15 @@ Prompt for your AI coding tool, run in this folder:
 ```
 project.yml                XcodeGen spec the .xcodeproj was generated from
 DailyDots.xcodeproj        open this
-Config/                    App.xcconfig (display name), Secrets.example.xcconfig (RevenueCat key)
+Config/                    App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
 Sources/
   DailyDotsApp.swift       app entry, model container (Habit, Completion), notification presenter
   RootView.swift           onboarding → paywall → app, crossfaded
   MainView.swift, AppTab   the three tabs
-  Config/                  AppConfig, OnboardingConfig, PaywallConfig, HabitStarters: the copy a non-coder edits
-  State/                   AppModel (routing, answers, entitlement, appearance, reminders switch), Appearance
+  Config/                  AppConfig (reads App.xcconfig), OnboardingConfig, PaywallConfig, HabitStarters:
+                           the copy a non-coder edits
+  State/                   AppModel (routing, answers, entitlement, appearance, reminders switch, first-run
+                           flags), Appearance
   Purchases/               PurchaseService protocol, mock, RevenueCat, PurchaseStore
   Theme/                   Theme (palette, spacing, radii, sizes, type), Motion, KeyStyle, ActionDock,
                            PrimaryButton, ScreenHeader, press styles, Notice
@@ -194,17 +199,19 @@ Sources/
                            value types. Foundation only.
     Shared/                HoldToComplete (the signature interaction), HoldRing, StatTile, HeroNumber,
                            DotsMark, StreakChip and other small pieces
-    Today/                 TodayView, TodayRing, HabitTile, the empty state
+    Today/                 TodayView, TodayRing, HabitBoard, HabitTile, HoldHint, ReminderNudge, empty states
     Progress/              ProgressScreen, WeeklyBars, WeekDots, habit rows
     Detail/                HabitDetailView, HoldCard, YearGrid, schedule rows
-    Editor/                HabitEditorView, SymbolGrid, RepeatPicker
-    Reminders/             ReminderScheduler (UserNotifications), NotificationPresenter
+    Editor/                HabitEditorView, SymbolGrid, RepeatPicker, field messages
+    Reminders/             ReminderScheduler (UserNotifications), ReminderSetup (turn on through the
+                           pre-prompt), ReminderPromptSheet, NotificationPresenter
     Onboarding/            OnboardingView, header dots, ChoiceGrid, WelcomeBoard, PlanBoard
-    Paywall/               PaywallView, CustomPaywall, MonthOfDots, PlanKeys, TrialTimeline, DashboardPaywall
+    Paywall/               PaywallView, CustomPaywall, MonthOfDots, PlanKeys, PlansUnavailable, TrialTimeline,
+                           DashboardPaywall
     Settings/              SettingsView
   Resources/               Assets (icon, accent, launch color), Fonts (Bricolage Grotesque), Info.plist
 scripts/check.sh           type-check every Swift file for iOS, no simulator
-scripts/rebrand.sh         display name, bundle id, accent color
+scripts/rebrand.sh         fills in Config/App.xcconfig from the command line
 ```
 
 Data: `Habit` (id, name, symbol, days as weekdays with 0 = Sunday, reminder hour and minute or
@@ -223,10 +230,30 @@ scripts/check.sh                  # swiftc type-check for iOS 26, Swift 6, MainA
   behind `#if canImport`); Xcode does once the package resolves.
 - The streak and calendar maths were run against hand-computed fixtures on macOS (current and best
   streak, 30-day rate, weekday-only habits skipping weekends, perfect days, week rates).
+- **Polish pass** (Dec 2026):
+  - One setup file: `Config/App.xcconfig` holds the name, bundle id, version, team, support email,
+    links and both accents; `AppConfig` reads them, every accent tint derives from `Theme.accent`,
+    and `scripts/rebrand.sh` fills the file in.
+  - Paywall: redacted plan keys while prices load, "Plans did not load" with Try again, a clearer
+    purchase error, 44 pt Restore / Terms / Privacy targets, a success haptic when the app opens.
+  - Reminders: the app's own pre-prompt before the system one, from four places; a denied state
+    with Open Settings that finishes the job when you come back; Settings no longer claims
+    reminders work when iOS blocks them; a hideable "turn on reminders" card on Today.
+  - Hold-to-complete: the default accessibility action now checks the habit off (it used to open
+    it), so VoiceOver, Switch Control and Voice Control never need the hold; a one-line first-run
+    hint replaces "Hold to check off" on every key.
+  - Editor: empty-name and no-days messages under their fields, a note at the 40-character limit,
+    failed saves shown in place, keyboard dismisses on scroll and Return.
+  - Empty "nothing due today" gets the dots mark and an action; accessibility-size layouts for the
+    board, onboarding answers, plan keys, stat tiles, presets, trial timeline, schedule and
+    progress rows; VoiceOver hears each progress row's last seven days; stronger dark hairline;
+    stray layout numbers moved into `Theme` and `Motion` (`Theme.Radius.card` now matches base).
 - **Untested**: nothing was built with `xcodebuild` or run in a simulator or on a device. Check
   first on a device: that a tap never fires after a completed hold, that a scroll can start on a
-  key, the haptic ticks, the reminder permission flow and the notifications themselves, and the
-  Bricolage fonts loading (PostScript names `BricolageGrotesque-SemiBold` and
+  key, the haptic ticks, the reminder pre-prompt → system prompt → denied → Open Settings → back
+  flow (including that coming back from iOS Settings with notifications allowed closes the sheet)
+  and the notifications themselves, the accessibility-size layouts, the redacted plan keys,
+  and the Bricolage fonts loading (PostScript names `BricolageGrotesque-SemiBold` and
   `BricolageGrotesque-Bold`).
 
 [13]: https://apps.apple.com/us/app/streaks/id963034692

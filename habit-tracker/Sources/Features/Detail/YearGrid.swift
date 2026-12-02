@@ -8,8 +8,8 @@ struct YearGrid: View {
 
     private static let weeks = 53
     private static let gap = Theme.Size.yearGap
-    private static let labelWidth: CGFloat = 16
-    private static let monthRow: CGFloat = 16
+    private static let labelWidth = Theme.Size.yearLabelColumn
+    private static let monthRow = Theme.Size.yearMonthRow
 
     @State private var width: CGFloat = 0
 
@@ -71,7 +71,7 @@ struct YearGrid: View {
                     : StreakMath.isScheduled(record, on: date) ? Theme.track : Theme.sunken
                 context.fill(dot, with: .color(color))
                 if offset == 0 {
-                    context.stroke(Path(ellipseIn: rect.insetBy(dx: -1, dy: -1)), with: .color(Theme.streak), lineWidth: Theme.Line.mark)
+                    context.stroke(Path(ellipseIn: rect.insetBy(dx: -Theme.Line.hairline, dy: -Theme.Line.hairline)), with: .color(Theme.streak), lineWidth: Theme.Line.mark)
                 }
             }
         }

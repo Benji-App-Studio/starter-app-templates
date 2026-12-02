@@ -1,8 +1,9 @@
 import Foundation
 import UserNotifications
 
-/// Per-habit reminders with UserNotifications: on the habit's days, at its time. Permission is asked
-/// only from the Settings switch, never at launch.
+/// Per-habit reminders with UserNotifications: on the habit's days, at its time. The system prompt is
+/// never shown at launch or cold: `ReminderSetup` shows the app's own pre-prompt first, and only its
+/// "Allow notifications" button calls `requestPermission`.
 ///
 /// A habit due every day gets one repeating daily notification; otherwise one weekly notification per
 /// scheduled weekday. That keeps well under iOS's limit of 64 pending notifications.
@@ -11,9 +12,18 @@ enum ReminderScheduler {
 
     private static var center: UNUserNotificationCenter { .current() }
 
-    /// Asks the system for permission. Only called from the Settings switch.
+    /// Asks the system for permission. Only called from the pre-prompt's "Allow notifications".
     static func requestPermission() async -> Bool {
         (try? await center.requestAuthorization(options: [.alert])) ?? false
+    }
+
+    /// Where permission stands right now, without asking.
+    static func access() async -> NotificationAccess {
+        switch await center.notificationSettings().authorizationStatus {
+        case .notDetermined: .notAsked
+        case .denied: .denied
+        default: .allowed
+        }
     }
 
     /// Replaces the habit's reminders, or removes them when reminders are off or it has no time.

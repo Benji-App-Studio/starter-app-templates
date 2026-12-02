@@ -15,17 +15,23 @@ Do not boot simulators from scripts. The owner runs the app.
 
 ## Where things live
 
+- `Config/App.xcconfig` is the one setup file: name, bundle id, version, team, support email, Terms
+  and Privacy links, light and dark accent. `Sources/Config/AppConfig.swift` reads it through
+  Info.plist; never hard-code those values in Swift.
 - `Sources/Config/` is the copy a non-coder edits: onboarding steps, starter habits and check-in
-  times (`HabitStarters`), paywall text and plans, links.
+  times (`HabitStarters`), paywall text and plans.
 - `Sources/Features/Habits/` is the calendar and streak maths (`DayMath`, `Weekdays`, `ClockTime`,
   `StreakMath` and its value types). It is Foundation-only and `nonisolated` on purpose, so it can be
   compiled and checked on its own. Keep SwiftUI and SwiftData out of it.
 - `Sources/Data/` holds the SwiftData models (`Habit`, `Completion`), `HabitActions` (every write,
   so reminders follow the data) and the development sample data.
-- `Sources/Features/Reminders/` is the only code that talks to UserNotifications. Permission is
-  asked from the Settings switch only.
+- `Sources/Features/Reminders/` is the only code that talks to UserNotifications. Never call
+  `ReminderScheduler.requestPermission()` directly: turn reminders on with
+  `ReminderSetup.begin(model:context:)` and present `ReminderPromptSheet` for the mode it returns,
+  so the app's own pre-prompt (or the denied state with Open Settings) always comes first.
 - `Sources/Features/Shared/HoldToComplete.swift` is the signature interaction. Keep all of its
-  gesture, haptic and accessibility code in that one wrapper.
+  gesture, haptic and accessibility code in that one wrapper. Its default accessibility action
+  toggles the habit (the non-gesture path); "Open habit" is a named action.
 - `Sources/Theme/` is the only place for colors, spacing, radii, sizes, type and motion, plus the
   key surface (`KeyStyle`), `ActionDock`, `PrimaryButton` and `ScreenHeader`.
 - `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.

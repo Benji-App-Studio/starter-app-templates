@@ -4,7 +4,8 @@ import SwiftUI
 /// together: dark lifts the surfaces above the background and lightens the violet, and text on the
 /// accent flips to ink there because white on the lighter violet is under 4.5:1.
 enum Theme {
-    static let accent = Color(light: 0x5B4BDB, dark: 0x9C90FF)
+    /// Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK). Every accent tint below derives from it.
+    static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
     static let onAccent = Color(light: 0xFFFFFF, dark: 0x14122A)
     static let background = Color(light: 0xF7F6FB, dark: 0x121120)
     /// Habit keys, cards and settings groups.
@@ -16,7 +17,8 @@ enum Theme {
     static let ink = Color(light: 0x17152B, dark: 0xF2F0FA)
     static let secondary = Color(light: 0x6E6A86, dark: 0xA9A5C2)
     static let muted = Color(light: 0x8F8BA6, dark: 0x7C7898)
-    static let hairline = Color(light: 0x17152B, dark: 0xF2F0FA).opacity(0.08)
+    /// Key edges and dividers. Stronger in dark so the edge still reads on the lifted surface.
+    static let hairline = Color(light: 0x17152B, dark: 0xF2F0FA, lightOpacity: 0.08, darkOpacity: 0.14)
     /// Streak marks only: the flame and today's outline on the year grid.
     static let streak = Color(light: 0xE59A2F, dark: 0xF0B45A)
     static let streakSoft = Color(light: 0xE59A2F, dark: 0xF0B45A).opacity(0.16)
@@ -27,9 +29,9 @@ enum Theme {
     static let onAccentSocket = Color(light: 0xFFFFFF, dark: 0x14122A).opacity(0.16)
     static let onAccentTrack = Color(light: 0xFFFFFF, dark: 0x14122A).opacity(0.3)
     /// Past weeks on the week chart.
-    static let accentQuiet = Color(light: 0x5B4BDB, dark: 0x9C90FF).opacity(0.4)
+    static let accentQuiet = accent.opacity(0.4)
     /// A selected chip's fill.
-    static let accentTint = Color(light: 0x5B4BDB, dark: 0x9C90FF).opacity(0.12)
+    static let accentTint = accent.opacity(0.12)
     /// The short, tight shadow that sets a key into the board.
     static let keyShadow = Color(light: 0x17152B, dark: 0x000000).opacity(0.14)
 
@@ -47,11 +49,13 @@ enum Theme {
 
     enum Radius {
         /// Habit keys and cards: chunky, continuous corners.
-        static let key: CGFloat = 22
+        static let card: CGFloat = 22
         /// Buttons and fields.
         static let control: CGFloat = 16
         /// Small chips and icon sockets.
         static let small: CGFloat = 10
+        /// The week chart's bars.
+        static let bar: CGFloat = 5
     }
 
     enum Size {
@@ -60,6 +64,8 @@ enum Theme {
         /// The fixed row under the primary button (paywall links; empty on onboarding).
         static let linksRow: CGFloat = 44
         static let tapTarget: CGFloat = 44
+        /// A round socket in the symbol picker: a tap target with a little room around the glyph.
+        static let symbolKey: CGFloat = 48
         static let keyMinHeight: CGFloat = 156
         static let holdRing: CGFloat = 52
         static let holdRingLarge: CGFloat = 60
@@ -78,8 +84,16 @@ enum Theme {
         /// The visible circle of a weekday key; its tap area stays 44 pt.
         static let dayKey: CGFloat = 38
         static let timelineDot: CGFloat = 16
-        /// The dots mark in empty states.
+        /// The dots mark in empty states, and its smaller form inside a card.
         static let emptyMark: CGFloat = 72
+        static let emptyMarkSmall: CGFloat = 40
+        /// Height of the week chart's plot, its axis column and the shortest bar it draws.
+        static let chartHeight: CGFloat = 120
+        static let chartAxis: CGFloat = 36
+        static let chartMinBar: CGFloat = 4
+        /// The year grid's weekday-letter column and month-label row.
+        static let yearLabelColumn: CGFloat = 16
+        static let yearMonthRow: CGFloat = 16
     }
 
     enum Opacity {
@@ -91,6 +105,8 @@ enum Theme {
 
     enum Line {
         static let hairline: CGFloat = 1
+        /// The open ring of the next dot in the dots mark.
+        static let ring: CGFloat = 4
         static let mark: CGFloat = 1.5
         static let outline: CGFloat = 2.5
         static let timeline: CGFloat = 2
@@ -129,21 +145,24 @@ enum Theme {
 }
 
 extension Color {
-    /// A color that follows the light/dark appearance. Hex values as 0xRRGGBB.
-    init(light: UInt32, dark: UInt32) {
+    /// A color that follows the light/dark appearance. Hex values as 0xRRGGBB, with an optional
+    /// opacity per appearance.
+    init(light: UInt32, dark: UInt32, lightOpacity: Double = 1, darkOpacity: Double = 1) {
         self.init(uiColor: UIColor { traits in
-            UIColor(rgb: traits.userInterfaceStyle == .dark ? dark : light)
+            traits.userInterfaceStyle == .dark
+                ? UIColor(rgb: dark, alpha: darkOpacity)
+                : UIColor(rgb: light, alpha: lightOpacity)
         })
     }
 }
 
 private extension UIColor {
-    convenience init(rgb: UInt32) {
+    convenience init(rgb: UInt32, alpha: Double) {
         self.init(
             red: CGFloat((rgb >> 16) & 0xFF) / 255,
             green: CGFloat((rgb >> 8) & 0xFF) / 255,
             blue: CGFloat(rgb & 0xFF) / 255,
-            alpha: 1
+            alpha: alpha
         )
     }
 }

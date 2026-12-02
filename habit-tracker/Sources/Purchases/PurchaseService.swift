@@ -22,6 +22,12 @@ struct Plan: Identifiable, Hashable {
     var displayPricePerWeek: String {
         pricePerWeek.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
     }
+
+    /// A stand-in row with the configured shape, shown redacted while real prices load.
+    static func placeholder(for config: PlanConfig) -> Plan {
+        Plan(id: config.id, title: config.title, displayPrice: "$00.00", price: 0,
+             period: config.period, trialDays: nil, currencyCode: "USD")
+    }
 }
 
 /// What a store backend provides. `MockPurchaseService` and `RevenueCatPurchaseService` implement it;

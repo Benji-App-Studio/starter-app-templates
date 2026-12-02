@@ -9,7 +9,7 @@ struct SettingsLabel: View {
 
     var body: some View {
         Label {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs / 2) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(title)
                     .foregroundStyle(isDestructive ? Theme.danger : Theme.ink)
                 if let detail {

@@ -6,22 +6,13 @@ struct RepeatPicker: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            HStack(spacing: Theme.Spacing.xs) {
-                ForEach(DayPreset.all) { preset in
-                    let isSelected = days == preset.days
-                    Button(preset.label) { days = preset.days }
-                        .font(Theme.Typeface.captionStrong)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                        .foregroundStyle(isSelected ? Theme.accent : Theme.ink)
-                        .padding(.horizontal, Theme.Spacing.sm)
-                        .frame(minHeight: Theme.Size.tapTarget)
-                        .background(isSelected ? Theme.accentTint : Theme.sunken, in: .capsule)
-                        .overlay {
-                            Capsule().strokeBorder(isSelected ? Theme.accent : .clear, lineWidth: Theme.Line.mark)
-                        }
-                        .buttonStyle(PressStyle())
-                        .accessibilityAddTraits(isSelected ? .isSelected : [])
+            // The three presets in a row, or stacked when large text would not fit them.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.Spacing.xs) {
+                    DayPresetButtons(days: $days)
+                }
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    DayPresetButtons(days: $days)
                 }
             }
 
@@ -33,6 +24,7 @@ struct RepeatPicker: View {
                     } label: {
                         Text(Weekdays.letter(day))
                             .font(Theme.Typeface.label)
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                             .foregroundStyle(isSelected ? Theme.onAccent : Theme.secondary)
                             .frame(width: Theme.Size.dayKey, height: Theme.Size.dayKey)
                             .background(isSelected ? Theme.accent : Theme.sunken, in: .circle)

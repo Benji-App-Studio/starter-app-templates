@@ -4,7 +4,7 @@ import SwiftUI
 struct SymbolGrid: View {
     @Binding var selection: String
 
-    private let columns = [GridItem(.adaptive(minimum: Theme.Size.tapTarget + Theme.Spacing.xxs), spacing: Theme.Spacing.xs)]
+    private let columns = [GridItem(.adaptive(minimum: Theme.Size.symbolKey), spacing: Theme.Spacing.xs)]
 
     var body: some View {
         LazyVGrid(columns: columns, spacing: Theme.Spacing.xs) {
@@ -15,8 +15,9 @@ struct SymbolGrid: View {
                 }
                 .labelStyle(.iconOnly)
                 .font(.body)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
-                .frame(width: Theme.Size.tapTarget + Theme.Spacing.xxs, height: Theme.Size.tapTarget + Theme.Spacing.xxs)
+                .frame(width: Theme.Size.symbolKey, height: Theme.Size.symbolKey)
                 .background(isSelected ? Theme.accent : Theme.sunken, in: .circle)
                 .buttonStyle(PressStyle())
                 .accessibilityAddTraits(isSelected ? .isSelected : [])

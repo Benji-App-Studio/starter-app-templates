@@ -8,11 +8,7 @@ struct TodayView: View {
     @Query(sort: \Habit.createdAt) private var habits: [Habit]
     @State private var path: [Habit] = []
     @State private var editor: EditorTarget?
-
-    private let columns = [
-        GridItem(.flexible(), spacing: Theme.Spacing.sm),
-        GridItem(.flexible(), spacing: Theme.Spacing.sm),
-    ]
+    @State private var prompt: ReminderPromptMode?
 
     var body: some View {
         let today = Date.now
@@ -42,24 +38,15 @@ struct TodayView: View {
                         )
 
                         if due.isEmpty {
-                            Text("Nothing is due today. Your habits are back on their next scheduled day.")
-                                .font(Theme.Typeface.body)
-                                .foregroundStyle(Theme.secondary)
-                                .padding(Theme.Spacing.md)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Theme.sunken, in: .rect(cornerRadius: Theme.Radius.key))
+                            NothingDue { editor = .new }
                         } else {
-                            LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
-                                ForEach(due) { habit in
-                                    HabitTile(
-                                        habit: habit,
-                                        isDone: habit.isDone(on: today),
-                                        streak: StreakMath.stats(for: habit.record, today: today).currentStreak,
-                                        onToggle: { HabitActions.toggle(habit, in: context) },
-                                        onOpen: { path.append(habit) }
-                                    )
-                                }
-                            }
+                            HabitBoard(
+                                habits: due,
+                                today: today,
+                                showsHint: showsHoldHint,
+                                onToggle: toggle,
+                                onOpen: { path.append($0) }
+                            )
                         }
 
                         if otherDays > 0 {
@@ -67,10 +54,18 @@ struct TodayView: View {
                                 .font(Theme.Typeface.caption)
                                 .foregroundStyle(Theme.secondary)
                         }
+
+                        if let time = nudgeTime {
+                            ReminderNudge(time: time, onTurnOn: turnOnReminders) {
+                                model.reminderNudgeDismissed = true
+                            }
+                            .transition(.opacity)
+                        }
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.section)
+                .animation(Motion.step, value: nudgeTime)
             }
             .background(Theme.background)
             .toolbar(.hidden, for: .navigationBar)
@@ -81,9 +76,32 @@ struct TodayView: View {
         .sheet(item: $editor) { target in
             HabitEditorView(target: target, defaultReminder: model.checkin.time)
         }
+        .sheet(item: $prompt) { mode in
+            ReminderPromptSheet(mode: mode)
+        }
         .onChange(of: model.dataGeneration) {
             path.removeAll()
         }
+    }
+
+    /// Until the first check-off (and only while nothing has ever been checked off).
+    private var showsHoldHint: Bool {
+        !model.holdLearned && !habits.contains { !$0.completions.isEmpty }
+    }
+
+    /// The reminder time the nudge card offers, or nil when the card should not show.
+    private var nudgeTime: String? {
+        guard !model.remindersEnabled, !model.reminderNudgeDismissed else { return nil }
+        return habits.lazy.compactMap(\.reminder).first?.formatted
+    }
+
+    private func turnOnReminders() {
+        Task { prompt = await ReminderSetup.begin(model: model, context: context) }
+    }
+
+    private func toggle(_ habit: Habit) {
+        HabitActions.toggle(habit, in: context)
+        model.holdLearned = true
     }
 
     private func add(_ starter: Starter) {
