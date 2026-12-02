@@ -119,8 +119,11 @@ struct DayLabel: View {
                 PrimaryButton(title: isToday ? "Log food" : "Log food for this day") { open(Meal.forTime()) }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.xs)
+            .padding(.top, Theme.Spacing.sm)
+            .padding(.bottom, Theme.Spacing.xs)
             .background(Theme.paper)
+            // A rule along the top so the list reads as scrolling under a pinned bar, not behind a button.
+            .overlay(alignment: .top) { LabelRule(color: Theme.hairline) }
             .animation(Motion.step, value: deleted)
         }
         .task(id: deleted?.id) {
