@@ -41,7 +41,10 @@ mock paywall shows these; real prices come from App Store Connect through Revenu
 - **History.** This week's bars against a dashed goal line, your streak (today counts once it is
   reached), goal days and the daily average, and the last 30 days with how full each glass got.
 - **Reminders.** Repeating local notifications from a first to a last reminder at an interval you
-  pick. Permission is asked only when you switch them on, in Settings or on the plan step.
+  pick. Switching them on (in Settings or on the plan step) first shows the app's own explanation:
+  an example reminder, how many come and between which times, "Allow notifications" or "Not now".
+  Only "Allow notifications" shows the system prompt. If notifications are blocked, the same sheet
+  says so and opens the Settings app, and finishes turning reminders on when you come back.
 - **Units.** Millilitres or US fluid ounces, everywhere.
 - One-screen onboarding that builds your plan from three answers, a hard paywall with weekly and
   yearly plans (RevenueCat, with a built-in mock so it runs without any keys), Settings, light and dark
@@ -61,7 +64,9 @@ RevenueCat (Swift Package). No other dependencies.
    choice to turn reminders on appear. The button and the header never move.
 2. **Paywall**: the glass full, "2.3 L a day" and "8 reminders from 8:00" centered as the hero, then
    "Your plan is ready", four plain lines of what is included, and the two plans as plain rows split by
-   hairlines (yearly first, with its weekly price and saving). Pinned at the bottom: the trial wording,
+   hairlines (yearly first, with its weekly price and saving). While prices load the same rows show
+   redacted; if the App Store cannot be reached, "Plans did not load" with Try again takes their
+   place. Pinned at the bottom: the trial wording,
    the button, and one 44 pt row of Restore, Terms, Privacy. Onboarding keeps the same 44 pt row empty
    under its button, so the button sits at exactly the same height when onboarding crossfades into
    the paywall.
@@ -76,18 +81,24 @@ RevenueCat (Swift Package). No other dependencies.
    often (every 1, 1.5, 2 or 3 hours), theme, status, restore, manage subscription, terms, privacy,
    rate, contact, version, Delete all drinks, and in debug builds Load sample data and Reset app.
 6. **Cup shelf** (the tab bar's accessory, on every tab) and the **amount sheet** (type an amount or
-   step it by 50 ml or 2 oz).
+   step it by 50 ml or 2 oz; the line under the field gives the allowed range, or says why an amount
+   is not accepted: zero, more than 2,000 ml for one drink, or a goal outside 1,000 to 6,000 ml).
+7. **Reminder sheet**: an example reminder (a small still glass, the app name, the first time, the
+   real title and line), what is sent and when, "Allow notifications" and "Not now"; or, when iOS is
+   blocking notifications, "Notifications are off" with Open Settings.
 
 ## Design decisions
 
 - **World.** A glass of water on a sunny windowsill. Character: fresh, gentle, light. The glass is the
   one bright thing on every screen it appears on; everything around it stays quiet.
-- **Palette** (`Sources/Theme/Theme.swift`). Page `#EEF6FB`, ink `#0F2A3D`, secondary `#587487`,
+- **Palette** (`Sources/Theme/Theme.swift`; the accent comes from `Config/App.xcconfig`). Page `#EEF6FB`, ink `#0F2A3D`, secondary `#587487`,
   deep water (accent) `#1E8FCB`, light water `#7FD3F5`. Dark: page `#0A1A26`, lifted surface
   `#11283A`, ink `#E6F1F8`, accent `#4DB0E3`, light water `#5CC2E8`. The secondary is a touch darker
   than the direction's `#5E7A8C` so small grey text keeps 4.5:1 on the page. The accent is only 3.3:1
-  on the page, so small accent text (Undo, a saving, "Goal reached") uses `accentInk`
-  (`#146E9F` / `#6EC1EC`). The primary button is ink, not blue, so the blue stays with the water.
+  on the page, so small accent text (Undo, a saving, "Goal reached") uses `accentInk`, the accent
+  moved 30% towards ink in light mode and 20% towards white in dark mode (`#1A71A0`, 4.9:1 on the
+  page / `#71C0E9`, 8.8:1). Hairlines are ink blended into the page (12% light, 16% dark), solid so
+  they read the same on the page and on a sheet. The primary button is ink, not blue, so the blue stays with the water.
 - **Type.** SF Rounded throughout (`.fontDesign(.rounded)` at the root and in every `Theme.Typeface`),
   semibold rounded numerals with monospaced digits; the hero number is large title scaled by 1.8 so it
   still follows Dynamic Type. Screen titles are drawn in the content, because the system's large
@@ -123,61 +134,39 @@ RevenueCat (Swift Package). No other dependencies.
   presses answer in 0.2 s. The glass's surface is the only loop. Numbers change with
   `.contentTransition(.numericText)`.
 
-## Run it
+## Set up in five minutes
 
-Open `Sipwell.xcodeproj` in Xcode 26 or later, pick an iPhone simulator or your phone, press Run.
-Xcode fetches the RevenueCat package the first time. No key is needed: the paywall uses the mock
-purchase, so you can click through onboarding, paywall and the tabs right away. In debug builds
-Settings has "Load sample data" (three weeks of drinks) and "Reset app".
-
-## Connect RevenueCat
-
-1. Create a project at [app.revenuecat.com](https://app.revenuecat.com) and add your iOS app (the
-   bundle id must match `PRODUCT_BUNDLE_IDENTIFIER` in `project.yml`, `com.example.waterreminder` until
-   you rebrand).
-2. In App Store Connect create two auto-renewable subscriptions (weekly and yearly) in one
-   subscription group. Give the yearly one a 7-day free trial as an introductory offer. Add both
-   products to RevenueCat.
-3. In RevenueCat create an entitlement with the identifier `pro` and attach both products.
-4. Create an offering and make it the **default**. Add two packages, **Weekly** (`$rc_weekly`) and
-   **Annual** (`$rc_annual`), and attach the matching products.
-5. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your
-   public iOS key (starts with `appl_`).
-6. Keep the built-in paywall (it reads the trial length from the store product, computes the weekly
-   price and the saving, and says "Start my 7-day free trial" only when the plan has a trial), or
-   design one in RevenueCat and set `PaywallConfig.style` to `.revenueCat`.
-7. Run again. Purchases are now real (sandbox while testing).
-
-## Rebrand
-
-```bash
-scripts/rebrand.sh --name "Gulp" --bundle com.yourname.gulp --accent "#1E9BD7"
-```
-
-This sets the home-screen name, the bundle id and the light accent (tune the dark accent and
-`accentInk` in `Sources/Theme/Theme.swift`). Replace
-`Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024 × 1024) and set the support
-email and links in `Sources/Config/AppConfig.swift`.
-
-### Prompt for Claude Code or Cursor
-
-Paste this into your AI coding agent, in the app folder, and fill in the angle brackets:
-
-> Rebrand this water reminder app. Read README.md, AGENTS.md and, if present, ../DESIGN-SWIFT.md first.
-> 1. Run `scripts/rebrand.sh --name "<App Name>" --bundle <com.company.app> --accent "<#hex>"`, then set a
->    matching dark accent, `accentInk` (the accent darkened to 4.5:1 on the page) and `water` in
->    `Sources/Theme/Theme.swift`, and the dark value in the AccentColor asset.
-> 2. Make a new 1024 × 1024 `icon.png` in the AppIcon set: a flat glass of water in the new color, no text.
-> 3. Rewrite the copy in `Sources/Config/OnboardingConfig.swift` in the voice of `<brand>` for
->    `<who it is for, e.g. runners>`. Keep the step ids, the question ids (`weight`, `activity`,
->    `climate`) and the option ids, because `Sources/Features/Hydration/GoalMath.swift` reads them.
-> 4. Rewrite the headline, subheadline and benefits in `Sources/Config/PaywallConfig.swift`. Keep the
->    plan ids, the package ids and the `window` argument.
-> 5. Optional: change the cups in `Sources/Config/CupConfig.swift` and the reminder wording in
->    `Sources/Config/ReminderConfig.swift`.
-> 6. Set the support email and legal URLs in `Sources/Config/AppConfig.swift`.
-> 7. Keep the glass, the motion (no bounce) and the one-screen onboarding. Finish with `scripts/check.sh`
->    passing with no warnings. No TODOs, placeholder text or unused code.
+1. **Open it.** Double-click `Sipwell.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press
+   Run. Xcode fetches RevenueCat the first time. No key is needed: the paywall uses a built-in mock
+   purchase, so you can walk onboarding → paywall → app right away. In debug builds Settings has
+   "Load sample data" (three weeks of drinks) and "Reset app".
+2. **Make it yours.** Open `Config/App.xcconfig`, the only setup file, and fill in the name, bundle id,
+   Apple team id, support email, Terms and Privacy links, and accent colours (light and dark). The
+   small accent text (Undo, a saving, "Goal reached") is worked out from them, so a very pale accent
+   may fall under 4.5:1 on the page; check it if you go much lighter than the default. Or run:
+   ```bash
+   scripts/rebrand.sh --name "Gulp" --bundle com.you.gulp --accent "#1E9BD7" --accent-dark "#5BB8E6" --email you@gulp.app
+   ```
+   Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024 × 1024) with your icon.
+   The light water colour of the glass (`Theme.water`) stays blue; change it in
+   `Sources/Theme/Theme.swift` if your accent is not a blue.
+3. **Connect RevenueCat.** In App Store Connect create a weekly and a yearly auto-renewable
+   subscription in one group (give the yearly one a 7-day free trial). In RevenueCat create the `pro`
+   entitlement and a default offering with `$rc_weekly` and `$rc_annual` packages attached to those
+   products. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and
+   paste your public iOS key (starts with `appl_`). The built-in paywall reads the trial length from
+   the store, computes the weekly price and the saving, and says "Start my 7-day free trial" only when
+   the plan has a trial; set `PaywallConfig.style` to `.revenueCat` if you want the paywall designed
+   in the RevenueCat dashboard instead. Test purchases on a device with a Sandbox account.
+4. **Change the words.** Onboarding questions, paywall copy and plans, cup sizes, reminder wording and
+   the amount limits are in `Sources/Config/` (`OnboardingConfig`, `PaywallConfig`, `CupConfig`,
+   `ReminderConfig`, `AmountLimits`).
+5. **Hand the rest to your AI tool.** "Read README.md, AGENTS.md and ../DESIGN-SWIFT.md. Rewrite the
+   onboarding and paywall copy in Sources/Config for <who the app is for>, keeping the question ids
+   `weight`, `activity` and `climate` and their option ids (GoalMath reads them) and the plan ids.
+   Keep the glass in Features/Glass, the cup shelf, the pinned button position, the no-bounce motion,
+   the reminder pre-prompt, and the onboarding, paywall and Settings contracts. Finish with
+   scripts/check.sh passing with zero warnings."
 
 ## Ship it
 
@@ -187,44 +176,49 @@ Paste this into your AI coding agent, in the app folder, and fill in the angle b
    fill in the listing (screenshots, description, privacy policy URL, the two subscriptions).
 4. Product › Archive, then Distribute App › App Store Connect.
 5. Test the paywall with a Sandbox tester, then submit for review. Apple asks for a terms-of-use link
-   in the description of subscription apps; `AppConfig.termsURL` is the same link used in the app.
+   in the description of subscription apps; use the same `TERMS_URL` you set in `Config/App.xcconfig`.
 
 ## Folder map
 
 ```
 project.yml                     XcodeGen spec the .xcodeproj was generated from
 Sipwell.xcodeproj               open this
-Config/                         App.xcconfig (display name), Secrets.example.xcconfig (RevenueCat key)
+Config/                         App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
 Sources/
   SipwellApp.swift              app entry: model container (Drink, DayGoal), environment
   RootView.swift                onboarding → paywall → app, crossfaded; keeps reminders scheduled
   MainView.swift, MainTab.swift Today, History, Settings tabs and the cup shelf accessory
-  Config/                       copy a non-coder edits: AppConfig, OnboardingConfig, PaywallConfig,
-                                CupConfig, ReminderConfig and their small types
+  Config/                       AppConfig (reads App.xcconfig) and the copy a non-coder edits:
+                                OnboardingConfig, PaywallConfig, CupConfig, ReminderConfig,
+                                AmountLimits and their small types
   State/                        AppModel (onboarding, answers, entitlement, appearance), Appearance
   Purchases/                    PurchaseService protocol, mock, RevenueCat, PurchaseStore, Plan
   Theme/                        Theme (colors, spacing, sizes, glass and wave, type), Motion,
-                                PrimaryButton, PressStyle, Notice
+                                HexColor, PrimaryButton, PressStyle, Notice
   Data/                         SwiftData models: Drink, DayGoal
   Features/
     Glass/                      WaterGlass (timeline), GlassDrawing (Canvas), GlassGeometry,
                                 StillGlass, CupGlyph
     Hydration/                  GoalMath, GoalBreakdown, Volume, VolumeUnit, DayKey,
                                 HydrationSettings, DrinkLog, DrinkChange, HydrationStats,
-                                DaySummary, Reminders, ReminderSchedule, SampleData (debug)
-    Shelf/                      CupShelf, CupRow, CupButton, ShelfConfirmation, AmountSheet
+                                DaySummary, Reminders, NotificationAccess, ReminderSchedule,
+                                SampleData (debug)
+    Reminders/                  ReminderPromptSheet (the pre-prompt and denied state),
+                                ReminderPreview, ReminderPromptMode, SystemSettings
+    Shelf/                      CupShelf, CupRow, CupButton, ShelfConfirmation, AmountSheet,
+                                FieldMessage
     Today/                      TodayView, TodayContent, TodayHeader, TodayHero, DrinkRow,
                                 ReminderChip, EmptyLogView
     History/                    HistoryView, HistoryContent, WeekSection, WeekChart, figures,
                                 DayRow, LevelTrack, EmptyHistoryView
     Onboarding/                 OnboardingView, header, GoalPreview, step view, options,
                                 WelcomeLines, PlanSummary, BreakdownLine
-    Paywall/                    PaywallView, CustomPaywall, hero, plan rows, footer
+    Paywall/                    PaywallView, CustomPaywall, hero, plan rows, PlansUnavailable, footer
     Settings/                   SettingsView, SettingsValueRow
-    Shared/                     ReminderToggle, ScreenTitle, PlainLine, PlainRow
+    Shared/                     ReminderToggle, ReminderBlockedLine, ScreenTitle, PlainLine, PlainRow
   Resources/                    Assets (icon, accent, launch color), Info.plist
 scripts/check.sh                type-check every Swift file for iOS, no simulator
-scripts/rebrand.sh              display name, bundle id, accent color
+scripts/rebrand.sh              fills in Config/App.xcconfig from the command line
 ```
 
 ## Checks and notes
@@ -244,6 +238,37 @@ xcodegen generate     # only after editing project.yml
   inline; the SwiftData predicates that compare day keys as strings in History; whether the plain
   `List` rows sit exactly on the 20 pt gutter; notifications firing; Swift Charts' bar styling;
   `Font.scaled(by:)` at the largest Dynamic Type sizes.
+- **Polish pass** (Dec 2026):
+  - One setup file: `Config/App.xcconfig` holds the name, bundle id, version, build, team, support
+    email, links and both accents; `AppConfig` reads them through Info.plist, `Theme.accent` and the
+    small-text `accentInk` are worked out from them (`HexColor.mix`), the paywall line says the app
+    name through `AppConfig.name`, and `scripts/rebrand.sh` (base's, unchanged) fills the file in.
+  - Paywall: redacted plan rows while prices load (no spinner), "Plans did not load" with Try again,
+    a purchase error that says what to check and to tap Restore if you were charged, a success haptic when the app
+    opens after buying.
+  - Reminders: the app's own pre-prompt before the system one, from the plan step's switch and from
+    Settings; a denied state with Open Settings that finishes the job when you come back; a line
+    under the switch and "Notifications off" on Today's capsule when iOS blocks them after reminders
+    were turned on; reminders are re-scheduled whenever the app comes back to the front.
+  - Amount sheet: scrolls, with the button pinned above the keyboard, a keyboard Done, and one line
+    under the field that gives the range or explains a zero, a drink over 2,000 ml or a goal outside
+    1,000 to 6,000 ml (the goal was silently clamped before); the steppers stay inside the range.
+  - VoiceOver: the glass says "1.2 of 2.4 litres, 50 percent" (ounces in oz mode); the cups say their
+    amount in your unit; after a pour or a removal focus moves to Undo ("Undo adding 250 ml") and the
+    confirmation stays 10 s instead of 2.5 s with VoiceOver or Switch Control; drink rows are one
+    element with Delete as their action; the week chart has a summary; day rows say their percent.
+  - Failed saves roll back and say what to do instead of reporting "Added" anyway.
+  - Accessibility text sizes: Today's header, History's figures and week header, day rows, drink
+    rows, plan rows, Settings value rows and the amount sheet rearrange instead of squeezing; the cup
+    shelf stops growing at xxxLarge and shows the large content viewer on a long press.
+  - Cups are 8 pt apart; the dark hairline is stronger and both hairlines are solid; Reduce Motion
+    drops the press scale; a success haptic when the pour that reaches the goal lands; shrink factors,
+    the press values and the glass's drawing multipliers moved into `Theme`.
+- **Untested after the polish pass**: nothing was built with `xcodebuild` or run. Check on a device:
+  the pre-prompt → system prompt → denied → Open Settings → back flow (and that coming back with
+  notifications allowed turns reminders on and closes the sheet), the keyboard Done in a sheet with no
+  navigation stack, the amount sheet at the medium detent with the number pad up, VoiceOver focus
+  landing on Undo in the tab bar accessory, the accessibility-size layouts, and the redacted plan rows.
 - `PaywallConfig.style` is `.custom`, so the built-in paywall shows even with a RevenueCat key; the
   original template defaulted to the dashboard paywall when a key was set.
 - Reminders are repeating daily notifications, re-scheduled at launch and whenever a reminder setting

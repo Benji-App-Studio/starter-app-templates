@@ -23,6 +23,9 @@ enum CupConfig {
         }
     }
 
+    /// The most one custom drink can be; more is logged as two drinks.
+    static let maxPourMl = 2000
+
     /// The smallest and largest cup, which set how tall a cup glyph is drawn.
     static let smallestMl = 150
     static let largestMl = 750

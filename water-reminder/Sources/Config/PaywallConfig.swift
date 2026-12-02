@@ -6,7 +6,7 @@ enum PaywallConfig {
     /// designed in the RevenueCat dashboard when a key is set.
     static let style: PaywallStyle = .custom
     static let headline = "Your plan is ready"
-    static let subheadline = "Sipwell keeps the glass filling until the goal is met."
+    static let subheadline = "\(AppConfig.name) keeps the glass filling until the goal is met."
 
     /// `window` is the reminder window, e.g. "8:00 to 22:00".
     static func benefits(window: String) -> [Benefit] {

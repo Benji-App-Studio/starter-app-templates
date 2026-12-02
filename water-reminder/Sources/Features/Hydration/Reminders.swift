@@ -1,35 +1,32 @@
 import Foundation
 import UserNotifications
 
-/// Daily local notifications between the first and last reminder. Permission is asked only when the
-/// person switches reminders on (Settings or the plan step), never at launch.
+/// Daily local notifications between the first and last reminder. The system permission prompt is
+/// shown only from `ReminderPromptSheet`'s "Allow notifications" button, after the app's own
+/// explanation; never at launch and never straight from a switch.
 enum Reminders {
     private static var center: UNUserNotificationCenter { .current() }
-    private static let prefix = "sipwell.reminder."
+    private static let prefix = "water.reminder."
 
-    static func requestPermission() async -> ReminderPermission {
+    /// Reads the current permission without asking for it.
+    static func access() async -> NotificationAccess {
         switch await center.notificationSettings().authorizationStatus {
-        case .authorized, .provisional, .ephemeral:
-            return .granted
-        case .denied:
-            return .needsSettings
-        default:
-            let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
-            return granted ? .granted : .denied
+        case .authorized, .provisional, .ephemeral: .allowed
+        case .denied: .denied
+        default: .notAsked
         }
+    }
+
+    /// Shows the system prompt. Call it only from the pre-prompt sheet; true when allowed.
+    static func requestPermission() async -> Bool {
+        (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
     /// Replaces every scheduled reminder with `schedule`. Called at launch and whenever reminder
     /// settings change. Never asks for permission: without it, nothing is scheduled.
     static func sync(enabled: Bool, schedule: ReminderSchedule) async {
         center.removeAllPendingNotificationRequests()
-        guard enabled else { return }
-        switch await center.notificationSettings().authorizationStatus {
-        case .authorized, .provisional, .ephemeral:
-            break
-        default:
-            return
-        }
+        guard enabled, await access() == .allowed else { return }
         for (index, slot) in schedule.slots.enumerated() {
             // A newer sync has started (a setting changed again); it schedules its own set.
             guard !Task.isCancelled else { return }

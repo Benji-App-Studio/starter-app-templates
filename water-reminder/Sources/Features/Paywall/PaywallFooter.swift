@@ -46,8 +46,12 @@ struct PaywallFooter: View {
             }
             .font(Theme.Typeface.caption.weight(.medium))
             .foregroundStyle(Theme.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(Theme.Scale.line)
             .frame(maxWidth: .infinity)
             .frame(height: Theme.Size.linksRow)
+            // The row keeps its 44 pt height so the button sits where onboarding's did.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             .disabled(store.isWorking)
         }
         .padding(.horizontal, Theme.Spacing.gutter)

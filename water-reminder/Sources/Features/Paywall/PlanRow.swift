@@ -1,11 +1,16 @@
 import SwiftUI
 
 /// One plan: a drop that fills when chosen, the plan and its weekly price, the price on the right.
+/// At accessibility text sizes the price moves under the plan instead of squeezing it.
 struct PlanRow: View {
     let plan: Plan
     let savingsPercent: Int?
     let isSelected: Bool
     let action: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var stacked: Bool { dynamicTypeSize.isAccessibilitySize }
 
     var body: some View {
         Button(action: action) {
@@ -16,29 +21,40 @@ struct PlanRow: View {
                     .contentTransition(.symbolEffect(.replace))
                     .frame(width: Theme.Size.symbolColumn)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
-                        Text(plan.title)
-                            .font(Theme.Typeface.headline)
-                            .foregroundStyle(Theme.ink)
-                        if let savingsPercent {
-                            Text("Save \(savingsPercent)%")
-                                .font(Theme.Typeface.subheadline.weight(.semibold))
-                                .foregroundStyle(Theme.accentInk)
+                let layout = stacked
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+                    : AnyLayout(HStackLayout(spacing: Theme.Spacing.xs))
+                layout {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                        let titleLayout = stacked
+                            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+                            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs))
+                        titleLayout {
+                            Text(plan.title)
+                                .font(Theme.Typeface.headline)
+                                .foregroundStyle(Theme.ink)
+                            if let savingsPercent {
+                                Text("Save \(savingsPercent)%")
+                                    .font(Theme.Typeface.subheadline.weight(.semibold))
+                                    .foregroundStyle(Theme.accentInk)
+                            }
                         }
+                        Text(plan.id == .yearly ? "\(plan.displayPricePerWeek) a week" : "Billed weekly")
+                            .font(Theme.Typeface.subheadline)
+                            .monospacedDigit()
+                            .foregroundStyle(Theme.secondary)
                     }
-                    Text(plan.id == .yearly ? "\(plan.displayPricePerWeek) a week" : "Billed weekly")
-                        .font(Theme.Typeface.subheadline)
+                    if !stacked {
+                        Spacer(minLength: Theme.Spacing.xs)
+                    }
+                    Text("\(plan.displayPrice) a \(plan.period)")
+                        .font(Theme.Typeface.numeralRow)
                         .monospacedDigit()
-                        .foregroundStyle(Theme.secondary)
+                        .foregroundStyle(Theme.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(Theme.Scale.figure)
                 }
-                Spacer(minLength: Theme.Spacing.xs)
-                Text("\(plan.displayPrice) a \(plan.period)")
-                    .font(Theme.Typeface.numeralRow)
-                    .monospacedDigit()
-                    .foregroundStyle(Theme.ink)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(.vertical, Theme.Spacing.md)
             .frame(minHeight: Theme.Size.row)
@@ -46,6 +62,7 @@ struct PlanRow: View {
         }
         .buttonStyle(PressStyle())
         .animation(Motion.quick, value: isSelected)
+        .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

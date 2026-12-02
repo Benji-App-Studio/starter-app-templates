@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The hero: a tumbler that fills to a level. Its surface is two slow sine layers that drift all the
-/// time (the app's one ambient loop) and swell after a pour, then settle with no bounce. Under Reduce
+/// time (the app's one ambient loop) and swell after a pour, then settle without overshoot. Under Reduce
 /// Motion the surface holds still and a new level crossfades in.
 struct WaterGlass: View {
     /// 0 (empty) to 1 (full); higher values draw full.

@@ -14,6 +14,7 @@ struct MainView: View {
     private var goalMl: Int { settings.goalMl(answers: model.answers) }
 
     var body: some View {
+        @Bindable var log = log
         TabView(selection: $tab) {
             Tab("Today", systemImage: "drop", value: .today) {
                 TodayView(onShowReminders: showSettings)
@@ -35,16 +36,21 @@ struct MainView: View {
                 onDismiss: log.dismiss
             )
             .fontDesign(.rounded)
+            // The accessory has a fixed height; past this size the cups show the large content
+            // viewer on a long press instead of growing.
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
         .sheet(isPresented: $isPouringCustom) {
             AmountSheet(
                 title: "Custom amount",
                 unit: settings.unit,
                 initialMl: Volume.glassMl,
+                limits: .drink,
                 submitTitle: { ml in ml > 0 ? "Add \(Volume.amount(ml, in: settings.unit))" : "Add" },
                 onSubmit: pour
             )
         }
+        .noticeAlert($log.failure)
         // A soft tap as the drink lands, wherever it was poured from.
         .sensoryFeedback(.impact(flexibility: .soft), trigger: log.lastPour)
     }

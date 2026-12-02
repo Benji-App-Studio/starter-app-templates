@@ -25,7 +25,7 @@ struct TodayHero: View {
                 .frame(width: Theme.Size.todayGlass)
                 .accessibilityElement()
                 .accessibilityLabel("Today's glass")
-                .accessibilityValue("\(min(percent, 100)) percent of the goal")
+                .accessibilityValue("\(Volume.spoken(totalMl, of: goalMl, in: unit)), \(percent) percent")
 
             VStack(spacing: Theme.Spacing.xs) {
                 HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
@@ -35,12 +35,13 @@ struct TodayHero: View {
                         .foregroundStyle(reached ? Theme.accentInk : Theme.ink)
                         .contentTransition(.numericText(value: Double(totalMl)))
                         .lineLimit(1)
-                        .minimumScaleFactor(0.6)
+                        .minimumScaleFactor(Theme.Scale.hero)
                     Text(unit.symbol)
                         .font(Theme.Typeface.title)
                         .foregroundStyle(Theme.secondary)
                 }
-                .accessibilityElement(children: .combine)
+                // The glass above already says the total, so VoiceOver does not hear it twice.
+                .accessibilityHidden(true)
 
                 HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xxs) {
                     if reached {
@@ -57,5 +58,7 @@ struct TodayHero: View {
             .animation(Motion.pour, value: totalMl)
         }
         .frame(maxWidth: .infinity)
+        // A firmer tap when the pour that fills the glass lands.
+        .sensoryFeedback(.success, trigger: reached) { old, new in !old && new }
     }
 }

@@ -10,7 +10,7 @@ struct CupButton: View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.xxs) {
                 CupGlyph(amountMl: preset.amountMl)
-                HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xxs / 2) {
+                HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xxs) {
                     Text(Volume.value(preset.amountMl, in: unit), format: .number)
                         .font(Theme.Typeface.subheadline.weight(.semibold))
                         .monospacedDigit()
@@ -26,6 +26,7 @@ struct CupButton: View {
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
+        .accessibilityShowsLargeContentViewer()
         .accessibilityLabel("Add \(preset.label.lowercased()), \(Volume.amount(preset.amountMl, in: unit))")
     }
 }

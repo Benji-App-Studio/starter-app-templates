@@ -35,6 +35,18 @@ enum Volume {
         "\(value(ml, in: unit).formatted()) \(unit.symbol)"
     }
 
+    /// For VoiceOver, with the unit said once and spelled out: "1.2 of 2.4 litres" or
+    /// "41 of 81 fluid ounces".
+    static func spoken(_ part: Int, of whole: Int, in unit: VolumeUnit) -> String {
+        switch unit {
+        case .ml:
+            let litres = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(0...2))
+            return "\((Double(part) / 1000).formatted(litres)) of \((Double(whole) / 1000).formatted(litres)) litres"
+        case .oz:
+            return "\(value(part, in: .oz).formatted()) of \(value(whole, in: .oz).formatted()) fluid ounces"
+        }
+    }
+
     /// Short form for headlines: "2.75 L", "2.5 L", "3 L", "750 ml" or "93 oz".
     static func short(_ ml: Int, in unit: VolumeUnit) -> String {
         switch unit {

@@ -146,7 +146,8 @@ struct SettingsView: View {
                 title: "Daily goal",
                 unit: settings.unit,
                 initialMl: goalMl,
-                submitTitle: { ml in ml > 0 ? "Set goal to \(Volume.amount(GoalMath.clamp(ml), in: settings.unit))" : "Set goal" },
+                limits: .goal,
+                submitTitle: { ml in ml > 0 ? "Set goal to \(Volume.amount(ml, in: settings.unit))" : "Set goal" },
                 onSubmit: setGoal,
                 secondary: settings.customGoalMl == nil ? nil : AmountSheetAction(
                     title: "Use recommended (\(Volume.amount(recommendedMl, in: settings.unit)))",

@@ -2,13 +2,21 @@ import Charts
 import SwiftUI
 
 /// Seven bars against a dashed goal line. Days that reached the goal are deep water; the rest are
-/// light water; today's label carries the accent.
+/// light water; today's label carries the accent. VoiceOver hears a one-line summary, then each day.
 struct WeekChart: View {
     let week: [DaySummary]
     let topMl: Int
     let unit: VolumeUnit
+    let reachedCount: Int
 
     private var goalMl: Int { week.last?.goalMl ?? 0 }
+
+    /// What VoiceOver hears for the chart as a whole, before the bar for each day.
+    private var summary: String {
+        let total = week.reduce(0) { $0 + $1.totalMl }
+        let average = week.isEmpty ? 0 : total / week.count
+        return "\(reachedCount) of 7 days reached the goal of \(Volume.amount(goalMl, in: unit)). Average \(Volume.amount(average, in: unit)) a day."
+    }
 
     var body: some View {
         Chart {
@@ -48,5 +56,7 @@ struct WeekChart: View {
             }
         }
         .frame(height: Theme.Size.weekChart)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Water this week. \(summary)")
     }
 }

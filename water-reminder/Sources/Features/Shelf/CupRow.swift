@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The cups themselves, smallest first, then Custom. Scrolls sideways when they do not all fit;
+/// The cups themselves, smallest first, then Custom, 8 pt apart. Scrolls sideways when they do not all fit;
 /// the next cup peeks past the edge.
 struct CupRow: View {
     let unit: VolumeUnit
@@ -9,7 +9,7 @@ struct CupRow: View {
 
     var body: some View {
         ScrollView(.horizontal) {
-            HStack(spacing: Theme.Spacing.xxs) {
+            HStack(spacing: Theme.Spacing.xs) {
                 ForEach(CupConfig.presets(for: unit)) { preset in
                     CupButton(preset: preset, unit: unit) { onPour(preset.amountMl) }
                 }
@@ -20,6 +20,7 @@ struct CupRow: View {
                     .frame(width: Theme.Size.hit, height: Theme.Size.hit)
                     .contentShape(.rect)
                     .buttonStyle(PressStyle())
+                    .accessibilityShowsLargeContentViewer()
             }
             .padding(.horizontal, Theme.Spacing.xs)
         }

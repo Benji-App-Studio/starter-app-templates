@@ -12,6 +12,21 @@ enum ReminderConfig {
         "A quick drink and you are a step closer to the goal.",
     ]
 
+    /// The app's own explanation, shown before the system permission prompt. `count` is like
+    /// "8 reminders a day" and `window` like "8:00 to 22:00".
+    static let promptTitle = "A nudge through the day"
+    static func promptMessage(count: String, window: String) -> String {
+        "\(count), from \(window), each one a short line like the one above. Nothing else is sent. Change the times or turn reminders off in Settings at any time."
+    }
+
+    /// Shown when iOS is blocking notifications, with a button to the Settings app.
+    static let deniedTitle = "Notifications are off"
+    static var deniedMessage: String {
+        "\(AppConfig.name) is not allowed to send notifications, so reminders cannot reach you. In the Settings app, open Notifications, turn on Allow Notifications, then come back."
+    }
+    /// The line under the reminder switch while it is on but iOS blocks notifications.
+    static let blockedLine = "Notifications are off in the Settings app, so no reminders arrive."
+
     static let startHours = Array(5...12)
     static let endHours = Array(16...23)
     static let intervals: [ReminderInterval] = [

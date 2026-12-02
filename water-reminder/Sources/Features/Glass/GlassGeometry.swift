@@ -17,19 +17,19 @@ struct GlassGeometry {
     private var wall: CGFloat { width * Theme.GlassShape.wall }
 
     /// Where the surface sits when the glass is full, and where it sits when empty.
-    private var fullY: CGFloat { rimY + wall * 3 }
+    private var fullY: CGFloat { rimY + wall * Theme.GlassShape.fullBelowRim }
     private var emptyY: CGFloat { baseY - wall }
 
-    var edgeWidth: CGFloat { max(1.5, width * Theme.GlassShape.edgeWidth) }
+    var edgeWidth: CGFloat { max(Theme.GlassShape.minLine, width * Theme.GlassShape.edgeWidth) }
 
     var outline: Path {
         var path = Path()
         path.move(to: CGPoint(x: left, y: rimY))
         path.addLine(to: CGPoint(x: right, y: rimY))
-        path.addLine(to: CGPoint(x: baseRight + corner * 0.1, y: baseY - corner))
+        path.addLine(to: CGPoint(x: baseRight + corner * Theme.GlassShape.cornerFlare, y: baseY - corner))
         path.addQuadCurve(to: CGPoint(x: baseRight - corner, y: baseY), control: CGPoint(x: baseRight, y: baseY))
         path.addLine(to: CGPoint(x: baseLeft + corner, y: baseY))
-        path.addQuadCurve(to: CGPoint(x: baseLeft - corner * 0.1, y: baseY - corner), control: CGPoint(x: baseLeft, y: baseY))
+        path.addQuadCurve(to: CGPoint(x: baseLeft - corner * Theme.GlassShape.cornerFlare, y: baseY - corner), control: CGPoint(x: baseLeft, y: baseY))
         path.closeSubpath()
         return path
     }
@@ -50,8 +50,12 @@ struct GlassGeometry {
     var highlight: Path {
         let inset = width * Theme.GlassShape.highlightInset
         var path = Path()
-        path.move(to: CGPoint(x: left + inset * 3, y: rimY + inset * 4))
-        path.addLine(to: CGPoint(x: baseLeft + inset * 2, y: baseY - corner * 1.1))
+        let top = Theme.GlassShape.highlightTop
+        path.move(to: CGPoint(x: left + inset * top.across, y: rimY + inset * top.down))
+        path.addLine(to: CGPoint(
+            x: baseLeft + inset * Theme.GlassShape.highlightBottomAcross,
+            y: baseY - corner * Theme.GlassShape.highlightBottomCorner
+        ))
         return path
     }
 
@@ -81,7 +85,7 @@ struct GlassGeometry {
     var marks: [Path] {
         [0.25, 0.5, 0.75].map { level in
             let y = surfaceY(level: level)
-            let wallX = right - (y - rimY) / (baseY - rimY) * (right - baseRight) - wall * 2
+            let wallX = right - (y - rimY) / (baseY - rimY) * (right - baseRight) - wall * Theme.GlassShape.markInset
             let length = width * (level == 0.5 ? Theme.GlassShape.markLong : Theme.GlassShape.markShort)
             var path = Path()
             path.move(to: CGPoint(x: wallX - length, y: y))
@@ -90,5 +94,5 @@ struct GlassGeometry {
         }
     }
 
-    var markWidth: CGFloat { max(1.5, width * Theme.GlassShape.markWidth) }
+    var markWidth: CGFloat { max(Theme.GlassShape.minLine, width * Theme.GlassShape.markWidth) }
 }

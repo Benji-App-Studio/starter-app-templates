@@ -1,11 +1,9 @@
 import SwiftUI
 
-/// A press response: a slight dim and scale-down, no spring overshoot.
+/// A press response: a slight dim and scale-down, no spring overshoot. Under Reduce Motion only the
+/// dim remains.
 struct PressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .opacity(configuration.isPressed ? 0.85 : 1)
-            .animation(Motion.press, value: configuration.isPressed)
+        PressedLabel(label: configuration.label, isPressed: configuration.isPressed)
     }
 }

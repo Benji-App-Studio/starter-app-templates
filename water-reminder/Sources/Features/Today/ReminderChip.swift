@@ -1,21 +1,26 @@
 import SwiftUI
 
-/// "8 reminders" or "Reminders off" in a quiet capsule; opens the reminder settings.
+/// "8 reminders", "Reminders off" or, when iOS blocks notifications, "Notifications off", in a quiet
+/// capsule; opens the reminder settings.
 struct ReminderChip: View {
     let isOn: Bool
+    let isBlocked: Bool
     let count: Int
     let action: () -> Void
 
     private var title: String {
+        if isOn && isBlocked { return "Notifications off" }
         guard isOn else { return "Reminders off" }
         return count == 1 ? "1 reminder" : "\(count) reminders"
     }
 
+    private var isActive: Bool { isOn && !isBlocked }
+
     var body: some View {
         Button(action: action) {
-            Label(title, systemImage: isOn ? "bell" : "bell.slash")
+            Label(title, systemImage: isActive ? "bell" : "bell.slash")
                 .font(Theme.Typeface.caption.weight(.semibold))
-                .foregroundStyle(isOn ? Theme.accentInk : Theme.secondary)
+                .foregroundStyle(isActive ? Theme.accentInk : Theme.secondary)
                 .padding(.horizontal, Theme.Spacing.sm)
                 .padding(.vertical, Theme.Spacing.xs)
                 .overlay {

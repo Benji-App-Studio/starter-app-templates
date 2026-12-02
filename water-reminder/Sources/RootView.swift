@@ -5,6 +5,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(HydrationSettings.self) private var settings
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         ZStack {
@@ -28,6 +29,15 @@ struct RootView: View {
         // It never asks for permission; without it nothing is scheduled.
         .task(id: settings.reminderState) {
             await Reminders.sync(enabled: settings.remindersEnabled, schedule: settings.schedule)
+        }
+        // Notifications may have been allowed in the Settings app while away: schedule them now.
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            Task { await Reminders.sync(enabled: settings.remindersEnabled, schedule: settings.schedule) }
+        }
+        // The purchase (or restore) went through and the app opens.
+        .sensoryFeedback(.success, trigger: model.stage) { old, new in
+            old == .paywall && new == .app
         }
     }
 }

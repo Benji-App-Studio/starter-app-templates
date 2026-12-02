@@ -12,6 +12,10 @@ struct DayRow: View {
         return DayKey.date(for: summary.day).formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
     }
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var percent: Int { Int((Double(summary.totalMl) / Double(max(1, summary.goalMl)) * 100).rounded()) }
+
     var body: some View {
         HStack(spacing: Theme.Spacing.md) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
@@ -24,7 +28,10 @@ struct DayRow: View {
                     .foregroundStyle(Theme.secondary)
             }
             Spacer(minLength: Theme.Spacing.xs)
-            LevelTrack(fraction: summary.fraction, reached: summary.reached)
+            // The bar is a picture of the line beside it; at accessibility sizes the text needs the room.
+            if !dynamicTypeSize.isAccessibilitySize {
+                LevelTrack(fraction: summary.fraction, reached: summary.reached)
+            }
             Image(systemName: "checkmark.circle.fill")
                 .foregroundStyle(Theme.accentInk)
                 .opacity(summary.reached ? 1 : 0)
@@ -33,6 +40,6 @@ struct DayRow: View {
         }
         .padding(.vertical, Theme.Spacing.sm)
         .accessibilityElement(children: .combine)
-        .accessibilityValue(summary.reached ? "Goal reached" : "")
+        .accessibilityValue(summary.reached ? "\(percent) percent, goal reached" : "\(percent) percent")
     }
 }

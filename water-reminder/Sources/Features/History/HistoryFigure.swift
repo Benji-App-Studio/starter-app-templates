@@ -16,7 +16,7 @@ struct HistoryFigure: View {
                 .monospacedDigit()
                 .foregroundStyle(Theme.ink)
                 .lineLimit(1)
-                .minimumScaleFactor(0.6)
+                .minimumScaleFactor(Theme.Scale.hero)
             Text(unit)
                 .font(Theme.Typeface.subheadline)
                 .foregroundStyle(Theme.secondary)

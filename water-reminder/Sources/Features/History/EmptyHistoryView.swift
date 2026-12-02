@@ -6,7 +6,7 @@ struct EmptyHistoryView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            StillGlass(level: 0.3)
+            StillGlass(level: Theme.Fill.history)
                 .frame(width: Theme.Size.emptyGlass)
             Text("Every day you log gets a bar here, and the days you reach the goal build your streak.")
                 .font(Theme.Typeface.body)
