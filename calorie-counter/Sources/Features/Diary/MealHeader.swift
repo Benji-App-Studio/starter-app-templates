@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A meal's heading on the label: the name in heavy type, its calories in the gram face, an add
-/// button, and a medium rule under it.
+/// button once something is logged, and a medium rule under it.
 struct MealHeader: View {
     let meal: Meal
     let calories: Int
@@ -26,8 +26,13 @@ struct MealHeader: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 }
-                IconButton(title: "Add to \(meal.label.lowercased())", systemImage: "plus", action: onAdd)
+                // An empty meal's own row is the add button, so the header only offers one once
+                // something is logged.
+                if hasLogs {
+                    IconButton(title: "Add to \(meal.label.lowercased())", systemImage: "plus", action: onAdd)
+                }
             }
+            .frame(minHeight: Theme.Size.tapTarget)
             LabelRule(weight: Theme.Rule.medium)
         }
     }

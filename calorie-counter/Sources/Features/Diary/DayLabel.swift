@@ -54,69 +54,55 @@ struct DayLabel: View {
                     .labelRow(top: Theme.Spacing.md)
             }
 
-            VStack(spacing: Theme.Spacing.lg) {
-                CalorieRings(size: ringSize, totals: displayed, target: model.dailyTarget, macroTargets: model.macroTargets) {
-                    RemainingReadout(totals: displayed, target: model.dailyTarget, ringSize: ringSize)
-                }
-                .frame(maxWidth: .infinity)
-                VStack(spacing: Theme.Spacing.sm) {
-                    LabelRule(color: Theme.hairline)
-                    MacroLegend(eaten: displayed.macros, targets: model.macroTargets)
-                }
+            CalorieRings(size: ringSize, totals: displayed, target: model.dailyTarget, macroTargets: model.macroTargets) {
+                RemainingReadout(totals: displayed, target: model.dailyTarget, ringSize: ringSize)
             }
+            .frame(maxWidth: .infinity)
             .labelRow(top: Theme.Spacing.lg)
 
-            if logs.isEmpty {
-                VStack(spacing: Theme.Spacing.lg) {
-                    LabelRule(weight: Theme.Rule.heavy)
-                    EmptyDay(
-                        title: isToday ? "Nothing logged yet" : "Nothing logged this day",
-                        message: isToday
-                            ? "Add your \(Meal.forTime().label.lowercased()) and the rings start moving."
-                            : "Forgot a meal? Add it here and the day's total updates."
-                    )
-                }
-                .labelRow(top: Theme.Spacing.lg, bottom: Theme.Spacing.lg)
-            } else {
-                LabelRule(weight: Theme.Rule.heavy)
-                    .labelRow(top: Theme.Spacing.lg)
-                let byMeal = logsByMeal
-                ForEach(Meal.allCases) { meal in
-                    let mealLogs = byMeal[meal] ?? []
-                    MealHeader(meal: meal, calories: mealLogs.reduce(0) { $0 + $1.calories }, hasLogs: !mealLogs.isEmpty) {
-                        open(meal)
-                    }
-                    .labelRow(top: Theme.Spacing.md)
+            NutritionPanel(totals: displayed, target: model.dailyTarget, targets: model.macroTargets)
+                .labelRow(top: Theme.Spacing.lg)
 
-                    if mealLogs.isEmpty {
-                        EmptyMealRow(meal: meal) { open(meal) }
+            // Every meal is always printed, so an empty day still shows its shape and a suggested
+            // share of the target for each meal.
+            let byMeal = logsByMeal
+            ForEach(Meal.allCases) { meal in
+                let mealLogs = byMeal[meal] ?? []
+                MealHeader(meal: meal, calories: mealLogs.reduce(0) { $0 + $1.calories }, hasLogs: !mealLogs.isEmpty) {
+                    open(meal)
+                }
+                .labelRow(top: meal == Meal.allCases.first ? Theme.Spacing.xl : Theme.Spacing.lg)
+
+                if mealLogs.isEmpty {
+                    EmptyMealRow(meal: meal, budget: meal.budget(of: model.dailyTarget)) { open(meal) }
+                        .labelRow()
+                } else {
+                    ForEach(mealLogs) { log in
+                        LogRow(log: log)
                             .labelRow()
-                    } else {
-                        ForEach(mealLogs) { log in
-                            LogRow(log: log)
-                                .labelRow()
-                                .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                    Button("Delete", systemImage: "trash", role: .destructive) { delete(log) }
-                                }
-                        }
+                            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                Button("Delete", systemImage: "trash", role: .destructive) { delete(log) }
+                            }
                     }
                 }
-                Color.clear
-                    .frame(height: Theme.Spacing.lg)
-                    .labelRow()
             }
+            Color.clear
+                .frame(height: Theme.Spacing.lg)
+                .labelRow()
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
         .background(Theme.paper)
         .environment(\.defaultMinListRowHeight, 1)
+        // A solid paper edge under the status bar, so scrolled rows never show behind the clock.
+        .scrollEdgeEffectStyle(.hard, for: .top)
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: Theme.Spacing.xs) {
                 if let deleted {
                     UndoDeleteBar(name: deleted.name, onUndo: undoDelete)
                         .transition(Motion.stepTransition(reduceMotion: reduceMotion))
                 }
-                PrimaryButton(title: isToday ? "Log food" : "Log food for this day") { open(Meal.forTime()) }
+                PrimaryButton(title: isToday ? "Log food" : "Log food for this day", systemImage: "plus") { open(Meal.forTime()) }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.sm)

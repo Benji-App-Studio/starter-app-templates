@@ -54,6 +54,8 @@ enum Theme {
         static let hair: CGFloat = 1
         /// The outline of the meal picker.
         static let box: CGFloat = 1.5
+        /// The frame around the Nutrition Facts panel, like the box on a printed label.
+        static let frame: CGFloat = 2
     }
 
     enum Opacity {
@@ -105,6 +107,14 @@ enum Theme {
         static let valueColumn: CGFloat = 72
         static let plateInline: CGFloat = 64
         static let plateLarge: CGFloat = 96
+        /// The fill bar under each row of the Nutrition Facts panel.
+        static let panelBar: CGFloat = 4
+        /// The protein, carbs and fat split under a logged food.
+        static let splitBar: CGFloat = 3
+        /// The split bar's width: short, so it reads as a key, not a progress bar.
+        static let splitBarWidth: CGFloat = 96
+        /// The plus square on an empty meal row.
+        static let addSquare: CGFloat = 28
     }
 
     enum Typeface {
@@ -129,8 +139,18 @@ enum Theme {
         /// The number in the middle of a ring. Sized from the ring, not Dynamic Type: the ring is a
         /// fixed drawing and the number scales down to fit it.
         static func ringNumeral(size: CGFloat) -> Font {
-            .system(size: size, weight: .black)
+            .system(size: size, weight: .black).width(.compressed)
         }
+
+        /// The screen title on Today, History and a day: compressed black, like "Nutrition Facts"
+        /// across the top of a label. The size comes from a `@ScaledMetric` at the call site.
+        static func masthead(size: CGFloat) -> Font {
+            .system(size: size, weight: .black).width(.compressed)
+        }
+        /// Base size for the masthead before Dynamic Type scaling.
+        static let mastheadSize: CGFloat = 52
+        /// "Nutrition Facts" on the panel.
+        static let panelTitle = Font.system(.title, weight: .black).width(.compressed)
     }
 }
 

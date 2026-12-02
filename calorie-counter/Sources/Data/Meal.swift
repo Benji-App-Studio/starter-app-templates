@@ -14,6 +14,21 @@ enum Meal: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The share of the day's calories suggested for this meal. The four add up to 1.
+    var share: Double {
+        switch self {
+        case .breakfast: 0.25
+        case .lunch: 0.35
+        case .dinner: 0.3
+        case .snack: 0.1
+        }
+    }
+
+    /// The suggested calories for this meal, rounded to the nearest 10.
+    func budget(of target: Int) -> Int {
+        Int((Double(target) * share / 10).rounded()) * 10
+    }
+
     /// The meal most people are logging at this hour.
     static func forTime(_ date: Date = .now) -> Meal {
         let hour = Calendar.current.component(.hour, from: date)

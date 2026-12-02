@@ -5,6 +5,8 @@ import SwiftUI
 /// rather than growing the block.
 struct PrimaryButton: View {
     let title: String
+    /// An optional symbol before the title, like the plus on "Log food".
+    var systemImage: String?
     var isLoading = false
     var isEnabled = true
     let action: () -> Void
@@ -12,7 +14,15 @@ struct PrimaryButton: View {
     var body: some View {
         Button(action: action) {
             ZStack {
-                Text(title)
+                Label {
+                    Text(title)
+                } icon: {
+                    if let systemImage {
+                        Image(systemName: systemImage)
+                            .fontWeight(.heavy)
+                    }
+                }
+                    .labelStyle(PrimaryLabelStyle(showsIcon: systemImage != nil))
                     .font(Theme.Typeface.headline)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)

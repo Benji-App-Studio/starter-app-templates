@@ -24,6 +24,8 @@ struct LogRow: View {
                 }
                 .foregroundStyle(Theme.secondary)
                 .lineLimit(1)
+                MacroSplitBar(protein: log.protein, carbs: log.carbs, fat: log.fat)
+                    .padding(.top, Theme.Spacing.xxs)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Text(log.calories, format: .number)
