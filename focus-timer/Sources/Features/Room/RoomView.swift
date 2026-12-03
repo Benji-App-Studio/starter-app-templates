@@ -17,45 +17,11 @@ struct RoomView: View {
     @State private var upsellShown = false
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.sm) {
-            RoomTopBar(onCookies: openShop, onPies: { show(.paywall) })
-                .modifier(Dimmed(on: isFocusing))
-            SpeechBubble(text: bubble)
-                .padding(.horizontal, Theme.Spacing.gutter)
-            RoomArt(
-                items: RoomSlot.allCases.compactMap(room.item(in:)),
-                pet: (room.skin, pose),
-                showsMarkers: mode == .decorate && timer.state.session == nil,
-                onMarker: { show(.pickItem($0)) }
-            )
-            .padding(.horizontal, Theme.Spacing.xs)
-            .frame(maxHeight: .infinity)
-            .modifier(Dimmed(on: isFocusing))
-            .overlay(alignment: .bottom) {
-                if case .setup(let phase) = mode, timer.state.session == nil {
-                    TimerSetupPanel(phase: phase, onLocked: { show(.proRequired) })
-                        .transition(Motion.cardTransition(reduceMotion: reduceMotion))
-                }
-            }
-            .animation(Motion.step, value: room.state.placed)
-            bottom
-                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-                .frame(minHeight: Theme.Size.bottomArea, alignment: .bottom)
-                .padding(.bottom, Theme.Spacing.xs)
+        ZStack {
+            scene
+                .ignoresSafeArea(.keyboard)
+            cardLayer
         }
-        .padding(.top, Theme.Spacing.xs)
-        .ignoresSafeArea(.keyboard)
-        .accessibilityHidden(card != nil)
-        .background {
-            ZStack {
-                SkyBackground()
-                if isFocusing {
-                    Theme.focusTint.ignoresSafeArea().transition(.opacity)
-                }
-            }
-            .animation(Motion.tint, value: isFocusing)
-        }
-        .overlay { cardLayer }
         .overlay(alignment: .top) {
             if let toast {
                 Toast(text: toast)
@@ -86,6 +52,48 @@ struct RoomView: View {
             }
         }
         .onAppear { idlePose = [.idle, .mug, .water].randomElement() ?? .idle }
+    }
+
+    /// The sky, the top bar, the room and the bottom area. It ignores the keyboard so the room
+    /// never squeezes while a card's field is focused.
+    private var scene: some View {
+        VStack(spacing: Theme.Spacing.sm) {
+            RoomTopBar(onCookies: openShop, onPies: { show(.paywall) })
+                .modifier(Dimmed(on: isFocusing))
+            SpeechBubble(text: bubble)
+                .padding(.horizontal, Theme.Spacing.gutter)
+            RoomArt(
+                items: RoomSlot.allCases.compactMap(room.item(in:)),
+                pet: (room.skin, pose),
+                showsMarkers: mode == .decorate && timer.state.session == nil,
+                onMarker: { show(.pickItem($0)) }
+            )
+            .padding(.horizontal, Theme.Spacing.xs)
+            .frame(maxHeight: .infinity)
+            .modifier(Dimmed(on: isFocusing))
+            .overlay(alignment: .bottom) {
+                if case .setup(let phase) = mode, timer.state.session == nil {
+                    TimerSetupPanel(phase: phase, onLocked: { show(.proRequired) })
+                        .transition(Motion.cardTransition(reduceMotion: reduceMotion))
+                }
+            }
+            .animation(Motion.step, value: room.state.placed)
+            bottom
+                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                .frame(minHeight: Theme.Size.bottomArea, alignment: .bottom)
+                .padding(.bottom, Theme.Spacing.xs)
+        }
+        .padding(.top, Theme.Spacing.xs)
+        .accessibilityHidden(card != nil)
+        .background {
+            ZStack {
+                SkyBackground()
+                if isFocusing {
+                    Theme.focusTint.ignoresSafeArea().transition(.opacity)
+                }
+            }
+            .animation(Motion.tint, value: isFocusing)
+        }
     }
 
     // MARK: Bottom

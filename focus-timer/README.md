@@ -145,8 +145,16 @@ scripts/rebrand.sh              fills in Config/App.xcconfig from the command li
   - The pet: renaming, wearing a look and the locked look (SEE IN SHOP).
   - The shop: NOT ENOUGH PIES leads to the paywall. Buying Pro with the mock shows the thank-you
     card and hides the banner.
-  - Settings: every row, sample data and reset.
-  - Tried in light and dark, at the largest text size and with Reduce Motion.
+  - Strict focus as Pro: leaving for longer than the grace period burns the batch (OH NO, IT
+    BURNT!).
+  - Settings: both switches, restore ("Nothing to restore"), Terms (opens the link), credits and
+    back, sample data, delete all data and reset. After a reset the story turns the ding back on.
+  - Renaming the pet with the keyboard up: the card rises and the room keeps its size.
+  - Tried in light and dark. At the largest text size, checked on the home screen and focus
+    setup. The app launches and runs with Reduce Motion on; the fade-only fallback was checked
+    in code.
+  - Not run in the simulator, checked in code only: the Pro pie payout (needs a 10-minute
+    batch), and pressed states and motion smoothness (stills can't show them).
 - Known gaps:
   - There is no music, only short system sounds.
   - Strict focus can only tell a screen lock from leaving the app when the device has a passcode
