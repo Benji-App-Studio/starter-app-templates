@@ -51,7 +51,7 @@ enum SampleData {
                 let met = offset <= 5 || roll < sample.consistency
                 let value = met ? goalValue(habit) : partialValue(habit, roll: roll)
                 guard value > 0 || habit.kind == .quit else { continue }
-                let entry = Completion(day: DayMath.dayKey(date), value: value)
+                let entry = Completion(day: DayMath.dayKey(date), value: value, goal: habit.goal)
                 if offset == 3, index == 1 { entry.memo = "Finished the chapter before bed." }
                 habit.completions.append(entry)
             }

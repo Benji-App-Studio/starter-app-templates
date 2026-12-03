@@ -16,6 +16,7 @@ enum HabitActions {
     static func setValue(_ value: Int, for habit: Habit, on date: Date = .now, in context: ModelContext) {
         let entry = entry(habit, on: date, in: context)
         entry.value = max(0, value)
+        entry.goal = habit.goal
         entry.skipped = false
         try? context.save()
     }

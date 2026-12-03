@@ -10,14 +10,17 @@ final class Completion {
     var value: Int = 0
     /// Skipped days do not count against the streak.
     var skipped: Bool = false
+    /// The goal when the day was logged, so raising a goal later leaves past days as they were.
+    var goal: Int?
     var memo: String = ""
     var createdAt: Date
     var habit: Habit?
 
-    init(day: String, value: Int = 0, skipped: Bool = false, createdAt: Date = .now) {
+    init(day: String, value: Int = 0, skipped: Bool = false, goal: Int? = nil, createdAt: Date = .now) {
         self.day = day
         self.value = value
         self.skipped = skipped
+        self.goal = goal
         self.createdAt = createdAt
     }
 }

@@ -113,7 +113,12 @@ final class Habit {
 
     func isMet(on date: Date) -> Bool {
         guard let entry = completion(on: date), !entry.skipped else { return false }
-        return kind.isMet(value: entry.value, goal: goal)
+        return kind.isMet(value: entry.value, goal: goal(for: entry))
+    }
+
+    /// Past days keep the goal they were logged with; today follows the current goal.
+    func goal(for entry: Completion) -> Int {
+        entry.day < DayMath.dayKey(.now) ? entry.goal ?? goal : goal
     }
 
     /// "1400/2000 ml", or "0/1" for a plain count.
@@ -128,7 +133,7 @@ final class Habit {
             id: id,
             days: daySet,
             createdDay: DayMath.startOfDay(createdAt),
-            done: Set(completions.filter { !$0.skipped && kind.isMet(value: $0.value, goal: goal) }.map(\.day)),
+            done: Set(completions.filter { !$0.skipped && kind.isMet(value: $0.value, goal: goal(for: $0)) }.map(\.day)),
             skipped: Set(completions.filter(\.skipped).map(\.day)),
             values: Dictionary(completions.map { ($0.day, $0.value) }, uniquingKeysWith: max)
         )
