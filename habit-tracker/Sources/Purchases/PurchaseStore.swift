@@ -69,9 +69,9 @@ final class PurchaseStore {
             model?.entitled = active
             return active
                 ? Notice(title: "Purchases restored", message: "Your subscription is active.")
-                : Notice(title: "Nothing to restore", message: "No active subscription was found for this Apple ID.")
+                : Notice(title: "Nothing to restore", message: "No active subscription was found for this Apple ID.", tone: .warning)
         } catch {
-            return Notice(title: "Restore failed", message: "Check your connection and try again.")
+            return Notice(title: "Restore failed", message: "Check your connection and try again.", tone: .failure)
         }
     }
 

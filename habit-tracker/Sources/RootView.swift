@@ -1,18 +1,20 @@
 import SwiftUI
 
-/// Picks the one screen the app shows: onboarding, then the hard paywall until entitled, then the app.
-/// Screens never navigate to each other; they change `AppModel` and this view follows.
+/// Picks the one screen the app shows: onboarding, then the paywall once, then the app. The paywall
+/// is soft: closing it opens the app, and Pro features raise it again as a sheet through
+/// `AppModel.paywallRequest`. Screens never navigate to each other; they change `AppModel`.
 struct RootView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
+        @Bindable var model = model
         ZStack {
             switch model.stage {
             case .onboarding:
                 OnboardingView()
                     .transition(.opacity)
             case .paywall:
-                PaywallView()
+                PaywallView { model.paywallSeen = true }
                     .transition(.opacity)
             case .app:
                 MainView()
@@ -20,10 +22,16 @@ struct RootView: View {
             }
         }
         .animation(Motion.screen, value: model.stage)
-        // The purchase (or restore) went through: one success tap as the app replaces the paywall.
-        .sensoryFeedback(trigger: model.stage) { old, new in
-            old == .paywall && new == .app ? .success : nil
+        .sheet(isPresented: $model.paywallRequest) {
+            PaywallView { model.paywallRequest = false }
         }
+        .onChange(of: model.entitled) { _, entitled in
+            if entitled { model.paywallRequest = false }
+        }
+        .sensoryFeedback(trigger: model.entitled) { old, new in
+            !old && new ? .success : nil
+        }
+        .sensoryFeedback(.success, trigger: model.moodsLogged)
         .preferredColorScheme(model.appearance.colorScheme)
         .tint(Theme.accent)
     }

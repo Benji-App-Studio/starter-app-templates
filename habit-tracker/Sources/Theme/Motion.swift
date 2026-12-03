@@ -1,38 +1,41 @@
 import SwiftUI
 
-/// Daily Dots moves crisply: one smooth (critically damped) family between 0.20 and 0.28 s, with
-/// nothing overshooting. The one exception is the hold fill, which runs linearly because it shows time.
+/// Daily Dots moves softly: one smooth (critically damped) family, mostly 0.2 to 0.35 s, with nothing
+/// overshooting. Every view that animates checks Reduce Motion and falls back to a fade or no motion.
 enum Motion {
     /// Root changes: onboarding to paywall to app.
-    static let screen = Animation.smooth(duration: 0.28)
-    /// Content changing in place: the next onboarding question, a key turning done.
-    static let step = Animation.smooth(duration: 0.26)
+    static let screen = Animation.smooth(duration: 0.3)
+    /// Content changing in place: the next onboarding step, a card turning done.
+    static let step = Animation.smooth(duration: 0.28)
     /// Selection and press feedback.
     static let quick = Animation.smooth(duration: 0.2)
-    /// Ring segments trimming to a new value.
-    static let ring = Animation.smooth(duration: 0.28)
-    /// Letting go before the hold commits: the ring drains back.
-    static let drain = Animation.smooth(duration: 0.24)
+    /// Rings, bars, charts and meters filling to a value, including the one fill-in on first appear.
+    static let fill = Animation.smooth(duration: 0.35)
+    /// The one exception to the short range: the onboarding happiness curve drawing itself once.
+    static let draw = Animation.smooth(duration: 1.2)
+    /// The feature mockups in onboarding change every this long.
+    static let mockupInterval = Duration.seconds(2.2)
+    /// The onboarding promises appear one after another this far apart.
+    static let staggerInterval = Duration.milliseconds(350)
+    /// The coach-mark carousel and plan carousel snap.
+    static let page = Animation.spring(duration: 0.35, bounce: 0)
+    /// The empty-state illustration breathes this slowly while idle.
+    static let breathe = Animation.smooth(duration: 3.2).repeatForever(autoreverses: true)
+    /// How much the idle illustration grows at the top of a breath.
+    static let breatheScale: CGFloat = 1.03
 
-    /// How long a hold takes to commit. The ring fills over exactly this time.
-    static let holdDuration: Double = 0.6
-    static let holdFill = Animation.linear(duration: holdDuration)
-    /// How far a finger may drift during a hold before it counts as a scroll instead.
-    static let holdSlop: CGFloat = 30
-    /// Haptic ticks at these fractions of the hold, rising in strength as the ring closes.
-    static let holdTicks: [Double] = [0.35, 0.65, 0.9]
+    /// The streak flame's one celebration when the streak goes up: a quick swell and settle.
+    static let pulsePeak: CGFloat = 1.18
+    static let pulseUp: TimeInterval = 0.12
+    static let pulseDown: TimeInterval = 0.18
 
-    /// The paywall's month of dots fills once, one dot after another.
-    static let dotFillInterval = Duration.milliseconds(28)
-    /// The onboarding plan builds one key at a time over about 1.2 s.
-    static let planBuildInterval = Duration.milliseconds(300)
+    /// How small the Home tab icon starts as it turns into + (or back).
+    static let morphScale: CGFloat = 0.8
 
-    /// How far new content rises as it fades in (the design bar allows at most 12 pt).
+    /// How far new content rises as it fades in.
     static let rise: CGFloat = 10
-    /// A deleted habit's screen pops first; the delete waits this long so nothing reads the gone habit.
-    static let popSettle = Duration.milliseconds(450)
 
-    /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
+    /// New content rises a few points as it fades in; old content only fades.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
         reduceMotion
             ? .opacity
@@ -40,5 +43,10 @@ enum Motion {
                 insertion: .opacity.combined(with: .offset(y: rise)),
                 removal: .opacity
             )
+    }
+
+    /// An animation, or none when Reduce Motion is on.
+    static func unlessReduced(_ animation: Animation, _ reduceMotion: Bool) -> Animation? {
+        reduceMotion ? nil : animation
     }
 }

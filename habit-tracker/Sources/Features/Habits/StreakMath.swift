@@ -7,7 +7,9 @@ nonisolated enum StreakMath {
 
     /// True when the habit is due on that day: a scheduled weekday on or after the day it was created.
     static func isScheduled(_ habit: HabitRecord, on date: Date) -> Bool {
-        habit.days.contains(DayMath.weekday(date)) && DayMath.daysBetween(habit.createdDay, date) >= 0
+        habit.days.contains(DayMath.weekday(date))
+            && DayMath.daysBetween(habit.createdDay, date) >= 0
+            && !habit.skipped.contains(DayMath.dayKey(date))
     }
 
     static func isDone(_ habit: HabitRecord, on date: Date) -> Bool {
@@ -102,6 +104,56 @@ nonisolated enum StreakMath {
             total.done += summary.done
         }
         return total.scheduled == 0 ? 0 : Double(total.done) / Double(total.scheduled)
+    }
+
+    /// Scheduled and met days between two dates, both inclusive, never past today.
+    static func tally(_ habit: HabitRecord, from start: Date, to end: Date, today: Date) -> DaySummary {
+        var summary = DaySummary()
+        let last = min(DayMath.daysBetween(start, end), DayMath.daysBetween(start, today))
+        guard last >= 0 else { return summary }
+        for offset in 0...last {
+            let date = DayMath.addDays(start, offset)
+            guard isScheduled(habit, on: date) else { continue }
+            summary.scheduled += 1
+            summary.done += isDone(habit, on: date) ? 1 : 0
+        }
+        return summary
+    }
+
+    /// Met days between two dates, both inclusive, for the Group race and the Report.
+    static func doneCount(_ habit: HabitRecord, from start: Date, to end: Date) -> Int {
+        let span = DayMath.daysBetween(start, end)
+        guard span >= 0 else { return 0 }
+        return (0...span).filter { isDone(habit, on: DayMath.addDays(start, $0)) }.count
+    }
+
+    /// The most met days in any Monday-to-Sunday week since the habit began.
+    static func bestWeek(_ habit: HabitRecord, today: Date) -> Int {
+        let first = DayMath.monday(of: habit.createdDay)
+        let weeks = min(DayMath.daysBetween(first, today) / 7, maxLookbackDays / 7)
+        guard weeks >= 0 else { return 0 }
+        return (0...weeks).map { index in
+            let start = DayMath.addDays(first, index * 7)
+            return doneCount(habit, from: start, to: DayMath.addDays(start, 6))
+        }.max() ?? 0
+    }
+
+    /// Sum of logged values between two dates, both inclusive.
+    static func volume(_ habit: HabitRecord, from start: Date, to end: Date) -> Int {
+        let span = DayMath.daysBetween(start, end)
+        guard span >= 0 else { return 0 }
+        return (0...span).reduce(0) { $0 + (habit.values[DayMath.dayKey(DayMath.addDays(start, $1))] ?? 0) }
+    }
+
+    /// Days on which every scheduled habit was met, over all time.
+    static func perfectDays(_ habits: [HabitRecord], today: Date) -> Int {
+        guard let earliest = habits.map(\.createdDay).min() else { return 0 }
+        let span = min(DayMath.daysBetween(earliest, today), maxLookbackDays)
+        guard span >= 0 else { return 0 }
+        return (0...span).filter { offset in
+            let summary = daySummary(habits, on: DayMath.addDays(today, -offset))
+            return summary.scheduled > 0 && summary.done == summary.scheduled
+        }.count
     }
 
     /// The next day after today the habit is due, within a week.

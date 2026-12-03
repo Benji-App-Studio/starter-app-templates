@@ -1,7 +1,9 @@
 import Foundation
 
+/// One quiz step: a question with its options, single or multiple choice.
 struct OnboardingQuestion: Hashable {
-    /// Key the answer is stored under in `AppModel.answers`.
     let id: String
-    let options: [OnboardingOption]
+    let title: String
+    let options: [String]
+    var multiple = false
 }

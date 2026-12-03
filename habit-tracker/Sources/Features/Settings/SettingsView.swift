@@ -1,205 +1,128 @@
-import StoreKit
 import SwiftData
 import SwiftUI
 
-/// Settings on the board, not a stock form: the check-in time and the theme as keys you press,
-/// then groups set into keys for the rows every template keeps: Reminders, Status, Restore, Manage
-/// subscription, Terms, Privacy, Rate, Contact, Version; Delete all habits; and in debug builds
-/// Load sample data and Reset app.
+/// Settings: Pro, habits, appearance, reminders, purchases, help and legal, data, and a Development
+/// section in debug builds for sample data and a full reset.
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
-    @Environment(\.scenePhase) private var scenePhase
-    @State private var showsManage = false
     @State private var notice: Notice?
-    /// Mirrors `model.remindersEnabled`; a flip to on asks through `ReminderSetup` before it sticks.
-    @State private var remindersSwitch = false
-    @State private var access: NotificationAccess?
-    @State private var prompt: ReminderPromptMode?
-    @State private var confirmsDeleteAll = false
-    @State private var confirmsSample = false
-    @State private var confirmsReset = false
+    @State private var reminderPrompt: ReminderPromptMode?
+    @State private var confirmingDelete = false
+    @State private var remindersOn = false
 
     var body: some View {
         @Bindable var model = model
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-                    ScreenHeader(title: "Settings")
-
-                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                        CheckinSection(selection: $model.checkinID, time: model.checkin.formatted)
-                        SettingsGroup {
-                            SettingsLine(title: "Reminders", detail: remindersDetail, symbol: "bell.fill") {
-                                Toggle("Reminders", isOn: $remindersSwitch)
-                                    .labelsHidden()
-                                    .tint(Theme.accent)
-                            }
-                            // One element for VoiceOver: the switch, with the line under the title as its hint.
-                            .accessibilityRepresentation {
-                                Toggle("Reminders", isOn: $remindersSwitch)
-                                    .accessibilityHint(remindersDetail)
-                            }
-                            if isBlocked {
-                                Button(action: openSystemSettings) {
-                                    SettingsLine(
-                                        title: "Allow notifications",
-                                        detail: "Opens iOS Settings for \(AppConfig.name)",
-                                        symbol: "exclamationmark.triangle.fill",
-                                        isDestructive: true
-                                    ) {
-                                        RowArrow(symbol: "arrow.up.right")
-                                    }
-                                }
-                                .buttonStyle(PressStyle())
+        List {
+            if !model.entitled {
+                Section {
+                    Button { model.paywallRequest = true } label: {
+                        HStack(spacing: Theme.Spacing.md) {
+                            Image("art-paywall").resizable().scaledToFit()
+                                .frame(width: Theme.Size.avatar, height: Theme.Size.avatar)
+                            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                                Text(PaywallConfig.headline).font(Theme.Typeface.heading).foregroundStyle(Theme.ink)
+                                Text("Unlimited habits, reports and more").font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
                             }
                         }
                     }
-
-                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                        SettingsHeading(title: "Theme")
-                        AppearanceKeys(selection: $model.appearance)
-                    }
-
-                    SettingsGroup(title: "Subscription") {
-                        SettingsLine(title: "Status", symbol: "checkmark.seal") {
-                            Text(model.entitled ? "Active" : "Not subscribed")
-                                .font(Theme.Typeface.label)
-                                .foregroundStyle(model.entitled ? Theme.accent : Theme.secondary)
-                        }
-                        .accessibilityElement(children: .combine)
-                        Button(action: restore) {
-                            SettingsLine(title: store.isWorking ? "Restoring…" : "Restore purchases", symbol: "arrow.clockwise")
-                        }
-                        .buttonStyle(PressStyle())
-                        .disabled(store.isWorking)
-                        Button { showsManage = true } label: {
-                            SettingsLine(title: "Manage subscription", symbol: "creditcard") {
-                                RowArrow(symbol: "chevron.right")
-                            }
-                        }
-                        .buttonStyle(PressStyle())
-                    }
-
-                    SettingsAboutGroup()
-
-                    SettingsGroup(title: "Data") {
-                        Button { confirmsDeleteAll = true } label: {
-                            SettingsLine(title: "Delete all habits", symbol: "trash", isDestructive: true)
-                        }
-                        .buttonStyle(PressStyle())
-                        .confirmationDialog("Delete all habits?", isPresented: $confirmsDeleteAll, titleVisibility: .visible) {
-                            Button("Delete all", role: .destructive, action: deleteAll)
-                        } message: {
-                            Text("Every habit and check-in is removed. This cannot be undone.")
-                        }
-                    }
-
-                    #if DEBUG
-                    SettingsGroup(title: "Development") {
-                        Button { confirmsSample = true } label: {
-                            SettingsLine(title: "Load sample data", symbol: "square.grid.3x3.fill")
-                        }
-                        .buttonStyle(PressStyle())
-                        .confirmationDialog("Load sample data?", isPresented: $confirmsSample, titleVisibility: .visible) {
-                            Button("Load", action: loadSample)
-                        } message: {
-                            Text("Replaces your habits with five sample habits and a few months of check-ins.")
-                        }
-                        Button { confirmsReset = true } label: {
-                            SettingsLine(title: "Reset app", symbol: "arrow.counterclockwise", isDestructive: true)
-                        }
-                        .buttonStyle(PressStyle())
-                        .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
-                            Button("Reset", role: .destructive, action: resetApp)
-                        } message: {
-                            Text("Clears onboarding, the mock subscription, reminders and all habits.")
-                        }
-                    }
-                    #endif
+                    .listRowBackground(Theme.wash)
                 }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.section)
-                .animation(Motion.step, value: isBlocked)
             }
-            .background(Theme.background)
-            .scrollEdgeEffectStyle(.hard, for: .top)
-            .toolbar(.hidden, for: .navigationBar)
-            .manageSubscriptionsSheet(isPresented: $showsManage)
-            .noticeAlert($notice)
-            .sheet(item: $prompt, onDismiss: refreshAccess) { mode in
-                ReminderPromptSheet(mode: mode)
+
+            Section("Habits") {
+                NavigationLink("Habit Manager") { HabitManagerView() }
+                Toggle("Reminders", isOn: $remindersOn)
+                    .onChange(of: remindersOn) { _, on in setReminders(on) }
             }
-            .onChange(of: remindersSwitch) { _, isOn in
-                switchFlipped(isOn)
+
+            Section("Appearance") {
+                Picker("Theme", selection: $model.appearance) {
+                    ForEach(Appearance.allCases) { Label($0.title, systemImage: $0.symbol).tag($0) }
+                }
             }
-            .onChange(of: model.remindersEnabled, initial: true) { _, isOn in
-                remindersSwitch = isOn
+
+            Section("Subscription") {
+                Button("Restore purchases") {
+                    Task { notice = await store.restore() }
+                }
+                .disabled(store.isWorking)
+                if let url = URL(string: "https://apps.apple.com/account/subscriptions") {
+                    Button("Manage subscription") { openURL(url) }
+                }
             }
-            .onChange(of: scenePhase) { _, phase in
-                if phase == .active { refreshAccess() }
+
+            Section("About") {
+                if let contact = AppConfig.contactURL {
+                    Button("Contact us") { openURL(contact) }
+                }
+                Button("Terms of Use") { openURL(AppConfig.termsURL) }
+                Button("Privacy Policy") { openURL(AppConfig.privacyURL) }
+                LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
             }
-            .task { refreshAccess() }
+
+            Section {
+                Button("Delete all data", role: .destructive) { confirmingDelete = true }
+            } footer: {
+                Text("Habits, history and moods are kept only on this iPhone.")
+            }
+
+            #if DEBUG
+            Section("Development") {
+                Button("Load sample data") {
+                    model.dataGeneration += 1
+                    let plans = SampleData.load(in: context)
+                    Task { await ReminderScheduler.syncAll(plans, enabled: model.remindersEnabled) }
+                }
+                Button("Reset purchases (mock)") {
+                    store.resetMock()
+                    model.entitled = false
+                }
+                Button("Reset app", role: .destructive) {
+                    model.dataGeneration += 1
+                    HabitActions.deleteAll(in: context)
+                    store.resetMock()
+                    model.reset()
+                }
+            }
+            #endif
         }
+        .scrollContentBackground(.hidden)
+        // Room for the floating smiley under the last row.
+        .contentMargins(.bottom, Theme.Size.moodButton + Theme.Spacing.md, for: .scrollContent)
+        .background(Theme.background)
+        .font(Theme.Typeface.body)
+        .tint(Theme.accent)
+        .navigationTitle("Settings")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.visible, for: .navigationBar)
+        .noticeAlert($notice)
+        .sheet(item: $reminderPrompt, onDismiss: { remindersOn = model.remindersEnabled }) { mode in
+            ReminderPromptSheet(mode: mode)
+        }
+        .sensoryFeedback(.warning, trigger: confirmingDelete) { _, showing in showing }
+        .confirmationDialog("Delete all data?", isPresented: $confirmingDelete, titleVisibility: .visible) {
+            Button("Delete everything", role: .destructive) {
+                model.dataGeneration += 1
+                HabitActions.deleteAll(in: context)
+            }
+        } message: {
+            Text("Every habit, its history and every mood will be removed. This cannot be undone.")
+        }
+        .onAppear { remindersOn = model.remindersEnabled }
     }
 
-    /// On, but iOS has notifications turned off for the app: say so instead of claiming it works.
-    private var isBlocked: Bool {
-        model.remindersEnabled && access == .denied
-    }
-
-    private var remindersDetail: String {
-        if isBlocked { return "Blocked in iOS Settings" }
-        return model.remindersEnabled ? "At each habit's time, on its days" : "Off"
-    }
-
-    /// The person moved the switch. Off turns reminders off; on goes through the pre-prompt (or the
-    /// denied state) unless permission is already there, and the switch falls back until it is.
-    private func switchFlipped(_ isOn: Bool) {
-        guard isOn != model.remindersEnabled else { return }
-        guard isOn else {
+    private func setReminders(_ on: Bool) {
+        guard on != model.remindersEnabled else { return }
+        if on {
+            Task {
+                reminderPrompt = await ReminderSetup.begin(model: model, context: context)
+                if reminderPrompt == nil { remindersOn = model.remindersEnabled }
+            }
+        } else {
             ReminderSetup.disable(model: model)
-            return
         }
-        Task {
-            prompt = await ReminderSetup.begin(model: model, context: context)
-            if prompt != nil { remindersSwitch = false }
-            refreshAccess()
-        }
-    }
-
-    private func refreshAccess() {
-        Task { access = await ReminderScheduler.access() }
-    }
-
-    private func restore() {
-        Task { notice = await store.restore() }
-    }
-
-    private func openSystemSettings() {
-        if let url = URL(string: UIApplication.openSettingsURLString) {
-            openURL(url)
-        }
-    }
-
-    private func deleteAll() {
-        model.dataGeneration += 1
-        HabitActions.deleteAll(in: context)
-    }
-
-    private func loadSample() {
-        model.dataGeneration += 1
-        let plans = SampleData.load(in: context)
-        let enabled = model.remindersEnabled
-        Task { await ReminderScheduler.syncAll(plans, enabled: enabled) }
-    }
-
-    private func resetApp() {
-        model.dataGeneration += 1
-        HabitActions.deleteAll(in: context)
-        store.resetMock()
-        model.reset()
     }
 }

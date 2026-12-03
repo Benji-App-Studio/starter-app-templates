@@ -7,6 +7,10 @@ nonisolated struct HabitRecord: Identifiable, Sendable {
     let days: Set<Int>
     /// Days before this one do not count against the streak.
     let createdDay: Date
-    /// Day keys ("YYYY-MM-DD") it was checked off.
+    /// Day keys ("YYYY-MM-DD") the goal was met.
     let done: Set<String>
+    /// Day keys that were skipped: not due, so they neither count nor break a streak.
+    var skipped: Set<String> = []
+    /// The value logged per day key, for volume totals.
+    var values: [String: Int] = [:]
 }

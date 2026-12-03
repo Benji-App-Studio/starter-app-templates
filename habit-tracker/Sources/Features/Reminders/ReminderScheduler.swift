@@ -8,7 +8,7 @@ import UserNotifications
 /// A habit due every day gets one repeating daily notification; otherwise one weekly notification per
 /// scheduled weekday. That keeps well under iOS's limit of 64 pending notifications.
 enum ReminderScheduler {
-    static let body = "Time to check in. Hold the tile to keep the streak."
+    static let body = "Time to check in. Tap the card to log today."
 
     private static var center: UNUserNotificationCenter { .current() }
 

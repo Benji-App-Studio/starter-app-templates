@@ -1,90 +1,92 @@
-import SwiftData
 import SwiftUI
 
-/// One screen for the whole flow. The header (back and four dots) and the button never move; only the
-/// question between them changes: the old one fades out in place and the next rises in by a few points.
-/// Nothing is pushed and nothing slides sideways.
+/// Fifteen steps on a pink wash: a back chevron on every step, a five-part bar and Skip on the quiz,
+/// and one pinned pill button. The last step finishes onboarding; RootView moves on.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var index = 0
-    /// Which of the four starters stay in the plan.
-    @State private var kept: Set<Int> = [0, 1, 2, 3]
-    /// How many plan keys have been built so far (0…4).
-    @State private var built = 0
+    @State private var picks: [String: Set<String>] = [:]
 
-    private let steps = OnboardingConfig.steps
+    private var steps: [OnboardingStep] { OnboardingConfig.steps }
     private var step: OnboardingStep { steps[index] }
-    private var isLast: Bool { index == steps.count - 1 }
-    private var starters: [Starter] { HabitStarters.starters(focus: model.answer("focus")) }
-
-    private var canContinue: Bool {
-        switch step.kind {
-        case .welcome: true
-        case .question: step.question.map { model.answer($0.id) != nil } ?? true
-        case .plan: built >= starters.count
-        }
-    }
 
     var body: some View {
         VStack(spacing: 0) {
-            OnboardingHeader(count: steps.count, index: index, onBack: back)
-                .padding(.horizontal, Theme.Spacing.gutter)
-
-            ZStack {
-                OnboardingStepView(step: step, starters: starters, kept: $kept, built: built)
-                    .id(step.id)
-                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+            OnboardingHeader(
+                canGoBack: index > 0,
+                quizProgress: quizProgress,
+                back: { move(-1) },
+                skip: step.isQuiz ? { move(1) } : nil
+            )
+            Group {
+                switch step {
+                case .welcome:
+                    WelcomeStep()
+                case .feature(let slide):
+                    FeatureStep(slide: slide)
+                case .question(let question):
+                    QuestionStep(question: question, selection: selection(question))
+                case .graph:
+                    GraphStep()
+                case .confirm(let title, let image):
+                    ConfirmStep(title: title, image: image)
+                case .promise:
+                    PromiseStep()
+                }
             }
+            .id(index)
+            .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .background(Theme.background)
+        .animation(Motion.step, value: index)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            ActionDock(title: isLast ? "Get started" : "Continue", isEnabled: canContinue, action: advance)
+            PrimaryButton(title: ctaTitle, isEnabled: canContinue) { advance() }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.sm)
         }
-        .task(id: index) { await buildPlanIfNeeded() }
-        .onChange(of: model.answers["focus"]) {
-            kept = Set(starters.indices)
+        .background {
+            LinearGradient(colors: [Theme.wash, Theme.background], startPoint: .top, endPoint: .center)
+                .ignoresSafeArea()
         }
     }
 
-    /// The plan's build moment: one key every 0.3 s, about 1.2 s in all, then the button wakes.
-    private func buildPlanIfNeeded() async {
-        guard step.kind == .plan else {
-            built = 0
-            return
+    /// Which of the five quiz steps this is (1…5), or nil outside the quiz.
+    private var quizProgress: Int? {
+        guard step.isQuiz else { return nil }
+        return steps[...index].filter(\.isQuiz).count
+    }
+
+    private var ctaTitle: String {
+        switch step {
+        case .welcome: OnboardingConfig.welcomeCTA
+        case .confirm: "Yes, I do"
+        case .promise: "Yes, I promise"
+        default: "Continue"
         }
-        guard built < starters.count else { return }
-        for count in 1...starters.count {
-            try? await Task.sleep(for: Motion.planBuildInterval)
-            if Task.isCancelled { return }
-            withAnimation(Motion.step) { built = count }
-        }
+    }
+
+    private var canContinue: Bool {
+        if case .question(let question) = step { return !(picks[question.id] ?? []).isEmpty }
+        return true
+    }
+
+    private func selection(_ question: OnboardingQuestion) -> Binding<Set<String>> {
+        $picks[question.id].withDefault([])
     }
 
     private func advance() {
-        guard canContinue else { return }
-        if isLast {
-            finish()
+        if case .question(let question) = step {
+            model.answers[question.id] = question.options.filter { (picks[question.id] ?? []).contains($0) }.joined(separator: "|")
+        }
+        if index == steps.count - 1 {
+            model.onboardingDone = true
         } else {
-            withAnimation(Motion.step) { index += 1 }
+            move(1)
         }
     }
 
-    private func back() {
-        guard index > 0 else { return }
-        withAnimation(Motion.step) { index -= 1 }
-    }
-
-    /// Creates the kept starter habits at the check-in time and leaves onboarding.
-    private func finish() {
-        guard !model.onboardingDone else { return }
-        let reminder = model.checkin.time
-        for (position, starter) in starters.enumerated() where kept.contains(position) {
-            context.insert(Habit(name: starter.name, symbol: starter.symbol, days: Weekdays.everyDay, reminder: reminder))
-        }
-        try? context.save()
-        model.onboardingDone = true
+    private func move(_ delta: Int) {
+        index = min(max(index + delta, 0), steps.count - 1)
     }
 }

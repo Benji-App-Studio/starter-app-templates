@@ -73,7 +73,7 @@ struct ReminderPromptSheet: View {
 
     private var title: String {
         switch mode {
-        case .ask: "A nudge at check-in time"
+        case .ask: "A nudge at the right time"
         case .denied: "Notifications are off"
         }
     }
@@ -94,13 +94,12 @@ struct ReminderPromptSheet: View {
         }
     }
 
-    /// The habit the preview shows: the first one with a reminder, else a starter at the check-in time.
+    /// The habit the preview shows: the first one with a reminder, else the first habit at 9 AM.
     private var example: (name: String, time: String) {
         if let habit = habits.first(where: { $0.reminder != nil }), let reminder = habit.reminder {
             return (habit.name, reminder.formatted)
         }
-        let starter = HabitStarters.starters(focus: model.answer("focus")).first
-        return (habits.first?.name ?? starter?.name ?? "Your habit", model.checkin.formatted)
+        return (habits.first?.name ?? "Drink water", ClockTime(hour: 9, minute: 0).formatted)
     }
 
     private func primary() {
