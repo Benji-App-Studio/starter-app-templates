@@ -19,6 +19,7 @@ struct TourView: View {
                 chat
             }
         }
+        .skyHeaderFade()
         .animation(Motion.step, value: asksSource)
         .task { await say(greeting) }
     }
