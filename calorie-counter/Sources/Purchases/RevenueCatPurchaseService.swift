@@ -3,7 +3,7 @@ import Foundation
 import RevenueCat
 
 /// The only file that talks to RevenueCat. Entitlement `pro`, the default offering,
-/// packages `$rc_weekly` and `$rc_annual` (see `PaywallConfig`).
+/// packages listed in `PaywallConfig.plans` (see `PaywallConfig`).
 final class RevenueCatPurchaseService: PurchaseService {
     private let apiKey: String
     private var listener: Task<Void, Never>?
@@ -43,7 +43,8 @@ final class RevenueCatPurchaseService: PurchaseService {
                 price: product.price,
                 period: config.period,
                 trialDays: product.introductoryDiscount.flatMap(Self.trialDays),
-                currencyCode: product.currencyCode ?? "USD"
+                currencyCode: product.currencyCode ?? "USD",
+                months: config.months
             )
         }
     }

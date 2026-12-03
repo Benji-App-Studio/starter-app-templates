@@ -10,8 +10,8 @@ enum AppConfig {
     static let termsURL = link(info("TermsURL") ?? "example.com/terms")
     static let privacyURL = link(info("PrivacyURL") ?? "example.com/privacy")
     /// Accent as 0xRRGGBB for light and dark appearance, from `ACCENT_LIGHT` / `ACCENT_DARK`.
-    static let accentLight = hex(info("AccentLight")) ?? 0xE0532F
-    static let accentDark = hex(info("AccentDark")) ?? 0xEE6A45
+    static let accentLight = hex(info("AccentLight")) ?? 0xF2665A
+    static let accentDark = hex(info("AccentDark")) ?? 0xF47A6E
     /// RevenueCat entitlement identifier that unlocks the app.
     static let entitlementID = "pro"
 

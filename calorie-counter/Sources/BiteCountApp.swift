@@ -13,6 +13,6 @@ struct BiteCountApp: App {
                 .environment(store)
                 .task { await store.start(model: model) }
         }
-        .modelContainer(for: FoodLog.self)
+        .modelContainer(for: [FoodLog.self, WaterLog.self, WeightEntry.self, ActivityLog.self])
     }
 }

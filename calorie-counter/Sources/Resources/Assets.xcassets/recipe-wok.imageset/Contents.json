@@ -1,0 +1,18 @@
+{
+  "images": [
+    {
+      "idiom": "universal",
+      "scale": "2x",
+      "filename": "recipe-wok@2x.jpg"
+    },
+    {
+      "idiom": "universal",
+      "scale": "3x",
+      "filename": "recipe-wok@3x.jpg"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
