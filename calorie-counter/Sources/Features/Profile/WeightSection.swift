@@ -74,6 +74,7 @@ struct WeightSection: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
         }
+        .sensoryFeedback(.success, trigger: entries.count) { old, new in new > old }
         .sheet(isPresented: $showsEntry) {
             WeightEntrySheet(imperial: answers.imperial, initial: current ?? 70)
         }

@@ -9,6 +9,7 @@ struct MealCard: View {
     let onAdd: () -> Void
     let onEdit: (FoodLog) -> Void
     let onDelete: (FoodLog) -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let eaten = logs.reduce(0) { $0 + $1.calories }
@@ -65,8 +66,10 @@ struct MealCard: View {
                     Button("Delete", systemImage: "trash", role: .destructive) { onDelete(log) }
                 }
                 .accessibilityAction(named: "Delete") { onDelete(log) }
+                .transition(Motion.rowTransition(reduceMotion: reduceMotion))
             }
         }
+        .animation(Motion.row, value: logs.map(\.persistentModelID))
         .padding(Theme.Spacing.md)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
     }

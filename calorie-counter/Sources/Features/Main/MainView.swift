@@ -11,5 +11,6 @@ struct MainView: View {
             Tab("Profile", systemImage: "person", value: AppTab.profile) { ProfileView() }
         }
         .tint(Theme.ink)
+        .sensoryFeedback(.selection, trigger: tab)
     }
 }

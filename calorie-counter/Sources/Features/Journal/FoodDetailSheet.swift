@@ -77,6 +77,7 @@ struct FoodDetailSheet: View {
                 .padding(.bottom, Theme.Spacing.xs)
             }
             .navigationTitle(food.name)
+            .sensoryFeedback(trigger: servings) { old, new in new > old ? .increase : .decrease }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

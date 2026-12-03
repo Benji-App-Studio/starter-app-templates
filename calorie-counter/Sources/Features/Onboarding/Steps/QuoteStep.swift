@@ -14,7 +14,7 @@ struct QuoteStep: View {
                 .font(Theme.Typeface.displaySmall)
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
-            Art("berry-thumbs", height: 170)
+            Art("berry-thumbs", height: 170).breathing()
             Text("Berry, your \(AppConfig.name) coach")
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.body)

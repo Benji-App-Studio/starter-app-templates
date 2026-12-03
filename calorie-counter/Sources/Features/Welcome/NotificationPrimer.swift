@@ -19,7 +19,7 @@ struct NotificationPrimer: View {
 
     private var card: some View {
         VStack(spacing: Theme.Spacing.lg) {
-            Art("berry-sleep", height: 160)
+            Art("berry-sleep", height: 160).breathing()
             VStack(spacing: Theme.Spacing.xs) {
                 Text("Never miss a meal")
                     .font(Theme.Typeface.display)

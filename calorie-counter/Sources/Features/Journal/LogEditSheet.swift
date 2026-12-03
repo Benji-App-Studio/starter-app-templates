@@ -47,6 +47,11 @@ struct LogEditSheet: View {
                     .padding(.bottom, Theme.Spacing.xs)
             }
             .navigationTitle(log.name)
+            // Only stepper presses (half a serving), not the value loaded on appear.
+            .sensoryFeedback(trigger: servings) { old, new in
+                abs(new - old) == 0.5 ? (new > old ? .increase : .decrease) : nil
+            }
+            .sensoryFeedback(.warning, trigger: confirmsDelete) { _, open in open }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

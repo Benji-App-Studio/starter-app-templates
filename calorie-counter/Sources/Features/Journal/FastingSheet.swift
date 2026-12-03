@@ -70,6 +70,7 @@ struct FastingSheet: View {
             } message: {
                 Text("You have not reached your \(model.fastingHours)-hour goal yet.")
             }
+            .sensoryFeedback(.impact(weight: .light), trigger: model.fastStart == nil)
         }
     }
 

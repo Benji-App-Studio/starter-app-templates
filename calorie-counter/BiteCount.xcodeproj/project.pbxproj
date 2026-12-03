@@ -159,6 +159,7 @@
 		F35713801BB8DF4D7F410108 /* PillButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D35ABE815F6A7C91C5312B /* PillButtonStyle.swift */; };
 		F4BF28B3E32E4DF22563AD58 /* WeightEntrySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54CEEA3055EC534AB62BF62F /* WeightEntrySheet.swift */; };
 		F61911844FFA5C94EBBBD86B /* MealCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B18A7AE28B3897B642AF82C /* MealCard.swift */; };
+		F68F90518E02ACE6ADC7C429 /* Breathing.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91B4833DC615AC769909E84 /* Breathing.swift */; };
 		F88D43BE867FF87C1328A484 /* CoachCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1416CB5F1E5B4659AE568F7 /* CoachCard.swift */; };
 		F8CE38E8928F925A8A12031A /* Macros.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4ECB453228EFA0FEEEF4447 /* Macros.swift */; };
 		FEAB407136862C70650DC358 /* PlanCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9787BAF9D0AE13BA8B57DA4 /* PlanCard.swift */; };
@@ -284,6 +285,7 @@
 		BEA65BE0B043CD852A4C7208 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
 		C6D0D1514F89A742B2000415 /* PressStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressStyle.swift; sourceTree = "<group>"; };
 		C7A8276A5B3B8CE50D58A215 /* FastingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingSheet.swift; sourceTree = "<group>"; };
+		C91B4833DC615AC769909E84 /* Breathing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Breathing.swift; sourceTree = "<group>"; };
 		CB29D4E7BD7B8069B1A65926 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		CF1CCEE593BD2060F29740C1 /* CloudBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudBackdrop.swift; sourceTree = "<group>"; };
 		CF7FF157FE8A91A7C87085DF /* OfferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfferView.swift; sourceTree = "<group>"; };
@@ -364,6 +366,7 @@
 				9EF517FEA36898F1C6127F5F /* Art.swift */,
 				FC21828AC62706A015B27820 /* BackCircleButton.swift */,
 				15235FF80308A84FCEA1FD9C /* BottomActionBar.swift */,
+				C91B4833DC615AC769909E84 /* Breathing.swift */,
 				10F6939C776D4546D7336268 /* Checkbox.swift */,
 				ED9CF494475158AEAFEE9953 /* DotLabelStyle.swift */,
 				A30E72A39EF4BD626E276306 /* FlowLayout.swift */,
@@ -789,6 +792,7 @@
 				70727925BCC7C6A1FFE64457 /* BiteCountApp.swift in Sources */,
 				82300A79C1609BA9DD090256 /* BodyStep.swift in Sources */,
 				4F301D466727891B70E46C0C /* BottomActionBar.swift in Sources */,
+				F68F90518E02ACE6ADC7C429 /* Breathing.swift in Sources */,
 				1408DEB00BB62AD264A83D21 /* CalorieRing.swift in Sources */,
 				76020B8CAB7642F52978B8BC /* CalorieSummary.swift in Sources */,
 				85C10CE4C4687FE71A7DA5C2 /* CampScene.swift in Sources */,

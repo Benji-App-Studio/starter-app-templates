@@ -74,5 +74,6 @@ struct ActivitySheet: View {
             .padding(.bottom, Theme.Spacing.xs)
         }
         .navigationTitle(activity.name)
+        .sensoryFeedback(trigger: minutes) { old, new in new > old ? .increase : .decrease }
     }
 }

@@ -16,7 +16,7 @@ struct OfferView: View {
             let remaining = model.offerRemaining(at: timeline.date)
             ScrollView {
                 VStack(spacing: Theme.Spacing.lg) {
-                    Art("berry-gift", height: 180)
+                    Art("berry-gift", height: 180).breathing()
                         .padding(.top, Theme.Spacing.lg)
                     VStack(spacing: Theme.Spacing.xs) {
                         Text("Congratulations!")

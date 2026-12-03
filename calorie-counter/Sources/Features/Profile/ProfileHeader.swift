@@ -7,7 +7,7 @@ struct ProfileHeader: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.md) {
-            Art("berry-wave", height: 72)
+            Art("berry-wave", height: 72).breathing()
                 .frame(width: 72, height: 72)
                 .background(Theme.surface, in: .circle)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {

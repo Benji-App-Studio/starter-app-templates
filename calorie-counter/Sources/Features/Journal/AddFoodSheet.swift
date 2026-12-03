@@ -54,6 +54,7 @@ struct AddFoodSheet: View {
                 content
             }
             .navigationTitle(meal.label)
+            .sensoryFeedback(.selection, trigger: mode)
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Theme.mint, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)

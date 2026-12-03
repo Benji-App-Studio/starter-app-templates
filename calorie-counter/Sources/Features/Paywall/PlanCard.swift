@@ -51,6 +51,7 @@ struct PlanCard: View {
         .buttonStyle(PressStyle())
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .animation(Motion.quick, value: isSelected)
+        .sensoryFeedback(.selection, trigger: isSelected) { _, selected in selected }
     }
 
     private var badge: String? { config?.badge }

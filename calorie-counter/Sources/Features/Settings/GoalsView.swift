@@ -31,6 +31,10 @@ struct GoalsView: View {
             }
         }
         .navigationTitle("My goals")
+        // Only stepper presses (10 Cal), not the goal loaded on appear or a recalculation.
+        .sensoryFeedback(trigger: draft) { old, new in
+            abs(new - old) == 10 ? (new > old ? .increase : .decrease) : nil
+        }
         .onAppear { draft = model.dailyTarget }
     }
 }

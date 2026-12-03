@@ -59,7 +59,7 @@ struct ScienceStep: View {
     private var card: some View {
         Group {
             switch slide {
-            case 0: Art("berry-think", height: 180)
+            case 0: Art("berry-think", height: 180).breathing()
             case 1: HabitLoopDiagram()
             case 2: YoYoChart(progress: 1).frame(height: 180)
             default: Art("spot-clipboard", height: 180)

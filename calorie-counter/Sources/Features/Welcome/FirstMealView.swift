@@ -45,7 +45,7 @@ struct FirstMealView: View {
                 }
             }
             if fills { Spacer() }
-            Art("berry-think", height: 140)
+            Art("berry-think", height: 140).breathing()
                 .frame(maxWidth: .infinity, alignment: .trailing)
             Button("I haven't eaten yet today") { model.funnel = .app }
                 .buttonStyle(.primary)

@@ -24,7 +24,7 @@ struct WelcomeStep: View {
                     .offset(x: -110, y: floats ? -70 : -60)
                 Art("spot-sunflower", height: 90)
                     .offset(x: 120, y: floats ? 40 : 50)
-                Art("berry-wave", height: 220)
+                Art("berry-wave", height: 220).breathing()
             }
             .frame(maxWidth: .infinity, minHeight: 300)
             .onAppear {

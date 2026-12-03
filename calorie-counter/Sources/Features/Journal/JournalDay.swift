@@ -21,6 +21,13 @@ struct JournalDay: View {
         _water = Query(filter: #Predicate<WaterLog> { $0.day == day })
     }
 
+    /// [day, items logged]: a light tap when something is added to the day on screen, not on a day switch.
+    private var logged: [Int] { [day, logs.count + activities.count] }
+
+    private func addedFeedback(_ old: [Int], _ new: [Int]) -> SensoryFeedback? {
+        old[0] == new[0] && new[1] > old[1] ? .impact(weight: .light) : nil
+    }
+
     var body: some View {
         let burned = activities.reduce(0) { $0 + $1.calories }
         VStack(spacing: Theme.Spacing.md) {
@@ -47,5 +54,6 @@ struct JournalDay: View {
                 .foregroundStyle(Theme.ink)
                 .buttonStyle(PillButtonStyle(fill: .clear, outline: Theme.hairline, horizontalPadding: Theme.Spacing.lg))
         }
+        .sensoryFeedback(trigger: logged, addedFeedback)
     }
 }
