@@ -16,6 +16,20 @@ The template copies the flow, screens and motion of **Fleur – Budget Planner**
 copy and art are not copied. Every image is our own, generated on Sume (prompt log kept outside
 the repo).
 
+## Why this niche
+
+Budgeting is a permanent App Store search term, and the leaders charge $99–109 a year. A
+manual planner that runs fully on the phone undercuts them and is cheap to run and quick to get
+approved. The template sells a one-time lifetime unlock instead of a subscription; that is the
+pitch the reference app uses.
+
+| App | Monthly | Yearly | Source |
+|---|---|---|---|
+| Copilot | $18 | $109 | [App Store](https://apps.apple.com/us/app/copilot-track-budget-money/id1447330651) |
+| YNAB | $14.99 | $109 | [App Store](https://apps.apple.com/us/app/ynab/id1010865877) |
+| Monarch | $14.99 | $99.99 | [Kiplinger](https://www.kiplinger.com/personal-finance/how-to-save-money/best-budgeting-apps) |
+| Buddy | $9.99 | $49.99 | [Penny Hoarder](https://www.thepennyhoarder.com/budgeting/best-budgeting-apps/) |
+
 ## Features
 
 - **Onboarding** (seven steps):
@@ -80,14 +94,14 @@ the repo).
 | Transaction sheet | Kind pills, amount, category, date, account chips, repeating, paid, note |
 | Category picker / editor | Search, a 3-column grid of category cells, + to add a new one (name, symbol, colour, kind) |
 | Transactions | Calendar toggle, period navigator, filter, search; day groups; calendar grid |
-| Filter | Kind, categories, accounts, paid state; Reset and Apply |
+| Filter | Chips for kind, paid state, accounts, repeats and categories; applies as you tap; Reset |
 | Insights | Kind toggle, hatched donut, category shares |
 | Accounts | Net worth, account cards with goal bars, Transfer balance, Create new account |
 | Account editor | Name, group and type, opening balance, goal or debt amount, delete |
 | Tutorial | Support card, guide tiles, FAQ rows that expand |
 | Settings | The sections above, in dashed wells on paper |
 
-## Design
+## Design decisions
 
 - **World**: a planner notebook. Watercolour on cold-press paper, script headings, dashed rules.
   **Character**: soft, feminine, calm.
@@ -208,7 +222,7 @@ scripts/check.sh            type-checks every Swift file for iOS 26, Swift 6, Ma
 scripts/rebrand.sh          fills in Config/App.xcconfig from the command line
 ```
 
-## Checks
+## Checks and notes
 
 `scripts/check.sh` passes with 0 warnings, and the template was QA'd in the iPhone simulator:
 
