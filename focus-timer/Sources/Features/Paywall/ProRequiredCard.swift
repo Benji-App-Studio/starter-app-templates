@@ -9,7 +9,7 @@ struct ProRequiredCard: View {
         CardShell(title: "PRO NEEDED") {
             HStack(spacing: Theme.Spacing.md) {
                 lock
-                Image("icon-pie")
+                Image(decorative: "icon-pie")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 56, height: 56)

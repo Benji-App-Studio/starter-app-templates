@@ -12,7 +12,7 @@ struct PurchaseCard: View {
             Text(item.slot.title)
                 .font(Theme.Typeface.label)
                 .foregroundStyle(Theme.inkSoft)
-            Image(item.art)
+            Image(decorative: item.art)
                 .resizable()
                 .scaledToFit()
                 .frame(height: Theme.Size.tileArt * 1.8)

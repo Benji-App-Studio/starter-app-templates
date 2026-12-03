@@ -7,7 +7,7 @@ struct PriceTag: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.xxs) {
-            Image(price.currency.icon)
+            Image(decorative: price.currency.icon)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 22, height: 22)

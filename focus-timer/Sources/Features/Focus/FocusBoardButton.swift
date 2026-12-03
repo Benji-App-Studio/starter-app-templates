@@ -8,7 +8,7 @@ struct FocusBoardButton: View {
 
     var body: some View {
         Button(action: action) {
-            Image("ui-board")
+            Image(decorative: "ui-board")
                 .resizable()
                 .scaledToFit()
                 .frame(width: width)

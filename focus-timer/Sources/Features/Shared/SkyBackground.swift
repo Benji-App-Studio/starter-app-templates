@@ -20,7 +20,7 @@ struct SkyBackground: View {
     }
 
     private var cloud: some View {
-        Image("ui-cloud")
+        Image(decorative: "ui-cloud")
             .resizable()
             .scaledToFit()
             .frame(width: Theme.Size.cloud)

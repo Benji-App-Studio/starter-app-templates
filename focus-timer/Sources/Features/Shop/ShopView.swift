@@ -4,6 +4,7 @@ import SwiftUI
 /// looks in two columns. Buying spends pies; owned looks can be worn from here.
 struct ShopView: View {
     @Environment(RoomStore.self) private var room
+    @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showsPaywall = false
@@ -15,12 +16,14 @@ struct ShopView: View {
             VStack(spacing: Theme.Spacing.lg) {
                 Text("SHOP")
                     .font(Theme.Typeface.display)
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(Theme.onSky)
                     .accessibilityAddTraits(.isHeader)
-                ProBanner { showsPaywall = true }
+                if !model.entitled {
+                    ProBanner { showsPaywall = true }
+                }
                 Text("~ LOOKS FOR \(room.petName) ~")
                     .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(Theme.onSky)
                     .multilineTextAlignment(.center)
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: Theme.Spacing.md), GridItem(.flexible(), spacing: Theme.Spacing.md)], spacing: Theme.Spacing.md) {
                     ForEach(Catalog.skins) { skin in
@@ -62,6 +65,7 @@ struct ShopView: View {
         .overlay(alignment: .top) {
             if let toast {
                 Toast(text: toast)
+                    .padding(.top, Theme.Size.toastTop)
                     .transition(Motion.cardTransition(reduceMotion: reduceMotion))
                     .task(id: toast) {
                         try? await Task.sleep(for: Motion.toastStay)

@@ -5,7 +5,7 @@ struct BenefitRow: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Image(benefit.icon)
+            Image(decorative: benefit.icon)
                 .resizable()
                 .scaledToFit()
                 .frame(width: Theme.Size.benefitIcon, height: Theme.Size.benefitIcon)

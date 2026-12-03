@@ -124,7 +124,7 @@ final class FocusTimer {
         let endsAt = start.addingTimeInterval(TimeInterval(minutes * 60))
         state = .running(TimerSession(phase: phase, minutes: minutes, startedAt: start, endsAt: endsAt))
         guard room.state.alerts, await SessionAlerts.isAuthorized() else { return }
-        let id = await SessionAlerts.schedule(phase, name: room.petName, at: endsAt)
+        let id = await SessionAlerts.schedule(phase, name: room.petName.capitalized, at: endsAt)
         // Attach the id only if this exact run is still going; otherwise the alert is stale.
         if var current = state.session, current.endsAt == endsAt {
             current.notificationID = id

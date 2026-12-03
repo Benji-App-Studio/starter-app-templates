@@ -31,12 +31,21 @@ struct RoomView: View {
             .padding(.horizontal, Theme.Spacing.xs)
             .frame(maxHeight: .infinity)
             .modifier(Dimmed(on: isFocusing))
+            .overlay(alignment: .bottom) {
+                if case .setup(let phase) = mode, timer.state.session == nil {
+                    TimerSetupPanel(phase: phase, onLocked: { show(.proRequired) })
+                        .transition(Motion.cardTransition(reduceMotion: reduceMotion))
+                }
+            }
             .animation(Motion.step, value: room.state.placed)
             bottom
                 .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                .frame(minHeight: Theme.Size.bottomArea, alignment: .bottom)
                 .padding(.bottom, Theme.Spacing.xs)
         }
         .padding(.top, Theme.Spacing.xs)
+        .ignoresSafeArea(.keyboard)
+        .accessibilityHidden(card != nil)
         .background {
             ZStack {
                 SkyBackground()
@@ -50,6 +59,7 @@ struct RoomView: View {
         .overlay(alignment: .top) {
             if let toast {
                 Toast(text: toast)
+                    .padding(.top, Theme.Size.toastTop)
                     .transition(Motion.cardTransition(reduceMotion: reduceMotion))
                     .task(id: toast) {
                         try? await Task.sleep(for: Motion.toastStay)
@@ -104,7 +114,10 @@ struct RoomView: View {
                     onSettings: { show(.settings) }
                 )
             case .setup(let phase):
-                TimerSetupPanel(phase: phase, onStart: { start(phase, minutes: $0) }, onBack: { mode = .home }, onLocked: { show(.proRequired) })
+                SetupButtons(
+                    onStart: { start(phase, minutes: phase == .focus ? room.state.focusMinutes : room.state.breakMinutes) },
+                    onBack: { mode = .home }
+                )
             case .breakPrompt:
                 BreakPromptBar(onYes: { mode = .setup(.rest) }, onNo: { mode = .home })
             case .decorate:

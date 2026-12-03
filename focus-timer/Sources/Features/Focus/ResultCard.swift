@@ -37,7 +37,7 @@ struct ResultCard: View {
 
     private func earned(_ currency: Currency, _ amount: Int) -> some View {
         HStack(spacing: Theme.Spacing.xs) {
-            Image(currency.icon)
+            Image(decorative: currency.icon)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 40, height: 40)

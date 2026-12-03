@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Deepflow's tempo: soft and storybook, never springy. One curve family (a spring with zero
-/// bounce, or `.smooth`) and a few durations; nothing overshoots.
+/// Deepflow's tempo: soft and storybook, never springy. One curve family (a critically damped
+/// spring, or `.smooth`) and a few durations; nothing overshoots.
 enum Motion {
     /// Root changes: story to room.
     static let screen = Animation.spring(duration: 0.5, bounce: 0)

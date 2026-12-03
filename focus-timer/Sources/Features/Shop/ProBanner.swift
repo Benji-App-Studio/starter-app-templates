@@ -8,7 +8,7 @@ struct ProBanner: View {
         let shape = RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
-                Image("icon-pie")
+                Image(decorative: "icon-pie")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 64, height: 64)

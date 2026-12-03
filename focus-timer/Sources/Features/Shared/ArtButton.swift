@@ -9,7 +9,7 @@ struct ArtButton: View {
 
     var body: some View {
         Button(action: action) {
-            Image(art)
+            Image(decorative: art)
                 .resizable()
                 .scaledToFit()
                 .frame(width: size, height: size)

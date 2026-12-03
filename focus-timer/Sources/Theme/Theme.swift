@@ -97,6 +97,10 @@ enum Theme {
         static let toggle = CGSize(width: 56, height: 32)
         static let field: CGFloat = 52
         static let cloud: CGFloat = 280
+        /// The room's bottom area keeps one height in every mode, so the room never jumps.
+        static let bottomArea: CGFloat = 168
+        /// Toasts sit just under the treat pills, never over them.
+        static let toastTop: CGFloat = 60
     }
 
     enum Typeface {

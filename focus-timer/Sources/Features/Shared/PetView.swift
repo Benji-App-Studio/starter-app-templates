@@ -11,7 +11,7 @@ struct PetView: View {
     @State private var up = false
 
     var body: some View {
-        Image(skin.isDefault ? pose.art : skin.art)
+        Image(decorative: skin.isDefault ? pose.art : skin.art)
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)

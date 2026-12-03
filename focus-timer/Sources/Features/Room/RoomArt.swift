@@ -13,7 +13,7 @@ struct RoomArt: View {
     private static let petCenter = CGPoint(x: 0.5, y: 0.6)
 
     var body: some View {
-        Image("room")
+        Image(decorative: "room")
             .resizable()
             .scaledToFit()
             .overlay {
@@ -47,7 +47,7 @@ struct RoomArt: View {
     private func layerView(_ layer: Layer, in size: CGSize) -> some View {
         switch layer {
         case .item(let item):
-            Image(item.art)
+            Image(decorative: item.art)
                 .resizable()
                 .scaledToFit()
                 .frame(width: item.slot.width * size.width)

@@ -19,8 +19,8 @@ struct NameField: View {
                 .focused(focused)
                 .accessibilityLabel("Pet name")
                 .onChange(of: text) { _, new in
-                    let capped = String(new.uppercased().prefix(StoryConfig.nameLimit))
-                    if capped != new { text = capped }
+                    // Only trim; rewriting every keystroke drops letters while typing fast.
+                    if new.count > StoryConfig.nameLimit { text = String(new.prefix(StoryConfig.nameLimit)) }
                 }
         }
         .padding(.horizontal, Theme.Spacing.md)

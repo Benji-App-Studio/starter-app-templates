@@ -12,7 +12,7 @@ struct ItemTile: View {
         let shape = RoundedRectangle(cornerRadius: Theme.Radius.tile, style: .continuous)
         Button(action: action) {
             VStack(spacing: Theme.Spacing.xs) {
-                Image(item.art)
+                Image(decorative: item.art)
                     .resizable()
                     .scaledToFit()
                     .frame(height: Theme.Size.tileArt)

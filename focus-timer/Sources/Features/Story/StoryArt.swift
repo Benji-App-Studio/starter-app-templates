@@ -21,22 +21,22 @@ struct StoryArt: View {
             case .room:
                 StoryRoom()
             }
-            PetView(skin: skin, pose: pose, size: Theme.Size.storyPose)
-                .padding(.bottom, art == .room ? Theme.Spacing.xl : Theme.Spacing.lg)
+            PetView(skin: skin, pose: pose, size: art == .room ? Theme.Size.storyPose * 0.5 : Theme.Size.storyPose)
+                .padding(.bottom, art == .room ? Theme.Size.storyPose * 0.32 : Theme.Spacing.lg)
         }
         .frame(height: art == .room ? Theme.Size.storyPose * 1.5 : Theme.Size.storyPose * 1.35)
         .accessibilityHidden(true)
     }
 
     private var cloud: some View {
-        Image("ui-cloud")
+        Image(decorative: "ui-cloud")
             .resizable()
             .scaledToFit()
             .frame(width: Theme.Size.storyPose * 1.15)
     }
 
     private func treat(_ name: String) -> some View {
-        Image(name)
+        Image(decorative: name)
             .resizable()
             .scaledToFit()
             .frame(width: 64, height: 64)

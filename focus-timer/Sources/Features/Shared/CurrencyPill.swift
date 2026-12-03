@@ -8,7 +8,7 @@ struct CurrencyPill: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.xs) {
-            Image(currency.icon)
+            Image(decorative: currency.icon)
                 .resizable()
                 .scaledToFit()
                 .frame(width: Theme.Size.pillIcon, height: Theme.Size.pillIcon)

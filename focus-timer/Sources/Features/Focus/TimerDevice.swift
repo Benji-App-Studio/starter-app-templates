@@ -13,7 +13,7 @@ struct TimerDevice: View {
     private static let track = CGRect(x: 0.2, y: 0.655, width: 0.6, height: 0.07)
 
     var body: some View {
-        Image("ui-timer")
+        Image(decorative: "ui-timer")
             .resizable()
             .scaledToFit()
             .frame(maxWidth: Theme.Size.timerDevice)

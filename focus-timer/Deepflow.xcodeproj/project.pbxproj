@@ -20,6 +20,7 @@
 		2036BF0A828CEE092BA08CC3 /* RoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6079ABE73CC7B4D805B5EA20 /* RoomView.swift */; };
 		228D0A2583127602A2AA3949 /* CloseButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF34CD36BA9623BD6C4C588B /* CloseButton.swift */; };
 		2514E953BE83006D7AFBD0EE /* SettingsSwitch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ABD75F7F9515417A290D3CE /* SettingsSwitch.swift */; };
+		280CA8DEB462FF343681B345 /* SetupButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEBE83A0B3DB157A124D2820 /* SetupButtons.swift */; };
 		2AE13BE2E490BF1057022BCC /* CardShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 670581E57E8A9B7BE75AF11F /* CardShell.swift */; };
 		2B6794E678D86E8D83E05C20 /* RunningBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49280032FFC084505A71B067 /* RunningBar.swift */; };
 		2BE4E6A8D7EF9452E598DC53 /* FocusTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A330F8201E9981F14F9B540 /* FocusTimer.swift */; };
@@ -204,6 +205,7 @@
 		CE65A8CC6D3FD9CDDE3EB99E /* InkButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InkButtonStyle.swift; sourceTree = "<group>"; };
 		D11BBA0F78FBE675633EAEA0 /* ShopPattern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopPattern.swift; sourceTree = "<group>"; };
 		D707AE49EF3150266D4362F7 /* Price.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Price.swift; sourceTree = "<group>"; };
+		DEBE83A0B3DB157A124D2820 /* SetupButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupButtons.swift; sourceTree = "<group>"; };
 		E0EE391A330BDFC773021F5D /* RoomArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomArt.swift; sourceTree = "<group>"; };
 		E119980154E9B803029184F8 /* Color+Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Theme.swift"; sourceTree = "<group>"; };
 		E23DC37CE9573FBA6BD715D6 /* InkToggleStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InkToggleStyle.swift; sourceTree = "<group>"; };
@@ -441,6 +443,7 @@
 				F836700449018AD04B3CCC69 /* FocusBoardButton.swift */,
 				7B85AE09D1F2D0306862681E /* ResultCard.swift */,
 				49280032FFC084505A71B067 /* RunningBar.swift */,
+				DEBE83A0B3DB157A124D2820 /* SetupButtons.swift */,
 				120FBF8E518EA25E442B985E /* StopConfirmCard.swift */,
 				0A1F127008511C3D28FCAEDC /* TimerDevice.swift */,
 				43C1ED9D879726176431A568 /* TimerSetupPanel.swift */,
@@ -673,6 +676,7 @@
 				65CBACC5A20ACDD0E196A6B8 /* SettingsLink.swift in Sources */,
 				6D1BDBB3C1E5B6B2210B4E6D /* SettingsSection.swift in Sources */,
 				2514E953BE83006D7AFBD0EE /* SettingsSwitch.swift in Sources */,
+				280CA8DEB462FF343681B345 /* SetupButtons.swift in Sources */,
 				1E1F3EDF711C531B61A4202A /* ShopPattern.swift in Sources */,
 				8BCC8DC9C1E903543D9A5FAD /* ShopView.swift in Sources */,
 				B5F085AABACDE8E728F8E561 /* ShortOfPiesCard.swift in Sources */,

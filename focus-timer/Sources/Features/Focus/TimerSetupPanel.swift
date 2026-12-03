@@ -1,12 +1,11 @@
 import SwiftUI
 
-/// The timer device out on the counter: minutes, the strict switch for focus, START and BACK.
+/// The timer device set over the room: minutes, and the strict switch for focus. START and BACK
+/// sit in the bottom bar (`SetupButtons`).
 struct TimerSetupPanel: View {
     @Environment(RoomStore.self) private var room
     @Environment(AppModel.self) private var model
     let phase: TimerPhase
-    let onStart: (Int) -> Void
-    let onBack: () -> Void
     let onLocked: () -> Void
 
     var body: some View {
@@ -18,11 +17,6 @@ struct TimerSetupPanel: View {
             } else {
                 TimerDevice(minutes: $room.state.breakMinutes, range: Economy.breakRange, step: Economy.breakStep, caption: "BREAK MINUTES")
             }
-            FocusBoardButton(title: "START", width: Theme.Size.focusBoard * 0.85) {
-                onStart(phase == .focus ? room.state.focusMinutes : room.state.breakMinutes)
-            }
-            Button("BACK", action: onBack)
-                .buttonStyle(.ink(.coral, height: Theme.Size.smallButton, fullWidth: false))
         }
         .padding(.horizontal, Theme.Spacing.gutter)
     }
