@@ -102,6 +102,8 @@ struct OnboardingView: View {
                 welcomeLinks
             }
         }
+        // Full width even under the round arrow, so the sky behind the bar is not a box.
+        .frame(maxWidth: .infinity)
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.lg)
         .padding(.bottom, Theme.Spacing.xs)
@@ -110,15 +112,16 @@ struct OnboardingView: View {
 
     private var welcomeLinks: some View {
         VStack(spacing: 0) {
-            HStack(spacing: Theme.Spacing.xxs) {
-                Text(OnboardingConfig.welcomeFootnote)
-                    .foregroundStyle(Theme.onSkySecondary)
-                Button(store.isWorking ? "Restoring…" : "Restore", action: restore)
-                    .foregroundStyle(Theme.onSky)
-                    .fontWeight(.semibold)
-                    .frame(minHeight: Theme.Size.tapTarget)
-                    .contentShape(.rect)
-                    .disabled(store.isWorking)
+            // Side by side when it fits; stacked at the largest sizes so no word is split.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.Spacing.xxs) {
+                    restoreNote.lineLimit(1).fixedSize()
+                    restoreButton
+                }
+                VStack(spacing: 0) {
+                    restoreNote.multilineTextAlignment(.center)
+                    restoreButton
+                }
             }
             HStack(spacing: Theme.Spacing.lg) {
                 FooterLink(title: "Privacy") { openURL(AppConfig.privacyURL) }
@@ -127,6 +130,22 @@ struct OnboardingView: View {
         }
         .font(Theme.Typeface.caption)
         .buttonStyle(PressStyle())
+    }
+
+    private var restoreNote: some View {
+        Text(OnboardingConfig.welcomeFootnote)
+            .foregroundStyle(Theme.onSkySecondary)
+    }
+
+    private var restoreButton: some View {
+        Button(store.isWorking ? "Restoring…" : "Restore", action: restore)
+            .foregroundStyle(Theme.onSky)
+            .fontWeight(.semibold)
+            .lineLimit(1)
+            .fixedSize()
+            .frame(minHeight: Theme.Size.tapTarget)
+            .contentShape(.rect)
+            .disabled(store.isWorking)
     }
 
     // MARK: Actions
