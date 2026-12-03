@@ -8,6 +8,7 @@ struct BenefitRow: View {
         HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
             Image(systemName: benefit.symbol)
                 .font(Theme.Typeface.headline.weight(.bold))
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .foregroundStyle(Theme.moon)
                 .frame(width: Theme.Size.symbolColumn)
                 .accessibilityHidden(true)

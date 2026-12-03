@@ -10,6 +10,7 @@ struct TrialLine: View {
         HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
             Image(systemName: symbol)
                 .font(Theme.Typeface.callout)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .foregroundStyle(Theme.onSkySecondary)
                 .frame(width: Theme.Size.symbolColumn)
                 .accessibilityHidden(true)

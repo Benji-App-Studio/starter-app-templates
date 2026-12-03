@@ -14,6 +14,8 @@ struct AnswerCard: View {
                 if let symbol = option.symbol {
                     Image(systemName: symbol)
                         .font(Theme.Typeface.headline)
+                        // Capped so it stays inside its fixed column at the largest sizes.
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                         .foregroundStyle(Theme.moon)
                         .frame(width: Theme.Size.symbolColumn)
                         .accessibilityHidden(true)
