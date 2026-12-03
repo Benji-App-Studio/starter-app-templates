@@ -12,10 +12,10 @@ struct WelcomeStep: View {
                     .background(alignment: .center) { confetti }
                     .accessibilityHidden(true)
                 HStack(spacing: Theme.Spacing.xs) {
-                    Image(systemName: "laurel.leading")
+                    Image(systemName: "laurel.leading").accessibilityHidden(true)
                     Text("Your daily habit companion")
                         .font(Theme.Typeface.captionStrong)
-                    Image(systemName: "laurel.trailing")
+                    Image(systemName: "laurel.trailing").accessibilityHidden(true)
                 }
                 .font(.system(size: Theme.Size.laurel))
                 .foregroundStyle(Theme.gold)

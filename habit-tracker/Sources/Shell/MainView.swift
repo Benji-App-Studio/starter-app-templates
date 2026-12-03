@@ -11,16 +11,17 @@ struct MainView: View {
     @State private var loggingMood = false
 
     var body: some View {
-        ZStack {
-            switch tab {
-            case .home: HomeView(addHabit: addHabit)
-            case .stats: StatsView()
-            case .group: GroupView()
-            case .report: ReportView()
-            case .me: MeView()
+        VStack(spacing: 0) {
+            ZStack {
+                switch tab {
+                case .home: HomeView(addHabit: addHabit)
+                case .stats: StatsView()
+                case .group: GroupView()
+                case .report: ReportView()
+                case .me: MeView()
+                }
             }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+            .frame(maxHeight: .infinity)
             TabBar(selection: tab, select: select)
         }
         .overlay(alignment: .bottomTrailing) {

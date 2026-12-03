@@ -16,6 +16,7 @@ struct HabitEditorView: View {
     @State private var kind: HabitKind
     @State private var remindOn: Bool
     @State private var reminderTime: Date
+    @State private var showsPaywall = false
 
     init(preset: HabitPreset?, onSave: @escaping () -> Void) {
         habit = nil
@@ -72,6 +73,7 @@ struct HabitEditorView: View {
         .sheet(item: $reminderPrompt) { mode in
             ReminderPromptSheet(mode: mode)
         }
+        .localPaywall(isPresented: $showsPaywall)
     }
 
     private var identity: some View {
@@ -204,8 +206,9 @@ struct HabitEditorView: View {
     }
 
     private func setKind(_ new: HabitKind) {
-        if new == .quit, draft.kind != .quit, !model.requirePro() {
+        if new == .quit, draft.kind != .quit, !model.entitled {
             kind = draft.kind
+            showsPaywall = true
             return
         }
         draft.kind = new

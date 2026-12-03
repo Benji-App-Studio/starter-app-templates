@@ -41,6 +41,7 @@ struct QuestionStep: View {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: Theme.Size.checkBadge))
                     .foregroundStyle(on ? Theme.accent : Theme.muted.opacity(0.6))
+                    .accessibilityHidden(true)
             }
             .padding(.horizontal, Theme.Spacing.md)
             .frame(minHeight: Theme.Size.primaryButton)

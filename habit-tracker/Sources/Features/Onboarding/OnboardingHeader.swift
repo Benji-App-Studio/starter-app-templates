@@ -20,6 +20,7 @@ struct OnboardingHeader: View {
             .opacity(canGoBack ? 1 : 0)
             .disabled(!canGoBack)
             .accessibilityLabel("Back")
+            .accessibilityHidden(!canGoBack)
 
             if let quizProgress {
                 HStack(spacing: Theme.Spacing.xxs) {
@@ -43,6 +44,7 @@ struct OnboardingHeader: View {
                 .buttonStyle(PressStyle())
                 .opacity(skip == nil ? 0 : 1)
                 .disabled(skip == nil)
+                .accessibilityHidden(skip == nil)
         }
         .padding(.horizontal, Theme.Spacing.xs)
     }

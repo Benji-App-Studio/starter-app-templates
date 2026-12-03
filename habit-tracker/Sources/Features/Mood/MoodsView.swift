@@ -14,6 +14,7 @@ struct MoodsView: View {
     @Query(sort: \MoodEntry.date, order: .reverse) private var moods: [MoodEntry]
     @State private var range: MoodChartRange = .week
     @State private var logging = false
+    @State private var showsPaywall = false
 
     private var recent: [MoodEntry] {
         moods.filter { DayMath.daysBetween($0.date, .now) < range.days }
@@ -44,6 +45,7 @@ struct MoodsView: View {
                 .padding(Theme.Spacing.gutter)
         }
         .sheet(isPresented: $logging) { MoodPickerSheet() }
+        .localPaywall(isPresented: $showsPaywall)
         .toolbar {
             if closable {
                 ToolbarItem(placement: .topBarLeading) {
@@ -105,7 +107,7 @@ struct MoodsView: View {
     }
 
     private var unlock: some View {
-        Button { model.paywallRequest = true } label: {
+        Button { showsPaywall = true } label: {
             Label("Unlock with Pro", systemImage: "lock.fill")
                 .font(Theme.Typeface.label)
                 .foregroundStyle(Theme.onAccent)

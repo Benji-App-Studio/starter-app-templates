@@ -58,6 +58,7 @@ struct WeekStrip: View {
             }
             .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
             .contentShape(.rect)
+            .accessibilityElement(children: .ignore)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(day.formatted(date: .complete, time: .omitted))

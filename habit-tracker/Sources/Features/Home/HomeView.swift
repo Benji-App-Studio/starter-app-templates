@@ -53,7 +53,7 @@ struct HomeView: View {
             } label: {
                 HStack(spacing: Theme.Spacing.xxs) {
                     Text(filter.title)
-                    Image(systemName: "chevron.down").font(Theme.Typeface.micro)
+                    Image(systemName: "chevron.down").font(Theme.Typeface.micro).accessibilityHidden(true)
                 }
                 .font(Theme.Typeface.label)
                 .foregroundStyle(Theme.accent)

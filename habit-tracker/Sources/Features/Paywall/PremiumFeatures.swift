@@ -15,6 +15,7 @@ struct PremiumFeatures: View {
                         .foregroundStyle(color.solid)
                         .frame(width: Theme.Size.cardButton - Theme.Spacing.xs, height: Theme.Size.cardButton - Theme.Spacing.xs)
                         .background(color.tint, in: .circle)
+                        .accessibilityHidden(true)
                     Text(benefit.text)
                         .font(Theme.Typeface.body)
                         .foregroundStyle(Theme.ink)
@@ -22,6 +23,7 @@ struct PremiumFeatures: View {
                     Image(systemName: "checkmark")
                         .font(Theme.Typeface.captionStrong)
                         .foregroundStyle(Theme.accent)
+                        .accessibilityHidden(true)
                 }
                 .accessibilityElement(children: .combine)
             }

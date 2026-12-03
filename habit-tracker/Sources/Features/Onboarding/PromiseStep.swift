@@ -20,6 +20,7 @@ struct PromiseStep: View {
                             Image(systemName: index < shown ? "checkmark.circle.fill" : "circle")
                                 .font(.system(size: Theme.Size.checkBadge))
                                 .foregroundStyle(index < shown ? Theme.accent : Theme.track)
+                                .accessibilityHidden(true)
                             Text(OnboardingConfig.promises[index])
                                 .font(Theme.Typeface.bodyStrong)
                                 .foregroundStyle(Theme.ink)

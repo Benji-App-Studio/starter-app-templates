@@ -11,6 +11,7 @@ struct MoodButton: View {
                 .scaledToFit()
                 .frame(width: Theme.Size.moodButton, height: Theme.Size.moodButton)
                 .shadow(color: Theme.shadow, radius: 8, y: 3)
+                .accessibilityHidden(true)
                 .overlay(alignment: .topTrailing) {
                     Image(systemName: "plus")
                         .font(Theme.Typeface.micro)

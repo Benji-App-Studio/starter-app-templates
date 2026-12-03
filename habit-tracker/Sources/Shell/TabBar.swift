@@ -19,7 +19,7 @@ struct TabBar: View {
             }
         }
         .padding(.horizontal, Theme.Spacing.xs)
-        .background(Theme.surface)
+        .background(Theme.surface.ignoresSafeArea(edges: .bottom))
         .overlay(alignment: .top) {
             Rectangle().fill(Theme.hairline).frame(height: Theme.Line.hairline)
         }
