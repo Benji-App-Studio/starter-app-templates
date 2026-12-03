@@ -17,6 +17,7 @@
 		0FA1D49A4F9066545EF734EA /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F562748622B66C25F2DDE4D /* Habit.swift */; };
 		1005944E70FFB72A0D7AEB70 /* FeatureStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2197E07FB5373ED5B1375033 /* FeatureStep.swift */; };
 		1080C5E4212EE7D7DAFD3D37 /* CircleIconButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A280488E1CD94FBBF7A4B04 /* CircleIconButton.swift */; };
+		13D2342FFA455E78BF54569A /* LocalPaywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = A92E8BB6568E569BB74A4B5D /* LocalPaywall.swift */; };
 		17005413DEB10F0BAD3D237F /* MoodPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D298AACC09EA248AE70E5688 /* MoodPickerSheet.swift */; };
 		1720A6DB325769B197274B48 /* CoachMarkSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EEF2697B98488F9CD1652D5 /* CoachMarkSheet.swift */; };
 		180D14A0211C01AF6CAE05CF /* PlanID.swift in Sources */ = {isa = PBXBuildFile; fileRef = 975D8055D9AD7AEFADF904D2 /* PlanID.swift */; };
@@ -244,6 +245,7 @@
 		A51A29AD62DBA2EBCCB83BAD /* HabitActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitActions.swift; sourceTree = "<group>"; };
 		A55B0E5B436DD35B5EE34249 /* MockPurchaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockPurchaseService.swift; sourceTree = "<group>"; };
 		A923EC09D65339BA287F26B6 /* Chip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chip.swift; sourceTree = "<group>"; };
+		A92E8BB6568E569BB74A4B5D /* LocalPaywall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalPaywall.swift; sourceTree = "<group>"; };
 		AD072A9E64CC79226129E887 /* OnboardingConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingConfig.swift; sourceTree = "<group>"; };
 		AE6FC35A17765F0261D7C278 /* ReminderPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderPlan.swift; sourceTree = "<group>"; };
 		AE727713095BFFDCD7F0FDD2 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
@@ -400,6 +402,7 @@
 			children = (
 				A39CDEBB5B501F283167A2A2 /* CustomPaywall.swift */,
 				C50D22CA96350F0DC78DC7B7 /* DashboardPaywall.swift */,
+				A92E8BB6568E569BB74A4B5D /* LocalPaywall.swift */,
 				0FCFD63F0D70CFE5CFEC2A46 /* PaywallView.swift */,
 				3057B8E3499699024BABB504 /* PlanCard.swift */,
 				C7CB91DA139A70CBC7471114 /* PlanMath.swift */,
@@ -778,6 +781,7 @@
 				BAF8848264C193510604E220 /* HomeTip.swift in Sources */,
 				2BA345378ED0A6601340864A /* HomeView.swift in Sources */,
 				B09949FC9F740CBB2C7D8FE1 /* IconPicker.swift in Sources */,
+				13D2342FFA455E78BF54569A /* LocalPaywall.swift in Sources */,
 				06A0A20F308CF7A6D2198F00 /* MainView.swift in Sources */,
 				471880AF20A9398B4CD1DB84 /* MeRoute.swift in Sources */,
 				EF74E50471EE9928FC0A1BF2 /* MeView.swift in Sources */,
