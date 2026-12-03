@@ -13,9 +13,9 @@ enum SampleData {
         .snack: [["almonds"], ["protein-bar"], ["chocolate"], []],
     ]
 
-    /// Replaces every food log with the sample days.
+    /// Replaces every log with the sample days: meals, water, a few activities and weekly weigh-ins.
     static func load(into context: ModelContext) throws {
-        try deleteAllLogs(in: context)
+        try deleteAll(in: context)
         let today = DayKey.today
         var stamp = Date.now.addingTimeInterval(-Double(days) * 86_400)
 
@@ -43,6 +43,27 @@ enum SampleData {
                 }
             }
         }
+        for offset in 0..<days {
+            let day = DayKey.shift(today, by: -offset)
+            context.insert(WaterLog(day: day, glasses: offset == 0 ? 3 : 4 + offset % 3))
+            if offset % 3 == 1 {
+                context.insert(ActivityLog(day: day, name: offset % 2 == 0 ? "Walking" : "Cycling", minutes: 30 + offset * 2,
+                                           calories: 140 + offset * 10))
+            }
+        }
+        for week in 0..<4 {
+            let date = Calendar.current.date(byAdding: .day, value: -week * 4, to: .now) ?? .now
+            context.insert(WeightEntry(date: date, kg: 66.2 + Double(week) * 0.6))
+        }
+        try context.save()
+    }
+
+    /// Every food, water, activity and weight entry.
+    static func deleteAll(in context: ModelContext) throws {
+        try deleteAllLogs(in: context)
+        try context.delete(model: WaterLog.self)
+        try context.delete(model: ActivityLog.self)
+        try context.delete(model: WeightEntry.self)
         try context.save()
     }
 

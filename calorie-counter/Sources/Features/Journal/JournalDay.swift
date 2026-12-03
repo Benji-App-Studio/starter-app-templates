@@ -1,0 +1,52 @@
+import SwiftData
+import SwiftUI
+
+/// Everything on the Journal that belongs to one day, with queries filtered to it.
+struct JournalDay: View {
+    let day: Int
+    let streak: Int
+    @Binding var sheet: JournalSheet?
+    @Environment(AppModel.self) private var model
+    @Environment(\.modelContext) private var context
+    @Query private var logs: [FoodLog]
+    @Query private var activities: [ActivityLog]
+    @Query private var water: [WaterLog]
+
+    init(day: Int, streak: Int, sheet: Binding<JournalSheet?>) {
+        self.day = day
+        self.streak = streak
+        _sheet = sheet
+        _logs = Query(filter: #Predicate<FoodLog> { $0.day == day }, sort: \.createdAt)
+        _activities = Query(filter: #Predicate<ActivityLog> { $0.day == day }, sort: \.createdAt)
+        _water = Query(filter: #Predicate<WaterLog> { $0.day == day })
+    }
+
+    var body: some View {
+        let burned = activities.reduce(0) { $0 + $1.calories }
+        VStack(spacing: Theme.Spacing.md) {
+            CalorieSummary(totals: Totals(logs), burned: burned, target: model.dailyTarget, macroGoals: model.macroTargets)
+            if !model.entitled {
+                OfferCard { sheet = .offer }
+            }
+            ForEach(Meal.allCases) { meal in
+                MealCard(meal: meal, logs: logs.filter { $0.meal == meal }, target: model.dailyTarget,
+                         onAdd: { sheet = .addFood(meal) }, onDelete: { context.delete($0) })
+            }
+            if day == DayKey.today {
+                SeedCard(streak: streak, loggedFood: !logs.isEmpty,
+                         drankWater: (water.first?.glasses ?? 0) > 0, moved: !activities.isEmpty)
+            }
+            if model.fastingEnabled {
+                FastingCard { sheet = .fasting }
+            }
+            ActivitiesCard(logs: activities, onAdd: { sheet = .activity }, onDelete: { context.delete($0) })
+            WaterCard(day: day, goal: model.waterGoal) { sheet = .diary }
+            Button("Customize my diary") { sheet = .diary }
+                .font(Theme.Typeface.callout.weight(.semibold))
+                .foregroundStyle(Theme.ink)
+                .padding(.horizontal, Theme.Spacing.lg)
+                .frame(minHeight: Theme.Size.target)
+                .overlay(Capsule().strokeBorder(Theme.hairline))
+        }
+    }
+}

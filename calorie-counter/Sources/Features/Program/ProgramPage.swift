@@ -6,7 +6,8 @@ struct ProgramPage: View {
     let answers: QuizAnswers
     var badge: String?
     var onClose: (() -> Void)?
-    let onContinue: () -> Void
+    /// Nil on the Coach tab, where the program is the page itself and there is nothing to continue to.
+    var onContinue: (() -> Void)?
     @State private var week: Int? = 0
     @State private var recipe: Int? = 0
 
@@ -91,11 +92,13 @@ struct ProgramPage: View {
         .background(alignment: .top) { Theme.skyTint.frame(height: 600).ignoresSafeArea() }
         .background(Theme.paper.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            Button("Continue", action: onContinue)
-                .buttonStyle(.primary)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.sm)
-                .background(LinearGradient(colors: [Theme.paper.opacity(0), Theme.paper], startPoint: .top, endPoint: .center))
+            if let onContinue {
+                Button("Continue", action: onContinue)
+                    .buttonStyle(.primary)
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.vertical, Theme.Spacing.sm)
+                    .background(LinearGradient(colors: [Theme.paper.opacity(0), Theme.paper], startPoint: .top, endPoint: .center))
+            }
         }
         .overlay(alignment: .topLeading) {
             if let onClose {

@@ -1,7 +1,9 @@
 import SwiftUI
 
 /// The soft paywall after the quiz. "Not now" leads to the discount wheel; Back returns to the plan.
+/// Inside the app it opens as a sheet over locked features, and both close it instead.
 struct PaywallView: View {
+    var onClose: (() -> Void)?
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @State private var selection = PaywallConfig.defaultPlan
@@ -59,7 +61,7 @@ struct PaywallView: View {
         .background(alignment: .top) { Theme.skyTint.frame(height: 420).ignoresSafeArea() }
         .background(Theme.paper.ignoresSafeArea())
         .overlay(alignment: .topTrailing) {
-            Button("Not now") { model.funnel = .wheel }
+            Button(onClose == nil ? "Not now" : "Close") { if let onClose { onClose() } else { model.funnel = .wheel } }
                 .font(Theme.Typeface.callout.weight(.semibold))
                 .foregroundStyle(Theme.muted)
                 .frame(minWidth: Theme.Size.target, minHeight: Theme.Size.target)
@@ -91,6 +93,7 @@ struct PaywallView: View {
     }
 
     private func back() {
+        if let onClose { return onClose() }
         model.quizIndex = QuizNavigator.index(of: PaywallConfig.showsGuarantee ? "guarantee" : "program") ?? model.quizIndex
         model.funnel = .quiz
     }

@@ -3,6 +3,8 @@ import SwiftUI
 /// "Congratulations!": the yearly plan at the wheel's price, with a 10-minute countdown. Closing it
 /// moves on to the app; the same offer stays on the Journal until the timer runs out.
 struct OfferView: View {
+    /// Set when shown from the Journal card; closing then dismisses instead of moving the funnel.
+    var onClose: (() -> Void)?
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @State private var notice: Notice?
@@ -37,7 +39,7 @@ struct OfferView: View {
                 VStack(spacing: Theme.Spacing.sm) {
                     Button(remaining == nil ? "See all plans" : "Continue") {
                         if remaining == nil {
-                            model.funnel = .paywall
+                            if let onClose { onClose() } else { model.funnel = .paywall }
                         } else {
                             Task { notice = await store.purchase(.offer).map { Notice(title: "Purchase failed", message: $0) } }
                         }
@@ -53,7 +55,7 @@ struct OfferView: View {
         }
         .background(Theme.lilac.ignoresSafeArea())
         .overlay(alignment: .topTrailing) {
-            Button("Close", systemImage: "xmark") { model.funnel = .notifications }
+            Button("Close", systemImage: "xmark") { if let onClose { onClose() } else { model.funnel = .notifications } }
                 .labelStyle(.iconOnly)
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Theme.muted)
