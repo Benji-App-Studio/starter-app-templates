@@ -1,64 +1,77 @@
 import Foundation
 import SwiftData
 
-/// Development only: six months of believable spending, so every screen can be seen filled
-/// (and photographed for the App Store listing).
+/// Debug-only demo ledger: four accounts (spending, two savings goals, a loan), budgets on the
+/// everyday categories and about four months of transactions, for screenshots and QA.
 enum SampleData {
-    private struct Sample {
-        let categoryID: String
-        let note: String
-        let cents: Int
-        /// Day of the budget month, from 1.
-        let day: Int
-        let hour: Int
-    }
+    static func load(into context: ModelContext, now: Date = .now) {
+        try? LedgerStore.deleteAll(context)
+        let categories = (try? context.fetch(FetchDescriptor<Category>())) ?? []
+        func category(_ name: String) -> Category? { categories.first { $0.name == name } }
 
-    private static let month: [Sample] = [
-        Sample(categoryID: "bills", note: "Phone plan", cents: 4500, day: 1, hour: 9),
-        Sample(categoryID: "groceries", note: "Weekly shop", cents: 8640, day: 1, hour: 18),
-        Sample(categoryID: "food", note: "Coffee", cents: 475, day: 2, hour: 8),
-        Sample(categoryID: "transport", note: "Metro card", cents: 3300, day: 2, hour: 8),
-        Sample(categoryID: "food", note: "Lunch with Sam", cents: 2340, day: 3, hour: 13),
-        Sample(categoryID: "fun", note: "Cinema", cents: 2800, day: 4, hour: 20),
-        Sample(categoryID: "health", note: "Pharmacy", cents: 1890, day: 5, hour: 11),
-        Sample(categoryID: "food", note: "Coffee", cents: 475, day: 6, hour: 8),
-        Sample(categoryID: "shopping", note: "Running shoes", cents: 11900, day: 7, hour: 15),
-        Sample(categoryID: "groceries", note: "Weekly shop", cents: 7920, day: 8, hour: 18),
-        Sample(categoryID: "bills", note: "Electricity", cents: 7200, day: 9, hour: 9),
-        Sample(categoryID: "food", note: "Takeaway", cents: 3150, day: 10, hour: 19),
-        Sample(categoryID: "fun", note: "Drinks", cents: 4200, day: 11, hour: 21),
-        Sample(categoryID: "transport", note: "Taxi home", cents: 1850, day: 11, hour: 23),
-        Sample(categoryID: "food", note: "Coffee", cents: 475, day: 12, hour: 8),
-        Sample(categoryID: "other", note: "Birthday card", cents: 650, day: 13, hour: 16),
-        Sample(categoryID: "groceries", note: "Weekly shop", cents: 9110, day: 15, hour: 18),
-        Sample(categoryID: "shopping", note: "Book", cents: 1899, day: 16, hour: 12),
-        Sample(categoryID: "food", note: "Brunch", cents: 2600, day: 18, hour: 11),
-        Sample(categoryID: "health", note: "Gym", cents: 3900, day: 19, hour: 7),
-        Sample(categoryID: "transport", note: "Fuel", cents: 5200, day: 21, hour: 17),
-        Sample(categoryID: "groceries", note: "Weekly shop", cents: 8380, day: 22, hour: 18),
-        Sample(categoryID: "fun", note: "Concert tickets", cents: 6500, day: 24, hour: 20),
-        Sample(categoryID: "food", note: "Coffee", cents: 475, day: 26, hour: 8),
-        Sample(categoryID: "bills", note: "Streaming", cents: 1599, day: 27, hour: 9),
-    ]
+        let limits: [String: Double] = ["Rent": 1200, "Groceries": 420, "Restaurant": 160, "Coffee": 45,
+                                        "Fuel": 120, "Gym": 50, "Entertainment": 90, "Shopping": 150]
+        for (name, limit) in limits { category(name)?.limit = limit }
 
-    /// Months vary a little so the report is not flat; indexed by months back (0 = this month).
-    private static let monthScale = [1.08, 0.94, 1.15, 0.9, 1.02, 1]
+        let accounts = (try? context.fetch(FetchDescriptor<Account>())) ?? []
+        let main = accounts.first
+        main?.openingBalance = 2400
+        let vacation = Account(name: "Vacation", type: .savings, openingBalance: 1100, goal: 5000, order: 1)
+        let emergency = Account(name: "Emergency Fund", type: .emergencyFund, openingBalance: 6600, goal: 10000, order: 2)
+        let loan = Account(name: "Home Loan", type: .homeLoan, openingBalance: -21200, goal: 60000, order: 3)
+        for account in [vacation, emergency, loan] { context.insert(account) }
 
-    /// Fills the given period and the five before it, skipping anything in the future.
-    static func load(into context: ModelContext, period: BudgetPeriod, now: Date = .now) {
-        for monthsBack in stride(from: 5, through: 0, by: -1) {
-            let target = period.shifted(by: -monthsBack)
-            let scale = monthScale[monthsBack]
-            for sample in month {
-                let spentAt = target.start.addingTimeInterval(
-                    Double(sample.day - 1) * BudgetPeriod.secondsPerDay + Double(sample.hour) * 3_600
-                )
-                guard spentAt <= now else { continue }
-                // Rounded to the nearest five cents, like a real till.
-                let cents = Int(BudgetPlan.roundHalfUp(Double(sample.cents) * scale / 5)) * 5
-                context.insert(Expense(amountCents: cents, categoryID: sample.categoryID, note: sample.note, spentAt: spentAt))
-            }
+        var random = SeededRandom(seed: 42)
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: now)
+        guard let first = calendar.date(byAdding: .month, value: -3, to: today) else { return }
+        var day = calendar.dateInterval(of: .month, for: first)?.start ?? first
+
+        func add(_ kind: EntryKind, _ amount: Double, _ name: String?, on date: Date, account: Account? = main,
+                 to: Account? = nil, note: String = "", paid: Bool = true) {
+            let hour = Double(Int(random.next() * 10) + 8) * 3600
+            context.insert(Entry(kind: kind, amount: (amount * 100).rounded() / 100, date: date.addingTimeInterval(hour),
+                                 category: name.flatMap(category), account: account, toAccount: to, paid: paid, note: note))
         }
+
+        while day <= today {
+            let dayOfMonth = calendar.component(.day, from: day)
+            let weekday = calendar.component(.weekday, from: day)
+            if dayOfMonth == 1 {
+                add(.income, 4200, "Salary", on: day, note: "Salary")
+                add(.expense, 1200, "Rent", on: day)
+                add(.expense, 49.99, "Internet", on: day)
+                add(.transfer, 200, nil, on: day, to: vacation)
+                add(.transfer, 100, nil, on: day, to: emergency)
+                add(.transfer, 400, nil, on: day, to: loan)
+            }
+            if dayOfMonth == 3 { add(.expense, 50, "Gym", on: day) }
+            if dayOfMonth == 15, random.next() > 0.4 { add(.income, Double(Int(random.next() * 400) + 250), "Freelance", on: day, note: "Design job") }
+            if weekday == 7 || weekday == 4 { add(.expense, 45 + random.next() * 70, "Groceries", on: day) }
+            if random.next() > 0.45 { add(.expense, 3.5 + random.next() * 3, "Coffee", on: day) }
+            if weekday == 6, random.next() > 0.3 { add(.expense, 28 + random.next() * 45, "Restaurant", on: day) }
+            if dayOfMonth % 9 == 0 { add(.expense, 40 + random.next() * 30, "Fuel", on: day) }
+            if random.next() > 0.9 { add(.expense, 12 + random.next() * 25, "Taxi", on: day) }
+            if random.next() > 0.88 { add(.expense, 20 + random.next() * 90, "Shopping", on: day) }
+            if weekday == 1, random.next() > 0.6 { add(.expense, 14 + random.next() * 30, "Entertainment", on: day, note: "Cinema") }
+            guard let next = calendar.date(byAdding: .day, value: 1, to: day) else { break }
+            day = next
+        }
+        // A bill still to pay, so the paid check has something to show.
+        add(.expense, 64.20, "Health", on: today, note: "Pharmacy", paid: false)
         try? context.save()
+    }
+}
+
+/// A tiny deterministic generator so the sample ledger looks the same on every load.
+struct SeededRandom {
+    private var state: UInt64
+
+    init(seed: UInt64) { state = seed }
+
+    /// 0..<1
+    mutating func next() -> Double {
+        state = state &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+        return Double(state >> 11) / Double(1 << 53)
     }
 }

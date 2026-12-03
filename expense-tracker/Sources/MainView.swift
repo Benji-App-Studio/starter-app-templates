@@ -1,32 +1,40 @@
 import SwiftData
 import SwiftUI
 
-/// The app after the paywall: Today, Budgets, Report, Settings. Onboarding seeds the category limits
-/// from the plan; this is the fallback for installs that reach the app without them.
+/// Home, Insights, Transactions, Accounts and Tutorial. Seeds the starter categories and catches
+/// repeating transactions up to today whenever the app comes forward.
 struct MainView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
-    @State private var tab = AppTab.today
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var tab = AppTab.home
 
     var body: some View {
         TabView(selection: $tab) {
-            Tab("Today", systemImage: "book.closed", value: AppTab.today) {
-                TodayView(openBudgets: openBudgets)
+            Tab("Home", systemImage: "camera.macro", value: AppTab.home) {
+                HomeView(openTutorial: { tab = .tutorial })
             }
-            Tab("Budgets", systemImage: "chart.pie", value: AppTab.budgets) {
-                BudgetsView()
+            Tab("Insights", systemImage: "chart.pie", value: AppTab.insights) {
+                InsightsView()
             }
-            Tab("Report", systemImage: "chart.bar", value: AppTab.report) {
-                ReportView()
+            Tab("Transactions", systemImage: "list.bullet.rectangle", value: AppTab.transactions) {
+                TransactionsView()
             }
-            Tab("Settings", systemImage: "gearshape", value: AppTab.settings) {
-                SettingsView(openBudgets: openBudgets)
+            Tab("Accounts", systemImage: "building.columns", value: AppTab.accounts) {
+                AccountsView()
+            }
+            Tab("Tutorial", systemImage: "graduationcap", value: AppTab.tutorial) {
+                TutorialView()
             }
         }
-        .onAppear { LedgerStore.seedBudgetsIfNeeded(context, plan: model.plan) }
+        .onAppear(perform: refresh)
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { refresh() }
+        }
     }
 
-    private func openBudgets() {
-        tab = .budgets
+    private func refresh() {
+        LedgerStore.seedIfNeeded(context)
+        LedgerStore.catchUpRepeats(context, paidByDefault: model.paidByDefault)
     }
 }

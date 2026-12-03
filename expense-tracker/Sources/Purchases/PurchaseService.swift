@@ -11,13 +11,16 @@ struct Plan: Identifiable, Hashable {
     let trialDays: Int?
     let currencyCode: String
 
-    /// Price per week, so a yearly plan can be compared with the weekly one.
+    /// Price per week, so a yearly plan can be compared with the weekly one. A lifetime plan is its price.
     var pricePerWeek: Decimal {
         switch id {
         case .weekly: price
         case .yearly: price / 52
+        case .lifetime: price
         }
     }
+
+    var isLifetime: Bool { id == .lifetime }
 
     var displayPricePerWeek: String {
         pricePerWeek.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))

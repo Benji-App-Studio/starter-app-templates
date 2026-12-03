@@ -13,6 +13,6 @@ struct TallyoApp: App {
                 .environment(store)
                 .task { await store.start(model: model) }
         }
-        .modelContainer(for: [Expense.self, CategoryBudget.self])
+        .modelContainer(for: [Entry.self, Category.self, Account.self])
     }
 }

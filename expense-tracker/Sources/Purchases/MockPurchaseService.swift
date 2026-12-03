@@ -44,7 +44,7 @@ final class MockPurchaseService: PurchaseService {
         return defaults.bool(forKey: key)
     }
 
-    /// Clears the mock subscription. Called by "Reset app" in Settings.
+    /// Clears the mock purchase. Called by "Reset app" in Settings.
     func reset() {
         defaults.removeObject(forKey: key)
     }

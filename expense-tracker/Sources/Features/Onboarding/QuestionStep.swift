@@ -1,0 +1,31 @@
+import SwiftUI
+
+/// A question and its option cards. Single choice replaces the pick; multiple choice toggles.
+struct QuestionStep: View {
+    let question: OnboardingQuestion
+    let selection: Set<String>
+    let toggle: (String) -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: Theme.Spacing.sm) {
+                StepTitle(text: question.title)
+                ForEach(question.options) { option in
+                    OptionCard(option: option, isSelected: selection.contains(option.title)) {
+                        toggle(option.title)
+                    }
+                }
+                if question.allowsMultiple {
+                    Text("Choose all that apply")
+                        .font(Theme.Typeface.footnote)
+                        .foregroundStyle(Theme.secondary)
+                        .padding(.top, Theme.Spacing.xs)
+                }
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.bottom, Theme.Spacing.lg)
+        }
+        .scrollIndicators(.hidden)
+        .scrollBounceBehavior(.basedOnSize)
+    }
+}

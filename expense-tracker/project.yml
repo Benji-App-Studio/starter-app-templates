@@ -39,7 +39,8 @@ targets:
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIAppFonts:
-          - DMSerifDisplay_400Regular.ttf
+          - MrsSaintDelafield-Regular.ttf
+          - CormorantGaramond-Italic.ttf
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:

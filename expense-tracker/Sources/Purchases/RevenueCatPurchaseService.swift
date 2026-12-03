@@ -2,8 +2,8 @@
 import Foundation
 import RevenueCat
 
-/// The only file that talks to RevenueCat. Entitlement `pro`, the default offering,
-/// packages `$rc_weekly` and `$rc_annual` (see `PaywallConfig`).
+/// The only file that talks to RevenueCat. Entitlement `pro`, the default offering, and the
+/// packages listed in `PaywallConfig.plans` (`$rc_lifetime` out of the box).
 final class RevenueCatPurchaseService: PurchaseService {
     private let apiKey: String
     private var listener: Task<Void, Never>?

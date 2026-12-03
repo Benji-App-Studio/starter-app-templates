@@ -1,18 +1,34 @@
 import SwiftUI
 
-/// What sits in the question slot for a step: the welcome page, a question, or the plan.
+/// The body of one onboarding step.
 struct StepContent: View {
     let step: OnboardingStep
-    let currency: String
-    let onPlanReady: () -> Void
+    @Binding var picks: [String: Set<String>]
 
     var body: some View {
-        if step.isPlan {
-            PlanBlock(step: step, onReady: onPlanReady)
-        } else if let question = step.question {
-            QuestionBlock(step: step, question: question)
-        } else {
-            WelcomeBlock(step: step, currency: currency)
+        switch step {
+        case .welcome:
+            WelcomeStep()
+        case .question(let question):
+            QuestionStep(question: question, selection: picks[question.id] ?? []) { title in
+                toggle(title, in: question)
+            }
+        case .budgetTour:
+            BudgetTourStep()
+        case .goalsTour:
+            GoalsTourStep()
+        case .reviews:
+            ReviewsStep()
         }
+    }
+
+    private func toggle(_ title: String, in question: OnboardingQuestion) {
+        var chosen = picks[question.id] ?? []
+        if question.allowsMultiple {
+            if chosen.contains(title) { chosen.remove(title) } else { chosen.insert(title) }
+        } else {
+            chosen = [title]
+        }
+        picks[question.id] = chosen
     }
 }
