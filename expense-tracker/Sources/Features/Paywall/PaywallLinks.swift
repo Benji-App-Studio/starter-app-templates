@@ -1,25 +1,21 @@
 import SwiftUI
 
-/// Restore, Terms and Privacy under the paywall button. Each word is a full 44 pt target; at the
-/// largest text sizes the row stacks instead of clipping.
+/// Restore · Terms · Privacy, small and quiet under the button.
 struct PaywallLinks: View {
-    let onRestore: () -> Void
-
+    let restore: () -> Void
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: Theme.Spacing.xs) { links }
-            VStack(spacing: 0) { links }
+        HStack(spacing: Theme.Spacing.md) {
+            Button("Restore", action: restore)
+            Text("·").accessibilityHidden(true)
+            Button("Terms") { openURL(AppConfig.termsURL) }
+            Text("·").accessibilityHidden(true)
+            Button("Privacy") { openURL(AppConfig.privacyURL) }
         }
-        .font(Theme.Typeface.caption.weight(.medium))
+        .font(Theme.Typeface.footnote)
         .foregroundStyle(Theme.secondary)
-        .frame(maxWidth: .infinity, minHeight: Theme.Size.hit)
-    }
-
-    @ViewBuilder private var links: some View {
-        PaywallLink(title: "Restore", action: onRestore)
-        PaywallLink(title: "Terms") { openURL(AppConfig.termsURL) }
-        PaywallLink(title: "Privacy") { openURL(AppConfig.privacyURL) }
+        .buttonStyle(PressStyle())
+        .frame(minHeight: Theme.Size.hit)
     }
 }

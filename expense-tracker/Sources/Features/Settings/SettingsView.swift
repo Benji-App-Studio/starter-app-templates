@@ -2,191 +2,233 @@ import StoreKit
 import SwiftData
 import SwiftUI
 
-/// Budget settings first (monthly total, reset day, currency, delete all), then the rows every
-/// template keeps: Theme, Status, Restore, Manage subscription, Terms, Privacy, Rate, Contact, Version.
-/// The page is ruled like the rest of the ledger: a serif masthead, serif section titles, ruled rows
-/// with one symbol column, and the monthly budget written out as the sum of its limits.
+/// SETTINGS, opened from Home: preferences, data, premium, support, and (in debug builds) sample data
+/// and reset. Every row works; the template's plug-and-play rows (restore, manage, terms, privacy,
+/// contact, rate, version, delete data) are all here.
 struct SettingsView: View {
-    let openBudgets: () -> Void
+    let openTutorial: () -> Void
 
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
-    @Query(sort: \CategoryBudget.position) private var budgets: [CategoryBudget]
-    @State private var startDay = 1
+    @Query(sort: \Account.order) private var accounts: [Account]
+    @Query private var entries: [Entry]
+    @State private var editsBudget = false
     @State private var showsManage = false
+    @State private var showsPaywall = false
     @State private var notice: Notice?
-    @State private var confirmsDeleteAll = false
+    @State private var confirmsDelete = false
     @State private var confirmsReset = false
 
     var body: some View {
         @Bindable var model = model
-
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-                ScreenHeader(title: "Settings", subtitle: AppConfig.name)
-
-                SettingsSection(title: "Budget") {
-                    BudgetLimits(budgets: budgets, currency: model.currency, openBudgets: openBudgets)
-
-                    SettingsRow(title: "Month starts on", symbol: "calendar", speaksTitle: false) {
-                        Picker("Month starts on", selection: $startDay) {
-                            ForEach(BudgetPeriod.startDays, id: \.self) { day in
-                                Text("The \(BudgetPeriod.ordinal(day))").tag(day)
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                    SettingsSection(title: "Budget") {
+                        NavigationLink { CategoriesView() } label: {
+                            SettingsRow(symbol: "square.grid.2x2", title: "Categories")
+                        }
+                        Button { editsBudget = true } label: {
+                            SettingsRow(symbol: "chart.bar", title: "Budget") {
+                                HStack(spacing: Theme.Spacing.xxs) {
+                                    Text(model.frequency.title)
+                                    SettingsChevron()
+                                }
                             }
                         }
-                        .settingsMenu()
-                    }
-
-                    SettingsRow(title: "Currency", symbol: "banknote", speaksTitle: false) {
-                        Picker("Currency", selection: $model.currency) {
-                            ForEach(Money.currencies, id: \.self) { code in
-                                Text("\(Money.symbol(code)) \(code)").tag(code)
+                        SettingsRow(symbol: "arrow.uturn.forward", title: "Carry over") {
+                            Toggle("Carry over", isOn: $model.carryOver).labelsHidden()
+                        }
+                        SettingsRow(symbol: "calendar", title: "Month start day") {
+                            Picker("Month start day", selection: $model.monthStartDay) {
+                                ForEach(1...28, id: \.self) { Text($0, format: .number).tag($0) }
                             }
                         }
-                        .settingsMenu()
-                    }
-
-                    Button { confirmsDeleteAll = true } label: {
-                        SettingsRow(title: "Delete all expenses", symbol: "trash", isDestructive: true)
-                    }
-                    .buttonStyle(RowPressStyle())
-                    .confirmationDialog("Delete all expenses?", isPresented: $confirmsDeleteAll, titleVisibility: .visible) {
-                        Button("Delete", role: .destructive, action: deleteAll)
-                    } message: {
-                        Text("Every expense goes, and budgets return to your onboarding plan.")
-                    }
-                }
-
-                SettingsSection(title: "Appearance") {
-                    SettingsRow(title: "Theme", symbol: "circle.lefthalf.filled", speaksTitle: false) {
-                        Picker("Theme", selection: $model.appearance) {
-                            ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                        SettingsRow(symbol: "calendar.day.timeline.left", title: "First day of week") {
+                            Picker("First day of week", selection: $model.firstWeekday) {
+                                ForEach(1...7, id: \.self) { Text(Calendar.current.standaloneWeekdaySymbols[$0 - 1]).tag($0) }
+                            }
                         }
-                        .settingsMenu()
                     }
+
+                    SettingsSection(title: "Transactions") {
+                        NavigationLink { CurrencyList() } label: {
+                            SettingsRow(symbol: "dollarsign.circle", title: "Currency") {
+                                HStack(spacing: Theme.Spacing.xxs) {
+                                    Text(model.currency)
+                                    SettingsChevron()
+                                }
+                            }
+                        }
+                        SettingsRow(symbol: "building.columns", title: "Default account") {
+                            Picker("Default account", selection: $model.defaultAccountID) {
+                                ForEach(accounts) { Text($0.name).tag(Optional($0.id.uuidString)) }
+                            }
+                            .onAppear(perform: settleDefaultAccount)
+                        }
+                        SettingsRow(symbol: "checkmark.circle", title: "Paid by default") {
+                            Toggle("Paid by default", isOn: $model.paidByDefault).labelsHidden()
+                        }
+                        SettingsRow(symbol: "textformat.123", title: "Enable decimals") {
+                            Toggle("Enable decimals", isOn: $model.decimals).labelsHidden()
+                        }
+                    }
+
+                    SettingsSection(title: "App") {
+                        SettingsRow(symbol: "circle.lefthalf.filled", title: "Theme") {
+                            Picker("Theme", selection: $model.appearance) {
+                                ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                            }
+                        }
+                        SettingsRow(symbol: "hand.tap", title: "Haptic feedback") {
+                            Toggle("Haptic feedback", isOn: $model.haptics).labelsHidden()
+                        }
+                    }
+
+                    SettingsSection(title: "Data") {
+                        if model.entitled || FreeTier.csvExport {
+                            ShareLink(item: CSVFile.make(entries: entries, currency: model.currency),
+                                      preview: SharePreview("\(AppConfig.name) transactions.csv")) {
+                                SettingsRow(symbol: "square.and.arrow.up", title: "Export CSV")
+                            }
+                        } else {
+                            Button { showsPaywall = true } label: {
+                                SettingsRow(symbol: "square.and.arrow.up", title: "Export CSV") {
+                                    Image(systemName: "lock.fill").font(.caption)
+                                }
+                            }
+                        }
+                        Button { confirmsDelete = true } label: {
+                            SettingsRow(symbol: "trash", title: "Delete all data", isDestructive: true) { EmptyView() }
+                        }
+                    }
+
+                    SettingsSection(title: "Premium") {
+                        SettingsRow(symbol: "heart", title: "Status") {
+                            Text(model.entitled ? "Unlocked" : "Free")
+                                .foregroundStyle(model.entitled ? Theme.accent : Theme.secondary)
+                        }
+                        .accessibilityElement(children: .combine)
+                        if !model.entitled {
+                            Button { showsPaywall = true } label: {
+                                SettingsRow(symbol: "sparkles", title: "Unlock premium")
+                            }
+                        }
+                        Button(action: restore) {
+                            SettingsRow(symbol: "arrow.clockwise", title: store.isWorking ? "Restoring…" : "Restore purchase") { EmptyView() }
+                        }
+                        .disabled(store.isWorking)
+                        Button { showsManage = true } label: {
+                            SettingsRow(symbol: "creditcard", title: "Manage purchases")
+                        }
+                    }
+
+                    SettingsSection(title: "Support") {
+                        Button(action: openTutorial) {
+                            SettingsRow(symbol: "graduationcap", title: "Tutorial")
+                        }
+                        Button { Support.contact(openURL: openURL) { notice = $0 } } label: {
+                            SettingsRow(symbol: "envelope", title: "Help & support")
+                        }
+                        Button { requestReview() } label: {
+                            SettingsRow(symbol: "star", title: "Rate the app")
+                        }
+                        Button { openURL(AppConfig.privacyURL) } label: {
+                            SettingsRow(symbol: "hand.raised", title: "Privacy policy")
+                        }
+                        Button { openURL(AppConfig.termsURL) } label: {
+                            SettingsRow(symbol: "doc.text", title: "Terms of use")
+                        }
+                        SettingsRow(symbol: "info.circle", title: "Version") {
+                            Text("\(AppConfig.version) (\(AppConfig.build))").monospacedDigit()
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+
+                    #if DEBUG
+                    SettingsSection(title: "Development") {
+                        Button(action: loadSample) {
+                            SettingsRow(symbol: "tray.and.arrow.down", title: "Load sample data") { EmptyView() }
+                        }
+                        Button { confirmsReset = true } label: {
+                            SettingsRow(symbol: "arrow.counterclockwise", title: "Reset app", isDestructive: true) { EmptyView() }
+                        }
+                    }
+                    #endif
                 }
-
-                SettingsSection(title: "Subscription") {
-                    SettingsRow(title: "Status", symbol: "checkmark.seal") {
-                        Text(model.entitled ? "Active" : "Not subscribed")
-                            .font(Theme.Typeface.body)
-                            .foregroundStyle(model.entitled ? Theme.accent : Theme.secondary)
-                    }
-                    .accessibilityElement(children: .combine)
-
-                    Button(action: restore) {
-                        SettingsRow(title: store.isWorking ? "Restoring" : "Restore purchases", symbol: "arrow.clockwise")
-                    }
-                    .buttonStyle(RowPressStyle())
-                    .disabled(store.isWorking)
-
-                    Button { showsManage = true } label: {
-                        SettingsRow(title: "Manage subscription", symbol: "creditcard")
-                    }
-                    .buttonStyle(RowPressStyle())
-                }
-
-                SettingsSection(title: "About") {
-                    Button { openURL(AppConfig.termsURL) } label: {
-                        SettingsRow(title: "Terms of use", symbol: "doc.text")
-                    }
-                    .buttonStyle(RowPressStyle())
-                    Button { openURL(AppConfig.privacyURL) } label: {
-                        SettingsRow(title: "Privacy policy", symbol: "hand.raised")
-                    }
-                    .buttonStyle(RowPressStyle())
-                    Button { requestReview() } label: {
-                        SettingsRow(title: "Rate the app", symbol: "star")
-                    }
-                    .buttonStyle(RowPressStyle())
-                    Button(action: contact) {
-                        SettingsRow(title: "Contact us", symbol: "envelope")
-                    }
-                    .buttonStyle(RowPressStyle())
-                    SettingsRow(title: "Version", symbol: "info.circle") {
-                        Text("\(AppConfig.version) (\(AppConfig.build))")
-                            .font(Theme.Typeface.body)
-                            .foregroundStyle(Theme.secondary)
-                            .monospacedDigit()
-                    }
-                    .accessibilityElement(children: .combine)
-                }
-
-                #if DEBUG
-                SettingsSection(title: "Development") {
-                    Button(action: loadSample) {
-                        SettingsRow(title: "Load sample data", symbol: "tray.and.arrow.down", detail: "Six months of expenses, for screenshots")
-                    }
-                    .buttonStyle(RowPressStyle())
-                    Button { confirmsReset = true } label: {
-                        SettingsRow(title: "Reset app", symbol: "arrow.counterclockwise", isDestructive: true)
-                    }
-                    .buttonStyle(RowPressStyle())
-                    .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
-                        Button("Reset", role: .destructive, action: resetApp)
-                    } message: {
-                        Text("Clears onboarding, the mock subscription, expenses and settings.")
-                    }
-                }
-                #endif
+                .buttonStyle(PressStyle())
+                .tint(Theme.accent)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.bottom, Theme.Spacing.xxl)
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.md)
-            .padding(.bottom, Theme.Spacing.xl)
+            .sheetBar("Settings") { dismiss() }
+            .sheet(isPresented: $editsBudget) { BudgetEditor() }
+            .sheet(isPresented: $showsPaywall) { PaywallView { showsPaywall = false } }
+            .manageSubscriptionsSheet(isPresented: $showsManage)
+            .noticeAlert($notice)
+            .sensoryFeedback(trigger: confirmsDelete || confirmsReset) { _, _ in warningFeedback }
+            .sensoryFeedback(trigger: failed) { _, _ in errorFeedback }
+            .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                Button("Delete everything", role: .destructive, action: deleteAll)
+            } message: {
+                Text("Every transaction, account and custom category is deleted. This can't be undone.")
+            }
+            .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                Button("Reset", role: .destructive, action: resetApp)
+            } message: {
+                Text("Clears onboarding, the mock purchase, all data and settings.")
+            }
         }
-        .scrollIndicators(.hidden)
-        .scrollEdgeEffectStyle(.hard, for: .top)
-        .background(Theme.paper)
-        .onAppear { startDay = model.startDay }
-        .onChange(of: startDay) { _, day in
-            if day != model.startDay { model.periodStartDay = day }
-        }
-        .manageSubscriptionsSheet(isPresented: $showsManage)
-        .noticeAlert($notice)
+    }
+
+    /// A destructive confirm warns as it opens; a failed delete or reset reports an error.
+    private var failed: Bool { notice?.title.hasPrefix("Could not") ?? false }
+    private var warningFeedback: SensoryFeedback? {
+        model.haptics && (confirmsDelete || confirmsReset) ? .warning : nil
+    }
+    private var errorFeedback: SensoryFeedback? {
+        model.haptics && failed ? .error : nil
     }
 
     private func restore() {
         Task { notice = await store.restore() }
     }
 
-    /// Opens a mail draft; with no mail account on the phone, says where to write instead.
-    private func contact() {
-        let subject = "\(AppConfig.name) feedback".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        let noMail = Notice(title: "No mail app set up", message: "Write to \(AppConfig.supportEmail) from any email app.")
-        guard let url = URL(string: "mailto:\(AppConfig.supportEmail)?subject=\(subject)") else {
-            notice = noMail
-            return
-        }
-        openURL(url) { accepted in
-            if !accepted { notice = noMail }
-        }
-    }
-
     private func deleteAll() {
         do {
-            try LedgerStore.deleteAll(context, reseedWith: model.plan)
+            try LedgerStore.deleteAll(context)
+            model.defaultAccountID = nil
         } catch {
-            notice = Notice(title: "Could not delete", message: "Your expenses are still here. Try again, and if it keeps failing, close and reopen the app.")
+            notice = Notice(title: "Could not delete", message: "Your data is still here. Try again, and if it keeps failing, close and reopen the app.")
         }
     }
 
     private func loadSample() {
-        // Six whole months of history: the budget covers whole months, not just the days since onboarding.
-        model.startedAt = nil
-        SampleData.load(into: context, period: model.period())
+        SampleData.load(into: context)
+        model.defaultAccountID = nil
+        model.budgetPromptAnswered = true
+        dismiss()
     }
 
     private func resetApp() {
         do {
-            try LedgerStore.deleteAll(context, reseedWith: nil)
+            try LedgerStore.deleteAll(context)
         } catch {
             notice = Notice(title: "Could not reset", message: "Your data could not be cleared. Try again.")
             return
         }
         store.resetMock()
         model.reset()
+    }
+
+    /// The picker needs a real account to show; fall back to the first one when none is chosen
+    /// or the chosen one was deleted.
+    private func settleDefaultAccount() {
+        guard !accounts.contains(where: { $0.id.uuidString == model.defaultAccountID }) else { return }
+        model.defaultAccountID = accounts.first?.id.uuidString
     }
 }

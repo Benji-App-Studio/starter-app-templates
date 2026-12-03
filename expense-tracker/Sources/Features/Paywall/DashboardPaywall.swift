@@ -8,7 +8,7 @@ import RevenueCatUI
 struct DashboardPaywall: View {
     var body: some View {
         #if canImport(RevenueCatUI)
-        RevenueCatUI.PaywallView(displayCloseButton: false)
+        RevenueCatUI.PaywallView(displayCloseButton: true)
         #else
         ContentUnavailableView("Paywall unavailable", systemImage: "lock")
         #endif

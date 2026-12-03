@@ -1,54 +1,69 @@
 import Foundation
 
-/// The onboarding flow: welcome, three questions, and the plan built from the answers.
-/// The answers feed the app: `budget` sets the monthly total, `topCategory` takes the biggest share
-/// and is the default when logging, `payday` is the day the month resets. Option ids map to amounts
-/// and days in `Features/Ledger/BudgetPlan.swift`; change both files together.
+/// The onboarding in order: welcome, three questions, two feature pages, social proof. Answers are
+/// stored in `AppModel.answers` under each question id. Edit copy and options here.
 enum OnboardingConfig {
+    static let source = OnboardingQuestion(
+        id: "source",
+        title: "How did you hear about \(AppConfig.name)?",
+        options: [
+            OnboardingOption(icon: "bag", title: "App Store", isSymbol: true),
+            OnboardingOption(icon: "camera", title: "Instagram", isSymbol: true),
+            OnboardingOption(icon: "music.note", title: "TikTok", isSymbol: true),
+            OnboardingOption(icon: "person.2", title: "Facebook", isSymbol: true),
+            OnboardingOption(icon: "heart", title: "Friends / Family", isSymbol: true),
+            OnboardingOption(icon: "ellipsis", title: "Others", isSymbol: true),
+        ],
+        allowsMultiple: false
+    )
+
+    static let saveFor = OnboardingQuestion(
+        id: "saveFor",
+        title: "What would you like to save for?",
+        options: [
+            OnboardingOption(icon: "🚨", title: "Emergency fund"),
+            OnboardingOption(icon: "✈️", title: "Vacation"),
+            OnboardingOption(icon: "🚗", title: "New car"),
+            OnboardingOption(icon: "🏡", title: "New home"),
+            OnboardingOption(icon: "💍", title: "Wedding"),
+            OnboardingOption(icon: "🌴", title: "Retirement"),
+            OnboardingOption(icon: "🎯", title: "Others"),
+        ],
+        allowsMultiple: true
+    )
+
+    static let goal = OnboardingQuestion(
+        id: "goal",
+        title: "What's your main financial goal?",
+        options: [
+            OnboardingOption(icon: "🛍️", title: "Save for a big purchase"),
+            OnboardingOption(icon: "💳", title: "Pay off debts"),
+            OnboardingOption(icon: "🆘", title: "Build an emergency fund"),
+            OnboardingOption(icon: "📈", title: "Invest for the future"),
+            OnboardingOption(icon: "📊", title: "General budgeting"),
+            OnboardingOption(icon: "💰", title: "Build savings"),
+        ],
+        allowsMultiple: true
+    )
+
     static let steps: [OnboardingStep] = [
-        OnboardingStep(
-            id: "welcome",
-            title: "One number a day",
-            body: "\(AppConfig.name) turns your monthly budget into what you can spend today, and keeps it honest with every expense you log. No bank login. Nothing leaves your phone."
-        ),
-        OnboardingStep(
-            id: "budget",
-            title: "How much do you want to spend a month?",
-            body: "Everything except rent and savings.",
-            question: OnboardingQuestion(id: "budget", ledgerLabel: "Monthly budget", options: [
-                OnboardingOption(id: "under-1000", label: "Under $1,000"),
-                OnboardingOption(id: "1000-2000", label: "$1,000 to $2,000"),
-                OnboardingOption(id: "2000-3500", label: "$2,000 to $3,500"),
-                OnboardingOption(id: "over-3500", label: "Over $3,500"),
-            ])
-        ),
-        OnboardingStep(
-            id: "topCategory",
-            title: "Where does most of it go?",
-            body: "That category gets the biggest share and comes up first when you log.",
-            question: OnboardingQuestion(id: "topCategory", ledgerLabel: "Most of it goes to", options: [
-                OnboardingOption(id: "food", label: "Food & drink"),
-                OnboardingOption(id: "shopping", label: "Shopping"),
-                OnboardingOption(id: "bills", label: "Bills"),
-                OnboardingOption(id: "fun", label: "Going out"),
-            ])
-        ),
-        OnboardingStep(
-            id: "payday",
-            title: "When does your money month start?",
-            body: "Your budget resets on this day, so the daily number lines up with your pay.",
-            question: OnboardingQuestion(id: "payday", ledgerLabel: "Month starts on", options: [
-                OnboardingOption(id: "first", label: "The 1st"),
-                OnboardingOption(id: "fifteenth", label: "The 15th"),
-                OnboardingOption(id: "twenty-fifth", label: "The 25th"),
-                OnboardingOption(id: "unsure", label: "Not sure, use the 1st"),
-            ])
-        ),
-        OnboardingStep(
-            id: "plan",
-            title: "Your plan",
-            body: "Built from your answers. Change any of it later in Budgets and Settings.",
-            isPlan: true
-        ),
+        .welcome, .question(source), .question(saveFor), .question(goal), .budgetTour, .goalsTour, .reviews,
+    ]
+
+    /// Rows on the budget feature page: category, amount, colour index.
+    static let tourBudget: [(String, Double, Int)] = [
+        ("Rent", 400, 0), ("Groceries", 250, 1), ("Travel", 150, 5), ("Restaurant", 80, 6),
+        ("Fuel", 70, 2), ("Gym", 50, 3), ("Coffee", 30, 7),
+    ]
+
+    /// The first "save for" pick becomes a savings account with this goal on the Accounts tab.
+    /// Picks not listed here (Others) make no account.
+    static let goalAccounts: [String: (type: AccountType, goal: Double)] = [
+        "Emergency fund": (.emergencyFund, 5_000),
+        "Vacation": (.savings, 3_000),
+        "New car": (.savings, 15_000),
+        "New home": (.savings, 30_000),
+        "Wedding": (.savings, 20_000),
+        "Retirement": (.investment, 50_000),
     ]
 }

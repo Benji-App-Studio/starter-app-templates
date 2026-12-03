@@ -1,6 +1,9 @@
 import Foundation
 
 struct OnboardingOption: Identifiable, Hashable {
-    let id: String
-    let label: String
+    var id: String { title }
+    /// An emoji, or an SF Symbol name when `isSymbol` is true.
+    let icon: String
+    let title: String
+    var isSymbol = false
 }

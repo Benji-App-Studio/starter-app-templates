@@ -36,7 +36,8 @@
 	<string>$(TERMS_URL)</string>
 	<key>UIAppFonts</key>
 	<array>
-		<string>DMSerifDisplay_400Regular.ttf</string>
+		<string>MrsSaintDelafield-Regular.ttf</string>
+		<string>CormorantGaramond-Italic.ttf</string>
 	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>

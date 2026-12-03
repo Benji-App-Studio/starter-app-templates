@@ -1,136 +1,125 @@
 import SwiftUI
 
-/// The only place colors, spacing, radii, sizes and type are defined. The world is a paper ledger:
-/// ink on paper, hairline rules, one ledger green used rarely. Light and dark are designed together.
+/// The only place colours, spacing, radii, sizes and type are defined. The world is a planner on
+/// textured paper: ink text, a signature script for section titles, dashed rules and cards, one rose
+/// accent, and watercolour category colours. Light and dark are designed together.
 enum Theme {
-    /// Ledger green. Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK).
+    /// Rose. Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK).
     static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
-    static let onAccent = Color(light: 0xFFFFFF, dark: 0x0C1714)
+    static let onAccent = Color(light: 0xFFFFFF, dark: 0x2A1720)
+    /// A wash of the accent behind selected chips and cards.
+    static let accentWash = accent.opacity(0.13)
+    /// Money left, income and goals on track.
+    static let positive = Color(light: 0x3F9E5E, dark: 0x7FCB92)
     /// Over budget and destructive actions.
-    static let over = Color(light: 0xB8452E, dark: 0xE38A73)
-    static let paper = Color(light: 0xF4F2EC, dark: 0x101614)
-    /// The one raised object: the keypad sheet.
-    static let raised = Color(light: 0xFBFAF7, dark: 0x18201D)
-    static let ink = Color(light: 0x14211D, dark: 0xE7ECE8)
-    static let secondary = Color(light: 0x5E6A64, dark: 0x9BA7A1)
-    /// Quiet text that never carries meaning on its own (axis ticks, leaders).
-    static let muted = Color(light: 0x89928D, dark: 0x6C7872)
-    /// Ledger rules between rows.
-    static let rule = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.12)
-    /// The empty part of a column, meter or arc.
-    static let track = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.07)
-    /// The days still to come on the runway: fainter than a track.
-    static let trackFaint = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.035)
-    /// A pressed key or row.
-    static let pressed = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.06)
-    /// The runway's dotted daily-plan line.
-    static let planLine = Color(light: 0x14211D, dark: 0xE7ECE8).opacity(0.5)
+    static let over = Color(light: 0xD0473C, dark: 0xF07F72)
+    /// Shown under the paper texture and wherever the texture cannot be, such as the launch screen.
+    static let paper = Color(light: 0xF6F3EE, dark: 0x2A2324)
+    /// Cards that sit on the paper.
+    static let card = Color(light: 0xFFFDFB, dark: 0x352C2E)
+    static let ink = Color(light: 0x221C1E, dark: 0xF3ECEC)
+    static let secondary = Color(light: 0x6F6567, dark: 0xBCB0B2)
+    static let muted = Color(light: 0x9A9092, dark: 0x8C8082)
+    /// Dashed rules and card outlines.
+    static let rule = Color(light: 0x221C1E, dark: 0xF3ECEC).opacity(0.2)
+    /// Unselected chips, fields and the "No" button.
+    static let fill = Color(light: 0x221C1E, dark: 0xF3ECEC).opacity(0.06)
+    /// Ticks of a progress bar that are still to fill.
+    static let track = Color(light: 0x221C1E, dark: 0xF3ECEC).opacity(0.12)
 
-    /// One muted tint per category, indexed by `SpendingCategory.tint`. Used only where categories
-    /// must be told apart: the budget ring, its rows and the report breakdown.
-    static let categoryTints: [Color] = [
-        Color(light: 0xC98E4F, dark: 0xE0AE7B),
-        Color(light: 0x6F9E6F, dark: 0x9BC19B),
-        Color(light: 0x5F8DB3, dark: 0x8DB5D4),
-        Color(light: 0xB56F8E, dark: 0xD39BB4),
-        Color(light: 0x6F74A8, dark: 0x9BA0CC),
-        Color(light: 0x9C8843, dark: 0xC2AF6E),
-        Color(light: 0x4F9C95, dark: 0x7FC3BC),
-        Color(light: 0x8E8B80, dark: 0xB5B2A8),
+    /// Watercolour category colours, indexed by `Category.colorIndex`.
+    static let categoryColors: [Color] = [
+        Color(light: 0xE0638F, dark: 0xF08DAE),
+        Color(light: 0xE8954A, dark: 0xF2B27A),
+        Color(light: 0xD9B13B, dark: 0xE9CB6E),
+        Color(light: 0x4FA868, dark: 0x80C994),
+        Color(light: 0x3E9FA3, dark: 0x73C3C6),
+        Color(light: 0x5B86C9, dark: 0x8DACDD),
+        Color(light: 0x9A6BC9, dark: 0xBA98DD),
+        Color(light: 0xA9785B, dark: 0xCDA187),
     ]
 
-    static func tint(for category: SpendingCategory) -> Color {
-        categoryTints[category.tint % categoryTints.count]
-    }
-
-    /// The unspent part of a category's arc on the budget ring.
-    static func faintTint(for category: SpendingCategory) -> Color {
-        tint(for: category).opacity(0.28)
+    static func color(_ index: Int) -> Color {
+        categoryColors[((index % categoryColors.count) + categoryColors.count) % categoryColors.count]
     }
 
     enum Spacing {
-        static let hairline: CGFloat = 2
         static let xxs: CGFloat = 4
         static let xs: CGFloat = 8
         static let sm: CGFloat = 12
         static let md: CGFloat = 16
         static let lg: CGFloat = 20
         static let xl: CGFloat = 24
-        static let section: CGFloat = 32
+        static let xxl: CGFloat = 32
+        static let section: CGFloat = 40
         /// Left and right margin for all screen content.
         static let gutter: CGFloat = 20
     }
 
     enum Radius {
-        static let control: CGFloat = 12
-        /// Runway columns and chart bars: drawn like ruled cells, barely rounded.
-        static let cell: CGFloat = 2
+        static let chip: CGFloat = 20
+        static let field: CGFloat = 12
+        static let card: CGFloat = 20
     }
 
     enum Stroke {
-        static let rule: CGFloat = 1
-        static let today: CGFloat = 1.5
-        static let ring: CGFloat = 14
-        static let meter: CGFloat = 3
-        /// The ink tick that marks where spending should be by today on the ring and meters.
-        static let paceMark: CGFloat = 1.5
-        /// Dotted leaders, the runway's daily plan and the report's budget line.
-        static let dotted = StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [0.1, 5])
+        static let hairline: CGFloat = 1
+        static let selected: CGFloat = 1.5
+        static let dash = StrokeStyle(lineWidth: 1, dash: [4, 4])
+        static let tick: CGFloat = 2.5
+        static let tickGap: CGFloat = 3
     }
 
     enum Size {
-        /// Height of the primary button. Never changes between screens.
-        static let primaryButton: CGFloat = 54
         static let hit: CGFloat = 44
+        static let button: CGFloat = 54
         static let row: CGFloat = 52
-        static let key: CGFloat = 60
-        /// The leading column in rows: symbols and category dots line up here.
-        static let leadingColumn: CGFloat = 24
-        static let dot: CGFloat = 8
-        static let runway: CGFloat = 112
-        static let ring: CGFloat = 248
-        static let chart: CGFloat = 180
-        static let progressRule: CGFloat = 2
-        /// Gap between two days on the runway.
-        static let runwayGap: CGFloat = 3
-        /// Width of the start, Today and end labels under the runway.
-        static let runwayLabel: CGFloat = 72
-        /// Gap between two arcs on the budget ring, measured along the ring.
-        static let ringGap: CGFloat = 4
-        /// The shortest a report bar with any spending draws, so it still reads as a bar.
-        static let minBar: CGFloat = 4
-        /// The shortest the selected report bar draws as category slices; shorter bars stay one color.
-        static let minStackedBar: CGFloat = 24
-        /// Height of the pace tick across a meter; on the ring it runs this far past each side of the arc.
-        static let paceMark: CGFloat = 11
+        static let disc: CGFloat = 32
+        static let discLarge: CGFloat = 44
+        static let fab: CGFloat = 56
+        static let tickBar: CGFloat = 28
+        static let tickBarSmall: CGFloat = 16
+        static let donut: CGFloat = 232
+        static let badge: CGFloat = 44
+        static let swatch: CGFloat = 44
+        static let blob: CGFloat = 132
+        static let sprig: CGFloat = 180
     }
 
     enum Typeface {
-        private static let serif = "DMSerifDisplay-Regular"
+        private static let scriptName = "MrsSaintDelafield-Regular"
+        private static let serifName = "Cormorant Garamond"
 
-        /// The "left today" number.
-        static let numeral = Font.custom(serif, size: 88, relativeTo: .largeTitle)
-        /// The amount being typed on a keypad sheet.
-        static let numeralSheet = Font.custom(serif, size: 64, relativeTo: .largeTitle)
-        /// Hero numbers inside onboarding and the paywall.
-        static let numeralCompact = Font.custom(serif, size: 56, relativeTo: .largeTitle)
-        /// Screen titles, onboarding and paywall headlines, the ring centre, the report month.
-        static let display = Font.custom(serif, size: 40, relativeTo: .largeTitle)
-        /// Question titles in onboarding.
-        static let question = Font.custom(serif, size: 30, relativeTo: .title)
-        /// Amounts in the right-hand column of a row.
-        static let money = Font.custom(serif, size: 20, relativeTo: .body)
+        /// Section titles: Summary, Income, Expenses, weekday names.
+        static let script = Font.custom(scriptName, size: 52, relativeTo: .largeTitle)
+        static let scriptSmall = Font.custom(scriptName, size: 36, relativeTo: .title)
+        /// The welcome screen's two lines.
+        static let scriptHero = Font.custom(scriptName, size: 72, relativeTo: .largeTitle)
+        /// Onboarding questions and the paywall headline.
+        static let question = Font.custom(serifName, size: 34, relativeTo: .title).weight(.medium).italic()
+        /// Net worth and the amount being entered.
+        static let numeral = Font.custom(serifName, size: 52, relativeTo: .largeTitle).weight(.medium).italic()
+        static let numeralMedium = Font.custom(serifName, size: 34, relativeTo: .title).weight(.semibold).italic()
 
+        /// Uppercase, letter-spaced navigation titles and column captions.
+        static let nav = Font.system(.subheadline, weight: .semibold)
+        static let caption = Font.system(.caption, weight: .medium)
+        static let amount = Font.system(.title3, weight: .regular).monospacedDigit()
+        static let title3 = Font.title3
         static let headline = Font.headline
         static let body = Font.body
         static let callout = Font.callout
-        static let caption = Font.footnote
-        static let key = Font.system(.title2, design: .default, weight: .regular)
+        static let footnote = Font.footnote
+        /// Uppercase labels on pill buttons.
+        static let button = Font.system(.subheadline, weight: .semibold)
     }
+
+    /// Letter spacing for uppercase captions and pill labels.
+    static let tracking: CGFloat = 1.6
 }
 
 extension Color {
-    /// A color that follows the light/dark appearance. Hex values as 0xRRGGBB.
+    /// A colour that follows the light/dark appearance. Hex values as 0xRRGGBB.
     init(light: UInt32, dark: UInt32) {
         self.init(uiColor: UIColor { @Sendable traits in
             UIColor(rgb: traits.userInterfaceStyle == .dark ? dark : light)

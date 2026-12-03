@@ -2,6 +2,6 @@ import Foundation
 
 struct Benefit: Identifiable {
     var id: String { text }
-    let symbol: String
+    let emoji: String
     let text: String
 }
