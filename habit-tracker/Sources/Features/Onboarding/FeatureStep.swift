@@ -126,7 +126,7 @@ struct FeatureStep: View {
                         Image(systemName: "checkmark").font(Theme.Typeface.captionStrong).foregroundStyle(Theme.onAccent)
                             .frame(width: Theme.Size.checkBadge, height: Theme.Size.checkBadge)
                             .background(card.2.solid, in: .circle)
-                            .transition(.scale.combined(with: .opacity))
+                            .transition(.opacity)
                     }
                 }
                 .padding(Theme.Spacing.sm)
