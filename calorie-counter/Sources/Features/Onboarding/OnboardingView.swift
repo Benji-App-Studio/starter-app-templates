@@ -6,7 +6,6 @@ struct OnboardingView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var feedback: QuizFeedback?
-    @State private var showsFeedback = false
 
     private var index: Int { min(max(model.quizIndex, 0), QuizSteps.all.count - 1) }
 
@@ -32,12 +31,9 @@ struct OnboardingView: View {
         }
         .animation(Motion.step, value: index)
         .sensoryFeedback(.selection, trigger: index)
-        .sheet(isPresented: $showsFeedback) {
-            if let feedback {
-                FeedbackSheet(feedback: feedback, section: step.section ?? .profile, answers: model.answers) {
-                    showsFeedback = false
-                    moveOn()
-                }
+        .sheet(item: $feedback, onDismiss: moveOn) { feedback in
+            FeedbackSheet(feedback: feedback, section: step.section ?? .profile, answers: model.answers) {
+                self.feedback = nil
             }
         }
     }
@@ -46,7 +42,6 @@ struct OnboardingView: View {
         let step = QuizSteps.all[index]
         if let feedback = step.feedback, feedback.when(model.answers) {
             self.feedback = feedback
-            showsFeedback = true
         } else {
             moveOn()
         }

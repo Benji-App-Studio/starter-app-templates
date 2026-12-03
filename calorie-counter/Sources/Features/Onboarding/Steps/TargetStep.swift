@@ -12,7 +12,7 @@ struct TargetStep: View {
     private var answers: QuizAnswers { context.values }
 
     var body: some View {
-        QuizPage(section: context.step.section, progress: context.progress) {
+        QuizPage(section: context.step.section, progress: context.progress, anchorsToBottom: true) {
             QuizHeading(lead: answers.goal.targetLead,
                         title: answers.goal == .muscle ? "What weight would you like to reach?" : "What would be your ideal weight?",
                         serifLead: true)

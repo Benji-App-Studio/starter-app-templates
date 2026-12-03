@@ -6,7 +6,7 @@ struct NameStep: View {
     @FocusState private var focused: Bool
 
     var body: some View {
-        QuizPage(section: context.step.section, progress: context.progress) {
+        QuizPage(section: context.step.section, progress: context.progress, anchorsToBottom: true) {
             Text("Welcome")
                 .font(Theme.Typeface.hero)
                 .foregroundStyle(Theme.ink)

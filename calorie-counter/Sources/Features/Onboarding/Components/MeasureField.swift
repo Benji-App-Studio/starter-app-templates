@@ -8,11 +8,12 @@ struct MeasureField: View {
     var isAnswered = false
     var section: QuizSection = .profile
     var focus: FocusState<Bool>.Binding
+    var keyboard: UIKeyboardType = .decimalPad
 
     var body: some View {
         HStack(spacing: Theme.Spacing.xs) {
             TextField(label, text: $text)
-                .keyboardType(.decimalPad)
+                .keyboardType(keyboard)
                 .font(Theme.Typeface.lead)
                 .foregroundStyle(Theme.ink)
                 .focused(focus)

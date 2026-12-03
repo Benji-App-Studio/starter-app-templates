@@ -7,6 +7,8 @@ struct QuizPage<Content: View, Bar: View>: View {
     var progress: Double = 0
     var background: Color = Theme.paper
     var alignment: HorizontalAlignment = .leading
+    /// Form steps anchor to the bottom so the field being typed in stays above the bar and keyboard.
+    var anchorsToBottom = false
     @ViewBuilder var content: Content
     @ViewBuilder var bar: Bar
 
@@ -21,6 +23,7 @@ struct QuizPage<Content: View, Bar: View>: View {
             .padding(.bottom, Theme.Spacing.xl)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .defaultScrollAnchor(anchorsToBottom ? .bottom : .top)
         .safeAreaInset(edge: .top, spacing: 0) {
             if let section {
                 QuizProgressHeader(section: section, progress: progress)

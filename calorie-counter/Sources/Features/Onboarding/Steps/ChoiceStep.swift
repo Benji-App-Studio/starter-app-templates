@@ -49,15 +49,11 @@ struct ChoiceStep: View {
                 }
             }
         case .pills:
-            ScrollView(.horizontal) {
-                HStack(spacing: Theme.Spacing.xs) {
-                    ForEach(options) { option in
-                        pill(option)
-                    }
+            FlowLayout(spacing: Theme.Spacing.xs) {
+                ForEach(options) { option in
+                    pill(option)
                 }
             }
-            .scrollIndicators(.hidden)
-            .scrollClipDisabled()
         case .list, .multi:
             VStack(spacing: Theme.Spacing.xs) {
                 ForEach(options) { option in

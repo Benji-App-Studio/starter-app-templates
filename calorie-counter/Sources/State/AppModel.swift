@@ -95,7 +95,7 @@ final class AppModel {
     }
 
     /// Debug builds accept `-stage <funnel>` (e.g. `-stage wheel`) so QA can open any part of the funnel
-    /// with sample answers instead of tapping through the quiz.
+    /// with sample answers instead of tapping through the quiz; `-stage quiz -quizStep <id>` opens one step.
     private func applyLaunchStage() {
         #if DEBUG
         guard let raw = defaults.string(forKey: "stage"), let stage = Funnel(rawValue: raw) else { return }
@@ -105,6 +105,9 @@ final class AppModel {
             quizIndex = 1
         }
         if stage == .offer { offerDeadline = nil }
+        if stage == .quiz, let id = defaults.string(forKey: "quizStep"), let index = QuizNavigator.index(of: id) {
+            quizIndex = index
+        }
         funnel = stage
         #endif
     }

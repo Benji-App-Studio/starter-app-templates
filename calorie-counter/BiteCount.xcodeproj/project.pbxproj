@@ -13,6 +13,7 @@
 		01D4B2A0C80551982A459CA5 /* PurchaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8974864B8760D5A89DEB9A68 /* PurchaseService.swift */; };
 		02E91E72DA6073ACDB9EFFDF /* PaywallConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 796B3135CBE959444EF952F4 /* PaywallConfig.swift */; };
 		03112FAFE0DA1B788B53F790 /* HabitLoopDiagram.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2D81A3CE941B91476BFA0A3 /* HabitLoopDiagram.swift */; };
+		031BAC7D5E04AEBB753260CC /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30E72A39EF4BD626E276306 /* FlowLayout.swift */; };
 		0733E0C0BA0D505F0FDA1D0B /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB29D4E7BD7B8069B1A65926 /* OnboardingView.swift */; };
 		08168AD4FFBF3BA10B706327 /* FastingSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A8276A5B3B8CE50D58A215 /* FastingSheet.swift */; };
 		0D72EE89A236280E12FEDAF5 /* OfferCountdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 420098645B1F918E721E67C5 /* OfferCountdown.swift */; };
@@ -256,6 +257,7 @@
 		A02F892AB8B2CF3A8F0585DE /* PaywallLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallLinks.swift; sourceTree = "<group>"; };
 		A20093CB8E5C3BB6084ECC04 /* WheelSegment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelSegment.swift; sourceTree = "<group>"; };
 		A2A31CA79AE57B8DB1519C86 /* GuaranteeStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuaranteeStep.swift; sourceTree = "<group>"; };
+		A30E72A39EF4BD626E276306 /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
 		A4972D108F83CEC18CB28980 /* AllPlansSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllPlansSheet.swift; sourceTree = "<group>"; };
 		A4A7F9D2D87C99883038B3E5 /* PredictionChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PredictionChart.swift; sourceTree = "<group>"; };
 		A6ACC259484E7EAE8FD67716 /* JournalSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalSheet.swift; sourceTree = "<group>"; };
@@ -356,6 +358,7 @@
 				15235FF80308A84FCEA1FD9C /* BottomActionBar.swift */,
 				10F6939C776D4546D7336268 /* Checkbox.swift */,
 				ED9CF494475158AEAFEE9953 /* DotLabelStyle.swift */,
+				A30E72A39EF4BD626E276306 /* FlowLayout.swift */,
 				8DC9488D44CFC107A6F5F446 /* Motion.swift */,
 				D7FA3821C4AF15FE79935AE6 /* Notice.swift */,
 				C6D0D1514F89A742B2000415 /* PressStyle.swift */,
@@ -801,6 +804,7 @@
 				08168AD4FFBF3BA10B706327 /* FastingSheet.swift in Sources */,
 				A2198304D26ED3C0AA9CD8D7 /* FeedbackSheet.swift in Sources */,
 				56132C9B72C0B73E1E622CBF /* FirstMealView.swift in Sources */,
+				031BAC7D5E04AEBB753260CC /* FlowLayout.swift in Sources */,
 				C14EC3467F44E0D070641424 /* Food.swift in Sources */,
 				1BE07EBA94772B890F166CA9 /* FoodCatalog.swift in Sources */,
 				BCD445D08764D5E1F0A70B08 /* FoodDetailSheet.swift in Sources */,

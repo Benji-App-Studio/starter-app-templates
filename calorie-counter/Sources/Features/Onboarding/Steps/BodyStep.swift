@@ -19,9 +19,9 @@ struct BodyStep: View {
     private var section: QuizSection { context.step.section ?? .profile }
 
     var body: some View {
-        QuizPage(section: context.step.section, progress: context.progress) {
+        QuizPage(section: context.step.section, progress: context.progress, anchorsToBottom: true) {
             QuizHeading(title: "How old are you?")
-            MeasureField(label: "Age", text: $age, unit: "years", isAnswered: stage > 0, section: section, focus: $ageFocus)
+            MeasureField(label: "Age", text: $age, unit: "years", isAnswered: stage > 0, section: section, focus: $ageFocus, keyboard: .numberPad)
             if stage >= 1 {
                 HStack {
                     QuizHeading(title: "What is your height?")
