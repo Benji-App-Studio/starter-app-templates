@@ -197,6 +197,10 @@ scripts/make-sounds.sh       regenerate the 27 loops with ffmpeg
   there are no Music or Meditations tabs, and the centre tab is the system tab bar's, not a raised
   circle. A mix holds up to 10 sounds (BetterSleep allows more). Load sample data replaces saved
   mixes and nights.
+- Art gaps: "Cabin by the fire" uses the aurora sky as its cover and "Deep rest" shares the hills
+  image with paywall page two; both want their own scene. At the largest text size the Library's
+  Favorites / Recently played chips run past the right edge (they scroll sideways), and the system
+  Reset confirmation wraps narrowly.
 - QA on an iPhone 17 Pro simulator (iOS 27 runtime, iOS 26 target), light and dark, default and the
   largest accessibility text size: onboarding (Back, Skip, single and multi answers, the ruler, the
   loader), both paywall pages, purchase and the X, the tour and its start choices, every tab empty
