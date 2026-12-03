@@ -190,6 +190,16 @@ scripts/make-sounds.sh       regenerate the 27 loops with ffmpeg
   sounds, rating). A stretch under one minute is not logged. Favourites and answers are in UserDefaults.
 - The sleep timer runs on wall-clock time; a night is saved before the players stop, so a timer that
   ends with the screen off still logs it. Calls and other apps hold the mix and carry the same night on.
+- The current mix (sounds, levels, title, timer) is kept in UserDefaults, so the app reopens on it
+  after a relaunch. Profile → Reset app forgets it and the next run seeds the plan from the answers.
 - Not taken from BetterSleep: notification and tracking prompts, email capture, meditations, stories,
-  music, the sleep recorder and alarms (Nightmix has none of these features). The centre tab is the
-  system tab bar's, not a raised circle.
+  music, the sleep recorder and alarms (Nightmix has none of these features). Home has no search bar,
+  there are no Music or Meditations tabs, and the centre tab is the system tab bar's, not a raised
+  circle. A mix holds up to 10 sounds (BetterSleep allows more). Load sample data replaces saved
+  mixes and nights.
+- QA on an iPhone 17 Pro simulator (iOS 27 runtime, iOS 26 target), light and dark, default and the
+  largest accessibility text size: onboarding (Back, Skip, single and multi answers, the ruler, the
+  loader), both paywall pages, purchase and the X, the tour and its start choices, every tab empty
+  and with sample data, the mixer sheet, saving and deleting mixes, the sleep timer and fade, rating a
+  night, Profile and Reset, and a relaunch keeping the theme, favourites and the last mix. Taps were
+  taken from the accessibility tree.
