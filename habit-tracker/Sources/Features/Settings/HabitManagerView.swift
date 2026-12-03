@@ -62,17 +62,16 @@ struct HabitManagerView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
         .toolbar { EditButton() }
+        // The habit rides in `presenting`, because the dismissal clears `deleting` before the button runs.
         .confirmationDialog(
             "Delete \(deleting?.name ?? "habit")?",
             isPresented: Binding(isPresented: deleting != nil) { deleting = nil },
-            titleVisibility: .visible
-        ) {
-            Button("Delete", role: .destructive) {
-                if let deleting { HabitActions.delete(deleting, in: context) }
-                deleting = nil
-            }
-            Button("Cancel", role: .cancel) { deleting = nil }
-        } message: {
+            titleVisibility: .visible,
+            presenting: deleting
+        ) { habit in
+            Button("Delete", role: .destructive) { HabitActions.delete(habit, in: context) }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
             Text("Its history goes too. This cannot be undone.")
         }
         .sheet(item: $editing) { habit in
