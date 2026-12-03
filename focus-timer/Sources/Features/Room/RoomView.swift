@@ -141,6 +141,7 @@ struct RoomView: View {
                     .accessibilityHidden(true)
                 cardView(card)
                     .transition(Motion.cardTransition(reduceMotion: reduceMotion))
+                    .accessibilityAddTraits(.isModal)
             }
             .transition(.opacity)
         }

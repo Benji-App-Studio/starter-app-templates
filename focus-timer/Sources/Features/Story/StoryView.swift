@@ -60,9 +60,16 @@ struct StoryView: View {
     }
 
     /// The one launch prompt: shown over the welcome card, like the system asks on first open.
+    /// When iOS already allows alerts (a reset app), the ding simply starts on.
     private func askForAlerts() async {
-        guard await SessionAlerts.currentPermission() == .notAsked else { return }
-        try? await Task.sleep(for: .milliseconds(600))
-        room.state.alerts = await SessionAlerts.requestPermission() == .granted
+        switch await SessionAlerts.currentPermission() {
+        case .granted:
+            room.state.alerts = true
+        case .notAsked:
+            try? await Task.sleep(for: .milliseconds(600))
+            room.state.alerts = await SessionAlerts.requestPermission() == .granted
+        case .denied, .needsSettings:
+            break
+        }
     }
 }

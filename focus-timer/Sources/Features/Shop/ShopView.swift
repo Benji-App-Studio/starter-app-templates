@@ -51,6 +51,7 @@ struct ShopView: View {
                     Theme.scrim.ignoresSafeArea().onTapGesture { showsPaywall = false }
                     PaywallCard { showsPaywall = false }
                         .transition(Motion.cardTransition(reduceMotion: reduceMotion))
+                        .accessibilityAddTraits(.isModal)
                 }
                 .transition(.opacity)
             } else if let short {
@@ -58,6 +59,7 @@ struct ShopView: View {
                     Theme.scrim.ignoresSafeArea().onTapGesture { self.short = nil }
                     ShortOfPiesCard(skin: short, onPro: { self.short = nil; showsPaywall = true }, onClose: { self.short = nil })
                         .transition(Motion.cardTransition(reduceMotion: reduceMotion))
+                        .accessibilityAddTraits(.isModal)
                 }
                 .transition(.opacity)
             }

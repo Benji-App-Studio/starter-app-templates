@@ -132,4 +132,25 @@ scripts/rebrand.sh              fills in Config/App.xcconfig from the command li
 
 ## Checks and notes
 
-QA_PLACEHOLDER
+- `./scripts/check.sh` passes with 0 warnings. `xcodebuild` for the simulator builds clean.
+- QA on an iPhone 17 Pro simulator (iOS 26), walked end to end with the mock purchases:
+  - The story: welcome, the notification prompt, naming the pet and every beat into the room.
+  - The timer: 5–120 minutes in steps of 5, CANCEL (n) in the first 10 seconds, then STOP BAKING
+    with KEEP BAKING. A finished batch pays out, rings the oven and offers a break.
+  - The break: the Pro card shows once, then END BREAK.
+  - Strict focus: Pro only, with the PRO NEEDED card.
+  - A session survives leaving the app and relaunching.
+  - Decorate: the 9 slots, picking, buying with cookies or pies, NOT ENOUGH COOKIES, swapping to
+    an owned piece and TAKE IT OUT.
+  - The pet: renaming, wearing a look and the locked look (SEE IN SHOP).
+  - The shop: NOT ENOUGH PIES leads to the paywall. Buying Pro with the mock shows the thank-you
+    card and hides the banner.
+  - Settings: every row, sample data and reset.
+  - Tried in light and dark, at the largest text size and with Reduce Motion.
+- Known gaps:
+  - There is no music, only short system sounds.
+  - Strict focus can only tell a screen lock from leaving the app when the device has a passcode
+    (`protectedDataWillBecomeUnavailable`). Without one, a lock counts as leaving after the grace
+    period.
+  - Each of the four bought looks has a single portrait. Only Sourdough has the full set of poses
+    (baking, sleepy, burnt and so on), so other looks show the portrait in every state.
