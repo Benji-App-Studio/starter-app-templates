@@ -71,7 +71,6 @@ struct SleepView: View {
                 .padding(.top, Theme.Spacing.hero)
                 .padding(.bottom, Theme.Spacing.xl)
             }
-            .scrollBounceBehavior(.basedOnSize)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 Button(action: startOrStop) {
                     Text(mixer.isPlaying ? "Stop" : "Start")

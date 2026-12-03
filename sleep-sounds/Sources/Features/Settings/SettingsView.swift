@@ -125,7 +125,6 @@ struct SettingsView: View {
             .padding(.top, Theme.Spacing.md)
             .padding(.bottom, Theme.Spacing.section)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .scrollEdgeEffectStyle(.hard, for: .top)
         .background(Theme.background)
         .safeAreaInset(edge: .top, spacing: 0) {
@@ -184,6 +183,7 @@ struct SettingsView: View {
 
     private func resetApp() {
         mixer.clear()
+        mixer.forgetSeed()
         store.resetMock()
         model.reset()
     }

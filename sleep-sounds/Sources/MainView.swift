@@ -5,6 +5,7 @@ import SwiftUI
 struct MainView: View {
     @Environment(AppModel.self) private var model
     @Environment(Mixer.self) private var mixer
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         @Bindable var model = model
@@ -39,6 +40,10 @@ struct MainView: View {
         }
         .onChange(of: model.entitled) { _, entitled in
             if entitled { model.presentsPaywall = false }
+        }
+        // A hold that ran past its timer or 30 minutes ends, so no screen says "paused" about it.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { mixer.endLapsedHold() }
         }
         .task {
             let plan = NightPlanner.plan(for: model.answers)

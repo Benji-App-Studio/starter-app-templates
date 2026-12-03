@@ -79,7 +79,6 @@ struct SaveMixSheet: View {
             .padding(.bottom, Theme.Spacing.xl)
         }
         .scrollDismissesKeyboard(.interactively)
-        .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom) {
             PrimaryButton(title: "Save mix", isEnabled: nameIssue == nil, action: save)
                 .padding(.horizontal, Theme.Spacing.gutter)

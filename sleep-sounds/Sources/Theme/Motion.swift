@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One motion family: `.smooth` springs with no bounce. Nothing overshoots; motion answers an
+/// One motion family: `.smooth` springs that never overshoot. Motion answers an
 /// action and settles. Every caller passes Reduce Motion so movement becomes a plain fade.
 enum Motion {
     /// Root changes: onboarding to paywall to tour to app.
@@ -10,7 +10,7 @@ enum Motion {
     /// Selection and press feedback. Short, so a tap never feels late.
     static let quick = Animation.smooth(duration: 0.22)
     /// Levels and arcs following a value (volume, the loader ring, the reinforcement curve).
-    static let level = Animation.spring(duration: 0.35, bounce: 0)
+    static let level = Animation.smooth(duration: 0.35)
     /// The loader ring and the curve drawing in.
     static let build = Animation.smooth(duration: 2.4)
 

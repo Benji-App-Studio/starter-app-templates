@@ -67,7 +67,6 @@ struct LibraryView: View {
             .padding(.vertical, Theme.Spacing.md)
             .animation(Motion.quick, value: tab)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .background(Theme.background)
         .noticeAlert($notice)
     }

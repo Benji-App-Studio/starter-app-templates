@@ -85,7 +85,6 @@ struct InsightsView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.md)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .background(Theme.background)
     }
 

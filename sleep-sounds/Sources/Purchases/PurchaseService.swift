@@ -11,15 +11,6 @@ struct Plan: Identifiable, Hashable {
     let trialDays: Int?
     let currencyCode: String
 
-    /// Price per week, so a yearly plan can be compared with the weekly one.
-    var pricePerWeek: Decimal {
-        switch id {
-        case .weekly: price
-        case .monthly: price * 12 / 52
-        case .yearly: price / 52
-        }
-    }
-
     /// Price per month, the figure the plan cards lead with.
     var pricePerMonth: Decimal {
         switch id {
@@ -31,10 +22,6 @@ struct Plan: Identifiable, Hashable {
 
     var displayPricePerMonth: String {
         pricePerMonth.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
-    }
-
-    var displayPricePerWeek: String {
-        pricePerWeek.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
     }
 
     /// A stand-in row with the configured shape, shown redacted while real prices load.

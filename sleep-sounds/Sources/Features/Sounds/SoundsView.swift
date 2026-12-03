@@ -38,7 +38,6 @@ struct SoundsView: View {
             .padding(.vertical, Theme.Spacing.md)
             .animation(Motion.quick, value: section)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .background(Theme.background)
     }
 

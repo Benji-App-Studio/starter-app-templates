@@ -18,19 +18,19 @@ struct OnboardingView: View {
     var body: some View {
         ZStack {
             NightBackdrop()
+            // A fresh scroll view per page, so each page opens at its top.
             ScrollView {
                 page
-                    .id(step.id)
-                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
                     .padding(.horizontal, Theme.Spacing.gutter)
                     .padding(.top, Theme.Spacing.md)
                     .padding(.bottom, Theme.Spacing.xl)
             }
-            .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
-            .safeAreaInset(edge: .top, spacing: 0) { topBar }
-            .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
+            .id(step.id)
+            .transition(Motion.stepTransition(reduceMotion: reduceMotion))
         }
+        .safeAreaInset(edge: .top, spacing: 0) { topBar }
+        .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
         .animation(Motion.step, value: index)
         .noticeAlert($notice)
     }
@@ -117,11 +117,9 @@ struct OnboardingView: View {
                     .disabled(store.isWorking)
             }
             HStack(spacing: Theme.Spacing.lg) {
-                Button("Privacy") { openURL(AppConfig.privacyURL) }
-                Button("Terms") { openURL(AppConfig.termsURL) }
+                FooterLink(title: "Privacy") { openURL(AppConfig.privacyURL) }
+                FooterLink(title: "Terms") { openURL(AppConfig.termsURL) }
             }
-            .foregroundStyle(Theme.onSkySecondary)
-            .frame(minHeight: Theme.Size.tapTarget)
         }
         .font(Theme.Typeface.caption)
         .buttonStyle(PressStyle())

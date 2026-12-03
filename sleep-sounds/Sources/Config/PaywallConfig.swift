@@ -6,12 +6,13 @@ enum PaywallConfig {
     static let style: PaywallStyle = .custom
 
     // Page one: pick a plan.
-    static let planHeadline = "Try 7 days free"
-    static let planSubheadline = "of slow, quiet nights, with every sound in the library."
-    static let planReassurance = "Cancel anytime during the trial"
+    static func trialHeadline(days: Int) -> String { "Try \(days) days free" }
+    static let planHeadline = "Every sound, every night"
+    static let planSubheadline = "Slow, quiet nights with the whole library and as many mixes as you like."
+    static let trialReassurance = "Cancel anytime during the trial"
+    static let reassurance = "Cancel anytime in your App Store settings"
 
     // Page two: what is included.
-    static let benefitsHeadline = "Try 7 days free"
     static let benefits: [Benefit] = [
         Benefit(symbol: "checkmark", title: "All 27 sounds", body: "Rain, waves, fire, fans, noise and tones, each at its own level."),
         Benefit(symbol: "checkmark", title: "Mixes made for tonight", body: "Ready-made mixes, and as many of your own as you like."),

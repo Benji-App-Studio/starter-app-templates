@@ -11,7 +11,7 @@ enum SoundLibrary {
         Sound(id: .rainRoof, name: "Rain on roof", category: .water, hue: 0x7C93C9, isFree: true),
         Sound(id: .thunder, name: "Thunder", category: .water, hue: 0x8A86C9),
         Sound(id: .ocean, name: "Ocean", category: .water, hue: 0x4FC3C7, isFree: true),
-        Sound(id: .stream, name: "Stream", category: .water, hue: 0x5BB5D9),
+        Sound(id: .stream, name: "Stream", category: .water, hue: 0x5BB5D9, isFree: true),
         Sound(id: .waterfall, name: "Waterfall", category: .water, hue: 0x6AA9C9),
         Sound(id: .underwater, name: "Underwater", category: .water, hue: 0x3E8FB0),
         Sound(id: .wind, name: "Wind", category: .nature, hue: 0x9AA7D9, isFree: true),

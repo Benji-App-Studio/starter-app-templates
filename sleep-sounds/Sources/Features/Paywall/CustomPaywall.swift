@@ -45,7 +45,7 @@ struct CustomPaywall: View {
                     .background(Theme.skyCard, in: .circle)
                     .accessibilityHidden(true)
                 VStack(spacing: Theme.Spacing.xs) {
-                    Text(PaywallConfig.planHeadline)
+                    Text(trialHeadline)
                         .font(Theme.Typeface.hero)
                         .foregroundStyle(Theme.onSky)
                         .accessibilityAddTraits(.isHeader)
@@ -55,14 +55,13 @@ struct CustomPaywall: View {
                 }
                 .multilineTextAlignment(.center)
                 plans
-                Label(PaywallConfig.planReassurance, systemImage: "checkmark")
+                Label(selectedPlan?.trialDays == nil ? PaywallConfig.reassurance : PaywallConfig.trialReassurance, systemImage: "checkmark")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.onSkySecondary)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.xl)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .top, spacing: 0) { topBar(showsBack: false) }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             footer(title: PaywallConfig.cta, footnote: nil, isPurchasing: false) { showsBenefits = true }
@@ -118,7 +117,6 @@ struct CustomPaywall: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.xl)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .top, spacing: 0) { topBar(showsBack: true) }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             footer(title: purchaseTitle, footnote: priceLine, isPurchasing: store.isWorking && !isRestoring, action: purchase)
@@ -161,7 +159,7 @@ struct CustomPaywall: View {
     }
 
     private var trialHeadline: String {
-        selectedPlan?.trialDays.map { "Try \($0) days free" } ?? "Everything, every night"
+        selectedPlan?.trialDays.map(PaywallConfig.trialHeadline) ?? PaywallConfig.planHeadline
     }
 
     private var purchaseTitle: String {

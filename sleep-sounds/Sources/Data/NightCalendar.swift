@@ -34,9 +34,4 @@ enum NightCalendar {
             return NightBar(night: night, minutes: Int((seconds / 60).rounded()), isTonight: night == tonight, windows: windows)
         }
     }
-
-    /// The clock time `hours` stands for on `night`.
-    static func date(at hours: Double, on night: Date) -> Date {
-        night.addingTimeInterval(hours * 3600)
-    }
 }

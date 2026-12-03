@@ -88,7 +88,7 @@ category. Nightmix uses the category's soft paywall: a 7-day trial on the yearly
   poses from one character sheet, 27 sound icons in one painted style, three night skies and two
   scene covers. 37 images and 32 cut-outs, about $5.45. The prompt log is kept with the references.
 - **Sounds**: all 27 loops are synthesized by `scripts/make-sounds.sh` with ffmpeg (24 s, mono AAC,
-  3 s crossfade), so there is nothing to license. Ten are free: rain, rain on the roof, ocean, wind,
+  3 s crossfade), so there is nothing to license. Ten are free: rain, rain on the roof, stream, ocean, wind,
   white, pink and brown noise, fan and the low drone.
 - **Navigation**: `TabView` with the `Tab` API and `tabViewBottomAccessory` for the mini player. The
   mixer, Profile and timer are sheets; the paywall from a locked sound is a full-screen cover. Root

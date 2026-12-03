@@ -79,11 +79,6 @@ final class Mixer {
         sounds.first { $0.id == id }?.volume
     }
 
-    /// True when `mix` holds the same sounds as the one loaded now.
-    func isCurrent(_ mix: [MixSound]) -> Bool {
-        MixSound.sameSounds(mix, sounds)
-    }
-
     /// Adds a sound at the default level, or takes it out of the mix.
     func toggle(_ id: SoundID) {
         cleared = nil
@@ -124,6 +119,11 @@ final class Mixer {
         if sounds.isEmpty {
             load(plan, timerMinutes: minutes)
         }
+    }
+
+    /// Lets the next `seed` load a plan again, after Reset in development builds.
+    func forgetSeed() {
+        isSeeded = false
     }
 
     /// Replaces the whole mix, e.g. from a saved mix. Keeps playing if it was playing.

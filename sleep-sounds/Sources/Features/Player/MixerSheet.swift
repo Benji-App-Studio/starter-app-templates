@@ -51,7 +51,6 @@ struct MixerSheet: View {
                 .padding(.vertical, Theme.Spacing.md)
                 .animation(Motion.quick, value: mixer.sounds.map(\.id))
             }
-            .scrollBounceBehavior(.basedOnSize)
             panel
         }
         .background(Theme.surface)

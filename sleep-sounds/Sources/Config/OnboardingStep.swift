@@ -22,10 +22,6 @@ struct OnboardingStep: Identifiable, Hashable {
     let body: String
     let kind: Kind
 
-    var question: OnboardingQuestion? {
-        if case .question(let question) = kind { question } else { nil }
-    }
-
     /// Questions show Skip; info pages show the round arrow.
     var isQuestion: Bool {
         switch kind {

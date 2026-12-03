@@ -15,17 +15,16 @@ struct MixerRow: View {
         HStack(spacing: Theme.Spacing.sm) {
             SoundIcon(sound: sound, size: Theme.Size.mixerTile)
                 .overlay(alignment: .topLeading) {
-                    Button("Remove \(sound.name)", systemImage: "xmark") { mixer.toggle(sound.id) }
-                        .labelStyle(.iconOnly)
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(Theme.background)
-                        .frame(width: 20, height: 20)
-                        .background(Theme.ink, in: .circle)
-                        // A 44 pt target around the small badge.
-                        .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                        .contentShape(.rect)
-                        .offset(x: -14, y: -14)
-                        .buttonStyle(PressStyle())
+                    Button { mixer.toggle(sound.id) } label: {
+                        Image(systemName: "xmark")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(Theme.background)
+                            .frame(width: 20, height: 20)
+                            .background(Theme.ink, in: .circle)
+                    }
+                    .buttonStyle(PressStyle())
+                    .offset(x: -14, y: -14)
+                    .accessibilityLabel("Remove \(sound.name)")
                 }
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(sound.name)
