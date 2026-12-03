@@ -3,6 +3,7 @@ import SwiftUI
 /// Picking a habit to add: a "Custom Habit" pill, the category chips, and the presets as pastel rows.
 /// Any choice opens the editor filled in.
 struct NewHabitView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var category: HabitCategory = .popular
@@ -51,7 +52,7 @@ struct NewHabitView: View {
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.section)
-                .animation(Motion.step, value: category)
+                .animation(reduceMotion ? nil : Motion.step, value: category)
             }
             .background(Theme.background)
             .onAppear {
@@ -61,7 +62,7 @@ struct NewHabitView: View {
                 visibleChip = category
             }
             .onChange(of: category) { _, newValue in
-                withAnimation(Motion.step) { visibleChip = newValue }
+                withAnimation(reduceMotion ? nil : Motion.step) { visibleChip = newValue }
             }
             .navigationTitle("New Habit")
             .navigationBarTitleDisplayMode(.inline)

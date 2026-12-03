@@ -4,6 +4,7 @@ import SwiftUI
 /// Today: the filter pill, the week strip, a pastel card per habit due on the chosen day, and the
 /// hidden habits folded away at the bottom. Tapping a card opens the habit page.
 struct HomeView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let addHabit: () -> Void
 
     @Environment(AppModel.self) private var model
@@ -145,6 +146,6 @@ struct HomeView: View {
         }
         .buttonStyle(PressStyle())
         .padding(.top, Theme.Spacing.xs)
-        .animation(Motion.quick, value: showsHidden)
+        .animation(reduceMotion ? nil : Motion.quick, value: showsHidden)
     }
 }

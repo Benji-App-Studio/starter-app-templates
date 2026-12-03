@@ -2,6 +2,7 @@ import SwiftUI
 
 /// A rounded bar filled to `value` (0…1).
 struct ProgressBar: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let value: Double
     var color: Color = Theme.accent
     var height: CGFloat = Theme.Size.progressBar
@@ -18,7 +19,7 @@ struct ProgressBar: View {
                 }
             }
             .clipShape(.capsule)
-            .animation(Motion.fill, value: value)
+            .animation(reduceMotion ? nil : Motion.fill, value: value)
             .accessibilityHidden(true)
     }
 }

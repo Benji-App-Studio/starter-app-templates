@@ -2,6 +2,7 @@ import SwiftUI
 
 /// The Home tips as paged cards with dots, Next and "Don't show again".
 struct CoachMarkSheet: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let finish: () -> Void
 
     @State private var page = 0
@@ -34,7 +35,7 @@ struct CoachMarkSheet: View {
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
-            .animation(Motion.page, value: page)
+            .animation(reduceMotion ? nil : Motion.page, value: page)
 
             HStack(spacing: Theme.Spacing.xs) {
                 ForEach(CoachMark.all.indices, id: \.self) { index in

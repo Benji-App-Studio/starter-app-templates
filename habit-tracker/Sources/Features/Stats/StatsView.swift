@@ -5,6 +5,7 @@ import SwiftUI
 /// Habit stats: "Overall ⌄" or one habit, a strip of habit icons to switch, then the numbers.
 /// Overall shows today's ring, best streaks, perfect days, a month of all habits and eight weeks.
 struct StatsView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(filter: #Predicate<Habit> { !$0.isArchived }, sort: \Habit.sortOrder) private var habits: [Habit]
     @State private var selectedID: UUID?
 
@@ -78,7 +79,7 @@ struct StatsView: View {
                         .trim(from: 0, to: today.scheduled == 0 ? 0 : Double(today.done) / Double(today.scheduled))
                         .stroke(Theme.accent, style: StrokeStyle(lineWidth: Theme.Size.ringStroke, lineCap: .round))
                         .rotationEffect(.degrees(-90))
-                        .animation(Motion.fill, value: today.done)
+                        .animation(reduceMotion ? nil : Motion.fill, value: today.done)
                     Text("\(today.done)/\(today.scheduled)")
                         .font(Theme.Typeface.numeralSmall)
                         .monospacedDigit()
