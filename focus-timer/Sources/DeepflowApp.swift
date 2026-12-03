@@ -4,8 +4,8 @@ import SwiftUI
 @main
 struct DeepflowApp: App {
     @State private var model: AppModel
+    @State private var room: RoomStore
     @State private var store = PurchaseStore(service: PurchaseServiceFactory.make())
-    @State private var preferences: FocusPreferences
     @State private var timer: FocusTimer
     private let container: ModelContainer
 
@@ -17,13 +17,13 @@ struct DeepflowApp: App {
             fatalError("Could not open the session store: \(error)")
         }
         let model = AppModel()
-        let preferences = FocusPreferences(model: model)
+        let room = RoomStore()
         self.container = container
         _model = State(initialValue: model)
-        _preferences = State(initialValue: preferences)
-        // The timer saves finished sessions itself, also when the app comes back after the end time,
-        // so it gets the container's context rather than a view's.
-        _timer = State(initialValue: FocusTimer(context: container.mainContext, preferences: preferences))
+        _room = State(initialValue: room)
+        // The timer pays out finished sessions itself, also when the app comes back after the end
+        // time, so it gets the container's context rather than a view's.
+        _timer = State(initialValue: FocusTimer(context: container.mainContext, room: room, model: model))
         AlertPresenter.shared.install()
     }
 
@@ -31,8 +31,8 @@ struct DeepflowApp: App {
         WindowGroup {
             RootView()
                 .environment(model)
+                .environment(room)
                 .environment(store)
-                .environment(preferences)
                 .environment(timer)
                 .task { await store.start(model: model) }
         }

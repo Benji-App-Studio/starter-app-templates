@@ -1,21 +1,26 @@
 import Foundation
 
+/// Words and plans for Deepflow Pro. The paywall is soft: it is never part of the story, and opens
+/// from the shop's banner, the pie pill, the upsell during a break and a locked setting.
 enum PaywallConfig {
     /// Without a key the custom paywall is always used.
     static let style: PaywallStyle = .custom
-    /// The headline, with the dial length from onboarding.
-    static func headline(minutes: Int) -> String { "Your \(minutes)-minute dial is ready" }
-    static let subheadline = "Start the first session right after this."
-    static let benefits: [Benefit] = [
-        Benefit(symbol: "timer", text: "Unlimited sessions, each with a label"),
-        Benefit(symbol: "calendar", text: "Day and week totals, and a streak"),
-        Benefit(symbol: "bell", text: "An alert when the dial runs out"),
-        Benefit(symbol: "slider.horizontal.3", text: "Your own focus and break lengths"),
+    static let title = "\(AppConfig.name.uppercased()) PRO"
+    static let benefits: [ProBenefit] = [
+        ProBenefit(icon: "icon-pie", title: "BAKE PIES!", detail: "Pies buy the fanciest furniture"),
+        ProBenefit(icon: "icon-cookie", title: "3X COOKIES", detail: "Every focused minute bakes three"),
+        ProBenefit(icon: "icon-decorate", title: "EVERY ROOM PIECE", detail: "Windows, lamps and the cosy bed"),
+        ProBenefit(icon: "icon-settings", title: "STRICT FOCUS", detail: "Leave the app and the batch burns"),
     ]
+    static let choosePlan = "PICK A PLAN"
     static let plans: [PlanConfig] = [
-        PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 2.99),
-        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 29.99, trialDays: 7),
+        PlanConfig(id: .monthly, packageID: "$rc_monthly", title: "MONTHLY", period: "month", mockPrice: 1.99),
+        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "YEARLY", period: "year", mockPrice: 14.99),
+        PlanConfig(id: .lifetime, packageID: "$rc_lifetime", title: "FOREVER", period: "", mockPrice: 29.99),
     ]
     static let defaultPlan: PlanID = .yearly
-    static let footnote = "Cancel any time in your App Store settings. Payment is charged to your Apple ID."
+    static let footnote = "Subscriptions renew until you cancel in your App Store settings. Forever is a one-time purchase."
+    /// The card shown during a break, before the full paywall.
+    static let upsellTitle = "BAKE MORE WITH PRO"
+    static let upsellButton = "GET PRO"
 }
