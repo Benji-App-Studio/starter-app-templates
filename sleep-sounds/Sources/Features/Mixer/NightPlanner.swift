@@ -1,70 +1,34 @@
 import Foundation
 
-/// Turns the onboarding answers into the first mix and timer. The question and option ids here
-/// must match `OnboardingConfig`.
+/// Turns the onboarding answers into the first mix and timer. Uses only free sounds, so the mix
+/// plays whether or not the person subscribed. The ids here must match `OnboardingConfig`.
 enum NightPlanner {
-    private static let startingMixes: [String: [MixSound]] = [
-        "rain": [MixSound(id: .rain, volume: 0.8), MixSound(id: .brownNoise, volume: 0.35)],
-        "steady": [MixSound(id: .pinkNoise, volume: 0.7), MixSound(id: .fan, volume: 0.4)],
-        "deep": [MixSound(id: .brownNoise, volume: 0.8), MixSound(id: .lowDrone, volume: 0.35)],
-        "nature": [MixSound(id: .ocean, volume: 0.8), MixSound(id: .wind, volume: 0.4)],
+    /// The first goal picked decides the base of the mix.
+    private static let mixes: [String: [MixSound]] = [
+        "fall-asleep": [MixSound(id: .rain, volume: 0.8), MixSound(id: .brownNoise, volume: 0.35)],
+        "sleep-all-night": [MixSound(id: .pinkNoise, volume: 0.6), MixSound(id: .fan, volume: 0.45)],
+        "relax": [MixSound(id: .ocean, volume: 0.75), MixSound(id: .wind, volume: 0.35)],
+        "tinnitus": [MixSound(id: .pinkNoise, volume: 0.7), MixSound(id: .rainRoof, volume: 0.4)],
+        "kids": [MixSound(id: .whiteNoise, volume: 0.55), MixSound(id: .fan, volume: 0.4)],
+        "stress": [MixSound(id: .lowDrone, volume: 0.45), MixSound(id: .ocean, volume: 0.6)],
+        "mornings": [MixSound(id: .rain, volume: 0.6), MixSound(id: .wind, volume: 0.3)],
+        "focus": [MixSound(id: .brownNoise, volume: 0.7), MixSound(id: .fan, volume: 0.3)],
     ]
-
-    private static let soundReasons: [String: String] = [
-        "rain": "Rain up front, brown noise underneath to fill the gaps",
-        "steady": "Pink noise for an even room, a fan for texture",
-        "deep": "Brown noise for weight, a drone to round it off",
-        "nature": "Slow ocean swells with wind moving over them",
-    ]
-
-    private static let goalReasons: [String: String] = [
-        "fall-asleep": "A fade-out, so the room is quiet once you are asleep",
-        "stay-asleep": "No timer: it plays softly until morning so a waking moment stays covered",
-        "block-noise": "White noise added to cover traffic and voices",
-        "wind-down": "Soft levels, gentle enough to read or rest to",
-    ]
-
-    /// Minutes of play for each answer, with room beyond the time the person says they need.
-    private static let timers: [String: Int] = [
-        "quick": 30,
-        "half-hour": 45,
-        "hour": 75,
-        "longer": 90,
-    ]
+    /// The order goals are checked in, matching the onboarding list.
+    private static let order = ["fall-asleep", "sleep-all-night", "relax", "tinnitus", "kids", "stress", "mornings", "focus"]
 
     static func plan(for answers: [String: String]) -> NightPlan {
-        let goal = answers["goal"] ?? "fall-asleep"
-        let soundAnswer = answers["sounds"] ?? "rain"
-        let base = startingMixes[soundAnswer] ?? startingMixes["rain"] ?? []
-
-        // Winding down is listening while awake, so the levels sit a quarter lower.
-        var sounds = base.map { sound in
-            goal == "wind-down"
-                ? MixSound(id: sound.id, volume: (sound.volume * 75).rounded() / 100)
-                : sound
+        let goals = Set((answers["goals"] ?? "").split(separator: ",").map(String.init))
+        let first = order.first { goals.contains($0) } ?? "fall-asleep"
+        var sounds = mixes[first] ?? mixes["fall-asleep"] ?? []
+        // Shift workers sleep by day, when the street is loudest: add white noise to mask it.
+        if answers["schedule"] == "shift", !sounds.contains(where: { $0.id == .whiteNoise }) {
+            sounds.append(MixSound(id: .whiteNoise, volume: 0.35))
         }
-        if goal == "block-noise", !sounds.contains(where: { $0.id == .whiteNoise }) {
-            // Masking needs energy in the higher band, which only white noise carries.
-            sounds.append(MixSound(id: .whiteNoise, volume: 0.5))
-        }
-
-        let timerMinutes: Int? = goal == "stay-asleep"
+        // Staying asleep means sound until morning; short sleepers get a longer runway.
+        let timerMinutes: Int? = goals.contains("sleep-all-night")
             ? nil
-            : timers[answers["fallAsleepTime"] ?? ""] ?? 45
-
-        var reasons = [
-            soundReasons[soundAnswer] ?? soundReasons["rain"] ?? "",
-            goalReasons[goal] ?? goalReasons["fall-asleep"] ?? "",
-        ]
-        if let timerMinutes {
-            reasons.append("\(timerMinutes) minutes of play, with room past the time you take to drift off")
-        }
-
-        return NightPlan(
-            sounds: sounds,
-            timerMinutes: timerMinutes,
-            title: SoundLibrary.describe(sounds),
-            reasons: reasons
-        )
+            : (answers["hours"] == "under-5" ? 60 : 45)
+        return NightPlan(sounds: sounds, timerMinutes: timerMinutes)
     }
 }

@@ -11,6 +11,7 @@ struct SettingsLine<Trailing: View>: View {
     /// False when the trailing control carries its own label for VoiceOver (the theme picker).
     var combinesForAccessibility = true
     @ViewBuilder let trailing: Trailing
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
@@ -21,19 +22,27 @@ struct SettingsLine<Trailing: View>: View {
                 .frame(width: Theme.Size.symbolColumn)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text(title)
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(tone)
-                if let detail {
-                    Text(detail)
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.muted)
-                        .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    Text(title)
+                        .font(Theme.Typeface.body)
+                        .foregroundStyle(tone)
+                    if let detail {
+                        Text(detail)
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .accessibilityHidden(!combinesForAccessibility)
+                // At the largest sizes the value moves under the title, so the title keeps the width.
+                if dynamicTypeSize.isAccessibilitySize {
+                    trailing
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityHidden(!combinesForAccessibility)
-            trailing
+            if !dynamicTypeSize.isAccessibilitySize {
+                trailing
+            }
         }
         .padding(.vertical, Theme.Spacing.sm)
         .frame(minHeight: Theme.Size.tapTarget)

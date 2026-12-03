@@ -10,16 +10,17 @@ struct TrialLine: View {
         HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
             Image(systemName: symbol)
                 .font(Theme.Typeface.callout)
-                .foregroundStyle(Theme.muted)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                .foregroundStyle(Theme.onSkySecondary)
                 .frame(width: Theme.Size.symbolColumn)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(title)
                     .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(Theme.onSky)
                 Text(detail)
                     .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.secondary)
+                    .foregroundStyle(Theme.onSkySecondary)
             }
         }
         .accessibilityElement(children: .combine)

@@ -11,6 +11,8 @@ struct SettingsSection<Content: View>: View {
             Text(title)
                 .font(Theme.Typeface.section)
                 .foregroundStyle(Theme.ink)
+                // The expanded face is wide: a size down keeps "Development" on one line.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility4)
                 .accessibilityAddTraits(.isHeader)
             VStack(alignment: .leading, spacing: 0) {
                 Divider().overlay(Theme.hairline)

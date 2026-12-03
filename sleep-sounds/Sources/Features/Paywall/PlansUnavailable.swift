@@ -9,14 +9,14 @@ struct PlansUnavailable: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
             Label("Plans did not load", systemImage: "wifi.exclamationmark")
                 .font(Theme.Typeface.headline)
-                .foregroundStyle(Theme.ink)
+                .foregroundStyle(Theme.onSky)
             Text("Check that you are online, then try again. If it keeps happening, the App Store may be busy.")
                 .font(Theme.Typeface.callout)
-                .foregroundStyle(Theme.secondary)
+                .foregroundStyle(Theme.onSkySecondary)
                 .fixedSize(horizontal: false, vertical: true)
             Button("Try again", action: retry)
                 .font(Theme.Typeface.headline)
-                .foregroundStyle(Theme.accent)
+                .foregroundStyle(Theme.moon)
                 .frame(minHeight: Theme.Size.tapTarget)
                 .contentShape(.rect)
                 .buttonStyle(PressStyle())
@@ -25,10 +25,10 @@ struct PlansUnavailable: View {
         .padding(.horizontal, Theme.Spacing.lg)
         .padding(.top, Theme.Spacing.md)
         .padding(.bottom, Theme.Spacing.xxs)
-        .background(Theme.scrim, in: .rect(cornerRadius: Theme.Radius.control))
+        .background(Theme.skyCard, in: .rect(cornerRadius: Theme.Radius.control))
         .overlay {
             RoundedRectangle(cornerRadius: Theme.Radius.control)
-                .strokeBorder(Theme.hairline, lineWidth: Theme.Stroke.hairline)
+                .strokeBorder(Theme.skyStroke, lineWidth: Theme.Stroke.hairline)
         }
     }
 }

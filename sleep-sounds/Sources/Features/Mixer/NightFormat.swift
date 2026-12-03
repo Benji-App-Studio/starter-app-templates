@@ -50,3 +50,11 @@ enum NightFormat {
         value < 10 ? "0\(value)" : String(value)
     }
 }
+
+extension NightFormat {
+    /// "8h 30m", "8h": a sleep goal.
+    static func goal(_ minutes: Int) -> String {
+        let rest = minutes % 60
+        return rest == 0 ? "\(minutes / 60)h" : "\(minutes / 60)h \(rest)m"
+    }
+}

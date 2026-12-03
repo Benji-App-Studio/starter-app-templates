@@ -19,7 +19,7 @@ struct PaywallFooter: View {
             if let footnote {
                 Text(footnote)
                     .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
+                    .foregroundStyle(Theme.onSkySecondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, Theme.Spacing.sm)
@@ -36,8 +36,8 @@ struct PaywallFooter: View {
             .disabled(isPurchasing || isRestoring)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.top, Theme.Spacing.sm)
-        .background(Theme.background)
+        .padding(.top, Theme.Spacing.lg)
+        .skyFooterFade()
     }
 
     @ViewBuilder private var links: some View {

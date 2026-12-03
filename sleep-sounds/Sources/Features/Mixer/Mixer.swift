@@ -12,7 +12,9 @@ import SwiftData
 @Observable
 final class Mixer {
     /// The sounds in the mix, in the order they were added.
-    private(set) var sounds: [MixSound] = []
+    private(set) var sounds: [MixSound] = [] {
+        didSet { defaults.set(MixSound.encode(sounds), forKey: Keys.sounds) }
+    }
     private(set) var isPlaying = false
     /// Paused by the system (a call, another app, headphones out), not by the person.
     private(set) var isHeld = false
@@ -21,11 +23,18 @@ final class Mixer {
     /// The mix just cleared, until the next change, so it can be put back.
     private(set) var cleared: ClearedMix?
     /// Minutes until the fade-out ends, or nil to play until stopped.
-    private(set) var timerMinutes: Int?
+    private(set) var timerMinutes: Int? {
+        // 0 is stored for "plays until stopped", so a missing key still means "never set".
+        didSet { defaults.set(timerMinutes ?? 0, forKey: Keys.timerMinutes) }
+    }
     /// When the mix falls silent, while playing with a timer.
     private(set) var endsAt: Date?
     /// Seconds left on the timer, while playing with a timer.
     private(set) var remainingSeconds: Int?
+    /// The name the mini player and the mixer sheet show: a curated mix's title or a saved name.
+    var title = NightPlan.title {
+        didSet { defaults.set(title, forKey: Keys.title) }
+    }
 
     /// A stretch shorter than this is a false start, not a night, and is not logged.
     static let minimumLoggedSession: TimeInterval = 60
@@ -45,12 +54,17 @@ final class Mixer {
     @ObservationIgnored private var interruptionObserver: (any NSObjectProtocol)?
     @ObservationIgnored private var routeObserver: (any NSObjectProtocol)?
     @ObservationIgnored private let model: AppModel
+    /// The last mix, so the app opens on what was playing rather than on the onboarding plan.
+    @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let context: ModelContext
 
-    init(model: AppModel, context: ModelContext) {
+    init(model: AppModel, context: ModelContext, defaults: UserDefaults = .standard) {
         self.model = model
         self.context = context
+        // Set before `defaults`, while init is still in its first phase, so it does not overwrite
+        // the last mix's stored timer.
         timerMinutes = model.timerMinutes
+        self.defaults = defaults
         observeInterruptions()
         observeRouteChanges()
     }
@@ -75,11 +89,6 @@ final class Mixer {
 
     func volume(of id: SoundID) -> Double? {
         sounds.first { $0.id == id }?.volume
-    }
-
-    /// True when `mix` holds the same sounds as the one loaded now.
-    func isCurrent(_ mix: [MixSound]) -> Bool {
-        MixSound.sameSounds(mix, sounds)
     }
 
     /// Adds a sound at the default level, or takes it out of the mix.
@@ -115,12 +124,30 @@ final class Mixer {
         }
     }
 
-    /// The first time the mixer opens in this launch, start from the plan onboarding built.
+    /// The first time the mixer opens in this launch: the last mix if there is one, otherwise the
+    /// plan onboarding built.
     func seed(sounds plan: [MixSound], timerMinutes minutes: Int?) {
         guard !isSeeded else { return }
         isSeeded = true
-        if sounds.isEmpty {
+        guard sounds.isEmpty else { return }
+        // An empty last mix (cleared, or onboarding's preview stopped) falls back to the plan.
+        let stored = defaults.data(forKey: Keys.sounds).map(MixSound.decode) ?? []
+        if !stored.isEmpty {
+            let storedTitle = defaults.string(forKey: Keys.title) ?? NightPlan.title
+            let storedMinutes = defaults.integer(forKey: Keys.timerMinutes)
+            load(stored, timerMinutes: storedMinutes > 0 ? storedMinutes : nil)
+            title = storedTitle
+        } else {
             load(plan, timerMinutes: minutes)
+            title = NightPlan.title
+        }
+    }
+
+    /// Lets the next `seed` load the plan again, after Reset in development builds.
+    func forgetSeed() {
+        isSeeded = false
+        for key in [Keys.sounds, Keys.title, Keys.timerMinutes] {
+            defaults.removeObject(forKey: key)
         }
     }
 
@@ -396,5 +423,11 @@ final class Mixer {
             loggedSession = session
         }
         try? context.save()
+    }
+
+    private enum Keys {
+        static let sounds = "mixer.sounds"
+        static let title = "mixer.title"
+        static let timerMinutes = "mixer.timerMinutes"
     }
 }

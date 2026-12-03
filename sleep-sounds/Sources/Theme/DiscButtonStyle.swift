@@ -8,6 +8,8 @@ struct DiscButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
+            // The disc is a fixed size, so its symbol stops growing before it would overflow.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .foregroundStyle(foreground)
             .frame(width: diameter, height: diameter)
             .background(fill, in: .circle)
