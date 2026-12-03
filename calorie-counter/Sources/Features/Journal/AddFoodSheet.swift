@@ -41,9 +41,9 @@ struct AddFoodSheet: View {
                             Button(item.rawValue, systemImage: item.systemImage) { mode = item }
                                 .font(Theme.Typeface.callout.weight(.semibold))
                                 .foregroundStyle(mode == item ? Theme.onButton : Theme.ink)
-                                .padding(.horizontal, Theme.Spacing.sm)
-                                .frame(minHeight: 40)
-                                .background(mode == item ? Theme.button : Theme.surface, in: .capsule)
+                                .buttonStyle(PillButtonStyle(fill: mode == item ? Theme.button : Theme.surface,
+                                                             horizontalPadding: Theme.Spacing.sm))
+                                .accessibilityAddTraits(mode == item ? .isSelected : [])
                         }
                     }
                     .padding(.horizontal, Theme.Spacing.gutter)
@@ -116,12 +116,9 @@ struct AddFoodSheet: View {
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
-                Button("Add \(food.name)", systemImage: "plus.circle.fill") { add(food, servings: 1) }
-                    .labelStyle(.iconOnly)
+                IconButton(title: "Add \(food.name)", systemImage: "plus.circle.fill") { add(food, servings: 1) }
                     .font(.title2)
                     .foregroundStyle(Theme.accent)
-                    .buttonStyle(.borderless)
-                    .frame(width: Theme.Size.target, height: Theme.Size.target)
             }
         }
         .listStyle(.plain)

@@ -17,6 +17,12 @@ struct ProfileHeader: View {
                 Text(model.answers.goal.label)
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.body)
+                if let email = model.answers.values["email"], !email.isEmpty {
+                    Text(email)
+                        .font(Theme.Typeface.footnote)
+                        .foregroundStyle(Theme.muted)
+                        .lineLimit(1)
+                }
                 Text("\(model.dailyTarget) Cal / d")
                     .font(Theme.Typeface.caption.weight(.bold))
                     .foregroundStyle(Theme.ink)
@@ -25,12 +31,9 @@ struct ProfileHeader: View {
                     .background(Theme.surface, in: .capsule)
             }
             Spacer()
-            Button("Settings", systemImage: "gearshape.fill", action: onSettings)
-                .labelStyle(.iconOnly)
+            IconButton(title: "Settings", systemImage: "gearshape.fill", background: Theme.surface, action: onSettings)
                 .font(.title3)
                 .foregroundStyle(Theme.ink)
-                .frame(width: Theme.Size.target, height: Theme.Size.target)
-                .background(Theme.surface, in: .circle)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.vertical, Theme.Spacing.md)

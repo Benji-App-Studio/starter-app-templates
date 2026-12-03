@@ -39,7 +39,7 @@ struct AllPlansSheet: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.xs)
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large])
         .presentationCornerRadius(Theme.Radius.panel)
     }
 }

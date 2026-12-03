@@ -7,6 +7,7 @@ struct MealCard: View {
     let logs: [FoodLog]
     let target: Int
     let onAdd: () -> Void
+    let onEdit: (FoodLog) -> Void
     let onDelete: (FoodLog) -> Void
 
     var body: some View {
@@ -25,28 +26,41 @@ struct MealCard: View {
                         .monospacedDigit()
                 }
                 Spacer()
-                Button("Add to \(meal.label)", systemImage: "plus", action: onAdd)
-                    .labelStyle(.iconOnly)
-                    .font(.body.weight(.bold))
-                    .foregroundStyle(Theme.onButton)
-                    .frame(width: 40, height: 40)
-                    .background(Theme.button, in: .circle)
-                    .frame(width: Theme.Size.target, height: Theme.Size.target)
+                Button(action: onAdd) {
+                    Image(systemName: "plus")
+                        .font(.body.weight(.bold))
+                        .foregroundStyle(Theme.onButton)
+                        .frame(width: 40, height: 40)
+                        .background(Theme.button, in: .circle)
+                        .frame(width: Theme.Size.target, height: Theme.Size.target)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityLabel("Add to \(meal.label)")
             }
             ForEach(logs) { log in
-                HStack {
-                    Text(log.name)
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.body)
-                        .lineLimit(1)
-                    Spacer()
-                    Text("\(log.calories) Cal")
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.muted)
-                        .monospacedDigit()
+                Button { onEdit(log) } label: {
+                    HStack {
+                        Text(log.name)
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.body)
+                            .lineLimit(1)
+                        Spacer()
+                        Text("\(log.calories) Cal")
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.muted)
+                            .monospacedDigit()
+                        Image(systemName: "chevron.right")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Theme.muted)
+                            .accessibilityHidden(true)
+                    }
+                    .padding(.leading, Theme.Size.mealIcon + Theme.Spacing.sm)
+                    .frame(minHeight: Theme.Size.target)
+                    .contentShape(.rect)
                 }
-                .padding(.leading, Theme.Size.mealIcon + Theme.Spacing.sm)
-                .frame(minHeight: 28)
+                .buttonStyle(PressStyle())
+                .accessibilityHint("Change the servings or delete")
                 .contextMenu {
                     Button("Delete", systemImage: "trash", role: .destructive) { onDelete(log) }
                 }

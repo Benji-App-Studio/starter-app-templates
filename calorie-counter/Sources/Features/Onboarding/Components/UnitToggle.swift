@@ -12,10 +12,8 @@ struct UnitToggle: View {
                 Button(options[index]) { selection = index }
                     .font(Theme.Typeface.callout.weight(.semibold))
                     .foregroundStyle(selection == index ? .white : Theme.body)
-                    .padding(.horizontal, Theme.Spacing.sm)
-                    .frame(minWidth: Theme.Size.target, minHeight: Theme.Size.target)
-                    .background(selection == index ? section.color : Theme.surface, in: .capsule)
-                    .buttonStyle(PressStyle())
+                    .buttonStyle(PillButtonStyle(fill: selection == index ? section.color : Theme.surface,
+                                                 horizontalPadding: Theme.Spacing.sm))
                     .accessibilityAddTraits(selection == index ? .isSelected : [])
             }
         }

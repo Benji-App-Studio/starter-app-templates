@@ -22,14 +22,22 @@ struct NotificationPrimer: View {
                         .multilineTextAlignment(.center)
                 }
                 HStack(spacing: 0) {
-                    Button("Later") { model.funnel = .dailyGoal }
-                        .frame(maxWidth: .infinity, minHeight: Theme.Size.button)
-                        .foregroundStyle(Theme.muted)
+                    Button { model.funnel = .dailyGoal } label: {
+                        Text("Later")
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.button)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(PressStyle())
+                    .foregroundStyle(Theme.muted)
                     Divider().frame(height: 32)
-                    Button("OK") { Task { await ask() } }
-                        .frame(maxWidth: .infinity, minHeight: Theme.Size.button)
-                        .foregroundStyle(Theme.accent)
-                        .fontWeight(.bold)
+                    Button { Task { await ask() } } label: {
+                        Text("OK")
+                            .fontWeight(.bold)
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.button)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(PressStyle())
+                    .foregroundStyle(Theme.accent)
                 }
                 .font(Theme.Typeface.button)
                 .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.field))

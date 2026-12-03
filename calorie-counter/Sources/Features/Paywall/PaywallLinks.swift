@@ -12,7 +12,7 @@ struct PaywallLinks: View {
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.muted)
             HStack(spacing: Theme.Spacing.sm) {
-                Button(store.isWorking ? "Restoring…" : "Restore purchase") {
+                Button(store.isRestoring ? "Restoring…" : "Restore purchase") {
                     Task { notice = await store.restore() }
                 }
                 .disabled(store.isWorking)

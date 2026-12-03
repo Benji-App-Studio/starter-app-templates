@@ -6,6 +6,7 @@ struct FeedbackSheet: View {
     let section: QuizSection
     let answers: QuizAnswers
     let onNext: () -> Void
+    @State private var height: CGFloat = 360
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
@@ -29,12 +30,15 @@ struct FeedbackSheet: View {
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.body)
                 .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: Theme.Spacing.sm)
             Button("Next", action: onNext)
                 .buttonStyle(.primary)
+                .padding(.top, Theme.Spacing.sm)
         }
         .padding(Theme.Spacing.lg)
-        .presentationDetents([.medium, .large])
+        .fixedSize(horizontal: false, vertical: true)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+        .frame(maxHeight: .infinity, alignment: .top)
+        .presentationDetents([.height(height), .large])
         .presentationBackground(section.selected)
         .presentationCornerRadius(Theme.Radius.panel)
         .interactiveDismissDisabled()

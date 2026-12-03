@@ -11,7 +11,7 @@ struct WeightSection: View {
 
     var body: some View {
         let answers = model.answers
-        let start = entries.first?.kg ?? answers.weightKg
+        let start = answers.weightKg
         let current = entries.last?.kg ?? answers.weightKg
         VStack(spacing: Theme.Spacing.md) {
             HStack {
@@ -60,10 +60,8 @@ struct WeightSection: View {
                         Text(answers.weightText(entry.kg))
                             .foregroundStyle(Theme.ink)
                             .fontWeight(.semibold)
-                        Button("Delete", systemImage: "trash") { context.delete(entry) }
-                            .labelStyle(.iconOnly)
+                        IconButton(title: "Delete weigh-in", systemImage: "trash") { context.delete(entry) }
                             .foregroundStyle(Theme.over)
-                            .frame(width: Theme.Size.target, height: Theme.Size.target)
                     }
                     .font(Theme.Typeface.body)
                     Divider()

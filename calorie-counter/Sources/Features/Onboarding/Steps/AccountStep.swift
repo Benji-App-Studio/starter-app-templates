@@ -20,7 +20,7 @@ struct AccountStep: View {
                 .frame(maxWidth: .infinity)
             Art("spot-cactus", height: 140)
                 .frame(maxWidth: .infinity)
-            Text("Add an email to your profile so we can reach you about your subscription. It stays on this device.")
+            Text("Add an email to your profile. It stays on this device.")
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.body)
                 .multilineTextAlignment(.center)

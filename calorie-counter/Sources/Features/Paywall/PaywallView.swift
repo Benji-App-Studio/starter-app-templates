@@ -61,11 +61,18 @@ struct PaywallView: View {
         .background(alignment: .top) { Theme.skyTint.frame(height: 420).ignoresSafeArea() }
         .background(Theme.paper.ignoresSafeArea())
         .overlay(alignment: .topTrailing) {
-            Button(onClose == nil ? "Not now" : "Close") { if let onClose { onClose() } else { model.funnel = .wheel } }
-                .font(Theme.Typeface.callout.weight(.semibold))
-                .foregroundStyle(Theme.muted)
-                .frame(minWidth: Theme.Size.target, minHeight: Theme.Size.target)
-                .padding(.trailing, Theme.Spacing.sm)
+            Button { if let onClose { onClose() } else { model.funnel = .wheel } } label: {
+                Text(onClose == nil ? "Not now" : "Close")
+                    .font(Theme.Typeface.callout.weight(.semibold))
+                    .padding(.horizontal, Theme.Spacing.sm)
+                    .frame(minWidth: Theme.Size.target, minHeight: 36)
+                    .background(.ultraThinMaterial, in: .capsule)
+                    .frame(minHeight: Theme.Size.target)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(PressStyle())
+            .foregroundStyle(Theme.muted)
+            .padding(.trailing, Theme.Spacing.sm)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             BottomActionBar(title: store.isWorking ? "Purchasing…" : "Continue", isEnabled: !store.isWorking && !store.plans.isEmpty,

@@ -55,12 +55,16 @@ struct OfferView: View {
         }
         .background(Theme.lilac.ignoresSafeArea())
         .overlay(alignment: .topTrailing) {
-            Button("Close", systemImage: "xmark") { if let onClose { onClose() } else { model.funnel = .notifications } }
-                .labelStyle(.iconOnly)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Theme.muted)
-                .frame(width: Theme.Size.target, height: Theme.Size.target)
-                .padding(.trailing, Theme.Spacing.xs)
+            Button { if let onClose { onClose() } else { model.funnel = .notifications } } label: {
+                Image(systemName: "xmark")
+                    .font(.body.weight(.semibold))
+                    .frame(width: Theme.Size.target, height: Theme.Size.target)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(PressStyle())
+            .foregroundStyle(Theme.muted)
+            .accessibilityLabel("Close")
+            .padding(.trailing, Theme.Spacing.xs)
         }
         .onAppear { model.startOfferIfNeeded() }
         .noticeAlert($notice)

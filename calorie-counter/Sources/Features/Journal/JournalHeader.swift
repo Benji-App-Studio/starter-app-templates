@@ -16,19 +16,18 @@ struct JournalHeader: View {
                 .accessibilityLabel("\(streak) day streak")
             Spacer()
             HStack(spacing: Theme.Spacing.xxs) {
-                Button("Previous day", systemImage: "chevron.left") { day = DayKey.shift(day, by: -1) }
+                IconButton(title: "Previous day", systemImage: "chevron.left") { day = DayKey.shift(day, by: -1) }
                 Text(DayKey.title(for: day))
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
                     .frame(minWidth: 96)
                     .contentTransition(.numericText())
-                Button("Next day", systemImage: "chevron.right") { day = DayKey.shift(day, by: 1) }
+                IconButton(title: "Next day", systemImage: "chevron.right") { day = DayKey.shift(day, by: 1) }
                     .disabled(day >= DayKey.today)
+                    .opacity(day >= DayKey.today ? 0.3 : 1)
             }
-            .labelStyle(.iconOnly)
-            .buttonStyle(.borderless)
             .font(.body.weight(.semibold))
-            .tint(Theme.ink)
+            .foregroundStyle(Theme.ink)
             .frame(minHeight: Theme.Size.target)
             Spacer()
             Color.clear.frame(width: 56, height: 1)

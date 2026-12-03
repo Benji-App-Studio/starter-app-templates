@@ -24,6 +24,7 @@ struct JournalView: View {
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case let .addFood(meal): AddFoodSheet(meal: meal, day: day)
+            case let .editLog(log): LogEditSheet(log: log)
             case .activity: ActivitySheet(day: day)
             case .fasting: FastingSheet().presentationDetents([.large])
             case .diary: DiarySettingsSheet()

@@ -22,10 +22,11 @@ enum QuizNavigator {
         return nil
     }
 
-    /// How far through its section the step is, 0...1, counting only the steps these answers show.
+    /// How far through its section the step is, 0...1. Every step of the section counts, shown or
+    /// skipped, so a follow-up that a "Yes" adds never makes the bar step backwards.
     static func progress(at index: Int, answers: QuizAnswers) -> Double {
         guard let section = steps[index].section else { return 0 }
-        let inSection = steps.indices.filter { steps[$0].section == section && steps[$0].include(answers) }
+        let inSection = steps.indices.filter { steps[$0].section == section }
         guard let position = inSection.firstIndex(of: index), !inSection.isEmpty else { return 0 }
         return Double(position + 1) / Double(inSection.count + 1)
     }

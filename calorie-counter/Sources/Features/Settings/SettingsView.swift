@@ -42,7 +42,7 @@ struct SettingsView: View {
                 Section("Other") {
                     Button("Contact us") { openURL(AppConfig.contactURL) }
                     Button("Rate \(AppConfig.name)") { requestReview() }
-                    ShareLink("Invite friends", item: "I'm tracking my meals with \(AppConfig.name). Join me!")
+                    ShareLink(item: "I'm tracking my meals with \(AppConfig.name). Join me!") { Text("Invite friends") }
                     Button("Terms of use") { openURL(AppConfig.termsURL) }
                     Button("Privacy policy") { openURL(AppConfig.privacyURL) }
                 }

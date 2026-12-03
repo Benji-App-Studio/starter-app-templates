@@ -18,6 +18,12 @@ struct WaterCard: View {
 
     private var glasses: Int { logs.first?.glasses ?? 0 }
 
+    /// A glass is 250 ml. Shown in litres as given, so the locale does not turn it into cubic inches.
+    private func liters(_ count: Int) -> String {
+        Measurement(value: Double(count) * 0.25, unit: UnitVolume.liters)
+            .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...2))))
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             HStack {
@@ -25,13 +31,13 @@ struct WaterCard: View {
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
                 Spacer()
-                Text(Measurement(value: Double(goal) * 0.25, unit: UnitVolume.liters).formatted(.measurement(width: .abbreviated)))
+                Text("\(liters(glasses)) / \(liters(goal))")
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.muted)
-                Button("Water settings", systemImage: "gearshape", action: onSettings)
-                    .labelStyle(.iconOnly)
+                IconButton(title: "Water settings", systemImage: "gearshape", action: onSettings)
                     .foregroundStyle(Theme.muted)
-                    .frame(width: Theme.Size.target, height: Theme.Size.target)
             }
             HStack(spacing: 0) {
                 ForEach(0..<goal, id: \.self) { index in

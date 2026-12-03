@@ -29,11 +29,9 @@ struct OfferCard: View {
                 }
                 .buttonStyle(.plain)
                 .overlay(alignment: .topTrailing) {
-                    Button("Hide offer", systemImage: "xmark") { model.offerCardHidden = true }
-                        .labelStyle(.iconOnly)
+                    IconButton(title: "Hide offer", systemImage: "xmark") { model.offerCardHidden = true }
                         .font(.footnote.weight(.bold))
                         .foregroundStyle(Theme.muted)
-                        .frame(width: Theme.Size.target, height: Theme.Size.target)
                 }
             }
         }

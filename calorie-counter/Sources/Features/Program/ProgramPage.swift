@@ -102,11 +102,9 @@ struct ProgramPage: View {
         }
         .overlay(alignment: .topLeading) {
             if let onClose {
-                Button("Close", systemImage: "xmark", action: onClose)
-                    .labelStyle(.iconOnly)
+                IconButton(title: "Close", systemImage: "xmark", action: onClose)
                     .font(.title3)
                     .foregroundStyle(Theme.muted)
-                    .frame(width: Theme.Size.target, height: Theme.Size.target)
                     .padding(.leading, Theme.Spacing.xs)
             }
         }

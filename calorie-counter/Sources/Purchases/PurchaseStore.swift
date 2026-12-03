@@ -7,6 +7,8 @@ import SwiftUI
 final class PurchaseStore {
     private(set) var plans: [Plan] = []
     private(set) var isWorking = false
+    /// True only while a restore runs, so the link says "Restoring…" then and not during a purchase.
+    private(set) var isRestoring = false
     /// True while plans are being fetched; the paywall shows placeholder rows instead of jumping.
     private(set) var isLoadingPlans = false
     /// True when the store could not be reached; the paywall offers a retry.
@@ -59,7 +61,11 @@ final class PurchaseStore {
     /// Describes the outcome for an alert.
     func restore() async -> Notice {
         isWorking = true
-        defer { isWorking = false }
+        isRestoring = true
+        defer {
+            isWorking = false
+            isRestoring = false
+        }
         do {
             let active = try await service.restore()
             model?.entitled = active

@@ -53,9 +53,8 @@ struct FoodDetailSheet: View {
                                     Button("Unlock") { showsUpsell = true }
                                         .font(Theme.Typeface.callout.weight(.semibold))
                                         .foregroundStyle(Theme.ink)
-                                        .padding(.horizontal, Theme.Spacing.sm)
-                                        .frame(minHeight: 32)
-                                        .background(Theme.sunny, in: .capsule)
+                                        .buttonStyle(PillButtonStyle(fill: Theme.sunny, horizontalPadding: Theme.Spacing.sm,
+                                                                     minHeight: 36))
                                 }
                             }
                             .frame(minHeight: Theme.Size.target)

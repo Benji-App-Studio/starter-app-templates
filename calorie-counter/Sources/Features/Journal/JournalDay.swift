@@ -30,7 +30,8 @@ struct JournalDay: View {
             }
             ForEach(Meal.allCases) { meal in
                 MealCard(meal: meal, logs: logs.filter { $0.meal == meal }, target: model.dailyTarget,
-                         onAdd: { sheet = .addFood(meal) }, onDelete: { context.delete($0) })
+                         onAdd: { sheet = .addFood(meal) }, onEdit: { sheet = .editLog($0) },
+                         onDelete: { context.delete($0) })
             }
             if day == DayKey.today {
                 SeedCard(streak: streak, loggedFood: !logs.isEmpty,
@@ -44,9 +45,7 @@ struct JournalDay: View {
             Button("Customize my diary") { sheet = .diary }
                 .font(Theme.Typeface.callout.weight(.semibold))
                 .foregroundStyle(Theme.ink)
-                .padding(.horizontal, Theme.Spacing.lg)
-                .frame(minHeight: Theme.Size.target)
-                .overlay(Capsule().strokeBorder(Theme.hairline))
+                .buttonStyle(PillButtonStyle(fill: .clear, outline: Theme.hairline, horizontalPadding: Theme.Spacing.lg))
         }
     }
 }
