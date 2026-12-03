@@ -69,9 +69,10 @@ enum LedgerStore {
 
     /// Deletes transactions, accounts and categories, then seeds the starters again.
     static func deleteAll(_ context: ModelContext) throws {
-        try context.delete(model: Entry.self)
-        try context.delete(model: Account.self)
-        try context.delete(model: Category.self)
+        // Batch `delete(model:)` fails on models with relationships, so delete one by one.
+        for entry in try context.fetch(FetchDescriptor<Entry>()) { context.delete(entry) }
+        for account in try context.fetch(FetchDescriptor<Account>()) { context.delete(account) }
+        for category in try context.fetch(FetchDescriptor<Category>()) { context.delete(category) }
         try context.save()
         seedIfNeeded(context)
     }
