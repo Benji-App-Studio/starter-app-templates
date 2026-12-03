@@ -20,6 +20,12 @@ struct MoodsView: View {
         moods.filter { DayMath.daysBetween($0.date, .now) < range.days }
     }
 
+    /// The line shows one point a day, the latest mood logged that day, oldest first.
+    private var daily: [MoodEntry] {
+        var seen = Set<String>()
+        return recent.filter { seen.insert(DayMath.dayKey($0.date)).inserted }.reversed()
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.md) {
@@ -61,7 +67,7 @@ struct MoodsView: View {
                 ForEach(MoodChartRange.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
-            Chart(recent.reversed()) { entry in
+            Chart(daily) { entry in
                 LineMark(x: .value("Day", entry.date, unit: .day), y: .value("Mood", entry.mood.score))
                     .interpolationMethod(.monotone)
                     .foregroundStyle(Theme.accent)
