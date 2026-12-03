@@ -3,38 +3,30 @@ import Foundation
 /// Where the timer is. Persisted, so a session survives the app being closed.
 enum TimerState: Codable, Equatable {
     case idle
-    /// Counting down to `endsAt`. The timer stores the moment the phase ends, never a tick count.
-    case running(ActivePhase, endsAt: Date, notificationID: String?)
-    case paused(ActivePhase, remaining: TimeInterval)
-    /// A focus session just finished and was saved; the break has not started.
-    case done(label: String, minutes: Int, breakMinutes: Int)
+    case running(TimerSession)
+    /// A focus session just finished; its reward is in the wallet and shown on the result card.
+    case finished(minutes: Int, reward: Reward)
+    /// A focus session was stopped early, or strict focus caught the app being left.
+    case failed
 
-    /// Running or paused: the tab bar hides and the screen deepens.
-    var isInSession: Bool {
-        switch self {
-        case .running, .paused: true
-        case .idle, .done: false
-        }
+    var session: TimerSession? {
+        if case .running(let session) = self { session } else { nil }
     }
 
-    var active: ActivePhase? {
-        switch self {
-        case .running(let active, _, _), .paused(let active, _): active
-        case .idle, .done: nil
-        }
-    }
+    var isFocusing: Bool { session?.phase == .focus }
+    var isOnBreak: Bool { session?.phase == .rest }
 
     /// A coarse key for animating between states without reacting to every field.
     var kind: Kind {
         switch self {
         case .idle: .idle
-        case .running(let active, _, _): active.phase == .focus ? .focusing : .resting
-        case .paused: .paused
-        case .done: .done
+        case .running(let session): session.phase == .focus ? .focusing : .resting
+        case .finished: .finished
+        case .failed: .failed
         }
     }
 
     enum Kind: Hashable {
-        case idle, focusing, resting, paused, done
+        case idle, focusing, resting, finished, failed
     }
 }

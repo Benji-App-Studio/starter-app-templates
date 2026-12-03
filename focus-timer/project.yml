@@ -43,8 +43,8 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UIAppFonts:
-          - Unbounded_500Medium.ttf
-          - Unbounded_600SemiBold.ttf
+          - Grandstander-SemiBold.ttf
+          - Grandstander-ExtraBold.ttf
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)

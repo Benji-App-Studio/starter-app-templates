@@ -1,51 +1,36 @@
 import Observation
 import SwiftUI
 
-/// The small persisted state the root view routes on, plus the onboarding answers.
-/// Feature data never goes here; it lives in SwiftData.
+/// The small persisted state the root view routes on. The game lives in `RoomStore`, sessions in
+/// SwiftData.
 @Observable
 final class AppModel {
     enum Stage: Hashable {
-        case onboarding, paywall, app
+        case story, room
     }
 
-    var onboardingDone: Bool { didSet { defaults.set(onboardingDone, forKey: Keys.onboardingDone) } }
-    /// Keyed by the onboarding question id.
-    var answers: [String: String] { didSet { defaults.set(answers, forKey: Keys.answers) } }
-    /// Last known entitlement. Refreshed by `PurchaseStore`.
+    var storyDone: Bool { didSet { defaults.set(storyDone, forKey: Keys.storyDone) } }
+    /// Last known Pro entitlement. Refreshed by `PurchaseStore`.
     var entitled: Bool { didSet { defaults.set(entitled, forKey: Keys.entitled) } }
-    var appearance: Appearance { didSet { defaults.set(appearance.rawValue, forKey: Keys.appearance) } }
 
-    var stage: Stage {
-        if !onboardingDone { return .onboarding }
-        return entitled ? .app : .paywall
-    }
+    var stage: Stage { storyDone ? .room : .story }
 
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        onboardingDone = defaults.bool(forKey: Keys.onboardingDone)
-        answers = defaults.dictionary(forKey: Keys.answers) as? [String: String] ?? [:]
+        storyDone = defaults.bool(forKey: Keys.storyDone)
         entitled = defaults.bool(forKey: Keys.entitled)
-        appearance = Appearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
-    }
-
-    func answer(_ questionID: String) -> String? {
-        answers[questionID]
     }
 
     /// Back to first launch. Used by the development row in Settings.
     func reset() {
-        answers = [:]
         entitled = false
-        onboardingDone = false
+        storyDone = false
     }
 
     private enum Keys {
-        static let onboardingDone = "app.onboardingDone"
-        static let answers = "app.answers"
+        static let storyDone = "app.storyDone"
         static let entitled = "app.entitled"
-        static let appearance = "app.appearance"
     }
 }

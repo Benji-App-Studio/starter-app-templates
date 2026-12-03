@@ -1,35 +1,70 @@
 import SwiftUI
 
-/// Deepflow's tempo: damped and physical, like a well-made timer knob. One curve family (a spring
-/// with zero bounce) and a few durations; nothing overshoots.
+/// Deepflow's tempo: soft and storybook, never springy. One curve family (a critically damped
+/// spring, or `.smooth`) and a few durations; nothing overshoots.
 enum Motion {
-    /// Root changes: onboarding to paywall to app.
-    static let screen = Animation.spring(duration: 0.45, bounce: 0)
-    /// Content changing in place: the next onboarding question, a timer state.
-    static let step = Animation.spring(duration: 0.36, bounce: 0)
-    /// Selection and press feedback.
-    static let quick = Animation.spring(duration: 0.3, bounce: 0)
-    /// The wedge settling on a minute or turning to a new length.
-    static let dial = Animation.spring(duration: 0.42, bounce: 0)
-    /// The screen deepening when a session starts.
-    static let tint = Animation.spring(duration: 0.45, bounce: 0)
-    /// The one build moment: the plan dial winding up from zero.
-    static let build = Animation.spring(duration: 1.2, bounce: 0)
-    /// How long the plan step shows its build before the plan appears.
-    static let buildPause: Duration = .milliseconds(1300)
-    /// How long Undo stays after a session is deleted.
-    static let undoWindow: Duration = .seconds(6)
+    /// Root changes: story to room.
+    static let screen = Animation.spring(duration: 0.35, bounce: 0)
+    /// The next story beat, a card swapping content, a timer state.
+    static let step = Animation.spring(duration: 0.32, bounce: 0)
+    /// Selection and press feedback, a digit rolling.
+    static let quick = Animation.spring(duration: 0.28, bounce: 0)
+    /// A card dropping in over the room.
+    static let card = Animation.spring(duration: 0.35, bounce: 0)
+    /// The reward counting up on the result card.
+    static let count = Animation.smooth(duration: 0.35)
+    /// The room dimming when a session starts. Longer on purpose: an ambient change, not feedback.
+    static let tint = Animation.smooth(duration: 0.6)
+    /// The pet's idle breathing: a slow, endless rise and fall.
+    static let breathe = Animation.easeInOut(duration: 1.8).repeatForever(autoreverses: true)
+    /// Letters typing into a speech bubble.
+    static let typeInterval: Duration = .milliseconds(22)
+    static let toastStay: Duration = .seconds(2.2)
+    /// The reward waits for its card to land before counting up.
+    static let countDelay: Duration = .milliseconds(250)
 
-    /// How far new content rises as it fades in (the design limit is 12 pt).
+    /// How far new content rises as it fades in.
     static let rise: CGFloat = 10
+    /// How far a card drops from as it appears.
+    static let drop: CGFloat = 28
+    /// How far the pet rises while breathing.
+    static let breath: CGFloat = 4
+    /// The size decorate markers grow from.
+    static let markerFrom: CGFloat = 0.6
+    /// The size furniture settles from when placed.
+    static let placeFrom: CGFloat = 0.9
+    /// How far the next pet look slides in from.
+    static let slide: CGFloat = 40
+    /// The size the lock badge grows from.
+    static let badgeFrom: CGFloat = 0.8
 
-    /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
+    /// New content rises a few points as it fades in; old content only fades.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
         reduceMotion
             ? .opacity
+            : .asymmetric(insertion: .opacity.combined(with: .offset(y: rise)), removal: .opacity)
+    }
+
+    /// Cards drop in from a little above and fade; with Reduce Motion they only fade.
+    static func cardTransition(reduceMotion: Bool) -> AnyTransition {
+        reduceMotion
+            ? .opacity
             : .asymmetric(
-                insertion: .opacity.combined(with: .offset(y: rise)),
-                removal: .opacity
+                insertion: .opacity.combined(with: .offset(y: -drop)).combined(with: .scale(scale: 0.96)),
+                removal: .opacity.combined(with: .scale(scale: 0.98))
             )
+    }
+
+    /// Something that grows into place from `scale`, about its own centre; a fade with Reduce Motion.
+    static func popTransition(from scale: CGFloat, reduceMotion: Bool) -> AnyTransition {
+        reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: scale))
+    }
+
+    /// The next look slides in from the side of the arrow pressed; the old one only fades, so a
+    /// quick reversal never sends it the wrong way. A fade with Reduce Motion.
+    static func carouselTransition(forward: Bool, reduceMotion: Bool) -> AnyTransition {
+        reduceMotion
+            ? .opacity
+            : .asymmetric(insertion: .opacity.combined(with: .offset(x: forward ? slide : -slide)), removal: .opacity)
     }
 }

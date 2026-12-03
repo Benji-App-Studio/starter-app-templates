@@ -5,7 +5,7 @@ struct PlanConfig: Sendable {
     /// RevenueCat package identifier inside the default offering.
     let packageID: String
     let title: String
-    /// Shown per period, e.g. "week" or "year".
+    /// Shown per period, e.g. "month" or "year". Empty for a one-time purchase.
     let period: String
     /// Price used by the mock purchase when no RevenueCat key is set.
     let mockPrice: Decimal
