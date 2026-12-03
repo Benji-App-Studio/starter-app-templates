@@ -55,6 +55,7 @@ struct SettingsView: View {
                 Section("Development") {
                     Button("Load sample data") { loadSample() }
                     Button("Reset to first launch", role: .destructive) {
+                        try? SampleData.deleteAll(in: context)
                         store.resetMock()
                         model.reset()
                         dismiss()

@@ -52,10 +52,11 @@ $20.99 (75% off the yearly price).
 
 - **Journal**: blush header with the streak and "< Today >" switcher; Eaten · ring (Cal left or
   over) · Burned; carbs, protein and fat bars; the offer card while its timer runs (dismissible);
-  Breakfast, Lunch, Dinner and Snacks cards with their foods and a "+"; Berry's seed with today's
+  Breakfast, Lunch, Dinner and Snacks cards with their foods and a "+" (tap a food to change its
+  servings or delete it); Berry's seed with today's
   three quests (log a meal, drink water, add an activity), growing through five stages with the
   streak; the fasting card when fasting is on; activities with "Add an activity"; the water
-  challenge (tap glasses, "Bravo!" at the goal); "Customize my diary".
+  challenge (tap glasses, shown in litres, "Bravo!" at the goal); "Customize my diary".
 - **Add food** (sheet): mint header and Search / Quick Add / My foods chips.
   Search covers the built-in list; My foods is what you logged before; Quick Add takes a name and
   calories. Food detail has a servings stepper, live calories, macro rings and micronutrients behind
