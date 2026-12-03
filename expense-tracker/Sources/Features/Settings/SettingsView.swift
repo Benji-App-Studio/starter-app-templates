@@ -68,6 +68,7 @@ struct SettingsView: View {
                             Picker("Default account", selection: $model.defaultAccountID) {
                                 ForEach(accounts) { Text($0.name).tag(Optional($0.id.uuidString)) }
                             }
+                            .onAppear(perform: settleDefaultAccount)
                         }
                         SettingsRow(symbol: "checkmark.circle", title: "Paid by default") {
                             Toggle("Paid by default", isOn: $model.paidByDefault).labelsHidden()
@@ -211,5 +212,12 @@ struct SettingsView: View {
         }
         store.resetMock()
         model.reset()
+    }
+
+    /// The picker needs a real account to show; fall back to the first one when none is chosen
+    /// or the chosen one was deleted.
+    private func settleDefaultAccount() {
+        guard !accounts.contains(where: { $0.id.uuidString == model.defaultAccountID }) else { return }
+        model.defaultAccountID = accounts.first?.id.uuidString
     }
 }

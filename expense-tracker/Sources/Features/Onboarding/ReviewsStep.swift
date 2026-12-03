@@ -33,17 +33,19 @@ struct ReviewsStep: View {
                 }
                 .scrollIndicators(.hidden)
             } else {
-                TimelineView(.animation) { timeline in
-                    let travelled = timeline.date.timeIntervalSince(start) * Motion.reviewDrift
-                    let offset = columnHeight > 0 ? travelled.truncatingRemainder(dividingBy: columnHeight) : 0
-                    VStack(spacing: Theme.Spacing.sm) {
-                        column
-                        column
+                Color.clear
+                    .overlay(alignment: .top) {
+                        TimelineView(.animation) { timeline in
+                            let travelled = timeline.date.timeIntervalSince(start) * Motion.reviewDrift
+                            let offset = columnHeight > 0 ? travelled.truncatingRemainder(dividingBy: columnHeight) : 0
+                            VStack(spacing: Theme.Spacing.sm) {
+                                column
+                                column
+                            }
+                            .offset(y: -offset)
+                        }
                     }
-                    .offset(y: -offset)
-                }
-                .frame(maxHeight: .infinity, alignment: .top)
-                .clipped()
+                    .clipped()
                 .mask {
                     LinearGradient(stops: [.init(color: .black, location: 0.8), .init(color: .clear, location: 1)],
                                    startPoint: .top, endPoint: .bottom)

@@ -6,12 +6,13 @@ struct GuideTile: View {
 
     var body: some View {
         ZStack {
-            Image("WashTile")
+            Image(decorative: "WashTile")
                 .resizable()
                 .foregroundStyle(Theme.color(guide.colorIndex).opacity(0.35))
             ScriptTitle(guide.title, font: Theme.Typeface.scriptSmall)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, Theme.Spacing.xs)
+                .minimumScaleFactor(0.6)
+                .padding(.horizontal, Theme.Spacing.lg)
         }
         .frame(maxWidth: .infinity)
         .frame(height: 104)

@@ -4,7 +4,7 @@ import SwiftUI
 struct WelcomeStep: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            Image("Sprig")
+            Image(decorative: "Sprig")
                 .resizable()
                 .scaledToFit()
                 .frame(height: Theme.Size.sprig)

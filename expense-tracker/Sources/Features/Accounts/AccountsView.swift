@@ -49,7 +49,8 @@ struct AccountsView: View {
             Button("Create new account", action: create)
                 .buttonStyle(.solid)
                 .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.sm)
+                .padding(.top, Theme.Spacing.xs)
+                .padding(.bottom, Theme.Spacing.md)
         }
         .paperBackground()
         .sheet(item: $editing) { AccountEditor(account: $0) }

@@ -3,7 +3,7 @@ import SwiftUI
 /// The textured paper every screen sits on, tiled so it never stretches.
 struct PaperBackground: View {
     var body: some View {
-        Image("Paper")
+        Image(decorative: "Paper")
             .resizable(resizingMode: .tile)
             .background(Theme.paper)
             .ignoresSafeArea()

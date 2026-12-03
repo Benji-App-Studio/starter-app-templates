@@ -33,5 +33,6 @@ struct PeriodNavigator: View {
         .buttonStyle(PressStyle())
         .foregroundStyle(Theme.ink)
         .font(Theme.Typeface.nav)
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 }

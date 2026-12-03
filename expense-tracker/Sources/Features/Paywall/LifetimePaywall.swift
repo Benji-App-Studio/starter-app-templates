@@ -59,7 +59,7 @@ struct LifetimePaywall: View {
             .padding(.top, Theme.Spacing.sm)
         }
         .background(alignment: .topTrailing) {
-            Image("Wash")
+            Image(decorative: "Wash")
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(Theme.accent.opacity(0.45))
@@ -86,7 +86,7 @@ struct LifetimePaywall: View {
 
     private var hero: some View {
         VStack(spacing: Theme.Spacing.sm) {
-            Image("Heart")
+            Image(decorative: "Heart")
                 .resizable()
                 .scaledToFit()
                 .frame(height: 120)

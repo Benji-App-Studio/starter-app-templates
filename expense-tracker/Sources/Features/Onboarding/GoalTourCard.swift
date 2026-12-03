@@ -28,10 +28,9 @@ struct GoalTourCard: View {
             HStack {
                 Text(model.money(start))
                 Spacer()
-                Text(fraction, format: .percent.precision(.fractionLength(0)))
-                Spacer()
                 Text(model.money(goal))
             }
+            .overlay { Text(fraction, format: .percent.precision(.fractionLength(0))) }
             .font(Theme.Typeface.footnote.monospacedDigit())
             .foregroundStyle(Theme.secondary)
         }

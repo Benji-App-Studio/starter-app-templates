@@ -14,6 +14,8 @@ struct NavTitle: View {
             .tracking(Theme.tracking)
             .foregroundStyle(Theme.ink)
             .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
             .accessibilityAddTraits(.isHeader)
     }
 }

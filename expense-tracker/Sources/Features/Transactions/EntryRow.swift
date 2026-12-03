@@ -7,6 +7,7 @@ struct EntryRow: View {
     @Environment(\.modelContext) private var context
     let entry: Entry
     let open: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
@@ -17,27 +18,35 @@ struct EntryRow: View {
                     } else {
                         CategoryDisc(symbol: entry.category?.symbol ?? "tag", colorIndex: entry.category?.colorIndex ?? 7)
                     }
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(entry.title)
-                            .font(Theme.Typeface.body)
-                            .foregroundStyle(Theme.ink)
-                            .lineLimit(1)
-                        HStack(spacing: Theme.Spacing.xxs) {
-                            Text(subtitle)
-                            if entry.repeatRule != .never {
-                                Image(systemName: "repeat")
-                                    .accessibilityLabel("Repeats \(entry.repeatRule.title.lowercased())")
+                    let stacks = typeSize.isAccessibilitySize
+                    let layout = stacks
+                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+                        : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+                    layout {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(entry.title)
+                                .font(Theme.Typeface.body)
+                                .foregroundStyle(Theme.ink)
+                                .lineLimit(stacks ? 2 : 1)
+                            HStack(spacing: Theme.Spacing.xxs) {
+                                Text(subtitle)
+                                if entry.repeatRule != .never {
+                                    Image(systemName: "repeat")
+                                        .accessibilityLabel("Repeats \(entry.repeatRule.title.lowercased())")
+                                }
                             }
+                            .font(Theme.Typeface.footnote)
+                            .foregroundStyle(Theme.secondary)
+                            .lineLimit(1)
                         }
-                        .font(Theme.Typeface.footnote)
-                        .foregroundStyle(Theme.secondary)
-                        .lineLimit(1)
+                        if !stacks { Spacer(minLength: Theme.Spacing.xs) }
+                        Text(amountText)
+                            .font(Theme.Typeface.callout.monospacedDigit())
+                            .foregroundStyle(amountColor)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
                     }
-                    Spacer(minLength: Theme.Spacing.xs)
-                    Text(amountText)
-                        .font(Theme.Typeface.callout.monospacedDigit())
-                        .foregroundStyle(amountColor)
-                        .lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .frame(minHeight: Theme.Size.row)
                 .contentShape(.rect)

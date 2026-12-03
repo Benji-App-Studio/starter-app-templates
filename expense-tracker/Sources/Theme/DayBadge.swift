@@ -7,7 +7,7 @@ struct DayBadge: View {
 
     var body: some View {
         ZStack {
-            Image("WashBlot")
+            Image(decorative: "WashBlot")
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(Theme.color(colorIndex).opacity(0.55))

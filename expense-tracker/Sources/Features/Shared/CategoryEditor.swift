@@ -24,7 +24,7 @@ struct CategoryEditor: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                     ZStack {
-                        Image("WashBlot")
+                        Image(decorative: "WashBlot")
                             .resizable()
                             .scaledToFit()
                             .foregroundStyle(Theme.color(colorIndex).opacity(0.6))
@@ -55,7 +55,7 @@ struct CategoryEditor: View {
                     HStack(spacing: 0) {
                         ForEach(Theme.categoryColors.indices, id: \.self) { index in
                             Button { colorIndex = index } label: {
-                                Image("WashBlot")
+                                Image(decorative: "WashBlot")
                                     .resizable()
                                     .scaledToFit()
                                     .foregroundStyle(Theme.color(index))

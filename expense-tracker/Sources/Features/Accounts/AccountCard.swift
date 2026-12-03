@@ -38,10 +38,9 @@ struct AccountCard: View {
                 HStack {
                     Text(model.money(account.type.group == .debt ? -goal : 0))
                     Spacer()
-                    Text(progress, format: .percent.precision(.fractionLength(0)))
-                    Spacer()
                     Text(model.money(account.type.group == .debt ? 0 : goal))
                 }
+                .overlay { Text(progress, format: .percent.precision(.fractionLength(0))) }
                 .font(Theme.Typeface.footnote.monospacedDigit())
                 .foregroundStyle(Theme.secondary)
             }

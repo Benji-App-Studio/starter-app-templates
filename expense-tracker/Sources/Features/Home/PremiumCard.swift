@@ -11,7 +11,7 @@ struct PremiumCard: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xs) {
-            Image("Heart")
+            Image(decorative: "Heart")
                 .resizable()
                 .scaledToFit()
                 .frame(height: 64)
@@ -42,12 +42,13 @@ struct PremiumCard: View {
         .frame(maxWidth: .infinity)
         .padding(Theme.Spacing.md)
         .background(alignment: .topTrailing) {
-            Image("Wash")
+            Image(decorative: "Wash")
                 .resizable()
                 .scaledToFit()
                 .scaleEffect(x: -1)
                 .foregroundStyle(Theme.accent.opacity(0.3))
                 .frame(width: 220)
+                .offset(x: 28, y: -12)
                 .accessibilityHidden(true)
         }
         .background(Theme.card)

@@ -24,6 +24,8 @@ struct DayGroup: View {
                 Text(model.money(net, signed: true))
                     .font(Theme.Typeface.footnote.monospacedDigit())
                     .foregroundStyle(Theme.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
