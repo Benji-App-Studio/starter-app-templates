@@ -40,11 +40,14 @@ struct OnboardingHeader: View {
             }
 
             if let skip {
-                Button("Skip", action: skip)
-                    .font(Theme.Typeface.label)
-                    .foregroundStyle(Theme.secondary)
-                    .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
-                    .buttonStyle(PressStyle())
+                Button(action: skip) {
+                    Text("Skip")
+                        .font(Theme.Typeface.label)
+                        .foregroundStyle(Theme.secondary)
+                        .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(PressStyle())
             } else {
                 Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
             }

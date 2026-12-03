@@ -64,7 +64,9 @@ enum SampleData {
         }
 
         for offset in 0..<28 where noise(Double(offset) * 7.3) < 0.8 {
-            let date = DayMath.calendar.date(byAdding: .hour, value: 20, to: DayMath.addDays(today, -offset)) ?? today
+            // Evening check-ins, except that today's never sits later than now.
+            let evening = DayMath.calendar.date(byAdding: .hour, value: 20, to: DayMath.addDays(today, -offset)) ?? today
+            let date = min(evening, .now)
             let mood = moods[offset % moods.count]
             let feelings = [MoodConfig.feelings[offset % 6]]
             let impacts = [MoodConfig.impacts[offset % MoodConfig.impacts.count]]

@@ -51,11 +51,14 @@ struct CoachMarkSheet: View {
                 PrimaryButton(title: isLast ? "Got it" : "Next") {
                     if isLast { finish() } else { page += 1 }
                 }
-                Button("Don't show again", action: finish)
-                    .font(Theme.Typeface.label)
-                    .foregroundStyle(Theme.secondary)
-                    .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
-                    .buttonStyle(PressStyle())
+                Button(action: finish) {
+                    Text("Don't show again")
+                        .font(Theme.Typeface.label)
+                        .foregroundStyle(Theme.secondary)
+                        .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(PressStyle())
             }
             .padding(.horizontal, Theme.Spacing.gutter)
         }

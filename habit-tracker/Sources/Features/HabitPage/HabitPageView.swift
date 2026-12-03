@@ -46,7 +46,7 @@ struct HabitPageView: View {
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.section)
+            .padding(.bottom, Theme.Size.moodButton + Theme.Spacing.xxl)
         }
         .scrollIndicators(.hidden)
         .scrollDismissesKeyboard(.interactively)

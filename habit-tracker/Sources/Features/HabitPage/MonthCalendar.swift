@@ -37,7 +37,7 @@ struct MonthCalendar: View {
     private var header: some View {
         HStack {
             Button { page(-1) } label: {
-                Image(systemName: "chevron.left").frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                Image(systemName: "chevron.left").frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget).contentShape(.rect)
             }
             .accessibilityLabel("Previous month")
             Spacer()
@@ -46,7 +46,7 @@ struct MonthCalendar: View {
                 .foregroundStyle(Theme.ink)
             Spacer()
             Button { page(1) } label: {
-                Image(systemName: "chevron.right").frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                Image(systemName: "chevron.right").frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget).contentShape(.rect)
             }
             .accessibilityLabel("Next month")
             .disabled(DayMath.daysBetween(.now, month) > 0)
@@ -60,7 +60,8 @@ struct MonthCalendar: View {
         let value = DayMath.daysBetween(date, .now) >= 0 ? level(date) : nil
         let size = compact ? Theme.Size.yearCell + Theme.Spacing.xxs : Theme.Size.calendarCell
         return ZStack {
-            Circle().fill(value.map { $0 >= 1 ? color.solid : ($0 > 0 ? color.fill : color.tint) } ?? .clear)
+            // Compact cards keep a faint dot for every day, so a month never looks empty.
+            Circle().fill(value.map { $0 >= 1 ? color.solid : ($0 > 0 ? color.fill : color.tint) } ?? (compact ? Theme.track : .clear))
             if !compact {
                 Text(date.formatted(.dateTime.day()))
                     .font(Theme.Typeface.caption)
@@ -71,7 +72,8 @@ struct MonthCalendar: View {
         .frame(width: size, height: size)
         .accessibilityElement()
         .accessibilityLabel(date.formatted(date: .abbreviated, time: .omitted))
-        .accessibilityValue(value.map { $0 >= 1 ? "Done" : "Not done" } ?? "Not due")
+        .accessibilityValue(value.map { $0 >= 1 ? "Done" : "Not done" } ?? (date > .now ? "Upcoming" : "Not due"))
+        .accessibilityHidden(compact)
     }
 
     private func page(_ delta: Int) {

@@ -47,19 +47,24 @@ struct CustomPaywall: View {
             LinearGradient(colors: [Theme.wash, Theme.background], startPoint: .top, endPoint: .center)
                 .ignoresSafeArea()
         }
-        .overlay(alignment: .topLeading) {
-            Button(action: onClose) {
-                Image(systemName: "xmark")
-                    .font(Theme.Typeface.captionStrong)
-                    .foregroundStyle(Theme.secondary)
-                    .frame(width: Theme.Size.cardButton - Theme.Spacing.xs, height: Theme.Size.cardButton - Theme.Spacing.xs)
-                    .background(Theme.surface.opacity(0.8), in: .circle)
-                    .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                    .contentShape(.rect)
+        // The X sits in a bar on the wash, so scrolled content never runs under the clock.
+        .safeAreaInset(edge: .top, spacing: 0) {
+            HStack {
+                Button(action: onClose) {
+                    Image(systemName: "xmark")
+                        .font(Theme.Typeface.captionStrong)
+                        .foregroundStyle(Theme.secondary)
+                        .frame(width: Theme.Size.cardButton - Theme.Spacing.xs, height: Theme.Size.cardButton - Theme.Spacing.xs)
+                        .background(Theme.surface.opacity(0.8), in: .circle)
+                        .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityLabel("Close")
+                Spacer()
             }
-            .buttonStyle(PressStyle())
             .padding(.leading, Theme.Spacing.xs)
-            .accessibilityLabel("Close")
+            .background(Theme.wash)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { cta }
         .sensoryFeedback(.selection, trigger: selected)
@@ -88,7 +93,6 @@ struct CustomPaywall: View {
                 .foregroundStyle(Theme.secondary)
                 .multilineTextAlignment(.center)
         }
-        .padding(.top, Theme.Spacing.xxl)
     }
 
     private var proof: some View {
@@ -110,17 +114,27 @@ struct CustomPaywall: View {
 
     private var links: some View {
         HStack(spacing: Theme.Spacing.xs) {
-            Button("Restore") { Task { notice = await store.restore() } }
+            link("Restore") { Task { notice = await store.restore() } }
             Text("·").foregroundStyle(Theme.muted)
-            Button("Terms") { openURL(AppConfig.termsURL) }
+            link("Terms") { openURL(AppConfig.termsURL) }
             Text("·").foregroundStyle(Theme.muted)
-            Button("Privacy") { openURL(AppConfig.privacyURL) }
+            link("Privacy") { openURL(AppConfig.privacyURL) }
         }
         .font(Theme.Typeface.caption)
         .foregroundStyle(Theme.secondary)
         .buttonStyle(PressStyle())
         .frame(minHeight: Theme.Size.tapTarget)
         .disabled(store.isWorking)
+    }
+
+    /// A small text link with a full 44 pt target.
+    private func link(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .padding(.horizontal, Theme.Spacing.xs)
+                .frame(minHeight: Theme.Size.tapTarget)
+                .contentShape(.rect)
+        }
     }
 
     private var cta: some View {

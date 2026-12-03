@@ -65,8 +65,11 @@ struct MoodsView: View {
                 LineMark(x: .value("Day", entry.date, unit: .day), y: .value("Mood", entry.mood.score))
                     .interpolationMethod(.monotone)
                     .foregroundStyle(Theme.accent)
+                    .accessibilityHidden(true)
                 PointMark(x: .value("Day", entry.date, unit: .day), y: .value("Mood", entry.mood.score))
                     .foregroundStyle(entry.mood.color)
+                    .accessibilityLabel(entry.date.formatted(date: .abbreviated, time: .omitted))
+                    .accessibilityValue(entry.mood.title)
             }
             .chartYScale(domain: 0...1)
             .chartYAxis {
@@ -88,6 +91,8 @@ struct MoodsView: View {
             Chart(counts, id: \.0) { item in
                 SectorMark(angle: .value("Count", item.1), innerRadius: .ratio(0.6), angularInset: 2)
                     .foregroundStyle(item.0.color)
+                    .accessibilityLabel(item.0.title)
+                    .accessibilityValue("\(item.1)")
             }
             .frame(width: Theme.Size.donut, height: Theme.Size.donut)
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
@@ -131,8 +136,10 @@ struct MoodsView: View {
                             .font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
                     }
                     Spacer(minLength: 0)
-                    if let tag = (entry.feelings + entry.impacts).first {
-                        Text(tag)
+                    let tags = entry.feelings + entry.impacts
+                    if let tag = tags.first {
+                        // The first reason, and how many more were picked.
+                        Text(tags.count > 1 ? "\(tag) +\(tags.count - 1)" : tag)
                             .font(Theme.Typeface.micro)
                             .foregroundStyle(Theme.accent)
                             .padding(.horizontal, Theme.Spacing.xs)

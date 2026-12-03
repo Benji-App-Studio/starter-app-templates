@@ -73,7 +73,7 @@ struct WeeklyReport: View {
     private var rangePill: some View {
         HStack {
             Button { weekOffset -= 1 } label: {
-                Image(systemName: "chevron.left").frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                Image(systemName: "chevron.left").frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget).contentShape(.rect)
             }
             .accessibilityLabel("Previous week")
             Spacer()
@@ -82,7 +82,7 @@ struct WeeklyReport: View {
                 .monospacedDigit()
             Spacer()
             Button { weekOffset += 1 } label: {
-                Image(systemName: "chevron.right").frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                Image(systemName: "chevron.right").frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget).contentShape(.rect)
             }
             .accessibilityLabel("Next week")
             .disabled(weekOffset >= 0)

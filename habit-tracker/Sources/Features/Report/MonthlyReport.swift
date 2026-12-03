@@ -16,6 +16,7 @@ struct MonthlyReport: View {
                 let record = habit.record
                 let tally = StreakMath.tally(record, from: start, to: .now, today: .now)
                 let stats = StreakMath.stats(for: record, today: .now)
+                let rate = tally.scheduled == 0 ? nil : tally.done * 100 / tally.scheduled
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     HStack(spacing: Theme.Spacing.xs) {
                         Image(habit.icon).resizable().scaledToFit()
@@ -26,7 +27,7 @@ struct MonthlyReport: View {
                         StreakMath.isDone(record, on: date) ? 1 : (StreakMath.isScheduled(record, on: date) ? 0 : nil)
                     }
                     HStack {
-                        Text(tally.scheduled == 0 ? "0%" : "\(tally.done * 100 / tally.scheduled)%")
+                        Text(rate.map { "\($0)%" } ?? "–")
                             .font(Theme.Typeface.bodyStrong).foregroundStyle(habit.color.solid)
                         Spacer()
                         Image("flame").resizable().scaledToFit().frame(width: Theme.Size.flame, height: Theme.Size.flame)
@@ -35,6 +36,9 @@ struct MonthlyReport: View {
                     .monospacedDigit()
                 }
                 .card(padding: Theme.Spacing.sm)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(habit.name)
+                .accessibilityValue("\(rate.map { "\($0) percent this month" } ?? "Nothing due yet"), \(stats.currentStreak) day streak")
             }
         }
     }

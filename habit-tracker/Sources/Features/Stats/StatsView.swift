@@ -115,6 +115,8 @@ struct StatsView: View {
                     )
                     .foregroundStyle(Theme.accent)
                     .clipShape(.rect(cornerRadius: Theme.Radius.chip))
+                    .accessibilityLabel("Week of \(week.start.formatted(.dateTime.month(.abbreviated).day()))")
+                    .accessibilityValue(week.rate.map { "\(Int(($0 * 100).rounded())) percent done" } ?? "Nothing due")
                 }
                 .chartYScale(domain: 0...100)
                 .chartYAxis { AxisMarks(values: [0, 50, 100]) { AxisGridLine(); AxisValueLabel("\($0.as(Int.self) ?? 0)%") } }

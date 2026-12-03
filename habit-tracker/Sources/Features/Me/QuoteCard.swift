@@ -5,11 +5,16 @@ struct QuoteCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             Text("Daily Quote").font(Theme.Typeface.heading).foregroundStyle(Theme.ink)
-            Image("quote-hills")
-                .resizable()
-                .scaledToFill()
+            // A clear frame sets the size so the filled art cannot widen the card past the screen.
+            Color.clear
                 .frame(height: Theme.Size.illustrationSmall)
                 .frame(maxWidth: .infinity)
+                .background {
+                    Image("quote-hills")
+                        .resizable()
+                        .scaledToFill()
+                        .accessibilityHidden(true)
+                }
                 .clipShape(.rect(cornerRadius: Theme.Radius.control))
                 .overlay(alignment: .bottomLeading) {
                     Text(Quotes.today())
