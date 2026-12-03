@@ -1,0 +1,33 @@
+import SwiftUI
+
+/// A small ring with a value in the middle, for the goal reveal's macros.
+struct MacroRing: View {
+    let label: String
+    let grams: Int
+    let color: Color
+    var progress: Double = 1
+
+    var body: some View {
+        VStack(spacing: Theme.Spacing.xs) {
+            ZStack {
+                Circle().stroke(Theme.track, lineWidth: 6)
+                Circle()
+                    .trim(from: 0, to: progress)
+                    .stroke(color, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                Text("\(grams) g")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.ink)
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(1)
+                    .padding(Theme.Spacing.xxs)
+            }
+            .frame(width: 60, height: 60)
+            Text(label)
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.body)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(label) \(grams) grams")
+    }
+}

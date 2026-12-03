@@ -1,64 +1,68 @@
 import SwiftUI
 
-/// One screen for the whole flow. The header and the button never move; each step is a new label
-/// section that fades in where the last one was (rising 8 pt), and its heavy rule draws across once.
-/// Nothing is pushed or slid.
+/// Runs the quiz. Each step is a view chosen by its kind; answers write straight into `AppModel`,
+/// so the quiz resumes where it stopped. When the last step finishes, the funnel moves to the paywall.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var index = 0
-    @State private var planReady = false
+    @State private var feedback: QuizFeedback?
+    @State private var showsFeedback = false
 
-    private let steps = OnboardingConfig.steps
-    private var step: OnboardingStep { steps[index] }
-    private var isLast: Bool { index == steps.count - 1 }
+    private var index: Int { min(max(model.quizIndex, 0), QuizSteps.all.count - 1) }
 
-    private var canContinue: Bool {
-        switch step.kind {
-        case .welcome: true
-        case .question(let question): model.answer(question.id) != nil
-        case .plan: planReady
-        }
+    private var context: QuizContext {
+        @Bindable var model = model
+        let canGoBack = QuizNavigator.previous(before: index, answers: model.answers) != nil
+        let back: (() -> Void)? = canGoBack ? { goBack() } : nil
+        return QuizContext(
+            step: QuizSteps.all[index],
+            progress: QuizNavigator.progress(at: index, answers: model.answers),
+            answers: $model.answers,
+            next: { advance() },
+            back: back
+        )
     }
 
     var body: some View {
-        ScrollView {
-            ZStack(alignment: .top) {
-                OnboardingStepContent(step: step, planReady: $planReady)
-                    .id(step.id)
-                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.md)
-            .padding(.bottom, Theme.Spacing.lg)
-            .frame(maxWidth: .infinity, alignment: .leading)
+        let step = QuizSteps.all[index]
+        ZStack {
+            QuizStepView(context: context)
+                .id(step.id)
+                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .background(Theme.paper)
-        .safeAreaInset(edge: .top, spacing: 0) {
-            OnboardingHeader(count: steps.count, index: index, onBack: back)
-                .padding(.horizontal, Theme.Spacing.gutter - Theme.Spacing.sm)
-                .background(Theme.paper)
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            BottomBar(button: PrimaryButton(title: isLast ? "Get started" : "Continue", isEnabled: canContinue, action: advance)) {
-                // Reserved, so the button sits exactly where the paywall's does.
+        .animation(Motion.step, value: index)
+        .sensoryFeedback(.selection, trigger: index)
+        .sheet(isPresented: $showsFeedback) {
+            if let feedback {
+                FeedbackSheet(feedback: feedback, section: step.section ?? .profile, answers: model.answers) {
+                    showsFeedback = false
+                    moveOn()
+                }
             }
         }
     }
 
     private func advance() {
-        guard canContinue else { return }
-        if isLast {
-            model.onboardingDone = true
+        let step = QuizSteps.all[index]
+        if let feedback = step.feedback, feedback.when(model.answers) {
+            self.feedback = feedback
+            showsFeedback = true
         } else {
-            withAnimation(Motion.step) { index += 1 }
+            moveOn()
         }
     }
 
-    private func back() {
-        guard index > 0 else { return }
-        planReady = false
-        withAnimation(Motion.step) { index -= 1 }
+    private func moveOn() {
+        if let next = QuizNavigator.next(after: index, answers: model.answers) {
+            model.quizIndex = next
+        } else {
+            model.funnel = .paywall
+        }
+    }
+
+    private func goBack() {
+        if let previous = QuizNavigator.previous(before: index, answers: model.answers) {
+            model.quizIndex = previous
+        }
     }
 }

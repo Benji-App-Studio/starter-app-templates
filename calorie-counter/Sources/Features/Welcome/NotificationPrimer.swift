@@ -1,0 +1,47 @@
+import SwiftUI
+import UserNotifications
+
+/// A friendly card before the system prompt: Berry explains why reminders help, Later skips,
+/// OK asks iOS. Either way the person moves on to their daily goal.
+struct NotificationPrimer: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        ZStack {
+            Theme.skyTint.ignoresSafeArea()
+            VStack(spacing: Theme.Spacing.lg) {
+                Art("berry-sleep", height: 160)
+                VStack(spacing: Theme.Spacing.xs) {
+                    Text("Never miss a meal")
+                        .font(Theme.Typeface.display)
+                        .foregroundStyle(Theme.ink)
+                        .multilineTextAlignment(.center)
+                    Text("\(AppConfig.name) can nudge you at mealtimes so logging takes seconds, not willpower.")
+                        .font(Theme.Typeface.body)
+                        .foregroundStyle(Theme.body)
+                        .multilineTextAlignment(.center)
+                }
+                HStack(spacing: 0) {
+                    Button("Later") { model.funnel = .dailyGoal }
+                        .frame(maxWidth: .infinity, minHeight: Theme.Size.button)
+                        .foregroundStyle(Theme.muted)
+                    Divider().frame(height: 32)
+                    Button("OK") { Task { await ask() } }
+                        .frame(maxWidth: .infinity, minHeight: Theme.Size.button)
+                        .foregroundStyle(Theme.accent)
+                        .fontWeight(.bold)
+                }
+                .font(Theme.Typeface.button)
+                .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.field))
+            }
+            .padding(Theme.Spacing.lg)
+            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.panel))
+            .padding(.horizontal, Theme.Spacing.gutter)
+        }
+    }
+
+    private func ask() async {
+        _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
+        model.funnel = .dailyGoal
+    }
+}

@@ -15,10 +15,6 @@ final class PurchaseStore {
     private let service: any PurchaseService
     private weak var model: AppModel?
 
-    var showsDashboardPaywall: Bool {
-        service.supportsDashboardPaywall && PaywallConfig.style == .revenueCat
-    }
-
     init(service: any PurchaseService) {
         self.service = service
     }
@@ -73,6 +69,10 @@ final class PurchaseStore {
         } catch {
             return Notice(title: "Restore failed", message: "Check your connection and try again.")
         }
+    }
+
+    func plan(_ id: PlanID) -> Plan? {
+        plans.first { $0.id == id }
     }
 
     func resetMock() {

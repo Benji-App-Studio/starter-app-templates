@@ -1,22 +1,29 @@
 import Foundation
 
+/// Plans, prices and paywall copy. Mock prices apply only without a RevenueCat key; real prices come
+/// from the store. The offer package is the yearly plan with the wheel's discount: create it in
+/// App Store Connect (an introductory or separate product) and add it to the default offering.
 enum PaywallConfig {
-    /// The label paywall in `Features/Paywall` by default. Set `.revenueCat` to show the paywall you
-    /// design in the RevenueCat dashboard instead (needs a key; without one the custom paywall is used).
-    static let style: PaywallStyle = .custom
-    /// `{target}` is replaced with the daily calorie target from onboarding.
-    static let headline = "Your {target} kcal plan is ready"
-    static let subheadline = "Log a meal in seconds. The ring keeps you honest."
-    static let benefits: [Benefit] = [
-        Benefit(text: "Food logging", value: "Unlimited"),
-        Benefit(text: "Daily target from your goal", value: "{target} kcal"),
-        Benefit(text: "Protein, carbs and fat rings", value: "", showsMacroKeys: true),
-        Benefit(text: "Every day in detail", value: "Two-week chart"),
-    ]
+    static let headline = "Begin your"
+    static let headlineSerif = "\(AppConfig.name) journey!"
     static let plans: [PlanConfig] = [
-        PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 5.99),
-        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 39.99, trialDays: 3),
+        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly plan", period: "year", months: 12,
+                   mockPrice: 83.99, badge: "Best value"),
+        PlanConfig(id: .family, packageID: "family_annual", title: "Family plan", period: "year", months: 12,
+                   mockPrice: 119.99),
+        PlanConfig(id: .monthly, packageID: "$rc_monthly", title: "1 month", period: "month", months: 1,
+                   mockPrice: 14.99, onMainPaywall: false),
+        PlanConfig(id: .offer, packageID: "offer_annual", title: "Yearly plan", period: "year", months: 12,
+                   mockPrice: 20.99, onMainPaywall: false),
     ]
     static let defaultPlan: PlanID = .yearly
-    static let footnote = "Cancel anytime in your App Store settings. Payment is charged to your Apple ID."
+    /// The discount the wheel lands on. The offer screen computes the real figure from prices when it can.
+    static let wheelDiscount = 75
+    /// Show the "Cancel any time" reassurance before the paywall.
+    static let showsGuarantee = true
+    static let footnote = "Cancel any time in your App Store settings. Payment is charged to your Apple ID."
+
+    static func config(_ id: PlanID) -> PlanConfig? {
+        plans.first { $0.id == id }
+    }
 }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// BiteCount's tempo: minimal. Everything settles in about 0.2 s with one smooth curve and no bounce;
+/// BiteCount's tempo: minimal. Everything settles in about 0.2 s with one smooth curve and no overshoot;
 /// only the rings take 0.6 s, so a log reads as the ring trimming to its new value.
 enum Motion {
     /// Root changes: onboarding to paywall to app.

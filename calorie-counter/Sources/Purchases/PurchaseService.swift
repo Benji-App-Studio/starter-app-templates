@@ -10,23 +10,19 @@ struct Plan: Identifiable, Hashable {
     let period: String
     let trialDays: Int?
     let currencyCode: String
+    let months: Int
 
-    /// Price per week, so a yearly plan can be compared with the weekly one.
-    var pricePerWeek: Decimal {
-        switch id {
-        case .weekly: price
-        case .yearly: price / 52
-        }
-    }
+    /// Price per month, so yearly plans compare with the monthly one.
+    var pricePerMonth: Decimal { months > 0 ? price / Decimal(months) : price }
 
-    var displayPricePerWeek: String {
-        pricePerWeek.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
+    var displayPricePerMonth: String {
+        pricePerMonth.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
     }
 
     /// A stand-in row with the configured shape, shown redacted while real prices load.
     static func placeholder(for config: PlanConfig) -> Plan {
         Plan(id: config.id, title: config.title, displayPrice: "$00.00", price: 0,
-             period: config.period, trialDays: nil, currencyCode: "USD")
+             period: config.period, trialDays: nil, currencyCode: "USD", months: config.months)
     }
 }
 
