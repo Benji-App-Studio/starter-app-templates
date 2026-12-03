@@ -34,6 +34,8 @@ final class AppModel {
     var budgetPromptAnswered: Bool { didSet { defaults.set(budgetPromptAnswered, forKey: Keys.budgetPromptAnswered) } }
     /// Transactions saved so far; the review prompt waits for a few.
     var savedCount: Int { didSet { defaults.set(savedCount, forKey: Keys.savedCount) } }
+    /// Set once the onboarding "save for" pick has become a goal account, so it is made only once.
+    var goalAccountSeeded: Bool { didSet { defaults.set(goalAccountSeeded, forKey: Keys.goalAccountSeeded) } }
 
     /// Shows the paywall as a sheet from anywhere in the app (premium card, a locked feature).
     var presentsPaywall = false
@@ -83,6 +85,7 @@ final class AppModel {
         defaultAccountID = defaults.string(forKey: Keys.defaultAccountID)
         budgetPromptAnswered = defaults.bool(forKey: Keys.budgetPromptAnswered)
         savedCount = defaults.integer(forKey: Keys.savedCount)
+        goalAccountSeeded = defaults.bool(forKey: Keys.goalAccountSeeded)
     }
 
     /// Back to first launch: answers, settings and entitlement. Data is cleared by the caller.
@@ -106,6 +109,7 @@ final class AppModel {
         defaultAccountID = nil
         budgetPromptAnswered = false
         savedCount = 0
+        goalAccountSeeded = false
         paywallSeen = false
         onboardingDone = false
     }
@@ -130,9 +134,11 @@ final class AppModel {
         static let defaultAccountID = "entry.defaultAccount"
         static let budgetPromptAnswered = "home.budgetPromptAnswered"
         static let savedCount = "entry.savedCount"
+        static let goalAccountSeeded = "accounts.goalSeeded"
 
         static let all = [onboardingDone, paywallSeen, answers, entitled, appearance, currency, frequency,
                           showsOverallBar, autoBudget, manualBudget, carryOver, monthStartDay, firstWeekday,
-                          paidByDefault, haptics, decimals, defaultAccountID, budgetPromptAnswered, savedCount]
+                          paidByDefault, haptics, decimals, defaultAccountID, budgetPromptAnswered, savedCount,
+                          goalAccountSeeded]
     }
 }

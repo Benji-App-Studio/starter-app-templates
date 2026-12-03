@@ -40,6 +40,9 @@ pitch the reference app uses.
   5. A tour of a budget.
   6. A tour of savings goals.
   7. A wall of reviews drifting upward.
+
+  The first "save for" pick becomes a savings account with a goal on the Accounts tab
+  (`OnboardingConfig.goalAccounts`).
 - **Paywall**: soft, with a lifetime purchase. It has a launch-offer badge, four benefits with
   emoji, the price struck through against a compare-at price, "Pay once. No subscription!",
   Restore, Terms and Privacy. You can close it. RevenueCat runs it, with a built-in mock so it works

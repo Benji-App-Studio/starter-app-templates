@@ -55,4 +55,15 @@ enum OnboardingConfig {
         ("Rent", 400, 0), ("Groceries", 250, 1), ("Travel", 150, 5), ("Restaurant", 80, 6),
         ("Fuel", 70, 2), ("Gym", 50, 3), ("Coffee", 30, 7),
     ]
+
+    /// The first "save for" pick becomes a savings account with this goal on the Accounts tab.
+    /// Picks not listed here (Others) make no account.
+    static let goalAccounts: [String: (type: AccountType, goal: Double)] = [
+        "Emergency fund": (.emergencyFund, 5_000),
+        "Vacation": (.savings, 3_000),
+        "New car": (.savings, 15_000),
+        "New home": (.savings, 30_000),
+        "Wedding": (.savings, 20_000),
+        "Retirement": (.investment, 50_000),
+    ]
 }

@@ -21,6 +21,17 @@ enum LedgerStore {
         try? context.save()
     }
 
+    /// Turns the first onboarding "save for" pick into a savings account with a goal, unless an
+    /// account of that name already exists.
+    static func seedGoalAccount(_ context: ModelContext, picks: [String]) {
+        guard let pick = picks.first(where: { OnboardingConfig.goalAccounts[$0] != nil }),
+              let spec = OnboardingConfig.goalAccounts[pick] else { return }
+        let existing = (try? context.fetch(FetchDescriptor<Account>())) ?? []
+        guard !existing.contains(where: { $0.name == pick }) else { return }
+        context.insert(Account(name: pick, type: spec.type, openingBalance: 0, goal: spec.goal, order: existing.count))
+        try? context.save()
+    }
+
     /// Writes every repeating occurrence whose date has arrived. Each series continues from its latest row.
     static func catchUpRepeats(_ context: ModelContext, paidByDefault: Bool, now: Date = .now) {
         let never = RepeatRule.never.rawValue

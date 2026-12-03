@@ -35,6 +35,10 @@ struct MainView: View {
 
     private func refresh() {
         LedgerStore.seedIfNeeded(context)
+        if !model.goalAccountSeeded {
+            LedgerStore.seedGoalAccount(context, picks: model.answers["saveFor"] ?? [])
+            model.goalAccountSeeded = true
+        }
         LedgerStore.catchUpRepeats(context, paidByDefault: model.paidByDefault)
     }
 }
