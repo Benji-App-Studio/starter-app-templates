@@ -9,7 +9,12 @@ struct LoaderStep: View {
     /// Set once the ring has finished drawing, so the check never appears before it.
     @State private var isDone = false
 
-    private let columns = [GridItem(.flexible(), spacing: Theme.Spacing.sm), GridItem(.flexible(), spacing: Theme.Spacing.sm)]
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Two tiles a row; one at the largest sizes, so no label is split mid-word.
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
+    }
 
     var body: some View {
         VStack(spacing: Theme.Spacing.section) {

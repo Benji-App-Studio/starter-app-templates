@@ -7,6 +7,7 @@ struct CustomPaywall: View {
     @Environment(PurchaseStore.self) private var store
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selected = PaywallConfig.defaultPlan
     @State private var showsBenefits = false
     @State private var notice: Notice?
@@ -128,13 +129,25 @@ struct CustomPaywall: View {
                 if let days = selectedPlan?.trialDays {
                     TrialTimeline(days: days)
                 }
+                // At the largest sizes the terms live here, so the pinned footer stays short.
+                if dynamicTypeSize.isAccessibilitySize {
+                    Text(priceLine)
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.onSkySecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.xl)
         }
         .safeAreaInset(edge: .top, spacing: 0) { topBar(showsBack: true) }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            footer(title: purchaseTitle, footnote: priceLine, isPurchasing: store.isWorking && !isRestoring, action: purchase)
+            footer(
+                title: purchaseTitle,
+                footnote: dynamicTypeSize.isAccessibilitySize ? nil : priceLine,
+                isPurchasing: store.isWorking && !isRestoring,
+                action: purchase
+            )
         }
     }
 
@@ -153,6 +166,7 @@ struct CustomPaywall: View {
             }
         }
         .padding(.horizontal, Theme.Spacing.xs)
+        .skyHeaderBar()
     }
 
     private func footer(title: String, footnote: String?, isPurchasing: Bool, action: @escaping () -> Void) -> some View {

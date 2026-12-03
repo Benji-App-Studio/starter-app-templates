@@ -84,6 +84,7 @@ struct OnboardingView: View {
                 .accessibilityHidden(!step.isQuestion)
         }
         .padding(.horizontal, Theme.Spacing.xs)
+        .skyHeaderBar()
     }
 
     @ViewBuilder private var bottomBar: some View {

@@ -74,6 +74,7 @@
 		76E4D866EB603BA50D72426D /* SleepCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0290C8A138205D23193AA820 /* SleepCurve.swift */; };
 		779BC960A248F999E2C46414 /* MockPurchaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97F94187F1BAA41DC0A97114 /* MockPurchaseService.swift */; };
 		7949BDDAC6CA16E55658EAC1 /* TrialTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D27F4108DC11E1B122B7FF9 /* TrialTimeline.swift */; };
+		79EACCECCD304603B1E0EC89 /* SkyHeaderBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 109E0FD0EA6D7E648A58038E /* SkyHeaderBar.swift */; };
 		7A0C3DF76596F6A41AD23728 /* ScreenTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4D2A3DA625A492D65DBBF61 /* ScreenTitle.swift */; };
 		7B73030777FB3684C398BA65 /* Chip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BE6ABB4EB8B09A898D9854C /* Chip.swift */; };
 		7E13365456D8C9F3630980AD /* NightPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4009ED63A3846CDDA01CBDBB /* NightPlan.swift */; };
@@ -179,6 +180,7 @@
 		0DD7784D2AA122747BC7606D /* SoundCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundCategory.swift; sourceTree = "<group>"; };
 		0E3782DCC8FA14E38A1E4FF4 /* MiniPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayer.swift; sourceTree = "<group>"; };
 		10040899383798C3E573BA95 /* DiscoverCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverCard.swift; sourceTree = "<group>"; };
+		109E0FD0EA6D7E648A58038E /* SkyHeaderBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkyHeaderBar.swift; sourceTree = "<group>"; };
 		114AD6F752F1CAAEEEA3EEFC /* delta-pulse.m4a */ = {isa = PBXFileReference; path = "delta-pulse.m4a"; sourceTree = "<group>"; };
 		12B65E41E89B21CE0ACB5BE1 /* PaywallStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallStyle.swift; sourceTree = "<group>"; };
 		1682E5CCD4DE1A0F672111E8 /* Rating.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rating.swift; sourceTree = "<group>"; };
@@ -547,6 +549,7 @@
 				C4D2A3DA625A492D65DBBF61 /* ScreenTitle.swift */,
 				6D9660EC561241F5DE6E14CF /* SectionHeader.swift */,
 				9A78DC7304B47F468B64FD68 /* SkyFooterFade.swift */,
+				109E0FD0EA6D7E648A58038E /* SkyHeaderBar.swift */,
 				B91A179932A605219CF269AB /* SkyHeaderFade.swift */,
 				EB717BD75983A0125672C5F3 /* SoundIcon.swift */,
 			);
@@ -897,6 +900,7 @@
 				A951CE05923144202991A6CA /* SettingsView.swift in Sources */,
 				05A1E1A0B8DC3706E0D1BF14 /* SkyCloseButton.swift in Sources */,
 				4F85F89855FDA0F532B29134 /* SkyFooterFade.swift in Sources */,
+				79EACCECCD304603B1E0EC89 /* SkyHeaderBar.swift in Sources */,
 				318037797A61619ED5876AED /* SkyHeaderFade.swift in Sources */,
 				76E4D866EB603BA50D72426D /* SleepCurve.swift in Sources */,
 				9677C6016DB2F2DB7370F354 /* SleepView.swift in Sources */,

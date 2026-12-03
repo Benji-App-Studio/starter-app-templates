@@ -39,6 +39,9 @@ struct ReinforcementStep: View {
             }
             .padding(Theme.Spacing.md)
             .background(Theme.skyCard, in: .rect(cornerRadius: Theme.Radius.card))
+            // A fixed-height drawing: its labels stop growing so the tag never covers the curve.
+            // VoiceOver reads the whole chart as one label.
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("A chart of sleep rising from day 1 to day 7")
             Text(step.body)

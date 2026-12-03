@@ -53,6 +53,8 @@ struct FeatureStep: View {
         }
         .frame(maxWidth: .infinity)
         .frame(height: 240)
+        // Fixed 150 pt cards: the front title stops growing so it never breaks mid-word.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Mixes: \(covers.map(\.title).joined(separator: ", "))")
     }
@@ -82,6 +84,8 @@ struct FeatureStep: View {
                     }
                 }
             }
+            // 18 pt bars: the letters under them stop growing so they keep their gaps.
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .accessibilityHidden(true)
         }
         .frame(maxWidth: .infinity)

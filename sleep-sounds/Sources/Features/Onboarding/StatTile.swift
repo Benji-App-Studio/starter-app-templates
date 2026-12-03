@@ -15,7 +15,8 @@ struct StatTile: View {
                 .multilineTextAlignment(.center)
         }
         .padding(Theme.Spacing.md)
-        .frame(maxWidth: .infinity, minHeight: 96)
+        // Tiles in a row share the tallest height, so the grid lines up.
+        .frame(maxWidth: .infinity, minHeight: 96, maxHeight: .infinity)
         .background(Theme.skyCard, in: .rect(cornerRadius: Theme.Radius.card))
         .accessibilityElement(children: .combine)
     }
