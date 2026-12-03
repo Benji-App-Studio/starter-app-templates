@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The one primary action on a screen. Same height and place everywhere it appears.
+/// The one primary action on a screen: a full-width rose pill. Same height and place everywhere.
 struct PrimaryButton: View {
     let title: String
     var isLoading = false
@@ -14,9 +14,7 @@ struct PrimaryButton: View {
                     .font(Theme.Typeface.button)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
-                    // The button keeps one height everywhere; its label stops growing at AX1.
                     .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                    .contentTransition(.opacity)
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {
                     ProgressView()
@@ -26,9 +24,8 @@ struct PrimaryButton: View {
             .padding(.horizontal, Theme.Spacing.md)
             .frame(maxWidth: .infinity)
             .frame(height: Theme.Size.primaryButton)
-            .foregroundStyle(Theme.onAccent)
-            .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.control))
-            .opacity(isEnabled ? 1 : Theme.Opacity.disabled)
+            .foregroundStyle(isEnabled ? Theme.onAccent : Theme.muted)
+            .background(isEnabled ? Theme.accent : Theme.track, in: .capsule)
         }
         .buttonStyle(PressStyle())
         .disabled(!isEnabled || isLoading)

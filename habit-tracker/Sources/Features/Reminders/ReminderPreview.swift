@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// What a reminder looks like, drawn as a key on the board: the dots mark, the habit's name, the
+/// What a reminder looks like, drawn as a card: the smiley, the habit's name, the
 /// line every reminder carries and the time it arrives. It shows exactly what the app will send.
 struct ReminderPreview: View {
     let habitName: String
@@ -8,9 +8,13 @@ struct ReminderPreview: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-            DotsMark(filled: 4, size: Theme.Size.emptyMarkSmall)
+            Image("dot-smile")
+                .resizable()
+                .scaledToFit()
+                .frame(width: Theme.Size.habitIcon, height: Theme.Size.habitIcon)
                 .padding(Theme.Spacing.xxs)
                 .background(Theme.sunken, in: .rect(cornerRadius: Theme.Radius.small))
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
@@ -29,9 +33,7 @@ struct ReminderPreview: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(Theme.Spacing.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .key()
+        .card()
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Example reminder")
         .accessibilityValue("\(habitName), at \(time). \(ReminderScheduler.body)")

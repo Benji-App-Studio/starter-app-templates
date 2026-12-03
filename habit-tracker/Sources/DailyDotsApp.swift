@@ -17,6 +17,6 @@ struct DailyDotsApp: App {
                 .environment(store)
                 .task { await store.start(model: model) }
         }
-        .modelContainer(for: [Habit.self, Completion.self])
+        .modelContainer(for: [Habit.self, Completion.self, MoodEntry.self])
     }
 }

@@ -1,37 +1,49 @@
 import SwiftUI
 
-/// Back on the left and four dots in the middle: the progress, filling as you go.
+/// Back on the left, the five-part quiz bar in the middle, Skip on the right while in the quiz.
 struct OnboardingHeader: View {
-    let count: Int
-    let index: Int
-    let onBack: () -> Void
+    let canGoBack: Bool
+    let quizProgress: Int?
+    let back: () -> Void
+    let skip: (() -> Void)?
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Button("Back", systemImage: "chevron.left", action: onBack)
-                .labelStyle(.iconOnly)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Theme.ink)
-                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                .contentShape(.rect)
-                .opacity(index == 0 ? 0 : 1)
-                .disabled(index == 0)
-                .accessibilityHidden(index == 0)
-                .animation(Motion.quick, value: index)
-
-            HStack(spacing: Theme.Spacing.xs) {
-                ForEach(0..<count, id: \.self) { item in
-                    Circle()
-                        .fill(item <= index ? Theme.accent : Theme.track)
-                        .frame(width: Theme.Size.progressDot, height: Theme.Size.progressDot)
-                }
+            Button(action: back) {
+                Image(systemName: "chevron.left")
+                    .font(Theme.Typeface.bodyStrong)
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                    .contentShape(.rect)
             }
-            .frame(maxWidth: .infinity)
-            .animation(Motion.step, value: index)
-            .accessibilityElement()
-            .accessibilityLabel("Step \(index + 1) of \(count)")
+            .buttonStyle(PressStyle())
+            .opacity(canGoBack ? 1 : 0)
+            .disabled(!canGoBack)
+            .accessibilityLabel("Back")
 
-            Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+            if let quizProgress {
+                HStack(spacing: Theme.Spacing.xxs) {
+                    ForEach(1...5, id: \.self) { part in
+                        Capsule()
+                            .fill(part <= quizProgress ? Theme.accent : Theme.track)
+                            .frame(height: Theme.Size.onboardingBar)
+                    }
+                }
+                .animation(Motion.fill, value: quizProgress)
+                .accessibilityElement()
+                .accessibilityLabel("Question \(quizProgress) of 5")
+            } else {
+                Spacer()
+            }
+
+            Button("Skip") { skip?() }
+                .font(Theme.Typeface.label)
+                .foregroundStyle(Theme.secondary)
+                .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
+                .buttonStyle(PressStyle())
+                .opacity(skip == nil ? 0 : 1)
+                .disabled(skip == nil)
         }
+        .padding(.horizontal, Theme.Spacing.xs)
     }
 }

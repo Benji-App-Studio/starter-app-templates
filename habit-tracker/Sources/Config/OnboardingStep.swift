@@ -1,14 +1,16 @@
 import Foundation
 
-struct OnboardingStep: Identifiable, Hashable {
-    enum Kind: Hashable {
-        case welcome, question, plan
-    }
+/// One screen of onboarding, in the order `OnboardingConfig.steps` lists them.
+enum OnboardingStep: Hashable {
+    case welcome
+    case feature(FeatureSlide)
+    case question(OnboardingQuestion)
+    case graph
+    case confirm(String, image: String)
+    case promise
 
-    let id: String
-    let kind: Kind
-    let title: String
-    let body: String
-    /// Single-choice question, answered by picking a tile. The button stays disabled until one is picked.
-    var question: OnboardingQuestion?
+    var isQuiz: Bool {
+        if case .question = self { return true }
+        return false
+    }
 }

@@ -1,0 +1,90 @@
+import SwiftData
+import SwiftUI
+
+/// Every habit in one list: drag to reorder, swipe to archive, hide or delete; archived habits below,
+/// ready to restore.
+struct HabitManagerView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.modelContext) private var context
+    @Query(filter: #Predicate<Habit> { !$0.isArchived }, sort: \Habit.sortOrder) private var active: [Habit]
+    @Query(filter: #Predicate<Habit> { $0.isArchived }, sort: \Habit.name) private var archived: [Habit]
+    @Query(filter: #Predicate<Habit> { !$0.isArchived }) private var activeAll: [Habit]
+    @State private var editing: Habit?
+
+    var body: some View {
+        List {
+            Section("Active") {
+                ForEach(active) { habit in
+                    row(habit)
+                        .swipeActions {
+                            Button("Archive", systemImage: "archivebox") {
+                                HabitActions.setArchived(true, for: habit, remindersEnabled: model.remindersEnabled, in: context)
+                            }
+                            .tint(Theme.secondary)
+                            Button(habit.isHidden ? "Unhide" : "Hide", systemImage: habit.isHidden ? "eye" : "eye.slash") {
+                                HabitActions.setHidden(!habit.isHidden, for: habit, in: context)
+                            }
+                            .tint(Theme.streak)
+                        }
+                }
+                .onMove(perform: move)
+            }
+            if !archived.isEmpty {
+                Section("Archived") {
+                    ForEach(archived) { habit in
+                        row(habit)
+                            .swipeActions {
+                                Button("Delete", systemImage: "trash", role: .destructive) {
+                                    HabitActions.delete(habit, in: context)
+                                }
+                                Button("Restore", systemImage: "arrow.uturn.backward") { restore(habit) }
+                                    .tint(Theme.success)
+                            }
+                    }
+                }
+            }
+        }
+        .overlay {
+            if active.isEmpty && archived.isEmpty {
+                ContentUnavailableView("No habits", systemImage: "list.bullet", description: Text("Habits you add on Home show up here."))
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .background(Theme.background)
+        .navigationTitle("Habit Manager")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.visible, for: .navigationBar)
+        .toolbar { EditButton() }
+        .sheet(item: $editing) { habit in
+            NavigationStack { HabitEditorView(habit: habit) }
+        }
+    }
+
+    private func row(_ habit: Habit) -> some View {
+        Button { editing = habit } label: {
+            HStack(spacing: Theme.Spacing.sm) {
+                HabitIconTile(icon: habit.icon, color: habit.color)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    Text(habit.name).font(Theme.Typeface.body).foregroundStyle(Theme.ink)
+                    Text(Weekdays.describe(habit.daySet) + (habit.isHidden ? " · Hidden" : ""))
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.secondary)
+                }
+            }
+        }
+    }
+
+    private func move(from source: IndexSet, to destination: Int) {
+        var order = active
+        order.move(fromOffsets: source, toOffset: destination)
+        HabitActions.reorder(order, in: context)
+    }
+
+    private func restore(_ habit: Habit) {
+        guard model.canAddHabit(activeCount: activeAll.count) else {
+            model.paywallRequest = true
+            return
+        }
+        HabitActions.setArchived(false, for: habit, remindersEnabled: model.remindersEnabled, in: context)
+    }
+}

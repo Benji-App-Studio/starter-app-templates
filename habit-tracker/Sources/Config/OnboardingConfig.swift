@@ -1,45 +1,54 @@
 import Foundation
 
-/// The onboarding flow: welcome, two questions, and the plan built from the answers. The four
-/// steps are the four dots in the header. `focus` picks the starter habits and `checkin` the
-/// reminder time (see `HabitStarters`).
+/// The fifteen onboarding steps: welcome, four features, five questions, the habit curve, three
+/// yes-steps and the promise. Edit the copy here; the views follow.
 enum OnboardingConfig {
+    static let welcomeTitle = "Build habits that stick"
+    static let welcomeMessage = "Small daily steps, a gentle streak, and a clear view of how far you have come."
+    static let welcomeCTA = "Start Now"
+
+    static let graphTitle = "Habits get easier with time"
+    static let graphMessage = "Most people feel resistance first. Keep going and it starts to run on its own."
+    static let graphStages = ["Trigger", "Resistance", "Stabilization", "Automaticity"]
+    static let graphDays = ["7 days", "21 days", "66 days", "67+ days"]
+
+    static let promiseTitle = "I promise I will"
+    static let promises = [
+        "Show up for myself every day",
+        "Start small and keep it simple",
+        "Be kind to myself on hard days",
+        "Celebrate every little win",
+        "Keep going, one dot at a time",
+    ]
+
     static let steps: [OnboardingStep] = [
-        OnboardingStep(
-            id: "welcome",
-            kind: .welcome,
-            title: "One dot a day",
-            body: "Pick a few habits, hold a tile to check one off, and watch the grid fill in. Two quick questions first."
-        ),
-        OnboardingStep(
-            id: "focus",
-            kind: .question,
-            title: "What do you want to work on first?",
-            body: "You get four starter habits for it. Change them any time.",
-            question: OnboardingQuestion(id: "focus", options: [
-                OnboardingOption(id: "health", label: "Health and energy", symbol: "heart.fill"),
-                OnboardingOption(id: "focus", label: "Focus and deep work", symbol: "laptopcomputer"),
-                OnboardingOption(id: "mind", label: "Calm and headspace", symbol: "leaf.fill"),
-                OnboardingOption(id: "learn", label: "Learning a skill", symbol: "book.fill"),
-            ])
-        ),
-        OnboardingStep(
-            id: "checkin",
-            kind: .question,
-            title: "When will you check in?",
-            body: "This sets the reminder time for your habits. Each habit can have its own later.",
-            question: OnboardingQuestion(
-                id: "checkin",
-                options: HabitStarters.checkinTimes.map { time in
-                    OnboardingOption(id: time.id, label: time.label, symbol: time.symbol, detail: time.formatted)
-                }
-            )
-        ),
-        OnboardingStep(
-            id: "plan",
-            kind: .plan,
-            title: "Your plan",
-            body: "Four starter habits and a daily reminder. Tap any you do not want."
-        ),
+        .welcome,
+        .feature(.record),
+        .feature(.review),
+        .feature(.together),
+        .feature(.journey),
+        .question(OnboardingQuestion(
+            id: "struggles", title: "Which of these often happens to you?",
+            options: ["No clear goals", "I put things off", "I often feel stressed", "Hard to stick to plans", "Hard to finish on time"],
+            multiple: true)),
+        .question(OnboardingQuestion(
+            id: "procrastinate", title: "Do you often procrastinate?",
+            options: ["Never", "Rarely", "Sometimes", "Often"])),
+        .question(OnboardingQuestion(
+            id: "act", title: "When do you act after setting a goal?",
+            options: ["Right away", "Later, in 1 to 3 days", "When the time feels right", "When reminded", "At the last minute"])),
+        .question(OnboardingQuestion(
+            id: "why", title: "If you do not act right away, why?",
+            options: ["Not prepared enough", "Afraid it will not work", "No clear first step", "Nobody checks in on me", "Low motivation"],
+            multiple: true)),
+        .question(OnboardingQuestion(
+            id: "drive", title: "What drives you to build good habits?",
+            options: ["Reach my goals", "Feel better", "Improve my health", "Become who I want to be"],
+            multiple: true)),
+        .graph,
+        .confirm("Want to plan your day better?", image: "dot-think"),
+        .confirm("Want to feel happier and healthier?", image: "dot-heart"),
+        .confirm("Want to become a better you?", image: "dot-proud"),
+        .promise,
     ]
 }

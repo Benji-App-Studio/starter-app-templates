@@ -1,0 +1,60 @@
+import SwiftUI
+
+/// Picking a habit to add: a "Custom Habit" pill, the category chips, and the presets as pastel rows.
+/// Any choice opens the editor filled in.
+struct NewHabitView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var category: HabitCategory = .popular
+    @State private var path: [HabitPreset] = []
+    @State private var custom = false
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    Button { custom = true } label: {
+                        Label("Custom Habit", systemImage: "plus")
+                            .font(Theme.Typeface.button)
+                            .foregroundStyle(Theme.onAccent)
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButton)
+                            .background(Theme.accent, in: .capsule)
+                    }
+                    .buttonStyle(PressStyle())
+
+                    ScrollView(.horizontal) {
+                        HStack(spacing: Theme.Spacing.xs) {
+                            ForEach(HabitCategory.allCases) { item in
+                                Chip(title: item.title, isSelected: category == item) { category = item }
+                            }
+                        }
+                        .padding(.horizontal, Theme.Spacing.gutter)
+                    }
+                    .scrollIndicators(.hidden)
+                    .padding(.horizontal, -Theme.Spacing.gutter)
+
+                    ForEach(HabitPresets.presets(category)) { preset in
+                        NavigationLink(value: preset) { PresetRow(preset: preset) }
+                            .buttonStyle(PressStyle())
+                    }
+                }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.bottom, Theme.Spacing.section)
+                .animation(Motion.step, value: category)
+            }
+            .background(Theme.background)
+            .navigationTitle("New Habit")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Close", systemImage: "xmark") { dismiss() }
+                }
+            }
+            .navigationDestination(for: HabitPreset.self) { preset in
+                HabitEditorView(preset: preset, onSave: { dismiss() })
+            }
+            .navigationDestination(isPresented: $custom) {
+                HabitEditorView(preset: nil, onSave: { dismiss() })
+            }
+        }
+    }
+}

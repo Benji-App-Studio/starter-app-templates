@@ -1,175 +1,231 @@
 import SwiftData
 import SwiftUI
 
-/// Add or edit a habit: name, symbol, repeat days and reminder. A sheet over the tabs.
+/// Creating or editing a habit: icon and name, color, Build or Quit, the goal, the days, the time of
+/// day, a reminder, the memo prompt and the Group race. Quit habits are Pro.
 struct HabitEditorView: View {
-    let target: EditorTarget
+    private let habit: Habit?
+    private let onSave: () -> Void
 
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    @State private var name: String
-    @State private var symbol: String
-    @State private var days: Set<Int>
-    @State private var remindsMe: Bool
+    @State private var draft: HabitDraft
+    @State private var pickingIcon = false
+    @State private var reminderPrompt: ReminderPromptMode?
+    @State private var kind: HabitKind
+    @State private var remindOn: Bool
     @State private var reminderTime: Date
-    /// True once the name has been edited, so an empty name is flagged only after the person tried.
-    @State private var nameTouched = false
-    @State private var hitNameLimit = false
-    @State private var saveError: String?
-    @State private var prompt: ReminderPromptMode?
-    @FocusState private var nameFocused: Bool
 
-    private static let maxNameLength = 40
-
-    init(target: EditorTarget, defaultReminder: ClockTime) {
-        self.target = target
-        let habit: Habit? = if case .edit(let habit) = target { habit } else { nil }
-        _name = State(initialValue: habit?.name ?? "")
-        _symbol = State(initialValue: habit?.symbol ?? HabitSymbols.all[0].id)
-        _days = State(initialValue: habit?.daySet ?? Weekdays.everyDay)
-        _remindsMe = State(initialValue: habit.map { $0.reminder != nil } ?? true)
-        _reminderTime = State(initialValue: (habit?.reminder ?? defaultReminder).date())
+    init(preset: HabitPreset?, onSave: @escaping () -> Void) {
+        habit = nil
+        self.onSave = onSave
+        let draft = preset.map(HabitDraft.init(preset:)) ?? HabitDraft()
+        _draft = State(initialValue: draft)
+        _kind = State(initialValue: draft.kind)
+        _remindOn = State(initialValue: false)
+        _reminderTime = State(initialValue: ClockTime(hour: 9, minute: 0).date())
     }
 
-    private var isNew: Bool {
-        if case .new = target { true } else { false }
-    }
-
-    private var trimmedName: String {
-        name.trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-
-    private var canSave: Bool {
-        !trimmedName.isEmpty && !days.isEmpty
+    init(habit: Habit) {
+        self.habit = habit
+        onSave = {}
+        let draft = HabitDraft(habit: habit)
+        _draft = State(initialValue: draft)
+        _kind = State(initialValue: draft.kind)
+        _remindOn = State(initialValue: draft.reminder != nil)
+        _reminderTime = State(initialValue: (draft.reminder ?? ClockTime(hour: 9, minute: 0)).date())
     }
 
     var body: some View {
-        NavigationStack {
-            Form {
-                if let saveError {
-                    Section {
-                        FormMessage(text: saveError, symbol: "exclamationmark.triangle.fill", isError: true)
-                    }
-                }
-
-                Section {
-                    TextField("Walk 20 minutes", text: $name)
-                        .font(Theme.Typeface.body)
-                        .focused($nameFocused)
-                        .submitLabel(.done)
-                        .onSubmit { nameFocused = false }
-                        .onChange(of: name) { _, new in
-                            nameChanged(new)
-                        }
-                } header: {
-                    Text("Name")
-                } footer: {
-                    NameFooter(isEmpty: trimmedName.isEmpty, isFlagged: nameTouched, hitLimit: hitNameLimit, limit: Self.maxNameLength)
-                }
-
-                Section("Symbol") {
-                    SymbolGrid(selection: $symbol)
-                        .padding(.vertical, Theme.Spacing.xs)
-                }
-
-                Section {
-                    RepeatPicker(days: $days)
-                        .padding(.vertical, Theme.Spacing.xs)
-                } header: {
-                    Text("Repeat")
-                } footer: {
-                    if days.isEmpty {
-                        FormMessage(text: "Pick at least one day to save the habit.", symbol: "calendar.badge.exclamationmark", isError: true)
-                    }
-                }
-
-                Section {
-                    Toggle("Remind me", isOn: $remindsMe.animation(Motion.step))
-                    if remindsMe {
-                        DatePicker("Time", selection: $reminderTime, displayedComponents: .hourAndMinute)
-                        if !model.remindersEnabled {
-                            Button("Turn on reminders", systemImage: "bell.badge", action: turnOnReminders)
-                                .foregroundStyle(Theme.accent)
-                        }
-                    }
-                } header: {
-                    Text("Reminder")
-                } footer: {
-                    if remindsMe && !model.remindersEnabled {
-                        Text("Reminders are off for the app, so this time will not notify you until you turn them on.")
-                    }
+        ScrollView {
+            VStack(spacing: Theme.Spacing.md) {
+                identity
+                colors
+                goal
+                schedule
+                extras
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.vertical, Theme.Spacing.md)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .background(Theme.background)
+        .navigationTitle(habit == nil ? "New Habit" : "Edit Habit")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if habit != nil {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Cancel") { dismiss() }
                 }
             }
-            .font(Theme.Typeface.body)
-            .foregroundStyle(Theme.ink)
-            .textCase(nil)
-            .scrollContentBackground(.hidden)
-            .scrollDismissesKeyboard(.interactively)
-            .background(Theme.background)
-            .navigationTitle(isNew ? "New habit" : "Edit habit")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel", role: .cancel) { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", action: save)
-                        .disabled(!canSave)
-                }
-            }
-            .onAppear {
-                if isNew { nameFocused = true }
-            }
-            .sheet(item: $prompt) { mode in
-                ReminderPromptSheet(mode: mode)
-            }
-            .animation(Motion.step, value: saveError)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            PrimaryButton(title: "Save", isEnabled: draft.isValid, action: save)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.sm)
+                .background(Theme.background)
+        }
+        .sheet(isPresented: $pickingIcon) {
+            IconPicker(selection: $draft.icon, color: draft.color)
+        }
+        .sheet(item: $reminderPrompt) { mode in
+            ReminderPromptSheet(mode: mode)
         }
     }
 
-    /// Keeps the name to the limit and says so when it is reached, instead of silently eating keys.
-    private func nameChanged(_ new: String) {
-        nameTouched = true
-        if new.count > Self.maxNameLength {
-            name = String(new.prefix(Self.maxNameLength))
-            hitNameLimit = true
-        } else {
-            hitNameLimit = new.count == Self.maxNameLength && hitNameLimit
+    private var identity: some View {
+        HStack(spacing: Theme.Spacing.md) {
+            Button { pickingIcon = true } label: {
+                Image(draft.icon)
+                    .resizable()
+                    .scaledToFit()
+                    .padding(Theme.Spacing.sm)
+                    .frame(width: Theme.Size.habitIconLarge + Theme.Spacing.md, height: Theme.Size.habitIconLarge + Theme.Spacing.md)
+                    .background(draft.color.tint, in: .rect(cornerRadius: Theme.Radius.control))
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityLabel("Change icon")
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                TextField("Habit name", text: $draft.name)
+                    .font(Theme.Typeface.heading)
+                    .submitLabel(.done)
+                Divider()
+                TextField("Description (optional)", text: $draft.note)
+                    .font(Theme.Typeface.callout)
+            }
         }
+        .card()
     }
 
-    private func turnOnReminders() {
-        nameFocused = false
-        Task { prompt = await ReminderSetup.begin(model: model, context: context) }
+    private var colors: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            Text("Color").font(Theme.Typeface.label).foregroundStyle(Theme.secondary)
+            HStack(spacing: 0) {
+                ForEach(HabitColor.allCases) { color in
+                    Button { draft.color = color } label: {
+                        Circle()
+                            .fill(color.fill)
+                            .frame(width: Theme.Size.swatch, height: Theme.Size.swatch)
+                            .overlay {
+                                if draft.color == color {
+                                    Circle().stroke(color.solid, lineWidth: Theme.Line.selection)
+                                        .padding(-Theme.Spacing.xxs)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityLabel(color.name)
+                    .accessibilityAddTraits(draft.color == color ? .isSelected : [])
+                }
+            }
+        }
+        .card()
+    }
+
+    private var goal: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+            Picker("Type", selection: $kind) {
+                ForEach(HabitKind.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .onChange(of: kind) { _, new in setKind(new) }
+            Stepper(value: $draft.goal, in: (draft.kind == .build ? 1 : 0)...100_000) {
+                HStack {
+                    Text(draft.kind.goalLabel).font(Theme.Typeface.body).foregroundStyle(Theme.ink)
+                    Spacer()
+                    Text(draft.goal, format: .number).font(Theme.Typeface.bodyStrong).monospacedDigit()
+                }
+            }
+            HStack {
+                Text("Unit").font(Theme.Typeface.body).foregroundStyle(Theme.ink)
+                TextField("times, glasses, min", text: $draft.unit)
+                    .multilineTextAlignment(.trailing)
+                    .font(Theme.Typeface.body)
+            }
+            .frame(minHeight: Theme.Size.tapTarget)
+        }
+        .card()
+    }
+
+    private var schedule: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+            Text("Repeat").font(Theme.Typeface.label).foregroundStyle(Theme.secondary)
+            HStack(spacing: Theme.Spacing.xxs) {
+                ForEach(Weekdays.weekOrder, id: \.self) { day in
+                    let on = draft.days.contains(day)
+                    Button {
+                        if on { draft.days.remove(day) } else { draft.days.insert(day) }
+                    } label: {
+                        Text(Weekdays.letter(day))
+                            .font(Theme.Typeface.captionStrong)
+                            .foregroundStyle(on ? Theme.onAccent : Theme.ink)
+                            .frame(width: Theme.Size.dayCircle + Theme.Spacing.xxs, height: Theme.Size.dayCircle + Theme.Spacing.xxs)
+                            .background(on ? Theme.accent : Theme.sunken, in: .circle)
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityLabel(Weekdays.full(day))
+                    .accessibilityAddTraits(on ? .isSelected : [])
+                }
+            }
+            Text(draft.days.isEmpty ? "Pick at least one day" : Weekdays.describe(draft.days))
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(draft.days.isEmpty ? Theme.danger : Theme.secondary)
+            Divider()
+            Text("Time of day").font(Theme.Typeface.label).foregroundStyle(Theme.secondary)
+            Picker("Time of day", selection: $draft.time) {
+                ForEach(TimeOfDay.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+        }
+        .card()
+    }
+
+    private var extras: some View {
+        VStack(spacing: Theme.Spacing.sm) {
+            Toggle("Reminder", isOn: $remindOn)
+                .onChange(of: remindOn) { _, on in setReminder(on) }
+            if remindOn {
+                DatePicker("Time", selection: $reminderTime, displayedComponents: .hourAndMinute)
+                    .onChange(of: reminderTime) { _, time in draft.reminder = ClockTime(date: time) }
+            }
+            Divider()
+            Toggle("Ask for a memo when done", isOn: $draft.showsMemo)
+            Divider()
+            Toggle("Race my past self in Group", isOn: $draft.inGroup)
+        }
+        .font(Theme.Typeface.body)
+        .tint(Theme.accent)
+        .card()
+    }
+
+    private func setKind(_ new: HabitKind) {
+        if new == .quit, draft.kind != .quit, !model.requirePro() {
+            kind = draft.kind
+            return
+        }
+        draft.kind = new
+        if new == .quit { draft.goal = min(draft.goal, 1) }
+    }
+
+    private func setReminder(_ on: Bool) {
+        draft.reminder = on ? ClockTime(date: reminderTime) : nil
+        guard on, !model.remindersEnabled else { return }
+        Task { reminderPrompt = await ReminderSetup.begin(model: model, context: context) }
     }
 
     private func save() {
-        guard canSave else { return }
-        let reminder = remindsMe ? ClockTime(date: reminderTime) : nil
-        let habit: Habit
-        switch target {
-        case .new:
-            habit = Habit(name: trimmedName, symbol: symbol, days: days, reminder: reminder)
-            context.insert(habit)
-        case .edit(let existing):
-            existing.name = trimmedName
-            existing.symbol = symbol
-            existing.daySet = days
-            existing.reminder = reminder
-            habit = existing
+        if let habit {
+            draft.apply(to: habit)
+            HabitActions.save(habit, remindersEnabled: model.remindersEnabled, in: context)
+            dismiss()
+        } else {
+            HabitActions.insert(draft.makeHabit(), remindersEnabled: model.remindersEnabled, in: context)
+            onSave()
         }
-        do {
-            try context.save()
-        } catch {
-            if case .new = target { context.delete(habit) }
-            saveError = "The habit could not be saved. Try Save again; if it keeps failing, close and reopen \(AppConfig.name)."
-            return
-        }
-        saveError = nil
-        let plan = habit.reminderPlan
-        let enabled = model.remindersEnabled
-        Task { await ReminderScheduler.sync(plan, enabled: enabled) }
-        dismiss()
     }
 }
