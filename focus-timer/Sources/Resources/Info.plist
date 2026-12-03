@@ -36,8 +36,8 @@
 	<string>$(TERMS_URL)</string>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Unbounded_500Medium.ttf</string>
-		<string>Unbounded_600SemiBold.ttf</string>
+		<string>Grandstander-SemiBold.ttf</string>
+		<string>Grandstander-ExtraBold.ttf</string>
 	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
