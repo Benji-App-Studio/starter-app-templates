@@ -1,8 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// Every habit in one list: drag to reorder, swipe to archive, hide or delete; archived habits below,
-/// ready to restore.
+/// Every habit in one list: drag to reorder, swipe to archive or hide; archived habits below, ready to
+/// restore or delete with a swipe or a long press.
 struct HabitManagerView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
@@ -10,6 +10,8 @@ struct HabitManagerView: View {
     @Query(filter: #Predicate<Habit> { $0.isArchived }, sort: \Habit.name) private var archived: [Habit]
     @Query(filter: #Predicate<Habit> { !$0.isArchived }) private var activeAll: [Habit]
     @State private var editing: Habit?
+    /// An archived habit waiting for its delete to be confirmed.
+    @State private var deleting: Habit?
 
     var body: some View {
         List {
@@ -34,11 +36,14 @@ struct HabitManagerView: View {
                     ForEach(archived) { habit in
                         row(habit)
                             .swipeActions {
-                                Button("Delete", systemImage: "trash", role: .destructive) {
-                                    HabitActions.delete(habit, in: context)
-                                }
+                                Button("Delete", systemImage: "trash", role: .destructive) { deleting = habit }
                                 Button("Restore", systemImage: "arrow.uturn.backward") { restore(habit) }
                                     .tint(Theme.success)
+                            }
+                            // The same two actions on a long press, for anyone who does not swipe.
+                            .contextMenu {
+                                Button("Restore", systemImage: "arrow.uturn.backward") { restore(habit) }
+                                Button("Delete", systemImage: "trash", role: .destructive) { deleting = habit }
                             }
                     }
                 }
@@ -57,6 +62,19 @@ struct HabitManagerView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
         .toolbar { EditButton() }
+        .confirmationDialog(
+            "Delete \(deleting?.name ?? "habit")?",
+            isPresented: Binding(isPresented: deleting != nil) { deleting = nil },
+            titleVisibility: .visible
+        ) {
+            Button("Delete", role: .destructive) {
+                if let deleting { HabitActions.delete(deleting, in: context) }
+                deleting = nil
+            }
+            Button("Cancel", role: .cancel) { deleting = nil }
+        } message: {
+            Text("Its history goes too. This cannot be undone.")
+        }
         .sheet(item: $editing) { habit in
             NavigationStack { HabitEditorView(habit: habit) }
         }
