@@ -33,6 +33,9 @@ final class AppModel {
     /// Set once the "Set Category Budgets" card on Home is answered.
     var budgetPromptAnswered: Bool { didSet { defaults.set(budgetPromptAnswered, forKey: Keys.budgetPromptAnswered) } }
     /// Transactions saved so far; the review prompt waits for a few.
+    /// Bumps each time a transaction is saved, new or edited, so RootView can play the success
+    /// haptic after the editor sheet has gone. Not persisted.
+    var loggedTick = 0
     var savedCount: Int { didSet { defaults.set(savedCount, forKey: Keys.savedCount) } }
     /// Set once the onboarding "save for" pick has become a goal account, so it is made only once.
     var goalAccountSeeded: Bool { didSet { defaults.set(goalAccountSeeded, forKey: Keys.goalAccountSeeded) } }

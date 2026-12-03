@@ -6,6 +6,7 @@ struct DayGroup: View {
     let day: Date
     let entries: [Entry]
     let open: (Entry) -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let dayNumber = Calendar.current.component(.day, from: day)
@@ -32,6 +33,7 @@ struct DayGroup: View {
             .accessibilityAddTraits(.isHeader)
             ForEach(entries.sorted { $0.date > $1.date }) { entry in
                 EntryRow(entry: entry) { open(entry) }
+                    .transition(Motion.rowTransition(reduceMotion: reduceMotion))
                 if entry.id != entries.last?.id { DashedRule().padding(.leading, Theme.Size.disc + Theme.Spacing.sm) }
             }
         }

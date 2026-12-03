@@ -170,6 +170,8 @@ struct SettingsView: View {
             .sheet(isPresented: $showsPaywall) { PaywallView { showsPaywall = false } }
             .manageSubscriptionsSheet(isPresented: $showsManage)
             .noticeAlert($notice)
+            .sensoryFeedback(trigger: confirmsDelete || confirmsReset) { _, _ in warningFeedback }
+            .sensoryFeedback(trigger: failed) { _, _ in errorFeedback }
             .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                 Button("Delete everything", role: .destructive, action: deleteAll)
             } message: {
@@ -181,6 +183,15 @@ struct SettingsView: View {
                 Text("Clears onboarding, the mock purchase, all data and settings.")
             }
         }
+    }
+
+    /// A destructive confirm warns as it opens; a failed delete or reset reports an error.
+    private var failed: Bool { notice?.title.hasPrefix("Could not") ?? false }
+    private var warningFeedback: SensoryFeedback? {
+        model.haptics && (confirmsDelete || confirmsReset) ? .warning : nil
+    }
+    private var errorFeedback: SensoryFeedback? {
+        model.haptics && failed ? .error : nil
     }
 
     private func restore() {

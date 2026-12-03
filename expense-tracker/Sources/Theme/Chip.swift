@@ -2,6 +2,7 @@ import SwiftUI
 
 /// A pill choice: budget frequency, account, repeat rule, filters. Selected chips take the rose wash.
 struct Chip: View {
+    @Environment(AppModel.self) private var model
     let title: String
     var symbol: String?
     let isSelected: Bool
@@ -26,5 +27,7 @@ struct Chip: View {
         }
         .buttonStyle(PressStyle())
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .animation(Motion.quick, value: isSelected)
+        .sensoryFeedback(.selection, trigger: isSelected) { old, new in !old && new && model.haptics }
     }
 }

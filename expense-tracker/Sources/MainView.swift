@@ -27,6 +27,7 @@ struct MainView: View {
                 TutorialView()
             }
         }
+        .sensoryFeedback(.selection, trigger: tab) { _, _ in model.haptics }
         .onAppear(perform: refresh)
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { refresh() }

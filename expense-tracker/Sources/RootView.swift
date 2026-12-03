@@ -24,6 +24,7 @@ struct RootView: View {
         .sensoryFeedback(trigger: model.entitled) { old, new in
             !old && new && model.haptics ? .success : nil
         }
+        .sensoryFeedback(.success, trigger: model.loggedTick) { _, _ in model.haptics }
         .sheet(isPresented: $model.presentsPaywall) {
             PaywallView { model.presentsPaywall = false }
         }

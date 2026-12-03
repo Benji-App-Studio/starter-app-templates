@@ -95,6 +95,7 @@
 		9A582A451BECFEBBBC1488DE /* PlanConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7CCDB5511848FBCA4B06276 /* PlanConfig.swift */; };
 		9B874596957C16CC8D3843AE /* LimitRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBC4426DEA11152A6A81B67 /* LimitRow.swift */; };
 		9BDC7BE61009AB813E2495C2 /* OFL-CormorantGaramond.txt in Resources */ = {isa = PBXBuildFile; fileRef = ECEC41F5A96A9B9694D49E07 /* OFL-CormorantGaramond.txt */; };
+		A082F9D4C95A0C8822CB3E77 /* TickCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE0129CEB36CB1E600FECBD /* TickCanvas.swift */; };
 		A2310A1E2495A2A8F9112469 /* GoalsTourStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBEA1FF50C731F9CBB01945 /* GoalsTourStep.swift */; };
 		A246599476349D12A0779A22 /* DonutSlice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10854476556C4018FDAE3E61 /* DonutSlice.swift */; };
 		ACAA436720410DAE8FD4AA6E /* EmptyLineCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35C0974E25967ED57C5BA3CB /* EmptyLineCard.swift */; };
@@ -205,6 +206,7 @@
 		57C562DE427814DA44AB92B9 /* PaywallStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallStyle.swift; sourceTree = "<group>"; };
 		59B44A43F62C425BF4F58950 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
 		5CB458CDF4D43491128E24DD /* TallyoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TallyoApp.swift; sourceTree = "<group>"; };
+		5DE0129CEB36CB1E600FECBD /* TickCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TickCanvas.swift; sourceTree = "<group>"; };
 		6023D14929F0E292094D6551 /* DayGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayGroup.swift; sourceTree = "<group>"; };
 		6141DEAE9E50322B882B0720 /* CategoryKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryKind.swift; sourceTree = "<group>"; };
 		63DE2B98D9E55BCB3F64D83B /* Period.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Period.swift; sourceTree = "<group>"; };
@@ -581,6 +583,7 @@
 				56F7BD8D6FEC56F80045F15E /* SolidButtonStyle.swift */,
 				8D774423C2AB578DAF007D4F /* Theme.swift */,
 				4077CA10C791AB59F53C8BC6 /* TickBar.swift */,
+				5DE0129CEB36CB1E600FECBD /* TickCanvas.swift */,
 			);
 			path = Theme;
 			sourceTree = "<group>";
@@ -822,6 +825,7 @@
 				F2C83992B5D0FFE165B8B85F /* TallyoApp.swift in Sources */,
 				E86DD098736EEE2BA590688F /* Theme.swift in Sources */,
 				B48C99282CA508B684AEE7B0 /* TickBar.swift in Sources */,
+				A082F9D4C95A0C8822CB3E77 /* TickCanvas.swift in Sources */,
 				06095C49733099CC17D33A14 /* TransactionsView.swift in Sources */,
 				203B01CD15990821B4F4FE53 /* TutorialContent.swift in Sources */,
 				D04171E582BD3A867804DAAA /* TutorialView.swift in Sources */,

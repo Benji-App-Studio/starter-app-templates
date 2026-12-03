@@ -109,6 +109,7 @@ struct EntryEditor: View {
         }
         .onAppear(perform: load)
         .sensoryFeedback(.selection, trigger: kind) { _, _ in model.haptics }
+        .sensoryFeedback(.warning, trigger: confirmsDelete) { _, new in new && model.haptics }
     }
 
     private var amountInput: some View {
@@ -295,6 +296,7 @@ struct EntryEditor: View {
         try? context.save()
         LedgerStore.catchUpRepeats(context, paidByDefault: model.paidByDefault)
         if entry == nil, model.savedCount == 3 { requestReview() }
+        model.loggedTick += 1
         dismiss()
     }
 

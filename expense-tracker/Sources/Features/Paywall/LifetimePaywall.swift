@@ -8,6 +8,8 @@ struct LifetimePaywall: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @State private var notice: Notice?
+    @State private var beat = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var plan: Plan? {
         store.plans.first { $0.id == PaywallConfig.defaultPlan } ?? store.plans.first
@@ -79,6 +81,9 @@ struct LifetimePaywall: View {
                 .padding(.leading, Theme.Spacing.xs)
         }
         .noticeAlert($notice)
+        .sensoryFeedback(.error, trigger: notice?.title) { _, new in
+            new == "Purchase failed" && model.haptics
+        }
         .onChange(of: model.entitled) { _, entitled in
             if entitled { close() }
         }
@@ -90,6 +95,13 @@ struct LifetimePaywall: View {
                 .resizable()
                 .scaledToFit()
                 .frame(height: 120)
+                .keyframeAnimator(initialValue: 1.0, trigger: beat) { heart, scale in
+                    heart.scaleEffect(scale)
+                } keyframes: { _ in
+                    CubicKeyframe(Motion.beatScale, duration: Motion.beatUp)
+                    CubicKeyframe(1.0, duration: Motion.beatDown)
+                }
+                .onAppear { if !reduceMotion { beat = true } }
                 .accessibilityHidden(true)
             if let badge = PaywallConfig.badge {
                 Text(badge.uppercased())

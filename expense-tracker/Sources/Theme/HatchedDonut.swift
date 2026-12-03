@@ -2,13 +2,21 @@ import SwiftUI
 
 /// The Insights chart: a ring of shares, each filled with fine diagonal hatching in its colour and
 /// edged with a solid line, like a pen-drawn pie. Empty when there is nothing to show.
-struct HatchedDonut: View {
+/// `progress` (0...1) reveals the ring clockwise from the top, so the donut can draw itself in.
+struct HatchedDonut: View, Animatable {
     let slices: [DonutSlice]
     var thickness: CGFloat = 44
+    var progress: Double = 1
+
+    var animatableData: Double {
+        get { progress }
+        set { progress = newValue }
+    }
 
     var body: some View {
         let total = slices.reduce(0) { $0 + $1.value }
         let track = Theme.track
+        let reveal = min(max(progress, 0), 1)
         Canvas { context, size in
             let side = min(size.width, size.height)
             let center = CGPoint(x: size.width / 2, y: size.height / 2)
@@ -22,10 +30,13 @@ struct HatchedDonut: View {
             }
             let gap = slices.count > 1 ? Angle.degrees(1.5) : .zero
             var start = Angle.degrees(-90)
+            let end = Angle.degrees(-90 + 360 * reveal)
             for slice in slices where slice.value > 0 {
+                guard start < end else { break }
                 let sweep = Angle.degrees(360 * slice.value / total)
                 let from = start + gap / 2
-                let to = start + sweep - gap / 2
+                let to = min(start + sweep - gap / 2, end)
+                guard to > from else { break }
                 var wedge = Path()
                 wedge.addArc(center: center, radius: outer, startAngle: from, endAngle: to, clockwise: false)
                 wedge.addArc(center: center, radius: inner, startAngle: to, endAngle: from, clockwise: true)

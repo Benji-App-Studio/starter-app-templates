@@ -28,7 +28,7 @@ struct OnboardingView: View {
         }
         .paperBackground()
         .animation(Motion.step, value: index)
-        .sensoryFeedback(.selection, trigger: index) { _, _ in model.haptics }
+        .sensoryFeedback(.selection, trigger: picks) { _, _ in model.haptics }
     }
 
     private var topBar: some View {

@@ -8,6 +8,8 @@ struct InsightsView: View {
     @Query(sort: \Entry.date, order: .reverse) private var entries: [Entry]
     @State private var offset = 0
     @State private var kind = CategoryKind.expense
+    @State private var drawn = 0.0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var period: Period { model.period().shifted(by: offset, rules: model.rules) }
 
@@ -23,7 +25,7 @@ struct InsightsView: View {
                 VStack(spacing: Theme.Spacing.xl) {
                     KindToggle(kind: $kind)
                     ZStack {
-                        HatchedDonut(slices: shares.map { DonutSlice(id: $0.id, value: $0.amount, color: Theme.color($0.colorIndex)) })
+                        HatchedDonut(slices: shares.map { DonutSlice(id: $0.id, value: $0.amount, color: Theme.color($0.colorIndex)) }, progress: drawn)
                         VStack(spacing: Theme.Spacing.xxs) {
                             CaptionText(kind == .expense ? "Spent" : "Earned")
                             Text(model.money(total))
@@ -61,5 +63,11 @@ struct InsightsView: View {
         .paperBackground()
         .animation(Motion.step, value: kind)
         .animation(Motion.step, value: offset)
+        .sensoryFeedback(.selection, trigger: kind) { _, _ in model.haptics }
+        .onAppear {
+            // The donut draws itself in once; later visits and changes just crossfade.
+            guard drawn == 0 else { return }
+            withAnimation(reduceMotion ? nil : Motion.draw) { drawn = 1 }
+        }
     }
 }

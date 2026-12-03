@@ -42,6 +42,7 @@ struct CategoryLine: View {
                             .frame(maxHeight: .infinity)
                     }
                     .frame(height: 2)
+                    .animation(Motion.fill, value: fraction)
                 }
             }
             .padding(.leading, Theme.Size.disc + Theme.Spacing.sm)

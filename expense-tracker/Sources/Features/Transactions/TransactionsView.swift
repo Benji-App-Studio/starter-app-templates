@@ -14,6 +14,7 @@ struct TransactionsView: View {
     @State private var query = ""
     @State private var filter = EntryFilter()
     @State private var selectedDay: Date?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var period: Period { model.period().shifted(by: offset, rules: model.rules) }
 
@@ -53,6 +54,7 @@ struct TransactionsView: View {
                                 .padding(.top, index == 0 ? 0 : Theme.Spacing.xs)
                         }
                         DayGroup(day: group.key, entries: group.value) { sheet = .edit($0) }
+                            .transition(Motion.rowTransition(reduceMotion: reduceMotion))
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
@@ -70,6 +72,7 @@ struct TransactionsView: View {
         .animation(Motion.quick, value: searching)
         .animation(Motion.quick, value: showsCalendar)
         .animation(Motion.step, value: offset)
+        .animation(Motion.quick, value: entries.count)
         .onChange(of: offset) { selectedDay = nil }
         .entryEditor($sheet)
         .sheet(isPresented: $showsFilter) { FilterSheet(filter: $filter) }

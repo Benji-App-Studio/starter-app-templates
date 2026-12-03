@@ -64,7 +64,7 @@ struct EntryRow: View {
             .buttonStyle(PressStyle())
             .accessibilityLabel(entry.paid ? "Paid" : "Not paid")
             .accessibilityHint("Toggles paid")
-            .sensoryFeedback(.selection, trigger: entry.paid) { _, _ in model.haptics }
+            .sensoryFeedback(.impact(weight: .light), trigger: entry.paid) { _, _ in model.haptics }
         }
         .contextMenu {
             Button("Edit", systemImage: "pencil", action: open)
