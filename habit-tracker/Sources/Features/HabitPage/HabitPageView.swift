@@ -15,6 +15,9 @@ struct HabitPageView: View {
     @State private var adding = false
     @State private var amount = ""
     @State private var confirmingDelete = false
+    /// Delete and archive wait until the page has gone, so it never draws a habit that is gone.
+    @State private var deleteOnLeave = false
+    @State private var archiveOnLeave = false
 
     private var value: Int { habit.value(on: day) }
 
@@ -82,11 +85,18 @@ struct HabitPageView: View {
         }
         .confirmationDialog("Delete \(habit.name)?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete habit", role: .destructive) {
+                deleteOnLeave = true
                 dismiss()
-                HabitActions.delete(habit, in: context)
             }
         } message: {
             Text("Its history goes too. This cannot be undone.")
+        }
+        .onDisappear {
+            if deleteOnLeave {
+                HabitActions.delete(habit, in: context)
+            } else if archiveOnLeave {
+                HabitActions.setArchived(true, for: habit, remindersEnabled: model.remindersEnabled, in: context)
+            }
         }
     }
 
@@ -120,8 +130,8 @@ struct HabitPageView: View {
                 HabitActions.setHidden(!habit.isHidden, for: habit, in: context)
             }
             Button("Archive", systemImage: "archivebox") {
+                archiveOnLeave = true
                 dismiss()
-                HabitActions.setArchived(true, for: habit, remindersEnabled: model.remindersEnabled, in: context)
             }
             Button("Delete", systemImage: "trash", role: .destructive) { confirmingDelete = true }
         } label: {
