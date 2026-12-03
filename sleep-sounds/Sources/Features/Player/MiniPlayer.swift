@@ -42,6 +42,10 @@ struct MiniPlayer: View {
             }
         }
         .padding(.horizontal, Theme.Spacing.sm)
+        // The system bar above the tabs has a fixed height, so the text stops growing at xLarge
+        // and the large content viewer shows it bigger on a long press.
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .accessibilityShowsLargeContentViewer()
         .sensoryFeedback(.impact(weight: .light), trigger: mixer.isPlaying)
     }
 

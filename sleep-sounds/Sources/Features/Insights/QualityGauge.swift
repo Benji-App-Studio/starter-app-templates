@@ -32,6 +32,8 @@ struct QualityGauge: View {
                     .foregroundStyle(Theme.muted)
             }
         }
+        // The number sits inside a fixed arch, so it stops growing at xxxLarge; VoiceOver reads it.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Sleep quality")
         .accessibilityValue(score.map { "\($0) out of 100" } ?? "No nights rated yet")

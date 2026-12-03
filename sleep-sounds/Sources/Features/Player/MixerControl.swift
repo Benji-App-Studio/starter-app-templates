@@ -23,8 +23,9 @@ struct MixerControl: View {
                     .accessibilityHidden(value == nil)
             }
             .foregroundStyle(Theme.ink)
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
+            // Wraps rather than truncating at the largest text sizes.
+            .lineLimit(2)
+            .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
             .contentShape(.rect)
         }

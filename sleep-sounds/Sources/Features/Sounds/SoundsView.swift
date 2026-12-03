@@ -18,16 +18,15 @@ struct SoundsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                HStack(spacing: Theme.Spacing.lg) {
-                    ForEach(SoundsSection.allCases) { item in
-                        Button(item.rawValue) { section = item }
-                            .font(Theme.Typeface.hero)
-                            .foregroundStyle(section == item ? Theme.ink : Theme.muted)
-                            .frame(minHeight: Theme.Size.tapTarget)
-                            .buttonStyle(PressStyle())
-                            .accessibilityAddTraits(section == item ? [.isSelected, .isHeader] : .isHeader)
+                // Side by side, or stacked at the largest text sizes, never split mid-word.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Theme.Spacing.lg) {
+                        sectionTitles
+                        Spacer(minLength: 0)
                     }
-                    Spacer(minLength: 0)
+                    VStack(alignment: .leading, spacing: 0) {
+                        sectionTitles
+                    }
                 }
                 switch section {
                 case .sounds: sounds
@@ -39,6 +38,19 @@ struct SoundsView: View {
             .animation(Motion.quick, value: section)
         }
         .background(Theme.background)
+    }
+
+    @ViewBuilder private var sectionTitles: some View {
+        ForEach(SoundsSection.allCases) { item in
+            Button(item.rawValue) { section = item }
+                .font(Theme.Typeface.hero)
+                .foregroundStyle(section == item ? Theme.ink : Theme.muted)
+                .lineLimit(1)
+                .fixedSize()
+                .frame(minHeight: Theme.Size.tapTarget)
+                .buttonStyle(PressStyle())
+                .accessibilityAddTraits(section == item ? [.isSelected, .isHeader] : .isHeader)
+        }
     }
 
     private var sounds: some View {

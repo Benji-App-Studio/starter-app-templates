@@ -88,6 +88,8 @@ struct InsightsView: View {
         .background(Theme.background)
     }
 
+    /// Seven fixed circles across the width, so the dates stop growing at xxxLarge; each day reads
+    /// in full to VoiceOver.
     private var dayStrip: some View {
         HStack(spacing: Theme.Spacing.xxs) {
             ForEach(bars) { bar in
@@ -107,5 +109,6 @@ struct InsightsView: View {
                 .accessibilityValue(bar.minutes > 0 ? "Listened" : "No sound")
             }
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 }
