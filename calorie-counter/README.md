@@ -56,10 +56,10 @@ $20.99 (75% off the yearly price).
   three quests (log a meal, drink water, add an activity), growing through five stages with the
   streak; the fasting card when fasting is on; activities with "Add an activity"; the water
   challenge (tap glasses, "Bravo!" at the goal); "Customize my diary".
-- **Add food** (sheet): mint header and Search / Barcode / Photo / Quick Add / My foods chips.
+- **Add food** (sheet): mint header and Search / Quick Add / My foods chips.
   Search covers the built-in list; My foods is what you logged before; Quick Add takes a name and
   calories. Food detail has a servings stepper, live calories, macro rings and micronutrients behind
-  "Unlock". Barcode and Photo say plainly that they come in a later version.
+  "Unlock". A search with no match offers Quick Add with the typed name.
 - **Fasting**: plans 12:12 to 20:4 (17:7 and longer need Premium), a timer sheet with the stage
   (blood sugar, fat burn, ketosis), a pink progress bar, Started / Goal and an end-early confirm.
 - **Activities**: ten activities with a MET-based estimate from your weight and a duration stepper.
@@ -169,4 +169,5 @@ xcodegen generate          # after adding or removing files
   between 1,200 and 4,000. Macros are 25 / 45 / 30 protein / carbs / fat, fibre 14 g per 1,000 kcal.
 - The prediction screens estimate a date from the chosen pace and say results vary; no promise is made.
 - Not included on purpose: App Tracking Transparency, third-party sign-in, barcode scanning, photo
-  recognition and Apple Health sync. The add-food chips for barcode and photo say they are coming.
+  recognition and Apple Health sync. The reference app's Barcode and Photo chips are left out
+  rather than shown as stubs.

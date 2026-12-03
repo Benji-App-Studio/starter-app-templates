@@ -43,5 +43,5 @@ Debug builds take `-stage <funnel>` to open any part of the funnel with sample a
   no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file. A file that reads
   `\.modelContext` imports SwiftData. Custom `Shape.path(in:)` is `nonisolated`.
 - Motion uses `Theme/Motion.swift` (`.smooth`, no overshoot) and respects Reduce Motion.
-- Barcode, photo recognition and Health stay labelled as coming later until they really work.
+- Barcode, photo recognition and Health are left out until they really work; never ship a stub screen.
 - No TODO comments, placeholder text or unused code in finished work.

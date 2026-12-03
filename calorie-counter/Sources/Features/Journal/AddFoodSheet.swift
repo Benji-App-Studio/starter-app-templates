@@ -2,8 +2,7 @@ import SwiftData
 import SwiftUI
 
 /// "+" on a meal: a mint header with the meal's name and the mode chips, then search over the
-/// built-in foods, foods logged before, or a quick entry by calories. Barcode and photo are labelled
-/// as coming later rather than faked.
+/// built-in foods, foods logged before, or a quick entry by calories.
 struct AddFoodSheet: View {
     let meal: Meal
     let day: Int
@@ -72,8 +71,24 @@ struct AddFoodSheet: View {
     @ViewBuilder private var content: some View {
         switch mode {
         case .search:
-            foodList(results)
-                .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search a food")
+            Group {
+                if results.isEmpty {
+                    ContentUnavailableView {
+                        Label("No match for “\(query)”", systemImage: "magnifyingglass")
+                    } description: {
+                        Text("Add it with its calories instead.")
+                    } actions: {
+                        Button("Quick add “\(query)”") {
+                            quickName = query
+                            mode = .quickAdd
+                        }
+                        .buttonStyle(.primary)
+                    }
+                } else {
+                    foodList(results)
+                }
+            }
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search a food")
         case .recent:
             if recent.isEmpty {
                 ContentUnavailableView("No foods yet", systemImage: "clock", description: Text("Foods you log show up here for one-tap adding."))
@@ -82,12 +97,6 @@ struct AddFoodSheet: View {
             }
         case .quickAdd:
             quickAdd
-        case .barcode:
-            ContentUnavailableView("Barcode scanning", systemImage: "barcode.viewfinder",
-                                   description: Text("Scanning packaged food comes in a later version. Search finds most foods today."))
-        case .photo:
-            ContentUnavailableView("Photo logging", systemImage: "camera",
-                                   description: Text("Logging a meal from a photo comes in a later version. Search or Quick Add work today."))
         }
     }
 
