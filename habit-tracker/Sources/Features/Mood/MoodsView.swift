@@ -86,6 +86,8 @@ struct MoodsView: View {
             }
             .frame(height: Theme.Size.chartHeight)
             .blur(radius: model.entitled ? 0 : 6)
+            // VoiceOver reads nothing under the lock either.
+            .accessibilityHidden(!model.entitled)
             .overlay { if !model.entitled { unlock } }
         }
         .card()
@@ -113,6 +115,7 @@ struct MoodsView: View {
             }
         }
         .blur(radius: model.entitled ? 0 : 6)
+        .accessibilityHidden(!model.entitled)
         .overlay { if !model.entitled { unlock } }
         .card()
     }
