@@ -31,7 +31,15 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showsMoods) { NavigationStack { MoodsView(closable: true) } }
             .onChange(of: model.dataGeneration) { path = [] }
+            .sheet(isPresented: showsCoach) {
+                CoachMarkSheet { model.coachDone = true }
+            }
         }
+    }
+
+    /// The tips appear once, the first time Home has a habit.
+    private var showsCoach: Binding<Bool> {
+        Binding(isPresented: !model.coachDone && !habits.isEmpty && path.isEmpty) { model.coachDone = true }
     }
 
     private var isToday: Bool { DayMath.daysBetween(day, .now) == 0 }

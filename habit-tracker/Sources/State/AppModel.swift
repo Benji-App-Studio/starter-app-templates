@@ -23,6 +23,8 @@ final class AppModel {
     var profileName: String { didSet { defaults.set(profileName, forKey: Keys.profileName) } }
     /// Set once the Home tip pointing at + has been dismissed or a habit was added.
     var tipDone: Bool { didSet { defaults.set(tipDone, forKey: Keys.tipDone) } }
+    /// Set once the Home coach marks have been read or dismissed.
+    var coachDone: Bool { didSet { defaults.set(coachDone, forKey: Keys.coachDone) } }
     /// Kept for `ReminderSetup`: a deliberate "off" retires the reminder nudge.
     var reminderNudgeDismissed: Bool { didSet { defaults.set(reminderNudgeDismissed, forKey: Keys.reminderNudgeDismissed) } }
 
@@ -48,6 +50,7 @@ final class AppModel {
         remindersEnabled = defaults.bool(forKey: Keys.remindersEnabled)
         profileName = defaults.string(forKey: Keys.profileName) ?? ""
         tipDone = defaults.bool(forKey: Keys.tipDone)
+        coachDone = defaults.bool(forKey: Keys.coachDone)
         reminderNudgeDismissed = defaults.bool(forKey: Keys.reminderNudgeDismissed)
     }
 
@@ -71,6 +74,7 @@ final class AppModel {
         remindersEnabled = false
         profileName = ""
         tipDone = false
+        coachDone = false
         reminderNudgeDismissed = false
         onboardingDone = false
     }
@@ -84,6 +88,7 @@ final class AppModel {
         static let remindersEnabled = "app.remindersEnabled"
         static let profileName = "app.profileName"
         static let tipDone = "app.tipDone"
+        static let coachDone = "app.coachDone"
         static let reminderNudgeDismissed = "app.reminderNudgeDismissed"
     }
 }

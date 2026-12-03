@@ -18,6 +18,7 @@
 		1005944E70FFB72A0D7AEB70 /* FeatureStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2197E07FB5373ED5B1375033 /* FeatureStep.swift */; };
 		1080C5E4212EE7D7DAFD3D37 /* CircleIconButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A280488E1CD94FBBF7A4B04 /* CircleIconButton.swift */; };
 		17005413DEB10F0BAD3D237F /* MoodPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D298AACC09EA248AE70E5688 /* MoodPickerSheet.swift */; };
+		1720A6DB325769B197274B48 /* CoachMarkSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EEF2697B98488F9CD1652D5 /* CoachMarkSheet.swift */; };
 		180D14A0211C01AF6CAE05CF /* PlanID.swift in Sources */ = {isa = PBXBuildFile; fileRef = 975D8055D9AD7AEFADF904D2 /* PlanID.swift */; };
 		19FA80E45E187F56E44D4E38 /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 468FC4697E12FE088F3318C4 /* FlowLayout.swift */; };
 		1A89F70C5E948DDBC37CB515 /* HabitStatSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25EEB5916A1CBAB9BFD02BCA /* HabitStatSection.swift */; };
@@ -49,6 +50,7 @@
 		4D79FF834AE8494B994B1B9F /* HabitManagerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AFA64A856829FFA506FD82D /* HabitManagerView.swift */; };
 		506AEEDCDB3F8796B0C7E48A /* StressMeterCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F57DF5B650CBADAA45420C2 /* StressMeterCard.swift */; };
 		50FF3C95DAD29C9FD176B899 /* CustomPaywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39CDEBB5B501F283167A2A2 /* CustomPaywall.swift */; };
+		538C007BC2F259477235E90A /* ConditionBinding.swift in Sources */ = {isa = PBXBuildFile; fileRef = B412254EC24E31E76B44B2D9 /* ConditionBinding.swift */; };
 		5432A02A8CF403E7BD0F427C /* MoodEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF5213A645477BD9651CF39C /* MoodEntry.swift */; };
 		58AEAFD973170BFAFD816B92 /* GraphStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40959A638DB903B6DFCBFEF6 /* GraphStep.swift */; };
 		5D8601BA07C24BE85AD388D0 /* MoodConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D00F2504889E0F0B4AEBB0F /* MoodConfig.swift */; };
@@ -79,6 +81,7 @@
 		8014864F06F0EE71C250D60A /* MonthlyReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 645FE3308143F7630243B04F /* MonthlyReport.swift */; };
 		82E1D37F294124D0DB3C1F5B /* OnboardingQuestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74364BA4C38A9338BEDB701 /* OnboardingQuestion.swift */; };
 		86A285B03916E160AB6C00E9 /* ReportBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14DDEB5DEA9971A6779AC447 /* ReportBanner.swift */; };
+		89107788646CEC4E3B0DF6F5 /* CoachMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 531DA9FDF568174DEDD67DE5 /* CoachMark.swift */; };
 		8FCE3F6104F325A0CD9D180E /* Benefit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79D038D115B3755364EE4C46 /* Benefit.swift */; };
 		90E0482C385EC7CC199D9458 /* HabitCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCED2D5295F9E9735EF7450 /* HabitCurve.swift */; };
 		91A2DF3EBD9F9DFEFFE93B03 /* ClockTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01218A351099C763853303EC /* ClockTime.swift */; };
@@ -181,6 +184,7 @@
 		468FC4697E12FE088F3318C4 /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
 		4D96965B5498E9A7A7EC40F2 /* PaywallStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallStyle.swift; sourceTree = "<group>"; };
 		4E9A832848F24316992158C2 /* ProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBar.swift; sourceTree = "<group>"; };
+		531DA9FDF568174DEDD67DE5 /* CoachMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachMark.swift; sourceTree = "<group>"; };
 		53F1BA0160A16F506AD04868 /* MonthCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthCalendar.swift; sourceTree = "<group>"; };
 		578E4D3A56332692E6C33C1F /* DaySummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaySummary.swift; sourceTree = "<group>"; };
 		5827332FBA62B1B0B46E4EDE /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
@@ -218,6 +222,7 @@
 		89381692A7918FD22119497C /* WeekRate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekRate.swift; sourceTree = "<group>"; };
 		8C3C9AC43260E38CCE071B72 /* ReminderSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderSetup.swift; sourceTree = "<group>"; };
 		8C3DB517629681FAA7BC2D7C /* DailyDots.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DailyDots.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8EEF2697B98488F9CD1652D5 /* CoachMarkSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachMarkSheet.swift; sourceTree = "<group>"; };
 		8F6574DE23B5DEEE0F5255FF /* StepText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepText.swift; sourceTree = "<group>"; };
 		9062188EE2F6043AF2981A0F /* OptionalBinding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionalBinding.swift; sourceTree = "<group>"; };
 		918CEC3FF1563483FD1A3664 /* Completion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Completion.swift; sourceTree = "<group>"; };
@@ -243,6 +248,7 @@
 		AE6FC35A17765F0261D7C278 /* ReminderPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderPlan.swift; sourceTree = "<group>"; };
 		AE727713095BFFDCD7F0FDD2 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
 		B40A99687F0D02B304251F27 /* WelcomeStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeStep.swift; sourceTree = "<group>"; };
+		B412254EC24E31E76B44B2D9 /* ConditionBinding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConditionBinding.swift; sourceTree = "<group>"; };
 		BA1897940D2977CFF5F0F3F2 /* HomeTip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTip.swift; sourceTree = "<group>"; };
 		BBFA7CE3032A4DD140009C15 /* TimeOfDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeOfDay.swift; sourceTree = "<group>"; };
 		BCBACD13AB36A8402E20C26E /* ScreenHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenHeader.swift; sourceTree = "<group>"; };
@@ -415,6 +421,8 @@
 		6FD3BA5BC7627E19B3803711 /* Home */ = {
 			isa = PBXGroup;
 			children = (
+				531DA9FDF568174DEDD67DE5 /* CoachMark.swift */,
+				8EEF2697B98488F9CD1652D5 /* CoachMarkSheet.swift */,
 				DAE71B8288B7F3079894E746 /* HabitCard.swift */,
 				1FFC87AA66CAB268D9E6DB5F /* HomeEmptyState.swift */,
 				8584EA937E3338047BAFB701 /* HomeFilter.swift */,
@@ -495,6 +503,7 @@
 			children = (
 				A923EC09D65339BA287F26B6 /* Chip.swift */,
 				6A280488E1CD94FBBF7A4B04 /* CircleIconButton.swift */,
+				B412254EC24E31E76B44B2D9 /* ConditionBinding.swift */,
 				9C4DF26F9E5583AE918FC46D /* DefaultBinding.swift */,
 				468FC4697E12FE088F3318C4 /* FlowLayout.swift */,
 				589D8DC3761CC9893DC61ACD /* HabitIconTile.swift */,
@@ -727,7 +736,10 @@
 				278B8B9F4FA4E728D2E56ED1 /* Chip.swift in Sources */,
 				1080C5E4212EE7D7DAFD3D37 /* CircleIconButton.swift in Sources */,
 				91A2DF3EBD9F9DFEFFE93B03 /* ClockTime.swift in Sources */,
+				89107788646CEC4E3B0DF6F5 /* CoachMark.swift in Sources */,
+				1720A6DB325769B197274B48 /* CoachMarkSheet.swift in Sources */,
 				FA2F96E4D97F9875C51D8985 /* Completion.swift in Sources */,
+				538C007BC2F259477235E90A /* ConditionBinding.swift in Sources */,
 				B9F76037C73E6BC4BEB08E04 /* ConfirmStep.swift in Sources */,
 				50FF3C95DAD29C9FD176B899 /* CustomPaywall.swift in Sources */,
 				0F47E425CC8EC040899A918E /* DailyDotsApp.swift in Sources */,
