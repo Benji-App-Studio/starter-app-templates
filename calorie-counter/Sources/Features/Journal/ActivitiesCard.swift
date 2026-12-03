@@ -35,10 +35,10 @@ struct ActivitiesCard: View {
             Button("Add an activity", systemImage: "plus", action: onAdd)
                 .font(Theme.Typeface.callout.weight(.semibold))
                 .foregroundStyle(Theme.ink)
-                .buttonStyle(PillButtonStyle())
+                .buttonStyle(PillButtonStyle(fill: Theme.card))
         }
         .padding(Theme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.card))
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
     }
 }

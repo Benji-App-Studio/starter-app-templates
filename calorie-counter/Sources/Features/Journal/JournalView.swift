@@ -20,7 +20,7 @@ struct JournalView: View {
             .padding(.bottom, Theme.Spacing.lg)
         }
         .background(alignment: .top) { Theme.blush.frame(height: 320).ignoresSafeArea() }
-        .background(Theme.paper.ignoresSafeArea())
+        .background(Theme.card.ignoresSafeArea())
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case let .addFood(meal): AddFoodSheet(meal: meal, day: day)

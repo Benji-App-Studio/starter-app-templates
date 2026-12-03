@@ -20,6 +20,8 @@ struct JournalHeader: View {
                 Text(DayKey.title(for: day))
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
                     .frame(minWidth: 96)
                     .contentTransition(.numericText())
                 IconButton(title: "Next day", systemImage: "chevron.right") { day = DayKey.shift(day, by: 1) }

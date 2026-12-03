@@ -33,7 +33,7 @@ struct FoodDetailSheet: View {
                     }
                     .padding(Theme.Spacing.md)
                     .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.field))
-                    HStack(spacing: Theme.Spacing.sm) {
+                    MacroRingRow(count: 3) {
                         MacroRing(label: "Carbs", grams: Int(food.carbs * servings), color: Theme.carbs)
                         MacroRing(label: "Protein", grams: Int(food.protein * servings), color: Theme.protein)
                         MacroRing(label: "Fat", grams: Int(food.fat * servings), color: Theme.fat)

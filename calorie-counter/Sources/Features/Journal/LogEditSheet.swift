@@ -30,7 +30,7 @@ struct LogEditSheet: View {
                     }
                     .padding(Theme.Spacing.md)
                     .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.field))
-                    HStack(spacing: Theme.Spacing.sm) {
+                    MacroRingRow(count: 3) {
                         MacroRing(label: "Carbs", grams: Int(log.carbs * scale), color: Theme.carbs)
                         MacroRing(label: "Protein", grams: Int(log.protein * scale), color: Theme.protein)
                         MacroRing(label: "Fat", grams: Int(log.fat * scale), color: Theme.fat)

@@ -126,6 +126,7 @@
 		BC76DA5F84137FAE2D1BC122 /* ProfileSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C032F85BDB56A5EF42A8783 /* ProfileSection.swift */; };
 		BCD445D08764D5E1F0A70B08 /* FoodDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CBDA10316770B228E0C3591 /* FoodDetailSheet.swift */; };
 		BD523AF9C63BA86B9A0BFD5B /* QuizNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64FD4A9C63A0A624C0374834 /* QuizNavigator.swift */; };
+		BD551DBC2835185F64585CAC /* MacroRingRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A09CC42761DC8542A5FE789 /* MacroRingRow.swift */; };
 		BF7F672A10B2BF72E19201A4 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A1E335C0917BFA8CF4EB5C0 /* SampleData.swift */; };
 		C070EC25B3F9697601A143FC /* PrimaryButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8693FA3D009F56FF70557FF /* PrimaryButtonStyle.swift */; };
 		C0C784DE5A2D6AF0BAC53DCB /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6844C477278577E2F3CAF3C /* Recipe.swift */; };
@@ -169,6 +170,7 @@
 		06C08C8CB278F17CF4A5F506 /* Totals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Totals.swift; sourceTree = "<group>"; };
 		07EE48CEF8900AD2B7E4730B /* Starburst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Starburst.swift; sourceTree = "<group>"; };
 		0916D6D9DF62A28EB270D69E /* WeightEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeightEntry.swift; sourceTree = "<group>"; };
+		0A09CC42761DC8542A5FE789 /* MacroRingRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacroRingRow.swift; sourceTree = "<group>"; };
 		0B9ED62FEF5F8C73F4B4C0ED /* QuizStepView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizStepView.swift; sourceTree = "<group>"; };
 		0CCC9E13D7B6EFC1D4373D01 /* DiarySettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiarySettingsSheet.swift; sourceTree = "<group>"; };
 		0F08396807A4134B6B938351 /* PageDots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageDots.swift; sourceTree = "<group>"; };
@@ -516,6 +518,7 @@
 				11253AD8AA275FCB3822A1A9 /* DailyGoalView.swift */,
 				87180BD11DB562E127FDC812 /* FirstMealView.swift */,
 				3D9458754ED5F37545AC590A /* MacroRing.swift */,
+				0A09CC42761DC8542A5FE789 /* MacroRingRow.swift */,
 				358279A699EF7780712377FE /* NotificationPrimer.swift */,
 			);
 			path = Welcome;
@@ -836,6 +839,7 @@
 				4359849711058C596D3E6158 /* LogEditSheet.swift in Sources */,
 				6588E1E6CD96D172FA1385F2 /* MacroBar.swift in Sources */,
 				6C252BFB204FBF99B59F63B1 /* MacroRing.swift in Sources */,
+				BD551DBC2835185F64585CAC /* MacroRingRow.swift in Sources */,
 				26595CC7047789A08649AD56 /* MacroTrackBar.swift in Sources */,
 				F8CE38E8928F925A8A12031A /* Macros.swift in Sources */,
 				1CD3D1B6AA5B41101E7C9DA1 /* MainView.swift in Sources */,

@@ -6,6 +6,8 @@ struct MacroRing: View {
     let grams: Int
     let color: Color
     var progress: Double = 1
+    /// Grows with the text size, up to a size where two rings still fit side by side.
+    @ScaledMetric(relativeTo: .caption) private var ring: CGFloat = 60
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xs) {
@@ -22,10 +24,12 @@ struct MacroRing: View {
                     .lineLimit(1)
                     .padding(Theme.Spacing.xxs)
             }
-            .frame(width: 60, height: 60)
+            .frame(width: min(ring, 120), height: min(ring, 120))
             Text(label)
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.body)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(label) \(grams) grams")

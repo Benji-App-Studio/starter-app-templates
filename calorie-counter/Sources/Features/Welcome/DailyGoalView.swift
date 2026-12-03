@@ -56,15 +56,19 @@ struct DailyGoalView: View {
                         Text(model.dailyTarget, format: .number)
                             .font(Theme.Typeface.bigNumber)
                             .foregroundStyle(Theme.ink)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
                         Text("Cal / day")
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.muted)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
                     }
                 }
                 .frame(width: Theme.Size.ring, height: Theme.Size.ring)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(model.dailyTarget) calories a day")
-                HStack(spacing: Theme.Spacing.sm) {
+                MacroRingRow(count: 4) {
                     MacroRing(label: "Carbs", grams: Int(macros.carbs), color: Theme.carbs, progress: revealed ? 1 : 0)
                     MacroRing(label: "Protein", grams: Int(macros.protein), color: Theme.protein, progress: revealed ? 1 : 0)
                     MacroRing(label: "Fat", grams: Int(macros.fat), color: Theme.fat, progress: revealed ? 1 : 0)

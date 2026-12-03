@@ -8,13 +8,16 @@ struct WeightSection: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \WeightEntry.date) private var entries: [WeightEntry]
     @State private var showsEntry = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let answers = model.answers
         let start = answers.weightKg
         let current = entries.last?.kg ?? answers.weightKg
         VStack(spacing: Theme.Spacing.md) {
-            HStack {
+            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: Theme.Spacing.sm))
+                                                      : AnyLayout(HStackLayout())
+            layout {
                 stat("Start", start)
                 stat("Current", current)
                 stat("Goal", answers.targetKg ?? answers.weightKg)
@@ -86,6 +89,8 @@ struct WeightSection: View {
             Text(title)
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.muted)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)

@@ -6,15 +6,19 @@ struct CalorieSummary: View {
     let burned: Int
     let target: Int
     let macroGoals: Macros
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        // At accessibility text sizes the rows stack, so numbers and words never break mid-way.
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: Theme.Spacing.md))
+                                                  : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
         VStack(spacing: Theme.Spacing.lg) {
-            HStack {
+            layout {
                 stat(totals.calories, "Eaten")
                 CalorieRing(eaten: totals.calories - burned, target: target)
                 stat(burned, "Burned")
             }
-            HStack(spacing: Theme.Spacing.md) {
+            layout {
                 MacroBar(label: "Carbs", eaten: totals.carbs, goal: macroGoals.carbs, color: Theme.carbs)
                 MacroBar(label: "Protein", eaten: totals.protein, goal: macroGoals.protein, color: Theme.protein)
                 MacroBar(label: "Fat", eaten: totals.fat, goal: macroGoals.fat, color: Theme.fat)
@@ -30,6 +34,8 @@ struct CalorieSummary: View {
                 .font(Theme.Typeface.number)
                 .foregroundStyle(Theme.ink)
                 .contentTransition(.numericText())
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
             Text(label)
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.muted)
