@@ -1,44 +1,66 @@
 # Notes for AI coding agents
 
-Tallyo is a native SwiftUI expense tracker: iOS 26, Swift 6 with MainActor default isolation,
-SwiftData, StoreKit via RevenueCat. Read `README.md`, then `../DESIGN-SWIFT.md` (section 1 and the
-Tallyo entry in section 3) if this app lives in the templates repo.
+Tallyo is a native SwiftUI budget planner built on iOS 26, Swift 6 with MainActor default
+isolation, SwiftData, and StoreKit through RevenueCat. Before you change anything:
+
+1. Read `README.md`.
+2. If this app lives in the templates repo, also read `../DESIGN-SWIFT.md`: section 1 and the
+   Tallyo entry in section 3.
 
 ## Commands
 
 ```bash
-scripts/check.sh                 # type-check every Swift file; must pass before you finish
-xcodegen generate                # only after editing project.yml or adding/renaming files
+scripts/check.sh                 # type-check every Swift file; must pass with 0 warnings
+xcodegen generate                # after editing project.yml or adding/removing/renaming files
 ```
-
-Do not boot simulators from scripts. The owner runs the app.
 
 ## Where things live
 
-- `Config/App.xcconfig` is the one setup file: name, bundle id, version, team, support email, Terms
-  and Privacy links, accent colours. `Sources/Config/AppConfig.swift` reads it through Info.plist;
-  never hard-code those values in Swift.
-- `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans.
-- `Sources/Features/Ledger/` is the budget maths (periods, the plan from the answers, proration,
-  the daily allowance, keypad input, money formatting). It is Foundation-only on purpose, so it can
-  be compiled and checked on its own. Keep SwiftUI and SwiftData out of it.
-- `Sources/Data/` holds the SwiftData models (`Expense`, `CategoryBudget`), `LedgerStore` (every
-  write that seeds, sets or deletes limits) and the development sample data.
-- `Sources/Theme/` is the only place for colors, spacing, radii, sizes, type and motion, plus the
-  ledger building blocks (`Rule`, `LeaderRow`, `MoneyText`, `PrimaryButton`).
-- `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
-- `Sources/State/AppModel.swift` holds what the root view routes on, the onboarding answers and the
-  three settings the maths reads (currency, reset day, start date). Expenses and limits go in SwiftData.
-- `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
+- **`Config/App.xcconfig`** is the one setup file: name, bundle id, version, team, support email,
+  links and accents. `Sources/Config/AppConfig.swift` reads it through Info.plist. Never hard-code
+  those values.
+- **`Sources/Config/`** is the copy a non-coder edits:
+  - onboarding questions and steps;
+  - paywall copy and the lifetime plan;
+  - `FreeTier`;
+  - `SampleReviews`. These are placeholders that must be replaced before shipping.
+- **`Sources/Model/`** holds the pure value types and maths (Foundation only): budget periods
+  (`Period`, `BudgetFrequency`, month start day, first weekday), `PeriodTotals`, `BudgetMath`
+  (auto or manual budget, carry-over) and `Money`. Keep SwiftUI and SwiftData out of it. Model
+  enums are `nonisolated`.
+- **`Sources/Data/`** holds:
+  - the SwiftData models `Entry`, `Category` and `Account`;
+  - `LedgerStore`, which seeds the default categories, catches up repeating entries, stops
+    repeats and deletes everything;
+  - `SampleData`.
+- **`Sources/State/AppModel.swift`** holds routing, onboarding answers and every setting, persisted
+  in UserDefaults. `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they
+  never navigate between stages.
+- **`Sources/Theme/`** is the only place for colours, spacing, radii, strokes, sizes, type and
+  motion. It also holds the shared pieces: `ScriptTitle`, `NavTitle`, `CaptionText`, dashed rules
+  and cards, buttons, `TickBar`, `HatchedDonut`, `DayBadge` and `PeriodNavigator`.
+- **`Sources/Purchases/`** is the only code that talks to RevenueCat. Screens use `PurchaseStore`
+  and `AppModel.unlocks(...)`.
 
 ## Rules
 
-- Change the budget maths only in `Features/Ledger/`, and change `OnboardingConfig` option ids and
-  `BudgetPlan` together. Today, Budgets and Report must keep reading the same `PeriodSummary`.
-- Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
-  no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file.
-- Motion has no bounce. Use the curves in `Theme/Motion.swift` and respect Reduce Motion.
-- The page is cardless: rows sit on the paper between hairline rules, amounts in one right-hand
-  column. The keypad sheet is the only raised surface.
-- The paywall stays hard: no close button, no skip.
-- No TODO comments, placeholder text or unused code in finished work.
+- **Keep the look.** Paper texture on every screen, script headings, the italic serif for amounts,
+  dashed rules and cards, and one raspberry accent. Art is template-rendered watercolour assets
+  tinted in code, plus our own Sume-generated images. Never use competitor art or branding.
+- **Modern SwiftUI only:**
+  - Use `foregroundStyle`, `NavigationStack`, `Tab` and `@Observable`.
+  - Do not use `AnyView`, `DispatchQueue`, `Binding(get:set:)`, `.cornerRadius(` or `UIScreen.main`.
+  - One type per file. The exception is `Purchases/PurchaseService.swift`, which comes from `base`.
+- **Motion** is `.smooth` with no bounce. Use the curves in `Theme/Motion.swift` and respect Reduce
+  Motion.
+- **Script and decorative images** need room. The script's swashes reach past the glyph box, so
+  give it padding and a minimum scale factor. Mark decorative images with `Image(decorative:)`.
+- **Dynamic Type**:
+  - Rows that put an amount beside a title stack at accessibility sizes (see `EntryRow` and
+    `SummaryColumns`).
+  - Top bars cap at `.xLarge`.
+- **Free tier and paywall**:
+  - The free tier is 2 accounts. Repeating transactions and CSV export are premium.
+  - Gate them through `FreeTier` and `model.presentsPaywall`.
+  - The paywall is soft and closable.
+- No TODO comments, `print`, placeholder text (except the marked `SampleReviews`) or unused code.
