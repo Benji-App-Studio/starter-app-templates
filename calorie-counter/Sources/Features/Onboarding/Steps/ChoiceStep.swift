@@ -78,6 +78,7 @@ struct ChoiceStep: View {
             .padding(.horizontal, Theme.Spacing.lg)
             .frame(minHeight: Theme.Size.option)
             .background(isOn ? section.selected : Theme.card, in: .capsule)
+            .overlay(Capsule().strokeBorder(isOn ? section.color : .clear, lineWidth: 2))
             .buttonStyle(PressStyle())
             .accessibilityAddTraits(isOn ? .isSelected : [])
     }

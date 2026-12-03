@@ -25,6 +25,10 @@ struct OptionCard: View {
             .padding(.vertical, Theme.Spacing.md)
             .frame(minHeight: Theme.Size.option)
             .background(isSelected ? section.selected : Theme.card, in: .rect(cornerRadius: Theme.Radius.card))
+            .overlay {
+                RoundedRectangle(cornerRadius: Theme.Radius.card)
+                    .strokeBorder(isSelected ? section.color : .clear, lineWidth: 2)
+            }
             .contentShape(.rect(cornerRadius: Theme.Radius.card))
         }
         .buttonStyle(PressStyle())
