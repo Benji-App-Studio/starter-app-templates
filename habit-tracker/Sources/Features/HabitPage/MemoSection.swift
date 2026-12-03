@@ -26,14 +26,20 @@ struct MemoSection: View {
                     .font(Theme.Typeface.body)
                     .lineLimit(3...6)
                     .focused($focused)
-                    .onSubmit(save)
-                    .onChange(of: focused) { _, isFocused in if !isFocused { save() } }
+                    // Saved as typed, so a note survives the app being closed mid-sentence.
+                    .onChange(of: text) { save() }
+                    .toolbar {
+                        ToolbarItemGroup(placement: .keyboard) {
+                            Spacer()
+                            Button("Done") { focused = false }
+                        }
+                    }
             }
             .card()
 
             ForEach(past, id: \.day) { entry in
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    Text(entry.day)
+                    Text(DayMath.date(fromKey: entry.day)?.formatted(date: .abbreviated, time: .omitted) ?? entry.day)
                         .font(Theme.Typeface.captionStrong)
                         .foregroundStyle(Theme.secondary)
                     Text(entry.memo)

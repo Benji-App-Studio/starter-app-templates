@@ -9,18 +9,20 @@ struct OnboardingHeader: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Button(action: back) {
-                Image(systemName: "chevron.left")
-                    .font(Theme.Typeface.bodyStrong)
-                    .foregroundStyle(Theme.ink)
-                    .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                    .contentShape(.rect)
+            if canGoBack {
+                Button(action: back) {
+                    Image(systemName: "chevron.left")
+                        .font(Theme.Typeface.bodyStrong)
+                        .foregroundStyle(Theme.ink)
+                        .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityLabel("Back")
+            } else {
+                // Keeps the bar centred when there is nothing to go back to.
+                Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
             }
-            .buttonStyle(PressStyle())
-            .opacity(canGoBack ? 1 : 0)
-            .disabled(!canGoBack)
-            .accessibilityLabel("Back")
-            .accessibilityHidden(!canGoBack)
 
             if let quizProgress {
                 HStack(spacing: Theme.Spacing.xxs) {
@@ -37,14 +39,15 @@ struct OnboardingHeader: View {
                 Spacer()
             }
 
-            Button("Skip") { skip?() }
-                .font(Theme.Typeface.label)
-                .foregroundStyle(Theme.secondary)
-                .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
-                .buttonStyle(PressStyle())
-                .opacity(skip == nil ? 0 : 1)
-                .disabled(skip == nil)
-                .accessibilityHidden(skip == nil)
+            if let skip {
+                Button("Skip", action: skip)
+                    .font(Theme.Typeface.label)
+                    .foregroundStyle(Theme.secondary)
+                    .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
+                    .buttonStyle(PressStyle())
+            } else {
+                Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+            }
         }
         .padding(.horizontal, Theme.Spacing.xs)
     }

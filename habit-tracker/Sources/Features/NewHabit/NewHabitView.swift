@@ -9,6 +9,8 @@ struct NewHabitView: View {
     @State private var path: [HabitPreset] = []
     @State private var custom = false
     @State private var seeded = false
+    /// The chip scrolled to the middle, so a seeded "Time" is not cut off at the edge.
+    @State private var visibleChip: HabitCategory?
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -35,8 +37,10 @@ struct NewHabitView: View {
                                 Chip(title: item.title, isSelected: category == item) { category = item }
                             }
                         }
+                        .scrollTargetLayout()
                         .padding(.horizontal, Theme.Spacing.gutter)
                     }
+                    .scrollPosition(id: $visibleChip, anchor: .center)
                     .scrollIndicators(.hidden)
                     .padding(.horizontal, -Theme.Spacing.gutter)
 
@@ -54,6 +58,10 @@ struct NewHabitView: View {
                 guard !seeded else { return }
                 seeded = true
                 category = OnboardingInsights.category(model.answers)
+                visibleChip = category
+            }
+            .onChange(of: category) { _, newValue in
+                withAnimation(Motion.step) { visibleChip = newValue }
             }
             .navigationTitle("New Habit")
             .navigationBarTitleDisplayMode(.inline)

@@ -49,6 +49,7 @@ struct HabitPageView: View {
             .padding(.bottom, Theme.Spacing.section)
         }
         .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
         .background {
             LinearGradient(colors: [habit.color.fill, Theme.background], startPoint: .top, endPoint: .center)
                 .ignoresSafeArea()

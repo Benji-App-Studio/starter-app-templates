@@ -7,6 +7,7 @@ struct CircleIconButton: View {
     var filled = false
     var size: CGFloat = Theme.Size.tapTarget
     let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
 
     var body: some View {
         Button(action: action) {
@@ -17,6 +18,7 @@ struct CircleIconButton: View {
                 .background(filled ? Theme.accent : Theme.surface, in: .circle)
                 .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
                 .contentShape(.rect)
+                .opacity(isEnabled ? 1 : Theme.Opacity.disabled)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(label)
