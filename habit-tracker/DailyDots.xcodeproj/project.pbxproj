@@ -118,6 +118,7 @@
 		CFC40E25D67DF27782AB7D0A /* Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 251BB28A7B986F9A0A80C890 /* Appearance.swift */; };
 		D1D9950A4D4F6A60AE9E2341 /* MoodWeekCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F70202CD98C2A5E75FA8FB5 /* MoodWeekCard.swift */; };
 		D1FD1CD46D6D237CD01048F2 /* HabitRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86461ED9128BD24D12CF0AD5 /* HabitRecord.swift */; };
+		D6806FDA87E55056A1DA9A0F /* FillIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B242F4D58D15A1EC4B2A1BB /* FillIn.swift */; };
 		D8DC02F925855BF0DC656764 /* QuoteCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FB7D47724C11D92B1EE7275 /* QuoteCard.swift */; };
 		DF9CF87EA263BD8D2E3AEFEC /* PresetRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1DA45D5CB9D839FDECD477 /* PresetRow.swift */; };
 		E0379AF3AFF10CAE10AE96D5 /* NewHabitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3166231C555EF633CF4BF713 /* NewHabitView.swift */; };
@@ -233,6 +234,7 @@
 		975D8055D9AD7AEFADF904D2 /* PlanID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanID.swift; sourceTree = "<group>"; };
 		97CB9170E39822C1A9B0ACA2 /* CardStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStyle.swift; sourceTree = "<group>"; };
 		99AA49FFB12C73FBE735057E /* NotificationPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPresenter.swift; sourceTree = "<group>"; };
+		9B242F4D58D15A1EC4B2A1BB /* FillIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FillIn.swift; sourceTree = "<group>"; };
 		9C2A61AAAEDF334849F302A5 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		9C4DF26F9E5583AE918FC46D /* DefaultBinding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultBinding.swift; sourceTree = "<group>"; };
 		9E06A9DE457A8D29F9D8DE6E /* Notice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notice.swift; sourceTree = "<group>"; };
@@ -508,6 +510,7 @@
 				6A280488E1CD94FBBF7A4B04 /* CircleIconButton.swift */,
 				B412254EC24E31E76B44B2D9 /* ConditionBinding.swift */,
 				9C4DF26F9E5583AE918FC46D /* DefaultBinding.swift */,
+				9B242F4D58D15A1EC4B2A1BB /* FillIn.swift */,
 				468FC4697E12FE088F3318C4 /* FlowLayout.swift */,
 				589D8DC3761CC9893DC61ACD /* HabitIconTile.swift */,
 				9062188EE2F6043AF2981A0F /* OptionalBinding.swift */,
@@ -752,6 +755,7 @@
 				E54F7C0C2B26ECE54AA250D0 /* DefaultBinding.swift in Sources */,
 				7EE7E8DC3E5B85C42F7A4CCA /* FeatureSlide.swift in Sources */,
 				1005944E70FFB72A0D7AEB70 /* FeatureStep.swift in Sources */,
+				D6806FDA87E55056A1DA9A0F /* FillIn.swift in Sources */,
 				19FA80E45E187F56E44D4E38 /* FlowLayout.swift in Sources */,
 				CC3CDCCB8C0EA939A51C68AE /* GaugeRing.swift in Sources */,
 				70836D9F14ED0DA93CAA9CAA /* GoalsCard.swift in Sources */,

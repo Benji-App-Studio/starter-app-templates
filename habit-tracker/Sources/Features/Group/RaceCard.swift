@@ -3,6 +3,8 @@ import SwiftUI
 /// One habit in Group: three rows, this week against last week and the best week so far.
 struct RaceCard: View {
     let habit: Habit
+    /// 0 to 1 as the bars fill in on the first visit.
+    var filled = 1.0
 
     var body: some View {
         let record = habit.record
@@ -42,7 +44,7 @@ struct RaceCard: View {
                                 .monospacedDigit()
                                 .foregroundStyle(Theme.secondary)
                         }
-                        ProgressBar(value: Double(row.2) / Double(target), color: habit.color.solid)
+                        ProgressBar(value: filled * Double(row.2) / Double(target), color: habit.color.solid)
                     }
                 }
                 .accessibilityElement(children: .combine)

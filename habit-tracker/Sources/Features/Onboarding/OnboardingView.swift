@@ -49,7 +49,6 @@ struct OnboardingView: View {
             LinearGradient(colors: [Theme.wash, Theme.background], startPoint: .top, endPoint: .center)
                 .ignoresSafeArea()
         }
-        .sensoryFeedback(.selection, trigger: index)
     }
 
     /// Which of the five quiz steps this is (1…5), or nil outside the quiz.

@@ -68,6 +68,7 @@ struct CustomPaywall: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { cta }
         .sensoryFeedback(.selection, trigger: selected)
+        .sensoryFeedback(.error, trigger: error) { _, new in new != nil }
         .noticeAlert($notice)
         .alert("Purchase failed", isPresented: Binding(isPresented: $error)) {
             Button("OK", role: .cancel) { error = nil }

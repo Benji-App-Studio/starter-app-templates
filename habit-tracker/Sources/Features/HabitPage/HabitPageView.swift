@@ -43,10 +43,14 @@ struct HabitPageView: View {
                 }
                 .pickerStyle(.segmented)
 
-                switch tab {
-                case .memo: MemoSection(habit: habit, day: day)
-                case .stat: HabitStatSection(habit: habit)
+                Group {
+                    switch tab {
+                    case .memo: MemoSection(habit: habit, day: day)
+                    case .stat: HabitStatSection(habit: habit)
+                    }
                 }
+                .transition(.opacity)
+                .animation(Motion.quick, value: tab)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Size.moodButton + Theme.Spacing.xxl)
@@ -83,6 +87,14 @@ struct HabitPageView: View {
         } message: {
             Text(habit.unit.isEmpty ? "How many to add?" : "How many \(habit.unit) to add?")
         }
+        // The one stepper read: more is increase, less is decrease, reaching the goal is success.
+        .sensoryFeedback(trigger: PageLog(value: value, met: habit.isMet(on: day))) { old, new in
+            if !old.met && new.met { return .success }
+            if new.value > old.value { return .increase }
+            return new.value < old.value ? .decrease : nil
+        }
+        .sensoryFeedback(.selection, trigger: tab)
+        .sensoryFeedback(.warning, trigger: confirmingDelete) { _, showing in showing }
         .confirmationDialog("Delete \(habit.name)?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete habit", role: .destructive) {
                 deleteOnLeave = true
@@ -117,7 +129,6 @@ struct HabitPageView: View {
                 HabitActions.toggleDone(habit, on: day, in: context)
             }
         }
-        .sensoryFeedback(.success, trigger: habit.isMet(on: day)) { old, new in !old && new }
     }
 
     private var menu: some View {
@@ -143,4 +154,10 @@ struct HabitPageView: View {
         }
         .accessibilityLabel("More")
     }
+}
+
+/// What the habit page watches to pick its stepper haptic.
+private struct PageLog: Equatable {
+    let value: Int
+    let met: Bool
 }

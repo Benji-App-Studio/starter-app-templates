@@ -5,6 +5,8 @@ struct TabBar: View {
     let selection: AppTab
     let select: (AppTab) -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
         HStack(spacing: 0) {
             ForEach(AppTab.allCases) { tab in
@@ -19,6 +21,8 @@ struct TabBar: View {
             }
         }
         .padding(.horizontal, Theme.Spacing.xs)
+        // Home turning into + (and back) crossfades with a slight scale instead of popping.
+        .animation(Motion.quick, value: selection)
         .background(Theme.surface.ignoresSafeArea(edges: .bottom))
         .overlay(alignment: .top) {
             Rectangle().fill(Theme.hairline).frame(height: Theme.Line.hairline)
@@ -33,10 +37,12 @@ struct TabBar: View {
                 .foregroundStyle(Theme.onAccent)
                 .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                 .background(Theme.accent, in: .circle)
+                .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: Motion.morphScale)))
         } else {
             Image(systemName: tab.symbol)
                 .font(.system(size: Theme.Size.tabIcon, weight: .semibold))
                 .foregroundStyle(selection == tab ? Theme.accent : Theme.muted)
+                .transition(.opacity)
         }
     }
 }

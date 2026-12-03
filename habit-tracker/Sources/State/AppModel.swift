@@ -32,6 +32,11 @@ final class AppModel {
     var paywallRequest = false
     /// Bumped before data is deleted in bulk, so open habit screens close first. Not persisted.
     var dataGeneration = 0
+    /// Bumped when a mood is saved. The picker closes in the same moment, so RootView plays its
+    /// success haptic. Not persisted.
+    var moodsLogged = 0
+    /// Screens whose chart has already filled in this launch. Not persisted, not observed.
+    @ObservationIgnored var filledIn: Set<FillInScreen> = []
 
     var stage: Stage {
         if !onboardingDone { return .onboarding }

@@ -35,6 +35,7 @@ struct GaugeRing: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                     .contentTransition(.numericText(value: Double(value)))
+                    .animation(Motion.unlessReduced(Motion.fill, reduceMotion), value: value)
                 Text(habit.unit.isEmpty ? "/\(habit.goal)" : "/\(habit.goal) \(habit.unit)")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)

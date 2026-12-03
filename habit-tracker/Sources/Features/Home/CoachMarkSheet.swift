@@ -44,7 +44,7 @@ struct CoachMarkSheet: View {
                         .frame(width: index == page ? Theme.Spacing.lg : Theme.Spacing.xs, height: Theme.Spacing.xs)
                 }
             }
-            .animation(Motion.quick, value: page)
+            .animation(Motion.unlessReduced(Motion.quick, reduceMotion), value: page)
             .accessibilityElement()
             .accessibilityLabel("Tip \(page + 1) of \(CoachMark.all.count)")
 
@@ -69,6 +69,5 @@ struct CoachMarkSheet: View {
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled()
-        .sensoryFeedback(.selection, trigger: page)
     }
 }

@@ -31,6 +31,7 @@ struct RootView: View {
         .sensoryFeedback(trigger: model.entitled) { old, new in
             !old && new ? .success : nil
         }
+        .sensoryFeedback(.success, trigger: model.moodsLogged)
         .preferredColorScheme(model.appearance.colorScheme)
         .tint(Theme.accent)
     }

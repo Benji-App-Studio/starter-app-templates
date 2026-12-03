@@ -15,6 +15,9 @@ struct MoodsView: View {
     @State private var range: MoodChartRange = .week
     @State private var logging = false
     @State private var showsPaywall = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// 0 to 1 as the mood line draws in from the left.
+    @State private var drawn = 0.0
 
     private var recent: [MoodEntry] {
         moods.filter { DayMath.daysBetween($0.date, .now) < range.days }
@@ -43,6 +46,14 @@ struct MoodsView: View {
         }
         .scrollIndicators(.hidden)
         .background(Theme.background)
+        .animation(Motion.unlessReduced(Motion.step, reduceMotion), value: moods.count)
+        .fillIn(.moods, progress: $drawn)
+        .onChange(of: range) {
+            guard !reduceMotion else { return }
+            drawn = 0
+            withAnimation(Motion.fill) { drawn = 1 }
+        }
+        .sensoryFeedback(.selection, trigger: range)
         .navigationTitle("Moods")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
@@ -85,6 +96,12 @@ struct MoodsView: View {
                 }
             }
             .frame(height: Theme.Size.chartHeight)
+            // The line draws in left to right once, and again when the range changes.
+            .mask(alignment: .leading) {
+                GeometryReader { proxy in
+                    Rectangle().frame(width: proxy.size.width * (model.entitled ? drawn : 1))
+                }
+            }
             .blur(radius: model.entitled ? 0 : 6)
             // VoiceOver reads nothing under the lock either.
             .accessibilityHidden(!model.entitled)
@@ -157,6 +174,7 @@ struct MoodsView: View {
                     }
                 }
                 .card(padding: Theme.Spacing.sm)
+                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
                 .contextMenu {
                     Button("Delete", systemImage: "trash", role: .destructive) {
                         context.delete(entry)

@@ -4,6 +4,8 @@ import SwiftUI
 /// marker. It is a mood summary, not a medical measure.
 struct StressMeterCard: View {
     let moods: [MoodEntry]
+    /// 0 to 1 as the marker glides from the left to its level on the first visit.
+    var settled = 1.0
 
     private var level: Double? {
         let recent = moods.filter { DayMath.daysBetween($0.date, .now) < 7 }
@@ -45,7 +47,7 @@ struct StressMeterCard: View {
                                 .fill(Theme.surface)
                                 .stroke(Theme.ink, lineWidth: Theme.Line.selection)
                                 .frame(width: Theme.Spacing.md, height: Theme.Spacing.md)
-                                .offset(x: (proxy.size.width - Theme.Spacing.md) * level)
+                                .offset(x: (proxy.size.width - Theme.Spacing.md) * level * settled)
                         }
                     }
                 }

@@ -7,6 +7,7 @@ struct GroupView: View {
     @Environment(AppModel.self) private var model
     @Query(filter: #Predicate<Habit> { !$0.isArchived && $0.inGroup }, sort: \Habit.sortOrder) private var racing: [Habit]
     @State private var choosing = false
+    @State private var barsFilled = 0.0
 
     var body: some View {
         VStack(spacing: 0) {
@@ -22,7 +23,7 @@ struct GroupView: View {
             } else {
                 ScrollView {
                     LazyVStack(spacing: Theme.Spacing.md) {
-                        ForEach(racing) { RaceCard(habit: $0) }
+                        ForEach(racing) { RaceCard(habit: $0, filled: barsFilled) }
                     }
                     .padding(.horizontal, Theme.Spacing.gutter)
                     .padding(.top, Theme.Spacing.xs)
@@ -32,6 +33,7 @@ struct GroupView: View {
             }
         }
         .background(Theme.background)
+        .fillIn(.group, progress: $barsFilled)
         .sheet(isPresented: $choosing) { GroupPicker() }
     }
 

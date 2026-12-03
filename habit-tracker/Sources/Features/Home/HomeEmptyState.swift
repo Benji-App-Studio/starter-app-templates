@@ -6,6 +6,9 @@ struct HomeEmptyState: View {
     let message: String
     let showsTip: Bool
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var breathing = false
+
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
             Spacer(minLength: Theme.Spacing.xl)
@@ -15,6 +18,11 @@ struct HomeEmptyState: View {
                 .frame(width: Theme.Size.illustrationSmall, height: Theme.Size.illustrationSmall)
                 .padding(Theme.Spacing.lg)
                 .background(Theme.wash, in: .circle)
+                // The rocket breathes slowly while the screen waits; it stays still with Reduce Motion.
+                .scaleEffect(breathing ? Motion.breatheScale : 1)
+                .animation(Motion.unlessReduced(Motion.breathe, reduceMotion), value: breathing)
+                .onAppear { breathing = !reduceMotion }
+                .onChange(of: reduceMotion) { _, reduced in breathing = !reduced }
                 .accessibilityHidden(true)
             Text(title)
                 .font(Theme.Typeface.heading)

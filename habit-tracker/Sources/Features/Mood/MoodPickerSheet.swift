@@ -3,6 +3,7 @@ import SwiftUI
 
 /// Logging a mood: six faces, then the chosen face large with feeling and impact chips, then Save.
 struct MoodPickerSheet: View {
+    @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -37,6 +38,7 @@ struct MoodPickerSheet: View {
                 if let mood {
                     PrimaryButton(title: "Save") {
                         HabitActions.saveMood(mood, feelings: Array(feelings), impacts: Array(impacts), note: note, in: context)
+                        model.moodsLogged += 1
                         dismiss()
                     }
                     .padding(.horizontal, Theme.Spacing.gutter)
@@ -46,6 +48,7 @@ struct MoodPickerSheet: View {
             }
         }
         .sensoryFeedback(.selection, trigger: mood)
+        .sensoryFeedback(.selection, trigger: feelings.count + impacts.count)
     }
 
     private var faces: some View {

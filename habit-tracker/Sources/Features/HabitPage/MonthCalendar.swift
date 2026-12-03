@@ -31,7 +31,11 @@ struct MonthCalendar: View {
                     if let date { cell(date) } else { Color.clear.frame(height: 1) }
                 }
             }
+            // A new month crossfades in; paging is navigation, so it plays no haptic.
+            .id(month)
+            .transition(.opacity)
         }
+        .animation(Motion.quick, value: month)
     }
 
     private var header: some View {
@@ -44,6 +48,7 @@ struct MonthCalendar: View {
             Text(month.formatted(.dateTime.month(.wide).year()))
                 .font(Theme.Typeface.heading)
                 .foregroundStyle(Theme.ink)
+                .contentTransition(.opacity)
             Spacer()
             Button { page(1) } label: {
                 Image(systemName: "chevron.right").frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget).contentShape(.rect)

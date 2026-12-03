@@ -41,10 +41,9 @@ struct PromiseStep: View {
                 return
             }
             for count in 1...OnboardingConfig.promises.count {
-                try? await Task.sleep(for: .milliseconds(350))
+                try? await Task.sleep(for: Motion.staggerInterval)
                 withAnimation(Motion.quick) { shown = count }
             }
         }
-        .sensoryFeedback(.selection, trigger: shown)
     }
 }

@@ -43,5 +43,6 @@ struct ReportView: View {
             .scrollIndicators(.hidden)
         }
         .background(Theme.background)
+        .sensoryFeedback(.selection, trigger: shown)
     }
 }

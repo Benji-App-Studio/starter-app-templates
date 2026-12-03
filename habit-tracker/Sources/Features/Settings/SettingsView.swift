@@ -102,6 +102,7 @@ struct SettingsView: View {
         .sheet(item: $reminderPrompt, onDismiss: { remindersOn = model.remindersEnabled }) { mode in
             ReminderPromptSheet(mode: mode)
         }
+        .sensoryFeedback(.warning, trigger: confirmingDelete) { _, showing in showing }
         .confirmationDialog("Delete all data?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete everything", role: .destructive) {
                 model.dataGeneration += 1

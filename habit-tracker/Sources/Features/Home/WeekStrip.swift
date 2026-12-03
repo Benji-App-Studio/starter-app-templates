@@ -6,6 +6,10 @@ struct WeekStrip: View {
     @Binding var selection: Date
     let habits: [Habit]
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The filled circle slides from the old day to the new one.
+    @Namespace private var selectionDot
+
     private var days: [Date] {
         let today = DayMath.startOfDay(.now)
         return (0..<7).reversed().map { DayMath.addDays(today, -$0) }
@@ -22,6 +26,8 @@ struct WeekStrip: View {
         }
         .padding(.horizontal, Theme.Spacing.xs)
         .padding(.bottom, Theme.Spacing.xs)
+        // Only the strip animates; the cards below swap at once.
+        .animation(Motion.quick, value: selection)
         .sensoryFeedback(.selection, trigger: selection)
     }
 
@@ -39,12 +45,20 @@ struct WeekStrip: View {
                     .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
                     .frame(width: Theme.Size.dayCircle, height: Theme.Size.dayCircle)
                     .background {
-                        if isSelected {
-                            Circle().fill(Theme.accent)
-                        } else if allDone {
-                            Circle().stroke(Theme.accent, lineWidth: Theme.Line.selection)
-                        } else {
-                            Circle().stroke(Theme.muted.opacity(0.5), style: StrokeStyle(lineWidth: Theme.Line.hairline, dash: Theme.Line.dash))
+                        ZStack {
+                            if allDone {
+                                Circle().stroke(Theme.accent, lineWidth: Theme.Line.selection)
+                            } else {
+                                Circle().stroke(Theme.muted.opacity(0.5), style: StrokeStyle(lineWidth: Theme.Line.hairline, dash: Theme.Line.dash))
+                            }
+                            if isSelected {
+                                // With Reduce Motion the circle fades between days instead of sliding.
+                                if reduceMotion {
+                                    Circle().fill(Theme.accent).transition(.opacity)
+                                } else {
+                                    Circle().fill(Theme.accent).matchedGeometryEffect(id: "selected", in: selectionDot)
+                                }
+                            }
                         }
                     }
                     .overlay(alignment: .topTrailing) {

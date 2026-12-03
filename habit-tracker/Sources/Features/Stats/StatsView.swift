@@ -8,6 +8,8 @@ struct StatsView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(filter: #Predicate<Habit> { !$0.isArchived }, sort: \Habit.sortOrder) private var habits: [Habit]
     @State private var selectedID: UUID?
+    /// 0 to 1 as the ring and the eight-week bars grow in on the first visit.
+    @State private var grown = 0.0
 
     private var selected: Habit? { habits.first { $0.id == selectedID } }
 
@@ -38,6 +40,8 @@ struct StatsView: View {
             }
         }
         .background(Theme.background)
+        .animation(Motion.unlessReduced(Motion.quick, reduceMotion), value: selectedID)
+        .fillIn(.stats, progress: $grown)
         .sensoryFeedback(.selection, trigger: selectedID)
     }
 
@@ -76,7 +80,7 @@ struct StatsView: View {
                 ZStack {
                     Circle().stroke(Theme.track, lineWidth: Theme.Size.ringStroke)
                     Circle()
-                        .trim(from: 0, to: today.scheduled == 0 ? 0 : Double(today.done) / Double(today.scheduled))
+                        .trim(from: 0, to: today.scheduled == 0 ? 0 : grown * Double(today.done) / Double(today.scheduled))
                         .stroke(Theme.accent, style: StrokeStyle(lineWidth: Theme.Size.ringStroke, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                         .animation(reduceMotion ? nil : Motion.fill, value: today.done)
@@ -112,7 +116,7 @@ struct StatsView: View {
                 Chart(weeks) { week in
                     BarMark(
                         x: .value("Week", week.start, unit: .weekOfYear),
-                        y: .value("Done", (week.rate ?? 0) * 100)
+                        y: .value("Done", (week.rate ?? 0) * 100 * grown)
                     )
                     .foregroundStyle(Theme.accent)
                     .clipShape(.rect(cornerRadius: Theme.Radius.chip))

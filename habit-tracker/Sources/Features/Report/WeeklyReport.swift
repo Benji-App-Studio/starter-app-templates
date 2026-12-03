@@ -6,6 +6,7 @@ struct WeeklyReport: View {
     let habits: [Habit]
 
     @State private var weekOffset = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var monday: Date { DayMath.addDays(DayMath.monday(of: .now), weekOffset * 7) }
     private var days: [Date] { (0..<7).map { DayMath.addDays(monday, $0) } }
@@ -68,6 +69,8 @@ struct WeeklyReport: View {
             }
             .card()
         }
+        // Paging a week: the squares change colour and the numbers roll; no haptic, it is navigation.
+        .animation(Motion.unlessReduced(Motion.quick, reduceMotion), value: weekOffset)
     }
 
     private var rangePill: some View {
@@ -80,6 +83,7 @@ struct WeeklyReport: View {
             Text("\(monday.formatted(.dateTime.month(.twoDigits).day(.twoDigits))) ~ \(DayMath.addDays(monday, 6).formatted(.dateTime.month(.twoDigits).day(.twoDigits)))")
                 .font(Theme.Typeface.label)
                 .monospacedDigit()
+                .contentTransition(.numericText(value: Double(weekOffset)))
             Spacer()
             Button { weekOffset += 1 } label: {
                 Image(systemName: "chevron.right").frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget).contentShape(.rect)

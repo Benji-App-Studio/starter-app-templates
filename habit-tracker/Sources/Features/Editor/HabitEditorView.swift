@@ -17,6 +17,7 @@ struct HabitEditorView: View {
     @State private var remindOn: Bool
     @State private var reminderTime: Date
     @State private var showsPaywall = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(preset: HabitPreset?, onSave: @escaping () -> Void) {
         habit = nil
@@ -52,6 +53,12 @@ struct HabitEditorView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Theme.background)
+        .animation(Motion.unlessReduced(Motion.quick, reduceMotion), value: draft.goal)
+        .animation(Motion.quick, value: draft.color)
+        .sensoryFeedback(.selection, trigger: draft.color)
+        .sensoryFeedback(.selection, trigger: draft.icon)
+        .sensoryFeedback(.selection, trigger: kind)
+        .sensoryFeedback(trigger: draft.goal) { old, new in new > old ? .increase : .decrease }
         .navigationTitle(habit == nil ? "New Habit" : "Edit Habit")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -139,6 +146,7 @@ struct HabitEditorView: View {
                     Text(draft.kind.goalLabel).font(Theme.Typeface.body).foregroundStyle(Theme.ink)
                     Spacer()
                     Text(draft.goal, format: .number).font(Theme.Typeface.bodyStrong).monospacedDigit()
+                        .contentTransition(.numericText(value: Double(draft.goal)))
                 }
             }
             HStack {

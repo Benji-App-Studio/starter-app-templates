@@ -12,6 +12,8 @@ struct HabitManagerView: View {
     @State private var editing: Habit?
     /// An archived habit waiting for its delete to be confirmed.
     @State private var deleting: Habit?
+    /// Counts restores, each one a light tap.
+    @State private var restores = 0
 
     var body: some View {
         List {
@@ -62,6 +64,8 @@ struct HabitManagerView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
         .toolbar { EditButton() }
+        .sensoryFeedback(.warning, trigger: deleting) { _, new in new != nil }
+        .sensoryFeedback(.impact(weight: .light), trigger: restores)
         // The habit rides in `presenting`, because the dismissal clears `deleting` before the button runs.
         .confirmationDialog(
             "Delete \(deleting?.name ?? "habit")?",
@@ -105,5 +109,6 @@ struct HabitManagerView: View {
             return
         }
         HabitActions.setArchived(false, for: habit, remindersEnabled: model.remindersEnabled, in: context)
+        restores += 1
     }
 }

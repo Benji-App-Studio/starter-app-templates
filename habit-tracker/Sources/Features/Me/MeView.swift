@@ -9,6 +9,7 @@ struct MeView: View {
     @State private var path: [MeRoute] = []
     @State private var naming = false
     @State private var name = ""
+    @State private var meterSettled = 0.0
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -17,7 +18,7 @@ struct MeView: View {
                     header
                     GoalsCard(answers: model.answers)
                     MoodWeekCard(moods: moods) { path.append(.moods) }
-                    StressMeterCard(moods: moods)
+                    StressMeterCard(moods: moods, settled: meterSettled)
                     QuoteCard()
                     settingsCard
                 }
@@ -31,6 +32,7 @@ struct MeView: View {
                     .ignoresSafeArea()
             }
             .background(Theme.background)
+            .fillIn(.me, progress: $meterSettled)
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: MeRoute.self) { route in
                 switch route {

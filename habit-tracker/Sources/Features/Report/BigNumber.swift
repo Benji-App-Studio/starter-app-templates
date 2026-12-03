@@ -13,6 +13,8 @@ struct BigNumber: View {
                 .foregroundStyle(Theme.accent)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
+                // Numbers roll when the week changes; a weekday name or a dash only fades.
+                .contentTransition(value.contains(where: \.isNumber) ? .numericText() : .opacity)
             Text(label)
                 .font(Theme.Typeface.micro)
                 .foregroundStyle(Theme.secondary)

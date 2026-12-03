@@ -100,7 +100,7 @@ struct HomeView: View {
                     if !hidden.isEmpty {
                         hiddenHeader
                         if showsHidden {
-                            ForEach(hidden) { card($0) }
+                            ForEach(hidden) { card($0).transition(Motion.stepTransition(reduceMotion: reduceMotion)) }
                         }
                     }
                 }
@@ -113,7 +113,7 @@ struct HomeView: View {
     }
 
     private func card(_ habit: Habit) -> some View {
-        HabitCard(habit: habit, day: day) {
+        HabitCard(habit: habit, day: day, playsFeedback: path.isEmpty) {
             path.append(habit.id)
         }
         .contextMenu {
@@ -131,7 +131,7 @@ struct HomeView: View {
 
     private var hiddenHeader: some View {
         Button {
-            showsHidden.toggle()
+            withAnimation(Motion.unlessReduced(Motion.step, reduceMotion)) { showsHidden.toggle() }
         } label: {
             HStack {
                 Text("Hidden habits · \(hidden.count)")
@@ -146,6 +146,5 @@ struct HomeView: View {
         }
         .buttonStyle(PressStyle())
         .padding(.top, Theme.Spacing.xs)
-        .animation(reduceMotion ? nil : Motion.quick, value: showsHidden)
     }
 }
