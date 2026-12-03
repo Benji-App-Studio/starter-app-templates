@@ -93,39 +93,37 @@ Use custom fonts through `Font.custom(name, size:, relativeTo:)` so they scale w
 ## 3. The ten directions
 
 Each row is a direction, not a layout to copy. Keep the app's RN features and data; change its form.
+Since Dec 3 2026 each template is being rebuilt as a replica of one market app (named on its row); rebuilt rows describe the replica.
 
-### Tallyo — expense tracker (`expense-tracker`, target `Tallyo`)
-- **World**: a paper ledger and a bank statement; ink, ruled lines, a fountain pen. **Character**: calm, exact, adult.
-- **Type**: DM Serif Display for money and screen titles; system SF for everything else.
-- **Palette**: paper `#F4F2EC`, ink `#14211D`, secondary `#5E6A64`, accent ledger green `#1F6F5F`, over budget `#B8452E`. Dark: `#101614` / lifted `#18201D`, accent `#6FB59E`.
-- **Surfaces**: cardless. Content sits on the paper separated by hairline rules like ledger lines; amounts align right in one tabular column. Every tab opens with a serif masthead over a double rule; totals are written as sums; empty pages keep their ruled lines, with an add line where the first entry goes. The only raised object is the keypad sheet.
-- **Navigation**: `TabView` — Today, Budgets, Report, Settings.
-- **Signature**: the "left today" serif number over a month runway; adding an expense on a custom keypad (no system keyboard) with a category strip; on save the number counts down with `numericText`. The daily number is written as a sum under the runway; an ink tick on each Budgets arc and meter marks where spending should be by today.
-- **Onboarding**: the page is a ledger. Each answered question collapses into one ruled line at the top ("Monthly budget ........ $2,750"), and the next question is written in below it. Last step: "Your daily number" computed from the answers.
-- **Paywall**: a printed statement: dotted leaders between plan and price, trial dates as statement lines (Today / Day 5 reminder / Day 7 billed).
-- **Tempo**: calm, 0.30–0.40 s smooth.
+### Tallyo — expense tracker (`expense-tracker`, target `Tallyo`) — replica of Fleur
+- **World**: a planner notebook: watercolour on cold-press paper, script headings, dashed rules. **Character**: soft, feminine, calm.
+- **Type**: Mrs Saint Delafield (script headings, weekdays); Cormorant Garamond Italic (amounts, questions); SF for the rest. Both custom fonts scale with Dynamic Type.
+- **Palette**: paper `#F6F3EE` (dark `#2A2324`), ink `#221C1E`, accent raspberry `#D4537E` (dark `#E57FA0`), positive `#3F9E5E`, over `#D0473C`; eight watercolour category tints.
+- **Surfaces**: paper texture on every screen; dashed-outline cards or a raised paper card; no shadows; solid or outlined raspberry capsules; system Liquid Glass tab bar.
+- **Navigation**: `TabView` — Home, Transactions, Insights, Accounts, Tutorial.
+- **Signature**: `TickBar` (a row of drawn ticks for budget, goals and debts), a hatched donut on Insights, watercolour day blots.
+- **Onboarding and paywall**: follow Fleur's recorded flow, ending on a reviews wall and a lifetime launch-offer paywall.
+- **Tempo**: `.smooth` 0.3–0.45 s, no bounce; numbers count with `numericText`; Reduce Motion = plain fades.
 
-### Daily Dots — habit tracker (`habit-tracker`, target `DailyDots`)
-- **World**: a pegboard of dots; a wall calendar you fill in. **Character**: playful, precise, tactile.
-- **Type**: Bricolage Grotesque (display, semibold/bold; screen titles at 40 pt); SF Rounded for body.
-- **Palette**: `#F7F6FB`, ink `#17152B`, secondary `#6E6A86`, accent violet `#5B4BDB`, streak amber `#E59A2F`. Dark: `#121120` / `#1C1A2E`, violet `#9C90FF`.
-- **Surfaces**: chunky habit tiles that feel like keys set into a board: continuous 22 pt corners, a hairline edge and a short, tight neutral shadow under them (y 2, radius 1) — physical, not floaty. Empty slots are dashed sockets a step below the board and are themselves the action; Settings groups are keys, never a stock grouped form.
-- **Navigation**: `TabView` — Today, Progress, Settings.
-- **Signature**: press and hold a tile; a ring fills over ~0.6 s with rising haptic ticks and completes with a check symbol replace (no pop). Every key carries this week as pegs; Progress has a two-week pegboard (seated peg = done, open hole = missed, pinhole = not due). Year grid per habit on the detail screen.
-- **Onboarding**: four dots at the top are the progress and fill as you go. Questions are answered by choosing tiles in a two-column grid (tiles turn to their selected state). Plan step: your four habits laid out as a small board.
-- **Paywall**: a month of dots that fills in once, in sequence, as the one entrance; plans as two tiles side by side.
-- **Tempo**: crisp, 0.20–0.28 s.
+### Daily Dots — habit tracker (`habit-tracker`, target `DailyDots`) — replica of Habit Tracker (Davetech)
+- **World**: a soft pastel planner with a round "dot" companion; every habit is a coloured card you fill in. **Character**: gentle, cheerful, encouraging.
+- **Type**: Bricolage Grotesque (titles and numbers, semibold/bold); SF Rounded for body, labels and captions.
+- **Palette**: cream `#FFF8F5`, ink `#2B2024`, secondary `#76666C`, rose-coral accent `#D9475A`, pink wash `#FFE4E4`, streak orange `#E8873A`. Dark: plum `#16121A` / `#221C26`, accent `#FF8A92` with ink text on it. Eight habit pastels (coral, butter, mint, sky, lavender, peach, rose, teal), each a tint (not met), a fill (met) and a solid (rings, calendars, grids).
+- **Surfaces**: full-width pastel habit rows with 20 pt corners; white rounded cards with a faint warm shadow for stats and Me; capsule buttons; a pink wash gradient behind onboarding, the paywall, the Me header and habit pages (tinted by the habit's colour).
+- **Navigation**: custom five-icon tab bar without labels — Home, Stats, Group, Report, Me; the selected Home icon becomes a pink + that adds a habit. A floating smiley above the bar (bottom right) logs a mood. Habit pages are pushed; New Habit is a full-screen cover; mood logging and the Pro paywall are sheets.
+- **Signature**: the habit page's big ring with the habit icon, today's value and −/+ steppers; the Home week strip of dashed day circles (pink ring when every habit was met, sparkle on today); Group races each habit against its own last and best week.
+- **Onboarding**: fifteen steps — welcome with laurels, four feature steps with live mockups, a five-question quiz with a five-part bar and Skip, the habit curve drawn once, three yes-steps with the dot character, and a five-line promise that checks in turn.
+- **Paywall**: soft (close X) — hero art, three neutral proof lines, two plan cards side by side (Yearly with Popular, trial and per-week price), a Premium Features card, pinned "Start Free Trial".
+- **Tempo**: soft, smooth 0.2–0.45 s, no bounce; the curve draws over 1.2 s and feature mockups change every 2.2 s.
 
-### BiteCount — calorie counter (`calorie-counter`, target `BiteCount`)
-- **World**: the Nutrition Facts label: heavy black rules, bold numerals, grams in a column. **Character**: blunt, confident, clean.
-- **Type**: system SF Pro: compressed black for mastheads, the ring numeral and big figures (the label's own type), heavy/black elsewhere, SF Mono for gram values.
-- **Palette**: `#FAFAF8`, ink `#0E0E0E`, secondary `#6B6B66`, accent `#E0532F`; protein `#2F6FD6`, carbs `#C98E14`, fat `#2E9A63`. Dark: `#0A0A0A` / `#161616`.
-- **Surfaces**: printed and flat: a thick rule under section titles, 1 pt rules between rows, no shadows anywhere. A boxed Nutrition Facts panel under the ring (share of the plan per row), a boxed stat row on History and a boxed plan card in Settings; empty slots are dashed plus squares, and an empty day still prints every meal with its suggested budget.
-- **Navigation**: `TabView` — Today, History, Settings; logging in a sheet.
-- **Signature**: calories-left ring with three macro rings inside that trim to their new value on every log; week strip with a tiny ring per day.
-- **Onboarding**: each question is a new label section with its heavy rule drawing across once. Plan step: your daily targets set as a full nutrition label.
-- **Paywall**: "Your plan" as a label table (benefits as rows with values), plans as two label rows.
-- **Tempo**: minimal, 0.20 s; rings 0.6 s smooth.
+### BiteCount — calorie counter (`calorie-counter`, target `BiteCount`) — replica of Foodvisor
+- **World**: a friendly food coach. **Character**: warm, encouraging, clear.
+- **Type**: serif display for titles and the numbers people feel; SF Rounded for everything else; all Dynamic Type.
+- **Palette**: accent coral `#F2665A` (dark `#F47A6E`), ink plum `#2B2340`, cards `#F6F4FA`; header tints blush, sky, peach, mint, lemon, lilac; carbs blue, protein pink, fat amber, fibre green; over target red, always with words.
+- **Art**: Berry (a strawberry mascot) in 12 poses, 16 spot illustrations, plant stages, meal icons; charts, the wheel and confetti are drawn in SwiftUI.
+- **Navigation**: `TabView` — Coach, Journal, Profile.
+- **Onboarding and paywall**: Foodvisor's long quiz (about 90 steps, with prediction updates and plan sheets), a plan page, the paywall with an all-plans sheet, and a spin-the-wheel offer.
+- **Tempo**: `.smooth`, no overshoot; the wheel decelerates over about 4 s (0.6 s under Reduce Motion, confetti off).
 
 ### Lean Hours — fasting timer (`fasting-timer`, target `LeanHours`)
 - **World**: the night sky over an observatory; a slow dawn. **Character**: quiet, nocturnal, patient. Dark is the default appearance.
@@ -160,16 +158,14 @@ Each row is a direction, not a layout to copy. Keep the app's RN features and da
 - **Paywall**: scoreboard numbers ("156 workouts a year"); plans as two rows of the set table.
 - **Tempo**: the fastest, 0.15–0.22 s.
 
-### Nightmix — sleep sounds (`sleep-sounds`, target `Nightmix`)
-- **World**: a dark bedroom where sound is coloured light. **Character**: soft, slow, enveloping. Dark is the default appearance.
-- **Type**: system SF Pro; screen and section titles and the mix name in SF Pro expanded light; ultralight for the big figures; regular for body.
-- **Palette**: `#0B0A1A`, surface `#16142B`, ink `#ECEAF7`, muted `#8C88A8`, accent lavender `#8A7CFF`; each sound owns a hue used in the mesh.
-- **Surfaces**: almost no containers; sound tiles are soft discs filled at low opacity with their hue; lists and Settings are rows on the page with hairlines; colour lives in content drawn in the sounds' hues (tonight's band, mix tiles, the week on the clock); empty places are dashed slots that are the action.
-- **Navigation**: `TabView` — Mix, Saved, Nights, Settings.
-- **Signature**: a `MeshGradient` behind the player built from the mixed sounds' hues, its points drifting very slowly (the one ambient loop, static under Reduce Motion); vertical drag on a sound sets its volume arc; a fade-out timer dial. Real audio: loop the bundled `.m4a` files with AVFoundation, background audio mode, fade out at the timer.
-- **Onboarding**: full-bleed mesh behind; each answer recolours it; questions fade slowly.
-- **Paywall**: the mesh as the hero with tonight's mix named; plans as glass capsules.
-- **Tempo**: slow, 0.6–0.8 s.
+### Nightmix — sleep sounds (`sleep-sounds`, target `Nightmix`) — replica of BetterSleep
+- **World**: a night sky with a sleepy dormouse. **Character**: soft, slow, kind. Dark by default.
+- **Type**: SF Pro Rounded bold for the night pages and big titles, rounded semibold for card titles, monospaced digits for times and prices.
+- **Palette**: night pages `#0D0B2B` → `#3B2675`, moon `#F2C46B`; tabs night `#0B0A1A`, surface `#16142B`, ink `#ECEAF7`, accent lavender `#8A7CFF` (light `#F4F2FB` / `#5B4BD6`); sound tiles on sand `#EFE6DA` / `#2A2547`.
+- **Art**: Dozy the dormouse in five poses, 27 painted sound icons, night skies and scene covers (Sume, Nano Banana Pro). 27 synthesized sound loops, ten free.
+- **Navigation**: `TabView` — Home, Sounds, Sleep (centre), Insights, Library, with a mini player as the bottom accessory.
+- **Onboarding and paywall**: BetterSleep's 20-step flow and its two-page 7-day-trial paywall.
+- **Tempo**: `.smooth` / `.spring(bounce: 0)`; pages rise 12 pt as they fade; curves draw over 2.4 s; Reduce Motion = fades, no drawing.
 
 ### Daymood — mood journal (`mood-journal`, target `Daymood`)
 - **World**: a paper journal with watercolour washes of the day. **Character**: warm, personal, reflective.
@@ -193,13 +189,12 @@ Each row is a direction, not a layout to copy. Keep the app's RN features and da
 - **Paywall**: your first four milestones dated from today on the trail.
 - **Tempo**: steady, 0.35 s.
 
-### Deepflow — focus timer (`focus-timer`, target `Deepflow`)
-- **World**: a kitchen timer under a warm desk lamp. **Character**: tactile, minimal, warm.
-- **Type**: Unbounded for the timer digits, the rim numerals, the figures and the screen titles (History, Settings); system SF for the rest.
-- **Palette**: `#FAF6F1`, ink `#1D1712`, secondary `#7A6E64`, accent burnt orange `#C2410C`, break `#2E7D6B`. Dark: `#17120E` / `#211A15`.
-- **Surfaces**: nearly none; the dial is the screen, its minutes printed on the rim. During a session the background deepens and every control except pause recedes. Today's plan sits above the dial as one small dial per session, dashed until done; History is the week as stacked session blocks under a dashed goal line; Settings is ruled rows on paper with one raised "Your dial" plan card.
-- **Navigation**: `TabView` — Focus, History, Settings — with the tab bar hidden while a session runs.
-- **Signature**: drag around the dial to set minutes with a detent tick (haptic) per minute; the dial unwinds as time passes.
-- **Onboarding**: the dial stays on screen and turns to the length you pick; the other questions change beneath it.
-- **Paywall**: the dial with a day's goal dots filled; plans as two plain rows.
-- **Tempo**: damped and physical, 0.3–0.45 s, no overshoot.
+### Deepflow — focus timer (`focus-timer`, target `Deepflow`) — replica of Focus Friend
+- **World**: a storybook bakery in the sky, with Pip baking while you focus. **Character**: cosy, playful, rewarding.
+- **Type**: Grandstander ExtraBold and SemiBold, always in capitals, Dynamic Type.
+- **Palette**: sky peach `#F9DCCB` → lilac `#E6D6F2` (night `#2B1E3D` → `#3E2A4F`), plum ink `#3B2340`, cream `#FBF1DC` cards, coral `#D9604F` accent, sage `#8FAE86` for buy and collect, honey `#E9A84C` badges.
+- **Surfaces**: cream cards with a 3 pt plum outline on a solid 6 pt plum edge; buttons are printed slabs that press down onto their edge.
+- **Navigation**: one room screen (Pip, the timer, the furniture) with Shop, Settings and the Pro paywall as sheets.
+- **Signature**: a focus session bakes cookies that buy furniture and looks for Pip in the Shop.
+- **Onboarding**: a 16-beat story; Pip's line types on.
+- **Tempo**: zero-bounce springs and `.smooth`, 0.28–0.5 s; cards drop 28 pt and fade; Pip breathes slowly; Reduce Motion = no loops, no typing, fades only.
