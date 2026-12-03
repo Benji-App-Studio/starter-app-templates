@@ -26,6 +26,7 @@ struct SoundGrid: View {
             }
         }
         .sensoryFeedback(.selection, trigger: mixer.sounds.count)
+        .sensoryFeedback(.impact(weight: .light), trigger: model.favorites)
         .noticeAlert($notice)
     }
 }

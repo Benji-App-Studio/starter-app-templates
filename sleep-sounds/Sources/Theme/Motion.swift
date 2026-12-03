@@ -13,6 +13,24 @@ enum Motion {
     static let level = Animation.smooth(duration: 0.35)
     /// The loader ring and the curve drawing in.
     static let build = Animation.smooth(duration: 2.4)
+    /// A countdown or clock digit rolling over.
+    static let tick = Animation.smooth(duration: 0.3)
+    /// Dozy breathing while the welcome page waits: one slow in, one slow out.
+    static let breath = Animation.smooth(duration: 3.2)
+    /// How far Dozy swells on each breath.
+    static let breathScale: CGFloat = 1.025
+    /// The favourite heart starts this small and grows to full size.
+    static let badgeStartScale: CGFloat = 0.6
+
+    /// A deleted row leaves towards the trailing edge; with Reduce Motion it only fades.
+    static func rowTransition(reduceMotion: Bool) -> AnyTransition {
+        reduceMotion ? .opacity : .asymmetric(insertion: .opacity, removal: .opacity.combined(with: .move(edge: .trailing)))
+    }
+
+    /// A small badge grows in as it fades in.
+    static func badgeTransition(reduceMotion: Bool) -> AnyTransition {
+        reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: badgeStartScale))
+    }
 
     /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {

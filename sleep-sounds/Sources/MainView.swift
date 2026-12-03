@@ -26,6 +26,7 @@ struct MainView: View {
                 LibraryView()
             }
         }
+        .sensoryFeedback(.selection, trigger: model.tab)
         .tabViewBottomAccessory {
             MiniPlayer()
         }

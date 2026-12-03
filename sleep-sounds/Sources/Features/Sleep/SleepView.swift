@@ -5,6 +5,7 @@ import SwiftUI
 struct SleepView: View {
     @Environment(AppModel.self) private var model
     @Environment(Mixer.self) private var mixer
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showsTimer = false
 
     var body: some View {
@@ -20,6 +21,8 @@ struct SleepView: View {
                                 .monospacedDigit()
                                 .minimumScaleFactor(0.5)
                                 .lineLimit(1)
+                                .contentTransition(.numericText())
+                                .animation(Motion.animation(Motion.tick, reduceMotion: reduceMotion), value: context.date)
                             Text("Sleep \(NightFormat.goal(model.goalMinutes)) and wake around \(wake(from: context.date))")
                                 .font(Theme.Typeface.callout)
                                 .foregroundStyle(Theme.onSkySecondary)
@@ -35,6 +38,8 @@ struct SleepView: View {
                             .frame(minHeight: Theme.Size.tapTarget)
                             .background(Theme.skyCard, in: .capsule)
                             .overlay { Capsule().strokeBorder(Theme.skyStroke, lineWidth: Theme.Stroke.hairline) }
+                            .contentTransition(.numericText(countsDown: true))
+                            .animation(Motion.animation(Motion.tick, reduceMotion: reduceMotion), value: mixer.remainingSeconds)
                     }
                     .buttonStyle(PressStyle())
                     .accessibilityHint("Sets the sleep timer")

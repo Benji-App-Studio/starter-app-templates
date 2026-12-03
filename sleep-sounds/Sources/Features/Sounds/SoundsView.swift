@@ -36,6 +36,9 @@ struct SoundsView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.md)
             .animation(Motion.quick, value: section)
+            .sensoryFeedback(.selection, trigger: section)
+            .sensoryFeedback(.selection, trigger: model.soundsFilter)
+            .sensoryFeedback(.selection, trigger: favoritesOnly)
         }
         .background(Theme.background)
     }

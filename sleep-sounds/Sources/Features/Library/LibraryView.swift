@@ -8,6 +8,7 @@ struct LibraryView: View {
     @Environment(Mixer.self) private var mixer
     @Environment(\.modelContext) private var context
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(sort: \SavedMix.createdAt, order: .reverse) private var savedMixes: [SavedMix]
     @Query(sort: \NightSession.startedAt, order: .reverse) private var sessions: [NightSession]
     @State private var tab = LibraryTab.favorites
@@ -66,6 +67,9 @@ struct LibraryView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.md)
             .animation(Motion.quick, value: tab)
+            .animation(Motion.animation(Motion.step, reduceMotion: reduceMotion), value: savedMixes.count)
+            .sensoryFeedback(.selection, trigger: tab)
+            .sensoryFeedback(.warning, trigger: savedMixes.count) { old, new in new < old }
         }
         .background(Theme.background)
         .noticeAlert($notice)
@@ -111,6 +115,7 @@ struct LibraryView: View {
                 .contextMenu {
                     Button("Delete mix", systemImage: "trash", role: .destructive) { delete(mix) }
                 }
+                .transition(Motion.rowTransition(reduceMotion: reduceMotion))
             }
         }
     }

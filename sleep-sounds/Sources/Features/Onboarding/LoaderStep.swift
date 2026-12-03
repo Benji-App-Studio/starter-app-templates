@@ -43,6 +43,7 @@ struct LoaderStep: View {
                 .accessibilityAddTraits(.isHeader)
         }
         .padding(.top, Theme.Spacing.xl)
+        .sensoryFeedback(.success, trigger: isDone) { _, done in done }
         .task {
             withAnimation(Motion.animation(Motion.build, reduceMotion: reduceMotion)) { progress = 1 }
             try? await Task.sleep(for: .seconds(2.4))

@@ -9,6 +9,7 @@ struct SoundTile: View {
     let isLocked: Bool
     let onTap: () -> Void
     let onFavorite: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Button(action: onTap) {
@@ -31,6 +32,7 @@ struct SoundTile: View {
         }
         .buttonStyle(PressStyle())
         .animation(Motion.quick, value: isInMix)
+        .animation(Motion.quick, value: isFavorite)
         .contextMenu {
             Button(isFavorite ? "Remove from favorites" : "Add to favorites", systemImage: isFavorite ? "heart.slash" : "heart", action: onFavorite)
         }
@@ -47,6 +49,7 @@ struct SoundTile: View {
                 .frame(width: 22, height: 22)
                 .background(isLocked ? Color.black.opacity(0.55) : Theme.surface, in: .circle)
                 .offset(x: 6, y: -6)
+                .transition(Motion.badgeTransition(reduceMotion: reduceMotion))
                 .accessibilityHidden(true)
         }
     }

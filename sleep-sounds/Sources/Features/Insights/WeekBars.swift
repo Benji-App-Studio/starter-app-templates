@@ -4,6 +4,9 @@ import SwiftUI
 struct WeekBars: View {
     let bars: [NightBar]
     let goalMinutes: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// False until the card first scrolls into view, so the bars grow up from the baseline once.
+    @State private var grown = false
 
     private var ceiling: Double {
         Double(max(goalMinutes, bars.map(\.minutes).max() ?? 0))
@@ -16,6 +19,7 @@ struct WeekBars: View {
                     Capsule()
                         .fill(bar.isTonight ? Theme.accent : Theme.accent.opacity(0.45))
                         .frame(height: max(4, Theme.Size.weekBar * Double(bar.minutes) / max(1, ceiling)))
+                        .scaleEffect(x: 1, y: grown || reduceMotion ? 1 : 0, anchor: .bottom)
                         .frame(height: Theme.Size.weekBar, alignment: .bottom)
                     Text(bar.night, format: .dateTime.weekday(.narrow))
                         .font(Theme.Typeface.caption)
@@ -38,6 +42,11 @@ struct WeekBars: View {
             }
             .frame(height: Theme.Size.weekBar)
             .accessibilityHidden(true)
+        }
+        // Grows when the card scrolls into view, not while it is still below the fold.
+        .onScrollVisibilityChange(threshold: 0.6) { visible in
+            guard visible, !grown else { return }
+            withAnimation(Motion.animation(Motion.level, reduceMotion: reduceMotion)) { grown = true }
         }
     }
 }

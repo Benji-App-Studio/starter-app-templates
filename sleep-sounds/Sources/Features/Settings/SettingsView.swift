@@ -19,6 +19,8 @@ struct SettingsView: View {
     @State private var notice: Notice?
     @State private var confirmsClear = false
     @State private var confirmsReset = false
+    /// Counts finished clears, so the warning tap plays once per clear.
+    @State private var clears = 0
 
     var body: some View {
         @Bindable var model = model
@@ -139,6 +141,7 @@ struct SettingsView: View {
             .padding(.horizontal, Theme.Spacing.xs)
             .background(Theme.background)
         }
+        .sensoryFeedback(.warning, trigger: clears)
         .manageSubscriptionsSheet(isPresented: $showsManage)
         .noticeAlert($notice)
         .sheet(isPresented: $showsTimer) {
@@ -165,6 +168,7 @@ struct SettingsView: View {
             try context.delete(model: SavedMix.self)
             try context.delete(model: NightSession.self)
             try context.save()
+            clears += 1
         } catch {
             notice = Notice(title: "Could not clear", message: "Your saved mixes and nights are still there. Try again.")
         }

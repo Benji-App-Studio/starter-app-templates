@@ -7,6 +7,9 @@ struct InsightsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Query(sort: \NightSession.startedAt, order: .reverse) private var sessions: [NightSession]
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Counts saved ratings, so the success tap plays once per night rated.
+    @State private var ratedCount = 0
 
     private var bars: [NightBar] { NightCalendar.lastSevenNights(sessions) }
 
@@ -58,10 +61,14 @@ struct InsightsView: View {
                             .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.secondary)
                         RatingPicker { rating in
-                            night.rating = rating
-                            try? context.save()
+                            withAnimation(Motion.animation(Motion.step, reduceMotion: reduceMotion)) {
+                                night.rating = rating
+                                try? context.save()
+                            }
+                            ratedCount += 1
                         }
                     }
+                    .transition(.opacity)
                 }
 
                 InsightCard(title: "This week") {
@@ -86,6 +93,7 @@ struct InsightsView: View {
             .padding(.vertical, Theme.Spacing.md)
         }
         .background(Theme.background)
+        .sensoryFeedback(.success, trigger: ratedCount)
     }
 
     /// Seven fixed circles across the width, so the dates stop growing at xxxLarge; each day reads
