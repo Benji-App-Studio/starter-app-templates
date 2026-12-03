@@ -4,10 +4,13 @@ import SwiftData
 
 /// Development only: fills the saved mixes and the sleep log so every screen can be seen full.
 enum SampleData {
+    /// Hearted sounds, so Favorites and the grid's hearts are filled.
+    static let favorites: Set<String> = [SoundID.rain.rawValue, SoundID.campfire.rawValue, SoundID.ocean.rawValue, SoundID.brownNoise.rawValue]
+
     private static let mixes: [(name: String, sounds: [MixSound], timerMinutes: Int?)] = [
         (name: "Rainy window", sounds: [MixSound(id: .rain, volume: 0.8), MixSound(id: .brownNoise, volume: 0.35)], timerMinutes: 45),
         (name: "Hotel room", sounds: [MixSound(id: .fan, volume: 0.7), MixSound(id: .pinkNoise, volume: 0.4)], timerMinutes: nil),
-        (name: "Shoreline", sounds: [MixSound(id: .ocean, volume: 0.85), MixSound(id: .wind, volume: 0.3), MixSound(id: .lowDrone, volume: 0.2)], timerMinutes: 60),
+        (name: "Fireside", sounds: [MixSound(id: .campfire, volume: 0.75), MixSound(id: .wind, volume: 0.3), MixSound(id: .crickets, volume: 0.2)], timerMinutes: 60),
     ]
 
     /// `startHour` 22.5 is 10:30 pm; values under 12 are the small hours after midnight.

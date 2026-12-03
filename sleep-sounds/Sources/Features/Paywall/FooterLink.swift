@@ -9,7 +9,7 @@ struct FooterLink: View {
         Button(action: action) {
             Text(title)
                 .font(Theme.Typeface.caption.weight(.medium))
-                .foregroundStyle(Theme.secondary)
+                .foregroundStyle(Theme.onSkySecondary)
                 .contentTransition(.opacity)
                 .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
                 .contentShape(.rect)

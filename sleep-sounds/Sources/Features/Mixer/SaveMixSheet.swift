@@ -33,7 +33,7 @@ struct SaveMixSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                 HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
-                    Text("Save this mix")
+                    Text("Name your mix")
                         .font(Theme.Typeface.title)
                         .foregroundStyle(Theme.ink)
                         .accessibilityAddTraits(.isHeader)
@@ -139,6 +139,7 @@ struct SaveMixSheet: View {
         do {
             try context.save()
             didSave = true
+            mixer.title = mix.name
             dismiss()
         } catch {
             // Take the unsaved mix back out so it does not appear later as a half-saved row.

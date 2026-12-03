@@ -26,6 +26,8 @@ final class Mixer {
     private(set) var endsAt: Date?
     /// Seconds left on the timer, while playing with a timer.
     private(set) var remainingSeconds: Int?
+    /// The name the mini player and the mixer sheet show: a curated mix's title or a saved name.
+    var title = NightPlan.title
 
     /// A stretch shorter than this is a false start, not a night, and is not logged.
     static let minimumLoggedSession: TimeInterval = 60

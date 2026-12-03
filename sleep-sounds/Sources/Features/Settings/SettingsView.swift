@@ -2,8 +2,8 @@ import StoreKit
 import SwiftData
 import SwiftUI
 
-/// The default night drawn as a band, its two settings and clearing data first, then the rows
-/// every template keeps: Theme, Status, Restore, Manage subscription, Terms, Privacy, Rate,
+/// Profile, opened from the avatar: Dozy and the sleep goal, the night settings and clearing data
+/// first, then the rows every template keeps: Theme, Status, Restore, Manage subscription, Terms, Privacy, Rate,
 /// Contact, Version. Rows sit on the page between hairlines, in the app's own type, not a
 /// grouped system form.
 struct SettingsView: View {
@@ -13,6 +13,7 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.dismiss) private var dismiss
     @State private var showsManage = false
     @State private var showsTimer = false
     @State private var notice: Notice?
@@ -23,10 +24,27 @@ struct SettingsView: View {
         @Bindable var model = model
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-                ScreenTitle(title: "Settings")
-                DefaultNightPreview()
+                HStack(spacing: Theme.Spacing.md) {
+                    Image("dozy-rested")
+                        .resizable()
+                        .scaledToFit()
+                        .padding(Theme.Spacing.xs)
+                        .frame(width: 72, height: 72)
+                        .background(Theme.tile, in: .circle)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                        ScreenTitle(title: "Profile")
+                        Text(model.entitled ? "\(AppConfig.name) Premium" : "Free sounds")
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.muted)
+                    }
+                }
 
                 SettingsSection(title: "Nights") {
+                    Button(action: cycleGoal) {
+                        SettingsLine(title: "Sleep goal", detail: "Tap to change by half an hour", systemImage: "bed.double", value: NightFormat.goal(model.goalMinutes))
+                    }
+                    .sensoryFeedback(.selection, trigger: model.goalMinutes)
                     Button(action: { showsTimer = true }) {
                         SettingsLine(title: "Default sleep timer", detail: "What every new mix starts with", systemImage: "timer", value: NightFormat.timer(model.timerMinutes))
                     }
@@ -110,11 +128,28 @@ struct SettingsView: View {
         .scrollBounceBehavior(.basedOnSize)
         .scrollEdgeEffectStyle(.hard, for: .top)
         .background(Theme.background)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            HStack {
+                Spacer()
+                Button("Done") { dismiss() }
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.accent)
+                    .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
+                    .buttonStyle(PressStyle())
+            }
+            .padding(.horizontal, Theme.Spacing.xs)
+            .background(Theme.background)
+        }
         .manageSubscriptionsSheet(isPresented: $showsManage)
         .noticeAlert($notice)
         .sheet(isPresented: $showsTimer) {
-            TimerSheet(target: .standard, initialMinutes: model.timerMinutes)
+            DurationSheet(target: .standard, initialMinutes: model.timerMinutes)
         }
+    }
+
+    /// 6 h to 10 h in half hours, then round again.
+    private func cycleGoal() {
+        model.goalMinutes = model.goalMinutes >= 600 ? 360 : model.goalMinutes + 30
     }
 
     private func restore() {
@@ -140,7 +175,8 @@ struct SettingsView: View {
     private func loadSampleData() {
         do {
             try SampleData.load(into: context)
-            notice = Notice(title: "Sample data loaded", message: "Three saved mixes and ten nights are in the log.")
+            model.favorites.formUnion(SampleData.favorites)
+            notice = Notice(title: "Sample data loaded", message: "Three saved mixes, ten nights and four favorites are in.")
         } catch {
             notice = Notice(title: "Could not load sample data", message: error.localizedDescription)
         }

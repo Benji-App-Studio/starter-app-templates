@@ -15,8 +15,22 @@ struct Plan: Identifiable, Hashable {
     var pricePerWeek: Decimal {
         switch id {
         case .weekly: price
+        case .monthly: price * 12 / 52
         case .yearly: price / 52
         }
+    }
+
+    /// Price per month, the figure the plan cards lead with.
+    var pricePerMonth: Decimal {
+        switch id {
+        case .weekly: price * 52 / 12
+        case .monthly: price
+        case .yearly: price / 12
+        }
+    }
+
+    var displayPricePerMonth: String {
+        pricePerMonth.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
     }
 
     var displayPricePerWeek: String {

@@ -1,97 +1,182 @@
 import SwiftUI
 
-/// One screen for the whole flow. The mesh fills it and takes the colors of the mix your answers
-/// are building, even before you press Continue. The header and the button never move; only the
-/// question between them changes, the old one fading out while the next rises in slowly.
+/// The onboarding pager on the night sky. Info pages move on with the round arrow, single answers
+/// move on when tapped, multi answers and the ruler with Continue. Questions can be skipped.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
+    @Environment(PurchaseStore.self) private var store
+    @Environment(Mixer.self) private var mixer
+    @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var index = 0
-    /// The answer being considered on this step. Committed to `AppModel` by Continue.
-    @State private var selection: String?
-    @State private var isBuilding = false
+    @State private var notice: Notice?
+    @State private var isAdvancing = false
 
-    private let steps = OnboardingConfig.steps
+    private var steps: [OnboardingStep] { OnboardingConfig.steps }
     private var step: OnboardingStep { steps[index] }
-    private var isLast: Bool { index == steps.count - 1 }
-
-    private var previewAnswers: [String: String] {
-        var answers = model.answers
-        if let question = step.question, let selection {
-            answers[question.id] = selection
-        }
-        return answers
-    }
-
-    private var plan: NightPlan { NightPlanner.plan(for: previewAnswers) }
-
-    private var meshHues: [UInt32] {
-        step.kind == .welcome ? [] : plan.sounds.map { SoundLibrary.sound($0.id).hue }
-    }
-
-    private var canContinue: Bool {
-        if isBuilding { return false }
-        return step.question == nil || selection != nil
-    }
 
     var body: some View {
-        VStack(spacing: 0) {
-            OnboardingHeader(count: steps.count, index: index, onBack: back)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.xs)
-
-            ZStack {
-                OnboardingStepView(step: step, plan: plan, selection: $selection, onBuilt: finishBuilding)
+        ZStack {
+            NightBackdrop()
+            ScrollView {
+                page
                     .id(step.id)
                     .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.top, Theme.Spacing.md)
+                    .padding(.bottom, Theme.Spacing.xl)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            VStack(spacing: 0) {
-                PrimaryButton(title: isLast ? "Get started" : "Continue", isEnabled: canContinue, action: advance)
-                // The paywall's links row sits here; kept empty so the button lands in the same place.
-                Color.clear
-                    .frame(height: Theme.Size.linksRow)
-                    .accessibilityHidden(true)
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.sm)
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
+            .safeAreaInset(edge: .top, spacing: 0) { topBar }
+            .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
         }
-        .background {
-            NightMesh(hues: meshHues)
-                .ignoresSafeArea()
-        }
-        .background(Theme.background)
-        .sensoryFeedback(.success, trigger: isBuilding) { old, new in old && !new }
+        .animation(Motion.step, value: index)
+        .noticeAlert($notice)
     }
 
-    private func advance() {
-        guard canContinue else { return }
-        if let question = step.question, let selection {
-            model.answers[question.id] = selection
+    // MARK: Pages
+
+    @ViewBuilder private var page: some View {
+        switch step.kind {
+        case .welcome: WelcomeStep(step: step)
+        case .socialProof: SocialProofStep(step: step)
+        case .beforeAfter: BeforeAfterStep(step: step)
+        case .question(let question):
+            QuestionStep(step: step, question: question, selected: model.choices(question.id)) { id in
+                select(id, in: question)
+            }
+        case .reinforcement: ReinforcementStep(step: step)
+        case .goalRuler: GoalRulerStep(step: step)
+        case .fact: FactStep(step: step)
+        case .feature(let slide): FeatureStep(step: step, slide: slide)
+        case .loader: LoaderStep(step: step, onFinish: finish)
         }
-        if isLast {
-            model.timerMinutes = plan.timerMinutes
-            model.onboardingDone = true
+    }
+
+    // MARK: Bars
+
+    private var topBar: some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            Button("Back", systemImage: "chevron.left", action: back)
+                .labelStyle(.iconOnly)
+                .font(Theme.Typeface.headline)
+                .foregroundStyle(Theme.onSky)
+                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                .contentShape(.rect)
+                .buttonStyle(PressStyle())
+                .opacity(canGoBack ? 1 : 0)
+                .disabled(!canGoBack)
+            ProgressView(value: Double(index), total: Double(steps.count - 1))
+                .tint(Theme.onSky)
+                .opacity(index == 0 ? 0 : 1)
+                .accessibilityLabel("Step \(index + 1) of \(steps.count)")
+            Button("Skip", action: next)
+                .font(Theme.Typeface.callout.weight(.medium))
+                .foregroundStyle(Theme.onSkySecondary)
+                .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
+                .contentShape(.rect)
+                .buttonStyle(PressStyle())
+                .opacity(step.isQuestion ? 1 : 0)
+                .disabled(!step.isQuestion)
+        }
+        .padding(.horizontal, Theme.Spacing.xs)
+    }
+
+    @ViewBuilder private var bottomBar: some View {
+        VStack(spacing: Theme.Spacing.xs) {
+            switch step.kind {
+            case .question(let question) where question.allowsMany:
+                PrimaryButton(title: "Continue", isEnabled: !model.choices(question.id).isEmpty, action: next)
+            case .goalRuler:
+                PrimaryButton(title: "Continue", action: next)
+            case .question, .loader:
+                EmptyView()
+            default:
+                RoundArrowButton(action: next)
+            }
+            if case .welcome = step.kind {
+                welcomeLinks
+            }
+        }
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.sm)
+        .padding(.bottom, Theme.Spacing.xs)
+    }
+
+    private var welcomeLinks: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: Theme.Spacing.xxs) {
+                Text(OnboardingConfig.welcomeFootnote)
+                    .foregroundStyle(Theme.onSkySecondary)
+                Button(store.isWorking ? "Restoring…" : "Restore", action: restore)
+                    .foregroundStyle(Theme.onSky)
+                    .fontWeight(.semibold)
+                    .frame(minHeight: Theme.Size.tapTarget)
+                    .contentShape(.rect)
+                    .disabled(store.isWorking)
+            }
+            HStack(spacing: Theme.Spacing.lg) {
+                Button("Privacy") { openURL(AppConfig.privacyURL) }
+                Button("Terms") { openURL(AppConfig.termsURL) }
+            }
+            .foregroundStyle(Theme.onSkySecondary)
+            .frame(minHeight: Theme.Size.tapTarget)
+        }
+        .font(Theme.Typeface.caption)
+        .buttonStyle(PressStyle())
+    }
+
+    // MARK: Actions
+
+    private var canGoBack: Bool {
+        index > 0 && step.kind != .loader
+    }
+
+    private func select(_ id: String, in question: OnboardingQuestion) {
+        if question.allowsMany {
+            var picked = model.choices(question.id)
+            if picked.contains(id) { picked.remove(id) } else { picked.insert(id) }
+            model.answers[question.id] = picked.sorted().joined(separator: ",")
             return
         }
-        move(to: index + 1)
+        model.answers[question.id] = id
+        // A short beat so the selection is seen before the page changes.
+        guard !isAdvancing else { return }
+        isAdvancing = true
+        Task {
+            try? await Task.sleep(for: .milliseconds(350))
+            isAdvancing = false
+            next()
+        }
+    }
+
+    private func next() {
+        leaveFeaturePage()
+        if index < steps.count - 1 {
+            index += 1
+        } else {
+            finish()
+        }
     }
 
     private func back() {
-        guard index > 0 else { return }
-        move(to: index - 1)
+        leaveFeaturePage()
+        index = max(0, index - 1)
     }
 
-    private func move(to newIndex: Int) {
-        withAnimation(Motion.step) {
-            index = newIndex
-            selection = steps[newIndex].question.flatMap { model.answer($0.id) }
-            isBuilding = steps[newIndex].kind == .plan
-        }
+    /// The live rain on the sounds page stops when the page does, so the first mix starts clean.
+    private func leaveFeaturePage() {
+        guard step.kind == .feature(.sounds), mixer.hasSounds else { return }
+        mixer.pause()
+        mixer.load([], timerMinutes: nil)
     }
 
-    private func finishBuilding() {
-        withAnimation(Motion.step) { isBuilding = false }
+    private func finish() {
+        model.onboardingDone = true
+    }
+
+    private func restore() {
+        Task { notice = await store.restore() }
     }
 }

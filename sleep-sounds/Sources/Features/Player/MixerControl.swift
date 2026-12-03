@@ -1,0 +1,30 @@
+import SwiftUI
+
+/// A labelled control in the mixer's bottom panel: Set timer, Save mix.
+struct MixerControl: View {
+    let title: String
+    let value: String
+    let systemImage: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: Theme.Spacing.xxs) {
+                Image(systemName: systemImage)
+                    .font(Theme.Typeface.headline)
+                Text(title)
+                    .font(Theme.Typeface.caption.weight(.medium))
+                Text(value)
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.muted)
+                    .monospacedDigit()
+            }
+            .foregroundStyle(Theme.ink)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+            .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle())
+    }
+}

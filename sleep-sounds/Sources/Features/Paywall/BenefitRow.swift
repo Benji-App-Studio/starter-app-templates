@@ -7,17 +7,17 @@ struct BenefitRow: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
             Image(systemName: benefit.symbol)
-                .font(Theme.Typeface.headline)
-                .foregroundStyle(Theme.ink)
+                .font(Theme.Typeface.headline.weight(.bold))
+                .foregroundStyle(Theme.moon)
                 .frame(width: Theme.Size.symbolColumn)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(benefit.title)
                     .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(Theme.onSky)
                 Text(benefit.body)
                     .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.secondary)
+                    .foregroundStyle(Theme.onSkySecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
