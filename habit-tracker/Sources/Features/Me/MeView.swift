@@ -15,6 +15,7 @@ struct MeView: View {
             ScrollView {
                 VStack(spacing: Theme.Spacing.md) {
                     header
+                    GoalsCard(answers: model.answers)
                     MoodWeekCard(moods: moods) { path.append(.moods) }
                     StressMeterCard(moods: moods)
                     QuoteCard()

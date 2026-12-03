@@ -3,10 +3,12 @@ import SwiftUI
 /// Picking a habit to add: a "Custom Habit" pill, the category chips, and the presets as pastel rows.
 /// Any choice opens the editor filled in.
 struct NewHabitView: View {
+    @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var category: HabitCategory = .popular
     @State private var path: [HabitPreset] = []
     @State private var custom = false
+    @State private var seeded = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -20,6 +22,12 @@ struct NewHabitView: View {
                             .background(Theme.accent, in: .capsule)
                     }
                     .buttonStyle(PressStyle())
+
+                    if let goal = OnboardingInsights.goals(model.answers).first {
+                        Label("Picked for your goal: \(goal)", systemImage: "target")
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.secondary)
+                    }
 
                     ScrollView(.horizontal) {
                         HStack(spacing: Theme.Spacing.xs) {
@@ -42,6 +50,11 @@ struct NewHabitView: View {
                 .animation(Motion.step, value: category)
             }
             .background(Theme.background)
+            .onAppear {
+                guard !seeded else { return }
+                seeded = true
+                category = OnboardingInsights.category(model.answers)
+            }
             .navigationTitle("New Habit")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
