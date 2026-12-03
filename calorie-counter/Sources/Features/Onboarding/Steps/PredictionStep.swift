@@ -46,7 +46,7 @@ struct PredictionStep: View {
                 TickLine(text: Prediction.monthLine(answers, update: update))
                 Text(update == 0
                      ? "The next questions help us find out if you can get there sooner!"
-                     : "Your plan is shaped around you, so you can reach your goal in this time.")
+                     : "Your plan is shaped around you. This is an estimate from your pace; results vary.")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.muted)
                 Button("Continue", action: context.next)
