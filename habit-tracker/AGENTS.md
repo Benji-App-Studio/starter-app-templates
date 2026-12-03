@@ -25,7 +25,9 @@ xcodegen generate                # after editing project.yml or adding/renaming 
 - `Sources/Theme/` is the only place for colours, spacing, radii, sizes, type and motion.
 - `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
 - `RootView` decides onboarding → paywall → app and shows the paywall sheet. Screens change
-  `AppModel` (`paywallRequest`, `requirePro()`); they never present the paywall themselves.
+  `AppModel` (`paywallRequest`, `requirePro()`); they never present the paywall themselves. The one
+  exception is a screen that is already a sheet or full-screen cover (the habit editor): RootView's
+  sheet cannot show over it, so it uses `.localPaywall(isPresented:)` instead.
 
 ## Rules
 

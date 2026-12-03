@@ -52,7 +52,8 @@ art, copy, colours and type are this template's own.
 The paywall is soft: closing it opens the app. Free keeps up to 3 active habits
 (`PaywallConfig.freeHabitLimit`) and the weekly report. Pro unlocks unlimited habits, quit habits,
 Monthly and Yearly reports, Group and the mood chart and donut. Any Pro tap sets
-`AppModel.paywallRequest`, and `RootView` shows the paywall as a sheet.
+`AppModel.paywallRequest`, and `RootView` shows the paywall as a sheet. Inside a sheet or cover, such as the
+habit editor, use `.localPaywall(isPresented:)`, since RootView's sheet cannot show over it.
 
 ## Screens and onboarding
 
