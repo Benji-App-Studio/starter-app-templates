@@ -4,9 +4,12 @@ import SwiftUI
 /// lock and sends you to the shop.
 struct EditPetCard: View {
     @Environment(RoomStore.self) private var room
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let onShop: () -> Void
     let onClose: () -> Void
     @State private var index = 0
+    /// Which way the last arrow went, so the next look slides in from that side.
+    @State private var forward = true
     @State private var name = ""
     @FocusState private var nameFocused: Bool
 
@@ -17,10 +20,12 @@ struct EditPetCard: View {
                 .foregroundStyle(Theme.ink)
                 .contentTransition(.opacity)
             HStack(spacing: Theme.Spacing.sm) {
-                arrow("chevron.left", label: "Previous look", enabled: index > 0) { index -= 1 }
+                arrow("chevron.left", label: "Previous look", enabled: index > 0) { forward = false; index -= 1 }
                 ZStack {
                     PetView(skin: skin, pose: .idle, size: Theme.Size.pose * 0.75)
                         .opacity(owned ? 1 : Theme.Opacity.locked)
+                        .id(index)
+                        .transition(Motion.carouselTransition(forward: forward, reduceMotion: reduceMotion))
                     if !owned {
                         Image(systemName: "lock.fill")
                             .font(.system(size: 34, weight: .bold))
@@ -29,10 +34,11 @@ struct EditPetCard: View {
                             .background(Circle().fill(Theme.cream))
                             .overlay(Circle().strokeBorder(Theme.ink, lineWidth: Theme.Stroke.thin))
                             .accessibilityLabel("Locked")
+                            .transition(Motion.popTransition(from: Motion.badgeFrom, reduceMotion: reduceMotion))
                     }
                 }
                 .frame(maxWidth: .infinity)
-                arrow("chevron.right", label: "Next look", enabled: index < Catalog.skins.count - 1) { index += 1 }
+                arrow("chevron.right", label: "Next look", enabled: index < Catalog.skins.count - 1) { forward = true; index += 1 }
             }
             NameField(text: $name, focused: $nameFocused)
             HStack(spacing: Theme.Spacing.sm) {

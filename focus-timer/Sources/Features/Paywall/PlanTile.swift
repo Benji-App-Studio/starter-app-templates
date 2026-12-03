@@ -49,6 +49,7 @@ struct PlanTile: View {
                 }
             }
             .contentShape(shape)
+            .animation(Motion.quick, value: selected)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel("\(plan.title.capitalized), \(plan.displayPrice) \(plan.period.isEmpty ? "once" : "per \(plan.period)")")

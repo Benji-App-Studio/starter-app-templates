@@ -1,10 +1,13 @@
 import SwiftUI
 
-/// How the batch went: what was baked, or a kind word about the burnt one.
+/// How the batch went: what was baked, or a kind word about the burnt one. The treats earned
+/// count up once after the card lands; with Reduce Motion they show their total at once.
 struct ResultCard: View {
     @Environment(RoomStore.self) private var room
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let state: TimerState
     let onDone: () -> Void
+    @State private var counted = false
 
     var body: some View {
         switch state {
@@ -22,6 +25,7 @@ struct ResultCard: View {
                 Button("COLLECT", action: onDone)
                     .buttonStyle(.ink(.sage))
             }
+            .task { await countUp() }
         default:
             CardShell(title: "OH NO, IT BURNT!") {
                 PetView(skin: room.skin, pose: .burnt, size: Theme.Size.pose * 0.7, breathes: false)
@@ -41,12 +45,23 @@ struct ResultCard: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 40, height: 40)
-            Text("+\(amount)")
+            Text("+\(counted ? amount : 0)")
                 .font(Theme.Typeface.title)
                 .monospacedDigit()
                 .foregroundStyle(Theme.ink)
+                .contentTransition(.numericText(value: Double(counted ? amount : 0)))
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(amount) \(currency.name.lowercased()) earned")
+    }
+
+    private func countUp() async {
+        guard !counted else { return }
+        if reduceMotion {
+            counted = true
+            return
+        }
+        try? await Task.sleep(for: Motion.countDelay)
+        withAnimation(Motion.count) { counted = true }
     }
 }

@@ -3,8 +3,20 @@ import SwiftUI
 /// A storybook switch: a cream track that turns sage when on, a plum-outlined knob.
 struct InkToggleStyle: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
+        InkToggle(configuration: configuration)
+    }
+}
+
+/// The switch itself. A light tap of haptics per flip the user makes: counted on the tap, so a
+/// switch the app turns back (strict focus without Pro) never plays twice.
+private struct InkToggle: View {
+    let configuration: ToggleStyleConfiguration
+    @State private var flips = 0
+
+    var body: some View {
         Button {
             configuration.isOn.toggle()
+            flips += 1
         } label: {
             HStack(spacing: Theme.Spacing.sm) {
                 configuration.label
@@ -15,6 +27,7 @@ struct InkToggleStyle: ToggleStyle {
             .contentShape(Rectangle())
         }
         .buttonStyle(PressStyle())
+        .sensoryFeedback(.impact(weight: .light), trigger: flips)
         .accessibilityRepresentation {
             Toggle(isOn: configuration.$isOn) { configuration.label }
         }

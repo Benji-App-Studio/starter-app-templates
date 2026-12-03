@@ -9,6 +9,8 @@ struct PaywallCard: View {
     let onClose: () -> Void
     @State private var selected = PaywallConfig.defaultPlan
     @State private var notice: Notice?
+    /// Counts failed purchases for the error haptic; restore messages share `notice` but not this.
+    @State private var failures = 0
 
     var body: some View {
         CardShell(title: PaywallConfig.title, onClose: onClose) {
@@ -40,7 +42,10 @@ struct PaywallCard: View {
             }
         }
         .noticeAlert($notice)
+        .animation(Motion.step, value: model.entitled)
+        .animation(Motion.quick, value: store.isWorking)
         .sensoryFeedback(.selection, trigger: selected)
+        .sensoryFeedback(.error, trigger: failures)
         .task { if store.plans.isEmpty { await store.loadPlans() } }
     }
 
@@ -101,6 +106,7 @@ struct PaywallCard: View {
         Task {
             if let message = await store.purchase(selected) {
                 notice = Notice(title: "Purchase failed", message: message)
+                failures += 1
             }
         }
     }

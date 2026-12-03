@@ -32,6 +32,8 @@ struct SkinTile: View {
             .overlay(shape.strokeBorder(Theme.ink, lineWidth: Theme.Stroke.ink))
             .background(shape.fill(Theme.ink).offset(y: Theme.Edge.button))
             .contentShape(shape)
+            .animation(Motion.quick, value: wearing)
+            .animation(Motion.quick, value: owned)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(skin.name.capitalized)

@@ -82,6 +82,8 @@ struct SettingsCard: View {
         } message: {
             Text("Back to the first launch: the story, an empty room and no mock subscription.")
         }
+        .sensoryFeedback(.warning, trigger: confirmsDelete) { _, new in new }
+        .sensoryFeedback(.warning, trigger: confirmsReset) { _, new in new }
         .onChange(of: room.state.strict) { _, on in
             guard on, !model.entitled else { return }
             room.state.strict = false

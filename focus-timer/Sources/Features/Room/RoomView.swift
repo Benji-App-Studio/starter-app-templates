@@ -15,6 +15,9 @@ struct RoomView: View {
     @State private var idlePose: Pose = .idle
     /// The Pro card during a break shows once per launch, never every break.
     @State private var upsellShown = false
+    /// One haptic per furniture outcome: a purchase, or owned furniture moved in or out.
+    @State private var bought = 0
+    @State private var moved = 0
 
     var body: some View {
         ZStack {
@@ -40,8 +43,12 @@ struct RoomView: View {
         .fullScreenCover(isPresented: $showsShop) {
             ShopView()
         }
-        .sensoryFeedback(.success, trigger: timer.state.kind) { _, new in new == .finished }
-        .sensoryFeedback(.warning, trigger: timer.state.kind) { _, new in new == .failed }
+        .sensoryFeedback(trigger: timer.state.kind, timerFeedback)
+        .sensoryFeedback(.success, trigger: bought)
+        .sensoryFeedback(.impact(weight: .light), trigger: moved)
+        .sensoryFeedback(.warning, trigger: card) { _, new in
+            if case .notEnough = new { true } else { false }
+        }
         .onChange(of: timer.state.kind, initial: true) { _, kind in
             if kind == .finished || kind == .failed { card = .result }
             if kind == .finished { SoundEffects.play(.done, enabled: room.state.sounds) }
@@ -163,7 +170,7 @@ struct RoomView: View {
         case .result:
             ResultCard(state: timer.state, onDone: finishResult)
         case .pickItem(let slot):
-            PickItemCard(slot: slot, onChoose: choose, onClear: { room.clear(slot); close() }, onCancel: close)
+            PickItemCard(slot: slot, onChoose: choose, onClear: { room.clear(slot); moved += 1; close() }, onCancel: close)
         case .purchase(let id):
             if let item = Catalog.item(id) {
                 PurchaseCard(item: item, onBuy: { buy(item) }, onCancel: { show(.pickItem(item.slot)) })
@@ -195,6 +202,18 @@ struct RoomView: View {
     }
 
     // MARK: State
+
+    /// The oven's haptics: a firm tap when a session or break starts, a light one when it is
+    /// cancelled or ended early, success when it finishes, a warning when it burns.
+    private func timerFeedback(_ old: TimerState.Kind, _ new: TimerState.Kind) -> SensoryFeedback? {
+        switch (old, new) {
+        case (_, .finished): .success
+        case (_, .failed): .warning
+        case (.idle, .focusing), (.idle, .resting): .impact(weight: .medium)
+        case (.focusing, .idle), (.resting, .idle): .impact(weight: .light)
+        default: nil
+        }
+    }
 
     private var isFocusing: Bool { timer.state.isFocusing }
 
@@ -263,6 +282,7 @@ struct RoomView: View {
     private func choose(_ item: DecorItem) {
         if room.owns(item) {
             room.place(item)
+            moved += 1
             close()
             toast = "\(item.name) IS IN PLACE!"
         } else {
@@ -273,6 +293,7 @@ struct RoomView: View {
     private func buy(_ item: DecorItem) {
         if room.buy(item) {
             SoundEffects.play(.purchase, enabled: room.state.sounds)
+            bought += 1
             close()
             toast = "\(item.name) IS IN PLACE!"
         } else {

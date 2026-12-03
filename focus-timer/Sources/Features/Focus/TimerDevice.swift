@@ -54,6 +54,8 @@ struct TimerDevice: View {
                 }
             }
             .animation(Motion.quick, value: minutes)
+            // A tick per five-minute step. `.increase`/`.decrease` would read better for a slider,
+            // but they only play on watchOS.
             .sensoryFeedback(.selection, trigger: minutes)
             .accessibilityElement()
             .accessibilityLabel(caption.capitalized)

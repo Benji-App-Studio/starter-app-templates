@@ -7,6 +7,7 @@ struct RoomArt: View {
     var pet: (skin: Skin, pose: Pose)?
     var showsMarkers = false
     var onMarker: (RoomSlot) -> Void = { _ in }
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// The pet stands between the rug and the front furniture.
     private static let petDepth = 4
@@ -26,6 +27,7 @@ struct RoomArt: View {
                         if showsMarkers {
                             ForEach(RoomSlot.allCases) { slot in
                                 SlotMarker(filled: items.contains { $0.slot == slot }) { onMarker(slot) }
+                                    .transition(Motion.popTransition(from: Motion.markerFrom, reduceMotion: reduceMotion))
                                     .position(x: slot.marker.x * size.width, y: slot.marker.y * size.height)
                                     .accessibilityLabel("Decorate \(slot.title.lowercased())")
                             }
@@ -51,8 +53,8 @@ struct RoomArt: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: item.slot.width * size.width)
+                .transition(Motion.popTransition(from: Motion.placeFrom, reduceMotion: reduceMotion))
                 .position(x: item.slot.center.x * size.width, y: item.slot.center.y * size.height)
-                .transition(.opacity.combined(with: .scale(scale: 0.9)))
         case .pet:
             if let pet {
                 PetView(skin: pet.skin, pose: pet.pose, size: Theme.Size.roomPet * size.width * 1.4)

@@ -10,6 +10,8 @@ struct ShopView: View {
     @State private var showsPaywall = false
     @State private var short: Skin?
     @State private var toast: String?
+    /// Counts looks put on from the owned ones; buying one plays success instead.
+    @State private var worn = 0
 
     var body: some View {
         ScrollView {
@@ -78,11 +80,14 @@ struct ShopView: View {
         .animation(Motion.card, value: showsPaywall)
         .animation(Motion.card, value: short)
         .animation(Motion.card, value: toast)
-        .sensoryFeedback(.success, trigger: room.state.ownedSkins)
+        .sensoryFeedback(.success, trigger: room.state.ownedSkins) { old, new in new.count > old.count }
+        .sensoryFeedback(.selection, trigger: worn)
+        .sensoryFeedback(.warning, trigger: short) { _, new in new != nil }
     }
 
     private func tap(_ skin: Skin) {
         if room.owns(skin) {
+            if room.state.skin != skin.id { worn += 1 }
             room.state.skin = skin.id
             toast = "\(room.petName) IS WEARING \(skin.name)!"
         } else if room.buy(skin) {

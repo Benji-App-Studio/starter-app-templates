@@ -35,6 +35,7 @@ struct ItemTile: View {
             .background(shape.fill(Theme.creamDeep))
             .overlay(shape.strokeBorder(selected ? Theme.coral : Theme.ink, lineWidth: selected ? Theme.Stroke.ink + 1 : Theme.Stroke.thin))
             .contentShape(shape)
+            .animation(Motion.quick, value: selected)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(item.name.capitalized)

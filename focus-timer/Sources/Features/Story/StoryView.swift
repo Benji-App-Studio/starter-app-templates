@@ -32,7 +32,6 @@ struct StoryView: View {
                 .accessibilityHint(index == nil ? "Starts the story" : "")
         }
         .animation(Motion.step, value: index)
-        .sensoryFeedback(.selection, trigger: index)
         .task { await askForAlerts() }
         .onAppear { name = room.petName }
     }

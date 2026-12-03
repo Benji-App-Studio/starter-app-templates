@@ -1,9 +1,11 @@
 import SwiftUI
 
-/// The big mm:ss left in the running phase, read from the end time every second.
+/// The big mm:ss left in the running phase, read from the end time every second. Each second
+/// rolls down; with Reduce Motion the digits just change.
 struct Countdown: View {
     let endsAt: Date
     var tint: Color = Theme.onColor
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -16,6 +18,7 @@ struct Countdown: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 .accessibilityLabel("\(left / 60) minutes \(left % 60) seconds left")
+                .animation(reduceMotion ? nil : Motion.quick, value: left)
         }
     }
 
