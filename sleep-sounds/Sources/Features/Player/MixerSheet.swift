@@ -104,7 +104,7 @@ struct MixerSheet: View {
             .buttonStyle(DiscButtonStyle(diameter: Theme.Size.playButton, fill: Theme.accent, foreground: Theme.onAccent))
             .disabled(!mixer.hasSounds)
             .opacity(mixer.hasSounds ? 1 : Theme.disabledOpacity)
-            MixerControl(title: "Save mix", value: " ", systemImage: "heart") { showsSave = true }
+            MixerControl(title: "Save mix", systemImage: "heart") { showsSave = true }
                 .disabled(!mixer.hasSounds)
                 .opacity(mixer.hasSounds ? 1 : Theme.disabledOpacity)
         }

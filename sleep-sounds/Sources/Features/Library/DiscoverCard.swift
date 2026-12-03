@@ -9,7 +9,7 @@ struct DiscoverCard: View {
     var body: some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                Image(image)
+                Image(decorative: image)
                     .resizable()
                     .scaledToFit()
                     .frame(height: 72)

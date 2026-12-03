@@ -9,7 +9,7 @@ struct MixCover: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            Image(mix.cover)
+            Image(decorative: mix.cover)
                 .resizable()
                 .scaledToFill()
                 .frame(width: size, height: size)

@@ -31,10 +31,12 @@ struct AnswerCard: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .multilineTextAlignment(.leading)
                 if let art = option.art {
-                    Image(art)
+                    Image(decorative: art)
                         .resizable()
                         .scaledToFit()
+                        .padding(Theme.Spacing.xxs)
                         .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                        .background(Theme.onSky.opacity(0.85), in: .rect(cornerRadius: Theme.Radius.control))
                         .accessibilityHidden(true)
                 }
                 if showsCheck {

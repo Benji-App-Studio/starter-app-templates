@@ -6,7 +6,7 @@ struct WelcomeStep: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xl) {
-            Image("dozy-welcome")
+            Image(decorative: "dozy-welcome")
                 .resizable()
                 .scaledToFit()
                 .frame(maxWidth: Theme.Size.mascot, maxHeight: Theme.Size.mascot)

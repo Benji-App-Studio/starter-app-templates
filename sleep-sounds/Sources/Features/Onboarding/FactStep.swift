@@ -6,7 +6,7 @@ struct FactStep: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.lg) {
-            Image("dozy-lantern")
+            Image(decorative: "dozy-lantern")
                 .resizable()
                 .scaledToFit()
                 .frame(maxWidth: Theme.Size.mascot * 0.8, maxHeight: Theme.Size.mascot * 0.8)

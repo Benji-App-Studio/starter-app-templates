@@ -6,7 +6,7 @@ struct SoundIcon: View {
     var size: CGFloat = Theme.Size.soundTile
 
     var body: some View {
-        Image(sound.icon)
+        Image(decorative: sound.icon)
             .resizable()
             .scaledToFit()
             .padding(size * 0.12)

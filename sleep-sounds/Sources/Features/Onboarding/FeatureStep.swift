@@ -17,7 +17,7 @@ struct FeatureStep: View {
     }
 
     private var sounds: some View {
-        Image("sky-aurora")
+        Image(decorative: "sky-aurora")
             .resizable()
             .scaledToFill()
             .frame(height: 260)
@@ -34,13 +34,14 @@ struct FeatureStep: View {
         let covers = Array(MixLibrary.all.prefix(3))
         return ZStack {
             ForEach(Array(covers.enumerated()), id: \.element.id) { index, mix in
-                Image(mix.cover)
+                Image(decorative: mix.cover)
                     .resizable()
                     .scaledToFill()
                     .frame(width: 150, height: 200)
                     .clipShape(.rect(cornerRadius: Theme.Radius.card))
+                    // Only the front card carries its name; the fanned ones are art behind it.
                     .overlay(alignment: .bottomLeading) {
-                        Text(mix.title)
+                        Text(index == 1 ? mix.title : "")
                             .font(Theme.Typeface.cardTitle)
                             .foregroundStyle(Theme.onSky)
                             .padding(Theme.Spacing.sm)
@@ -58,7 +59,7 @@ struct FeatureStep: View {
 
     private var timer: some View {
         VStack(spacing: Theme.Spacing.md) {
-            Image("dozy-asleep")
+            Image(decorative: "dozy-asleep")
                 .resizable()
                 .scaledToFit()
                 .frame(maxHeight: 160)

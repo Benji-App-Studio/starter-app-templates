@@ -17,6 +17,26 @@ struct CustomPaywall: View {
     var body: some View {
         ZStack {
             NightBackdrop()
+            if showsBenefits {
+                // Page two: the moon over the hills, full-bleed, darkening toward the text. Drawn as a
+                // background so the filled image never widens the page.
+                Color.clear
+                    .background {
+                        Image(decorative: "sky-hills")
+                            .resizable()
+                            .scaledToFill()
+                    }
+                    .overlay {
+                        LinearGradient(
+                            stops: [.init(color: .clear, location: 0.25), .init(color: Theme.skyTop.opacity(0.85), location: 0.6)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    }
+                    .clipped()
+                    .ignoresSafeArea()
+                    .transition(.opacity)
+            }
             Group {
                 if showsBenefits {
                     benefitsPage
@@ -96,13 +116,8 @@ struct CustomPaywall: View {
     private var benefitsPage: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                Image("sky-hills")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(height: 220)
-                    .frame(maxWidth: .infinity)
-                    .clipShape(.rect(cornerRadius: Theme.Radius.sheet))
-                    .accessibilityHidden(true)
+                // Room for the moon above the headline.
+                Color.clear.frame(height: 200)
                 Text(trialHeadline)
                     .font(Theme.Typeface.hero)
                     .foregroundStyle(Theme.onSky)

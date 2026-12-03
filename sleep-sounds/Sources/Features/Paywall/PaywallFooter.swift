@@ -36,7 +36,8 @@ struct PaywallFooter: View {
             .disabled(isPurchasing || isRestoring)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.top, Theme.Spacing.sm)
+        .padding(.top, Theme.Spacing.lg)
+        .skyFooterFade()
     }
 
     @ViewBuilder private var links: some View {

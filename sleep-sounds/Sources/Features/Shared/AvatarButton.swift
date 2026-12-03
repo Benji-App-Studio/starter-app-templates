@@ -8,7 +8,7 @@ struct AvatarButton: View {
         Button {
             model.presentsProfile = true
         } label: {
-            Image("dozy-welcome")
+            Image(decorative: "dozy-welcome")
                 .resizable()
                 .scaledToFit()
                 .padding(Theme.Spacing.xxs)

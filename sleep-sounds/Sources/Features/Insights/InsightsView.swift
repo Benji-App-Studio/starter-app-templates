@@ -66,7 +66,7 @@ struct InsightsView: View {
 
                 InsightCard(title: "This week") {
                     HStack(alignment: .firstTextBaseline) {
-                        Text(NightFormat.duration(Double(weekMinutes) * 60))
+                        Text(weekMinutes == 0 ? "0 min" : NightFormat.duration(Double(weekMinutes) * 60))
                             .font(Theme.Typeface.statValue.monospacedDigit())
                             .foregroundStyle(Theme.ink)
                         Text("of sound")

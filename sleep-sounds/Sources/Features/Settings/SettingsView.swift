@@ -25,7 +25,7 @@ struct SettingsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                 HStack(spacing: Theme.Spacing.md) {
-                    Image("dozy-rested")
+                    Image(decorative: "dozy-rested")
                         .resizable()
                         .scaledToFit()
                         .padding(Theme.Spacing.xs)

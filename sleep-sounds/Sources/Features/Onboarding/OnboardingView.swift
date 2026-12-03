@@ -67,9 +67,11 @@ struct OnboardingView: View {
                 .buttonStyle(PressStyle())
                 .opacity(canGoBack ? 1 : 0)
                 .disabled(!canGoBack)
+                .accessibilityHidden(!canGoBack)
             ProgressView(value: Double(index), total: Double(steps.count - 1))
                 .tint(Theme.onSky)
                 .opacity(index == 0 ? 0 : 1)
+                .accessibilityHidden(index == 0)
                 .accessibilityLabel("Step \(index + 1) of \(steps.count)")
             Button("Skip", action: next)
                 .font(Theme.Typeface.callout.weight(.medium))
@@ -79,6 +81,7 @@ struct OnboardingView: View {
                 .buttonStyle(PressStyle())
                 .opacity(step.isQuestion ? 1 : 0)
                 .disabled(!step.isQuestion)
+                .accessibilityHidden(!step.isQuestion)
         }
         .padding(.horizontal, Theme.Spacing.xs)
     }
@@ -100,8 +103,9 @@ struct OnboardingView: View {
             }
         }
         .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.top, Theme.Spacing.sm)
+        .padding(.top, Theme.Spacing.lg)
         .padding(.bottom, Theme.Spacing.xs)
+        .skyFooterFade()
     }
 
     private var welcomeLinks: some View {

@@ -20,6 +20,7 @@ struct GoalRulerStep: View {
                     .animation(Motion.quick, value: model.goalMinutes)
                     .accessibilityHidden(true)
                 GoalRuler(minutes: $model.goalMinutes)
+                    .padding(.horizontal, -Theme.Spacing.gutter)
             }
             .frame(maxWidth: .infinity)
         }

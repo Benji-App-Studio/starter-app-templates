@@ -8,7 +8,7 @@ struct CategoryCircle: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: Theme.Spacing.xs) {
-                Image(SoundLibrary.sound(category.cover).icon)
+                Image(decorative: SoundLibrary.sound(category.cover).icon)
                     .resizable()
                     .scaledToFit()
                     .padding(Theme.Spacing.sm)

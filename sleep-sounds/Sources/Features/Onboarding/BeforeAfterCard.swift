@@ -8,10 +8,10 @@ struct BeforeAfterCard: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xs) {
-            Image(image)
+            Image(decorative: image)
                 .resizable()
                 .scaledToFit()
-                .frame(maxHeight: 150)
+                .frame(width: 112, height: 132)
                 .accessibilityHidden(true)
             Text(caption)
                 .font(Theme.Typeface.cardTitle)

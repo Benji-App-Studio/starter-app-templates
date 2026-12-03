@@ -9,7 +9,7 @@ struct ChatBubble: View {
             if message.isFromPerson {
                 Spacer(minLength: Theme.Spacing.hero)
             } else {
-                Image("dozy-welcome")
+                Image(decorative: "dozy-welcome")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 32, height: 32)

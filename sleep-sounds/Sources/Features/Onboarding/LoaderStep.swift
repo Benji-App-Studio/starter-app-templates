@@ -6,6 +6,8 @@ struct LoaderStep: View {
     let onFinish: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var progress: CGFloat = 0
+    /// Set once the ring has finished drawing, so the check never appears before it.
+    @State private var isDone = false
 
     private let columns = [GridItem(.flexible(), spacing: Theme.Spacing.sm), GridItem(.flexible(), spacing: Theme.Spacing.sm)]
 
@@ -21,10 +23,11 @@ struct LoaderStep: View {
                     .trim(from: 0, to: progress)
                     .stroke(Theme.moon, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                     .rotationEffect(.degrees(-90))
-                Image(systemName: progress >= 1 ? "checkmark" : "moon.stars.fill")
+                Image(systemName: isDone ? "checkmark" : "moon.stars.fill")
                     .font(Theme.Typeface.hero)
                     .foregroundStyle(Theme.onSky)
                     .contentTransition(.symbolEffect(.replace))
+                    .animation(Motion.quick, value: isDone)
             }
             .frame(width: 120, height: 120)
             .accessibilityHidden(true)
@@ -37,7 +40,9 @@ struct LoaderStep: View {
         .padding(.top, Theme.Spacing.xl)
         .task {
             withAnimation(Motion.animation(Motion.build, reduceMotion: reduceMotion)) { progress = 1 }
-            try? await Task.sleep(for: .seconds(2.8))
+            try? await Task.sleep(for: .seconds(2.4))
+            isDone = true
+            try? await Task.sleep(for: .seconds(0.6))
             onFinish()
         }
     }

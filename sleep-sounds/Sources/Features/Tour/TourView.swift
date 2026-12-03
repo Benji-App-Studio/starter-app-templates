@@ -55,6 +55,7 @@ struct TourView: View {
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.sm)
+            .skyFooterFade()
             .animation(Motion.step, value: choice)
         }
     }
@@ -122,7 +123,8 @@ struct TourView: View {
                     .buttonStyle(PressStyle())
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.sm)
+            .padding(.top, Theme.Spacing.lg)
+            .skyFooterFade()
         }
     }
 }

@@ -39,7 +39,7 @@ struct MixRow: View {
 
     @ViewBuilder private var art: some View {
         if let cover {
-            Image(cover)
+            Image(decorative: cover)
                 .resizable()
                 .scaledToFill()
                 .frame(width: Theme.Size.mixerTile, height: Theme.Size.mixerTile)

@@ -3,7 +3,8 @@ import SwiftUI
 /// A labelled control in the mixer's bottom panel: Set timer, Save mix.
 struct MixerControl: View {
     let title: String
-    let value: String
+    /// The current setting under the title. Nil keeps the line's height so both controls line up.
+    var value: String?
     let systemImage: String
     let action: () -> Void
 
@@ -14,10 +15,12 @@ struct MixerControl: View {
                     .font(Theme.Typeface.headline)
                 Text(title)
                     .font(Theme.Typeface.caption.weight(.medium))
-                Text(value)
+                Text(value ?? " ")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
                     .monospacedDigit()
+                    .opacity(value == nil ? 0 : 1)
+                    .accessibilityHidden(value == nil)
             }
             .foregroundStyle(Theme.ink)
             .lineLimit(1)
