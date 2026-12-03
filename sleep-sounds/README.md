@@ -3,7 +3,8 @@
 A native iPhone sleep-sounds app: mix rain, noise and low tones at your own levels, set a timer that
 fades the room to silence, save the mixes that work, and keep a simple log of your nights. For anyone
 who falls asleep to sound: light sleepers, people in loud flats, parents, shift workers. Everything
-runs on the device, with eight bundled loops and no account. SwiftUI, iOS 26, Swift 6.
+runs on the device, with 27 bundled loops and no account. Its flow, screens and paywall follow
+BetterSleep, the category's second-largest earner, with its own art, copy and colours. SwiftUI, iOS 26, Swift 6.
 
 ## Why this niche
 
@@ -22,174 +23,120 @@ of the category's yearly range.
 
 Sources: [1] research/NICHES.md §7 in the templates repo, [2] Sensor Tower Q4 2025 Health &
 Fitness revenue, [3] Adapty paywall library (BetterSleep, Oct 2026), [4] ScreensDesign white-noise
-category. Nightmix keeps the hard paywall from the starter contract; the trial copy on it matches
-the category's 7-day pattern.
+category. Nightmix uses the category's soft paywall: a 7-day trial on the yearly plan, an X to close,
+10 sounds free, and the paywall again whenever a locked sound or mix is tapped.
 
 ## Features
 
-- One-screen onboarding: what you want help with, which sounds relax you, how long you take to fall
-  asleep, then "Your night", the first mix and timer computed from the answers
-- Hard paywall (no close) with tonight's mix as the hero, weekly and yearly plans, the per-week price
-  and saving computed from the store prices, a trial timeline, and a mock purchase when no key is set
-- A real mixer: each sound is a looping `AVAudioPlayer` with its own level, set by holding and
-  dragging its disc or by a plain slider; the mix keeps playing with the screen locked and in silent mode
-- Interruptions handled: a call, an alarm or another app pauses the mix and it carries on by itself
-  when iOS allows it; headphones unplugged pause it; the screen says which and what to do
-- A sleep timer on wall-clock time with a fade-out over its last stretch (30 s to 3 min, a setting);
-  when it ends the mix falls silent and the night is logged
-- Saved mixes: name one (empty and repeated names are explained under the field), start the same
-  night again with one tap
-- Nights: the last seven nights on the clock (when each night played, lit in its sounds' hues),
-  three numbers, every night with a one-tap "how was the night" rating
-- Settings: default sleep timer, fade-out length, clear data, Theme, Status, Restore purchases, Manage
-  subscription, Terms, Privacy, Rate, Contact, Version; in debug builds Load sample data and Reset app
+- BetterSleep's onboarding, step for step, on a night sky with Dozy the dormouse: welcome, social
+  proof, "you today / you in a week", sleep satisfaction (tap to answer), a reinforcement curve, what
+  to help with (multi-select with art), hours, sex, age, schedule, a sleep-goal ruler, a fact card,
+  three feature pages (a live sound with a working slider, mixes, timer and week) and a loader
+- A soft two-page paywall: plans as radio cards (yearly with a 7-day trial and "Best value",
+  monthly, weekly, prices per month from the store), then what is included, the trial timeline and
+  the price in words; an X on both pages; mock purchase without a key
+- Dozy's scripted tour after the paywall (a chat with choices that open a tab), then "How did you
+  hear about us?", stored on the device only
+- Five tabs: Home, Sounds, Sleep (centre), Insights, Library, with a mini player above the tab bar
+- A real mixer: 27 looping sounds, up to 10 at once, each with its own level; the mix keeps playing
+  with the screen locked; calls, other apps and unplugged headphones pause it and say so
+- A sleep timer on hour and minute wheels with a fade-out (30 s to 3 min, a setting); the night is
+  logged when the mix stops
+- Favourites (hold a sound), saved mixes, recently played, ratings and a quality score
+- Profile (from the avatar): sleep goal, default timer, fade-out, clear data, theme, status, restore,
+  manage subscription, terms, privacy, rate, contact, version; Load sample data and Reset in debug
 
 ## Screens
 
-- **Onboarding** (one screen, five steps). The mesh fills the screen. Back on the left and the moon
-  phase on the right are the header; the button is pinned at the bottom. Steps: a welcome with three
-  lines on what the app does; three questions with a line under each answer and one quiet line
-  with the mix and timer your answers so far would give tonight; "Your night" with the
-  timer as a big figure, one line per answer on how it shaped the mix, each sound with its level, and
-  the timer.
-- **Paywall**. While prices load the plan capsules show as redacted placeholders of the same shape;
-  if the App Store cannot be reached, "Plans did not load" with Try again takes their place. The mesh in the colours of your mix with "Tonight", the mix's name and how it ends over
-  it; the headline and the trial line; four things that are included; the two plans as glass
-  capsules (yearly first, "Best value", the saving); the trial dates (today, the reminder, the first
-  charge). Pinned: the button, the terms in one line, Restore purchases, Terms, Privacy.
-- **Mix**. "Tonight" and the mix's name with a save button; the timer figure in the middle of the
-  mesh (the countdown while playing, "All night" without a timer, otherwise the minutes it will play)
-  and under it **tonight's band**: the mix's hues as a band of light across the night, its end
-  tapering over the fade-out, the start and "Silent by 11:49 PM" printed under it, and while the
-  timer runs a dot at how far the night has got with the played part dimmed (no timer: the band runs
-  to the edge, "Until you stop it"). Figure and band together open the timer. Then timer, play and
-  clear, with one line under them when there is something to say (Undo after a clear, why the mix
-  paused, or why it could not start); the eight sounds as discs in two rows; a slider per sound in
-  the mix; one line on how to use them. An empty mix keeps the band's track and times, and where the
-  sliders go is a dashed slot, "Start from your night", with the onboarding plan's tile, sounds and
-  timer, one tap from loading it.
-- **Timer sheet**. The dial (5 to 120 minutes, a click every five), quick picks (Off, 15, 30, 45,
-  60, 90 min) and one button that says what will happen ("Fade out after 45 minutes"). The same sheet
-  sets the default timer from Settings.
-- **Save sheet**. Cancel, what is in the mix and its timer, a labelled name field filled with the
-  mix's name (numbered if that name is taken) and selected so typing replaces it, the reason under
-  it when the name is empty or already used, and Save riding above the keyboard.
-- **Saved**. An expanded light title. While tonight's mix is not saved, the first row is a dashed
-  slot, "Save tonight's mix", with its tile, sounds and timer; it opens the save sheet. Each saved
-  mix has a **tile of its own light** (a still mesh of its hues with its levels as ink bars), its
-  name, sounds and timer, and a play button; tap to play it on the mixer (tap the playing one to
-  pause); hold to delete. Empty with nothing on the mixer: a "Build a mix to keep" slot and one line
-  on what a saved mix does.
-- **Nights**. Nights this week, average night, share of rated nights you woke up rested; then
-  "When you listened": **the week on the clock**, a column per night with the hours down the left
-  (at least 10 PM to 1 AM, growing to fit, 6 PM to 6 AM at most), each stretch of listening drawn
-  from its start to its end and lit top to bottom in its sounds' hues, a dashed accent line at your
-  usual start (the middle start of the week, from two nights), and tonight, until it plays, a dashed
-  outline of the planned night (from now in the evening, otherwise from the usual start, for the
-  mixer's timer); one caption says what the dashed marks are. Then every night with its sounds, how
-  long it played with a bar in its hues against the longest night listed, and Rough / Okay / Rested
-  until it is rated; hold to remove. Empty, the screen keeps its shape: dashes in the figures, the
-  chart's frame with tonight outlined, and an "Open tonight's mix" slot under it.
-- **Settings**. The expanded title, then "A mix you start now": the band again, from now with your
-  plan's hues, the default timer and the fade-out, so changing either row redraws it. Sections with
-  expanded light titles and rows on the page between hairlines, each with a symbol column: Nights
-  (default timer, fade-out, clear, in the danger colour with a confirm), Appearance (theme menu),
-  Subscription (status, restore, manage), About (terms, privacy, rate, contact, version; rows that
-  leave the app carry a small arrow), and Development in debug builds. No grouped system form.
+- **Onboarding**: the sky, back and a progress bar on top, Skip on questions; info pages move on with
+  a round white arrow, single answers move on when tapped, multi answers and the ruler with Continue.
+  Welcome has Restore and Privacy / Terms under the arrow.
+- **Paywall**: page one, a moon badge, "Try 7 days free", three radio plan cards, "Cancel anytime
+  during the trial", Continue; page two, moon over the hills, four gold-check benefits, the trial
+  timeline, the price line and "Start my 7-day free trial". Restore, Terms and Privacy on both.
+- **Tour**: Dozy's bubbles arrive one at a time; "Yes, please" shows the overview, then Sounds,
+  Mixes for tonight or Sleep timer opens that tab after the source question.
+- **Home**: greeting by time of day, avatar, chips (sleep timer, sleep goal, favourites), "Made for
+  tonight" cover carousel, round shelf illustrations that open Sounds filtered.
+- **Sounds**: Sounds | Mixes as big text tabs; chips All, My (favourites) and the five shelves; a
+  four-column grid of painted tiles, ringed while in the mix, heart and lock badges. Mixes lists the
+  ready-made ones and yours.
+- **Mixer sheet** (tap the mini player): close chevron, the mix's name and count, "Sounds (n/10)",
+  Clear all with Undo, a row per sound (tile with x, name, slider), Add sounds, then Set timer |
+  play / pause | Save mix. Save asks for a name; the timer is a wheel sheet.
+- **Sleep**: always on the sky. Big clock, "Sleep 8h and wake around …", the timer pill, mixes for
+  tonight, a status line and a white Start / Stop pill.
+- **Insights**: the date, a seven-night strip, the sleep-quality gauge from your ratings, last night
+  waiting for a rating, the week's minutes against your goal.
+- **Library**: Favorites / Recently played / Mixes chips, then "Find something you love" cards.
 
 ## Design decisions
 
-- **World**: a dark bedroom where sound is coloured light. Character: soft, slow, enveloping. Dark is
-  the default appearance (`AppModel.appearance` starts at `.dark`); light is the daytime version of the
-  same room, designed with its own values, not an inversion.
-- **Palette** (`Theme/Theme.swift`): night `#0B0A1A`, surface `#16142B`, raised `#201D3A`, ink
-  `#ECEAF7`, muted `#8C88A8`, accent lavender `#8A7CFF` (light: `#F4F2FB`, white, `#ECE9F8`,
-  `#14122A`, `#6F6B8A`, `#5B4BD6`). Each sound owns a hue (rain `#6D8CFF`, ocean `#4FC3C7`, brown
-  noise `#C98A5A` and so on in `Data/SoundLibrary.swift`); the hues only appear in the mesh, the discs,
-  the level bars and the plan rows. The accent is kept for play, selection and the timer arc.
-- **Type**: system SF Pro. Screen and section titles in SF Pro **expanded** light (`Typeface.masthead`
-  at 34 pt through `@ScaledMetric`, `Typeface.section`): wide, airy letters, the room's slow voice.
-  Ultralight for the big figures (countdown, timer, dial), light for onboarding questions and the
-  paywall title, regular for body, medium for labels. Figures use monospaced digits and scale with
-  Dynamic Type through `@ScaledMetric`, shrinking rather than wrapping.
-- **Surfaces**: almost no containers. Sounds are soft discs filled at low opacity with their hue;
-  lists and Settings are rows on the page with hairlines; the Nights numbers sit on the page, not in
-  cards. Colour lives in content drawn from the mix: the band, the mix tiles, the night columns and
-  the length bars all use the sounds' own hues. Empty places are dashed slots that are the action
-  (`SlotRow`), never a centred placeholder.
-  Onboarding answers sit on a half see-through scrim so they read over the mesh. The only glass is the
-  paywall's plan capsules.
-- **Navigation**: `TabView` with the `Tab` API: Mix, Saved, Nights, Settings. Playing a saved mix
-  switches to Mix through an enum selection in `AppModel`. The timer and save are sheets. Root moves
-  between onboarding, paywall and app by crossfade only.
-- **Signature**: the mesh. `Features/Shared/NightMesh.swift` draws a 3×3 `MeshGradient` from the first
-  three hues in the mix: the top row shaded deep for the header, the middle row carrying the hues,
-  the bottom row the page colour so the mesh melts into the screen. A `TimelineView` drifts the edge
-  and centre points on slow sines (28 s cycle, 24 fps); when the mix changes, the colours blend from
-  where they are to the new palette over 1.4 s on the same clock (`MeshPalette` resolves and mixes
-  them). Under Reduce Motion the timeline is paused, the points stand still and a change is a plain
-  crossfade. It is the app's only ambient loop.
-- **Tonight's band** (`Shared/NightBand.swift`, laid out by `NightSpan`): the night as coloured light
-  on the clock. The same band appears under the timer, in Settings, and its idea runs through Nights
-  (stretches lit in their hues). It redraws once a minute from a `TimelineView(.everyMinute)` (a
-  clock, not an animation) and once a second from the mixer's countdown while playing.
-- **Sound discs**: tap toggles; hold for 0.18 s, then drag up or down to set the level on the
-  three-quarter arc, with a selection tick every 5% and the percentage replacing the name while you
-  drag (`SoundDisc.swift`: a `LongPressGesture` sequenced before a `DragGesture`, exclusive before a
-  `TapGesture`, with the live level in `@GestureState`). The gesture is never the only way: every sound
-  in the mix has a slider under the grid (`SoundLevels`), kept in step with the disc, and VoiceOver
-  swipes up and down on the disc.
-- **Timer dial**: a 300° ring with the gap at the bottom, ticks every five minutes, longer every 15;
-  the drag converts the finger's angle to minutes (`DialGeometry`), with a haptic per step.
-- **Onboarding form**: the whole screen is the mesh, and each answer recolours it before you press
-  Continue, and a quiet line names the mix and timer, so every answer shows what it does. The moon in the header waxes from new to full as
-  the progress. Questions fade out in place and the next fades in rising 12 pt; the header and button
-  never move. "Your night" holds the button for 1.2 s while the levels rise from zero to the plan's
-  real values.
-- **Paywall form**: the mesh as the hero with tonight's mix named, then plans as glass capsules.
-- **Motion tempo**: slow. One ease-in-out family in `Theme/Motion.swift`: 0.8 s between root screens,
-  0.65 s for steps and readouts, 1.4 s for the mesh's colours, 0.22 s for press feedback. No bounce,
-  no staggered entrances. Numbers that change roll with `numericText`. Haptics on commits: a sound
-  added, play, a level step, a timer set, a mix saved.
+- **Reference**: BetterSleep (ScreensDesign recording, Dec 2026). Flow, question types, the paywall's
+  two pages, the tab bar with Sleep in the centre and the mini player follow it. Nothing of its
+  brand, art, mascot or copy is used; references stay outside the repo.
+- **Palette** (`Theme/Theme.swift`): the night pages are a fixed sky, `#0D0B2B` into `#3B2675`, white
+  text, cards at 7 % white with a 16 % edge, and the moon `#F2C46B` for kickers, checks and badges.
+  The tabs follow the person's theme (dark by default): night `#0B0A1A`, surface `#16142B`, ink
+  `#ECEAF7`, accent lavender `#8A7CFF` (light: `#F4F2FB`, white, `#14122A`, `#5B4BD6`), sound tiles on
+  sand `#EFE6DA` / `#2A2547` so the painted icons read in both.
+- **Type**: SF Pro Rounded bold for the night pages and big titles (`Typeface.hero`, `greeting`),
+  rounded semibold for card titles, regular body, monospaced digits for times and prices. All text
+  styles scale with Dynamic Type; grids drop to two columns at accessibility sizes.
+- **Art** (`Resources/Assets.xcassets`): made on Sume with `google/nano-banana-pro`, cut out with
+  Sume's background remover, shipped @2x and @3x: Dozy (a lilac dormouse in a teal nightcap) in five
+  poses from one character sheet, 27 sound icons in one painted style, three night skies and two
+  scene covers. 37 images and 32 cut-outs, about $5.45. The prompt log is kept with the references.
+- **Sounds**: all 27 loops are synthesized by `scripts/make-sounds.sh` with ffmpeg (24 s, mono AAC,
+  3 s crossfade), so there is nothing to license. Ten are free: rain, rain on the roof, ocean, wind,
+  white, pink and brown noise, fan and the low drone.
+- **Navigation**: `TabView` with the `Tab` API and `tabViewBottomAccessory` for the mini player. The
+  mixer, Profile and timer are sheets; the paywall from a locked sound is a full-screen cover. Root
+  crossfades between onboarding, paywall, tour and app; screens change `AppModel` and never navigate.
+- **Motion**: `.smooth` and `.spring(bounce: 0)` only (`Theme/Motion.swift`). New pages rise 12 pt as
+  they fade in; the reinforcement curve and loader ring draw over 2.4 s; chat bubbles arrive 0.7 s
+  apart. Reduce Motion turns movement into fades and skips the drawing. Haptics on answers, plan
+  choice, play, a sound added, a timer set, a rating.
+- **Honesty**: the social-proof quotes and loader figures are labelled placeholders you edit in
+  `OnboardingConfig`; the loader shows facts about the app (27 sounds, 10 per mix), not outcome claims.
 
 ## Set up in five minutes
 
 1. **Open it.** Double-click `Nightmix.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press
    Run. Xcode fetches RevenueCat the first time. No key is needed: the paywall uses a built-in mock
-   purchase. In Settings (debug builds) "Load sample data" fills Saved and Nights, and "Reset app" goes
+   purchase. In Profile (the avatar on Home; debug builds) "Load sample data" fills saved mixes, nights and favourites, and "Reset app" goes
    back to the first launch. Sound on the simulator plays through the Mac; to hear the mix keep going
    with the screen locked, run on a phone.
 2. **Make it yours.** Open `Config/App.xcconfig`, the only setup file, and fill in the name, bundle id,
-   Apple team id, support email, Terms and Privacy links, and accent colours (the mesh's resting
-   violet follows the accent). Or run:
+   Apple team id, support email, Terms and Privacy links, and accent colours (the night pages keep their own sky). Or run:
    ```bash
    scripts/rebrand.sh --name "Lullr" --bundle com.yourname.lullr --accent "#5B4BD6" --accent-dark "#8A7CFF" --email you@lullr.app
    ```
    Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024).
-3. **Connect RevenueCat.** In App Store Connect create two auto-renewable subscriptions (weekly and
-   yearly) in one group, and give the yearly one a 7-day free introductory offer, which is what the
-   paywall shows. In RevenueCat create the `pro` entitlement and a default offering with `$rc_weekly`
-   and `$rc_annual` packages attached to those products. Copy `Config/Secrets.example.xcconfig` to
+3. **Connect RevenueCat.** In App Store Connect create three auto-renewable subscriptions (weekly,
+   monthly and yearly) in one group, and give the yearly one a 7-day free introductory offer, which is what the
+   paywall shows. In RevenueCat create the `pro` entitlement and a default offering with `$rc_annual`,
+   `$rc_monthly` and `$rc_weekly` packages attached to those products. Copy `Config/Secrets.example.xcconfig` to
    `Config/Secrets.xcconfig` (git-ignored) and paste your public iOS key. Set `PaywallConfig.style` to
    `.revenueCat` if you want the paywall designed in the RevenueCat dashboard. Test purchases on a
    device with a sandbox account or with a StoreKit configuration.
 4. **Change the words.** Onboarding questions, paywall copy and plans are in `Sources/Config/`; the
-   sounds (names, symbols, hues) are in `Sources/Data/SoundLibrary.swift`.
+   sounds (names, shelves, which are free) are in `Sources/Data/SoundLibrary.swift`, the ready-made
+   mixes in `Sources/Data/MixLibrary.swift`.
 5. **Hand the rest to your AI tool.** Paste this, in the app folder, and fill in the angle brackets:
 
    > Rebrand this sleep-sounds app for `<your lane, e.g. baby sleep / focus noise / tinnitus>`.
    > Read AGENTS.md and README.md first (and ../DESIGN-SWIFT.md if it exists).
-   > 1. Rewrite the copy in `Sources/Config/OnboardingConfig.swift` for `<lane>` listeners. Keep the five
-   >    steps and the question ids `goal`, `sounds` and `fallAsleepTime`; if you change option ids, change
-   >    them in `Sources/Features/Mixer/NightPlanner.swift` too, which turns the answers into the first mix.
-   > 2. Rewrite `Sources/Config/PaywallConfig.swift` (headline, subheadline, four benefits). Keep the plan
-   >    ids, package ids and the trial that matches the store product.
-   > 3. Adjust the library in `Sources/Data/SoundLibrary.swift` (names, SF Symbols, hues) and the loops in
-   >    `Sources/Resources/Sounds/` for `<lane>`. Every file must be a seamless mono AAC loop named after
-   >    its `SoundID` raw value; `scripts/make-sounds.sh Sources/Resources/Sounds` regenerates the bundled
-   >    ones with ffmpeg.
-   > 4. Keep the palette, the system type, the mesh, the mixer in `Sources/Features/Mixer/` and the slow
-   >    motion unless I say otherwise.
+   > 1. Rewrite the copy in `Sources/Config/OnboardingConfig.swift` for `<lane>` listeners. Keep the step
+   >    order and kinds and the question ids `goals`, `hours` and `schedule`; if you change option ids,
+   >    change them in `Sources/Features/Mixer/NightPlanner.swift` too, which builds the first mix.
+   > 2. Rewrite `Sources/Config/PaywallConfig.swift` (headlines, four benefits). Keep the plan ids,
+   >    package ids and the trial that matches the store product.
+   > 3. Adjust `Sources/Data/SoundLibrary.swift` and `MixLibrary.swift` and the loops in
+   >    `Sources/Resources/Sounds/` for `<lane>`. Each loop is a seamless mono AAC named after its
+   >    `SoundID` raw value with an `icon-<raw value>` image; `scripts/make-sounds.sh` regenerates them.
+   > 4. Keep the night sky, Dozy, the tab layout, the mixer in `Sources/Features/Mixer/` and the motion
+   >    unless I say otherwise.
    > 5. Finish with `scripts/check.sh` passing and no TODOs, placeholder text or unused code.
 
 ## Ship it
@@ -197,7 +144,7 @@ the category's 7-day pattern.
 1. Put your Apple team id in `APP_TEAM_ID` in `Config/App.xcconfig` (or pick it under Signing &
    Capabilities). Background audio is already declared
    (`UIBackgroundModes` `audio` in `project.yml`), so the mix keeps playing with the screen off.
-2. In App Store Connect create the app with the same bundle id, the two subscriptions and the
+2. In App Store Connect create the app with the same bundle id, the three subscriptions and the
    listing (screenshots, description, privacy policy URL). Apple asks for a terms-of-use link in the
    description for subscription apps; use the same link as `TERMS_URL` in `Config/App.xcconfig`.
 3. Product › Archive, then upload from the Organizer. Test the paywall with a sandbox tester, then
@@ -208,108 +155,41 @@ the category's 7-day pattern.
 ```
 project.yml                  XcodeGen spec the .xcodeproj was generated from (background audio, launch colour)
 Nightmix.xcodeproj           open this
-Config/                      App.xcconfig (the one setup file: name, bundle id, team, links, accent),
-                             Secrets.example.xcconfig (RevenueCat key)
+Config/                      App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
 Sources/
   NightmixApp.swift          app entry: SwiftData container, AppModel, PurchaseStore, Mixer
-  RootView.swift             onboarding → paywall → app, crossfaded
-  MainView.swift             the four tabs
-  Config/                    AppConfig (reads Config/App.xcconfig), OnboardingConfig, PaywallConfig and
-                             their types: copy a non-coder edits
-  State/                     AppModel (routing, answers, default timer, fade-out, appearance, tab)
+  RootView.swift             onboarding → paywall → tour → app, crossfaded
+  MainView.swift             five tabs, the mini player, the mixer / profile / paywall sheets
+  Config/                    AppConfig, OnboardingConfig (steps, quotes, stats, tour, source question),
+                             PaywallConfig (copy, benefits, three plans) and their types
+  State/                     AppModel (routing, answers, goal, favourites, timer, fade, theme, tab, sheets)
   Purchases/                 PurchaseService protocol, mock, RevenueCat, PurchaseStore
-  Theme/                     Theme (colours, spacing, radii, sizes, type), Motion, PressStyle, alerts
-  Data/                      SoundID, Sound, SoundLibrary, MixSound, Rating, SavedMix and NightSession
-                             (SwiftData), SampleData (debug)
+  Theme/                     Theme (colours, sky, spacing, radii, sizes, type), Motion, button styles, alerts
+  Data/                      SoundID, Sound, SoundCategory, SoundLibrary, CuratedMix, MixLibrary, MixSound,
+                             Rating, SavedMix and NightSession (SwiftData), NightCalendar, SampleData
   Features/
-    Shared/                  NightMesh, MeshDrift, MeshPalette, NightBand, NightSpan, MixTile, LevelBars,
-                             SlotRow, PrimaryButton, ScreenTitle
-    Onboarding/              OnboardingView, header with the moon, step, answers, "Your night"
-    Paywall/                 PaywallView, CustomPaywall, TonightHero, PlanCapsule, PlansUnavailable,
-                             TrialTimeline, footer
-    Mixer/                   Mixer (AVFoundation engine), Mixer+Span, NightPlanner, NightFormat, MixView,
-                             TimerReadout, TonightBand, SoundDisc, SoundLevels, MixNotice, TimerDial,
-                             TimerSheet, SaveMixSheet
-    Saved/                   SavedView, SavedMixRow
-    Nights/                  NightsView, NightCalendar, NightWindow, WeekStats, NightsChart (SkyRange,
-                             HourAxis, SkyGrid, NightColumn), NightRow, NightLengthBar, RatingPicker
-    Settings/                SettingsView, DefaultNightPreview, SettingsSection, SettingsLine,
-                             SettingsValue, OutboundMark
-  Resources/                 Assets (icon, accent, launch colour), Sounds (eight .m4a loops), Info.plist
+    Shared/                  NightBackdrop, RoundArrowButton, SoundIcon, MixCover, MixRow, Chip,
+                             SectionHeader, AvatarButton, PrimaryButton, ScreenTitle
+    Onboarding/              OnboardingView and one view per page kind (questions, ruler, loader…)
+    Paywall/                 PaywallView, CustomPaywall, PlanRow, BenefitRow, TrialTimeline, footer
+    Tour/                    TourView, ChatBubble, TourButton
+    Player/                  Playback (what a tap does), MiniPlayer, MixerSheet, MixerRow, DurationSheet
+    Mixer/                   Mixer (AVFoundation engine), NightPlanner, NightFormat, SaveMixSheet, notices
+    Home/ Sounds/ Sleep/ Insights/ Library/   the five tabs
+    Settings/                SettingsView (shown as Profile) and its rows
+  Resources/                 Assets (Dozy, icons, skies, app icon), Sounds (27 .m4a loops), Info.plist
 scripts/check.sh             type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
-scripts/make-sounds.sh       regenerate the eight loops with ffmpeg
+scripts/make-sounds.sh       regenerate the 27 loops with ffmpeg
 ```
 
 ## Checks and notes
 
-- `scripts/check.sh` passes: every Swift file type-checks for iOS 26 with Swift 6 strict concurrency and
-  MainActor default isolation. RevenueCat files are compiled by Xcode, not by this script.
-- The plan, the time formats, the dial geometry and the mix names were checked against the original
-  template's cases in a small macOS script (wind-down levels, white noise for blocking noise, no timer
-  for staying asleep, countdowns, "Rain, Ocean + 2 more").
-- Untested: nothing was run in a simulator or on a device, and no full `xcodebuild` was done. Not seen
-  yet: the mesh's look and drift, the colour blend, the sound-disc gesture inside the scroll view (hold
-  then drag versus scroll), the dial drag (and whether it ever competes with the sheet's swipe to
-  dismiss), audio playback, background audio and the fade-out, the
-  interruption handling, the glass capsules, and both themes at large Dynamic Type sizes.
+- `scripts/check.sh` passes with no warnings: Swift 6, MainActor default isolation, iOS 26.
 - Data: `SavedMix` (name, sounds with levels as JSON, timer) and `NightSession` (start, end, timer,
-  sounds, rating). A stretch under one minute is not logged. The newest 60 nights are listed.
-- The sleep timer runs on wall-clock time, so it still ends correctly if the app was suspended. A
-  night is saved before the players stop, so a timer that ends with the screen off still logs it.
-- A call, an alarm or another app *holds* the mix: the players pause, the night so far is saved, the
-  timer keeps its wall-clock end, and the readout and the line under play say so. When the
-  interruption ends with iOS's "should resume" the same night carries on (the saved night is
-  extended, not duplicated); otherwise play carries it on. If the timer ran out meanwhile, or the hold
-  lasted over 30 minutes (`Mixer.holdLimit`), the night ended there: play starts a new one and a late
-  "resume" from iOS is ignored. Unplugging headphones pauses the same way.
-- The eight loops are synthesized by `scripts/make-sounds.sh` (24 s, mono AAC, about 200 KB each),
-  so there is no licence to clear.
-
-### "Make it interesting" pass (Dec 2)
-
-- Direction: each screen got one object from the room's light. Mix: tonight's band under the
-  figure. Saved: a tile of each mix's own light. Nights: the week on the clock, nights lit in their
-  sounds. Settings: the default night drawn as the band. Titles in SF Pro expanded light.
-- Empty states keep the screen's shape and make the empty place the action (dashed `SlotRow`s);
-  `EmptyNightView`, `QuietWeek` and `CrescentShape` are gone.
-- Settings left the grouped `Form` for rows on the page; every row and confirm is kept.
-- Not seen yet: everything above in the simulator, in both themes and at large text. In particular
-  the band's look over the mesh, the pale hues (wind, white noise) on the light background, the chart
-  labels at accessibility sizes, the menu picker inside the custom row, and how the hard top scroll
-  edge looks on Saved, Nights and Settings.
-
-### Polish pass (Dec 2)
-
-- Setup: `Config/App.xcconfig` is the one setup file (name, bundle id, version, team, support email,
-  Terms, Privacy, both accents); `Theme.accent` and the mesh's resting violet derive from it;
-  `scripts/rebrand.sh` is base's.
-- Paywall: redacted plan capsules while prices load, "Plans did not load" with Try again, Restore shows
-  its own progress instead of spinning the purchase button, and the trial timeline no longer promises a
-  reminder the app does not send. At the largest text sizes the capsules become panels, the terms move
-  into the page and the links stack.
-- Mixer: a slider per sound in the mix as the plain alternative to hold-and-drag; Clear has Undo; held
-  and failed playback are shown under play and in the readout; the bookmark fills once the mix is saved.
-- Save sheet: scrolls, keyboard dismisses interactively, Save rides above the keyboard, a visible label
-  and Cancel, the prefilled name is selected and numbered if taken, empty and repeated names are
-  explained under the field, a failed save is rolled back and said in place.
-- Nights: "—" instead of a fake "1 min" average when the week is empty, a quiet-week state in place of
-  an empty chart, a VoiceOver summary of the chart, stats stack at the largest text sizes, the rating
-  choices go one per line when they no longer fit.
-- Errors: deleting a mix, removing a night and rating a night say so when the save fails, and roll back.
-- VoiceOver: Delete and Remove night are named actions (not only the long-press menu); the sound discs
-  say how to add, remove and change the level; placeholders like "—" are spoken as words.
-- Dynamic Type: the sound grid goes to two columns, the timer picks to two, the primary button can take
-  two lines; icon glyphs in fixed discs stop growing at the first accessibility size.
-- Reduce Motion: the disc no longer lifts while a level is dragged, and the plan's level bars fade in
-  instead of growing.
-- Tokens: stroke widths, tint shares, press scale and opacity, tick lengths and readout proportions
-  live in `Theme`; no stray literals in views.
-- Haptics: added on the purchase or restore that opens the app; removed from each onboarding Continue
-  (answers already tick). Deliberately none when the sleep timer ends, so it cannot wake anyone.
-- Needs a device: the interruption and resume flow (a real call, another app's audio, unplugging
-  headphones), the slider versus scroll feel, the keyboard and text selection in the save sheet, the
-  redacted capsules over glass, whether VoiceOver still reaches each bar of the chart under its
-  summary, and the layouts at accessibility text sizes. The mesh's resting violet is now derived from
-  the accent, so at the default accents it is a shade less saturated in dark mode than before.
-
+  sounds, rating). A stretch under one minute is not logged. Favourites and answers are in UserDefaults.
+- The sleep timer runs on wall-clock time; a night is saved before the players stop, so a timer that
+  ends with the screen off still logs it. Calls and other apps hold the mix and carry the same night on.
+- Not taken from BetterSleep: notification and tracking prompts, email capture, meditations, stories,
+  music, the sleep recorder and alarms (Nightmix has none of these features). The centre tab is the
+  system tab bar's, not a raised circle.
