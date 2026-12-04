@@ -5,16 +5,11 @@ import SwiftUI
 /// every template keeps: Theme, Status, Restore, Manage subscription, Terms, Privacy, Rate, Contact,
 /// Version, plus Data and, in debug builds, Development.
 struct SettingsView: View {
-    @State private var sheet: SettingsSheet?
-
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                        Masthead(title: "Settings")
-                        HabitPanel(onPick: open)
-                    }
+                    Masthead(title: "Settings")
                     SettingsAppearanceGroup()
                     SettingsSubscriptionGroup()
                     SettingsAboutGroup()
@@ -30,13 +25,6 @@ struct SettingsView: View {
             .scrollEdgeEffectStyle(.hard, for: .top)
             .background(Theme.background)
             .toolbar(.hidden, for: .navigationBar)
-            .sheet(item: $sheet) { sheet in
-                SettingsPicker(sheet: sheet)
-            }
         }
-    }
-
-    private func open(_ sheet: SettingsSheet) {
-        self.sheet = sheet
     }
 }

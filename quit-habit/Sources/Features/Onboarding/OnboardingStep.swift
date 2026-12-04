@@ -1,0 +1,27 @@
+import Foundation
+
+/// Every onboarding page, in the reference order. `OnboardingFlow` decides which ones a person sees.
+enum OnboardingStep: Hashable, CaseIterable {
+    case welcome, chatIntro, chatProgram, chatSteps, chatDuo
+    case name, identity, birthYear, reason, fears, reassurance
+    case timing, quitDate, stayQuit, startedAge, tries, lastChallenge, circle
+    case perDay, perPack, packCost, theme, keepProgress, yearValue, freshStart, loader, paywall, winningTrial
+
+    /// Quiz pages share the mascot-and-bubble layout and show the progress bar.
+    var isQuiz: Bool {
+        switch self {
+        case .name, .identity, .birthYear, .reason, .fears, .timing, .quitDate, .startedAge, .tries, .lastChallenge, .perDay, .perPack, .packCost:
+            true
+        default:
+            false
+        }
+    }
+
+    /// Pages with no Back: the first page, the automatic loader and everything after the plan is made.
+    var allowsBack: Bool {
+        switch self {
+        case .welcome, .freshStart, .loader, .paywall, .winningTrial: false
+        default: true
+        }
+    }
+}

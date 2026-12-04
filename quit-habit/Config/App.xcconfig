@@ -15,8 +15,8 @@ SUPPORT_EMAIL = support@example.com
 TERMS_URL = example.com/terms
 PRIVACY_URL = example.com/privacy
 // Brand accent as hex without "#": buttons, selection, the hero. Light and dark appearance.
-ACCENT_LIGHT = 0F8A5F
-ACCENT_DARK = 3DAE87
+ACCENT_LIGHT = 2F5BD3
+ACCENT_DARK = 8EA8FF
 
 // RevenueCat public iOS key. Put it in Secrets.xcconfig (git-ignored, copy Secrets.example.xcconfig).
 // With no key the app uses a built-in mock purchase, so everything runs out of the box.

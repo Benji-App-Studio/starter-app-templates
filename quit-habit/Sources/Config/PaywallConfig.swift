@@ -1,8 +1,9 @@
 import Foundation
 
 enum PlanID: String, CaseIterable, Sendable {
-    case weekly
-    case yearly
+    case quarterly
+    case annual
+    case lifetime
 }
 
 struct PlanConfig: Sendable {
@@ -10,19 +11,19 @@ struct PlanConfig: Sendable {
     /// RevenueCat package identifier inside the default offering.
     let packageID: String
     let title: String
-    /// Shown per period, e.g. "week" or "year".
+    /// "quarter", "year", or empty for a one-time purchase.
     let period: String
     /// Price used by the mock purchase when no RevenueCat key is set.
     let mockPrice: Decimal
     /// Free-trial length the mock shows. Real trials come from the store product.
     var trialDays: Int?
+    /// A quiet line under the price ("No subscription").
+    var note: String?
 }
 
 struct Benefit: Identifiable {
     var id: String { text }
-    let symbol: String
     let text: String
-    var detail: String?
 }
 
 enum PaywallStyle {
@@ -32,27 +33,33 @@ enum PaywallStyle {
     case custom
 }
 
+/// The soft paywall: shown at the end of onboarding and whenever a Premium item is tapped.
+/// The benefits list is exactly what Premium unlocks in the app.
 enum PaywallConfig {
-    /// Without a key the custom paywall is always used.
     static let style: PaywallStyle = .custom
-    static let headline = "Your counter is ready"
-    /// `{money}` and `{units}` are filled from the onboarding answers.
-    static let subheadline = "Each day free adds {money} and {units}."
-    /// Over the first four milestones, dated from today.
-    static let trailTitle = "Your first four markers"
-    static let trailMarkers = 4
+    static let headline = "Unlock Clearstreak Premium"
+    static let subheadline = "Everything you need for every craving, every day."
     static let benefits: [Benefit] = [
-        Benefit(symbol: "timer", text: "A counter that never stops", detail: "Time, money and units, live to the second."),
-        Benefit(symbol: "wind", text: "The craving button", detail: "One minute of slow breathing when it hits."),
-        Benefit(symbol: "flag", text: "Ten milestones", detail: "From 12 hours to a year, each one marked."),
-        Benefit(symbol: "clock.arrow.circlepath", text: "History that survives a slip", detail: "Every attempt kept; nothing is wiped."),
+        Benefit(text: "All four breathing exercises"),
+        Benefit(text: "Check-in history and insights"),
+        Benefit(text: "Every Explore article"),
+        Benefit(text: "Unlimited challenges and avatar accessories"),
     ]
     static let plans: [PlanConfig] = [
-        PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 5.99),
-        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 39.99),
+        PlanConfig(id: .quarterly, packageID: "$rc_three_month", title: "Quarterly", period: "quarter", mockPrice: 14.99),
+        PlanConfig(id: .annual, packageID: "$rc_annual", title: "Annually", period: "year", mockPrice: 29.99, trialDays: 3),
+        PlanConfig(id: .lifetime, packageID: "$rc_lifetime", title: "Lifetime", period: "", mockPrice: 49.99, note: "No subscription"),
     ]
-    static let defaultPlan: PlanID = .yearly
-    /// `{price}` and `{period}` are filled from the selected plan. Used when the plan has no trial.
-    static let cta = "Start for {price} a {period}"
-    static let footnote = "Cancel anytime in Settings. Payment is charged to your Apple ID."
+    static let defaultPlan: PlanID = .annual
+    static let trialCTA = "Try free & Subscribe"
+    static let cta = "Subscribe"
+    static let lifetimeCTA = "Buy once"
+    static let footnote = "Recurring billing. Cancel anytime."
+    static let freeVersion = "Continue with the free version"
+    static let purchasedTitle = "Congratulations!"
+    static let purchasedMessage = "You are a Premium member! Every feature is now unlocked."
+
+    static func config(for id: PlanID) -> PlanConfig? {
+        plans.first { $0.id == id }
+    }
 }

@@ -1,0 +1,37 @@
+import SwiftUI
+
+/// An illustrated choice (emotions, moods, weather). Single-select; tapping the selected tile again
+/// clears it.
+struct FaceTile: View {
+    let title: String
+    let art: Art
+    let isSelected: Bool
+    var size = Theme.Size.face
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: Theme.Spacing.xs) {
+                art.image
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: size, height: size)
+                    .scaleEffect(isSelected ? 1.06 : 1)
+                Text(title)
+                    .font(Theme.Typeface.small)
+                    .foregroundStyle(isSelected ? Theme.accentInk : Theme.secondary)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(Theme.Scale.label)
+            }
+            .padding(Theme.Spacing.xs)
+            .frame(maxWidth: .infinity)
+            .selectionOutline(isSelected)
+            .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle())
+        .animation(Motion.quick, value: isSelected)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}

@@ -1,11 +1,13 @@
 import SwiftUI
 
-/// The one primary action on a screen. Same height everywhere it appears.
-/// At accessibility text sizes the title may take two lines and the button grows, rather than cutting it.
+/// The one primary action on a screen: a full-width pill, same height everywhere.
+/// At accessibility sizes the title may wrap and the pill grows rather than cutting it.
 struct PrimaryButton: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     let title: String
     var systemImage: String?
+    var tint = Theme.accent
+    var foreground = Theme.onAccent
     var isLoading = false
     var isEnabled = true
     let action: () -> Void
@@ -21,28 +23,26 @@ struct PrimaryButton: View {
                         Text(title)
                     }
                 }
-                .contentTransition(.opacity)
                 .font(Theme.Typeface.button)
-                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+                .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
                 .minimumScaleFactor(Theme.Scale.label)
                 .multilineTextAlignment(.center)
                 .opacity(isLoading ? 0 : 1)
                 if isLoading {
                     ProgressView()
-                        .tint(Theme.onAccent)
+                        .tint(foreground)
                 }
             }
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, typeSize.isAccessibilitySize ? Theme.Spacing.xs : 0)
             .frame(maxWidth: .infinity)
             .frame(minHeight: Theme.Size.primaryButton)
-            .foregroundStyle(Theme.onAccent)
-            .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.control))
+            .foregroundStyle(foreground)
+            .background(tint, in: .capsule)
             .opacity(isEnabled ? 1 : Theme.Fade.disabled)
         }
         .buttonStyle(PressStyle())
         .disabled(!isEnabled || isLoading)
         .animation(Motion.quick, value: isEnabled)
-        .animation(Motion.step, value: title)
     }
 }

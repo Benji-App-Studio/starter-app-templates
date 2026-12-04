@@ -1,26 +1,29 @@
 import SwiftUI
 
-/// Restore, Terms and Privacy: the compact row under the paywall's button. Each link is a full
-/// 44 pt target.
+/// Restore purchases · Terms · Privacy.
 struct PaywallLinks: View {
-    @Environment(\.openURL) private var openURL
-    let isDisabled: Bool
+    @Environment(PurchaseStore.self) private var store
     let onRestore: () -> Void
+    let onTerms: () -> Void
+    let onPrivacy: () -> Void
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.xs) {
-            PaywallLink(title: "Restore", action: onRestore)
-                .disabled(isDisabled)
-            PaywallLink(title: "Terms", action: openTerms)
-            PaywallLink(title: "Privacy", action: openPrivacy)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Theme.Spacing.lg) { links }
+            VStack(spacing: Theme.Spacing.xxs) { links }
         }
+        .font(Theme.Typeface.caption)
+        .foregroundStyle(Theme.secondary)
+        .buttonStyle(PressStyle())
     }
 
-    private func openTerms() {
-        openURL(AppConfig.termsURL)
-    }
-
-    private func openPrivacy() {
-        openURL(AppConfig.privacyURL)
+    @ViewBuilder private var links: some View {
+        Button("Restore purchases", action: onRestore)
+            .frame(minHeight: Theme.Size.tapTarget)
+            .disabled(store.isWorking)
+        Button("Terms", action: onTerms)
+            .frame(minHeight: Theme.Size.tapTarget)
+        Button("Privacy", action: onPrivacy)
+            .frame(minHeight: Theme.Size.tapTarget)
     }
 }

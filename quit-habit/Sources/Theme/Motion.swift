@@ -1,38 +1,34 @@
 import SwiftUI
 
-/// The tempo is steady: one smooth curve family around 0.35 s; nothing overshoots.
-/// Motion answers an action and settles.
+/// One smooth family, 150–350 ms, nothing overshoots. Every curve has a Reduce Motion fallback:
+/// movement becomes a plain fade (or nothing) through `Motion.transition` and `Motion.reduced`.
 enum Motion {
-    /// Root changes: onboarding to paywall to app.
-    static let screen = Animation.smooth(duration: 0.45)
-    /// Content changing in place: the next onboarding question, a craving stage.
-    static let step = Animation.smooth(duration: 0.35)
+    /// Root changes and full-screen covers.
+    static let screen = Animation.smooth(duration: 0.35)
+    /// Content changing in place: the next onboarding question, a flow step.
+    static let step = Animation.smooth(duration: 0.3)
     /// Selection and press feedback.
-    static let quick = Animation.smooth(duration: 0.2)
-    /// A digit rolling to its next value once a second.
-    static let tick = Animation.smooth(duration: 0.35)
-    /// The ring and the trail filling toward a new value.
-    static let fill = Animation.smooth(duration: 0.6)
-    /// The plan step: the counter preview runs to 30 days while the ring fills.
-    static let build = Animation.smooth(duration: 1.2)
-    static let buildDuration: Duration = .milliseconds(1_200)
-    /// Hold to reset: the fill tracks the finger at a constant pace.
-    static let holdDuration: Double = 1.2
-    /// Slack when telling a completed hold from an early release.
-    static let holdTolerance: Double = 0.1
-    /// How long "Keep holding" stays after an early release.
-    static let holdNudge: Duration = .seconds(2)
-    /// A sheet's closing slide, waited out before VoiceOver focus moves to what it left behind.
-    static let sheetSettle: Duration = .milliseconds(600)
-    /// How long Undo stays after a restart, and longer when VoiceOver or Switch Control is on.
+    static let quick = Animation.smooth(duration: 0.18)
+    /// Bars and rings filling toward a new value.
+    static let fill = Animation.smooth(duration: 0.35)
+    /// Celebrations: the badge rising in.
+    static let reveal = Animation.smooth(duration: 0.35)
+    /// How long the plan loader runs before it moves on by itself.
+    static let loaderDuration: Duration = .milliseconds(2_400)
+    /// How long Undo stays after "I smoked" restarts the counter.
     static let undoWindow: Duration = .seconds(8)
     static let undoWindowAssistive: Duration = .seconds(20)
 
-    /// New content rises 12 pt as it fades in; old content only fades. Plain crossfade under Reduce Motion.
-    static func stepTransition(reduceMotion: Bool) -> AnyTransition {
+    /// New content rises 12 pt as it fades in; old content only fades. A crossfade under Reduce Motion.
+    static func transition(reduceMotion: Bool) -> AnyTransition {
         reduceMotion
             ? .opacity
             : .asymmetric(insertion: .opacity.combined(with: .offset(y: 12)), removal: .opacity)
+    }
+
+    /// The curve to use, or a short fade-only one when Reduce Motion is on.
+    static func reduced(_ animation: Animation, reduceMotion: Bool) -> Animation {
+        reduceMotion ? .linear(duration: 0.15) : animation
     }
 
     /// The breathing circle eases through each phase over the phase's own length.
