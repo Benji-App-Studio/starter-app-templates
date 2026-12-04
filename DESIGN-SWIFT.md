@@ -125,38 +125,41 @@ Since Dec 3 2026 each template is being rebuilt as a replica of one market app (
 - **Onboarding and paywall**: Foodvisor's long quiz (about 90 steps, with prediction updates and plan sheets), a plan page, the paywall with an all-plans sheet, and a spin-the-wheel offer.
 - **Tempo**: `.smooth`, no overshoot; the wheel decelerates over about 4 s (0.6 s under Reduce Motion, confetti off).
 
-### Lean Hours — fasting timer (`fasting-timer`, target `LeanHours`)
-- **World**: the night sky over an observatory; a slow dawn. **Character**: quiet, nocturnal, patient. Dark is the default appearance.
-- **Type**: Sora (light for the big timer, semibold for labels); system SF body.
-- **Palette**: night `#0B0F1E`, surface `#141A2E`, ink `#EEF1FA`, muted `#8D93AD`, accent dawn blue `#5B86F2`, goal gold `#F2B84B`. Light: pale dawn `#F3F4F8`, accent `#2F5FD0`.
-- **Surfaces**: one deep background with a single-hue vertical tone shift; controls in Liquid Glass (`glassEffect`) floating over it, nothing else raised. History and Settings lay rows on the sky with hairlines and a symbol column, titled in Sora Light at display size.
-- **Navigation**: no tab bar. One timer screen; History and Settings open as sheets from glass toolbar buttons.
-- **Signature**: hold to start (a ring fills under the finger in 0.8 s); hour ticks around the ring; the elapsed arc turns gold at the goal marker; each night is a moon lit by its share of the goal, full and gold only when reached. Phase labels by time only ("Hour 12"), no physiology claims.
-- **Onboarding**: the ring stays at the top and answers move it (picking 16:8 sweeps the arc to a 16-hour window); questions change beneath it.
-- **Paywall**: the ring in its gold, goal-reached state, personalised ("Your 16:8 plan"); plans as glass capsules.
-- **Tempo**: slow, 0.5–0.6 s ease-out.
+### Lean Hours — fasting timer (`fasting-timer`, target `LeanHours`) — replica of Fastic
+- **World**: a friendly fasting and weight coach with an otter mascot, Pip (blue scarf). A full quiz funnel in the Fastic flow, with our own look and art. **Character**: bright, steady, encouraging.
+- **Type**: Sora SemiBold for titles, timers and big numbers; SF Rounded headlines; SF body. All Dynamic Type; side-by-side cards stack at accessibility sizes, and only chrome inside fixed shapes (ring centre, stats pill, charts) and pinned bottom bars are capped (`Theme.denseTypeLimit`), drawn illustrations (onboarding visuals, projection, wheel) at `Theme.illustrationTypeLimit`.
+- **Palette**: page `#F5F6FA`, surface `#FFFFFF`, ink `#141A2E`, accent blue `#2F5FD0` (xcconfig), accent soft `#E6EDFB`, apricot `#F59A52` for rewards, the wheel and the offer, success `#1F8A5B`, water `#2B8FD6`, star `#D99A0B`, danger `#C2413D`. Dark: `#0E1220` / `#181D2E`, ink `#EEF1FA`, accent `#5B86F2`.
+- **Surfaces**: white 24 pt cards on a soft grey page, no shadows; 60 pt option rows with a ring or square check; 56 pt capsule primary button; floating tab bar; sheets with a title row and a round close button.
+- **Navigation**: root routes onboarding → paywall flow (plan ready → invite code → you're in / plans → wheel → offer) → app; `TabView` Today / Fast / Meals / Score / {name}; Fast plan, Statistics and Settings push from the profile tab; logging, weight, water, steps and summaries are sheets.
+- **Signature**: the stage ring (time left, stage icons around it) on Fast and a small one on Today; the discount wheel that always lands on the offer, its prize slice showing the offer's real saving; the two-hour one-time offer whose deadline drives both the offer screen and Today's "YOUR REWARD" card.
+- **Onboarding**: 67 data-driven steps: goals, body wheels with a live BMI band, goal weight, name, activity, work, experience, health notes, meals, water, eating window, drawn info pages, section heroes, a notification warm-up, the goal date and a four-line loader. Answers feed the plan, the calorie, water and step goals and the fast start time.
+- **Paywall**: soft. Plan ready with a projected curve, invite code (wrong codes said under the field), three plans with per-week prices and computed "% off", then the wheel and the offer. PRO: Expert plans, all recipes, Month and All weight ranges; locked taps open the plans with a warning haptic.
+- **Art**: Sume Nano Banana Pro cutouts (Pip in ten poses, four food plates) and the app icon; rings, gauge, wheel, charts and visuals drawn in SwiftUI.
+- **Tempo**: `.smooth` 0.15–0.35 s, the loader 1.6 s a line, the wheel a 3.2 s ease-out; no overshoot. Reduce Motion lands the wheel at once and turns slides into fades.
 
-### Sipwell — water reminder (`water-reminder`, target `Sipwell`)
-- **World**: a glass of water on a sunny windowsill. **Character**: fresh, gentle, light.
-- **Type**: SF Rounded throughout (semibold numerals).
-- **Palette**: `#EEF6FB`, ink `#0F2A3D`, secondary `#5E7A8C`, accent `#1E8FCB`, water `#7FD3F5`. Dark: `#0A1A26` / `#11283A`.
-- **Surfaces**: airy, almost no containers, hairline rows on the page; the glass is drawn with `Canvas` (two slow sine layers via `TimelineView`, the one ambient loop) with its measuring scale printed beside it, and the goal stands under it as 250 ml glasses on a sill, the next one a row to pour. History shows the week as seven still glasses on a windowsill; Settings is plain rows with one raised goal panel and a reminder timeline. Empty screens keep that shape with every glass empty.
-- **Navigation**: `TabView` — Today, History, Settings — with cup buttons in a `tabViewBottomAccessory` so pouring is one tap from anywhere.
-- **Signature**: tapping a cup raises the level over 0.8 s; the wave amplitude rises and decays calmly (damped, no bounce) with a soft haptic.
-- **Onboarding**: the glass is the progress indicator, filling a quarter with each step; the daily goal step computes litres and reminder times.
-- **Paywall**: the glass full, "2.4 L a day, 8 reminders from 8:00"; plans as two plain rows.
-- **Tempo**: gentle, 0.4–0.8 s.
+### Sipwell — water reminder (`water-reminder`, target `Sipwell`) — replica of Waterllama
+- **Reference**: a screen-by-screen replica of Waterllama's flow, layouts and paywall, with our own art (Sume), characters, names, copy and colours. None of its brand, llama mascot or art.
+- **World**: a bright pool-side morning with a cast of round, soft 3D animal friends (Pip the otter first) who fill up with what you drink. **Character**: cheerful, bouncy in spirit, never noisy.
+- **Type**: SF Rounded throughout; heavy uppercase labels on capsule buttons (GET STARTED, DONE, + WATER); big rounded numerals for amounts.
+- **Palette**: white page `#FFFFFF`, navy ink `#13253F`, secondary `#5D6B80`, sky accent `#2F8FF2` (accent ink for small text), coral `#F2675A` streaks, mint `#1FAE8C` goals met; every drink has its own colour. The goal quiz page is deep water `#2D7FE0` with pale drifting shapes. Dark: `#0D1522`, surface `#172234`, accent `#5AA9FF`. Navy capsule buttons (pale in dark).
+- **Surfaces**: the page carries the character and the carousel with no cards; sheets with 32 pt corners for adding a drink, the collection, challenges and tips; Settings and History are rounded grouped cards on the page.
+- **Navigation**: no tab bar. One Home screen in a `NavigationStack`: streak badge → History, slider button → Settings; everything else is a sheet (add drink, collection, challenge, tip story, paywall, celebrate).
+- **Signature**: the character is the progress bar — its silhouette fills from the bottom with the day's drinks as stacked colour bands (by hydration), with one gentle ripple; at the goal it turns full colour with confetti and a SHARE MY WIN card. A new character is collected each day the goal is met; ten-day challenges win four more.
+- **Onboarding**: intro carousel, units card, a real first sip that fills the character, smart reminders warm-up with a sample notification, the goal quiz on the blue page (sex, weight wheel, activity, weather in one walking sheet, then a summary of cards, Custom goal, DONE), and a plan loader with a chasing dot ring.
+- **Paywall**: soft, X to close: trophy art, a rotating check line, "Unlock every sip!", Lifetime and yearly cards (struck price, SAVE 40%), a 7-day free-trial switch, "Free until …" and a trial-end reminder. Pro features bring it back.
+- **Tempo**: `.smooth` 0.18–0.9 s, no overshoot; steps fade and rise 12 pt; drinks rise over 0.9 s; ambient loops stop with Animations off or Reduce Motion.
 
-### Setlog — workout log (`workout-log`, target `Setlog`)
-- **World**: the gym floor: chalk, steel plates, a scoreboard. **Character**: dense, serious, fast. Dark is the default appearance.
-- **Type**: Barlow Condensed (semibold/bold) for numbers and headings, screen titles as a 48 pt condensed masthead; Barlow for body.
-- **Palette**: `#0F1012`, surface `#1A1C20`, ink `#F2F2F0`, muted `#8E9096`, accent chalk amber `#F2A93B`, PR red `#E5484D`. Light: concrete `#F1F1EF`, accent `#B9740F`.
-- **Surfaces**: tables, not cards: hairline grid, 8 pt corners, sticky section headers, no shadows. Home prints the week as a set table (one numbered row per planned session, each with its set blocks) above a week board (sets, volume and time against their targets, each with a meter); every routine and session carries a row of set blocks (PRs red); dashed add rows; Settings is steel tables.
-- **Navigation**: `TabView` — Home, Routines, History, Settings; the active workout is a full-screen cover.
-- **Signature**: the live set table: weight and reps steppers you can also drag sideways to scrub, a check that completes the set and starts the rest timer whose bar drains; PR badge fades in when beaten.
-- **Onboarding**: rapid chip answers; a small set table at the top previews the plan and updates with each answer.
-- **Paywall**: scoreboard numbers ("156 workouts a year"); plans as two rows of the set table.
-- **Tempo**: the fastest, 0.15–0.22 s.
+### Setlog — workout log (`workout-log`, target `Setlog`) — replica of Liftoff
+- **World**: an evening gym that plays like a friendly game. Every lift earns a rank from Stone to Legend, quests pay out coins and XP, and Kip, a red panda in a sweatband, guides you through a long, personal onboarding. Built screen by screen on a top ranked-gym-workout app's flow, in our own look and art. **Character**: cheerful, competitive, never preachy.
+- **Type**: SF Rounded throughout, heavy for titles, masthead and every number (monospaced digits, `.numericText()` rolls), so figures read like a scoreboard. All Dynamic Type; the tab header caps at xxxLarge and big hero numbers cap at xxxLarge.
+- **Palette**: dark by default. Background `#14121B`, surface `#211E2B`, raised `#2C2838`, hairline `#363143`, ink `#F7F5FB`, muted `#9D97AB`; light: paper `#F6F3EE`, surface `#FFFFFF`, raised `#ECE8E1`, ink `#1C1923`. Accent orange `#FF7A3D` dark / `#E0571F` light (xcconfig) with a darker lip `#C4511E` / `#A83C10` and near-black text on it. Mint `#5FD8BE` / `#13957D` for selected answers and progress, gold `#F8C94A` / `#C98A00` for Pro, coins and rewards, green `#45C871` for done, red `#F0555A` for records and deletes. Hero purple `#3B2A6B` → background on celebrations and the plan card. Macros: protein `#F0708E`, carbs `#5FB4EE`, fat gold. Tier colours live only in the crest art.
+- **Surfaces**: rounded cards (16 pt, hero cards 22 pt, tables 12 pt), no shadows; chunky raised buttons (56 pt, 14 pt radius) on a 4 pt darker lip that the face sinks onto when pressed; option cards that scale to 0.97 and turn mint with a 2 pt border when picked; a shared header (avatar, level and XP bar, streak flame, coins, bell) on four tabs.
+- **Navigation**: root stages onboarding → soft paywall → welcome → app, persisted in `AppModel`. `TabView` Workout · Home · Ranks · Nutrition · Profile; segment bars inside tabs (Tracker / My Plan, Your rank / Bodygraph / Calculator); the live logger is a full-screen cover; paywall, reminders, add meal and pickers are sheets; Profile pushes Quests, Medals, Weight, Exercises, Settings.
+- **Signature**: the rank system on every surface (crests on exercises, a ranked bodygraph, placements, a calculator) and the Recovery Zone body map drawn in Canvas (fresh, recovering, sore); the finish summary on turning rays with XP, rank-ups and quest progress.
+- **Onboarding**: about 60 data-driven pages in chapters, each chapter with its own progress bar. Kip speaks in a bubble on every question; a press-and-hold commitment on Kip; height, weight and target rulers with a live BMI card and the change highlighted on the ticks; target weight starts from the goal; avatar showcase and pick; equipment, last-trained muscles on the body map, session length, days a week, a real notification prompt; a three-bar loader and a plan page with rings, a weight curve and the routines it wrote, then three nutrition intro pages.
+- **Paywall**: soft. Offer page, trial reminder page (2 or 1 day before the trial ends, schedules a real local notification), then plans with a trial timeline, the 7-day trial on yearly and a SAVE badge computed from store prices. The X opens the app on the free plan; locked features open the same paywall as a sheet. Purchase leads to a Pro splash, a four-page Pro tour with a gold avatar-ring toggle, "trial started" and a first-30-days plan.
+- **Art**: original Sume illustration (Nano Banana Pro + background removal): Kip in nine poses, eight rank crests (Stone, Bronze, Silver, Gold, Platinum, Diamond, Elite, Legend), six avatars, coin and flame. Body maps, rays, rings, charts and the rank path are drawn in SwiftUI.
+- **Tempo**: `.smooth` 0.15–0.3 s for presses, selection and steps, 0.45 s for bars and rings filling, charts draw once in 1.2 s. The only loops are Kip's 2.4 s breath and rays turning 20° every 40 s, both off under Reduce Motion (steps crossfade instead of rising). Haptics: selection on every pick, increase/decrease on rulers and wheels, light taps on add set, hold start and each loader bar, success on commit, records, claims, meals and purchase, warning before deletes.
 
 ### Nightmix — sleep sounds (`sleep-sounds`, target `Nightmix`) — replica of BetterSleep
 - **World**: a night sky with a sleepy dormouse. **Character**: soft, slow, kind. Dark by default.
@@ -167,27 +170,29 @@ Since Dec 3 2026 each template is being rebuilt as a replica of one market app (
 - **Onboarding and paywall**: BetterSleep's 20-step flow and its two-page 7-day-trial paywall.
 - **Tempo**: `.smooth` / `.spring(bounce: 0)`; pages rise 12 pt as they fade; curves draw over 2.4 s; Reduce Motion = fades, no drawing.
 
-### Daymood — mood journal (`mood-journal`, target `Daymood`)
-- **World**: a paper journal with watercolour washes of the day. **Character**: warm, personal, reflective.
-- **Type**: Newsreader (serif) for screen titles (Medium 36), headings (Medium 20), journal text and an italic date line over each title; system SF for controls.
-- **Palette**: `#FBF7F2`, ink `#2A2320`, secondary `#6F645D`, accent rose `#B94E6E`; mood scale `#5B6CC8` `#7FA7D9` `#A9A28C` `#E9A54B` `#E2685A`; destructive brick `#A63D2C` (dark `#E8907F`). Dark: `#1A1614` / `#241F1C`.
-- **Surfaces**: paper with wide margins, no cards; the moment is the whole screen taking a faint wash of the current mood. Days are watercolour dabs, lists are ruled rows, each month carries a strip of its moods, and Trends draws the mood line over five faint mood bands.
-- **Navigation**: `TabView` — Today, Journal, Trends, Settings.
-- **Signature**: drag a handle along a curved arc; the drawn face's mouth morphs and the screen's wash crossfades to the mood. Year in pixels on Journal, with today's blank day leading the page as the way to write it.
-- **Onboarding**: conversational, like journal prompts: the previous question and answer shrink into one quiet line and the next prompt appears beneath it.
-- **Paywall**: a year in pixels that fills once with colour; serif headline.
-- **Tempo**: soft, 0.4–0.5 s colour crossfades.
+### Daymood — self-discovery journal (`mood-journal`, target `Daymood`) — replica of Breeze
+- **Reference**: a screen-by-screen replica of Breeze: Self-Discovery Journey's flow, layouts and paywall, with our own art (Sume), copy, tests and colours. None of its brand, cloud mascot or art.
+- **World**: a warm paper journal looked after by Pip, a peach-coral seed bean with a sage two-leaf sprout, in matte clay. **Character**: gentle, curious, encouraging.
+- **Type**: Newsreader (bundled serif) for titles, test statements and quotes (`Typeface.title`, `statement`, `quote`); SF for body, labels and captions; monospaced digits for counts.
+- **Palette**: paper `#FBF6F1`, white cards, ink `#2B2230`, coral accent `#D9604A` for main actions, plum `#6B4E9B` for selection (chips, answers, tab bar) on `#EEE7F7`; category tints sun (mood), rose (gratitude), sky (anxiety), sage (worry); flame `#E0662F` and gold `#E8A53A` for the streak. Dark: `#17131A` / `#241E28`, coral `#F08A72`, plum `#BBA5E6`. Five mood colours clay red → green.
+- **Surfaces**: white rounded cards (20 pt) with a faint shadow; coloured prompt cards in a carousel; test cards with cover art, two lines and time/length pills; the routine on a soft fill with a week strip of day circles.
+- **Navigation**: `TabView` — Home, Journal, Tests, Growth, Profile — each with its own stack. Mood cards, guided journals, breathing and test runs are full-screen covers; Settings from the Profile gear; a passcode lock over the app.
+- **Signature**: one data-driven test engine (Likert circles or radio cards, resume, report, shareable result card) behind twelve tests and quizzes; a routine whose journaling, mood and test tasks tick themselves; a golden streak screen on the first activity of each day.
+- **Onboarding**: Breeze's order with the account folded into a local profile: Create your space, Create profile (photo, name), age (tap to advance), four swipeable test cards with thumbs, a sample true/false card, a notification warm-up with Pip pointing at Allow, the free trial guide, and the reminder date. Eight progress dots.
+- **Paywall**: soft, one page: Skip and Restore, two Pips, "Try 7 days, then $X/week", no-commitment and App Store lines, "{Name}, Accept Free Trial". After purchase, a trial-reminder question schedules a real notification. Locked tests bring the paywall back.
+- **Tempo**: `.smooth` 0.22–0.6 s; pages and questions rise 12 pt as they fade in; swipe cards tilt and fly off; toasts drop from the top; chart bars grow once; fades only under Reduce Motion. Only the breathing circle loops.
 
-### Clearstreak — quit habit (`quit-habit`, target `Clearstreak`)
-- **World**: clean air and a trail with milestone markers. **Character**: steady, encouraging, clear.
-- **Type**: Manrope (bold for the counter and 36 pt screen titles, medium for labels); system SF body.
-- **Palette**: `#F4F7F5`, ink `#12251D`, secondary `#5D6F67`, accent `#0F8A5F`, milestone gold `#C9922E`. Dark: `#0E1714` / `#16221E`.
-- **Surfaces**: the "elevation" app: large 28 pt panels with a two-layer neutral shadow (tight contact + soft ambient), used for the counter and the craving card only; before a run the start card takes that elevation and leads the Counter screen. Settings symbols sit in sunken wells.
-- **Navigation**: `TabView` — Counter, Milestones, History, Settings.
-- **Signature**: a live time-free counter whose digits roll each second; money kept counting up; milestones on a vertical trail that fills with time, each marker showing what it is worth at your own rates; the route of all ten markers in the counter panel; every run as a strip on History; a craving button opening a full-screen breathing circle (the one ambient loop, while open).
-- **Onboarding**: a counter preview at the top waits at 0; each answer adds a line of what you will save beneath it.
-- **Paywall**: your first four milestones dated from today on the trail.
-- **Tempo**: steady, 0.35 s.
+### Clearstreak — quit smoking (`quit-habit`, target `Clearstreak`) — replica of Kwit
+- **Reference**: a screen-by-screen replica of Kwit's onboarding, paywall and main app (dashboard, + sheet flows, goals, trophies, diary, community, explore, avatar), with our own art (Sume), copy and colours. None of its brand, mascot or art.
+- **World**: a bright morning sky over soft hills, guided by Nimbus (a round cloud in glasses and a scarf) and Pip (a small yellow star). **Character**: cheerful, warm, never preachy.
+- **Type**: Manrope Bold for titles, figures and buttons, Manrope Medium for labels, SF for body; all Dynamic Type; monospaced digits on the live counter and prices.
+- **Palette**: page `#F2F6FC` / `#0D1226`, surface `#FFFFFF` / `#182042`, ink `#1B2444` / `#EEF1FF`, accent sky blue `#2F5BD3` / `#8EA8FF`. Sun `#FFC93C` for the check-in (titles in `sunInk` `#8A5A00` / `#FFD25E`), coral `#E8624C` for challenges, mint `#1E9E74` for cravings and breathing, lilac `#7B5CD6`. Trophy and goal moments on a deep blue `#2A3F9E` → `#16205A`. Light by default; dark is designed, not inverted.
+- **Surfaces**: white 22 pt cards on the sky-tinted page with a soft two-layer shadow; answer rows with a radio and chips with a check; selected gets a 2 pt accent outline and a wash; locks are a small badge; painted emotion faces and weather states in tiles.
+- **Navigation**: a custom bottom bar (a layout row, not a safe-area inset): Progress · Diary · (+) · Circle · Explore. The + opens a full-screen action sheet ("I feel like smoking", overcame, smoked, memory, breathe, motivated, substitutes). Every flow is one `fullScreenCover` driven by a Router; profile and avatar from the avatar, settings from the gear.
+- **Signature**: a live smoke-free counter (d h m s) over money, cigarettes and time tiles, then a "Next goal" bar and nine goal categories (+50 points each, levels every 250). Twelve trophies and the goal moments queue up and show only after the current flow closes. "I smoked" can restart the counter, with an Undo bar.
+- **Onboarding**: Kwit's order on the sky: welcome, three Nimbus chat pages and a duo chat, then name, identity, birth year, reason, fears (multi), one reassurance card per fear, quit timing with its date and "Stay a non-smoker" branches, started age, tries (the last-challenge question is skipped for "Never"), "A space that's yours", per day, per pack, pack cost and currency, theme, "Keep your progress on this iPhone", the one-year value, the fresh-start trophy, a 2.4 s loader. Back pops the visited path.
+- **Paywall**: soft, with an X: Nimbus and Pip on the hill, four mint-check benefits, radio plans (quarterly; annual with a 3-day trial, selected; lifetime), "Try free & Subscribe", "Continue with the free version". A purchase shows "Congratulations!" and then the winning-trial trophy. Locked breathing, articles, history, challenges and accessories reopen it.
+- **Tempo**: `.smooth` 0.18–0.35 s, no bounce; pages slide and fade (fade only under Reduce Motion); bars fill over 0.35 s; the loader takes 2.4 s and the breathing circle eases over each phase. Haptics follow state changes: selection, success, and a warning when the counter restarts.
 
 ### Deepflow — focus timer (`focus-timer`, target `Deepflow`) — replica of Focus Friend
 - **World**: a storybook bakery in the sky, with Pip baking while you focus. **Character**: cosy, playful, rewarding.
