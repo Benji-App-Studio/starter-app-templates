@@ -1,0 +1,84 @@
+import SwiftUI
+
+/// One figure in full, with what it adds up to per day, week, month and year.
+struct MetricDetailView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(Router.self) private var router
+    let metric: Metric
+
+    var body: some View {
+        SnapshotReader { math, _ in
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                    Masthead(title: metric.title)
+                    Text(value(math))
+                        .font(Theme.Typeface.numeral)
+                        .foregroundStyle(Theme.accentInk)
+                        .monospacedDigit()
+                        .minimumScaleFactor(Theme.Scale.hero)
+                        .lineLimit(1)
+                    Text(explanation(math))
+                        .font(Theme.Typeface.body)
+                        .foregroundStyle(Theme.secondary)
+                    if metric == .smokeFree {
+                        PrimaryButton(title: "Change my quit date", action: openDate)
+                    } else {
+                        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                            SectionTitle(title: "Forecasts")
+                            VStack(spacing: 0) {
+                                ForEach(Forecast.allCases) { forecast in
+                                    ForecastRow(title: forecast.title, value: forecastValue(forecast, math: math),
+                                                showsDivider: forecast != .year)
+                                }
+                            }
+                            .card(padding: Theme.Spacing.xs)
+                        }
+                    }
+                }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.md)
+            }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .background(Theme.background)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func value(_ math: QuitMath) -> String {
+        switch metric {
+        case .smokeFree: Goal.duration(days: math.days)
+        case .money: Currency.format(math.moneySaved, code: model.profile.currencyCode)
+        case .units: math.unitsAvoided.formatted(.number.precision(.fractionLength(0)))
+        case .time: Goal.duration(days: math.minutesSaved / 1_440)
+        }
+    }
+
+    private func explanation(_ math: QuitMath) -> String {
+        switch metric {
+        case .smokeFree:
+            if let date = math.quitDate {
+                return "Counting since \(date.formatted(date: .long, time: .shortened))."
+            }
+            return "Set your quit date to start the counter."
+        case .money:
+            return "Based on \(Currency.format(model.profile.packCost, code: model.profile.currencyCode, fractions: true)) for a pack of \(model.profile.perPack), minus what you spend on substitutes."
+        case .units:
+            return "Based on \(model.profile.perDay) cigarettes a day, minus any you logged."
+        case .time:
+            return "About \(Int(ProgramConfig.minutesPerUnit)) minutes for each cigarette you don't smoke."
+        }
+    }
+
+    private func forecastValue(_ forecast: Forecast, math: QuitMath) -> String {
+        switch metric {
+        case .smokeFree: ""
+        case .money: Currency.format(math.moneyPerDay * forecast.days, code: model.profile.currencyCode)
+        case .units: (math.unitsPerDay * forecast.days).formatted(.number.precision(.fractionLength(0)))
+        case .time: Goal.duration(days: math.minutesPerDay * forecast.days / 1_440)
+        }
+    }
+
+    private func openDate() {
+        router.open(.quitDate)
+    }
+}

@@ -4,6 +4,7 @@ import SwiftUI
 struct SettingsSubscriptionGroup: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
+    @Environment(Router.self) private var router
     @State private var showsManage = false
     @State private var notice: Notice?
 
@@ -15,6 +16,9 @@ struct SettingsSubscriptionGroup: View {
                     .foregroundStyle(model.entitled ? Theme.accentInk : Theme.secondary)
             }
             .accessibilityElement(children: .combine)
+            if !model.entitled {
+                SettingsButtonRow(symbol: "sparkles", title: "Get Clearstreak Premium") { router.open(.paywall) }
+            }
             SettingsButtonRow(
                 symbol: "arrow.clockwise",
                 title: store.isWorking ? "Restoring…" : "Restore purchases",

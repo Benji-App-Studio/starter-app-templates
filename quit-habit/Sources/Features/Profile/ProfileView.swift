@@ -1,0 +1,100 @@
+import SwiftUI
+
+/// The profile: avatar and level, name, how long you've been on your way, and your compass.
+struct ProfileView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(Router.self) private var router
+    @State private var editsName = false
+    @State private var draftName = ""
+    @State private var editsAffirmation = false
+    @State private var draftAffirmation = ""
+
+    var body: some View {
+        VStack(spacing: 0) {
+            FlowHeader(leading: .close, trailingTitle: "Settings", trailingAction: openSettings, onLeading: router.close)
+            ScrollView {
+                VStack(spacing: Theme.Spacing.xl) {
+                    SnapshotReader(tick: .seconds(30)) { _, snapshot in
+                        VStack(spacing: Theme.Spacing.sm) {
+                            AvatarView(style: model.avatar, size: Theme.Size.avatarLarge)
+                            Text(model.profile.displayName)
+                                .font(Theme.Typeface.title)
+                                .foregroundStyle(Theme.ink)
+                            Label("Level \(GoalBook.level(in: snapshot)) · \(GoalBook.points(in: snapshot)) points", systemImage: "bolt.fill")
+                                .font(Theme.Typeface.labelStrong)
+                                .foregroundStyle(Theme.secondary)
+                            HStack(spacing: Theme.Spacing.sm) {
+                                Button("Edit name", action: startEditingName)
+                                Button("Customize avatar") { router.open(.avatar) }
+                            }
+                            .font(Theme.Typeface.labelStrong)
+                            .foregroundStyle(Theme.accentInk)
+                            .buttonStyle(PressStyle())
+                            .frame(minHeight: Theme.Size.tapTarget)
+                        }
+                    }
+                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                        SectionTitle(title: "My journey")
+                        Label("On my way since \(model.profile.joinedAt.formatted(date: .long, time: .omitted))", systemImage: "calendar")
+                            .font(Theme.Typeface.label)
+                            .foregroundStyle(Theme.ink)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .card()
+                    }
+                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                        SectionTitle(title: "My compass", accessory: "Edit", action: startEditingAffirmation)
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                            if let reason = model.profile.reason {
+                                Label(reason.title, systemImage: reason.symbol)
+                                    .font(Theme.Typeface.heading)
+                                    .foregroundStyle(Theme.ink)
+                            }
+                            Text(model.profile.affirmation.isEmpty ? "Add a sentence to come back to when it's hard." : model.profile.affirmation)
+                                .font(Theme.Typeface.body)
+                                .foregroundStyle(model.profile.affirmation.isEmpty ? Theme.secondary : Theme.ink)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .card(fill: Theme.mint.opacity(0.14))
+                    }
+                }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.md)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .background(Theme.background)
+        .alert("Your name", isPresented: $editsName) {
+            TextField("Name", text: $draftName)
+            Button("Save", action: saveName)
+            Button("Cancel", role: .cancel) {}
+        }
+        .alert("My compass", isPresented: $editsAffirmation) {
+            TextField("I'm doing this because…", text: $draftAffirmation)
+            Button("Save", action: saveAffirmation)
+            Button("Cancel", role: .cancel) {}
+        }
+    }
+
+    private func openSettings() {
+        router.open(.settings)
+    }
+
+    private func startEditingName() {
+        draftName = model.profile.name
+        editsName = true
+    }
+
+    private func saveName() {
+        let trimmed = String(draftName.trimmingCharacters(in: .whitespacesAndNewlines).prefix(24))
+        if !trimmed.isEmpty { model.profile.name = trimmed }
+    }
+
+    private func startEditingAffirmation() {
+        draftAffirmation = model.profile.affirmation
+        editsAffirmation = true
+    }
+
+    private func saveAffirmation() {
+        model.profile.affirmation = String(draftAffirmation.trimmingCharacters(in: .whitespacesAndNewlines).prefix(140))
+    }
+}
