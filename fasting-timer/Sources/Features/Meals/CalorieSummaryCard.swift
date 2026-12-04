@@ -29,8 +29,8 @@ struct CalorieSummaryCard: View {
                 .frame(width: Theme.Size.cardRing, height: Theme.Size.cardRing)
                 .animation(Motion.value, value: eaten)
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                    row("Eaten", "\(eaten) kcal")
-                    row("Daily target", "\(target) kcal")
+                    row("Eaten", "\(eaten.formatted()) kcal")
+                    row("Daily target", "\(target.formatted()) kcal")
                     row("Meals", "\(meals.count)")
                 }
             }

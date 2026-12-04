@@ -56,6 +56,10 @@ enum Theme {
         static let chart: CGFloat = 3
     }
 
+    /// The largest text size for chrome drawn inside a fixed shape (the ring centre, the stats
+    /// pill). Everything else grows with the user's setting.
+    static let denseTypeLimit = DynamicTypeSize.accessibility1
+
     enum Size {
         static let primaryButton: CGFloat = 56
         static let tapTarget: CGFloat = 44

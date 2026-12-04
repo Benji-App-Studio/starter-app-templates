@@ -14,6 +14,7 @@ struct UnitToggle: View {
             Text(imperialTitle).tag(false)
         }
         .pickerStyle(.segmented)
+        .controlSize(.extraLarge)
         .frame(maxWidth: 200)
         .frame(maxWidth: .infinity)
         .sensoryFeedback(.selection, trigger: metric)

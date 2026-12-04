@@ -1,7 +1,8 @@
 import Charts
 import SwiftUI
 
-/// Weigh-ins over the chosen range, with the goal as a dashed line.
+/// Weigh-ins over the chosen range, with the goal as a dashed line. With no weigh-ins in the range
+/// the chart is empty apart from a short prompt.
 struct WeightChart: View {
     let entries: [WeightEntry]
     let goalKg: Double
@@ -18,12 +19,14 @@ struct WeightChart: View {
                     .foregroundStyle(Theme.accent)
                     .symbolSize(30)
             }
-            RuleMark(y: .value("Goal", Units.weightValue(goalKg, metric: metric)))
-                .foregroundStyle(Theme.success)
-                .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 4]))
-                .annotation(position: .top, alignment: .leading) {
-                    Text("Goal").font(Theme.Typeface.caption).foregroundStyle(Theme.success)
-                }
+            if !entries.isEmpty {
+                RuleMark(y: .value("Goal", Units.weightValue(goalKg, metric: metric)))
+                    .foregroundStyle(Theme.success)
+                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 4]))
+                    .annotation(position: .top, alignment: .leading) {
+                        Text("Goal").font(Theme.Typeface.caption).foregroundStyle(Theme.success)
+                    }
+            }
         }
         .chartYScale(domain: .automatic(includesZero: false))
         .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) }
@@ -33,6 +36,7 @@ struct WeightChart: View {
                 Text("Log your weight to see your trend.")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.muted)
+                    .multilineTextAlignment(.center)
             }
         }
         .accessibilityLabel("Weight chart")

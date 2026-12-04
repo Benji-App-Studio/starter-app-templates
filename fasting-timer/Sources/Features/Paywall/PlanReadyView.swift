@@ -16,7 +16,7 @@ struct PlanReadyView: View {
             VStack(spacing: Theme.Spacing.md) {
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     check("A \(preferences.plan.id) fasting plan from \(FastFormat.time(FastCalendar.time(hour: preferences.startHour, minute: preferences.startMinute)))")
-                    check("A daily target of about \(BodyMath.dailyTarget(profile: profile)) kcal")
+                    check("A daily target of about \(BodyMath.dailyTarget(profile: profile).formatted()) kcal")
                     check("\((Double(profile.waterGoalMl) / 1000).formatted(.number.precision(.fractionLength(1)))) L of water and \(profile.stepGoal.formatted()) steps a day")
                 }
                 .card(padding: Theme.Spacing.lg)

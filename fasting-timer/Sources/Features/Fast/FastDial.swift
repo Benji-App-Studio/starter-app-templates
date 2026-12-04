@@ -44,6 +44,9 @@ struct FastDial: View {
                 }
             }
             .multilineTextAlignment(.center)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .dynamicTypeSize(...Theme.denseTypeLimit)
         }
         .animation(Motion.value, value: progress)
         .padding(.vertical, Theme.Spacing.md)

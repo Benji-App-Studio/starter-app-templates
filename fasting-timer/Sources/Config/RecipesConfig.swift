@@ -1,6 +1,7 @@
 import Foundation
 
-/// Sample recipes. The first two are free; the rest open with PRO. Edit freely.
+/// Sample recipes, one per plate image. The first two are free; the rest open with PRO. Add a
+/// recipe with its own `plate-*` image so the art always matches the title.
 enum RecipesConfig {
     static let recipes: [Recipe] = [
         Recipe(id: "grain-bowl", title: "Salmon grain bowl", image: "plate-bowl", minutes: 25, kilocalories: 520,
@@ -22,16 +23,6 @@ enum RecipesConfig {
                carbs: 42, protein: 38, fat: 24, slot: .dinner,
                ingredients: ["120 g turkey mince", "1 wholegrain bun", "Lettuce and tomato", "1 tbsp yoghurt sauce", "Pinch of paprika"],
                steps: ["Season the mince with paprika and shape a patty.", "Grill 5 minutes a side.", "Toast the bun.", "Build with lettuce, tomato and sauce."],
-               isFree: false),
-        Recipe(id: "overnight-oats", title: "Berry overnight oats", image: "plate-bowl", minutes: 5, kilocalories: 380,
-               carbs: 56, protein: 16, fat: 10, slot: .breakfast,
-               ingredients: ["50 g oats", "150 ml milk", "100 g Greek yoghurt", "A handful of berries", "1 tsp honey"],
-               steps: ["Stir oats, milk and yoghurt in a jar.", "Chill overnight.", "Top with berries and honey."],
-               isFree: false),
-        Recipe(id: "veggie-plate", title: "Hummus veggie plate", image: "plate-salad", minutes: 10, kilocalories: 240,
-               carbs: 22, protein: 9, fat: 13, slot: .snacks,
-               ingredients: ["60 g hummus", "1 carrot", "½ pepper", "Cucumber sticks", "4 crackers"],
-               steps: ["Cut the vegetables into sticks.", "Spoon the hummus into a small bowl.", "Serve with the crackers."],
                isFree: false),
     ]
 }

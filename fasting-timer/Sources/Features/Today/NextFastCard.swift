@@ -11,8 +11,17 @@ struct NextFastCard: View {
     let onStart: () -> Void
     let onOpen: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Side by side normally; the ring above the text at accessibility sizes.
+    private var layout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.lg))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.lg))
+    }
+
     var body: some View {
-        HStack(spacing: Theme.Spacing.lg) {
+        layout {
             StageRing(progress: fast?.progress(at: now) ?? 0, goalHours: fast?.goalHours ?? plan.fastHours,
                       size: Theme.Size.cardRing, reached: fast?.isGoalReached(at: now) ?? false) {
                 Image(systemName: fast == nil ? "moon.zzz.fill" : FastStage.stage(atHours: (fast?.duration(at: now) ?? 0) / 3600).symbol)
@@ -45,6 +54,7 @@ struct NextFastCard: View {
             }
             Spacer(minLength: 0)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .card(padding: Theme.Spacing.lg)
     }
 }

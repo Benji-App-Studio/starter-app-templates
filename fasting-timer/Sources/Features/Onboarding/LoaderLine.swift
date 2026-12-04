@@ -3,6 +3,8 @@ import SwiftUI
 struct LoaderLine: View {
     let title: String
     let progress: Double
+    /// Set once the bar has finished filling, so the tick never shows ahead of the bar.
+    let isDone: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
@@ -13,8 +15,8 @@ struct LoaderLine: View {
                 Spacer()
                 Image(systemName: "checkmark.circle.fill")
                     .foregroundStyle(Theme.success)
-                    .opacity(progress >= 1 ? 1 : 0)
-                    .animation(Motion.quick, value: progress >= 1)
+                    .opacity(isDone ? 1 : 0)
+                    .animation(Motion.quick, value: isDone)
             }
             GeometryReader { proxy in
                 ZStack(alignment: .leading) {
@@ -26,6 +28,6 @@ struct LoaderLine: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
-        .accessibilityValue(progress >= 1 ? "Done" : "In progress")
+        .accessibilityValue(isDone ? "Done" : "In progress")
     }
 }

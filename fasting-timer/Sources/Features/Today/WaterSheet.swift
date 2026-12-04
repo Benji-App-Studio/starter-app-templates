@@ -30,6 +30,7 @@ struct WaterSheet: View {
                 }
             }
             .accessibilityHidden(true)
+            Spacer(minLength: 0)
             HStack(spacing: Theme.Spacing.sm) {
                 PrimaryButton(title: "− 250 ml", isEnabled: today > 0, fill: Theme.surface, ink: Theme.ink) { add(-Self.glass) }
                 PrimaryButton(title: "+ 250 ml", fill: Theme.water) { add(Self.glass) }

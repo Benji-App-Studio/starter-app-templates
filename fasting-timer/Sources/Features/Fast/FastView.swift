@@ -38,11 +38,13 @@ struct FastView: View {
                             Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(Theme.muted)
                         }
                         .font(Theme.Typeface.headline)
+                        .lineLimit(1)
                         .padding(.horizontal, Theme.Spacing.md)
                         .frame(minHeight: Theme.Size.tapTarget)
                         .background(Theme.surface, in: .capsule)
                     }
                     .buttonStyle(PressStyle())
+                    .dynamicTypeSize(...Theme.denseTypeLimit)
 
                     TimelineView(.periodic(from: .now, by: 1)) { context in
                         FastDial(fast: running, plan: preferences.plan, now: context.date)

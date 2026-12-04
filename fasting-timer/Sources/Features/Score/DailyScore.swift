@@ -33,7 +33,7 @@ struct DailyScore: Equatable {
             Part(id: "fast", title: "Fasting", symbol: "timer", points: points(fastProgress, of: 30), maximum: 30,
                  detail: "\(Int(fastProgress * 100))% of today's fast"),
             Part(id: "water", title: "Water", symbol: "drop.fill", points: points(Double(water) / Double(profile.waterGoalMl), of: 20), maximum: 20,
-                 detail: "\(water) of \(profile.waterGoalMl) ml"),
+                 detail: "\(water.formatted()) of \(profile.waterGoalMl.formatted()) ml"),
             Part(id: "steps", title: "Steps", symbol: "figure.walk", points: points(Double(steps) / Double(profile.stepGoal), of: 20), maximum: 20,
                  detail: "\(steps.formatted()) of \(profile.stepGoal.formatted())"),
             Part(id: "meals", title: "Meals logged", symbol: "fork.knife", points: points(Double(mealsToday) / Double(max(profile.mealsPerDay, 1)), of: 15), maximum: 15,

@@ -22,7 +22,8 @@ enum PaywallConfig {
     static let defaultPlan: PlanID = .twelveMonths
     /// How long the one-time offer stays open after it is first shown.
     static let offerHours: Double = 2
-    /// The wheel's slices; it always lands on `wheelPrize`.
+    /// The wheel's slices; it always lands on `wheelPrize`, whose label is replaced by the offer's
+    /// real saving against the monthly plan.
     static let wheelSlices = ["10%", "25%", "75%", "30%", "50%", "15%"]
     static let wheelPrize = 2
     /// Invite codes accepted on "Got an invite code?". Case doesn't matter.

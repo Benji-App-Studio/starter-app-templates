@@ -5,11 +5,19 @@ struct OfferWheelView: View {
     let onNext: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(PurchaseStore.self) private var store
     @State private var rotation: Double = 0
     @State private var spun = false
     @State private var landed = false
 
-    private let slices = PaywallConfig.wheelSlices
+    /// The prize slice shows the offer's real saving, so the wheel and the offer screen agree.
+    private var slices: [String] {
+        var slices = PaywallConfig.wheelSlices
+        if let saving = store.plan(.offer)?.percentOff(comparedTo: store.plan(.oneMonth)) {
+            slices[PaywallConfig.wheelPrize] = "\(saving)%"
+        }
+        return slices
+    }
     private var sliceAngle: Double { 360 / Double(slices.count) }
 
     var body: some View {

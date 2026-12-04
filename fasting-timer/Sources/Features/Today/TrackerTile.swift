@@ -10,12 +10,15 @@ struct TrackerTile: View {
     let progress: Double
     let action: () -> Void
 
+    @ScaledMetric(relativeTo: .caption) private var width: CGFloat = 136
+
     var body: some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 HStack {
                     Image(systemName: symbol).foregroundStyle(tint)
                     Text(title).font(Theme.Typeface.caption.weight(.semibold)).foregroundStyle(Theme.muted)
+                        .lineLimit(1)
                 }
                 Text(value)
                     .font(Theme.Typeface.title2)
@@ -34,7 +37,7 @@ struct TrackerTile: View {
                 .animation(Motion.value, value: progress)
             }
             .padding(Theme.Spacing.md)
-            .frame(width: 136, alignment: .leading)
+            .frame(width: width, alignment: .leading)
             .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
         }
         .buttonStyle(PressStyle())

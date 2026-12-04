@@ -13,10 +13,11 @@ struct AppHeader: View {
                 item("clock.fill", Theme.accent, "\(achievements.totalHours)h", "fasted")
             }
             .padding(.horizontal, Theme.Spacing.md)
-            .frame(height: Theme.Size.tabHeader)
+            .frame(minHeight: Theme.Size.tabHeader)
             .background(Theme.surface, in: .capsule)
         }
         .buttonStyle(PressStyle())
+        .dynamicTypeSize(...Theme.denseTypeLimit)
         .accessibilityElement(children: .combine)
         .accessibilityHint("Shows your stats")
     }

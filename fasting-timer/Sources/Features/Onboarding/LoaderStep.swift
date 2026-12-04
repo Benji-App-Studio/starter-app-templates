@@ -8,6 +8,7 @@ struct LoaderStep: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var progress: [Double] = Array(repeating: 0, count: OnboardingConfig.loaderLines.count)
+    @State private var done: Set<Int> = []
     @State private var finished = 0
 
     private var total: Int {
@@ -28,7 +29,8 @@ struct LoaderStep: View {
                 .contentTransition(.numericText(value: Double(total)))
             VStack(spacing: Theme.Spacing.md) {
                 ForEach(OnboardingConfig.loaderLines.indices, id: \.self) { index in
-                    LoaderLine(title: OnboardingConfig.loaderLines[index], progress: progress[index])
+                    LoaderLine(title: OnboardingConfig.loaderLines[index], progress: progress[index],
+                               isDone: done.contains(index))
                 }
             }
             .card(padding: Theme.Spacing.lg)
@@ -58,6 +60,7 @@ struct LoaderStep: View {
                 withAnimation(.smooth(duration: Motion.loaderLine)) { progress[index] = 1 }
                 try? await Task.sleep(for: .seconds(Motion.loaderLine))
             }
+            done.insert(index)
         }
         finished += 1
         try? await Task.sleep(for: .seconds(0.5))
