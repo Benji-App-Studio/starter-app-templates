@@ -100,6 +100,10 @@ enum FastActions {
         for fast in fasts {
             context.delete(fast)
         }
+        for weight in (try? context.fetch(FetchDescriptor<WeightEntry>())) ?? [] { context.delete(weight) }
+        for meal in (try? context.fetch(FetchDescriptor<MealEntry>())) ?? [] { context.delete(meal) }
+        for log in (try? context.fetch(FetchDescriptor<DayLog>())) ?? [] { context.delete(log) }
+        try? context.save()
         preferences.reset()
         Reminders.cancelGoal()
         Reminders.cancelStart()

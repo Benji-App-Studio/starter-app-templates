@@ -1,36 +1,33 @@
 import SwiftUI
 
-/// Lean Hours moves slowly, like the night: one easing family (ease-out), 0.5 to 0.6 s for anything
-/// that changes, 0.2 s for press feedback. Nothing overshoots, springs back or loops.
+/// One motion family: `.smooth` with no bounce, 150–350 ms. Every animation in the app reads a
+/// token here. With Reduce Motion on, movement turns into a crossfade and loops stop.
 enum Motion {
-    /// Root changes: onboarding to paywall to app.
-    static let screen = Animation.easeOut(duration: 0.6)
-    /// The next onboarding question appearing in place.
-    static let step = Animation.easeOut(duration: 0.5)
-    /// The ring's arc moving to a new value (start, plan change, an onboarding answer).
-    static let ring = Animation.easeOut(duration: 0.6)
-    /// The clock digits rolling once a second.
-    static let tick = Animation.easeOut(duration: 0.5)
-    /// Selection and press feedback.
-    static let quick = Animation.easeOut(duration: 0.2)
+    /// Root changes (onboarding, paywall, app) and onboarding steps.
+    static let screen = Animation.smooth(duration: 0.35)
+    /// A selection, a toggle, a tab or chip changing state.
+    static let quick = Animation.smooth(duration: 0.2)
+    /// Press feedback on buttons and cards.
+    static let press = Animation.smooth(duration: 0.15)
+    /// A value moving: the ring, a bar, a gauge, a progress line.
+    static let value = Animation.smooth(duration: 0.35)
+    /// The clock digits once a second.
+    static let tick = Animation.smooth(duration: 0.25)
+    /// The offer wheel spin: a long ease-out, the one exception to the 350 ms rule, because it is
+    /// the content itself. Reduce Motion skips straight to the result.
+    static let wheelSpin = Animation.timingCurve(0.15, 0.85, 0.25, 1, duration: 3.2)
+    /// Each line of the "Tailoring your program" loader filling.
+    static let loaderLine: Double = 1.6
+    /// How far new content rises while it fades in.
+    static let rise: CGFloat = 12
 
-    /// How long a finger stays on the hold button before a fast starts.
-    static let holdDuration: Double = 0.8
-    /// The hold dial filling while the finger is down; it lands at the moment the fast starts.
-    static let holdFill = Animation.easeOut(duration: holdDuration)
-    /// Released early: the dial drains back to empty.
-    static let holdDrain = Animation.easeOut(duration: 0.5)
-
-    /// How far new onboarding content rises while it fades in.
-    static let stepRise: CGFloat = 8
-
-    /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
         reduceMotion
             ? .opacity
-            : .asymmetric(
-                insertion: .opacity.combined(with: .offset(y: stepRise)),
-                removal: .opacity
-            )
+            : .asymmetric(insertion: .opacity.combined(with: .offset(y: rise)), removal: .opacity)
+    }
+
+    static func animation(_ animation: Animation, reduceMotion: Bool) -> Animation? {
+        reduceMotion ? nil : animation
     }
 }

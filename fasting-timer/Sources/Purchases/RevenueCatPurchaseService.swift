@@ -2,8 +2,8 @@
 import Foundation
 import RevenueCat
 
-/// The only file that talks to RevenueCat. Entitlement `pro`, the default offering,
-/// packages `$rc_weekly` and `$rc_annual` (see `PaywallConfig`).
+/// The only file that talks to RevenueCat. Entitlement `pro`, the current offering, packages
+/// `$rc_annual`, `$rc_three_month`, `$rc_monthly` and `offer_annual` (see `PaywallConfig`).
 final class RevenueCatPurchaseService: PurchaseService {
     private let apiKey: String
     private var listener: Task<Void, Never>?
@@ -11,8 +11,6 @@ final class RevenueCatPurchaseService: PurchaseService {
     init(apiKey: String) {
         self.apiKey = apiKey
     }
-
-    var supportsDashboardPaywall: Bool { true }
 
     func configure(onChange: @escaping (Bool) -> Void) {
         #if DEBUG
@@ -33,7 +31,7 @@ final class RevenueCatPurchaseService: PurchaseService {
     func plans() async throws -> [Plan] {
         let offerings = try await Purchases.shared.offerings()
         let packages = offerings.current?.availablePackages ?? []
-        return PaywallConfig.plans.compactMap { config in
+        return (PaywallConfig.plans + [PaywallConfig.offer]).compactMap { config in
             guard let package = packages.first(where: { $0.identifier == config.packageID }) else { return nil }
             let product = package.storeProduct
             return Plan(
@@ -41,15 +39,15 @@ final class RevenueCatPurchaseService: PurchaseService {
                 title: config.title,
                 displayPrice: product.localizedPriceString,
                 price: product.price,
-                period: config.period,
-                trialDays: product.introductoryDiscount.flatMap(Self.trialDays),
+                months: config.months,
+                badge: config.badge,
                 currencyCode: product.currencyCode ?? "USD"
             )
         }
     }
 
     func purchase(_ planID: PlanID) async throws -> Bool {
-        let config = PaywallConfig.plans.first { $0.id == planID }
+        let config = (PaywallConfig.plans + [PaywallConfig.offer]).first { $0.id == planID }
         let offerings = try await Purchases.shared.offerings()
         guard let package = offerings.current?.availablePackages.first(where: { $0.identifier == config?.packageID }) else {
             throw PurchaseError.missingPackage
@@ -65,18 +63,6 @@ final class RevenueCatPurchaseService: PurchaseService {
 
     private static func isEntitled(_ info: CustomerInfo) -> Bool {
         info.entitlements.active[AppConfig.entitlementID] != nil
-    }
-
-    private static func trialDays(_ discount: StoreProductDiscount) -> Int? {
-        guard discount.paymentMode == .freeTrial else { return nil }
-        let period = discount.subscriptionPeriod
-        switch period.unit {
-        case .day: return period.value
-        case .week: return period.value * 7
-        case .month: return period.value * 30
-        case .year: return period.value * 365
-        @unknown default: return nil
-        }
     }
 
     enum PurchaseError: LocalizedError {

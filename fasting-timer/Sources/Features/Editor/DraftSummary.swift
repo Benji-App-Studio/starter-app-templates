@@ -31,9 +31,9 @@ struct DraftSummary: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
                 Text("\(draft.goalHours) h")
-                    .font(Theme.Typeface.fact)
+                    .font(Theme.Typeface.stat)
                     .monospacedDigit()
-                    .foregroundStyle(reached ? Theme.gold : Theme.ink)
+                    .foregroundStyle(reached ? Theme.success : Theme.ink)
             }
         }
         .padding(.vertical, Theme.Spacing.xxs)

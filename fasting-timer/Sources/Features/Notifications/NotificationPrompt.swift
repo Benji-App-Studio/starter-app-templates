@@ -39,10 +39,8 @@ struct NotificationPrompt: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                NotificationPromptArt(kind: kind, isOff: isOff)
-                    .frame(width: Theme.Size.promptArt, height: Theme.Size.promptArt)
+                Mascot(pose: .bell, size: Theme.Size.stepArt)
                     .frame(maxWidth: .infinity)
-
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     Text(title)
                         .font(Theme.Typeface.title)
@@ -55,34 +53,37 @@ struct NotificationPrompt: View {
                 }
                 .contentTransition(.opacity)
                 .accessibilityElement(children: .combine)
-
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     ForEach(NotificationsConfig.lines) { line in
-                        BenefitRow(benefit: Benefit(symbol: line.symbol, text: line.text.replacing("{time}", with: startTime)))
+                        Label(line.text.replacing("{time}", with: startTime), systemImage: line.symbol)
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.ink)
                     }
                 }
+                .card()
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.section)
-            .padding(.bottom, Theme.Spacing.md)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .background(NightSky())
-        .safeAreaBar(edge: .bottom, spacing: 0) {
-            ActionFooter(
-                title: isOff ? NotificationsConfig.openSettings : NotificationsConfig.allow,
-                isLoading: isAsking,
-                isEnabled: permission != nil,
-                action: primary
-            ) {
-                EmptyView()
-            } links: {
-                QuietButton(title: NotificationsConfig.notNow) { dismiss() }
+        .background(Theme.background)
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: Theme.Spacing.xxs) {
+                PrimaryButton(
+                    title: isOff ? NotificationsConfig.openSettings : NotificationsConfig.allow,
+                    isLoading: isAsking,
+                    isEnabled: permission != nil,
+                    action: primary
+                )
+                LinkButton(title: NotificationsConfig.notNow) { dismiss() }
             }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.bottom, Theme.Spacing.xs)
+            .background(Theme.background)
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
-        .animation(Motion.step, value: isOff)
+        .animation(Motion.screen, value: isOff)
         .sensoryFeedback(.success, trigger: turnedOn)
         .task { await refresh() }
         .onChange(of: scenePhase) { _, phase in
@@ -106,13 +107,9 @@ struct NotificationPrompt: View {
         let result = await Reminders.requestPermission()
         permission = result
         switch result {
-        case .granted:
-            await turnOn()
-        case .denied:
-            // That was the answer; the sheet goes, and Settings explains how to turn it on later.
-            dismiss()
-        case .needsSettings, .notAsked:
-            break
+        case .granted: await turnOn()
+        case .denied: dismiss()
+        case .needsSettings, .notAsked: break
         }
     }
 

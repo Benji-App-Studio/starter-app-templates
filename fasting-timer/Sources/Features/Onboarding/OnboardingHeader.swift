@@ -1,57 +1,37 @@
 import SwiftUI
 
-/// Back on the leading side and the progress as a waxing moon: a crescent on the first step,
-/// full on the last.
+/// The back arrow and the progress line across the top of every question.
 struct OnboardingHeader: View {
-    let count: Int
-    let index: Int
+    let progress: Double
     let onBack: () -> Void
-
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    private static let phases = [
-        "moonphase.waxing.crescent",
-        "moonphase.first.quarter",
-        "moonphase.waxing.gibbous",
-        "moonphase.full.moon",
-    ]
-
-    private var phase: String { Self.phases[min(index, Self.phases.count - 1)] }
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
             Button(action: onBack) {
-                Label("Back", systemImage: "chevron.left")
-                    .labelStyle(.iconOnly)
-                    .font(Theme.Typeface.headline)
+                Image(systemName: "chevron.left")
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.ink)
                     .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                     .contentShape(.rect)
             }
             .buttonStyle(PressStyle())
-            .opacity(index == 0 ? 0 : 1)
-            .disabled(index == 0)
-            .animation(Motion.step, value: index)
+            .accessibilityLabel("Back")
 
-            Spacer(minLength: 0)
-
-            HStack(spacing: Theme.Spacing.xs) {
-                Image(systemName: phase)
-                    .contentTransition(.opacity)
-                    .foregroundStyle(Theme.ink)
-                Text("\(index + 1) of \(count)")
-                    .monospacedDigit()
-                    .foregroundStyle(Theme.muted)
-                    .contentTransition(reduceMotion ? .opacity : .numericText(value: Double(index)))
+            GeometryReader { proxy in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Theme.track)
+                    Capsule().fill(Theme.accent)
+                        .frame(width: max(Theme.Size.progressBar, proxy.size.width * progress))
+                }
             }
-            .font(Theme.Typeface.label)
-            .animation(Motion.step, value: index)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Step \(index + 1) of \(count)")
-
-            Spacer(minLength: 0)
+            .frame(height: Theme.Size.progressBar)
+            .animation(Motion.value, value: progress)
+            .accessibilityElement()
+            .accessibilityLabel("Progress")
+            .accessibilityValue("\(Int(progress * 100)) percent")
 
             Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
         }
+        .padding(.horizontal, Theme.Spacing.xs)
     }
 }

@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// Picks the one screen the app shows: onboarding, then the hard paywall until entitled, then the app.
-/// Screens never navigate to each other; they change `AppModel` and this view follows.
+/// Picks the one screen the app shows: onboarding, then the soft paywall until closed or
+/// entitled, then the app. Screens never navigate to each other; they change `AppModel`.
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -12,7 +13,7 @@ struct RootView: View {
                 OnboardingView()
                     .transition(.opacity)
             case .paywall:
-                PaywallView()
+                PaywallFlow()
                     .transition(.opacity)
             case .app:
                 MainView()
@@ -20,8 +21,7 @@ struct RootView: View {
             }
         }
         .animation(Motion.screen, value: model.stage)
-        // A purchase or restore that unlocks the app: one success tap as the paywall fades out.
-        .sensoryFeedback(.success, trigger: model.stage) { old, new in old == .paywall && new == .app }
+        .sensoryFeedback(.success, trigger: model.entitled) { old, new in !old && new }
         .preferredColorScheme(model.appearance.colorScheme)
         .tint(Theme.accent)
     }

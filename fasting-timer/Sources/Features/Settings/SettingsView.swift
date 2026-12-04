@@ -1,16 +1,16 @@
+import StoreKit
 import SwiftData
 import SwiftUI
 
-/// Settings on the night sky, not a grouped form: the plan drawn as a 24-hour dial first, then
-/// reminders and the rows every template keeps: Theme, Status, Restore, Manage subscription, Terms,
-/// Privacy, Rate, Contact, Version, Reset data, and in debug builds Load sample data and Reset app.
+/// Settings, pushed from Profile: account details, reminders, appearance, subscription, about,
+/// data, and in debug builds Load sample data and Reset app.
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @Environment(FastingPreferences.self) private var preferences
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.requestReview) private var requestReview
     @Environment(\.scenePhase) private var scenePhase
     @Query(filter: #Predicate<Fast> { $0.endedAt == nil }) private var running: [Fast]
 
@@ -19,109 +19,126 @@ struct SettingsView: View {
     @State private var prompt: ReminderKind?
     @State private var permission: NotificationPermission?
     @State private var showsManage = false
+    @State private var showsCode = false
     @State private var notice: Notice?
     @State private var confirmsResetData = false
     @State private var confirmsResetApp = false
-
-    private var subtitle: String {
-        let start = FastCalendar.time(hour: preferences.startHour, minute: preferences.startMinute)
-        return "\(preferences.plan.id) plan, fasting from \(FastFormat.time(start))"
-    }
+    @State private var resets = 0
 
     var body: some View {
         @Bindable var model = model
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-                    SheetTitle(title: "Settings", subtitle: subtitle)
-                        .padding(.horizontal, Theme.Spacing.gutter)
+        List {
+            Section("Account") {
+                NavigationLink {
+                    EditProfileView()
+                } label: {
+                    Label("Account details", systemImage: "person.crop.circle")
+                }
+            }
 
-                    SettingsPlanSection()
+            Section {
+                Toggle(isOn: $goalAlert) {
+                    Label("Alert when the fast ends", systemImage: "bell")
+                }
+                Toggle(isOn: $startReminder) {
+                    Label("Daily start reminder", systemImage: "clock")
+                }
+            } header: {
+                Text("Reminders")
+            } footer: {
+                if permission == .needsSettings {
+                    NotificationsOffNote(onOpenSettings: openSystemSettings)
+                }
+            }
 
-                    Group {
-                        SettingsSection(title: "Reminders") {
-                            Toggle(isOn: $goalAlert) {
-                                HStack(spacing: Theme.Spacing.sm) {
-                                    SettingsIcon(symbol: "bell")
-                                    SettingsLabel(title: "Alert when the fast ends", detail: "The moment the ring reaches its goal")
-                                }
-                            }
-                            .settingsRow()
-                            Toggle(isOn: $startReminder) {
-                                HStack(spacing: Theme.Spacing.sm) {
-                                    SettingsIcon(symbol: "moon")
-                                    SettingsLabel(title: "Daily start reminder", detail: "When your last meal is usually over")
-                                }
-                            }
-                            .settingsRow()
-                        } footer: {
-                            if permission == .needsSettings {
-                                NotificationsOffNote(onOpenSettings: openSystemSettings)
-                            }
-                        }
+            Section("Appearance") {
+                Picker(selection: $model.appearance) {
+                    ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                } label: {
+                    Label("Theme", systemImage: "circle.lefthalf.filled")
+                }
+            }
 
-                        SettingsSection(title: "Appearance") {
-                            HStack(spacing: Theme.Spacing.sm) {
-                                SettingsIcon(symbol: "circle.lefthalf.filled")
-                                Text("Theme")
-                                    .font(Theme.Typeface.body)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                Picker("Theme", selection: $model.appearance) {
-                                    ForEach(Appearance.allCases) { Text($0.title).tag($0) }
-                                }
-                                .pickerStyle(.menu)
-                                .labelsHidden()
-                            }
-                            .settingsRow()
-                        }
-
-                        SettingsSubscriptionSection(notice: $notice, showsManage: $showsManage)
-
-                        SettingsAboutSection()
-
-                        SettingsSection(title: "Data") {
-                            SettingsButton(title: "Reset data", symbol: "trash", isDestructive: true, action: askResetData)
-                                .confirmationDialog("Reset data?", isPresented: $confirmsResetData, titleVisibility: .visible) {
-                                    Button("Reset", role: .destructive, action: resetData)
-                                } message: {
-                                    Text("Deletes every fast, your plan and reminders. This cannot be undone.")
-                                }
-                        }
-
-                        #if DEBUG
-                        SettingsSection(title: "Development") {
-                            SettingsButton(title: "Load sample data", symbol: "chart.bar", action: loadSampleData)
-                            SettingsButton(title: "Reset app", symbol: "arrow.counterclockwise", isDestructive: true, action: askResetApp)
-                                .confirmationDialog("Reset app?", isPresented: $confirmsResetApp, titleVisibility: .visible) {
-                                    Button("Reset", role: .destructive, action: resetApp)
-                                } message: {
-                                    Text("Clears onboarding and the mock subscription. Your fasts stay.")
-                                }
-                        }
-                        #endif
+            Section("Subscription") {
+                LabeledContent {
+                    Text(model.entitled ? "PRO" : "Free").foregroundStyle(model.entitled ? Theme.success : Theme.muted)
+                } label: {
+                    Label("Status", systemImage: "checkmark.seal")
+                }
+                if !model.entitled {
+                    Button { model.presentPaywall(.plans) } label: {
+                        Label("Upgrade to PRO", systemImage: "sparkles")
                     }
-                    .padding(.horizontal, Theme.Spacing.gutter)
                 }
-                .padding(.top, Theme.Spacing.xs)
-                .padding(.bottom, Theme.Spacing.section)
-            }
-            .scrollIndicators(.hidden)
-            // A solid edge under the Done button, so rows never scroll beneath it.
-            .scrollEdgeEffectStyle(.hard, for: .top)
-            .tint(Theme.accent)
-            .foregroundStyle(Theme.ink)
-            .background(NightSky())
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done", systemImage: "checkmark") { dismiss() }
+                Button { Task { notice = await store.restore() } } label: {
+                    Label(store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
+                }
+                .disabled(store.isWorking)
+                Button { showsCode = true } label: {
+                    Label("Redeem an invite code", systemImage: "ticket")
+                }
+                Button { showsManage = true } label: {
+                    Label("Manage subscription", systemImage: "creditcard")
                 }
             }
-            .manageSubscriptionsSheet(isPresented: $showsManage)
-            .noticeAlert($notice)
-            .sheet(item: $prompt, onDismiss: promptClosed) { kind in
-                NotificationPrompt(kind: kind)
+
+            Section("About") {
+                Button { openURL(AppConfig.termsURL) } label: { Label("Terms of use", systemImage: "doc.text") }
+                Button { openURL(AppConfig.privacyURL) } label: { Label("Privacy policy", systemImage: "hand.raised") }
+                Button { requestReview() } label: { Label("Rate the app", systemImage: "star") }
+                Button { if let url = AppConfig.contactURL { openURL(url) } } label: { Label("Contact us", systemImage: "envelope") }
+                LabeledContent {
+                    Text("\(AppConfig.version) (\(AppConfig.build))").monospacedDigit()
+                } label: {
+                    Label("Version", systemImage: "info.circle")
+                }
             }
+
+            Section("Data") {
+                Button(role: .destructive) { confirmsResetData = true } label: {
+                    Label("Delete all data", systemImage: "trash")
+                }
+                .confirmationDialog("Delete all data?", isPresented: $confirmsResetData, titleVisibility: .visible) {
+                    Button("Delete", role: .destructive, action: resetData)
+                } message: {
+                    Text("Deletes every fast, weigh-in, meal and daily log, plus your plan and reminders. This cannot be undone.")
+                }
+            }
+
+            #if DEBUG
+            Section("Development") {
+                Button { SampleData.load(into: context, startHour: preferences.startHour, profile: model.profile) } label: {
+                    Label("Load sample data", systemImage: "chart.bar")
+                }
+                Button(role: .destructive) { confirmsResetApp = true } label: {
+                    Label("Reset app", systemImage: "arrow.counterclockwise")
+                }
+                .confirmationDialog("Reset app?", isPresented: $confirmsResetApp, titleVisibility: .visible) {
+                    Button("Reset", role: .destructive, action: resetApp)
+                } message: {
+                    Text("Clears onboarding and the mock subscription. Your data stays.")
+                }
+            }
+            #endif
+        }
+        .font(Theme.Typeface.body)
+        .tint(Theme.accent)
+        .foregroundStyle(Theme.ink)
+        .scrollContentBackground(.hidden)
+        .background(Theme.background)
+        .navigationTitle("Settings")
+        .navigationBarTitleDisplayMode(.inline)
+        .manageSubscriptionsSheet(isPresented: $showsManage)
+        .noticeAlert($notice)
+        .sensoryFeedback(.warning, trigger: resets)
+        .sheet(isPresented: $showsCode) {
+            CodeEntrySheet { code in
+                model.redeemedCode = code
+                model.presentPaywall(.plans)
+            }
+        }
+        .sheet(item: $prompt, onDismiss: promptClosed) { kind in
+            NotificationPrompt(kind: kind)
         }
         .onAppear(perform: syncToggles)
         .task { await readPermission() }
@@ -140,7 +157,6 @@ struct SettingsView: View {
         permission = await Reminders.currentPermission()
     }
 
-    /// The pre-prompt may have switched a reminder on; show what now applies.
     private func promptClosed() {
         syncToggles()
         Task { await readPermission() }
@@ -156,7 +172,6 @@ struct SettingsView: View {
         Task {
             let applied = await FastActions.setGoalAlert(on, active: running.first, preferences: preferences)
             if applied != on {
-                // Needs permission first: the switch stays off and the pre-prompt explains.
                 goalAlert = false
                 prompt = .goalAlert
             }
@@ -174,26 +189,14 @@ struct SettingsView: View {
         }
     }
 
-    private func askResetData() {
-        confirmsResetData = true
-    }
-
     private func resetData() {
         FastActions.resetAll(context: context, preferences: preferences)
         syncToggles()
-    }
-
-    private func loadSampleData() {
-        SampleData.load(into: context, startHour: preferences.startHour)
-    }
-
-    private func askResetApp() {
-        confirmsResetApp = true
+        resets += 1
     }
 
     private func resetApp() {
         store.resetMock()
         model.reset()
-        dismiss()
     }
 }
