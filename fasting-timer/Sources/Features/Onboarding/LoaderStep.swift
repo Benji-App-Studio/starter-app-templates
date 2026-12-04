@@ -16,12 +16,26 @@ struct LoaderStep: View {
     }
 
     var body: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                content.frame(minHeight: proxy.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
+        }
+        .sensoryFeedback(.success, trigger: finished)
+        .task { await run() }
+    }
+
+    private var content: some View {
         VStack(spacing: Theme.Spacing.xl) {
             Spacer(minLength: Theme.Spacing.md)
             Mascot(pose: .phone, size: Theme.Size.stepArt)
             Text(title)
                 .font(Theme.Typeface.title)
                 .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, Theme.Spacing.gutter)
                 .accessibilityAddTraits(.isHeader)
             Text("\(total)%")
                 .font(Theme.Typeface.bigNumber.monospacedDigit())
@@ -47,8 +61,6 @@ struct LoaderStep: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             Spacer(minLength: Theme.Spacing.md)
         }
-        .sensoryFeedback(.success, trigger: finished)
-        .task { await run() }
     }
 
     private func run() async {

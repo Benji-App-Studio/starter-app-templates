@@ -27,6 +27,7 @@ struct PlanReadyView: View {
                         .foregroundStyle(Theme.ink)
                     ProjectionChart(start: profile.startWeightKg, target: profile.targetKg, metric: profile.usesMetric,
                                     goalDate: BodyMath.goalDate(from: profile.startWeightKg, to: profile.targetKg))
+                        .dynamicTypeSize(...Theme.illustrationTypeLimit)
                     Text("A projection at a steady pace, not a promise.")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)

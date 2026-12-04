@@ -16,7 +16,7 @@ struct CheckMark: View {
                 .fill(Theme.accent)
                 .opacity(isOn ? 1 : 0)
             Image(systemName: "checkmark")
-                .font(.caption.weight(.bold))
+                .font(.system(size: Theme.Size.check / 2, weight: .bold))
                 .foregroundStyle(Theme.onAccent)
                 .opacity(isOn ? 1 : 0)
         }

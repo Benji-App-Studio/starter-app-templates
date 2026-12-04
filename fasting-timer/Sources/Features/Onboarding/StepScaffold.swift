@@ -41,6 +41,7 @@ struct StepScaffold<Content: View, Footer: View>: View {
                 .padding(.top, Theme.Spacing.sm)
                 .padding(.bottom, Theme.Spacing.xs)
                 .dynamicTypeSize(...Theme.denseTypeLimit)
+                .background(Theme.background)
         }
     }
 }
