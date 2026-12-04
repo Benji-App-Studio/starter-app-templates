@@ -1,0 +1,61 @@
+import SwiftUI
+
+/// Smart reminders: a sample notification over the scene, then the permission ask behind one button.
+struct RemindersStepView: View {
+    let onNext: () -> Void
+
+    @Environment(HydrationSettings.self) private var settings
+    @State private var asking = false
+    @State private var shows = false
+
+    var body: some View {
+        VStack(spacing: Theme.Spacing.lg) {
+            ZStack(alignment: .top) {
+                Image("reminders-scene")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .clipShape(.rect(cornerRadius: Theme.Radius.card))
+                    .accessibilityHidden(true)
+                NotificationPreview(title: ReminderConfig.sampleTitle, message: ReminderConfig.bodies[1])
+                    .padding(Theme.Spacing.md)
+                    .offset(y: shows ? 0 : -24)
+                    .opacity(shows ? 1 : 0)
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.md)
+            VStack(spacing: Theme.Spacing.xs) {
+                Text("Smart reminders")
+                    .font(Theme.Typeface.display)
+                    .foregroundStyle(Theme.ink)
+                Text("Gentle nudges through the day that skip themselves when you just had a drink.")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, Theme.Spacing.gutter)
+            VStack(spacing: Theme.Spacing.xxs) {
+                PillButton(title: "REMIND ME TO DRINK WATER", systemImage: "bell.fill", isLoading: asking, expands: true, action: ask)
+                TextAction(title: "SKIP", action: onNext)
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.bottom, Theme.Spacing.xs)
+        }
+        .task {
+            try? await Task.sleep(for: .milliseconds(500))
+            withAnimation(Motion.step) { shows = true }
+        }
+        .haptic(.impact(weight: .light), trigger: shows, enabled: settings.haptics) { _, new in new }
+    }
+
+    private func ask() {
+        asking = true
+        Task {
+            let granted = await Reminders.requestPermission()
+            settings.remindersEnabled = granted
+            asking = false
+            onNext()
+        }
+    }
+}

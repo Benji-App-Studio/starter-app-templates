@@ -1,71 +1,89 @@
 import Foundation
 import Observation
 
-/// The person's hydration preferences, kept in UserDefaults. Drinks live in SwiftData.
+/// The person's preferences, kept in UserDefaults. Drinks live in SwiftData.
 @Observable
 final class HydrationSettings {
     var unit: VolumeUnit { didSet { defaults.set(unit.rawValue, forKey: Keys.unit) } }
-    /// A goal typed in Settings; nil means the recommendation from the onboarding answers.
+    var weightUnit: WeightUnit { didSet { defaults.set(weightUnit.rawValue, forKey: Keys.weightUnit) } }
+    /// A goal typed with Custom goal; nil means the quiz's recommendation.
     var customGoalMl: Int? { didSet { defaults.set(customGoalMl, forKey: Keys.customGoal) } }
     var remindersEnabled: Bool { didSet { defaults.set(remindersEnabled, forKey: Keys.reminders) } }
-    /// First and last reminder, as hours of the day.
-    var reminderStartHour: Int { didSet { defaults.set(reminderStartHour, forKey: Keys.start) } }
-    var reminderEndHour: Int { didSet { defaults.set(reminderEndHour, forKey: Keys.end) } }
-    var reminderIntervalMinutes: Int { didSet { defaults.set(reminderIntervalMinutes, forKey: Keys.interval) } }
+    /// Smart reminders skip a slot when a drink was logged within one interval before it.
+    var smartReminders: Bool { didSet { defaults.set(smartReminders, forKey: Keys.smart) } }
+    /// First and last reminder, as minutes after midnight.
+    var reminderStart: Int { didSet { defaults.set(reminderStart, forKey: Keys.start) } }
+    var reminderEnd: Int { didSet { defaults.set(reminderEnd, forKey: Keys.end) } }
+    var reminderInterval: Int { didSet { defaults.set(reminderInterval, forKey: Keys.interval) } }
+    /// Weekdays reminders fire on, 1 = Sunday … 7 = Saturday.
+    var reminderDays: Set<Int> { didSet { defaults.set(Array(reminderDays), forKey: Keys.days) } }
+    /// The ripple, confetti and character motion. Off keeps everything still.
+    var animations: Bool { didSet { defaults.set(animations, forKey: Keys.animations) } }
+    var haptics: Bool { didSet { defaults.set(haptics, forKey: Keys.haptics) } }
 
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         unit = VolumeUnit(rawValue: defaults.string(forKey: Keys.unit) ?? "") ?? Defaults.unit
+        weightUnit = WeightUnit(rawValue: defaults.string(forKey: Keys.weightUnit) ?? "") ?? .kg
         customGoalMl = defaults.object(forKey: Keys.customGoal) as? Int
         remindersEnabled = defaults.bool(forKey: Keys.reminders)
-        reminderStartHour = defaults.object(forKey: Keys.start) as? Int ?? Defaults.startHour
-        reminderEndHour = defaults.object(forKey: Keys.end) as? Int ?? Defaults.endHour
-        reminderIntervalMinutes = defaults.object(forKey: Keys.interval) as? Int ?? Defaults.intervalMinutes
+        smartReminders = defaults.object(forKey: Keys.smart) as? Bool ?? true
+        reminderStart = defaults.object(forKey: Keys.start) as? Int ?? Defaults.start
+        reminderEnd = defaults.object(forKey: Keys.end) as? Int ?? Defaults.end
+        reminderInterval = defaults.object(forKey: Keys.interval) as? Int ?? Defaults.interval
+        reminderDays = Set(defaults.array(forKey: Keys.days) as? [Int] ?? Array(1...7))
+        animations = defaults.object(forKey: Keys.animations) as? Bool ?? true
+        haptics = defaults.object(forKey: Keys.haptics) as? Bool ?? true
     }
 
-    /// The goal in force: a custom value from Settings, else the onboarding recommendation.
+    /// The goal in force: a custom value, else the quiz's recommendation.
     func goalMl(answers: [String: String]) -> Int {
-        customGoalMl ?? GoalMath.recommendedGoalMl(answers: answers)
+        customGoalMl ?? GoalMath.recommendedGoalMl(GoalAnswers(answers))
     }
 
     var schedule: ReminderSchedule {
-        ReminderSchedule(
-            startHour: reminderStartHour,
-            endHour: reminderEndHour,
-            intervalMinutes: reminderIntervalMinutes
-        )
+        ReminderSchedule(start: reminderStart, end: reminderEnd, interval: reminderInterval,
+                         days: reminderDays, smart: smartReminders)
     }
 
-    /// Everything the scheduled notifications depend on; the root view re-schedules when it changes.
     var reminderState: ReminderState {
         ReminderState(enabled: remindersEnabled, schedule: schedule)
     }
 
-    /// Back to the defaults. Used by "Reset app" in Settings.
     func reset() {
         unit = Defaults.unit
+        weightUnit = .kg
         customGoalMl = nil
         remindersEnabled = false
-        reminderStartHour = Defaults.startHour
-        reminderEndHour = Defaults.endHour
-        reminderIntervalMinutes = Defaults.intervalMinutes
+        smartReminders = true
+        reminderStart = Defaults.start
+        reminderEnd = Defaults.end
+        reminderInterval = Defaults.interval
+        reminderDays = Set(1...7)
+        animations = true
+        haptics = true
     }
 
     private enum Defaults {
         static let unit = VolumeUnit.ml
-        static let startHour = 8
-        static let endHour = 22
-        static let intervalMinutes = 120
+        static let start = 8 * 60
+        static let end = 22 * 60
+        static let interval = 120
     }
 
     private enum Keys {
         static let unit = "hydration.unit"
+        static let weightUnit = "hydration.weightUnit"
         static let customGoal = "hydration.customGoal"
         static let reminders = "hydration.reminders"
-        static let start = "hydration.reminderStart"
-        static let end = "hydration.reminderEnd"
+        static let smart = "hydration.smart"
+        static let start = "hydration.reminderStartMinutes"
+        static let end = "hydration.reminderEndMinutes"
         static let interval = "hydration.reminderInterval"
+        static let days = "hydration.reminderDays"
+        static let animations = "hydration.animations"
+        static let haptics = "hydration.haptics"
     }
 }

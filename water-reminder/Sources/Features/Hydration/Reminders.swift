@@ -1,14 +1,18 @@
 import Foundation
 import UserNotifications
 
-/// Daily local notifications between the first and last reminder. The system permission prompt is
-/// shown only from `ReminderPromptSheet`'s "Allow notifications" button, after the app's own
-/// explanation; never at launch and never straight from a switch.
+/// Local notifications for the next week, one per slot on the chosen weekdays. With smart reminders
+/// on, a slot within one interval after the last drink is left out, so a reminder only comes when a
+/// drink was forgotten; the schedule is rebuilt after every drink. The permission prompt only ever
+/// comes from a button the person taps ("Remind me to drink water" or the reminders switch).
 enum Reminders {
     private static var center: UNUserNotificationCenter { .current() }
     private static let prefix = "water.reminder."
+    private static let trialID = "water.trial-end"
+    /// iOS keeps at most 64 pending notifications.
+    private static let limit = 60
+    private static let daysAhead = 7
 
-    /// Reads the current permission without asking for it.
     static func access() async -> NotificationAccess {
         switch await center.notificationSettings().authorizationStatus {
         case .authorized, .provisional, .ephemeral: .allowed
@@ -17,27 +21,49 @@ enum Reminders {
         }
     }
 
-    /// Shows the system prompt. Call it only from the pre-prompt sheet; true when allowed.
     static func requestPermission() async -> Bool {
         (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
-    /// Replaces every scheduled reminder with `schedule`. Called at launch and whenever reminder
-    /// settings change. Never asks for permission: without it, nothing is scheduled.
-    static func sync(enabled: Bool, schedule: ReminderSchedule) async {
-        center.removeAllPendingNotificationRequests()
+    static func sync(enabled: Bool, schedule: ReminderSchedule, lastDrink: Date?) async {
+        let pending = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
+        center.removePendingNotificationRequests(withIdentifiers: pending)
         guard enabled, await access() == .allowed else { return }
-        for (index, slot) in schedule.slots.enumerated() {
-            // A newer sync has started (a setting changed again); it schedules its own set.
-            guard !Task.isCancelled else { return }
-            let content = UNMutableNotificationContent()
-            content.title = index == 0 ? ReminderConfig.firstTitle : ReminderConfig.title
-            content.body = ReminderConfig.bodies[index % ReminderConfig.bodies.count]
-            content.sound = .default
-            let trigger = UNCalendarNotificationTrigger(dateMatching: slot, repeats: true)
-            let request = UNNotificationRequest(identifier: "\(prefix)\(index)", content: content, trigger: trigger)
-            try? await center.add(request)
+        let calendar = Calendar.current
+        let now = Date.now
+        var count = 0
+        for offset in 0..<daysAhead {
+            guard let day = calendar.date(byAdding: .day, value: offset, to: calendar.startOfDay(for: now)) else { continue }
+            guard schedule.days.contains(calendar.component(.weekday, from: day)) else { continue }
+            for minute in schedule.minutes {
+                guard count < limit, !Task.isCancelled else { return }
+                guard let fire = calendar.date(byAdding: .minute, value: minute, to: day), fire > now else { continue }
+                if schedule.smart, let lastDrink, fire.timeIntervalSince(lastDrink) < Double(schedule.interval * 60) { continue }
+                let content = UNMutableNotificationContent()
+                content.title = minute == schedule.minutes.first ? ReminderConfig.firstTitle : ReminderConfig.title
+                content.body = ReminderConfig.bodies[count % ReminderConfig.bodies.count]
+                content.sound = .default
+                let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
+                let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
+                try? await center.add(UNNotificationRequest(identifier: "\(prefix)\(count)", content: content, trigger: trigger))
+                count += 1
+            }
         }
+    }
+
+    /// Two days before a free trial ends, if notifications are allowed (asks once otherwise).
+    static func scheduleTrialEnd(_ end: Date) async {
+        var allowed = await access() == .allowed
+        if !allowed { allowed = await requestPermission() }
+        guard allowed else { return }
+        guard let fire = Calendar.current.date(byAdding: .day, value: -2, to: end), fire > .now else { return }
+        let content = UNMutableNotificationContent()
+        content.title = ReminderConfig.trialTitle
+        content.body = ReminderConfig.trialBody
+        content.sound = .default
+        let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
+        try? await center.add(UNNotificationRequest(identifier: trialID, content: content, trigger: trigger))
     }
 
     static func cancelAll() {

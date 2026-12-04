@@ -2,131 +2,107 @@ import StoreKit
 import SwiftData
 import SwiftUI
 
-/// Settings in the app's own surfaces, straight on the page: the goal as a raised panel with its
-/// glass, then Reminders (with the day's reminder times drawn as a timeline), Display, and the rows
-/// every template keeps: Status, Restore, Manage subscription, Terms, Privacy, Rate, Contact,
-/// Version; Delete all drinks; and in debug builds Load sample data and Reset app.
+/// Settings, pushed from Home's top-right button: the Pro card, reminders, goal and drinks, display,
+/// and the rows every template keeps: Restore, Manage subscription, Terms, Privacy, Rate, Contact,
+/// Version; Delete all data; and in debug builds Load sample data and Reset app.
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(HydrationSettings.self) private var settings
     @Environment(DrinkLog.self) private var log
+    @Environment(Rewards.self) private var rewards
     @Environment(PurchaseStore.self) private var store
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
-    @State private var editsGoal = false
+    @State private var showsPaywall = false
     @State private var showsManage = false
     @State private var confirmsDelete = false
     @State private var confirmsReset = false
     @State private var notice: Notice?
 
     private var goalMl: Int { settings.goalMl(answers: model.answers) }
-    private var recommendedMl: Int { GoalMath.recommendedGoalMl(answers: model.answers) }
 
     var body: some View {
         @Bindable var settings = settings
         @Bindable var model = model
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-                ScreenTitle(title: "Settings", subtitle: "Your goal, reminders and plan")
+            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                SubscriptionCard(isPro: model.entitled) { showsPaywall = true }
 
-                GoalPanel(
-                    goalMl: goalMl,
-                    recommendedMl: recommendedMl,
-                    isCustom: settings.customGoalMl != nil,
-                    unit: settings.unit,
-                    onChange: editGoal,
-                    onUseRecommended: useRecommended
-                )
-
-                SettingsSection(title: "Reminders") {
-                    ReminderTimeline(schedule: settings.schedule, isOn: settings.remindersEnabled)
-                        .padding(.vertical, Theme.Spacing.xs)
-                    HStack(spacing: Theme.Spacing.sm) {
-                        Image(systemName: "bell")
-                            .font(Theme.Typeface.body)
-                            .foregroundStyle(Theme.secondary)
-                            .frame(width: Theme.Size.symbolColumn)
-                            .accessibilityHidden(true)
-                        ReminderToggle()
+                SettingsSection {
+                    NavigationLink(value: SettingsRoute.reminders) {
+                        SettingsRow(title: "Reminders", systemImage: "bell",
+                                    subtitle: settings.remindersEnabled ? "\(settings.schedule.windowText), every \(settings.schedule.intervalText)" : "Off") { Chevron() }
                     }
-                    .padding(.vertical, Theme.Spacing.xs)
-                    .frame(minHeight: Theme.Size.row)
-                    SettingsRow(title: "First reminder", systemImage: "sunrise", controlSaysTitle: true) {
-                        Picker("First reminder", selection: $settings.reminderStartHour) {
-                            ForEach(ReminderConfig.startHours, id: \.self) { hour in
-                                Text(ReminderSchedule.hourText(hour)).tag(hour)
-                            }
+                    NavigationLink(value: SettingsRoute.goal) {
+                        SettingsRow(title: "Daily goal", systemImage: "target",
+                                    subtitle: settings.customGoalMl == nil ? "Calculated for you" : "Custom") {
+                            Text(Volume.amount(goalMl, in: settings.unit))
+                                .font(Theme.Typeface.body.weight(.semibold))
+                                .foregroundStyle(Theme.accentInk)
+                            Chevron()
                         }
                     }
-                    SettingsRow(title: "Last reminder", systemImage: "moon", controlSaysTitle: true) {
-                        Picker("Last reminder", selection: $settings.reminderEndHour) {
-                            ForEach(ReminderConfig.endHours, id: \.self) { hour in
-                                Text(ReminderSchedule.hourText(hour)).tag(hour)
-                            }
-                        }
-                    }
-                    SettingsRow(title: "How often", systemImage: "timer", controlSaysTitle: true) {
-                        Picker("How often", selection: $settings.reminderIntervalMinutes) {
-                            ForEach(ReminderConfig.intervals) { interval in
-                                Text(interval.title).tag(interval.minutes)
-                            }
-                        }
+                    NavigationLink(value: SettingsRoute.beverages) {
+                        SettingsRow(title: "Drinks", systemImage: "cup.and.saucer", subtitle: "Choose, order and create drinks") { Chevron() }
                     }
                 }
+                .buttonStyle(PressStyle())
 
                 SettingsSection(title: "Display") {
                     SettingsRow(title: "Units", systemImage: "ruler", controlSaysTitle: true) {
                         Picker("Units", selection: $settings.unit) {
-                            ForEach(VolumeUnit.allCases) { unit in
-                                Text(unit.title).tag(unit)
-                            }
+                            ForEach(VolumeUnit.allCases) { Text($0.symbol).tag($0) }
+                        }
+                    }
+                    SettingsRow(title: "Weight", systemImage: "scalemass", controlSaysTitle: true) {
+                        Picker("Weight", selection: $settings.weightUnit) {
+                            ForEach(WeightUnit.allCases) { Text($0.rawValue).tag($0) }
                         }
                     }
                     SettingsRow(title: "Theme", systemImage: "circle.lefthalf.filled", controlSaysTitle: true) {
                         Picker("Theme", selection: $model.appearance) {
-                            ForEach(Appearance.allCases) { appearance in
-                                Text(appearance.title).tag(appearance)
-                            }
+                            ForEach(Appearance.allCases) { Text($0.title).tag($0) }
                         }
+                    }
+                    SettingsRow(title: "Animations", systemImage: "sparkles", controlSaysTitle: true) {
+                        Toggle("Animations", isOn: $settings.animations).labelsHidden()
+                    }
+                    SettingsRow(title: "Haptics", systemImage: "iphone.radiowaves.left.and.right", controlSaysTitle: true) {
+                        Toggle("Haptics", isOn: $settings.haptics).labelsHidden()
                     }
                 }
 
                 SettingsSection(title: "Subscription") {
                     SettingsRow(title: "Status", systemImage: "checkmark.seal") {
-                        Text(model.entitled ? "Active" : "Not subscribed")
+                        Text(model.entitled ? "Pro" : "Free")
                             .font(Theme.Typeface.body)
                             .foregroundStyle(Theme.secondary)
                     }
                     .accessibilityElement(children: .combine)
-                    Button(action: restore) {
+                    Button { Task { notice = await store.restore() } } label: {
                         SettingsRow(title: store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
                     }
-                    .buttonStyle(PressStyle())
                     .disabled(store.isWorking)
-                    Button(action: showManage) {
+                    Button { showsManage = true } label: {
                         SettingsRow(title: "Manage subscription", systemImage: "creditcard")
                     }
-                    .buttonStyle(PressStyle())
                 }
+                .buttonStyle(PressStyle())
 
-                SettingsSection(title: "About") {
-                    Button(action: openTerms) {
-                        SettingsRow(title: "Terms of use", systemImage: "doc.text") { OutboundMark() }
-                    }
-                    .buttonStyle(PressStyle())
-                    Button(action: openPrivacy) {
-                        SettingsRow(title: "Privacy policy", systemImage: "hand.raised") { OutboundMark() }
-                    }
-                    .buttonStyle(PressStyle())
-                    Button(action: rate) {
-                        SettingsRow(title: "Rate the app", systemImage: "star")
-                    }
-                    .buttonStyle(PressStyle())
-                    Button(action: contact) {
+                SettingsSection(title: "Help") {
+                    Button { openURL(contactURL) } label: {
                         SettingsRow(title: "Contact us", systemImage: "envelope") { OutboundMark() }
                     }
-                    .buttonStyle(PressStyle())
+                    Button { requestReview() } label: {
+                        SettingsRow(title: "Rate the app", systemImage: "star")
+                    }
+                    Button { openURL(AppConfig.termsURL) } label: {
+                        SettingsRow(title: "Terms of use", systemImage: "doc.text") { OutboundMark() }
+                    }
+                    Button { openURL(AppConfig.privacyURL) } label: {
+                        SettingsRow(title: "Privacy policy", systemImage: "hand.raised") { OutboundMark() }
+                    }
                     SettingsRow(title: "Version", systemImage: "info.circle") {
                         Text("\(AppConfig.version) (\(AppConfig.build))")
                             .font(Theme.Typeface.body)
@@ -135,40 +111,36 @@ struct SettingsView: View {
                     }
                     .accessibilityElement(children: .combine)
                 }
+                .buttonStyle(PressStyle())
 
                 SettingsSection(title: "Data") {
-                    Button(action: askDelete) {
-                        SettingsRow(
-                            title: "Delete all drinks",
-                            systemImage: "trash",
-                            subtitle: "Your goal and reminders stay",
-                            isDestructive: true
-                        )
+                    Button { confirmsDelete = true } label: {
+                        SettingsRow(title: "Delete all data", systemImage: "trash",
+                                    subtitle: "Drinks, characters and challenges", isDestructive: true)
                     }
                     .buttonStyle(PressStyle())
-                    .confirmationDialog("Delete every drink?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                        Button("Delete all drinks", role: .destructive, action: deleteAll)
+                    .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                        Button("Delete all data", role: .destructive, action: deleteAll)
                     } message: {
-                        Text("Your history is removed from this phone. Your goal and reminders stay.")
+                        Text("Your drinks, characters, challenges and custom drinks are removed from this phone. Your goal and reminders stay.")
                     }
                 }
 
                 #if DEBUG
                 SettingsSection(title: "Development") {
                     Button(action: loadSamples) {
-                        SettingsRow(title: "Load sample data", systemImage: "square.stack.3d.up", subtitle: "Three weeks of drinks, ending today")
+                        SettingsRow(title: "Load sample data", systemImage: "square.stack.3d.up", subtitle: "Three weeks of drinks, characters and a challenge")
                     }
-                    .buttonStyle(PressStyle())
-                    Button(action: askReset) {
+                    Button { confirmsReset = true } label: {
                         SettingsRow(title: "Reset app", systemImage: "arrow.counterclockwise", isDestructive: true)
                     }
-                    .buttonStyle(PressStyle())
                     .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
                         Button("Reset", role: .destructive, action: reset)
                     } message: {
-                        Text("Clears onboarding, settings and the mock subscription. Your drinks stay.")
+                        Text("Clears onboarding, settings, characters and the mock subscription. Your drinks stay.")
                     }
                 }
+                .buttonStyle(PressStyle())
                 #endif
             }
             .padding(.horizontal, Theme.Spacing.gutter)
@@ -177,21 +149,19 @@ struct SettingsView: View {
         }
         .pickerStyle(.menu)
         .tint(Theme.accentInk)
-        .scrollEdgeEffectStyle(.hard, for: .top)
         .background(Theme.background)
-        .sheet(isPresented: $editsGoal) {
-            AmountSheet(
-                title: "Daily goal",
-                unit: settings.unit,
-                initialMl: goalMl,
-                limits: .goal,
-                submitTitle: { ml in ml > 0 ? "Set goal to \(Volume.amount(ml, in: settings.unit))" : "Set goal" },
-                onSubmit: setGoal,
-                secondary: settings.customGoalMl == nil ? nil : AmountSheetAction(
-                    title: "Use recommended (\(Volume.amount(recommendedMl, in: settings.unit)))",
-                    action: useRecommended
-                )
-            )
+        .navigationTitle("Settings")
+        .navigationBarTitleDisplayMode(.large)
+        .toolbarVisibility(.visible, for: .navigationBar)
+        .navigationDestination(for: SettingsRoute.self) { route in
+            switch route {
+            case .reminders: RemindersView()
+            case .goal: GoalSettingsView()
+            case .beverages: BeveragesView()
+            }
+        }
+        .sheet(isPresented: $showsPaywall) {
+            PaywallView { showsPaywall = false }
         }
         .manageSubscriptionsSheet(isPresented: $showsManage)
         .noticeAlert($notice)
@@ -202,63 +172,23 @@ struct SettingsView: View {
         return URL(string: "mailto:\(AppConfig.supportEmail)?subject=\(subject)") ?? AppConfig.termsURL
     }
 
-    private func editGoal() {
-        editsGoal = true
-    }
-
-    private func setGoal(_ ml: Int) {
-        settings.customGoalMl = GoalMath.clamp(ml)
-    }
-
-    private func useRecommended() {
-        settings.customGoalMl = nil
-    }
-
-    private func restore() {
-        Task { notice = await store.restore() }
-    }
-
-    private func showManage() {
-        showsManage = true
-    }
-
-    private func contact() {
-        openURL(contactURL)
-    }
-
-    private func openTerms() {
-        openURL(AppConfig.termsURL)
-    }
-
-    private func openPrivacy() {
-        openURL(AppConfig.privacyURL)
-    }
-
-    private func rate() {
-        requestReview()
-    }
-
-    private func askDelete() {
-        confirmsDelete = true
-    }
-
     private func deleteAll() {
         log.deleteAll(context: context)
+        BeverageLibrary.reset(context: context)
+        rewards.reset()
     }
 
     #if DEBUG
     private func loadSamples() {
-        log.forgetChange()
         SampleData.load(goalMl: goalMl, context: context)
-    }
-
-    private func askReset() {
-        confirmsReset = true
+        rewards.loadSample(today: DayKey.key())
     }
 
     private func reset() {
         store.resetMock()
         settings.reset()
+        rewards.reset()
+        BeverageLibrary.reset(context: context)
         Reminders.cancelAll()
         model.reset()
     }

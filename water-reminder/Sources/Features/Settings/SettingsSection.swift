@@ -1,17 +1,20 @@
 import SwiftUI
 
-/// A group of settings straight on the page: a rounded title, then its rows split by hairlines that
-/// start at the text column, like the day's log. No card around it; the page stays airy.
+/// A group of settings: a small title, then its rows on one rounded card, split by hairlines that
+/// start at the text column.
 struct SettingsSection<Content: View>: View {
-    let title: String
+    var title: String?
     @ViewBuilder let content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-            Text(title)
-                .font(Theme.Typeface.section)
-                .foregroundStyle(Theme.ink)
-                .accessibilityAddTraits(.isHeader)
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            if let title {
+                Text(title)
+                    .font(Theme.Typeface.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.secondary)
+                    .padding(.leading, Theme.Spacing.xs)
+                    .accessibilityAddTraits(.isHeader)
+            }
             VStack(alignment: .leading, spacing: 0) {
                 Group(subviews: content) { rows in
                     ForEach(rows) { row in
@@ -26,6 +29,8 @@ struct SettingsSection<Content: View>: View {
                     }
                 }
             }
+            .padding(.horizontal, Theme.Spacing.md)
+            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
         }
     }
 }

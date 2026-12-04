@@ -1,11 +1,13 @@
+import SwiftData
 import SwiftUI
 
-/// Picks the one screen the app shows: onboarding, then the hard paywall until entitled, then the app.
-/// Screens never navigate to each other; they change `AppModel` and this view crossfades.
+/// Picks the one screen the app shows: onboarding, then the soft paywall once, then Home.
+/// Screens never navigate to each other at this level; they change `AppModel` and this view crossfades.
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(HydrationSettings.self) private var settings
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.modelContext) private var context
 
     var body: some View {
         ZStack {
@@ -14,10 +16,10 @@ struct RootView: View {
                 OnboardingView()
                     .transition(.opacity)
             case .paywall:
-                PaywallView()
+                PaywallView { model.paywallSeen = true }
                     .transition(.opacity)
             case .app:
-                MainView()
+                HomeView()
                     .transition(.opacity)
             }
         }
@@ -25,19 +27,23 @@ struct RootView: View {
         .fontDesign(.rounded)
         .preferredColorScheme(model.appearance.colorScheme)
         .tint(Theme.accent)
+        .onAppear { BeverageLibrary.seedIfNeeded(context: context) }
         // Runs at launch (so reminders survive a reinstall) and whenever a reminder setting changes.
         // It never asks for permission; without it nothing is scheduled.
-        .task(id: settings.reminderState) {
-            await Reminders.sync(enabled: settings.remindersEnabled, schedule: settings.schedule)
-        }
+        .task(id: settings.reminderState) { await sync() }
         // Notifications may have been allowed in the Settings app while away: schedule them now.
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
-            Task { await Reminders.sync(enabled: settings.remindersEnabled, schedule: settings.schedule) }
+            Task { await sync() }
         }
-        // The purchase (or restore) went through and the app opens.
-        .sensoryFeedback(.success, trigger: model.stage) { old, new in
-            old == .paywall && new == .app
-        }
+        // A purchase (or restore) went through.
+        .sensoryFeedback(.success, trigger: model.entitled) { old, new in !old && new }
+    }
+
+    private func sync() async {
+        var descriptor = FetchDescriptor<Drink>(sortBy: [SortDescriptor(\.loggedAt, order: .reverse)])
+        descriptor.fetchLimit = 1
+        let last = try? context.fetch(descriptor).first?.loggedAt
+        await Reminders.sync(enabled: settings.remindersEnabled, schedule: settings.schedule, lastDrink: last)
     }
 }
