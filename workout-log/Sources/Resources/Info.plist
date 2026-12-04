@@ -34,14 +34,6 @@
 	<string>$(SUPPORT_EMAIL)</string>
 	<key>TermsURL</key>
 	<string>$(TERMS_URL)</string>
-	<key>UIAppFonts</key>
-	<array>
-		<string>BarlowCondensed_600SemiBold.ttf</string>
-		<string>BarlowCondensed_700Bold.ttf</string>
-		<string>Barlow_400Regular.ttf</string>
-		<string>Barlow_500Medium.ttf</string>
-		<string>Barlow_600SemiBold.ttf</string>
-	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

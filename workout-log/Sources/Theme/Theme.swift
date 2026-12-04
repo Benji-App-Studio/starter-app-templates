@@ -1,36 +1,59 @@
 import SwiftUI
 
-/// The only place colors, spacing, radii, sizes and type are defined. The gym floor: steel-grey
-/// surfaces that step up in lightness instead of casting shadows, chalk amber for the one thing that
-/// matters on a screen, and a red kept for personal records. Dark is designed first; light is
-/// concrete with the amber darkened so it reads as text.
+/// The only place colors, spacing, radii, sizes and type are defined. A game-like gym at night:
+/// violet-black floors, cards one step lighter, a coral-orange raised button with a darker lip, and
+/// mint for whatever is selected. Dark is designed first; light keeps the same roles on warm paper.
 enum Theme {
-    /// Chalk amber, set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK). Everything amber reads this.
+    /// Coral orange, set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK): the raised button,
+    /// progress bars, the current plan node.
     static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
-    /// Text and marks on an amber fill: near-black in both modes (white on amber is under 4.5:1).
-    static let onAccent = Color(light: 0x0F1012, dark: 0x0F1012)
-    static let background = Color(light: 0xF1F1EF, dark: 0x0F1012)
-    /// Tables and panels.
-    static let surface = Color(light: 0xFFFFFF, dark: 0x1A1C20)
-    /// Stepper fields, chips and tracks: one step above the surface.
-    static let raised = Color(light: 0xE8E8E4, dark: 0x25282E)
-    /// Hairline grid between rows and around tables.
-    static let hairline = Color(light: 0xDCDCD7, dark: 0x2C2F36)
-    static let ink = Color(light: 0x0F1012, dark: 0xF2F2F0)
-    static let muted = Color(light: 0x66696F, dark: 0x8E9096)
+    /// The darker bottom lip under a raised button.
+    static let accentLip = Color(light: 0xA83C10, dark: 0xC4511E)
+    /// Text and marks on an accent fill: near-black in both modes (white on coral is under 4.5:1).
+    static let onAccent = Color(light: 0x1C120D, dark: 0x1C120D)
+    static let background = Color(light: 0xF6F3EE, dark: 0x14121B)
+    /// Cards, option rows and panels.
+    static let surface = Color(light: 0xFFFFFF, dark: 0x211E2B)
+    /// Fields, chips, tracks and the inside of a card: one step above the surface.
+    static let raised = Color(light: 0xECE8E1, dark: 0x2C2838)
+    /// Hairline borders around cards and between rows.
+    static let hairline = Color(light: 0xDED9D0, dark: 0x363143)
+    static let ink = Color(light: 0x1C1923, dark: 0xF7F5FB)
+    static let muted = Color(light: 0x6C6676, dark: 0x9D97AB)
+    /// The selected option's border and label: mint.
+    static let select = Color(light: 0x13957D, dark: 0x5FD8BE)
+    /// Under a selected option.
+    static let selectTint = select.opacity(Opacity.tint)
+    /// A checked set's row and completed quests.
+    static let success = Color(light: 0x2E9E58, dark: 0x45C871)
+    static let successTint = success.opacity(Opacity.tint)
+    /// Coins, stars and the streak's warm side.
+    static let gold = Color(light: 0xC98A00, dark: 0xF8C94A)
     /// Personal records only: the PR badge, record weights.
-    static let record = Color(light: 0xD13438, dark: 0xE5484D)
-    /// White on the light red, near-black on the brighter dark red: both above 4.5:1.
-    static let onRecord = Color(light: 0xFFFFFF, dark: 0x0F1012)
-    static let danger = Color(light: 0xD13438, dark: 0xE5484D)
-    /// A checked set's row, a selected chip or plan: amber at low strength.
+    static let record = Color(light: 0xD13438, dark: 0xF0555A)
+    static let onRecord = Color(light: 0xFFFFFF, dark: 0x1C120D)
+    static let danger = Color(light: 0xD13438, dark: 0xF0555A)
+    /// A checked set's row, a selected chip or plan: accent at low strength.
     static let accentTint = accent.opacity(Opacity.tint)
     /// Past weeks on the volume chart.
-    static let chartQuiet = Color(light: 0xC9C9C3, dark: 0x3A3D44)
-    /// A planned set block not done yet, the trend line and dashed add rows: steel that still reads on a table.
-    static let blockQuiet = Color(light: 0xB4B4AE, dark: 0x4A4D55)
-    /// The track under a meter: one step above the table.
-    static let track = Color(light: 0xE8E8E4, dark: 0x2A2D33)
+    static let chartQuiet = Color(light: 0xD3CEC5, dark: 0x3B3648)
+    /// A planned set block not done yet and dashed add rows.
+    static let blockQuiet = Color(light: 0xB9B3A8, dark: 0x4D475C)
+    /// The track under a bar or ring.
+    static let track = Color(light: 0xE6E1D9, dark: 0x312C3E)
+    /// Muscles on the body map that have no data yet.
+    static let bodyBase = Color(light: 0xDAD4CB, dark: 0x3E3850)
+    static let bodyOutline = Color(light: 0xC6BFB4, dark: 0x4C4560)
+    /// Macro colours on Nutrition.
+    static let protein = Color(light: 0xD4486A, dark: 0xF0708E)
+    static let carbs = Color(light: 0x2F8FD0, dark: 0x5FB4EE)
+    static let fat = Color(light: 0xC98A00, dark: 0xF8C94A)
+    /// Full-bleed celebration and paywall backdrop: deep violet into the floor.
+    static let heroTop = Color(light: 0x3B2A6B, dark: 0x3B2A6B)
+    static let heroBottom = Color(light: 0x14121B, dark: 0x14121B)
+    /// Text on the hero backdrop, which is dark in both modes.
+    static let onHero = Color(light: 0xFFFFFF, dark: 0xFFFFFF)
+    static let onHeroMuted = Color(light: 0xC9C2DC, dark: 0xC9C2DC)
 
     enum Spacing {
         /// Vertical padding inside the small badges (PR, Save 77%) and between a title and its detail line.
@@ -47,8 +70,14 @@ enum Theme {
     }
 
     enum Radius {
-        /// Tables, panels, fields and buttons: the one corner of the gym floor.
-        static let table: CGFloat = 8
+        /// Tables, fields and small panels.
+        static let table: CGFloat = 12
+        /// Cards and option rows.
+        static let card: CGFloat = 16
+        /// Raised buttons.
+        static let button: CGFloat = 14
+        /// Big hero cards (quest, plan, paywall plan).
+        static let hero: CGFloat = 22
         /// Badges and the check inside a cell.
         static let small: CGFloat = 4
         /// A set block's corner, at most half its width.
@@ -77,6 +106,33 @@ enum Theme {
         static let todayDot: CGFloat = 6
         static let progressCell: CGFloat = 24
         static let drainBar: CGFloat = 8
+        /// The darker lip under a raised button; pressing sinks the face by this much.
+        static let buttonLip: CGFloat = 4
+        /// Onboarding progress bar height.
+        static let progressBar: CGFloat = 8
+        /// Mascot beside a speech bubble on question pages.
+        static let mascotSmall: CGFloat = 72
+        /// Mascot alone on an info page.
+        static let mascotLarge: CGFloat = 220
+        /// A rank crest in a row, and as the hero of a card.
+        static let rankSmall: CGFloat = 36
+        static let rankLarge: CGFloat = 120
+        /// Header avatar, coin and flame.
+        static let headerAvatar: CGFloat = 44
+        static let headerIcon: CGFloat = 26
+        static let xpBar: CGFloat = 10
+        /// An option card's leading icon slot.
+        static let optionIcon: CGFloat = 32
+        static let optionRow: CGFloat = 56
+        /// Body map height on a card.
+        static let bodyMap: CGFloat = 240
+        /// Rings: calories hero and the small macro rings.
+        static let ringLarge: CGFloat = 180
+        static let ringSmall: CGFloat = 64
+        static let ringStroke: CGFloat = 14
+        static let ringStrokeSmall: CGFloat = 7
+        /// Selection border width.
+        static let selectBorder: CGFloat = 2
         /// The grabber at the top of the rest panel.
         static let xxsBar: CGFloat = 4
         static let restPanelMaxWidth: CGFloat = 560
@@ -118,7 +174,7 @@ enum Theme {
         static let disabled: Double = 0.4
         /// A checked set's numbers sit back a little.
         static let done: Double = 0.6
-        /// Amber at low strength under a checked row, a selected chip or plan.
+        /// A colour at low strength under a selected row or a checked set.
         static let tint: Double = 0.18
     }
 
@@ -163,39 +219,39 @@ enum Theme {
         static let box = Font.title3
     }
 
+    /// SF Pro Rounded throughout: heavy for numbers and titles, like a game scoreboard.
     enum Typeface {
-        private static let condensedBold = "BarlowCondensed-Bold"
-        private static let condensedSemibold = "BarlowCondensed-SemiBold"
-        private static let regular = "Barlow-Regular"
-        private static let medium = "Barlow-Medium"
-        private static let semibold = "Barlow-SemiBold"
-
-        /// Scoreboard numbers: the week count, the rest clock, volume, the heaviest set.
-        static let numeral = Font.custom(condensedBold, size: 84, relativeTo: .largeTitle).monospacedDigit()
-        /// Second-level numbers: workout header stats, paywall scoreboard cells.
-        static let numeralMedium = Font.custom(condensedBold, size: 40, relativeTo: .title).monospacedDigit()
+        /// Scoreboard numbers: the rest clock, a ruler's value, the calories left.
+        static let numeral = Font.system(size: 64, weight: .heavy, design: .rounded).monospacedDigit()
+        /// Second-level numbers: stat cards, prices.
+        static let numeralMedium = Font.system(.title, design: .rounded, weight: .heavy).monospacedDigit()
         /// Numbers in rows: set numbers, prices, row values.
-        static let numeralSmall = Font.custom(condensedSemibold, size: 24, relativeTo: .title3).monospacedDigit()
+        static let numeralSmall = Font.system(.title3, design: .rounded, weight: .bold).monospacedDigit()
         /// The number inside a set-table field.
-        static let stepper = Font.custom(condensedBold, size: 22, relativeTo: .title3).monospacedDigit()
-        /// The four tab screens' titles: the gym floor's scoreboard face at full size.
-        static let masthead = Font.custom(condensedBold, size: 48, relativeTo: .largeTitle)
-        /// Pushed screens' titles (long exercise names wrap here).
-        static let display = Font.custom(condensedBold, size: 36, relativeTo: .largeTitle)
-        /// Onboarding, paywall and editor titles.
-        static let title = Font.custom(condensedBold, size: 32, relativeTo: .title)
-        /// Exercise and routine names, chip labels.
-        static let heading = Font.custom(condensedSemibold, size: 22, relativeTo: .title3)
-        static let button = Font.custom(condensedBold, size: 21, relativeTo: .headline)
-        static let body = Font.custom(regular, size: 17, relativeTo: .body)
-        static let label = Font.custom(semibold, size: 15, relativeTo: .subheadline)
-        static let caption = Font.custom(medium, size: 13, relativeTo: .footnote)
+        static let stepper = Font.system(.title3, design: .rounded, weight: .bold).monospacedDigit()
+        /// Tab screens' titles ("Getting Started", "Recovery Zone").
+        static let masthead = Font.system(.largeTitle, design: .rounded, weight: .heavy)
+        /// Pushed screens' titles.
+        static let display = Font.system(.title, design: .rounded, weight: .heavy)
+        /// Onboarding, paywall and sheet titles.
+        static let title = Font.system(.title2, design: .rounded, weight: .heavy)
+        /// Card titles, exercise and routine names.
+        static let heading = Font.system(.headline, design: .rounded, weight: .bold)
+        /// Raised button titles, uppercase in use.
+        static let button = Font.system(.headline, design: .rounded, weight: .heavy)
+        static let body = Font.system(.body, design: .rounded)
+        static let label = Font.system(.subheadline, design: .rounded, weight: .semibold)
+        static let caption = Font.system(.footnote, design: .rounded, weight: .medium)
         /// Column labels of a table and section headers.
-        static let column = Font.custom(semibold, size: 13, relativeTo: .footnote)
-        /// The PR badge.
-        static let badge = Font.custom(condensedBold, size: 14, relativeTo: .caption)
+        static let column = Font.system(.footnote, design: .rounded, weight: .bold)
+        /// The PR badge and small pills.
+        static let badge = Font.system(.caption, design: .rounded, weight: .heavy)
         /// Chart axis labels.
-        static let axis = Font.custom(medium, size: 12, relativeTo: .caption)
+        static let axis = Font.system(.caption2, design: .rounded, weight: .medium)
+        /// The mascot's speech bubble.
+        static let bubble = Font.system(.callout, design: .rounded, weight: .semibold)
+        /// Huge splash words ("WELCOME TO PRO").
+        static let splash = Font.system(size: 44, weight: .black, design: .rounded)
     }
 }
 

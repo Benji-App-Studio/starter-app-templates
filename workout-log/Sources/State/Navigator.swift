@@ -9,6 +9,10 @@ import SwiftData
 final class Navigator {
     var tab = AppTab.home
     var showsWorkout = false
+    /// The paywall as a sheet, opened by a locked Pro feature inside the app.
+    var showsPaywall = false
+    /// The Good Hustle summary of the workout just finished; set by the workout cover, shown by `WorkoutCover`.
+    var finishedWorkoutID: PersistentIdentifier?
     let rest = RestTimer()
 
     /// Starts a workout from a routine (or empty) and opens it. When another one is still open,

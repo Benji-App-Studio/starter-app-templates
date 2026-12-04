@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A press response for buttons and rows: a slight dim, no scale and no overshoot.
+/// Plain press feedback for text buttons and icons: dims while held.
 struct PressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label

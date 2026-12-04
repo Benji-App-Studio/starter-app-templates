@@ -62,7 +62,7 @@ struct HomeView: View {
                     VStack(spacing: Theme.Spacing.sm) {
                         if routines.isEmpty {
                             AddRow(title: "Build a routine", detail: "Name it, pick exercises and sets, and it fills the week") {
-                                navigator.tab = .routines
+                                navigator.tab = .workout
                             }
                         } else if !others.isEmpty {
                             TablePanel {

@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Picks the one screen the app shows: onboarding, then the hard paywall until entitled, then the app.
+/// Picks the one screen the app shows: onboarding, the soft paywall (closable with its X), the welcome
+/// pages, then the app.
 /// Screens never navigate to each other; they change `AppModel` and this view follows.
 struct RootView: View {
     @Environment(AppModel.self) private var model
@@ -13,6 +14,9 @@ struct RootView: View {
                     .transition(.opacity)
             case .paywall:
                 PaywallView()
+                    .transition(.opacity)
+            case .welcome:
+                WelcomeView()
                     .transition(.opacity)
             case .app:
                 MainView()
