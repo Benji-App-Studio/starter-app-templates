@@ -26,12 +26,14 @@ struct RemindersStepView: View {
                     .opacity(shows ? 1 : 0)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.md)
+            .padding(.top, Theme.Spacing.section + Theme.Spacing.md)
+            .layoutPriority(-1)
             VStack(spacing: Theme.Spacing.xs) {
                 Text("Gentle nudges")
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
-                Text("Gentle nudges through the day that skip themselves when you just had a drink.")
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("A friendly note through the day, skipped when you just had a drink.")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
                     .fixedSize(horizontal: false, vertical: true)

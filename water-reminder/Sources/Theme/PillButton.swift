@@ -22,14 +22,16 @@ struct PillButton: View {
                 }
                 .labelStyle(PillLabelStyle(showsIcon: systemImage != nil))
                 .font(Theme.Typeface.label)
-                .lineLimit(1)
+                .lineLimit(2)
+                .multilineTextAlignment(.center)
                 .minimumScaleFactor(Theme.Scale.line)
                 .opacity(isLoading ? 0 : 1)
                 if isLoading { ProgressView().tint(foreground) }
             }
             .padding(.horizontal, Theme.Spacing.xl)
             .frame(minWidth: 160, maxWidth: expands ? .infinity : nil)
-            .frame(height: Theme.Size.pillButton)
+            .padding(.vertical, Theme.Spacing.xs)
+            .frame(minHeight: Theme.Size.pillButton)
             .foregroundStyle(foreground)
             .background(tint, in: .capsule)
             .opacity(isEnabled ? 1 : Theme.Opacity.disabled)
