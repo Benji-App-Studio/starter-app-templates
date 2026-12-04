@@ -19,6 +19,7 @@ struct StatementStep: View {
                         .foregroundStyle(Theme.ink)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity)
                         .card(padding: Theme.Spacing.lg)
                 }
             }

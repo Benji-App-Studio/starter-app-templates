@@ -49,7 +49,7 @@ Do not boot simulators from scripts. The owner runs the app.
   (the ring centre, the stats pill, charts) and pinned bottom bars are capped with
   `Theme.denseTypeLimit`; drawn illustrations (onboarding visuals, the projection, the wheel) stop
   at `Theme.illustrationTypeLimit`. Every full-screen scroll view keeps the page colour behind the
-  status bar with `.statusBarScrim()`.
+  status bar with `.statusBarScrim()` (pass the fill on coloured pages such as the hero).
 - The paywall is soft: every paywall screen has a close button. Make no claims about health or the
   body.
 - A file that uses `@Environment(\.modelContext)` or `@Query` imports SwiftData.

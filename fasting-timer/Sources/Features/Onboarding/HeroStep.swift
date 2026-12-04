@@ -15,6 +15,7 @@ struct HeroStep: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
+            .statusBarScrim(Theme.hero)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             PrimaryButton(title: "Let's go!", action: onNext)

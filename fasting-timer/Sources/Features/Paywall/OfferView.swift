@@ -42,6 +42,7 @@ struct OfferView: View {
                             .foregroundStyle(Theme.muted)
                     }
                     .foregroundStyle(Theme.ink)
+                    .frame(maxWidth: .infinity)
                     .card(padding: Theme.Spacing.lg)
                 }
                 if let deadline = model.offerDeadline {

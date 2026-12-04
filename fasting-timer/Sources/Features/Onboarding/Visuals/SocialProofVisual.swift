@@ -12,6 +12,7 @@ struct SocialProofVisual: View {
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.muted)
             }
+            .frame(maxWidth: .infinity)
             .card(padding: Theme.Spacing.lg)
             VStack(spacing: Theme.Spacing.xs) {
                 Text(ShowcaseConfig.socialProofShare)
@@ -22,6 +23,7 @@ struct SocialProofVisual: View {
                     .foregroundStyle(Theme.muted)
                     .multilineTextAlignment(.center)
             }
+            .frame(maxWidth: .infinity)
             .card(padding: Theme.Spacing.lg)
         }
     }
