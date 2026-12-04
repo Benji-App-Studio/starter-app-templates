@@ -26,6 +26,7 @@ struct ActiveWorkoutView: View {
     @State private var missingReps: PersistentIdentifier?
     @State private var commit: SetCommit?
     @State private var uncheckTicks = 0
+    @State private var addTicks = 0
     @State private var notes = ""
     @State private var showsPicker = false
     @State private var confirmsLeave = false
@@ -205,6 +206,7 @@ struct ActiveWorkoutView: View {
             new?.isRecord == true ? .success : .impact(weight: .heavy)
         }
         .sensoryFeedback(.selection, trigger: uncheckTicks)
+        .sensoryFeedback(.impact(weight: .light), trigger: addTicks)
         .sensoryFeedback(.success, trigger: timer.finishCount)
         .sensoryFeedback(.warning, trigger: confirmsRemoval) { _, new in new }
     }
@@ -265,6 +267,7 @@ struct ActiveWorkoutView: View {
     }
 
     private func addSet(to group: ExerciseGroup) {
+        addTicks += 1
         WorkoutActions.addSet(to: workout, exerciseID: group.exerciseID, position: group.position, number: group.sets.count + 1, in: context)
         try? context.save()
     }

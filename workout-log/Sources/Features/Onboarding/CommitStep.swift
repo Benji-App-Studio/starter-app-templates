@@ -36,6 +36,7 @@ struct CommitStep: View {
         }
         .defaultScrollAnchor(.center, for: .alignment)
         .scrollIndicators(.hidden)
+        .sensoryFeedback(.impact(weight: .light), trigger: pressing) { _, new in new && !done }
         .sensoryFeedback(.success, trigger: done)
         .task(id: pressing) { await follow(pressing) }
     }

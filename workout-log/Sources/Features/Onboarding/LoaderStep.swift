@@ -5,6 +5,7 @@ import SwiftUI
 struct LoaderStep: View {
     let onDone: () -> Void
     @State private var start = Date.now
+    @State private var barsDone = 0
 
     var body: some View {
         let bars = OnboardingConfig.loaderBars
@@ -34,10 +35,17 @@ struct LoaderStep: View {
             .padding(Theme.Spacing.gutter)
         }
         .scrollIndicators(.hidden)
+        .sensoryFeedback(trigger: barsDone) { _, count in
+            count == bars.count ? .success : .impact(weight: .light)
+        }
         .task {
             start = .now
             do {
-                try await Task.sleep(for: .seconds(Motion.loaderBar * Double(bars.count)) + Motion.commitSettle)
+                for _ in bars {
+                    try await Task.sleep(for: .seconds(Motion.loaderBar))
+                    barsDone += 1
+                }
+                try await Task.sleep(for: Motion.commitSettle)
             } catch {
                 return
             }
