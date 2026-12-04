@@ -8,6 +8,8 @@ final class Workout {
     var startedAt: Date
     var finishedAt: Date?
     var routine: Routine?
+    /// Free-text note typed in the logger.
+    var notes: String = ""
     @Relationship(deleteRule: .cascade, inverse: \WorkoutSet.workout)
     var sets: [WorkoutSet] = []
 

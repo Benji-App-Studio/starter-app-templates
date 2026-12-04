@@ -25,8 +25,14 @@ Do not boot simulators from scripts. The owner runs the app.
   Keep SwiftUI out of it.
 - `Sources/Data/` holds the SwiftData models, `ExerciseIndex` (built-in plus custom exercises),
   `WorkoutActions` and `RoutineActions` (every write), `StarterSeeder` and the development sample data.
-- `Sources/Features/Workout/` is the signature: the live set table (`SetRowView`, `Scrubber`,
-  `ScrubGesture`, `CheckCell`) and the rest timer (`RestTimer`, `RestPanel`, `DrainBar`).
+- `Sources/Features/Workout/` is the live logger: the set table (`SetRowView`, `Scrubber`, `ScrubGesture`,
+  `CheckCell`), the rest card (`RestTimer`, `RestPanel`, `RestRing`) and the finish summary.
+- The game layer is pure maths in `Features/Training/`: `RankMath`/`RankTier` (eight crests from estimated
+  1RM ÷ body weight), `ProgressMath` (XP, levels, streak), `QuestMath`, `RecoveryMath`, `NutritionMath`.
+  Coins, bonus XP and claimed quests are persisted on `AppModel`.
+- Tabs: `Features/Routines` (Workout tab: Tracker and My Plan), `Home`, `Ranks`, `Nutrition`, `Profile`
+  (quests, medals, body weight, settings). `Features/Shared` holds Kip the mascot, `OptionCard`,
+  `BodyMap` (code-drawn), `RankCrest` and `AppHeader`.
 - `Sources/Theme/` is the only place for colors, spacing, radii, sizes, type and motion, plus the
   table surface (`TablePanel`, `TableDivider`, `TableSectionHeader`), `ActionDock` and the buttons.
 - `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
@@ -34,7 +40,8 @@ Do not boot simulators from scripts. The owner runs the app.
   training preferences (units, rest seconds, weekly goal, seeded flag). Routines and workouts go in
   SwiftData. `Navigator` holds the tab, whether the workout cover is up, and the rest timer (so it
   survives leaving the workout for later).
-- `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
+- `RootView` decides onboarding → paywall → welcome → app. Screens change `AppModel`; they never navigate there.
+  A locked Pro feature inside the app sets `navigator.showsPaywall` to open `PaywallSheet`.
 
 ## Rules
 
@@ -49,11 +56,11 @@ Do not boot simulators from scripts. The owner runs the app.
 - Anything that deletes checked sets or a whole workout asks first and says how many sets go.
 - Leave a screen before deleting the model it shows (see `WorkoutDetailView.delete`), and bump
   `AppModel.dataGeneration` before bulk deletes so open stacks pop.
-- Onboarding and the paywall both pin `ActionDock` with `safeAreaInset(edge: .bottom)`, so their
+- Onboarding, the paywall and the welcome pages all pin `ActionDock` with `safeAreaInset(edge: .bottom)`, so their
   buttons sit at the same height. Put anything of variable height above the button, never below.
 - Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
   no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file.
-- Motion has no bounce and nothing pops or scales. Use the curves in `Theme/Motion.swift` and respect
-  Reduce Motion. No looping animation.
-- The paywall stays hard: no close button, no skip.
+- Motion uses the curves in `Theme/Motion.swift` (smooth, no overshoot) and respects Reduce Motion. The only
+  loops are Kip's slow breath and the slow light rays, both off under Reduce Motion.
+- The paywall is soft: its plan page has an X (sets `paywallClosed`), as in the reference app.
 - No TODO comments, placeholder text or unused code in finished work.

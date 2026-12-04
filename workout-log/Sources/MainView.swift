@@ -1,28 +1,36 @@
 import SwiftUI
 
-/// The app after the paywall: Home, Routines, History and Settings. The live workout covers all of
-/// them as a full-screen cover, so the tab bar never shows during a session.
+/// The app after onboarding: Workout, Home, Ranks, Nutrition and Profile. The live workout covers all
+/// of them as a full-screen cover, so the tab bar never shows during a session. Locked Pro features
+/// open the paywall as a sheet through `Navigator.showsPaywall`.
 struct MainView: View {
     @Environment(Navigator.self) private var navigator
 
     var body: some View {
         @Bindable var navigator = navigator
         TabView(selection: $navigator.tab) {
-            Tab("Home", systemImage: "circle.dashed", value: .home) {
+            Tab("Workout", systemImage: "dumbbell.fill", value: .workout) {
+                WorkoutTabView()
+            }
+            Tab("Home", systemImage: "house.fill", value: .home) {
                 HomeView()
             }
-            Tab("Routines", systemImage: "list.bullet.rectangle", value: .routines) {
-                RoutinesView()
+            Tab("Ranks", systemImage: "shield.lefthalf.filled", value: .ranks) {
+                RanksView()
             }
-            Tab("History", systemImage: "chart.bar.xaxis", value: .history) {
-                HistoryView()
+            Tab("Nutrition", systemImage: "fork.knife", value: .nutrition) {
+                NutritionView()
             }
-            Tab("Settings", systemImage: "gearshape", value: .settings) {
-                SettingsView()
+            Tab("Profile", systemImage: "person.crop.circle.fill", value: .profile) {
+                ProfileView()
             }
         }
+        .sensoryFeedback(.selection, trigger: navigator.tab)
         .fullScreenCover(isPresented: $navigator.showsWorkout) {
             WorkoutCover()
+        }
+        .sheet(isPresented: $navigator.showsPaywall) {
+            PaywallSheet()
         }
     }
 }

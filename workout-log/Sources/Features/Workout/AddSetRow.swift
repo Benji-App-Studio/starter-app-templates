@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The last row of an exercise's table: adds one more set.
+/// Under an exercise's sets: a raised bar that adds one more set.
 struct AddSetRow: View {
     let exerciseName: String
     let action: () -> Void
@@ -8,13 +8,14 @@ struct AddSetRow: View {
     var body: some View {
         Button(action: action) {
             Label("Add set", systemImage: "plus")
-                .font(Theme.Typeface.label)
-                .foregroundStyle(Theme.muted)
+                .textCase(.uppercase)
+                .font(Theme.Typeface.button)
+                .foregroundStyle(Theme.ink)
                 .frame(maxWidth: .infinity)
                 .frame(minHeight: Theme.Size.tapTarget)
                 .contentShape(.rect)
         }
-        .buttonStyle(PressStyle())
+        .buttonStyle(RaisedButtonStyle(face: Theme.surface, lip: Theme.hairline))
         .accessibilityLabel("Add a set to \(exerciseName)")
     }
 }

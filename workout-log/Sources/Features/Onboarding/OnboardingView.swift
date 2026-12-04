@@ -1,92 +1,137 @@
 import SwiftData
 import SwiftUI
 
-/// One screen for the whole flow. The header (back and four set numbers), the plan table under it and
-/// the button never move; only the question below the table changes: the old one fades out in place
-/// and the next rises in by a few points. Nothing is pushed and nothing slides sideways.
+/// The onboarding: welcome, feature tour, the questions in three chapters, the plan and the
+/// nutrition intro. Each page rises in over the last; Back keeps every answer.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.modelContext) private var context
+    @Environment(PurchaseStore.self) private var store
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var index = 0
-    /// Plan rows checked by the build moment (0…2): the routines, then the rest timer.
-    @State private var built = 0
-    @State private var buildDone = 0
-
-    private let steps = OnboardingConfig.steps
-    private var step: OnboardingStep { steps[index] }
-    private var isLast: Bool { index == steps.count - 1 }
-    private var plan: StarterPlan { model.starterPlan }
-
-    private var canContinue: Bool {
-        switch step.kind {
-        case .welcome: true
-        case .question: step.question.map { model.answer($0.id) != nil } ?? true
-        case .plan: built >= 2
-        }
-    }
-
-    private var lines: [PlanLine] {
-        let experience = model.answer(OnboardingConfig.experienceID)
-        let days = model.answer(OnboardingConfig.daysID)
-        return [
-            PlanLine(id: 1, label: "Split", value: experience.map { _ in plan.splitName }, isSet: experience != nil),
-            PlanLine(id: 2, label: "Week", value: days.map { Formats.count(AppModel.goal(fromAnswer: $0), "session") + " a week" }, isSet: days != nil),
-            PlanLine(id: 3, label: "Routines", value: experience == nil ? nil : plan.routines.map(\.name).joined(separator: ", "), isSet: built >= 1),
-            PlanLine(id: 4, label: "Rest", value: "\(model.restSeconds) s after each set", isSet: built >= 2),
-        ]
-    }
+    @State private var flow = OnboardingFlow()
+    @State private var notice: Notice?
 
     var body: some View {
+        let step = flow.step
         VStack(spacing: 0) {
-            OnboardingHeader(count: steps.count, index: index, onBack: back)
-                .padding(.horizontal, Theme.Spacing.gutter)
-            PlanTable(lines: lines)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.xs)
+            if let page = OnboardingStep.tour.firstIndex(of: step) {
+                TourSegments(count: OnboardingStep.tour.count, current: page)
+            } else if step.showsHeader {
+                OnboardingHeader(progress: step.progress, showsProgress: step.showsProgress, onBack: flow.back)
+            }
             ZStack {
-                OnboardingStepView(step: step, plan: plan, isBuilt: built >= 2)
-                    .id(step.id)
+                OnboardingStepContent(flow: flow, onNext: next)
+                    .id(step)
                     .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .background(Theme.background)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            ActionDock(title: isLast ? "Get started" : "Continue", isEnabled: canContinue, action: advance)
+            if step.hasDock {
+                dock(step)
+            }
         }
-        .task(id: index) { await buildPlanIfNeeded() }
-        .sensoryFeedback(.success, trigger: buildDone)
+        .background(Theme.background)
+        .animation(Motion.step, value: step)
+        .noticeAlert($notice)
+        .onAppear { flow.load(model.profile, units: model.units) }
     }
 
-    /// The plan's build moment: the routines are written to SwiftData, then the two rows check off
-    /// over 1.2 s and the button wakes.
-    private func buildPlanIfNeeded() async {
-        guard step.kind == .plan else {
-            built = 0
-            return
-        }
-        guard built < 2 else { return }
-        StarterSeeder.writeForOnboarding(plan, model: model, in: context)
-        for count in 1...2 {
-            try? await Task.sleep(for: Motion.planBuildInterval)
-            if Task.isCancelled { return }
-            withAnimation(Motion.step) { built = count }
-        }
-        buildDone += 1
-    }
-
-    private func advance() {
-        guard canContinue else { return }
-        if isLast {
-            model.onboardingDone = true
-        } else {
-            withAnimation(Motion.step) { index += 1 }
+    @ViewBuilder private func dock(_ step: OnboardingStep) -> some View {
+        switch step {
+        case .welcome:
+            OnboardingDock(title: step.dockTitle, linkTitle: OnboardingConfig.restore, linkAbove: false,
+                           onLink: restore, action: next)
+        case _ where OnboardingStep.tour.contains(step):
+            OnboardingDock(title: step.dockTitle, linkTitle: OnboardingConfig.skip, onLink: flow.skipTour, action: next)
+        case .notifications:
+            OnboardingDock(title: OnboardingConfig.remindMe(at: reminderTime), isLoading: flow.isWorking,
+                           linkTitle: OnboardingConfig.maybeLater, onLink: skipReminders, action: enableReminders)
+        case .nutritionRings:
+            OnboardingDock(title: step.dockTitle, action: finish)
+        default:
+            OnboardingDock(title: step.dockTitle, isEnabled: canContinue(step), action: next)
         }
     }
 
-    private func back() {
-        guard index > 0 else { return }
-        withAnimation(Motion.step) { index -= 1 }
+    /// NEXT stays disabled until the page has its answer.
+    private func canContinue(_ step: OnboardingStep) -> Bool {
+        switch step {
+        case .name:
+            !flow.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        case .experience, .goal, .attribution, .otherApps, .sex, .diet, .location, .duration, .avatarPick:
+            model.answer(answerKey(step)) != nil
+        case .blockers:
+            !OnboardingAnswers.list(model.answer(ProfileKey.blockers)).isEmpty
+        case .lastMuscles:
+            !OnboardingAnswers.list(model.answer(ProfileKey.lastMuscles)).isEmpty
+        case .frequency:
+            flow.specificDays
+                ? !OnboardingAnswers.list(model.answer(ProfileKey.specificDays)).isEmpty
+                : model.answer(ProfileKey.daysPerWeek) != nil
+        default:
+            true
+        }
+    }
+
+    private func answerKey(_ step: OnboardingStep) -> String {
+        switch step {
+        case .experience: ProfileKey.experience
+        case .goal: ProfileKey.goal
+        case .attribution: ProfileKey.attribution
+        case .otherApps: ProfileKey.otherApps
+        case .sex: ProfileKey.sex
+        case .diet: ProfileKey.diet
+        case .location: ProfileKey.location
+        case .duration: ProfileKey.durationMinutes
+        default: ProfileKey.avatar
+        }
+    }
+
+    private var reminderTime: String {
+        let minutes = flow.reminderMinutes
+        let date = Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: .now) ?? .now
+        return date.formatted(date: .omitted, time: .shortened)
+    }
+
+    private func next() {
+        flow.save(into: model)
+        flow.advance()
+    }
+
+    private func restore() {
+        Task { notice = await store.restore() }
+    }
+
+    private func skipReminders() {
+        flow.save(into: model)
+        model.remindersOn = false
+        flow.advance()
+    }
+
+    private func enableReminders() {
+        flow.save(into: model)
+        flow.isWorking = true
+        Task {
+            let granted = await Reminders.requestAuthorization()
+            if granted {
+                let profile = model.profile
+                let days = profile.specificDays.isEmpty
+                    ? OnboardingConfig.defaultDays[profile.daysPerWeek] ?? []
+                    : profile.specificDays
+                await Reminders.scheduleWorkoutPreviews(weekdays: days, minutes: profile.reminderMinutes,
+                                                        name: profile.name)
+            }
+            model.remindersOn = granted
+            flow.isWorking = false
+            flow.advance()
+        }
+    }
+
+    /// Logs today's weight once and opens the app.
+    private func finish() {
+        guard !model.onboardingDone else { return }
+        modelContext.insert(BodyWeightEntry(kg: model.profile.weightKg))
+        model.onboardingDone = true
     }
 }

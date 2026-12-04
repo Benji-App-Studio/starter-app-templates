@@ -1,6 +1,6 @@
 import Foundation
 
-/// One line of the paywall's benefit table.
+/// One benefit line: a symbol, a title and a detail (the onboarding benefits page).
 struct Benefit: Identifiable {
     var id: String { title }
     let symbol: String

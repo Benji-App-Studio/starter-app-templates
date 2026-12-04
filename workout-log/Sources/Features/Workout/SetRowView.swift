@@ -1,10 +1,11 @@
 import SwiftUI
 
-/// One line of the live set table: the set number (or PR), weight, reps, done. When a set was checked
-/// without reps, a line under it says what is missing while the reps field takes the keyboard.
+/// One line of the live set table: the set number (or PR), last session's matching set, weight, reps
+/// and the check. A checked row turns success green across the card. When a set was checked without
+/// reps, a line under it says what is missing while the reps field takes the keyboard.
 struct SetRowView: View {
     let set: WorkoutSet
-    /// The matching set from the last session: shown faintly in the fields and used to fill blanks.
+    /// The matching set from the last session: shown in PREVIOUS, faintly in the fields, and used to fill blanks.
     let previous: SetValues?
     let units: WeightUnit
     /// True while this set beats the exercise's best from before today.
@@ -18,23 +19,16 @@ struct SetRowView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-            HStack(spacing: Theme.Spacing.xs) {
-                ZStack {
-                    if isRecord {
-                        RecordBadge()
-                            .transition(.opacity)
-                    } else {
-                        Text(set.setNumber, format: .number)
-                            .font(Theme.Typeface.numeralSmall)
-                            .foregroundStyle(set.completed ? Theme.accent : Theme.muted)
-                            .transition(.opacity)
-                    }
-                }
-                .frame(width: Theme.Size.setColumn)
-                .animation(Motion.badge, value: isRecord)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(isRecord ? "Set \(set.setNumber), personal record" : "Set \(set.setNumber)")
-
+            HStack(spacing: Theme.Spacing.xxs) {
+                setNumber
+                Text(previous.map { Formats.set($0.weightKg, $0.reps, units) } ?? "–")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.muted)
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(Theme.Fit.field)
+                    .frame(width: Theme.Size.previousColumn)
+                    .accessibilityLabel(previous == nil ? "No previous set" : "Last time \(Formats.set(previous?.weightKg, previous?.reps, units))")
                 Scrubber(
                     value: set.weightKg.map(units.display),
                     placeholder: previous?.weightKg.map(units.display),
@@ -66,15 +60,35 @@ struct SetRowView: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.danger)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.leading, Theme.Size.setColumn + Theme.Spacing.xs)
+                    .padding(.leading, Theme.Size.setColumn + Theme.Spacing.xxs)
                     .transition(.opacity)
             }
         }
         .padding(.horizontal, Theme.Spacing.xs)
         .padding(.vertical, Theme.Spacing.xs)
-        .background(set.completed ? Theme.accentTint : .clear)
+        .background(set.completed ? Theme.successTint : .clear)
         .animation(reduceMotion ? nil : Motion.step, value: set.completed)
         .animation(reduceMotion ? nil : Motion.step, value: needsReps)
+    }
+
+    private var setNumber: some View {
+        ZStack {
+            if isRecord {
+                RecordBadge()
+                    .transition(.opacity)
+            } else {
+                Text(set.setNumber, format: .number)
+                    .font(Theme.Typeface.numeralSmall)
+                    .foregroundStyle(set.completed ? Theme.ink : Theme.muted)
+                    .frame(width: Theme.Size.setColumn - Theme.Spacing.xxs, height: Theme.Size.setColumn - Theme.Spacing.xxs)
+                    .background(set.completed ? .clear : Theme.raised, in: .rect(cornerRadius: Theme.Radius.small))
+                    .transition(.opacity)
+            }
+        }
+        .frame(width: Theme.Size.setColumn)
+        .animation(Motion.badge, value: isRecord)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(isRecord ? "Set \(set.setNumber), personal record" : "Set \(set.setNumber)")
     }
 
     private func setWeight(_ value: Double?) {

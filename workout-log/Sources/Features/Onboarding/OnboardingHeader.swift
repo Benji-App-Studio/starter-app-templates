@@ -1,38 +1,27 @@
 import SwiftUI
 
-/// Back on the left and the four steps as set numbers that check off like the set table's column.
+/// Back arrow and the thin chapter progress bar on top of the question pages.
 struct OnboardingHeader: View {
-    let count: Int
-    let index: Int
+    let progress: Double
+    var showsProgress = true
     let onBack: () -> Void
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Button("Back", systemImage: "chevron.left", action: onBack)
-                .labelStyle(.iconOnly)
-                .font(Theme.Icon.bar)
-                .foregroundStyle(Theme.ink)
-                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                .contentShape(.rect)
-                .opacity(index == 0 ? 0 : 1)
-                .disabled(index == 0)
-                .animation(Motion.quick, value: index)
-
-            HStack(spacing: Theme.Spacing.xxs) {
-                ForEach(0..<count, id: \.self) { item in
-                    Text(item + 1, format: .number)
-                        .font(Theme.Typeface.badge)
-                        .foregroundStyle(item <= index ? Theme.onAccent : Theme.muted)
-                        .frame(width: Theme.Size.progressCell, height: Theme.Size.progressCell)
-                        .background(item <= index ? Theme.accent : Theme.raised, in: .rect(cornerRadius: Theme.Radius.small))
-                }
+            Button(action: onBack) {
+                Image(systemName: "arrow.left")
+                    .font(Theme.Icon.bar)
+                    .foregroundStyle(Theme.muted)
+                    .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                    .contentShape(.rect)
             }
-            .frame(maxWidth: .infinity)
-            .animation(Motion.step, value: index)
-            .accessibilityElement()
-            .accessibilityLabel("Step \(index + 1) of \(count)")
-
-            Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+            .buttonStyle(PressStyle())
+            .accessibilityLabel("Back")
+            FillBar(value: progress, tint: Theme.accent, height: Theme.Size.progressBar)
+                .opacity(showsProgress ? 1 : 0)
         }
+        .padding(.leading, Theme.Spacing.xs)
+        .padding(.trailing, Theme.Spacing.gutter)
+        .frame(height: Theme.Size.tapTarget)
     }
 }

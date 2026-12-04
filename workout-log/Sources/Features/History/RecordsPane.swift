@@ -23,12 +23,13 @@ struct RecordsPane: View {
                 VStack(spacing: Theme.Spacing.sm) {
                     AddRow(title: "Set your first records", detail: "Finish a workout with weights and each exercise's heaviest set lands here", systemImage: "play.fill", action: onStart)
                     if !planned.isEmpty {
-                        TablePanel {
+                        VStack(spacing: 0) {
                             ForEach(planned.enumerated(), id: \.element.id) { offset, info in
                                 if offset > 0 { TableDivider() }
                                 PlannedRecordRow(info: info)
                             }
                         }
+                        .cardBackground()
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
@@ -37,15 +38,18 @@ struct RecordsPane: View {
             }
         } else {
             Section {
-                TablePanel {
+                VStack(spacing: 0) {
                     ForEach(records.enumerated(), id: \.element.id) { offset, record in
                         if offset > 0 { TableDivider() }
-                        NavigationLink(value: ExerciseRoute(exerciseID: record.exerciseID)) {
+                        NavigationLink {
+                            ExerciseDetailView(exerciseID: record.exerciseID, initialSegment: .stats)
+                        } label: {
                             RecordRow(record: record, name: index.name(record.exerciseID), units: units, trend: trends[record.exerciseID] ?? [])
                         }
                         .buttonStyle(PressStyle())
                     }
                 }
+                .cardBackground()
                 .padding(.horizontal, Theme.Spacing.gutter)
             } header: {
                 TableSectionHeader(title: "Heaviest sets")
@@ -57,6 +61,6 @@ struct RecordsPane: View {
         guard let latest = records.first else {
             return planned.isEmpty ? "None yet" : "\(Formats.count(planned.count, "exercise")) in your routines to set"
         }
-        return "Latest: \(index.name(latest.exerciseID)) \(Formats.weight(latest.bestWeightKg, units)) × \(latest.bestReps), \(Formats.relativeDate(latest.achievedAt).lowercasedFirst)"
+        return "Latest: \(index.name(latest.exerciseID)) \(Formats.weight(latest.bestWeightKg, units)) × \(latest.bestReps) (\(Formats.relativeDate(latest.achievedAt)))"
     }
 }

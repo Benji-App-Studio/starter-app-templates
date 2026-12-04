@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A quieter full-width action: a raised slab with an ink label (Add exercise, Empty workout).
+/// The outlined companion of `PrimaryButton` ("I already use Setlog", "Maybe later").
 struct SecondaryButton: View {
     let title: String
     var systemImage: String?
@@ -14,7 +14,7 @@ struct SecondaryButton: View {
                     Image(systemName: systemImage)
                         .accessibilityHidden(true)
                 }
-                Text(title)
+                Text(title.uppercased())
                     .lineLimit(1)
                     .minimumScaleFactor(Theme.Fit.button)
             }
@@ -23,11 +23,11 @@ struct SecondaryButton: View {
             .foregroundStyle(Theme.ink)
             .padding(.horizontal, Theme.Spacing.md)
             .frame(maxWidth: .infinity)
-            .frame(minHeight: Theme.Size.primaryButton)
-            .background(Theme.raised, in: .rect(cornerRadius: Theme.Radius.table))
-            .opacity(isEnabled ? 1 : Theme.Opacity.disabled)
+            .frame(minHeight: Theme.Size.primaryButton - Theme.Size.buttonLip)
+            .contentShape(.rect)
         }
-        .buttonStyle(PressStyle())
+        .buttonStyle(RaisedButtonStyle(face: Theme.surface, lip: Theme.hairline, isEnabled: isEnabled))
         .disabled(!isEnabled)
+        .accessibilityLabel(title)
     }
 }

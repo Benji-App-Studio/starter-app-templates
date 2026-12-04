@@ -38,12 +38,6 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen:
           UIColorName: LaunchBackground
-        UIAppFonts:
-          - BarlowCondensed_600SemiBold.ttf
-          - BarlowCondensed_700Bold.ttf
-          - Barlow_400Regular.ttf
-          - Barlow_500Medium.ttf
-          - Barlow_600SemiBold.ttf
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:

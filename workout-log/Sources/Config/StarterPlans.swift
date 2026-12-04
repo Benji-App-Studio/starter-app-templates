@@ -5,7 +5,7 @@ import Foundation
 enum StarterPlans {
     static func plan(forExperience experience: String?) -> StarterPlan {
         switch experience {
-        case "solid": pushPullLegs
+        case "intermediate": pushPullLegs
         case "advanced": upperLower
         default: fullBody
         }

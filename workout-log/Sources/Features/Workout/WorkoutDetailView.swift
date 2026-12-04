@@ -1,27 +1,22 @@
 import SwiftData
 import SwiftUI
 
-/// A finished workout: total volume, the scoreboard, the records it set and every set. Also the
-/// screen a session ends on, where it says "Workout saved" and has a Done button.
+/// A finished workout: total volume, the scoreboard, its note, the records it set and every set,
+/// one card per exercise. Delete asks first.
 struct WorkoutDetailView: View {
     let workout: Workout
-    var celebrate = false
 
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query private var customExercises: [CustomExercise]
-    @State private var shownVolume: Double = 0
     @State private var confirmsDelete = false
 
     var body: some View {
         if workout.isDeleted || workout.modelContext == nil {
-            Text("This workout is no longer here.")
-                .font(Theme.Typeface.body)
-                .foregroundStyle(Theme.muted)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            EmptyState(mark: .rack, title: "Workout gone", message: "This workout was deleted.")
                 .padding(Theme.Spacing.gutter)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 .background(Theme.background)
         } else {
             content
@@ -33,80 +28,66 @@ struct WorkoutDetailView: View {
         let sets = workout.orderedSets
         let records = sets.filter(\.isPR)
         let groups = ExerciseGroup.group(sets)
+        let note = WorkoutNotes.text(for: workout)
 
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                        if celebrate {
-                            Text("Workout saved")
-                                .font(Theme.Typeface.label)
-                                .foregroundStyle(Theme.accent)
-                        }
-                        ScreenHeader(title: workout.name, subtitle: "\(Formats.relativeDate(workout.startedAt)), \(Formats.time(workout.startedAt))")
-                    }
-                    HeroNumber(value: Formats.volume(shownVolume, model.units), unit: model.units.rawValue, caption: "Total volume")
-                    StatStrip {
-                        StatCell(label: "Time", value: Formats.duration(workout.duration))
-                        StatCell(label: "Sets", value: "\(workout.completedSets.count)")
-                        StatCell(label: "Exercises", value: "\(workout.exerciseCount)")
-                        StatCell(label: "Records", value: "\(workout.recordCount)", tint: workout.recordCount > 0 ? Theme.record : Theme.ink)
-                    }
-                    if !records.isEmpty {
-                        RecordsPanel(sets: records, index: index, units: model.units)
-                    }
+            LazyVStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                ScreenHeader(title: workout.name, subtitle: "\(Formats.relativeDate(workout.startedAt)), \(Formats.time(workout.startedAt))")
+                HeroNumber(value: Formats.volume(workout.volumeKg, model.units), unit: model.units.rawValue, caption: "Total volume")
+                HStack(spacing: Theme.Spacing.xs) {
+                    StatCell(label: "Time", value: Formats.duration(workout.duration))
+                        .cardBackground()
+                    StatCell(label: "Sets", value: "\(workout.completedSets.count)")
+                        .cardBackground()
+                    StatCell(label: "Records", value: "\(workout.recordCount)", tint: workout.recordCount > 0 ? Theme.record : Theme.ink)
+                        .cardBackground()
                 }
-                .padding(.horizontal, Theme.Spacing.gutter)
+                if !note.isEmpty {
+                    Label {
+                        Text(note)
+                            .font(Theme.Typeface.body)
+                            .foregroundStyle(Theme.ink)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    } icon: {
+                        Image(systemName: "note.text")
+                            .foregroundStyle(Theme.muted)
+                    }
+                    .padding(Theme.Spacing.md)
+                    .cardBackground()
+                    .accessibilityLabel("Note: \(note)")
+                }
+                if !records.isEmpty {
+                    RecordsPanel(sets: records, index: index, units: model.units)
+                }
 
                 ForEach(groups) { group in
-                    Section {
-                        TablePanel {
-                            ForEach(group.sets.enumerated(), id: \.element.id) { offset, set in
-                                if offset > 0 { TableDivider() }
-                                LoggedSetRow(set: set, units: model.units)
-                            }
-                        }
-                        .padding(.horizontal, Theme.Spacing.gutter)
-                    } header: {
+                    VStack(spacing: 0) {
                         LoggedBlockHeader(info: index.info(group.exerciseID))
+                        ForEach(group.sets) { set in
+                            TableDivider()
+                            LoggedSetRow(set: set, units: model.units)
+                        }
                     }
+                    .cardBackground()
                 }
 
-                Button("Delete workout", role: .destructive) { confirmsDelete = true }
+                Button("Delete workout", systemImage: "trash", role: .destructive) { confirmsDelete = true }
                     .font(Theme.Typeface.label)
                     .foregroundStyle(Theme.danger)
-                    .frame(minHeight: Theme.Size.tapTarget)
-                    .padding(.horizontal, Theme.Spacing.gutter)
-                    .padding(.top, Theme.Spacing.xl)
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                    .padding(.top, Theme.Spacing.md)
                     .padding(.bottom, Theme.Spacing.section)
-                    .confirmationDialog("Delete this workout?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                        Button("Delete", role: .destructive, action: delete)
-                    } message: {
-                        Text("Its sets and any records from it are removed from your history.")
-                    }
             }
+            .padding(.horizontal, Theme.Spacing.gutter)
         }
         .background(Theme.background)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            if celebrate {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }
-                        .font(Theme.Typeface.label)
-                        .foregroundStyle(Theme.accent)
-                }
-            }
+        .confirmationDialog("Delete this workout?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive, action: delete)
+        } message: {
+            Text("Its sets and any records from it are removed from your history. This can't be undone.")
         }
-        .onAppear(perform: showVolume)
-    }
-
-    /// The saved screen counts the volume up once; anywhere else, or under Reduce Motion, it is simply shown.
-    private func showVolume() {
-        guard celebrate, !reduceMotion else {
-            shownVolume = workout.volumeKg
-            return
-        }
-        withAnimation(Motion.panel) { shownVolume = workout.volumeKg }
+        .sensoryFeedback(.warning, trigger: confirmsDelete) { _, new in new }
     }
 
     /// Leaves the screen first, then deletes, so nothing on screen reads a deleted workout.

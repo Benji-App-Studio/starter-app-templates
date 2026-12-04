@@ -1,19 +1,33 @@
 import SwiftUI
 
-/// Setlog is the fastest of the templates: one smooth (critically damped) family between 0.15 and
-/// 0.22 s, nothing overshoots, pops or scales. Two things run linearly because they show
-/// time: the rest bar draining and the onboarding plan build.
+/// Setlog moves like a friendly game: critically damped springs (no overshoot) between 0.15 and
+/// 0.45 s, with one longer, linear motion for things that show time (rest bar, loader bars, the
+/// commit hold). Every motion has a Reduce Motion fallback, usually a crossfade.
 enum Motion {
     /// Root changes: onboarding to paywall to app.
-    static let screen = Animation.smooth(duration: 0.22)
-    /// Content changing in place: the next onboarding question, a set turning done, a row tint.
-    static let step = Animation.smooth(duration: 0.2)
+    static let screen = Animation.smooth(duration: 0.3)
+    /// Content changing in place: the next onboarding page, a set turning done, a row tint.
+    static let step = Animation.smooth(duration: 0.28)
     /// Selection, press feedback, a stepper's value.
     static let quick = Animation.smooth(duration: 0.15)
     /// The PR badge fading in over the set number.
     static let badge = Animation.smooth(duration: 0.22)
-    /// The rest panel arriving and leaving, the chart bars settling.
-    static let panel = Animation.smooth(duration: 0.22)
+    /// The rest panel arriving and leaving, sheets of content settling.
+    static let panel = Animation.smooth(duration: 0.25)
+    /// Bars and rings filling to a new value.
+    static let fill = Animation.smooth(duration: 0.45)
+    /// Charts and curves drawing in once.
+    static let draw = Animation.easeInOut(duration: 1.2)
+    /// The mascot's slow idle breath.
+    static let breathe = Animation.easeInOut(duration: 2.4)
+    /// How much the idle mascot grows at the top of a breath.
+    static let breatheScale: CGFloat = 1.025
+    /// One slow turn of the light rays behind celebrations and the paywall.
+    static let raysTurn = Animation.linear(duration: 40)
+    /// How far the rays turn in one `raysTurn`.
+    static let raysAngle: Double = 20
+    /// A pressed card or option settles to this scale.
+    static let pressScale: CGFloat = 0.97
 
     /// The rest panel stays up this long after the clock reaches zero, showing "Go".
     static let restDoneHold = Duration.milliseconds(900)
@@ -25,9 +39,15 @@ enum Motion {
     static let clockFrame: Double = 1.0 / 30
     /// The onboarding plan build: two rows checked over 1.2 s while the routines are written.
     static let planBuildInterval = Duration.milliseconds(600)
+    /// Pages that move on by themselves ("Welcome to Setlog") wait this long.
+    static let autoAdvance = Duration.milliseconds(1600)
+    /// The commit hold: press this long to commit.
+    static let commitHold: Double = 2.4
+    /// Each loader bar on "Setting everything up" takes this long.
+    static let loaderBar: Double = 1.6
 
     /// How far new content rises while it fades in.
-    static let rise: CGFloat = 8
+    static let rise: CGFloat = 12
     /// The keyboard's Next waits this long after scrolling, so a row the lazy table had not built yet
     /// exists before it takes focus.
     static let focusHandoff = Duration.milliseconds(60)

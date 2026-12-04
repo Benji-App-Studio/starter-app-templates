@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The records a finished workout set, on a table edged in record red.
+/// The records a finished workout set, on a card edged in record red.
 struct RecordsPanel: View {
     let sets: [WorkoutSet]
     let index: ExerciseIndex
@@ -32,9 +32,9 @@ struct RecordsPanel: View {
                 .accessibilityElement(children: .combine)
             }
         }
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.table))
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
         .overlay {
-            RoundedRectangle(cornerRadius: Theme.Radius.table)
+            RoundedRectangle(cornerRadius: Theme.Radius.card)
                 .strokeBorder(Theme.record, lineWidth: Theme.Line.hairline)
         }
     }

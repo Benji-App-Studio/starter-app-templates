@@ -1,12 +1,15 @@
 import SwiftUI
 
-/// The one primary action on a screen: a chalk-amber slab with a condensed label. Same height and
-/// place everywhere it appears.
+/// The full-width raised button pinned at the bottom of onboarding, the paywall and sheets.
+/// Titles are shown uppercase, like the reference's NEXT and LET'S GO.
 struct PrimaryButton: View {
     let title: String
     var systemImage: String?
     var isLoading = false
     var isEnabled = true
+    var face: Color = Theme.accent
+    var lip: Color = Theme.accentLip
+    var ink: Color = Theme.onAccent
     let action: () -> Void
 
     var body: some View {
@@ -17,7 +20,7 @@ struct PrimaryButton: View {
                         Image(systemName: systemImage)
                             .accessibilityHidden(true)
                     }
-                    Text(title)
+                    Text(title.uppercased())
                         .lineLimit(1)
                         .minimumScaleFactor(Theme.Fit.button)
                         .contentTransition(.opacity)
@@ -27,18 +30,18 @@ struct PrimaryButton: View {
                 .opacity(isLoading ? 0 : 1)
                 if isLoading {
                     ProgressView()
-                        .tint(Theme.onAccent)
+                        .tint(ink)
                 }
             }
             .padding(.horizontal, Theme.Spacing.md)
             .frame(maxWidth: .infinity)
-            .frame(minHeight: Theme.Size.primaryButton)
-            .foregroundStyle(Theme.onAccent)
-            .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.table))
-            .opacity(isEnabled ? 1 : Theme.Opacity.disabled)
+            .frame(minHeight: Theme.Size.primaryButton - Theme.Size.buttonLip)
+            .foregroundStyle(ink)
+            .contentShape(.rect)
         }
-        .buttonStyle(PressStyle())
+        .buttonStyle(RaisedButtonStyle(face: face, lip: lip, isEnabled: isEnabled && !isLoading))
         .disabled(!isEnabled || isLoading)
+        .accessibilityLabel(title)
         .animation(Motion.quick, value: isEnabled)
     }
 }

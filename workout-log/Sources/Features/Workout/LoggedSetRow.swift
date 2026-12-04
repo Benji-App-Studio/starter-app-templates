@@ -20,8 +20,7 @@ struct LoggedSetRow: View {
                 RecordBadge()
             }
         }
-        .padding(.horizontal, Theme.Spacing.xs)
-        .padding(.trailing, Theme.Spacing.xs)
+        .padding(.horizontal, Theme.Spacing.md)
         .frame(minHeight: Theme.Size.row)
         .accessibilityElement(children: .combine)
     }

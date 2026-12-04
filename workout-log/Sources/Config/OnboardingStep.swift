@@ -1,14 +1,14 @@
 import Foundation
 
-struct OnboardingStep: Identifiable, Hashable {
-    enum Kind: Hashable {
-        case welcome, question, plan
-    }
-
-    let id: String
-    let kind: Kind
-    let title: String
-    let body: String
-    /// Single-choice question, answered with a chip. The button stays disabled until one is picked.
-    var question: OnboardingQuestion?
+/// Every onboarding page, in order. The view layer decides how each one looks; the copy lives in
+/// `OnboardingConfig`. Remove a case to drop a page.
+enum OnboardingStep: String, CaseIterable, Hashable, Sendable {
+    case welcome
+    case featureRanks, featureBody, featurePlan, featureAllInOne
+    case hello, intro, name, experience, goal, rightPlace, commit, welcomeSplash
+    case attribution, otherApps, goodHands, sex, age, height, weight
+    case journeyOne, journeyTwo, avatarMeet, avatarReflect, avatarOwn, avatarPick, lookingGood
+    case targetWeight, realistic, pace, blockers, gotYou, diet, potential
+    case location, equipment, lastMuscles, duration, frequency, notifications, benefits
+    case loader, plan, nutritionTrack, nutritionLog, nutritionRings
 }
