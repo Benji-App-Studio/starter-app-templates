@@ -26,6 +26,7 @@ struct OfferWheelView: View {
                      centered: true) {
             ZStack(alignment: .top) {
                 OfferWheel(slices: slices, highlighted: landed ? PaywallConfig.wheelPrize : nil)
+                    .dynamicTypeSize(...Theme.illustrationTypeLimit)
                     .rotationEffect(.degrees(rotation))
                     .frame(width: 280, height: 280)
                 Image(systemName: "arrowtriangle.down.fill")

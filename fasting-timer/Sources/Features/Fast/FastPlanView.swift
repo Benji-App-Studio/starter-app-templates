@@ -24,10 +24,7 @@ struct FastPlanView: View {
                 }
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     SectionHeader(title: "Usual start")
-                    DatePicker("Fasts start at", selection: $startTime, displayedComponents: .hourAndMinute)
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.ink)
-                        .card()
+                    DateRow(title: "Fasts start at", selection: $startTime, components: .hourAndMinute)
                     Text("Your eating window ends here and the fast begins. It's set from your onboarding answers.")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)

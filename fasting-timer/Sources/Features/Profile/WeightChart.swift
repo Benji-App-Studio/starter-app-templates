@@ -31,6 +31,7 @@ struct WeightChart: View {
         .chartYScale(domain: .automatic(includesZero: false))
         .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) }
         .frame(height: Theme.Size.chart)
+        .dynamicTypeSize(...Theme.denseTypeLimit)
         .overlay {
             if entries.isEmpty {
                 Text("Log your weight to see your trend.")

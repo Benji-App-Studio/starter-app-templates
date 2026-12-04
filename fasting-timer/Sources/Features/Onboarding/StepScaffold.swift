@@ -35,6 +35,7 @@ struct StepScaffold<Content: View, Footer: View>: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.hidden)
+        .statusBarScrim()
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: Theme.Spacing.xs) { footer }
                 .padding(.horizontal, Theme.Spacing.gutter)

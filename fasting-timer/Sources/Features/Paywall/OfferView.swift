@@ -55,6 +55,7 @@ struct OfferView: View {
         .safeAreaInset(edge: .top, spacing: 0) {
             HStack { CloseButton(action: onClose); Spacer() }
                 .padding(.horizontal, Theme.Spacing.xs)
+                .background(Theme.background.ignoresSafeArea(edges: .top))
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: Theme.Spacing.xxs) {

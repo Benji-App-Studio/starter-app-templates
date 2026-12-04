@@ -6,18 +6,27 @@ struct PlanRow: View {
     let isLocked: Bool
     let action: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var stacked: Bool { typeSize.isAccessibilitySize }
+
     var body: some View {
+        let layout = stacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
-                Text(plan.id)
-                    .font(Theme.Typeface.title2)
-                    .foregroundStyle(isSelected ? Theme.accent : Theme.ink)
-                    .frame(width: 64, alignment: .leading)
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    Text("\(plan.fastHours)h fast · \(plan.eatHours)h eating")
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.ink)
-                    Text(plan.note).font(Theme.Typeface.caption).foregroundStyle(Theme.muted)
+                layout {
+                    Text(plan.id)
+                        .font(Theme.Typeface.title2)
+                        .foregroundStyle(isSelected ? Theme.accent : Theme.ink)
+                        .frame(width: stacked ? nil : 64, alignment: .leading)
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                        Text("\(plan.fastHours)h fast · \(plan.eatHours)h eating")
+                            .font(Theme.Typeface.headline)
+                            .foregroundStyle(Theme.ink)
+                        Text(plan.note).font(Theme.Typeface.caption).foregroundStyle(Theme.muted)
+                    }
                 }
                 Spacer(minLength: Theme.Spacing.xs)
                 if isLocked {

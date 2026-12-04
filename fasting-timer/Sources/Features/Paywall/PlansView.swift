@@ -65,6 +65,7 @@ struct PlansView: View {
                 Spacer()
             }
             .padding(.horizontal, Theme.Spacing.xs)
+            .background(Theme.background.ignoresSafeArea(edges: .top))
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: Theme.Spacing.xxs) {

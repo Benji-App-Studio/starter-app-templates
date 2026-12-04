@@ -93,6 +93,7 @@
 		6242B7A9896887436D94677C /* BulletLabelStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0E896694EA6104110D13E6 /* BulletLabelStyle.swift */; };
 		654026A37C3E0047544A729E /* Totals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E4641BDF4BBED3DD6E8F794 /* Totals.swift */; };
 		65A8D9ACD4DD2C0711812061 /* CompareCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = B299ED89E11D246DE3879D3F /* CompareCards.swift */; };
+		67062161363CD25162294920 /* DateRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71670E1EE6E681EA97A80259 /* DateRow.swift */; };
 		6771F32C21254D069D1BB639 /* FastPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E64D5F47657122C30E21C3A /* FastPlanView.swift */; };
 		677C1BD4148E22062C6364A9 /* CloseButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4DE424F8F15103E03EA0CD0 /* CloseButton.swift */; };
 		6C28389E55A8E615CAD9D7F7 /* OnboardingText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DDEDDEBF77E5BD6A262455F /* OnboardingText.swift */; };
@@ -275,6 +276,7 @@
 		6FCCECF35E70D7D26E5F6D98 /* InviteCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InviteCodeView.swift; sourceTree = "<group>"; };
 		70EB585997E02EF6FD8F82C7 /* FastFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastFormat.swift; sourceTree = "<group>"; };
 		70ECED99C47DC8D44B9D5986 /* EditProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileView.swift; sourceTree = "<group>"; };
+		71670E1EE6E681EA97A80259 /* DateRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateRow.swift; sourceTree = "<group>"; };
 		71DEB475DCA222B95B71EF4A /* Color+Appearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Appearance.swift"; sourceTree = "<group>"; };
 		729870E1E723A4A575D89605 /* DailyScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyScore.swift; sourceTree = "<group>"; };
 		735A362AABDBCC4856D1612C /* ResultsCurveVisual.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsCurveVisual.swift; sourceTree = "<group>"; };
@@ -671,6 +673,7 @@
 			children = (
 				10D743A5B0FB9D75E65C3E74 /* Achievements.swift */,
 				5F84FF04ED6FA3AB485A3E47 /* AppHeader.swift */,
+				71670E1EE6E681EA97A80259 /* DateRow.swift */,
 				5B9E4BA21046185793A37EDF /* DayLogs.swift */,
 				4BF2203899AB3ADAA5A960BE /* Optional+IsPresent.swift */,
 				6AA2621F65E3F7D8867A62C9 /* SheetHeader.swift */,
@@ -902,6 +905,7 @@
 				FB4A504F90862AFF1D8C2037 /* DailyPlanCard.swift in Sources */,
 				8EE2593246041A53494922E8 /* DailyScore.swift in Sources */,
 				B46394A05E10FE6B809B8829 /* DailyTask.swift in Sources */,
+				67062161363CD25162294920 /* DateRow.swift in Sources */,
 				0B89C38B345E82AE39516694 /* DayHours.swift in Sources */,
 				1FBBF8D89265C294CA6BC14F /* DayLog.swift in Sources */,
 				4D395C36859ECD531D6D6AD3 /* DayLogs.swift in Sources */,

@@ -28,7 +28,6 @@ struct PaywallFlow: View {
         .transition(Motion.stepTransition(reduceMotion: reduceMotion))
         .animation(Motion.screen, value: step)
         .background(Theme.background.ignoresSafeArea())
-        .statusBarScrim()
     }
 
     private func go(_ next: PaywallStep) {

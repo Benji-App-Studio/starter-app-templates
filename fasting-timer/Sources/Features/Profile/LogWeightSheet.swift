@@ -30,9 +30,7 @@ struct LogWeightSheet: View {
             .pickerStyle(.wheel)
             .frame(height: Theme.Size.wheel)
             .card(padding: Theme.Spacing.xs)
-            DatePicker("Date", selection: $date, in: ...Date.now, displayedComponents: .date)
-                .font(Theme.Typeface.headline)
-                .card()
+            DateRow(title: "Date", selection: $date, latest: .now)
             Spacer()
             PrimaryButton(title: "Save", action: save)
         }
