@@ -1,15 +1,17 @@
 import SwiftUI
 
-/// The hard paywall: no close button and no way past it except a purchase or a restore.
+/// The soft paywall, shown once after onboarding and again from any Pro feature or Settings.
 /// With a RevenueCat key and `PaywallConfig.style == .revenueCat`, the dashboard paywall is shown.
 struct PaywallView: View {
+    let onClose: () -> Void
+
     @Environment(PurchaseStore.self) private var store
 
     var body: some View {
         if store.showsDashboardPaywall {
-            DashboardPaywall()
+            DashboardPaywall(onClose: onClose)
         } else {
-            CustomPaywall()
+            CustomPaywall(onClose: onClose)
         }
     }
 }

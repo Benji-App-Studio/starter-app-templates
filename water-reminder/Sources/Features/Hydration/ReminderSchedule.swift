@@ -1,30 +1,42 @@
 import Foundation
 
-/// Every reminder time between the first and the last, at the chosen interval.
+/// Every reminder time between the first and the last, at the chosen interval, on the chosen days.
 struct ReminderSchedule: Hashable {
-    let startHour: Int
-    let endHour: Int
-    let intervalMinutes: Int
+    let start: Int
+    let end: Int
+    let interval: Int
+    let days: Set<Int>
+    let smart: Bool
 
-    var slots: [DateComponents] {
-        guard intervalMinutes > 0, endHour >= startHour else { return [] }
-        return stride(from: startHour * 60, through: endHour * 60, by: intervalMinutes).map { minutes in
-            DateComponents(hour: minutes / 60, minute: minutes % 60)
+    /// Minutes after midnight of each reminder in a day.
+    var minutes: [Int] {
+        guard interval > 0, end >= start else { return [] }
+        return Array(stride(from: start, through: end, by: interval))
+    }
+
+    /// "From 8:00 AM until 10:00 PM".
+    var windowText: String {
+        "From \(Self.timeText(start)) until \(Self.timeText(end))"
+    }
+
+    var intervalText: String {
+        Self.intervalText(interval)
+    }
+
+    static func intervalText(_ minutes: Int) -> String {
+        let hours = minutes / 60
+        let rest = minutes % 60
+        switch (hours, rest) {
+        case (0, _): return "\(rest) min"
+        case (_, 0): return hours == 1 ? "1 hour" : "\(hours) hours"
+        default: return "\(hours) h \(rest) min"
         }
     }
 
-    /// "8 reminders a day".
-    var countText: String {
-        slots.count == 1 ? "1 reminder a day" : "\(slots.count) reminders a day"
-    }
-
-    /// "8:00 to 22:00", in the phone's own clock style.
-    var windowText: String {
-        "\(Self.hourText(startHour)) to \(Self.hourText(endHour))"
-    }
-
-    static func hourText(_ hour: Int) -> String {
-        let date = Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: .now) ?? .now
+    static func timeText(_ minutes: Int) -> String {
+        let date = Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: .now) ?? .now
         return date.formatted(date: .omitted, time: .shortened)
     }
+
+    static func hourText(_ hour: Int) -> String { timeText(hour * 60) }
 }

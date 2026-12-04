@@ -1,7 +1,7 @@
 # Notes for AI coding agents
 
-Sipwell, a water reminder. Native SwiftUI app: iOS 26, Swift 6 with MainActor default isolation,
-SwiftData, UserNotifications, StoreKit via RevenueCat. Read `README.md`, then
+Sipwell, a water tracker with characters. Native SwiftUI app: iOS 26, Swift 6 with MainActor
+default isolation, SwiftData, UserNotifications, StoreKit via RevenueCat. Read `README.md`, then
 `../DESIGN-SWIFT.md` if this app lives in the templates repo (its "Sipwell" entry is this app's design
 direction).
 
@@ -9,7 +9,7 @@ direction).
 
 ```bash
 scripts/check.sh                 # type-check every Swift file; must pass before you finish
-xcodegen generate                # only after editing project.yml (targets, packages, Info.plist keys)
+xcodegen generate                # after adding or removing files, or editing project.yml
 ```
 
 Do not boot simulators from scripts. The owner runs the app.
@@ -19,32 +19,33 @@ Do not boot simulators from scripts. The owner runs the app.
 - `Config/App.xcconfig` is the one setup file: name, bundle id, version, team, support email, Terms
   and Privacy links, light and dark accent. `Sources/Config/AppConfig.swift` reads it through
   Info.plist; never hard-code those values in Swift (copy says the app name through `AppConfig.name`).
-- `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans, cup
-  sizes, reminder wording and choices, the amount sheet's limits and messages (`AmountLimits`).
-- `Sources/Theme/` is the only place for colors, spacing, sizes, the glass's proportions, the wave,
-  type and motion.
-- `Sources/Features/Glass/` is the signature: the glass drawn with `Canvas` in a `TimelineView`.
-- `Sources/Features/Hydration/` is the logic: the goal maths (`GoalMath`, `GoalBreakdown`), units
-  (`Volume`), days (`DayKey`), preferences (`HydrationSettings`), the drink log with undo
-  (`DrinkLog`), stats, reminders, and the debug sample data.
-- `Sources/Features/Shelf/` is the cup shelf in the tab bar's accessory and the amount sheet.
-- `Sources/Features/Reminders/` is the reminder pre-prompt (`ReminderPromptSheet`) and its example
-  reminder. `Reminders.requestPermission()` is called only from that sheet's "Allow notifications".
+- `Sources/Config/` is the content a non-coder edits: the 20 drinks (`BeverageCatalog`), the 20
+  characters (`CritterCatalog`), the four challenges (`ChallengeCatalog`), the 20 tips (`TipCatalog`),
+  paywall copy and plans (`PaywallConfig`), reminder wording (`ReminderConfig`), quiz answers.
+- `Sources/Theme/` is the only place for colors, spacing, sizes, type and motion (`Motion`).
+  Haptics go through `View.haptic(_:trigger:enabled:)` so Settings › Haptics can silence them.
+- `Sources/Data/` holds the SwiftData models: `Drink` (copies the beverage's name, colour and
+  hydration when logged), `Beverage` (seeded from the catalog, editable), `DayGoal`.
+- `Sources/State/` holds `AppModel` (what the root routes on, quiz answers, entitlement) and
+  `Rewards` (characters collected, the active one, the running challenge, tips read).
+- `Sources/Features/Critters/` is the signature: `CritterFill` masks the character's artwork and
+  stacks the day's drinks inside it as colour bands, with one gentle ripple (`BandStack`).
+- `Sources/Features/Hydration/` is the logic: goal maths, units, days, preferences, the drink log,
+  streaks, reminders (smart skipping after a recent drink), and the debug sample data.
 - `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
-- `Sources/State/AppModel.swift` holds what the root view routes on. Drinks and per-day goals live
-  in SwiftData (`Data/`); hydration preferences in UserDefaults.
-- `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
+- `RootView` decides onboarding → paywall (once) → Home. Home is one `NavigationStack` that pushes
+  Settings and History; everything else is a sheet routed through `HomeSheet`.
 
 ## Rules
 
-- Modern SwiftUI only: `foregroundStyle`, `Tab`, `@Observable`, no `AnyView`, no `DispatchQueue`,
-  no `Binding(get:set:)` in bodies. One type per file, folders by feature.
-- Motion has no bounce: use the curves in `Theme/Motion.swift` (`smooth`), respect Reduce Motion.
-  The glass's `TimelineView` is the app's one ambient loop; do not add another.
-- Keep the onboarding question ids (`weight`, `activity`, `climate`) and their option ids; `GoalMath`
-  reads them.
-- Never show the system notification prompt cold. Turn reminders on through `ReminderToggle`
-  (or present `ReminderPromptSheet` for the mode `Reminders.access()` implies), so the app's own
-  explanation, or the denied state with Open Settings, always comes first.
-- The paywall stays hard: no close button, no skip.
+- Modern SwiftUI only: `foregroundStyle`, `@Observable`, no `AnyView`, no `DispatchQueue`,
+  no `Binding(get:set:)`. One type per file, folders by feature.
+- Motion has no bounce: use the tokens in `Theme/Motion.swift`, respect Reduce Motion and the
+  Animations switch. One ambient loop per screen at most.
+- The paywall is soft: closable with X. Pro gates drinks beyond the four free ones, characters past
+  the fourth, challenges, tips beyond today's three, and creating drinks.
+- Never show the system notification prompt cold: only the reminders onboarding step, the
+  Reminders switch in Settings and the paywall's "Send me a note before the trial ends" switch
+  (asks after a trial starts) ask.
+- Characters and art are our own (Sume generations). Never add another app's mascot, logo or art.
 - No TODO comments, placeholder text or unused code in finished work.

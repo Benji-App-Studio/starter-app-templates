@@ -4,28 +4,19 @@ import Foundation
 struct Plan: Identifiable, Hashable {
     let id: PlanID
     let title: String
-    /// Localized price, e.g. "$39.99".
+    /// Localized price, e.g. "$9.99".
     let displayPrice: String
     let price: Decimal
-    let period: String
     let trialDays: Int?
     let currencyCode: String
 
-    /// Price per week, so a yearly plan can be compared with the weekly one.
-    var pricePerWeek: Decimal {
-        switch id {
-        case .weekly: price
-        case .yearly: price / 52
-        }
+    /// The yearly price shown struck through: as if the saving in `PaywallConfig` did not apply.
+    var displayCompareAtPrice: String {
+        let full = price / Decimal(100 - PaywallConfig.yearlySavingPercent) * 100
+        return full.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
     }
 
-    var displayPricePerWeek: String {
-        pricePerWeek.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
-    }
-
-    /// A stand-in row with the configured shape, shown redacted while real prices load.
     static func placeholder(for config: PlanConfig) -> Plan {
-        Plan(id: config.id, title: config.title, displayPrice: "$00.00", price: 0,
-             period: config.period, trialDays: nil, currencyCode: "USD")
+        Plan(id: config.id, title: config.title, displayPrice: "$00.00", price: 0, trialDays: config.trialDays, currencyCode: "USD")
     }
 }
