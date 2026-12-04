@@ -5,6 +5,8 @@ struct ScoreGauge: View {
     let score: Int
 
     private let sweep = 0.75
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown = false
 
     var body: some View {
         ZStack {
@@ -13,7 +15,7 @@ struct ScoreGauge: View {
                 .stroke(Theme.track, style: StrokeStyle(lineWidth: Theme.Stroke.ring, lineCap: .round))
                 .rotationEffect(.degrees(135))
             Circle()
-                .trim(from: 0, to: sweep * Double(score) / 100)
+                .trim(from: 0, to: shown ? sweep * Double(score) / 100 : 0)
                 .stroke(AngularGradient(colors: [Theme.apricot, Theme.accent], center: .center, startAngle: .degrees(0), endAngle: .degrees(270)),
                         style: StrokeStyle(lineWidth: Theme.Stroke.ring, lineCap: .round))
                 .rotationEffect(.degrees(135))
@@ -27,6 +29,10 @@ struct ScoreGauge: View {
         }
         .frame(width: Theme.Size.gauge, height: Theme.Size.gauge)
         .animation(Motion.value, value: score)
+        .onAppear {
+            // The focal motion on Score: the arc fills to today's value. Reduce Motion shows it filled.
+            withAnimation(Motion.animation(Motion.value, reduceMotion: reduceMotion)) { shown = true }
+        }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Today's score")
         .accessibilityValue("\(score) of 100")

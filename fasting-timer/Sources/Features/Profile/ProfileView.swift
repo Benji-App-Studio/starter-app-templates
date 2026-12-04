@@ -13,6 +13,7 @@ struct ProfileView: View {
     @State private var showsLog = false
     @State private var showsStats = false
     @State private var pendingDelete: WeightEntry?
+    @State private var deletes = 0
 
     private var achievements: Achievements { Achievements(fasts: fasts, logs: logs, meals: meals, profile: model.profile) }
 
@@ -59,12 +60,15 @@ struct ProfileView: View {
             .scrollIndicators(.hidden)
             .background(Theme.background)
             .toolbarVisibility(.hidden, for: .navigationBar)
+            .sensoryFeedback(.impact(weight: .medium), trigger: deletes)
+            .animation(Motion.quick, value: weights.count)
             .sheet(isPresented: $showsLog) { LogWeightSheet() }
             .sheet(isPresented: $showsStats) { StatsSheet() }
             .confirmationDialog("Delete this weigh-in?", isPresented: deleteConfirmation, titleVisibility: .visible, presenting: pendingDelete) { entry in
                 Button("Delete", role: .destructive) {
                     context.delete(entry)
                     try? context.save()
+                    deletes += 1
                 }
             }
         }

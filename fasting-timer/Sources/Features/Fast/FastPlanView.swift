@@ -8,6 +8,7 @@ struct FastPlanView: View {
     @Environment(FastingPreferences.self) private var preferences
     @Query(filter: #Predicate<Fast> { $0.endedAt == nil }) private var running: [Fast]
     @State private var startTime = Date.now
+    @State private var lockedTaps = 0
 
     var body: some View {
         ScrollView {
@@ -39,6 +40,7 @@ struct FastPlanView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
         .sensoryFeedback(.selection, trigger: preferences.protocolID)
+        .sensoryFeedback(.warning, trigger: lockedTaps)
         .onAppear { startTime = FastCalendar.time(hour: preferences.startHour, minute: preferences.startMinute) }
         .onChange(of: startTime) { _, value in
             let calendar = Calendar.current
@@ -51,6 +53,7 @@ struct FastPlanView: View {
 
     private func select(_ plan: FastingProtocol) {
         guard plan.isFree || model.entitled else {
+            lockedTaps += 1
             model.presentPaywall()
             return
         }

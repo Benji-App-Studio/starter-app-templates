@@ -10,6 +10,7 @@ struct LogWeightSheet: View {
     @State private var whole = 70
     @State private var tenth = 0
     @State private var date = Date.now
+    @State private var saves = 0
 
     private var metric: Bool { model.profile.usesMetric }
 
@@ -38,6 +39,7 @@ struct LogWeightSheet: View {
         .padding(Theme.Spacing.gutter)
         .background(Theme.background)
         .presentationDetents([.large])
+        .sensoryFeedback(.success, trigger: saves)
         .onAppear {
             let latest = weights.first?.kilograms ?? model.profile.startWeightKg
             let display = (Units.weightValue(latest, metric: metric) * 10).rounded() / 10
@@ -50,6 +52,7 @@ struct LogWeightSheet: View {
         let display = Double(whole) + Double(tenth) / 10
         context.insert(WeightEntry(date: date, kilograms: Units.kilograms(fromDisplay: display, metric: metric)))
         try? context.save()
+        saves += 1
         dismiss()
     }
 }

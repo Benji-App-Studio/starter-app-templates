@@ -8,6 +8,7 @@ struct MealsView: View {
     @State private var adding: MealSlot?
     @State private var opened: MealEntry?
     @State private var path: [Recipe] = []
+    @State private var lockedTaps = 0
 
     private var today: [MealEntry] {
         let day = FastCalendar.dayNumber(.now)
@@ -50,6 +51,7 @@ struct MealsView: View {
             .scrollIndicators(.hidden)
             .background(Theme.background)
             .toolbarVisibility(.hidden, for: .navigationBar)
+            .sensoryFeedback(.warning, trigger: lockedTaps)
             .navigationDestination(for: Recipe.self) { RecipeDetailView(recipe: $0) }
             .sheet(item: $adding) { AddMealSheet(slot: $0) }
             .sheet(item: $opened) { MealDetailSheet(meal: $0) }
@@ -58,6 +60,7 @@ struct MealsView: View {
 
     private func open(_ recipe: Recipe, locked: Bool) {
         if locked {
+            lockedTaps += 1
             model.presentPaywall(.plans)
         } else {
             path.append(recipe)
