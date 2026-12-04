@@ -11,6 +11,16 @@ struct WelcomeStep: View {
     @State private var notice: Notice?
 
     var body: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                content.frame(minHeight: proxy.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .noticeAlert($notice)
+    }
+
+    private var content: some View {
         VStack(spacing: Theme.Spacing.xl) {
             Spacer(minLength: Theme.Spacing.section)
             Mascot(pose: .welcome, size: Theme.Size.heroArt)
@@ -35,7 +45,6 @@ struct WelcomeStep: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.xs)
         }
-        .noticeAlert($notice)
     }
 
     private func restore() {

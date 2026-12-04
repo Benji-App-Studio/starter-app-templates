@@ -10,6 +10,7 @@ struct WeightStep: View {
     @Environment(AppModel.self) private var model
     @State private var whole = 70
     @State private var tenth = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var profile: Profile { model.profile }
     private var metric: Bool { profile.usesMetric }
@@ -53,10 +54,13 @@ struct WeightStep: View {
         let bmi = BodyMath.bmi(weightKg: profile.startWeightKg, heightCm: profile.heightCm)
         let band = BodyMath.bmiBand(bmi)
         return VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            HStack {
+            let header = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xs))
+                : AnyLayout(HStackLayout())
+            header {
                 Text("Your BMI: \(bmi.formatted(.number.precision(.fractionLength(1))))")
                     .font(Theme.Typeface.headline)
-                Spacer()
+                if !typeSize.isAccessibilitySize { Spacer() }
                 Text(band.title)
                     .font(Theme.Typeface.badge)
                     .padding(.horizontal, Theme.Spacing.xs)

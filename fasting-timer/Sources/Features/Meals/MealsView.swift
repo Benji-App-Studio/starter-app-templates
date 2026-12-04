@@ -51,6 +51,7 @@ struct MealsView: View {
             .scrollIndicators(.hidden)
             .background(Theme.background)
             .toolbarVisibility(.hidden, for: .navigationBar)
+            .statusBarScrim()
             .sensoryFeedback(.warning, trigger: lockedTaps)
             .navigationDestination(for: Recipe.self) { RecipeDetailView(recipe: $0) }
             .sheet(item: $adding) { AddMealSheet(slot: $0) }

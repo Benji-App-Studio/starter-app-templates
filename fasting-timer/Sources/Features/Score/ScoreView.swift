@@ -43,6 +43,7 @@ struct ScoreView: View {
             .scrollIndicators(.hidden)
             .background(Theme.background)
             .toolbarVisibility(.hidden, for: .navigationBar)
+            .statusBarScrim()
             .sheet(isPresented: $showsStats) { StatsSheet() }
         }
     }

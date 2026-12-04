@@ -37,10 +37,17 @@ struct PlanConfirmSheet: View {
     }
 
     private func row(_ title: String, _ value: String, bold: Bool = false) -> some View {
-        HStack {
-            Text(title)
-            Spacer()
-            Text(value)
+        ViewThatFits(in: .horizontal) {
+            HStack {
+                Text(title)
+                Spacer()
+                Text(value)
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                Text(title)
+                Text(value)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .font(bold ? Theme.Typeface.headline : Theme.Typeface.callout)
         .foregroundStyle(Theme.ink)

@@ -74,6 +74,7 @@ struct TodayView: View {
             .scrollIndicators(.hidden)
             .background(Theme.background)
             .toolbarVisibility(.hidden, for: .navigationBar)
+            .statusBarScrim()
             .sheet(item: $tracker) { sheet in
                 switch sheet {
                 case .water: WaterSheet()

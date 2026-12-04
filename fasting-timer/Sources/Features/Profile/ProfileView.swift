@@ -61,6 +61,7 @@ struct ProfileView: View {
             .scrollIndicators(.hidden)
             .background(Theme.background)
             .toolbarVisibility(.hidden, for: .navigationBar)
+            .statusBarScrim()
             .sensoryFeedback(.impact(weight: .medium), trigger: deletes)
             .animation(Motion.quick, value: weights.count)
             .sheet(isPresented: $showsLog) { LogWeightSheet() }

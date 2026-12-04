@@ -4,17 +4,22 @@ import SwiftUI
 struct OfferCountdown: View {
     let deadline: Date
     var compact = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
             let remaining = max(0, deadline.timeIntervalSince(context.date))
-            HStack(spacing: Theme.Spacing.xs) {
+            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: Theme.Spacing.xxs))
+                : AnyLayout(HStackLayout(spacing: Theme.Spacing.xs))
+            layout {
                 if !compact {
                     Text("Offer ends in").font(Theme.Typeface.callout).foregroundStyle(Theme.muted)
                 }
                 Text(Self.format(remaining))
                     .font((compact ? Theme.Typeface.headline : Theme.Typeface.stat).monospacedDigit())
                     .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
                     .contentTransition(.numericText(countsDown: true))
                     .animation(Motion.tick, value: Int(remaining))
             }

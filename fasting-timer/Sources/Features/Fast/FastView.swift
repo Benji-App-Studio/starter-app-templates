@@ -75,6 +75,7 @@ struct FastView: View {
             .scrollIndicators(.hidden)
             .background(Theme.background)
             .toolbarVisibility(.hidden, for: .navigationBar)
+            .statusBarScrim()
             .confirmationDialog("End your fast?", isPresented: $confirmsEnd, titleVisibility: .visible) {
                 Button("End fast", role: .destructive, action: end)
             } message: {

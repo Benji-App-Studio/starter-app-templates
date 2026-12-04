@@ -28,6 +28,8 @@ struct OnboardingView: View {
         VStack(spacing: 0) {
             if showsHeader {
                 OnboardingHeader(progress: Double(index) / Double(steps.count - 1), onBack: back)
+                    .background(background)
+                    .zIndex(1)
                     .transition(.opacity)
             }
             OnboardingStepView(step: step, profile: profile, onNext: next)
