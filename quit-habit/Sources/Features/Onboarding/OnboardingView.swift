@@ -10,7 +10,9 @@ struct OnboardingView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            OnboardingTopBar(flow: flow)
+            if flow.step.allowsBack {
+                OnboardingTopBar(flow: flow)
+            }
             OnboardingPage(flow: flow, finish: finish)
                 .id(flow.step)
                 .transition(Motion.transition(reduceMotion: reduceMotion))

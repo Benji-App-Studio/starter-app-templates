@@ -26,6 +26,8 @@ enum Theme {
     /// Sunshine: the daily check-in pill, week dots, statistics.
     static let sun = Color(light: 0xFFC93C, dark: 0xFFD25E)
     static let onSun = Color(light: 0x3A2A00, dark: 0x2A1E00)
+    /// Sunshine as title text on the page: deep amber in light mode for 4.5:1, the sun itself in dark.
+    static let sunInk = Color(light: 0x8A5A00, dark: 0xFFD25E)
     static let sunWash = sun.opacity(0.22)
     /// Coral: challenges and the "I feel like smoking" button's partner tiles.
     static let coral = Color(light: 0xE8624C, dark: 0xFF8D78)

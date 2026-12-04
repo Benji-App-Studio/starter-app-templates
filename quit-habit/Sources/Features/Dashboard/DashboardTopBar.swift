@@ -13,7 +13,7 @@ struct DashboardTopBar: View {
                     SnapshotReader(tick: .seconds(30)) { _, snapshot in
                         AvatarView(style: model.avatar, size: Theme.Size.avatar)
                             .overlay(alignment: .bottomTrailing) {
-                                LevelBadge(level: GoalBook.level(in: snapshot))
+                                LevelBadge(level: GoalBook.level(in: snapshot, earned: model.seenGoals))
                             }
                     }
                 }

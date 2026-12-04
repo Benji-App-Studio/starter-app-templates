@@ -10,7 +10,7 @@ struct CheckInHistoryView: View {
     @State private var tab: HistoryTab = .emotions
 
     var body: some View {
-        FlowPage(title: "My check-ins", accent: Theme.onSun, leading: .close, onLeading: router.close, buttonTitle: nil) {
+        FlowPage(title: "My check-ins", accent: Theme.sunInk, leading: .close, onLeading: router.close, buttonTitle: nil) {
             Picker("Period", selection: $range) {
                 ForEach(HistoryRange.allCases) { Text($0.title).tag($0) }
             }

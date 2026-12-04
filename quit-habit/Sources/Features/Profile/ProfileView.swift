@@ -20,7 +20,7 @@ struct ProfileView: View {
                             Text(model.profile.displayName)
                                 .font(Theme.Typeface.title)
                                 .foregroundStyle(Theme.ink)
-                            Label("Level \(GoalBook.level(in: snapshot)) · \(GoalBook.points(in: snapshot)) points", systemImage: "bolt.fill")
+                            Label("Level \(GoalBook.level(in: snapshot, earned: model.seenGoals)) · \(GoalBook.points(in: snapshot, earned: model.seenGoals)) points", systemImage: "bolt.fill")
                                 .font(Theme.Typeface.labelStrong)
                                 .foregroundStyle(Theme.secondary)
                             HStack(spacing: Theme.Spacing.sm) {

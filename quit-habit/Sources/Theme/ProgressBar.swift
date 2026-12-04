@@ -12,9 +12,11 @@ struct ProgressBar: View {
             .fill(Theme.sunken)
             .frame(height: height)
             .overlay(alignment: .leading) {
-                Capsule()
-                    .fill(tint)
-                    .containerRelativeFrame(.horizontal) { width, _ in width * min(1, max(0, value)) }
+                GeometryReader { proxy in
+                    Capsule()
+                        .fill(tint)
+                        .frame(width: proxy.size.width * min(1, max(0, value)))
+                }
             }
             .clipShape(.capsule)
             .animation(Motion.reduced(Motion.fill, reduceMotion: reduceMotion), value: value)

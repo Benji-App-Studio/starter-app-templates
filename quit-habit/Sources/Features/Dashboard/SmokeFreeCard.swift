@@ -16,7 +16,9 @@ struct SmokeFreeCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Metric.smokeFree.title)
+        .accessibilityValue(Duration.seconds(Int(elapsed) / 60 * 60).formatted(.units(allowed: [.days, .hours, .minutes], width: .wide)))
     }
 
     @ViewBuilder private var units: some View {

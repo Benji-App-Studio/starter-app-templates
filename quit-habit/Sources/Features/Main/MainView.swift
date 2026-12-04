@@ -11,17 +11,23 @@ struct MainView: View {
     @State private var celebration: Celebration?
 
     var body: some View {
-        ZStack {
-            ForEach(MainTab.allCases) { item in
-                tabContent(item)
-                    .opacity(tab == item ? 1 : 0)
-                    .allowsHitTesting(tab == item)
-                    .accessibilityHidden(tab != item)
+        // A real layout row, not a safe-area inset: pushed pages and their pinned buttons inside each
+        // tab's NavigationStack then sit above the bar instead of under it.
+        VStack(spacing: 0) {
+            tabContent(tab)
+                .id(tab)
+                .transition(.opacity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            if let undo = router.pendingUndo {
+                UndoBar(undo: undo)
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.vertical, Theme.Spacing.xs)
+                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
             }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
             MainTabBar(selection: $tab, onPlus: openActions)
         }
+        .ignoresSafeArea(.keyboard, edges: .bottom)
+        .animation(Motion.reduced(Motion.reveal, reduceMotion: reduceMotion), value: router.pendingUndo)
         .background(Theme.background)
         .background { GoalWatcher() }
         .environment(router)
@@ -39,6 +45,7 @@ struct MainView: View {
         .onAppear(perform: showNextCelebration)
         .animation(Motion.reduced(Motion.quick, reduceMotion: reduceMotion), value: tab)
         .sensoryFeedback(.selection, trigger: tab)
+        .sensoryFeedback(.warning, trigger: router.pendingUndo) { _, new in new != nil }
         .sensoryFeedback(.impact(weight: .light), trigger: router.sheet) { _, new in new != nil }
     }
 

@@ -15,11 +15,12 @@ nonisolated enum GoalBook {
             .max { $0.progress(in: snapshot) < $1.progress(in: snapshot) }
     }
 
-    static func points(in snapshot: ProgressSnapshot) -> Int {
-        reached(in: snapshot).count * ProgramConfig.pointsPerGoal
+    /// Points are kept once earned: a restarted counter un-reaches time goals but never takes points back.
+    static func points(in snapshot: ProgressSnapshot, earned: Set<String>) -> Int {
+        earned.union(reached(in: snapshot).map(\.id)).count * ProgramConfig.pointsPerGoal
     }
 
-    static func level(in snapshot: ProgressSnapshot) -> Int {
-        points(in: snapshot) / ProgramConfig.pointsPerLevel + 1
+    static func level(in snapshot: ProgressSnapshot, earned: Set<String>) -> Int {
+        points(in: snapshot, earned: earned) / ProgramConfig.pointsPerLevel + 1
     }
 }

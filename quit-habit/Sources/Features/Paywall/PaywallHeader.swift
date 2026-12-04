@@ -6,7 +6,7 @@ struct PaywallHeader: View {
             Art.paywallHero.image
                 .resizable()
                 .scaledToFit()
-                .frame(maxWidth: Theme.Size.hero, maxHeight: Theme.Size.hero * 0.8)
+                .frame(maxWidth: Theme.Size.hero, maxHeight: Theme.Size.exploreCard)
             VStack(spacing: Theme.Spacing.xs) {
                 Text(PaywallConfig.headline)
                     .font(Theme.Typeface.display)

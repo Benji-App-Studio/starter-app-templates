@@ -31,20 +31,20 @@ struct CheckInFlow: View {
     @ViewBuilder private var page: some View {
         switch step {
         case .emotion:
-            FlowPage(title: "Today…", accent: Theme.onSun, leading: .close, onLeading: router.close,
+            FlowPage(title: "Today…", accent: Theme.sunInk, leading: .close, onLeading: router.close,
                      canContinue: emotion != nil || indifferent, onContinue: { go(emotion == nil ? .because : .details) }) {
                 FlowQuestion(text: "What is your main emotion?")
                 EmotionRing(selection: $emotion, indifferent: $indifferent)
             }
         case .details:
-            FlowPage(title: "More precisely…", accent: Theme.onSun, onLeading: back, onContinue: { go(.because) }) {
+            FlowPage(title: "More precisely…", accent: Theme.sunInk, onLeading: back, onContinue: { go(.because) }) {
                 Text("Pick up to \(CheckInEmotion.maxDetails).")
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.secondary)
                 ChipPicker(options: emotion?.details ?? [], selection: $details, limit: CheckInEmotion.maxDetails)
             }
         case .because:
-            FlowPage(title: "Because…", accent: Theme.onSun, onLeading: back, onContinue: { go(.confidence) }) {
+            FlowPage(title: "Because…", accent: Theme.sunInk, onLeading: back, onContinue: { go(.confidence) }) {
                 TextField("A few words, if you like", text: $because, axis: .vertical)
                     .lineLimit(2...5)
                     .font(Theme.Typeface.body)
@@ -52,13 +52,13 @@ struct CheckInFlow: View {
                 SuggestionChips(options: CheckInEmotion.becauseSuggestions, text: $because)
             }
         case .confidence:
-            FlowPage(title: "My confidence", accent: Theme.onSun, onLeading: back,
+            FlowPage(title: "My confidence", accent: Theme.sunInk, onLeading: back,
                      canContinue: confidence != nil || prefersNot, onContinue: { go(.summary) }) {
                 FlowQuestion(text: "How confident are you about staying smoke-free today?")
                 ConfidencePicker(selection: $confidence, prefersNot: $prefersNot)
             }
         case .summary:
-            FlowPage(title: "Summary", accent: Theme.onSun, onLeading: back, buttonTitle: "Save", onContinue: save) {
+            FlowPage(title: "Summary", accent: Theme.sunInk, onLeading: back, buttonTitle: "Save", onContinue: save) {
                 CheckInSummary(emotion: emotion, details: details, because: because, confidence: confidence)
             }
         case .reminder:
