@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// The one primary action on a screen: ink on paper in light, paper on ink in dark, so the mood
-/// colours stay the only colour on the page. Same height and place everywhere it appears.
+/// The one main action on a screen: a coral capsule at a fixed height.
 struct PrimaryButton: View {
     let title: String
     var isLoading = false
     var isEnabled = true
+    var color: Color = Theme.accent
     let action: () -> Void
 
     var body: some View {
@@ -13,27 +13,25 @@ struct PrimaryButton: View {
             ZStack {
                 Text(title)
                     .font(Theme.Typeface.headline)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
                     .padding(.horizontal, Theme.Spacing.md)
-                    .contentTransition(.opacity)
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {
-                    ProgressView()
-                        .tint(Theme.paper)
+                    ProgressView().tint(Theme.onAccent)
                 }
             }
             .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.primaryButton)
-            .foregroundStyle(Theme.paper)
-            .background(Theme.ink, in: .rect(cornerRadius: Theme.Radius.control))
+            .frame(minHeight: Theme.Size.primaryButton)
+            .foregroundStyle(Theme.onAccent)
+            .background(color, in: .capsule)
             .opacity(isEnabled ? 1 : Theme.Opacity.disabled)
+            .contentShape(.capsule)
         }
         .buttonStyle(PressStyle())
-        // The button's height never changes, so its label stops growing at the second accessibility size.
         .dynamicTypeSize(...Theme.Size.fixedControlType)
         .disabled(!isEnabled || isLoading)
         .animation(Motion.quick, value: isEnabled)
-        .animation(Motion.quick, value: title)
     }
 }

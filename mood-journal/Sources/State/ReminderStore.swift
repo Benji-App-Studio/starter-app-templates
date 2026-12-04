@@ -1,30 +1,33 @@
 import Observation
 import UserNotifications
 
-/// The optional daily reminder: one local notification at a chosen hour. Off until the person turns
-/// it on. The system permission prompt is never shown cold: `ReminderPermissionView` explains the
-/// reminder first, and only its "Allow notifications" button calls `requestAccess()`.
+/// The two local notifications: the optional daily check-in reminder, and the one-off reminder before
+/// a free trial ends. The system prompt is never shown cold: onboarding's notification step and the
+/// trial question explain first, and only their buttons call `requestAccess()`.
 @Observable
 final class ReminderStore {
     private(set) var isEnabled: Bool { didSet { defaults.set(isEnabled, forKey: Keys.enabled) } }
-    /// Nil until the person picks an hour; until then the onboarding answer decides.
-    private(set) var chosenHour: Int? { didSet { defaults.set(chosenHour, forKey: Keys.hour) } }
+    private(set) var hour: Int { didSet { defaults.set(hour, forKey: Keys.hour) } }
+    /// The date the trial reminder is set for, when one is pending.
+    private(set) var trialReminder: Date? { didSet { defaults.set(trialReminder, forKey: Keys.trial) } }
     /// Refreshed with `refreshAccess()` when Settings appears and when the app comes back from iOS Settings.
     private(set) var access = ReminderAccess.notAsked
 
     private let defaults: UserDefaults
     private let center = UNUserNotificationCenter.current()
-    private static let identifier = "daily-check-in"
+    private static let dailyID = "daily-check-in"
+    private static let trialID = "trial-ending"
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         isEnabled = defaults.bool(forKey: Keys.enabled)
-        chosenHour = defaults.object(forKey: Keys.hour) as? Int
+        hour = defaults.object(forKey: Keys.hour) as? Int ?? ReminderConfig.defaultHour
+        trialReminder = defaults.object(forKey: Keys.trial) as? Date
     }
 
-    /// The hour in use: the one picked in Settings, or the onboarding answer's hour.
-    func hour(answer: String?) -> Int {
-        chosenHour ?? JournalConfig.defaultReminderHour(forAnswer: answer)
+    /// The day the trial reminder falls on for a trial that starts on `start`.
+    static func trialReminderDate(trialDays: Int, from start: Date = .now) -> Date {
+        DayMath.add(days: max(trialDays - OnboardingConfig.reminderDaysBefore, 0), to: start)
     }
 
     /// Reads where permission stands without asking.
@@ -36,42 +39,67 @@ final class ReminderStore {
         }
     }
 
-    /// Shows the system prompt. Only the pre-prompt's "Allow notifications" calls this.
+    /// Shows the system prompt the first time; afterwards returns the current answer.
     func requestAccess() async -> Bool {
-        let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+        let granted = (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
         await refreshAccess()
         return granted
     }
 
-    /// Schedules the reminder at `hour` and turns it on. False when iOS would not take it.
+    /// Schedules the daily reminder at `hour` and turns it on. False when iOS would not take it.
     func turnOn(hour: Int) async -> Bool {
-        guard await schedule(hour: hour) else { return false }
-        chosenHour = hour
+        guard await scheduleDaily(hour: hour) else { return false }
+        self.hour = hour
         isEnabled = true
         return true
     }
 
     func disable() {
-        center.removePendingNotificationRequests(withIdentifiers: [Self.identifier])
+        center.removePendingNotificationRequests(withIdentifiers: [Self.dailyID])
         isEnabled = false
     }
 
     /// Saves the hour and reschedules when the reminder is on. False when rescheduling failed.
     func setHour(_ hour: Int) async -> Bool {
-        chosenHour = hour
+        self.hour = hour
         guard isEnabled else { return true }
-        return await schedule(hour: hour)
+        return await scheduleDaily(hour: hour)
     }
 
-    private func schedule(hour: Int) async -> Bool {
-        center.removePendingNotificationRequests(withIdentifiers: [Self.identifier])
+    /// Schedules the one-off reminder on `date` at the trial hour. False when iOS would not take it.
+    func scheduleTrialReminder(on date: Date) async -> Bool {
+        center.removePendingNotificationRequests(withIdentifiers: [Self.trialID])
         let content = UNMutableNotificationContent()
-        content.title = JournalConfig.reminderTitle
-        content.body = JournalConfig.reminderBody
-        let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: hour, minute: 0), repeats: true)
-        let request = UNNotificationRequest(identifier: Self.identifier, content: content, trigger: trigger)
+        content.title = ReminderConfig.trialTitle
+        content.body = ReminderConfig.trialBody
+        var components = DayMath.calendar.dateComponents([.year, .month, .day], from: date)
+        components.hour = ReminderConfig.trialHour
+        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
         do {
-            try await center.add(request)
+            try await center.add(UNNotificationRequest(identifier: Self.trialID, content: content, trigger: trigger))
+            trialReminder = date
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    /// Clears both notifications. Used by Delete all data.
+    func reset() {
+        center.removePendingNotificationRequests(withIdentifiers: [Self.dailyID, Self.trialID])
+        isEnabled = false
+        hour = ReminderConfig.defaultHour
+        trialReminder = nil
+    }
+
+    private func scheduleDaily(hour: Int) async -> Bool {
+        center.removePendingNotificationRequests(withIdentifiers: [Self.dailyID])
+        let content = UNMutableNotificationContent()
+        content.title = ReminderConfig.dailyTitle
+        content.body = ReminderConfig.dailyBody
+        let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: hour, minute: 0), repeats: true)
+        do {
+            try await center.add(UNNotificationRequest(identifier: Self.dailyID, content: content, trigger: trigger))
             return true
         } catch {
             return false
@@ -81,5 +109,6 @@ final class ReminderStore {
     private enum Keys {
         static let enabled = "reminder.enabled"
         static let hour = "reminder.hour"
+        static let trial = "reminder.trial"
     }
 }

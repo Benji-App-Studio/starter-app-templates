@@ -1,28 +1,33 @@
 import Foundation
 
-/// Streak math, matching the RN app.
-enum Streak {
-    /// Consecutive days ending today, or yesterday if today is not logged yet.
-    static func current(days: Set<String>, today: String) -> Int {
-        var cursor = days.contains(today) ? today : DayKey.adding(-1, to: today)
-        var streak = 0
-        while days.contains(cursor) {
-            streak += 1
-            cursor = DayKey.adding(-1, to: cursor)
-        }
-        return streak
-    }
+/// The streak counts days in a row with anything done: a mood card, a guided journal, a routine
+/// task or a finished test. Today not done yet does not break it until the day is over.
+struct Streak {
+    let current: Int
+    let best: Int
+    let activeDays: Set<Date>
 
-    /// Longest run of consecutive days in an ascending list.
-    static func longest(daysAscending: [String]) -> Int {
+    init(days: [Date], today: Date = .now) {
+        let set = Set(days.map(DayMath.start))
+        activeDays = set
+        var count = 0
+        var cursor = DayMath.start(today)
+        if !set.contains(cursor) { cursor = DayMath.add(days: -1, to: cursor) }
+        while set.contains(cursor) {
+            count += 1
+            cursor = DayMath.add(days: -1, to: cursor)
+        }
+        current = count
         var best = 0
         var run = 0
-        var previous: String?
-        for day in daysAscending {
-            run = previous.map { DayKey.adding(1, to: $0) == day } == true ? run + 1 : 1
+        var previous: Date?
+        for day in set.sorted() {
+            if let previous, DayMath.add(days: 1, to: previous) == day { run += 1 } else { run = 1 }
             best = max(best, run)
             previous = day
         }
-        return best
+        self.best = best
     }
+
+    func isActive(_ day: Date) -> Bool { activeDays.contains(DayMath.start(day)) }
 }

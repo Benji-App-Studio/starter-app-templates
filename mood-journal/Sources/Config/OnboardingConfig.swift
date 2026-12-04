@@ -1,43 +1,42 @@
 import Foundation
 
-/// The onboarding flow: welcome, two questions, then the journal built from the answers.
-/// Keep the question ids (`focus`, `checkInTime`) and their option ids: `JournalConfig` reads them
-/// for the daily prompt and the reminder hour.
+/// Every word of onboarding, in order. The swipe cards point at test ids in `TestCatalog`.
 enum OnboardingConfig {
-    static let steps: [OnboardingStep] = [
-        OnboardingStep(
-            id: "welcome",
-            title: "One honest minute a day",
-            body: "Slide to how you feel, name what shaped it, write a line. Over the weeks a picture of your year fills in.",
-            kind: .welcome
-        ),
-        OnboardingStep(
-            id: "focus",
-            title: "What brings you here?",
-            body: "It sets the prompt you see every day.",
-            kind: .question(OnboardingQuestion(id: "focus", options: [
-                OnboardingOption(id: "patterns", label: "Understand what moves my mood"),
-                OnboardingOption(id: "gratitude", label: "Notice the good more often"),
-                OnboardingOption(id: "stress", label: "Get worries out of my head"),
-                OnboardingOption(id: "habit", label: "Keep a simple daily record"),
-            ]))
-        ),
-        OnboardingStep(
-            id: "checkInTime",
-            title: "When is a good moment to check in?",
-            body: "It sets the hour of your reminder. Turn the reminder on in Settings whenever you want it.",
-            kind: .question(OnboardingQuestion(id: "checkInTime", options: [
-                OnboardingOption(id: "morning", label: "Morning, with coffee"),
-                OnboardingOption(id: "midday", label: "Around lunch"),
-                OnboardingOption(id: "evening", label: "In the evening"),
-                OnboardingOption(id: "night", label: "Right before bed"),
-            ]))
-        ),
-        OnboardingStep(
-            id: "plan",
-            title: "Your journal is ready",
-            body: "Built from your answers.",
-            kind: .plan
-        ),
+    static let welcomeTitle = "Create your space"
+    static let welcomeBody = "This allows to save your insights and personalize your journey."
+    static let welcomeButton = "Get started"
+
+    static let profileTitle = "Create profile"
+    static let namePlaceholder = "Name"
+    static let profileButton = "Create profile"
+    static let profileCreated = "Profile created"
+
+    static let ageTitle = "Select your age"
+    static let ages = ["under 18", "18-24", "25-34", "35-44", "45-54", "55-64", "65+"]
+
+    static let testsTitle = "Choose tests that pique your interest!"
+    static let testsBody = "Your favorites will wait for you in the app when you're ready for self-discovery."
+    static let swipeTests = ["personality", "childhood", "love", "focus"]
+
+    static let valueTitle = "What is your personality type?"
+    static let valueRows: [(statement: String, answer: Bool)] = [
+        ("Food is not a great passion for me", false),
+        ("I am a perfectionist", true),
+        ("I get irritable when I'm tired", true),
     ]
+    static let valuePill = "Find tests you liked on the Tests page"
+    static let valueHeadline = "Take tests to know yourself better"
+
+    static let notifyAlert = "\(AppConfig.name) wants to send you notifications"
+    static let notifyPointer = "Choose it!"
+    static let notifyTitle = "Turn on notifications to stay tuned"
+    static let notifyBody = "You'll get gentle reminders and keep up with your routine."
+
+    static let guideTitle = "Free trial guide"
+    static let reminderDaysBefore = 2
+
+    static let next = "Next"
+    static let `continue` = "Continue"
+    /// The dots run across the swipe cards and the four pages after them.
+    static let dotCount = swipeTests.count + 4
 }
