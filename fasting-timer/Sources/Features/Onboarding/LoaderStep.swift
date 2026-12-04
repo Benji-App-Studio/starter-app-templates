@@ -21,6 +21,7 @@ struct LoaderStep: View {
                 content.frame(minHeight: proxy.size.height)
             }
             .scrollBounceBehavior(.basedOnSize)
+            .statusBarScrim()
             .scrollIndicators(.hidden)
         }
         .sensoryFeedback(.success, trigger: finished)

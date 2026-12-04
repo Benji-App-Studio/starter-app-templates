@@ -16,6 +16,7 @@ struct WelcomeStep: View {
                 content.frame(minHeight: proxy.size.height)
             }
             .scrollBounceBehavior(.basedOnSize)
+            .statusBarScrim()
         }
         .noticeAlert($notice)
     }

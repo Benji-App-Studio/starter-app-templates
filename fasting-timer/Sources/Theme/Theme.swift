@@ -57,12 +57,13 @@ enum Theme {
     }
 
     /// The largest text size for chrome drawn inside a fixed shape (the ring centre, the stats
-    /// pill) and for pinned bottom bars, so a bar never covers the content. Everything else grows
-    /// with the user's setting.
+    /// pill, charts) and for pinned bottom bars, so a bar never covers the content. Everything
+    /// else grows with the user's setting.
     static let denseTypeLimit = DynamicTypeSize.accessibility1
 
-    /// The largest text size inside drawn illustrations (the onboarding visuals). They are
-    /// pictures with their own accessibility labels, so their sample text stops growing here.
+    /// The largest text size inside drawn illustrations (the onboarding visuals, the plan-ready
+    /// projection and the discount wheel). They are pictures with their own accessibility labels,
+    /// so their sample text stops growing here.
     static let illustrationTypeLimit = DynamicTypeSize.xxxLarge
 
     enum Size {
