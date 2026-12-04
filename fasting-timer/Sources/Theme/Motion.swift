@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One motion family: `.smooth` with no bounce, 150–350 ms. Every animation in the app reads a
+/// One motion family: `.smooth` with no overshoot, 150–350 ms. Every animation in the app reads a
 /// token here. With Reduce Motion on, movement turns into a crossfade and loops stop.
 enum Motion {
     /// Root changes (onboarding, paywall, app) and onboarding steps.
