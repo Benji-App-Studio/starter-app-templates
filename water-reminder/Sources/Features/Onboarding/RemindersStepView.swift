@@ -12,10 +12,12 @@ struct RemindersStepView: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.lg) {
             ZStack(alignment: .top) {
-                Image("reminders-scene")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                Color.clear
+                    .overlay {
+                        Image("reminders-scene")
+                            .resizable()
+                            .scaledToFill()
+                    }
                     .clipShape(.rect(cornerRadius: Theme.Radius.card))
                     .accessibilityHidden(true)
                 NotificationPreview(title: ReminderConfig.sampleTitle, message: ReminderConfig.bodies[1])

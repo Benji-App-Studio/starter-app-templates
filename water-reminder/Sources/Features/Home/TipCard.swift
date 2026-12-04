@@ -9,10 +9,12 @@ struct TipCard: View {
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            Image(tip.art)
-                .resizable()
-                .scaledToFill()
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            Color.clear
+                .overlay {
+                    Image(tip.art)
+                        .resizable()
+                        .scaledToFill()
+                }
                 .clipped()
             LinearGradient(colors: [.clear, Color(light: tip.tint, dark: tip.tint).opacity(0.95)], startPoint: .center, endPoint: .bottom)
             Text(tip.title)

@@ -136,7 +136,7 @@ struct HomeView: View {
 
     private var challengePillText: String {
         switch challengeState {
-        case .running(let day, _): "\(ChallengeCatalog.days - day + 1)d left"
+        case .running(let day, let todayDone): "\(ChallengeCatalog.days - day + (todayDone ? 0 : 1))d left"
         case .missed: "Missed"
         case .finished: "Done!"
         case nil: ""
@@ -195,7 +195,7 @@ struct HomeView: View {
     }
 
     private func openChallenge(_ challenge: Challenge) {
-        sheet = .challenge(challenge)
+        sheet = rewards.activeChallenge?.id == challenge.id ? .challengeProgress : .challenge(challenge)
     }
 
     private func startChallenge(_ challenge: Challenge) {
