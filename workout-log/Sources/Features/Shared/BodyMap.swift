@@ -4,12 +4,15 @@ import SwiftUI
 /// the ranked bodygraph, Last 7 Days and the onboarding muscle step.
 struct BodyMap: View {
     var height: CGFloat = Theme.Size.bodyMap
+    var showsFront = true
     var showsBack = true
     let fill: (MuscleGroup) -> Color
 
     var body: some View {
         HStack(spacing: Theme.Spacing.md) {
-            figure(BodyFigure.front)
+            if showsFront {
+                figure(BodyFigure.front)
+            }
             if showsBack {
                 figure(BodyFigure.back)
             }
@@ -32,6 +35,7 @@ struct BodyMap: View {
                 context.stroke(path, with: .color(Theme.bodyOutline), lineWidth: 1)
             }
         }
-        .frame(width: height / 2, height: height)
+        .frame(maxWidth: height / 2)
+        .frame(height: height)
     }
 }

@@ -389,7 +389,6 @@ struct ActiveWorkoutView: View {
         focus = nil
         notesFocused = false
         timer.skip()
-        WorkoutNotes.remove(for: doomed)
         dismiss()
         Task {
             try? await Task.sleep(for: Motion.deleteAfterLeaving)

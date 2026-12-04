@@ -14,7 +14,7 @@ struct LastMusclesStep: View {
                                       isSelected: isOn, showsCheck: true) {
                         model.setAnswer(OnboardingAnswers.toggling(muscle.rawValue, in: selected), for: ProfileKey.lastMuscles)
                     } leading: {
-                        BodyMap(height: Theme.Size.muscleIcon, showsBack: muscle == .back) { part in
+                        BodyMap(height: Theme.Size.muscleIcon, showsFront: muscle != .back, showsBack: muscle == .back) { part in
                             part == muscle ? (isOn ? Theme.select : Theme.accent) : Theme.bodyBase
                         }
                         .frame(minWidth: Theme.Size.muscleIcon)

@@ -41,8 +41,8 @@ struct WorkoutTabView: View {
                 VStack(spacing: Theme.Spacing.sm) {
                     AppHeader { showsReminders = true }
                     PillSegment(items: [(WorkoutTab.tracker, "Tracker"), (WorkoutTab.plan, "My Plan")], selection: $tab)
+                        .padding(.horizontal, Theme.Spacing.gutter)
                 }
-                .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.xs)
                 .background(Theme.background)
             }

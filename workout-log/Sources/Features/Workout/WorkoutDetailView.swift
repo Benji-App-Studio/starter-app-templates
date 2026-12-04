@@ -96,7 +96,6 @@ struct WorkoutDetailView: View {
         dismiss()
         Task {
             try? await Task.sleep(for: Motion.deleteAfterLeaving)
-            WorkoutNotes.remove(for: doomed)
             WorkoutActions.delete(doomed, in: context)
         }
     }

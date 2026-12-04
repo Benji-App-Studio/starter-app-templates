@@ -13,7 +13,7 @@ struct WelcomeNamePage: View {
                 Image(model.profile.avatarAsset)
                     .resizable()
                     .scaledToFill()
-                    .frame(width: Theme.Size.greetingAvatar, height: Theme.Size.greetingAvatar)
+                    .frame(width: Theme.Size.greetingAvatar, height: Theme.Size.greetingAvatar, alignment: .top)
                     .clipShape(.circle)
                     .overlay {
                         Circle().strokeBorder(showsRing ? Theme.gold : Theme.hairline,

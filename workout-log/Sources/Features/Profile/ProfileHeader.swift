@@ -18,7 +18,7 @@ struct ProfileHeader: View {
                 Image(avatarAsset)
                     .resizable()
                     .scaledToFill()
-                    .frame(width: Theme.Size.profileAvatar, height: Theme.Size.profileAvatar)
+                    .frame(width: Theme.Size.profileAvatar, height: Theme.Size.profileAvatar, alignment: .top)
                     .clipShape(.circle)
                     .padding(Theme.Size.profileRing)
                     .overlay {

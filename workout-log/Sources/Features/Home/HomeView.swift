@@ -48,6 +48,7 @@ struct HomeView: View {
             }
             .padding(.top, Theme.Spacing.md)
             .padding(.bottom, Theme.Spacing.section)
+            .containerRelativeFrame(.horizontal)
             .animation(Motion.step, value: cardCount)
             .animation(Motion.step, value: active?.id)
         }

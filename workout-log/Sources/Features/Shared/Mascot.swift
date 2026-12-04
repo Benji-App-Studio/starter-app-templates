@@ -10,7 +10,7 @@ struct Mascot: View {
     @State private var inhale = false
 
     var body: some View {
-        Image(pose.rawValue)
+        Image(decorative: pose.rawValue)
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)

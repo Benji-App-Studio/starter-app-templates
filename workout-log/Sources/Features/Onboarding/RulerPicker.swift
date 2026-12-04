@@ -16,7 +16,6 @@ struct RulerPicker: View {
             let length = axis == .horizontal ? proxy.size.width : proxy.size.height
             ScrollView(axis == .horizontal ? .horizontal : .vertical) {
                 ticks
-                    .scrollTargetLayout()
             }
             .scrollPosition(id: $scrolled, anchor: .center)
             .scrollTargetBehavior(.viewAligned)
@@ -36,6 +35,9 @@ struct RulerPicker: View {
         .onChange(of: scrolled) { _, new in
             if let new, new != index { index = new }
         }
+        .onChange(of: index) { _, new in
+            if scrolled != new { scrolled = new }
+        }
         .sensoryFeedback(trigger: index) { old, new in new > old ? .increase : .decrease }
         .accessibilityElement()
         .accessibilityAdjustableAction { direction in
@@ -45,19 +47,23 @@ struct RulerPicker: View {
 
     @ViewBuilder private var ticks: some View {
         if axis == .horizontal {
-            HStack(alignment: .bottom, spacing: 0) {
+            LazyHStack(alignment: .bottom, spacing: 0) {
                 ForEach(0..<count, id: \.self) { tick in
                     mark(tick)
                         .frame(width: Theme.Size.rulerGap, alignment: .center)
+                        .id(tick)
                 }
             }
+            .scrollTargetLayout()
         } else {
-            VStack(alignment: .trailing, spacing: 0) {
+            LazyVStack(alignment: .trailing, spacing: 0) {
                 ForEach(0..<count, id: \.self) { tick in
                     mark(tick)
                         .frame(height: Theme.Size.rulerGap, alignment: .center)
+                        .id(tick)
                 }
             }
+            .scrollTargetLayout()
         }
     }
 

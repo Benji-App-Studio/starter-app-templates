@@ -10,7 +10,7 @@ struct ProBorderCard: View {
             Image(avatarAsset)
                 .resizable()
                 .scaledToFill()
-                .frame(width: Theme.Size.proBorderAvatar, height: Theme.Size.proBorderAvatar)
+                .frame(width: Theme.Size.proBorderAvatar, height: Theme.Size.proBorderAvatar, alignment: .top)
                 .clipShape(.circle)
                 .padding(Theme.Size.proBorderRing * 2)
                 .overlay {

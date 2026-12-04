@@ -45,6 +45,8 @@ struct AppHeader: View {
             .buttonStyle(PressStyle())
             .accessibilityLabel("Reminders")
         }
+        .lineLimit(1)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.vertical, Theme.Spacing.xs)
     }
@@ -59,6 +61,7 @@ struct AppHeader: View {
                 .font(Theme.Typeface.numeralSmall)
                 .foregroundStyle(Theme.ink)
                 .contentTransition(.numericText())
+                .fixedSize()
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(value) \(label)")

@@ -59,15 +59,16 @@ struct Profile: Sendable {
             (answers[key] ?? "").split(separator: ",").map(String.init).filter { !$0.isEmpty }
         }
         let days = list(ProfileKey.specificDays).compactMap(Int.init)
+        let goal = answers[ProfileKey.goal].flatMap(FitnessGoal.init) ?? base.goal
         self.init(
             name: answers[ProfileKey.name] ?? base.name,
             experience: answers[ProfileKey.experience] ?? base.experience,
-            goal: answers[ProfileKey.goal].flatMap(FitnessGoal.init) ?? base.goal,
+            goal: goal,
             sex: answers[ProfileKey.sex].flatMap(Sex.init) ?? base.sex,
             age: number(ProfileKey.age).map(Int.init) ?? base.age,
             heightCm: number(ProfileKey.heightCm) ?? base.heightCm,
             weightKg: number(ProfileKey.weightKg) ?? base.weightKg,
-            targetKg: number(ProfileKey.targetKg) ?? number(ProfileKey.weightKg).map { $0 - 5 } ?? base.targetKg,
+            targetKg: number(ProfileKey.targetKg) ?? number(ProfileKey.weightKg).map { $0 + goal.defaultTargetOffsetKg } ?? base.targetKg,
             paceWeeks: number(ProfileKey.paceWeeks).map(Int.init) ?? base.paceWeeks,
             avatar: number(ProfileKey.avatar).map(Int.init) ?? base.avatar,
             diet: answers[ProfileKey.diet] ?? base.diet,

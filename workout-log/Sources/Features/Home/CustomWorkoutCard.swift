@@ -20,7 +20,7 @@ struct CustomWorkoutCard: View {
                         Text(splitName)
                             .font(Theme.Typeface.label)
                             .foregroundStyle(Theme.onHeroMuted)
-                            .lineLimit(1)
+                            .lineLimit(2)
                         if isLocked {
                             Label("PRO", systemImage: "lock.fill")
                                 .font(Theme.Typeface.badge)
@@ -40,7 +40,7 @@ struct CustomWorkoutCard: View {
                             Text("\(entry.targetSets) × \(index.name(entry.exerciseID))")
                                 .font(Theme.Typeface.caption)
                                 .foregroundStyle(Theme.onHeroMuted)
-                                .lineLimit(1)
+                                .lineLimit(2)
                         }
                         if entries.count > shown.count {
                             Text("and \(Formats.count(entries.count - shown.count, "more exercise"))")
