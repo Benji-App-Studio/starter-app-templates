@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// Shown in place of the plans when the App Store could not be reached: what happened, what to do,
-/// and a retry. Set on the same faint lifted patch as the plan rows, so it reads as part of the page.
+/// Shown in place of the offer when the App Store could not be reached: what happened and a retry.
 struct PlansUnavailable: View {
     let retry: () -> Void
 
@@ -16,18 +15,11 @@ struct PlansUnavailable: View {
                 .fixedSize(horizontal: false, vertical: true)
             Button("Try again", action: retry)
                 .font(Theme.Typeface.label)
-                .foregroundStyle(Theme.ink)
+                .foregroundStyle(Theme.accent)
                 .frame(minHeight: Theme.Size.tapTarget)
-                .contentShape(.rect)
                 .buttonStyle(PressStyle())
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, Theme.Spacing.md)
-        .padding(.top, Theme.Spacing.sm)
-        .background(Theme.lifted.opacity(Theme.Opacity.writing), in: .rect(cornerRadius: Theme.Radius.control))
-        .overlay {
-            RoundedRectangle(cornerRadius: Theme.Radius.control)
-                .strokeBorder(Theme.hairline, lineWidth: Theme.Size.hairline)
-        }
+        .card()
     }
 }

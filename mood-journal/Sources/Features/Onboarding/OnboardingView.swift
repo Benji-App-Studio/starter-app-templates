@@ -1,116 +1,71 @@
 import SwiftUI
 
-/// One screen for the whole flow, written like a journal conversation. The header and the button
-/// never move. Each answered page folds into one quiet line at the top and the next prompt appears
-/// beneath it: the old prompt fades out where it is, then the line fades in and the new prompt
-/// rises a few points as it fades in. Nothing is pushed or slid.
+/// Runs the onboarding pages one after another and finishes by handing over to the paywall.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var index = 0
-    @State private var promptVisible = true
-    @State private var dialProgress = Mood.okay.progress
-    @State private var welcomeMood: Mood?
-    @State private var planReady = false
-
-    private let steps = OnboardingConfig.steps
-    private var step: OnboardingStep { steps[index] }
-    private var isLast: Bool { index == steps.count - 1 }
-
-    private var canContinue: Bool {
-        switch step.kind {
-        case .welcome: true
-        case .question(let question): model.answer(question.id) != nil
-        case .plan: planReady
-        }
-    }
+    @State private var step = OnboardingStep.welcome
+    /// Which swipe card is on top, for the dots.
+    @State private var cardIndex = 0
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-                if index > 0 {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                        ForEach(steps.prefix(index)) { answered in
-                            AnsweredLine(question: line(for: answered).question, answer: line(for: answered).answer)
-                                .transition(.opacity)
-                        }
-                    }
-                }
-                OnboardingPromptView(
-                    step: step,
-                    dialProgress: $dialProgress,
-                    welcomeMood: $welcomeMood,
-                    planReady: $planReady
-                )
-                .id(step.id)
-                .opacity(promptVisible ? 1 : 0)
-                .transition(Motion.promptTransition(reduceMotion: reduceMotion))
+        VStack(spacing: 0) {
+            header
+            ZStack {
+                page
+                    .id(step)
+                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.lg)
-            .padding(.bottom, Theme.Spacing.xl)
+            .frame(maxHeight: .infinity)
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .safeAreaInset(edge: .top, spacing: 0) {
-            OnboardingHeader(
-                count: steps.count,
-                index: index,
-                tint: welcomeMood.map(Theme.mood) ?? Theme.ink,
-                onBack: back
-            )
-            .background { MoodWash(mood: welcomeMood).ignoresSafeArea() }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            BottomActionBar(
-                wash: welcomeMood,
-                button: PrimaryButton(title: isLast ? "Get started" : "Continue", isEnabled: canContinue, action: advance)
-            ) {
-                EmptyView()
+        .paperBackground()
+        .animation(Motion.respecting(reduceMotion, Motion.step), value: step)
+        .sensoryFeedback(.selection, trigger: step)
+    }
+
+    private var header: some View {
+        HStack {
+            if step.rawValue > OnboardingStep.age.rawValue {
+                CircleIconButton(symbol: "chevron.left", label: "Back") { back() }
+            } else {
+                Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
             }
+            Spacer()
+            if step == .tests || step.dot != nil {
+                ProgressDots(count: OnboardingConfig.dotCount, current: step.dot ?? cardIndex)
+            }
+            Spacer()
+            Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
         }
-        .background { MoodWash(mood: welcomeMood).ignoresSafeArea() }
-        .sensoryFeedback(.impact(weight: .light), trigger: index)
-        .onChange(of: dialProgress) {
-            welcomeMood = Mood(progress: dialProgress)
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.xs)
+    }
+
+    @ViewBuilder
+    private var page: some View {
+        switch step {
+        case .welcome: WelcomeStep(next: next)
+        case .profile: ProfileStep(next: next)
+        case .age: AgeStep(next: next)
+        case .tests: SwipeTestsStep(index: $cardIndex, next: next)
+        case .value: ValueStep(next: next)
+        case .notify: NotifyStep(next: next)
+        case .guide: TrialGuideStep(next: next)
+        case .reminder: TrialReminderStep { model.onboardingDone = true }
         }
     }
 
-    /// How an answered page reads once it has folded into a line.
-    private func line(for answered: OnboardingStep) -> (question: String, answer: String?) {
-        switch answered.kind {
-        case .welcome:
-            if let welcomeMood { ("Right now I feel", welcomeMood.label.lowercased()) } else { (answered.title, nil) }
-        case .question(let question):
-            (answered.title, question.label(for: model.answer(question.id)))
-        case .plan:
-            (answered.title, nil)
-        }
-    }
-
-    private func advance() {
-        guard canContinue else { return }
-        if isLast {
-            model.onboardingDone = true
-        } else {
-            turn(to: index + 1)
-        }
+    private func next() {
+        guard let following = OnboardingStep(rawValue: step.rawValue + 1) else { return }
+        step = following
     }
 
     private func back() {
-        guard index > 0 else { return }
-        turn(to: index - 1)
-    }
-
-    /// Fades the current prompt out in place, then changes the page so the layout shifts only
-    /// while nothing is visible there.
-    private func turn(to next: Int) {
-        withAnimation(Motion.quick) {
-            promptVisible = false
-        } completion: {
-            withAnimation(Motion.step) {
-                index = next
-                promptVisible = true
-            }
+        guard let previous = OnboardingStep(rawValue: step.rawValue - 1) else { return }
+        if previous == .tests {
+            cardIndex = 0
+            model.likedTests = []
         }
+        step = previous
     }
 }

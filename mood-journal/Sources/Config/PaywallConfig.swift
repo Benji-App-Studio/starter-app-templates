@@ -1,19 +1,19 @@
 import Foundation
 
 enum PaywallConfig {
-    /// Without a key the custom paywall is always used.
+    /// `.custom` is the paywall in `Features/Paywall`; `.revenueCat` would show the dashboard paywall.
     static let style: PaywallStyle = .custom
-    static let headline = "Keep a year of you"
-    static let subheadline = "Every day is kept, and the patterns show."
-    static let benefits: [Benefit] = [
-        Benefit(symbol: "square.grid.3x3", title: "Every day, kept", detail: "Unlimited check-ins and a year in pixels"),
-        Benefit(symbol: "chart.xyaxis.line", title: "Patterns, not guesses", detail: "What lifts you and what weighs on you"),
-        Benefit(symbol: "text.quote", title: "A prompt that fits you", detail: "Gratitude or free writing, your pick"),
-    ]
+    /// One weekly plan with a free trial, as the reference app sells it.
     static let plans: [PlanConfig] = [
-        PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 2.99),
-        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 39.99, trialDays: 7),
+        PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 6.99, trialDays: 7),
     ]
-    static let defaultPlan: PlanID = .yearly
-    static let footnote = "Cancel anytime in your App Store settings. Payment is charged to your Apple ID."
+    static let defaultPlan: PlanID = .weekly
+    static let noCommitment = "No commitment. Cancel anytime."
+    static let secured = "Secured with the App Store"
+    static let footnote = "Payment is charged to your Apple ID when the trial ends unless you cancel at least a day before."
+    /// The trial-guide card that warns before the trial ends, counted back from its last day.
+    static let reminderDayOffset = 2
+
+    /// What stays free without a subscription.
+    static let freeTests: Set<String> = ["personality", "season"]
 }

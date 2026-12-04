@@ -1,8 +1,8 @@
 import Observation
 import SwiftUI
 
-/// The small persisted state the root view routes on, plus the onboarding answers.
-/// Feature data never goes here; it lives in SwiftData.
+/// The small persisted state the root view routes on, the onboarding answers and a few one-time
+/// flags. Check-ins, journals, routines and test answers live in SwiftData.
 @Observable
 final class AppModel {
     enum Stage: Hashable {
@@ -10,15 +10,46 @@ final class AppModel {
     }
 
     var onboardingDone: Bool { didSet { defaults.set(onboardingDone, forKey: Keys.onboardingDone) } }
-    /// Keyed by the onboarding question id.
-    var answers: [String: String] { didSet { defaults.set(answers, forKey: Keys.answers) } }
+    /// The first paywall was skipped. The app opens; locked tests bring the paywall back.
+    var paywallDismissed: Bool { didSet { defaults.set(paywallDismissed, forKey: Keys.paywallDismissed) } }
     /// Last known entitlement. Refreshed by `PurchaseStore`.
     var entitled: Bool { didSet { defaults.set(entitled, forKey: Keys.entitled) } }
     var appearance: Appearance { didSet { defaults.set(appearance.rawValue, forKey: Keys.appearance) } }
+    /// From onboarding's Create profile step; greets the person on Home and on the paywall button.
+    var profileName: String { didSet { defaults.set(profileName, forKey: Keys.profileName) } }
+    var ageRange: String? { didSet { defaults.set(ageRange, forKey: Keys.ageRange) } }
+    /// Test ids given a thumbs up in onboarding, in the order they were liked. Shown first on Tests.
+    var likedTests: [String] { didSet { defaults.set(likedTests, forKey: Keys.likedTests) } }
+    /// The "Routines help you grow" tip on Home has been closed.
+    var routineTipSeen: Bool { didSet { defaults.set(routineTipSeen, forKey: Keys.routineTipSeen) } }
+    /// Starter tasks were added on the first open of the app, so Home never starts empty.
+    var startersAdded: Bool { didSet { defaults.set(startersAdded, forKey: Keys.startersAdded) } }
+    /// The post-purchase "remind you when your trial ends?" question was answered.
+    var trialReminderAsked: Bool { didSet { defaults.set(trialReminderAsked, forKey: Keys.trialReminderAsked) } }
+    /// When the subscription first became active here; the trial reminder counts from it.
+    var trialStartedAt: Date? { didSet { defaults.set(trialStartedAt, forKey: Keys.trialStartedAt) } }
+    /// The day the streak screen last showed, so it shows once per day at most.
+    var celebratedDay: Date? { didSet { defaults.set(celebratedDay, forKey: Keys.celebratedDay) } }
+
+    /// The selected tab. Not persisted: the app opens on Home.
+    var tab: AppTab = .home
+    /// The paywall as a sheet, raised by a locked test.
+    var presentsPaywall = false
+    /// The streak screen, raised by the first activity of a day.
+    var presentsStreak = false
+    /// A test to open on the Tests tab (from Home, Growth or a routine task).
+    var openTest: String?
 
     var stage: Stage {
         if !onboardingDone { return .onboarding }
-        return entitled ? .app : .paywall
+        if !entitled && !paywallDismissed { return .paywall }
+        return .app
+    }
+
+    /// The name with a fallback, for greetings.
+    var displayName: String {
+        let trimmed = profileName.trimmingCharacters(in: .whitespaces)
+        return trimmed.isEmpty ? "Friend" : trimmed
     }
 
     private let defaults: UserDefaults
@@ -26,26 +57,73 @@ final class AppModel {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         onboardingDone = defaults.bool(forKey: Keys.onboardingDone)
-        answers = defaults.dictionary(forKey: Keys.answers) as? [String: String] ?? [:]
+        paywallDismissed = defaults.bool(forKey: Keys.paywallDismissed)
         entitled = defaults.bool(forKey: Keys.entitled)
         appearance = Appearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
+        profileName = defaults.string(forKey: Keys.profileName) ?? ""
+        ageRange = defaults.string(forKey: Keys.ageRange)
+        likedTests = defaults.stringArray(forKey: Keys.likedTests) ?? []
+        routineTipSeen = defaults.bool(forKey: Keys.routineTipSeen)
+        startersAdded = defaults.bool(forKey: Keys.startersAdded)
+        trialReminderAsked = defaults.bool(forKey: Keys.trialReminderAsked)
+        trialStartedAt = defaults.object(forKey: Keys.trialStartedAt) as? Date
+        celebratedDay = defaults.object(forKey: Keys.celebratedDay) as? Date
     }
 
-    func answer(_ questionID: String) -> String? {
-        answers[questionID]
+    /// True when this test can be taken now: free, or the person subscribes.
+    func canTake(_ test: TestDefinition) -> Bool {
+        entitled || test.isFree
     }
 
-    /// Back to first launch. Used by the development row in Settings.
+    /// Opens a test from anywhere: the Tests tab when it can be taken, the paywall when locked.
+    func open(_ test: TestDefinition) {
+        if canTake(test) {
+            tab = .tests
+            openTest = test.id
+        } else {
+            presentsPaywall = true
+        }
+    }
+
+    /// Call after anything that counts toward the streak. The first one each day shows the streak screen.
+    func recordActivity(today: Date = .now) {
+        let day = DayMath.start(today)
+        guard celebratedDay.map({ !DayMath.isSameDay($0, day) }) ?? true else { return }
+        celebratedDay = day
+        presentsStreak = true
+    }
+
+    /// Back to first launch. Used by Delete all data and the development row in Settings.
     func reset() {
-        answers = [:]
         entitled = false
+        paywallDismissed = false
+        profileName = ""
+        ageRange = nil
+        likedTests = []
+        routineTipSeen = false
+        startersAdded = false
+        trialReminderAsked = false
+        trialStartedAt = nil
+        celebratedDay = nil
+        tab = .home
+        presentsPaywall = false
+        presentsStreak = false
+        openTest = nil
         onboardingDone = false
     }
 
     private enum Keys {
         static let onboardingDone = "app.onboardingDone"
-        static let answers = "app.answers"
+        static let paywallDismissed = "app.paywallDismissed"
         static let entitled = "app.entitled"
         static let appearance = "app.appearance"
+        static let profileName = "app.profileName"
+        static let ageRange = "app.ageRange"
+        static let likedTests = "app.likedTests"
+        static let routineTipSeen = "app.routineTipSeen"
+        static let startersAdded = "app.startersAdded"
+        static let trialReminderAsked = "app.trialReminderAsked"
+        static let trialStartedAt = "app.trialStartedAt"
+        static let celebratedDay = "app.celebratedDay"
     }
 }

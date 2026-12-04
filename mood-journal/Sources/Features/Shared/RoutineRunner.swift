@@ -1,0 +1,29 @@
+import SwiftData
+import SwiftUI
+
+/// What tapping a routine task does: open its screen, or tick it off when it is a simple check.
+enum RoutineRunner {
+    /// Returns the sheet to show, or nil when the tap was handled in place.
+    static func run(_ entry: RoutineEntry, on day: Date, model: AppModel, context: ModelContext,
+                    toasts: ToastCenter) -> ActivitySheet? {
+        switch entry.task.action {
+        case .mood: return .mood(nil)
+        case .gratitude, .anxiety, .worry:
+            return entry.task.action.journalKind.map { .journal($0, nil) }
+        case .breathing:
+            return .breathing(entry.task)
+        case .test:
+            model.tab = .tests
+            return nil
+        case .check:
+            if entry.isDone {
+                RoutineLogger.clear(entry.task, on: day, in: context)
+            } else {
+                RoutineLogger.checkOff(entry.task, on: day, in: context)
+                if entry.done + 1 >= entry.task.timesPerDay { toasts.show("Routine updated") }
+                if DayMath.isSameDay(day, .now) { model.recordActivity() }
+            }
+            return nil
+        }
+    }
+}
