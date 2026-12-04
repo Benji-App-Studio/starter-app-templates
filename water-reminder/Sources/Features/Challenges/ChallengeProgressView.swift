@@ -11,8 +11,10 @@ struct ChallengeProgressView: View {
     let fallbackGoal: Int
 
     @Environment(Rewards.self) private var rewards
+    @Environment(HydrationSettings.self) private var settings
     @Environment(\.dismiss) private var dismiss
     @State private var confirmsGiveUp = false
+    @State private var gaveUp = 0
 
     var body: some View {
         let tint = Color(light: challenge.color, dark: challenge.color)
@@ -49,6 +51,7 @@ struct ChallengeProgressView: View {
             TextAction(title: "GIVE UP CHALLENGE", color: Theme.destructive) { confirmsGiveUp = true }
                 .confirmationDialog("Give up \(challenge.title)?", isPresented: $confirmsGiveUp, titleVisibility: .visible) {
                     Button("Give up", role: .destructive) {
+                        gaveUp += 1
                         rewards.giveUpChallenge()
                         dismiss()
                     }
@@ -57,6 +60,7 @@ struct ChallengeProgressView: View {
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.vertical, Theme.Spacing.md)
         .background(Theme.background)
+        .haptic(.warning, trigger: gaveUp, enabled: settings.haptics)
     }
 
     private var headline: String {

@@ -37,7 +37,7 @@ struct RootView: View {
             Task { await sync() }
         }
         // A purchase (or restore) went through.
-        .sensoryFeedback(.success, trigger: model.entitled) { old, new in !old && new }
+        .haptic(.success, trigger: model.entitled, enabled: settings.haptics) { old, new in !old && new }
     }
 
     private func sync() async {

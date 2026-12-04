@@ -5,6 +5,7 @@ struct RemindersStepView: View {
     let onNext: () -> Void
 
     @Environment(HydrationSettings.self) private var settings
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var asking = false
     @State private var shows = false
 
@@ -19,7 +20,7 @@ struct RemindersStepView: View {
                     .accessibilityHidden(true)
                 NotificationPreview(title: ReminderConfig.sampleTitle, message: ReminderConfig.bodies[1])
                     .padding(Theme.Spacing.md)
-                    .offset(y: shows ? 0 : -24)
+                    .offset(y: shows || reduceMotion ? 0 : -24)
                     .opacity(shows ? 1 : 0)
             }
             .padding(.horizontal, Theme.Spacing.gutter)

@@ -19,6 +19,7 @@ struct SettingsView: View {
     @State private var confirmsDelete = false
     @State private var confirmsReset = false
     @State private var notice: Notice?
+    @State private var deleted = 0
 
     private var goalMl: Int { settings.goalMl(answers: model.answers) }
 
@@ -165,6 +166,9 @@ struct SettingsView: View {
         }
         .manageSubscriptionsSheet(isPresented: $showsManage)
         .noticeAlert($notice)
+        .haptic(.warning, trigger: deleted, enabled: settings.haptics)
+        .haptic(.selection, trigger: settings.animations, enabled: settings.haptics)
+        .haptic(.selection, trigger: settings.haptics, enabled: true) { _, new in new }
     }
 
     private var contactURL: URL {
@@ -173,6 +177,7 @@ struct SettingsView: View {
     }
 
     private func deleteAll() {
+        deleted += 1
         log.deleteAll(context: context)
         BeverageLibrary.reset(context: context)
         rewards.reset()

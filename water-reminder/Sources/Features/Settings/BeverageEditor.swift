@@ -19,6 +19,7 @@ struct BeverageEditor: View {
     @State private var sugary: Bool
     @State private var alcohol: Bool
     @State private var confirmsDelete = false
+    @State private var saved = 0
 
     init(beverage: Beverage?, order: Int) {
         self.beverage = beverage
@@ -122,6 +123,9 @@ struct BeverageEditor: View {
             }
         }
         .presentationCornerRadius(Theme.Radius.sheet)
+        .haptic(.selection, trigger: cup, enabled: settings.haptics)
+        .haptic(.selection, trigger: color, enabled: settings.haptics)
+        .haptic(.success, trigger: saved, enabled: settings.haptics)
     }
 
     private func save() {
@@ -141,7 +145,11 @@ struct BeverageEditor: View {
         target.sugary = sugary
         target.alcohol = alcohol
         try? context.save()
-        dismiss()
+        saved += 1
+        Task {
+            try? await Task.sleep(for: Motion.addLinger)
+            dismiss()
+        }
     }
 
     private func delete() {

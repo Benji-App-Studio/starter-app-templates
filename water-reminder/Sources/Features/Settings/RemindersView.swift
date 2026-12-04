@@ -86,6 +86,8 @@ struct RemindersView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { access = await Reminders.access() } }
         }
+        .haptic(.selection, trigger: settings.remindersEnabled, enabled: settings.haptics)
+        .haptic(.selection, trigger: settings.smartReminders, enabled: settings.haptics)
         .alert(ReminderConfig.deniedTitle, isPresented: $showsDenied) {
             Button("Open Settings", action: openSettings)
             Button("Not now", role: .cancel) {}

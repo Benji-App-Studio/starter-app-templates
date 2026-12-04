@@ -5,6 +5,7 @@ struct IntroStepView: View {
     let onNext: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(HydrationSettings.self) private var settings
     @State private var page: Int? = 0
 
     var body: some View {
@@ -56,7 +57,7 @@ struct IntroStepView: View {
                 .padding(.bottom, Theme.Spacing.md)
         }
         .task {
-            guard !reduceMotion else { return }
+            guard !reduceMotion, settings.animations else { return }
             while !Task.isCancelled {
                 try? await Task.sleep(for: Motion.introHold)
                 withAnimation(Motion.step) { page = ((page ?? 0) + 1) % IntroPage.all.count }

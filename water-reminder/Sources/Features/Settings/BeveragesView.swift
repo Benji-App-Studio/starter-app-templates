@@ -43,6 +43,7 @@ struct BeveragesView: View {
         .sheet(isPresented: $creates) {
             BeverageEditor(beverage: nil, order: beverages.count)
         }
+        .haptic(.selection, trigger: beverages.filter(\.enabled).map(\.id), enabled: settings.haptics)
         .sheet(isPresented: $showsPaywall) {
             PaywallView { showsPaywall = false }
         }

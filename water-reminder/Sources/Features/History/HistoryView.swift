@@ -13,6 +13,8 @@ struct HistoryView: View {
     @State private var month = Calendar.current.dateInterval(of: .month, for: .now)?.start ?? .now
     @State private var selected = DayKey.key()
     @State private var editing: Drink?
+    @State private var saved = 0
+    @State private var removed = 0
 
     private let today = DayKey.key()
     private var calendar: Calendar { .current }
@@ -41,11 +43,15 @@ struct HistoryView: View {
         .sheet(item: $editing) { drink in
             EditDrinkSheet(drink: drink, unit: settings.unit) { amount in
                 log.update(drink, amountMl: amount, context: context)
+                saved += 1
             } onDelete: {
                 log.remove(drink, context: context)
+                removed += 1
             }
         }
         .haptic(.selection, trigger: selected, enabled: settings.haptics)
+        .haptic(.success, trigger: saved, enabled: settings.haptics)
+        .haptic(.warning, trigger: removed, enabled: settings.haptics)
     }
 
     private var stats: some View {
