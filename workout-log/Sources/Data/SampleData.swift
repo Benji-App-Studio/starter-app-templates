@@ -1,9 +1,10 @@
 import Foundation
 import SwiftData
 
-/// Development only: five weeks of finished workouts over the routines (Monday, Wednesday and Friday
-/// at 18:00), weights creeping up 2.5 kg a week, so History, the charts and Records have something
-/// to show.
+/// Development only: a believable profile when onboarding left it empty, five weeks of finished
+/// workouts over the routines (Monday, Wednesday and Friday at 18:00) with weights creeping up 2.5 kg a
+/// week, two weeks of meals and a run of weigh-ins, so every tab has something to show. Meals and
+/// weigh-ins are skipped if some already exist, so loading twice doesn't double them.
 enum SampleData {
     private static let weeks = 5
     private static let trainingDays = [0, 2, 4]
@@ -15,8 +16,74 @@ enum SampleData {
         "leg-press": 140, "hip-thrust": 90, "leg-curl": 40, "calf-raise": 80, "bulgarian-split-squat": 16,
     ]
 
+    /// Breakfast, lunch, dinner and a snack: name, kcal, protein, carbs, fat, hour.
+    private static let menu: [(slot: MealSlot, name: String, kcal: Int, p: Double, c: Double, f: Double, hour: Int)] = [
+        (.breakfast, "Oats with berries", 420, 18, 62, 10, 8),
+        (.breakfast, "Eggs on toast", 480, 26, 38, 22, 8),
+        (.breakfast, "Greek yogurt bowl", 360, 28, 40, 9, 7),
+        (.lunch, "Chicken rice bowl", 650, 45, 72, 16, 13),
+        (.lunch, "Tuna wrap", 540, 38, 50, 18, 12),
+        (.lunch, "Lentil soup and bread", 520, 24, 78, 11, 13),
+        (.dinner, "Salmon, potatoes and greens", 720, 44, 58, 30, 19),
+        (.dinner, "Beef stir-fry", 680, 42, 66, 24, 19),
+        (.dinner, "Pasta with turkey ragu", 760, 46, 92, 18, 20),
+        (.snack, "Protein shake", 220, 30, 12, 4, 16),
+        (.snack, "Banana and peanut butter", 290, 8, 34, 14, 16),
+        (.snack, "Cottage cheese", 180, 22, 8, 5, 21),
+    ]
+
     static func load(model: AppModel, in context: ModelContext) {
         StarterSeeder.seedIfNeeded(model: model, in: context)
+        fillProfile(model)
+        addMeals(in: context)
+        addWeighIns(model: model, in: context)
+        addWorkouts(in: context)
+        try? context.save()
+    }
+
+    private static func fillProfile(_ model: AppModel) {
+        let defaults: [(String, String)] = [
+            (ProfileKey.name, "Sam"), (ProfileKey.goal, FitnessGoal.buildMuscle.rawValue), (ProfileKey.sex, Sex.male.rawValue),
+            (ProfileKey.age, "29"), (ProfileKey.heightCm, "178"), (ProfileKey.weightKg, "80.4"), (ProfileKey.targetKg, "77"),
+            (ProfileKey.avatar, "2"),
+        ]
+        for (key, value) in defaults where model.answer(key) == nil {
+            model.setAnswer(value, for: key)
+        }
+    }
+
+    private static func addMeals(in context: ModelContext) {
+        guard ((try? context.fetchCount(FetchDescriptor<Meal>())) ?? 0) == 0 else { return }
+        let today = DateMath.startOfDay(.now)
+        for back in 0..<14 {
+            let day = DateMath.adding(days: -back, to: today)
+            for slot in MealSlot.allCases {
+                let options = menu.filter { $0.slot == slot }
+                // Skip a few snacks so days differ, and only log today's meals up to now.
+                if slot == .snack && back % 3 == 1 { continue }
+                let item = options[back % options.count]
+                let date = DateMath.calendar.date(bySettingHour: item.hour, minute: 15, second: 0, of: day) ?? day
+                guard date <= .now else { continue }
+                context.insert(Meal(date: date, slot: slot, name: item.name, kcal: item.kcal,
+                                    proteinG: item.p, carbsG: item.c, fatG: item.f))
+            }
+        }
+    }
+
+    /// Eight weigh-ins over four weeks, drifting down toward the target and ending on the profile weight.
+    private static func addWeighIns(model: AppModel, in context: ModelContext) {
+        guard ((try? context.fetchCount(FetchDescriptor<BodyWeightEntry>())) ?? 0) == 0 else { return }
+        let latest = model.profile.weightKg
+        let steps = [1.6, 1.3, 1.1, 1.2, 0.8, 0.5, 0.3, 0]
+        let today = DateMath.startOfDay(.now)
+        for (offset, extra) in steps.enumerated() {
+            let day = DateMath.adding(days: -(steps.count - 1 - offset) * 4, to: today)
+            let date = DateMath.calendar.date(bySettingHour: 7, minute: 30, second: 0, of: day) ?? day
+            context.insert(BodyWeightEntry(date: min(date, .now), kg: ((latest + extra) * 10).rounded() / 10))
+        }
+    }
+
+    private static func addWorkouts(in context: ModelContext) {
         let routines = ((try? context.fetch(FetchDescriptor<Routine>())) ?? []).sorted { $0.order < $1.order }
         guard !routines.isEmpty else { return }
         let monday = DateMath.startOfWeek(.now)
@@ -51,6 +118,5 @@ enum SampleData {
                 history.append(workout)
             }
         }
-        try? context.save()
     }
 }

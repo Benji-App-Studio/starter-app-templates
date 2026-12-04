@@ -1,11 +1,10 @@
 import SwiftData
 import SwiftUI
 
-/// The live set table: scrub weight and reps, check a set, rest, repeat. Each exercise is a table
-/// under a pinned header; checking a set fills blanks from last time, tints the row, flags a record
-/// and starts the rest timer. The screen owns the keyboard focus, so the number pad's toolbar can
-/// move Next along the table (weight, reps, next set) and the rest panel shrinks to one row while
-/// the keyboard is up.
+/// The live log: notes, then each exercise as a card (rest chip, rank) over its set table. Checking a
+/// set fills blanks from last time, turns the row green, flags a record and starts the rest timer. The
+/// screen owns the keyboard focus, so the number pad's toolbar can move Next along the table (weight,
+/// reps, next set), and the rest card shrinks to one row while the keyboard is up.
 struct ActiveWorkoutView: View {
     let workout: Workout
     let onFinish: (Workout) -> Void
@@ -18,22 +17,25 @@ struct ActiveWorkoutView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(sort: \Workout.startedAt) private var history: [Workout]
     @Query private var customExercises: [CustomExercise]
+    @Query private var weighIns: [BodyWeightEntry]
     @FocusState private var focus: SetField?
+    @FocusState private var notesFocused: Bool
     /// Set by Next; the scroll view brings that row into view, then it takes the keyboard.
     @State private var pendingFocus: SetField?
     /// The set whose check was refused for missing reps.
     @State private var missingReps: PersistentIdentifier?
     @State private var commit: SetCommit?
     @State private var uncheckTicks = 0
+    @State private var notes = ""
     @State private var showsPicker = false
     @State private var confirmsLeave = false
     @State private var confirmsFinish = false
     @State private var removal: PendingRemoval?
     @State private var confirmsRemoval = false
-    @State private var finishTicks = 0
     @State private var saveFailed = false
 
     private var timer: RestTimer { navigator.rest }
+    private var isTyping: Bool { focus != nil || notesFocused }
 
     var body: some View {
         let index = ExerciseIndex(custom: customExercises)
@@ -41,11 +43,16 @@ struct ActiveWorkoutView: View {
         let fields = SetField.order(groups)
         let best = RecordMath.bestWeights(in: history, excluding: workout)
         let records = RecordMath.personalRecords(workout.sets.map(RecordCandidate.init), previousBest: best)
+        let ranks = RankMath.exerciseRanks(
+            in: history.filter { $0.finishedAt != nil },
+            index: index,
+            bodyweightKg: Bodyweight.current(weighIns, profile: model.profile)
+        )
 
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
-                    WorkoutStatsStrip(workout: workout, units: model.units)
+                LazyVStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    NotesField(text: $notes, isFocused: $notesFocused)
                         .padding(.horizontal, Theme.Spacing.gutter)
                         .padding(.top, Theme.Spacing.xs)
 
@@ -57,53 +64,55 @@ struct ActiveWorkoutView: View {
                             actionTitle: "Add exercise"
                         ) { showsPicker = true }
                         .padding(.horizontal, Theme.Spacing.gutter)
-                        .padding(.top, Theme.Spacing.section)
+                        .padding(.top, Theme.Spacing.lg)
                     }
 
                     ForEach(groups) { group in
                         let lastTime = RecordMath.previousSets(of: group.exerciseID, in: history, excluding: workout)
-                        Section {
-                            TablePanel {
-                                SetTableHeader(units: model.units)
-                                ForEach(group.sets) { set in
-                                    let previous = lastTime.indices.contains(set.setNumber - 1) ? lastTime[set.setNumber - 1] : nil
-                                    TableDivider()
-                                    SetRowView(
-                                        set: set,
-                                        previous: previous,
-                                        units: model.units,
-                                        isRecord: records.contains(set.persistentModelID),
-                                        needsReps: missingReps == set.persistentModelID && set.reps == nil && !set.completed,
-                                        focus: $focus
-                                    ) {
-                                        toggle(set, hint: previous, best: best)
-                                    }
-                                    .id(set.persistentModelID)
-                                }
-                                TableDivider()
-                                AddSetRow(exerciseName: index.name(group.exerciseID)) { addSet(to: group) }
-                            }
-                            .padding(.horizontal, Theme.Spacing.gutter)
-                            .id(SetField.tableID(group.position))
-                        } header: {
+                        VStack(alignment: .leading, spacing: 0) {
                             ExerciseBlockHeader(
                                 info: index.info(group.exerciseID),
+                                rank: ranks[group.exerciseID],
                                 lastTime: lastTime,
-                                bestKg: best[group.exerciseID],
                                 units: model.units,
+                                restSeconds: model.restSeconds,
                                 canRemoveSet: group.sets.count > 1,
+                                onRest: { model.restSeconds = $0 },
                                 onAddSet: { addSet(to: group) },
                                 onRemoveSet: { removeLastSet(of: group, name: index.name(group.exerciseID)) },
                                 onRemoveExercise: { removeExercise(group, name: index.name(group.exerciseID)) }
                             )
+                            .padding(.horizontal, Theme.Spacing.gutter)
+                            .padding(.bottom, Theme.Spacing.xs)
+                            SetTableHeader(units: model.units)
+                            ForEach(group.sets) { set in
+                                let previous = lastTime.indices.contains(set.setNumber - 1) ? lastTime[set.setNumber - 1] : nil
+                                SetRowView(
+                                    set: set,
+                                    previous: previous,
+                                    units: model.units,
+                                    isRecord: records.contains(set.persistentModelID),
+                                    needsReps: missingReps == set.persistentModelID && set.reps == nil && !set.completed,
+                                    focus: $focus
+                                ) {
+                                    toggle(set, hint: previous, best: best)
+                                }
+                                .id(set.persistentModelID)
+                            }
+                            AddSetRow(exerciseName: index.name(group.exerciseID)) { addSet(to: group) }
+                                .padding(.horizontal, Theme.Spacing.gutter)
+                                .padding(.top, Theme.Spacing.xs)
                         }
+                        .padding(.top, Theme.Spacing.xs)
+                        .id(SetField.tableID(group.position))
                     }
 
                     if !groups.isEmpty {
-                        SecondaryButton(title: "Add exercise", systemImage: "plus") { showsPicker = true }
+                        PrimaryButton(title: "Exercise", systemImage: "plus") { showsPicker = true }
                             .padding(.horizontal, Theme.Spacing.gutter)
-                            .padding(.top, Theme.Spacing.xl)
+                            .padding(.top, Theme.Spacing.md)
                             .padding(.bottom, Theme.Spacing.section)
+                            .accessibilityLabel("Add exercise")
                     }
                 }
                 .animation(reduceMotion ? nil : Motion.step, value: groups.map(\.sets.count))
@@ -115,65 +124,66 @@ struct ActiveWorkoutView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Theme.background)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            LoggerHeader(
+                workout: workout,
+                timer: timer,
+                units: model.units,
+                onLeave: { confirmsLeave = true },
+                onFinish: { confirmsFinish = true }
+            )
+        }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             Group {
                 if timer.isRunning {
-                    if focus == nil {
-                        RestPanel(timer: timer, onDismiss: skipRest)
-                            .transition(Motion.panelTransition(reduceMotion: reduceMotion))
-                    } else {
+                    if isTyping {
                         RestStrip(timer: timer, onSkip: skipRest)
                             .transition(.opacity)
+                    } else {
+                        RestPanel(timer: timer, onDismiss: skipRest)
+                            .transition(Motion.panelTransition(reduceMotion: reduceMotion))
                     }
                 }
             }
-            .animation(Motion.panel, value: focus == nil)
+            .animation(reduceMotion ? nil : Motion.panel, value: isTyping)
         }
         .task(id: timer.endsAt) { await waitForRest() }
+        .onAppear { notes = WorkoutNotes.text(for: workout) }
+        .onChange(of: notes) { _, text in WorkoutNotes.set(text, for: workout) }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { settleStaleRest() }
         }
-        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .navigationBar)
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                Button("Leave workout", systemImage: "xmark") { confirmsLeave = true }
-                    .labelStyle(.iconOnly)
-                    .confirmationDialog("Leave this workout?", isPresented: $confirmsLeave, titleVisibility: .visible) {
-                        Button("Keep for later", action: leaveForLater)
-                        Button("Discard workout", role: .destructive, action: discard)
-                        Button("Keep going", role: .cancel) {}
-                    } message: {
-                        Text(leaveMessage)
-                    }
-            }
-            ToolbarItem(placement: .principal) {
-                Text(workout.name)
-                    .font(Theme.Typeface.heading)
-                    .foregroundStyle(Theme.ink)
-                    .lineLimit(1)
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("Finish") { confirmsFinish = true }
-                    .font(Theme.Typeface.label)
-                    .foregroundStyle(Theme.accent)
-                    .confirmationDialog(finishTitle, isPresented: $confirmsFinish, titleVisibility: .visible) {
-                        if workout.completedSets.isEmpty {
-                            Button("Discard workout", role: .destructive, action: discard)
-                        } else {
-                            Button("Finish and save", action: finish)
-                        }
-                        Button("Keep going", role: .cancel) {}
-                    } message: {
-                        Text(finishMessage(records: records.count))
-                    }
-            }
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("Next") { advance(in: fields) }
-                    .disabled(next(after: focus, in: fields) == nil)
-                Button("Done") { focus = nil }
-                    .bold()
+                if focus != nil {
+                    Button("Next") { advance(in: fields) }
+                        .disabled(next(after: focus, in: fields) == nil)
+                }
+                Button("Done") {
+                    focus = nil
+                    notesFocused = false
+                }
+                .bold()
             }
+        }
+        .confirmationDialog("Leave this workout?", isPresented: $confirmsLeave, titleVisibility: .visible) {
+            Button("Keep for later", action: leaveForLater)
+            Button("Discard workout", role: .destructive, action: discard)
+            Button("Keep going", role: .cancel) {}
+        } message: {
+            Text(leaveMessage)
+        }
+        .confirmationDialog(finishTitle, isPresented: $confirmsFinish, titleVisibility: .visible) {
+            if workout.completedSets.isEmpty {
+                Button("Discard workout", role: .destructive, action: discard)
+            } else {
+                Button("Finish and save", action: finish)
+            }
+            Button("Keep going", role: .cancel) {}
+        } message: {
+            Text(finishMessage(records: records.count))
         }
         .sheet(isPresented: $showsPicker) {
             ExercisePickerView(excluded: []) { ids in
@@ -196,7 +206,7 @@ struct ActiveWorkoutView: View {
         }
         .sensoryFeedback(.selection, trigger: uncheckTicks)
         .sensoryFeedback(.success, trigger: timer.finishCount)
-        .sensoryFeedback(.success, trigger: finishTicks)
+        .sensoryFeedback(.warning, trigger: confirmsRemoval) { _, new in new }
     }
 
     // MARK: Copy for the dialogs
@@ -363,13 +373,13 @@ struct ActiveWorkoutView: View {
             return
         }
         timer.skip()
-        finishTicks += 1
         onFinish(workout)
     }
 
     /// Closes the cover; the workout stays open in SwiftData and the rest timer keeps running.
     private func leaveForLater() {
         focus = nil
+        notesFocused = false
         dismiss()
     }
 
@@ -377,7 +387,9 @@ struct ActiveWorkoutView: View {
     private func discard() {
         let doomed = workout
         focus = nil
+        notesFocused = false
         timer.skip()
+        WorkoutNotes.remove(for: doomed)
         dismiss()
         Task {
             try? await Task.sleep(for: Motion.deleteAfterLeaving)

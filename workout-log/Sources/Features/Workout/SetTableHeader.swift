@@ -5,12 +5,14 @@ struct SetTableHeader: View {
     let units: WeightUnit
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.xs) {
+        HStack(spacing: Theme.Spacing.xxs) {
             Text("Set").frame(width: Theme.Size.setColumn)
+            Text("Previous").frame(width: Theme.Size.previousColumn)
             Text(units.rawValue).frame(maxWidth: .infinity)
             Text("Reps").frame(maxWidth: .infinity)
-            Text("Done").frame(width: Theme.Size.checkColumn)
+            Image(systemName: "checkmark").frame(width: Theme.Size.checkColumn)
         }
+        .textCase(.uppercase)
         .font(Theme.Typeface.column)
         .foregroundStyle(Theme.muted)
         .lineLimit(1)

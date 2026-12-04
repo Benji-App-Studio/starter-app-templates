@@ -15,13 +15,17 @@ enum Motion {
     /// The rest panel arriving and leaving, sheets of content settling.
     static let panel = Animation.smooth(duration: 0.25)
     /// Bars and rings filling to a new value.
-    static let fill = Animation.spring(duration: 0.45, bounce: 0)
+    static let fill = Animation.smooth(duration: 0.45)
     /// Charts and curves drawing in once.
     static let draw = Animation.easeInOut(duration: 1.2)
     /// The mascot's slow idle breath.
     static let breathe = Animation.easeInOut(duration: 2.4)
     /// How much the idle mascot grows at the top of a breath.
     static let breatheScale: CGFloat = 1.025
+    /// One slow turn of the light rays behind celebrations and the paywall.
+    static let raysTurn = Animation.linear(duration: 40)
+    /// How far the rays turn in one `raysTurn`.
+    static let raysAngle: Double = 20
     /// A pressed card or option settles to this scale.
     static let pressScale: CGFloat = 0.97
 

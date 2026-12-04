@@ -1,17 +1,20 @@
 import SwiftUI
 
-/// The pinned head of an exercise in a finished workout; opens the exercise's history.
+/// The head of an exercise card in a finished workout: icon, name and muscle; opens the exercise.
 struct LoggedBlockHeader: View {
     let info: ExerciseInfo
 
     var body: some View {
-        NavigationLink(value: ExerciseRoute(exerciseID: info.id)) {
+        NavigationLink {
+            ExerciseDetailView(exerciseID: info.id)
+        } label: {
             HStack(spacing: Theme.Spacing.sm) {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                ExerciseIcon(muscle: info.muscle)
+                VStack(alignment: .leading, spacing: Theme.Spacing.hair) {
                     Text(info.name)
                         .font(Theme.Typeface.heading)
                         .foregroundStyle(Theme.ink)
-                        .lineLimit(1)
+                        .lineLimit(2)
                     Text(info.muscle.rawValue)
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
@@ -22,13 +25,11 @@ struct LoggedBlockHeader: View {
                     .foregroundStyle(Theme.muted)
                     .accessibilityHidden(true)
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.xl)
-            .padding(.bottom, Theme.Spacing.xs)
-            .background(Theme.background)
+            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.sm)
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
-        .accessibilityHint("Opens this exercise's history")
+        .accessibilityHint("Opens this exercise: its rank, stats and history")
     }
 }

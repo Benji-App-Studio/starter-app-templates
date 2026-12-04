@@ -69,7 +69,7 @@ struct RoutineEditorView: View {
                         message: "Add them in the order you do them, with Add exercises below. Three sets each to start."
                     )
                 } else {
-                    TablePanel {
+                    VStack(spacing: 0) {
                         ForEach(draft.items.enumerated(), id: \.element.id) { offset, item in
                             if offset > 0 { TableDivider() }
                             EditorEntryRow(
@@ -83,6 +83,7 @@ struct RoutineEditorView: View {
                             .transition(.opacity)
                         }
                     }
+                    .cardBackground()
                 }
 
                 if routine != nil {

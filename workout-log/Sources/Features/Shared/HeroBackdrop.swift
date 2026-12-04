@@ -13,7 +13,7 @@ struct HeroBackdrop: View {
             if showsRays {
                 LightRays()
                     .fill(Theme.onHero.opacity(0.06))
-                    .rotationEffect(.degrees(turn ? 20 : 0))
+                    .rotationEffect(.degrees(turn ? Motion.raysAngle : 0))
                     .scaleEffect(1.6)
                     .offset(y: -Theme.Spacing.section * 3)
             }
@@ -22,7 +22,7 @@ struct HeroBackdrop: View {
         .accessibilityHidden(true)
         .onAppear {
             guard showsRays, !reduceMotion else { return }
-            withAnimation(.linear(duration: 40).repeatForever(autoreverses: false)) { turn = true }
+            withAnimation(Motion.raysTurn.repeatForever(autoreverses: false)) { turn = true }
         }
     }
 }

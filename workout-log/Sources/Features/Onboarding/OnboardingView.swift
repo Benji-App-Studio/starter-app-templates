@@ -1,8 +1,137 @@
+import SwiftData
 import SwiftUI
 
-/// SCAFFOLD: the onboarding flow. Replaced by the feature build.
+/// The onboarding: welcome, feature tour, the questions in three chapters, the plan and the
+/// nutrition intro. Each page rises in over the last; Back keeps every answer.
 struct OnboardingView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(PurchaseStore.self) private var store
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var flow = OnboardingFlow()
+    @State private var notice: Notice?
+
     var body: some View {
-        Text("OnboardingView")
+        let step = flow.step
+        VStack(spacing: 0) {
+            if let page = OnboardingStep.tour.firstIndex(of: step) {
+                TourSegments(count: OnboardingStep.tour.count, current: page)
+            } else if step.showsHeader {
+                OnboardingHeader(progress: step.progress, showsProgress: step.showsProgress, onBack: flow.back)
+            }
+            ZStack {
+                OnboardingStepContent(flow: flow, onNext: next)
+                    .id(step)
+                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if step.hasDock {
+                dock(step)
+            }
+        }
+        .background(Theme.background)
+        .animation(Motion.step, value: step)
+        .noticeAlert($notice)
+        .onAppear { flow.load(model.profile, units: model.units) }
+    }
+
+    @ViewBuilder private func dock(_ step: OnboardingStep) -> some View {
+        switch step {
+        case .welcome:
+            OnboardingDock(title: step.dockTitle, linkTitle: OnboardingConfig.restore, linkAbove: false,
+                           onLink: restore, action: next)
+        case _ where OnboardingStep.tour.contains(step):
+            OnboardingDock(title: step.dockTitle, linkTitle: OnboardingConfig.skip, onLink: flow.skipTour, action: next)
+        case .notifications:
+            OnboardingDock(title: OnboardingConfig.remindMe(at: reminderTime), isLoading: flow.isWorking,
+                           linkTitle: OnboardingConfig.maybeLater, onLink: skipReminders, action: enableReminders)
+        case .nutritionRings:
+            OnboardingDock(title: step.dockTitle, action: finish)
+        default:
+            OnboardingDock(title: step.dockTitle, isEnabled: canContinue(step), action: next)
+        }
+    }
+
+    /// NEXT stays disabled until the page has its answer.
+    private func canContinue(_ step: OnboardingStep) -> Bool {
+        switch step {
+        case .name:
+            !flow.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        case .experience, .goal, .attribution, .otherApps, .sex, .diet, .location, .duration, .avatarPick:
+            model.answer(answerKey(step)) != nil
+        case .blockers:
+            !OnboardingAnswers.list(model.answer(ProfileKey.blockers)).isEmpty
+        case .lastMuscles:
+            !OnboardingAnswers.list(model.answer(ProfileKey.lastMuscles)).isEmpty
+        case .frequency:
+            flow.specificDays
+                ? !OnboardingAnswers.list(model.answer(ProfileKey.specificDays)).isEmpty
+                : model.answer(ProfileKey.daysPerWeek) != nil
+        default:
+            true
+        }
+    }
+
+    private func answerKey(_ step: OnboardingStep) -> String {
+        switch step {
+        case .experience: ProfileKey.experience
+        case .goal: ProfileKey.goal
+        case .attribution: ProfileKey.attribution
+        case .otherApps: ProfileKey.otherApps
+        case .sex: ProfileKey.sex
+        case .diet: ProfileKey.diet
+        case .location: ProfileKey.location
+        case .duration: ProfileKey.durationMinutes
+        default: ProfileKey.avatar
+        }
+    }
+
+    private var reminderTime: String {
+        let minutes = flow.reminderMinutes
+        let date = Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: .now) ?? .now
+        return date.formatted(date: .omitted, time: .shortened)
+    }
+
+    private func next() {
+        flow.save(into: model)
+        flow.advance()
+    }
+
+    private func restore() {
+        Task { notice = await store.restore() }
+    }
+
+    private func skipReminders() {
+        flow.save(into: model)
+        model.remindersOn = false
+        flow.advance()
+    }
+
+    private func enableReminders() {
+        flow.save(into: model)
+        flow.isWorking = true
+        Task {
+            let granted = await Reminders.requestAuthorization()
+            if granted {
+                let profile = model.profile
+                let days = profile.specificDays.isEmpty
+                    ? OnboardingConfig.defaultDays[profile.daysPerWeek] ?? []
+                    : profile.specificDays
+                await Reminders.scheduleWorkoutPreviews(weekdays: days, minutes: profile.reminderMinutes,
+                                                        name: profile.name)
+            }
+            model.remindersOn = granted
+            flow.isWorking = false
+            flow.advance()
+        }
+    }
+
+    /// Logs today's weight once and opens the app.
+    private func finish() {
+        guard !model.onboardingDone else { return }
+        modelContext.insert(BodyWeightEntry(kg: model.profile.weightKg))
+        model.onboardingDone = true
     }
 }

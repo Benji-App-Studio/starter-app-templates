@@ -18,10 +18,9 @@ struct WorkoutsPane: View {
                 unit: units.rawValue,
                 caption: "Volume this week, \(Formats.count(sessions, "session"))"
             )
-            TablePanel {
-                WeeklyVolumeChart(weeks: weeks, units: units)
-                    .padding(Theme.Spacing.md)
-            }
+            WeeklyVolumeChart(weeks: weeks, units: units)
+                .padding(Theme.Spacing.md)
+                .cardBackground()
         }
         .padding(.horizontal, Theme.Spacing.gutter)
 
@@ -35,15 +34,18 @@ struct WorkoutsPane: View {
         } else {
             ForEach(SessionWeek.group(workouts)) { week in
                 Section {
-                    TablePanel {
+                    VStack(spacing: 0) {
                         ForEach(week.workouts.enumerated(), id: \.element.id) { offset, workout in
                             if offset > 0 { TableDivider() }
-                            NavigationLink(value: workout) {
+                            NavigationLink {
+                                WorkoutDetailView(workout: workout)
+                            } label: {
                                 SessionRow(workout: workout, units: units)
                             }
                             .buttonStyle(PressStyle())
                         }
                     }
+                    .cardBackground()
                     .padding(.horizontal, Theme.Spacing.gutter)
                 } header: {
                     TableSectionHeader(title: Formats.weekTitle(week.start, isCurrent: week.isCurrent)) {
