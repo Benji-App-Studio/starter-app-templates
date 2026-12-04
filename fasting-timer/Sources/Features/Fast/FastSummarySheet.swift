@@ -66,6 +66,7 @@ struct FastSummarySheet: View {
             PrimaryButton(title: "Finish", action: finish)
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.xs)
+                .dynamicTypeSize(...Theme.denseTypeLimit)
         }
         .background(Theme.background)
         .presentationDetents([.large])

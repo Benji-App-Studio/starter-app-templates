@@ -4,6 +4,7 @@ import SwiftUI
 struct RecipeCard: View {
     let recipe: Recipe
     let isLocked: Bool
+    @ScaledMetric(relativeTo: .headline) private var width = Theme.Size.recipeCard
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
@@ -34,7 +35,7 @@ struct RecipeCard: View {
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.muted)
         }
-        .frame(width: Theme.Size.recipeCard)
+        .frame(width: min(width, Theme.Size.recipeCard * 1.8))
         .card(padding: Theme.Spacing.sm)
         .accessibilityElement(children: .combine)
     }

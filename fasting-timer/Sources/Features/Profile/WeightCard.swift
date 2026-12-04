@@ -9,6 +9,7 @@ struct WeightCard: View {
     @Environment(AppModel.self) private var model
     @State private var range = WeightRange.week
     @State private var lockedTaps = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var profile: Profile { model.profile }
     private var current: Double { weights.last?.kilograms ?? profile.startWeightKg }
@@ -20,21 +21,28 @@ struct WeightCard: View {
     }
 
     var body: some View {
+        let stacked = typeSize.isAccessibilitySize
+        let header = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+        let row = stacked ? AnyLayout(VStackLayout(spacing: Theme.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+        let ranges = stacked ? AnyLayout(VStackLayout(spacing: Theme.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.xs))
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            HStack(alignment: .firstTextBaseline) {
+            header {
                 Text("Weight").font(Theme.Typeface.title2).foregroundStyle(Theme.ink)
-                Spacer()
+                if !stacked { Spacer() }
                 Text(Units.weight(current, metric: profile.usesMetric))
                     .font(Theme.Typeface.stat.monospacedDigit())
                     .foregroundStyle(Theme.ink)
                     .contentTransition(.numericText(value: current))
             }
-            HStack(spacing: Theme.Spacing.sm) {
+            row {
                 fact("Lost", Units.weight(lost, metric: profile.usesMetric), Theme.success)
                 fact("To goal", Units.weight(left, metric: profile.usesMetric), Theme.apricot)
                 fact("Goal", Units.weight(profile.targetKg, metric: profile.usesMetric), Theme.accent)
             }
-            HStack(spacing: Theme.Spacing.xs) {
+            ranges {
                 ForEach(WeightRange.allCases) { option in
                     rangeButton(option)
                 }

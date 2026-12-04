@@ -5,6 +5,7 @@ import SwiftUI
 /// the fasting plan, statistics and settings.
 struct ProfileView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.modelContext) private var context
     @Query(sort: \WeightEntry.date) private var weights: [WeightEntry]
     @Query private var fasts: [Fast]
@@ -79,14 +80,19 @@ struct ProfileView: View {
     }
 
     private func weightRow(_ entry: WeightEntry) -> some View {
-        HStack {
-            Text(entry.date.formatted(date: .abbreviated, time: .omitted))
-                .font(Theme.Typeface.body)
-                .foregroundStyle(Theme.ink)
-            Spacer()
-            Text(Units.weight(entry.kilograms, metric: model.profile.usesMetric))
-                .font(Theme.Typeface.headline.monospacedDigit())
-                .foregroundStyle(Theme.ink)
+        let stacked = typeSize.isAccessibilitySize
+        let text = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout())
+        return HStack {
+            text {
+                Text(entry.date.formatted(date: .abbreviated, time: .omitted))
+                    .font(Theme.Typeface.body)
+                    .foregroundStyle(Theme.ink)
+                if !stacked { Spacer() }
+                Text(Units.weight(entry.kilograms, metric: model.profile.usesMetric))
+                    .font(Theme.Typeface.headline.monospacedDigit())
+                    .foregroundStyle(Theme.ink)
+            }
+            if stacked { Spacer() }
             Button("Delete", systemImage: "trash") { pendingDelete = entry }
                 .labelStyle(.iconOnly)
                 .foregroundStyle(Theme.muted)
@@ -99,10 +105,12 @@ struct ProfileView: View {
 
     private func link(_ title: String, _ symbol: String) -> some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Image(systemName: symbol)
-                .foregroundStyle(Theme.accent)
-                .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
-                .background(Theme.accentSoft, in: .circle)
+            if !typeSize.isAccessibilitySize {
+                Image(systemName: symbol)
+                    .foregroundStyle(Theme.accent)
+                    .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                    .background(Theme.accentSoft, in: .circle)
+            }
             Text(title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
             Spacer()
             Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)

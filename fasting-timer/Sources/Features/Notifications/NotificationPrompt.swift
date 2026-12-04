@@ -80,6 +80,7 @@ struct NotificationPrompt: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.xs)
             .background(Theme.background)
+            .dynamicTypeSize(...Theme.denseTypeLimit)
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)

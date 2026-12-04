@@ -3,12 +3,16 @@ import SwiftUI
 /// Level and the XP bar toward the next one.
 struct LevelCard: View {
     let achievements: Achievements
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            HStack {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+                : AnyLayout(HStackLayout())
+            layout {
                 Text("Level \(achievements.level)").font(Theme.Typeface.title2).foregroundStyle(Theme.ink)
-                Spacer()
+                if !typeSize.isAccessibilitySize { Spacer() }
                 Text("\(achievements.starsToNextLevel) stars to level \(achievements.level + 1)")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)

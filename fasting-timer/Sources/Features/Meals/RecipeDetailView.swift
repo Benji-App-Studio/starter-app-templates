@@ -56,6 +56,7 @@ struct RecipeDetailView: View {
             PrimaryButton(title: "Log this meal", action: log)
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.xs)
+                .dynamicTypeSize(...Theme.denseTypeLimit)
         }
         .navigationTitle(recipe.title)
         .navigationBarTitleDisplayMode(.inline)

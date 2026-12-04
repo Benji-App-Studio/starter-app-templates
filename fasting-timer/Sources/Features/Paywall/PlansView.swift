@@ -79,6 +79,7 @@ struct PlansView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.sm)
             .background(Theme.background)
+            .dynamicTypeSize(...Theme.denseTypeLimit)
         }
         .background(Theme.background.ignoresSafeArea())
         .sheet(item: $confirming) { plan in

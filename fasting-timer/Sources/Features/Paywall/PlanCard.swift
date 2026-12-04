@@ -6,6 +6,7 @@ struct PlanCard: View {
     let savings: Int?
     let isSelected: Bool
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Button(action: action) {
@@ -18,23 +19,29 @@ struct PlanCard: View {
                         .padding(.vertical, Theme.Spacing.xxs + 2)
                         .background(isSelected ? Theme.accent : Theme.apricot)
                 }
-                HStack(spacing: Theme.Spacing.sm) {
+                let stacked = typeSize.isAccessibilitySize
+                let details = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+                    : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+                HStack(alignment: stacked ? .top : .center, spacing: Theme.Spacing.sm) {
                     CheckMark(isOn: isSelected)
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text(plan.title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
-                        Text(plan.displayPrice).font(Theme.Typeface.caption).foregroundStyle(Theme.muted)
-                    }
-                    Spacer(minLength: Theme.Spacing.xs)
-                    VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
-                        Text("\(plan.displayPricePerWeek) / week")
-                            .font(Theme.Typeface.headline)
-                            .foregroundStyle(Theme.ink)
-                        if let savings {
-                            Text("\(savings)% off")
-                                .font(Theme.Typeface.badge)
-                                .foregroundStyle(Theme.success)
+                    details {
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                            Text(plan.title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
+                            Text(plan.displayPrice).font(Theme.Typeface.caption).foregroundStyle(Theme.muted)
+                        }
+                        if !stacked { Spacer(minLength: Theme.Spacing.xs) }
+                        VStack(alignment: stacked ? .leading : .trailing, spacing: Theme.Spacing.xxs) {
+                            Text("\(plan.displayPricePerWeek) / week")
+                                .font(Theme.Typeface.headline)
+                                .foregroundStyle(Theme.ink)
+                            if let savings {
+                                Text("\(savings)% off")
+                                    .font(Theme.Typeface.badge)
+                                    .foregroundStyle(Theme.success)
+                            }
                         }
                     }
+                    if stacked { Spacer(minLength: 0) }
                 }
                 .padding(Theme.Spacing.md)
             }

@@ -4,14 +4,20 @@ import SwiftUI
 struct CalorieSummaryCard: View {
     let meals: [MealEntry]
     let target: Int
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var eaten: Int { meals.reduce(0) { $0 + $1.kilocalories } }
     private var left: Int { max(0, target - eaten) }
     private var progress: Double { min(Double(eaten) / Double(max(target, 1)), 1) }
 
     var body: some View {
+        let stacked = typeSize.isAccessibilitySize
+        let top = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.md))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.lg))
+        let macros = stacked ? AnyLayout(VStackLayout(spacing: Theme.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.xs))
         VStack(spacing: Theme.Spacing.md) {
-            HStack(spacing: Theme.Spacing.lg) {
+            top {
                 ZStack {
                     Circle().stroke(Theme.track, lineWidth: Theme.Stroke.compactRing)
                     Circle()
@@ -25,6 +31,10 @@ struct CalorieSummaryCard: View {
                             .contentTransition(.numericText(value: Double(left)))
                         Text("kcal left").font(Theme.Typeface.caption).foregroundStyle(Theme.muted)
                     }
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, Theme.Spacing.sm)
+                    .dynamicTypeSize(...Theme.denseTypeLimit)
                 }
                 .frame(width: Theme.Size.cardRing, height: Theme.Size.cardRing)
                 .animation(Motion.value, value: eaten)
@@ -34,7 +44,7 @@ struct CalorieSummaryCard: View {
                     row("Meals", "\(meals.count)")
                 }
             }
-            HStack(spacing: Theme.Spacing.xs) {
+            macros {
                 MacroPill(title: "Carbs", grams: meals.reduce(0) { $0 + $1.carbs }, color: Theme.apricot)
                 MacroPill(title: "Protein", grams: meals.reduce(0) { $0 + $1.protein }, color: Theme.accent)
                 MacroPill(title: "Fat", grams: meals.reduce(0) { $0 + $1.fat }, color: Theme.success)

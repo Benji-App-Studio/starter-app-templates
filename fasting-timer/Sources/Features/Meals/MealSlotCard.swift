@@ -7,17 +7,23 @@ struct MealSlotCard: View {
     let target: Int
     let onAdd: () -> Void
     let onOpen: (MealEntry) -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var eaten: Int { meals.reduce(0) { $0 + $1.kilocalories } }
     private var suggested: Int { Int(Double(target) * slot.share) }
 
     var body: some View {
+        let stacked = typeSize.isAccessibilitySize
+        let item = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout())
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
             HStack(spacing: Theme.Spacing.sm) {
-                Image(systemName: slot.symbol)
-                    .foregroundStyle(Theme.apricot)
-                    .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
-                    .background(Theme.apricotSoft, in: .circle)
+                if !stacked {
+                    Image(systemName: slot.symbol)
+                        .foregroundStyle(Theme.apricot)
+                        .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                        .background(Theme.apricotSoft, in: .circle)
+                }
                 VStack(alignment: .leading, spacing: 0) {
                     Text(slot.title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
                     Text("\(eaten) of \(suggested) kcal")
@@ -36,16 +42,18 @@ struct MealSlotCard: View {
             }
             ForEach(meals) { meal in
                 Button { onOpen(meal) } label: {
-                    HStack {
-                        Text(meal.name).font(Theme.Typeface.body).foregroundStyle(Theme.ink).lineLimit(1)
+                    item {
+                        Text(meal.name).font(Theme.Typeface.body).foregroundStyle(Theme.ink)
+                            .lineLimit(stacked ? nil : 1)
+                            .multilineTextAlignment(.leading)
                         if meal.isFavorite {
                             Image(systemName: "heart.fill").font(.caption).foregroundStyle(Theme.danger)
                                 .accessibilityLabel("Favourite")
                         }
-                        Spacer()
+                        if !stacked { Spacer() }
                         Text("\(meal.kilocalories) kcal").font(Theme.Typeface.callout.monospacedDigit()).foregroundStyle(Theme.muted)
                     }
-                    .frame(minHeight: Theme.Size.tapTarget)
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget, alignment: .leading)
                     .contentShape(.rect)
                 }
                 .buttonStyle(PressStyle())

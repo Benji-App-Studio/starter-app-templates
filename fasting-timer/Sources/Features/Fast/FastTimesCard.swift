@@ -8,6 +8,7 @@ struct FastTimesCard: View {
     let startHour: Int
     let startMinute: Int
     let onEditStart: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var start: Date {
         fast?.startedAt ?? FastCalendar.nextOccurrence(hour: startHour, minute: startMinute, after: .now)
@@ -18,13 +19,15 @@ struct FastTimesCard: View {
     }
 
     var body: some View {
-        HStack(spacing: 0) {
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked ? AnyLayout(VStackLayout(spacing: Theme.Spacing.xs)) : AnyLayout(HStackLayout(spacing: 0))
+        layout {
             Button(action: onEditStart) {
                 column(fast == nil ? "NEXT START" : "STARTED", start, editable: fast != nil)
             }
             .buttonStyle(PressStyle())
             .disabled(fast == nil)
-            Divider().frame(height: 40)
+            if stacked { Divider() } else { Divider().frame(height: 40) }
             column("GOAL", goal, editable: false)
         }
         .card(padding: Theme.Spacing.sm)
@@ -37,6 +40,7 @@ struct FastTimesCard: View {
                 Text("\(FastFormat.day(date, now: .now)), \(FastFormat.time(date))")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
                 if editable {
                     Image(systemName: "pencil").font(.caption).foregroundStyle(Theme.accent)
                 }
