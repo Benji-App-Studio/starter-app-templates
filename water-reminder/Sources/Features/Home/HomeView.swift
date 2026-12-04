@@ -19,6 +19,8 @@ struct HomeView: View {
 
     @State private var path: [HomeRoute] = []
     @State private var sheet: HomeSheet?
+    /// A sheet waiting for the open one (usually the add sheet) to close.
+    @State private var queued: HomeSheet?
     @State private var showsRemaining = false
     @State private var confetti = 0
     @State private var today = DayKey.key()
@@ -65,6 +67,14 @@ struct HomeView: View {
         .onChange(of: scenePhase) { _, phase in if phase == .active { refreshDay() } }
         .onChange(of: intake.isComplete) { _, complete in if complete { celebrate() } }
         .onChange(of: challengeState) { _, state in checkChallenge(state) }
+        .onChange(of: sheet) { _, open in
+            guard open == nil, let next = queued else { return }
+            queued = nil
+            Task {
+                try? await Task.sleep(for: Motion.addLinger)
+                sheet = next
+            }
+        }
         .task(id: drinks.last?.loggedAt) {
             await Reminders.sync(enabled: settings.remindersEnabled, schedule: settings.schedule, lastDrink: drinks.last?.loggedAt)
         }
@@ -116,7 +126,7 @@ struct HomeView: View {
             }
         } else {
             let tips = TipCatalog.today(today)
-            BottomPill(title: "Today's tips", trailing: "", tint: Theme.accentWash) {
+            BottomPill(title: "Tips for today", trailing: "", tint: Theme.accentWash) {
                 CountChip(done: tips.filter(rewards.isRead).count, total: tips.count)
             } action: {
                 open(tips.first { !rewards.isRead($0) } ?? tips[0])
@@ -224,6 +234,6 @@ struct HomeView: View {
     private func checkChallenge(_ state: ChallengeState?) {
         guard case .finished = state, let challenge = rewards.activeChallenge else { return }
         rewards.finishChallenge()
-        sheet = .challengeFinished(challenge)
+        if sheet == nil { sheet = .challengeFinished(challenge) } else { queued = .challengeFinished(challenge) }
     }
 }

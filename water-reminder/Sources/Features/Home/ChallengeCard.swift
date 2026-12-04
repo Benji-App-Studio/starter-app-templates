@@ -9,7 +9,7 @@ struct ChallengeCard: View {
         let tint = Color(light: challenge.color, dark: challenge.color)
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text("10-DAY CHALLENGE")
+                Text("TEN DAYS")
                     .font(Theme.Typeface.tinyLabel)
                     .foregroundStyle(.white.opacity(0.8))
                 Text(challenge.title)

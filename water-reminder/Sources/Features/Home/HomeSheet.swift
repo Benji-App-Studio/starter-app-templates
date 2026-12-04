@@ -1,7 +1,7 @@
 import Foundation
 
 /// Everything Home opens as a sheet.
-enum HomeSheet: Identifiable {
+enum HomeSheet: Identifiable, Equatable {
     case addDrink(Beverage)
     case collection
     case tip(Tip)
@@ -29,4 +29,6 @@ enum HomeSheet: Identifiable {
         case .rating(let critter): "rating-\(critter.id)"
         }
     }
+
+    static func == (lhs: HomeSheet, rhs: HomeSheet) -> Bool { lhs.id == rhs.id }
 }

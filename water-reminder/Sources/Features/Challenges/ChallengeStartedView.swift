@@ -10,7 +10,7 @@ struct ChallengeStartedView: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.lg) {
-            Text("Today's your\n1st day!")
+            Text("Day one\nstarts now!")
                 .font(Theme.Typeface.display)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Theme.ink)

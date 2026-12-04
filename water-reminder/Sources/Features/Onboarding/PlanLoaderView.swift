@@ -9,7 +9,7 @@ struct PlanLoaderView: View {
     @State private var progress: [Double] = [0, 0, 0]
     @State private var finished = false
 
-    private let labels = ["Analyzing your data", "Personalizing goals", "Getting your friend ready"]
+    private let labels = ["Reading your answers", "Tuning your daily goal", "Getting your friend ready"]
 
     var body: some View {
         VStack(spacing: Theme.Spacing.section) {

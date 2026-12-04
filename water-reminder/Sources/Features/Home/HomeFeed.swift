@@ -14,14 +14,14 @@ struct HomeFeed: View {
         let tips = TipCatalog.today(today)
         let featured = tips.first { !rewards.isRead($0) } ?? tips[0]
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            SectionTitle(title: "Today's tips", done: tips.filter(rewards.isRead).count, total: tips.count, action: onTipsLibrary)
+            SectionTitle(title: "Tips for today", done: tips.filter(rewards.isRead).count, total: tips.count, action: onTipsLibrary)
             Button { onTip(featured) } label: {
                 TipCard(tip: featured, isRead: rewards.isRead(featured), large: true)
                     .frame(height: Theme.Size.tipCardHeight)
             }
             .buttonStyle(PressStyle())
 
-            SectionTitle(title: "Healthy habits", done: CritterCatalog.challenge.filter(rewards.isCollected).count,
+            SectionTitle(title: "Ten-day challenges", done: CritterCatalog.challenge.filter(rewards.isCollected).count,
                          total: ChallengeCatalog.all.count)
                 .padding(.top, Theme.Spacing.xl)
             ForEach(ChallengeCatalog.all) { challenge in
@@ -39,7 +39,7 @@ struct HomeFeed: View {
                         .frame(width: 52, height: 52)
                         .background(Theme.accent, in: .circle)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Hydration tips").font(Theme.Typeface.title3).foregroundStyle(Theme.ink)
+                        Text("All tips").font(Theme.Typeface.title3).foregroundStyle(Theme.ink)
                         Text("SEE ALL").font(Theme.Typeface.tinyLabel).foregroundStyle(Theme.accentInk)
                     }
                     Spacer()

@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// The goal quiz on its blue page. It starts with the common goal and CALCULATE YOUR GOAL, asks four
@@ -10,6 +11,7 @@ struct GoalQuizView: View {
     @Environment(AppModel.self) private var model
     @Environment(HydrationSettings.self) private var settings
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.modelContext) private var context
     @State private var answers = GoalAnswers()
     @State private var custom: Int?
     @State private var showsSummary = false
@@ -36,7 +38,7 @@ struct GoalQuizView: View {
                 if showsSummary { summary.transition(Motion.stepTransition(reduceMotion: reduceMotion)) }
                 Spacer(minLength: Theme.Spacing.md)
                 actions
-                Text("Your personal information won't be collected or shared")
+                Text("Your answers stay on this phone")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.onQuiz.opacity(0.75))
                     .multilineTextAlignment(.center)
@@ -68,7 +70,7 @@ struct GoalQuizView: View {
 
     private var goalBadge: some View {
         VStack(spacing: Theme.Spacing.xxs) {
-            Text(showsSummary ? (custom == nil ? "Recommended for you" : "Custom goal") : "Common goal")
+            Text(showsSummary ? (custom == nil ? "Recommended for you" : "Custom goal") : "Typical goal")
                 .font(Theme.Typeface.subheadline.weight(.semibold))
                 .foregroundStyle(Theme.secondary)
             Text(Volume.amount(goal, in: settings.unit))
@@ -114,16 +116,18 @@ struct GoalQuizView: View {
             }
             PillButton(title: "DONE", tint: Theme.card, foreground: Theme.ink, expands: true, action: save)
         } else {
-            PillButton(title: "CALCULATE YOUR GOAL", tint: Theme.card, foreground: Theme.ink, expands: true) {
+            PillButton(title: "WORK OUT MY GOAL", tint: Theme.card, foreground: Theme.ink, expands: true) {
                 launch = QuizLaunch(start: .sex, singleStep: false)
             }
-            TextAction(title: "USE COMMON GOAL", color: Theme.onQuiz, action: save)
+            TextAction(title: "USE THE TYPICAL GOAL", color: Theme.onQuiz, action: save)
         }
     }
 
     private func save() {
         model.goalAnswers = answers
         settings.customGoalMl = custom
+        DrinkLog.record(goalMl: settings.goalMl(answers: model.answers), on: DayKey.key(), context: context)
+        try? context.save()
         onFinish()
     }
 }

@@ -48,7 +48,7 @@ struct CollectionSheet: View {
                         .foregroundStyle(Theme.silhouette)
                         .frame(width: Theme.Size.featured, height: Theme.Size.featured)
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text(ready ? next.name : "Next character")
+                        Text(ready ? next.name : "Who's next?")
                             .font(Theme.Typeface.title3).foregroundStyle(Theme.ink)
                         Text(ready ? next.line : "Finish today's hydration goal to collect a new character.")
                             .font(Theme.Typeface.subheadline).foregroundStyle(Theme.secondary)
@@ -58,7 +58,7 @@ struct CollectionSheet: View {
                     }
                     Spacer(minLength: 0)
                 }
-                PillButton(title: allowed ? "COLLECT CHARACTER" : "UNLOCK WITH PRO", systemImage: allowed ? "gift.fill" : "lock.fill",
+                PillButton(title: allowed ? "ADOPT THEM" : "UNLOCK WITH PRO", systemImage: allowed ? "gift.fill" : "lock.fill",
                            tint: Theme.accent, foreground: .white, isEnabled: ready || !allowed) {
                     allowed ? collect() : onPaywall()
                 }

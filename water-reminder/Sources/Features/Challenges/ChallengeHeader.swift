@@ -15,7 +15,7 @@ struct ChallengeHeader: View {
                 .offset(x: 10, y: 30)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Text("10-DAY CHALLENGE")
+                Text("TEN DAYS")
                     .font(Theme.Typeface.tinyLabel)
                     .foregroundStyle(.white.opacity(0.85))
                 Text(challenge.title)
@@ -32,7 +32,7 @@ struct ChallengeHeader: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .padding(.top, Theme.Spacing.xl)
         }
-        .frame(height: 260)
+        .frame(minHeight: 260)
         .clipped()
     }
 }

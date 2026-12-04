@@ -9,7 +9,7 @@ struct SubscriptionCard: View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.md) {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    Text(isPro ? "You are a hydration hero" : "Get \(AppConfig.name) Pro")
+                    Text(isPro ? "Pro is on. Thank you!" : "Get \(AppConfig.name) Pro")
                         .font(Theme.Typeface.title3)
                         .foregroundStyle(.white)
                     Text(isPro ? "Every drink, character, challenge and tip is yours." : "All drinks, characters, challenges and tips.")

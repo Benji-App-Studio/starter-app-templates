@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// "Add your first sip": the starter character, empty, over the drink carousel. Picking a drink opens
+/// "Log your first drink": the starter character, empty, over the drink carousel. Picking a drink opens
 /// the real add sheet and logs it; the character fills, then onboarding moves on.
 struct FirstSipStepView: View {
     let onNext: () -> Void
@@ -26,7 +26,7 @@ struct FirstSipStepView: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
             VStack(spacing: Theme.Spacing.xs) {
-                Text(sipped ? "Nice, keep it up!" : "Add your first sip")
+                Text(sipped ? "Nice, keep it up!" : "Log your first drink")
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
                     .contentTransition(.opacity)

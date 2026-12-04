@@ -18,12 +18,12 @@ struct RatingAskView: View {
             Text("Enjoying \(AppConfig.name)?")
                 .font(Theme.Typeface.title)
                 .foregroundStyle(Theme.ink)
-            Text("\(critter.name) would love a high five. A rating helps other people find us.")
+            Text("\(critter.name) would love a few stars. A rating helps other people find us.")
                 .font(Theme.Typeface.callout)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Theme.secondary)
             Spacer()
-            PillButton(title: "HIGH FIVE", systemImage: "hand.raised.fill", expands: true) {
+            PillButton(title: "SURE, I'LL RATE", systemImage: "hand.raised.fill", expands: true) {
                 dismiss()
                 requestReview()
             }

@@ -10,7 +10,7 @@ enum PaywallConfig {
     /// `.custom` shows the built-in paywall even with a RevenueCat key; `.revenueCat` shows the one
     /// designed in the RevenueCat dashboard when a key is set.
     static let style: PaywallStyle = .custom
-    static let headline = "Become a hydration hero!"
+    static let headline = "Unlock every sip!"
     /// The lines that take turns above the headline.
     static let highlights = [
         "Track 20 drinks, not just water",
@@ -24,9 +24,9 @@ enum PaywallConfig {
     static let yearlyBadge = "SAVE \(yearlySavingPercent)%"
 
     static let plans: [PlanConfig] = [
-        PlanConfig(id: .lifetime, packageID: "$rc_lifetime", title: "Lifetime, pay once", mockPrice: 24.99),
-        PlanConfig(id: .yearlyTrial, packageID: "$rc_annual", title: "Save on yearly", mockPrice: 9.99, trialDays: 7),
-        PlanConfig(id: .yearly, packageID: "annual_no_trial", title: "Save on yearly", mockPrice: 9.99),
+        PlanConfig(id: .lifetime, packageID: "$rc_lifetime", title: "Lifetime access", mockPrice: 24.99),
+        PlanConfig(id: .yearlyTrial, packageID: "$rc_annual", title: "Yearly", mockPrice: 9.99, trialDays: 7),
+        PlanConfig(id: .yearly, packageID: "annual_no_trial", title: "Yearly", mockPrice: 9.99),
     ]
     static let footnote = "Cancel anytime in your App Store settings. Payment is charged to your Apple ID."
 

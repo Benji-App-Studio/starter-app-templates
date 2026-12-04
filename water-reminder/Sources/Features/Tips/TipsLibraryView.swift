@@ -16,7 +16,7 @@ struct TipsLibraryView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                 HStack {
-                    Text("Hydration tips").font(Theme.Typeface.title).foregroundStyle(Theme.ink)
+                    Text("All tips").font(Theme.Typeface.title).foregroundStyle(Theme.ink)
                     Spacer()
                     CloseButton { dismiss() }
                 }

@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A tip as a short story on its own colour: tap the right side to go on, the left to go back.
-/// The last page says "Well done!" and marks the tip as read.
+/// The last page says "Tip learned!" and marks the tip as read.
 struct TipStoryView: View {
     let tip: Tip
 
@@ -71,7 +71,7 @@ struct TipStoryView: View {
 
     private var done: some View {
         VStack(spacing: Theme.Spacing.lg) {
-            Text("Well done!")
+            Text("Tip learned!")
                 .font(Theme.Typeface.title)
                 .foregroundStyle(ink)
             TipCard(tip: tip, isRead: true)

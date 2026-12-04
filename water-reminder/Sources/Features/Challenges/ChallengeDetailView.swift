@@ -62,7 +62,7 @@ struct ChallengeDetailView: View {
                     Label("In progress", systemImage: "hourglass")
                         .font(Theme.Typeface.headline).foregroundStyle(tint)
                 } else {
-                    PillButton(title: otherRunning ? "SWITCH TO THIS ONE" : "START NOW", action: onStart)
+                    PillButton(title: otherRunning ? "SWITCH TO THIS ONE" : "I'M IN", action: onStart)
                 }
             }
             .padding(.bottom, Theme.Spacing.sm)

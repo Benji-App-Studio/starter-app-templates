@@ -14,6 +14,8 @@ struct QuizSheet: View {
     @State private var step: QuizStep
     @State private var weight: Int
     @State private var picks = 0
+    @State private var advancing = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(answers: Binding<GoalAnswers>, weightUnit: Binding<WeightUnit>, start: QuizStep, singleStep: Bool,
          hapticsOn: Bool, onFinish: @escaping () -> Void) {
@@ -42,28 +44,31 @@ struct QuizSheet: View {
                         .foregroundStyle(Theme.secondary)
                 }
             }
-            Group {
-                switch step {
-                case .sex:
-                    options(Sex.allCases, selected: answers.sex) { answers.sex = $0 }
-                case .weight:
-                    weightPicker
-                case .activity:
-                    options(Activity.allCases, selected: answers.activity) { answers.activity = $0 }
-                case .weather:
-                    options(Weather.allCases, selected: answers.weather) { answers.weather = $0 }
+            ScrollView {
+                Group {
+                    switch step {
+                    case .sex:
+                        options(Sex.allCases, selected: answers.sex) { answers.sex = $0 }
+                    case .weight:
+                        weightPicker
+                    case .activity:
+                        options(Activity.allCases, selected: answers.activity) { answers.activity = $0 }
+                    case .weather:
+                        options(Weather.allCases, selected: answers.weather) { answers.weather = $0 }
+                    }
                 }
+                .id(step)
+                .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                                                   removal: .move(edge: .leading).combined(with: .opacity)))
             }
-            .id(step)
-            .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
-                                                               removal: .move(edge: .leading).combined(with: .opacity)))
-            Spacer(minLength: 0)
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.xl)
         .padding(.bottom, Theme.Spacing.md)
         .background(Theme.background)
-        .presentationDetents([.height(step == .weight ? 440 : step == .sex ? 520 : 420)])
+        .presentationDetents(dynamicTypeSize.isAccessibilitySize ? [.large] : [.height(step == .weight ? 440 : step == .sex ? 520 : 420), .large])
         .presentationCornerRadius(Theme.Radius.sheet)
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled(!singleStep)
@@ -106,7 +111,10 @@ struct QuizSheet: View {
     }
 
     private func advance() {
+        guard !advancing else { return }
+        advancing = true
         Task {
+            defer { advancing = false }
             try? await Task.sleep(for: Motion.addLinger)
             if singleStep || step.next == nil {
                 onFinish()

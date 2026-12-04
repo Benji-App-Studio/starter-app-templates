@@ -9,7 +9,7 @@ struct CelebrateChip: View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.xs) {
                 Image(critter.imageName).resizable().scaledToFit().frame(width: 30, height: 30)
-                Text("CELEBRATE\nMY DAY")
+                Text("SHARE\nMY WIN")
                     .font(Theme.Typeface.tinyLabel)
                     .multilineTextAlignment(.leading)
             }
@@ -20,6 +20,6 @@ struct CelebrateChip: View {
             .background(Theme.button, in: .capsule)
         }
         .buttonStyle(PressStyle())
-        .accessibilityLabel("Celebrate my day")
+        .accessibilityLabel("Share my win")
     }
 }

@@ -74,7 +74,7 @@ struct CustomPaywall: View {
         } else {
             VStack(spacing: Theme.Spacing.sm) {
                 if let lifetime = store.plan(.lifetime) {
-                    PlanCard(title: lifetime.title, price: "\(lifetime.displayPrice) pay once", isSelected: !yearlySelected) {
+                    PlanCard(title: lifetime.title, price: "\(lifetime.displayPrice), yours for good", isSelected: !yearlySelected) {
                         yearlySelected = false
                     }
                 }
@@ -91,7 +91,7 @@ struct CustomPaywall: View {
 
     private var trialSwitch: some View {
         Toggle(isOn: $trialOn) {
-            Text(trialOn ? "Activated \(trialDays ?? 7) days free trial" : "Not sure? Try \(trialDays ?? 7) days free")
+            Text(trialOn ? "\(trialDays ?? 7)-day free trial is on" : "Want to test it first? \(trialDays ?? 7) days free")
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
                 .contentTransition(.opacity)
@@ -105,10 +105,10 @@ struct CustomPaywall: View {
 
     private var trialDetails: some View {
         VStack(spacing: Theme.Spacing.xs) {
-            Label("No payment until \(trialEnd.formatted(.dateTime.month(.wide).day()))", systemImage: "calendar")
+            Label("Free until \(trialEnd.formatted(.dateTime.month(.wide).day()))", systemImage: "calendar")
                 .font(Theme.Typeface.subheadline.weight(.semibold))
                 .foregroundStyle(Theme.ink)
-            Toggle("Remind me before free trial ends", isOn: $remindsTrialEnd)
+            Toggle("Send me a note before the trial ends", isOn: $remindsTrialEnd)
                 .font(Theme.Typeface.subheadline)
                 .foregroundStyle(Theme.secondary)
                 .tint(Theme.accent)
@@ -139,7 +139,7 @@ struct CustomPaywall: View {
 
     private var footer: some View {
         VStack(spacing: Theme.Spacing.xxs) {
-            PillButton(title: usesTrial ? "Start my \(trialDays ?? 7) days free" : "Continue",
+            PillButton(title: usesTrial ? "Start free trial" : "Continue",
                        isLoading: store.isWorking, isEnabled: store.plan(selectedID) != nil, expands: true, action: purchase)
             Text(PaywallConfig.footnote)
                 .font(Theme.Typeface.caption)

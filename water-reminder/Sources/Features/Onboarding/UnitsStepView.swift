@@ -31,6 +31,7 @@ struct UnitsStepView: View {
                     QuizOption(title: unit == .ml ? "Millilitres (ml)" : "Fluid ounces (oz)",
                                symbol: unit == .ml ? "drop" : "drop.halffull",
                                isSelected: (picked ?? settings.unit) == unit && picked != nil) {
+                        guard picked == nil else { return }
                         picked = unit
                         settings.unit = unit
                         Task {

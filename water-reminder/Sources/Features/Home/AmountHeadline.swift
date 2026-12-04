@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// "330 ml / Hydration • 15% of your goal". Tapping switches to what is left. Once the goal is
-/// met it says "Fresh Wednesday!".
+/// "330 ml / Hydrated · 15% of today's goal". Tapping switches to what is left. Once the goal is
+/// met it names the day.
 struct AmountHeadline: View {
     let intake: DayIntake
     let unit: VolumeUnit
@@ -33,17 +33,17 @@ struct AmountHeadline: View {
     }
 
     private var title: String {
-        if intake.isComplete { return "Fresh \(Date.now.formatted(.dateTime.weekday(.wide)))!" }
+        if intake.isComplete { return "\(Date.now.formatted(.dateTime.weekday(.wide))), well watered!" }
         return Volume.amount(showsRemaining ? intake.remainingMl : intake.hydrationMl, in: unit)
     }
 
     private var subtitle: String {
         if intake.isComplete {
-            return "\(Volume.amount(intake.hydrationMl, in: unit)) hydration • \(intake.percent)% of your goal"
+            return "\(Volume.amount(intake.hydrationMl, in: unit)) hydrating · \(intake.percent)% of today's goal"
         }
         return showsRemaining
-            ? "Remaining • \(100 - min(100, intake.percent))% of your goal"
-            : "Hydration • \(intake.percent)% of your goal"
+            ? "Left to drink · \(100 - min(100, intake.percent))% to go"
+            : "Hydrated · \(intake.percent)% of today's goal"
     }
 
     private func toggle() {

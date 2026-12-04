@@ -11,7 +11,7 @@ enum ChallengeCatalog {
             benefits: [
                 ChallengeBenefit(symbol: "mouth", title: "Happier teeth", text: "Less sugar means fewer acid attacks on your enamel."),
                 ChallengeBenefit(symbol: "bolt.heart", title: "Steadier energy", text: "No spikes and crashes from sweet drinks."),
-                ChallengeBenefit(symbol: "sparkles", title: "Clearer skin", text: "Many people notice a difference within days."),
+                ChallengeBenefit(symbol: "sparkles", title: "Brighter skin", text: "Many people notice a difference within days."),
             ],
             rule: .noSugar
         ),

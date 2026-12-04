@@ -99,9 +99,9 @@ final class Rewards {
     func loadSample(today: String) {
         collected = Array(CritterCatalog.daily.prefix(6).map(\.id)) + ["fox"]
         finishedChallenges = ["fizz-free"]
-        activeCritterID = "koala"
-        challengeID = "cozy-calm"
-        challengeStart = DayKey.adding(-3, to: today)
+        activeCritterID = "rooster"
+        challengeID = "early-bird"
+        challengeStart = DayKey.adding(-1, to: today)
         lastCollectDay = DayKey.adding(-1, to: today)
         readTips = Array(TipCatalog.all.prefix(5).map(\.id))
     }

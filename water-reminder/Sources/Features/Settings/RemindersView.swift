@@ -23,9 +23,9 @@ struct RemindersView: View {
                         Toggle("Reminders", isOn: $settings.remindersEnabled)
                             .labelsHidden()
                     }
-                    SettingsRow(title: "Smart reminders", systemImage: "wand.and.stars",
+                    SettingsRow(title: "Skip if I just drank", systemImage: "wand.and.stars",
                                 subtitle: "Skip a reminder when you drank recently", controlSaysTitle: true) {
-                        Toggle("Smart reminders", isOn: $settings.smartReminders).labelsHidden()
+                        Toggle("Skip if I just drank", isOn: $settings.smartReminders).labelsHidden()
                     }
                 }
 

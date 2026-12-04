@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The picture shared from CELEBRATE MY DAY: the character in full colour, the day and the amount.
+/// The picture shared from SHARE MY WIN: the character in full colour, the day and the amount.
 struct ShareCard: View {
     let critter: Critter
     let intake: DayIntake
@@ -9,7 +9,7 @@ struct ShareCard: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {
-            Text("Fresh \(Date.now.formatted(.dateTime.weekday(.wide)))!")
+            Text("\(Date.now.formatted(.dateTime.weekday(.wide))), well watered!")
                 .font(Theme.Typeface.display)
                 .foregroundStyle(Theme.ink)
             Image(critter.imageName)

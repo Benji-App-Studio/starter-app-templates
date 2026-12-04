@@ -4,7 +4,7 @@ import UserNotifications
 /// Local notifications for the next week, one per slot on the chosen weekdays. With smart reminders
 /// on, a slot within one interval after the last drink is left out, so a reminder only comes when a
 /// drink was forgotten; the schedule is rebuilt after every drink. The permission prompt only ever
-/// comes from a button the person taps ("Remind me to drink water" or the reminders switch).
+/// comes from a button the person taps ("Turn on reminders" or the reminders switch).
 enum Reminders {
     private static var center: UNUserNotificationCenter { .current() }
     private static let prefix = "water.reminder."

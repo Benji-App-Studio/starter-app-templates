@@ -26,7 +26,7 @@ struct RemindersStepView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.md)
             VStack(spacing: Theme.Spacing.xs) {
-                Text("Smart reminders")
+                Text("Gentle nudges")
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
                 Text("Gentle nudges through the day that skip themselves when you just had a drink.")
@@ -37,7 +37,7 @@ struct RemindersStepView: View {
             .multilineTextAlignment(.center)
             .padding(.horizontal, Theme.Spacing.gutter)
             VStack(spacing: Theme.Spacing.xxs) {
-                PillButton(title: "REMIND ME TO DRINK WATER", systemImage: "bell.fill", isLoading: asking, expands: true, action: ask)
+                PillButton(title: "TURN ON REMINDERS", systemImage: "bell.fill", isLoading: asking, expands: true, action: ask)
                 TextAction(title: "SKIP", action: onNext)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
