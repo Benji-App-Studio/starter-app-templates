@@ -53,6 +53,7 @@ struct RoutineCard: View {
         .padding(Theme.Spacing.md)
         .background(Theme.fill.opacity(0.6), in: .rect(cornerRadius: Theme.Radius.card))
         .animation(Motion.quick, value: today.left)
+        .sensoryFeedback(.success, trigger: today.left) { old, new in new < old }
     }
 
     private var leftText: String {

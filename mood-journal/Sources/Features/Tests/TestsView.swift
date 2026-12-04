@@ -76,6 +76,8 @@ struct TestsView: View {
                     Text(test.title)
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.onPlum)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
                 Spacer()
                 Text("\(record.answeredCount)/\(test.questions.count)")
@@ -86,6 +88,7 @@ struct TestsView: View {
                     .foregroundStyle(Theme.onPlum)
             }
             .padding(Theme.Spacing.sm)
+            .dynamicTypeSize(...Theme.Size.fixedControlType)
             .background(Theme.plum, in: .rect(cornerRadius: Theme.Radius.control))
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.xs)

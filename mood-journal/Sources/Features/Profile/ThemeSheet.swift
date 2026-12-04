@@ -25,6 +25,7 @@ struct ThemeSheet: View {
                         Spacer()
                         Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
                             .foregroundStyle(isOn ? Theme.plum : Theme.hairline)
+                            .contentTransition(.symbolEffect(.replace))
                     }
                     .padding(Theme.Spacing.md)
                     .frame(minHeight: Theme.Size.primaryButton)

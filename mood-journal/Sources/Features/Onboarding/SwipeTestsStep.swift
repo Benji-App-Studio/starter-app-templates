@@ -9,6 +9,8 @@ struct SwipeTestsStep: View {
     let next: () -> Void
     @State private var drag: CGSize = .zero
     @State private var decided = 0
+    /// The drag is past the like or pass threshold; felt as a light tap before release.
+    @State private var pastThreshold = false
 
     private let tests = TestCatalog.tests(OnboardingConfig.swipeTests)
     private let threshold: CGFloat = 110
@@ -41,6 +43,7 @@ struct SwipeTestsStep: View {
         }
         .padding(.top, Theme.Spacing.md)
         .sensoryFeedback(.selection, trigger: decided)
+        .sensoryFeedback(.impact(weight: .light), trigger: pastThreshold) { _, new in new }
     }
 
     @ViewBuilder
@@ -59,7 +62,10 @@ struct SwipeTestsStep: View {
 
     private var dragGesture: some Gesture {
         DragGesture()
-            .onChanged { drag = $0.translation }
+            .onChanged { value in
+                drag = value.translation
+                pastThreshold = abs(value.translation.width) > threshold
+            }
             .onEnded { value in
                 if abs(value.translation.width) > threshold {
                     decide(liked: value.translation.width > 0)
@@ -93,6 +99,7 @@ struct SwipeTestsStep: View {
             drag = reduceMotion ? .zero : exit
         } completion: {
             drag = .zero
+            pastThreshold = false
             if index + 1 >= tests.count {
                 next()
             } else {

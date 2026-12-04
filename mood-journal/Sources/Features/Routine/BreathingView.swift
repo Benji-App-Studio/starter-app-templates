@@ -32,18 +32,18 @@ struct BreathingView: View {
                     .fill(Theme.Tint.skyInk.opacity(0.35))
                     .frame(width: 260, height: 260)
                     .scaleEffect(reduceMotion ? 0.8 : (inhaling ? 1 : 0.45))
-                Text(running ? (inhaling ? "Breathe in" : "Breathe out") : "Ready?")
+                Text(headline)
                     .font(Theme.Typeface.heading)
                     .foregroundStyle(Theme.Tint.skyInk)
                     .contentTransition(.opacity)
             }
             .accessibilityElement(children: .combine)
-            Text(running ? "Breath \(min(breaths + 1, total)) of \(total)" : "Six slow breaths, about a minute.")
+            Text(caption)
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.secondary)
                 .contentTransition(.numericText())
             Spacer()
-            if breaths >= total {
+            if finished {
                 PrimaryButton(title: "Done", action: finish)
             } else if !running {
                 PrimaryButton(title: "Start") { running = true }
@@ -65,6 +65,18 @@ struct BreathingView: View {
             }
             running = false
         }
+    }
+
+    private var finished: Bool { breaths >= total }
+
+    private var headline: String {
+        if finished { return "Well done" }
+        return running ? (inhaling ? "Breathe in" : "Breathe out") : "Ready?"
+    }
+
+    private var caption: String {
+        if finished { return "Six slow breaths, done." }
+        return running ? "Breath \(min(breaths + 1, total)) of \(total)" : "Six slow breaths, about a minute."
     }
 
     private func finish() {

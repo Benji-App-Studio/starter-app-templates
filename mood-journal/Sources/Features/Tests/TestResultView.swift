@@ -11,6 +11,8 @@ struct TestResultView: View {
     let record: TestRecord
     let done: () -> Void
     @State private var rated = false
+    @State private var appeared = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let outcome = record.outcomeID.flatMap { id in test.outcomes.first { $0.id == id } } ?? test.outcome(for: record.answers)
@@ -37,6 +39,8 @@ struct TestResultView: View {
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
                 }
+                .opacity(appeared ? 1 : 0)
+                .offset(y: appeared || reduceMotion ? 0 : Motion.rise)
                 VStack(spacing: Theme.Spacing.sm) {
                     Text("Your results are ready to share! Share them your way, directly from \(AppConfig.name).")
                         .font(Theme.Typeface.callout)
@@ -58,6 +62,11 @@ struct TestResultView: View {
             .padding(Theme.Spacing.gutter)
         }
         .paperBackground()
+        .sensoryFeedback(.success, trigger: appeared) { _, new in new }
+        .task {
+            try? await Task.sleep(for: .milliseconds(150))
+            withAnimation(Motion.respecting(reduceMotion, Motion.celebrate)) { appeared = true }
+        }
         .navigationTitle("Your Result")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

@@ -196,3 +196,11 @@ scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
   (Flower Chain, Calming Water ASMR; the popular picks offer breathing and simple check-offs
   instead), the one-time "Personal guide" offer, and social follow links. Breeze has 43 tests;
   Daymood ships twelve.
+- Simulator QA (iPhone, iOS 26, fresh install): the whole onboarding (profile toast, age
+  auto-advance, swiping the test cards and tapping the thumbs, the system notification prompt, the
+  trial guide and the reminder date) went through to the paywall. Then Skip, then Home and its routine:
+  mood card (slider, feelings chips on and off, save), the first-streak screen, and six breaths that
+  tick the task. A locked test brought the paywall back; the mock purchase unlocked it and asked about
+  the trial reminder, which was then scheduled. A full test ran to its result, the theme switched to
+  Dark, sample data filled Journal, Stats and Growth, and Home and Tests were checked at the largest
+  accessibility text size.

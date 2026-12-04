@@ -5,7 +5,9 @@ import SwiftUI
 struct TrialPaywall: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var notice: Notice?
+    @State private var appeared = false
     let close: () -> Void
 
     var body: some View {
@@ -22,12 +24,15 @@ struct TrialPaywall: View {
                         .resizable()
                         .scaledToFit()
                         .frame(maxHeight: 280)
+                        .opacity(appeared ? 1 : 0)
+                        .offset(y: appeared || reduceMotion ? 0 : Motion.rise * 2)
                         .accessibilityHidden(true)
                     Text("Unlock every test, quiz and insight")
                         .font(Theme.Typeface.title)
                         .foregroundStyle(Theme.ink)
                         .multilineTextAlignment(.center)
                     offer
+                        .opacity(appeared ? 1 : 0)
                     VStack(spacing: Theme.Spacing.xs) {
                         Label(PaywallConfig.noCommitment, systemImage: "checkmark.circle.fill")
                             .foregroundStyle(Theme.ink)
@@ -60,6 +65,9 @@ struct TrialPaywall: View {
         }
         .paperBackground()
         .noticeAlert($notice)
+        .onAppear {
+            withAnimation(Motion.respecting(reduceMotion, Motion.screen)) { appeared = true }
+        }
     }
 
     private var plan: Plan? {

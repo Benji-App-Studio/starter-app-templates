@@ -80,6 +80,7 @@ struct RoutineView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
         .animation(Motion.quick, value: routine.left)
+        .sensoryFeedback(.success, trigger: routine.left) { old, new in new < old }
         .activitySheet($sheet)
         .sheet(item: $editing) { task in
             TaskEditorView(mode: .edit(task)).toastHost()
