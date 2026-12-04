@@ -1,106 +1,38 @@
+import SwiftData
 import SwiftUI
 
-/// One screen for the whole flow. The header, the counter preview and the button never move; each
-/// question appears in place under the preview, and every answer fills in a line of what the person
-/// will keep. Nothing is pushed and nothing slides across. At accessibility text sizes the preview
-/// scrolls with the question, so it can never crowd the options off the screen.
+/// Onboarding: one page at a time over the morning sky, Back popping the visited path.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var index = 0
-    /// The plan step has run the preview to 30 days.
-    @State private var isBuilt = false
-    /// The build has finished and the button can finish onboarding.
-    @State private var isReady = false
-
-    private let steps = OnboardingConfig.steps
-    private var step: OnboardingStep { steps[index] }
-    private var isLast: Bool { index == steps.count - 1 }
-    private var isPlan: Bool { step.id == OnboardingConfig.planStepID }
-
-    private var canContinue: Bool {
-        if let question = step.question { return model.answer(question.id) != nil }
-        return isPlan ? isReady : true
-    }
+    @State private var flow = OnboardingFlow()
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.md) {
-            OnboardingHeader(count: steps.count, index: index, onBack: back)
-                .padding(.horizontal, Theme.Spacing.xs)
-            if typeSize.isAccessibilitySize {
-                // The new question scrolls into view, so it never starts below the fold.
-                ScrollViewReader { proxy in
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                            CounterPreview(answers: model.answers, isBuilt: isBuilt)
-                            ZStack {
-                                OnboardingStepBody(step: step, isReady: isReady)
-                                    .id(step.id)
-                                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-                            }
-                        }
-                        .padding(.horizontal, Theme.Spacing.gutter)
-                        .padding(.bottom, Theme.Spacing.xl)
-                    }
-                    .scrollBounceBehavior(.basedOnSize)
-                    .onChange(of: index) {
-                        proxy.scrollTo(step.id, anchor: .top)
-                    }
-                }
-            } else {
-                CounterPreview(answers: model.answers, isBuilt: isBuilt)
-                    .padding(.horizontal, Theme.Spacing.gutter)
-                ZStack {
-                    OnboardingStepContent(step: step, isReady: isReady)
-                        .id(step.id)
-                        .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        VStack(spacing: 0) {
+            if flow.step.allowsBack {
+                OnboardingTopBar(flow: flow)
             }
+            OnboardingPage(flow: flow, finish: finish)
+                .id(flow.step)
+                .transition(Motion.transition(reduceMotion: reduceMotion))
+                .frame(maxHeight: .infinity)
         }
-        .background(Theme.background)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            ActionDock(title: isLast ? "Get started" : "Continue", isEnabled: canContinue, action: advance) {
-                Color.clear
-            }
-        }
-        .task(id: index) { await buildPlanIfShown() }
-        .sensoryFeedback(.impact(weight: .light), trigger: index)
+        .background { SkyBackground() }
+        .animation(Motion.reduced(Motion.step, reduceMotion: reduceMotion), value: flow.step)
+        .sensoryFeedback(.selection, trigger: flow.path.count)
     }
 
-    private func advance() {
-        guard canContinue else { return }
-        if isLast {
-            model.onboardingDone = true
-        } else {
-            withAnimation(Motion.step) { index += 1 }
-        }
-    }
-
-    private func back() {
-        guard index > 0 else { return }
-        withAnimation(Motion.step) { index -= 1 }
-    }
-
-    /// On the plan step the preview runs to 30 days with the real numbers from the answers, then the
-    /// button wakes up. Under Reduce Motion the result shows at once.
-    private func buildPlanIfShown() async {
-        guard isPlan else {
-            withAnimation(Motion.step) {
-                isBuilt = false
-                isReady = false
-            }
-            return
-        }
-        guard !reduceMotion else {
-            isBuilt = true
-            isReady = true
-            return
-        }
-        withAnimation(Motion.build) { isBuilt = true }
-        try? await Task.sleep(for: Motion.buildDuration)
-        guard !Task.isCancelled else { return }
-        withAnimation(Motion.step) { isReady = true }
+    /// Saves the answers, marks goals that are already reached as seen, and opens the app.
+    private func finish() {
+        var profile = flow.draft
+        profile.joinedAt = .now
+        model.profile = profile
+        let trophies = (try? context.fetchCount(FetchDescriptor<TrophyUnlock>())) ?? 0
+        let math = Tally.math(profile: profile, slips: [], substitutes: [], now: .now)
+        let snapshot = Tally.snapshot(math: math, cravings: [], checkIns: 0, breaths: 0, articles: 0, trophies: trophies)
+        model.seenGoals = Set(GoalBook.reached(in: snapshot).map(\.id))
+        model.showsAvatarTip = true
+        model.onboardingDone = true
     }
 }

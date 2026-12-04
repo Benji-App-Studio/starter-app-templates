@@ -1,47 +1,52 @@
 import SwiftUI
 
-/// One plan: title, the saving for the yearly plan, what it works out to, and the price. At
-/// accessibility text sizes the price moves under the title instead of squeezing it.
+/// One plan: radio, title, price per period, and a trial or "No subscription" note.
 struct PlanRow: View {
-    @Environment(\.dynamicTypeSize) private var typeSize
     let plan: Plan
-    let savingsPercent: Int?
+    let config: PlanConfig
     let isSelected: Bool
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                Image(systemName: isSelected ? "largecircle.fill.circle" : "circle")
                     .font(.title3)
                     .foregroundStyle(isSelected ? Theme.accent : Theme.unselected)
-                    .contentTransition(.symbolEffect(.replace))
                     .accessibilityHidden(true)
-                if typeSize.isAccessibilitySize {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        PlanRowTitle(plan: plan, savingsPercent: savingsPercent)
-                        PlanRowPrice(price: plan.displayPrice)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    Text(plan.title)
+                        .font(Theme.Typeface.labelStrong)
+                        .foregroundStyle(Theme.ink)
+                    if let note = noteText {
+                        Text(note)
+                            .font(Theme.Typeface.small)
+                            .foregroundStyle(plan.trialDays != nil ? Theme.mint : Theme.secondary)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                } else {
-                    PlanRowTitle(plan: plan, savingsPercent: savingsPercent)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    PlanRowPrice(price: plan.displayPrice)
-                        .layoutPriority(1)
                 }
+                Spacer(minLength: Theme.Spacing.sm)
+                Text(priceText)
+                    .font(Theme.Typeface.labelStrong)
+                    .foregroundStyle(Theme.ink)
+                    .monospacedDigit()
+                    .multilineTextAlignment(.trailing)
             }
-            .padding(.horizontal, Theme.Spacing.md)
-            .padding(.vertical, Theme.Spacing.sm)
-            .frame(minHeight: Theme.Size.optionRow + Theme.Spacing.xs)
-            .background(isSelected ? Theme.accentWash : Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-            .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.control)
-                    .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? Theme.Stroke.selected : Theme.Stroke.hairline)
-            }
+            .padding(Theme.Spacing.md)
+            .frame(minHeight: Theme.Size.answerRow)
+            .selectionOutline(isSelected)
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
-        .animation(Motion.quick, value: isSelected)
+        .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private var priceText: String {
+        config.period.isEmpty ? "\(plan.displayPrice) billed once" : "\(plan.displayPrice) / \(config.period)"
+    }
+
+    private var noteText: String? {
+        if let days = plan.trialDays { return "\(days) days free trial" }
+        return config.note
     }
 }

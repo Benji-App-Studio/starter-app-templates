@@ -6,6 +6,7 @@ import SwiftUI
 struct SettingsDevelopmentGroup: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
+    @Environment(Celebrations.self) private var celebrations
     @Environment(\.modelContext) private var context
     @State private var confirmsReset = false
     @State private var loadedSample = 0
@@ -18,7 +19,7 @@ struct SettingsDevelopmentGroup: View {
                 .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
                     Button("Reset", role: .destructive, action: resetApp)
                 } message: {
-                    Text("Clears onboarding, the counter and the mock subscription.")
+                    Text("Clears onboarding, every logged row and the mock subscription.")
                 }
         }
         .noticeAlert($notice)
@@ -27,10 +28,10 @@ struct SettingsDevelopmentGroup: View {
 
     private func loadSample() {
         do {
-            try CounterStore.loadSample(profile: model.profile, in: context)
+            model.profile.quitDate = try DataStore.loadSample(in: context)
             loadedSample += 1
         } catch {
-            notice = Notice(title: "Sample data did not load", message: CounterStore.saveFailedMessage)
+            notice = Notice(title: "Sample data did not load", message: DataStore.saveFailedMessage)
         }
     }
 
@@ -39,7 +40,8 @@ struct SettingsDevelopmentGroup: View {
     }
 
     private func resetApp() {
-        try? CounterStore.clearAll(in: context)
+        try? DataStore.clearAll(in: context)
+        celebrations.clear()
         store.resetMock()
         model.reset()
     }

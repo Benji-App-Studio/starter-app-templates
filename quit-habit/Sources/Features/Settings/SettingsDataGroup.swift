@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Delete counter data, after a confirmation that says what goes and what stays.
+/// Delete logged data, after a confirmation that says what goes and what stays.
 struct SettingsDataGroup: View {
     @Environment(\.modelContext) private var context
     @State private var confirmsClear = false
@@ -9,11 +9,11 @@ struct SettingsDataGroup: View {
 
     var body: some View {
         SettingsGroup(title: "Data") {
-            SettingsButtonRow(symbol: "trash", title: "Delete counter data", accessory: nil, isDestructive: true, showsDivider: false, action: askClear)
-                .confirmationDialog("Delete counter data?", isPresented: $confirmsClear, titleVisibility: .visible) {
+            SettingsButtonRow(symbol: "trash", title: "Delete my data", accessory: nil, isDestructive: true, showsDivider: false, action: askClear)
+                .confirmationDialog("Delete your data?", isPresented: $confirmsClear, titleVisibility: .visible) {
                     Button("Delete", role: .destructive, action: clearData)
                 } message: {
-                    Text("Every attempt and craving is removed, along with History and the running counter. This cannot be undone. Your settings stay.")
+                    Text("Every check-in, craving, memory, challenge, trophy and post is removed. This cannot be undone. Your profile and settings stay.")
                 }
         }
         .noticeAlert($notice)
@@ -25,9 +25,9 @@ struct SettingsDataGroup: View {
 
     private func clearData() {
         do {
-            try CounterStore.clearAll(in: context)
+            try DataStore.clearAll(in: context)
         } catch {
-            notice = Notice(title: "Nothing was deleted", message: CounterStore.saveFailedMessage)
+            notice = Notice(title: "Nothing was deleted", message: DataStore.saveFailedMessage)
         }
     }
 }

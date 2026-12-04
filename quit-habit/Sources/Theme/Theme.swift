@@ -1,62 +1,68 @@
 import SwiftUI
 
-/// The only place colors, spacing, radii and type are defined. Clean air and a trail with milestone
-/// markers: green-tinted neutrals, one trail green, milestone gold used only for what is next.
+/// The only place colors, spacing, radii and type are defined. A morning sky over soft hills:
+/// pale blue pages, white cards, one cornflower accent, sunshine yellow for the daily check-in and
+/// coral for challenges. Category tints colour goal icons only.
 enum Theme {
     // MARK: Palette (light, dark)
 
-    static let background = Color(light: 0xF4F7F5, dark: 0x0E1714)
-    /// Raised panels and rows.
-    static let surface = Color(light: 0xFFFFFF, dark: 0x16221E)
-    /// Wells and tracks: the ring's track, the trail line, stepper wells.
-    static let sunken = Color(light: 0xE6EDE9, dark: 0x22312B)
-    static let ink = Color(light: Palette.inkLight, dark: 0xEAF2EE)
-    static let secondary = Color(light: 0x5D6F67, dark: 0xA0B1A9)
-    static let muted = Color(light: 0x74857D, dark: 0x7D8E86)
-    /// A little stronger in dark mode, where thin lines fade first.
-    static let hairline = Color(light: 0x12251D, dark: 0xEAF2EE, lightOpacity: 0.09, darkOpacity: 0.14)
+    static let background = Color(light: 0xF2F6FC, dark: 0x0D1226)
+    /// Cards and rows.
+    static let surface = Color(light: 0xFFFFFF, dark: 0x182042)
+    /// Wells, tracks, unselected chips.
+    static let sunken = Color(light: 0xE4EBF7, dark: 0x232C55)
+    static let ink = Color(light: Palette.inkLight, dark: 0xEEF1FF)
+    static let secondary = Color(light: 0x56607E, dark: 0xAAB3D6)
+    static let muted = Color(light: 0x6B7493, dark: 0x8790B6)
+    static let hairline = Color(light: 0x1B2444, dark: 0xEEF1FF, lightOpacity: 0.09, darkOpacity: 0.14)
 
-    /// Trail green: the ring's arc, the trail's fill, the primary button, selection.
-    /// Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK).
+    /// Cornflower: primary buttons, selection, progress. Set in `Config/App.xcconfig`.
     static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
-    /// The accent as small text on the page ("Now", a reached date, "Active"): darkened towards ink in
-    /// light mode so it keeps 4.5:1 on the background; the dark accent already does.
-    static let accentInk = Color(light: HexColor.mix(AppConfig.accentLight, towards: Palette.inkLight, by: 0.3), dark: AppConfig.accentDark)
-    static let onAccent = Color(light: 0xFFFFFF, dark: 0x08170F)
-    static let accentWash = accent.opacity(0.1)
-    /// Milestone gold: the next marker only.
-    static let gold = Color(light: 0xC9922E, dark: 0xD9A94F)
-    /// Gold dark enough to read as text on the light background.
-    static let goldInk = Color(light: 0x8F6413, dark: 0xD9A94F)
-    static let goldWash = gold.opacity(0.16)
-    /// The hold-to-reset button and destructive rows only.
-    static let danger = Color(light: 0xB5483A, dark: 0xE07A66)
+    /// The accent as small text on the page, darkened in light mode to keep 4.5:1.
+    static let accentInk = Color(light: HexColor.mix(AppConfig.accentLight, towards: Palette.inkLight, by: 0.25), dark: AppConfig.accentDark)
+    static let onAccent = Color(light: 0xFFFFFF, dark: 0x0B1030)
+    static let accentWash = accent.opacity(0.12)
+
+    /// Sunshine: the daily check-in pill, week dots, statistics.
+    static let sun = Color(light: 0xFFC93C, dark: 0xFFD25E)
+    static let onSun = Color(light: 0x3A2A00, dark: 0x2A1E00)
+    /// Sunshine as title text on the page: deep amber in light mode for 4.5:1, the sun itself in dark.
+    static let sunInk = Color(light: 0x8A5A00, dark: 0xFFD25E)
+    static let sunWash = sun.opacity(0.22)
+    /// Coral: challenges and the "I feel like smoking" button's partner tiles.
+    static let coral = Color(light: 0xE8624C, dark: 0xFF8D78)
+    static let coralWash = coral.opacity(0.14)
+    /// Mint: success, money.
+    static let mint = Color(light: 0x1E9E74, dark: 0x4FD6A6)
+    static let mintWash = mint.opacity(0.14)
+    static let lilac = Color(light: 0x7B5CD6, dark: 0xB59CFF)
+    static let lilacWash = lilac.opacity(0.14)
+    static let danger = Color(light: 0xC0392B, dark: 0xFF7A6B)
     static let dangerWash = danger.opacity(0.12)
-    /// The hold-to-reset fill.
-    static let dangerFill = danger.opacity(0.22)
-    /// An empty radio or check circle.
     static let unselected = muted.opacity(0.5)
-    /// Chart bars for days other than today.
-    static let chartRest = muted.opacity(0.55)
-    /// Runs that ended: still time free, so still green, but quieter than the run going now.
-    static let pastRun = accent.opacity(0.45)
 
-    /// The two-layer elevation of the counter panel and the craving card: a tight contact shadow
-    /// and a soft ambient one, both neutral.
-    static let shadowContact = Color(light: 0x0B1712, dark: 0x000000, lightOpacity: 0.08, darkOpacity: 0.5)
-    static let shadowAmbient = Color(light: 0x0B1712, dark: 0x000000, lightOpacity: 0.07, darkOpacity: 0.35)
+    /// The onboarding and celebration sky, top to bottom.
+    static let skyTop = Color(light: 0xCFE2FF, dark: 0x1B2560)
+    static let skyBottom = Color(light: 0xF2F6FC, dark: 0x0D1226)
+    /// Trophy and goal celebrations sit on a deeper sky in both appearances.
+    static let celebrationTop = Color(light: 0x2A3F9E, dark: 0x1A2470)
+    static let celebrationBottom = Color(light: 0x16205A, dark: 0x0B1030)
+    static let onCelebration = Color.white
 
-    /// Hex values other colours are worked out from.
+    static let shadowContact = Color(light: 0x1B2444, dark: 0x000000, lightOpacity: 0.06, darkOpacity: 0.5)
+    static let shadowAmbient = Color(light: 0x1B2444, dark: 0x000000, lightOpacity: 0.06, darkOpacity: 0.35)
+    /// Behind sheets of the + menu and modals.
+    static let scrim = Color.black.opacity(0.45)
+
     enum Palette {
-        static let inkLight: UInt32 = 0x12251D
+        static let inkLight: UInt32 = 0x1B2444
     }
 
-    /// The two layers of `Elevation`.
     enum Shadow {
         static let contactRadius: CGFloat = 1
         static let contactY: CGFloat = 1
-        static let ambientRadius: CGFloat = 24
-        static let ambientY: CGFloat = 12
+        static let ambientRadius: CGFloat = 18
+        static let ambientY: CGFloat = 8
     }
 
     enum Spacing {
@@ -67,24 +73,16 @@ enum Theme {
         static let lg: CGFloat = 20
         static let xl: CGFloat = 24
         static let section: CGFloat = 32
-        /// Left and right margin for all screen content.
-        static let gutter: CGFloat = lg
-        /// Inside the counter panel.
-        static let panel: CGFloat = lg
-        /// Inside the craving card, so its button nests at `Radius.control`.
+        static let gutter: CGFloat = 20
         static let card: CGFloat = 16
     }
 
     enum Stroke {
         static let hairline: CGFloat = 1
-        static let selected: CGFloat = 1.5
-        /// Trail nodes and the ring's milestone marker.
-        static let node: CGFloat = 3
-        /// The line between onboarding's progress markers.
-        static let progress: CGFloat = 2
+        static let selected: CGFloat = 2
+        static let progress: CGFloat = 4
     }
 
-    /// Letter spacing, only ever tightened on large display type.
     enum Tracking {
         static let masthead: CGFloat = -0.6
     }
@@ -93,102 +91,82 @@ enum Theme {
         static let disabled = 0.4
         static let busy = 0.5
         static let pressed = 0.85
+        static let locked = 0.55
     }
 
-    /// Scale factors: the press response, and how far text may shrink before it truncates.
     enum Scale {
-        static let pressed = 0.98
-        /// The counter's hero number and the History total.
+        static let pressed = 0.97
+        /// A chosen illustrated tile grows a touch.
+        static let selected = 1.06
         static let hero = 0.5
-        /// Figures in a row and the onboarding preview's days.
         static let figure = 0.6
-        /// A run's duration on the slip sheet.
         static let title = 0.7
-        /// Button titles, short labels and dates.
         static let label = 0.8
     }
 
-    /// The breathing circle at rest, between breaths.
-    enum Breath {
-        /// The disc's size after the out-breath, as a share of the full circle.
-        static let restingScale = 0.58
-        /// The halo's opacity while the disc is small.
-        static let haloRest = 0.4
-    }
-
     enum Radius {
-        /// Buttons, option rows, plan rows, fields.
-        static let control: CGFloat = 12
-        /// The two elevated surfaces, the onboarding preview and sheets.
-        static let card: CGFloat = 28
+        static let control: CGFloat = 16
+        static let card: CGFloat = 22
+        static let chip: CGFloat = 20
+        static let bubble: CGFloat = 18
     }
 
     enum Size {
-        /// Height of the primary button. Never changes between screens.
         static let primaryButton: CGFloat = 56
         static let tapTarget: CGFloat = 44
-        /// The compact links row under the primary button (reserved and empty on onboarding).
-        static let linksRow: CGFloat = 44
-        static let optionRow: CGFloat = 64
-        static let ringStroke: CGFloat = 12
-        static let trailLine: CGFloat = 4
-        static let trailNode: CGFloat = 16
-        static let trailNextNode: CGFloat = 22
-        static let trailRail: CGFloat = 28
-        static let trailRow: CGFloat = 76
+        static let answerRow: CGFloat = 60
         static let symbol: CGFloat = 24
         static let dot: CGFloat = 10
-        /// The next-milestone bar.
         static let meter: CGFloat = 6
-        /// The round drawn object on the craving done step.
-        static let emblem: CGFloat = 96
-        static let chart: CGFloat = 150
-        /// How far the cravings chart's scale reaches past its peak, so the peak's count fits inside.
-        static let chartHeadroom: Double = 1.3
-        static let chartBar: CGFloat = 20
-        /// The counter ring and breathing circle never grow past this on large phones.
-        static let heroMax: CGFloat = 300
-        static let previewRing: CGFloat = 64
-        /// The route of all ten markers inside the counter panel.
-        static let routeNode: CGFloat = 10
-        static let routeNextNode: CGFloat = 14
-        static let routeStart: CGFloat = 8
-        /// The History strip of every run on the calendar.
-        static let timeline: CGFloat = 14
-        /// The gap cut between two runs on that strip, where a slip ended one.
-        static let timelineCut: CGFloat = 4
-        /// The round well behind a Settings symbol.
         static let settingsWell: CGFloat = 32
         static let settingsRow: CGFloat = 56
-        /// The thin bars on attempt rows and trigger rows.
-        static let thinBar: CGFloat = 4
+        static let mascotHead: CGFloat = 64
+        static let hero: CGFloat = 220
+        static let heroLarge: CGFloat = 280
+        static let tile: CGFloat = 64
+        static let face: CGFloat = 56
+        static let faceLarge: CGFloat = 76
+        static let avatar: CGFloat = 52
+        static let avatarLarge: CGFloat = 132
+        static let trophy: CGFloat = 72
+        static let trophyLarge: CGFloat = 170
+        static let tabBar: CGFloat = 64
+        static let plusButton: CGFloat = 58
+        static let weekDot: CGFloat = 34
+        static let goalIcon: CGFloat = 40
+        static let chart: CGFloat = 180
+        static let breathMax: CGFloat = 260
+        static let exploreCard: CGFloat = 160
+        static let exploreArt: CGFloat = 96
+        static let timelineRail: CGFloat = 28
+        static let timelineNode: CGFloat = 14
+        static let badge: CGFloat = 22
+        static let swatch: CGFloat = 40
+    }
+
+    /// Breathing circle limits.
+    enum Breath {
+        static let restingScale = 0.55
+        static let haloRest = 0.35
     }
 
     enum Typeface {
         private static let bold = "Manrope-Bold"
         private static let medium = "Manrope-Medium"
 
-        /// The counter's days or hours.
-        static let numeral = Font.custom(bold, size: 84, relativeTo: .largeTitle)
-        /// hh:mm:ss under the counter, the breathing countdown.
+        static let numeral = Font.custom(bold, size: 44, relativeTo: .largeTitle)
         static let numeralSmall = Font.custom(bold, size: 26, relativeTo: .title2)
-        /// The onboarding preview's days and the big counts on Milestones.
-        static let previewNumeral = Font.custom(bold, size: 56, relativeTo: .largeTitle)
-        /// Screen titles, set in the app's own face instead of the system navigation title.
-        static let masthead = Font.custom(bold, size: 36, relativeTo: .largeTitle)
-        /// Settings group headings and sub-headings inside a section.
+        static let masthead = Font.custom(bold, size: 32, relativeTo: .largeTitle)
+        static let display = Font.custom(bold, size: 30, relativeTo: .largeTitle)
+        static let title = Font.custom(bold, size: 22, relativeTo: .title2)
         static let heading = Font.custom(bold, size: 18, relativeTo: .headline)
-        static let display = Font.custom(bold, size: 32, relativeTo: .largeTitle)
-        static let title = Font.custom(bold, size: 24, relativeTo: .title2)
-        /// Stat values and prices.
         static let figure = Font.custom(bold, size: 20, relativeTo: .title3)
         static let button = Font.custom(bold, size: 17, relativeTo: .headline)
-        /// Labels and row titles.
         static let label = Font.custom(medium, size: 16, relativeTo: .callout)
         static let labelStrong = Font.custom(bold, size: 16, relativeTo: .callout)
+        static let small = Font.custom(bold, size: 13, relativeTo: .caption)
         static let body = Font.system(.body)
         static let callout = Font.system(.callout)
         static let caption = Font.system(.footnote)
-        static let emblem = Font.system(.largeTitle)
     }
 }

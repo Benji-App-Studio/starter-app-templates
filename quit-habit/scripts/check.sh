@@ -10,3 +10,5 @@ find Sources -name '*.swift' -print0 | xargs -0 xcrun -sdk iphonesimulator swift
   -enable-upcoming-feature NonisolatedNonsendingByDefault \
   -enable-upcoming-feature InferIsolatedConformances
 echo "Type-check passed"
+
+"$(dirname "$0")/check-art.sh"

@@ -1,69 +1,69 @@
 import Observation
 import SwiftUI
 
-/// The small persisted state the root view routes on, plus the onboarding answers.
-/// Feature data never goes here; it lives in SwiftData.
+/// The small persisted state the root view routes on, plus the profile and preferences.
+/// Logged data (check-ins, cravings, trophies…) lives in SwiftData.
 @Observable
 final class AppModel {
-    enum Stage: Hashable {
-        case onboarding, paywall, app
-    }
-
     var onboardingDone: Bool { didSet { defaults.set(onboardingDone, forKey: Keys.onboardingDone) } }
-    /// Keyed by the onboarding question id.
-    var answers: [String: String] { didSet { defaults.set(answers, forKey: Keys.answers) } }
     /// Last known entitlement. Refreshed by `PurchaseStore`.
     var entitled: Bool { didSet { defaults.set(entitled, forKey: Keys.entitled) } }
     var appearance: Appearance { didSet { defaults.set(appearance.rawValue, forKey: Keys.appearance) } }
-    /// The habit, rates and currency once the person has changed them in Settings. Until then the
-    /// profile is computed from the onboarding answers.
-    private(set) var storedProfile: QuitProfile? {
-        didSet { defaults.set(storedProfile.flatMap { try? JSONEncoder().encode($0) }, forKey: Keys.profile) }
-    }
-
-    /// What the counter counts and at which rates.
-    var profile: QuitProfile { storedProfile ?? QuitProfile(answers: answers) }
-
-    var stage: Stage {
-        if !onboardingDone { return .onboarding }
-        return entitled ? .app : .paywall
-    }
+    var profile: UserProfile { didSet { store(profile, Keys.profile) } }
+    var avatar: AvatarStyle { didSet { store(avatar, Keys.avatar) } }
+    var reminder: ReminderSettings { didSet { store(reminder, Keys.reminder) } }
+    /// Goals already celebrated, so each "+50" shows once.
+    var seenGoals: Set<String> { didSet { defaults.set(Array(seenGoals), forKey: Keys.seenGoals) } }
+    /// The "customize your avatar" bubble after onboarding.
+    var showsAvatarTip: Bool { didSet { defaults.set(showsAvatarTip, forKey: Keys.avatarTip) } }
+    /// The reminder pre-prompt is offered once, after the first check-in.
+    var reminderPromptShown: Bool { didSet { defaults.set(reminderPromptShown, forKey: Keys.reminderPrompt) } }
 
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         onboardingDone = defaults.bool(forKey: Keys.onboardingDone)
-        answers = defaults.dictionary(forKey: Keys.answers) as? [String: String] ?? [:]
         entitled = defaults.bool(forKey: Keys.entitled)
-        appearance = Appearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
-        storedProfile = defaults.data(forKey: Keys.profile).flatMap { try? JSONDecoder().decode(QuitProfile.self, from: $0) }
+        appearance = Appearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .light
+        profile = Self.load(UserProfile.self, Keys.profile, defaults) ?? UserProfile()
+        avatar = Self.load(AvatarStyle.self, Keys.avatar, defaults) ?? AvatarStyle()
+        reminder = Self.load(ReminderSettings.self, Keys.reminder, defaults) ?? ReminderSettings()
+        seenGoals = Set(defaults.stringArray(forKey: Keys.seenGoals) ?? [])
+        showsAvatarTip = defaults.bool(forKey: Keys.avatarTip)
+        reminderPromptShown = defaults.bool(forKey: Keys.reminderPrompt)
     }
 
-    func answer(_ questionID: String) -> String? {
-        answers[questionID]
-    }
-
-    /// Changes the profile and keeps the change.
-    func updateProfile(_ change: (inout QuitProfile) -> Void) {
-        var next = profile
-        change(&next)
-        storedProfile = next
-    }
-
-    /// Back to first launch. Used by the development row in Settings.
+    /// Back to first launch. Used by Reset in debug builds.
     func reset() {
-        storedProfile = nil
-        answers = [:]
+        profile = UserProfile()
+        avatar = AvatarStyle()
+        reminder = ReminderSettings()
+        seenGoals = []
+        showsAvatarTip = false
+        reminderPromptShown = false
         entitled = false
+        appearance = .light
         onboardingDone = false
+    }
+
+    private func store(_ value: some Encodable, _ key: String) {
+        defaults.set(try? JSONEncoder().encode(value), forKey: key)
+    }
+
+    private static func load<T: Decodable>(_ type: T.Type, _ key: String, _ defaults: UserDefaults) -> T? {
+        defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(T.self, from: $0) }
     }
 
     private enum Keys {
         static let onboardingDone = "app.onboardingDone"
-        static let answers = "app.answers"
         static let entitled = "app.entitled"
         static let appearance = "app.appearance"
-        static let profile = "quit.profile"
+        static let profile = "app.profile"
+        static let avatar = "app.avatar"
+        static let reminder = "app.reminder"
+        static let seenGoals = "app.seenGoals"
+        static let avatarTip = "app.avatarTip"
+        static let reminderPrompt = "app.reminderPrompt"
     }
 }

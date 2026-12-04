@@ -1,8 +1,14 @@
-import Foundation
+import SwiftUI
 
-/// The sheets Settings opens: the two pickers and the two typed amounts.
-enum SettingsSheet: String, Identifiable {
-    case habit, currency, units, cost
+/// Settings as a full-screen sheet with Close.
+struct SettingsSheet: View {
+    @Environment(Router.self) private var router
 
-    var id: String { rawValue }
+    var body: some View {
+        SettingsView()
+            .safeAreaInset(edge: .top, spacing: 0) {
+                FlowHeader(leading: .close, onLeading: router.close)
+                    .background(Theme.background)
+            }
+    }
 }

@@ -11,18 +11,6 @@ struct Plan: Identifiable, Hashable {
     let trialDays: Int?
     let currencyCode: String
 
-    /// Price per week, so a yearly plan can be compared with the weekly one.
-    var pricePerWeek: Decimal {
-        switch id {
-        case .weekly: price
-        case .yearly: price / 52
-        }
-    }
-
-    var displayPricePerWeek: String {
-        pricePerWeek.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
-    }
-
     /// A stand-in row with the configured shape, shown redacted while real prices load.
     static func placeholder(for config: PlanConfig) -> Plan {
         Plan(id: config.id, title: config.title, displayPrice: "$00.00", price: 0,
