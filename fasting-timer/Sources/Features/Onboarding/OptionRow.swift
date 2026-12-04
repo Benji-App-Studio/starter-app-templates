@@ -7,11 +7,12 @@ struct OptionRow: View {
     let isSelected: Bool
     var isSquare = false
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
-                if let symbol = option.symbol {
+                if let symbol = option.symbol, !typeSize.isAccessibilitySize {
                     Image(systemName: symbol)
                         .font(.body.weight(.medium))
                         .foregroundStyle(isSelected ? Theme.accent : Theme.ink)

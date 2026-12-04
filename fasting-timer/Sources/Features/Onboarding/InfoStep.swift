@@ -11,6 +11,7 @@ struct InfoStep: View {
     var body: some View {
         StepScaffold(title: title, subtitle: subtitle, centered: true) {
             visualView
+                .dynamicTypeSize(...Theme.illustrationTypeLimit)
         } footer: {
             PrimaryButton(title: "Continue", action: onNext)
         }

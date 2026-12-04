@@ -46,7 +46,8 @@ Do not boot simulators from scripts. The owner runs the app.
   no `UIScreen.main`. One type per file.
 - Motion has no overshoot. Use the curves in `Theme/Motion.swift` and respect Reduce Motion.
 - At accessibility text sizes, side-by-side rows switch to stacks; only chrome inside a fixed shape
-  (the ring centre, the stats pill) and pinned bottom bars are capped with `Theme.denseTypeLimit`.
+  (the ring centre, the stats pill) and pinned bottom bars are capped with `Theme.denseTypeLimit`;
+  onboarding illustrations stop at `Theme.illustrationTypeLimit`.
 - The paywall is soft: every paywall screen has a close button. Make no claims about health or the
   body.
 - A file that uses `@Environment(\.modelContext)` or `@Query` imports SwiftData.

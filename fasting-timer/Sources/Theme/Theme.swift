@@ -61,6 +61,10 @@ enum Theme {
     /// with the user's setting.
     static let denseTypeLimit = DynamicTypeSize.accessibility1
 
+    /// The largest text size inside drawn illustrations (the onboarding visuals). They are
+    /// pictures with their own accessibility labels, so their sample text stops growing here.
+    static let illustrationTypeLimit = DynamicTypeSize.xxxLarge
+
     enum Size {
         static let primaryButton: CGFloat = 56
         static let tapTarget: CGFloat = 44
