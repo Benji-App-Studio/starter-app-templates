@@ -28,41 +28,41 @@ shows these; real prices come from App Store Connect through RevenueCat).
 ## Screens
 
 1. **Onboarding** (six steps, then the paywall)
-   - *Intro*: a three-page carousel that turns by itself ("Track your intake", "Fill up your friend",
-     "Build a habit"), then GET STARTED.
+   - *Intro*: a three-page carousel that turns by itself ("Log every drink", "Fill up your friend",
+     "Make it stick"), then GET STARTED.
    - *Units*: the character behind a dimmed card, Millilitres or Fluid ounces, or SKIP.
-   - *Add your first sip*: the empty starter character over the drink carousel; picking a drink opens
+   - *Log your first drink*: the empty starter character over the drink carousel; picking a drink opens
      the real add sheet, the drink is logged, the character fills and onboarding moves on.
-   - *Smart reminders*: a sample notification slides over an illustrated scene; REMIND ME TO DRINK
-     WATER asks for permission and turns reminders on; SKIP leaves them off.
-   - *Goal quiz* on a blue page with drifting shapes: "Common goal 2,000 ml" and CALCULATE YOUR GOAL,
+   - *Smart reminders*: a sample notification slides over an illustrated scene; TURN ON REMINDERS
+     asks for permission and turns reminders on; SKIP leaves them off.
+   - *Goal quiz* on a blue page with drifting shapes: "Typical goal 2,000 ml" and WORK OUT MY GOAL,
      then one sheet that walks through sex (5 answers), weight (wheel, kg or lbs), activity (3) and
      weather (4). The summary shows the recommendation, the four answers as cards to change, CUSTOM
-     GOAL (a wheel) and DONE. "Your personal information won't be collected or shared."
-   - *Plan loader*: dots chase round the character while "Analyzing your data", "Personalizing goals"
+     GOAL (a wheel) and DONE. "Your answers stay on this phone."
+   - *Plan loader*: dots chase round the character while "Reading your answers", "Tuning your daily goal"
      and "Getting your friend ready" fill in turn.
 2. **Paywall** (soft, X to close; shown once after onboarding, then from any Pro feature or Settings):
-   the character holding a trophy, a line that changes every few seconds with what Pro unlocks, "Become
-   a hydration hero!", a Lifetime card and a yearly card with the price struck through and SAVE 40%,
-   the switch "Not sure? Try 7 days free" / "Activated 7 days free trial", "No payment until <date>",
-   "Remind me before free trial ends" (schedules a notification two days before), the button
-   ("Start my 7 days free" or "Continue"), what Pro includes, Restore, Terms, Privacy.
+   the character holding a trophy, a line that changes every few seconds with what Pro unlocks, "Unlock
+   every sip!", a Lifetime card and a yearly card with the price struck through and SAVE 40%,
+   the switch "Want to test it first? 7 days free" / "7-day free trial is on", "Free until <date>",
+   "Send me a note before the trial ends" (schedules a notification two days before), the button
+   ("Start free trial" or "Continue"), what Pro includes, Restore, Terms, Privacy.
 3. **Home** (one screen, no tab bar): the streak badge (opens History) and Settings; today's amount
-   with "Hydration · 52% of your goal" (tap for what is left); the character filling with stacked drink
+   with "Hydrated · 52% of today's goal" (tap for what is left); the character filling with stacked drink
    colours and a gentle ripple; the drink carousel with the active character first (opens the
    collection); a pill for today's tips or the running challenge. At the goal: full colour, confetti,
-   and a CELEBRATE MY DAY chip. Scroll down for today's tip, the four challenges and the tips library.
+   and a SHARE MY WIN chip. Scroll down for today's tip, the four challenges and the tips library.
 4. **Add drink sheet**: the drink's own cup, drawn; drag the level, tap the small cup for the usual size, or open a keypad for an
    exact amount; "+ WATER" in the drink's colour.
-5. **Collection sheet**: today's goal unlocks the next character (COLLECT); tap any collected one to
+5. **Collection sheet**: today's goal unlocks the next character (ADOPT THEM); tap any collected one to
    make it today's; challenge characters show what wins them; locked ones past the fourth need Pro.
-6. **Challenges**: detail page (rule, benefits, START NOW), "Today's your 1st day!", ten day dots
+6. **Challenges**: detail page (rule, benefits, I'M IN), "Day one starts now!", ten day dots
    with today's status, TRY AGAIN after a missed day, GIVE UP, and "You won <character>!" at the end.
    Fizz-Free Fox (no sugary drinks), Cozy Koala (no caffeine), Mocktail Moose (no alcohol), Early
    Rooster (a drink before 10:00).
 7. **Tips**: stories with progress bars (tap to go on), three free each day; the library by category.
-8. **Celebrate my day**: a share card (the character, "Fresh Thursday!", the amount, drink count)
-   through the share sheet. After the first character is collected, a one-time HIGH FIVE rating ask.
+8. **Share my win**: a share card (the character, "Thursday, well watered!", the amount, drink count)
+   through the share sheet. After the first character is collected, a one-time rating ask.
 9. **History**: streak, 7-day average and goals met; the month as rings that fill with each day's share
    of its goal; the chosen day's drinks, tap to change the amount or delete.
 10. **Settings**: Pro card; Reminders (on/off, smart, From / Until, every 30 min to 4 h, days of the
@@ -95,7 +95,7 @@ shows these; real prices come from App Store Connect through RevenueCat).
 ## Art
 
 All artwork was generated for this template with Sume (nano-banana-pro, cut out with rmbg-1.0): 20
-characters and 10 scenes and poses, 4.8 MB in the asset catalog. Prompts are logged outside the repo
+characters and 11 scenes and poses, 4.8 MB in the asset catalog. Prompts are logged outside the repo
 with the reference material.
 
 ## Set up in five minutes
