@@ -14,6 +14,8 @@ enum Motion {
     /// Celebrations: the badge rising in.
     static let reveal = Animation.smooth(duration: 0.35)
     /// How long the plan loader runs before it moves on by itself.
+    /// The onboarding loader bar fills over most of its 2.4 s.
+    static let loaderFill = Animation.smooth(duration: 2.2)
     static let loaderDuration: Duration = .milliseconds(2_400)
     /// How long Undo stays after "I smoked" restarts the counter.
     static let undoWindow: Duration = .seconds(8)

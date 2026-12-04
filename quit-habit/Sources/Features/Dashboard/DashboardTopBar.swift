@@ -4,6 +4,7 @@ import SwiftUI
 struct DashboardTopBar: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
@@ -26,6 +27,8 @@ struct DashboardTopBar: View {
                     .transition(.opacity)
             }
         }
+        .animation(Motion.reduced(Motion.reveal, reduceMotion: reduceMotion), value: model.showsAvatarTip)
+        .sensoryFeedback(.success, trigger: model.avatar)
     }
 
     private func openProfile() {

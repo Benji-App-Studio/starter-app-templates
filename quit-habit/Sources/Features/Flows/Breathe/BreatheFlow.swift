@@ -15,6 +15,7 @@ struct BreatheFlow: View {
             .id(step)
             .transition(Motion.transition(reduceMotion: reduceMotion))
             .animation(Motion.reduced(Motion.step, reduceMotion: reduceMotion), value: path)
+            .sensoryFeedback(.success, trigger: path) { _, new in if case .done = new.last { true } else { false } }
     }
 
     private var step: BreatheStep { path.last ?? .list }

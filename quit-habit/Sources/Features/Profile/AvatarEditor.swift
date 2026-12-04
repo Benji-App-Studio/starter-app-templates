@@ -8,6 +8,7 @@ struct AvatarEditor: View {
     @Environment(Router.self) private var router
     @Environment(Celebrations.self) private var celebrations
     @Environment(\.modelContext) private var context
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var style = AvatarStyle()
     private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: 4)
 
@@ -15,7 +16,7 @@ struct AvatarEditor: View {
         FlowPage(title: "My avatar", leading: .close, onLeading: router.close, buttonTitle: "Choose", onContinue: save) {
             AvatarView(style: style, size: Theme.Size.avatarLarge)
                 .frame(maxWidth: .infinity)
-                .animation(Motion.quick, value: style)
+                .animation(Motion.reduced(Motion.quick, reduceMotion: reduceMotion), value: style)
             FlowQuestion(text: "Character")
             LazyVGrid(columns: columns, spacing: Theme.Spacing.xs) {
                 ForEach(AvatarCharacter.allCases) { character in

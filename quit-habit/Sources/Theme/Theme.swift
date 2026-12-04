@@ -94,6 +94,8 @@ enum Theme {
 
     enum Scale {
         static let pressed = 0.97
+        /// A chosen illustrated tile grows a touch.
+        static let selected = 1.06
         static let hero = 0.5
         static let figure = 0.6
         static let title = 0.7

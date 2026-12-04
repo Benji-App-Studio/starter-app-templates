@@ -5,6 +5,7 @@ struct LoaderStep: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let onDone: () -> Void
     @State private var filled = false
+    @State private var done = false
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xl) {
@@ -25,13 +26,15 @@ struct LoaderStep: View {
                     .multilineTextAlignment(.center)
             }
             ProgressBar(value: filled ? 1 : 0.05)
-                .animation(reduceMotion ? nil : .smooth(duration: 2.2), value: filled)
+                .animation(reduceMotion ? nil : Motion.loaderFill, value: filled)
             Spacer()
         }
         .padding(.horizontal, Theme.Spacing.gutter)
+        .sensoryFeedback(.success, trigger: done)
         .task {
             filled = true
             try? await Task.sleep(for: Motion.loaderDuration)
+            done = true
             onDone()
         }
     }

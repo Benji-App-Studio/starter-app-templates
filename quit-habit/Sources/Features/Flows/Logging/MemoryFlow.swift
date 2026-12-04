@@ -8,6 +8,7 @@ struct MemoryFlow: View {
     @State private var text = ""
     @State private var mood: CravingMood?
     @FocusState private var focused: Bool
+    @State private var saved = 0
 
     var body: some View {
         FlowPage(title: "I write a memory", accent: Theme.coral, leading: .close, onLeading: router.close,
@@ -23,6 +24,7 @@ struct MemoryFlow: View {
             MoodPicker(selection: $mood)
         }
         .onAppear { focused = true }
+        .sensoryFeedback(.success, trigger: saved)
     }
 
     private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -30,6 +32,7 @@ struct MemoryFlow: View {
     private func save() {
         context.insert(Memory(text: trimmed, mood: mood?.rawValue))
         try? context.save()
+        saved += 1
         router.close()
     }
 }

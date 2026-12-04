@@ -5,6 +5,7 @@ struct QuitDateSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
     @State private var date = Date.now
+    @State private var saved = 0
 
     var body: some View {
         FlowPage(title: "My quit date", leading: .close, onLeading: router.close, buttonTitle: "Save", onContinue: save) {
@@ -16,6 +17,7 @@ struct QuitDateSheet: View {
                 .tint(Theme.accent)
         }
         .onAppear { date = model.profile.quitDate ?? .now }
+        .sensoryFeedback(.success, trigger: saved)
     }
 
     private var range: ClosedRange<Date> {
@@ -25,6 +27,7 @@ struct QuitDateSheet: View {
 
     private func save() {
         model.profile.quitDate = date
+        saved += 1
         router.close()
     }
 }

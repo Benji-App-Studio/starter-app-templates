@@ -9,6 +9,7 @@ struct SmokedFlow: View {
     @State private var count = 1
     @State private var note = ""
     @State private var restarts = false
+    @State private var saved = 0
 
     var body: some View {
         FlowPage(title: "I smoked", accent: Theme.lilac, leading: .close, onLeading: router.close, buttonTitle: "Save", onContinue: save) {
@@ -41,6 +42,7 @@ struct SmokedFlow: View {
                 .sensoryFeedback(.selection, trigger: restarts)
             }
         }
+        .sensoryFeedback(.success, trigger: saved)
     }
 
     private func save() {
@@ -53,6 +55,7 @@ struct SmokedFlow: View {
             model.profile.quitDate = now
             router.pendingUndo = SlipUndo(previousQuitDate: previous, slipDate: now)
         }
+        saved += 1
         router.close()
     }
 }

@@ -4,6 +4,7 @@ import SwiftUI
 /// The Progress tab: one long scroll of today's check-in, the counter, goals, challenges and statistics.
 struct DashboardView: View {
     @Environment(Router.self) private var router
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         NavigationStack {
@@ -38,9 +39,11 @@ struct DashboardView: View {
                     UndoBar(undo: undo)
                         .padding(.horizontal, Theme.Spacing.gutter)
                         .padding(.bottom, Theme.Spacing.xs)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                        .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
                 }
             }
+            .animation(Motion.reduced(Motion.reveal, reduceMotion: reduceMotion), value: router.pendingUndo)
+            .sensoryFeedback(.warning, trigger: router.pendingUndo) { _, new in new != nil }
         }
     }
 }

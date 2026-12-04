@@ -3,6 +3,7 @@ import SwiftUI
 /// An illustrated choice (emotions, moods, weather). Single-select; tapping the selected tile again
 /// clears it.
 struct FaceTile: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let title: String
     let art: Art
     let isSelected: Bool
@@ -16,7 +17,7 @@ struct FaceTile: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: size, height: size)
-                    .scaleEffect(isSelected ? 1.06 : 1)
+                    .scaleEffect(isSelected && !reduceMotion ? Theme.Scale.selected : 1)
                 Text(title)
                     .font(Theme.Typeface.small)
                     .foregroundStyle(isSelected ? Theme.accentInk : Theme.secondary)

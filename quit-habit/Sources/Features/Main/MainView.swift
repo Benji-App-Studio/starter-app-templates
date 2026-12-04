@@ -39,6 +39,7 @@ struct MainView: View {
         .onAppear(perform: showNextCelebration)
         .animation(Motion.reduced(Motion.quick, reduceMotion: reduceMotion), value: tab)
         .sensoryFeedback(.selection, trigger: tab)
+        .sensoryFeedback(.impact(weight: .light), trigger: router.sheet) { _, new in new != nil }
     }
 
     @ViewBuilder private func tabContent(_ item: MainTab) -> some View {
