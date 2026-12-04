@@ -40,7 +40,7 @@ Sources: [64] apps.apple.com/us/app/i-am-sober/id672904239 · [65] apps.apple.co
 ## Features
 
 - **Onboarding (29 pages, Kwit's order)**: welcome over the morning hills; three chat pages with
-  Nimbus the cloud and Pip the bird; name, identity, birth year, main reason, fears (multi-select)
+  Nimbus the cloud and Pip the star; name, identity, birth year, main reason, fears (multi-select)
   and one reassurance card per fear; when you quit (Now / Soon / Already / I don't know) with the
   date page; "Stay a non-smoker" only when the date has passed; age you started, past tries and, if
   you tried before, what made it hard; a "space that's yours" page; cigarettes a day, per pack, pack
@@ -112,7 +112,7 @@ challenge and six trophies.
 
 ## Design decisions
 
-- **World**: a bright morning sky over soft hills, with Nimbus (a round cloud) and Pip (a small bird)
+- **World**: a bright morning sky over soft hills, with Nimbus (a round cloud) and Pip (a small yellow star)
   as guides. Character: cheerful, warm, never preachy.
 - **Palette** (`Sources/Theme/Theme.swift`): background `#F2F6FC` / `#0D1226`, surface `#FFFFFF` /
   `#182042`, ink `#1B2444` / `#EEF1FF`, accent sky blue `#2F5BD3` / `#8EA8FF` (`ACCENT_LIGHT` and
@@ -196,4 +196,33 @@ reminder, seen goals and flags are in UserDefaults through `AppModel`.
 
 ## Checks and notes
 
-QA_PLACEHOLDER
+- `scripts/check.sh` passes with zero warnings (type-check of every Swift file, then `check-art.sh`
+  for the 67 images). The Debug build for the simulator has no warnings from our code.
+- Walked through in the iOS 26 simulator, light and dark:
+  - Onboarding, both branches: "I have already quit" (date page, then "Stay a non-smoker") and
+    "I don't know" (no date pages, pre-quit dashboard). Also checked: Back keeps answers, "Never"
+    skips the last-challenge question, and number fields validate.
+  - The paywall: buying shows the alert and then the trophy; "Continue with the free version" leads to
+    the free tier, where locked items show a lock and reopen the paywall.
+  - On the dashboard: metric pages, goals, the + sheet, and the craving flow (trophy, then the goal
+    moment, queued). Also "I smoked" with a restart and Undo, the check-in (at most 3 chips, the
+    reminder pre-prompt, the check-in trophy), and Explore (Mark as read, the first-read trophy).
+  - Settings: Reset app.
+  - Data survives a reinstall and a relaunch.
+- Fixed during QA: the tab bar covered pinned buttons on pushed pages and the Undo bar. A counter
+  restart took back points already earned. Check-in titles were unreadable in dark mode. Progress
+  bars overflowed, and hidden tabs were exposed to VoiceOver.
+- Not walked through in the simulator this pass: breathing session to the end, memory, motivation,
+  substitutes, challenge, check-in history chart, Circle post, profile and avatar crown, largest
+  Dynamic Type. They type-check and share the controls above.
+
+Not matched to the reference, on purpose:
+- "I smoked", "I write a memory" and "I get motivated" are our own designs; the reference recording
+  does not show them.
+- Cut: accounts and sign-in, invite friends, activation codes, group search, testimonials, expert
+  chat (replaced by email), user-count claims, life expectancy, water saved, FAQ.
+- The one-year page shows three figures (money, cigarettes, hours) instead of a 2 × 2 grid.
+- Circle is local to the device: your posts and the rules card, no backend and no invented posts.
+- Two branch rules are inferred from one recording each: "Stay a non-smoker" shows when the quit
+  date is today or earlier, and the last-challenge question shows unless tries is "Never".
+- Points are kept once earned: a restart resets time goals but never lowers your level.
