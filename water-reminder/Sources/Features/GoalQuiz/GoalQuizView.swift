@@ -33,6 +33,7 @@ struct GoalQuizView: View {
                     .font(Theme.Typeface.display)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(Theme.onQuiz)
+                    .minimumScaleFactor(Theme.Scale.hero)
                     .contentTransition(.opacity)
                 goalBadge
                 if showsSummary { summary.transition(Motion.stepTransition(reduceMotion: reduceMotion)) }

@@ -17,7 +17,8 @@ struct CritterAvatarButton: View {
                     .foregroundStyle(Theme.secondary)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
-                    .minimumScaleFactor(Theme.Scale.line)
+                    .minimumScaleFactor(Theme.Scale.hero)
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     .padding(.top, Theme.Spacing.xs)
             }
             .frame(width: Theme.Size.carouselItem)

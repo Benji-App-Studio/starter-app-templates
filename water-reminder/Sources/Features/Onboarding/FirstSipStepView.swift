@@ -29,10 +29,12 @@ struct FirstSipStepView: View {
                 Text(sipped ? "Nice, keep it up!" : "Log your first drink")
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
+                    .minimumScaleFactor(Theme.Scale.hero)
                     .contentTransition(.opacity)
                 Text(sipped ? "Every drink fills your friend a little more." : "Tap a drink below to log it.")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
+                    .minimumScaleFactor(Theme.Scale.hero)
                     .contentTransition(.opacity)
             }
             .multilineTextAlignment(.center)

@@ -31,12 +31,12 @@ struct PlanLoaderView: View {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                         HStack {
                             Text(labels[index]).font(Theme.Typeface.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
+                                .fixedSize(horizontal: false, vertical: true)
                             Spacer()
-                            Text("\(Int(progress[index] * 100))%")
+                            PercentText(value: progress[index])
                                 .font(Theme.Typeface.subheadline)
                                 .monospacedDigit()
                                 .foregroundStyle(Theme.secondary)
-                                .contentTransition(.numericText(value: progress[index]))
                         }
                         ProgressView(value: progress[index]).tint(Theme.accent)
                     }

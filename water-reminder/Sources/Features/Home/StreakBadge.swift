@@ -24,6 +24,7 @@ struct StreakBadge: View {
             .background(days > 0 ? Theme.coral : Theme.accent, in: .capsule)
             .frame(minHeight: Theme.Size.hit)
             .contentShape(.rect)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel("\(days) day streak")

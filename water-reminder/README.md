@@ -95,7 +95,7 @@ shows these; real prices come from App Store Connect through RevenueCat).
 ## Art
 
 All artwork was generated for this template with Sume (nano-banana-pro, cut out with rmbg-1.0): 20
-characters and 11 scenes and poses, 4.8 MB in the asset catalog. Prompts are logged outside the repo
+characters and 10 scenes and poses, 4.7 MB in the asset catalog. Prompts are logged outside the repo
 with the reference material.
 
 ## Set up in five minutes

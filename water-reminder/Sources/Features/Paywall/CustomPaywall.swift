@@ -8,6 +8,7 @@ struct CustomPaywall: View {
     @Environment(AppModel.self) private var model
     @Environment(HydrationSettings.self) private var settings
     @Environment(PurchaseStore.self) private var store
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var yearlySelected = true
     @State private var trialOn = true
     @State private var remindsTrialEnd = true
@@ -42,6 +43,7 @@ struct CustomPaywall: View {
                 if yearlySelected, hasTrialChoice, trialDays != nil { trialSwitch }
                 if usesTrial { trialDetails }
                 features
+                if typeSize.isAccessibilitySize { legal }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.xl)
@@ -137,25 +139,37 @@ struct CustomPaywall: View {
         .padding(.top, Theme.Spacing.md)
     }
 
+    /// The button stays pinned; at accessibility text sizes the small print moves into the scroll so the plans keep the screen.
     private var footer: some View {
         VStack(spacing: Theme.Spacing.xxs) {
             PillButton(title: usesTrial ? "Start free trial" : "Continue",
                        isLoading: store.isWorking, isEnabled: store.plan(selectedID) != nil, expands: true, action: purchase)
-            Text(PaywallConfig.footnote)
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.secondary)
-                .multilineTextAlignment(.center)
-            HStack(spacing: Theme.Spacing.xs) {
-                TextAction(title: "RESTORE") { Task { notice = await store.restore() } }
-                Link("TERMS", destination: AppConfig.termsURL)
-                Link("PRIVACY", destination: AppConfig.privacyURL)
-            }
-            .font(Theme.Typeface.tinyLabel)
-            .foregroundStyle(Theme.secondary)
+            if !typeSize.isAccessibilitySize { legal }
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.sm)
         .background(Theme.background)
+    }
+
+    private var legal: some View {
+        VStack(spacing: Theme.Spacing.xxs) {
+            Text(PaywallConfig.footnote)
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.secondary)
+                .multilineTextAlignment(.center)
+            ViewThatFits {
+                HStack(spacing: Theme.Spacing.xs) { legalLinks }
+                VStack(spacing: Theme.Spacing.xxs) { legalLinks }
+            }
+            .font(Theme.Typeface.tinyLabel)
+            .foregroundStyle(Theme.secondary)
+        }
+    }
+
+    @ViewBuilder private var legalLinks: some View {
+        TextAction(title: "RESTORE") { Task { notice = await store.restore() } }
+        Link("TERMS", destination: AppConfig.termsURL)
+        Link("PRIVACY", destination: AppConfig.privacyURL)
     }
 
     private func purchase() {

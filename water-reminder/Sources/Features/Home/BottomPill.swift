@@ -27,6 +27,7 @@ struct BottomPill<Leading: View>: View {
             .frame(height: Theme.Size.bottomPill)
             .background(tint, in: .capsule)
             .contentShape(.capsule)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
         .buttonStyle(PressStyle())
         .padding(.horizontal, Theme.Spacing.section)
