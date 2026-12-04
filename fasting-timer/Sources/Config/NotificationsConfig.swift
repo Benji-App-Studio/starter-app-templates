@@ -17,7 +17,7 @@ enum NotificationsConfig {
     /// What is sent and when. `{time}` becomes the usual start time.
     static let lines: [Benefit] = [
         Benefit(symbol: "bell", text: "One alert when a fast reaches its goal, if you turn it on"),
-        Benefit(symbol: "moon", text: "One reminder a day at {time}, if you turn it on"),
+        Benefit(symbol: "clock", text: "One reminder a day at {time}, if you turn it on"),
         Benefit(symbol: "bell.slash", text: "Nothing else: no streak nudges, no offers"),
     ]
 

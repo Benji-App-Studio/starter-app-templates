@@ -7,8 +7,6 @@ final class MockPurchaseService: PurchaseService {
     private let key = "mock.entitled"
     private var onChange: (Bool) -> Void = { _ in }
 
-    var supportsDashboardPaywall: Bool { false }
-
     func configure(onChange: @escaping (Bool) -> Void) {
         self.onChange = onChange
     }
@@ -19,14 +17,14 @@ final class MockPurchaseService: PurchaseService {
 
     func plans() async throws -> [Plan] {
         let currency = Locale.current.currency?.identifier ?? "USD"
-        return PaywallConfig.plans.map { config in
+        return (PaywallConfig.plans + [PaywallConfig.offer]).map { config in
             Plan(
                 id: config.id,
                 title: config.title,
                 displayPrice: config.mockPrice.formatted(.currency(code: currency)),
                 price: config.mockPrice,
-                period: config.period,
-                trialDays: config.trialDays,
+                months: config.months,
+                badge: config.badge,
                 currencyCode: currency
             )
         }

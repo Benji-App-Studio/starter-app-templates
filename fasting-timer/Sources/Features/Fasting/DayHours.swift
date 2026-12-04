@@ -1,7 +1,7 @@
 import Foundation
 
 /// One day of the week: the hours fasted, the goal those fasts aimed for, and whether one of them
-/// reached its own goal. Drawn as a bar in History and as a moon above the timer.
+/// reached its own goal. Drawn as a bar in the week chart on the Fast tab.
 struct DayHours: Identifiable, Equatable {
     /// Start of the day.
     let date: Date
@@ -16,13 +16,6 @@ struct DayHours: Identifiable, Equatable {
     let isToday: Bool
 
     var id: Date { date }
-
-    var moon: MoonKind {
-        if reached { return .reached }
-        guard hours > 0, goalHours > 0 else { return .none }
-        let share = hours / Double(goalHours)
-        return isRunning ? .running(share) : .partial(share)
-    }
 
     /// The last seven days. A fast counts on the day it ended; the running one counts today.
     /// Each fast is held to its own goal, as the streak is.

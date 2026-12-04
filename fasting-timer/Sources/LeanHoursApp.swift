@@ -25,6 +25,6 @@ struct LeanHoursApp: App {
                     await store.start(model: model)
                 }
         }
-        .modelContainer(for: Fast.self)
+        .modelContainer(for: [Fast.self, WeightEntry.self, MealEntry.self, DayLog.self])
     }
 }

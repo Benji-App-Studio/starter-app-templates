@@ -2,7 +2,8 @@ import Foundation
 import Observation
 
 /// What the person can change in Settings. Until they change a value, it comes from the
-/// onboarding answers: `experience` picks the plan and `lastMeal` the hour the fast starts.
+/// onboarding answers: `experience` picks the plan and `eatEnd` (the end of the eating window)
+/// the time the fast starts.
 /// Saved values are overrides in `UserDefaults`; "Reset data" removes them.
 @Observable
 final class FastingPreferences {
@@ -41,8 +42,8 @@ final class FastingPreferences {
     var plan: FastingProtocol { FastingProtocol.with(id: protocolID) }
 
     /// When the fast usually starts: the end of the last meal.
-    var startHour: Int { savedStartHour ?? Self.startHour(forLastMeal: model.answer("lastMeal")) }
-    var startMinute: Int { savedStartMinute ?? 0 }
+    var startHour: Int { savedStartHour ?? model.profile.eatEnd / 60 }
+    var startMinute: Int { savedStartMinute ?? model.profile.eatEnd % 60 }
 
     func setStartTime(hour: Int, minute: Int) {
         savedStartHour = hour
@@ -59,20 +60,15 @@ final class FastingPreferences {
         hasStartedFast = false
     }
 
-    /// Onboarding "Have you fasted before?" to a starting plan.
+    /// Onboarding "Have you ever tried intermittent fasting?" to a starting plan.
     static func protocolID(forExperience answer: String?) -> String {
         switch answer {
-        case "new": "14:10"
-        case "some": "16:8"
-        case "regular": "18:6"
-        case "advanced": "20:4"
+        case "likes": "16:8"
+        case "notForMe": "13:11"
+        case "curious": "14:10"
+        case "notInterested": "12:12"
         default: FastingProtocol.defaultID
         }
-    }
-
-    /// Onboarding "When do you usually finish your last meal?" to the hour the fast starts.
-    static func startHour(forLastMeal answer: String?) -> Int {
-        answer.flatMap(Int.init) ?? 20
     }
 
     private func save(_ value: (some Any)?, _ key: String) {

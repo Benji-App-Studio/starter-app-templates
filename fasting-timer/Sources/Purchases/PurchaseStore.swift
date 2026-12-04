@@ -15,8 +15,8 @@ final class PurchaseStore {
     private let service: any PurchaseService
     private weak var model: AppModel?
 
-    var showsDashboardPaywall: Bool {
-        service.supportsDashboardPaywall && PaywallConfig.style == .revenueCat
+    func plan(_ id: PlanID) -> Plan? {
+        plans.first { $0.id == id }
     }
 
     init(service: any PurchaseService) {

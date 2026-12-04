@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The theme picked in Settings. Lean Hours opens dark until someone picks otherwise.
+/// The theme picked in Settings. Lean Hours follows the system until someone picks otherwise.
 enum Appearance: String, CaseIterable, Identifiable {
     case system, light, dark
 

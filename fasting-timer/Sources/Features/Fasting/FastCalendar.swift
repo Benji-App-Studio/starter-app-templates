@@ -3,10 +3,20 @@ import Foundation
 /// Calendar arithmetic for streaks, the week chart and the "usual start" time.
 enum FastCalendar {
     /// The local calendar day as a plain integer, so consecutive days differ by one even across
-    /// daylight-saving changes.
+    /// daylight-saving changes. The day's year, month and day are read in the user's calendar and
+    /// counted on a fixed UTC calendar, so the number changes at local midnight, never in between.
     static func dayNumber(_ date: Date, calendar: Calendar = .current) -> Int {
-        calendar.ordinality(of: .day, in: .era, for: date) ?? 0
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        let noon = DateComponents(year: parts.year, month: parts.month, day: parts.day, hour: 12)
+        guard let fixed = utcCalendar.date(from: noon) else { return 0 }
+        return Int((fixed.timeIntervalSinceReferenceDate / 86_400).rounded(.down))
     }
+
+    private static let utcCalendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC") ?? .gmt
+        return calendar
+    }()
 
     /// Today at the given time, or tomorrow if that time has passed.
     static func nextOccurrence(hour: Int, minute: Int, after now: Date, calendar: Calendar = .current) -> Date {

@@ -109,7 +109,7 @@ struct FastEditorView: View {
             }
             .textCase(nil)
             .scrollContentBackground(.hidden)
-            .background(NightSky())
+            .background(Theme.background)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
         }

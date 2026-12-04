@@ -1,41 +1,231 @@
 import Foundation
 
-/// The onboarding flow: welcome, two questions, then the plan built from both answers.
-/// `experience` picks the starting plan and `lastMeal` the hour the fast starts; the timer reads
-/// both ids, so keep them (and the option ids) when you rewrite the copy.
+/// Every onboarding step in order, as in the reference (positions 3–70). Edit copy and options
+/// here. `{name}`, `{loss}`, `{target}` and `{percent}` are filled in from earlier answers.
+/// Ids read elsewhere: name, gender, birthday, heightCm, weightKg, targetKg, units, activity, level,
+/// experience (first fasting plan), water (water goal), meals (meal slots), eatStart/eatEnd (fast start).
 enum OnboardingConfig {
     static let steps: [OnboardingStep] = [
-        OnboardingStep(
-            id: "welcome",
-            title: "Fasting, kept simple",
-            body: "Hold to start a fast, watch the hours fill the ring, end it when the marker turns gold. Two questions and your plan is set."
-        ),
-        OnboardingStep(
-            id: "experience",
-            title: "Have you fasted before?",
-            body: "This picks your starting plan. You can change it any time from the timer.",
-            question: OnboardingQuestion(id: "experience", options: [
-                OnboardingOption(id: "new", label: "Never, this is my first time", detail: "Start with 14:10"),
-                OnboardingOption(id: "some", label: "A few times", detail: "Start with 16:8"),
-                OnboardingOption(id: "regular", label: "Most weeks", detail: "Start with 18:6"),
-                OnboardingOption(id: "advanced", label: "I fast most days", detail: "Start with 20:4"),
-            ])
-        ),
-        OnboardingStep(
-            id: "lastMeal",
-            title: "When do you usually finish your last meal?",
-            body: "Your fast starts when eating stops. This sets your eating window and the daily reminder.",
-            question: OnboardingQuestion(id: "lastMeal", options: [
-                OnboardingOption(id: "18", label: "Around 6 PM"),
-                OnboardingOption(id: "19", label: "Around 7 PM"),
-                OnboardingOption(id: "20", label: "Around 8 PM"),
-                OnboardingOption(id: "21", label: "9 PM or later"),
-            ])
-        ),
-        OnboardingStep(
-            id: "plan",
-            title: "Your plan",
-            body: "Built from your answers. Everything here can be changed in Settings."
-        ),
+        OnboardingStep(id: "welcome", title: "Welcome to {app}", subtitle: "Your goal weight, one fast at a time", kind: .welcome),
+        OnboardingStep(id: "goals", title: "What are your current goals?", kind: .multi([
+            OnboardingOption(id: "lose", title: "Lose weight", symbol: "scalemass"),
+            OnboardingOption(id: "healthier", title: "Get healthier", symbol: "heart"),
+            OnboardingOption(id: "look", title: "Look better", symbol: "sparkles"),
+            OnboardingOption(id: "stress", title: "Reduce stress", symbol: "leaf"),
+            OnboardingOption(id: "sleep", title: "Sleep better", symbol: "bed.double"),
+        ])),
+        OnboardingStep(id: "resultsCurve", title: "A steady plan beats a crash diet", subtitle: "Crash diets swing back. Small daily habits tend to stay.", kind: .info(.resultsCurve)),
+        OnboardingStep(id: "gender", title: "How do you identify?", subtitle: "This helps us show content that's relevant to you", kind: .single([
+            OnboardingOption(id: "male", title: "Male"),
+            OnboardingOption(id: "female", title: "Female"),
+            OnboardingOption(id: "nonbinary", title: "Non-binary"),
+        ])),
+        OnboardingStep(id: Profile.Key.birthday, title: "When is your birthday?", subtitle: "We use your age to estimate your energy needs", kind: .birthday),
+        OnboardingStep(id: Profile.Key.height, title: "Your height", kind: .height),
+        OnboardingStep(id: Profile.Key.weight, title: "Your current weight", kind: .weight),
+        OnboardingStep(id: Profile.Key.target, title: "And your goal weight?", kind: .target),
+        OnboardingStep(id: "achievable", title: "Reaching {target} is an achievable goal.", subtitle: "You've got this! Most people who keep a steady rhythm find it easy to stay on track.", kind: .info(.achievable)),
+        OnboardingStep(id: Profile.Key.name, title: "Your preferred name", subtitle: "We're so glad you're here! What would you like us to call you?", kind: .name),
+        OnboardingStep(id: "activity", title: "What's your current activity level?", kind: .single([
+            OnboardingOption(id: "low", title: "I'm not that active", subtitle: "I spend most of my day sitting", symbol: "chair.lounge"),
+            OnboardingOption(id: "sometimes", title: "I'm active once in a while", subtitle: "I've made exercise an occasional habit", symbol: "figure.walk"),
+            OnboardingOption(id: "most", title: "I'm active most days", subtitle: "I'm on my feet and moving through the day", symbol: "figure.run"),
+            OnboardingOption(id: "athlete", title: "I'm an athlete", subtitle: "I spend most of my day being physical", symbol: "figure.strengthtraining.traditional"),
+        ])),
+        OnboardingStep(id: "work", title: "What's your work schedule?", kind: .single([
+            OnboardingOption(id: "flexible", title: "Flexible", symbol: "arrow.left.and.right"),
+            OnboardingOption(id: "nineToFive", title: "Nine to five", symbol: "briefcase"),
+            OnboardingOption(id: "shifts", title: "Shift work", symbol: "clock.arrow.2.circlepath"),
+            OnboardingOption(id: "strict", title: "Strict working hours", symbol: "calendar.badge.clock"),
+            OnboardingOption(id: "between", title: "Between jobs", symbol: "magnifyingglass"),
+            OnboardingOption(id: "seasonal", title: "Seasonal", symbol: "sun.snow"),
+        ])),
+        OnboardingStep(id: "level", title: "How familiar are you with weight loss?", kind: .single([
+            OnboardingOption(id: "beginner", title: "Beginner", subtitle: "I'm new to this and want to learn a lot"),
+            OnboardingOption(id: "intermediate", title: "Intermediate", subtitle: "I have some experience but want guidance"),
+            OnboardingOption(id: "master", title: "Master", subtitle: "I have lots of experience"),
+        ])),
+        OnboardingStep(id: "testimonial", title: "{app} makes it simple to keep going", kind: .info(.testimonial)),
+        OnboardingStep(id: "experience", title: "Have you ever tried intermittent fasting?", kind: .single([
+            OnboardingOption(id: "likes", title: "Yes, and I like it", symbol: "hand.thumbsup"),
+            OnboardingOption(id: "notForMe", title: "I tried it and it wasn't for me", symbol: "hand.thumbsdown"),
+            OnboardingOption(id: "curious", title: "No, but I want to try it", symbol: "sparkles"),
+            OnboardingOption(id: "notInterested", title: "No, I'm not interested yet", symbol: "questionmark"),
+        ])),
+        OnboardingStep(id: "ringDemo", title: "Follow every fast with a timer that shows each stage", kind: .info(.ringDemo)),
+        OnboardingStep(id: "concerns", title: "Anything we should keep in mind?", subtitle: "Pick all that apply. Talk to your doctor before changing how you eat.", kind: .multi([
+            OnboardingOption(id: "none", title: "Nothing to add", isExclusive: true),
+            OnboardingOption(id: "bloodPressure", title: "Blood pressure"),
+            OnboardingOption(id: "cholesterol", title: "Cholesterol"),
+            OnboardingOption(id: "bloodSugar", title: "Blood sugar"),
+            OnboardingOption(id: "heart", title: "Heart"),
+            OnboardingOption(id: "mood", title: "Mood"),
+        ])),
+        OnboardingStep(id: "pregnancy", title: "Are you pregnant or nursing?", kind: .single([
+            OnboardingOption(id: "no", title: "Neither pregnant nor nursing"),
+            OnboardingOption(id: "pregnant", title: "Pregnant"),
+            OnboardingOption(id: "nursing", title: "Breastfeeding"),
+            OnboardingOption(id: "skip", title: "I'd rather not say"),
+        ])),
+        OnboardingStep(id: "summary", title: "Personal summary based on your answers", kind: .info(.summary)),
+        OnboardingStep(id: "heroMeals", title: "Let's plan your meals", subtitle: "Log what you eat in a few taps and see your day add up", kind: .hero(.chef)),
+        OnboardingStep(id: "records", title: "Do you usually keep a record of what you eat?", kind: .single([
+            OnboardingOption(id: "every", title: "Every meal", symbol: "checklist"),
+            OnboardingOption(id: "sometimes", title: "When I remember", symbol: "brain"),
+            OnboardingOption(id: "never", title: "Not at all", symbol: "xmark"),
+        ])),
+        OnboardingStep(id: "nutrients", title: "Do you know which nutrients you eat?", kind: .single([
+            OnboardingOption(id: "all", title: "I know all the nutrients", symbol: "graduationcap"),
+            OnboardingOption(id: "often", title: "I often check the label", symbol: "doc.text.magnifyingglass"),
+            OnboardingOption(id: "notReally", title: "Not really", symbol: "questionmark"),
+        ])),
+        OnboardingStep(id: "macroCard", title: "Every meal, in numbers", subtitle: "Carbs, protein, fat and energy for each meal you log", kind: .info(.macroCard)),
+        OnboardingStep(id: "regret", title: "After eating, do you regret what you ate?", kind: .single([
+            OnboardingOption(id: "always", title: "Often", symbol: "cloud.rain"),
+            OnboardingOption(id: "sometimes", title: "Sometimes", symbol: "cloud.sun"),
+            OnboardingOption(id: "rarely", title: "Rarely", symbol: "sun.max"),
+        ])),
+        OnboardingStep(id: "logWays", title: "Log it your way", kind: .info(.logWays)),
+        OnboardingStep(id: "favourites", title: "Favourites log in one tap", kind: .info(.favourites)),
+        OnboardingStep(id: "recents", title: "Your recent meals come back with you", kind: .info(.recents)),
+        OnboardingStep(id: "calories", title: "Do you know how calories relate to weight?", kind: .single([
+            OnboardingOption(id: "yes", title: "Yes, intake affects body weight"),
+            OnboardingOption(id: "somewhat", title: "Somewhat"),
+            OnboardingOption(id: "no", title: "No, I'm not sure"),
+        ])),
+        OnboardingStep(id: "fourHabits", title: "Built around four daily habits", kind: .info(.fourHabits)),
+        OnboardingStep(id: "weekStrip", title: "Small days add up", subtitle: "Each fast, glass of water and walk fills your week", kind: .info(.weekStrip)),
+        OnboardingStep(id: "heroHabits", title: "Let's learn more about your eating habits", subtitle: "Making easy food decisions is a big part of the change", kind: .hero(.think)),
+        OnboardingStep(id: "habits", title: "We all have a few eating habits. Which are yours?", kind: .multi([
+            OnboardingOption(id: "sweets", title: "I love chocolate and candy", symbol: "birthday.cake"),
+            OnboardingOption(id: "soda", title: "Soda is my best friend", symbol: "takeoutbag.and.cup.and.straw"),
+            OnboardingOption(id: "salty", title: "I eat a lot of salty food", symbol: "frying.pan"),
+            OnboardingOption(id: "midnight", title: "I'm a midnight snacker", symbol: "moon.zzz"),
+            OnboardingOption(id: "junk", title: "Fast food is my guilty pleasure", symbol: "fork.knife"),
+            OnboardingOption(id: "mood", title: "I eat when I feel down", symbol: "cloud.drizzle"),
+            OnboardingOption(id: "overeat", title: "I tend to overeat", symbol: "plus.circle"),
+        ])),
+        OnboardingStep(id: "triggers", title: "What usually makes you want to snack?", kind: .single([
+            OnboardingOption(id: "nearby", title: "Food around me", symbol: "basket"),
+            OnboardingOption(id: "boredom", title: "Boredom", symbol: "hourglass"),
+            OnboardingOption(id: "hunger", title: "Hunger", symbol: "fork.knife"),
+            OnboardingOption(id: "others", title: "Other people snacking", symbol: "person.2"),
+            OnboardingOption(id: "else", title: "Something else", symbol: "ellipsis"),
+        ])),
+        OnboardingStep(id: "dietCompare", title: "A plan that fits your life", kind: .info(.dietCompare)),
+        OnboardingStep(id: "focus", title: "What matters most when improving your eating?", kind: .single([
+            OnboardingOption(id: "aware", title: "Being more aware of food choices", symbol: "eye"),
+            OnboardingOption(id: "whole", title: "Focusing on whole foods", symbol: "leaf"),
+            OnboardingOption(id: "veggies", title: "More fruit and vegetables", symbol: "carrot"),
+            OnboardingOption(id: "learn", title: "Learning more about nutrition", symbol: "book"),
+            OnboardingOption(id: "tempting", title: "Keeping tempting food away", symbol: "hand.raised"),
+            OnboardingOption(id: "portions", title: "Paying attention to portions", symbol: "chart.pie"),
+        ])),
+        OnboardingStep(id: "meals", title: "How many meals do you have a day?", kind: .single([
+            OnboardingOption(id: "5", title: "5 meals a day", subtitle: "Breakfast, lunch, dinner and 2 snacks"),
+            OnboardingOption(id: "4", title: "4 meals a day", subtitle: "Breakfast, lunch, dinner and a snack"),
+            OnboardingOption(id: "3", title: "3 meals a day", subtitle: "Breakfast, lunch and dinner"),
+            OnboardingOption(id: "2", title: "2 meals a day", subtitle: "Brunch and dinner"),
+        ])),
+        OnboardingStep(id: "mealChoice", title: "Learn to make easier food choices", kind: .info(.mealChoice)),
+        OnboardingStep(id: "activityTiles", title: "About 500 kcal, four ways", subtitle: "Rough figures for an average adult", kind: .info(.activityTiles)),
+        OnboardingStep(id: "water", title: "How much water do you drink a day?", kind: .single([
+            OnboardingOption(id: "few", title: "About 2 glasses", symbol: "drop"),
+            OnboardingOption(id: "some", title: "2 to 6 glasses", symbol: "drop.halffull"),
+            OnboardingOption(id: "lots", title: "More than 6 glasses", symbol: "drop.fill"),
+            OnboardingOption(id: "other", title: "I mostly drink other drinks", symbol: "cup.and.saucer"),
+        ])),
+        OnboardingStep(id: "eatingWindow", title: "When do you usually eat?", kind: .eatingWindow),
+        OnboardingStep(id: "style", title: "What's your preferred eating style?", kind: .single([
+            OnboardingOption(id: "everything", title: "I eat everything", symbol: "fork.knife"),
+            OnboardingOption(id: "vegan", title: "Vegan", symbol: "leaf"),
+            OnboardingOption(id: "vegetarian", title: "Vegetarian", symbol: "carrot"),
+            OnboardingOption(id: "pescatarian", title: "Pescatarian", symbol: "fish"),
+            OnboardingOption(id: "keto", title: "Keto", symbol: "flame"),
+            OnboardingOption(id: "paleo", title: "Paleo", symbol: "mountain.2"),
+            OnboardingOption(id: "climatarian", title: "Climatarian", symbol: "globe.europe.africa"),
+            OnboardingOption(id: "alkaline", title: "Alkaline", symbol: "drop.triangle"),
+        ])),
+        OnboardingStep(id: "restrictions", title: "Any dietary restrictions we should know about?", kind: .multi([
+            OnboardingOption(id: "lactose", title: "Lactose free"),
+            OnboardingOption(id: "sugar", title: "Sugar free"),
+            OnboardingOption(id: "gluten", title: "Gluten free"),
+            OnboardingOption(id: "nuts", title: "Nut free"),
+            OnboardingOption(id: "none", title: "None", isExclusive: true),
+        ])),
+        OnboardingStep(id: "eatOut", title: "Do you eat out?", kind: .single([
+            OnboardingOption(id: "home", title: "Only at home", symbol: "house"),
+            OnboardingOption(id: "sometimes", title: "Sometimes", symbol: "takeoutbag.and.cup.and.straw"),
+            OnboardingOption(id: "often", title: "Often", symbol: "fork.knife.circle"),
+        ])),
+        OnboardingStep(id: "savedMeals", title: "Your plates, saved for next time", kind: .info(.savedMeals)),
+        OnboardingStep(id: "cooking", title: "How would you describe your cooking?", kind: .single([
+            OnboardingOption(id: "expert", title: "I'm an expert cook", symbol: "star"),
+            OnboardingOption(id: "learning", title: "I'm learning to cook better", symbol: "book"),
+            OnboardingOption(id: "none", title: "I don't really cook", symbol: "takeoutbag.and.cup.and.straw"),
+        ])),
+        OnboardingStep(id: "mealTime", title: "How much time do you want to spend on a meal?", kind: .single([
+            OnboardingOption(id: "15", title: "Less than 15 min"),
+            OnboardingOption(id: "30", title: "15–30 min"),
+            OnboardingOption(id: "60", title: "30–60 min"),
+            OnboardingOption(id: "more", title: "More than an hour"),
+        ])),
+        OnboardingStep(id: "mealCompare", title: "Meals that are quick and easy", kind: .info(.mealCompare)),
+        OnboardingStep(id: "nutritionReport", title: "Your nutrition estimate", kind: .info(.nutritionReport)),
+        OnboardingStep(id: "heroMotivation", title: "Let's find out what motivates you", subtitle: "The right reason makes a habit stick. A few more questions and your plan is ready.", kind: .hero(.star)),
+        OnboardingStep(id: "motivation", title: "What motivates you most?", kind: .single([
+            OnboardingOption(id: "look", title: "I want to change how I look", symbol: "sparkles"),
+            OnboardingOption(id: "feel", title: "I want to feel better about myself", symbol: "face.smiling"),
+            OnboardingOption(id: "health", title: "I want to look after my health", symbol: "heart"),
+        ])),
+        OnboardingStep(id: "feeling", title: "When it comes to how you feel, what matters most?", kind: .single([
+            OnboardingOption(id: "energy", title: "Having more energy", symbol: "bolt"),
+            OnboardingOption(id: "clothes", title: "Feeling better in my clothes", symbol: "tshirt"),
+            OnboardingOption(id: "confidence", title: "Having more confidence", symbol: "star"),
+            OnboardingOption(id: "comfort", title: "Feeling more comfortable", symbol: "cloud"),
+        ])),
+        OnboardingStep(id: "occasion", title: "Is there a special occasion coming up?", kind: .single([
+            OnboardingOption(id: "vacation", title: "Vacation", symbol: "airplane"),
+            OnboardingOption(id: "wedding", title: "Wedding", symbol: "heart.circle"),
+            OnboardingOption(id: "birthday", title: "Birthday", symbol: "gift"),
+            OnboardingOption(id: "summer", title: "Summer", symbol: "sun.max"),
+            OnboardingOption(id: "reunion", title: "Reunion", symbol: "person.3"),
+            OnboardingOption(id: "none", title: "No special reason", symbol: "minus"),
+        ])),
+        OnboardingStep(id: "potential", title: "You have great potential to reach your goal", subtitle: "The first days are about building the habit. After about a week, the routine gets easier.", kind: .info(.potential)),
+        OnboardingStep(id: "lastHappy", title: "When were you last happy with your weight?", kind: .single([
+            OnboardingOption(id: "lessThanYear", title: "Less than a year ago"),
+            OnboardingOption(id: "oneToTwo", title: "1 to 2 years ago"),
+            OnboardingOption(id: "threePlus", title: "More than 3 years ago"),
+            OnboardingOption(id: "now", title: "I'm happy now"),
+            OnboardingOption(id: "never", title: "Never"),
+        ])),
+        OnboardingStep(id: "past", title: "Have any of these happened to you before?", kind: .single([
+            OnboardingOption(id: "none", title: "None of these"),
+            OnboardingOption(id: "motivation", title: "Lack of motivation"),
+            OnboardingOption(id: "rebound", title: "Weight came back"),
+            OnboardingOption(id: "noChange", title: "No real change"),
+            OnboardingOption(id: "time", title: "Not enough time"),
+        ])),
+        OnboardingStep(id: "withWithout", title: "A plan you can see beats guessing", kind: .info(.withWithout)),
+        OnboardingStep(id: "relate1", title: "Do you relate to the statement below?", subtitle: "I often feel unhappy with my body when I look in the mirror.", kind: .statement),
+        OnboardingStep(id: "relate2", title: "Do you relate to the statement below?", subtitle: "I want to lose weight but I don't know what to eat.", kind: .statement),
+        OnboardingStep(id: "relate3", title: "Do you relate to the statement below?", subtitle: "I give up when meal prep gets too tricky.", kind: .statement),
+        OnboardingStep(id: "relate4", title: "Do you relate to the statement below?", subtitle: "Fast food is my guilty pleasure, and I regret it afterwards.", kind: .statement),
+        OnboardingStep(id: "socialProof", title: "{app} was made for people just like you", kind: .info(.socialProof)),
+        OnboardingStep(id: "notifications", title: "Stay on track with gentle reminders", subtitle: "We'll tell you when a fast reaches its goal and when it's time to start. Nothing else.", kind: .notifications),
+        OnboardingStep(id: "goalFlag", title: "Your goal: {target}", subtitle: "One fast at a time, no extra exercise needed to start", kind: .info(.goalFlag)),
+        OnboardingStep(id: "wantsLose", title: "Do you want to reach your goal weight?", kind: .statement),
+        OnboardingStep(id: "wantsSchedule", title: "Do you want to organise your days better?", kind: .statement),
+        OnboardingStep(id: "wantsHabits", title: "Do you want habits that last?", kind: .statement),
+        OnboardingStep(id: "loader", title: "Tailoring your program", kind: .loader),
+    ]
+
+    /// The four lines of the last step, filled one after another.
+    static let loaderLines = [
+        "Analyzing your answers",
+        "Working out your energy needs",
+        "Setting your fasting plan",
+        "Building your daily plan",
     ]
 }

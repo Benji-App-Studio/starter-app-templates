@@ -10,6 +10,8 @@ final class Fast {
     var goalHours: Int
     var startedAt: Date
     var endedAt: Date?
+    /// "How do you feel?" from the summary after a fast: 1 (bad) to 5 (great), nil when skipped.
+    var mood: Int?
 
     init(protocolID: String, goalHours: Int, startedAt: Date, endedAt: Date? = nil) {
         self.protocolID = protocolID
