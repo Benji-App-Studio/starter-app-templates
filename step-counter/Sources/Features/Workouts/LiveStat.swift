@@ -6,7 +6,7 @@ struct LiveStat: View {
     var unit = ""
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
             Text(title)
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)

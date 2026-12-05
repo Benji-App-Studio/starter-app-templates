@@ -19,7 +19,7 @@ struct AwardBadge: View {
         .frame(width: size, height: size * 1.1)
         .overlay(alignment: .bottom) {
             if !status.isEarned && status.progress > 0 {
-                Meter(value: status.progress, tint: status.award.tier.color, height: 4)
+                Meter(value: status.progress, tint: status.award.tier.color, height: Theme.Size.meterThin)
                     .frame(width: size * 0.6)
                     .offset(y: Theme.Spacing.xs)
             }

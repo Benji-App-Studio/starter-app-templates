@@ -2,6 +2,7 @@ import SwiftUI
 
 /// A thin rounded progress bar that fills from the leading edge.
 struct Meter: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let value: Double
     var tint: Color = Theme.accent
     var height: CGFloat = 8
@@ -18,7 +19,7 @@ struct Meter: View {
                 }
             }
             .frame(height: height)
-            .animation(Motion.fill, value: value)
+            .animation(Motion.gated(Motion.fill, reduceMotion: reduceMotion), value: value)
             .accessibilityHidden(true)
     }
 }

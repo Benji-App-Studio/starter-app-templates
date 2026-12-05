@@ -3,6 +3,7 @@ import SwiftUI
 
 /// What a challenge asks, how it is going day by day, and join or leave.
 struct ChallengeDetailView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.modelContext) private var context
     @Query private var days: [DayActivity]
     @Query private var runs: [ChallengeRun]
@@ -23,7 +24,7 @@ struct ChallengeDetailView: View {
             VStack(spacing: Theme.Spacing.lg) {
                 VStack(spacing: Theme.Spacing.sm) {
                     Image(systemName: challenge.symbol)
-                        .font(.system(size: 36, weight: .semibold))
+                        .font(.system(size: Theme.Size.challengeGlyph, weight: .semibold))
                         .foregroundStyle(Theme.mint)
                         .frame(width: Theme.Size.badge, height: Theme.Size.badge)
                         .background(Theme.mintSoft, in: Hexagon())
@@ -52,12 +53,13 @@ struct ChallengeDetailView: View {
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.section)
-            .animation(Motion.step, value: run?.startDay)
+            .animation(Motion.gated(Motion.step, reduceMotion: reduceMotion), value: run?.startDay)
         }
         .background(Theme.background)
         .navigationTitle(challenge.title)
         .navigationBarTitleDisplayMode(.inline)
-        .sensoryFeedback(.success, trigger: run?.startDay)
+        .sensoryFeedback(.success, trigger: run?.startDay) { _, new in new != nil }
+        .sensoryFeedback(.warning, trigger: confirmsLeave) { _, new in new }
         .confirmationDialog("Leave this challenge?", isPresented: $confirmsLeave, titleVisibility: .visible) {
             Button("Leave", role: .destructive) { leave() }
         } message: {
@@ -88,7 +90,7 @@ struct ChallengeDetailView: View {
             ForEach(0..<challenge.days, id: \.self) { day in
                 let steps = progress.daySteps.indices.contains(day) ? progress.daySteps[day] : nil
                 let hit = steps.map { step in target.map { step >= $0 } ?? (step > 0) } ?? false
-                VStack(spacing: 2) {
+                VStack(spacing: Theme.Spacing.xxs) {
                     Text("\(day + 1)")
                         .font(Theme.Typeface.micro)
                         .foregroundStyle(hit ? Theme.onAccent : Theme.secondary)

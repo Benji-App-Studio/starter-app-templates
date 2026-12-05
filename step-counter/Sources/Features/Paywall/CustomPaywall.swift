@@ -55,12 +55,12 @@ struct CustomPaywall: View {
             Image("TrailHero")
                 .resizable()
                 .scaledToFill()
-                .frame(height: 300)
+                .frame(height: Theme.Size.paywallHero)
                 .frame(maxWidth: .infinity)
                 .clipped()
                 .overlay(alignment: .bottom) {
                     LinearGradient(colors: [Theme.background.opacity(0), Theme.background], startPoint: .top, endPoint: .bottom)
-                        .frame(height: 110)
+                        .frame(height: Theme.Size.planCard)
                 }
                 .accessibilityHidden(true)
             Text(PaywallConfig.headline)
@@ -129,7 +129,7 @@ struct CustomPaywall: View {
 
     private var promise: some View {
         HStack(spacing: Theme.Spacing.md) {
-            Mascot(pose: .flag, size: 72)
+            Mascot(pose: .flag, size: Theme.Size.mascotPromise)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(PaywallConfig.promiseTitle)
                     .font(Theme.Typeface.headline)

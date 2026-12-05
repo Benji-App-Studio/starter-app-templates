@@ -33,7 +33,7 @@ struct AllTimeCard: View {
                 .foregroundStyle(Theme.Tier.gold)
                 .frame(width: Theme.Size.iconTile, height: Theme.Size.iconTile)
                 .background(Theme.Tier.gold.opacity(0.14), in: .rect(cornerRadius: Theme.Radius.chip))
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(title)
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.ink)

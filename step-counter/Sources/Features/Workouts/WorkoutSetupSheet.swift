@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Pick the kind of workout and an optional goal.
 struct WorkoutSetupSheet: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(Profile.self) private var profile
     @Environment(\.dismiss) private var dismiss
     let start: (WorkoutPlan) -> Void
@@ -44,7 +45,7 @@ struct WorkoutSetupSheet: View {
                     }
                 }
                 .padding(Theme.Spacing.gutter)
-                .animation(Motion.step, value: goal)
+                .animation(Motion.gated(Motion.step, reduceMotion: reduceMotion), value: goal)
             }
             .background(Theme.background)
             .safeAreaInset(edge: .bottom) {

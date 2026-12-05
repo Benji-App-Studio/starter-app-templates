@@ -54,7 +54,7 @@ struct BodyFields: View {
                 .tint(Theme.accent)
                 .labelsHidden()
         }
-        .frame(minHeight: 52)
+        .frame(minHeight: Theme.Size.fieldRow)
     }
 
     private var weightOptions: [Int] {

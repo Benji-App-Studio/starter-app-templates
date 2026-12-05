@@ -26,7 +26,7 @@ struct ChoiceRow: View {
                     .contentTransition(.symbolEffect(.replace))
             }
             .padding(Theme.Spacing.sm)
-            .frame(minHeight: 60)
+            .frame(minHeight: Theme.Size.choiceRow)
             .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.Radius.control)

@@ -3,6 +3,7 @@ import SwiftUI
 
 /// History: a day, week, month or year at a time, for any metric, with comparisons and records.
 struct InsightsView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(Profile.self) private var profile
     @Query(sort: \DayActivity.day) private var days: [DayActivity]
     @State private var range = InsightsRange.week
@@ -60,9 +61,9 @@ struct InsightsView: View {
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.section)
-                .animation(Motion.chart, value: range)
-                .animation(Motion.chart, value: offset)
-                .animation(Motion.chart, value: metric)
+                .animation(Motion.gated(Motion.chart, reduceMotion: reduceMotion), value: range)
+                .animation(Motion.gated(Motion.chart, reduceMotion: reduceMotion), value: offset)
+                .animation(Motion.gated(Motion.chart, reduceMotion: reduceMotion), value: metric)
             }
             .background(Theme.background)
             .navigationTitle("Insights")
@@ -118,7 +119,7 @@ struct InsightsView: View {
     }
 
     private func figure(_ title: String, _ value: Double) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
             Text(title)
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)

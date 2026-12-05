@@ -3,6 +3,7 @@ import SwiftUI
 
 /// Today at a glance: the ring, the day's numbers, the week, goals, challenges, weight and workouts.
 struct TodayView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(Profile.self) private var profile
     @Environment(ActivitySync.self) private var sync
     @Environment(\.modelContext) private var context
@@ -43,7 +44,7 @@ struct TodayView: View {
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.section)
-                .animation(Motion.step, value: goalReached)
+                .animation(Motion.gated(Motion.step, reduceMotion: reduceMotion), value: goalReached)
             }
             .background(Theme.background)
             .refreshable { await sync.refresh(context: context, profile: profile) }

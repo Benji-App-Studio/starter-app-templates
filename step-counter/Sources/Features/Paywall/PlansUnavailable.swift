@@ -14,7 +14,7 @@ struct PlansUnavailable: View {
                 .foregroundStyle(Theme.secondary)
             Button("Try again", action: retry)
                 .font(Theme.Typeface.callout.weight(.semibold))
-                .frame(minHeight: 44)
+                .frame(minHeight: Theme.Size.tap)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.md)

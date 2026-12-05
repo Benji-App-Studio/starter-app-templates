@@ -12,7 +12,7 @@ struct TintPicker: View {
                 } label: {
                     Circle()
                         .fill(tint.color)
-                        .frame(width: 36, height: 36)
+                        .frame(width: Theme.Size.swatch, height: Theme.Size.swatch)
                         .overlay {
                             Circle()
                                 .strokeBorder(Theme.ink, lineWidth: selection == tint ? 3 : 0)

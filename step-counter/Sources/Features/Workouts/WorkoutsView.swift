@@ -4,6 +4,7 @@ import SwiftUI
 
 /// Totals for the week, month or year, a chart of minutes, and every workout.
 struct WorkoutsView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(Profile.self) private var profile
     @Query(sort: \WorkoutRecord.start, order: .reverse) private var workouts: [WorkoutRecord]
     @State private var period = WorkoutPeriod.week
@@ -48,7 +49,7 @@ struct WorkoutsView: View {
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.section)
-                .animation(Motion.step, value: period)
+                .animation(Motion.gated(Motion.step, reduceMotion: reduceMotion), value: period)
             }
             .background(Theme.background)
             .navigationTitle("Workouts")
@@ -69,13 +70,13 @@ struct WorkoutsView: View {
             Chart(buckets, id: \.start) { bucket in
                 BarMark(x: .value("Date", bucket.start, unit: period.bucket), y: .value("Minutes", bucket.minutes))
                     .foregroundStyle(Theme.accent)
-                    .clipShape(.rect(cornerRadius: 4))
+                    .clipShape(.rect(cornerRadius: Theme.Radius.bar))
             }
             .chartXScale(domain: interval.start...interval.end)
             .chartYAxis {
                 AxisMarks(position: .leading) { AxisGridLine().foregroundStyle(Theme.hairline); AxisValueLabel() }
             }
-            .frame(height: 160)
+            .frame(height: Theme.Size.chartMedium)
             .accessibilityLabel("Workout minutes this \(period.rawValue)")
         }
         .card()
@@ -91,7 +92,7 @@ struct WorkoutsView: View {
     }
 
     private func stat(_ title: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
             Text(title)
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)
@@ -107,7 +108,7 @@ struct WorkoutsView: View {
 
     private var empty: some View {
         VStack(spacing: Theme.Spacing.sm) {
-            Mascot(pose: .walk, size: 140)
+            Mascot(pose: .walk, size: Theme.Size.mascotMedium)
             Text("No workouts yet")
                 .font(Theme.Typeface.title3)
                 .foregroundStyle(Theme.ink)

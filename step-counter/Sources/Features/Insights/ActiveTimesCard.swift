@@ -15,16 +15,16 @@ struct ActiveTimesCard: View {
                 HStack(spacing: Theme.Spacing.sm) {
                     Image(systemName: part.symbol)
                         .foregroundStyle(Theme.accent)
-                        .frame(width: 24)
+                        .frame(width: Theme.Size.glyphColumn)
                     Text(part.title)
                         .font(Theme.Typeface.callout)
                         .foregroundStyle(Theme.ink)
-                        .frame(width: 92, alignment: .leading)
-                    Meter(value: share, tint: Theme.accent, height: 8)
+                        .frame(width: Theme.Size.labelColumn, alignment: .leading)
+                    Meter(value: share, tint: Theme.accent, height: Theme.Size.meter)
                     Text(share.formatted(.percent.precision(.fractionLength(0))))
                         .font(Theme.Typeface.caption.monospacedDigit())
                         .foregroundStyle(Theme.secondary)
-                        .frame(width: 44, alignment: .trailing)
+                        .frame(width: Theme.Size.valueColumn, alignment: .trailing)
                 }
                 .accessibilityElement(children: .combine)
             }

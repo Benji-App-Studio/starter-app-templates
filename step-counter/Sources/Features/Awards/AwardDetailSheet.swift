@@ -3,13 +3,17 @@ import SwiftUI
 /// One award: how to earn it, when it was earned, and every time since.
 struct AwardDetailSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let status: AwardStatus
+    @State private var shown = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: Theme.Spacing.md) {
-                    AwardBadge(status: status, size: 120)
+                    AwardBadge(status: status, size: Theme.Size.badgeLarge)
+                        .scaleEffect(shown || reduceMotion || !status.isEarned ? 1 : 0.9)
+                        .opacity(shown || !status.isEarned ? 1 : 0)
                         .padding(.top, Theme.Spacing.md)
                     Text(status.award.title)
                         .font(Theme.Typeface.title)
@@ -49,6 +53,10 @@ struct AwardDetailSheet: View {
                 .padding(.bottom, Theme.Spacing.section)
             }
             .background(Theme.background)
+            .onAppear {
+                withAnimation(Motion.gated(Motion.step, reduceMotion: reduceMotion)) { shown = true }
+            }
+            .sensoryFeedback(.success, trigger: shown) { _, new in new && status.isEarned }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }

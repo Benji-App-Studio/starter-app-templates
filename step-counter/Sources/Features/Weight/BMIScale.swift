@@ -10,7 +10,7 @@ struct BMIScale: View {
         GeometryReader { proxy in
             let width = proxy.size.width
             ZStack(alignment: .leading) {
-                HStack(spacing: 2) {
+                HStack(spacing: Theme.Spacing.xxs) {
                     ForEach(bands.indices, id: \.self) { index in
                         let start = index == 0 ? lower : bands[index - 1].upper
                         Capsule()
@@ -18,16 +18,16 @@ struct BMIScale: View {
                             .frame(width: max(0, width * (bands[index].upper - start) / (40 - lower) - 2))
                     }
                 }
-                .frame(height: 8)
+                .frame(height: Theme.Size.meter)
                 Circle()
                     .fill(Theme.surface)
                     .stroke(Theme.ink, lineWidth: 3)
-                    .frame(width: 16, height: 16)
+                    .frame(width: Theme.Size.dot, height: Theme.Size.dot)
                     .offset(x: width * min(1, max(0, (bmi - lower) / (40 - lower))) - 8)
             }
-            .frame(height: 16)
+            .frame(height: Theme.Size.dot)
         }
-        .frame(height: 16)
+        .frame(height: Theme.Size.dot)
         .accessibilityHidden(true)
     }
 }

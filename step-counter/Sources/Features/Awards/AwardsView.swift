@@ -22,8 +22,8 @@ struct AwardsView: View {
                         ChallengesView()
                     } label: {
                         HStack(spacing: Theme.Spacing.md) {
-                            Mascot(pose: .flag, size: 64)
-                            VStack(alignment: .leading, spacing: 2) {
+                            Mascot(pose: .flag, size: Theme.Size.mascotTiny)
+                            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                                 Text("Challenges")
                                     .font(Theme.Typeface.headline)
                                     .foregroundStyle(Theme.ink)
@@ -45,7 +45,7 @@ struct AwardsView: View {
                         ScrollView(.horizontal) {
                             HStack(spacing: Theme.Spacing.md) {
                                 ForEach(recent.prefix(6)) { status in
-                                    tile(status).frame(width: 92)
+                                    tile(status).frame(width: Theme.Size.badgeTile)
                                 }
                             }
                             .padding(.vertical, Theme.Spacing.xs)

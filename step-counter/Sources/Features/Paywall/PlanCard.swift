@@ -31,7 +31,7 @@ struct PlanCard: View {
                         .foregroundStyle(Theme.secondary)
                 }
                 Spacer(minLength: Theme.Spacing.xs)
-                VStack(alignment: .trailing, spacing: 2) {
+                VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
                     Text(plan.displayPricePerMonth)
                         .font(Theme.Typeface.headline)
                         .monospacedDigit()

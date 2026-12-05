@@ -46,7 +46,7 @@ struct ComparisonCard: View {
             }
             .font(Theme.Typeface.caption)
             .foregroundStyle(Theme.secondary)
-            Meter(value: value / top, tint: title == "Now" ? metric.color : Theme.muted, height: 6)
+            Meter(value: value / top, tint: title == "Now" ? metric.color : Theme.muted, height: Theme.Size.meter)
         }
         .accessibilityElement(children: .combine)
     }

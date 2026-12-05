@@ -9,9 +9,9 @@ struct WorkoutRow: View {
             Image(systemName: workout.kind.symbol)
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Theme.accent)
-                .frame(width: 44, height: 44)
+                .frame(width: Theme.Size.rowIcon, height: Theme.Size.rowIcon)
                 .background(Theme.accentSoft, in: .rect(cornerRadius: Theme.Radius.control))
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(workout.kind.title)
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
@@ -20,7 +20,7 @@ struct WorkoutRow: View {
                     .foregroundStyle(Theme.secondary)
             }
             Spacer(minLength: Theme.Spacing.xs)
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
                 Text(Formats.distanceWithUnit(workout.distance, units: profile.units))
                     .font(Theme.Typeface.callout.weight(.semibold))
                     .monospacedDigit()

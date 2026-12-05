@@ -30,10 +30,10 @@ struct WeekStrip: View {
                     let steps = index.steps(on: day)
                     let hit = steps >= goal
                     VStack(spacing: Theme.Spacing.xs) {
-                        RoundedRectangle(cornerRadius: 6)
+                        RoundedRectangle(cornerRadius: Theme.Radius.bar)
                             .fill(hit ? Theme.accent : Theme.accent.opacity(0.3))
                             .frame(height: grown ? max(6, 88 * Double(steps) / Double(max(1, peak))) : 6)
-                            .frame(height: 88, alignment: .bottom)
+                            .frame(height: Theme.Size.weekStrip, alignment: .bottom)
                         Image(systemName: hit ? "checkmark.circle.fill" : "circle")
                             .font(.caption)
                             .foregroundStyle(hit ? Theme.mint : Theme.muted)

@@ -23,7 +23,7 @@ struct WeightCard: View {
                 }
                 if let latest = entries.first {
                     HStack(alignment: .bottom) {
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                             Text("\(Formats.weight(latest.kilograms, units: profile.units)) \(profile.units.weightSymbol)")
                                 .font(Theme.Typeface.number)
                                 .monospacedDigit()
@@ -41,7 +41,7 @@ struct WeightCard: View {
                         .chartXAxis(.hidden)
                         .chartYAxis(.hidden)
                         .chartYScale(domain: .automatic(includesZero: false))
-                        .frame(width: 120, height: 44)
+                        .frame(width: Theme.Size.weightSparkline.width, height: Theme.Size.weightSparkline.height)
                         .accessibilityHidden(true)
                     }
                 } else {

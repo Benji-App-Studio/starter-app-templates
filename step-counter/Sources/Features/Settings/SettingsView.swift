@@ -145,6 +145,8 @@ struct SettingsView: View {
                 Task { await Reminders.schedule(on: profile.reminderOn, minuteOfDay: profile.reminderMinute) }
             }
             .sensoryFeedback(.selection, trigger: profile.tint)
+            .sensoryFeedback(.warning, trigger: confirmsDelete) { _, new in new }
+            .sensoryFeedback(.warning, trigger: confirmsReset) { _, new in new }
             .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                 Button("Delete everything", role: .destructive) { deleteAll() }
             } message: {

@@ -51,7 +51,7 @@ struct WeightView: View {
         VStack(spacing: Theme.Spacing.md) {
             if entries.isEmpty {
                 VStack(spacing: Theme.Spacing.md) {
-                    Mascot(pose: .flag, size: 120)
+                    Mascot(pose: .flag, size: Theme.Size.mascotList)
                     Text("No weigh-ins yet")
                         .font(Theme.Typeface.title3)
                         .foregroundStyle(Theme.ink)
@@ -73,7 +73,7 @@ struct WeightView: View {
     private var chartCard: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text("Latest")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)

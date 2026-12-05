@@ -10,7 +10,7 @@ struct ChallengeRow: View {
             Image(systemName: challenge.symbol)
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(tint)
-                .frame(width: 48, height: 48)
+                .frame(width: Theme.Size.rowIcon, height: Theme.Size.rowIcon)
                 .background(tint.opacity(0.14), in: .rect(cornerRadius: Theme.Radius.control))
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(challenge.title)
@@ -20,7 +20,7 @@ struct ChallengeRow: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
                 if let progress, progress.state == .active {
-                    Meter(value: progress.fraction, tint: Theme.mint, height: 6)
+                    Meter(value: progress.fraction, tint: Theme.mint, height: Theme.Size.meter)
                         .padding(.top, Theme.Spacing.xxs)
                 }
             }

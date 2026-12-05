@@ -22,7 +22,7 @@ struct ChallengeCard: View {
                 Image(systemName: active?.progress.challenge.symbol ?? "flag.checkered")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(Theme.mint)
-                    .frame(width: 48, height: 48)
+                    .frame(width: Theme.Size.rowIcon, height: Theme.Size.rowIcon)
                     .background(Theme.mintSoft, in: .rect(cornerRadius: Theme.Radius.control))
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     if let active {
@@ -31,7 +31,7 @@ struct ChallengeCard: View {
                         Text("\(active.progress.summary) · \(active.progress.daysLeft) days left")
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.secondary)
-                        Meter(value: active.progress.fraction, tint: Theme.mint, height: 6)
+                        Meter(value: active.progress.fraction, tint: Theme.mint, height: Theme.Size.meter)
                             .padding(.top, Theme.Spacing.xxs)
                     } else {
                         Text("Take on a challenge")

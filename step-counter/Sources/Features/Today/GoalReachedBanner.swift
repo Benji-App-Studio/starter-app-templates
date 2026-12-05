@@ -8,7 +8,7 @@ struct GoalReachedBanner: View {
             .font(Theme.Typeface.headline)
             .foregroundStyle(Theme.mint)
             .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: 36)
+            .frame(minHeight: Theme.Size.banner)
             .background(Theme.mintSoft, in: .capsule)
             .transition(Motion.popTransition(reduceMotion: reduceMotion))
     }

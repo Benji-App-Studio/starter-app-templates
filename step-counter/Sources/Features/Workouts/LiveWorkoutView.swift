@@ -47,7 +47,7 @@ struct LiveWorkoutView: View {
         VStack(spacing: Theme.Spacing.lg) {
             Spacer()
             Text("\(value)")
-                .font(.system(size: 140, weight: .bold, design: .rounded))
+                .font(Theme.Typeface.countdown)
                 .foregroundStyle(Theme.accent)
                 .contentTransition(.numericText(countsDown: true))
                 .animation(Motion.gated(Motion.step, reduceMotion: reduceMotion), value: value)
@@ -75,7 +75,7 @@ struct LiveWorkoutView: View {
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.secondary)
                         Text(Formats.clock(session.elapsed(at: now)))
-                            .font(.system(size: 64, weight: .bold, design: .rounded))
+                            .font(Theme.Typeface.clock)
                             .monospacedDigit()
                             .foregroundStyle(session.phase == .paused ? Theme.muted : Theme.ink)
                             .contentTransition(.numericText())
@@ -109,7 +109,7 @@ struct LiveWorkoutView: View {
                     }
                     if session.plan.kind.tracksRoute {
                         RouteMap(route: session.route, followsUser: true)
-                            .frame(height: 220)
+                            .frame(height: Theme.Size.liveMap)
                             .clipShape(.rect(cornerRadius: Theme.Radius.card))
                         if session.locationDenied {
                             Label("Location is off, so no route is drawn. Steps still count.", systemImage: "location.slash")
@@ -152,7 +152,7 @@ struct LiveWorkoutView: View {
                 Image(systemName: symbol)
                     .font(.title.weight(.bold))
                     .foregroundStyle(foreground)
-                    .frame(width: 76, height: 76)
+                    .frame(width: Theme.Size.liveControl, height: Theme.Size.liveControl)
                     .background(fill, in: .circle)
                 Text(title)
                     .font(Theme.Typeface.callout.weight(.semibold))

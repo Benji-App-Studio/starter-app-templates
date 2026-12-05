@@ -10,7 +10,7 @@ struct OnboardingDashes: View {
             ForEach(0..<total, id: \.self) { index in
                 Capsule()
                     .fill(index < current ? Theme.accent : Theme.track)
-                    .frame(height: 4)
+                    .frame(height: Theme.Size.meterThin)
             }
         }
         .animation(Motion.step, value: current)

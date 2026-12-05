@@ -50,9 +50,13 @@ enum SampleData {
         }
         // Walking picks up over the last four months.
         let trend = offset < 120 ? 1 + Double(120 - offset) / 600 : 0.92
-        if Int.random(in: 0..<100, using: &random) < 4 { return Int.random(in: 1_200...3_000, using: &random) }
-        let noise = Double.random(in: 0.62...1.42, using: &random)
-        return Int(base * trend * noise)
+        let value = if Int.random(in: 0..<100, using: &random) < 4 {
+            Int.random(in: 1_200...3_000, using: &random)
+        } else {
+            Int(base * trend * Double.random(in: 0.62...1.42, using: &random))
+        }
+        // The seeded 10K week started three days ago; keep it alive so Today shows a running challenge.
+        return (1...3).contains(offset) ? max(value, 10_400 + offset * 650) : value
     }
 
     private static func spread(_ steps: Int, random: inout SeededRandom) -> [Int] {

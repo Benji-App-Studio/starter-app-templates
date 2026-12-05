@@ -14,7 +14,7 @@ struct RouteMap: View {
             }
             if let first = route.first {
                 Annotation("Start", coordinate: first) {
-                    Circle().fill(Theme.mint).stroke(.white, lineWidth: 2).frame(width: 14, height: 14)
+                    Circle().fill(Theme.mint).stroke(.white, lineWidth: 2).frame(width: Theme.Size.dot, height: Theme.Size.dot)
                 }
                 .annotationTitles(.hidden)
             }

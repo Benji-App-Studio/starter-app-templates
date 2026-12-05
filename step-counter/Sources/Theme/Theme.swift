@@ -56,6 +56,8 @@ enum Theme {
         static let card: CGFloat = 20
         /// Pill buttons are fully rounded.
         static let pill: CGFloat = 28
+        /// Chart bars and week-strip columns.
+        static let bar: CGFloat = 4
     }
 
     enum Size {
@@ -71,6 +73,48 @@ enum Theme {
         static let mascotSmall: CGFloat = 96
         static let chart: CGFloat = 200
         static let iconTile: CGFloat = 36
+        /// The tinted symbol tile on list rows (workouts, challenges).
+        static let rowIcon: CGFloat = 48
+        /// A symbol column in a list of figures.
+        static let glyphColumn: CGFloat = 24
+        /// Label and value columns in the Active times bars.
+        static let labelColumn: CGFloat = 92
+        static let valueColumn: CGFloat = 48
+        /// A small marker dot, like the route's start point.
+        static let dot: CGFloat = 16
+        /// Meter heights.
+        static let meter: CGFloat = 8
+        static let meterThin: CGFloat = 4
+        /// Tint swatches in the avatar picker.
+        static let swatch: CGFloat = 36
+        /// The +/− buttons of a value stepper and the live workout controls.
+        static let stepperButton: CGFloat = 52
+        static let liveControl: CGFloat = 76
+        /// Tall choice rows in onboarding, and body-field rows.
+        static let choiceRow: CGFloat = 60
+        static let fieldRow: CGFloat = 52
+        static let banner: CGFloat = 36
+        static let avatarLarge: CGFloat = 112
+        /// Mascot sizes beyond hero and small.
+        static let mascotLarge: CGFloat = 180
+        static let mascotMedium: CGFloat = 140
+        static let mascotList: CGFloat = 120
+        static let mascotTiny: CGFloat = 64
+        static let mascotPromise: CGFloat = 72
+        /// Award badge in its detail sheet, and a badge tile in the Recent row.
+        static let badgeLarge: CGFloat = 120
+        static let badgeTile: CGFloat = 92
+        /// Chart and map heights beyond the main chart.
+        static let chartCompact: CGFloat = 120
+        static let chartMedium: CGFloat = 160
+        static let weekStrip: CGFloat = 88
+        static let map: CGFloat = 240
+        static let liveMap: CGFloat = 220
+        static let paywallHero: CGFloat = 300
+        static let planCard: CGFloat = 110
+        static let weightSparkline = CGSize(width: 120, height: 44)
+        /// The symbol on a challenge's hexagon.
+        static let challengeGlyph: CGFloat = 36
     }
 
     enum Typeface {
@@ -84,6 +128,9 @@ enum Theme {
         static let caption = Font.system(.footnote)
         static let micro = Font.system(.caption, design: .rounded, weight: .semibold)
         static let number = Font.system(.title3, design: .rounded, weight: .bold)
+        /// The 3-2-1 countdown and the live workout clock.
+        static let countdown = Font.system(size: 140, weight: .bold, design: .rounded)
+        static let clock = Font.system(size: 64, weight: .bold, design: .rounded)
     }
 }
 

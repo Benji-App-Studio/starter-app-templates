@@ -9,7 +9,7 @@ struct ProfileStep: View {
         ScrollView {
             VStack(spacing: Theme.Spacing.xl) {
                 StepTitle(title: "Create your profile", detail: "Just a name and a color. No account, no email.")
-                AvatarView(initial: profile.name.isEmpty ? "?" : profile.initial, tint: profile.tint.color, size: 112)
+                AvatarView(initial: profile.name.isEmpty ? "?" : profile.initial, tint: profile.tint.color, size: Theme.Size.avatarLarge)
                     .animation(Motion.quick, value: profile.tint)
                 TextField("Your name", text: $profile.name)
                     .font(Theme.Typeface.title3)

@@ -23,7 +23,7 @@ struct AverageDayCard: View {
             Chart(Array(hourly.enumerated()), id: \.offset) { hour, value in
                 BarMark(x: .value("Hour", hour), y: .value("Steps", value))
                     .foregroundStyle(hour == peak ? Theme.accent : Theme.accent.opacity(0.35))
-                    .clipShape(.rect(cornerRadius: 2))
+                    .clipShape(.rect(cornerRadius: Theme.Radius.bar / 2))
             }
             .chartXScale(domain: 0...23)
             .chartXAxis {
@@ -32,7 +32,7 @@ struct AverageDayCard: View {
                 }
             }
             .chartYAxis(.hidden)
-            .frame(height: 120)
+            .frame(height: Theme.Size.chartCompact)
             .accessibilityLabel("Average steps by hour")
         }
         .card()

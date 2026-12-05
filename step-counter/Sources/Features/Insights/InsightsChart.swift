@@ -15,7 +15,7 @@ struct InsightsChart: View {
             ForEach(bars) { bar in
                 BarMark(x: .value("Date", bar.start, unit: range.bucket), y: .value(metric.title, bar.value))
                     .foregroundStyle(goal.map { bar.value >= $0 } == true ? Theme.mint : metric.color)
-                    .clipShape(.rect(cornerRadius: range == .month ? 2 : 4))
+                    .clipShape(.rect(cornerRadius: range == .month ? Theme.Radius.bar / 2 : Theme.Radius.bar))
             }
             if average > 0 {
                 RuleMark(y: .value("Average", average))

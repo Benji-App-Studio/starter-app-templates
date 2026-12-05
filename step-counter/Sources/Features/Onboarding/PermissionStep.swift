@@ -10,7 +10,7 @@ struct PermissionStep: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.xl) {
-                Mascot(pose: pose, size: 180)
+                Mascot(pose: pose, size: Theme.Size.mascotLarge)
                 StepTitle(title: title, detail: detail, alignment: .center)
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     ForEach(points, id: \.text) { point in
