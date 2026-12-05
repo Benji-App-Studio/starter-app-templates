@@ -7,7 +7,7 @@ struct ExerciseDayCard: View {
     let isToday: Bool
     let onStart: () -> Void
 
-    private var minutes: Int { Int((Double(sessions.reduce(0) { $0 + $1.seconds }) / 60).rounded(.up)) }
+    private var minutes: Int { TrainingStats.minutes(sessions.reduce(0) { $0 + $1.seconds }) }
     private var areas: [FaceArea] {
         let covered = Set(sessions.flatMap(\.areas))
         return FaceArea.allCases.filter(covered.contains)

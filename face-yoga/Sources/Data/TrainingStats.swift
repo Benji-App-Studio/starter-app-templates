@@ -57,18 +57,23 @@ struct TrainingStats {
         recentDays = (0..<Self.chartDays).reversed().compactMap { offset in
             guard let day = calendar.date(byAdding: .day, value: -offset, to: today) else { return nil }
             let seconds = (byDay[day] ?? []).reduce(0) { $0 + $1.seconds }
-            return DayTotal(day: day, minutes: Double(seconds) / 60)
+            return DayTotal(day: day, minutes: Double(Self.minutes(seconds)))
         }
         monthSeconds = sessions.filter { calendar.isDate($0.date, equalTo: now, toGranularity: .month) }.reduce(0) { $0 + $1.seconds }
     }
 
     func minutes(for area: FaceArea) -> Int {
-        Int((Double(secondsByArea[area] ?? 0) / 60).rounded())
+        Self.minutes(secondsByArea[area] ?? 0)
+    }
+
+    /// Whole minutes for display: rounded, but never 0 for time that was really trained.
+    static func minutes(_ seconds: Int) -> Int {
+        seconds <= 0 ? 0 : max(1, Int((Double(seconds) / 60).rounded()))
     }
 
     /// "1 h 5 min".
     static func hoursAndMinutes(_ seconds: Int) -> String {
-        let minutes = Int((Double(seconds) / 60).rounded())
+        let minutes = minutes(seconds)
         return "\(minutes / 60) h \(minutes % 60) min"
     }
 

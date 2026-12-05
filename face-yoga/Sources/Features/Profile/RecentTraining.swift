@@ -5,6 +5,12 @@ struct RecentTraining: View {
     let sessions: [WorkoutSession]
     let onOpen: (Workout) -> Void
 
+    private func dayLabel(_ date: Date) -> String {
+        if Calendar.current.isDateInToday(date) { return "Today" }
+        if Calendar.current.isDateInYesterday(date) { return "Yesterday" }
+        return date.formatted(.dateTime.day().month(.abbreviated))
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             Text("Recent Training").font(Theme.Typeface.title3).foregroundStyle(Theme.ink)
@@ -27,7 +33,7 @@ struct RecentTraining: View {
                                         .lineLimit(2, reservesSpace: true)
                                     Spacer(minLength: 0)
                                     HStack(alignment: .bottom) {
-                                        Text(session.date, format: .relative(presentation: .named, unitsStyle: .abbreviated))
+                                        Text(dayLabel(session.date))
                                             .font(Theme.Typeface.caption)
                                             .foregroundStyle(Theme.muted)
                                         Spacer(minLength: 0)

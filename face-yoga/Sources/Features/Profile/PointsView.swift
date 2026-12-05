@@ -23,7 +23,7 @@ struct PointsView: View {
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(event.kind?.title ?? "Points").font(Theme.Typeface.body).foregroundStyle(Theme.ink)
-                            Text(event.date, format: .dateTime.day().month(.abbreviated).hour().minute())
+                            Text(event.date, format: .dateTime.weekday(.abbreviated).day().month(.abbreviated))
                                 .font(Theme.Typeface.caption)
                                 .foregroundStyle(Theme.muted)
                         }

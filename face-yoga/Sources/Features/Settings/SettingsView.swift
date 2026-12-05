@@ -61,8 +61,9 @@ struct SettingsView: View {
                 Button(role: .destructive) { confirmsDelete = true } label: {
                     Label("Delete all data", systemImage: "trash")
                 }
-                .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                .alert("Delete all data?", isPresented: $confirmsDelete) {
                     Button("Delete", role: .destructive, action: deleteData)
+                    Button("Cancel", role: .cancel) {}
                 } message: {
                     Text("Deletes every routine, diary entry, point and progress photo, and turns the reminder off. This cannot be undone.")
                 }
@@ -89,8 +90,9 @@ struct SettingsView: View {
                 Button(role: .destructive) { confirmsReset = true } label: {
                     Label("Reset app", systemImage: "arrow.counterclockwise")
                 }
-                .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                .alert("Reset app?", isPresented: $confirmsReset) {
                     Button("Reset", role: .destructive, action: resetApp)
+                    Button("Cancel", role: .cancel) {}
                 } message: {
                     Text("Clears onboarding and the mock subscription. Your data stays.")
                 }

@@ -16,6 +16,7 @@ struct PaywallView: View {
 
     private var selected: Plan? { store.plan(selection) }
     private var hasTrial: Bool { selected?.trialDays != nil }
+    private var isLargeType: Bool { typeSize > .xLarge }
 
     var body: some View {
         ScrollView {
@@ -73,16 +74,15 @@ struct PaywallView: View {
                         .font(Theme.Typeface.caption.weight(.medium))
                         .foregroundStyle(Theme.ink)
                 }
+                // At large text sizes the tag would cover the button's title, so it takes its own row.
+                if isLargeType, let days = selected?.trialDays {
+                    TrialTag(days: days)
+                }
                 PrimaryButton(title: hasTrial ? PaywallConfig.trialButton : PaywallConfig.button,
                               isLoading: store.isPurchasing, isEnabled: selected != nil && !store.isWorking, action: buy)
                     .overlay(alignment: .topTrailing) {
-                        if let days = selected?.trialDays {
-                            Label("\(days) days free trial", systemImage: "crown.fill")
-                                .font(Theme.Typeface.badge)
-                                .foregroundStyle(Theme.gold)
-                                .padding(.horizontal, Theme.Spacing.xs)
-                                .padding(.vertical, Theme.Spacing.xxs)
-                                .background(Theme.goldSoft, in: .capsule)
+                        if !isLargeType, let days = selected?.trialDays {
+                            TrialTag(days: days)
                                 .offset(x: -Theme.Spacing.md, y: -Theme.Spacing.sm)
                                 .transition(.opacity)
                         }

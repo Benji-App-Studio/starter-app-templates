@@ -19,6 +19,7 @@ struct CollectionCard: View {
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.leading)
                     .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                 if isLocked {
                     ProBadge()
                 } else {
@@ -33,11 +34,11 @@ struct CollectionCard: View {
                         .background(Theme.surface, in: .circle)
                         .accessibilityHidden(true)
                     Spacer(minLength: 0)
-                    ArtImage(name: art).frame(width: 96, height: 96)
+                    ArtImage(name: art).frame(width: 92, height: 92)
                 }
             }
             .padding(Theme.Spacing.sm)
-            .frame(width: isWide ? 220 : 150, height: 190, alignment: .topLeading)
+            .frame(width: isWide ? 220 : 168, height: 200, alignment: .topLeading)
             .background(tint.color, in: .rect(cornerRadius: Theme.Radius.card))
             .contentShape(.rect(cornerRadius: Theme.Radius.card))
         }

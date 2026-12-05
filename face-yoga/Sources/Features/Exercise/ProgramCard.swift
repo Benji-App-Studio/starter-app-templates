@@ -13,7 +13,7 @@ struct ProgramCard: View {
             VStack(alignment: .leading, spacing: 0) {
                 ArtImage(name: workout.art)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 230)
+                    .frame(height: 196)
                     .padding(.top, Theme.Spacing.md)
                     .background(workout.tint.color)
                     .overlay(alignment: .topTrailing) {

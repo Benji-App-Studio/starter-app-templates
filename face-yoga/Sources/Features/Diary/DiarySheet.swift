@@ -37,9 +37,11 @@ struct DiarySheet: View {
 
     private var draft: Draft { Draft(skin: skin, concerns: concerns, sleep: sleep, routine: routine, other: other, note: note) }
     private var hasChanges: Bool { draft != original || newPhoto != nil }
+    private static let noteID = "note"
     private let columns = [GridItem(.adaptive(minimum: 62), spacing: Theme.Spacing.xs, alignment: .top)]
 
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                 header
@@ -80,11 +82,23 @@ struct DiarySheet: View {
                     .padding(Theme.Spacing.md)
                     .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.row))
                 }
+                .id(Self.noteID)
             }
             .padding(Theme.Spacing.gutter)
             .animation(Motion.quick, value: concerns)
         }
         .scrollDismissesKeyboard(.interactively)
+        .onChange(of: noteFocused) { _, focused in
+            // Once the keyboard is up, bring the whole note (and its counter) above the Save bar.
+            guard focused else { return }
+            Task {
+                try? await Task.sleep(for: .milliseconds(350))
+                withAnimation(Motion.screen) { proxy.scrollTo(Self.noteID, anchor: .bottom) }
+            }
+        }
+        .onChange(of: note) { _, _ in
+            if noteFocused { proxy.scrollTo(Self.noteID, anchor: .bottom) }
+        }
         .background(Theme.background)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             PrimaryButton(title: "Save", action: save)
@@ -105,9 +119,11 @@ struct DiarySheet: View {
                 showsCamera = false
             }
         }
-        .confirmationDialog("Discard your changes?", isPresented: $confirmsDiscard, titleVisibility: .visible) {
+        .alert("Discard your changes?", isPresented: $confirmsDiscard) {
             Button("Discard", role: .destructive) { dismiss() }
             Button("Keep editing", role: .cancel) {}
+        } message: {
+            Text("What you changed in this entry will not be saved.")
         }
         .noticeAlert($notice)
         .sensoryFeedback(.selection, trigger: picks)
@@ -115,6 +131,7 @@ struct DiarySheet: View {
         .onAppear(perform: load)
         .onChange(of: note) { _, value in
             if value.count > DiaryConfig.noteLimit { note = String(value.prefix(DiaryConfig.noteLimit)) }
+        }
         }
     }
 

@@ -8,6 +8,8 @@ struct PlanCard: View {
     let isSelected: Bool
     let action: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
         Button(action: action) {
             VStack(spacing: Theme.Spacing.xs) {
@@ -36,6 +38,7 @@ struct PlanCard: View {
             .frame(maxWidth: .infinity, minHeight: 104)
             .padding(.horizontal, Theme.Spacing.sm)
             .padding(.vertical, Theme.Spacing.md)
+            .padding(.top, typeSize.isAccessibilitySize ? Theme.Spacing.md : 0)
             .background(isSelected ? Theme.accentSoft : Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.Radius.row)

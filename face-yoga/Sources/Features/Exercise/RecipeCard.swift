@@ -15,16 +15,19 @@ struct RecipeCard: View {
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
                     .lineLimit(2, reservesSpace: true)
-                Text("\(recipe.kilocalories) kcal")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
+                // The same row holds the energy or, when locked, the PRO mark, so the cards line up.
+                if isLocked {
+                    ProBadge()
+                } else {
+                    Text("\(recipe.kilocalories) kcal")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.muted)
+                        .padding(.vertical, Theme.Spacing.xxs)
+                }
             }
             .padding(Theme.Spacing.sm)
             .frame(width: Theme.Size.recipeCard)
             .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
-            .overlay(alignment: .topTrailing) {
-                if isLocked { ProBadge().padding(Theme.Spacing.xs) }
-            }
             .contentShape(.rect(cornerRadius: Theme.Radius.card))
         }
         .buttonStyle(PressStyle())

@@ -36,6 +36,7 @@ struct SelfieCaptureView: View {
                 CameraPreview(session: service.session)
                     .ignoresSafeArea()
                     .opacity(isRunning ? 1 : 0)
+                    .animation(Motion.screen, value: isRunning)
                     .accessibilityLabel("Camera preview")
                 HeadOutline()
                     .stroke(Theme.accent, lineWidth: 3)

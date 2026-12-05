@@ -25,7 +25,7 @@ struct TodayView: View {
     private var dayPoints: Int { points.filter { calendar.isDate($0.date, inSameDayAs: selected) }.reduce(0) { $0 + $1.points } }
     private var monthMinutes: Int {
         let seconds = sessions.filter { calendar.isDate($0.date, equalTo: selected, toGranularity: .month) }.reduce(0) { $0 + $1.seconds }
-        return Int((Double(seconds) / 60).rounded(.up))
+        return TrainingStats.minutes(seconds)
     }
     private var markedDays: Set<Date> {
         Set(sessions.map { calendar.startOfDay(for: $0.date) }).union(entries.filter { $0.isLogged || $0.selfieFile != nil }.map(\.day))
@@ -76,6 +76,7 @@ struct TodayView: View {
                     .confirmationDialog("Progress photo", isPresented: $photoMenu, titleVisibility: .visible) {
                         Button("Retake photo") { showsCamera = true }
                         Button("Remove photo", role: .destructive, action: removePhoto)
+                        Button("Cancel", role: .cancel) {}
                     }
                 }
                 .card()
