@@ -21,5 +21,7 @@ struct SetupFlow: View {
         .padding(.top, Theme.Size.tapTarget)
         .animation(Motion.screen, value: showsPrivacy)
         .background(Theme.background.ignoresSafeArea())
+        // Lives here, not on the notification page, which leaves the moment the reminder is on.
+        .sensoryFeedback(.success, trigger: model.reminderOn) { old, new in !old && new }
     }
 }
