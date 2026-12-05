@@ -27,7 +27,7 @@ struct StoreRow: View {
                         .foregroundStyle(Theme.muted)
                 }
                 .multilineTextAlignment(.leading)
-                Spacer(minLength: Theme.Spacing.xs)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 LeafLabel(count: price, font: Theme.Typeface.headline)
             }
             .padding(Theme.Spacing.sm)
@@ -37,5 +37,6 @@ struct StoreRow: View {
         }
         .buttonStyle(PressStyle())
         .disabled(!isEnabled)
+        .dynamicTypeSize(...Theme.denseTypeLimit)
     }
 }
