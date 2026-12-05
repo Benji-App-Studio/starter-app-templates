@@ -50,9 +50,8 @@ struct WeightCard: View {
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.secondary)
                         Spacer()
-                        Button("Log", action: log)
+                        TextLink(title: "Log", action: log)
                             .font(Theme.Typeface.callout.weight(.semibold))
-                            .frame(minWidth: Theme.Size.tap, minHeight: Theme.Size.tap)
                     }
                 }
             }

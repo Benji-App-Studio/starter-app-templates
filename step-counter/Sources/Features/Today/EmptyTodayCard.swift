@@ -19,9 +19,8 @@ struct EmptyTodayCard: View {
                     .foregroundStyle(Theme.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 if !canCount {
-                    Button("Open Settings", action: openSettings)
+                    TextLink(title: "Open Settings", alignment: .leading, action: openSettings)
                         .font(Theme.Typeface.callout.weight(.semibold))
-                        .frame(minHeight: Theme.Size.tap)
                 }
             }
         }

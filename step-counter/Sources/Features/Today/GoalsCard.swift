@@ -13,9 +13,8 @@ struct GoalsCard: View {
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
                 Spacer()
-                Button("Edit", action: edit)
+                TextLink(title: "Edit", alignment: .trailing, action: edit)
                     .font(Theme.Typeface.callout.weight(.semibold))
-                    .frame(minWidth: Theme.Size.tap, minHeight: Theme.Size.tap, alignment: .trailing)
             }
             row(.steps, value: Double(today?.steps ?? 0), goal: Double(profile.stepGoal))
             if profile.calorieGoalOn {

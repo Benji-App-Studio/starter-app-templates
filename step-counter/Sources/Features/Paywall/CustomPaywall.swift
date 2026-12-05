@@ -52,7 +52,7 @@ struct CustomPaywall: View {
 
     private var hero: some View {
         VStack(spacing: Theme.Spacing.xs) {
-            Image("TrailHero")
+            Image(decorative: "TrailHero")
                 .resizable()
                 .scaledToFill()
                 .frame(height: Theme.Size.paywallHero)
@@ -145,9 +145,9 @@ struct CustomPaywall: View {
 
     private var links: some View {
         HStack(spacing: Theme.Spacing.lg) {
-            Button("Privacy Policy") { openURL(AppConfig.privacyURL) }
-            Button("Terms of Service") { openURL(AppConfig.termsURL) }
-            Button("Restore") { Task { notice = await store.restore() } }
+            TextLink(title: "Privacy Policy") { openURL(AppConfig.privacyURL) }
+            TextLink(title: "Terms of Service") { openURL(AppConfig.termsURL) }
+            TextLink(title: "Restore") { Task { notice = await store.restore() } }
         }
         .font(Theme.Typeface.caption.weight(.medium))
         .foregroundStyle(Theme.secondary)

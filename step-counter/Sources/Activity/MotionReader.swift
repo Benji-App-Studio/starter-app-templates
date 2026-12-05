@@ -18,9 +18,10 @@ final class MotionReader {
     }
 
     /// Asks for Motion & Fitness access by making one small query; the system shows its prompt the first time.
+    /// Runs even where counting is unavailable, so the answer is recorded before the app needs it.
     func requestAccess() async {
         let now = Date.now
-        _ = await query(from: now.addingTimeInterval(-60), to: now)
+        _ = await PedometerFeed.query(pedometer, from: now.addingTimeInterval(-60), to: now)
     }
 
     /// Running totals since `start`, until `stopUpdates()`.

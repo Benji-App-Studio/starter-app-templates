@@ -3,7 +3,7 @@ import SwiftUI
 struct WelcomeStep: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.xl) {
-            Image("TrailHero")
+            Image(decorative: "TrailHero")
                 .resizable()
                 .scaledToFill()
                 .frame(maxWidth: .infinity)

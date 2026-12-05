@@ -17,6 +17,7 @@ struct OnboardingHeader: View {
             .accessibilityLabel("Back")
             .opacity(step == .done ? 0 : 1)
             .disabled(step == .done)
+            .accessibilityHidden(step == .done)
             OnboardingDashes(current: step.rawValue, total: OnboardingStepID.counted)
             Color.clear.frame(width: Theme.Size.tap, height: Theme.Size.tap)
         }

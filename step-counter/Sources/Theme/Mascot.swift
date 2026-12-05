@@ -8,13 +8,15 @@ struct Mascot: View {
     @State private var breathing = false
 
     var body: some View {
-        Image(pose.rawValue)
+        Image(decorative: pose.rawValue)
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)
-            .scaleEffect(breathing ? Motion.breatheScale : 1, anchor: .bottom)
-            .animation(Motion.gated(Motion.breathe, reduceMotion: reduceMotion), value: breathing)
-            .onAppear { breathing = !reduceMotion }
+            // Scoped so the endless breath animates only the scale, never the layout around Pip.
+            .animation(Motion.gated(Motion.breathe, reduceMotion: reduceMotion)) { content in
+                content.scaleEffect(breathing ? Motion.breatheScale : 1, anchor: .bottom)
+            }
+            .task { breathing = !reduceMotion }
             .onChange(of: reduceMotion) { _, reduce in breathing = !reduce }
             .accessibilityHidden(true)
     }

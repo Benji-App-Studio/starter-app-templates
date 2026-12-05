@@ -62,10 +62,9 @@ struct WorkoutsView: View {
         let minutes = Int(inPeriod.reduce(0) { $0 + $1.duration } / 60)
         let distance = inPeriod.reduce(0) { $0 + $1.distance }
         return VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            HStack(spacing: Theme.Spacing.lg) {
-                stat("Workouts", "\(inPeriod.count)")
-                stat("Time", Formats.minutes(minutes))
-                stat("Distance", Formats.distanceWithUnit(distance, units: profile.units))
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.Spacing.lg) { stats(minutes: minutes, distance: distance) }
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) { stats(minutes: minutes, distance: distance) }
             }
             Chart(buckets, id: \.start) { bucket in
                 BarMark(x: .value("Date", bucket.start, unit: period.bucket), y: .value("Minutes", bucket.minutes))
@@ -77,9 +76,23 @@ struct WorkoutsView: View {
                 AxisMarks(position: .leading) { AxisGridLine().foregroundStyle(Theme.hairline); AxisValueLabel() }
             }
             .frame(height: Theme.Size.chartMedium)
+            .overlay {
+                if inPeriod.isEmpty {
+                    Text("No workouts this \(period.rawValue)")
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
+                }
+            }
             .accessibilityLabel("Workout minutes this \(period.rawValue)")
         }
         .card()
+    }
+
+    @ViewBuilder
+    private func stats(minutes: Int, distance: Double) -> some View {
+        stat("Workouts", "\(inPeriod.count)")
+        stat("Time", Formats.minutes(minutes))
+        stat("Distance", Formats.distanceWithUnit(distance, units: profile.units))
     }
 
     private var buckets: [(start: Date, minutes: Double)] {

@@ -34,10 +34,10 @@ struct InsightsView: View {
 
                     VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                         pager(interval)
-                        HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.lg) {
-                            figure(range == .day ? "Total" : "Daily average",
-                                   range == .day ? total : dailyAverage(total, interval: interval, index: index))
-                            if range != .day { figure("Total", total) }
+                        let headline = range == .day ? total : dailyAverage(total, interval: interval, index: index)
+                        ViewThatFits(in: .horizontal) {
+                            HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.lg) { figures(total: total, average: headline) }
+                            VStack(alignment: .leading, spacing: Theme.Spacing.sm) { figures(total: total, average: headline) }
                         }
                         if index.isEmpty {
                             empty
@@ -116,6 +116,12 @@ struct InsightsView: View {
         .font(.body.weight(.semibold))
         .foregroundStyle(Theme.accent)
         .buttonStyle(PressStyle())
+    }
+
+    @ViewBuilder
+    private func figures(total: Double, average: Double) -> some View {
+        figure(range == .day ? "Total" : "Daily average", average)
+        if range != .day { figure("Total", total) }
     }
 
     private func figure(_ title: String, _ value: Double) -> some View {
