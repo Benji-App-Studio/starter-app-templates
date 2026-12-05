@@ -7,6 +7,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
+    @Environment(LibraryRouter.self) private var router
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
@@ -95,7 +96,7 @@ struct SettingsView: View {
                 }
                 .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                     Button("Delete", role: .destructive) {
-                        DataReset.deleteEverything(context: context, model: model)
+                        DataReset.deleteEverything(context: context, model: model, router: router)
                         deletions += 1
                     }
                 } message: {

@@ -87,7 +87,7 @@ struct ManualSessionSheet: View {
             book: book, seconds: (hours * 60 + minutes) * 60, startPage: from, endPage: to, date: date,
             context: context, model: model
         )
+        router.pendingWrapUp = outcome
         dismiss()
-        router.wrapUp = outcome
     }
 }

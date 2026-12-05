@@ -22,7 +22,10 @@ struct MainView: View {
         }
         .environment(router)
         .sensoryFeedback(.selection, trigger: model.tab)
-        .sheet(item: $router.sheet) { sheet in
+        .sheet(item: $router.sheet, onDismiss: {
+            router.wrapUp = router.pendingWrapUp
+            router.pendingWrapUp = nil
+        }) { sheet in
             Group {
                 switch sheet {
                 case .addBook: BookFormSheet()

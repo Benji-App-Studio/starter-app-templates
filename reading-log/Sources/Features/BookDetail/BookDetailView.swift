@@ -8,6 +8,9 @@ struct BookDetailView: View {
     @Environment(AppModel.self) private var model
     @Environment(LibraryRouter.self) private var router
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
+    /// Set when Delete was confirmed; the book is removed once this page has closed.
+    @State private var isDeleting = false
     @Query private var books: [Book]
     @State private var showsInfographic = false
     @State private var showsLend = false
@@ -62,10 +65,16 @@ struct BookDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                BookMenu(book: book, onDelete: { dismiss() }, isCompact: true)
+                BookMenu(book: book, onDelete: {
+                    isDeleting = true
+                    dismiss()
+                }, isCompact: true)
             }
         }
         .sheet(isPresented: $showsInfographic) { InfographicSheet(book: book) }
+        .onDisappear {
+            if isDeleting { SessionActions.delete(book, context: context, model: model) }
+        }
         .alert("Lend the book", isPresented: $showsLend) {
             TextField("Name", text: $lendName)
             Button("Lend") {

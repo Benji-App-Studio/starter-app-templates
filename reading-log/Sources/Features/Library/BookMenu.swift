@@ -5,8 +5,8 @@ import SwiftUI
 /// that was finished or put down, and Delete. Deleting asks first.
 struct BookMenu: View {
     let book: Book
-    /// Called after the book is deleted, so a pushed book page can close.
-    var onDelete: () -> Void = {}
+    /// When set, the menu only asks: the caller closes its screen and deletes the book itself.
+    var onDelete: (() -> Void)?
     /// A plain toolbar icon instead of the square button.
     var isCompact = false
     @Environment(AppModel.self) private var model
@@ -62,8 +62,11 @@ struct BookMenu: View {
         .confirmationDialog("Delete \(book.title)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
             Button("Delete Book", role: .destructive) {
                 removals += 1
-                onDelete()
-                SessionActions.delete(book, context: context, model: model)
+                if let onDelete {
+                    onDelete()
+                } else {
+                    SessionActions.delete(book, context: context, model: model)
+                }
             }
         } message: {
             Text("Deletes the book with its sessions, notes and cover photo. This cannot be undone.")

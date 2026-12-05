@@ -10,6 +10,8 @@ final class LibraryRouter {
     var session: Book?
     /// The wrap-up shown after a session was added by hand.
     var wrapUp: SessionOutcome?
+    /// A wrap-up waiting for the sheet that produced it to close.
+    var pendingWrapUp: SessionOutcome?
     /// The pushed screens of the My Books tab.
     var path = NavigationPath()
 

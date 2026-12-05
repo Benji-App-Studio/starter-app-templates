@@ -84,7 +84,7 @@ struct BooksView: View {
                 PageDots(count: shown.count, index: shown.firstIndex { $0.persistentModelID == page } ?? 0)
                     .padding(.bottom, Theme.Spacing.xs)
             }
-            .sensoryFeedback(.selection, trigger: page)
+            .sensoryFeedback(.selection, trigger: page) { old, new in old != nil && new != nil }
         }
     }
 
