@@ -59,6 +59,14 @@ struct SettingsView: View {
 
                 Section {
                     Button("Delete all data", systemImage: "trash", role: .destructive) { confirmsDelete = true }
+                        .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                            Button("Delete everything", role: .destructive) {
+                                SampleData.deleteAll(in: context)
+                                notice = Notice(title: "All data deleted", message: "Every deck, folder, card and review is gone.")
+                            }
+                        } message: {
+                            Text("Every deck, folder, card and review on this iPhone will be removed. This action is irreversible.")
+                        }
                 } footer: {
                     Text("Your decks, cards and progress are stored only on this iPhone. \(AppConfig.name) has no accounts and no servers.")
                 }
@@ -71,6 +79,17 @@ struct SettingsView: View {
                                         message: "Three decks with three weeks of reviews, so streaks and the calendar fill in.")
                     }
                     Button("Reset app", systemImage: "arrow.counterclockwise", role: .destructive) { confirmsReset = true }
+                        .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                            Button("Reset", role: .destructive) {
+                                store.resetMock()
+                                SampleData.deleteAll(in: context)
+                                router.homePath = []
+                                router.tab = .home
+                                model.reset()
+                            }
+                        } message: {
+                            Text("Clears onboarding, the mock subscription and all data.")
+                        }
                 }
                 #endif
             }
@@ -95,25 +114,6 @@ struct SettingsView: View {
             }
             .onChange(of: model.reminderMinutes) { _, minutes in
                 if model.remindersOn { Reminders.schedule(minutes: minutes) }
-            }
-            .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                Button("Delete everything", role: .destructive) {
-                    SampleData.deleteAll(in: context)
-                    notice = Notice(title: "All data deleted", message: "Every deck, folder, card and review is gone.")
-                }
-            } message: {
-                Text("Every deck, folder, card and review on this iPhone will be removed. This action is irreversible.")
-            }
-            .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
-                Button("Reset", role: .destructive) {
-                    store.resetMock()
-                    SampleData.deleteAll(in: context)
-                    router.homePath = []
-                    router.tab = .home
-                    model.reset()
-                }
-            } message: {
-                Text("Clears onboarding, the mock subscription and all data.")
             }
         }
     }

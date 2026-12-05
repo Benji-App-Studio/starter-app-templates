@@ -9,6 +9,7 @@ struct ProBadge: View {
             .padding(.horizontal, 6)
             .padding(.vertical, 3)
             .background(Theme.accentSoft, in: .capsule)
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel("Premium")
     }
 }

@@ -2,6 +2,8 @@ import SwiftUI
 
 /// The card being studied: the front, and after a tap the answer below a divider.
 struct StudyCard: View {
+    /// Grows the deck's chosen text size with Dynamic Type.
+    @ScaledMetric(relativeTo: .title2) private var textScale: CGFloat = 1
     let card: Card
     let appearance: CardAppearance
     let revealed: Bool
@@ -49,7 +51,7 @@ struct StudyCard: View {
 
     private func text(_ value: String) -> some View {
         Text(value)
-            .font(.system(size: appearance.size, weight: .semibold, design: appearance.font.design))
+            .font(.system(size: appearance.size * textScale, weight: .semibold, design: appearance.font.design))
             .foregroundStyle(appearance.style.ink)
             .multilineTextAlignment(appearance.centered ? .center : .leading)
             .frame(maxWidth: .infinity, alignment: appearance.centered ? .center : .leading)

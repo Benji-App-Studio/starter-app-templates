@@ -37,15 +37,14 @@ struct DeckDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                 Button { showsAlgorithm = true } label: {
-                    HStack(spacing: Theme.Spacing.xxs) {
-                        Text("Learning algorithm:").foregroundStyle(Theme.secondary)
-                        Text(deck.algorithm.title).foregroundStyle(Theme.ink).fontWeight(.semibold)
-                        Image(systemName: "info.circle").foregroundStyle(Theme.accent)
-                    }
-                    .font(Theme.Typeface.callout)
-                    .frame(minHeight: Theme.Size.tap)
+                    // One Text, so large type wraps it like a sentence instead of squeezing columns.
+                    Text("\(Text("Learning algorithm:").foregroundStyle(Theme.secondary)) \(Text(deck.algorithm.title).foregroundStyle(Theme.ink).fontWeight(.semibold)) \(Text(Image(systemName: "info.circle")).foregroundStyle(Theme.accent))")
+                        .font(Theme.Typeface.callout)
+                        .multilineTextAlignment(.leading)
+                        .frame(minHeight: Theme.Size.tap)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Learning algorithm: \(deck.algorithm.title)")
 
                 DeckSummaryCard(deck: deck,
                                 onStudy: { start(deck.cardsForToday()) },

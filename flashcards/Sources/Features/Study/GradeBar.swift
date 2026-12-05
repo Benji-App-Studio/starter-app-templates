@@ -2,6 +2,7 @@ import SwiftUI
 
 /// "Not quite" and "Got it", each with this session's count and the gap the card would get.
 struct GradeBar: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let notQuiteCount: Int
     let gotItCount: Int
     let notQuiteGap: String
@@ -9,7 +10,11 @@ struct GradeBar: View {
     let onGrade: (Grade) -> Void
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
+        // Accessibility text sizes stack the two buttons so each title keeps a full line.
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: Theme.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+        layout {
             button(title: "Not quite", count: notQuiteCount, gap: notQuiteGap, color: Theme.warning, symbol: "xmark") {
                 onGrade(.notQuite)
             }

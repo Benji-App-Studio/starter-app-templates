@@ -27,7 +27,7 @@ struct CustomPaywall: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.lg) {
+            VStack(spacing: Theme.Spacing.md) {
                 VStack(spacing: Theme.Spacing.xs) {
                     Image("art-mark")
                         .resizable()

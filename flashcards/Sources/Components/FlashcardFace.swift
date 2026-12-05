@@ -2,6 +2,8 @@ import SwiftUI
 
 /// One side of a card, drawn with the deck's appearance.
 struct FlashcardFace: View {
+    /// Grows the deck's chosen text size with Dynamic Type.
+    @ScaledMetric(relativeTo: .title2) private var textScale: CGFloat = 1
     let text: String
     var caption: String?
     var appearance = CardAppearance()
@@ -27,7 +29,7 @@ struct FlashcardFace: View {
                     .accessibilityHidden(true)
             }
             Text(text)
-                .font(.system(size: appearance.size, weight: .semibold, design: appearance.font.design))
+                .font(.system(size: appearance.size * textScale, weight: .semibold, design: appearance.font.design))
                 .foregroundStyle(appearance.style.ink)
                 .multilineTextAlignment(appearance.centered ? .center : .leading)
                 .frame(maxWidth: .infinity, alignment: appearance.centered ? .center : .leading)

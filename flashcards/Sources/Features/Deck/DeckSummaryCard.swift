@@ -2,12 +2,17 @@ import SwiftUI
 
 /// "N cards for today", the three status counts and the study button.
 struct DeckSummaryCard: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let deck: Deck
     let onStudy: () -> Void
     let onPractice: () -> Void
 
     var body: some View {
         let today = deck.cardsForToday().count
+        // Accessibility text sizes stack the counts so their labels are not cut off.
+        let tiles = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: Theme.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.xs))
         VStack(spacing: Theme.Spacing.md) {
             VStack(spacing: 0) {
                 Text("\(today)")
@@ -20,7 +25,7 @@ struct DeckSummaryCard: View {
             }
             .accessibilityElement(children: .combine)
 
-            HStack(spacing: Theme.Spacing.xs) {
+            tiles {
                 ForEach(LearningStatus.allCases) { status in
                     VStack(spacing: 2) {
                         Text("\(deck.count(status))")
