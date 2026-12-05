@@ -14,7 +14,7 @@ struct WeekStrip: View {
         HStack(spacing: 0) {
             ForEach(week, id: \.self) { day in
                 DayCell(date: day, isSelected: day == PlanDay.start(selection),
-                        dots: DayPlan.dots(tasks, on: day)) {
+                        dots: DayPlan.dots(tasks, on: day), count: DayPlan.tasks(tasks, on: day).count) {
                     selection = day
                 }
             }

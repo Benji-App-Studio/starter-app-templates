@@ -6,7 +6,7 @@ struct SubscriptionView: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.lg) {
-            Image("pro-badge")
+            Image(decorative: "pro-badge")
                 .resizable()
                 .scaledToFit()
                 .frame(height: 140)

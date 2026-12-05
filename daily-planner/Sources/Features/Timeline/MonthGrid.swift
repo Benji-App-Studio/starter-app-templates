@@ -18,6 +18,7 @@ struct MonthGrid: View {
             HStack {
                 Button { step(-1) } label: {
                     Image(systemName: "chevron.left").frame(width: Theme.Size.target, height: Theme.Size.target)
+                        .contentShape(.rect)
                 }
                 .accessibilityLabel("Previous month")
                 Spacer()
@@ -27,6 +28,7 @@ struct MonthGrid: View {
                 Spacer()
                 Button { step(1) } label: {
                     Image(systemName: "chevron.right").frame(width: Theme.Size.target, height: Theme.Size.target)
+                        .contentShape(.rect)
                 }
                 .accessibilityLabel("Next month")
             }
@@ -40,7 +42,8 @@ struct MonthGrid: View {
                 ForEach(Array(PlanDay.monthGrid(for: month, firstWeekday: firstWeekday).enumerated()), id: \.offset) { _, day in
                     if let day {
                         DayCell(date: day, isSelected: day == PlanDay.start(selection),
-                                dots: Array(DayPlan.dots(tasks, on: day).prefix(3)), showsWeekday: false) {
+                                dots: Array(DayPlan.dots(tasks, on: day).prefix(3)),
+                                count: DayPlan.tasks(tasks, on: day).count, showsWeekday: false) {
                             selection = day
                             onPick()
                         }

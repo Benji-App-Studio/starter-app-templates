@@ -26,13 +26,16 @@ struct PlanHeader: View {
             .accessibilityLabel("\(day.formatted(.dateTime.month(.wide).year())), \(monthOpen ? "hide" : "show") month")
             Spacer()
             if PlanDay.start(day) != PlanDay.today {
-                Button("Today", action: onToday)
-                    .font(Theme.Typeface.subheadline.weight(.semibold))
-                    .padding(.horizontal, Theme.Spacing.sm)
-                    .frame(minHeight: 32)
-                    .background(Theme.sunk, in: .capsule)
-                    .frame(minHeight: Theme.Size.target)
-                    .buttonStyle(PressStyle())
+                Button(action: onToday) {
+                    Text("Today")
+                        .font(Theme.Typeface.subheadline.weight(.semibold))
+                        .padding(.horizontal, Theme.Spacing.sm)
+                        .frame(minHeight: 32)
+                        .background(Theme.sunk, in: .capsule)
+                        .frame(minHeight: Theme.Size.target)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(PressStyle())
                     .transition(.opacity)
             }
         }

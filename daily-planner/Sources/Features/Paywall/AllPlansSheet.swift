@@ -42,7 +42,7 @@ struct AllPlansSheet: View {
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.bottom, Theme.Spacing.sm)
         .background(Theme.background)
-        .presentationDetents([.large])
+        .presentationDetents([.fraction(0.72), .large])
         .presentationDragIndicator(.visible)
         .sensoryFeedback(.selection, trigger: selection)
     }

@@ -4,7 +4,7 @@ import SwiftUI
 struct EmptyInbox: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {
-            Image("lumi-wave")
+            Image(decorative: "lumi-wave")
                 .resizable()
                 .scaledToFit()
                 .frame(height: 160)

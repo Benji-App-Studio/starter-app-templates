@@ -19,6 +19,7 @@ struct OnboardingTopBar: View {
             }
             .opacity(showsBack ? 1 : 0)
             .disabled(!showsBack)
+            .accessibilityHidden(!showsBack)
             .accessibilityLabel("Back")
             GeometryReader { proxy in
                 Capsule()

@@ -24,6 +24,7 @@ struct MainView: View {
                 }
                 .padding(.trailing, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Size.fabLift)
+                .ignoresSafeArea(.keyboard)
                 .transition(reduceMotion ? .opacity : .scale(scale: 0.6).combined(with: .opacity))
             }
         }

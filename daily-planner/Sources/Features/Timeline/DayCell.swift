@@ -6,6 +6,7 @@ struct DayCell: View {
     let date: Date
     let isSelected: Bool
     let dots: [TaskColor]
+    var count = 0
     var showsWeekday = true
     let action: () -> Void
 
@@ -43,7 +44,7 @@ struct DayCell: View {
         .buttonStyle(PressStyle(scale: 0.94))
         .dynamicTypeSize(...Theme.denseTypeLimit)
         .accessibilityLabel(date.formatted(date: .complete, time: .omitted))
-        .accessibilityValue(dots.isEmpty ? "No tasks" : "\(dots.count) tasks")
+        .accessibilityValue(count == 0 ? "No tasks" : count == 1 ? "1 task" : "\(count) tasks")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

@@ -10,22 +10,19 @@ struct DurationChips: View {
 
     var body: some View {
         let custom = !Self.presets.contains(duration)
-        ScrollView(.horizontal) {
-            HStack(spacing: Theme.Spacing.xs) {
-                ForEach(Self.presets, id: \.self) { minutes in
-                    ChoiceChip(title: minutes == 1 ? "1m" : DurationText.short(minutes),
-                               isSelected: duration == minutes, color: color) {
-                        duration = minutes
-                    }
-                    .accessibilityLabel(DurationText.long(minutes))
+        FlowLayout(spacing: Theme.Spacing.xs) {
+            ForEach(Self.presets, id: \.self) { minutes in
+                ChoiceChip(title: minutes == 1 ? "1m" : DurationText.short(minutes),
+                           isSelected: duration == minutes, color: color) {
+                    duration = minutes
                 }
-                ChoiceChip(title: custom ? DurationText.short(duration) : "More…", isSelected: custom,
-                           color: color, action: onMore)
-                    .accessibilityLabel(custom ? DurationText.long(duration) : "Other duration")
+                .accessibilityLabel(DurationText.long(minutes))
             }
+            ChoiceChip(title: custom ? DurationText.short(duration) : "More…", isSelected: custom,
+                       color: color, action: onMore)
+                .accessibilityLabel(custom ? DurationText.long(duration) : "Other duration")
         }
-        .scrollIndicators(.hidden)
-        .scrollClipDisabled()
+        .frame(maxWidth: .infinity, alignment: .leading)
         .sensoryFeedback(.selection, trigger: duration)
     }
 }

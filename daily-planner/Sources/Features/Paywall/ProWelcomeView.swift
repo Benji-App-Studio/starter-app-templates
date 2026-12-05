@@ -14,7 +14,7 @@ struct ProWelcomeView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.lg) {
-                Image("lumi-cheer")
+                Image(decorative: "lumi-cheer")
                     .resizable()
                     .scaledToFit()
                     .frame(height: 190)

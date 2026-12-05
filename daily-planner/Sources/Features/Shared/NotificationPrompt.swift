@@ -13,7 +13,7 @@ struct NotificationPrompt: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.lg) {
-            Image("lumi-wake")
+            Image(decorative: "lumi-wake")
                 .resizable()
                 .scaledToFit()
                 .frame(height: 130)

@@ -16,7 +16,7 @@ struct PaywallView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.lg) {
-                Image("pro-badge")
+                Image(decorative: "pro-badge")
                     .resizable()
                     .scaledToFit()
                     .frame(height: 130)

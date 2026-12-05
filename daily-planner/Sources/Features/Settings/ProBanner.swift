@@ -6,8 +6,15 @@ struct ProBanner: View {
 
     var body: some View {
         if model.entitled {
-            NavigationLink { SubscriptionView() } label: { content }
-                .buttonStyle(PressStyle(scale: 0.98))
+            // A hidden link under the card keeps the List from adding a second chevron.
+            ZStack {
+                NavigationLink { SubscriptionView() } label: { EmptyView() }
+                    .opacity(0)
+                content
+                    .allowsHitTesting(false)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
         } else {
             Button { model.presentPaywall() } label: { content }
                 .buttonStyle(PressStyle(scale: 0.98))
@@ -16,7 +23,7 @@ struct ProBanner: View {
 
     private var content: some View {
         HStack(spacing: Theme.Spacing.md) {
-            Image("pro-badge")
+            Image(decorative: "pro-badge")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 64, height: 64)

@@ -9,6 +9,8 @@ struct TimeWheel: View {
     var duration: Int = 0
     var color: Color
     var symbol: String?
+    /// Text color for rows outside the pill.
+    var idle: Color = Theme.muted
     var rows = 5
 
     @State private var position: Int?
@@ -68,12 +70,12 @@ struct TimeWheel: View {
             if selected, let symbol {
                 Image(systemName: symbol)
             }
-            Text(selected && duration > 0 ? "\(TimeText.clock(value))–\(TimeText.clock(value + duration))"
+            Text(selected && duration > 0 ? TimeText.span(value, value + duration)
                                           : TimeText.clock(value))
                 .monospacedDigit()
         }
         .font(selected ? Theme.Typeface.headline : Theme.Typeface.body)
-        .foregroundStyle(selected ? Theme.onAccent : Theme.muted)
+        .foregroundStyle(selected ? Theme.onAccent : idle)
         .frame(maxWidth: .infinity)
         .frame(height: Theme.Size.wheelRow)
         .contentShape(.rect)

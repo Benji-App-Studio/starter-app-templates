@@ -10,7 +10,7 @@ struct HelpRow: View {
             Image(image)
                 .resizable()
                 .scaledToFit()
-                .frame(width: 84, height: 84)
+                .frame(width: 112, height: 112)
                 .accessibilityHidden(true)
             Text(text)
                 .font(Theme.Typeface.title3)

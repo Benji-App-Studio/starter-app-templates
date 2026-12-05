@@ -7,7 +7,7 @@ struct EmptyDay: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            Image("lumi-plan")
+            Image(decorative: "lumi-plan")
                 .resizable()
                 .scaledToFit()
                 .frame(height: 150)

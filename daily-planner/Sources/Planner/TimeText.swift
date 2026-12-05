@@ -12,7 +12,20 @@ nonisolated enum TimeText {
     /// "6:00–7:00 AM (1 hr)".
     static func range(start: Int, duration: Int) -> String {
         guard duration > 0 else { return clock(start) }
-        return "\(clock(start))–\(clock(start + duration)) (\(DurationText.long(duration)))"
+        return "\(span(start, start + duration)) (\(DurationText.long(duration)))"
+    }
+
+    /// "1:00–1:30 PM": the first AM/PM is dropped when both ends share it.
+    static func span(_ start: Int, _ end: Int) -> String {
+        var first = clock(start)
+        let last = clock(end)
+        if start / 720 == end / 720 {
+            let calendar = Calendar.current
+            for symbol in [calendar.amSymbol, calendar.pmSymbol] where first.hasSuffix(symbol) && last.hasSuffix(symbol) {
+                first = String(first.dropLast(symbol.count)).trimmingCharacters(in: .whitespaces)
+            }
+        }
+        return "\(first)–\(last)"
     }
 
     /// The small hour label in the timeline's left column: "6:00".

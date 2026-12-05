@@ -100,7 +100,7 @@ struct OnboardingView: View {
         case .welcome:
             VStack(spacing: Theme.Spacing.xl) {
                 Spacer(minLength: 0)
-                Image("welcome-desk")
+                Image(decorative: "welcome-desk")
                     .resizable()
                     .scaledToFit()
                     .frame(maxHeight: 300)
@@ -117,6 +117,7 @@ struct OnboardingView: View {
             }
         case .helps:
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                Spacer(minLength: 0)
                 StepHeading(before: "", highlight: AppConfig.name, after: " helps you…", subtitle: "One small plan at a time.")
                 HelpRow(image: "note-focus", text: "stay focused and distraction-free")
                 HelpRow(image: "note-calendar", text: "keep control on busy days")
@@ -126,7 +127,7 @@ struct OnboardingView: View {
         case .start:
             VStack(spacing: Theme.Spacing.xl) {
                 Spacer(minLength: 0)
-                Image("lumi-plan")
+                Image(decorative: "lumi-plan")
                     .resizable()
                     .scaledToFit()
                     .frame(maxHeight: 260)
@@ -138,7 +139,7 @@ struct OnboardingView: View {
             VStack(spacing: Theme.Spacing.lg) {
                 StepHeading(before: tomorrow ? "When will you " : "When did you ", highlight: "wake up", after: "?",
                             subtitle: "\(AppConfig.name) will help you start your day right.")
-                Image("lumi-wake")
+                Image(decorative: "lumi-wake")
                     .resizable()
                     .scaledToFit()
                     .frame(maxHeight: 150)
@@ -151,13 +152,13 @@ struct OnboardingView: View {
                             subtitle: "A steady bedtime helps your body keep its own clock.",
                             titleColor: Theme.onAccent, subtitleColor: Theme.onAccent.opacity(0.8))
                     .tint(TaskColor.butter.color)
-                Image("lumi-sleep")
+                Image(decorative: "lumi-sleep")
                     .resizable()
                     .scaledToFit()
                     .frame(maxHeight: 150)
                     .accessibilityHidden(true)
                 TimeWheel(minute: $bed, range: max(wake + 60, 18 * 60)...(26 * 60 + 45),
-                          color: Theme.nightButton, symbol: "moon.fill")
+                          color: Theme.nightButton, symbol: "moon.fill", idle: Theme.onAccent.opacity(0.55))
                     .environment(\.colorScheme, .dark)
             }
         case .task:
@@ -214,7 +215,7 @@ struct OnboardingView: View {
         case .summary:
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    Image("lumi-cheer")
+                    Image(decorative: "lumi-cheer")
                         .resizable()
                         .scaledToFit()
                         .frame(maxWidth: .infinity, maxHeight: 180)
