@@ -15,7 +15,7 @@ struct FeatureCarousel: View {
                 ForEach(Array(slides.enumerated()), id: \.offset) { position, slide in
                     VStack(spacing: Theme.Spacing.sm) {
                         HStack(alignment: .bottom, spacing: Theme.Spacing.xs) {
-                            Mascot(pose: .avatar, size: Theme.Size.avatar)
+                            QuillAvatar()
                             Image(systemName: slide.symbol)
                                 .font(.system(size: 34))
                                 .foregroundStyle(Theme.accent)

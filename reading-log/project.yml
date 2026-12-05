@@ -36,7 +36,9 @@ targets:
         AccentLight: $(ACCENT_LIGHT)
         AccentDark: $(ACCENT_DARK)
         ITSAppUsesNonExemptEncryption: false
-        UILaunchScreen: {}
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        NSPhotoLibraryAddUsageDescription: Lets you save a share card to your photo library when you choose Save Image.
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:

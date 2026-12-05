@@ -1,0 +1,74 @@
+import SwiftData
+import SwiftUI
+
+/// The "..." on a book: Edit, then Finish and Abandon for a book in progress, or Restart for one
+/// that was finished or put down, and Delete. Deleting asks first.
+struct BookMenu: View {
+    let book: Book
+    /// Called after the book is deleted, so a pushed book page can close.
+    var onDelete: () -> Void = {}
+    /// A plain toolbar icon instead of the square button.
+    var isCompact = false
+    @Environment(AppModel.self) private var model
+    @Environment(LibraryRouter.self) private var router
+    @Environment(\.modelContext) private var context
+    @State private var confirmsAbandon = false
+    @State private var confirmsDelete = false
+    @State private var changes = 0
+    @State private var removals = 0
+
+    var body: some View {
+        Menu {
+            Button("Edit", systemImage: "pencil") { router.sheet = .edit(book) }
+            switch book.status {
+            case .reading, .toRead:
+                Button("Finish", systemImage: "checkmark.seal") { router.sheet = .finish(book) }
+                if book.status == .reading {
+                    Button("Abandon", systemImage: "xmark.circle") { confirmsAbandon = true }
+                }
+            case .finished, .abandoned:
+                Button("Restart", systemImage: "arrow.counterclockwise") {
+                    SessionActions.restart(book)
+                    changes += 1
+                }
+            }
+            Divider()
+            Button("Delete Book", systemImage: "trash", role: .destructive) { confirmsDelete = true }
+        } label: {
+            if isCompact {
+                Image(systemName: "ellipsis.circle")
+            } else {
+                Image(systemName: "ellipsis")
+                    .font(.body.weight(.bold))
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: Theme.Size.primaryButton, height: Theme.Size.primaryButton)
+                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: Theme.Radius.control)
+                            .strokeBorder(Theme.hairline, lineWidth: Theme.Stroke.hairline)
+                    }
+                    .contentShape(.rect)
+            }
+        }
+        .accessibilityLabel("Book options")
+        .confirmationDialog("Abandon book?", isPresented: $confirmsAbandon, titleVisibility: .visible) {
+            Button("Abandon Book", role: .destructive) {
+                SessionActions.abandon(book)
+                changes += 1
+            }
+        } message: {
+            Text("Your reading sessions from this book still count in your statistics, but the book will not be counted. You can restart it from the options menu.")
+        }
+        .confirmationDialog("Delete \(book.title)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+            Button("Delete Book", role: .destructive) {
+                removals += 1
+                onDelete()
+                SessionActions.delete(book, context: context, model: model)
+            }
+        } message: {
+            Text("Deletes the book with its sessions, notes and cover photo. This cannot be undone.")
+        }
+        .sensoryFeedback(.impact(weight: .light), trigger: changes)
+        .sensoryFeedback(.warning, trigger: removals)
+    }
+}

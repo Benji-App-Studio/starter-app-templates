@@ -8,7 +8,7 @@ struct RecommendationCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             HStack(spacing: Theme.Spacing.xs) {
-                Mascot(pose: .avatar, size: Theme.Size.tinyAvatar)
+                QuillAvatar(size: Theme.Size.tinyAvatar)
                 Text("\(AppConfig.mascotName)'s recommendation".uppercased())
                     .font(Theme.Typeface.label)
                     .kerning(0.6)

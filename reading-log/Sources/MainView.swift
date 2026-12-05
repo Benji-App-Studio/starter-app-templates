@@ -1,21 +1,47 @@
+import SwiftData
 import SwiftUI
 
 /// The app: five tabs in the reference's order. Where the reference has an AI assistant, this app
-/// has Quill's page, built from the reader's own numbers. A paywall opened from inside the app
-/// comes up as a sheet.
+/// has Quill's page, built from the reader's own numbers. The library's sheets, the session timer
+/// and the paywall are presented from here, so they work the same from every screen.
 struct MainView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.modelContext) private var context
+    @State private var router = LibraryRouter()
+    @AppStorage("library.seededShelves") private var seededShelves = false
 
     var body: some View {
         @Bindable var model = model
+        @Bindable var router = router
         TabView(selection: $model.tab) {
-            Tab("My Books", systemImage: "books.vertical", value: AppTab.books) { Text("Books") }
-            Tab("Goals", systemImage: "target", value: AppTab.goals) { Text("Goals") }
-            Tab("Stats", systemImage: "chart.bar", value: AppTab.stats) { Text("Stats") }
-            Tab(AppConfig.mascotName, systemImage: "sparkles", value: AppTab.quill) { Text("Quill") }
-            Tab("Store", systemImage: "leaf", value: AppTab.store) { Text("Store") }
+            Tab("My Books", systemImage: "books.vertical", value: AppTab.books) { BooksView() }
+            Tab("Goals", systemImage: "target", value: AppTab.goals) { GoalsView() }
+            Tab("Stats", systemImage: "chart.bar", value: AppTab.stats) { StatsView() }
+            Tab(AppConfig.mascotName, systemImage: "sparkles", value: AppTab.quill) { QuillView() }
+            Tab("Store", systemImage: "leaf", value: AppTab.store) { StoreView() }
         }
+        .environment(router)
         .sensoryFeedback(.selection, trigger: model.tab)
+        .sheet(item: $router.sheet) { sheet in
+            Group {
+                switch sheet {
+                case .addBook: BookFormSheet()
+                case let .edit(book): BookFormSheet(book: book)
+                case let .finish(book): FinishBookSheet(book: book)
+                case let .manualSession(book): ManualSessionSheet(book: book)
+                case .shelfSelect: ShelfSelectSheet()
+                case .options: LibraryOptionsSheet()
+                case let .endGoal(book): EndGoalSheet(book: book)
+                }
+            }
+            .environment(router)
+        }
+        .fullScreenCover(item: $router.session) { book in
+            SessionView(book: book)
+        }
+        .fullScreenCover(item: $router.wrapUp) { outcome in
+            WrapUpFlow(outcome: outcome) { router.wrapUp = nil }
+        }
         .sheet(item: $model.presentedPaywall) { entry in
             switch entry {
             case .plans: PlansView { model.presentedPaywall = nil }
@@ -24,6 +50,14 @@ struct MainView: View {
         }
         .onChange(of: model.entitled) { _, entitled in
             if entitled { model.presentedPaywall = nil }
+        }
+        .task {
+            guard !seededShelves else { return }
+            seededShelves = true
+            let existing = (try? context.fetch(FetchDescriptor<Shelf>())) ?? []
+            for name in LibraryConfig.starterShelves where !existing.contains(where: { $0.name == name }) {
+                context.insert(Shelf(name: name))
+            }
         }
     }
 }

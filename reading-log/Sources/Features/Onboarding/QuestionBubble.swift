@@ -3,11 +3,10 @@ import SwiftUI
 /// The mascot asking a question: a small Quill on the left and the question in a speech bubble.
 struct QuestionBubble: View {
     let text: String
-    var pose: MascotPose = .avatar
 
     var body: some View {
         HStack(alignment: .center, spacing: Theme.Spacing.sm) {
-            Mascot(pose: pose, size: Theme.Size.avatar)
+            QuillAvatar()
             Text(text)
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
