@@ -7,6 +7,7 @@ struct StreakSheet: View {
     @Environment(FeedSettings.self) private var settings
     @Environment(\.dismiss) private var dismiss
     @Query private var days: [PracticeDay]
+    @State private var commits = 0
 
     private var streak: Int { max(Streaks.current(days), 1) }
     private var keptGoal: Bool { settings.state.streakGoal > 0 && streak >= settings.state.streakGoal }
@@ -22,11 +23,7 @@ struct StreakSheet: View {
             SheetHeader(title: "", leading: .close { dismiss() })
                 .frame(height: Theme.Size.tapTarget)
             HStack(alignment: .bottom, spacing: Theme.Spacing.md) {
-                Image("art-stem")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 190)
-                    .accessibilityHidden(true)
+                BreathingArt(name: "art-stem", height: 190)
                 Text("\(streak)")
                     .font(.system(size: 110, weight: .semibold, design: .serif))
                     .foregroundStyle(Theme.ink)
@@ -47,6 +44,7 @@ struct StreakSheet: View {
             .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
             PrimaryButton(title: "I commit to \(nextGoal) days") {
                 settings.state.streakGoal = nextGoal
+                commits += 1
                 dismiss()
             }
         }
@@ -56,5 +54,6 @@ struct StreakSheet: View {
         .background(Backdrop())
         .presentationDragIndicator(.visible)
         .onDisappear { settings.state.streakIntroSeen = true }
+        .sensoryFeedback(.success, trigger: commits)
     }
 }

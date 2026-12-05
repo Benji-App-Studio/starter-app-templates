@@ -27,6 +27,15 @@ enum Motion {
     static let breath: Double = 3.4
     /// How far new content rises while it fades in.
     static let rise: CGFloat = 12
+    /// The gap between items that arrive one after another (timeline rows, library tiles).
+    static let stagger: Double = 0.09
+    /// How far the bell on the trial sheet swings, in degrees.
+    static let ringAngle: Double = 9
+
+    /// An item's entrance in a staggered group: `quick` delayed by its place in the line.
+    static func staggered(_ index: Int) -> Animation {
+        .smooth(duration: 0.3).delay(stagger * Double(index))
+    }
 
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
         reduceMotion

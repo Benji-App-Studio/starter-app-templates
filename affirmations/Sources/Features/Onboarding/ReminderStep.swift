@@ -5,6 +5,8 @@ import SwiftUI
 struct ReminderStep: View {
     let step: OnboardingStep
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var delivered = false
 
     private var sample: String {
         let profile = model.profile
@@ -19,6 +21,9 @@ struct ReminderStep: View {
             VStack(spacing: Theme.Spacing.xl) {
                 StepHeading(title: step.title, subtitle: step.subtitle)
                 NotificationPreview(text: sample)
+                    .opacity(delivered ? 1 : 0)
+                    .offset(y: delivered || reduceMotion ? 0 : -Motion.rise * 2)
+                    .animation(Motion.banner.delay(0.25), value: delivered)
                 ReminderForm()
             }
             .padding(.horizontal, Theme.Spacing.gutter)
@@ -27,5 +32,6 @@ struct ReminderStep: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.hidden)
+        .onAppear { delivered = true }
     }
 }

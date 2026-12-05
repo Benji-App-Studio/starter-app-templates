@@ -5,6 +5,7 @@ import SwiftUI
 struct StreakCard: View {
     let days: [PracticeDay]
     let goal: Int
+    @State private var drawn = false
 
     private var streak: Int { Streaks.current(days) }
     private var progress: Double {
@@ -16,10 +17,11 @@ struct StreakCard: View {
             ZStack {
                 Circle().stroke(Theme.hairline, lineWidth: 4)
                 Circle()
-                    .trim(from: 0, to: progress)
+                    .trim(from: 0, to: drawn ? progress : 0)
                     .stroke(Theme.accent, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .animation(Motion.value, value: progress)
+                    .animation(Motion.value, value: drawn)
                 Text("\(streak)")
                     .font(Theme.Typeface.title2)
                     .foregroundStyle(Theme.ink)
@@ -37,5 +39,6 @@ struct StreakCard: View {
         .padding(Theme.Spacing.md)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
         .padding(.bottom, Theme.Spacing.sm)
+        .onAppear { drawn = true }
     }
 }

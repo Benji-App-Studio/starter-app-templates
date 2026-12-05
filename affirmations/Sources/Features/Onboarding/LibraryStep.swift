@@ -5,6 +5,8 @@ import SwiftUI
 struct LibraryStep: View {
     let step: OnboardingStep
     @State private var showsTopics = false
+    @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let preview = ["self-love", "gratitude", "confidence", "rest", "growth", "friendship", "letting-go", "morning"]
     private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: 4)
@@ -19,11 +21,14 @@ struct LibraryStep: View {
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.ink)
                     LazyVGrid(columns: columns, spacing: Theme.Spacing.xs) {
-                        ForEach(preview, id: \.self) { id in
+                        ForEach(Array(preview.enumerated()), id: \.element) { index, id in
                             Image("tile-\(id)")
                                 .resizable()
                                 .aspectRatio(1, contentMode: .fit)
                                 .clipShape(.rect(cornerRadius: Theme.Radius.chip))
+                                .opacity(shown ? 1 : 0)
+                                .scaleEffect(shown || reduceMotion ? 1 : 0.9)
+                                .animation(reduceMotion ? Motion.quick : Motion.staggered(index), value: shown)
                         }
                     }
                     .accessibilityHidden(true)
@@ -53,5 +58,6 @@ struct LibraryStep: View {
         .sheet(isPresented: $showsTopics) {
             TopicListSheet()
         }
+        .onAppear { shown = true }
     }
 }

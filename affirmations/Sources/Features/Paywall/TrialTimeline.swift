@@ -3,12 +3,14 @@ import SwiftUI
 /// The trial explained as four moments on a marigold bar that fades out at the bottom.
 struct TrialTimeline: View {
     let steps: [TimelineStep]
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown = false
 
     private let barWidth: CGFloat = 32
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-            ForEach(steps) { step in
+            ForEach(Array(steps.enumerated()), id: \.element.id) { index, step in
                 HStack(alignment: .top, spacing: Theme.Spacing.md) {
                     Image(systemName: step.symbol)
                         .font(.subheadline.weight(.semibold))
@@ -26,6 +28,9 @@ struct TrialTimeline: View {
                     .fixedSize(horizontal: false, vertical: true)
                 }
                 .accessibilityElement(children: .combine)
+                .opacity(shown ? 1 : 0)
+                .offset(y: shown || reduceMotion ? 0 : Motion.rise)
+                .animation(reduceMotion ? Motion.quick : Motion.staggered(index), value: shown)
             }
         }
         .padding(.vertical, Theme.Spacing.sm)
@@ -38,10 +43,14 @@ struct TrialTimeline: View {
                 ))
                 .frame(width: barWidth)
                 .padding(.bottom, -Theme.Spacing.xl)
+                .scaleEffect(y: shown || reduceMotion ? 1 : 0.15, anchor: .top)
+                .opacity(shown ? 1 : 0)
+                .animation(.smooth(duration: 0.3 + Motion.stagger * Double(steps.count)), value: shown)
         }
         .padding(Theme.Spacing.md)
         .padding(.bottom, Theme.Spacing.xl)
         .background(Theme.surface.opacity(0.75), in: .rect(cornerRadius: Theme.Radius.card))
         .clipShape(.rect(cornerRadius: Theme.Radius.card))
+        .onAppear { shown = true }
     }
 }
