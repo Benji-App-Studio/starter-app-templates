@@ -21,7 +21,7 @@ struct SleepStars: View {
         .frame(height: 84)
         .accessibilityHidden(true)
         .onAppear { glow = true }
-        .animation(isRunning && !reduceMotion ? .smooth(duration: 1.6).repeatForever(autoreverses: true) : Motion.quick, value: glow)
+        .animation(isRunning && !reduceMotion ? Motion.twinkle : Motion.quick, value: glow)
         .animation(Motion.quick, value: isRunning)
     }
 }

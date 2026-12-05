@@ -25,6 +25,7 @@ struct ActivityView: View {
             ScrollView {
                 VStack(spacing: Theme.Spacing.md) {
                     TrialBanner { path.append(.trial) }
+                        .animation(Motion.card, value: model.trialStartedAt)
                     ProfileHeader(profile: profile, babies: babies, addChild: { addsChild = true },
                                   reminders: { path.append(.reminders) }, editActivities: { editsActivities = true })
                     ForEach(cards) { card in

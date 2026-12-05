@@ -14,6 +14,7 @@ struct TrialBanner: View {
                          ? "\(model.trialDaysLeft) \(model.trialDaysLeft == 1 ? "day" : "days") left in your free trial"
                          : "Your free trial has ended")
                         .font(Theme.Typeface.callout.weight(.semibold))
+                        .contentTransition(.numericText(value: Double(model.trialDaysLeft)))
                     Spacer(minLength: Theme.Spacing.xs)
                     Text(model.isTrialActive ? "Details" : "Subscribe")
                         .font(Theme.Typeface.callout.weight(.bold))

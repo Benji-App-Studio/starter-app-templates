@@ -9,6 +9,10 @@ enum Motion {
         static let card: Double = 0.3
         static let screen: Double = 0.45
         static let fill: Double = 0.7
+        /// One half-cycle of the running-timer dot.
+        static let pulse: Double = 1.2
+        /// One half-cycle of the sleep stars while the timer runs.
+        static let twinkle: Double = 1.6
     }
 
     /// Root changes: onboarding to the app.
@@ -21,6 +25,10 @@ enum Motion {
     static let quick = Animation.smooth(duration: Duration.quick)
     /// Bars and rings filling from zero.
     static let fill = Animation.smooth(duration: Duration.fill)
+    /// The running-timer dot, breathing while a timer runs.
+    static let pulse = Animation.smooth(duration: Duration.pulse).repeatForever(autoreverses: true)
+    /// The sleep stars, twinkling while the sleep timer runs.
+    static let twinkle = Animation.smooth(duration: Duration.twinkle).repeatForever(autoreverses: true)
 
     /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {

@@ -11,6 +11,7 @@ struct LogSheet: View {
     @Query private var babies: [Baby]
     @State private var confirmsDiscard = false
     @State private var confirmsDelete = false
+    @State private var deleted = false
     @State private var showsTrialStarted = false
     @State private var showsPlans = false
     @State private var saved = 0
@@ -68,6 +69,7 @@ struct LogSheet: View {
             PlansView()
         }
         .sensoryFeedback(.success, trigger: saved)
+        .sensoryFeedback(.warning, trigger: deleted) { _, new in new }
     }
 
     @ViewBuilder
@@ -174,6 +176,7 @@ struct LogSheet: View {
     }
 
     private func delete() {
+        deleted = true
         if let entry = draft.entry {
             Notifications.cancelTimerCheck(for: entry)
             context.delete(entry)

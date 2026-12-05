@@ -17,6 +17,7 @@ struct RootView: View {
             }
         }
         .animation(Motion.screen, value: model.stage)
+        .sensoryFeedback(.success, trigger: model.stage) { _, new in new == .app }
         .preferredColorScheme(model.appearance.colorScheme)
         .tint(Theme.accent)
     }

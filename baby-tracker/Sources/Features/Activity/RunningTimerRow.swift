@@ -33,8 +33,7 @@ struct RunningTimerRow: View {
         .accessibilityLabel("\(entry.kind.title) timer running")
         .accessibilityHint("Opens the timer")
         .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.smooth(duration: 1.2).repeatForever(autoreverses: true)) { pulse = true }
+            withAnimation(Motion.respecting(reduceMotion, Motion.pulse)) { pulse = !reduceMotion }
         }
     }
 }

@@ -31,6 +31,8 @@ struct ActivityCard: View {
                 if let latest {
                     Button { open(latest) } label: { LatestSummary(card: card, entry: latest) }
                         .buttonStyle(.plain)
+                        .id(latest.id)
+                        .transition(Motion.stepTransition(reduceMotion: reduceMotion))
                 } else if running == nil {
                     Text(card.emptyText)
                         .font(Theme.Typeface.callout)
@@ -63,6 +65,7 @@ struct ActivityCard: View {
         }
         .cardSurface()
         .animation(Motion.card, value: running?.id)
+        .animation(Motion.step, value: latest?.id)
         .sensoryFeedback(.selection, trigger: expanded)
     }
 

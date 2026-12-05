@@ -9,6 +9,7 @@ struct ChildEditor: View {
     @Environment(AppModel.self) private var model
     @State private var form = BabyFormState()
     @State private var confirmsDelete = false
+    @State private var deleted = false
 
     var body: some View {
         NavigationStack {
@@ -36,6 +37,7 @@ struct ChildEditor: View {
             }
         }
         .onAppear { if let baby { form = BabyFormState(baby: baby) } }
+        .sensoryFeedback(.warning, trigger: deleted) { _, new in new }
     }
 
     private func save() {
@@ -52,6 +54,7 @@ struct ChildEditor: View {
 
     private func delete() {
         guard let baby else { return }
+        deleted = true
         let id = baby.id
         try? context.delete(model: LogEntry.self, where: #Predicate { $0.profileID == id })
         try? context.delete(model: Reminder.self, where: #Predicate { $0.profileID == id })
