@@ -24,9 +24,9 @@ struct StrokePainter {
         lastMid = start
         jitter = Jitter(seed: UInt64(abs(start.x * 7919 + start.y * 104_729)) &+ UInt64(paint.hex))
         let softAlpha: CGFloat = switch kind {
-        case .watercolor: 0.11
-        case .airbrush: 0.06
-        case .neon: 0.12
+        case .watercolor: 0.26
+        case .airbrush: 0.14
+        case .neon: 0.16
         default: 0
         }
         if softAlpha > 0 {

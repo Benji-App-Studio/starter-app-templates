@@ -17,6 +17,8 @@ final class TouchPad: UIView, UIGestureRecognizerDelegate {
     private var startPoint = CGPoint.zero
     private var travelled: CGFloat = 0
     private var lastPoint = CGPoint.zero
+    /// True once the fingers on the page have zoomed or panned, so lifting them is not a tap.
+    private var didTransform = false
     /// Movement under this many points still counts as a tap.
     private let tapSlop: CGFloat = 10
 
@@ -54,6 +56,7 @@ final class TouchPad: UIView, UIGestureRecognizerDelegate {
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         let all = event?.allTouches?.filter { $0.phase != .ended && $0.phase != .cancelled } ?? []
+        if all.count == touches.count { didTransform = false }
         if all.count == 1, let touch = touches.first, drawingTouch == nil {
             drawingTouch = touch
             startPoint = touch.location(in: self)
@@ -93,22 +96,24 @@ final class TouchPad: UIView, UIGestureRecognizerDelegate {
 
     @objc private func pinched(_ recognizer: UIPinchGestureRecognizer) {
         guard recognizer.state == .changed else { return }
+        if abs(recognizer.scale - 1) > 0.02 { didTransform = true }
         onZoom(recognizer.scale, centered(recognizer.location(in: self)))
         recognizer.scale = 1
     }
 
     @objc private func panned(_ recognizer: UIPanGestureRecognizer) {
         guard recognizer.state == .changed else { return }
+        didTransform = true
         onPan(recognizer.translation(in: self))
         recognizer.setTranslation(.zero, in: self)
     }
 
     @objc private func twoTapped() {
-        onTwoFingerTap()
+        if !didTransform { onTwoFingerTap() }
     }
 
     @objc private func threeTapped() {
-        onThreeFingerTap()
+        if !didTransform { onThreeFingerTap() }
     }
 
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {

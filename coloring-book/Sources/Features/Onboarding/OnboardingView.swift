@@ -68,6 +68,10 @@ struct OnboardingView: View {
                 .transition(.opacity)
             }
         }
+        // The paper fades in over the very top so the clock stays readable on the welcome art.
+        .overlay(alignment: .top) {
+            if step == .welcome { TopFade().transition(.opacity) }
+        }
         .animation(Motion.step, value: step)
         .sensoryFeedback(.selection, trigger: pickCount)
     }

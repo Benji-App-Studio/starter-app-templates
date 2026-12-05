@@ -55,7 +55,7 @@ final class InkLayer {
         maskImage = mask
     }
 
-    deinit {
+    isolated deinit {
         gray.deallocate()
     }
 

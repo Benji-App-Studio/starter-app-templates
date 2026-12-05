@@ -11,7 +11,7 @@ enum OnboardingConfig {
 
     static let tagline = "color at your own pace"
     static let welcomeTitle = "Welcome to the colorful world of \(AppConfig.name)."
-    static let welcomeBody = "Your coloring journey starts here. We would like to ask a few quick questions so the app opens on the pages, palettes and brushes you like."
+    static let welcomeBody = "Your coloring journey starts here. A few quick questions first, so the app opens on the pages, palettes and brushes you like."
 
     static let artTitle = "What types of artwork do you enjoy coloring?"
     /// The collections offered, in order. Each card shows the collection's painted cover.

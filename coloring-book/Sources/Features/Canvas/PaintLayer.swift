@@ -31,7 +31,7 @@ final class PaintLayer {
         self.context = context
     }
 
-    deinit {
+    isolated deinit {
         data.deallocate()
     }
 

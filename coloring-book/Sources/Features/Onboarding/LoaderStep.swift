@@ -25,6 +25,7 @@ struct LoaderStep: View {
                     }
                 }
             }
+            .overlay(alignment: .top) { TopFade() }
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {

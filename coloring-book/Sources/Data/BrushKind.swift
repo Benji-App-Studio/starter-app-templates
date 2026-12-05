@@ -28,8 +28,8 @@ enum BrushKind: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .marker, .glitter, .halftone, .neon, .spray: 1
         case .pencil: 0.9
-        case .watercolor: 0.55
-        case .airbrush: 0.7
+        case .watercolor: 0.7
+        case .airbrush: 0.8
         }
     }
 
