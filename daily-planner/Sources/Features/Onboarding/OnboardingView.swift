@@ -201,9 +201,12 @@ struct OnboardingView: View {
                 StepHeading(before: "How ", highlight: "long", after: "?", subtitle: "Set a duration for your task.")
                 TaskPreviewCard(draft: draft)
                 DurationChips(duration: $draft.duration, color: draft.color.color) { showsDuration = true }
-                Button("Need a different duration?") { showsDuration = true }
-                    .font(Theme.Typeface.subheadline.weight(.semibold))
-                    .frame(minHeight: Theme.Size.target)
+                Button { showsDuration = true } label: {
+                    Text("Need a different duration?")
+                        .font(Theme.Typeface.subheadline.weight(.semibold))
+                        .frame(minHeight: Theme.Size.target)
+                        .contentShape(.rect)
+                }
                 Spacer(minLength: 0)
             }
         case .color:
@@ -250,11 +253,14 @@ struct OnboardingView: View {
                 switch step {
                 case .start:
                     PrimaryButton(title: "Start Planning") { go(to: .wake) }
-                    Button(tomorrow ? "Plan for today instead" : "Plan for tomorrow instead") {
+                    Button {
                         withAnimation(Motion.quick) { tomorrow.toggle() }
+                    } label: {
+                        Text(tomorrow ? "Plan for today instead" : "Plan for tomorrow instead")
+                            .font(Theme.Typeface.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.target)
+                            .contentShape(.rect)
                     }
-                    .font(Theme.Typeface.subheadline.weight(.semibold))
-                    .frame(minHeight: Theme.Size.target)
                 case .task:
                     PrimaryButton(title: "Continue") { go(to: .time) }
                         .disabled(!draft.canSave)

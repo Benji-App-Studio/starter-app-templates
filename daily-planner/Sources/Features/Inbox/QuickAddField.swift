@@ -18,10 +18,13 @@ struct QuickAddField: View {
                 .submitLabel(.done)
                 .onSubmit(add)
             if !text.isEmpty {
-                Button("Add", action: add)
-                    .font(Theme.Typeface.subheadline.weight(.semibold))
-                    .frame(minHeight: Theme.Size.target)
-                    .transition(.opacity)
+                Button(action: add) {
+                    Text("Add")
+                        .font(Theme.Typeface.subheadline.weight(.semibold))
+                        .frame(minWidth: Theme.Size.target, minHeight: Theme.Size.target)
+                        .contentShape(.rect)
+                }
+                .transition(.opacity)
             }
         }
         .padding(.horizontal, Theme.Spacing.md)
