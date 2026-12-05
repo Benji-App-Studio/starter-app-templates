@@ -6,12 +6,14 @@ struct OnboardingHeader: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Button("Back", systemImage: "chevron.left", action: onBack)
-                .labelStyle(.iconOnly)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Theme.ink)
-                .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                .contentShape(.rect)
+            Button { onBack() } label: {
+                Label("Back", systemImage: "chevron.left")
+                    .labelStyle(.iconOnly)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                    .contentShape(.rect)
+            }
             ProgressView(value: progress)
                 .tint(Theme.accent)
                 .animation(Motion.fill, value: progress)

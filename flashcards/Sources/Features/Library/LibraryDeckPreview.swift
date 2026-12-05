@@ -39,14 +39,16 @@ struct LibraryDeckPreview: View {
                                 .foregroundStyle(Theme.secondary)
                                 .contentTransition(.numericText())
                             Spacer()
-                            Button("Listen", systemImage: "speaker.wave.2.fill") {
+                            Button {
                                 speaker.speak(showsBack ? card.back : card.front,
                                               language: showsBack ? deck.backLanguage : deck.frontLanguage)
+                            } label: {
+                                Label("Listen", systemImage: "speaker.wave.2.fill")
+                                    .labelStyle(.iconOnly)
+                                    .foregroundStyle(Theme.accent)
+                                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                                    .contentShape(.rect)
                             }
-                            .labelStyle(.iconOnly)
-                            .foregroundStyle(Theme.accent)
-                            .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                            .contentShape(.rect)
                         }
                         Button(action: advance) {
                             ZStack {

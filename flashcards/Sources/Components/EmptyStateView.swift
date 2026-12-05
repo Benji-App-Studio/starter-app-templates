@@ -23,13 +23,15 @@ struct EmptyStateView: View {
                 .foregroundStyle(Theme.secondary)
                 .multilineTextAlignment(.center)
             if let actionTitle {
-                Button(actionTitle, action: action)
-                    .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.onAccent)
-                    .padding(.horizontal, Theme.Spacing.lg)
-                    .frame(minHeight: Theme.Size.tap)
-                    .background(Theme.accent, in: .capsule)
-                    .contentShape(.rect)
+                Button { action() } label: {
+                    Text(actionTitle)
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(Theme.onAccent)
+                        .padding(.horizontal, Theme.Spacing.lg)
+                        .frame(minHeight: Theme.Size.tap)
+                        .background(Theme.accent, in: .capsule)
+                        .contentShape(.rect)
+                }
                     .buttonStyle(PressStyle())
                     .padding(.top, Theme.Spacing.xs)
             }

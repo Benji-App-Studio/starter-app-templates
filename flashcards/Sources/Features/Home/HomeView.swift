@@ -98,13 +98,15 @@ struct HomeView: View {
                 }
             }
             .overlay(alignment: .bottomTrailing) {
-                Button("Create", systemImage: "plus") { sheet = .create(nil) }
-                    .labelStyle(.iconOnly)
-                    .font(.title2.weight(.semibold))
-                    .foregroundStyle(Theme.onAccent)
-                    .frame(width: 60, height: 60)
-                    .background(Theme.accent, in: .circle)
-                    .contentShape(.rect)
+                Button { sheet = .create(nil) } label: {
+                    Label("Create", systemImage: "plus")
+                        .labelStyle(.iconOnly)
+                        .font(.title2.weight(.semibold))
+                        .foregroundStyle(Theme.onAccent)
+                        .frame(width: 60, height: 60)
+                        .background(Theme.accent, in: .circle)
+                        .contentShape(.rect)
+                }
                     .shadow(color: Theme.accent.opacity(0.35), radius: 12, y: 6)
                     .buttonStyle(PressStyle())
                     .padding(Theme.Spacing.gutter)

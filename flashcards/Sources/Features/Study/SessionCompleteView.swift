@@ -35,11 +35,13 @@ struct SessionCompleteView: View {
             VStack(spacing: Theme.Spacing.sm) {
                 if canContinue {
                     PrimaryButton(title: "Continue studying", action: onContinue)
-                    Button("Done", action: onDone)
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.accent)
-                        .frame(maxWidth: .infinity, minHeight: Theme.Size.tap)
-                        .contentShape(.rect)
+                    Button { onDone() } label: {
+                        Text("Done")
+                            .font(Theme.Typeface.headline)
+                            .foregroundStyle(Theme.accent)
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tap)
+                            .contentShape(.rect)
+                    }
                 } else {
                     PrimaryButton(title: "Done", action: onDone)
                 }

@@ -29,13 +29,15 @@ struct MakeCardStep: View {
                     }
                     .buttonStyle(PressStyle())
                     if pronunciation {
-                        Button("Listen", systemImage: "speaker.wave.2.fill") {
+                        Button {
                             speaker.speak(showsBack ? back : front, language: "en-US")
+                        } label: {
+                            Label("Listen", systemImage: "speaker.wave.2.fill")
+                                .font(Theme.Typeface.headline)
+                                .foregroundStyle(Theme.accent)
+                                .frame(minHeight: Theme.Size.tap)
+                                .contentShape(.rect)
                         }
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.accent)
-                        .frame(minHeight: Theme.Size.tap)
-                        .contentShape(.rect)
                     }
                 }
                 .transition(.opacity)

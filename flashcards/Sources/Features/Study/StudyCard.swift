@@ -11,11 +11,13 @@ struct StudyCard: View {
         VStack(spacing: Theme.Spacing.lg) {
             HStack {
                 Spacer()
-                Button("Listen", systemImage: "speaker.wave.2.fill", action: onSpeak)
-                    .labelStyle(.iconOnly)
-                    .foregroundStyle(Theme.accent)
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                    .contentShape(.rect)
+                Button { onSpeak() } label: {
+                    Label("Listen", systemImage: "speaker.wave.2.fill")
+                        .labelStyle(.iconOnly)
+                        .foregroundStyle(Theme.accent)
+                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
             }
             Spacer(minLength: 0)
             text(card.front)

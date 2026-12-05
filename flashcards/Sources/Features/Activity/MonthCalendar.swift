@@ -28,10 +28,12 @@ struct MonthCalendar: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {
             HStack {
-                Button("Previous month", systemImage: "chevron.left") { shift(-1) }
-                    .labelStyle(.iconOnly)
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                    .contentShape(.rect)
+                Button { shift(-1) } label: {
+                    Label("Previous month", systemImage: "chevron.left")
+                        .labelStyle(.iconOnly)
+                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
                 Spacer()
                 VStack(spacing: 0) {
                     Text(month.formatted(.dateTime.month(.wide).year()))
@@ -43,10 +45,12 @@ struct MonthCalendar: View {
                         .contentTransition(.numericText())
                 }
                 Spacer()
-                Button("Next month", systemImage: "chevron.right") { shift(1) }
-                    .labelStyle(.iconOnly)
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                    .contentShape(.rect)
+                Button { shift(1) } label: {
+                    Label("Next month", systemImage: "chevron.right")
+                        .labelStyle(.iconOnly)
+                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
                     .disabled(calendar.isDate(month, equalTo: .now, toGranularity: .month))
             }
             .foregroundStyle(Theme.accent)

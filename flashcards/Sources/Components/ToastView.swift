@@ -13,11 +13,13 @@ struct ToastView: View {
                 .font(Theme.Typeface.callout.weight(.semibold))
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let title = toast.actionTitle {
-                Button(title, action: action)
-                    .font(Theme.Typeface.callout.weight(.bold))
-                    .foregroundStyle(Theme.accent)
-                    .frame(minHeight: Theme.Size.tap)
-                    .contentShape(.rect)
+                Button { action() } label: {
+                    Text(title)
+                        .font(Theme.Typeface.callout.weight(.bold))
+                        .foregroundStyle(Theme.accent)
+                        .frame(minHeight: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
             }
         }
         .foregroundStyle(Theme.onInverse)

@@ -45,11 +45,13 @@ struct NotifyStep: View {
         } footer: {
             VStack(spacing: Theme.Spacing.xs) {
                 PrimaryButton(title: "Continue", isLoading: asking, action: ask)
-                Button("Not now", action: next)
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .foregroundStyle(Theme.secondary)
-                    .frame(maxWidth: .infinity, minHeight: Theme.Size.tap)
-                    .contentShape(.rect)
+                Button { next() } label: {
+                    Text("Not now")
+                        .font(Theme.Typeface.callout.weight(.semibold))
+                        .foregroundStyle(Theme.secondary)
+                        .frame(maxWidth: .infinity, minHeight: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
             }
         }
     }

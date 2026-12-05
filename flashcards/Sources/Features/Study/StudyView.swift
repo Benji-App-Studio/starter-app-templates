@@ -98,11 +98,13 @@ struct StudyView: View {
 
     private var topBar: some View {
         HStack {
-            Button("End session", systemImage: "xmark") { endEarly() }
-                .labelStyle(.iconOnly)
-                .font(.body.weight(.semibold))
-                .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                .contentShape(.rect)
+            Button { endEarly() } label: {
+                Label("End session", systemImage: "xmark")
+                    .labelStyle(.iconOnly)
+                    .font(.body.weight(.semibold))
+                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                    .contentShape(.rect)
+            }
             Spacer()
             Text("\(session.learned.count)/\(session.total)")
                 .font(Theme.Typeface.headline)
@@ -136,27 +138,33 @@ struct StudyView: View {
                     .transition(.opacity)
             } else {
                 HStack {
-                    Button(typing ? "Stop typing" : "Type the answer", systemImage: typing ? "keyboard.chevron.compact.down" : "keyboard") {
+                    Button {
                         typing.toggle()
                         typed = ""
+                    } label: {
+                        Label(typing ? "Stop typing" : "Type the answer", systemImage: typing ? "keyboard.chevron.compact.down" : "keyboard")
+                            .labelStyle(.iconOnly)
+                            .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                            .contentShape(.rect)
                     }
-                    .labelStyle(.iconOnly)
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                    .contentShape(.rect)
                     Spacer()
-                    Button("Show answer") { reveal() }
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.onAccent)
-                        .padding(.horizontal, Theme.Spacing.xl)
-                        .frame(minHeight: Theme.Size.primaryButton)
-                        .background(Theme.accent, in: .capsule)
-                        .contentShape(.rect)
+                    Button { reveal() } label: {
+                        Text("Show answer")
+                            .font(Theme.Typeface.headline)
+                            .foregroundStyle(Theme.onAccent)
+                            .padding(.horizontal, Theme.Spacing.xl)
+                            .frame(minHeight: Theme.Size.primaryButton)
+                            .background(Theme.accent, in: .capsule)
+                            .contentShape(.rect)
+                    }
                         .buttonStyle(PressStyle())
                     Spacer()
-                    Button("Undo", systemImage: "arrow.uturn.backward") { session.undo(in: context) }
-                        .labelStyle(.iconOnly)
-                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                        .contentShape(.rect)
+                    Button { session.undo(in: context) } label: {
+                        Label("Undo", systemImage: "arrow.uturn.backward")
+                            .labelStyle(.iconOnly)
+                            .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                            .contentShape(.rect)
+                    }
                         .disabled(!session.canUndo)
                 }
                 .font(.title3)

@@ -99,11 +99,13 @@ struct LibraryView: View {
             HStack {
                 Text(section.rawValue).font(Theme.Typeface.title).foregroundStyle(Theme.ink)
                 Spacer()
-                Button("See all") { category = section }
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
-                    .frame(minHeight: Theme.Size.tap)
-                    .contentShape(.rect)
+                Button { category = section } label: {
+                    Text("See all")
+                        .font(Theme.Typeface.callout.weight(.semibold))
+                        .foregroundStyle(Theme.accent)
+                        .frame(minHeight: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             ScrollView(.horizontal) {

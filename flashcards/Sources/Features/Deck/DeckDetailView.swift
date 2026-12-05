@@ -127,20 +127,26 @@ struct DeckDetailView: View {
                     .foregroundStyle(Theme.ink)
                     .contentTransition(.numericText())
                 Spacer()
-                Button("Search", systemImage: "magnifyingglass") { searching = true }
-                    .labelStyle(.iconOnly)
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                    .contentShape(.rect)
-                Button("Sort", systemImage: "arrow.up.arrow.down") { showsSort = true }
-                    .labelStyle(.iconOnly)
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                    .contentShape(.rect)
-                Button("Filter", systemImage: filter.isActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle") {
-                    showsFilter = true
+                Button { searching = true } label: {
+                    Label("Search", systemImage: "magnifyingglass")
+                        .labelStyle(.iconOnly)
+                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                        .contentShape(.rect)
                 }
-                .labelStyle(.iconOnly)
-                .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                .contentShape(.rect)
+                Button { showsSort = true } label: {
+                    Label("Sort", systemImage: "arrow.up.arrow.down")
+                        .labelStyle(.iconOnly)
+                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
+                Button {
+                    showsFilter = true
+                } label: {
+                    Label("Filter", systemImage: filter.isActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
+                        .labelStyle(.iconOnly)
+                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
             }
             .foregroundStyle(Theme.accent)
             StatusBar(counts: counts)

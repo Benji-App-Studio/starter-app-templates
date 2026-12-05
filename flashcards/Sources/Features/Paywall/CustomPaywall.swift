@@ -87,18 +87,22 @@ struct CustomPaywall: View {
         .background(Theme.background)
         .safeAreaInset(edge: .top) {
             HStack {
-                Button("Close", systemImage: "xmark", action: onClose)
-                    .labelStyle(.iconOnly)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Theme.secondary)
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                    .contentShape(.rect)
+                Button { onClose() } label: {
+                    Label("Close", systemImage: "xmark")
+                        .labelStyle(.iconOnly)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Theme.secondary)
+                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
                 Spacer()
-                Button("Restore") { Task { notice = await store.restore() } }
-                    .font(Theme.Typeface.callout.weight(.medium))
-                    .foregroundStyle(Theme.secondary)
-                    .frame(minHeight: Theme.Size.tap)
-                    .contentShape(.rect)
+                Button { Task { notice = await store.restore() } } label: {
+                    Text("Restore")
+                        .font(Theme.Typeface.callout.weight(.medium))
+                        .foregroundStyle(Theme.secondary)
+                        .frame(minHeight: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
                     .disabled(store.isWorking)
             }
             .padding(.horizontal, Theme.Spacing.sm)
@@ -116,12 +120,16 @@ struct CustomPaywall: View {
                 HStack(spacing: Theme.Spacing.md) {
                     Text(PaywallConfig.footnote)
                         .foregroundStyle(Theme.muted)
-                    Button("Terms") { openURL(AppConfig.termsURL) }
-                        .frame(minHeight: Theme.Size.tap)
-                        .contentShape(.rect)
-                    Button("Privacy") { openURL(AppConfig.privacyURL) }
-                        .frame(minHeight: Theme.Size.tap)
-                        .contentShape(.rect)
+                    Button { openURL(AppConfig.termsURL) } label: {
+                        Text("Terms")
+                            .frame(minHeight: Theme.Size.tap)
+                            .contentShape(.rect)
+                    }
+                    Button { openURL(AppConfig.privacyURL) } label: {
+                        Text("Privacy")
+                            .frame(minHeight: Theme.Size.tap)
+                            .contentShape(.rect)
+                    }
                 }
                 .font(Theme.Typeface.caption.weight(.medium))
                 .foregroundStyle(Theme.secondary)

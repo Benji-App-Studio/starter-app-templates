@@ -30,13 +30,15 @@ struct TypeAnswerField: View {
                             .strokeBorder(borderColor, lineWidth: revealed ? 2 : 1)
                     }
                 if !revealed {
-                    Button("Check", action: onCheck)
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.onAccent)
-                        .padding(.horizontal, Theme.Spacing.md)
-                        .frame(minHeight: 48)
-                        .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.control))
-                        .contentShape(.rect)
+                    Button { onCheck() } label: {
+                        Text("Check")
+                            .font(Theme.Typeface.headline)
+                            .foregroundStyle(Theme.onAccent)
+                            .padding(.horizontal, Theme.Spacing.md)
+                            .frame(minHeight: 48)
+                            .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.control))
+                            .contentShape(.rect)
+                    }
                         .buttonStyle(PressStyle())
                 }
             }

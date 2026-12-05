@@ -23,21 +23,25 @@ struct HomeBanner: View {
                 Text(message)
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
-                Button(actionTitle, action: action)
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
-                    .frame(minHeight: Theme.Size.tap)
-                    .contentShape(.rect)
+                Button { action() } label: {
+                    Text(actionTitle)
+                        .font(Theme.Typeface.callout.weight(.semibold))
+                        .foregroundStyle(Theme.accent)
+                        .frame(minHeight: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
                     .buttonStyle(.borderless)
             }
             Spacer(minLength: 0)
             if let onDismiss {
-                Button("Dismiss", systemImage: "xmark", action: onDismiss)
-                    .labelStyle(.iconOnly)
-                    .font(.footnote.weight(.bold))
-                    .foregroundStyle(Theme.muted)
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                    .contentShape(.rect)
+                Button { onDismiss() } label: {
+                    Label("Dismiss", systemImage: "xmark")
+                        .labelStyle(.iconOnly)
+                        .font(.footnote.weight(.bold))
+                        .foregroundStyle(Theme.muted)
+                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
                     .buttonStyle(.borderless)
             }
         }

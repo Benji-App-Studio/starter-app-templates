@@ -76,11 +76,13 @@ struct ActivityView: View {
                     .foregroundStyle(Theme.secondary)
             }
             Spacer()
-            Button("Edit") { showsGoal = true }
-                .font(Theme.Typeface.callout.weight(.semibold))
-                .foregroundStyle(Theme.accent)
-                .frame(minWidth: Theme.Size.tap, minHeight: Theme.Size.tap)
-                .contentShape(.rect)
+            Button { showsGoal = true } label: {
+                Text("Edit")
+                    .font(Theme.Typeface.callout.weight(.semibold))
+                    .foregroundStyle(Theme.accent)
+                    .frame(minWidth: Theme.Size.tap, minHeight: Theme.Size.tap)
+                    .contentShape(.rect)
+            }
         }
         .padding(Theme.Spacing.md)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
