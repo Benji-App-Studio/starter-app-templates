@@ -126,6 +126,8 @@ enum Theme {
     enum TypeCap {
         static let chart = DynamicTypeSize.xxxLarge
         static let ring = DynamicTypeSize.accessibility1
+        /// A symbol inside a fixed-size circle (the + button, steppers, live controls) stays inside it.
+        static let glyph = DynamicTypeSize.xxxLarge
     }
 
     enum Typeface {

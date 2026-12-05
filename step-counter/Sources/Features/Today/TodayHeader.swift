@@ -32,6 +32,7 @@ struct TodayHeader: View {
             } label: {
                 Image(systemName: "plus")
                     .font(.headline)
+                    .dynamicTypeSize(...Theme.TypeCap.glyph)
                     .foregroundStyle(Theme.onAccent)
                     .frame(width: Theme.Size.tap, height: Theme.Size.tap)
                     .background(Theme.accent, in: .circle)

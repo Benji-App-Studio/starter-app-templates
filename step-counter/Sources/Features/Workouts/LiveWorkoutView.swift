@@ -151,6 +151,7 @@ struct LiveWorkoutView: View {
             VStack(spacing: Theme.Spacing.xs) {
                 Image(systemName: symbol)
                     .font(.title.weight(.bold))
+                    .dynamicTypeSize(...Theme.TypeCap.glyph)
                     .foregroundStyle(foreground)
                     .frame(width: Theme.Size.liveControl, height: Theme.Size.liveControl)
                     .background(fill, in: .circle)

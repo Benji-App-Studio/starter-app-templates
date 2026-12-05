@@ -34,6 +34,7 @@ struct ValueStepper: View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.title3.weight(.bold))
+                .dynamicTypeSize(...Theme.TypeCap.glyph)
                 .frame(width: Theme.Size.stepperButton, height: Theme.Size.stepperButton)
                 .foregroundStyle(enabled ? Theme.accent : Theme.muted)
                 .background(enabled ? Theme.accentSoft : Theme.raised, in: .circle)
