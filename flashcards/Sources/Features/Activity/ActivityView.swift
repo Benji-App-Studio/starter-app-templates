@@ -80,6 +80,7 @@ struct ActivityView: View {
                 .font(Theme.Typeface.callout.weight(.semibold))
                 .foregroundStyle(Theme.accent)
                 .frame(minWidth: Theme.Size.tap, minHeight: Theme.Size.tap)
+                .contentShape(.rect)
         }
         .padding(Theme.Spacing.md)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))

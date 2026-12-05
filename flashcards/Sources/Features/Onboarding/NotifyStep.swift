@@ -49,6 +49,7 @@ struct NotifyStep: View {
                     .font(Theme.Typeface.callout.weight(.semibold))
                     .foregroundStyle(Theme.secondary)
                     .frame(maxWidth: .infinity, minHeight: Theme.Size.tap)
+                    .contentShape(.rect)
             }
         }
     }

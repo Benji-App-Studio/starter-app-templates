@@ -1,0 +1,136 @@
+import SwiftUI
+
+/// The built-in paywall: benefits, three plan rows and a pinned call to action.
+struct CustomPaywall: View {
+    @Environment(PurchaseStore.self) private var store
+    @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
+    let onClose: () -> Void
+    @State private var selected = PaywallConfig.defaultPlan
+    @State private var notice: Notice?
+
+    private var selectedPlan: Plan? { store.plans.first { $0.id == selected } }
+
+    private var ctaTitle: String {
+        if let days = selectedPlan?.trialDays { return "Try \(days) days free" }
+        return "Continue"
+    }
+
+    private var savingsPercent: Int? {
+        guard let monthly = store.plans.first(where: { $0.id == .monthly }),
+              let yearly = store.plans.first(where: { $0.id == .yearly })?.pricePerMonth,
+              monthly.price > 0 else { return nil }
+        let ratio = NSDecimalNumber(decimal: yearly / monthly.price).doubleValue
+        let percent = Int(((1 - ratio) * 100).rounded())
+        return percent > 0 ? percent : nil
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: Theme.Spacing.lg) {
+                VStack(spacing: Theme.Spacing.xs) {
+                    Image("art-mark")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 72, height: 72)
+                        .accessibilityHidden(true)
+                    Text("\(AppConfig.name) \(PaywallConfig.headline)")
+                        .font(Theme.Typeface.display)
+                        .foregroundStyle(Theme.ink)
+                        .multilineTextAlignment(.center)
+                }
+
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    ForEach(PaywallConfig.benefits) { benefit in
+                        HStack(spacing: Theme.Spacing.sm) {
+                            Image(systemName: benefit.symbol)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Theme.accent)
+                                .frame(width: 32, height: 32)
+                                .background(Theme.accentSoft, in: .rect(cornerRadius: 8))
+                                .accessibilityHidden(true)
+                            Text(benefit.title)
+                                .font(Theme.Typeface.headline)
+                                .foregroundStyle(Theme.ink)
+                                .accessibilityHint(benefit.detail)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+                VStack(spacing: Theme.Spacing.sm) {
+                    if store.plans.isEmpty && store.plansFailed && !store.isLoadingPlans {
+                        PlansUnavailable { Task { await store.loadPlans() } }
+                    } else if store.plans.isEmpty {
+                        ForEach(PaywallConfig.plans, id: \.id) { config in
+                            PlanRow(plan: .placeholder(for: config), savingsPercent: nil, isSelected: config.id == selected) {}
+                                .redacted(reason: .placeholder)
+                                .disabled(true)
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Loading plans")
+                    } else {
+                        ForEach(store.plans) { plan in
+                            PlanRow(plan: plan, savingsPercent: plan.id == .yearly ? savingsPercent : nil,
+                                    isSelected: plan.id == selected) {
+                                selected = plan.id
+                            }
+                        }
+                    }
+                }
+                .animation(Motion.step, value: store.plans.isEmpty)
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.bottom, Theme.Spacing.xl)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .background(Theme.background)
+        .safeAreaInset(edge: .top) {
+            HStack {
+                Button("Close", systemImage: "xmark", action: onClose)
+                    .labelStyle(.iconOnly)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.secondary)
+                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                    .contentShape(.rect)
+                Spacer()
+                Button("Restore") { Task { notice = await store.restore() } }
+                    .font(Theme.Typeface.callout.weight(.medium))
+                    .foregroundStyle(Theme.secondary)
+                    .frame(minHeight: Theme.Size.tap)
+                    .contentShape(.rect)
+                    .disabled(store.isWorking)
+            }
+            .padding(.horizontal, Theme.Spacing.sm)
+            .background(Theme.background)
+        }
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: Theme.Spacing.sm) {
+                PrimaryButton(title: ctaTitle, isLoading: store.isWorking, isEnabled: selectedPlan != nil) {
+                    Task {
+                        if let message = await store.purchase(selected) {
+                            notice = Notice(title: "Purchase failed", message: message)
+                        }
+                    }
+                }
+                HStack(spacing: Theme.Spacing.md) {
+                    Text(PaywallConfig.footnote)
+                        .foregroundStyle(Theme.muted)
+                    Button("Terms") { openURL(AppConfig.termsURL) }
+                        .frame(minHeight: Theme.Size.tap)
+                        .contentShape(.rect)
+                    Button("Privacy") { openURL(AppConfig.privacyURL) }
+                        .frame(minHeight: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
+                .font(Theme.Typeface.caption.weight(.medium))
+                .foregroundStyle(Theme.secondary)
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.sm)
+            .background(Theme.background)
+        }
+        .noticeAlert($notice)
+        .sensoryFeedback(trigger: selected) { _, _ in model.hapticsOn ? .selection : nil }
+    }
+}

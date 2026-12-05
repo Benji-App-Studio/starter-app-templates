@@ -46,6 +46,7 @@ struct LibraryDeckPreview: View {
                             .labelStyle(.iconOnly)
                             .foregroundStyle(Theme.accent)
                             .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                            .contentShape(.rect)
                         }
                         Button(action: advance) {
                             ZStack {

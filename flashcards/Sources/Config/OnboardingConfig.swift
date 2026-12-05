@@ -1,17 +1,5 @@
 import Foundation
 
-struct OnboardingOption: Identifiable, Hashable {
-    let id: String
-    let label: String
-    var symbol: String?
-    var emoji: String?
-}
-
-struct HabitQuestion: Hashable {
-    let id: String
-    let text: String
-}
-
 /// Copy and choices for onboarding. Answers are stored in `AppModel.answers` under these ids.
 enum OnboardingConfig {
     static let goals: [OnboardingOption] = [

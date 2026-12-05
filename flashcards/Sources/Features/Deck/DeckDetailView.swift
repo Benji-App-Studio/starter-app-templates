@@ -130,14 +130,17 @@ struct DeckDetailView: View {
                 Button("Search", systemImage: "magnifyingglass") { searching = true }
                     .labelStyle(.iconOnly)
                     .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                    .contentShape(.rect)
                 Button("Sort", systemImage: "arrow.up.arrow.down") { showsSort = true }
                     .labelStyle(.iconOnly)
                     .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                    .contentShape(.rect)
                 Button("Filter", systemImage: filter.isActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle") {
                     showsFilter = true
                 }
                 .labelStyle(.iconOnly)
                 .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                .contentShape(.rect)
             }
             .foregroundStyle(Theme.accent)
             StatusBar(counts: counts)

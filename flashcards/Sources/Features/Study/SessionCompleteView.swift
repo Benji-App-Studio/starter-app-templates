@@ -39,6 +39,7 @@ struct SessionCompleteView: View {
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.accent)
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.tap)
+                        .contentShape(.rect)
                 } else {
                     PrimaryButton(title: "Done", action: onDone)
                 }

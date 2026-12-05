@@ -29,6 +29,7 @@ struct EmptyStateView: View {
                     .padding(.horizontal, Theme.Spacing.lg)
                     .frame(minHeight: Theme.Size.tap)
                     .background(Theme.accent, in: .capsule)
+                    .contentShape(.rect)
                     .buttonStyle(PressStyle())
                     .padding(.top, Theme.Spacing.xs)
             }

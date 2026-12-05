@@ -17,6 +17,7 @@ struct ToastView: View {
                     .font(Theme.Typeface.callout.weight(.bold))
                     .foregroundStyle(Theme.accent)
                     .frame(minHeight: Theme.Size.tap)
+                    .contentShape(.rect)
             }
         }
         .foregroundStyle(Theme.onInverse)

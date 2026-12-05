@@ -142,6 +142,7 @@ struct StudyView: View {
                     }
                     .labelStyle(.iconOnly)
                     .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                    .contentShape(.rect)
                     Spacer()
                     Button("Show answer") { reveal() }
                         .font(Theme.Typeface.headline)
@@ -149,11 +150,13 @@ struct StudyView: View {
                         .padding(.horizontal, Theme.Spacing.xl)
                         .frame(minHeight: Theme.Size.primaryButton)
                         .background(Theme.accent, in: .capsule)
+                        .contentShape(.rect)
                         .buttonStyle(PressStyle())
                     Spacer()
                     Button("Undo", systemImage: "arrow.uturn.backward") { session.undo(in: context) }
                         .labelStyle(.iconOnly)
                         .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                        .contentShape(.rect)
                         .disabled(!session.canUndo)
                 }
                 .font(.title3)

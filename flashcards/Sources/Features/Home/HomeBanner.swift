@@ -27,6 +27,7 @@ struct HomeBanner: View {
                     .font(Theme.Typeface.callout.weight(.semibold))
                     .foregroundStyle(Theme.accent)
                     .frame(minHeight: Theme.Size.tap)
+                    .contentShape(.rect)
                     .buttonStyle(.borderless)
             }
             Spacer(minLength: 0)

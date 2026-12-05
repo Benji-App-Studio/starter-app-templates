@@ -103,6 +103,7 @@ struct LibraryView: View {
                     .font(Theme.Typeface.callout.weight(.semibold))
                     .foregroundStyle(Theme.accent)
                     .frame(minHeight: Theme.Size.tap)
+                    .contentShape(.rect)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             ScrollView(.horizontal) {

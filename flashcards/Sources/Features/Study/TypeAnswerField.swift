@@ -36,6 +36,7 @@ struct TypeAnswerField: View {
                         .padding(.horizontal, Theme.Spacing.md)
                         .frame(minHeight: 48)
                         .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.control))
+                        .contentShape(.rect)
                         .buttonStyle(PressStyle())
                 }
             }

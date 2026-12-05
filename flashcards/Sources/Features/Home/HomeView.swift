@@ -104,6 +104,7 @@ struct HomeView: View {
                     .foregroundStyle(Theme.onAccent)
                     .frame(width: 60, height: 60)
                     .background(Theme.accent, in: .circle)
+                    .contentShape(.rect)
                     .shadow(color: Theme.accent.opacity(0.35), radius: 12, y: 6)
                     .buttonStyle(PressStyle())
                     .padding(Theme.Spacing.gutter)

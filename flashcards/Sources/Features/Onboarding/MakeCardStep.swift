@@ -35,6 +35,7 @@ struct MakeCardStep: View {
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.accent)
                         .frame(minHeight: Theme.Size.tap)
+                        .contentShape(.rect)
                     }
                 }
                 .transition(.opacity)
