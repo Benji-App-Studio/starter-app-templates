@@ -13,7 +13,7 @@ struct ReminderSection: View {
         Section {
             Toggle("Period is coming", isOn: $model.periodReminder)
             if model.periodReminder {
-                Stepper(model.periodLeadDays == 0 ? "On the day" : "\(model.periodLeadDays) days before",
+                Stepper(model.periodLeadDays == 0 ? "On the day" : model.periodLeadDays == 1 ? "1 day before" : "\(model.periodLeadDays) days before",
                         value: $model.periodLeadDays, in: 0...5)
             }
             if model.showsFertilityLine {
