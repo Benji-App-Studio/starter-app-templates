@@ -15,7 +15,7 @@ struct BreathingArt: View {
                 .frame(width: size, height: size)
                 .scaleEffect(grown && !reduceMotion ? 1.03 : 1, anchor: .bottom)
         } animation: { _ in
-            .easeInOut(duration: Motion.breath)
+            Motion.idleBreath
         }
         .background {
             Circle().fill(tint.color).padding(size * 0.06)

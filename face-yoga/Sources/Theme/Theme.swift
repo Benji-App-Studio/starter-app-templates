@@ -31,6 +31,10 @@ enum Theme {
     /// White text and controls over full-bleed art.
     static let onArt = Color(light: 0xFFFFFF, dark: 0xFFFFFF)
     static let scrim = Color(light: 0x1B1210, dark: 0x000000)
+    /// The camera screen and the letterbox behind full-screen art are black in both appearances.
+    static let camera = Color(light: 0x000000, dark: 0x000000)
+    /// Dark text on a white control over art.
+    static let inkOnArt = Color(light: 0x1B1210, dark: 0x1B1210)
 
     enum Spacing {
         static let xxs: CGFloat = 4

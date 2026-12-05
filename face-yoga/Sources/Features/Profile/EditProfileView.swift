@@ -16,7 +16,7 @@ struct EditProfileView: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     Text("Avatar").font(Theme.Typeface.title3).foregroundStyle(Theme.ink)
                     LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
-                        ForEach(Art.avatars, id: \.self) { art in
+                        ForEach(Array(Art.avatars.enumerated()), id: \.element) { index, art in
                             let isSelected = model.avatar == art
                             Button { model.avatar = art } label: {
                                 ArtCircle(name: art, size: Theme.Size.avatar, tint: .peach)
@@ -25,7 +25,7 @@ struct EditProfileView: View {
                                     .animation(Motion.quick, value: isSelected)
                             }
                             .buttonStyle(PressStyle())
-                            .accessibilityLabel("Avatar")
+                            .accessibilityLabel("Avatar \(index + 1)")
                             .accessibilityAddTraits(isSelected ? .isSelected : [])
                         }
                     }

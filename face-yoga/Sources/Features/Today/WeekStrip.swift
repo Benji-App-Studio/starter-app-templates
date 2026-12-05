@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Sunday to Saturday of the selected week, with arrows to move a week at a time. Days after
-/// today cannot be picked; a dot marks days that have a routine, a diary log or a photo.
+/// The seven days of the selected week. Days after today cannot be picked; a dot marks days that
+/// have a routine, a diary log or a photo. `WeekArrows` moves a week at a time.
 struct WeekStrip: View {
     @Binding var selected: Date
     let marked: Set<Date>
@@ -12,11 +12,9 @@ struct WeekStrip: View {
         guard let week = calendar.dateInterval(of: .weekOfYear, for: selected) else { return [] }
         return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: week.start) }
     }
-    private var isCurrentWeek: Bool { calendar.isDate(selected, equalTo: today, toGranularity: .weekOfYear) }
 
     var body: some View {
         HStack(spacing: 0) {
-            arrow("chevron.left", "Previous week") { shift(-7) }
             ForEach(days, id: \.self) { day in
                 let isSelected = day == selected
                 Button { selected = day } label: {
@@ -41,29 +39,9 @@ struct WeekStrip: View {
                 .accessibilityValue(marked.contains(day) ? "Has entries" : "")
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
-            arrow("chevron.right", "Next week") { shift(7) }
-                .disabled(isCurrentWeek)
         }
         .dynamicTypeSize(...Theme.denseTypeLimit)
         .animation(Motion.quick, value: selected)
         .sensoryFeedback(.selection, trigger: selected)
-    }
-
-    private func arrow(_ symbol: String, _ label: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: symbol)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Theme.muted)
-                .frame(width: 28, height: Theme.Size.tapTarget)
-                .contentShape(.rect)
-        }
-        .buttonStyle(PressStyle())
-        .accessibilityLabel(label)
-    }
-
-    /// Moves a week, landing on today rather than a future day.
-    private func shift(_ value: Int) {
-        guard let moved = calendar.date(byAdding: .day, value: value, to: selected) else { return }
-        selected = min(moved, today)
     }
 }

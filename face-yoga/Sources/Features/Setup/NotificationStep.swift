@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// The warm-up before iOS asks about notifications: two portraits a fortnight apart and why a
-/// reminder helps. Continue shows the system prompt; Not now moves on without asking.
+/// reminder helps. Continue shows the system prompt and, when allowed, turns the reminder on
+/// with its default days and time; Not now moves on without asking.
 struct NotificationStep: View {
     let onNext: () -> Void
 
@@ -12,10 +13,11 @@ struct NotificationStep: View {
         StepScaffold(title: "A gentle reminder keeps the routine going") {
             VStack(spacing: Theme.Spacing.lg) {
                 HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-                    polaroid(Art.before(2), ShowcaseConfig.reminderDays[0], angle: -3)
-                    polaroid(Art.after(2), ShowcaseConfig.reminderDays[1], angle: 3)
+                    polaroid(Art.before(2), ShowcaseConfig.reminderDays[0], angle: -2)
+                    polaroid(Art.after(2), ShowcaseConfig.reminderDays[1], angle: 2)
                 }
                 .padding(.top, Theme.Spacing.lg)
+                .padding(.horizontal, Theme.Spacing.md)
                 .dynamicTypeSize(...Theme.illustrationTypeLimit)
                 .accessibilityElement()
                 .accessibilityLabel("Sample portraits on day 1 and day 14")
@@ -48,7 +50,8 @@ struct NotificationStep: View {
     private func allow() {
         isAsking = true
         Task {
-            if await Reminders.requestPermission() == .granted, model.reminderOn {
+            if await Reminders.requestPermission() == .granted {
+                model.reminderOn = true
                 await Reminders.schedule(days: model.reminderDays, minutes: model.reminderMinutes)
             }
             isAsking = false

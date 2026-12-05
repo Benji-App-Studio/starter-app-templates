@@ -15,6 +15,8 @@ struct DiarySheet: View {
     @State private var other: Set<String> = []
     @State private var note = ""
     @State private var photo: UIImage?
+    /// A photo taken in this sheet, stored only on Save.
+    @State private var newPhoto: UIImage?
     @State private var original = Draft()
     @State private var showsCamera = false
     @State private var confirmsDiscard = false
@@ -34,7 +36,7 @@ struct DiarySheet: View {
     }
 
     private var draft: Draft { Draft(skin: skin, concerns: concerns, sleep: sleep, routine: routine, other: other, note: note) }
-    private var hasChanges: Bool { draft != original }
+    private var hasChanges: Bool { draft != original || newPhoto != nil }
     private let columns = [GridItem(.adaptive(minimum: 62), spacing: Theme.Spacing.xs, alignment: .top)]
 
     var body: some View {
@@ -97,7 +99,7 @@ struct DiarySheet: View {
         .presentationDragIndicator(.visible)
         .fullScreenCover(isPresented: $showsCamera) {
             SelfieCaptureView(caption: "Position your face within the frame.") { image in
-                storePhoto(image)
+                newPhoto = image
                 showsCamera = false
             } onClose: {
                 showsCamera = false
@@ -116,6 +118,8 @@ struct DiarySheet: View {
         }
     }
 
+    private var shownPhoto: UIImage? { newPhoto ?? photo }
+
     private var header: some View {
         HStack(alignment: .center, spacing: Theme.Spacing.md) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
@@ -123,15 +127,15 @@ struct DiarySheet: View {
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text(photo == nil ? "Add today's progress photo" : "Progress photo added")
+                Text(shownPhoto == nil ? "Add a progress photo" : newPhoto == nil ? "Progress photo added" : "New photo, saved with the diary")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
             }
             Spacer()
             Button { showsCamera = true } label: {
                 ZStack {
-                    if let photo {
-                        Image(uiImage: photo).resizable().scaledToFill()
+                    if let shownPhoto {
+                        Image(uiImage: shownPhoto).resizable().scaledToFill()
                     } else {
                         Theme.accent
                         Image(systemName: "camera.fill").font(.title3).foregroundStyle(Theme.onAccent)
@@ -142,7 +146,7 @@ struct DiarySheet: View {
                 .overlay { Circle().strokeBorder(Theme.surface, lineWidth: 3) }
             }
             .buttonStyle(PressStyle())
-            .accessibilityLabel(photo == nil ? "Take a progress photo" : "Retake the progress photo")
+            .accessibilityLabel(shownPhoto == nil ? "Take a progress photo" : "Retake the progress photo")
             CloseButton { if hasChanges { confirmsDiscard = true } else { dismiss() } }
         }
     }
@@ -183,17 +187,16 @@ struct DiarySheet: View {
         original = draft
     }
 
-    private func storePhoto(_ image: UIImage) {
-        do {
-            try Journal.savePhoto(image, for: day, in: context)
-            photo = image
-        } catch {
-            notice = Notice(title: "Photo not saved", message: error.localizedDescription)
-        }
-    }
-
     private func save() {
         noteFocused = false
+        if let newPhoto {
+            do {
+                try Journal.savePhoto(newPhoto, for: day, in: context)
+            } catch {
+                notice = Notice(title: "Photo not saved", message: error.localizedDescription)
+                return
+            }
+        }
         let entry = Journal.entry(for: day, in: context)
         entry.skin = skin
         entry.concerns = concerns

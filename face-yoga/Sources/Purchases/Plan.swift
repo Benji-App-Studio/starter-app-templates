@@ -28,7 +28,7 @@ struct Plan: Identifiable, Hashable {
 
     /// "3 days free trial, then $9.99 per week, auto-renews" or "$9.99 per week, auto-renews".
     var termsLine: String {
-        let price = "\(displayPrice) per \(period), auto-renews"
+        let price = "\(displayPrice) \(period), auto-renews"
         guard let trialDays else { return price }
         return "\(trialDays) days free trial, then \(price)"
     }

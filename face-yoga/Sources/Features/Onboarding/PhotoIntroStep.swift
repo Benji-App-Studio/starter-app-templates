@@ -23,7 +23,7 @@ struct PhotoIntroStep: View {
                                     .position(x: proxy.size.width / 2, y: proxy.size.height * level)
                             }
                         } animation: { _ in
-                            .easeInOut(duration: Motion.breath)
+                            Motion.idleBreath
                         }
                     }
                 }

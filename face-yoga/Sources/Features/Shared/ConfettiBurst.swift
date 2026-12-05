@@ -29,7 +29,7 @@ struct ConfettiBurst: View {
         .accessibilityHidden(true)
         .onAppear {
             guard !reduceMotion else { return }
-            withAnimation(.easeOut(duration: 1.4)) { flown = true }
+            withAnimation(Motion.confetti) { flown = true }
         }
     }
 }

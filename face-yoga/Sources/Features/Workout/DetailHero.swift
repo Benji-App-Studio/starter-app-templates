@@ -17,7 +17,7 @@ struct DetailHero: View {
                     .accessibilityAddTraits(.isHeader)
                 Pill(text: pill, symbol: "clock")
             }
-            .padding(.bottom, Theme.Spacing.xl)
+            .padding(.bottom, Theme.Spacing.xl + Theme.Radius.card)
             .frame(maxWidth: .infinity, alignment: .leading)
             ArtImage(name: art).frame(width: 150, height: 170)
         }

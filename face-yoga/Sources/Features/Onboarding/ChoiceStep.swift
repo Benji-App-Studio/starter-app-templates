@@ -16,12 +16,16 @@ struct ChoiceStep: View {
     @State private var changes = 0
     @State private var isLeaving = false
 
+    private var leadingSize: CGFloat {
+        options.contains { $0.art != nil } ? Theme.Size.thumb : Theme.Size.iconWell
+    }
+
     var body: some View {
         StepScaffold(title: title, subtitle: subtitle) {
             VStack(spacing: Theme.Spacing.sm) {
                 ForEach(options) { option in
                     OptionRow(option: option, isSelected: selection.contains(option.id), isSquare: allowsMany,
-                              showsCheck: allowsMany) { toggle(option) }
+                              showsCheck: allowsMany, leadingSize: leadingSize) { toggle(option) }
                 }
             }
             .disabled(isLeaving)

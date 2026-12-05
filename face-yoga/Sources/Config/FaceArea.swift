@@ -55,16 +55,17 @@ enum FaceArea: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// Where the zone sits on the front-view face, as a fraction of the picture (0–1).
+    /// Where the zone sits on the front-view face (`mira-front`), as a fraction of the picture.
+    /// A point off the centre line is mirrored to the other side as well.
     var zone: UnitPoint {
         switch self {
-        case .forehead: UnitPoint(x: 0.5, y: 0.25)
-        case .eyes: UnitPoint(x: 0.5, y: 0.37)
-        case .nose: UnitPoint(x: 0.5, y: 0.45)
-        case .mouth: UnitPoint(x: 0.5, y: 0.53)
-        case .cheek: UnitPoint(x: 0.36, y: 0.46)
-        case .jawline: UnitPoint(x: 0.5, y: 0.6)
-        case .neck: UnitPoint(x: 0.5, y: 0.7)
+        case .forehead: UnitPoint(x: 0.5, y: 0.24)
+        case .eyes: UnitPoint(x: 0.415, y: 0.355)
+        case .nose: UnitPoint(x: 0.5, y: 0.43)
+        case .mouth: UnitPoint(x: 0.5, y: 0.495)
+        case .cheek: UnitPoint(x: 0.385, y: 0.42)
+        case .jawline: UnitPoint(x: 0.5, y: 0.575)
+        case .neck: UnitPoint(x: 0.5, y: 0.665)
         }
     }
 }

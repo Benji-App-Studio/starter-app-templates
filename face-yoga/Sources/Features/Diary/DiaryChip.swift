@@ -18,6 +18,7 @@ struct DiaryChip: View {
                             .offset(x: 4, y: -4)
                             .scaleEffect(isSelected ? 1 : 0.6)
                             .opacity(isSelected ? 1 : 0)
+                            .accessibilityHidden(true)
                     }
                 Text(option.title)
                     .font(.caption)

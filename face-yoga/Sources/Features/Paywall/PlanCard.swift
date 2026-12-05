@@ -18,7 +18,7 @@ struct PlanCard: View {
                     Text("\(plan.displayPricePerWeek)/week")
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.ink)
-                    Text("\(plan.displayPrice) every \(plan.period)")
+                    Text("\(plan.displayPrice) \(plan.period)")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
                 } else {
@@ -49,6 +49,7 @@ struct PlanCard: View {
                     .offset(y: -Theme.Spacing.sm)
                     .scaleEffect(isSelected ? 1 : 0.6)
                     .opacity(isSelected ? 1 : 0)
+                    .accessibilityHidden(true)
             }
             .contentShape(.rect(cornerRadius: Theme.Radius.row))
             .animation(Motion.quick, value: isSelected)

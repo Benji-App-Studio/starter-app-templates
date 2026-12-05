@@ -8,6 +8,10 @@ struct CameraStateCard: View {
     let onChoosePhoto: () -> Void
     let onOpenSettings: () -> Void
     let onAllow: () -> Void
+    let onRetry: () -> Void
+    /// Shown as a quiet text button under the others, e.g. "Skip for now" in onboarding.
+    var skipTitle: String?
+    var onSkip: () -> Void = {}
 
     private var symbol: String {
         if failure != nil { return "exclamationmark.triangle" }
@@ -52,12 +56,17 @@ struct CameraStateCard: View {
             }
             .multilineTextAlignment(.center)
             VStack(spacing: Theme.Spacing.xs) {
-                if failure == nil, access == .denied {
+                if failure != nil {
+                    PrimaryButton(title: "Try again", action: onRetry)
+                } else if access == .denied {
                     PrimaryButton(title: "Open Settings", action: onOpenSettings)
-                } else if failure == nil, access == .notAsked {
+                } else if access == .notAsked {
                     PrimaryButton(title: "Allow camera", action: onAllow)
                 }
                 PrimaryButton(title: "Choose a photo", fill: Theme.surface, ink: Theme.accent, action: onChoosePhoto)
+                if let skipTitle {
+                    LinkButton(title: skipTitle, action: onSkip)
+                }
             }
         }
         .frame(maxWidth: .infinity)

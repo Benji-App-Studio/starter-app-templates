@@ -54,7 +54,9 @@ struct ProfileView: View {
                         path.append(ProfileRoute.edit)
                     }
                     PointsCard(total: total, checkedIn: checkedIn, onTotal: { path.append(ProfileRoute.points) }, onCheckIn: checkIn)
-                    RecentTraining(sessions: Array(sessions.prefix(6))) { workout in path.append(workout) }
+                    RecentTraining(sessions: Array(sessions.prefix(6))) { workout in
+                        if model.isLocked(workout) { model.presentPaywall() } else { path.append(workout) }
+                    }
                     BadgesCard(earned: earned)
                     menu
                 }

@@ -8,6 +8,8 @@ struct OptionRow: View {
     var isSquare = false
     /// Tap-to-advance questions show no check until an answer is picked.
     var showsCheck = true
+    /// Size of the leading picture or icon. Questions that mix both use the picture size for all.
+    var leadingSize: CGFloat = Theme.Size.iconWell
     let action: () -> Void
 
     var body: some View {
@@ -17,11 +19,11 @@ struct OptionRow: View {
                     Image(art)
                         .resizable()
                         .scaledToFill()
-                        .frame(width: Theme.Size.thumb, height: Theme.Size.thumb)
+                        .frame(width: leadingSize, height: leadingSize)
                         .clipShape(.circle)
                         .accessibilityHidden(true)
                 } else if let symbol = option.symbol {
-                    IconWell(symbol: symbol, tint: option.tint)
+                    IconWell(symbol: symbol, tint: option.tint, size: leadingSize)
                 }
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(option.title)

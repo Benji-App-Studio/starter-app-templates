@@ -13,7 +13,7 @@ struct SceneStep: View {
 
     var body: some View {
         ZStack {
-            Color.black
+            Theme.camera
                 .overlay {
                     Image(art)
                         .resizable()
@@ -31,7 +31,7 @@ struct SceneStep: View {
                         .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.onArt)
                         .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                        .background(.black.opacity(0.25), in: .circle)
+                        .background(Theme.scrim.opacity(0.35), in: .circle)
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityLabel("Back")
@@ -57,7 +57,7 @@ struct SceneStep: View {
                     Button { answer("yes") } label: {
                         Text("Yes")
                             .font(Theme.Typeface.headline)
-                            .foregroundStyle(.black)
+                            .foregroundStyle(Theme.inkOnArt)
                             .frame(maxWidth: .infinity)
                             .frame(height: Theme.Size.primaryButton)
                             .background(Theme.onArt, in: .capsule)

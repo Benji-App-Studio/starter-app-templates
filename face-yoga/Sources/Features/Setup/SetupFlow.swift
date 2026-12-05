@@ -18,6 +18,7 @@ struct SetupFlow: View {
                     .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
         }
+        .padding(.top, Theme.Size.tapTarget)
         .animation(Motion.screen, value: showsPrivacy)
         .background(Theme.background.ignoresSafeArea())
     }

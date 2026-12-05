@@ -12,6 +12,7 @@ struct AreaBubble: View {
                 Image(systemName: area.symbol)
                     .font(.title2)
                     .foregroundStyle(isSelected ? Theme.accent : Theme.muted)
+                    .accessibilityHidden(true)
                     .frame(width: Theme.Size.areaBubble, height: Theme.Size.areaBubble)
                     .background(isSelected ? Theme.accentSoft : Theme.surface, in: .circle)
                     .overlay {
@@ -23,6 +24,7 @@ struct AreaBubble: View {
                             .foregroundStyle(Theme.onAccent, Theme.accent)
                             .scaleEffect(isSelected ? 1 : 0.6)
                             .opacity(isSelected ? 1 : 0)
+                            .accessibilityHidden(true)
                     }
                 Text(area.title)
                     .font(Theme.Typeface.callout)

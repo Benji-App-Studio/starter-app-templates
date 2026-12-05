@@ -7,7 +7,7 @@ struct PlanConfig: Sendable {
     let title: String
     /// Length of one billing period in weeks, for the per-week price.
     let weeks: Int
-    /// "week" or "3 months", as in "then $9.99 per week".
+    /// "per week" or "every 3 months", as in "then $9.99 per week".
     let period: String
     /// Price used by the mock purchase when no RevenueCat key is set.
     let mockPrice: Decimal

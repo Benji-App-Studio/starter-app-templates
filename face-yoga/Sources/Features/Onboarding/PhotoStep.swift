@@ -11,7 +11,7 @@ struct PhotoStep: View {
     @State private var notice: Notice?
 
     var body: some View {
-        SelfieCaptureView(caption: caption, closeLabel: "Skip") { image in
+        SelfieCaptureView(caption: caption, closeLabel: "Skip", skipTitle: "Skip for now") { image in
             do {
                 try Journal.savePhoto(image, for: .now, in: context)
                 onNext()

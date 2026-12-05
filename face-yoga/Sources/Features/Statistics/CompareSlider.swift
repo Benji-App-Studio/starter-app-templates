@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Two pictures on top of each other with a handle to wipe between them.
+/// Two pictures on top of each other with a handle to wipe between them. Only the strip around
+/// the handle drags, so the page still scrolls from the rest of the picture.
 struct CompareSlider: View {
     let before: Image
     let after: Image
@@ -8,6 +9,10 @@ struct CompareSlider: View {
     let afterLabel: String
 
     @State private var split = 0.5
+
+    /// Width of the draggable strip around the divider.
+    private static let grip: CGFloat = 56
+    private static let space = "compare"
 
     var body: some View {
         GeometryReader { proxy in
@@ -22,7 +27,13 @@ struct CompareSlider: View {
                     .foregroundStyle(Theme.accent)
                     .frame(width: 36, height: 36)
                     .background(Theme.onArt, in: .circle)
-                    .offset(x: width * split - 18)
+                    .frame(width: Self.grip)
+                    .frame(maxHeight: .infinity)
+                    .contentShape(.rect)
+                    .offset(x: width * split - Self.grip / 2)
+                    .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.space)).onChanged { value in
+                        split = min(0.95, max(0.05, value.location.x / max(width, 1)))
+                    })
                 VStack {
                     Spacer()
                     HStack {
@@ -33,10 +44,7 @@ struct CompareSlider: View {
                     .padding(Theme.Spacing.sm)
                 }
             }
-            .contentShape(.rect)
-            .gesture(DragGesture(minimumDistance: 0).onChanged { value in
-                split = min(0.95, max(0.05, value.location.x / max(width, 1)))
-            })
+            .coordinateSpace(.named(Self.space))
         }
         .aspectRatio(4 / 5, contentMode: .fit)
         .clipShape(.rect(cornerRadius: Theme.Radius.row))

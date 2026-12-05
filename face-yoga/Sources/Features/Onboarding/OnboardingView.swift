@@ -47,8 +47,19 @@ struct OnboardingView: View {
         }
     }
 
+    /// Goes to the previous step, passing over the ones that only make sense going forward:
+    /// the celebration (it moves on by itself) and the camera (reached again from its intro).
     private func back() {
-        guard index > 0 else { return }
-        index -= 1
+        var target = index - 1
+        while target > 0, isForwardOnly(steps[target].kind) { target -= 1 }
+        guard target >= 0 else { return }
+        index = target
+    }
+
+    private func isForwardOnly(_ kind: OnboardingStepKind) -> Bool {
+        switch kind {
+        case .celebrate, .photo: true
+        default: false
+        }
     }
 }

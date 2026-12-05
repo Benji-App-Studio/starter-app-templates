@@ -8,6 +8,8 @@ import SwiftUI
 struct SelfieCaptureView: View {
     let caption: String
     var closeLabel = "Close"
+    /// Adds a text button under the camera-state card (onboarding: "Skip for now").
+    var skipTitle: String?
     let onPhoto: (UIImage) -> Void
     let onClose: () -> Void
 
@@ -17,7 +19,10 @@ struct SelfieCaptureView: View {
     @State private var service = CaptureService()
     @State private var isRunning = false
     @State private var isCapturing = false
+    /// Set when the session could not start; replaces the live picture with an explanation.
     @State private var failure: String?
+    /// A shot or a library pick that did not work; the camera stays up.
+    @State private var notice: Notice?
     @State private var picked: PhotosPickerItem?
     @State private var showsLibrary = false
     @State private var shots = 0
@@ -26,7 +31,7 @@ struct SelfieCaptureView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Theme.camera.ignoresSafeArea()
             if showsCamera {
                 CameraPreview(session: service.session)
                     .ignoresSafeArea()
@@ -40,7 +45,9 @@ struct SelfieCaptureView: View {
                     .accessibilityHidden(true)
             } else {
                 CameraStateCard(access: access, failure: failure, onChoosePhoto: { showsLibrary = true },
-                                onOpenSettings: openSettings, onAllow: { Task { await request() } })
+                                onOpenSettings: openSettings, onAllow: { Task { await request() } },
+                                onRetry: { Task { await startIfAllowed() } },
+                                skipTitle: skipTitle, onSkip: onClose)
                     .padding(.horizontal, Theme.Spacing.gutter)
             }
         }
@@ -52,7 +59,7 @@ struct SelfieCaptureView: View {
                         .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.onArt)
                         .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                        .background(.black.opacity(0.35), in: .circle)
+                        .background(Theme.scrim.opacity(0.45), in: .circle)
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityLabel(closeLabel)
@@ -90,6 +97,7 @@ struct SelfieCaptureView: View {
         }
         .environment(\.colorScheme, .dark)
         .photosPicker(isPresented: $showsLibrary, selection: $picked, matching: .images)
+        .noticeAlert($notice)
         .sensoryFeedback(.impact(weight: .medium), trigger: shots)
         .task { await begin() }
         .onDisappear { Task { await service.stop() } }
@@ -142,7 +150,7 @@ struct SelfieCaptureView: View {
                 guard let image = UIImage(data: data) else { throw CaptureError.noImage }
                 onPhoto(image)
             } catch {
-                failure = error.localizedDescription
+                notice = Notice(title: "Photo not taken", message: error.localizedDescription)
             }
         }
     }
@@ -150,7 +158,7 @@ struct SelfieCaptureView: View {
     private func load(_ item: PhotosPickerItem) async {
         defer { picked = nil }
         guard let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) else {
-            failure = CaptureError.noImage.localizedDescription
+            notice = Notice(title: "Photo not added", message: "That picture could not be opened. Choose another one.")
             return
         }
         onPhoto(image)

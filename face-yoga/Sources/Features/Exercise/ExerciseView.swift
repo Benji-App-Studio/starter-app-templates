@@ -10,7 +10,7 @@ struct ExerciseView: View {
     @State private var path = NavigationPath()
     @State private var lockedTaps = 0
 
-    private var days: [Workout] { ProgramConfig.days(for: model.profile) }
+    private var days: [Workout] { model.programDays() }
     private var doneIDs: Set<String> { Set(sessions.map(\.workoutID)) }
 
     var body: some View {
@@ -127,15 +127,8 @@ struct ExerciseView: View {
         .scrollIndicators(.hidden)
     }
 
-    private func isLocked(_ workout: Workout) -> Bool {
-        guard !model.entitled else { return false }
-        if let day = days.firstIndex(of: workout) { return day >= ProgramConfig.freeDays }
-        return workout.isPro
-    }
-
-    private func isLocked(_ course: Course) -> Bool {
-        course.isPro && !model.entitled
-    }
+    private func isLocked(_ workout: Workout) -> Bool { model.isLocked(workout) }
+    private func isLocked(_ course: Course) -> Bool { model.isLocked(course) }
 
     private func open(_ workout: Workout) {
         if isLocked(workout) { lock() } else { path.append(workout) }

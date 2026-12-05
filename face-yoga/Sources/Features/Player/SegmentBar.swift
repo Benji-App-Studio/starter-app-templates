@@ -19,7 +19,7 @@ struct SegmentBar: View {
                 .frame(height: 4)
             }
         }
-        .animation(.linear(duration: 1), value: progress)
+        .animation(Motion.segment, value: progress)
         .accessibilityElement()
         .accessibilityLabel("Exercise \(index + 1) of \(count)")
     }

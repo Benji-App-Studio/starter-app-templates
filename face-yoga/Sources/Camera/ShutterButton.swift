@@ -10,7 +10,7 @@ struct ShutterButton: View {
             ZStack {
                 Circle().strokeBorder(Theme.onArt, lineWidth: 4)
                 Circle().fill(Theme.onArt).padding(8)
-                if isBusy { ProgressView().tint(.black) }
+                if isBusy { ProgressView().tint(Theme.inkOnArt) }
             }
             .frame(width: Theme.Size.shutter, height: Theme.Size.shutter)
             .contentShape(.circle)

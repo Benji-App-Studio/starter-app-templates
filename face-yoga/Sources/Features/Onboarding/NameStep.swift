@@ -20,7 +20,7 @@ struct NameStep: View {
                 .textContentType(.givenName)
                 .submitLabel(.continue)
                 .focused($focused)
-                .onSubmit { if !trimmed.isEmpty { onNext() } }
+                .onSubmit(leave)
                 .padding(.horizontal, Theme.Spacing.md)
                 .frame(minHeight: Theme.Size.optionHeight + Theme.Spacing.md)
                 .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
@@ -30,7 +30,7 @@ struct NameStep: View {
                 }
                 .padding(.top, Theme.Spacing.section)
         } footer: {
-            PrimaryButton(title: "Continue", isEnabled: !trimmed.isEmpty, action: onNext)
+            PrimaryButton(title: "Continue", isEnabled: !trimmed.isEmpty, action: leave)
         }
         .onAppear {
             name = model.answer(Profile.Key.name) ?? ""
@@ -40,5 +40,12 @@ struct NameStep: View {
             if value.count > Self.limit { name = String(value.prefix(Self.limit)) }
             model.setAnswer(trimmed.isEmpty ? nil : trimmed, for: Profile.Key.name)
         }
+    }
+
+    /// Puts the keyboard away before the next step comes in.
+    private func leave() {
+        guard !trimmed.isEmpty else { return }
+        focused = false
+        onNext()
     }
 }

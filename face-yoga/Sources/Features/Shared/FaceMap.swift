@@ -14,7 +14,7 @@ struct FaceMap: View {
                             Circle()
                                 .fill(Theme.accent.opacity(0.35))
                                 .overlay { Circle().strokeBorder(Theme.accent, style: StrokeStyle(lineWidth: 1.5, dash: [3, 3])) }
-                                .frame(width: proxy.size.width * 0.13, height: proxy.size.width * 0.13)
+                                .frame(width: proxy.size.width * 0.1, height: proxy.size.width * 0.1)
                                 .position(x: proxy.size.width * point.x, y: proxy.size.height * point.y)
                                 .scaleEffect(selection.contains(area) ? 1 : 0.4)
                                 .opacity(selection.contains(area) ? 1 : 0)
@@ -27,8 +27,8 @@ struct FaceMap: View {
             .accessibilityHidden(true)
     }
 
-    /// The cheek is marked on both sides.
+    /// Eyes and cheeks are marked on both sides.
     private func points(for area: FaceArea) -> [UnitPoint] {
-        area == .cheek ? [area.zone, UnitPoint(x: 1 - area.zone.x, y: area.zone.y)] : [area.zone]
+        area.zone.x == 0.5 ? [area.zone] : [area.zone, UnitPoint(x: 1 - area.zone.x, y: area.zone.y)]
     }
 }

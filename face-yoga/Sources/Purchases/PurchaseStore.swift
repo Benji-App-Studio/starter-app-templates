@@ -6,9 +6,10 @@ import SwiftUI
 @Observable
 final class PurchaseStore {
     private(set) var plans: [Plan] = []
+    /// True while a purchase or a restore is running.
     private(set) var isWorking = false
-    /// True while plans are being fetched; the paywall shows placeholder rows instead of jumping.
-    private(set) var isLoadingPlans = false
+    /// True only while a purchase is running; the paywall shows "being prepared" over itself.
+    private(set) var isPurchasing = false
     /// True when the store could not be reached; the paywall offers a retry.
     private(set) var plansFailed = false
 
@@ -35,8 +36,6 @@ final class PurchaseStore {
     }
 
     func loadPlans() async {
-        isLoadingPlans = true
-        defer { isLoadingPlans = false }
         do {
             let plans = try await service.plans()
             self.plans = plans
@@ -49,7 +48,11 @@ final class PurchaseStore {
     /// Returns an error message to show, or nil when it worked or the person cancelled.
     func purchase(_ planID: PlanID) async -> String? {
         isWorking = true
-        defer { isWorking = false }
+        isPurchasing = true
+        defer {
+            isWorking = false
+            isPurchasing = false
+        }
         do {
             if try await service.purchase(planID) {
                 model?.entitled = true

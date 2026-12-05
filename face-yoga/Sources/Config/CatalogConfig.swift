@@ -109,6 +109,9 @@ enum CatalogConfig {
 
     static let allCourses: [Course] = targetAreas + signature + [guaShaCourse] + popular
 
+    /// Lessons that belong to a PRO course.
+    static let proLessonIDs: Set<String> = Set(allCourses.filter(\.isPro).flatMap(\.lessons).map(\.id))
+
     /// Any playable set by id, for "Recent Training".
     static func workout(id: String) -> Workout? {
         (ProgramConfig.workouts + activities + allCourses.flatMap(\.lessons)).first { $0.id == id }

@@ -15,7 +15,8 @@ struct FeatureCard: View {
                         .font(Theme.Typeface.title3)
                         .foregroundStyle(Theme.ink)
                         .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(3)
+                        .minimumScaleFactor(0.85)
                     Spacer(minLength: Theme.Spacing.xs)
                     Label("Start", systemImage: "play.fill")
                         .font(Theme.Typeface.caption.weight(.semibold))
@@ -27,9 +28,9 @@ struct FeatureCard: View {
                 .padding(Theme.Spacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 ArtImage(name: course.art)
-                    .frame(width: 130, height: 150)
+                    .frame(width: 120, height: 150)
             }
-            .frame(width: 290, height: Theme.Size.courseCard + Theme.Spacing.md)
+            .frame(width: 300, height: Theme.Size.courseCard + Theme.Spacing.section)
             .background(course.tint.color, in: .rect(cornerRadius: Theme.Radius.card))
             .contentShape(.rect(cornerRadius: Theme.Radius.card))
         }

@@ -25,6 +25,11 @@ final class AppModel {
     var reminderMinutes: Int { didSet { defaults.set(reminderMinutes, forKey: Keys.reminderMinutes) } }
     /// Ids of liked tips and recipes.
     var likes: Set<String> { didSet { defaults.set(likes.sorted(), forKey: Keys.likes) } }
+    /// The two programme days that are free, fixed the first time the week is shown so that
+    /// changing the focus areas later cannot unlock other days.
+    var freeDayIDs: [String] { didSet { defaults.set(freeDayIDs, forKey: Keys.freeDayIDs) } }
+    /// True once the reminder screen has been saved, on or off.
+    var reminderConfigured: Bool { didSet { defaults.set(reminderConfigured, forKey: Keys.reminderConfigured) } }
     /// The bundled avatar shown on Me.
     var avatar: String { didSet { defaults.set(avatar, forKey: Keys.avatar) } }
 
@@ -56,6 +61,8 @@ final class AppModel {
         reminderMinutes = defaults.object(forKey: Keys.reminderMinutes) as? Int ?? RemindersConfig.defaultMinutes
         likes = Set(defaults.stringArray(forKey: Keys.likes) ?? [])
         avatar = defaults.string(forKey: Keys.avatar) ?? Art.miraFront
+        freeDayIDs = defaults.stringArray(forKey: Keys.freeDayIDs) ?? []
+        reminderConfigured = defaults.bool(forKey: Keys.reminderConfigured)
     }
 
     func answer(_ id: String) -> String? {
@@ -77,6 +84,28 @@ final class AppModel {
         showsPaywall = true
     }
 
+    /// The week for this person. The first call also fixes which two days are free.
+    func programDays() -> [Workout] {
+        let days = ProgramConfig.days(for: profile)
+        if freeDayIDs.isEmpty { freeDayIDs = days.prefix(ProgramConfig.freeDays).map(\.id) }
+        return days
+    }
+
+    /// Whether a routine needs PRO: a programme day that is not one of the free two, a PRO
+    /// activity, or a lesson of a PRO course.
+    func isLocked(_ workout: Workout) -> Bool {
+        guard !entitled else { return false }
+        if ProgramConfig.workouts.contains(where: { $0.id == workout.id }) {
+            let free = freeDayIDs.isEmpty ? ProgramConfig.days(for: profile).prefix(ProgramConfig.freeDays).map(\.id) : freeDayIDs
+            return !free.contains(workout.id)
+        }
+        return workout.isPro || CatalogConfig.proLessonIDs.contains(workout.id)
+    }
+
+    func isLocked(_ course: Course) -> Bool {
+        course.isPro && !entitled
+    }
+
     func toggleLike(_ id: String) {
         if likes.contains(id) { likes.remove(id) } else { likes.insert(id) }
     }
@@ -85,6 +114,7 @@ final class AppModel {
     func clearPersonalData() {
         likes = []
         reminderOn = false
+        reminderConfigured = false
         reminderDays = Set(RemindersConfig.defaultDays)
         reminderMinutes = RemindersConfig.defaultMinutes
     }
@@ -98,6 +128,7 @@ final class AppModel {
         showsPaywall = false
         tab = .exercise
         avatar = Art.miraFront
+        freeDayIDs = []
         clearPersonalData()
         onboardingDone = false
     }
@@ -114,5 +145,7 @@ final class AppModel {
         static let reminderMinutes = "app.reminderMinutes"
         static let likes = "app.likes"
         static let avatar = "app.avatar"
+        static let freeDayIDs = "app.freeDayIDs"
+        static let reminderConfigured = "app.reminderConfigured"
     }
 }

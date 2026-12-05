@@ -21,6 +21,14 @@ enum Motion {
     static let breath: Double = 3.2
     /// How long an answer stays highlighted before a tap-to-advance question moves on.
     static let answerHold: Duration = .milliseconds(320)
+    /// The player's segment filling second by second.
+    static let segment = Animation.linear(duration: 1)
+    /// Half a repetition: the coach breathing in, then out.
+    static let halfRep = Animation.easeInOut(duration: Double(ExerciseLibrary.secondsPerRep) / 2)
+    /// One confetti burst flying out and fading.
+    static let confetti = Animation.easeOut(duration: 1.4)
+    /// The idle breath of the coach on still pages.
+    static let idleBreath = Animation.easeInOut(duration: breath)
     /// How far new content rises while it fades in.
     static let rise: CGFloat = 12
 

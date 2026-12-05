@@ -9,7 +9,10 @@ struct TodayView: View {
     @Query(sort: \WorkoutSession.date) private var sessions: [WorkoutSession]
     @Query private var entries: [DiaryEntry]
     @Query private var points: [PointsEvent]
+    @Environment(\.scenePhase) private var scenePhase
     @State private var selected = Calendar.current.startOfDay(for: .now)
+    /// The day the tab last knew as today, to move on when the app comes back on a new day.
+    @State private var knownToday = Calendar.current.startOfDay(for: .now)
     @State private var showsDiary = false
     @State private var showsCamera = false
     @State private var photoMenu = false
@@ -22,7 +25,7 @@ struct TodayView: View {
     private var dayPoints: Int { points.filter { calendar.isDate($0.date, inSameDayAs: selected) }.reduce(0) { $0 + $1.points } }
     private var monthMinutes: Int {
         let seconds = sessions.filter { calendar.isDate($0.date, equalTo: selected, toGranularity: .month) }.reduce(0) { $0 + $1.seconds }
-        return Int((Double(seconds) / 60).rounded())
+        return Int((Double(seconds) / 60).rounded(.up))
     }
     private var markedDays: Set<Date> {
         Set(sessions.map { calendar.startOfDay(for: $0.date) }).union(entries.filter { $0.isLogged || $0.selfieFile != nil }.map(\.day))
@@ -38,12 +41,13 @@ struct TodayView: View {
                                 .font(Theme.Typeface.title)
                                 .foregroundStyle(Theme.ink)
                                 .accessibilityAddTraits(.isHeader)
-                            Label("\(monthMinutes) minutes this month", systemImage: "figure.mind.and.body")
+                            Label(monthMinutes == 1 ? "1 minute this month" : "\(monthMinutes) minutes this month", systemImage: "figure.mind.and.body")
                                 .font(Theme.Typeface.caption.weight(.medium))
                                 .foregroundStyle(Theme.accent)
                                 .contentTransition(.numericText())
                         }
                         Spacer()
+                        WeekArrows(selected: $selected)
                         Button { showsDiary = true } label: {
                             Image(systemName: "square.and.pencil")
                                 .font(.body.weight(.semibold))
@@ -107,6 +111,14 @@ struct TodayView: View {
         }
         .noticeAlert($notice)
         .sensoryFeedback(.warning, trigger: removals)
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            let today = calendar.startOfDay(for: .now)
+            if today != knownToday {
+                if selected == knownToday { selected = today }
+                knownToday = today
+            }
+        }
     }
 
     private func removePhoto() {

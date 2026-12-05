@@ -12,10 +12,9 @@ struct LoaderLine: View {
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.ink)
                 Spacer(minLength: Theme.Spacing.xs)
-                Text("\(Int(progress * 100))%")
+                PercentText(value: progress)
                     .font(Theme.Typeface.callout.monospacedDigit())
                     .foregroundStyle(Theme.muted)
-                    .contentTransition(.numericText(value: progress))
             }
             GeometryReader { proxy in
                 ZStack(alignment: .leading) {

@@ -15,7 +15,6 @@ struct ReminderSettingsView: View {
     @State private var permission: NotificationPermission?
     @State private var isSaving = false
     @State private var saves = 0
-    @State private var earned = 0
 
     private let calendar = Calendar.current
 
@@ -87,13 +86,11 @@ struct ReminderSettingsView: View {
     }
 
     private func load() {
-        isOn = model.reminderOn || !hasSavedBefore
+        // On by default the first time, because opening this screen means wanting a reminder.
+        isOn = model.reminderOn || !model.reminderConfigured
         days = model.reminderDays
         time = calendar.date(bySettingHour: model.reminderMinutes / 60, minute: model.reminderMinutes % 60, second: 0, of: .now) ?? .now
     }
-
-    /// The switch starts on the first time, because opening this screen means wanting a reminder.
-    private var hasSavedBefore: Bool { model.reminderOn }
 
     private func save() {
         isSaving = true
@@ -104,6 +101,7 @@ struct ReminderSettingsView: View {
             guard isOn else {
                 Reminders.cancel()
                 model.reminderOn = false
+                model.reminderConfigured = true
                 dismiss()
                 return
             }
@@ -113,8 +111,9 @@ struct ReminderSettingsView: View {
             model.reminderDays = days
             model.reminderMinutes = minutes
             model.reminderOn = true
+            model.reminderConfigured = true
             await Reminders.schedule(days: days, minutes: minutes)
-            earned = Journal.award(.reminder, in: context)
+            Journal.award(.reminder, in: context)
             saves += 1
             dismiss()
         }

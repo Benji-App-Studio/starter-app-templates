@@ -15,10 +15,7 @@ struct MainView: View {
         }
         .sensoryFeedback(.selection, trigger: model.tab)
         .sheet(isPresented: $model.showsPaywall) {
-            PaywallView(onClose: { model.showsPaywall = false })
-        }
-        .onChange(of: model.entitled) { _, entitled in
-            if entitled { model.showsPaywall = false }
+            PaywallView(onClose: { model.showsPaywall = false }, onPurchased: { model.showsPaywall = false })
         }
     }
 }

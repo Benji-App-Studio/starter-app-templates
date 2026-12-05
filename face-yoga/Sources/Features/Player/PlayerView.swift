@@ -42,6 +42,9 @@ struct PlayerView: View {
                 if player.isFinished { finish() }
             }
         }
+        .onChange(of: player.isFinished) { _, finished in
+            if finished { finish() }
+        }
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .onChange(of: scenePhase) { _, phase in
@@ -75,7 +78,7 @@ struct PlayerView: View {
                 .padding(.horizontal, Theme.Spacing.xl)
                 .padding(.top, Theme.Size.tapTarget + Theme.Spacing.xl)
                 .scaleEffect(breathes ? 1.035 : 1, anchor: .bottom)
-                .animation(reduceMotion ? nil : .easeInOut(duration: Double(ExerciseLibrary.secondsPerRep) / 2), value: breathes)
+                .animation(Motion.animation(Motion.halfRep, reduceMotion: reduceMotion), value: breathes)
                 .id(player.index)
                 .transition(.opacity)
             if case .ready(let left) = player.phase {
@@ -129,6 +132,8 @@ struct PlayerView: View {
                     .padding(.horizontal, Theme.Spacing.md)
             }
             .padding(.horizontal, Theme.Spacing.xxs)
+            .padding(.bottom, Theme.Spacing.xs)
+            .background(workout.tint.color.ignoresSafeArea(edges: .top))
             .dynamicTypeSize(...Theme.denseTypeLimit)
         }
     }

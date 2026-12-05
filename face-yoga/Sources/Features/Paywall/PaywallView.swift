@@ -4,7 +4,11 @@ import SwiftUI
 /// cards side by side, and "Try It Free". The X closes it.
 struct PaywallView: View {
     let onClose: () -> Void
+    /// Called after a purchase or restore went through. The in-app sheet closes itself with it;
+    /// after onboarding the flow swaps to the "Subscribed" page by itself and passes nil.
+    var onPurchased: (() -> Void)?
 
+    @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var selection: PlanID = PaywallConfig.defaultPlan
@@ -15,10 +19,10 @@ struct PaywallView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.lg) {
+            VStack(spacing: Theme.Spacing.md) {
                 BeforeAfterPair(pair: 1, showsBadge: false)
-                    .frame(maxHeight: 190)
-                    .clipShape(.rect(cornerRadius: Theme.Radius.card))
+                    .clipShape(.rect(cornerRadius: Theme.Radius.row))
+                    .frame(maxHeight: 132)
                     .dynamicTypeSize(...Theme.illustrationTypeLimit)
                 HStack(spacing: Theme.Spacing.xs) {
                     Image(systemName: "laurel.leading")
@@ -31,7 +35,7 @@ struct PaywallView: View {
                 }
                 .foregroundStyle(Theme.ink)
                 .imageScale(.large)
-                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     ForEach(PaywallConfig.benefits) { benefit in
                         HStack(alignment: .top, spacing: Theme.Spacing.sm) {
                             IconWell(symbol: benefit.symbol, tint: benefit.tint)
@@ -70,7 +74,7 @@ struct PaywallView: View {
                         .foregroundStyle(Theme.ink)
                 }
                 PrimaryButton(title: hasTrial ? PaywallConfig.trialButton : PaywallConfig.button,
-                              isLoading: store.isWorking, isEnabled: selected != nil, action: buy)
+                              isLoading: store.isPurchasing, isEnabled: selected != nil && !store.isWorking, action: buy)
                     .overlay(alignment: .topTrailing) {
                         if let days = selected?.trialDays {
                             Label("\(days) days free trial", systemImage: "crown.fill")
@@ -100,11 +104,15 @@ struct PaywallView: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .overlay {
-            if store.isWorking {
+            if store.isPurchasing {
                 PreparingOverlay().transition(.opacity)
             }
         }
-        .animation(Motion.quick, value: store.isWorking)
+        .animation(Motion.quick, value: store.isPurchasing)
+        .onChange(of: notice) { old, new in
+            // A restore that worked: close once its message has been read.
+            if old != nil, new == nil, model.entitled { onPurchased?() }
+        }
         .noticeAlert($notice)
         .sensoryFeedback(.selection, trigger: selection)
     }
@@ -140,6 +148,8 @@ struct PaywallView: View {
         Task {
             if let message = await store.purchase(selection) {
                 notice = Notice(title: "Purchase failed", message: message)
+            } else if model.entitled {
+                onPurchased?()
             }
         }
     }
