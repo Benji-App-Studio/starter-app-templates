@@ -31,15 +31,15 @@ struct ProgressCurve: View {
             }
             .frame(height: Theme.Size.chart)
             HStack(alignment: .top) {
-                label("Now", "\(known) commands", alignment: .leading)
+                label("Now", commands(known), alignment: .leading)
                 Spacer()
-                label("With \(AppConfig.name)", "\(total) commands", alignment: .trailing)
+                label("With \(AppConfig.name)", commands(total), alignment: .trailing)
             }
         }
         .card(padding: Theme.Spacing.lg)
         .dynamicTypeSize(...Theme.illustrationTypeLimit)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Progress chart: \(known) commands now, \(total) commands in \(AppConfig.name)")
+        .accessibilityLabel("Progress chart: \(commands(known)) now, \(commands(total)) in \(AppConfig.name)")
         .onAppear {
             if reduceMotion { drawn = 1 } else { withAnimation(.smooth(duration: 1.2)) { drawn = 1 } }
         }
@@ -53,6 +53,10 @@ struct ProgressCurve: View {
                       control1: CGPoint(x: size.width * 0.55, y: size.height - inset),
                       control2: CGPoint(x: size.width * 0.45, y: inset))
         return path
+    }
+
+    private func commands(_ count: Int) -> String {
+        count == 1 ? "1 command" : "\(count) commands"
     }
 
     private func label(_ title: String, _ value: String, alignment: HorizontalAlignment) -> some View {
