@@ -99,6 +99,9 @@ struct OfferPaywall: View {
             .padding(.top, Theme.Spacing.sm)
             .padding(.bottom, Theme.Spacing.xs)
             .background(Theme.background)
+            // The pinned footer stops growing at the first accessibility size so the offer above it
+            // keeps room to scroll at the largest sizes.
+            .dynamicTypeSize(...Theme.denseTypeLimit)
         }
         .background(Theme.background.ignoresSafeArea())
         .noticeAlert($notice)
