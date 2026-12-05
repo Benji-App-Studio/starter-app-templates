@@ -1,0 +1,112 @@
+import SwiftUI
+
+/// Front, back, optional reverse card. The check mark saves and clears for the next card.
+struct AddCardsView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Bindable var deck: Deck
+    @State private var front = ""
+    @State private var back = ""
+    @State private var reverse = false
+    @State private var previewBack = false
+    @State private var added = 0
+    @State private var toast: ToastMessage?
+    @FocusState private var field: Field?
+
+    private enum Field { case front, back }
+
+    private var canSave: Bool {
+        !front.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !back.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    side(title: "Front side", text: $front, field: .front, prompt: "Word, question or term")
+                    side(title: "Back side", text: $back, field: .back, prompt: "Meaning, answer or definition")
+                    Toggle(isOn: $reverse) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Reverse cards").font(Theme.Typeface.headline)
+                            Text("Also add a card from back to front").font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
+                        }
+                    }
+                    .tint(Theme.accent)
+                    .padding(Theme.Spacing.md)
+                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+
+                    if canSave {
+                        HStack {
+                            SectionLabel(text: "Preview")
+                            Spacer()
+                            if reverse {
+                                Text("\(previewBack ? 2 : 1)/2 cards")
+                                    .font(Theme.Typeface.caption.weight(.semibold))
+                                    .foregroundStyle(Theme.secondary)
+                                    .contentTransition(.numericText())
+                            }
+                        }
+                        Button { previewBack.toggle() } label: {
+                            FlashcardFace(text: previewBack ? back : front,
+                                          caption: previewBack ? "Back" : "Front",
+                                          appearance: CardAppearance(deck: deck), minHeight: 180)
+                        }
+                        .buttonStyle(PressStyle())
+                        .accessibilityHint("Shows the other side")
+                    }
+                }
+                .padding(Theme.Spacing.gutter)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .background(Theme.background)
+            .navigationTitle(added == 0 ? "Add cards" : "\(added) added")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close", systemImage: "xmark") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save card", systemImage: "checkmark", action: save).disabled(!canSave)
+                }
+            }
+            .onAppear { field = .front }
+            .toast($toast)
+            .animation(Motion.step, value: canSave)
+            .animation(Motion.quick, value: previewBack)
+        }
+    }
+
+    private func side(title: String, text: Binding<String>, field: Field, prompt: String) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            SectionLabel(text: title)
+            TextField(prompt, text: text, axis: .vertical)
+                .lineLimit(2...6)
+                .font(Theme.Typeface.body)
+                .focused($field, equals: field)
+                .padding(Theme.Spacing.md)
+                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                .overlay {
+                    RoundedRectangle(cornerRadius: Theme.Radius.control)
+                        .strokeBorder(self.field == field ? Theme.accent : Theme.hairline, lineWidth: self.field == field ? 1.5 : 1)
+                }
+        }
+    }
+
+    private func save() {
+        guard canSave else { return }
+        let f = front.trimmingCharacters(in: .whitespacesAndNewlines)
+        let b = back.trimmingCharacters(in: .whitespacesAndNewlines)
+        deck.cards.append(Card(front: f, back: b, algorithm: deck.algorithm))
+        var count = 1
+        if reverse {
+            deck.cards.append(Card(front: b, back: f, algorithm: deck.algorithm, createdAt: .now.addingTimeInterval(0.001)))
+            count = 2
+        }
+        added += count
+        toast = ToastMessage(text: count == 2 ? "2 cards added" : "Card added")
+        front = ""
+        back = ""
+        previewBack = false
+        field = .front
+    }
+}
