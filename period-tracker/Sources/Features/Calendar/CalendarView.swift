@@ -85,6 +85,8 @@ struct CalendarView: View {
             }
         }
         .sensoryFeedback(.selection, trigger: selected)
+        .sensoryFeedback(.selection, trigger: month)
+        .sensoryFeedback(.selection, trigger: mode)
     }
 
     /// Swipe left or right on the month to page.

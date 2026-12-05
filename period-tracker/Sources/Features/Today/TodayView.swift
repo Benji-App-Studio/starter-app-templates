@@ -31,6 +31,7 @@ struct TodayView: View {
                     )
                     FeelingCard(log: todayLog, onAdd: { model.openLog() }, onReport: { model.tab = .mine })
                         .padding(.horizontal, Theme.Spacing.gutter)
+                        .animation(Motion.quick, value: todayLog?.hasDetails ?? false)
                     PhaseCard(math: math, pmsSymptoms: model.pmsSymptoms, onAddPeriod: { showsEditPeriod = true })
                         .padding(.horizontal, Theme.Spacing.gutter)
                 }
