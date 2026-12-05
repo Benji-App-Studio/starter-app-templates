@@ -1,0 +1,79 @@
+import SwiftUI
+
+/// "Don't miss your task!": the app's own ask before the system prompt, with a preview of what
+/// an alert looks like. Allow shows the system prompt; Skip For Now leaves it for later.
+struct NotificationPrompt: View {
+    var taskTitle = "Go for a walk"
+    var onFinish: () -> Void = {}
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var asking = false
+    @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        VStack(spacing: Theme.Spacing.lg) {
+            Image("lumi-wake")
+                .resizable()
+                .scaledToFit()
+                .frame(height: 130)
+                .accessibilityHidden(true)
+            VStack(spacing: Theme.Spacing.xs) {
+                HighlightTitle(before: "Don't miss your ", highlight: "task", after: "!", font: Theme.Typeface.title2)
+                    .multilineTextAlignment(.center)
+                Text("Stay on track with gentle alerts when your tasks start and end.")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            HStack(spacing: Theme.Spacing.sm) {
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(LinearGradient(colors: [Theme.nightBottom, Theme.nightTop], startPoint: .top, endPoint: .bottom))
+                    .frame(width: 36, height: 36)
+                    .overlay(Circle().fill(TaskColor.apricot.color).frame(width: 14, height: 14))
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack {
+                        Text(taskTitle).font(Theme.Typeface.subheadline.weight(.semibold))
+                        Spacer()
+                        Text("now").font(Theme.Typeface.micro).foregroundStyle(Theme.muted)
+                    }
+                    Text("Starting now. You've got this.")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.secondary)
+                }
+            }
+            .foregroundStyle(Theme.ink)
+            .padding(Theme.Spacing.sm)
+            .background(.regularMaterial, in: .rect(cornerRadius: Theme.Radius.card))
+            .offset(y: shown || reduceMotion ? 0 : -16)
+            .opacity(shown ? 1 : 0)
+            .accessibilityHidden(true)
+            Spacer(minLength: 0)
+            PrimaryButton(title: "Allow Notifications", isWorking: asking) {
+                Task {
+                    asking = true
+                    _ = await Reminders.requestPermission()
+                    asking = false
+                    finish()
+                }
+            }
+            Button("Skip For Now", action: finish)
+                .font(Theme.Typeface.subheadline.weight(.semibold))
+                .foregroundStyle(Theme.secondary)
+                .frame(minHeight: Theme.Size.target)
+        }
+        .padding(Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.md)
+        .background(Theme.background)
+        .presentationDetents([.large])
+        .interactiveDismissDisabled(asking)
+        .onAppear {
+            withAnimation(Motion.screen.delay(0.25)) { shown = true }
+        }
+    }
+
+    private func finish() {
+        onFinish()
+        dismiss()
+    }
+}
