@@ -76,7 +76,9 @@ SwiftUI, iOS 26, Swift 6.
   plum-black page `#140F16` with rose `#F07C9A`.
 - **Type**: New York (the system serif) for the countdown, the paywall headline and article titles;
   SF Rounded for everything else. Everything scales with Dynamic Type.
-  Calendar cells, rings and the tab bar plus cap at the first accessibility size.
+  Calendar cells, rings and the tab bar plus cap at the first accessibility size; the cycle chart,
+  the Self Care tiles and the illustrations stop at the largest standard size, and Posy steps aside
+  at the accessibility sizes.
 - **Art** (`Resources/Assets.xcassets`): made on Sume with `google/nano-banana-pro` and cut out with
   `sume/rmbg-1.0`: Posy in twelve poses from one character sheet, and the app icon. 15 generations
   and 12 cut-outs, $2.19. The prompt log is kept with the references.
@@ -170,6 +172,6 @@ scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
 - Data: day logs (period days, symptoms, mood, water, body, workouts, notes) live in SwiftData, one
   record per day. Answers, settings and flags are in UserDefaults. Delete all data removes every
   day log, answer and setting, cancels reminders and returns to onboarding; the subscription is
-  kept. Reset app (debug) does the same and also clears the mock purchase.
+  kept and the paywall step is skipped. Reset app (debug) does the same and also clears the mock purchase.
 - Not taken from the reference: sign-in, partner sharing and invites, account deletion (there is no
   account), Apple Health sync, ads, and the reference's own articles and art.

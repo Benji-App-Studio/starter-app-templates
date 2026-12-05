@@ -24,11 +24,15 @@ final class OnboardingState {
         step = previous
     }
 
-    /// The step after `step`, honouring the one branch: "No" to cramps skips the pain-relief offer.
+    /// The step after `step`. "No" to cramps skips the pain-relief offer, and a subscriber (who
+    /// deleted their data and is starting over) skips the paywall.
     func next(after step: OnboardingStep, model: AppModel) -> OnboardingStep? {
         var candidate = OnboardingStep(rawValue: step.rawValue + 1)
         if candidate == .painRelief, model.answer(AnswerKey.cramps) == "no" {
             candidate = .pms
+        }
+        if candidate == .paywall, model.entitled {
+            candidate = .periodLength
         }
         return candidate
     }
