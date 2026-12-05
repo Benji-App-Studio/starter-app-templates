@@ -27,6 +27,7 @@
 		1ED7325A18B731B57560D32C /* CatalogConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46AC647FAD0BCE4D526E71F5 /* CatalogConfig.swift */; };
 		1F53C4C04818DEB2D7FDBC01 /* PointsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A75DA1020C8CDA66A1EC59 /* PointsView.swift */; };
 		202D77C3484F38A9481D2566 /* FlowTags.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29FA9CF04C8128AB5AF93188 /* FlowTags.swift */; };
+		20C2F59D1C3BDC005FB483B1 /* ExerciseDayCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B48D989301075A65D0FC66 /* ExerciseDayCard.swift */; };
 		2149B41C7224D29374E2F71E /* RevenueCatPurchaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA057570561DDF64602316C /* RevenueCatPurchaseService.swift */; };
 		23C479B02086FA070F79724D /* OnboardingStepKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98E90F2AE9A45E405BD2EA82 /* OnboardingStepKind.swift */; };
 		24FB4D167631B6E865DE3227 /* PhotoIntroStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEE8A861E7F9BAE362253A01 /* PhotoIntroStep.swift */; };
@@ -326,6 +327,7 @@
 		A16BC5CB7294B59BA723850D /* FaceArea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceArea.swift; sourceTree = "<group>"; };
 		A1996532C67D0E0E69D56A60 /* RecipeListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListView.swift; sourceTree = "<group>"; };
 		A2628F65E0C2DEC32C7F1FBB /* CaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureService.swift; sourceTree = "<group>"; };
+		A9B48D989301075A65D0FC66 /* ExerciseDayCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseDayCard.swift; sourceTree = "<group>"; };
 		ADA3B7FD85B42D1469F73179 /* ProgramCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgramCard.swift; sourceTree = "<group>"; };
 		B1B0EBA6052798E0F5A27986 /* OnboardingHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingHeader.swift; sourceTree = "<group>"; };
 		B25355972F352F38A075A609 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -594,6 +596,7 @@
 			isa = PBXGroup;
 			children = (
 				4CAD0643318DD418F7C4B7EC /* DiarySummary.swift */,
+				A9B48D989301075A65D0FC66 /* ExerciseDayCard.swift */,
 				71F98805D2060852CE9A3367 /* PhotoRing.swift */,
 				1CD3F1723B4A26C7FF3D5420 /* TodayView.swift */,
 				3B4ECADD279078EA42AED23F /* WeekStrip.swift */,
@@ -930,6 +933,7 @@
 				8852029E073569F1838373B3 /* EditProfileView.swift in Sources */,
 				8395C54D435EC0D353D9E17A /* EndPracticeDialog.swift in Sources */,
 				5D22E4E2CF1D0EE9BDD1F51F /* Exercise.swift in Sources */,
+				20C2F59D1C3BDC005FB483B1 /* ExerciseDayCard.swift in Sources */,
 				42976261A11903CE312EB283 /* ExerciseInfoSheet.swift in Sources */,
 				41A9B9EA3E1374FE83279285 /* ExerciseLibrary.swift in Sources */,
 				313CAE9B6F3D077FB20D39FB /* ExerciseRoute.swift in Sources */,

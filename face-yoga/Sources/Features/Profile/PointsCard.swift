@@ -42,7 +42,7 @@ struct PointsCard: View {
                 .disabled(checkedIn)
             }
             .animation(Motion.quick, value: total)
-            Text("Points mark your own consistency: one for a routine, a diary log or a check-in.")
+            Text("Points mark your own consistency: a routine, a diary log, a photo or a check-in each earn some.")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)

@@ -9,7 +9,7 @@ nonisolated enum PointsKind: String, CaseIterable, Sendable {
         case .workout: 1
         case .diary: 1
         case .reminder: 5
-        case .checkIn: 1
+        case .checkIn: 5
         case .selfie: 2
         }
     }

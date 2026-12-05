@@ -4,6 +4,7 @@ import SwiftUI
 /// The Today tab: the month, a week strip, the day's progress photo, its steps, time and points,
 /// and the skin diary for that day. The note button opens the diary form.
 struct TodayView: View {
+    @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Query(sort: \WorkoutSession.date) private var sessions: [WorkoutSession]
     @Query private var entries: [DiaryEntry]
@@ -59,13 +60,22 @@ struct TodayView: View {
                 .padding(.top, Theme.Spacing.md)
                 .padding(.bottom, Theme.Spacing.lg)
 
-                PhotoRing(file: entry?.selfieFile) {
-                    if entry?.selfieFile == nil { showsCamera = true } else { photoMenu = true }
+                ExerciseDayCard(sessions: daySessions, isToday: calendar.isDateInToday(selected)) { model.tab = .exercise }
+                    .padding(.horizontal, Theme.Spacing.gutter)
+
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    Text("Face Condition").font(Theme.Typeface.title3).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
+                    PhotoRing(file: entry?.selfieFile) {
+                        if entry?.selfieFile == nil { showsCamera = true } else { photoMenu = true }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .confirmationDialog("Progress photo", isPresented: $photoMenu, titleVisibility: .visible) {
+                        Button("Retake photo") { showsCamera = true }
+                        Button("Remove photo", role: .destructive, action: removePhoto)
+                    }
                 }
-                .confirmationDialog("Progress photo", isPresented: $photoMenu, titleVisibility: .visible) {
-                    Button("Retake photo") { showsCamera = true }
-                    Button("Remove photo", role: .destructive, action: removePhoto)
-                }
+                .card()
+                .padding(.horizontal, Theme.Spacing.gutter)
 
                 HStack(spacing: Theme.Spacing.sm) {
                     StatTile(title: "Steps", value: "\(daySessions.reduce(0) { $0 + $1.exerciseCount })", symbol: "heart.circle.fill", tint: .blush)
