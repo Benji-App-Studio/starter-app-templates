@@ -34,6 +34,8 @@ final class WorkoutSession {
     }
 
     func runCountdown() async {
+        // Ask for location as the countdown begins, so the prompt never lands mid-workout.
+        if plan.kind.tracksRoute { locationSession = CLServiceSession(authorization: .whenInUse) }
         for value in stride(from: 3, through: 1, by: -1) {
             phase = .countdown(value)
             try? await Task.sleep(for: Motion.countdownTick)
@@ -126,7 +128,7 @@ final class WorkoutSession {
     }
 
     private func startLocation() {
-        locationSession = CLServiceSession(authorization: .whenInUse)
+        if locationSession == nil { locationSession = CLServiceSession(authorization: .whenInUse) }
         tasks.append(Task { [weak self] in
             do {
                 for try await update in CLLocationUpdate.liveUpdates(.fitness) {

@@ -76,6 +76,7 @@ struct WorkoutsView: View {
                 AxisMarks(position: .leading) { AxisGridLine().foregroundStyle(Theme.hairline); AxisValueLabel() }
             }
             .frame(height: Theme.Size.chartMedium)
+            .dynamicTypeSize(...Theme.TypeCap.chart)
             .overlay {
                 if inPeriod.isEmpty {
                     Text("No workouts this \(period.rawValue)")

@@ -3,6 +3,7 @@ import SwiftUI
 
 /// Badges for goals, streaks, big days and lifetime steps, plus a way into challenges.
 struct AwardsView: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(Profile.self) private var profile
     @Query private var days: [DayActivity]
     @State private var selected: AwardStatus?
@@ -22,7 +23,9 @@ struct AwardsView: View {
                         ChallengesView()
                     } label: {
                         HStack(spacing: Theme.Spacing.md) {
-                            Mascot(pose: .flag, size: Theme.Size.mascotTiny)
+                            if !dynamicTypeSize.isAccessibilitySize {
+                                Mascot(pose: .flag, size: Theme.Size.mascotTiny)
+                            }
                             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                                 Text("Challenges")
                                     .font(Theme.Typeface.headline)

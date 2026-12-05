@@ -39,7 +39,8 @@ targets:
         NSMotionUsageDescription: Stridely counts your steps, distance and floors from your phone's motion sensors. The data stays on your phone.
         NSHealthShareUsageDescription: Stridely reads your steps, walking distance and flights climbed from Apple Health so your history and watch steps show up here.
         NSLocationWhenInUseUsageDescription: Stridely draws the route of a workout while you record it. Your location never leaves your phone.
-        UILaunchScreen: {}
+        UILaunchScreen:
+          UIColorName: LaunchBackground
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:

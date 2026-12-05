@@ -44,9 +44,12 @@ struct ChallengeDetailView: View {
                 }
 
                 if isActive {
-                    Button("Leave challenge", role: .destructive) { confirmsLeave = true }
-                        .font(Theme.Typeface.callout.weight(.semibold))
-                        .frame(minHeight: Theme.Size.tap)
+                    Button(role: .destructive) { confirmsLeave = true } label: {
+                        Text("Leave challenge")
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tap)
+                            .contentShape(.rect)
+                    }
+                    .font(Theme.Typeface.callout.weight(.semibold))
                 } else {
                     PrimaryButton(title: progress == nil ? "Start today" : "Try again from today") { join() }
                 }
@@ -103,7 +106,7 @@ struct ChallengeDetailView: View {
                 .frame(maxWidth: .infinity, minHeight: Theme.Size.tap)
                 .background(hit ? Theme.mint : Theme.raised, in: .rect(cornerRadius: Theme.Radius.chip))
                 .accessibilityElement(children: .combine)
-                .accessibilityLabel("Day \(day + 1), \(steps.map { "\($0) steps" } ?? "not yet")")
+                .accessibilityLabel("Day \(day + 1), \(steps.map { "\($0.formatted()) steps" } ?? "not yet")")
             }
         }
         .card()

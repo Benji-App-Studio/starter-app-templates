@@ -117,6 +117,13 @@ enum Theme {
         static let challengeGlyph: CGFloat = 36
     }
 
+    /// Text sizes past which a fixed-size graphic stops growing its labels: chart axes and the week
+    /// strip keep their bars readable, the ring keeps its number inside the circle.
+    enum TypeCap {
+        static let chart = DynamicTypeSize.xxxLarge
+        static let ring = DynamicTypeSize.accessibility1
+    }
+
     enum Typeface {
         static let hero = Font.system(size: 56, weight: .bold, design: .rounded)
         static let display = Font.system(.largeTitle, design: .rounded, weight: .bold)

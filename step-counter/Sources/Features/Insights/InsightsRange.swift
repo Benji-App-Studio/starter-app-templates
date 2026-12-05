@@ -15,6 +15,16 @@ enum InsightsRange: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The period in a sentence: "this week", "the month before".
+    var noun: String {
+        switch self {
+        case .day: "day"
+        case .week: "week"
+        case .month: "month"
+        case .year: "year"
+        }
+    }
+
     var component: Calendar.Component {
         switch self {
         case .day: .day

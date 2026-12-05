@@ -38,9 +38,6 @@ struct SettingsView: View {
                 }
 
                 Section("Body") {
-                    Picker("Units", selection: $profile.units) {
-                        ForEach(UnitSystem.allCases) { Text($0.title).tag($0) }
-                    }
                     BodyFields()
                 }
 
@@ -162,6 +159,7 @@ struct SettingsView: View {
             }
             .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
                 Button("Reset", role: .destructive) {
+                    dismiss()
                     store.resetMock()
                     model.reset()
                     profile.reset()
@@ -173,6 +171,7 @@ struct SettingsView: View {
     }
 
     private func deleteAll() {
+        dismiss()
         DataWipe.all(in: context)
         Task { await Reminders.schedule(on: false, minuteOfDay: 0) }
         profile.reset()

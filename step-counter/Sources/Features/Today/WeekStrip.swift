@@ -46,6 +46,7 @@ struct WeekStrip: View {
                     .accessibilityLabel("\(day.formatted(.dateTime.weekday(.wide))), \(steps.formatted()) steps\(hit ? ", goal reached" : "")")
                 }
             }
+            .dynamicTypeSize(...Theme.TypeCap.chart)
         }
         .card()
         .onAppear {

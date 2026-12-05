@@ -72,13 +72,16 @@ enum SampleData {
         while offset < 75 {
             let kind = kinds[index % kinds.count]
             let start = today.addingTimeInterval(Double(-offset) * 86_400 + Double(Int.random(in: 7...19, using: &random)) * 3600)
-            let route = kind.tracksRoute ? loop(size: kind == .hike ? 1.8 : 1.0, random: &random) : []
+            let scale = Double.random(in: 0.7...1.35, using: &random)
+            let route = kind.tracksRoute ? loop(size: (kind == .hike ? 1.8 : 1.0) * scale, random: &random) : []
             let distance = route.isEmpty ? Double.random(in: 2_000...3_500, using: &random) : length(of: route)
-            let speed: Double = switch kind {
+            let pace = Double.random(in: 0.9...1.1, using: &random)
+            let baseSpeed: Double = switch kind {
             case .run: 2.8
             case .hike: 1.15
             case .walk, .indoorWalk: 1.4
             }
+            let speed = baseSpeed * pace
             let stepsPerMeter = kind == .run ? 0.85 : 1.3
             context.insert(WorkoutRecord(start: start, duration: distance / speed, steps: Int(distance * stepsPerMeter),
                                          distance: distance,

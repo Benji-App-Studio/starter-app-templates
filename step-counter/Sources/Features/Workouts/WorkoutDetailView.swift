@@ -45,9 +45,12 @@ struct WorkoutDetailView: View {
                     }
                 }
                 if !isSummary {
-                    Button("Delete workout", role: .destructive) { confirmsDelete = true }
-                        .font(Theme.Typeface.callout.weight(.semibold))
-                        .frame(minHeight: Theme.Size.tap)
+                    Button(role: .destructive) { confirmsDelete = true } label: {
+                        Text("Delete workout")
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tap)
+                            .contentShape(.rect)
+                    }
+                    .font(Theme.Typeface.callout.weight(.semibold))
                 }
             }
             .padding(Theme.Spacing.gutter)

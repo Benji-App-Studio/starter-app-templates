@@ -46,6 +46,7 @@ struct InsightsChart: View {
             }
         }
         .frame(height: Theme.Size.chart)
+        .dynamicTypeSize(...Theme.TypeCap.chart)
         .accessibilityLabel("\(metric.title) chart")
         .accessibilityValue("Average \(metric.format(average))")
     }

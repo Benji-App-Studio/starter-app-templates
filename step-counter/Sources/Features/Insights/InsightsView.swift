@@ -19,9 +19,12 @@ struct InsightsView: View {
         let previous = range.interval(offset: offset - 1, calendar: calendar)
         let bars = bars(in: interval, index: index)
         let filled = bars.filter { $0.value > 0 }
-        let average = filled.isEmpty ? 0 : filled.map(\.value).reduce(0, +) / Double(filled.count)
         let total = metric.value(of: index.totals(from: interval.start, to: interval.end), profile: profile)
-        let before = metric.value(of: index.totals(from: previous.start, to: previous.end), profile: profile)
+        let headline = range == .day ? total : dailyAverage(interval: interval, index: index)
+        let average = range == .day
+            ? (filled.isEmpty ? 0 : filled.map(\.value).reduce(0, +) / Double(filled.count))
+            : headline
+        let comparison = comparison(interval: interval, previous: previous, index: index, headline: headline)
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
@@ -34,7 +37,6 @@ struct InsightsView: View {
 
                     VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                         pager(interval)
-                        let headline = range == .day ? total : dailyAverage(total, interval: interval, index: index)
                         ViewThatFits(in: .horizontal) {
                             HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.lg) { figures(total: total, average: headline) }
                             VStack(alignment: .leading, spacing: Theme.Spacing.sm) { figures(total: total, average: headline) }
@@ -51,7 +53,7 @@ struct InsightsView: View {
                     .card()
 
                     if !index.isEmpty {
-                        ComparisonCard(metric: metric, current: total, previous: before, unit: metric.unit(profile))
+                        ComparisonCard(metric: metric, comparison: comparison, unit: metric.unit(profile))
                         if range != .day {
                             AverageDayCard(hourly: index.averageDay(from: interval.start, to: interval.end))
                         }
@@ -162,9 +164,31 @@ struct InsightsView: View {
     }
 
     /// The metric over the period divided by the days that had steps.
-    private func dailyAverage(_ total: Double, interval: DateInterval, index: ActivityIndex) -> Double {
-        let active = index.totals(from: interval.start, to: interval.end).activeDays
-        return active > 0 ? total / Double(active) : 0
+    private func dailyAverage(interval: DateInterval, index: ActivityIndex) -> Double {
+        let totals = index.totals(from: interval.start, to: interval.end)
+        return totals.activeDays > 0 ? metric.value(of: totals, profile: profile) / Double(totals.activeDays) : 0
+    }
+
+    /// Like against like: a day against the day before up to the same hour while it is still today,
+    /// longer periods by their daily average, so a week that has only just started is fair to the last one.
+    private func comparison(interval: DateInterval, previous: DateInterval, index: ActivityIndex,
+                            headline: Double) -> PeriodComparison {
+        guard range == .day else {
+            return PeriodComparison(title: "Daily average against the \(range.noun) before", nowLabel: "This \(range.noun)",
+                                    beforeLabel: "Last \(range.noun)", now: headline,
+                                    before: dailyAverage(interval: previous, index: index))
+        }
+        let before = index.activity(on: previous.start)
+        let fullBefore = before.map { metric.value(of: $0, profile: profile) } ?? 0
+        guard offset == 0, let before, before.steps > 0 else {
+            return PeriodComparison(title: "Against the day before", nowLabel: "This day", beforeLabel: "Day before",
+                                    now: headline, before: fullBefore)
+        }
+        let hour = calendar.component(.hour, from: .now)
+        let soFar = before.hourly.prefix(hour + 1).reduce(0, +)
+        return PeriodComparison(title: "Against yesterday at this time", nowLabel: "Today so far",
+                                beforeLabel: "Yesterday by now", now: headline,
+                                before: fullBefore * Double(soFar) / Double(before.steps))
     }
 
     private func bars(in interval: DateInterval, index: ActivityIndex) -> [InsightsBar] {

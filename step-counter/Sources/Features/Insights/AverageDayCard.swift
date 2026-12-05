@@ -33,6 +33,7 @@ struct AverageDayCard: View {
             }
             .chartYAxis(.hidden)
             .frame(height: Theme.Size.chartCompact)
+            .dynamicTypeSize(...Theme.TypeCap.chart)
             .accessibilityLabel("Average steps by hour")
         }
         .card()

@@ -27,6 +27,7 @@ struct StepRing: View {
                 Text("Today")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
+                    .lineLimit(1)
                 Text(steps.formatted())
                     .font(Theme.Typeface.hero)
                     .monospacedDigit()
@@ -37,8 +38,11 @@ struct StepRing: View {
                 Text("of \(goal.formatted()) steps")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
             .padding(.horizontal, Theme.Size.ringLine + Theme.Spacing.md)
+            .dynamicTypeSize(...Theme.TypeCap.ring)
         }
         .frame(width: Theme.Size.ring, height: Theme.Size.ring)
         .accessibilityElement(children: .ignore)
