@@ -169,7 +169,7 @@ scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
 - `scripts/check.sh` passes with no warnings: Swift 6, MainActor default isolation, iOS 26.
 - Data: day logs (period days, symptoms, mood, water, body, workouts, notes) live in SwiftData, one
   record per day. Answers, settings and flags are in UserDefaults. Delete all data removes every
-  day log and turns reminders off, keeping your settings; Reset app (debug) also clears the
-  answers and returns to onboarding. The subscription is not touched.
+  day log, answer and setting, cancels reminders and returns to onboarding; the subscription is
+  kept. Reset app (debug) does the same and also clears the mock purchase.
 - Not taken from the reference: sign-in, partner sharing and invites, account deletion (there is no
   account), Apple Health sync, ads, and the reference's own articles and art.

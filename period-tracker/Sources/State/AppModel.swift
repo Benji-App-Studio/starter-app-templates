@@ -114,10 +114,11 @@ final class AppModel {
         presentedPaywall = entry
     }
 
-    /// Back to first launch. Used by the development row in Settings.
-    func reset() {
+    /// Back to first launch: answers, settings and routing. Delete all data keeps the subscription;
+    /// the development Reset also clears the mock purchase.
+    func reset(keepingSubscription: Bool = false) {
         answers = [:]
-        entitled = false
+        if !keepingSubscription { entitled = false }
         goal = .trackPeriod
         birthYear = Defaults.birthYear
         periodLength = Defaults.periodLength

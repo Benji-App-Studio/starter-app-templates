@@ -125,15 +125,11 @@ struct SettingsView: View {
                 Button("Delete everything", role: .destructive) {
                     DayLogs.deleteAll(in: context)
                     Reminders.cancelAll()
-                    model.periodReminder = false
-                    model.fertileReminder = false
-                    model.dailyLogReminder = false
                     deleted.toggle()
-                    notice = Notice(title: "All data deleted",
-                                    message: "Your logs are gone and reminders are off. Your settings stay as they were.")
+                    model.reset(keepingSubscription: true)
                 }
             } message: {
-                Text("Every period, symptom and note on this phone is removed. This can't be undone.")
+                Text("Every period, symptom, note and answer on this phone is removed and \(AppConfig.name) starts over. Your subscription stays. This can't be undone.")
             }
             .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
                 Button("Reset", role: .destructive) {

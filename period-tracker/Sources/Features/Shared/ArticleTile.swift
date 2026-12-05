@@ -21,6 +21,8 @@ struct ArticleTile: View {
         }
         .frame(width: width, height: width)
         .clipShape(.rect(cornerRadius: Theme.Radius.row))
+        // A fixed-size tile: past this size the title can't fit; VoiceOver reads it whole.
+        .dynamicTypeSize(...Theme.illustrationTypeLimit)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(article.title)
         .accessibilityAddTraits(.isButton)

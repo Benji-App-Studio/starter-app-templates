@@ -35,6 +35,8 @@ struct RoutineCard: View {
         .padding(Theme.Spacing.sm)
         .frame(width: Theme.Size.routineCard * 0.8, height: Theme.Size.routineCard)
         .background(routine.color, in: .rect(cornerRadius: Theme.Radius.row))
+        // A fixed-size tile: past this size the title can't fit; VoiceOver reads it whole.
+        .dynamicTypeSize(...Theme.illustrationTypeLimit)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(routine.title), \(routine.minutes) minutes")
         .accessibilityValue(isLocked ? "Needs Pro" : "")

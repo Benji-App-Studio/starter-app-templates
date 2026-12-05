@@ -7,6 +7,7 @@ struct TodayHero: View {
     let onEnd: () -> Void
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .largeTitle) private var heroSize = Theme.Size.heroNumber
 
     private var theme: HomeTheme { model.homeTheme }
@@ -43,7 +44,8 @@ struct TodayHero: View {
                     .frame(minHeight: Theme.Size.tapTarget)
                     .background(Theme.accent, in: .capsule)
                     .buttonStyle(PressStyle())
-                if let pose = model.buddy.pose {
+                // At the accessibility text sizes the button needs the whole width.
+                if let pose = model.buddy.pose, !typeSize.isAccessibilitySize {
                     Mascot(pose: pose, size: Theme.Size.buddy)
                         .frame(maxWidth: .infinity, alignment: .trailing)
                         .padding(.trailing, Theme.Spacing.md)
@@ -87,7 +89,7 @@ struct TodayHero: View {
         let today = math.info(for: .now)
         if today.isFertile || today.isOvulation {
             return HeroContent(kicker: "Fertile window", headline: today.isOvulation ? "Ovulation Day" : "Fertile Day",
-                               detail: today.chance.title, isAccent: true, buttonTitle: "Period starts")
+                               detail: today.isOvulation ? nil : ovulationLine, isAccent: true, buttonTitle: "Period starts")
         }
         guard let window = math.nextFertileWindow else { return nil }
         let days = DayKey.days(from: .now, to: window.lowerBound)
