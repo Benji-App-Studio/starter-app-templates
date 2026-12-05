@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Two pictures on top of each other with a handle to wipe between them. Only the strip around
-/// the handle drags, so the page still scrolls from the rest of the picture.
+/// Two pictures on top of each other with a handle to wipe between them. Only the handle drags,
+/// so the page still scrolls from anywhere else on the picture.
 struct CompareSlider: View {
     let before: Image
     let after: Image
@@ -10,7 +10,7 @@ struct CompareSlider: View {
 
     @State private var split = 0.5
 
-    /// Width of the draggable strip around the divider.
+    /// Side of the square around the handle that takes the drag.
     private static let grip: CGFloat = 56
     private static let space = "compare"
 
@@ -27,13 +27,13 @@ struct CompareSlider: View {
                     .foregroundStyle(Theme.accent)
                     .frame(width: 36, height: 36)
                     .background(Theme.onArt, in: .circle)
-                    .frame(width: Self.grip)
-                    .frame(maxHeight: .infinity)
+                    .frame(width: Self.grip, height: Self.grip)
                     .contentShape(.rect)
-                    .offset(x: width * split - Self.grip / 2)
                     .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.space)).onChanged { value in
                         split = min(0.95, max(0.05, value.location.x / max(width, 1)))
                     })
+                    .frame(maxHeight: .infinity)
+                    .offset(x: width * split - Self.grip / 2)
                 VStack {
                     Spacer()
                     HStack {

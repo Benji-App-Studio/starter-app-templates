@@ -1,12 +1,14 @@
+import SwiftData
 import SwiftUI
 
 /// The warm-up before iOS asks about notifications: two portraits a fortnight apart and why a
 /// reminder helps. Continue shows the system prompt and, when allowed, turns the reminder on
-/// with its default days and time; Not now moves on without asking.
+/// with its default days and time and gives its points; Not now moves on without asking.
 struct NotificationStep: View {
     let onNext: () -> Void
 
     @Environment(AppModel.self) private var model
+    @Environment(\.modelContext) private var context
     @State private var isAsking = false
 
     var body: some View {
@@ -53,6 +55,7 @@ struct NotificationStep: View {
             if await Reminders.requestPermission() == .granted {
                 model.reminderOn = true
                 await Reminders.schedule(days: model.reminderDays, minutes: model.reminderMinutes)
+                Journal.award(.reminder, in: context)
             }
             isAsking = false
             onNext()

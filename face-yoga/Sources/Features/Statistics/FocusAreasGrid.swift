@@ -32,7 +32,7 @@ struct FocusAreasGrid: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(area.title): \(stats.minutes(for: area)) minutes\(focus.contains(area) ? ", focus area" : "")")
+                .accessibilityLabel("\(area.title): \(stats.minutes(for: area)) \(stats.minutes(for: area) == 1 ? "minute" : "minutes")\(focus.contains(area) ? ", focus area" : "")")
             }
         }
         .card()

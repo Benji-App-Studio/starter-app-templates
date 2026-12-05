@@ -24,8 +24,8 @@ coach and all art are this template's own. No brand, logo, face or artwork from 
   "SAVE %"), "No payment now", "Try It Free" with a "3 days free trial" tag, the renewal line, and
   Restore, Terms and Privacy. After a purchase: "Subscribed Successfully".
 - **Set-up pages** after the paywall: a notification warm-up (Continue shows the system prompt
-  and, when allowed, turns the training reminder on with its default days and time; "Not now"
-  skips it), then a page that says where your data lives.
+  and, when allowed, turns the training reminder on with its default days and time and gives its
+  one-time points; "Not now" skips it), then a page that says where your data lives.
 - **Exercise tab**: "{name}'s Personal Program" with seven day chips and a paging row of day cards
   (the days that match your focus areas come first), Target Area Exercise, Mira's Courses, Gua Sha
   Massage, Most Popular Program, Skincare Courses, Recommended Activities, Recommended Recipes and
