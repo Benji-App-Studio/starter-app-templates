@@ -203,3 +203,133 @@ Since Dec 3 2026 each template is being rebuilt as a replica of one market app (
 - **Signature**: a focus session bakes cookies that buy furniture and looks for Pip in the Shop.
 - **Onboarding**: a 16-beat story; Pip's line types on.
 - **Tempo**: zero-bounce springs and `.smooth`, 0.28–0.5 s; cards drop 28 pt and fade; Pip breathes slowly; Reduce Motion = no loops, no typing, fades only.
+
+
+### Wave 2: new templates (Dec 2026)
+
+Each is a new folder built from `base/` as a replica of one market app, fully offline.
+
+### Petalday — period tracker (`period-tracker`, target `Petalday`) — replica of Period Tracker Period Calendar
+- **World**: a blush-pink, calm cycle diary with a petal buddy (Posy) who sits beside the countdown. **Character**: soft, reassuring, private ("everything stays on this phone").
+- **Type**: New York (system serif, bold) for the countdown, the paywall headline and article titles; SF Rounded for everything else. Calendar cells, rings and the tab plus cap at accessibility1.
+- **Palette**: blush page `#FFF7F8`, white cards, ink `#22161C`, muted `#6E5F67`, rose accent `#E0567A` (actions, periods, selection), violet `#6F5CC4` (secondary actions, selected calendar day), indigo `#2E2366` (countdown). Phases: follicular grey `#B3A6AD`, fertile `#F2A65A`, ovulation `#E0762A`, luteal teal `#3FA79C`. Dark: `#140F16` / `#221A25`, rose `#F07C9A`, violet `#A797F2`. Three home themes tint Today's top half: Blossom (pink), Meadow (sky over butter), Dusk (indigo).
+- **Surfaces**: white rounded cards (24 pt), 16 pt rows, capsule buttons, soft accent washes behind selected chips and rows; the Today hero sits on the home-theme colour with a carousel of cards below.
+- **Navigation**: `Tab` API — Today, Calendar, a centre + (opens the day editor sheet and returns to the previous tab), Self Care, Mine; Settings from a gear on Today and Mine. Routines are pushed; articles (paged, with "Was it helpful?") and the routine player are full-screen covers; the paywall from a locked feature is a sheet with its reason.
+- **Signature**: the hero — fertility chance line, "Next period · 10 Days Left" in big serif, the Period starts / Period ends button with Posy beside it; the calendar's outlined predicted days, filled logged days, orange fertile window and deeper ovulation dot; the one-tap period month picker that fills the usual length.
+- **Onboarding**: 22 steps in the reference's order — splash, welcome, goal, birth year, regularity, unexpected bleeding, notification warm-up, cramps → pain relief, PMS multi-select, birth control, "We can help", a four-stage loader, ready, home theme, buddy, Today display toggles, the paywall, then period length, cycle length, last period and earlier periods. No sign-in or partner steps.
+- **Paywall**: soft (close X) — three reviews, two proof points, "7-DAY FREE TRIAL", "First week free, then $39.99/year", "Let's start" with "No payment now", Restore and Terms. Pro unlocks the other routines and the report export; tracking and predictions stay free.
+- **Tempo**: `.smooth` only, 0.15–0.35 s, no bounce; numbers roll, rings and bars fill, steps slide and fade; Reduce Motion gives fades.
+
+### Nestling — baby and postpartum tracker (`baby-tracker`, target `Nestling`)
+- **Reference**: a screen-by-screen replica of Nara Baby & Pregnancy Tracker's flow, layouts and soft trial, with our own name, art (Sume, nano-banana-pro), copy and colours. None of its brand, sun logo or art. Accounts, family sharing, sync, Watch, Siri, Live Activities, WHO percentiles and the founder photo are dropped (offline only).
+- **World**: a warm oat-paper nursery notebook: a hand-drawn twig nest with one speckled egg as the mark, and ink-and-pastel icons (plum-navy brush outline, butter, coral, sage, sky, lilac, oat fills) for every activity, food, mood and diaper. **Character**: calm, practical, kind at 3 am.
+- **Type**: SF Pro serif design (`.serif`, semibold) for titles, card titles, timers and metrics; SF for body, labels and captions; monospaced digits for every timer and amount.
+- **Palette**: oat `#F6F0E6` background, `#FFFDF9` cards, ink `#2B2440`, deep teal accent `#2E5E5A` for actions and selection, apricot `#D96D40` for the trial, running timers and the final Start Now; a soft tint per card (feed butter, pump rose, diaper oat, sleep sky, routine lilac, firsts mint, growth sage, health lilac). Dark: `#16131A` / `#221E27`, accent `#8CC5BD`, apricot `#F09A72`.
+- **Surfaces**: dashboard cards (22 pt) with a tinted header strip, art icon, serif title and a round + (a lock after the trial); white form groups (14 pt) with hairlines in every log sheet; round choice circles with art; an apricot strip for running timers and the trial banner.
+- **Navigation**: `TabView` — Activity, History, Trends, Guides, Account — each with its own stack. Profiles (each baby and You) switch from the Activity header menu; every log is one sheet with a tinted header, its form, notes, photo and delete; reminders from the bell; plans as a closable sheet.
+- **Signature**: one `LogEntry` model behind twenty log kinds; breast and pump timers per side that keep running across relaunch with a "timer still running" local notification; a 24-hour × 7-day History grid; Trends with change badges and Calendar/Graph/Entries detail; growth chart and CDC milestones; feed, pump and nap reminders built from the last session.
+- **Onboarding**: Nara's order with the account folded into a local profile: welcome, "Is your baby here yet?", about you (name and relationship sheet), tell us about your baby (Add Another Baby), 13 baby activity switches, "Track postpartum health for yourself?" (No skips the next page; Back follows the same path), 7 parent switches, notification warm-up, and the "Welcome to the nest, {name}" letter. Progress bar across the questions.
+- **Paywall**: soft: a local 7-day trial starts on the first save ("Your free trial has started"); a days-left banner opens the trial details; after the trial the app is read-only and every locked + opens a closable plans sheet (weekly, or yearly with a trial).
+- **Tempo**: `.smooth` 0.18–0.7 s; steps rise 10 pt as they fade; card rows grow down; numbers tick with numeric transitions; charts and grids grow once; only a running timer's dot and the sleep stars loop; fades and no loops under Reduce Motion.
+
+### Stridely — step counter (`step-counter`, target `Stridely`)
+- **World**: a sunrise walk. Warm paper, an orange accent and a mint for "done". Pip is a small orange pebble in a mint sweatband who waves you in, walks with you and holds up a trophy. Built screen by screen on a top pedometer app's flow, in our own look and art. **Character**: encouraging, data-first, never preachy.
+- **Type**: SF Rounded for titles, figures and labels, with monospaced digits that roll (`.numericText()`). SF for body copy. All Dynamic Type except the 56 pt ring number and the workout countdown and clock.
+- **Palette**:
+  - Paper `#F6F4F0`, surface `#FFFFFF`, raised `#EFECE6`, ink `#1A1C24`, secondary `#5B5F6C`.
+  - Dark: background `#0E1018`, surface `#191C26`, raised `#232735`, ink `#EEF0F5`.
+  - Accent orange `#E8622A` light and `#FF8A4C` dark (xcconfig), with a soft orange `#FCE7DB` / `#3A2318`.
+  - Mint `#1C9A83` / `#4FD1B5` for goals met and challenges.
+  - Metric colours: calories rose `#D8435F`, distance blue `#2D74D6`, floors violet `#7B52D6`, weight green `#2E8C5A`.
+  - Award tiers: bronze, silver, gold `#D39A12`, mint.
+- **Surfaces**: flat cards with a 20 pt radius and no shadows. Capsule primary buttons, 56 pt tall. Option rows press to 0.97 and take an orange border and check when picked. Award badges are softened hexagons.
+- **Navigation**:
+  - The root goes onboarding → hard paywall → app, persisted in `AppModel`.
+  - `TabView`: Today · Insights · Workouts · Awards.
+  - Settings, Goals and Log weight are sheets. Weight, Challenges and workout detail push.
+  - Start workout is a setup sheet, then a full-screen live cover.
+- **Signature**: the 232 pt step ring on Today, which fills as you walk, plus a week strip of goal bars. Insights covers any metric at D/W/M/Y with average and goal rules, the period before, your average day by hour and all-time records.
+- **Onboarding**: 9 steps with dashes:
+  1. Welcome on the trail hero.
+  2. Name and avatar colour.
+  3. Motion permission.
+  4. Body (height, weight, sex, birth year).
+  5. Main goal.
+  6. Step goal, suggested from the goal and recent steps, with a custom stepper.
+  7. Daily reminder with a real notification prompt.
+  8. Apple Health, read-only.
+  9. "You're all set" with confetti.
+- **Paywall**: hard. Hero, six real benefits, yearly with a 7-day trial and a "Save x%" badge computed from prices, monthly, a privacy promise card with Pip, and restore, terms and privacy.
+- **Art**: original Sume illustration (Nano Banana Pro plus background removal): a character sheet, Pip waving, walking, with a trophy, resting and with a flag, a clay sunrise trail hero, and the icon. Rings, charts, hexagons, BMI scale and confetti are drawn in SwiftUI.
+- **Tempo**:
+  - `.smooth` at 0.15 s for presses and selection, 0.3 s for steps and 0.35 s for the root and charts. Fills (ring, meters) take 0.45 s.
+  - Pip breathes over 2.4 s on waiting screens.
+  - Under Reduce Motion everything crossfades or shows complete.
+  - Haptics: selection on every pick and period change, light taps per onboarding step, medium on workout start, pause and resume. Success on goal reached, workout saved, challenge joined, earned award and purchase. Warning before deletes.
+
+### Goodpup — dog training (`dog-training`, target `Goodpup`) — replica of Woofz
+- **World**: a sunny living room with a new puppy. A short quiz about your dog builds a daily path of written lessons; a clicker, a command trainer, walks, a care calendar and calming sounds cover the rest of the day. Biscuit, a cream puppy in a mint bandana, appears in a fitting pose on every screen. Built screen by screen on a top dog-training app's flow, in our own look, words and art. **Character**: warm, encouraging, practical.
+- **Type**: SF Rounded, bold for titles and every number (monospaced digits, `.numericText()` rolls on counts, clocks and walk totals). All Dynamic Type; dense cards (level card, stat tiles, plan grid, clicker) cap at `Theme.denseTypeLimit`.
+- **Palette**: light cream page `#FBF6EE`, white cards, well `#F3ECE1`, ink `#2A211A`, muted `#6E6258`; dark warm brown `#17130F` / `#231D18`. Accent coral-rust `#C4552B` light / `#F08A5D` dark (xcconfig) for actions and progress, white text on it in light, near-black in dark. Mint `#2E8A66` / `#6FD3AE` (Biscuit's bandana) for done and calm states, caramel `#D48A36` / `#E9A85E` for rewards, levels and Pro, sky for info, red for deletes. Onboarding sections each keep one colour on the three-part progress bar.
+- **Surfaces**: white cards with 24 pt corners, rows 16 pt, no shadows; one full-width primary capsule pinned at the same height on every onboarding, paywall and lesson page; option rows that fill and show a mint check when picked; every tappable surface dims and scales to 0.97 when pressed (dim only under Reduce Motion).
+- **Navigation**: root stages onboarding → soft paywall → app, persisted in `AppModel`. `TabView` My plan · Explore · Wellbeing · Walks (Walks replaces the reference's chat tab). The dog's profile (info, passport, moments, settings) is a full-screen cover from the avatar on every tab; the clicker, command trainer, calendar and lesson reader are full-screen covers; the in-app paywall and editors are sheets.
+- **Signature**: today's plan as a winding path of lesson nodes under a level card; a full-screen clicker with its own click sound and a heavy haptic per click; live walks drawn on a MapKit map with a route that only grows on real movement.
+- **Onboarding**: 14 pages in the reference's order: welcome; Dog's personality (girl or boy cards, age, searchable breed list, name, shelter); "in good company"; Command skills (two chip pages of commands the dog knows, which start as mastered); "learn a little every day" curve; Training goals (behaviours, minutes a day that set plan steps a day); "almost ready"; a four-line loader that stops once for the dog's role in a sheet. `{name}` fills in from the name step on.
+- **Paywall**: soft. Before/after art, "{name}'s training plan is ready", four plans in a two-by-two grid with a per-day price (1 week with a 3-day trial and FREE TRIAL tag, 3 months BEST VALUE, 6 months, 1 year), then a trial reminder setup page. The X opens the app on the free plan; locked lessons open the plans as a sheet.
+- **Art**: original Sume illustration (Nano Banana Pro from one character sheet, then background removal): Biscuit in 33 poses (one per command, problem behaviour, care moment and celebration) and the app icon. Path, curve, rings and maps are drawn in SwiftUI and MapKit.
+- **Tempo**: `.smooth` 0.12–0.35 s for presses, picks, steps and page turns; bars, page dots and the trainer ring fill in 0.25–0.35 s; the loader fills each line over 1.5 s; confetti falls once in 2.6 s on a finished lesson or commitment. Biscuit breathes slowly on the welcome page and the playing-sound symbol pulses; both stop under Reduce Motion, where steps crossfade and fills snap. Haptics: selection on every pick, tab and page turn; light on Continue, reps and deletes; medium on walk start and each pledge; heavy on each click; success on lesson done, goal reached, walk saved, purchase; warning on locked nodes and reset.
+
+### Dayline — daily planner (`daily-planner`, target `Dayline`)
+- **World**: a calm, colourful day on one line. Tasks sit on a dashed timeline as round icons in their own colour. The free time between them is named ("A window: 2h 15m of potential"). A "now" marker counts down to what's next. To-dos without a time wait in the Inbox. Lumi, a small sun creature with a periwinkle scarf, appears in onboarding and empty states. Built screen by screen on a top visual daily-planner app's flow, in our own look and art. **Character**: gentle, tidy, encouraging, never busy.
+- **Type**: SF Rounded bold for titles and the month header, with the year or one key word in the app colour (`HighlightTitle`). Body text uses SF. The time column and countdowns use monospaced digits with `.numericText()`. All text supports Dynamic Type. Dense rows (week strip, time column, chips) cap at `Theme.denseTypeLimit`.
+- **Palette**:
+  - Light: background `#F7F6FB`, surface `#FFFFFF`, sunk `#EFEEF6`, ink `#1D1E33`, secondary `#5D5F7A`, muted `#8E90A8`.
+  - Dark: background `#121320`, surface `#1C1D2C`, sunk `#262739`, ink `#EDEDF7`.
+  - Accent: indigo `#4C5FD5` light / `#8C9BF5` dark (xcconfig).
+  - Task colours, light/dark: coral `#EE7768`/`#F4907F`, apricot `#F29A4E`/`#F6AE6D`, butter `#DDAA1F`/`#EDC24A`, sage `#5DAE73`/`#7CC490`, indigo (the accent), teal `#23938F`/`#4CB8B2`, plum `#9A56B5`/`#B57ECB`.
+  - App colour: the user picks one of the task colours, and it tints the whole app.
+  - Night steps: gradient `#23285E` → `#5B66B8`, button `#3A438F`. Dawn steps: `#FFF7EC` → `#FFD9B8`.
+- **Surfaces**:
+  - Cards: 20 pt radius, no shadows. The one exception is the floating + button, which has a soft shadow.
+  - Task rows: a 48 pt icon disc with a dashed connector, the time range above the title, a checklist count, and a completion ring in the task colour. Done tasks fade and strike through.
+  - Sheets: grabber, title in the app colour, one primary button.
+  - Settings rows: rounded icon tiles in the task colours.
+- **Navigation**:
+  - Root stages onboarding → soft paywall → app, persisted in `AppModel`.
+  - Tabs: Inbox · Timeline · Settings, with the + button floating over Inbox and Timeline.
+  - The task card, task sheet, paywall, all-plans, icon picker and duration picker are sheets.
+  - Settings pushes Notifications & Alerts, Customization, Advanced and Subscription.
+- **Signature**: the timeline itself. Gaps are named and offer Add Task, the "now" row counts down, and a quarter-hour time wheel shows the chosen row as a pill in the task colour ("7:45–8:00 AM").
+- **Onboarding**: 11 steps in one shell with a progress bar.
+  - Welcome desk art, then "A Timeline of your day" (a drawn mini timeline), then "Dayline helps you…" with three sticky notes, then "Let's plan your first day".
+  - Wake time on a dawn gradient and bedtime on a night sky. Both use time wheels, with ⁺¹ marking times past midnight.
+  - The first task: suggestions that guess an icon, then time, duration and colour. The colour step offers "Set as default" for the app colour.
+  - A summary, then a notification pre-prompt before the system prompt.
+  - The answers become a real first plan.
+- **Paywall**: soft.
+  - The screen shows a Free vs Pro feature table and a three-step trial timeline, with the 3-day yearly trial selected by default. "All plans" adds monthly and lifetime.
+  - The X opens the app on the free plan.
+  - Locked items (repeat, custom alerts, icons after the first 24) open the paywall as a sheet.
+  - A purchase leads to a Pro welcome with Lumi cheering and an optional trial-ending reminder.
+- **Art**: original Sume illustration in soft gouache and coloured pencil (Nano Banana Pro + background removal):
+  - Lumi in five poses: plan, wake, sleep, cheer, wave.
+  - The welcome desk, three sticky notes, the Pro rosette, and the app icon (a cream timeline with sun, mint and moon nodes on indigo).
+  - The timeline, rings, connectors and the intro mini timeline are drawn in SwiftUI.
+- **Tempo**:
+  - Durations: `.smooth` only. 0.18 s for presses and selection, 0.3 s for steps, days and checks, 0.35 s for bars, 0.4 s for root changes.
+  - Movement: days and weeks slide in from the side they lie on, timeline rows fade and rise 8 pt, trial steps stagger by 80 ms, and countdowns roll.
+  - Loops: the only one is Lumi's 2.6 s breathe. Under Reduce Motion everything becomes a fade.
+  - Haptics: selection on every pick, wheel row, tab and day. Light impact on add. Success on complete, save, plan and purchase. Warning before deletes and on locked icons.
+
+### Recallo — flashcards (`flashcards`, target `Recallo`)
+- **World**: a calm study desk in violet and peach. Soft clay objects (a fanned card pair with a loop arrow, a flame, a trophy, food and science deck covers) sit on a cool violet-tinted paper. Built screen by screen on a top flashcards app's flow (Noji), without its AI decks, community decks or account. **Character**: encouraging and quiet; numbers and progress do the talking.
+- **Type**: SF Rounded bold for display and titles, heavy rounded for big numbers (cards for today, streak, stats) with `.numericText()` rolls; system body. Card text uses the deck's chosen design (system, rounded, serif, mono) at 18–44 pt. All Dynamic Type.
+- **Palette**: background `#F6F5FB` / `#111017`, surface `#FFFFFF` / `#1C1B24`, raised `#F0EEF8` / `#262531`, ink `#17161F` / `#EEEDF5`, secondary `#5E5C6B` / `#A9A7B8`. Accent violet `#6C4CF1` / `#9B85FF` (xcconfig), accent soft `#EEEAFE` / `#2A2540` for selected rows. Got it / mastered green `#1C9A6B` / `#3CCB93`, Not quite / learning amber `#D98A12` / `#F5B44A`, danger `#D64545`, peach `#FFB38A` for streak days. An inverse capsule (`#1E1C2A` / `#F1F0F7`) for "Add cards" and toasts.
+- **Surfaces**: 12 pt controls, 20 pt cards, 28 pt flashcards with a soft shadow; selected rows get the soft accent fill and a 2 pt accent border; grade buttons are tinted panels in amber and green.
+- **Navigation**: root stages onboarding → soft paywall (once) → app in `AppModel`. `TabView` Home · Library · Settings. Home pushes folders, decks, the archive and Activity through a `Router` path; study is a full-screen cover; add cards, deck settings, sort, filter, algorithm, move and the paywall are sheets.
+- **Signature**: the study card (front, then the answer below a divider) with "Not quite N | Got it N" showing the real next gap from the SM-2 scheduler; the repetition curve in onboarding is computed by that same scheduler (1d, 6d, 15d, 38d, 94d).
+- **Onboarding**: 19 steps on the languages branch, 16 otherwise: splash, welcome with honest badges (offline, spaced repetition, private), goal, languages, level, focus, "here to help", make a first card from a word (saved to My first deck, flips, speaks), starter deck checklist (really added), pace arithmetic, three yes/no memory habits, repetition curve, Ebbinghaus 1885 forgetting curve, "0 sign-ups" privacy, notification warm-up then the real prompt, three-bar loader.
+- **Paywall**: soft. X and Restore on top, the mark, "Recallo Premium", five one-line benefits, Monthly / Annual with a 3-day trial (preselected, savings computed) / Lifetime, "Cancel anytime". The X opens the free app; every Pro lock opens it as a sheet.
+- **Art**: original Sume clay illustration (Nano Banana Pro, background removed with RMBG): app icon, brand mark, welcome globe with orbiting cards, help scene, painterly rainbow, suitcase, nine UI objects (flame, trophy, archive, badge, cap, bell, card stack, bulb, lock) and nine deck covers (paella, croissant, pretzel, espresso, onigiri, pastel de nata, globe, flask, brain).
+- **Tempo**: `.smooth` 0.18 s for selection, 0.3 s for steps and reveals, 0.35 s for the root crossfade and fills; `spring(0.35, bounce 0)` for the 3D card flip and the next study card sliding in. No loops. Reduce Motion turns flips and slides into crossfades. Haptics: selection on picks and flips, light impact on reveal, success on Got it / warning on Not quite, success on completion, the streak and saved cards.
+
