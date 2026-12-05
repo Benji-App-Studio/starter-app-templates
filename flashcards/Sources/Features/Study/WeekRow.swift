@@ -3,6 +3,8 @@ import SwiftUI
 /// This week, Monday to Sunday, with a mark on days that had reviews.
 struct WeekRow: View {
     let streak: Streak
+    var revealed = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var days: [Date] {
         var calendar = Calendar.current
@@ -13,8 +15,8 @@ struct WeekRow: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.xs) {
-            ForEach(days, id: \.self) { day in
-                let active = streak.isActive(day)
+            ForEach(Array(days.enumerated()), id: \.element) { offset, day in
+                let active = streak.isActive(day) && revealed
                 let isToday = Calendar.current.isDateInToday(day)
                 VStack(spacing: Theme.Spacing.xxs) {
                     Text(day.formatted(.dateTime.weekday(.narrow)))
@@ -28,10 +30,11 @@ struct WeekRow: View {
                         }
                     }
                     .frame(width: 32, height: 32)
+                    .animation(Motion.quick.delay(reduceMotion ? 0 : 0.3 + Double(offset) * 0.06), value: revealed)
                 }
                 .frame(maxWidth: .infinity)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(day.formatted(.dateTime.weekday(.wide))), \(active ? "studied" : "no study")")
+                .accessibilityLabel("\(day.formatted(.dateTime.weekday(.wide))), \(streak.isActive(day) ? "studied" : "no study")")
             }
         }
     }

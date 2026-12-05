@@ -8,6 +8,7 @@ struct LibraryDeckPreview: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
     @Environment(Speaker.self) private var speaker
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let deck: StarterDeck
     let isAdded: Bool
     let onAdded: (Deck) -> Void
@@ -47,8 +48,15 @@ struct LibraryDeckPreview: View {
                             .frame(width: Theme.Size.tap, height: Theme.Size.tap)
                         }
                         Button(action: advance) {
-                            FlashcardFace(text: showsBack ? card.back : card.front,
-                                          caption: showsBack ? "Back" : "Front", minHeight: 220)
+                            ZStack {
+                            FlipCard(flipped: showsBack) {
+                                FlashcardFace(text: card.front, caption: "Front", minHeight: 220)
+                            } back: {
+                                FlashcardFace(text: card.back, caption: "Back", minHeight: 220)
+                            }
+                            .id(index)
+                            .transition(Motion.cardAdvance(reduceMotion: reduceMotion))
+                            }
                         }
                         .buttonStyle(PressStyle())
                         .accessibilityHint("Shows the other side, then the next card")
@@ -92,15 +100,16 @@ struct LibraryDeckPreview: View {
                     .padding(.vertical, Theme.Spacing.sm)
                     .background(Theme.background)
             }
-            .animation(Motion.quick, value: showsBack)
-            .animation(Motion.quick, value: index)
+            .animation(Motion.flip, value: index)
             .haptic(.selection, trigger: showsBack)
         }
     }
 
     private func advance() {
         if showsBack {
-            showsBack = false
+            var instant = Transaction()
+            instant.disablesAnimations = true
+            withTransaction(instant) { showsBack = false }
             index = (index + 1) % deck.cards.count
         } else {
             showsBack = true

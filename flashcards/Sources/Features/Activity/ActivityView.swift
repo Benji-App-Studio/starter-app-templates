@@ -61,7 +61,7 @@ struct ActivityView: View {
                     .trim(from: 0, to: progress)
                     .stroke(Theme.success, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                     .rotationEffect(.degrees(-90))
-                    .animation(Motion.step, value: progress)
+                    .animation(Motion.fill, value: progress)
                 Text("\(todayCount)")
                     .font(Theme.Typeface.headline)
                     .monospacedDigit()

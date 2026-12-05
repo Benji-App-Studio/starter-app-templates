@@ -47,9 +47,11 @@ struct AddCardsView: View {
                             }
                         }
                         Button { previewBack.toggle() } label: {
-                            FlashcardFace(text: previewBack ? back : front,
-                                          caption: previewBack ? "Back" : "Front",
-                                          appearance: CardAppearance(deck: deck), minHeight: 180)
+                            FlipCard(flipped: previewBack) {
+                                FlashcardFace(text: front, caption: "Front", appearance: CardAppearance(deck: deck), minHeight: 180)
+                            } back: {
+                                FlashcardFace(text: back, caption: "Back", appearance: CardAppearance(deck: deck), minHeight: 180)
+                            }
                         }
                         .buttonStyle(PressStyle())
                         .accessibilityHint("Shows the other side")
@@ -72,7 +74,7 @@ struct AddCardsView: View {
             .onAppear { field = .front }
             .toast($toast)
             .animation(Motion.step, value: canSave)
-            .animation(Motion.quick, value: previewBack)
+            .haptic(.selection, trigger: previewBack)
         }
     }
 

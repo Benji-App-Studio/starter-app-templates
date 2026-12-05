@@ -14,7 +14,7 @@ struct OnboardingHeader: View {
                 .contentShape(.rect)
             ProgressView(value: progress)
                 .tint(Theme.accent)
-                .animation(Motion.step, value: progress)
+                .animation(Motion.fill, value: progress)
                 .accessibilityLabel("Onboarding progress")
             Color.clear.frame(width: Theme.Size.tap, height: Theme.Size.tap)
         }

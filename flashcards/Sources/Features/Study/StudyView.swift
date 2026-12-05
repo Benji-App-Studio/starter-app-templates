@@ -16,6 +16,8 @@ struct StudyView: View {
     @State private var typed = ""
     @State private var editing: Card?
     @State private var moving: Card?
+    @State private var gradedCount = 0
+    @State private var lastGrade: Grade = .gotIt
     @State private var toast: ToastMessage?
 
     init(deck: Deck, cards: [Card]) {
@@ -47,6 +49,8 @@ struct StudyView: View {
         .sheet(item: $moving, onDismiss: dropMovedCard) { MoveCardSheet(card: $0, from: deck) }
         .toast($toast)
         .haptic(.impact(weight: .light), trigger: session.revealed) { _, new in new }
+        .haptic(.success, trigger: gradedCount) { _, _ in lastGrade == .gotIt }
+        .haptic(.warning, trigger: gradedCount) { _, _ in lastGrade == .notQuite }
         .haptic(.success, trigger: phase) { _, new in new == .complete }
         .onDisappear { speaker.stop() }
     }
@@ -56,18 +60,21 @@ struct StudyView: View {
             topBar
             ProgressView(value: session.progress)
                 .tint(Theme.success)
-                .animation(Motion.step, value: session.progress)
+                .animation(Motion.fill, value: session.progress)
                 .accessibilityLabel("Progress")
             if let card = session.current {
                 ScrollView {
                     VStack(spacing: Theme.Spacing.md) {
-                        Button { reveal() } label: {
-                            StudyCard(card: card, appearance: CardAppearance(deck: deck),
-                                      revealed: session.revealed) { speak(card) }
+                        ZStack {
+                            Button { reveal() } label: {
+                                StudyCard(card: card, appearance: CardAppearance(deck: deck),
+                                          revealed: session.revealed) { speak(card) }
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(session.revealed)
+                            .id(card.id)
+                            .transition(Motion.cardAdvance(reduceMotion: reduceMotion))
                         }
-                        .buttonStyle(.plain)
-                        .disabled(session.revealed)
-                        .id(card.id)
                         .accessibilityHint(session.revealed ? "" : "Shows the answer")
                         if typing {
                             TypeAnswerField(text: $typed, answer: card.back, revealed: session.revealed, onCheck: reveal)
@@ -78,6 +85,7 @@ struct StudyView: View {
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollDismissesKeyboard(.interactively)
                 .animation(Motion.step, value: session.revealed)
+                .animation(Motion.flip, value: session.current?.id)
                 bottomBar
             }
         }
@@ -175,6 +183,8 @@ struct StudyView: View {
     }
 
     private func grade(_ grade: Grade) {
+        lastGrade = grade
+        gradedCount += 1
         session.answer(grade, in: context)
         typed = ""
         if session.isFinished { complete() }

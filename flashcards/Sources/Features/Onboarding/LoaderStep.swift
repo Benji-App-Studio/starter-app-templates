@@ -44,7 +44,7 @@ struct LoaderStep: View {
         .task {
             for index in rows.indices {
                 try? await Task.sleep(for: .milliseconds(reduceMotion ? 300 : 800))
-                withAnimation(Motion.step) { filled = index + 1 }
+                withAnimation(Motion.fill) { filled = index + 1 }
             }
             try? await Task.sleep(for: .milliseconds(400))
             finish()

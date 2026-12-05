@@ -21,8 +21,11 @@ struct MakeCardStep: View {
             if made {
                 VStack(spacing: Theme.Spacing.sm) {
                     Button { showsBack.toggle() } label: {
-                        FlashcardFace(text: showsBack ? back : front, caption: showsBack ? "Back" : "Front",
-                                      art: picture && !showsBack ? "art-rainbow" : nil, minHeight: 320)
+                        FlipCard(flipped: showsBack) {
+                            FlashcardFace(text: front, caption: "Front", art: picture ? "art-rainbow" : nil, minHeight: 320)
+                        } back: {
+                            FlashcardFace(text: back, caption: "Back", minHeight: 320)
+                        }
                     }
                     .buttonStyle(PressStyle())
                     if pronunciation {
@@ -70,7 +73,7 @@ struct MakeCardStep: View {
             }
         }
         .animation(Motion.step, value: made)
-        .animation(Motion.quick, value: showsBack)
+        .haptic(.selection, trigger: showsBack)
         .haptic(.success, trigger: made) { _, new in new }
     }
 

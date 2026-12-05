@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct SessionCompleteView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown = false
     let learned: Int
     let remaining: Int
     let canContinue: Bool
@@ -10,11 +12,16 @@ struct SessionCompleteView: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.lg) {
             Spacer()
-            Image("art-badge")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 140, height: 140)
-                .accessibilityHidden(true)
+            ZStack {
+                if shown {
+                    Image("art-badge")
+                        .resizable()
+                        .scaledToFit()
+                        .transition(Motion.pop(reduceMotion: reduceMotion))
+                }
+            }
+            .frame(width: 140, height: 140)
+            .accessibilityHidden(true)
             VStack(spacing: Theme.Spacing.xs) {
                 Text("Nice work.")
                     .font(Theme.Typeface.display)
@@ -38,6 +45,7 @@ struct SessionCompleteView: View {
             }
         }
         .padding(Theme.Spacing.gutter)
+        .onAppear { withAnimation(Motion.flip) { shown = true } }
     }
 
     private var message: String {
