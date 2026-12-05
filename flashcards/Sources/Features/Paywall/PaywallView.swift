@@ -42,12 +42,12 @@ private struct CustomPaywall: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.xl) {
+            VStack(spacing: Theme.Spacing.lg) {
                 VStack(spacing: Theme.Spacing.xs) {
                     Image("art-mark")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 120, height: 120)
+                        .frame(width: 72, height: 72)
                         .accessibilityHidden(true)
                     Text("\(AppConfig.name) \(PaywallConfig.headline)")
                         .font(Theme.Typeface.display)
@@ -55,21 +55,19 @@ private struct CustomPaywall: View {
                         .multilineTextAlignment(.center)
                 }
 
-                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     ForEach(PaywallConfig.benefits) { benefit in
-                        HStack(alignment: .top, spacing: Theme.Spacing.sm) {
+                        HStack(spacing: Theme.Spacing.sm) {
                             Image(systemName: benefit.symbol)
-                                .font(.body.weight(.semibold))
+                                .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(Theme.accent)
-                                .frame(width: 36, height: 36)
-                                .background(Theme.accentSoft, in: .rect(cornerRadius: 10))
+                                .frame(width: 32, height: 32)
+                                .background(Theme.accentSoft, in: .rect(cornerRadius: 8))
                                 .accessibilityHidden(true)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(benefit.title).font(Theme.Typeface.headline)
-                                Text(benefit.detail).font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
-                            }
-                            .foregroundStyle(Theme.ink)
-                            .accessibilityElement(children: .combine)
+                            Text(benefit.title)
+                                .font(Theme.Typeface.headline)
+                                .foregroundStyle(Theme.ink)
+                                .accessibilityHint(benefit.detail)
                         }
                     }
                 }
@@ -129,17 +127,16 @@ private struct CustomPaywall: View {
                         }
                     }
                 }
-                Text(PaywallConfig.footnote)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
-                    .multilineTextAlignment(.center)
-                HStack(spacing: Theme.Spacing.lg) {
+                HStack(spacing: Theme.Spacing.md) {
+                    Text(PaywallConfig.footnote)
+                        .foregroundStyle(Theme.muted)
                     Button("Terms") { openURL(AppConfig.termsURL) }
+                        .frame(minHeight: Theme.Size.tap)
                     Button("Privacy") { openURL(AppConfig.privacyURL) }
+                        .frame(minHeight: Theme.Size.tap)
                 }
                 .font(Theme.Typeface.caption.weight(.medium))
                 .foregroundStyle(Theme.secondary)
-                .frame(minHeight: Theme.Size.tap)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.sm)

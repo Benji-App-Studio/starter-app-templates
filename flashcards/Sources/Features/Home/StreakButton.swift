@@ -21,6 +21,6 @@ struct StreakButton: View {
             }
             .frame(minWidth: Theme.Size.tap, minHeight: Theme.Size.tap)
         }
-        .accessibilityLabel("Streak: \(streak) days. Open activity")
+        .accessibilityLabel("Streak: \(streak == 1 ? "1 day" : "\(streak) days"). Open activity")
     }
 }

@@ -12,9 +12,11 @@ struct FlipCard<Front: View, Back: View>: View {
             front
                 .opacity(flipped ? 0 : 1)
                 .rotation3DEffect(.degrees(reduceMotion ? 0 : (flipped ? 180 : 0)), axis: (x: 0, y: 1, z: 0), perspective: 0.6)
+                .accessibilityHidden(flipped)
             back
                 .opacity(flipped ? 1 : 0)
                 .rotation3DEffect(.degrees(reduceMotion ? 0 : (flipped ? 0 : -180)), axis: (x: 0, y: 1, z: 0), perspective: 0.6)
+                .accessibilityHidden(!flipped)
         }
         .animation(reduceMotion ? Motion.step : Motion.flip, value: flipped)
         .accessibilityElement(children: .contain)

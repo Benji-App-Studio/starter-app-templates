@@ -18,5 +18,5 @@ enum PaywallConfig {
         PlanConfig(id: .lifetime, packageID: "$rc_lifetime", title: "Lifetime", period: "", mockPrice: 74.99),
     ]
     static let defaultPlan: PlanID = .yearly
-    static let footnote = "Cancel anytime on the App Store. Payment is charged to your Apple ID."
+    static let footnote = "Cancel anytime."
 }

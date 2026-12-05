@@ -4,7 +4,7 @@ struct ScienceStep: View {
     let next: () -> Void
 
     var body: some View {
-        OnboardingPage(title: "Backed by research since 1885",
+        OnboardingPage(title: "Backed by research",
                        message: "Hermann Ebbinghaus measured how quickly we forget new facts. Without review, most are gone within days. Each well-timed review flattens the curve.") {
             Text("1885")
                 .font(.system(size: 64, weight: .heavy, design: .rounded))

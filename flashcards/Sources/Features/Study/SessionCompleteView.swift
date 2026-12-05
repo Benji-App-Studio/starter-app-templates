@@ -52,6 +52,6 @@ struct SessionCompleteView: View {
         let terms = learned == 1 ? "1 term" : "\(learned) terms"
         if remaining <= 0 { return "You just learned \(terms), and every card in this deck is mastered." }
         let cards = remaining == 1 ? "1 card" : "\(remaining) cards"
-        return "You just learned \(terms)! Keep practicing to master the remaining \(cards)."
+        return "You just learned \(terms)! \(cards) left to master. Keep going."
     }
 }
