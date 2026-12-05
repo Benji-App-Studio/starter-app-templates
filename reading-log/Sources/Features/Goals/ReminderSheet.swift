@@ -48,6 +48,7 @@ struct ReminderSheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.fraction(0.62), .large])
         .presentationDragIndicator(.visible)
+        .dynamicTypeSize(...Theme.typeLimit)
         .sensoryFeedback(.success, trigger: saves)
         .onAppear {
             weekdays = slot.weekdays

@@ -37,6 +37,7 @@ struct EndGoalSheet: View {
         }
         .background(Theme.surface.ignoresSafeArea())
         .presentationDragIndicator(.visible)
+        .dynamicTypeSize(...Theme.typeLimit)
         .sensoryFeedback(.success, trigger: saves)
         .onAppear { date = book.endGoal ?? Calendar.current.date(byAdding: .day, value: 7, to: .now) ?? .now }
     }

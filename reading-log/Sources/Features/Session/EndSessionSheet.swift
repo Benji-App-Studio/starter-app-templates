@@ -26,6 +26,7 @@ struct EndSessionSheet: View {
                 Text("Please enter the page you got to.")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
                 FormField(title: "Page", text: $text, keyboard: .numberPad, problem: problem)
                     .focused($isTyping)
             }
@@ -48,6 +49,7 @@ struct EndSessionSheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
+        .dynamicTypeSize(...Theme.typeLimit)
         .onAppear {
             text = String(startPage)
             isTyping = true

@@ -26,6 +26,7 @@ struct PreparingStep: View {
                         Text(line)
                             .font(Theme.Typeface.body)
                             .foregroundStyle(index < done ? Theme.ink : Theme.muted)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     .opacity(index <= done ? 1 : 0.5)
                     .animation(Motion.animation(Motion.quick, reduceMotion: reduceMotion), value: done)

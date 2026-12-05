@@ -63,6 +63,7 @@ struct CharacterSheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
+        .dynamicTypeSize(...Theme.typeLimit)
         .sensoryFeedback(.selection, trigger: role)
         .sensoryFeedback(.success, trigger: saves)
         .onAppear { isTyping = true }

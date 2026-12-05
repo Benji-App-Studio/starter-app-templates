@@ -44,6 +44,7 @@ struct BookFormSheet: View {
         }
         .background(Theme.surface.ignoresSafeArea())
         .presentationDragIndicator(.visible)
+        .dynamicTypeSize(...Theme.typeLimit)
         .sensoryFeedback(.success, trigger: saves)
         .onAppear {
             guard !loaded else { return }

@@ -68,6 +68,7 @@ struct PlansView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { purchaseBar }
         .background(Theme.background.ignoresSafeArea())
         .noticeAlert($notice)
+        .dynamicTypeSize(...Theme.typeLimit)
         .sensoryFeedback(.selection, trigger: selected)
         .onAppear {
             withAnimation(Motion.screen) { entered = true }

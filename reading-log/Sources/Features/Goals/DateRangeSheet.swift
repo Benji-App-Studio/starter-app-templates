@@ -28,5 +28,6 @@ struct DateRangeSheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
+        .dynamicTypeSize(...Theme.typeLimit)
     }
 }

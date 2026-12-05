@@ -48,6 +48,7 @@ struct FinishBookSheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.fraction(0.72), .large])
         .presentationDragIndicator(.visible)
+        .dynamicTypeSize(...Theme.typeLimit)
         .sensoryFeedback(.selection, trigger: rating)
         .sensoryFeedback(.success, trigger: finishes)
         .onAppear { rating = book.rating }

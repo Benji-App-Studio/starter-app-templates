@@ -49,6 +49,7 @@ struct LibraryOptionsSheet: View {
         }
         .background(Theme.surface.ignoresSafeArea())
         .presentationDragIndicator(.visible)
+        .dynamicTypeSize(...Theme.typeLimit)
         .sensoryFeedback(.selection, trigger: model.library.sort)
         .sensoryFeedback(.selection, trigger: model.library.reversed)
         .sensoryFeedback(.impact(weight: .light), trigger: model.library.showsGrid)

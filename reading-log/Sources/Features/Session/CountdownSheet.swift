@@ -38,6 +38,7 @@ struct CountdownSheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.fraction(0.62)])
         .presentationDragIndicator(.visible)
+        .dynamicTypeSize(...Theme.typeLimit)
         .sensoryFeedback(.selection, trigger: hours)
         .sensoryFeedback(.selection, trigger: minutes)
     }

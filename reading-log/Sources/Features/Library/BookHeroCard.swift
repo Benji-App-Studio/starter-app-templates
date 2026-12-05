@@ -9,14 +9,18 @@ struct BookHeroCard: View {
     @Environment(LibraryRouter.self) private var router
     @Query private var books: [Book]
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     /// Height everything under the cover needs (dates, title, status, stars, progress, buttons).
-    private static let detailsHeight: CGFloat = 330
+    private var detailsHeight: CGFloat {
+        typeSize.isAccessibilitySize ? 460 : typeSize > .large ? 380 : 330
+    }
 
     var body: some View {
         GeometryReader { proxy in
             card(coverWidth: min(
                 Theme.Size.heroCoverWidth,
-                max((proxy.size.height - Self.detailsHeight) * Theme.coverRatio, Theme.Size.gridCoverWidth)
+                max((proxy.size.height - detailsHeight) * Theme.coverRatio, Theme.Size.gridCoverWidth)
             ))
         }
     }

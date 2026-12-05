@@ -74,6 +74,7 @@ struct InfographicSheet: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .presentationDragIndicator(.visible)
+        .dynamicTypeSize(...Theme.typeLimit)
         .task {
             let renderer = ImageRenderer(content: card)
             renderer.scale = displayScale

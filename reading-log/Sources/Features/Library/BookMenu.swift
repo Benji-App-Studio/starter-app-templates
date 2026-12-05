@@ -51,7 +51,8 @@ struct BookMenu: View {
             }
         }
         .accessibilityLabel("Book options")
-        .confirmationDialog("Abandon book?", isPresented: $confirmsAbandon, titleVisibility: .visible) {
+        .alert("Abandon book?", isPresented: $confirmsAbandon) {
+            Button("Cancel", role: .cancel) {}
             Button("Abandon Book", role: .destructive) {
                 SessionActions.abandon(book)
                 changes += 1
@@ -59,7 +60,8 @@ struct BookMenu: View {
         } message: {
             Text("Your reading sessions from this book still count in your statistics, but the book will not be counted. You can restart it from the options menu.")
         }
-        .confirmationDialog("Delete \(book.title)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+        .alert("Delete \(book.title)?", isPresented: $confirmsDelete) {
+            Button("Cancel", role: .cancel) {}
             Button("Delete Book", role: .destructive) {
                 removals += 1
                 if let onDelete {

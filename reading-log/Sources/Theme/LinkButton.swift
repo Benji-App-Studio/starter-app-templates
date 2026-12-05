@@ -11,6 +11,8 @@ struct LinkButton: View {
             Text(title)
                 .font(Theme.Typeface.callout.weight(.semibold))
                 .foregroundStyle(ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
                 .padding(.horizontal, Theme.Spacing.sm)
                 .frame(minHeight: Theme.Size.tapTarget)
                 .contentShape(.rect)

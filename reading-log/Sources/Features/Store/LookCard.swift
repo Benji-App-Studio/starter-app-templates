@@ -25,6 +25,8 @@ struct LookCard: View {
                 Text(look.title)
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                 Group {
                     if isActive {
                         Label("Active", systemImage: "checkmark.circle.fill").foregroundStyle(Theme.forest)
@@ -35,7 +37,10 @@ struct LookCard: View {
                     }
                 }
                 .font(Theme.Typeface.label)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
             }
+            .dynamicTypeSize(...Theme.denseTypeLimit)
             .padding(Theme.Spacing.sm)
             .frame(maxWidth: .infinity)
             .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))

@@ -30,6 +30,7 @@ struct SessionView: View {
             }
         }
         .animation(Motion.animation(Motion.screen, reduceMotion: reduceMotion), value: outcome?.id)
+        .dynamicTypeSize(...Theme.typeLimit)
         .onAppear {
             if model.activeSession == nil, outcome == nil {
                 model.activeSession = session
@@ -44,7 +45,7 @@ struct SessionView: View {
                 IconButton(systemImage: "chevron.down", label: "Hide the timer", filled: false) { dismiss() }
                 Spacer()
             }
-            .padding(.horizontal, Theme.Spacing.xs)
+            .padding(.horizontal, Theme.Spacing.sm)
 
             ScrollView {
                 VStack(spacing: Theme.Spacing.lg) {
@@ -178,7 +179,8 @@ struct SessionView: View {
                 PlansView { self.sheet = nil }
             }
         }
-        .confirmationDialog("Don't save this session?", isPresented: $confirmsDiscard, titleVisibility: .visible) {
+        .alert("Don't save this session?", isPresented: $confirmsDiscard) {
+            Button("Cancel", role: .cancel) {}
             Button("Discard session", role: .destructive, action: discard)
         } message: {
             Text("The time on the clock is thrown away. Notes you added stay with the book.")

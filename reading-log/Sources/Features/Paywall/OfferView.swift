@@ -137,6 +137,7 @@ struct OfferView: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .noticeAlert($notice)
+        .dynamicTypeSize(...Theme.typeLimit)
         .onAppear {
             model.offerUsed = true
             withAnimation(Motion.screen) { entered = true }

@@ -38,6 +38,7 @@ struct WrapUpFlow: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.background.ignoresSafeArea())
+        .dynamicTypeSize(...Theme.typeLimit)
         .animation(Motion.animation(Motion.screen, reduceMotion: reduceMotion), value: index)
         .onAppear(perform: build)
     }

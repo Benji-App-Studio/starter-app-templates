@@ -42,6 +42,7 @@ struct PageEntrySheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
+        .dynamicTypeSize(...Theme.typeLimit)
         .onAppear {
             text = String(initial)
             isTyping = true

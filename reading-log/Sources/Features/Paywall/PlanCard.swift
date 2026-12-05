@@ -23,7 +23,8 @@ struct PlanCard: View {
             .minimumScaleFactor(0.7)
             .padding(.horizontal, Theme.Spacing.xs)
             .frame(maxWidth: .infinity)
-            .frame(minHeight: Theme.Size.primaryButton + Theme.Spacing.md)
+            .padding(.top, Theme.Spacing.xs)
+            .frame(minHeight: Theme.Size.primaryButton + Theme.Spacing.section)
             .background(isSelected ? Theme.accentSoft : Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.Radius.row)
@@ -39,7 +40,7 @@ struct PlanCard: View {
                         .padding(.vertical, Theme.Spacing.xxs)
                         .background(Theme.gold, in: .capsule)
                         .fixedSize()
-                        .offset(y: -Theme.Spacing.sm)
+                        .offset(y: -Theme.Spacing.md)
                 }
             }
             .contentShape(.rect(cornerRadius: Theme.Radius.row))

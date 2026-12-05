@@ -94,7 +94,8 @@ struct SettingsView: View {
                 Button(role: .destructive) { confirmsDelete = true } label: {
                     Label("Delete all data", systemImage: "trash")
                 }
-                .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                .alert("Delete all data?", isPresented: $confirmsDelete) {
+                    Button("Cancel", role: .cancel) {}
                     Button("Delete", role: .destructive) {
                         DataReset.deleteEverything(context: context, model: model, router: router)
                         deletions += 1
@@ -117,14 +118,15 @@ struct SettingsView: View {
                     Label("Load sample data", systemImage: "books.vertical")
                 }
                 LabeledContent {
-                    Text("\(books.count) books, \(CoverStore.count) cover photos").monospacedDigit()
+                    Text("\(books.count) book\(books.count == 1 ? "" : "s"), \(CoverStore.count) cover photo\(CoverStore.count == 1 ? "" : "s")").monospacedDigit()
                 } label: {
                     Label("Stored", systemImage: "internaldrive")
                 }
                 Button(role: .destructive) { confirmsReset = true } label: {
                     Label("Reset app", systemImage: "arrow.counterclockwise")
                 }
-                .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                .alert("Reset app?", isPresented: $confirmsReset) {
+                    Button("Cancel", role: .cancel) {}
                     Button("Reset", role: .destructive) {
                         store.resetMock()
                         model.reset()

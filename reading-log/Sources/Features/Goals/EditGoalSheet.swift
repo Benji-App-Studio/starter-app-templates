@@ -45,6 +45,7 @@ struct EditGoalSheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
+        .dynamicTypeSize(...Theme.typeLimit)
         .sensoryFeedback(.success, trigger: saves)
         .onAppear {
             unit = model.dailyUnit

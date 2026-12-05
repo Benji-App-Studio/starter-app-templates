@@ -25,5 +25,6 @@ struct DayDetailSheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
+        .dynamicTypeSize(...Theme.typeLimit)
     }
 }
