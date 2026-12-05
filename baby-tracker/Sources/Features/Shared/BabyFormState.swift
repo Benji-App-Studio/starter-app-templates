@@ -1,7 +1,7 @@
 import Foundation
 
 /// The editable fields of a child, shared by onboarding and the Account child editor.
-struct BabyFormState: Identifiable, Equatable {
+struct BabyFormState: Identifiable, Hashable {
     var id = UUID()
     var name = ""
     var birthDate = Date.now

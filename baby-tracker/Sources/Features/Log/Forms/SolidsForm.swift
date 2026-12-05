@@ -14,8 +14,8 @@ struct SolidsForm: View {
                 DateRow(label: "Start Time", date: $draft.start)
                 ValueRow(label: "Food", value: draft.foods.isEmpty ? nil : "\(draft.foods.count) added") { picking = true }
             }
-            ForEach($draft.foods) { $food in
-                FoodCard(food: $food, isExpanded: expanded == food.name) {
+            ForEach(draft.foods) { food in
+                FoodCard(food: $draft.foods[id: food.id, fallback: food], isExpanded: expanded == food.name) {
                     withAnimation(Motion.card) { expanded = expanded == food.name ? nil : food.name }
                 } remove: {
                     withAnimation(Motion.card) { draft.foods.removeAll { $0.name == food.name } }

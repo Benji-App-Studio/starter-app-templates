@@ -10,14 +10,14 @@ struct MedicationList: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             SectionLabel(text: "Medication")
-            ForEach($medications) { $dose in
+            ForEach(medications) { dose in
                 HStack(spacing: Theme.Spacing.sm) {
                     Image(systemName: "pills")
                         .foregroundStyle(Theme.accent)
                     Text(dose.name)
                         .foregroundStyle(Theme.ink)
                     Spacer()
-                    TextField("Add dose", text: $dose.dose)
+                    TextField("Add dose", text: $medications[id: dose.id, fallback: dose].dose)
                         .multilineTextAlignment(.trailing)
                         .frame(maxWidth: 120)
                     Button {

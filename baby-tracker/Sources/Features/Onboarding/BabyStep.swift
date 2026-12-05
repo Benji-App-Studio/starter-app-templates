@@ -9,7 +9,7 @@ struct BabyStep: View {
         QuestionLayout(title: "Tell us about your baby",
                        subtitle: draft.isBorn == false ? "Add a name you love, even if it's a nickname for now." : nil,
                        isEnabled: draft.babiesValid, action: next) {
-            ForEach($draft.babies) { $baby in
+            ForEach(draft.babies) { baby in
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     if draft.babies.count > 1 {
                         HStack {
@@ -21,7 +21,7 @@ struct BabyStep: View {
                             .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
                         }
                     }
-                    BabyFormFields(form: $baby, showsArrival: false)
+                    BabyFormFields(form: $draft.babies[id: baby.id, fallback: baby], showsArrival: false)
                 }
                 .transition(Motion.rowTransition(reduceMotion: reduceMotion))
             }
