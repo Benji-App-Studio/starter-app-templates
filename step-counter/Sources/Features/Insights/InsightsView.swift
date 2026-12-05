@@ -1,0 +1,188 @@
+import SwiftData
+import SwiftUI
+
+/// History: a day, week, month or year at a time, for any metric, with comparisons and records.
+struct InsightsView: View {
+    @Environment(Profile.self) private var profile
+    @Query(sort: \DayActivity.day) private var days: [DayActivity]
+    @State private var range = InsightsRange.week
+    @State private var offset = 0
+    @State private var metric = MetricKind.steps
+
+    private var calendar: Calendar { DateMath.calendar(weekStartsMonday: profile.weekStartsMonday) }
+    private var index: ActivityIndex { ActivityIndex(days: days) }
+
+    var body: some View {
+        let index = index
+        let interval = range.interval(offset: offset, calendar: calendar)
+        let previous = range.interval(offset: offset - 1, calendar: calendar)
+        let bars = bars(in: interval, index: index)
+        let filled = bars.filter { $0.value > 0 }
+        let average = filled.isEmpty ? 0 : filled.map(\.value).reduce(0, +) / Double(filled.count)
+        let total = metric.value(of: index.totals(from: interval.start, to: interval.end), profile: profile)
+        let before = metric.value(of: index.totals(from: previous.start, to: previous.end), profile: profile)
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                    Picker("Range", selection: $range) {
+                        ForEach(InsightsRange.allCases) { Text($0.letter).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+
+                    metricPicker
+
+                    VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                        pager(interval)
+                        HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.lg) {
+                            figure(range == .day ? "Total" : "Daily average",
+                                   range == .day ? total : dailyAverage(total, interval: interval, index: index))
+                            if range != .day { figure("Total", total) }
+                        }
+                        if index.isEmpty {
+                            empty
+                        } else {
+                            InsightsChart(bars: bars, range: range, domain: interval, metric: metric, average: average,
+                                          goal: goalLine)
+                                .id(range)
+                                .transition(.opacity)
+                        }
+                    }
+                    .card()
+
+                    if !index.isEmpty {
+                        ComparisonCard(metric: metric, current: total, previous: before, unit: metric.unit(profile))
+                        if range != .day {
+                            AverageDayCard(hourly: index.averageDay(from: interval.start, to: interval.end))
+                        }
+                        ActiveTimesCard(parts: index.activeTimes(from: interval.start, to: interval.end))
+                        AllTimeCard(index: index)
+                    }
+                }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.bottom, Theme.Spacing.section)
+                .animation(Motion.chart, value: range)
+                .animation(Motion.chart, value: offset)
+                .animation(Motion.chart, value: metric)
+            }
+            .background(Theme.background)
+            .navigationTitle("Insights")
+            .onChange(of: range) { offset = 0 }
+            .sensoryFeedback(.selection, trigger: range)
+            .sensoryFeedback(.selection, trigger: metric)
+            .sensoryFeedback(.selection, trigger: offset)
+        }
+    }
+
+    private var metricPicker: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: Theme.Spacing.xs) {
+                ForEach(MetricKind.allCases) { kind in
+                    let isOn = kind == metric
+                    Button { metric = kind } label: {
+                        Label(kind.title, systemImage: kind.symbol)
+                            .font(Theme.Typeface.callout.weight(.semibold))
+                            .padding(.horizontal, Theme.Spacing.md)
+                            .frame(minHeight: Theme.Size.tap)
+                            .foregroundStyle(isOn ? Theme.onAccent : Theme.ink)
+                            .background(isOn ? kind.color : Theme.surface, in: .capsule)
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityAddTraits(isOn ? .isSelected : [])
+                }
+            }
+        }
+        .scrollIndicators(.hidden)
+    }
+
+    private func pager(_ interval: DateInterval) -> some View {
+        HStack {
+            Button { offset -= 1 } label: {
+                Image(systemName: "chevron.left").frame(width: Theme.Size.tap, height: Theme.Size.tap)
+            }
+            .accessibilityLabel("Earlier")
+            Spacer()
+            Text(range.title(for: interval, offset: offset))
+                .font(Theme.Typeface.headline)
+                .foregroundStyle(Theme.ink)
+                .contentTransition(.opacity)
+            Spacer()
+            Button { offset += 1 } label: {
+                Image(systemName: "chevron.right").frame(width: Theme.Size.tap, height: Theme.Size.tap)
+            }
+            .disabled(offset >= 0)
+            .accessibilityLabel("Later")
+        }
+        .font(.body.weight(.semibold))
+        .foregroundStyle(Theme.accent)
+        .buttonStyle(PressStyle())
+    }
+
+    private func figure(_ title: String, _ value: Double) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.secondary)
+            HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xxs) {
+                Text(metric.format(value))
+                    .font(Theme.Typeface.title)
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                Text(metric.unit(profile))
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
+            }
+            .foregroundStyle(Theme.ink)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var goalLine: Double? {
+        guard metric == .steps, range != .day else { return nil }
+        return Double(profile.stepGoal)
+    }
+
+    private var empty: some View {
+        VStack(spacing: Theme.Spacing.xs) {
+            Mascot(pose: .rest, size: Theme.Size.mascotSmall)
+            Text("Nothing counted yet")
+                .font(Theme.Typeface.headline)
+                .foregroundStyle(Theme.ink)
+            Text("Your history fills in as you walk.")
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.secondary)
+        }
+        .frame(maxWidth: .infinity, minHeight: Theme.Size.chart)
+    }
+
+    /// The metric over the period divided by the days that had steps.
+    private func dailyAverage(_ total: Double, interval: DateInterval, index: ActivityIndex) -> Double {
+        let active = index.totals(from: interval.start, to: interval.end).activeDays
+        return active > 0 ? total / Double(active) : 0
+    }
+
+    private func bars(in interval: DateInterval, index: ActivityIndex) -> [InsightsBar] {
+        switch range {
+        case .day:
+            guard let day = index.activity(on: interval.start) else { return [] }
+            let dayValue = metric.value(of: day, profile: profile)
+            return day.hourly.enumerated().compactMap { hour, steps in
+                guard let start = calendar.date(byAdding: .hour, value: hour, to: interval.start) else { return nil }
+                let share = day.steps > 0 ? Double(steps) / Double(day.steps) : 0
+                let value = metric == .minutes ? Double(min(60, steps / 100)) : dayValue * share
+                return InsightsBar(start: start, value: value)
+            }
+        case .week, .month:
+            return DateMath.days(from: interval.start, to: interval.end).compactMap { day in
+                index.activity(on: day).map { InsightsBar(start: day, value: metric.value(of: $0, profile: profile)) }
+            }
+        case .year:
+            return (0..<12).compactMap { month in
+                guard let start = calendar.date(byAdding: .month, value: month, to: interval.start),
+                      let end = calendar.date(byAdding: .month, value: 1, to: start) else { return nil }
+                let totals = index.totals(from: start, to: end)
+                guard totals.activeDays > 0 else { return nil }
+                return InsightsBar(start: start, value: metric.value(of: totals, profile: profile) / Double(totals.activeDays))
+            }
+        }
+    }
+}
