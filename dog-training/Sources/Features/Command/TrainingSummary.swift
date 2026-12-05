@@ -18,10 +18,10 @@ struct TrainingSummary: View {
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
-                HStack(spacing: Theme.Spacing.sm) {
+                StatRow {
                     StatTile(value: Duration.seconds(seconds).formatted(.time(pattern: .minuteSecond)), label: "Trained")
                     StatTile(value: "\(successes)/\(attempts)", label: "Right tries")
-                    StatTile(value: attempts > 0 ? "\(successes * 100 / attempts)%" : "–", label: "Success")
+                    StatTile(value: attempts > 0 ? "\(Int((Double(successes) / Double(attempts) * 100).rounded()))%" : "–", label: "Success")
                 }
                 Toggle(isOn: $markMastered) {
                     Label("Mark \(command.title) as mastered", systemImage: "checkmark.seal")

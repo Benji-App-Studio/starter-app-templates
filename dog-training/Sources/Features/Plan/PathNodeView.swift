@@ -80,6 +80,7 @@ struct PathNodeView: View {
             .frame(width: Theme.Size.icon + 4, height: Theme.Size.icon + 4)
             .background(fill, in: .circle)
             .overlay { Circle().strokeBorder(Theme.surface, lineWidth: Theme.Stroke.selected) }
+            .accessibilityHidden(true)
     }
 
     private var accessibilityState: String {

@@ -23,7 +23,7 @@ struct LiveWalkPanel: View {
             .frame(height: Theme.Size.map)
             .clipShape(.rect(cornerRadius: Theme.Radius.card))
             .accessibilityLabel("Map of the walk so far")
-            HStack(spacing: Theme.Spacing.sm) {
+            StatRow {
                 TimelineView(.periodic(from: .now, by: 1)) { context in
                     let seconds = Int(context.date.timeIntervalSince(tracker.startedAt ?? context.date))
                     StatTile(value: WalkFormat.clock(max(0, seconds)), label: "Time")

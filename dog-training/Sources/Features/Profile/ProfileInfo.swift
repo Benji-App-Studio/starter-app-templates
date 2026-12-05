@@ -17,7 +17,7 @@ struct ProfileInfo: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
             PassportCard(progress: progress)
-            HStack(spacing: Theme.Spacing.sm) {
+            StatRow {
                 StatTile(value: "\(records.count)", label: records.count == 1 ? "Lesson" : "Lessons")
                 StatTile(value: "\(mastered.count)", label: "Commands")
                 StatTile(value: "\(walks.count)", label: walks.count == 1 ? "Walk" : "Walks")

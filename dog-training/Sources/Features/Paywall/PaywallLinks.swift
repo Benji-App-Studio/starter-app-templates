@@ -9,7 +9,7 @@ struct PaywallLinks: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.xs) {
-            LinkButton(title: store.isWorking ? "Restoring…" : "Restore") {
+            LinkButton(title: store.isRestoring ? "Restoring…" : "Restore") {
                 Task { notice = await store.restore() }
             }
             .disabled(store.isWorking)

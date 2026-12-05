@@ -5,12 +5,15 @@ import SwiftUI
 /// check.
 struct CalendarView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @Query(sort: \CareEvent.date) private var events: [CareEvent]
     @State private var tab: CalendarTab = .events
     @State private var day = Calendar.current.startOfDay(for: .now)
     @State private var addingKind: CareEventKind?
     @State private var picksTemplate = false
     @State private var editing: CareEvent?
+    /// Notifications are off in iOS Settings, so event reminders will not arrive.
+    @State private var notificationsOff = false
 
     private var dayEvents: [CareEvent] {
         events.filter { EventSchedule.occurs($0, on: day) }
@@ -57,6 +60,9 @@ struct CalendarView: View {
             .sheet(item: $editing) { event in EventEditor(event: event) }
         }
         .sensoryFeedback(.selection, trigger: day)
+        .task(id: editing == nil && addingKind == nil) {
+            notificationsOff = await Reminders.currentPermission() == .needsSettings
+        }
     }
 
     /// Days in the strip's week with at least one event.
@@ -71,6 +77,11 @@ struct CalendarView: View {
         if dayEvents.isEmpty {
             EmptyState(pose: .vet, title: "No events", message: "Add vet visits, grooming, medicine and more. You can get a reminder before each one.")
         } else {
+            if notificationsOff && dayEvents.contains(where: { $0.notifyMinutes != nil }) {
+                NotificationsOffNote {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+            }
             VStack(spacing: Theme.Spacing.sm) {
                 ForEach(dayEvents) { event in
                     Button { editing = event } label: { EventRow(event: event, day: day) }

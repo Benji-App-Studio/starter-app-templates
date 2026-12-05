@@ -67,7 +67,7 @@ struct SettingsView: View {
                     }
                 }
                 Button { Task { notice = await store.restore() } } label: {
-                    Label(store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
+                    Label(store.isRestoring ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
                 }
                 .disabled(store.isWorking)
                 Button { showsManage = true } label: {

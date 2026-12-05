@@ -72,7 +72,7 @@ struct PlansView: View {
                         .contentTransition(.opacity)
                 }
                 PrimaryButton(title: selectedPlan?.hasTrial == true ? "Start free trial" : "Continue",
-                              isLoading: store.isWorking, isEnabled: selectedPlan != nil, action: buy)
+                              isLoading: store.isPurchasing, isEnabled: selectedPlan != nil && !store.isRestoring, action: buy)
                 PaywallLinks(notice: $notice)
             }
             .padding(.horizontal, Theme.Spacing.gutter)

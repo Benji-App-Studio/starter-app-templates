@@ -105,7 +105,7 @@ struct WalksView: View {
                 ForEach(WalkRange.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
-            HStack(spacing: Theme.Spacing.sm) {
+            StatRow {
                 StatTile(value: WalkFormat.duration(inRange.reduce(0) { $0 + $1.seconds }), label: "Walking time")
                 StatTile(value: WalkFormat.distance(inRange.reduce(0) { $0 + $1.meters }, kilometres: model.usesKilometres),
                          label: "Distance")

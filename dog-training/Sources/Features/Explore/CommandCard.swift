@@ -26,6 +26,6 @@ struct CommandCard: View {
         .frame(maxWidth: width == nil ? .infinity : nil)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
         .contentShape(.rect(cornerRadius: Theme.Radius.card))
-        .accessibilityElement(children: .combine)
+        .favoriteAction(id: command.id, label: command.title, value: isMastered ? "Mastered" : command.levelTitle)
     }
 }

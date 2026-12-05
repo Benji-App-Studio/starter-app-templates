@@ -50,6 +50,7 @@ struct WeekStrip: View {
                     }
                     .buttonStyle(PressStyle())
                     .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
+                    .accessibilityValue(marked.contains(Calendar.current.startOfDay(for: day)) ? "Has events" : "")
                     .accessibilityAddTraits(isOn ? .isSelected : [])
                 }
             }

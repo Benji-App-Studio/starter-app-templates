@@ -21,7 +21,7 @@ struct WeekdayPicker: View {
                         .foregroundStyle(isOn ? Theme.onAccent : Theme.ink)
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
                         .background(isOn ? Theme.accent : Theme.well, in: .circle)
-                        .contentShape(.circle)
+                        .contentShape(.rect)
                         .animation(Motion.quick, value: isOn)
                 }
                 .buttonStyle(PressStyle())

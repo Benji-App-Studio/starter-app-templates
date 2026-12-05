@@ -43,7 +43,7 @@ struct WalkDetailView: View {
                             .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.muted)
                     }
-                    HStack(spacing: Theme.Spacing.sm) {
+                    StatRow {
                         StatTile(value: WalkFormat.duration(walk.seconds), label: "Time")
                         StatTile(value: WalkFormat.distance(walk.meters, kilometres: model.usesKilometres), label: "Distance")
                         StatTile(value: walk.endedAt.formatted(date: .omitted, time: .shortened), label: "Ended")

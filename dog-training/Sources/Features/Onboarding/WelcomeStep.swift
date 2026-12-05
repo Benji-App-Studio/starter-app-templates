@@ -39,7 +39,7 @@ struct WelcomeStep: View {
             Spacer(minLength: Theme.Spacing.xl)
             VStack(spacing: Theme.Spacing.xs) {
                 PrimaryButton(title: "Get started", action: onNext)
-                LinkButton(title: store.isWorking ? "Restoring…" : "Have a subscription? Restore", color: Theme.accent, action: restore)
+                LinkButton(title: store.isRestoring ? "Restoring…" : "Have a subscription? Restore", color: Theme.accent, action: restore)
                     .disabled(store.isWorking)
                 LegalLinks()
             }

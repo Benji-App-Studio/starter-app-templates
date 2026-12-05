@@ -18,16 +18,7 @@ final class SoundPlayer {
         stopEngine()
         let format = engine.outputNode.inputFormat(forBus: 0)
         let generator = NoiseGenerator(sound: sound, sampleRate: format.sampleRate)
-        let node = AVAudioSourceNode { _, _, frameCount, audioBufferList in
-            let buffers = UnsafeMutableAudioBufferListPointer(audioBufferList)
-            for frame in 0..<Int(frameCount) {
-                let sample = generator.next() * 0.5
-                for buffer in buffers {
-                    buffer.mData?.assumingMemoryBound(to: Float.self)[frame] = sample
-                }
-            }
-            return noErr
-        }
+        let node = Self.makeSource(generator)
         let mono = AVAudioFormat(standardFormatWithSampleRate: format.sampleRate, channels: 1)
         engine.attach(node)
         engine.connect(node, to: engine.mainMixerNode, format: mono)
@@ -82,6 +73,21 @@ final class SoundPlayer {
                 if Task.isCancelled { return }
             }
             self.stop()
+        }
+    }
+
+    /// Builds the render block outside the main actor: the audio thread calls it, so it must not
+    /// inherit the app's default MainActor isolation.
+    private nonisolated static func makeSource(_ generator: NoiseGenerator) -> AVAudioSourceNode {
+        AVAudioSourceNode { _, _, frameCount, audioBufferList in
+            let buffers = UnsafeMutableAudioBufferListPointer(audioBufferList)
+            for frame in 0..<Int(frameCount) {
+                let sample = generator.next() * 0.5
+                for buffer in buffers {
+                    buffer.mData?.assumingMemoryBound(to: Float.self)[frame] = sample
+                }
+            }
+            return noErr
         }
     }
 

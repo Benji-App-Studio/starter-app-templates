@@ -15,8 +15,8 @@ struct GenderStep: View {
                 ? AnyLayout(VStackLayout(spacing: Theme.Spacing.sm))
                 : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
             layout {
-                tile(id: "girl", title: "Girl", symbol: "heart.fill")
-                tile(id: "boy", title: "Boy", symbol: "star.fill")
+                tile(id: "girl", title: "Girl", glyph: "\u{2640}\u{FE0E}")
+                tile(id: "boy", title: "Boy", glyph: "\u{2642}\u{FE0E}")
             }
         } footer: {
             PrimaryButton(title: "Continue", isEnabled: selection != nil, action: onNext)
@@ -25,16 +25,17 @@ struct GenderStep: View {
         .sensoryFeedback(.selection, trigger: selection)
     }
 
-    private func tile(id: String, title: String, symbol: String) -> some View {
+    private func tile(id: String, title: String, glyph: String) -> some View {
         let isSelected = selection == id
         return Button {
             selection = id
             model.setAnswer(id, for: DogProfile.Key.gender)
         } label: {
             VStack(spacing: Theme.Spacing.sm) {
-                Image(systemName: symbol)
-                    .font(.largeTitle)
+                Text(glyph)
+                    .font(.largeTitle.weight(.bold))
                     .foregroundStyle(isSelected ? Theme.accent : Theme.muted)
+                    .accessibilityHidden(true)
                 Text(title)
                     .font(Theme.Typeface.title3)
                     .foregroundStyle(Theme.ink)

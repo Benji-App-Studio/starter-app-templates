@@ -8,11 +8,13 @@ struct LoaderLine: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            HStack {
+            HStack(alignment: .firstTextBaseline) {
                 Text(title)
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.ink)
-                Spacer()
+                    .fixedSize(horizontal: false, vertical: true)
+                    .layoutPriority(1)
+                Spacer(minLength: Theme.Spacing.xs)
                 Image(systemName: "checkmark.circle.fill")
                     .foregroundStyle(Theme.mint)
                     .opacity(isDone ? 1 : 0)

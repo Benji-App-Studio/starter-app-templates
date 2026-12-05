@@ -84,6 +84,7 @@
 		6BA27D60494D535D6774F1E1 /* courses.json in Resources */ = {isa = PBXBuildFile; fileRef = 91C4EA578369A807CC347C76 /* courses.json */; };
 		6C14602B2D6EEA8AEA28044C /* CalendarTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761B477EDBEB209582709D20 /* CalendarTab.swift */; };
 		6C16B22EB6670123FBB5DE1B /* PickedPhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DE2C025373E249B9020080 /* PickedPhoto.swift */; };
+		6C5A1D16E5DDED8E90A32BB0 /* StatRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 539F0A8681FBA7DC1AE2A24B /* StatRow.swift */; };
 		6F634F8B5C7523D3C6B3C4C2 /* ArticleList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470119AACBDFEF4C302EEE96 /* ArticleList.swift */; };
 		6FFC0148D194FB122522573C /* LessonRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B8556038FBA1FA34B1501E2 /* LessonRecord.swift */; };
 		702084E0EB2D492220274253 /* WalkRange.swift in Sources */ = {isa = PBXBuildFile; fileRef = A412B7E6B5B709764AB066F2 /* WalkRange.swift */; };
@@ -116,6 +117,7 @@
 		8D07CA58369630E3977A9DCB /* NotificationsOffNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0DAFE570978C7DADF2AFDEF /* NotificationsOffNote.swift */; };
 		8DB9F337AFE99796B180EA7F /* WalkEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 640C92A512AAA55823218BF3 /* WalkEditor.swift */; };
 		8DC35D0AFB9BA7456F575DF7 /* AppDestinations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E02F97366C35EF713E080A7 /* AppDestinations.swift */; };
+		8E49865260E1F8C5CF8D347B /* FavoriteAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F867D0EA08EBAACB0BD5F8D /* FavoriteAction.swift */; };
 		8F7CB7798A5F5069577CBDAF /* NotificationPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF684BD9E11D9DC90BBCDBFC /* NotificationPermission.swift */; };
 		9047AA3BAFD038FF392DE0CD /* MiniPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0D4116349B597E76CB91E6A /* MiniPlayer.swift */; };
 		908884954FE47279929D34A3 /* OnboardingStepKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006A617F3B24A89FB3A073C9 /* OnboardingStepKind.swift */; };
@@ -283,6 +285,7 @@
 		504A23AAD4FEB9A13FC33832 /* RatingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingPage.swift; sourceTree = "<group>"; };
 		5158954AE49D7CCF6EBF3CD4 /* CloseButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloseButton.swift; sourceTree = "<group>"; };
 		5278D51EB0FB192EF8AF567E /* Chip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chip.swift; sourceTree = "<group>"; };
+		539F0A8681FBA7DC1AE2A24B /* StatRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatRow.swift; sourceTree = "<group>"; };
 		53A6DC3D79C979C91FA43E7E /* LoaderLine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoaderLine.swift; sourceTree = "<group>"; };
 		5452B0CF0E08FAE32BE20205 /* PaywallLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallLinks.swift; sourceTree = "<group>"; };
 		5645360C9E3721269C0CF5B1 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
@@ -325,6 +328,7 @@
 		7D0AFB91A9FB7A6A5EFD2290 /* WeekStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekStrip.swift; sourceTree = "<group>"; };
 		7EA5B8DC6DCE3BC47EB0C8BF /* WellbeingTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellbeingTab.swift; sourceTree = "<group>"; };
 		7F51E8E49D48BCB33CB653BB /* CourseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseView.swift; sourceTree = "<group>"; };
+		7F867D0EA08EBAACB0BD5F8D /* FavoriteAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteAction.swift; sourceTree = "<group>"; };
 		800B76B42B7B840621E77F91 /* TrainingSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingSummary.swift; sourceTree = "<group>"; };
 		80ADAB33532714FCCFD92327 /* PathNodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathNodeView.swift; sourceTree = "<group>"; };
 		8248FC9EE29B677B18C218B4 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
@@ -574,12 +578,14 @@
 				42ECDCD91588BD56699AD48F /* CourseKind+Fill.swift */,
 				3CE3FBA9B4BAF941803EAE17 /* DogAvatar.swift */,
 				E4941A16E900D1FD8DB43934 /* EmptyState.swift */,
+				7F867D0EA08EBAACB0BD5F8D /* FavoriteAction.swift */,
 				654BAE6F85F39401A177D204 /* FavoriteButton.swift */,
 				115A07EB2CACEA900F3554B3 /* PillButton.swift */,
 				2C7919E81FAB0D79EF16E4CC /* ProgressBar.swift */,
 				0A1A7341311E2500903CCB59 /* ReminderEditor.swift */,
 				EC65EEFD41BE3A807F157BF9 /* Route.swift */,
 				94C2FD07097C4F1FB172653C /* SheetHeader.swift */,
+				539F0A8681FBA7DC1AE2A24B /* StatRow.swift */,
 				FECE67AB7A3B60DD02049B14 /* StatTile.swift */,
 				95028B8C1EDE6ECE4C1A684B /* TabHeader.swift */,
 				FFCC1065E132ED1C91883588 /* TrainingProgress.swift */,
@@ -1012,6 +1018,7 @@
 				EF3A47B69C085708A3EC314F /* EventSchedule.swift in Sources */,
 				45688A7A23BFC9731647DA5C /* EventTemplateSheet.swift in Sources */,
 				821D3D7BE41B26B90403AD18 /* ExploreView.swift in Sources */,
+				8E49865260E1F8C5CF8D347B /* FavoriteAction.swift in Sources */,
 				DE0A02ED3FB43A9222AB5664 /* FavoriteButton.swift in Sources */,
 				BF63785193555B39409654BF /* FlowLayout.swift in Sources */,
 				2DCAF4604DA0A88762EF90CF /* GenderStep.swift in Sources */,
@@ -1123,6 +1130,7 @@
 				5412FEA1E40F40088BBBDA86 /* SoundList.swift in Sources */,
 				D046156C4EAEA937BF67285C /* SoundPlayer.swift in Sources */,
 				28FE077D5C6E58FA79528E5E /* SoundRow.swift in Sources */,
+				6C5A1D16E5DDED8E90A32BB0 /* StatRow.swift in Sources */,
 				06F473F6B17DEC4DFF35C96B /* StatTile.swift in Sources */,
 				12F07A35F6E91EEDB8B589D6 /* StatusBarScrim.swift in Sources */,
 				3F9EE07DB02C06CC725B438A /* StepScaffold.swift in Sources */,

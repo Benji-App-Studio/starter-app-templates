@@ -43,6 +43,11 @@ struct CourseCard: View {
         .frame(maxWidth: width == nil ? .infinity : nil)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
         .contentShape(.rect(cornerRadius: Theme.Radius.card))
-        .accessibilityElement(children: .combine)
+        .favoriteAction(id: course.id, label: course.title, value: accessibilityValue)
+    }
+
+    private var accessibilityValue: String {
+        let progress = done == course.lessons.count ? "Completed" : "\(done) of \(course.lessons.count) lessons done"
+        return isLocked ? "\(progress), included with a subscription" : progress
     }
 }

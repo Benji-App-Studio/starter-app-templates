@@ -61,7 +61,7 @@ struct InterstitialStep: View {
     private var message: String {
         switch page {
         case .goodCompany:
-            "\(AppConfig.name) has \(lessonCount) written lessons and \(Library.commands.count) commands, ordered for \(dog.ageBracket.lowercased()) \(dog.breed) dogs like \(dog.name)."
+            "\(AppConfig.name) has \(lessonCount) written lessons and \(Library.commands.count) commands, ordered for dogs like \(dog.name): \(dog.breed), \(dog.ageBracket.lowercased())."
         case .progress:
             "Short sessions add up. Each plan step takes a few minutes, and commands \(dog.name) already knows are marked as mastered."
         case .almostReady:

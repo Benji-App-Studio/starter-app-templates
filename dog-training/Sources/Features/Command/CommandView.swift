@@ -46,7 +46,7 @@ struct CommandView: View {
                         Text("Command statistics")
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.ink)
-                        HStack(spacing: Theme.Spacing.sm) {
+                        StatRow {
                             StatTile(value: successRate.map { "\($0)%" } ?? "–", label: "Success rate")
                             StatTile(value: "\(minutesTrained) min", label: "Time trained")
                             StatTile(value: "\(mine.count)", label: "Sessions")
@@ -91,7 +91,7 @@ struct CommandView: View {
     }
 
     private func facts(_ command: Command) -> some View {
-        HStack(spacing: Theme.Spacing.sm) {
+        StatRow {
             StatTile(value: command.levelTitle, label: "Level")
             StatTile(value: "\(command.minutes) min", label: "Length")
             StatTile(value: command.equipment.joined(separator: ", "), label: "Equipment")

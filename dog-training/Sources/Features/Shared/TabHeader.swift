@@ -25,6 +25,7 @@ struct TabHeader<Trailing: View>: View {
             }
             .buttonStyle(PressStyle())
             .accessibilityLabel("\(model.dog.name)'s profile")
+            .layoutPriority(1)
             Spacer(minLength: Theme.Spacing.xs)
             trailing
         }
