@@ -1,61 +1,80 @@
-# Starter base (native SwiftUI)
+# Stridely
 
-The shared starting point the ten templates are built from: onboarding that personalizes the app, a
-hard paywall wired for RevenueCat with a built-in mock purchase, a placeholder core feature stored with
-SwiftData, and Settings. Native iOS only (SwiftUI, iOS 26, Swift 6). Use it to build a niche that is not
-in the repo; copy the plumbing, then design the screens for your niche (see `../DESIGN-SWIFT.md`).
+A native SwiftUI step counter. Today shows a big ring that fills toward your daily goal, with calories,
+distance, active time and floors underneath, the week at a glance, your running challenge, weight and last
+workout. Insights charts any metric by day, week, month or year against your average and goal. Workouts
+records walks, runs and hikes with a live clock, pace and a GPS route. Awards hands out hexagon badges for
+goals, streaks, big days and lifetime steps, and personal challenges give you a week or a month to beat.
+Pip, a small orange pebble in a mint sweatband, guides you through onboarding. iOS 26, Swift 6, SwiftData,
+light and dark.
+
+The flow follows a top pedometer app screen by screen (onboarding, hard paywall, four tabs). The name,
+palette, styling and every picture are Stridely's own: the art is original Sume illustration (Pip in five
+poses, a sunrise trail hero, the app icon).
+
+## Fully offline
+
+Steps come from the phone itself, never from a server:
+
+- **CoreMotion** (`CMPedometer`) counts steps, distance and floors for the last 7 days and live while the
+  app is open.
+- **Apple Health** is optional and read-only. When it is on, Stridely reads up to 60 days of steps,
+  distance and floors from Health, which also covers an Apple Watch. It never writes to Health.
+- **Location** is used only during a workout that records a route, and stays on the phone.
+- **Reminders** are local notifications.
+
+There is no account, no sign-in and no backend. RevenueCat is the only network call (the subscription), and
+it falls back to a built-in mock purchase when no key is set.
+
+**Left out because they need a server or a third-party API:** sign-in and cloud backup, the newsletter,
+friends, the leaderboard, groups and chat, community challenges, and heart-rate or sleep import from other
+services. Also left out: the calorie diary, Bio Age, the second "Ultra" tier and the app's tint colours,
+because they are separate products. Challenges stay, but as personal ones that run on the phone.
 
 ## Features
 
-- One-screen onboarding: the header and button stay put while each question changes in place
-- Hard paywall (no close) with plan selection, computed weekly price and savings, trial wording
-- RevenueCat behind one protocol; a mock purchase when no key is set, so everything runs out of the box
-- SwiftData example model, list, add sheet and empty state
-- Settings: Theme, Status, Restore purchases, Manage subscription (native sheet), Terms, Privacy, Rate,
-  Contact, Version, and Reset app in debug builds
+- **Onboarding** (9 steps): welcome on the trail hero, name and avatar colour, motion permission, height,
+  weight, sex and birth year, main goal, a step goal suggested from your goal and recent steps, a daily
+  walk reminder, Apple Health, and "You're all set" with confetti. Answers are saved as you go.
+- **Paywall** (hard): hero, six benefits that are real features, yearly with a 7-day trial and a
+  "Save x%" badge computed from store prices, monthly, a privacy promise, restore, terms and privacy.
+- **Today**: step ring, metric chips, week strip, goal-reached banner, goals card, running challenge,
+  weight with sparkline, last workout. The + menu starts a workout or logs a weight.
+- **Insights**: D / W / M / Y, a date pager, five metrics, a bar chart with average and goal lines, a
+  comparison with the period before, average day by hour, active times, and all-time records.
+- **Workouts**: W / M / Y totals and minutes chart, Start workout (walk, indoor walk, run, hike; open or a
+  goal in steps, calories, minutes or distance), a 3-2-1 countdown, live clock, pause and resume, goal
+  meter, the route on a map, a summary, and history with detail and delete.
+- **Awards**: 18 badges in four sections, recent badges, a detail sheet with every date it was earned,
+  and five personal challenges with join, leave and a day-by-day grid.
+- **Weight**: chart, BMI scale, goal, history with delete.
+- **Settings**: profile, units, body, goals, week start, Apple Health, reminder time, theme, subscription,
+  terms, privacy, rate, contact, version, delete all data. Debug builds add Load sample data and Reset app.
 
-## Set up in five minutes
+## Sample data
 
-1. **Open it.** Double-click `Starter.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press Run.
-   Xcode fetches RevenueCat the first time. No key is needed: the paywall uses a built-in mock purchase.
-2. **Make it yours.** Open `Config/App.xcconfig`, the only setup file, and fill in the name, bundle id,
-   Apple team id, support email, Terms and Privacy links, and accent colours. Or run:
-   ```bash
-   scripts/rebrand.sh --name "Your App" --bundle com.you.yourapp --accent "#1F6F5F" --email you@yourapp.com
-   ```
-3. **Connect RevenueCat.** In RevenueCat create the `pro` entitlement and a default offering with
-   `$rc_weekly` and `$rc_annual` packages attached to your App Store products. Copy
-   `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your public iOS key.
-   Set `PaywallConfig.style` to `.revenueCat` if you want the paywall designed in the RevenueCat dashboard.
-4. **Change the words.** Onboarding questions, paywall copy and plans are in `Sources/Config/`.
-5. **Hand the rest to your AI tool.** "Read AGENTS.md and ../DESIGN-SWIFT.md. Replace Features/Home with
-   <your core feature>, keep the onboarding, paywall and Settings contracts."
+In the simulator there is no pedometer. Open Settings (tap the avatar on Today) and choose **Load sample
+data** in a debug build. You get 14 months of walking, workouts on looped routes, 30 weight entries and
+two challenges, one of them running.
 
-## Ship it
+## Set up
 
-Set your team in Signing & Capabilities, archive (Product › Archive) and upload to App Store Connect.
+1. Open `Stridely.xcodeproj` (Xcode 26 or later), pick an iPhone simulator and press Run. No key is needed.
+2. Edit `Config/App.xcconfig` for the name, bundle id, team, email, links and accent, or run
+   `scripts/rebrand.sh`.
+3. In RevenueCat create the `pro` entitlement and an offering with `$rc_monthly` and `$rc_annual`, then
+   put your public key in `Config/Secrets.xcconfig` (copy the example file).
+4. In Signing & Capabilities keep HealthKit on, or remove it and the Health step if you don't want it.
+5. Words for onboarding, the paywall, challenges and awards live in `Sources/Config/`.
 
 ## Folder map
 
 ```
-project.yml               XcodeGen spec the .xcodeproj was generated from
-Config/                   App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
 Sources/
-  StarterApp.swift        app entry, model container, environment
-  RootView.swift          onboarding → paywall → app, crossfaded; MainView tabs
-  Config/                 AppConfig, OnboardingConfig, PaywallConfig: the copy a non-coder edits
-  State/AppModel.swift    persisted onboarding, answers, entitlement, appearance
-  Purchases/              PurchaseService protocol, mock, RevenueCat, PurchaseStore
-  Theme/                  colors, spacing, type, motion, primary button, alerts
-  Data/                   SwiftData models
-  Features/               Onboarding, Paywall, Home, Settings
-  Resources/              Assets, Info.plist
-scripts/check.sh          type-check every Swift file for iOS, no simulator
-scripts/rebrand.sh        fills in Config/App.xcconfig from the command line
+  Activity/     step sources (CoreMotion, Health), sync, totals, streaks, awards, challenges
+  Config/       paywall, plans, challenges, awards
+  Data/         SwiftData models and the sample-data loader
+  Features/     Onboarding, Paywall, Today, Insights, Workouts, Awards, Challenges, Weight, Settings
+  State/        AppModel (routing), Profile (answers and goals)
+  Theme/        colours, spacing, type, motion and shared controls
 ```
-
-## Checks and notes
-
-- `scripts/check.sh` type-checks the whole app (RevenueCat files are compiled by Xcode, not by this script).
-- A full `xcodebuild` for a generic simulator destination succeeded with RevenueCat 5.106.0.
-- Motion uses one curve family with no bounce (`Theme/Motion.swift`) and falls back to fades under Reduce Motion.
