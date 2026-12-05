@@ -1,16 +1,27 @@
 import SwiftUI
 
 /// The only place colors, spacing, radii and type are defined. Light and dark are designed together.
+/// The page is warm paper, the chrome is quiet, and the art carries the color.
 enum Theme {
     /// Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK).
     static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
-    static let onAccent = Color(light: 0xFFFFFF, dark: 0x0E1A16)
-    static let background = Color(light: 0xF5F5F2, dark: 0x111312)
-    static let surface = Color(light: 0xFFFFFF, dark: 0x1B1E1C)
-    static let ink = Color(light: 0x161A18, dark: 0xECEFEC)
-    static let secondary = Color(light: 0x5C625F, dark: 0xA4ABA7)
-    static let muted = Color(light: 0x8C928F, dark: 0x737A76)
-    static let hairline = Color(light: 0x161A18, dark: 0xECEFEC).opacity(0.09)
+    static let onAccent = Color(light: 0xFFFFFF, dark: 0x1F120C)
+    /// A tint of the accent for selected chips, the active tab capsule and soft buttons.
+    static let accentSoft = Color(light: 0xFBE5DC, dark: 0x4A251A)
+    static let background = Color(light: 0xFAF6EF, dark: 0x15130F)
+    static let surface = Color(light: 0xFFFFFF, dark: 0x211E19)
+    /// One step darker than the background: the canvas desk and grouped sheets.
+    static let well = Color(light: 0xEFE9DF, dark: 0x0E0D0A)
+    static let ink = Color(light: 0x1F1A17, dark: 0xF1ECE4)
+    static let secondary = Color(light: 0x62594F, dark: 0xB0A698)
+    static let muted = Color(light: 0x958B7F, dark: 0x7B7266)
+    static let hairline = Color(light: 0x1F1A17, dark: 0xF1ECE4).opacity(0.10)
+    static let danger = Color(light: 0xC2331F, dark: 0xFF7A66)
+    static let gold = Color(light: 0xE0A21B, dark: 0xF2BE4A)
+    /// The sheet a page is printed on. White in both appearances so the art reads the same.
+    static let paper = Color.white
+    /// Text and line work drawn on the paper.
+    static let paperInk = Color(hex: 0x1F1A17)
 
     enum Spacing {
         static let xxs: CGFloat = 4
@@ -25,41 +36,28 @@ enum Theme {
     }
 
     enum Radius {
-        static let control: CGFloat = 12
+        static let chip: CGFloat = 10
+        static let control: CGFloat = 14
         static let card: CGFloat = 20
     }
 
     enum Size {
         /// Height of the primary button. Never changes between screens.
         static let primaryButton: CGFloat = 54
+        /// Smallest tap target.
+        static let tap: CGFloat = 44
+        static let swatch: CGFloat = 30
+        static let toolIcon: CGFloat = 22
     }
 
     enum Typeface {
-        static let display = Font.system(.largeTitle, design: .default, weight: .semibold)
-        static let title = Font.system(.title2, design: .default, weight: .semibold)
-        static let headline = Font.system(.headline)
+        static let display = Font.system(.largeTitle, design: .rounded, weight: .bold)
+        static let title = Font.system(.title2, design: .rounded, weight: .bold)
+        static let section = Font.system(.title3, design: .rounded, weight: .semibold)
+        static let headline = Font.system(.headline, design: .rounded)
         static let body = Font.system(.body)
         static let callout = Font.system(.callout)
         static let caption = Font.system(.footnote)
-    }
-}
-
-extension Color {
-    /// A color that follows the light/dark appearance. Hex values as 0xRRGGBB.
-    init(light: UInt32, dark: UInt32) {
-        self.init(uiColor: UIColor { @Sendable traits in
-            UIColor(rgb: traits.userInterfaceStyle == .dark ? dark : light)
-        })
-    }
-}
-
-private extension UIColor {
-    nonisolated convenience init(rgb: UInt32) {
-        self.init(
-            red: CGFloat((rgb >> 16) & 0xFF) / 255,
-            green: CGFloat((rgb >> 8) & 0xFF) / 255,
-            blue: CGFloat(rgb & 0xFF) / 255,
-            alpha: 1
-        )
+        static let kicker = Font.system(.caption, design: .rounded, weight: .semibold)
     }
 }

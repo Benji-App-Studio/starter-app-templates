@@ -26,6 +26,8 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Lets you save your finished pictures to your photo library.</string>
 	<key>PrivacyURL</key>
 	<string>$(PRIVACY_URL)</string>
 	<key>RevenueCatAPIKey</key>

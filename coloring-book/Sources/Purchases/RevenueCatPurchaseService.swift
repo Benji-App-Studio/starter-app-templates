@@ -36,13 +36,15 @@ final class RevenueCatPurchaseService: PurchaseService {
         return PaywallConfig.plans.compactMap { config in
             guard let package = packages.first(where: { $0.identifier == config.packageID }) else { return nil }
             let product = package.storeProduct
+            let intro = product.introductoryDiscount
             return Plan(
                 id: config.id,
                 title: config.title,
                 displayPrice: product.localizedPriceString,
                 price: product.price,
                 period: config.period,
-                trialDays: product.introductoryDiscount.flatMap(Self.trialDays),
+                introDays: intro.map(Self.days),
+                introPrice: intro.map(Self.totalPrice),
                 currencyCode: product.currencyCode ?? "USD"
             )
         }
@@ -67,15 +69,26 @@ final class RevenueCatPurchaseService: PurchaseService {
         info.entitlements.active[AppConfig.entitlementID] != nil
     }
 
-    private static func trialDays(_ discount: StoreProductDiscount) -> Int? {
-        guard discount.paymentMode == .freeTrial else { return nil }
+    /// How long the introductory offer runs.
+    private static func days(_ discount: StoreProductDiscount) -> Int {
         let period = discount.subscriptionPeriod
-        switch period.unit {
-        case .day: return period.value
-        case .week: return period.value * 7
-        case .month: return period.value * 30
-        case .year: return period.value * 365
-        @unknown default: return nil
+        let unit = switch period.unit {
+        case .day: 1
+        case .week: 7
+        case .month: 30
+        case .year: 365
+        @unknown default: 1
+        }
+        return period.value * unit * max(discount.numberOfPeriods, 1)
+    }
+
+    /// What the introductory offer costs over its whole length.
+    private static func totalPrice(_ discount: StoreProductDiscount) -> Decimal {
+        switch discount.paymentMode {
+        case .freeTrial: 0
+        case .payUpFront: discount.price
+        case .payAsYouGo: discount.price * Decimal(max(discount.numberOfPeriods, 1))
+        @unknown default: discount.price
         }
     }
 

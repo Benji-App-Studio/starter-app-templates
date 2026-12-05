@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// One easing family and three durations for the whole app. No bounce: motion answers an action
-/// and settles, it never wobbles.
+/// One easing family for the whole app: smooth, no overshoot. Motion answers an action and settles.
 enum Motion {
     /// Root changes: onboarding to paywall to app.
     static let screen = Animation.smooth(duration: 0.45)
@@ -9,24 +8,28 @@ enum Motion {
     static let step = Animation.smooth(duration: 0.34)
     /// Selection and press feedback.
     static let quick = Animation.smooth(duration: 0.18)
+    /// Paint landing on the page: a fill or a finished stroke settling in.
+    static let paint = Animation.smooth(duration: 0.22)
+    /// The canvas easing back to fit after a zoom past its limits.
+    static let settle = Animation.spring(duration: 0.3, bounce: 0)
+    /// The loader's bar and the mosaic tiles arriving.
+    static let build = Animation.smooth(duration: 2.2)
+    /// How long the loader stays before the paywall.
+    static let loaderSeconds: Double = 2.6
+    /// How long a toast stays up.
+    static let toastSeconds: Double = 1.8
+    /// Scale of a card or pill while it is pressed.
+    static let pressScale: CGFloat = 0.97
+    /// How far a new step rises as it fades in.
+    static let rise: CGFloat = 12
 
     /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
         reduceMotion
             ? .opacity
             : .asymmetric(
-                insertion: .opacity.combined(with: .offset(y: 10)),
+                insertion: .opacity.combined(with: .offset(y: rise)),
                 removal: .opacity
             )
-    }
-}
-
-/// A press response: a slight dim and scale-down, no spring overshoot.
-struct PressStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .opacity(configuration.isPressed ? 0.85 : 1)
-            .animation(Motion.quick, value: configuration.isPressed)
     }
 }

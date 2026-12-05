@@ -1,130 +1,108 @@
 import SwiftUI
 
-/// One screen for the whole flow. The header and the button never move; only the question in
-/// between changes, fading out while the next one rises in. Nothing is pushed onto a stack.
+/// One screen, five steps in place: welcome, artwork, palettes, brushes, then the preparing page.
+/// The progress bars and the Continue button never move; only the middle changes. The questions
+/// are multi-select and Continue stays disabled until at least one option is picked.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var index = 0
+    @State private var step = Step.welcome
+    @State private var art: Set<String> = []
+    @State private var palettes: Set<String> = []
+    @State private var brushes: Set<String> = []
 
-    private let steps = OnboardingConfig.steps
-    private var step: OnboardingStep { steps[index] }
-    private var isLast: Bool { index == steps.count - 1 }
+    private enum Step: Int, CaseIterable {
+        case welcome, art, palettes, brushes, loader
+    }
 
     private var canContinue: Bool {
-        guard let question = step.question else { return true }
-        return model.answer(question.id) != nil
-    }
-
-    var body: some View {
-        VStack(spacing: 0) {
-            OnboardingHeader(count: steps.count, index: index, onBack: back)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.xs)
-
-            ZStack {
-                OnboardingStepView(step: step)
-                    .id(step.id)
-                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            PrimaryButton(title: isLast ? "Get started" : "Continue", isEnabled: canContinue, action: advance)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.md)
-        }
-        .background(Theme.background)
-        .sensoryFeedback(.impact(weight: .light), trigger: index)
-    }
-
-    private func advance() {
-        guard canContinue else { return }
-        if isLast {
-            model.onboardingDone = true
-        } else {
-            withAnimation(Motion.step) { index += 1 }
+        switch step {
+        case .welcome, .loader: true
+        case .art: !art.isEmpty
+        case .palettes: !palettes.isEmpty
+        case .brushes: !brushes.isEmpty
         }
     }
 
-    private func back() {
-        guard index > 0 else { return }
-        withAnimation(Motion.step) { index -= 1 }
-    }
-}
-
-private struct OnboardingHeader: View {
-    let count: Int
-    let index: Int
-    let onBack: () -> Void
+    /// Changes with any pick, for the selection tick.
+    private var pickCount: Int { art.count + palettes.count + brushes.count }
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
-            Button("Back", systemImage: "chevron.left", action: onBack)
-                .labelStyle(.iconOnly)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Theme.ink)
-                .frame(width: 44, height: 44)
-                .contentShape(.rect)
-                .opacity(index == 0 ? 0 : 1)
-                .disabled(index == 0)
+        ZStack {
+            Theme.background.ignoresSafeArea()
+            if step == .loader {
+                LoaderStep(onFinished: finish)
+                    .transition(.opacity)
+            } else {
+                VStack(spacing: 0) {
+                    SegmentProgress(current: step == .welcome ? nil : step.rawValue - 1)
+                        .opacity(step == .welcome ? 0 : 1)
+                        .padding(.horizontal, Theme.Spacing.gutter)
+                        .padding(.top, Theme.Spacing.md)
+                        .padding(.bottom, Theme.Spacing.lg)
 
-            HStack(spacing: Theme.Spacing.xxs) {
-                ForEach(0..<count, id: \.self) { item in
-                    Capsule()
-                        .fill(item <= index ? Theme.accent : Theme.hairline)
-                        .frame(height: 4)
-                }
-            }
-            .animation(Motion.step, value: index)
-            .accessibilityElement()
-            .accessibilityLabel("Step \(index + 1) of \(count)")
-
-            Color.clear.frame(width: 44, height: 44)
-        }
-    }
-}
-
-private struct OnboardingStepView: View {
-    @Environment(AppModel.self) private var model
-    let step: OnboardingStep
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                Image(systemName: step.symbol)
-                    .font(.system(size: 36, weight: .regular))
-                    .foregroundStyle(Theme.accent)
-                    .frame(width: 72, height: 72)
-                    .background(Theme.accent.opacity(0.1), in: .rect(cornerRadius: Theme.Radius.card))
-                    .accessibilityHidden(true)
-
-                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                    Text(step.title)
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
-                    Text(step.body)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.secondary)
-                }
-
-                if let question = step.question {
-                    VStack(spacing: Theme.Spacing.sm) {
-                        ForEach(question.options) { option in
-                            OptionRow(
-                                option: option,
-                                isSelected: model.answer(question.id) == option.id
-                            ) {
-                                model.answers[question.id] = option.id
-                            }
+                    Group {
+                        switch step {
+                        case .welcome:
+                            WelcomeStep()
+                        case .art:
+                            question(OnboardingConfig.artTitle) { ArtStep(picked: $art) }
+                        case .palettes:
+                            question(OnboardingConfig.paletteTitle) { PaletteStep(picked: $palettes) }
+                        case .brushes:
+                            question(OnboardingConfig.brushTitle) { BrushStep(picked: $brushes) }
+                        case .loader:
+                            EmptyView()
                         }
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .id(step)
+                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+
+                    PillButton(title: "Continue", isEnabled: canContinue, action: next)
+                        .padding(.horizontal, Theme.Spacing.gutter)
+                        .padding(.top, Theme.Spacing.sm)
+                        .padding(.bottom, Theme.Spacing.md)
+                        .background(Theme.background)
                 }
+                .transition(.opacity)
+            }
+        }
+        .animation(Motion.step, value: step)
+        .sensoryFeedback(.selection, trigger: pickCount)
+    }
+
+    private func question(_ title: String, @ViewBuilder options: () -> some View) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                Text(title)
+                    .font(Theme.Typeface.title)
+                    .foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                options()
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.xl)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.bottom, Theme.Spacing.lg)
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .defaultScrollAnchor(.center)
+        .scrollIndicators(.hidden)
+    }
+
+    private func next() {
+        guard let following = Step(rawValue: step.rawValue + 1) else { return }
+        if following == .loader { store() }
+        step = following
+    }
+
+    /// Answers are kept in the order the questions list their options.
+    private func store() {
+        model.answers[OnboardingConfig.artQuestionID] = OnboardingConfig.artOptions.filter(art.contains).joined(separator: ",")
+        model.answers[OnboardingConfig.paletteQuestionID] = OnboardingConfig.paletteOptions.filter(palettes.contains).joined(separator: ",")
+        model.answers[OnboardingConfig.brushQuestionID] = OnboardingConfig.brushOptions.map(\.rawValue).filter(brushes.contains).joined(separator: ",")
+    }
+
+    private func finish() {
+        model.applyOnboardingAnswers()
+        model.onboardingDone = true
     }
 }

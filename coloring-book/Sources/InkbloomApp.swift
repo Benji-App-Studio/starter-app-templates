@@ -13,6 +13,6 @@ struct InkbloomApp: App {
                 .environment(store)
                 .task { await store.start(model: model) }
         }
-        .modelContainer(for: Entry.self)
+        .modelContainer(for: [Artwork.self, CustomPalette.self])
     }
 }

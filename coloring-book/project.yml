@@ -35,6 +35,7 @@ targets:
         PrivacyURL: $(PRIVACY_URL)
         AccentLight: $(ACCENT_LIGHT)
         AccentDark: $(ACCENT_DARK)
+        NSPhotoLibraryAddUsageDescription: Lets you save your finished pictures to your photo library.
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UIApplicationSceneManifest:

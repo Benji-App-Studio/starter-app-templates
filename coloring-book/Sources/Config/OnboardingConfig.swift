@@ -1,65 +1,29 @@
 import Foundation
 
-struct OnboardingOption: Identifiable, Hashable {
-    let id: String
-    let label: String
-    var symbol: String?
-}
-
-struct OnboardingQuestion: Hashable {
-    /// Key the answer is stored under in `AppModel.answers`.
-    let id: String
-    let options: [OnboardingOption]
-}
-
-struct OnboardingStep: Identifiable, Hashable {
-    let id: String
-    let title: String
-    let body: String
-    /// SF Symbol shown in the visual slot.
-    let symbol: String
-    /// Single-choice question. The button stays disabled until an option is picked.
-    var question: OnboardingQuestion?
-}
-
-/// The onboarding flow: welcome, two questions, closing. A niche edits this list; the
-/// last step's button says "Get started" and finishes onboarding.
+/// The onboarding copy and the three quiz questions. Five steps, in this order: welcome, artwork,
+/// palettes, brushes, then a short "preparing" page before the paywall. Every question is
+/// multi-select; answers are stored in `AppModel.answers` under the ids below and change what the
+/// app shows (suggested pages, the palette under the canvas, the order of the brush list).
 enum OnboardingConfig {
-    static let steps: [OnboardingStep] = [
-        OnboardingStep(
-            id: "welcome",
-            title: "Welcome to \(AppConfig.name)",
-            body: "Two quick questions so the app fits the way you want to use it.",
-            symbol: "hand.wave"
-        ),
-        OnboardingStep(
-            id: "goal",
-            title: "What brings you here?",
-            body: "Pick the one that matters most right now.",
-            symbol: "flag",
-            question: OnboardingQuestion(id: "goal", options: [
-                OnboardingOption(id: "start", label: "Start something new", symbol: "sparkle"),
-                OnboardingOption(id: "track", label: "Keep track of my progress", symbol: "chart.line.uptrend.xyaxis"),
-                OnboardingOption(id: "learn", label: "Learn as I go", symbol: "book"),
-                OnboardingOption(id: "curious", label: "Just looking around", symbol: "eye"),
-            ])
-        ),
-        OnboardingStep(
-            id: "frequency",
-            title: "How often will you use it?",
-            body: "This sets a realistic starting pace. You can change it later.",
-            symbol: "calendar",
-            question: OnboardingQuestion(id: "frequency", options: [
-                OnboardingOption(id: "daily", label: "Every day", symbol: "sun.max"),
-                OnboardingOption(id: "few", label: "A few times a week", symbol: "calendar.badge.clock"),
-                OnboardingOption(id: "weekly", label: "Once a week", symbol: "calendar"),
-            ])
-        ),
-        OnboardingStep(
-            id: "ready",
-            title: "You are set",
-            body: "Your answers are saved. Next, pick a plan and start.",
-            symbol: "checkmark.circle"
-        ),
-    ]
+    static let artQuestionID = "art"
+    static let paletteQuestionID = "palettes"
+    static let brushQuestionID = "brushes"
+
+    static let tagline = "color at your own pace"
+    static let welcomeTitle = "Welcome to the colorful world of \(AppConfig.name)."
+    static let welcomeBody = "Your coloring journey starts here. We would like to ask a few quick questions so the app opens on the pages, palettes and brushes you like."
+
+    static let artTitle = "What types of artwork do you enjoy coloring?"
+    /// The collections offered, in order. Each card shows the collection's painted cover.
+    static let artOptions = LibraryConfig.collections.map(\.id)
+
+    static let paletteTitle = "Which are your favorite color palettes?"
+    static let paletteOptions = PaletteConfig.quizIDs
+
+    static let brushTitle = "Which of these premium brushes are you most excited to try?"
+    static let brushOptions = BrushKind.premium
+
+    static let loaderTitle = "Thank you. Just a moment while we prepare your coloring experience."
+    /// What the preparing page says while it works, in order.
+    static let loaderLines = ["Setting out your pages", "Mixing your palettes", "Laying out your brushes"]
 }

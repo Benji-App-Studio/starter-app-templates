@@ -8,8 +8,21 @@ struct Plan: Identifiable, Hashable {
     let displayPrice: String
     let price: Decimal
     let period: String
-    let trialDays: Int?
+    /// Length of the introductory offer in days, if the plan has one.
+    let introDays: Int?
+    /// What the introductory offer costs in total: 0 for a free trial.
+    let introPrice: Decimal?
     let currencyCode: String
+
+    /// Days of free trial, when the introductory offer is free.
+    var trialDays: Int? {
+        introPrice == 0 ? introDays : nil
+    }
+
+    /// The introductory price as text, e.g. "$0.00" or "$3.99".
+    var displayIntroPrice: String? {
+        introPrice?.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
+    }
 
     /// Price per week, so a yearly plan can be compared with the weekly one.
     var pricePerWeek: Decimal {
@@ -26,7 +39,7 @@ struct Plan: Identifiable, Hashable {
     /// A stand-in row with the configured shape, shown redacted while real prices load.
     static func placeholder(for config: PlanConfig) -> Plan {
         Plan(id: config.id, title: config.title, displayPrice: "$00.00", price: 0,
-             period: config.period, trialDays: nil, currencyCode: "USD")
+             period: config.period, introDays: nil, introPrice: nil, currencyCode: "USD")
     }
 }
 

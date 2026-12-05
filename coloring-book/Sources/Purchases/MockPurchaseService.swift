@@ -26,7 +26,8 @@ final class MockPurchaseService: PurchaseService {
                 displayPrice: config.mockPrice.formatted(.currency(code: currency)),
                 price: config.mockPrice,
                 period: config.period,
-                trialDays: config.trialDays,
+                introDays: config.intro?.days,
+                introPrice: config.intro?.mockPrice,
                 currencyCode: currency
             )
         }
