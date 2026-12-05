@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A portrait preview of a theme: its background with "I am" in its own typeface.
+/// A portrait preview of a theme: its background with two sample words in its own typeface.
 struct ThemeTile: View {
     let theme: CardTheme
     let isSelected: Bool
@@ -12,7 +12,7 @@ struct ThemeTile: View {
             CardBackdrop(theme: theme, thumbnail: true)
                 .aspectRatio(0.68, contentMode: .fit)
                 .overlay {
-                    CardText(text: "I am", theme: theme, baseSize: 19)
+                    CardText(text: "I can", theme: theme, baseSize: 19)
                         .padding(Theme.Spacing.xs)
                         .dynamicTypeSize(...DynamicTypeSize.large)
                 }

@@ -10,6 +10,7 @@ struct FeedView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.colorScheme) private var colorScheme
     @Query(sort: \Favorite.createdAt, order: .reverse) private var favorites: [Favorite]
     @Query(sort: \OwnAffirmation.createdAt, order: .reverse) private var own: [OwnAffirmation]
     @Query private var customThemes: [CustomTheme]
@@ -113,7 +114,8 @@ struct FeedView: View {
             Spacer()
             FeedBottomBar(
                 topic: settings.selectionTitle,
-                lightText: items.isEmpty ? false : theme(at: currentPage).lightText,
+                // The empty card sits on the app's own paper, which follows light and dark.
+                lightText: items.isEmpty ? colorScheme == .dark : theme(at: currentPage).lightText,
                 onTopics: { sheet = .categories },
                 onThemes: {
                     themeBeforeSheet = settings.state.themeChoice
