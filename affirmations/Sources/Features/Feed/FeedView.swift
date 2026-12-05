@@ -77,6 +77,7 @@ struct FeedView: View {
         .sensoryFeedback(.impact(weight: .light), trigger: favorites.count)
         .sensoryFeedback(.success, trigger: setUps)
         .onAppear(perform: start)
+        .onChange(of: model.entitled) { _, _ in keepToPlan() }
         .onChange(of: feedKey) { _, _ in rebuild() }
         .onChange(of: page) { _, new in if let new { arrived(at: new) } }
         .onChange(of: settings.state.reminders) { _, _ in scheduleReminders() }
@@ -164,12 +165,27 @@ struct FeedView: View {
     // MARK: Building the list
 
     private func start() {
+        keepToPlan()
         showsWelcome = !settings.state.welcomeSeen
         settings.state.shuffleDay = today
         rebuild()
         trimHistory()
         scheduleReminders()
         offerTrialSheet()
+    }
+
+    /// Without Premium the feed falls back to what a free account can use: a free topic and a
+    /// free theme. Runs at launch and when a subscription lapses.
+    private func keepToPlan() {
+        guard !model.entitled else { return }
+        let selection = settings.state.selection
+        let isFreeTopic = LibraryCategory.with(id: selection)?.isFree == true
+        let isOpenToAll = [FeedSelection.general, FeedSelection.favorites, FeedSelection.own].contains(selection)
+        if !isFreeTopic && !isOpenToAll {
+            settings.state.selection = FeedSelection.general
+        }
+        if case .theme(let id) = settings.themeChoice, ThemeCatalog.theme(id: id)?.isFree == true { return }
+        settings.state.themeChoice = ThemeChoice.theme(ThemeCatalog.defaultID).rawValue
     }
 
     /// Once, after a trial starts: on launch, or when the sheet that held the paywall closes.
@@ -183,6 +199,7 @@ struct FeedView: View {
     }
 
     private func rebuild() {
+        if settings.state.welcomeSeen { showsWelcome = false }
         items = FeedBuilder.items(
             state: settings.state, profile: model.profile, entitled: model.entitled,
             favorites: favorites, own: own, day: settings.state.shuffleDay

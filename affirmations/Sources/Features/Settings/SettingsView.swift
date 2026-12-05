@@ -91,6 +91,7 @@ struct SettingsView: View {
             Section("Data") {
                 Button(role: .destructive) { confirmsDelete = true } label: {
                     Label("Delete all data", systemImage: "trash")
+                        .foregroundStyle(Theme.danger)
                 }
                 .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                     Button("Delete", role: .destructive, action: deleteData)
@@ -109,6 +110,7 @@ struct SettingsView: View {
                 }
                 Button(role: .destructive) { confirmsReset = true } label: {
                     Label("Reset app", systemImage: "arrow.counterclockwise")
+                        .foregroundStyle(Theme.danger)
                 }
                 .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
                     Button("Reset", role: .destructive, action: resetApp)

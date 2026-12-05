@@ -52,11 +52,14 @@ enum SampleData {
             context.insert(SeenEntry(affirmationID: line.id, text: line.text, seenAt: now.addingTimeInterval(Double(-offset) * 1_800 - 600)))
         }
 
-        let existingDays = Set(((try? context.fetch(FetchDescriptor<PracticeDay>())) ?? []).map { calendar.startOfDay(for: $0.day) })
+        let existingDays = (try? context.fetch(FetchDescriptor<PracticeDay>())) ?? []
         for daysAgo in 0..<6 {
-            guard let day = calendar.date(byAdding: .day, value: -daysAgo, to: calendar.startOfDay(for: now)),
-                  !existingDays.contains(day) else { continue }
-            context.insert(PracticeDay(day: day, lines: 5 + daysAgo))
+            guard let day = calendar.date(byAdding: .day, value: -daysAgo, to: calendar.startOfDay(for: now)) else { continue }
+            if let existing = existingDays.first(where: { calendar.isDate($0.day, inSameDayAs: day) }) {
+                existing.lines = max(existing.lines, 5 + daysAgo)
+            } else {
+                context.insert(PracticeDay(day: day, lines: 5 + daysAgo))
+            }
         }
 
         let hasTheme = ((try? context.fetchCount(FetchDescriptor<CustomTheme>())) ?? 0) > 0

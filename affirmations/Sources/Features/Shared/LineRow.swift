@@ -8,7 +8,7 @@ struct LineRow: View {
     let onFavorite: () -> Void
 
     var body: some View {
-        HStack(alignment: .top, spacing: Theme.Spacing.sm) {
+        HStack(alignment: .center, spacing: Theme.Spacing.sm) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(text)
                     .font(Theme.Typeface.body)
