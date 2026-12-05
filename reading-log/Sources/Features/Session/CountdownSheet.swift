@@ -36,7 +36,7 @@ struct CountdownSheet: View {
             .padding(.bottom, Theme.Spacing.xs)
         }
         .background(Theme.surface.ignoresSafeArea())
-        .presentationDetents([.medium])
+        .presentationDetents([.fraction(0.62)])
         .presentationDragIndicator(.visible)
         .sensoryFeedback(.selection, trigger: hours)
         .sensoryFeedback(.selection, trigger: minutes)

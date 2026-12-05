@@ -10,6 +10,8 @@ struct SheetHeader: View {
             Text(title)
                 .font(Theme.Typeface.title2)
                 .foregroundStyle(Theme.ink)
+                .lineLimit(2)
+                .minimumScaleFactor(0.7)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: Theme.Spacing.sm)
             CloseButton(action: onClose)

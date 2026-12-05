@@ -45,7 +45,6 @@ struct EditGoalSheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
-        .keyboardDoneBar()
         .sensoryFeedback(.success, trigger: saves)
         .onAppear {
             unit = model.dailyUnit

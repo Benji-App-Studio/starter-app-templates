@@ -84,6 +84,7 @@ struct SessionView: View {
                     SessionClock(session: session)
 
                     Grid(horizontalSpacing: Theme.Spacing.xs, verticalSpacing: Theme.Spacing.xs) {
+                        // The four buttons share two columns; their labels stop growing first.
                         GridRow {
                             jot("Add Quote", symbol: NoteKind.quote.symbol) { sheet = .note(.quote) }
                             jot("Add Character", symbol: "person.badge.plus") { sheet = .character }
@@ -93,6 +94,7 @@ struct SessionView: View {
                             jot("Add Word", symbol: NoteKind.word.symbol) { sheet = .note(.word) }
                         }
                     }
+                    .dynamicTypeSize(...Theme.denseTypeLimit)
 
                     CountdownRow(session: session, isDone: countdownDone) { sheet = .countdown }
 
@@ -219,8 +221,10 @@ struct SessionView: View {
     }
 
     private func setCountdown(_ seconds: TimeInterval?) {
-        // The countdown runs from now, on top of what is already on the clock.
-        model.activeSession?.countdown = seconds.map { session.elapsed() + $0 }
+        // The countdown runs from now, on top of what is already on the clock. The target is
+        // worked out first: reading the session while writing to it is an exclusivity violation.
+        let target = seconds.map { session.elapsed() + $0 }
+        model.activeSession?.countdown = target
         countdownDone = false
         scheduleCountdownAlert()
     }

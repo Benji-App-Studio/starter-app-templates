@@ -22,12 +22,25 @@ struct StoreView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                    HStack(spacing: Theme.Spacing.sm) {
+                    HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
                         Image(systemName: "leaf.fill")
                             .font(.title2)
                             .foregroundStyle(Theme.forest)
-                            .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                            .background(Theme.forestSoft, in: .circle)
+                        Text(model.leaves, format: .number)
+                            .font(Theme.Typeface.bigNumber)
+                            .monospacedDigit()
+                            .foregroundStyle(Theme.ink)
+                            .contentTransition(.numericText())
+                            .animation(Motion.value, value: model.leaves)
+                        Text(model.leaves == 1 ? "leaf" : "leaves")
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.muted)
+                        Spacer(minLength: 0)
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(model.leaves) leaves")
+
+                    HStack(spacing: Theme.Spacing.sm) {
                         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                             Text("Read books to earn leaves.")
                                 .font(Theme.Typeface.headline)
@@ -104,17 +117,14 @@ struct StoreView: View {
             .background(Theme.background.ignoresSafeArea())
             .navigationTitle("Store")
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    LeafLabel(count: model.leaves, font: Theme.Typeface.headline)
-                        .animation(Motion.value, value: model.leaves)
-                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("More", systemImage: "gearshape") { path.append(MoreRoute.menu) }
                 }
             }
             .moreDestinations { path.append($0) }
-            .confirmationDialog("Get this look?", isPresented: $confirmsLook, titleVisibility: .visible, presenting: wanted) { look in
-                Button("Get \(look.title) for \(look.price) leaves") {
+            .alert("Get this look?", isPresented: $confirmsLook, presenting: wanted) { look in
+                Button("Cancel", role: .cancel) {}
+                Button("Get \(look.title)") {
                     if model.buy(look) {
                         model.palette = look
                         purchases += 1
@@ -123,7 +133,7 @@ struct StoreView: View {
                     }
                 }
             } message: { look in
-                Text("You have \(model.leaves) leaves. PRO unlocks every look.")
+                Text("\(look.title) costs \(look.price) leaves. You have \(model.leaves). PRO unlocks every look.")
             }
             .alert("Not enough leaves!", isPresented: $showsShort) {
                 Button("OK", role: .cancel) {}

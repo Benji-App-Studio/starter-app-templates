@@ -42,7 +42,6 @@ struct PageEntrySheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
-        .keyboardDoneBar()
         .onAppear {
             text = String(initial)
             isTyping = true

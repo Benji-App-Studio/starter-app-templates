@@ -36,6 +36,7 @@ struct SegmentBar<Value: Hashable>: View {
         }
         .padding(Theme.Spacing.xxs)
         .background(Theme.well, in: .capsule)
+        .dynamicTypeSize(...Theme.denseTypeLimit)
         .sensoryFeedback(.selection, trigger: selection)
     }
 }

@@ -10,7 +10,6 @@
 		016166284AC1EB3CBD23CB4F /* AchievementSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05CB2DEDE9278188F3F4DF0D /* AchievementSheet.swift */; };
 		028AECFB69B90C43DD0B9A9A /* SegmentBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD7BCB9583FC9997F00D5351 /* SegmentBar.swift */; };
 		02CAD037092E6290C7D6F9AF /* LibraryOptionsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115A9421CBBAB932A862B3CC /* LibraryOptionsSheet.swift */; };
-		0336012916A0241085AF3FD9 /* KeyboardDoneBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25A65BCEAD7A54039E12055E /* KeyboardDoneBar.swift */; };
 		03E40D278020423ED16C8FDE /* ReadingStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B29295AB7621CB8125A712A /* ReadingStats.swift */; };
 		059312944B10DB89A5A5426C /* MoreRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A34866A924E145FB7569A0E /* MoreRoute.swift */; };
 		07339BB56BA44C3ACD74D5DD /* StepperField.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40F14317CD5B3FB888F4CED /* StepperField.swift */; };
@@ -280,7 +279,6 @@
 		23331602EB75D198F97DC464 /* OnboardingStepView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingStepView.swift; sourceTree = "<group>"; };
 		23CAA089FF80D28EEAB8F39E /* ShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCard.swift; sourceTree = "<group>"; };
 		252CC42D9D76D22050B408D6 /* MetricColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricColumn.swift; sourceTree = "<group>"; };
-		25A65BCEAD7A54039E12055E /* KeyboardDoneBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardDoneBar.swift; sourceTree = "<group>"; };
 		26EAC2605A3C63915D025F16 /* StreakGoalStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakGoalStep.swift; sourceTree = "<group>"; };
 		27E9EC82D4FCBF263785994A /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
 		2CFE56174F8E687C58C9DF81 /* QuoteCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteCard.swift; sourceTree = "<group>"; };
@@ -823,7 +821,6 @@
 				93CF2474ACC3E2825D3CA9C3 /* ClothCover.swift */,
 				B639F9F26F28BC6CA49AE45E /* Duration+Reading.swift */,
 				DE6C48E75619061B001D1172 /* Keyboard.swift */,
-				25A65BCEAD7A54039E12055E /* KeyboardDoneBar.swift */,
 				70181F906F5D9F5A6E9FE6DE /* WeekdayPicker.swift */,
 			);
 			path = Shared;
@@ -1128,7 +1125,6 @@
 				222F8CCFCBCB596FE36F0B95 /* InfographicSheet.swift in Sources */,
 				A714A65BD2244856C9AF6854 /* InviteStep.swift in Sources */,
 				A39B174DC61F3D4C90980113 /* Keyboard.swift in Sources */,
-				0336012916A0241085AF3FD9 /* KeyboardDoneBar.swift in Sources */,
 				EFF20400FFCCAD652C7190CF /* LeafLabel.swift in Sources */,
 				E4B268D1C41570CEFD844AEE /* LevelBar.swift in Sources */,
 				5D0F099EAC4406FC52B68EF8 /* LevelCard.swift in Sources */,

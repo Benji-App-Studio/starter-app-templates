@@ -49,13 +49,13 @@ struct BookProgressChart: View {
             }
             .chartXAxis {
                 AxisMarks(values: .stride(by: .day, count: days == 7 ? 1 : 2)) { _ in
-                    AxisValueLabel(format: .dateTime.day())
+                    AxisValueLabel(format: .dateTime.day()).foregroundStyle(Theme.muted)
                 }
             }
             .chartYAxis {
                 AxisMarks(position: .leading) { _ in
                     AxisGridLine().foregroundStyle(Theme.hairline)
-                    AxisValueLabel()
+                    AxisValueLabel().foregroundStyle(Theme.muted)
                 }
             }
             .frame(height: Theme.Size.chart)

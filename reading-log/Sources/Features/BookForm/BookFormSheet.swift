@@ -26,15 +26,24 @@ struct BookFormSheet: View {
             .scrollIndicators(.hidden)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            PrimaryButton(title: book == nil ? "Add Book" : "Save", isEnabled: draft.isValid, action: save)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.sm)
-                .background(Theme.surface)
-                .dynamicTypeSize(...Theme.denseTypeLimit)
+            VStack(spacing: Theme.Spacing.xs) {
+                if let problem = draft.pageProblem {
+                    Label(problem, systemImage: "exclamationmark.circle")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.danger)
+                        .transition(.opacity)
+                }
+                PrimaryButton(title: book == nil ? "Add Book" : "Save", isEnabled: draft.isValid, action: save)
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.vertical, Theme.Spacing.sm)
+            .frame(maxWidth: .infinity)
+            .background(Theme.surface)
+            .dynamicTypeSize(...Theme.denseTypeLimit)
+            .animation(Motion.quick, value: draft.pageProblem)
         }
         .background(Theme.surface.ignoresSafeArea())
         .presentationDragIndicator(.visible)
-        .keyboardDoneBar()
         .sensoryFeedback(.success, trigger: saves)
         .onAppear {
             guard !loaded else { return }

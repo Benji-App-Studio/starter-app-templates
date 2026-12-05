@@ -12,35 +12,41 @@ struct FinishBookSheet: View {
     @State private var finishes = 0
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
+        VStack(spacing: 0) {
             SheetHeader(title: "Finish book") { dismiss() }
-            VStack(spacing: Theme.Spacing.md) {
-                BookCover(book: book, width: Theme.Size.rowCoverWidth * 1.5)
-                Text(book.title)
-                    .font(Theme.Typeface.title3)
-                    .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.center)
-                StarRating(rating: rating, size: .title) { rating = $0 }
-                Text("Tap a star twice to get a half-star")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
-                DatePicker("Finished on", selection: $date, in: ...Date.now, displayedComponents: .date)
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.ink)
-                    .frame(minHeight: Theme.Size.tapTarget)
+            ScrollView {
+                VStack(spacing: Theme.Spacing.md) {
+                    BookCover(book: book, width: Theme.Size.rowCoverWidth * 1.5)
+                    Text(book.title)
+                        .font(Theme.Typeface.title3)
+                        .foregroundStyle(Theme.ink)
+                        .multilineTextAlignment(.center)
+                    StarRating(rating: rating, size: .title) { rating = $0 }
+                    Text("Tap a star twice to get a half-star")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.muted)
+                    DatePicker("Finished on", selection: $date, in: ...Date.now, displayedComponents: .date)
+                        .font(Theme.Typeface.body)
+                        .foregroundStyle(Theme.ink)
+                        .frame(minHeight: Theme.Size.tapTarget)
+                }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.md)
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            Spacer(minLength: 0)
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             PrimaryButton(title: "Finish") {
                 SessionActions.finish(book, rating: rating, date: date, context: context, model: model)
                 finishes += 1
                 dismiss()
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.sm)
+            .padding(.vertical, Theme.Spacing.sm)
+            .background(Theme.surface)
         }
         .background(Theme.surface.ignoresSafeArea())
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.fraction(0.72), .large])
         .presentationDragIndicator(.visible)
         .sensoryFeedback(.selection, trigger: rating)
         .sensoryFeedback(.success, trigger: finishes)

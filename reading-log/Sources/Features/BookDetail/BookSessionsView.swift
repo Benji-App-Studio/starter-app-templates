@@ -9,7 +9,7 @@ struct BookSessionsView: View {
     @Environment(\.modelContext) private var context
     @State private var removals = 0
 
-    private var sessions: [ReadingSession] { book.sessions.sorted { $0.date > $1.date } }
+    private var sessions: [ReadingSession] { book.liveSessions.sorted { $0.date > $1.date } }
     private var timed: [ReadingSession] { sessions.filter { $0.seconds >= 60 && $0.pages > 0 } }
 
     private var averagePages: Int { sessions.isEmpty ? 0 : book.totalPagesRead / sessions.count }
@@ -60,6 +60,7 @@ struct BookSessionsView: View {
                     .listRowBackground(Theme.surface)
                     .swipeActions {
                         Button("Delete", systemImage: "trash", role: .destructive) {
+                            book.sessions.removeAll { $0.persistentModelID == session.persistentModelID }
                             context.delete(session)
                             removals += 1
                         }

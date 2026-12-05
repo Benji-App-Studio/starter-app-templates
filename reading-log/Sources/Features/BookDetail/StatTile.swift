@@ -14,8 +14,9 @@ struct StatTile: View {
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(tint)
                 SectionLabel(title: label)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                    .multilineTextAlignment(.leading)
             }
             Text(value)
                 .font(Theme.Typeface.stat)

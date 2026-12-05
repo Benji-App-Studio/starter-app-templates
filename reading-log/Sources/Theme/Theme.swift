@@ -95,11 +95,15 @@ nonisolated enum Theme {
     /// Covers keep the proportion of a paperback.
     static let coverRatio: CGFloat = 2.0 / 3.0
 
+    /// The largest text size anywhere in the app. Text follows the reader's setting up to here;
+    /// the layouts (three-up plan cards, stat tiles, the library's top bar) are not built for the
+    /// sizes beyond it. Raise it only together with the layouts.
+    static let typeLimit = DynamicTypeSize.accessibility1
     /// The largest text size for chrome drawn inside a fixed shape (rings, the timer, plan cards,
-    /// charts) and for pinned bottom bars. Everything else grows with the user's setting.
-    static let denseTypeLimit = DynamicTypeSize.accessibility1
-    /// The largest text size inside drawn illustrations (the plan charts, share cards).
-    static let illustrationTypeLimit = DynamicTypeSize.xxxLarge
+    /// charts, segmented bars) and for pinned bottom bars.
+    static let denseTypeLimit = DynamicTypeSize.xxxLarge
+    /// The largest text size inside drawn illustrations (the plan charts, the carousel).
+    static let illustrationTypeLimit = DynamicTypeSize.xLarge
 
     enum Typeface {
         static let display = Font.system(.largeTitle, design: .serif, weight: .bold)

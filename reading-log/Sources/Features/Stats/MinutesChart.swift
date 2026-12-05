@@ -49,18 +49,18 @@ struct MinutesChart: View {
             .chartXAxis {
                 if byMonth {
                     AxisMarks(values: .stride(by: .month, count: max(bars.count / 6, 1))) { _ in
-                        AxisValueLabel(format: .dateTime.month(.narrow))
+                        AxisValueLabel(format: .dateTime.month(.narrow)).foregroundStyle(Theme.muted)
                     }
                 } else {
                     AxisMarks(values: .stride(by: .day, count: range == .week ? 1 : 5)) { _ in
-                        AxisValueLabel(format: range == .week ? .dateTime.weekday(.narrow) : .dateTime.day())
+                        AxisValueLabel(format: range == .week ? .dateTime.weekday(.narrow) : .dateTime.day()).foregroundStyle(Theme.muted)
                     }
                 }
             }
             .chartYAxis {
                 AxisMarks(position: .leading) { _ in
                     AxisGridLine().foregroundStyle(Theme.hairline)
-                    AxisValueLabel()
+                    AxisValueLabel().foregroundStyle(Theme.muted)
                 }
             }
             .frame(height: Theme.Size.chart)

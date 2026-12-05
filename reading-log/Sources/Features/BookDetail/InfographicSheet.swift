@@ -8,7 +8,7 @@ struct InfographicSheet: View {
     @Environment(\.displayScale) private var displayScale
     @State private var rendered: Image?
 
-    private var stats: ReadingStats { ReadingStats(sessions: book.sessions) }
+    private var stats: ReadingStats { ReadingStats(sessions: book.liveSessions) }
 
     private var coverImage: Image? {
         if let file = book.coverFile, let image = CoverStore.image(named: file) { return Image(uiImage: image) }
@@ -29,10 +29,10 @@ struct InfographicSheet: View {
     private var card: InfographicCard {
         InfographicCard(
             title: book.title, author: book.author, cover: coverImage,
-            isFinished: book.status == .finished, rating: book.rating, dates: dates,
+            isFinished: book.status == .finished, rating: book.status == .finished ? book.rating : 0, dates: dates,
             stats: [
                 (ReadingFormat.hoursMinutes(book.totalSeconds), "Total reading time"),
-                ("\(book.currentPage)", "Total pages read"),
+                ("\(book.totalPagesRead)", "Total pages read"),
                 (ReadingFormat.decimal(book.pagesPerHour), "Reading speed (pages/h)"),
                 ("\(stats.mostPagesInDay)", "Most pages / day"),
                 ("\(stats.mostMinutesInDay)", "Most minutes / day"),

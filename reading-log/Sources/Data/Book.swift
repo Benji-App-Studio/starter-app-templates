@@ -91,9 +91,12 @@ final class Book {
         usesPercent ? progress.formatted(.percent.precision(.fractionLength(0))) : "\(currentPage)/\(pageCount)"
     }
 
-    var totalSeconds: Int { sessions.reduce(0) { $0 + $1.seconds } }
+    /// Sessions that still exist (one being deleted is skipped).
+    var liveSessions: [ReadingSession] { sessions.filter { !$0.isDeleted } }
 
-    var totalPagesRead: Int { sessions.reduce(0) { $0 + $1.pages } }
+    var totalSeconds: Int { liveSessions.reduce(0) { $0 + $1.seconds } }
+
+    var totalPagesRead: Int { liveSessions.reduce(0) { $0 + $1.pages } }
 
     /// Pages an hour across every timed session, or nil before there is enough to go on.
     var pagesPerHour: Double? {
@@ -110,6 +113,6 @@ final class Book {
     }
 
     func notes(of kind: NoteKind) -> [BookNote] {
-        notes.filter { $0.kind == kind }.sorted { $0.createdAt > $1.createdAt }
+        notes.filter { !$0.isDeleted && $0.kind == kind }.sorted { $0.createdAt > $1.createdAt }
     }
 }

@@ -39,6 +39,7 @@ struct NotesView: View {
                 .listRowBackground(Theme.surface)
                 .swipeActions {
                     Button("Delete", systemImage: "trash", role: .destructive) {
+                        book.notes.removeAll { $0.persistentModelID == note.persistentModelID }
                         context.delete(note)
                         removals += 1
                     }

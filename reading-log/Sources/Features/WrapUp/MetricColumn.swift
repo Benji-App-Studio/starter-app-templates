@@ -12,6 +12,7 @@ struct MetricColumn: View {
             Image(systemName: symbol)
                 .font(.title3)
                 .foregroundStyle(tint)
+                .frame(height: Theme.Size.icon + Theme.Spacing.xxs)
             Text(value)
                 .font(Theme.Typeface.stat)
                 .monospacedDigit()

@@ -46,7 +46,7 @@ struct ReminderSheet: View {
             .padding(.bottom, Theme.Spacing.xs)
         }
         .background(Theme.surface.ignoresSafeArea())
-        .presentationDetents([.medium])
+        .presentationDetents([.fraction(0.62), .large])
         .presentationDragIndicator(.visible)
         .sensoryFeedback(.success, trigger: saves)
         .onAppear {

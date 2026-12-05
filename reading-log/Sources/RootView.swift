@@ -21,6 +21,7 @@ struct RootView: View {
         .sensoryFeedback(.success, trigger: model.entitled) { old, new in !old && new }
         .sensoryFeedback(.warning, trigger: model.lockedTaps)
         .environment(\.palette, model.palette)
+        .dynamicTypeSize(...Theme.typeLimit)
         .preferredColorScheme(model.appearance.colorScheme)
         .tint(Theme.accent)
     }

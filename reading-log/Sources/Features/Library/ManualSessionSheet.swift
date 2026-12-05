@@ -75,7 +75,6 @@ struct ManualSessionSheet: View {
         }
         .background(Theme.surface.ignoresSafeArea())
         .presentationDragIndicator(.visible)
-        .keyboardDoneBar()
         .sensoryFeedback(.selection, trigger: hours)
         .sensoryFeedback(.selection, trigger: minutes)
         .onAppear { fromPage = String(book.currentPage) }

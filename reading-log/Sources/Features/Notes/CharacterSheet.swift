@@ -46,11 +46,13 @@ struct CharacterSheet: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             PrimaryButton(title: "Save", isEnabled: isValid) {
-                context.insert(BookCharacter(
-                    book: book, name: name.trimmingCharacters(in: .whitespaces),
+                let person = BookCharacter(
+                    book: nil, name: name.trimmingCharacters(in: .whitespaces),
                     alias: alias.trimmingCharacters(in: .whitespaces), role: role,
                     about: about.trimmingCharacters(in: .whitespacesAndNewlines)
-                ))
+                )
+                context.insert(person)
+                book.characters.append(person)
                 saves += 1
                 dismiss()
             }

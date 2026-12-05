@@ -10,6 +10,7 @@ struct NotesTotals: View {
                 VStack(spacing: Theme.Spacing.xxs) {
                     Image(systemName: kind.symbol)
                         .foregroundStyle(Theme.accent)
+                        .frame(height: Theme.Size.icon)
                     Text("\(books.reduce(0) { $0 + $1.notes(of: kind).count })")
                         .font(Theme.Typeface.stat)
                         .monospacedDigit()

@@ -8,7 +8,7 @@ struct CharactersView: View {
     @State private var showsAdd = false
     @State private var removals = 0
 
-    private var cast: [BookCharacter] { book.characters.sorted { $0.createdAt < $1.createdAt } }
+    private var cast: [BookCharacter] { book.characters.filter { !$0.isDeleted }.sorted { $0.createdAt < $1.createdAt } }
 
     var body: some View {
         List {
@@ -37,6 +37,7 @@ struct CharactersView: View {
                 .listRowBackground(Theme.surface)
                 .swipeActions {
                     Button("Delete", systemImage: "trash", role: .destructive) {
+                        book.characters.removeAll { $0.persistentModelID == person.persistentModelID }
                         context.delete(person)
                         removals += 1
                     }

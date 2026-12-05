@@ -47,7 +47,6 @@ struct NoteSheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .keyboardDoneBar()
         .sensoryFeedback(.success, trigger: saves)
         .onAppear {
             if let page { pageText = String(page) }
@@ -67,12 +66,14 @@ struct NoteSheet: View {
     private func save() {
         guard isValid else { return }
         let note = BookNote(
-            book: book, kind: kind,
+            book: nil, kind: kind,
             text: text.trimmingCharacters(in: .whitespacesAndNewlines),
             detail: detail.trimmingCharacters(in: .whitespacesAndNewlines),
             page: kind == .word ? nil : Int(pageText)
         )
         context.insert(note)
+        // Adding through the book's own list makes every screen showing the book update at once.
+        book.notes.append(note)
         AchievementCheck.unlockEarned(
             books: SessionActions.allBooks(context), sessions: SessionActions.allSessions(context), model: model
         )

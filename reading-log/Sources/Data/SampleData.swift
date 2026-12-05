@@ -98,6 +98,7 @@ enum SampleData {
         }
         guard added else { return }
         try? context.save()
+        model.goalsStart = min(model.goalsStart, daysAgo(90, hour: 0))
         model.leaves += 320
         AchievementCheck.unlockEarned(books: SessionActions.allBooks(context), sessions: SessionActions.allSessions(context), model: model)
     }

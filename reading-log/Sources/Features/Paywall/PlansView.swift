@@ -62,7 +62,7 @@ struct PlansView: View {
                 CloseButton(action: onClose)
                 Spacer()
             }
-            .padding(.horizontal, Theme.Spacing.xs)
+            .padding(.horizontal, Theme.Spacing.sm)
             .background(Theme.background.ignoresSafeArea(edges: .top))
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { purchaseBar }
@@ -80,9 +80,11 @@ struct PlansView: View {
                 Text("Choose your plan")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
-                Text(PaywallConfig.footnote)
+                Text(selectedPlan?.months == nil ? "One payment, no renewal." : PaywallConfig.footnote)
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
+                    .contentTransition(.opacity)
+                    .animation(Motion.quick, value: selected)
             }
             .padding(.bottom, Theme.Spacing.sm)
             if store.plans.isEmpty && store.plansFailed && !store.isLoadingPlans {

@@ -21,16 +21,19 @@ struct LibraryOptionsSheet: View {
                         .padding(.top, Theme.Spacing.xs)
                     VStack(spacing: 0) {
                         Toggle("Show grid view", isOn: $model.library.showsGrid)
+                            .frame(minHeight: Theme.Size.tapTarget + Theme.Spacing.xs)
                         Toggle("Hide finished books", isOn: $model.library.hidesFinished)
+                            .frame(minHeight: Theme.Size.tapTarget + Theme.Spacing.xs)
                         Toggle("Hide unstarted books", isOn: $model.library.hidesUnstarted)
+                            .frame(minHeight: Theme.Size.tapTarget + Theme.Spacing.xs)
                         Toggle("Hide abandoned books", isOn: $model.library.hidesAbandoned)
+                            .frame(minHeight: Theme.Size.tapTarget + Theme.Spacing.xs)
                     }
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.ink)
                     .tint(Theme.accent)
                     .toggleStyle(.switch)
                     .padding(.horizontal, Theme.Spacing.md)
-                    .padding(.vertical, Theme.Spacing.xs)
                     .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.row))
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)

@@ -25,8 +25,10 @@ enum SessionActions {
         let before = ReadingStats(sessions: allSessions(context), frozenDays: model.frozenDays)
         let start = min(max(startPage, 0), book.pageCount)
         let end = min(max(endPage, start), book.pageCount)
-        let session = ReadingSession(book: book, date: date, seconds: max(seconds, 0), startPage: start, endPage: end)
+        let session = ReadingSession(book: nil, date: date, seconds: max(seconds, 0), startPage: start, endPage: end)
         context.insert(session)
+        // Adding through the book's own list makes every screen showing the book update at once.
+        book.sessions.append(session)
 
         if book.status == .toRead || book.status == .abandoned { book.status = .reading }
         if book.startedAt == nil { book.startedAt = date }

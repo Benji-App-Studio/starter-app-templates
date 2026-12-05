@@ -58,8 +58,9 @@ struct ShelvesView: View {
         } message: {
             Text("Pick the shelf for a book in its Edit form.")
         }
-        .confirmationDialog("Delete this shelf?", isPresented: $confirmsDelete, titleVisibility: .visible, presenting: doomed) { shelf in
+        .alert("Delete this shelf?", isPresented: $confirmsDelete, presenting: doomed) { shelf in
             Button("Delete", role: .destructive) { delete(shelf) }
+            Button("Cancel", role: .cancel) {}
         } message: { shelf in
             Text("\(shelf.name) is removed. Its books stay in your library.")
         }

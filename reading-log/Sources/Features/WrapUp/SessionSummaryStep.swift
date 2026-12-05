@@ -25,9 +25,12 @@ struct SessionSummaryStep: View {
             .multilineTextAlignment(.center)
 
             HStack(alignment: .top, spacing: Theme.Spacing.xs) {
-                MetricColumn(symbol: "clock", value: "\(counted ? outcome.seconds / 60 : 0)", label: "Minutes")
-                MetricColumn(symbol: "book.pages", value: "\(counted ? outcome.pages : 0)", label: "Pages")
-                MetricColumn(symbol: "leaf.fill", value: "\(counted ? outcome.leavesEarned : 0)", label: "Leaves earned", tint: Theme.forest)
+                MetricColumn(symbol: "clock", value: "\(counted ? outcome.seconds / 60 : 0)",
+                             label: outcome.seconds / 60 == 1 ? "Minute" : "Minutes")
+                MetricColumn(symbol: "book.pages", value: "\(counted ? outcome.pages : 0)",
+                             label: outcome.pages == 1 ? "Page" : "Pages")
+                MetricColumn(symbol: "leaf.fill", value: "\(counted ? outcome.leavesEarned : 0)",
+                             label: outcome.leavesEarned == 1 ? "Leaf earned" : "Leaves earned", tint: Theme.forest)
             }
             .card(padding: Theme.Spacing.lg)
 

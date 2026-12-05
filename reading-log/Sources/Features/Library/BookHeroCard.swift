@@ -9,18 +9,30 @@ struct BookHeroCard: View {
     @Environment(LibraryRouter.self) private var router
     @Query private var books: [Book]
 
+    /// Height everything under the cover needs (dates, title, status, stars, progress, buttons).
+    private static let detailsHeight: CGFloat = 330
+
     var body: some View {
+        GeometryReader { proxy in
+            card(coverWidth: min(
+                Theme.Size.heroCoverWidth,
+                max((proxy.size.height - Self.detailsHeight) * Theme.coverRatio, Theme.Size.gridCoverWidth)
+            ))
+        }
+    }
+
+    private func card(coverWidth: CGFloat) -> some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.md) {
+            VStack(spacing: Theme.Spacing.sm) {
                 Button {
                     router.path.append(book)
                 } label: {
-                    BookCover(book: book, width: Theme.Size.heroCoverWidth)
+                    BookCover(book: book, width: coverWidth)
                         .shadow(color: .black.opacity(0.18), radius: 16, y: 10)
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityHint("Opens the book's page")
-                .padding(.top, Theme.Spacing.lg)
+                .padding(.top, Theme.Spacing.sm)
 
                 VStack(spacing: Theme.Spacing.xxs) {
                     if let dateLine {

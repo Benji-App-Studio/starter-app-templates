@@ -17,7 +17,7 @@ struct BookDetailView: View {
     @State private var lendName = ""
     @State private var summaryURL: URL?
 
-    private var sessions: [ReadingSession] { book.sessions.sorted { $0.date > $1.date } }
+    private var sessions: [ReadingSession] { book.liveSessions.sorted { $0.date > $1.date } }
 
     var body: some View {
         ScrollView {
@@ -227,6 +227,7 @@ struct BookDetailView: View {
                 Image(systemName: symbol)
                     .font(.body)
                     .foregroundStyle(Theme.accent)
+                    .frame(height: Theme.Size.icon)
                 Text("\(count)")
                     .font(Theme.Typeface.stat)
                     .monospacedDigit()

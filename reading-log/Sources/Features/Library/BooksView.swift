@@ -85,6 +85,7 @@ struct BooksView: View {
                     .padding(.bottom, Theme.Spacing.xs)
             }
             .sensoryFeedback(.selection, trigger: page) { old, new in old != nil && new != nil }
+            .onChange(of: model.library) { _, _ in page = shown.first?.persistentModelID }
         }
     }
 

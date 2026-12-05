@@ -21,6 +21,7 @@ struct AllSessionsView: View {
                             .listRowBackground(Theme.surface)
                             .swipeActions {
                                 Button("Delete", systemImage: "trash", role: .destructive) {
+                                    session.book?.sessions.removeAll { $0.persistentModelID == session.persistentModelID }
                                     context.delete(session)
                                     removals += 1
                                 }

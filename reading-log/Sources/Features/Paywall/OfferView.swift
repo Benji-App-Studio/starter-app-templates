@@ -56,6 +56,8 @@ struct OfferView: View {
                     }
                     .font(Theme.Typeface.title2)
                     .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(offer.displayPrice) a year instead of \(yearly.displayPrice)")
                 }
@@ -117,7 +119,7 @@ struct OfferView: View {
                 CloseButton(action: onClose)
                 Spacer()
             }
-            .padding(.horizontal, Theme.Spacing.xs)
+            .padding(.horizontal, Theme.Spacing.sm)
             .background(Theme.background.ignoresSafeArea(edges: .top))
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
