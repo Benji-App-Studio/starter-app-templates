@@ -14,6 +14,8 @@ struct PlanHeader: View {
                     HighlightTitle(before: day.formatted(.dateTime.month(.wide)) + " ",
                                    highlight: day.formatted(.dateTime.year()),
                                    font: Theme.Typeface.title)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
                     Image(systemName: "chevron.down")
                         .font(.footnote.weight(.bold))
                         .foregroundStyle(Theme.muted)
@@ -36,9 +38,11 @@ struct PlanHeader: View {
                         .contentShape(.rect)
                 }
                 .buttonStyle(PressStyle())
-                    .transition(.opacity)
+                .transition(.opacity)
             }
         }
+        // The header is a label, not reading text: past the first accessibility size it stops growing.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .animation(Motion.quick, value: monthOpen)
     }
 }

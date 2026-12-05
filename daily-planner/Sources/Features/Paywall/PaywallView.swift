@@ -105,6 +105,8 @@ struct PaywallView: View {
                 model.purchasedPlan = nil
             }
             if let error { notice = Notice(title: "Purchase failed", message: error) }
+            // A sheet paywall closes itself once Pro is unlocked, wherever it was opened from.
+            if isSheet && model.entitled { onClose() }
         }
     }
 }

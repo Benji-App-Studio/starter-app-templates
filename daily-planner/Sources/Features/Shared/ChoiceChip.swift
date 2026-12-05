@@ -15,6 +15,7 @@ struct ChoiceChip: View {
                     Image(systemName: "lock.fill").font(.caption2)
                 }
                 Text(title)
+                    .lineLimit(1)
             }
             .font(Theme.Typeface.subheadline.weight(.semibold))
             .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)

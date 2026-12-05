@@ -11,16 +11,17 @@ struct OnboardingTopBar: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Button(action: onBack) {
-                Image(systemName: "chevron.left")
-                    .font(.body.weight(.semibold))
-                    .frame(width: Theme.Size.target, height: Theme.Size.target)
-                    .contentShape(.rect)
+            if showsBack {
+                Button(action: onBack) {
+                    Image(systemName: "chevron.left")
+                        .font(.body.weight(.semibold))
+                        .frame(width: Theme.Size.target, height: Theme.Size.target)
+                        .contentShape(.rect)
+                }
+                .accessibilityLabel("Back")
+            } else {
+                Color.clear.frame(width: Theme.Size.target, height: Theme.Size.target)
             }
-            .opacity(showsBack ? 1 : 0)
-            .disabled(!showsBack)
-            .accessibilityHidden(!showsBack)
-            .accessibilityLabel("Back")
             GeometryReader { proxy in
                 Capsule()
                     .fill(foreground.opacity(0.2))
@@ -35,15 +36,16 @@ struct OnboardingTopBar: View {
             .accessibilityElement()
             .accessibilityLabel("Progress")
             .accessibilityValue("\(Int(progress * 100)) percent")
-            Button(action: onSkip) {
-                Text("Skip")
-                    .font(Theme.Typeface.subheadline.weight(.semibold))
-                    .frame(minWidth: Theme.Size.target, minHeight: Theme.Size.target)
-                    .contentShape(.rect)
+            if showsSkip {
+                Button(action: onSkip) {
+                    Text("Skip")
+                        .font(Theme.Typeface.subheadline.weight(.semibold))
+                        .frame(minWidth: Theme.Size.target, minHeight: Theme.Size.target)
+                        .contentShape(.rect)
+                }
+            } else {
+                Color.clear.frame(width: Theme.Size.target, height: Theme.Size.target)
             }
-            .opacity(showsSkip ? 1 : 0)
-            .disabled(!showsSkip)
-            .accessibilityHidden(!showsSkip)
         }
         .foregroundStyle(foreground)
         .buttonStyle(PressStyle())
