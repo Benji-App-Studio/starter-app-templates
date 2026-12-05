@@ -15,6 +15,7 @@ struct PhotoButton: View {
                     .frame(height: 180)
                     .frame(maxWidth: .infinity)
                     .clipShape(.rect(cornerRadius: Theme.Radius.control))
+                    .contentShape(.rect(cornerRadius: Theme.Radius.control))
                     .overlay(alignment: .topTrailing) {
                         Button {
                             self.photo = nil

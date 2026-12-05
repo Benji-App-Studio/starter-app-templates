@@ -26,36 +26,11 @@ struct ActivityView: View {
                 VStack(spacing: Theme.Spacing.md) {
                     TrialBanner { path.append(.trial) }
                         .animation(Motion.card, value: model.trialStartedAt)
-                    ProfileHeader(profile: profile, babies: babies, addChild: { addsChild = true },
-                                  reminders: { path.append(.reminders) }, editActivities: { editsActivities = true })
-                    ForEach(cards) { card in
-                        ActivityCard(
-                            card: card,
-                            entries: entries(for: card),
-                            locked: model.isReadOnly,
-                            add: { add(card) },
-                            open: { route = .edit($0) },
-                            push: { path.append($0) }
-                        )
-                        .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                    if hasNoProfile {
+                        noProfile
+                    } else {
+                        dashboard
                     }
-                    if cards.isEmpty {
-                        EmptyNote(icon: "art-mark", title: "Nothing to track yet",
-                                  message: "Turn on the activities you want to track and they'll appear here.")
-                    }
-                    Button {
-                        editsActivities = true
-                    } label: {
-                        Label("Edit Activities", systemImage: "slider.horizontal.3")
-                            .font(Theme.Typeface.callout.weight(.semibold))
-                            .foregroundStyle(Theme.ink)
-                            .padding(.horizontal, Theme.Spacing.lg)
-                            .frame(minHeight: Theme.Size.minTap)
-                            .background(Theme.surface, in: .capsule)
-                            .overlay { Capsule().strokeBorder(Theme.hairline) }
-                    }
-                    .buttonStyle(PressStyle())
-                    .padding(.top, Theme.Spacing.xs)
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.section)
@@ -89,6 +64,53 @@ struct ActivityView: View {
             Button("Cancel", role: .cancel) {}
         }
         .sensoryFeedback(.selection, trigger: profile.id)
+    }
+
+    /// Every child was removed and postpartum tracking is off, so there is nobody to log for.
+    private var hasNoProfile: Bool { babies.isEmpty && !model.tracksPostpartum }
+
+    private var noProfile: some View {
+        VStack(spacing: Theme.Spacing.lg) {
+            EmptyNote(icon: "art-mark", title: "Who are we tracking?",
+                      message: "Add a child to start logging feeds, sleep and diapers again.")
+            PrimaryButton(title: "Add Child") { addsChild = true }
+        }
+        .padding(.top, Theme.Spacing.section)
+        .transition(.opacity)
+    }
+
+    @ViewBuilder
+    private var dashboard: some View {
+        ProfileHeader(profile: profile, babies: babies, addChild: { addsChild = true },
+                      reminders: { path.append(.reminders) }, editActivities: { editsActivities = true })
+        ForEach(cards) { card in
+            ActivityCard(
+                card: card,
+                entries: entries(for: card),
+                locked: model.isReadOnly,
+                add: { add(card) },
+                open: { route = .edit($0) },
+                push: { path.append($0) }
+            )
+            .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+        }
+        if cards.isEmpty {
+            EmptyNote(icon: "art-mark", title: "Nothing to track yet",
+                      message: "Turn on the activities you want to track and they'll appear here.")
+        }
+        Button {
+            editsActivities = true
+        } label: {
+            Label("Edit Activities", systemImage: "slider.horizontal.3")
+                .font(Theme.Typeface.callout.weight(.semibold))
+                .foregroundStyle(Theme.ink)
+                .padding(.horizontal, Theme.Spacing.lg)
+                .frame(minHeight: Theme.Size.minTap)
+                .background(Theme.surface, in: .capsule)
+                .overlay { Capsule().strokeBorder(Theme.hairline) }
+        }
+        .buttonStyle(PressStyle())
+        .padding(.top, Theme.Spacing.xs)
     }
 
     private var choosingBinding: Binding<Bool> {

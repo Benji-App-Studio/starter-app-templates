@@ -19,6 +19,7 @@ struct GuideArticleView: View {
                         .frame(height: 230)
                         .frame(maxWidth: .infinity)
                         .clipShape(.rect(cornerRadius: Theme.Radius.card))
+                        .contentShape(.rect(cornerRadius: Theme.Radius.card))
                         .accessibilityHidden(true)
                     GuideTag(category: guide.category, minutes: guide.minutes)
                     Text(guide.title)
@@ -59,6 +60,7 @@ struct GuideArticleView: View {
                                     .scaledToFill()
                                     .frame(width: 72, height: 72)
                                     .clipShape(.rect(cornerRadius: Theme.Radius.control))
+                                    .contentShape(.rect(cornerRadius: Theme.Radius.control))
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(other.title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
                                     Text("\(other.category.title) · \(other.minutes) min").font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)

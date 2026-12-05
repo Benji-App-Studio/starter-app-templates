@@ -12,6 +12,7 @@ struct GuideCard: View {
                 .frame(height: 170)
                 .frame(maxWidth: .infinity)
                 .clipped()
+                .contentShape(.rect)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 GuideTag(category: guide.category, minutes: guide.minutes)

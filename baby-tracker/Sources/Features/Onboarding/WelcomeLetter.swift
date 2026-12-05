@@ -3,6 +3,8 @@ import SwiftUI
 /// A short note from the team before the app opens.
 struct WelcomeLetter: View {
     let name: String
+    /// Someone who already subscribed (and then deleted their data) isn't told about a free week.
+    let subscribed: Bool
     let start: () -> Void
 
     private var greeting: String {
@@ -19,6 +21,7 @@ struct WelcomeLetter: View {
                     .frame(height: 240)
                     .frame(maxWidth: .infinity)
                     .clipShape(.rect(cornerRadius: Theme.Radius.card))
+                    .contentShape(.rect(cornerRadius: Theme.Radius.card))
                     .accessibilityHidden(true)
                 Text(greeting)
                     .font(Theme.Typeface.display)
@@ -26,7 +29,9 @@ struct WelcomeLetter: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     Text("The first months are a blur of feeds, naps and changes. You don't have to hold all of it in your head.")
                     Text("Log what happens with a tap or two. Nestling keeps the times, shows you the patterns, and nudges you when a timer has been running too long.")
-                    Text("Your first week is free, and everything you write stays on this iPhone. We hope it gives you a little more room to just be with your baby.")
+                    Text(subscribed
+                         ? "Everything you write stays on this iPhone. We hope it gives you a little more room to just be with your baby."
+                         : "Your first week is free, and everything you write stays on this iPhone. We hope it gives you a little more room to just be with your baby.")
                 }
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.ink)

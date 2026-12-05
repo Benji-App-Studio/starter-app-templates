@@ -30,7 +30,7 @@ struct BabyFormFields: View {
             }
         }
         .onChange(of: form.isBorn) {
-            form.birthDate = min(max(form.birthDate, form.dateRange.lowerBound), form.dateRange.upperBound)
+            form.fitDate()
         }
     }
 }

@@ -47,9 +47,9 @@ struct OnboardingView: View {
                            subtitle: "Recovery is part of the story too. These live on your own profile.",
                            activities: TrackedActivity.parent) { go(draft.next(model: model)) }
         case .notifications:
-            NotificationsStep { go(draft.next(model: model)) }
+            NotificationsStep(babyName: draft.babies.first?.trimmedName ?? "") { go(draft.next(model: model)) }
         case .letter:
-            WelcomeLetter(name: model.parentName) { draft.finish(model: model, context: context) }
+            WelcomeLetter(name: model.parentName, subscribed: model.entitled) { draft.finish(model: model, context: context) }
         }
     }
 

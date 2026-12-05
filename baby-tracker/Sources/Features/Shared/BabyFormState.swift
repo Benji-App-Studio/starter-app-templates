@@ -13,6 +13,7 @@ struct BabyFormState: Identifiable, Hashable {
 
     init(isBorn: Bool) {
         self.isBorn = isBorn
+        fitDate()
     }
 
     init(baby: Baby) {
@@ -32,6 +33,15 @@ struct BabyFormState: Identifiable, Hashable {
         isBorn
             ? Date.now.addingTimeInterval(-86_400 * 365 * 6)...Date.now
             : Date.now.addingTimeInterval(-86_400 * 30)...Date.now.addingTimeInterval(86_400 * 300)
+    }
+
+    /// Keeps the date sensible for the arrival state: a birthday can't be in the future, and a
+    /// new due date starts four weeks out instead of today. Always stays inside `dateRange`.
+    mutating func fitDate() {
+        if !isBorn, birthDate < Date.now.addingTimeInterval(86_400) {
+            birthDate = Calendar.current.date(byAdding: .weekOfYear, value: 4, to: .now) ?? .now
+        }
+        birthDate = min(max(birthDate, dateRange.lowerBound), dateRange.upperBound)
     }
 
     func makeBaby() -> Baby {

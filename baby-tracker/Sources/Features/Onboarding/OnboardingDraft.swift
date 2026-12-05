@@ -30,7 +30,10 @@ final class OnboardingDraft {
 
     func setArrival(_ born: Bool) {
         isBorn = born
-        for index in babies.indices { babies[index].isBorn = born }
+        for index in babies.indices {
+            babies[index].isBorn = born
+            babies[index].fitDate()
+        }
     }
 
     func addBaby() {
@@ -38,6 +41,7 @@ final class OnboardingDraft {
     }
 
     func finish(model: AppModel, context: ModelContext) {
+        model.parentName = model.parentName.trimmingCharacters(in: .whitespacesAndNewlines)
         let saved = babies.filter(\.isValid).map { $0.makeBaby() }
         saved.forEach(context.insert)
         try? context.save()

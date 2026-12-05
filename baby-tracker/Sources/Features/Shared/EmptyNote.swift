@@ -8,7 +8,9 @@ struct EmptyNote: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {
-            ArtIcon(name: icon, size: 72)
+            ArtIcon(name: icon, size: 60)
+                .frame(width: 96, height: 96)
+                .background(Theme.artBackdrop, in: .circle)
             Text(title)
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)

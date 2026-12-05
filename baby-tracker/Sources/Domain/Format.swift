@@ -19,10 +19,14 @@ enum Format {
             : String(format: "%02d:%02d", m, s)
     }
 
-    /// "9m ago", "2h 5m ago", "just now".
+    /// "9m ago", "2h 5m ago", "1d 3h ago", "just now".
     static func ago(_ date: Date, now: Date = .now) -> String {
         let seconds = now.timeIntervalSince(date)
         if seconds < 60 { return "just now" }
+        if seconds >= 86_400 {
+            let days = Int(seconds) / 86_400, hours = (Int(seconds) % 86_400) / 3600
+            return hours > 0 ? "\(days)d \(hours)h ago" : "\(days)d ago"
+        }
         return "\(duration(seconds, showSeconds: false)) ago"
     }
 

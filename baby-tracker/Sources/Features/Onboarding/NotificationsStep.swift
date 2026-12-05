@@ -2,6 +2,8 @@ import SwiftUI
 
 /// The warm-up before the system prompt. Either answer moves on; the prompt only appears once.
 struct NotificationsStep: View {
+    /// The first baby's name from the step before, so the sample reads like their own phone.
+    let babyName: String
     let next: () -> Void
     @State private var isAsking = false
 
@@ -11,7 +13,7 @@ struct NotificationsStep: View {
                        buttonTitle: "Turn On Notifications", isEnabled: !isAsking, action: ask) {
             VStack(spacing: Theme.Spacing.sm) {
                 NotificationPreview(title: "Breastfeeding timer is still running",
-                                    detail: "Mia's feed started 45 minutes ago. Tap to stop or adjust it.")
+                                    detail: "\(babyName.isEmpty ? "Your baby" : babyName)'s feed started 45 minutes ago. Tap to stop or adjust it.")
                 NotificationPreview(title: "Next feed around 2:30 PM",
                                     detail: "It's been about 3 hours since the last bottle.")
             }

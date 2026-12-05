@@ -18,6 +18,7 @@ struct ChangeBadge: View {
             .padding(.horizontal, Theme.Spacing.xs)
             .padding(.vertical, 3)
             .background(Theme.raised, in: .capsule)
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel(rounded == 0 ? "Same as the previous period" : "\(rounded > 0 ? "Up" : "Down") \(abs(rounded)) percent from the previous period")
         }
     }

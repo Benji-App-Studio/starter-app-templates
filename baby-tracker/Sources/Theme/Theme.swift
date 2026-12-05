@@ -13,6 +13,8 @@ enum Theme {
     static let background = Color(light: 0xF6F0E6, dark: 0x16131A)
     static let surface = Color(light: 0xFFFDF9, dark: 0x221E27)
     static let raised = Color(light: 0xEFE7DA, dark: 0x2C2732)
+    /// A warm disc behind large line-art icons; it stays light in dark mode so the dark ink lines still read.
+    static let artBackdrop = Color(light: 0xEFE7DA, dark: 0xE9E1D3)
     static let ink = Color(light: 0x2B2440, dark: 0xF0EBF5)
     static let secondary = Color(light: 0x645D74, dark: 0xB4ADC0)
     static let muted = Color(light: 0x8A8498, dark: 0x8A8396)
