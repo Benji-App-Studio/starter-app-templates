@@ -7,7 +7,7 @@ struct HelpRow: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.md) {
-            Image(image)
+            Image(decorative: image)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 112, height: 112)

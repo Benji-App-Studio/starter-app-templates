@@ -72,10 +72,13 @@ struct PaywallView: View {
             PrimaryButton(title: "Start your free trial", isWorking: store.isWorking) { buy(.yearly) }
                 .disabled(yearly == nil || store.isWorking)
             if !isSheet {
-                Button("Skip For Now", action: onClose)
-                    .font(Theme.Typeface.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.secondary)
-                    .frame(minHeight: Theme.Size.target)
+                Button(action: onClose) {
+                    Text("Skip For Now")
+                        .font(Theme.Typeface.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.secondary)
+                        .frame(maxWidth: .infinity, minHeight: Theme.Size.target)
+                        .contentShape(.rect)
+                }
             }
             PaywallLinks(onAllPlans: { showsPlans = true }) {
                 Task { notice = await store.restore() }

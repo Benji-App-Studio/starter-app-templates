@@ -35,11 +35,15 @@ struct OnboardingTopBar: View {
             .accessibilityElement()
             .accessibilityLabel("Progress")
             .accessibilityValue("\(Int(progress * 100)) percent")
-            Button("Skip", action: onSkip)
-                .font(Theme.Typeface.subheadline.weight(.semibold))
-                .frame(minWidth: Theme.Size.target, minHeight: Theme.Size.target)
-                .opacity(showsSkip ? 1 : 0)
-                .disabled(!showsSkip)
+            Button(action: onSkip) {
+                Text("Skip")
+                    .font(Theme.Typeface.subheadline.weight(.semibold))
+                    .frame(minWidth: Theme.Size.target, minHeight: Theme.Size.target)
+                    .contentShape(.rect)
+            }
+            .opacity(showsSkip ? 1 : 0)
+            .disabled(!showsSkip)
+            .accessibilityHidden(!showsSkip)
         }
         .foregroundStyle(foreground)
         .buttonStyle(PressStyle())

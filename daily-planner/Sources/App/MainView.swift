@@ -13,20 +13,14 @@ struct MainView: View {
             Tab("Timeline", systemImage: "calendar.day.timeline.left", value: AppTab.timeline) { PlanView() }
             Tab("Settings", systemImage: "gearshape", value: AppTab.settings) { SettingsView() }
         }
-        .overlay(alignment: .bottomTrailing) {
-            if model.tab != .settings {
-                AddButton {
-                    if model.tab == .inbox {
-                        model.editor = .new(day: nil, start: nil)
-                    } else {
-                        model.newTask()
-                    }
+        .overlay {
+            ZStack(alignment: .bottomTrailing) {
+                Color.clear.allowsHitTesting(false)
+                if model.tab != .settings {
+                    addButton
                 }
-                .padding(.trailing, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Size.fabLift)
-                .ignoresSafeArea(.keyboard)
-                .transition(reduceMotion ? .opacity : .scale(scale: 0.6).combined(with: .opacity))
             }
+            .ignoresSafeArea(.keyboard)
         }
         .animation(Motion.quick, value: model.tab)
         .sensoryFeedback(.selection, trigger: model.tab)
@@ -39,5 +33,18 @@ struct MainView: View {
         .onChange(of: model.entitled) { _, entitled in
             if entitled { model.showsPaywall = false }
         }
+    }
+
+    private var addButton: some View {
+        AddButton {
+            if model.tab == .inbox {
+                model.editor = .new(day: nil, start: nil)
+            } else {
+                model.newTask()
+            }
+        }
+        .padding(.trailing, Theme.Spacing.gutter)
+        .padding(.bottom, Theme.Size.fabLift)
+        .transition(reduceMotion ? .opacity : .scale(scale: 0.6).combined(with: .opacity))
     }
 }

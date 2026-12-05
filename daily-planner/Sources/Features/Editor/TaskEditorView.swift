@@ -64,7 +64,7 @@ struct TaskEditorView: View {
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.md)
             }
-            .scrollDismissesKeyboard(.interactively)
+            .scrollDismissesKeyboard(.immediately)
             .background(Theme.background)
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
@@ -143,6 +143,12 @@ struct TaskEditorView: View {
                 .focused($titleFocused)
                 .submitLabel(.done)
                 .lineLimit(1...3)
+                .onChange(of: draft.title) { _, title in
+                    // Return ends editing instead of adding a line break.
+                    guard title.contains("\n") else { return }
+                    draft.title = title.replacingOccurrences(of: "\n", with: " ").trimmingCharacters(in: .whitespaces)
+                    titleFocused = false
+                }
         }
         .padding(Theme.Spacing.sm)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))

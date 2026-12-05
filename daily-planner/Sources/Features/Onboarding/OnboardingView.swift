@@ -131,6 +131,7 @@ struct OnboardingView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(maxHeight: 260)
+                    .breathing()
                     .accessibilityHidden(true)
                 StepHeading(before: "Let's get started by planning ", highlight: dayWord, after: "…",
                             subtitle: "This only takes a few steps.")

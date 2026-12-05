@@ -57,14 +57,18 @@ struct NotificationPrompt: View {
                     finish()
                 }
             }
-            Button("Skip For Now", action: finish)
+            Button(action: finish) {
+                Text("Skip For Now")
                 .font(Theme.Typeface.subheadline.weight(.semibold))
                 .foregroundStyle(Theme.secondary)
-                .frame(minHeight: Theme.Size.target)
+                .frame(maxWidth: .infinity, minHeight: Theme.Size.target)
+                .contentShape(.rect)
+            }
         }
         .padding(Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.md)
         .background(Theme.background)
+        .accessibilityAddTraits(.isModal)
         .presentationDetents([.large])
         .interactiveDismissDisabled(asking)
         .onAppear {

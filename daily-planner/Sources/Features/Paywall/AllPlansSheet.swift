@@ -8,6 +8,17 @@ struct AllPlansSheet: View {
     @State private var selection: PlanID = PaywallConfig.defaultPlan
 
     var body: some View {
+        ScrollView {
+            plans
+        }
+        .safeAreaInset(edge: .bottom) { buyBar }
+        .background(Theme.background)
+        .presentationDetents([.fraction(0.72), .large])
+        .presentationDragIndicator(.visible)
+        .sensoryFeedback(.selection, trigger: selection)
+    }
+
+    private var plans: some View {
         VStack(spacing: Theme.Spacing.md) {
             HighlightTitle(before: "Choose a ", highlight: "plan", font: Theme.Typeface.title2)
                 .padding(.top, Theme.Spacing.lg)
@@ -28,7 +39,13 @@ struct AllPlansSheet: View {
                 Button("Couldn't load plans. Try again") { Task { await store.loadPlans() } }
                     .font(Theme.Typeface.caption.weight(.semibold))
             }
-            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.bottom, Theme.Spacing.md)
+    }
+
+    private var buyBar: some View {
+        VStack(spacing: Theme.Spacing.xs) {
             PrimaryButton(title: selection == .yearly ? "Start free trial" : "Continue", isWorking: store.isWorking) {
                 dismiss()
                 onBuy(selection)
@@ -40,10 +57,8 @@ struct AllPlansSheet: View {
                 .multilineTextAlignment(.center)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.sm)
         .padding(.bottom, Theme.Spacing.sm)
         .background(Theme.background)
-        .presentationDetents([.fraction(0.72), .large])
-        .presentationDragIndicator(.visible)
-        .sensoryFeedback(.selection, trigger: selection)
     }
 }
