@@ -64,10 +64,9 @@ struct CropView: View {
                     .foregroundStyle(Theme.secondary)
                     .multilineTextAlignment(.center)
                 Spacer()
-                Button("Reset", action: reset)
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .frame(minHeight: Theme.Size.tap)
+                TextButton(title: "Reset", action: reset)
                     .disabled(!isChanged)
+                    .opacity(isChanged ? 1 : 0.4)
             }
             .foregroundStyle(Theme.ink)
 

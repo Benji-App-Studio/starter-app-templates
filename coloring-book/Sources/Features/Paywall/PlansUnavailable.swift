@@ -12,9 +12,7 @@ struct PlansUnavailable: View {
             Text("Check that you are online, then try again. If it keeps happening, the App Store may be busy.")
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.secondary)
-            Button("Try again", action: retry)
-                .font(Theme.Typeface.callout.weight(.semibold))
-                .frame(minHeight: Theme.Size.tap)
+            TextButton(title: "Try again", action: retry)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.md)

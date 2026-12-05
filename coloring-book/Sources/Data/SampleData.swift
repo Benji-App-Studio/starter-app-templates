@@ -46,6 +46,7 @@ enum SampleData {
             await Task.yield()
         }
         context.insert(CustomPalette(name: "Garden party", paints: [0x2F5D3A, 0x8BC34A, 0xFFD54F, 0xFF8A65, 0xE91E63, 0x7E57C2].map { Paint(hex: UInt32($0)) }))
+        try context.save()
         return made
     }
 }

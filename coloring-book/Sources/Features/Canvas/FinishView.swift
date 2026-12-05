@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 import UIKit
 
@@ -11,6 +12,7 @@ struct FinishView: View {
     let onClose: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.modelContext) private var context
     @State private var notice: Notice?
     @State private var toast: Toast?
     @State private var isSaving = false
@@ -46,20 +48,19 @@ struct FinishView: View {
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
                     .contentTransition(.opacity)
-                Button("Keep coloring", action: onKeepColoring)
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .frame(minHeight: Theme.Size.tap)
+                TextButton(title: "Keep coloring", action: onKeepColoring)
             }
 
             PillButton(title: work.isFinished ? "Finished" : "Mark as finished", systemImage: work.isFinished ? "checkmark" : nil, expands: false) {
                 work.isFinished.toggle()
+                try? context.save()
             }
 
             HStack(spacing: Theme.Spacing.xs) {
                 small("Print", systemImage: "printer") { printPicture() }
                 small("Save", systemImage: "square.and.arrow.down") { savePicture() }
                 if let exportURL {
-                    ShareLink(item: exportURL, preview: SharePreview(work.title)) {
+                    ShareLink(item: exportURL, preview: sharePreview) {
                         smallLabel("Share", systemImage: "square.and.arrow.up")
                     }
                     .buttonStyle(PressStyle())
@@ -77,6 +78,14 @@ struct FinishView: View {
         .toast($toast)
         .onAppear {
             withAnimation(Motion.step) { appeared = true }
+        }
+    }
+
+    private var sharePreview: SharePreview<Image, Never> {
+        if let preview {
+            SharePreview(work.title, image: Image(decorative: preview, scale: 1))
+        } else {
+            SharePreview(work.title, image: Image(systemName: "paintpalette"))
         }
     }
 

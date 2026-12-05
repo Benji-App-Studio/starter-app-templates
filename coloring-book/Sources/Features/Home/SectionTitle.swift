@@ -13,9 +13,7 @@ struct SectionTitle: View {
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             if let onSeeAll {
-                Button("See All", action: onSeeAll)
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .frame(minHeight: Theme.Size.tap)
+                TextButton(title: "See All", action: onSeeAll)
             }
         }
         .padding(.horizontal, Theme.Spacing.gutter)

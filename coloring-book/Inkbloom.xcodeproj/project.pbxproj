@@ -10,6 +10,7 @@
 		0061E67CD947A11B590F81D4 /* portraits-1.png in Resources */ = {isa = PBXBuildFile; fileRef = 07CBF9B50DDD09C5B28C1D47 /* portraits-1.png */; };
 		00786B257645B897A7ECEDB7 /* CanvasSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9A2C0891257EBDCCAC435CA /* CanvasSurface.swift */; };
 		01D68657E41344D3D7813199 /* portraits-4.png in Resources */ = {isa = PBXBuildFile; fileRef = 919BD786EF93A5A3704A8D77 /* portraits-4.png */; };
+		0237CA23B7F0F5992EBC5948 /* TextButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11C1B108B97474F04E46C8F4 /* TextButton.swift */; };
 		09578024540C3FEDA0A4DC74 /* flowers-3.png in Resources */ = {isa = PBXBuildFile; fileRef = D47D82D280AE9C585C6BF13D /* flowers-3.png */; };
 		0B83B3E59446F5ADB3388E3B /* Jitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43F10182926D587ECCC9429D /* Jitter.swift */; };
 		0EFB078BB7B76E71F0883618 /* CategoriesSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F732B4F69EE1C50CE958830 /* CategoriesSheet.swift */; };
@@ -171,6 +172,7 @@
 		F17959FFB802E3115EB35B64 /* animals-2.png in Resources */ = {isa = PBXBuildFile; fileRef = A9E00A5716430D69DC7D6624 /* animals-2.png */; };
 		F4210218FDA597BA36E58852 /* ColoringPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACC493EDCFC515C54061017 /* ColoringPage.swift */; };
 		F6DE648A5EC479E288D84555 /* Toast.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD8356B270F3CBB1D5F905FB /* Toast.swift */; };
+		F7D632618A99BA60360A8BFF /* TopFade.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FBE37066B8FA540D5ED0127 /* TopFade.swift */; };
 		F7D7DC1897EA51AEA79661FD /* CanvasEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4CCE4B8716F8374FFEC24FD /* CanvasEngine.swift */; };
 		F908B986931502361BC4E2A3 /* BrushPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0043C336DB5BF9E9E4021010 /* BrushPreview.swift */; };
 		F91F6F630C4C0AAD38F3C05C /* CanvasMenuSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CE22DBFAC7A670B548AEDB9 /* CanvasMenuSheet.swift */; };
@@ -199,7 +201,9 @@
 		0E4C3A5E5AA69E70856D7B16 /* CanvasTopBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasTopBar.swift; sourceTree = "<group>"; };
 		0EB3F02C400B53FA27B13FCF /* ColorTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorTab.swift; sourceTree = "<group>"; };
 		0F732B4F69EE1C50CE958830 /* CategoriesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesSheet.swift; sourceTree = "<group>"; };
+		0FBE37066B8FA540D5ED0127 /* TopFade.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopFade.swift; sourceTree = "<group>"; };
 		1028DC83A9434BE8FC37E825 /* easy-1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "easy-1.png"; sourceTree = "<group>"; };
+		11C1B108B97474F04E46C8F4 /* TextButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextButton.swift; sourceTree = "<group>"; };
 		157A1A739213F63ABD2E9B27 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		176739A7FF0D8117A622197A /* PhotoSaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSaver.swift; sourceTree = "<group>"; };
 		189F42880F029F06B78AE620 /* DashboardPaywall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardPaywall.swift; sourceTree = "<group>"; };
@@ -673,8 +677,10 @@
 				B543CB2E2EAB9EA4845F02C5 /* ShareSheet.swift */,
 				9DEB2B411A4094E3C61D3799 /* SheetHeader.swift */,
 				A7784D5277D50D6D7134BD0E /* SwatchDot.swift */,
+				11C1B108B97474F04E46C8F4 /* TextButton.swift */,
 				FD8356B270F3CBB1D5F905FB /* Toast.swift */,
 				440FF8173140A9E21E9EBD90 /* ToastModifier.swift */,
+				0FBE37066B8FA540D5ED0127 /* TopFade.swift */,
 				C010F6A741BFB146064F97C6 /* WorkThumbnail.swift */,
 			);
 			path = Shared;
@@ -935,10 +941,12 @@
 				98C5214C9FF9F3DA258EDD2A /* StrokePainter.swift in Sources */,
 				4A9C3CDEBA640FE7AA7DA8EB /* SwatchDot.swift in Sources */,
 				9DB3D1782767D2A4045A2B33 /* SwatchRow.swift in Sources */,
+				0237CA23B7F0F5992EBC5948 /* TextButton.swift in Sources */,
 				DF3B3F28C02D975169804AA1 /* Theme.swift in Sources */,
 				F6DE648A5EC479E288D84555 /* Toast.swift in Sources */,
 				36EF69484D7DD128F97A8867 /* ToastModifier.swift in Sources */,
 				C89041087B552C7A7A33CF42 /* ToolRow.swift in Sources */,
+				F7D632618A99BA60360A8BFF /* TopFade.swift in Sources */,
 				EA3AA62B4BA3DEE276AD1F0E /* TouchPad.swift in Sources */,
 				AF4CF7FDA7C05E11C5CD624E /* TrialOptionCard.swift in Sources */,
 				2E069C74B0A855408DA85061 /* TrialStartedView.swift in Sources */,

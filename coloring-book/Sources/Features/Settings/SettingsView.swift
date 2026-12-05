@@ -21,6 +21,7 @@ struct SettingsView: View {
     @State private var showsDiscover = false
     @State private var isLoadingSamples = false
     @State private var deletions = 0
+    @State private var canvas: CanvasRequest?
 
     var body: some View {
         @Bindable var model = model
@@ -33,8 +34,7 @@ struct SettingsView: View {
 
                 Section("Create") {
                     Button("Blank canvas", systemImage: "square") {
-                        dismiss()
-                        model.canvasRequest = CanvasRequest(source: .blank)
+                        canvas = CanvasRequest(source: .blank)
                     }
                     Button("Import image", systemImage: "photo") { showsImport = true }
                 }
@@ -109,6 +109,8 @@ struct SettingsView: View {
             .sheet(isPresented: $showsImport) { ImportSheet() }
             .sheet(isPresented: $showsDiscover) { DiscoverSheet() }
             .paywallCover($showsPaywall)
+            // Settings closes with the canvas, so a new piece lands back on the tab it came from.
+            .canvasCover($canvas) { dismiss() }
             .confirmationDialog("Delete your data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                 Button("Delete everything", role: .destructive, action: deleteData)
             } message: {

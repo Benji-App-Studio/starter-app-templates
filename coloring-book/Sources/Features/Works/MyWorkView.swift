@@ -76,7 +76,10 @@ struct MyWorkView: View {
         .confirmationDialog(selected?.title ?? "", isPresented: $showsActions, titleVisibility: .visible, presenting: selected) { work in
             Button("Keep coloring") { model.canvasRequest = CanvasRequest(source: .work(work.id)) }
             Button("Share") { share(work) }
-            Button(work.isFinished ? "Mark as not finished" : "Mark as finished") { work.isFinished.toggle() }
+            Button(work.isFinished ? "Mark as not finished" : "Mark as finished") {
+                work.isFinished.toggle()
+                try? context.save()
+            }
             Button("Rename") {
                 text = work.title
                 asksTitle = true
@@ -103,7 +106,10 @@ struct MyWorkView: View {
             Button("Cancel", role: .cancel) {}
             Button("Save") {
                 let trimmed = text.trimmingCharacters(in: .whitespaces)
-                if !trimmed.isEmpty { selected?.title = trimmed }
+                if !trimmed.isEmpty {
+                    selected?.title = trimmed
+                    try? context.save()
+                }
             }
         }
     }
@@ -160,6 +166,7 @@ struct MyWorkView: View {
     private func duplicate(_ work: Artwork) {
         if let copy = WorkRenderer.duplicate(work) {
             context.insert(copy)
+            try? context.save()
         } else {
             notice = Notice(title: "Could not duplicate", message: "There may not be enough free space on this device.")
         }
@@ -168,6 +175,7 @@ struct MyWorkView: View {
     private func delete(_ work: Artwork) {
         WorkStore.delete(id: work.id)
         context.delete(work)
+        try? context.save()
         deletions += 1
     }
 }

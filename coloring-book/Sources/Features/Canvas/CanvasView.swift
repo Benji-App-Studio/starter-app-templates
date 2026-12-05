@@ -186,9 +186,7 @@ struct CanvasView: View {
             Label("Tap anywhere to sample the color", systemImage: "eyedropper")
                 .font(Theme.Typeface.callout.weight(.medium))
                 .foregroundStyle(Theme.ink)
-            Button("Cancel") { isSampling = false }
-                .font(Theme.Typeface.callout.weight(.semibold))
-                .frame(minHeight: Theme.Size.tap)
+            TextButton(title: "Cancel") { isSampling = false }
         }
         .padding(.horizontal, Theme.Spacing.md)
         .background(Theme.surface, in: .capsule)
@@ -296,6 +294,7 @@ struct CanvasView: View {
         target.updatedAt = .now
         target.revision += 1
         target.outlineHex = Int(engine.outline.hex)
+        try? context.save()
         engine.markSaved()
     }
 

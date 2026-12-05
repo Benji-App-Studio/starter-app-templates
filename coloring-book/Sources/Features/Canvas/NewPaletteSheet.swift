@@ -102,6 +102,7 @@ struct NewPaletteSheet: View {
         guard !trimmed.isEmpty, paints.count >= 2 else { return }
         let row = CustomPalette(name: trimmed, paints: paints)
         context.insert(row)
+        try? context.save()
         model.activePaletteID = row.palette.id
         dismiss()
     }

@@ -111,7 +111,7 @@ struct CustomPaywall: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .contentTransition(.opacity)
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: Theme.Spacing.lg) { links }
+                HStack(spacing: Theme.Spacing.xs) { links }
                 VStack(spacing: 0) { links }
             }
             .font(Theme.Typeface.caption)
@@ -122,12 +122,9 @@ struct CustomPaywall: View {
     }
 
     @ViewBuilder private var links: some View {
-        Button("Terms of Use") { openURL(AppConfig.termsURL) }
-            .frame(minHeight: Theme.Size.tap)
-        Button(isRestoring ? "Restoring…" : "Restore Purchase", action: restore)
-            .frame(minHeight: Theme.Size.tap)
-        Button("Privacy Policy") { openURL(AppConfig.privacyURL) }
-            .frame(minHeight: Theme.Size.tap)
+        TextButton(title: "Terms of Use", font: Theme.Typeface.caption, tone: Theme.secondary) { openURL(AppConfig.termsURL) }
+        TextButton(title: isRestoring ? "Restoring…" : "Restore Purchase", font: Theme.Typeface.caption, tone: Theme.secondary, action: restore)
+        TextButton(title: "Privacy Policy", font: Theme.Typeface.caption, tone: Theme.secondary) { openURL(AppConfig.privacyURL) }
     }
 
     // MARK: Wording, all read from the plan so the mock and the store agree
