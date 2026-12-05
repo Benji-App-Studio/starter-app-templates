@@ -64,6 +64,7 @@ struct ProfileView: View {
             }
             .scrollIndicators(.hidden)
             .background(Theme.background)
+            .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: ProfileRoute.self) { route in
                 switch route {

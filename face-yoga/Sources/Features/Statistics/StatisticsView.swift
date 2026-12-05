@@ -58,6 +58,7 @@ struct StatisticsView: View {
             }
             .scrollIndicators(.hidden)
             .background(Theme.background)
+            .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(isPresented: $showsReminder) { ReminderSettingsView() }
         }

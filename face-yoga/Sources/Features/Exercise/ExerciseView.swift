@@ -89,7 +89,7 @@ struct ExerciseView: View {
                 .padding(.bottom, Theme.Spacing.xl)
             }
             .scrollIndicators(.hidden)
-            .background(Theme.background)
+            .topWash()
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 IntroBanner { path.append(ArticlesConfig.intro) }
                     .padding(.horizontal, Theme.Spacing.gutter)

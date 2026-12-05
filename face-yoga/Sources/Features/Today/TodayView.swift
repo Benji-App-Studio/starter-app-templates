@@ -58,10 +58,6 @@ struct TodayView: View {
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.top, Theme.Spacing.md)
                 .padding(.bottom, Theme.Spacing.lg)
-                .background {
-                    LinearGradient(colors: [Theme.accentSoft, Theme.background], startPoint: .top, endPoint: .bottom)
-                        .ignoresSafeArea(edges: .top)
-                }
 
                 PhotoRing(file: entry?.selfieFile) {
                     if entry?.selfieFile == nil { showsCamera = true } else { photoMenu = true }
@@ -85,7 +81,7 @@ struct TodayView: View {
             .animation(Motion.quick, value: selected)
         }
         .scrollIndicators(.hidden)
-        .background(Theme.background)
+        .topWash()
         .sheet(isPresented: $showsDiary) { DiarySheet(day: selected) }
         .fullScreenCover(isPresented: $showsCamera) {
             SelfieCaptureView(caption: "Position your face within the frame.") { image in

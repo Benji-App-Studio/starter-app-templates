@@ -9,6 +9,7 @@ struct ProgramSection: View {
     let isLocked: (Workout) -> Bool
     let onOpen: (Workout) -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var day: Int? = 0
     @State private var didAim = false
 
@@ -39,23 +40,22 @@ struct ProgramSection: View {
                                     isDone: doneIDs.contains(days[index].id), isLocked: isLocked(days[index])) {
                             onOpen(days[index])
                         }
-                        .containerRelativeFrame(.horizontal) { width, _ in width - Theme.Spacing.gutter * 2 - Theme.Spacing.lg }
+                        .containerRelativeFrame(.horizontal) { width, _ in width - Theme.Spacing.xl }
                         .id(index)
+                        .scrollTransition(axis: .horizontal) { [shrink = reduceMotion ? 1 : 0.94] content, phase in
+                            content.scaleEffect(phase.isIdentity ? 1 : shrink)
+                        }
                     }
                 }
                 .scrollTargetLayout()
-                .padding(.horizontal, Theme.Spacing.gutter)
             }
+            .safeAreaPadding(.horizontal, Theme.Spacing.gutter)
             .scrollTargetBehavior(.viewAligned)
             .scrollPosition(id: $day)
             .scrollIndicators(.hidden)
         }
         .padding(.top, Theme.Spacing.md)
         .padding(.bottom, Theme.Spacing.lg)
-        .background {
-            LinearGradient(colors: [Theme.accentSoft, Theme.background], startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea(edges: .top)
-        }
         .sensoryFeedback(.selection, trigger: day)
         .onAppear(perform: aim)
     }

@@ -21,6 +21,19 @@ hex() {
   echo "$h" | tr '[:lower:]' '[:upper:]'
 }
 
+set_asset() {
+  # The AccentColor asset tints system UI (alerts, some controls) before the app's own theme
+  # applies. Index 0 is the light colour, 1 the dark one.
+  python3 - Sources/Resources/Assets.xcassets/AccentColor.colorset/Contents.json "$1" "$2" <<'PY'
+import json, sys
+path, index, hexv = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+data = json.load(open(path))
+c = data["colors"][index]["color"]["components"]
+c["red"], c["green"], c["blue"] = "0x" + hexv[0:2], "0x" + hexv[2:4], "0x" + hexv[4:6]
+json.dump(data, open(path, "w"), indent=2)
+PY
+}
+
 [[ $# -eq 0 ]] && { sed -n '2,5p' "$0"; exit 1; }
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -32,19 +45,8 @@ while [[ $# -gt 0 ]]; do
     --email) set_value SUPPORT_EMAIL "$2"; shift 2 ;;
     --terms) set_value TERMS_URL "${2#https://}"; shift 2 ;;
     --privacy) set_value PRIVACY_URL "${2#https://}"; shift 2 ;;
-    --accent-dark) set_value ACCENT_DARK "$(hex "$2")"; shift 2 ;;
-    --accent)
-      value=$(hex "$2"); set_value ACCENT_LIGHT "$value"
-      # The asset tints system UI (alerts, some controls) before the app's own theme applies.
-      python3 - Sources/Resources/Assets.xcassets/AccentColor.colorset/Contents.json "$value" <<'PY'
-import json, sys
-path, hexv = sys.argv[1], sys.argv[2]
-data = json.load(open(path))
-c = data["colors"][0]["color"]["components"]
-c["red"], c["green"], c["blue"] = "0x" + hexv[0:2], "0x" + hexv[2:4], "0x" + hexv[4:6]
-json.dump(data, open(path, "w"), indent=2)
-PY
-      shift 2 ;;
+    --accent-dark) value=$(hex "$2"); set_value ACCENT_DARK "$value"; set_asset 1 "$value"; shift 2 ;;
+    --accent) value=$(hex "$2"); set_value ACCENT_LIGHT "$value"; set_asset 0 "$value"; shift 2 ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
 done

@@ -14,6 +14,8 @@ struct PlayerView: View {
     @State private var player: PlayerModel
     @State private var showsInfo = false
     @State private var asksToEnd = false
+    /// True when opening the steps or the end dialog paused a running move, so closing resumes it.
+    @State private var resumesOnReturn = false
     @State private var saved: WorkoutSession?
 
     init(workout: Workout) {
@@ -56,12 +58,12 @@ struct PlayerView: View {
         }
         .overlay {
             if asksToEnd {
-                EndPracticeDialog(onStay: { asksToEnd = false; player.resume() }, onEnd: { dismiss() })
+                EndPracticeDialog(onStay: { asksToEnd = false; resumeIfNeeded() }, onEnd: { dismiss() })
                     .transition(.opacity)
             }
         }
         .animation(Motion.quick, value: asksToEnd)
-        .sheet(isPresented: $showsInfo, onDismiss: { player.resume() }) {
+        .sheet(isPresented: $showsInfo, onDismiss: resumeIfNeeded) {
             ExerciseInfoSheet(exercise: player.exercise)
         }
     }
@@ -111,7 +113,7 @@ struct PlayerView: View {
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.ink)
                     HStack {
-                        Button { player.pause(); asksToEnd = true } label: {
+                        Button { hold(); asksToEnd = true } label: {
                             Image(systemName: "chevron.left")
                                 .font(.body.weight(.semibold))
                                 .foregroundStyle(Theme.ink)
@@ -133,7 +135,7 @@ struct PlayerView: View {
 
     private var controls: some View {
         VStack(spacing: Theme.Spacing.md) {
-            Button { player.pause(); showsInfo = true } label: {
+            Button { hold(); showsInfo = true } label: {
                 HStack(spacing: Theme.Spacing.xs) {
                     Text(player.exercise.name)
                         .font(Theme.Typeface.title3)
@@ -195,6 +197,17 @@ struct PlayerView: View {
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(label)
+    }
+
+    /// Pauses for a sheet or dialog and remembers whether to carry on afterwards.
+    private func hold() {
+        resumesOnReturn = !player.isPaused
+        player.pause()
+    }
+
+    private func resumeIfNeeded() {
+        if resumesOnReturn { player.resume() }
+        resumesOnReturn = false
     }
 
     private func finish() {

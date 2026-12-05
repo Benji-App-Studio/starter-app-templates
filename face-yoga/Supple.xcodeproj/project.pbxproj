@@ -167,6 +167,7 @@
 		D28187068489E64FD5C32B24 /* ProfileRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A58CE2AF2710811F055730E /* ProfileRoute.swift */; };
 		D336598D67B338D7AF6E2500 /* Notice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73582E9F2BB3C0A72946DDB3 /* Notice.swift */; };
 		D3812FAAB07291CE970A1329 /* OnboardingHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B0EBA6052798E0F5A27986 /* OnboardingHeader.swift */; };
+		D4724CA6E2BBA6206028A9C0 /* TopWash.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E0F0B3A419E5F9A511DA9C /* TopWash.swift */; };
 		D5957B8569C97FA8A8B1CAAE /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8481F90293A2DC8B38D63E9 /* StatisticsView.swift */; };
 		D5B651A046F528F156AA284A /* PlanID.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF8023A4E8AD79EE06BDB200 /* PlanID.swift */; };
 		DD251E982D7C1BCA354FC2E8 /* ArticleCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41B8EE97AE88AA7373591D5 /* ArticleCollection.swift */; };
@@ -321,6 +322,7 @@
 		98E90F2AE9A45E405BD2EA82 /* OnboardingStepKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingStepKind.swift; sourceTree = "<group>"; };
 		9DDE3296C0CBF1AF6D303A67 /* BadgesCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgesCard.swift; sourceTree = "<group>"; };
 		9E702C7BAC435F4B00F01A6F /* NotificationStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationStep.swift; sourceTree = "<group>"; };
+		A0E0F0B3A419E5F9A511DA9C /* TopWash.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopWash.swift; sourceTree = "<group>"; };
 		A16BC5CB7294B59BA723850D /* FaceArea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceArea.swift; sourceTree = "<group>"; };
 		A1996532C67D0E0E69D56A60 /* RecipeListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListView.swift; sourceTree = "<group>"; };
 		A2628F65E0C2DEC32C7F1FBB /* CaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureService.swift; sourceTree = "<group>"; };
@@ -544,6 +546,7 @@
 				275B7BF88B9FAC2321EF7E3D /* SectionHeader.swift */,
 				04D45FFF7D4EDEE84BBA519D /* StatusBarScrim.swift */,
 				986C2CCC64343237C7CA981A /* Theme.swift */,
+				A0E0F0B3A419E5F9A511DA9C /* TopWash.swift */,
 			);
 			path = Theme;
 			sourceTree = "<group>";
@@ -1042,6 +1045,7 @@
 				49D3C0BC2D5F5270A70DECEA /* TipCard.swift in Sources */,
 				C1D4A21509F5F858A2DE5BB0 /* TipsListView.swift in Sources */,
 				B10C6B9C6B23C51BC27CCC53 /* TodayView.swift in Sources */,
+				D4724CA6E2BBA6206028A9C0 /* TopWash.swift in Sources */,
 				C1111BB5AEA21DFF1EDED352 /* TrainingGoal.swift in Sources */,
 				C0E8F8129A9C4E34A83A5185 /* TrainingGoalsView.swift in Sources */,
 				27FCC4EA964C9FA494C803C1 /* TrainingStats.swift in Sources */,
