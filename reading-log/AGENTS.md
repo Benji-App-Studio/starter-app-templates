@@ -50,9 +50,14 @@ Do not boot simulators from scripts. The owner runs the app.
 - Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`, no
   `DispatchQueue`, no `Binding(get:set:)`, no `.cornerRadius(`, no `UIScreen.main`. One type per file.
 - Motion has no overshoot. Use the curves in `Theme/Motion.swift` and respect Reduce Motion.
-- At accessibility text sizes only chrome inside a fixed shape (rings, the timer, plan cards,
-  charts) and pinned bottom bars are capped with `Theme.denseTypeLimit`; drawn illustrations (plan
-  cards, the carousel) stop at `Theme.illustrationTypeLimit`.
+- Text follows Dynamic Type up to `Theme.typeLimit` (Accessibility 1), set once in `RootView`. Chrome
+  inside a fixed shape (rings, the timer, plan cards, charts, segmented bars) and pinned bottom bars
+  stop earlier, at `Theme.denseTypeLimit`; drawn illustrations at `Theme.illustrationTypeLimit`. If
+  you raise `typeLimit`, re-lay-out the three-up rows (plan cards, stat tiles, the library top bar).
+- Never read a property of a model while writing to it through an optional chain
+  (`model.activeSession?.x = f(model.activeSession)`): work the value out first. Add notes, characters
+  and sessions through the book's own array (`book.notes.append`) so open screens update at once, and
+  remove them from that array before `context.delete`.
 - The paywall is soft: every paywall screen has a close button. Free readers keep the timer, goals,
   notes and the week of stats; PRO adds unlimited books, longer stat spans, session details, the
   PDF summary, every look and unlimited shelves.

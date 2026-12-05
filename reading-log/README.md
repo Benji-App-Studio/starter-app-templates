@@ -53,7 +53,9 @@ template's own. No brand, logo, mascot or artwork from the reference is used.
   switches, theme, subscription (status, upgrade, restore, manage), terms, privacy, version, delete
   all data (books, notes, cover photos, reminders, leaves); in debug builds "Load sample data"
   and "Reset app".
-- Light and dark, five colour looks, Dynamic Type, VoiceOver labels and Reduce Motion fallbacks.
+- Light and dark, five colour looks, Dynamic Type up to Accessibility 1 (`Theme.typeLimit`; the
+  three-up plan cards, stat tiles and top bar are not laid out for the sizes beyond it), VoiceOver
+  labels and Reduce Motion fallbacks.
 
 ### Free and PRO
 
@@ -87,7 +89,7 @@ The reference leans on a book database and a server in places. This template has
 - **Colour tokens** are `ThemeColor` values that resolve against the look in the environment, so a
   look change recolours every screen at once.
 - **Type**: New York (system serif) for titles and big numbers, SF Rounded for labels and
-  buttons, SF for body text, all Dynamic Type.
+  buttons, SF for body text. Text follows Dynamic Type up to `Theme.typeLimit`.
 - **Surfaces**: rounded white cards on paper, 14 pt rounded-rectangle buttons, sheets with a serif
   title and a close button, a dark "night" card for recommendations and quotes.
 - **Art**: Quill in twelve poses, eight invented sample book covers and the app icon, generated
