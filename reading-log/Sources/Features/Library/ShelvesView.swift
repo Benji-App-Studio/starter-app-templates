@@ -117,7 +117,7 @@ struct ShelvesView: View {
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
-        .accessibilityLabel("\(filter.title), \(onShelf.count) books")
+        .accessibilityLabel("\(filter.title), \(onShelf.count) book\(onShelf.count == 1 ? "" : "s")")
         .accessibilityHint(isEditing && custom != nil ? "Deletes the shelf" : "Opens the shelf")
     }
 

@@ -10,10 +10,12 @@ struct StreakStep: View {
 
     private var goal: Int { model.streakGoal ?? 7 }
     private var remaining: Int { max(goal - streak, 0) }
-    /// Up to seven boxes ending at the goal, so the row always fits.
+    /// Days counted toward the goal; a longer streak still shows the goal as reached.
+    private var reached: Int { min(streak, goal) }
+    /// Up to six boxes ending at the goal, so the row always fits.
     private var boxes: [Int] {
-        let first = max(1, min(streak, goal - 5))
-        return Array(first...max(first, min(first + 5, goal)))
+        let last = max(min(max(reached, 1) + 5, goal), 1)
+        return Array(max(last - 5, 1)...last)
     }
 
     var body: some View {
@@ -33,12 +35,12 @@ struct StreakStep: View {
             HStack(spacing: Theme.Spacing.xs) {
                 ForEach(boxes, id: \.self) { day in
                     VStack(spacing: Theme.Spacing.xxs) {
-                        Image(systemName: day <= streak ? "checkmark.circle.fill" : "circle")
-                            .foregroundStyle(day <= streak ? Theme.forest : Theme.track)
+                        Image(systemName: day <= reached ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(day <= reached ? Theme.forest : Theme.track)
                         Text("\(day)")
                             .font(Theme.Typeface.label)
                             .monospacedDigit()
-                            .foregroundStyle(day <= streak ? Theme.ink : Theme.muted)
+                            .foregroundStyle(day <= reached ? Theme.ink : Theme.muted)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -51,7 +53,7 @@ struct StreakStep: View {
             .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
             .dynamicTypeSize(...Theme.illustrationTypeLimit)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(streak) of \(goal) days")
+            .accessibilityLabel("\(reached) of \(goal) days")
             Text(remaining == 0
                  ? "You reached your \(goal)-day streak goal!"
                  : "Only \(remaining) more day\(remaining == 1 ? "" : "s") to reach your \(goal)-day streak")

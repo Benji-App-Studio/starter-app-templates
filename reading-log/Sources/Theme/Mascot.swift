@@ -7,25 +7,21 @@ struct Mascot: View {
     var size: CGFloat = Theme.Size.stepArt
     var breathes = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var grown = false
+
+    private var isBreathing: Bool { breathes && !reduceMotion }
 
     var body: some View {
-        if breathes && !reduceMotion {
-            art.phaseAnimator([false, true]) { view, grown in
-                view.scaleEffect(grown ? Motion.breathScale : 1, anchor: .bottom)
-            } animation: { _ in
-                .easeInOut(duration: Motion.breath / 2)
-            }
-            .accessibilityHidden(true)
-        } else {
-            art
-        }
-    }
-
-    private var art: some View {
         Image(pose.assetName)
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)
+            .scaleEffect(isBreathing && grown ? Motion.breathScale : 1, anchor: .bottom)
+            .animation(
+                isBreathing ? .easeInOut(duration: Motion.breath / 2).repeatForever(autoreverses: true) : nil,
+                value: grown
+            )
+            .onAppear { grown = isBreathing }
             .accessibilityHidden(true)
     }
 }

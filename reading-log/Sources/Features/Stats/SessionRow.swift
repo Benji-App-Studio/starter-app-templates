@@ -13,7 +13,7 @@ struct SessionRow: View {
                 Text(session.book?.title ?? "Deleted book")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
-                    .lineLimit(1)
+                    .lineLimit(2)
                 Text(session.book?.author ?? "")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)

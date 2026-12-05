@@ -63,6 +63,7 @@ struct MinutesChart: View {
                     AxisValueLabel().foregroundStyle(Theme.muted)
                 }
             }
+            .chartYScale(domain: 0...max(bars.map(\.minutes).max() ?? 0, 10))
             .frame(height: Theme.Size.chart)
             .dynamicTypeSize(...Theme.denseTypeLimit)
             .accessibilityLabel("Minutes read, \(range.title.lowercased())")

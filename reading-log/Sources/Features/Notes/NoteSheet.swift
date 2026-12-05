@@ -28,7 +28,10 @@ struct NoteSheet: View {
                             .focused($isTyping)
                         area("Your definition…", text: $detail)
                     } else {
-                        FormField(title: "Page number", text: $pageText, keyboard: .numberPad)
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                            SectionLabel(title: "Page")
+                            FormField(title: "Page number", text: $pageText, keyboard: .numberPad)
+                        }
                         area(kind.placeholder, text: $text)
                             .focused($isTyping)
                     }

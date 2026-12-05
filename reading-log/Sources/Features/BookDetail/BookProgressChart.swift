@@ -58,6 +58,7 @@ struct BookProgressChart: View {
                     AxisValueLabel().foregroundStyle(Theme.muted)
                 }
             }
+            .chartYScale(domain: 0...max(points.map(\.value).max() ?? 0, 10))
             .frame(height: Theme.Size.chart)
             .dynamicTypeSize(...Theme.denseTypeLimit)
             .animation(Motion.animation(Motion.value, reduceMotion: reduceMotion), value: days)

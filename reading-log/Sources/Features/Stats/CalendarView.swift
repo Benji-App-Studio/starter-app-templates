@@ -90,7 +90,7 @@ struct CalendarView: View {
         }
         .buttonStyle(PressStyle())
         .disabled(onDay.isEmpty)
-        .accessibilityLabel("\(date.formatted(date: .complete, time: .omitted)): \(onDay.isEmpty ? "no reading" : "\(onDay.count) sessions")")
+        .accessibilityLabel("\(date.formatted(date: .complete, time: .omitted)): \(onDay.isEmpty ? "no reading" : "\(onDay.count) session\(onDay.count == 1 ? "" : "s")")")
     }
 
     private func shift(_ months: Int) {

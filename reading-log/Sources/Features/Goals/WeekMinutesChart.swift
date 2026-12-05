@@ -44,6 +44,7 @@ struct WeekMinutesChart: View {
                     AxisValueLabel().foregroundStyle(Theme.muted)
                 }
             }
+            .chartYScale(domain: 0...max(points.map(\.minutes).max() ?? 0, 10))
             .frame(height: Theme.Size.chart)
             .dynamicTypeSize(...Theme.denseTypeLimit)
             .accessibilityLabel("Minutes read on each of the last seven days")
