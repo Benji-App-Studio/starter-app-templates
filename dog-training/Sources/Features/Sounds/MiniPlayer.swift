@@ -2,6 +2,7 @@ import SwiftUI
 
 /// The floating bar above the tab bar while a sound is on: its name, play or pause, and stop.
 struct MiniPlayer: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(SoundPlayer.self) private var player
 
     var body: some View {
@@ -9,7 +10,7 @@ struct MiniPlayer: View {
             HStack(spacing: Theme.Spacing.sm) {
                 Image(systemName: sound.symbol)
                     .foregroundStyle(Theme.skyInk)
-                    .symbolEffect(.variableColor.iterative, isActive: player.isPlaying)
+                    .symbolEffect(.variableColor.iterative, isActive: player.isPlaying && !reduceMotion)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(sound.title)
                         .font(Theme.Typeface.callout.weight(.semibold))

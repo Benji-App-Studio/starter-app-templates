@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A slow idle breath for Biscuit on the welcome page: the app's only loop. Still under Reduce Motion.
+/// A slow idle breath for Biscuit on the welcome page. Still under Reduce Motion.
 struct BreathingEffect: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 

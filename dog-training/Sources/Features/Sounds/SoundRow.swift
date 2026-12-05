@@ -2,6 +2,7 @@ import SwiftUI
 
 /// One sound: its symbol, title and line, and a play or pause button.
 struct SoundRow: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let sound: SoothingSound
     let isCurrent: Bool
     let isPlaying: Bool
@@ -14,7 +15,7 @@ struct SoundRow: View {
                 Image(systemName: sound.symbol)
                     .font(.title3)
                     .foregroundStyle(Theme.skyInk)
-                    .symbolEffect(.variableColor.iterative, isActive: isPlaying)
+                    .symbolEffect(.variableColor.iterative, isActive: isPlaying && !reduceMotion)
                     .frame(width: Theme.Size.thumb, height: Theme.Size.thumb)
                     .background(Theme.sky, in: .rect(cornerRadius: Theme.Radius.row))
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
