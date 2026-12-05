@@ -34,12 +34,13 @@ enum PaywallStyle {
 enum PaywallConfig {
     /// Without a key the custom paywall is always used.
     static let style: PaywallStyle = .custom
-    static let headline = "Everything, unlocked"
-    static let subheadline = "Full access to every feature, kept on your phone."
+    static let headline = "Keep the whole nest in one place"
+    static let subheadline = "Feeds, sleep, diapers and your own recovery, kept privately on this phone."
     static let benefits: [Benefit] = [
-        Benefit(symbol: "infinity", text: "Unlimited entries and history"),
-        Benefit(symbol: "bell", text: "Reminders that fit your day"),
-        Benefit(symbol: "chart.bar", text: "Insights into your progress"),
+        Benefit(symbol: "drop", text: "Unlimited feeds, sleep and diaper logs"),
+        Benefit(symbol: "person.2", text: "Every child, plus your postpartum tracking"),
+        Benefit(symbol: "bell", text: "Reminders for feeds, naps and pumping"),
+        Benefit(symbol: "chart.bar", text: "Trends, history and growth"),
     ]
     static let plans: [PlanConfig] = [
         PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 4.99),

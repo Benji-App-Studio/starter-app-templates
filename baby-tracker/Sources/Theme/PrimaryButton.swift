@@ -1,10 +1,12 @@
 import SwiftUI
 
-/// The one primary action on a screen. Same height and place everywhere it appears.
+/// The one primary action on a screen: a full-width pill. Same height and place everywhere it appears.
 struct PrimaryButton: View {
     let title: String
     var isLoading = false
     var isEnabled = true
+    var fill: Color = Theme.accent
+    var foreground: Color = Theme.onAccent
     let action: () -> Void
 
     var body: some View {
@@ -12,17 +14,15 @@ struct PrimaryButton: View {
             ZStack {
                 Text(title)
                     .font(.headline)
-                    .contentTransition(.opacity)
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {
-                    ProgressView()
-                        .tint(Theme.onAccent)
+                    ProgressView().tint(foreground)
                 }
             }
             .frame(maxWidth: .infinity)
             .frame(height: Theme.Size.primaryButton)
-            .foregroundStyle(Theme.onAccent)
-            .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.control))
+            .foregroundStyle(foreground)
+            .background(fill, in: .capsule)
             .opacity(isEnabled ? 1 : 0.4)
         }
         .buttonStyle(PressStyle())

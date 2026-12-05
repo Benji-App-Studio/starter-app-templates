@@ -1,32 +1,41 @@
 import SwiftUI
 
-/// One easing family and three durations for the whole app. No bounce: motion answers an action
-/// and settles, it never wobbles.
+/// One easing family and a few duration tokens for the whole app. No overshoot: motion answers an action
+/// and settles, it never wobbles. Every moving transition has an opacity-only Reduce Motion fallback.
 enum Motion {
-    /// Root changes: onboarding to paywall to app.
-    static let screen = Animation.smooth(duration: 0.45)
+    enum Duration {
+        static let quick: Double = 0.18
+        static let step: Double = 0.34
+        static let card: Double = 0.3
+        static let screen: Double = 0.45
+        static let fill: Double = 0.7
+    }
+
+    /// Root changes: onboarding to the app.
+    static let screen = Animation.smooth(duration: Duration.screen)
     /// Content changing in place, like the next onboarding question.
-    static let step = Animation.smooth(duration: 0.34)
+    static let step = Animation.smooth(duration: Duration.step)
+    /// Cards expanding, rows appearing.
+    static let card = Animation.smooth(duration: Duration.card)
     /// Selection and press feedback.
-    static let quick = Animation.smooth(duration: 0.18)
+    static let quick = Animation.smooth(duration: Duration.quick)
+    /// Bars and rings filling from zero.
+    static let fill = Animation.smooth(duration: Duration.fill)
 
     /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
         reduceMotion
             ? .opacity
-            : .asymmetric(
-                insertion: .opacity.combined(with: .offset(y: 10)),
-                removal: .opacity
-            )
+            : .asymmetric(insertion: .opacity.combined(with: .offset(y: 10)), removal: .opacity)
     }
-}
 
-/// A press response: a slight dim and scale-down, no spring overshoot.
-struct PressStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .opacity(configuration.isPressed ? 0.85 : 1)
-            .animation(Motion.quick, value: configuration.isPressed)
+    /// Rows that appear inside a card: they grow down from the row above.
+    static func rowTransition(reduceMotion: Bool) -> AnyTransition {
+        reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top))
+    }
+
+    /// The animation to use, or none under Reduce Motion for movement that is decoration only.
+    static func respecting(_ reduceMotion: Bool, _ animation: Animation) -> Animation? {
+        reduceMotion ? nil : animation
     }
 }

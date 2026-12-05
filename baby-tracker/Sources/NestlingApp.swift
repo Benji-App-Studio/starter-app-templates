@@ -13,6 +13,6 @@ struct NestlingApp: App {
                 .environment(store)
                 .task { await store.start(model: model) }
         }
-        .modelContainer(for: Entry.self)
+        .modelContainer(for: [LogEntry.self, Baby.self, Reminder.self])
     }
 }
