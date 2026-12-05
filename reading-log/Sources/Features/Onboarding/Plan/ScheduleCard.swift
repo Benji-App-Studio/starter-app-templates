@@ -20,12 +20,15 @@ struct ScheduleCard: View {
             HStack(spacing: Theme.Spacing.xxs) {
                 ForEach(1...7, id: \.self) { day in
                     let isOn = slot.weekdays.contains(day)
-                    Text(letters[day - 1])
-                        .font(Theme.Typeface.label)
-                        .foregroundStyle(isOn ? Theme.onAccent : Theme.muted)
-                        .frame(maxWidth: Theme.Size.dayDot)
+                    Circle()
+                        .fill(isOn ? Theme.accent : Theme.well)
                         .aspectRatio(1, contentMode: .fit)
-                        .background(isOn ? Theme.accent : Theme.well, in: .circle)
+                        .frame(maxWidth: Theme.Size.dayDot)
+                        .overlay {
+                            Text(letters[day - 1])
+                                .font(Theme.Typeface.label)
+                                .foregroundStyle(isOn ? Theme.onAccent : Theme.muted)
+                        }
                         .frame(maxWidth: .infinity)
                 }
             }

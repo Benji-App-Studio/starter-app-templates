@@ -14,22 +14,19 @@ struct LibraryTopBar: View {
                     router.addBook(count: bookCount, model: model)
                 }
                 IconButton(systemImage: "books.vertical", label: "Shelves") { router.path.append(LibraryRoute.shelves) }
-                Spacer(minLength: 0)
+                Text(AppConfig.name)
+                    .font(Theme.Typeface.title3.italic())
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .padding(.leading, Theme.Spacing.xxs)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityAddTraits(.isHeader)
                 IconButton(systemImage: "slider.horizontal.3", label: "Library options") { router.sheet = .options }
                 IconButton(systemImage: "magnifyingglass", label: "Search") { router.path.append(LibraryRoute.search) }
                 if !model.entitled {
                     GetProPill { model.presentPaywall() }
                 }
-            }
-            .overlay {
-                Text(AppConfig.name)
-                    .font(Theme.Typeface.title3.italic())
-                    .foregroundStyle(Theme.ink)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .padding(.horizontal, Theme.Size.tapTarget * 2 + Theme.Spacing.md)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
             }
             Button {
                 router.sheet = .shelfSelect

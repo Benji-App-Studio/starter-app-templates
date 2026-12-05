@@ -48,6 +48,7 @@ struct EndSessionSheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
+        .keyboardDoneBar()
         .onAppear {
             text = String(startPage)
             isTyping = true

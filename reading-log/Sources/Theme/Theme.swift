@@ -18,6 +18,7 @@ nonisolated enum Theme {
     static let forest = ThemeColor(light: 0x2F6E52, dark: 0x7CC6A0)
     static let forestSoft = ThemeColor(light: 0xDFEEE5, dark: 0x1D3327)
     static let danger = ThemeColor(light: 0xB3372F, dark: 0xE5736D)
+    static let onDanger = ThemeColor(light: 0xFFFFFF, dark: 0x2A0E0C)
     static let dangerSoft = ThemeColor(light: 0xF8E1DE, dark: 0x3B1F1D)
     static let star = ThemeColor(light: 0xD99A0B, dark: 0xF5C04A)
 

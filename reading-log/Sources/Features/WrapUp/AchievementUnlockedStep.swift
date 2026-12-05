@@ -28,6 +28,7 @@ struct AchievementUnlockedStep: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
             }
+            .frame(maxWidth: .infinity)
             .card(padding: Theme.Spacing.lg)
         } footer: {
             PrimaryButton(title: "Continue", action: onNext)

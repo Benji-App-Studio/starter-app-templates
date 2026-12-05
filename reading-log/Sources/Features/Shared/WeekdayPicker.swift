@@ -14,12 +14,15 @@ struct WeekdayPicker: View {
                 Button {
                     if isOn { weekdays.remove(day) } else { weekdays.insert(day) }
                 } label: {
-                    Text(letters[day - 1])
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(isOn ? Theme.onAccent : Theme.muted)
-                        .frame(maxWidth: Theme.Size.dayDot)
+                    Circle()
+                        .fill(isOn ? Theme.accent : Theme.well)
                         .aspectRatio(1, contentMode: .fit)
-                        .background(isOn ? Theme.accent : Theme.well, in: .circle)
+                        .frame(maxWidth: Theme.Size.dayDot)
+                        .overlay {
+                            Text(letters[day - 1])
+                                .font(Theme.Typeface.headline)
+                                .foregroundStyle(isOn ? Theme.onAccent : Theme.muted)
+                        }
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
                         .contentShape(.rect)
                         .animation(Motion.quick, value: isOn)

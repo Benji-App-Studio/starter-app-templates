@@ -25,12 +25,16 @@ struct WelcomeStep: View {
                     .foregroundStyle(Theme.muted)
                     .frame(maxWidth: .infinity, alignment: .center)
                 ForEach(OnboardingConfig.welcomeFacts, id: \.text) { fact in
-                    Label {
-                        Text(fact.text).foregroundStyle(Theme.ink)
-                    } icon: {
-                        Image(systemName: fact.symbol).foregroundStyle(Theme.accent)
+                    HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
+                        Image(systemName: fact.symbol)
+                            .foregroundStyle(Theme.accent)
+                            .frame(width: Theme.Size.icon)
+                        Text(fact.text)
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     .font(Theme.Typeface.callout)
+                    .accessibilityElement(children: .combine)
                 }
             }
             .card()

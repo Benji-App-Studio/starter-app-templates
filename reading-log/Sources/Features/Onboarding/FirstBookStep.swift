@@ -70,6 +70,7 @@ struct FirstBookStep: View {
             return
         }
         guard draft.isValid else { return }
+        Keyboard.dismiss()
         let book = draft.makeBook()
         context.insert(book)
         added = book

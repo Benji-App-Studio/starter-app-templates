@@ -47,6 +47,7 @@ struct NoteSheet: View {
         .background(Theme.surface.ignoresSafeArea())
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
+        .keyboardDoneBar()
         .sensoryFeedback(.success, trigger: saves)
         .onAppear {
             if let page { pageText = String(page) }

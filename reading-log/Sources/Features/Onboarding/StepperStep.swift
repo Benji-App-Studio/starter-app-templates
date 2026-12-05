@@ -69,12 +69,7 @@ struct StepperStep: View {
             if !typing { text = String(value) }
         }
         .sensoryFeedback(trigger: value) { old, new in new > old ? .increase : .decrease }
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Done") { isTyping = false }
-            }
-        }
+        .keyboardDoneBar()
     }
 
     private func stepButton(_ symbol: String, label: String, by amount: Int) -> some View {

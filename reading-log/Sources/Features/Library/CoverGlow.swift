@@ -6,9 +6,9 @@ struct CoverGlow: View {
 
     var body: some View {
         BookCover(book: book, width: Theme.Size.heroCoverWidth)
-            .scaleEffect(1.6)
-            .blur(radius: 60)
-            .opacity(0.35)
+            .scaleEffect(x: 2.4, y: 1.5)
+            .blur(radius: 70)
+            .opacity(0.3)
             .frame(maxWidth: .infinity)
             .frame(height: Theme.Size.ring * 1.5, alignment: .top)
             .mask {

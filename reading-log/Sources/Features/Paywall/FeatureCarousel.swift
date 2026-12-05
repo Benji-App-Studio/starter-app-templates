@@ -42,7 +42,7 @@ struct FeatureCarousel: View {
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
-            .frame(height: Theme.Size.ring)
+            .frame(height: Theme.Size.chart)
             .simultaneousGesture(DragGesture(minimumDistance: 8).onChanged { _ in touched = true })
 
             HStack(spacing: Theme.Spacing.xs) {

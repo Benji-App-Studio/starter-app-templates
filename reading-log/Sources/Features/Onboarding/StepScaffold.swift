@@ -18,6 +18,7 @@ struct StepScaffold<Content: View, Footer: View>: View {
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.hidden)
         .scrollDismissesKeyboard(.interactively)
+        .keyboardDoneBar()
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: Theme.Spacing.xs) { footer }
                 .padding(.horizontal, Theme.Spacing.gutter)

@@ -4,7 +4,8 @@ import Foundation
 /// charts, the calendar) uses this number.
 nonisolated enum DayKey {
     static func number(for date: Date, calendar: Calendar = .current) -> Int {
-        calendar.ordinality(of: .day, in: .era, for: date) ?? 0
+        let origin = calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 0))
+        return calendar.dateComponents([.day], from: origin, to: calendar.startOfDay(for: date)).day ?? 0
     }
 
     static var today: Int { number(for: .now) }

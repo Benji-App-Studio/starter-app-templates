@@ -30,6 +30,12 @@ struct SessionView: View {
             }
         }
         .animation(Motion.animation(Motion.screen, reduceMotion: reduceMotion), value: outcome?.id)
+        .onAppear {
+            if model.activeSession == nil, outcome == nil {
+                model.activeSession = session
+                model.activeSession?.resume()
+            }
+        }
     }
 
     private var timer: some View {
@@ -129,7 +135,7 @@ struct SessionView: View {
                     systemImage: session.isRunning ? "pause.fill" : "play.fill",
                     action: toggle
                 )
-                PrimaryButton(title: "STOP", systemImage: "stop.fill", fill: Theme.danger, ink: Theme.onNight) {
+                PrimaryButton(title: "STOP", systemImage: "stop.fill", fill: Theme.danger, ink: Theme.onDanger) {
                     pause()
                     sheet = .end
                 }

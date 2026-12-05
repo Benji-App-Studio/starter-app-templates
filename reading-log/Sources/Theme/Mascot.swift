@@ -15,6 +15,7 @@ struct Mascot: View {
             } animation: { _ in
                 .easeInOut(duration: Motion.breath / 2)
             }
+            .accessibilityHidden(true)
         } else {
             art
         }

@@ -39,7 +39,11 @@ struct ReportView: View {
                         .font(Theme.Typeface.label)
                         .foregroundStyle(Theme.onAccent.opacity(0.85))
                 }
-                .padding(.vertical, Theme.Spacing.sm)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, Theme.Spacing.lg)
+                .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.card))
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
                 HStack(spacing: Theme.Spacing.sm) {
                     StatTile(symbol: "clock", label: "Total read time", value: ReadingFormat.hoursMinutes(stats.totalSeconds))
                     StatTile(symbol: "book.pages", label: "Pages read", value: "\(stats.totalPages)")
@@ -59,18 +63,18 @@ struct ReportView: View {
                 if sessions.isEmpty {
                     Text("No reading was logged in these days.")
                         .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.onAccent)
+                        .foregroundStyle(Theme.muted)
                         .padding(.top, Theme.Spacing.xs)
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.sm)
             .padding(.bottom, Theme.Spacing.xl)
         }
         .scrollIndicators(.hidden)
-        .background(Theme.accent.ignoresSafeArea())
+        .background(Theme.background.ignoresSafeArea())
         .navigationTitle("Report")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Theme.accent, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 ShareLink(item: summary) { Label("Share", systemImage: "square.and.arrow.up") }
