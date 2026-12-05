@@ -1,130 +1,159 @@
+import SwiftData
 import SwiftUI
 
-/// One screen for the whole flow. The header and the button never move; only the question in
-/// between changes, fading out while the next one rises in. Nothing is pushed onto a stack.
+/// Runs the 22 onboarding steps. Each step reports its answer through `advance`; this view writes it
+/// to `AppModel`, picks the next step (one branch: "No" to cramps skips the pain-relief offer) and
+/// at the end saves the period dates and opens the app.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var index = 0
-
-    private let steps = OnboardingConfig.steps
-    private var step: OnboardingStep { steps[index] }
-    private var isLast: Bool { index == steps.count - 1 }
-
-    private var canContinue: Bool {
-        guard let question = step.question else { return true }
-        return model.answer(question.id) != nil
-    }
+    @State private var state = OnboardingState()
 
     var body: some View {
         VStack(spacing: 0) {
-            OnboardingHeader(count: steps.count, index: index, onBack: back)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.xs)
-
+            if state.step.showsHeader {
+                OnboardingHeader(
+                    progress: state.step.progress,
+                    canGoBack: state.canGoBack,
+                    skipTitle: state.step.skipTitle,
+                    onBack: state.back,
+                    onSkip: skip
+                )
+                .transition(.opacity)
+            }
             ZStack {
-                OnboardingStepView(step: step)
-                    .id(step.id)
+                stepView
+                    .id(state.step)
                     .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            PrimaryButton(title: isLast ? "Get started" : "Continue", isEnabled: canContinue, action: advance)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.md)
         }
-        .background(Theme.background)
-        .sensoryFeedback(.impact(weight: .light), trigger: index)
+        .animation(Motion.screen, value: state.step)
+        .background(Theme.background.ignoresSafeArea())
+        .sensoryFeedback(.selection, trigger: state.step)
+    }
+
+    @ViewBuilder
+    private var stepView: some View {
+        switch state.step {
+        case .splash:
+            SplashStep(onDone: advance)
+        case .welcome:
+            WelcomeStep(onStart: advance)
+        case .goal:
+            GoalStep(onNext: advance)
+        case .birthYear:
+            BirthYearStep(onNext: advance)
+        case .regular:
+            YesNoStep(
+                title: "Is your menstrual cycle regular?",
+                subtitle: "Regular means your cycle length changes by less than 7 days.",
+                pose: .calendar, backdrop: Theme.violetSoft, allowsNotSure: true,
+                selected: model.answer(AnswerKey.regular)
+            ) { answer(AnswerKey.regular, $0) }
+        case .unexpected:
+            YesNoStep(
+                title: "Does your period start unexpectedly?",
+                pose: .think, backdrop: Theme.accentSoft, allowsNotSure: true,
+                selected: model.answer(AnswerKey.unexpected)
+            ) { answer(AnswerKey.unexpected, $0) }
+        case .notifications:
+            NotificationStep(onDone: advance)
+        case .cramps:
+            YesNoStep(
+                title: "Have you ever had period cramps?",
+                pose: .cozy, backdrop: Theme.Phase.fertileSoft, allowsNotSure: true,
+                selected: model.answer(AnswerKey.cramps)
+            ) { answer(AnswerKey.cramps, $0) }
+        case .painRelief:
+            PainReliefStep(onNext: advance)
+        case .pms:
+            PMSStep(onNext: advance)
+        case .birthControl:
+            YesNoStep(
+                title: "Are you on birth control?",
+                subtitle: "If you are, we hide the chance of getting pregnant. You can change this later.",
+                pose: .shield, backdrop: Theme.violetSoft, allowsNotSure: false,
+                selected: model.answer(AnswerKey.birthControl)
+            ) { answer(AnswerKey.birthControl, $0) }
+        case .weCanHelp:
+            WeCanHelpStep(onNext: advance)
+        case .building:
+            BuildingStep(onDone: advance)
+        case .ready:
+            ReadyStep(onNext: advance)
+        case .theme:
+            ThemeStep(onNext: advance)
+        case .buddy:
+            BuddyStep(onNext: advance)
+        case .display:
+            DisplayStep(onNext: advance)
+        case .paywall:
+            PaywallView(entry: nil, onClose: advance)
+                .onChange(of: model.entitled) { _, entitled in
+                    guard entitled else { return }
+                    state.justPurchased = true
+                    advance()
+                }
+        case .periodLength:
+            NumberWheelStep(
+                title: "How long does your period usually last?",
+                range: 2...10, unit: "days", value: model.periodLength,
+                banner: state.justPurchased ? "You're all set. Your free trial has started." : nil
+            ) { value in
+                if let value { model.periodLength = value }
+                advance()
+            }
+        case .cycleLength:
+            NumberWheelStep(
+                title: "How long does your cycle usually last?",
+                subtitle: "From the first day of one period to the day before the next.",
+                range: 20...45, unit: "days", value: model.cycleLength
+            ) { value in
+                if let value { model.cycleLength = value }
+                advance()
+            }
+        case .lastPeriod:
+            PeriodDatesStep(
+                title: "Tap on the dates of your last period",
+                months: 2, days: $state.periodDays, primaryTitle: "Next",
+                onPrimary: advance, onNotSure: finish
+            )
+        case .morePeriods:
+            PeriodDatesStep(
+                title: "Log more periods for better predictions",
+                months: 4, days: $state.periodDays, primaryTitle: "Done",
+                onPrimary: finish, onNotSure: finish
+            )
+        }
+    }
+
+    private func answer(_ key: String, _ value: String) {
+        model.setAnswer(value, for: key)
+        advance()
     }
 
     private func advance() {
-        guard canContinue else { return }
-        if isLast {
-            model.onboardingDone = true
-        } else {
-            withAnimation(Motion.step) { index += 1 }
+        guard let next = state.next(after: state.step, model: model) else {
+            finish()
+            return
+        }
+        state.go(to: next)
+    }
+
+    /// Skip leaves the answer empty and moves on. On the date steps it finishes.
+    private func skip() {
+        switch state.step {
+        case .lastPeriod, .morePeriods: finish()
+        default: advance()
         }
     }
 
-    private func back() {
-        guard index > 0 else { return }
-        withAnimation(Motion.step) { index -= 1 }
-    }
-}
-
-private struct OnboardingHeader: View {
-    let count: Int
-    let index: Int
-    let onBack: () -> Void
-
-    var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
-            Button("Back", systemImage: "chevron.left", action: onBack)
-                .labelStyle(.iconOnly)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Theme.ink)
-                .frame(width: 44, height: 44)
-                .contentShape(.rect)
-                .opacity(index == 0 ? 0 : 1)
-                .disabled(index == 0)
-
-            HStack(spacing: Theme.Spacing.xxs) {
-                ForEach(0..<count, id: \.self) { item in
-                    Capsule()
-                        .fill(item <= index ? Theme.accent : Theme.hairline)
-                        .frame(height: 4)
-                }
-            }
-            .animation(Motion.step, value: index)
-            .accessibilityElement()
-            .accessibilityLabel("Step \(index + 1) of \(count)")
-
-            Color.clear.frame(width: 44, height: 44)
+    private func finish() {
+        if !state.periodDays.isEmpty {
+            DayLogs.setPeriodDays(state.periodDays, in: context)
         }
-    }
-}
-
-private struct OnboardingStepView: View {
-    @Environment(AppModel.self) private var model
-    let step: OnboardingStep
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                Image(systemName: step.symbol)
-                    .font(.system(size: 36, weight: .regular))
-                    .foregroundStyle(Theme.accent)
-                    .frame(width: 72, height: 72)
-                    .background(Theme.accent.opacity(0.1), in: .rect(cornerRadius: Theme.Radius.card))
-                    .accessibilityHidden(true)
-
-                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                    Text(step.title)
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
-                    Text(step.body)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.secondary)
-                }
-
-                if let question = step.question {
-                    VStack(spacing: Theme.Spacing.sm) {
-                        ForEach(question.options) { option in
-                            OptionRow(
-                                option: option,
-                                isSelected: model.answer(question.id) == option.id
-                            ) {
-                                model.answers[question.id] = option.id
-                            }
-                        }
-                    }
-                }
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.xl)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .defaultScrollAnchor(.center)
+        model.onboardingDone = true
     }
 }

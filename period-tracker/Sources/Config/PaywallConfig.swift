@@ -18,12 +18,6 @@ struct PlanConfig: Sendable {
     var trialDays: Int?
 }
 
-struct Benefit: Identifiable {
-    var id: String { text }
-    let symbol: String
-    let text: String
-}
-
 enum PaywallStyle {
     /// The paywall designed in the RevenueCat dashboard (needs a key).
     case revenueCat
@@ -31,20 +25,30 @@ enum PaywallStyle {
     case custom
 }
 
+/// The paywall follows the reference: one offer with a free trial, a close X (soft), reviews and
+/// two proof points at the top, and "No payment now" under the button.
 enum PaywallConfig {
     /// Without a key the custom paywall is always used.
     static let style: PaywallStyle = .custom
-    static let headline = "Everything, unlocked"
-    static let subheadline = "Full access to every feature, kept on your phone."
-    static let benefits: [Benefit] = [
-        Benefit(symbol: "infinity", text: "Unlimited entries and history"),
-        Benefit(symbol: "bell", text: "Reminders that fit your day"),
-        Benefit(symbol: "chart.bar", text: "Insights into your progress"),
-    ]
+    /// The single offer the paywall shows.
+    static let offerPlan: PlanID = .yearly
     static let plans: [PlanConfig] = [
-        PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 4.99),
+        PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 2.99),
         PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 39.99, trialDays: 7),
     ]
-    static let defaultPlan: PlanID = .yearly
-    static let footnote = "Cancel anytime in Settings. Payment is charged to your Apple ID."
+    /// Sample reviews in our own words; replace with real App Store reviews once you have them.
+    static let reviews: [(name: String, text: String)] = [
+        ("Maya", "Finally a period app that feels calm. The predictions have been spot on for three months."),
+        ("Lena", "I love that everything stays on my phone. Posy makes logging feel less like a chore."),
+        ("Ruth", "The cramp routine and the reminders before my period have honestly changed my week."),
+    ]
+    /// The two proof points under the reviews.
+    static let proofPoints: [(value: String, label: String)] = [
+        ("100%", "On your phone"),
+        ("0", "Accounts needed"),
+    ]
+    static let trialSubline = "Only for new members"
+    static let ctaTitle = "Let's start"
+    static let ctaSubtitle = "No payment now"
+    static let footnote = "Cancel anytime in Settings at least a day before the trial ends."
 }
