@@ -97,6 +97,7 @@
 		8FCDEDF23FE226A79043E9CF /* StudyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 589ED58C2CEBFA468F7294A9 /* StudyView.swift */; };
 		91EBA0D7F5DD14B79E294474 /* DashboardPaywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A9145E300417214370084B /* DashboardPaywall.swift */; };
 		924F9661BD9281A723365D33 /* SectionLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8848CA2B4590C97CBEA02DA6 /* SectionLabel.swift */; };
+		95B8977B1C269BB8910B9C79 /* FlipCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BA2EDCF437E06792098109F /* FlipCard.swift */; };
 		97C559F63B4A356C4A8B79F9 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1A9A2B8130ABDDA8129635 /* SettingsView.swift */; };
 		9B2F53A658E83ACC0675729D /* CurveStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7816C797BA404FD1C214D95B /* CurveStep.swift */; };
 		9D973A5F6A6308DF17BFED78 /* StudyPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C63618A726C634BA814452 /* StudyPhase.swift */; };
@@ -202,6 +203,7 @@
 		5339C2E8FB1C46F9B3090FA1 /* DeckIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckIcon.swift; sourceTree = "<group>"; };
 		5889E7E39CBF472775033287 /* OptionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionRow.swift; sourceTree = "<group>"; };
 		589ED58C2CEBFA468F7294A9 /* StudyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyView.swift; sourceTree = "<group>"; };
+		5BA2EDCF437E06792098109F /* FlipCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlipCard.swift; sourceTree = "<group>"; };
 		5C32327CF68CE293AA5DE06D /* OnboardingConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingConfig.swift; sourceTree = "<group>"; };
 		5C6416E3D76FB402C4BCC41F /* CardSort.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardSort.swift; sourceTree = "<group>"; };
 		5C848F6D3820707A5E48DF3C /* Deck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deck.swift; sourceTree = "<group>"; };
@@ -622,6 +624,7 @@
 				83773037F88E71B0DFF2596E /* EmojiPicker.swift */,
 				429C4C33209543F5A87986A5 /* EmptyStateView.swift */,
 				A8642942802F42A135DC4FE8 /* FlashcardFace.swift */,
+				5BA2EDCF437E06792098109F /* FlipCard.swift */,
 				D3CEBD7BB672BEF4BBB1DF30 /* ProBadge.swift */,
 				8848CA2B4590C97CBEA02DA6 /* SectionLabel.swift */,
 				1D5D99BEA63EEBABA7C1540D /* StatusBar.swift */,
@@ -750,6 +753,7 @@
 				AB2AC202D24EA4F3ACC71203 /* EmptyStateView.swift in Sources */,
 				E6A352EF5769F9737B9250C1 /* FilterSheet.swift in Sources */,
 				7DAD48C869FDA275ACA8F23D /* FlashcardFace.swift in Sources */,
+				95B8977B1C269BB8910B9C79 /* FlipCard.swift in Sources */,
 				A08911F0621E62DB7382E610 /* Folder.swift in Sources */,
 				225FA0A7DCE5EC730B419BED /* FolderFormSheet.swift in Sources */,
 				21F7B41E8C8D08CF6B8BE1BA /* FolderRow.swift in Sources */,
