@@ -39,6 +39,10 @@ struct AllPlansSheet: View {
                 Button("Couldn't load plans. Try again") { Task { await store.loadPlans() } }
                     .font(Theme.Typeface.caption.weight(.semibold))
             }
+            Text(PaywallConfig.footnote)
+                .font(Theme.Typeface.micro)
+                .foregroundStyle(Theme.muted)
+                .multilineTextAlignment(.center)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.bottom, Theme.Spacing.md)
@@ -51,10 +55,6 @@ struct AllPlansSheet: View {
                 onBuy(selection)
             }
             .disabled(store.plans.isEmpty || store.isWorking)
-            Text(PaywallConfig.footnote)
-                .font(Theme.Typeface.micro)
-                .foregroundStyle(Theme.muted)
-                .multilineTextAlignment(.center)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.sm)

@@ -12,6 +12,22 @@ struct NotificationPrompt: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        ScrollView {
+            preview
+                .padding(Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.md)
+        }
+        .safeAreaInset(edge: .bottom) { actions }
+        .background(Theme.background)
+        .accessibilityAddTraits(.isModal)
+        .presentationDetents([.large])
+        .interactiveDismissDisabled(asking)
+        .onAppear {
+            withAnimation(Motion.screen.delay(0.25)) { shown = true }
+        }
+    }
+
+    private var preview: some View {
         VStack(spacing: Theme.Spacing.lg) {
             Image(decorative: "lumi-wake")
                 .resizable()
@@ -48,7 +64,11 @@ struct NotificationPrompt: View {
             .offset(y: shown || reduceMotion ? 0 : -16)
             .opacity(shown ? 1 : 0)
             .accessibilityHidden(true)
-            Spacer(minLength: 0)
+        }
+    }
+
+    private var actions: some View {
+        VStack(spacing: Theme.Spacing.xs) {
             PrimaryButton(title: "Allow Notifications", isWorking: asking) {
                 Task {
                     asking = true
@@ -59,21 +79,15 @@ struct NotificationPrompt: View {
             }
             Button(action: finish) {
                 Text("Skip For Now")
-                .font(Theme.Typeface.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.secondary)
-                .frame(maxWidth: .infinity, minHeight: Theme.Size.target)
-                .contentShape(.rect)
+                    .font(Theme.Typeface.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.secondary)
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.target)
+                    .contentShape(.rect)
             }
         }
-        .padding(Theme.Spacing.gutter)
-        .padding(.top, Theme.Spacing.md)
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.sm)
         .background(Theme.background)
-        .accessibilityAddTraits(.isModal)
-        .presentationDetents([.large])
-        .interactiveDismissDisabled(asking)
-        .onAppear {
-            withAnimation(Motion.screen.delay(0.25)) { shown = true }
-        }
     }
 
     private func finish() {
