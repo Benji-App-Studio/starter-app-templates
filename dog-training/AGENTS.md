@@ -1,0 +1,55 @@
+# Notes for AI coding agents
+
+Goodpup is a native SwiftUI dog training app: iOS 26, Swift 6 with MainActor default isolation,
+SwiftData, StoreKit via RevenueCat. It works fully offline. Read `README.md`, then
+`../DESIGN-SWIFT.md` if this app lives in the templates repo.
+
+## Commands
+
+```bash
+scripts/check.sh                 # type-check every Swift file; must pass with zero warnings
+xcodegen generate                # only after editing project.yml or adding/renaming files
+```
+
+Do not boot simulators from scripts. The owner runs the app.
+
+## Where things live
+
+- `Config/App.xcconfig` is the one setup file: name, bundle id, version, team, support email, links,
+  accent. `Sources/Config/AppConfig.swift` reads it through Info.plist and `Theme.accent` reads
+  `AppConfig`; never hard-code those values.
+- `Sources/Config/` is the copy a non-coder edits. `OnboardingConfig.steps` is the quiz in order;
+  step ids that hold answers are the keys in `State/DogProfile.swift` (`DogProfile.Key`), and the
+  rest of the app reads the dog through `DogProfile`, never the raw answers. `{name}`, `{app}` and
+  `{breed}` in copy are filled in by `OnboardingText`.
+- Written content is JSON in `Sources/Resources/Content/` (courses with lessons and pages, commands,
+  articles), loaded once by `Content/Library.swift`. Progress is stored against those ids
+  (`LessonRecord`, `MasteredCommand`, `TrainingSession`), so never rename an id that has shipped.
+- Biscuit is `Theme/Mascot.swift`. Every `MascotPose` case needs a `biscuit-<pose>` image set in
+  `Resources/Assets.xcassets`; content JSON refers to poses by raw value.
+- `Features/Plan/TrainingPlan.swift` turns the profile (minutes a day, goals, known commands) and the
+  lesson records into today's path. Keep SwiftUI out of it.
+- Walks: `Features/Walks/WalkTracker.swift` owns CoreLocation (`CLLocationUpdate.liveUpdates`, a
+  service session and a background activity session while tracking). Views read its state; only the
+  tracker starts or stops location.
+- Sounds: `Features/Sounds/SoundPlayer.swift` generates the calming noise on device; the clicker plays
+  the bundled `Resources/Sounds/clicker.wav`. The mini player sits above the tab bar through
+  `miniPlayerInset()` on each tab.
+- `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`; locked
+  content calls `AppModel.presentPaywall()`.
+- `Sources/State/AppModel.swift` holds what the root view routes on, the answers, the tab, theme,
+  favourites and reminders. Everything the user logs goes in SwiftData (`Sources/Data/`); a new model
+  must also be added to the container in `GoodpupApp.swift` and to `DataReset.deleteAll`.
+- `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
+- `Sources/Theme/` is the only place for colors, spacing, radii, sizes, type and motion.
+
+## Rules
+
+- The paywall is soft, as in the reference: the plans page has an X that opens the app on the free plan.
+- No networked features: no accounts, sync, chat, feeds or AI services. Lessons are text and art.
+- Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
+  no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file.
+- Motion uses the curves in `Theme/Motion.swift` (smooth, no overshoot, 0.15–0.35 s) and respects
+  Reduce Motion. Haptics use `.sensoryFeedback` tied to state changes, never to plain navigation.
+- Anything that deletes asks first.
+- No TODO comments, placeholder text or unused code in finished work.
