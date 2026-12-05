@@ -5,6 +5,7 @@ struct DayChip: View {
     let number: Int
     let isSelected: Bool
     let isDone: Bool
+    var isLocked = false
     let action: () -> Void
 
     var body: some View {
@@ -21,9 +22,17 @@ struct DayChip: View {
                 }
                 .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
                 .frame(width: 34, height: 34)
-                Text("Day")
-                    .font(.caption2)
-                    .foregroundStyle(isSelected ? Theme.ink : Theme.muted)
+                if isLocked {
+                    Image(systemName: "lock.fill")
+                        .font(.caption2)
+                        .foregroundStyle(Theme.gold)
+                        .frame(height: 13)
+                } else {
+                    Text("Day")
+                        .font(.caption2)
+                        .foregroundStyle(isSelected ? Theme.ink : Theme.muted)
+                        .frame(height: 13)
+                }
             }
             .padding(.vertical, Theme.Spacing.xs)
             .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
@@ -32,7 +41,7 @@ struct DayChip: View {
             .animation(Motion.quick, value: isSelected)
         }
         .buttonStyle(PressStyle())
-        .accessibilityLabel("Day \(number)\(isDone ? ", done" : "")")
+        .accessibilityLabel("Day \(number)\(isDone ? ", done" : "")\(isLocked ? ", PRO, locked" : "")")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

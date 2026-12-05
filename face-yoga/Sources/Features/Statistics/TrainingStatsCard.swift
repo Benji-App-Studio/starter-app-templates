@@ -29,19 +29,20 @@ struct TrainingStatsCard: View {
                     .multilineTextAlignment(.center)
             } else {
                 Chart(stats.recentDays) { day in
-                    BarMark(x: .value("Day", day.day, unit: .day), y: .value("Minutes", grown ? day.minutes : 0), width: .ratio(0.6))
+                    BarMark(x: .value("Day", day.day, unit: .day), y: .value("Minutes", grown ? day.minutes : 0), width: .ratio(0.55))
                         .foregroundStyle(Theme.accent)
                         .clipShape(.rect(cornerRadius: 3))
                 }
+                .chartYScale(domain: 0...max(4, (stats.recentDays.map(\.minutes).max() ?? 0).rounded(.up)))
                 .chartYAxis {
-                    AxisMarks(position: .trailing) { _ in
+                    AxisMarks(position: .trailing, values: .automatic(desiredCount: 4)) { _ in
                         AxisGridLine().foregroundStyle(Theme.hairline)
                         AxisValueLabel().foregroundStyle(Theme.muted)
                     }
                 }
                 .chartXAxis {
                     AxisMarks(values: .stride(by: .day, count: 4)) { _ in
-                        AxisValueLabel(format: .dateTime.day().month(.abbreviated)).foregroundStyle(Theme.muted)
+                        AxisValueLabel(format: .dateTime.day().month(.abbreviated), centered: true).foregroundStyle(Theme.muted)
                     }
                 }
                 .chartYAxisLabel("min", position: .topTrailing)

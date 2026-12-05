@@ -13,6 +13,7 @@ struct CloseButton: View {
                 .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
+        .dynamicTypeSize(...Theme.denseTypeLimit)
         .accessibilityLabel("Close")
     }
 }

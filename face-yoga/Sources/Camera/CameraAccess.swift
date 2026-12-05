@@ -7,6 +7,16 @@ enum CameraAccess: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    /// Shown in the debug picker.
+    var title: String {
+        switch self {
+        case .unavailable: "No camera"
+        case .notAsked: "Not asked"
+        case .denied: "Denied"
+        case .granted: "Allowed"
+        }
+    }
+
     /// In debug builds Settings › Development can force a state, so every screen state can be
     /// checked on a simulator, which has no camera.
     static let debugKey = "debug.cameraAccess"

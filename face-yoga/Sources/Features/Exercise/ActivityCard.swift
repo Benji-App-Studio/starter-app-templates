@@ -10,8 +10,9 @@ struct ActivityCard: View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 HStack {
+                    if isLocked { ProBadge() }
                     Spacer()
-                    Image(systemName: isLocked ? "lock.fill" : "leaf.fill")
+                    Image(systemName: "leaf.fill")
                         .font(.footnote)
                         .foregroundStyle(workout.tint.ink)
                         .frame(width: 32, height: 32)
@@ -29,13 +30,12 @@ struct ActivityCard: View {
                     .foregroundStyle(Theme.muted)
             }
             .padding(Theme.Spacing.sm)
-            .frame(width: 140, height: 150, alignment: .topLeading)
+            .frame(width: 150, height: 150, alignment: .topLeading)
             .background(workout.tint.color, in: .rect(cornerRadius: Theme.Radius.card))
             .contentShape(.rect(cornerRadius: Theme.Radius.card))
         }
         .buttonStyle(PressStyle())
         .dynamicTypeSize(...Theme.illustrationTypeLimit)
         .accessibilityElement(children: .combine)
-        .accessibilityValue(isLocked ? "PRO, locked" : "")
     }
 }

@@ -44,7 +44,6 @@ struct DiarySheet: View {
         ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                header
                 section("Skin Condition") {
                     grid(DiaryConfig.skin) { skin == $0 } toggle: { skin = skin == $0 ? nil : $0 }
                 }
@@ -63,7 +62,7 @@ struct DiarySheet: View {
                 section("Sleeping Time") {
                     grid(DiaryConfig.sleep) { sleep == $0 } toggle: { sleep = sleep == $0 ? nil : $0 }
                 }
-                section("SkinCare Routine") {
+                section("Skincare Routine") {
                     grid(DiaryConfig.routine) { routine.contains($0) } toggle: { flip($0, in: &routine) }
                 }
                 section("Other") {
@@ -84,10 +83,19 @@ struct DiarySheet: View {
                 }
                 .id(Self.noteID)
             }
-            .padding(Theme.Spacing.gutter)
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.sm)
+            .padding(.bottom, Theme.Spacing.gutter)
             .animation(Motion.quick, value: concerns)
         }
         .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            header
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.lg)
+                .padding(.bottom, Theme.Spacing.sm)
+                .background(Theme.background)
+        }
         .onChange(of: noteFocused) { _, focused in
             // Once the keyboard is up, bring the whole note (and its counter) above the Save bar.
             guard focused else { return }

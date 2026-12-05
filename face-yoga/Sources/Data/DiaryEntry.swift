@@ -51,11 +51,15 @@ final class DiaryEntry {
         set { otherRaw = DiaryConfig.other.map(\.id).filter(newValue.contains).joined(separator: ",") }
     }
 
-    /// The chips to show on Today: skin, concerns, sleep, routine, other, in form order.
+    /// The chips to show on Today: skin, concerns (with their severity on a second line), sleep,
+    /// routine, other, in form order.
     var chosenOptions: [DiaryOption] {
         let ids = [skin].compactMap { $0 } + DiaryConfig.concerns.map(\.id).filter { concerns[$0] != nil }
             + [sleep].compactMap { $0 } + DiaryConfig.routine.map(\.id).filter(routine.contains)
             + DiaryConfig.other.map(\.id).filter(other.contains)
-        return ids.compactMap(DiaryConfig.option)
+        return ids.compactMap(DiaryConfig.option).map { option in
+            guard let level = concerns[option.id], DiaryConfig.severity.indices.contains(level) else { return option }
+            return DiaryOption(id: option.id, title: "\(option.title)\n\(DiaryConfig.severity[level])", symbol: option.symbol, tint: option.tint)
+        }
     }
 }

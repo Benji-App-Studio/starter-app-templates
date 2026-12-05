@@ -29,7 +29,7 @@ struct StatisticsView: View {
                         .accessibilityAddTraits(.isHeader)
                     DailyGoalCard(tasks: [
                         .init(title: "Complete Daily Workout", symbol: "figure.mind.and.body", tint: .butter, isDone: trainedToday) { model.tab = .exercise },
-                        .init(title: "Skin Care Diary Log", symbol: "book.closed.fill", tint: .peach, isDone: loggedToday) { showsDiary = true },
+                        .init(title: "Skincare Diary Log", symbol: "book.closed.fill", tint: .peach, isDone: loggedToday) { showsDiary = true },
                         .init(title: "Create a Habit Reminder", symbol: "bell.fill", tint: .sky, isDone: model.reminderOn) { showsReminder = true },
                     ])
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {

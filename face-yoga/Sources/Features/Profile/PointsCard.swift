@@ -39,7 +39,8 @@ struct PointsCard: View {
                     }
                 }
                 .buttonStyle(PressStyle())
-                .disabled(checkedIn)
+                .allowsHitTesting(!checkedIn)
+                .accessibilityValue(checkedIn ? "Done for today" : "")
             }
             .animation(Motion.quick, value: total)
             Text("Points mark your own consistency: a routine, a diary log, a photo or a check-in each earn some.")

@@ -87,7 +87,7 @@ struct PaywallView: View {
                                 .transition(.opacity)
                         }
                     }
-                    .padding(.top, Theme.Spacing.xs)
+                    .padding(.top, Theme.Spacing.sm)
                 Text(selected?.termsLine ?? " ")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)

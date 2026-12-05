@@ -124,7 +124,7 @@ struct TodayView: View {
 
     private func removePhoto() {
         guard let entry else { return }
-        Journal.removePhoto(from: entry)
+        Journal.removePhoto(from: entry, in: context)
         removals += 1
     }
 }

@@ -27,7 +27,10 @@ enum Journal {
         case .workout:
             break
         }
-        context.insert(PointsEvent(date: date, kind: kind))
+        // The moment it happened when it is today; midday for an entry made for an earlier day.
+        let calendar = Calendar.current
+        let stamp = calendar.isDateInToday(date) ? Date.now : calendar.date(bySettingHour: 12, minute: 0, second: 0, of: date) ?? date
+        context.insert(PointsEvent(date: stamp, kind: kind))
         return kind.points
     }
 
@@ -40,9 +43,15 @@ enum Journal {
         award(.selfie, on: day, in: context)
     }
 
-    static func removePhoto(from entry: DiaryEntry) {
+    /// Deletes the day's photo and the points it earned.
+    static func removePhoto(from entry: DiaryEntry, in context: ModelContext) {
         if let name = entry.selfieFile { SelfieStore.delete(name) }
         entry.selfieFile = nil
+        let raw = PointsKind.selfie.rawValue
+        let events = (try? context.fetch(FetchDescriptor<PointsEvent>(predicate: #Predicate { $0.kindRaw == raw }))) ?? []
+        for event in events where Calendar.current.isDate(event.date, inSameDayAs: entry.day) {
+            context.delete(event)
+        }
     }
 
     /// Everything the person created: sessions, diary, points and every stored photo.

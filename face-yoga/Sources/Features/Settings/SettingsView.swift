@@ -78,12 +78,13 @@ struct SettingsView: View {
                 Button {
                     SampleData.load(into: context)
                     loads += 1
+                    notice = Notice(title: "Sample data loaded", message: "Ten days of routines, diary entries, points and three photos were added.")
                 } label: {
                     Label("Load sample data", systemImage: "chart.bar")
                 }
                 Picker(selection: $forcedCamera) {
                     Text("Real").tag("")
-                    ForEach(CameraAccess.allCases) { Text($0.rawValue).tag($0.rawValue) }
+                    ForEach(CameraAccess.allCases) { Text($0.title).tag($0.rawValue) }
                 } label: {
                     Label("Camera state", systemImage: "camera")
                 }

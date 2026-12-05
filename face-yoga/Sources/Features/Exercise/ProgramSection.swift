@@ -25,7 +25,8 @@ struct ProgramSection: View {
                 .padding(.horizontal, Theme.Spacing.gutter)
             HStack(spacing: 0) {
                 ForEach(days.indices, id: \.self) { index in
-                    DayChip(number: index + 1, isSelected: index == selected, isDone: doneIDs.contains(days[index].id)) {
+                    DayChip(number: index + 1, isSelected: index == selected, isDone: doneIDs.contains(days[index].id),
+                            isLocked: isLocked(days[index])) {
                         withAnimation(Motion.screen) { day = index }
                     }
                     .frame(maxWidth: .infinity)
@@ -60,10 +61,12 @@ struct ProgramSection: View {
         .onAppear(perform: aim)
     }
 
-    /// Opens on the first day that is not done yet.
+    /// Opens on the first day that is not done yet and can be played; failing that, the first
+    /// that is not done.
     private func aim() {
         guard !didAim else { return }
         didAim = true
-        day = days.firstIndex { !doneIDs.contains($0.id) } ?? 0
+        day = days.firstIndex { !doneIDs.contains($0.id) && !isLocked($0) }
+            ?? days.firstIndex { !doneIDs.contains($0.id) } ?? 0
     }
 }
