@@ -158,24 +158,33 @@ struct SettingsView: View {
                 Text("Replaces what's stored with 14 months of walks, workouts and weights.")
             }
             .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
-                Button("Reset", role: .destructive) {
-                    dismiss()
-                    store.resetMock()
-                    model.reset()
-                    profile.reset()
-                }
+                Button("Reset", role: .destructive) { resetApp() }
             } message: {
                 Text("Clears onboarding, the profile and the mock subscription. Stored days stay.")
             }
         }
     }
 
+    /// The sheet closes first; the wipe follows once it is gone, so the app returns to onboarding cleanly.
     private func deleteAll() {
         dismiss()
-        DataWipe.all(in: context)
-        Task { await Reminders.schedule(on: false, minuteOfDay: 0) }
-        profile.reset()
-        model.onboardingDone = false
+        Task {
+            try? await Task.sleep(for: Motion.dismissDelay)
+            DataWipe.all(in: context)
+            await Reminders.schedule(on: false, minuteOfDay: 0)
+            profile.reset()
+            model.onboardingDone = false
+        }
+    }
+
+    private func resetApp() {
+        dismiss()
+        Task {
+            try? await Task.sleep(for: Motion.dismissDelay)
+            store.resetMock()
+            model.reset()
+            profile.reset()
+        }
     }
 
     private var contactURL: URL {

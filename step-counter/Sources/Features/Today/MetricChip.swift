@@ -24,7 +24,7 @@ struct MetricChip: View {
                 .lineLimit(1)
         }
         .padding(Theme.Spacing.sm)
-        .frame(minWidth: 96, alignment: .leading)
+        .frame(minWidth: Theme.Size.chipMin, alignment: .leading)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
         .accessibilityElement(children: .combine)
     }

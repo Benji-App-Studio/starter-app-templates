@@ -107,6 +107,10 @@ enum Theme {
         /// Chart and map heights beyond the main chart.
         static let chartCompact: CGFloat = 120
         static let chartMedium: CGFloat = 160
+        /// The narrowest a Today metric tile gets, so short values still read as tiles.
+        static let chipMin: CGFloat = 96
+        /// A week-strip bar never drops below this, so a quiet day still shows.
+        static let barFloor: CGFloat = 6
         static let weekStrip: CGFloat = 88
         static let map: CGFloat = 240
         static let liveMap: CGFloat = 220

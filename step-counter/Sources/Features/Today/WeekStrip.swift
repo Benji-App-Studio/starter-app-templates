@@ -32,7 +32,9 @@ struct WeekStrip: View {
                     VStack(spacing: Theme.Spacing.xs) {
                         RoundedRectangle(cornerRadius: Theme.Radius.bar)
                             .fill(hit ? Theme.accent : Theme.accent.opacity(0.3))
-                            .frame(height: grown ? max(6, 88 * Double(steps) / Double(max(1, peak))) : 6)
+                            .frame(height: grown
+                                   ? max(Theme.Size.barFloor, Theme.Size.weekStrip * Double(steps) / Double(max(1, peak)))
+                                   : Theme.Size.barFloor)
                             .frame(height: Theme.Size.weekStrip, alignment: .bottom)
                         Image(systemName: hit ? "checkmark.circle.fill" : "circle")
                             .font(.caption)

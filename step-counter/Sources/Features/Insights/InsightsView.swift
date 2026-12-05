@@ -174,8 +174,9 @@ struct InsightsView: View {
     private func comparison(interval: DateInterval, previous: DateInterval, index: ActivityIndex,
                             headline: Double) -> PeriodComparison {
         guard range == .day else {
-            return PeriodComparison(title: "Daily average against the \(range.noun) before", nowLabel: "This \(range.noun)",
-                                    beforeLabel: "Last \(range.noun)", now: headline,
+            return PeriodComparison(title: "Daily average against the \(range.noun) before",
+                                    nowLabel: offset == 0 ? "This \(range.noun)" : "This \(range.noun) shown",
+                                    beforeLabel: offset == 0 ? "Last \(range.noun)" : "The \(range.noun) before", now: headline,
                                     before: dailyAverage(interval: previous, index: index))
         }
         let before = index.activity(on: previous.start)
