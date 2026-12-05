@@ -84,7 +84,7 @@ struct AccountView: View {
 
                 Section("Help") {
                     Button("Contact us", systemImage: "envelope") { openURL(contactURL) }
-                    Button("Rate Nestling", systemImage: "star") { requestReview() }
+                    Button("Rate \(AppConfig.name)", systemImage: "star") { requestReview() }
                     ShareLink(item: URL(string: "https://apps.apple.com")!, message: Text("I track feeds, sleep and diapers with \(AppConfig.name).")) {
                         Label("Share with friends", systemImage: "square.and.arrow.up")
                     }
@@ -151,7 +151,10 @@ struct AccountView: View {
         try? context.delete(model: Reminder.self)
         try? context.save()
         Notifications.removeEverything()
+        let entitled = model.entitled
         if resetMock { store.resetMock() }
         model.reset()
+        // Deleting data never cancels a subscription; only the debug reset clears the mock purchase.
+        if !resetMock { model.entitled = entitled }
     }
 }
