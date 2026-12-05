@@ -11,9 +11,16 @@ struct TopicListSheet: View {
                     Section(section.title) {
                         ForEach(LibraryCategory.inSection(section)) { topic in
                             LabeledContent {
-                                Text("\(AffirmationLibrary.lines(in: topic.id).count)")
-                                    .monospacedDigit()
-                                    .foregroundStyle(Theme.muted)
+                                HStack(spacing: Theme.Spacing.xs) {
+                                    if !topic.isFree {
+                                        Image(systemName: "lock.fill")
+                                            .font(.caption)
+                                            .accessibilityLabel("Premium")
+                                    }
+                                    Text("\(AffirmationLibrary.lines(in: topic.id).count)")
+                                        .monospacedDigit()
+                                }
+                                .foregroundStyle(Theme.muted)
                             } label: {
                                 Label {
                                     Text(topic.title)
@@ -40,6 +47,7 @@ struct TopicListSheet: View {
                 }
             }
         }
+        .tint(Theme.ink)
         .presentationDragIndicator(.visible)
     }
 }

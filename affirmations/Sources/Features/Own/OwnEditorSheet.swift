@@ -44,6 +44,7 @@ struct OwnEditorSheet: View {
                 }
             }
         }
+        .tint(Theme.ink)
         .onAppear {
             text = existing?.text ?? ""
             isFocused = true

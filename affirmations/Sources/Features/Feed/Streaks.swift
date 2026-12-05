@@ -62,10 +62,3 @@ enum Streaks {
         [3, 7, 14, 30, 60, 100].first { $0 > streak } ?? streak + 30
     }
 }
-
-struct StreakDay: Identifiable, Hashable {
-    var id: String { label }
-    let label: String
-    let isDone: Bool
-    let isToday: Bool
-}

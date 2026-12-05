@@ -61,15 +61,10 @@ struct TrialPaywall: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack {
-                    Button("Restore") { Task { notice = await store.restore() } }
-                    Spacer()
-                    Button("Terms") { openURL(AppConfig.termsURL) }
-                    Spacer()
-                    Button("Privacy") { openURL(AppConfig.privacyURL) }
+                    FooterLink(title: "Restore", alignment: .leading) { Task { notice = await store.restore() } }
+                    FooterLink(title: "Terms", alignment: .center) { openURL(AppConfig.termsURL) }
+                    FooterLink(title: "Privacy", alignment: .trailing) { openURL(AppConfig.privacyURL) }
                 }
-                .font(Theme.Typeface.caption.weight(.medium))
-                .foregroundStyle(Theme.muted)
-                .frame(minHeight: Theme.Size.tapTarget)
                 .disabled(store.isWorking)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
@@ -111,6 +106,24 @@ struct TrialPaywall: View {
                 settings.state.trialReminder = await Reminders.scheduleTrialEnding(start: .now, trialDays: days)
             }
         }
+    }
+}
+
+/// A small text link in the paywall's last row, with a full-height tap target.
+private struct FooterLink: View {
+    let title: String
+    let alignment: Alignment
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(Theme.Typeface.caption.weight(.medium))
+                .foregroundStyle(Theme.secondary)
+                .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget, alignment: alignment)
+                .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle())
     }
 }
 

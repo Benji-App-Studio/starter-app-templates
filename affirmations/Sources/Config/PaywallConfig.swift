@@ -1,39 +1,5 @@
 import Foundation
 
-enum PlanID: String, CaseIterable, Sendable {
-    case weekly
-    case yearly
-}
-
-struct PlanConfig: Sendable {
-    let id: PlanID
-    /// RevenueCat package identifier inside the default offering.
-    let packageID: String
-    let title: String
-    /// Shown per period, e.g. "week" or "year".
-    let period: String
-    /// Price used by the mock purchase when no RevenueCat key is set.
-    let mockPrice: Decimal
-    /// Free-trial length the mock shows. Real trials come from the store product.
-    var trialDays: Int?
-}
-
-struct TimelineStep: Identifiable, Hashable {
-    var id: String { title }
-    let symbol: String
-    let title: String
-    let detail: String
-    /// The first step is already behind the person, so it is struck through.
-    var isDone = false
-}
-
-enum PaywallStyle {
-    /// The paywall designed in the RevenueCat dashboard (needs a key).
-    case revenueCat
-    /// The paywall in `Features/Paywall` (works with or without a key).
-    case custom
-}
-
 /// One yearly plan with a free trial, explained as a timeline. The paywall is soft: it can be
 /// closed, and it comes back as a sheet when a Premium topic, theme or tool is tapped.
 enum PaywallConfig {
@@ -64,7 +30,7 @@ enum PaywallConfig {
         [
             TimelineStep(symbol: "checkmark.circle", title: "Set up \(AppConfig.name)", detail: "Done. It already fits your answers", isDone: true),
             TimelineStep(symbol: "lock.open", title: "Today: everything opens", detail: "All topics, themes and tools"),
-            TimelineStep(symbol: "bell", title: "Day \(max(trialDays - 1, 1)): a reminder, if you want one", detail: "Switch it on below and we tell you a day before"),
+            TimelineStep(symbol: "bell", title: "Day \(max(trialDays - 1, 1)): optional reminder", detail: "Switch it on below and we tell you a day before it ends"),
             TimelineStep(symbol: "diamond", title: "Day \(trialDays): the trial ends", detail: "Your plan starts. Cancel any time before"),
         ]
     }

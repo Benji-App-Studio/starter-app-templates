@@ -48,6 +48,7 @@ struct AddToCollectionSheet: View {
                 }
             }
         }
+        .tint(Theme.ink)
         .paywallSheet(isPresented: $showsPaywall)
         .sensoryFeedback(.impact(weight: .light), trigger: changes)
     }

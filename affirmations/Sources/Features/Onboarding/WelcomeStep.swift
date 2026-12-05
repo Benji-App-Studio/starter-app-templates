@@ -9,7 +9,22 @@ struct WelcomeStep: View {
     private let lines = OnboardingConfig.welcomeLineIDs.compactMap { AffirmationLibrary.line(id: $0)?.text }
 
     var body: some View {
-        ScrollView {
+        ViewThatFits(in: .vertical) {
+            content
+            ScrollView { content }
+                .scrollIndicators(.hidden)
+        }
+        .task {
+            guard lines.count > 1 else { return }
+            while !Task.isCancelled {
+                try? await Task.sleep(for: Motion.quoteHold)
+                guard !Task.isCancelled else { return }
+                withAnimation(reduceMotion ? nil : Motion.screen) { lineIndex += 1 }
+            }
+        }
+    }
+
+    private var content: some View {
             VStack(spacing: Theme.Spacing.xl) {
                 BreathingArt(name: "art-hero", height: Theme.Size.heroArt)
 
@@ -55,16 +70,5 @@ struct WelcomeStep: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.md)
             .frame(maxWidth: .infinity)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .scrollIndicators(.hidden)
-        .task {
-            guard lines.count > 1 else { return }
-            while !Task.isCancelled {
-                try? await Task.sleep(for: Motion.quoteHold)
-                guard !Task.isCancelled else { return }
-                withAnimation(reduceMotion ? nil : Motion.screen) { lineIndex += 1 }
-            }
-        }
     }
 }

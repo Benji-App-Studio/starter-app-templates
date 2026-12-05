@@ -63,21 +63,11 @@ struct ProfileView: View {
                 }
             }
         }
+        .tint(Theme.ink)
         .presentationDragIndicator(.visible)
         .paywallSheet(isPresented: $showsPaywall)
         .fullScreenCover(isPresented: $practices) {
             PracticeView()
         }
-    }
-}
-
-extension View {
-    /// The look every list in Profile shares.
-    func profileList() -> some View {
-        font(Theme.Typeface.body)
-            .foregroundStyle(Theme.ink)
-            .tint(Theme.accent)
-            .scrollContentBackground(.hidden)
-            .background(Theme.background)
     }
 }

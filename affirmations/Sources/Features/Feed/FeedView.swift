@@ -44,54 +44,18 @@ struct FeedView: View {
 
     var body: some View {
         ZStack {
-            ScrollView(.vertical) {
-                LazyVStack(spacing: 0) {
-                    ForEach(0..<pageCount, id: \.self) { index in
-                        pageView(at: index)
-                            .containerRelativeFrame([.horizontal, .vertical])
-                            .id(index)
-                    }
-                }
-                .scrollTargetLayout()
-            }
-            .scrollTargetBehavior(.paging)
-            .scrollPosition(id: $page)
-            .scrollIndicators(.hidden)
-            .ignoresSafeArea()
-
+            pages
             HeartBloom(trigger: blooms)
-
-            VStack {
-                if !settings.state.feedSetUp && !items.isEmpty {
-                    FavoriteGoalChip(count: min(favorites.count, FavoriteGoalChip.goal), lightText: theme(at: currentPage).lightText)
-                        .transition(.opacity)
-                }
-                Spacer()
-                FeedBottomBar(
-                    topic: settings.selectionTitle,
-                    lightText: items.isEmpty ? false : theme(at: currentPage).lightText,
-                    onTopics: { sheet = .categories },
-                    onThemes: {
-                        themeBeforeSheet = settings.state.themeChoice
-                        sheet = .themes
-                    },
-                    onProfile: { sheet = .profile }
-                )
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.xs)
-            .padding(.bottom, Theme.Spacing.xs)
-            .opacity(onWelcome ? 0 : 1)
-            .allowsHitTesting(!onWelcome)
-            .animation(Motion.screen, value: onWelcome)
-            .animation(Motion.screen, value: settings.state.feedSetUp)
-
+            chrome
             if showsCoach {
-                CoachOverlay(onClose: closeCoach)
+                CoachOverlay(onClose: closeCoach) {
+                    if let item = item(at: currentPage) { favorite(item) } else { closeCoach() }
+                }
                     .transition(.opacity)
             }
         }
         .background(Color.black)
+        .ignoresSafeArea(.keyboard)
         .toast($toast)
         .animation(Motion.quick, value: showsCoach)
         .sheet(item: $sheet, onDismiss: sheetClosed) { sheet in
@@ -120,6 +84,51 @@ struct FeedView: View {
     }
 
     // MARK: Pages
+
+    private var pages: some View {
+        ScrollView(.vertical) {
+            LazyVStack(spacing: 0) {
+                ForEach(0..<pageCount, id: \.self) { index in
+                    pageView(at: index)
+                        .containerRelativeFrame([.horizontal, .vertical])
+                        .id(index)
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .scrollTargetBehavior(.paging)
+        .scrollPosition(id: $page)
+        .scrollIndicators(.hidden)
+        .ignoresSafeArea()
+    }
+
+    /// The goal chip at the top and the three buttons at the bottom. Hidden on the welcome card.
+    private var chrome: some View {
+        VStack {
+            if !settings.state.feedSetUp && !items.isEmpty {
+                FavoriteGoalChip(count: min(favorites.count, FavoriteGoalChip.goal), lightText: theme(at: currentPage).lightText)
+                    .transition(.opacity)
+            }
+            Spacer()
+            FeedBottomBar(
+                topic: settings.selectionTitle,
+                lightText: items.isEmpty ? false : theme(at: currentPage).lightText,
+                onTopics: { sheet = .categories },
+                onThemes: {
+                    themeBeforeSheet = settings.state.themeChoice
+                    sheet = .themes
+                },
+                onProfile: { sheet = .profile }
+            )
+        }
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.xs)
+        .padding(.bottom, Theme.Spacing.xs)
+        .opacity(onWelcome ? 0 : 1)
+        .allowsHitTesting(!onWelcome)
+        .animation(Motion.screen, value: onWelcome)
+        .animation(Motion.screen, value: settings.state.feedSetUp)
+    }
 
     @ViewBuilder private func pageView(at index: Int) -> some View {
         if showsWelcome && index == 0 {
@@ -160,9 +169,13 @@ struct FeedView: View {
         rebuild()
         trimHistory()
         scheduleReminders()
-        if model.entitled && settings.state.trialStart != nil && !settings.state.trialSheetSeen {
-            sheet = .trialStarted
-        }
+        offerTrialSheet()
+    }
+
+    /// Once, after a trial starts: on launch, or when the sheet that held the paywall closes.
+    private func offerTrialSheet() {
+        guard model.entitled, settings.state.trialStart != nil, !settings.state.trialSheetSeen, sheet == nil else { return }
+        sheet = .trialStarted
     }
 
     private var today: Int {
@@ -272,5 +285,9 @@ struct FeedView: View {
             toast = Toast(symbol: "paintbrush", message: "Theme changed")
         }
         themeBeforeSheet = ""
+        Task {
+            try? await Task.sleep(for: .milliseconds(400))
+            offerTrialSheet()
+        }
     }
 }

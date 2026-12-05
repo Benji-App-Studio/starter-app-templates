@@ -5,10 +5,16 @@ struct BenefitsStep: View {
     let step: OnboardingStep
 
     var body: some View {
-        ScrollView {
+        ViewThatFits(in: .vertical) {
+            content
+            ScrollView { content }
+                .scrollIndicators(.hidden)
+        }
+    }
+
+    private var content: some View {
             VStack(spacing: Theme.Spacing.section) {
                 BreathingArt(name: "art-journal", height: Theme.Size.heroArt)
-                    .padding(.top, Theme.Spacing.xl)
                 Text(step.title)
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)
@@ -28,9 +34,6 @@ struct BenefitsStep: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(.horizontal, Theme.Spacing.section)
-            .padding(.bottom, Theme.Spacing.xl)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .scrollIndicators(.hidden)
+            .padding(.vertical, Theme.Spacing.md)
     }
 }

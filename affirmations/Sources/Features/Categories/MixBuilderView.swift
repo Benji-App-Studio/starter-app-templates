@@ -52,6 +52,7 @@ struct MixBuilderView: View {
                     .background(Theme.background)
             }
         }
+        .tint(Theme.ink)
         .onAppear { chosen = Set(settings.state.mix) }
         .sensoryFeedback(.selection, trigger: chosen)
     }

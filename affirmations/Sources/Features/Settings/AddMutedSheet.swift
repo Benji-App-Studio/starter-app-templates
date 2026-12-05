@@ -49,6 +49,7 @@ struct AddMutedSheet: View {
             }
             .animation(Motion.quick, value: isDuplicate)
         }
+        .tint(Theme.ink)
         .onAppear { isFocused = true }
         .sensoryFeedback(.success, trigger: saved)
     }

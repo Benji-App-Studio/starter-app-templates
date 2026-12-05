@@ -44,16 +44,6 @@ struct FeedPage: View {
     }
 }
 
-/// Distances inside a feed page, measured from the physical screen edges because pages run
-/// under the status bar and the home indicator.
-enum FeedLayout {
-    static let textTop: CGFloat = 130
-    static let textBottom: CGFloat = 250
-    static let actionsBottom: CGFloat = 112
-    static let actionGap: CGFloat = 40
-    static let actionIcon: CGFloat = 26
-}
-
 /// A bare icon with a full 44 pt target.
 private struct FeedActionStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {

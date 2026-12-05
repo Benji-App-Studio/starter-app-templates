@@ -34,11 +34,15 @@ struct LibraryStep: View {
                     RoundedRectangle(cornerRadius: Theme.Radius.card).strokeBorder(Theme.hairline)
                 }
 
-                Button("Browse the topics", systemImage: "square.grid.2x2") { showsTopics = true }
-                    .font(Theme.Typeface.callout.weight(.medium))
-                    .foregroundStyle(Theme.ink)
-                    .frame(minHeight: Theme.Size.tapTarget)
-                    .buttonStyle(PressStyle())
+                Button { showsTopics = true } label: {
+                    Label("Browse the topics", systemImage: "square.grid.2x2")
+                        .font(Theme.Typeface.callout.weight(.medium))
+                        .foregroundStyle(Theme.ink)
+                        .padding(.horizontal, Theme.Spacing.md)
+                        .frame(minHeight: Theme.Size.tapTarget)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(PressStyle())
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.md)

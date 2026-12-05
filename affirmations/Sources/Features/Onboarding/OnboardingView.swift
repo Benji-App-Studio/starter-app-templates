@@ -174,6 +174,7 @@ private struct OnboardingHeader: View {
                 .contentShape(.rect)
                 .opacity(showsBack ? 1 : 0)
                 .disabled(!showsBack)
+                .accessibilityHidden(!showsBack)
             Spacer()
             Button("Skip", action: onSkip)
                 .font(Theme.Typeface.body.weight(.medium))
@@ -182,6 +183,7 @@ private struct OnboardingHeader: View {
                 .contentShape(.rect)
                 .opacity(showsSkip ? 1 : 0)
                 .disabled(!showsSkip)
+                .accessibilityHidden(!showsSkip)
         }
         .foregroundStyle(Theme.ink)
         .buttonStyle(PressStyle())

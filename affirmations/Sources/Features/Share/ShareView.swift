@@ -38,7 +38,7 @@ struct ShareView: View {
                 ShareTool(title: "Save image", symbol: "square.and.arrow.down", isBusy: isSaving, action: save)
                 ShareTool(title: "Copy text", symbol: "doc.on.doc", action: copy)
                 ShareTool(title: "Add to collection", symbol: "bookmark") { addsToCollection = true }
-                ShareTool(title: watermark ? "Hide mark" : "Show mark", symbol: watermark ? "drop.degreesign.slash" : "drop") {
+                ShareTool(title: watermark ? "Hide watermark" : "Show watermark", symbol: watermark ? "drop.degreesign.slash" : "drop") {
                     settings.state.watermark.toggle()
                 }
                 ShareTool(title: "Read aloud", symbol: "speaker.wave.2") {
@@ -63,6 +63,7 @@ struct ShareView: View {
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.bottom, Theme.Spacing.md)
         .background(Theme.background)
+        .ignoresSafeArea(.keyboard)
         .toast($toast)
         .noticeAlert($notice)
         .sheet(isPresented: $addsToCollection) {

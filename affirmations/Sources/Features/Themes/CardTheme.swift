@@ -16,25 +16,3 @@ struct CardTheme: Identifiable, Hashable {
 
     var textColor: Color { lightText ? .white : Color(hex: 0x1D2B22) }
 }
-
-enum CardBackground: Hashable {
-    /// An image set in the asset catalog, with a "-thumb" twin for grids.
-    case image(String)
-    /// Top to bottom, as 0xRRGGBB.
-    case gradient([UInt32])
-}
-
-enum ThemeTag: String, CaseIterable, Identifiable {
-    case photos, colors, dark, seasonal
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .photos: "Photos"
-        case .colors: "Colors"
-        case .dark: "Dark"
-        case .seasonal: "Seasonal"
-        }
-    }
-}

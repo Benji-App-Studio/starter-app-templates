@@ -3,6 +3,8 @@ import SwiftUI
 /// The one coach mark: the feed dims and a note points at the heart. A tap anywhere closes it.
 struct CoachOverlay: View {
     let onClose: () -> Void
+    /// The spotlit heart: favorites the card underneath and closes the note.
+    let onHeart: () -> Void
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -20,7 +22,7 @@ struct CoachOverlay: View {
                     .font(.caption)
                     .foregroundStyle(Theme.surface)
                     .offset(y: -3)
-                Button("Got it", systemImage: "heart", action: onClose)
+                Button("Add to favorites", systemImage: "heart", action: onHeart)
                     .labelStyle(.iconOnly)
                     .font(.system(size: FeedLayout.actionIcon))
                     .foregroundStyle(.white)

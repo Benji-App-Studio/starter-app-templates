@@ -1,41 +1,5 @@
 import Foundation
 
-struct OnboardingOption: Identifiable, Hashable {
-    let id: String
-    let label: String
-    /// SF Symbol shown before the label, where the step uses icons.
-    var symbol: String?
-}
-
-enum OnboardingKind: Hashable {
-    case welcome
-    /// One answer; picking it moves on. The value is the `Profile` key.
-    case single(String)
-    /// Any number of answers, at least `minimum`, then Continue.
-    case multi(String, minimum: Int)
-    case name
-    case benefits
-    case reminders
-    case icon
-    case theme
-    case library
-    case goals
-}
-
-struct OnboardingStep: Identifiable, Hashable {
-    let id: String
-    let kind: OnboardingKind
-    /// ", {name}" is filled with the person's name, or dropped when there is none.
-    let title: String
-    let subtitle: String
-    var options: [OnboardingOption] = []
-    var canSkip = false
-
-    func title(name: String) -> String {
-        title.replacingOccurrences(of: ", {name}", with: name.isEmpty ? "" : ", \(name)")
-    }
-}
-
 /// The onboarding flow, in order. A non-coder edits the words here; the screens read this list.
 /// The system notification prompt (after "reminders") and the paywall follow the same order as the
 /// flow this template is modelled on, 24 steps in all.
