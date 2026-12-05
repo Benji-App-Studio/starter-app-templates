@@ -33,7 +33,7 @@ struct CourseCard: View {
                 .foregroundStyle(Theme.ink)
                 .lineLimit(2, reservesSpace: true)
                 .multilineTextAlignment(.leading)
-            Text(done == course.lessons.count ? "Completed" : "\(course.lessons.count) lessons")
+            Text(done == course.lessons.count ? "Completed" : course.lessons.count == 1 ? "1 lesson" : "\(course.lessons.count) lessons")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(done == course.lessons.count ? Theme.mint : Theme.muted)
             ProgressBar(value: Double(done) / Double(max(course.lessons.count, 1)), fill: Theme.mint)
@@ -47,7 +47,7 @@ struct CourseCard: View {
     }
 
     private var accessibilityValue: String {
-        let progress = done == course.lessons.count ? "Completed" : "\(done) of \(course.lessons.count) lessons done"
+        let progress = done == course.lessons.count ? "Completed" : course.lessons.count == 1 ? "Not started" : "\(done) of \(course.lessons.count) lessons done"
         return isLocked ? "\(progress), included with a subscription" : progress
     }
 }
