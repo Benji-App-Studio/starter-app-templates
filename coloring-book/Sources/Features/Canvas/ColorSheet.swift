@@ -198,28 +198,30 @@ struct ColorSheet: View {
         .accessibilityLabel("\(row.name) options")
     }
 
+    /// The hex and eyedropper buttons sit beside the color bar, above the wheel, so they are in
+    /// view at the sheet's half height.
     private func wheel(for paint: Binding<Paint>) -> some View {
         VStack(spacing: Theme.Spacing.sm) {
-            Capsule()
-                .fill(paint.wrappedValue.color)
-                .overlay { Capsule().strokeBorder(Theme.hairline) }
-                .frame(width: 120, height: 18)
-                .accessibilityHidden(true)
-            ColorWheel(paint: paint)
-            HStack {
+            HStack(spacing: Theme.Spacing.md) {
                 CircleButton(systemImage: "number", label: "Enter a hex color") {
                     hexText = paint.wrappedValue.hexString
                     asksHex = true
                 }
-                Spacer()
-                if tab == .wheel {
-                    CircleButton(systemImage: "eyedropper", label: "Pick a color from the page", action: onEyedropper)
-                }
+                Capsule()
+                    .fill(paint.wrappedValue.color)
+                    .overlay { Capsule().strokeBorder(Theme.hairline) }
+                    .frame(height: 18)
+                    .accessibilityHidden(true)
+                CircleButton(systemImage: "eyedropper", label: "Pick a color from the page", action: onEyedropper)
+                    .opacity(tab == .wheel ? 1 : 0)
+                    .disabled(tab != .wheel)
+                    .accessibilityHidden(tab != .wheel)
             }
             .frame(width: 232)
+            ColorWheel(paint: paint)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, Theme.Spacing.sm)
+        .padding(.vertical, Theme.Spacing.xs)
     }
 
     private var tabs: some View {

@@ -229,3 +229,10 @@ scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
 - Fills on an imported picture follow its light and dark areas, so they are rougher than on line
   art; Sketch gives the cleanest areas.
 - Print uses the system print sheet; it needs an AirPrint printer to do more than preview.
+- Checked on the simulator: onboarding, the paywall (also at the largest text size), the mock
+  purchase from the first paywall, from a locked page and from a locked brush inside the canvas, the
+  trial timeline and its notification prompt, fill, brushes, inside-the-lines, eraser, eyedropper,
+  undo and redo (buttons and two-finger tap), zoom, save and reopen after a relaunch, share, Save to
+  Photos, Photos import, sample data, delete my data, reset, light and dark. Not exercised there:
+  Reduce Motion, the print sheet, the new-palette flow, reminders, search, Files import, and the
+  dashboard paywall (it needs a RevenueCat key).

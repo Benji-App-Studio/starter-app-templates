@@ -10,7 +10,8 @@ struct CircleButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: systemImage)
-                .font(.system(.body, weight: .semibold))
+                // A fixed size: the glyph has to stay inside its 44 pt disc at every text size.
+                .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(isOn ? Theme.accent : Theme.ink)
                 .frame(width: Theme.Size.tap, height: Theme.Size.tap)
                 .background(Theme.surface, in: .circle)
