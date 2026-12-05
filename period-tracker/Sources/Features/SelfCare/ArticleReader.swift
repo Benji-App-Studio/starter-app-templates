@@ -84,6 +84,7 @@ struct ArticleReader: View {
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.muted)
                 .opacity(feedback == nil ? 0 : 1)
+                .accessibilityHidden(feedback == nil)
                 .animation(Motion.quick, value: feedback)
             Spacer()
         }

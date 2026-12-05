@@ -19,7 +19,8 @@ struct CycleBars: View {
                     Text("\(length) d")
                         .font(Theme.Typeface.small.monospacedDigit())
                         .foregroundStyle(Theme.muted)
-                        .frame(width: 40, alignment: .trailing)
+                        .fixedSize()
+                        .frame(minWidth: 40, alignment: .trailing)
                 }
             }
         }

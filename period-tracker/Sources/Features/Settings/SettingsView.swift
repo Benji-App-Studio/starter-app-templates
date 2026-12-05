@@ -128,7 +128,9 @@ struct SettingsView: View {
                     model.periodReminder = false
                     model.fertileReminder = false
                     model.dailyLogReminder = false
-                    deleted = true
+                    deleted.toggle()
+                    notice = Notice(title: "All data deleted",
+                                    message: "Your logs are gone and reminders are off. Your settings stay as they were.")
                 }
             } message: {
                 Text("Every period, symptom and note on this phone is removed. This can't be undone.")
@@ -144,7 +146,7 @@ struct SettingsView: View {
                 Text("Deletes your logs, clears onboarding and the mock subscription.")
             }
             .sensoryFeedback(.warning, trigger: confirmsDelete) { _, new in new }
-            .sensoryFeedback(.success, trigger: deleted) { _, new in new }
+            .sensoryFeedback(.success, trigger: deleted)
         }
     }
 

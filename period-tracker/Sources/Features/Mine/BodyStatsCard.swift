@@ -25,11 +25,11 @@ struct BodyStatsCard: View {
             Text("Body")
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
-            HStack(spacing: Theme.Spacing.sm) {
+            AdaptiveRow {
                 StatTile(value: "\(today?.waterGlasses ?? 0)", unit: "/ \(CycleConfig.waterGoalGlasses)", title: "Glasses today")
                 StatTile(value: weekWater.formatted(.number.precision(.fractionLength(1))), unit: "a day", title: "Water this week")
             }
-            HStack(spacing: Theme.Spacing.sm) {
+            AdaptiveRow {
                 StatTile(value: latestWeight.map { $0.formatted(.number.precision(.fractionLength(0...1))) } ?? "–", unit: "kg", title: "Latest weight")
                 StatTile(value: latestTemperature.map { $0.formatted(.number.precision(.fractionLength(1))) } ?? "–", unit: "°C", title: "Latest temp.")
                 StatTile(value: "\(monthWorkouts)", unit: "", title: "Workouts this month")

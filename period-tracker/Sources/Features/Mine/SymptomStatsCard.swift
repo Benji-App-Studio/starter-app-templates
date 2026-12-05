@@ -36,23 +36,28 @@ struct SymptomStatsCard: View {
             } else {
                 let most = CGFloat(counts.first?.days ?? 1)
                 ForEach(counts, id: \.symptom.id) { item in
-                    HStack(spacing: Theme.Spacing.sm) {
-                        Image(systemName: item.symptom.symbol)
-                            .foregroundStyle(Theme.accent)
-                            .frame(width: Theme.Size.icon)
-                        Text(item.symptom.title)
-                            .font(Theme.Typeface.callout)
-                            .foregroundStyle(Theme.ink)
-                            .frame(minWidth: 96, alignment: .leading)
-                        GeometryReader { proxy in
-                            Capsule()
-                                .fill(Theme.accentSoft)
-                                .frame(width: max(proxy.size.width * CGFloat(item.days) / most, 8))
+                    AdaptiveRow {
+                        HStack(spacing: Theme.Spacing.sm) {
+                            Image(systemName: item.symptom.symbol)
+                                .foregroundStyle(Theme.accent)
+                                .frame(width: Theme.Size.icon)
+                            Text(item.symptom.title)
+                                .font(Theme.Typeface.callout)
+                                .foregroundStyle(Theme.ink)
+                                .frame(minWidth: 96, alignment: .leading)
                         }
-                        .frame(height: 8)
-                        Text(item.days == 1 ? "1 day" : "\(item.days) days")
-                            .font(Theme.Typeface.small.monospacedDigit())
-                            .foregroundStyle(Theme.muted)
+                        HStack(spacing: Theme.Spacing.sm) {
+                            GeometryReader { proxy in
+                                Capsule()
+                                    .fill(Theme.accentSoft)
+                                    .frame(width: max(proxy.size.width * CGFloat(item.days) / most, 8))
+                            }
+                            .frame(height: 8)
+                            Text(item.days == 1 ? "1 day" : "\(item.days) days")
+                                .font(Theme.Typeface.small.monospacedDigit())
+                                .foregroundStyle(Theme.muted)
+                                .fixedSize()
+                        }
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(item.symptom.title), \(item.days == 1 ? "1 day" : "\(item.days) days")")

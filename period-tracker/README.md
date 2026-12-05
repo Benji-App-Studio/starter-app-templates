@@ -34,7 +34,7 @@ SwiftUI, iOS 26, Swift 6.
 - Day editor (the + tab, or Edit on any day): a week strip to change day, the period toggle and flow,
   25 symptoms in five groups with a 1–5 strength each, mood, sex life, water glasses, weight and
   temperature, workouts (filled in by Self Care) and a note. An empty day is not stored.
-- Self Care: topics (Period, Symptoms, Sleep), four guided routines with a timed player (the first is
+- Self Care: Discover and three topics (Period, Symptoms, Better Sleep), four guided routines with a timed player (the first is
   free), twelve articles with a "Was it helpful?" answer, and the body diary card.
 - Mine: average cycle and period with the last cycles as bars, the next three dates, symptoms of the
   last 30 days, body stats, and the cycle report (chart, history, insight) with export for Pro.
@@ -168,7 +168,8 @@ scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
 
 - `scripts/check.sh` passes with no warnings: Swift 6, MainActor default isolation, iOS 26.
 - Data: day logs (period days, symptoms, mood, water, body, workouts, notes) live in SwiftData, one
-  record per day. Answers, settings and flags are in UserDefaults. Delete all data clears both,
-  cancels reminders and returns to onboarding; the subscription is not touched.
+  record per day. Answers, settings and flags are in UserDefaults. Delete all data removes every
+  day log and turns reminders off, keeping your settings; Reset app (debug) also clears the
+  answers and returns to onboarding. The subscription is not touched.
 - Not taken from the reference: sign-in, partner sharing and invites, account deletion (there is no
   account), Apple Health sync, ads, and the reference's own articles and art.

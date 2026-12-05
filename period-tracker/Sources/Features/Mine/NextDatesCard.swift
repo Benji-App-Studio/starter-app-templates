@@ -24,12 +24,14 @@ struct NextDatesCard: View {
     }
 
     private func row(_ symbol: String, _ color: Color, _ title: String, _ value: String) -> some View {
-        HStack {
-            Image(systemName: symbol)
-                .foregroundStyle(color)
-                .frame(width: Theme.Size.icon)
-            Text(title).foregroundStyle(Theme.muted)
-            Spacer()
+        AdaptiveRow(spacing: Theme.Spacing.xxs) {
+            HStack {
+                Image(systemName: symbol)
+                    .foregroundStyle(color)
+                    .frame(width: Theme.Size.icon)
+                Text(title).foregroundStyle(Theme.muted)
+            }
+            Spacer(minLength: 0)
             Text(value).foregroundStyle(Theme.ink).fontWeight(.semibold)
         }
         .font(Theme.Typeface.callout)

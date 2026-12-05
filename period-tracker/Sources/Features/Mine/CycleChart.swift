@@ -36,6 +36,8 @@ struct CycleChart: View {
             }
         }
         .frame(height: Theme.Size.chart)
+        // Axis labels live inside a fixed-height plot; past this size they overlap.
+        .dynamicTypeSize(...Theme.illustrationTypeLimit)
         .accessibilityLabel("Cycle lengths")
         .accessibilityValue(points.map { "\($0.length) days" }.joined(separator: ", "))
     }

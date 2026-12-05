@@ -6,6 +6,7 @@ struct FeelingCard: View {
     let log: DayLog?
     let onAdd: () -> Void
     let onReport: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var items: [String] {
         guard let log else { return [] }
@@ -30,11 +31,15 @@ struct FeelingCard: View {
                         .padding(.horizontal, Theme.Spacing.md)
                         .frame(minHeight: Theme.Size.tapTarget)
                         .background(Theme.violet, in: .capsule)
+                        .fixedSize()
                         .buttonStyle(PressStyle())
                         .padding(.top, Theme.Spacing.xxs)
                 }
                 Spacer(minLength: 0)
-                Mascot(pose: .think, size: Theme.Size.smallArt + 16)
+                // At the accessibility text sizes the words need the whole width.
+                if !typeSize.isAccessibilitySize {
+                    Mascot(pose: .think, size: Theme.Size.smallArt + 16)
+                }
             }
             .card()
         } else {

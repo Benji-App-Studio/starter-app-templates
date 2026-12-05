@@ -10,9 +10,9 @@ enum CycleReport {
             return "Your cycles are about \(math.averageCycle) days. Each period you log makes predictions closer to you."
         }
         if variation <= 7 {
-            return "Your cycles are regular: they vary by \(variation) days around \(math.averageCycle). Predictions should land within a day or two."
+            return "Your cycles are regular: the shortest and longest are \(variation == 1 ? "1 day" : "\(variation) days") apart, around \(math.averageCycle). Predictions should land within a day or two."
         }
-        return "Your cycles vary by \(variation) days, more than usual. Stress, travel and sleep can do this; if it keeps happening, mention it to your doctor."
+        return "Your shortest and longest cycles are \(variation) days apart, more than usual. Stress, travel and sleep can do this; if it keeps happening, mention it to your doctor."
     }
 
     /// A summary to paste into a message or show a doctor.
@@ -25,7 +25,7 @@ enum CycleReport {
             "Average period: \(math.averagePeriod) days",
         ]
         if let variation = math.variation {
-            lines.append("Variation: \(variation) days")
+            lines.append("Shortest to longest cycle: \(variation) days")
         }
         if let next = math.nextStart {
             lines.append("Next period expected: \(next.formatted(date))")

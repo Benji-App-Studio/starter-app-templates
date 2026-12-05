@@ -3,22 +3,24 @@ import SwiftUI
 /// "My cycles": average cycle and period length, how much they vary, and the last few cycles as bars.
 struct CyclesCard: View {
     let math: CycleMath
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            HStack {
+            AdaptiveRow {
                 Text("My cycles")
                     .font(Theme.Typeface.headline)
-                Spacer()
-                Text("Report")
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
+                if !typeSize.isAccessibilitySize { Spacer() }
+                HStack(spacing: Theme.Spacing.xxs) {
+                    Text("Report")
+                        .font(Theme.Typeface.callout.weight(.semibold))
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                }
+                .foregroundStyle(Theme.accent)
             }
             .foregroundStyle(Theme.ink)
-            HStack(spacing: Theme.Spacing.sm) {
+            AdaptiveRow {
                 StatTile(value: "\(math.averageCycle)", unit: "days", title: "Average cycle")
                 StatTile(value: "\(math.averagePeriod)", unit: "days", title: "Average period")
                 StatTile(value: math.variation.map { "±\(($0 + 1) / 2)" } ?? "–", unit: "days", title: "Variation")

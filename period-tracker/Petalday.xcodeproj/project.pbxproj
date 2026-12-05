@@ -15,6 +15,7 @@
 		07C9D56B9E9B5CBAE04A93B0 /* NumberWheelStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = C87669C5DB71FB88A9E244B6 /* NumberWheelStep.swift */; };
 		0873CBB31D1CAD51A60E2157 /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1281F6D0BC3AE330937BD3 /* FlowLayout.swift */; };
 		0A124E70D9738A53DF0E457F /* RoutinePlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 460D3742E2774E301C4C0445 /* RoutinePlayer.swift */; };
+		0A9A4F6637A6A37D258EA0D1 /* AdaptiveRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5F4FE09402D7ACD2FB46C7D /* AdaptiveRow.swift */; };
 		0AA53004F39943C6FD3FE596 /* BirthYearStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02CE5E17D2EAEA7ACE2CC2E /* BirthYearStep.swift */; };
 		0C2F669B42B7F6231AA680E1 /* ThemePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89DB29F4ABF084939F3F2BEA /* ThemePreview.swift */; };
 		0CF385B89456FE0B6734CF6A /* CycleRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80C11D694D7D9DF7793F9635 /* CycleRing.swift */; };
@@ -277,6 +278,7 @@
 		B50D5D4AF7F325888D9CB542 /* Option.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Option.swift; sourceTree = "<group>"; };
 		B51ED156271BB9E0E05FC1B6 /* NotificationPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPresenter.swift; sourceTree = "<group>"; };
 		B542F8B589D045B27C275230 /* SectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionHeader.swift; sourceTree = "<group>"; };
+		B5F4FE09402D7ACD2FB46C7D /* AdaptiveRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveRow.swift; sourceTree = "<group>"; };
 		B7A85AE52D50C77BABFA12F7 /* PeriodDatesStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodDatesStep.swift; sourceTree = "<group>"; };
 		B8B16D2B6122C12F46181961 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
 		BAA6FBF9A99CE8689C1FB5DB /* FertilityChance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FertilityChance.swift; sourceTree = "<group>"; };
@@ -590,6 +592,7 @@
 		D994BE0141EC3192B632DE2A /* Theme */ = {
 			isa = PBXGroup;
 			children = (
+				B5F4FE09402D7ACD2FB46C7D /* AdaptiveRow.swift */,
 				0B9E050F94B1AA7E057EC8AB /* CardBackground.swift */,
 				6A45A4AADE95E8E895AB8CEC /* CheckLabelStyle.swift */,
 				6EAF5E3DDD2A6FE2C1C6C187 /* CheckMark.swift */,
@@ -753,6 +756,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0A9A4F6637A6A37D258EA0D1 /* AdaptiveRow.swift in Sources */,
 				D82F858A29E4A8DCF8EC8C20 /* AnswerKey.swift in Sources */,
 				D933A1A6B379DECAE71D6B8A /* AppConfig.swift in Sources */,
 				9EB6B90CB93C7F9182259193 /* AppModel.swift in Sources */,
