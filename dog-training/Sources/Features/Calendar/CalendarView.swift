@@ -75,8 +75,10 @@ struct CalendarView: View {
                 ForEach(dayEvents) { event in
                     Button { editing = event } label: { EventRow(event: event, day: day) }
                         .buttonStyle(PressStyle())
+                        .transition(.opacity)
                 }
             }
+            .motion(Motion.quick, value: dayEvents.count)
         }
         PrimaryButton(title: "Add event") { picksTemplate = true }
     }

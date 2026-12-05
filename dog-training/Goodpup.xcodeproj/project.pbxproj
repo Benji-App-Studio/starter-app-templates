@@ -143,6 +143,7 @@
 		ACB0D0044D74189DD075D1D2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2ECD65679D027B83C8FF637 /* SettingsView.swift */; };
 		AE2975671C8ECCFCC8F924B9 /* LoaderStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = D09AEB45B3407ED815F77916 /* LoaderStep.swift */; };
 		B112E21EA28ACF22BD125A79 /* Moment.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4A270EA591FC38D16D4D1E4 /* Moment.swift */; };
+		B21445DEF641FF1F41A24DE3 /* ReducedMotionAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7514B260DD8A8B434CDCCA9D /* ReducedMotionAnimation.swift */; };
 		B25AC136AA86FCB26808950D /* DogProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADE20799F0BE5F512E51B87F /* DogProfile.swift */; };
 		B354E9D6AA14C93273CD6A39 /* CourseCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 128F8D4F13AB4B70404726FC /* CourseCard.swift */; };
 		B46070B1EEB848F846A91236 /* EventRepeat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ECBDF885718FF74F7BB3490 /* EventRepeat.swift */; };
@@ -176,6 +177,7 @@
 		D24770DCB9B08D5E96511F95 /* LessonReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A89133E37695D7B2DC4251 /* LessonReader.swift */; };
 		D376800DE76378A51426990E /* LiveWalkPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C85716A85BFBF7F37484C1E6 /* LiveWalkPanel.swift */; };
 		D45ADB1296FB8E0FBC730057 /* ReminderEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A1A7341311E2500903CCB59 /* ReminderEditor.swift */; };
+		D56CD02B4CF18427E10BD45A /* BreathingEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEFE9B842FBA2F58F23AA50 /* BreathingEffect.swift */; };
 		D666EE71C7978BA7C2ADEEBA /* WeekdayPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB656BDE6A8EAFEE13E1C0E0 /* WeekdayPicker.swift */; };
 		D70AB71E8B9ECA207259E137 /* GoodpupApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D480D6DD8A50821FC49FAB7 /* GoodpupApp.swift */; };
 		D7D54A906D63A35463BCCC5D /* TabHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95028B8C1EDE6ECE4C1A684B /* TabHeader.swift */; };
@@ -275,6 +277,7 @@
 		445DF543D8863FF8AC174C2F /* ChipsStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChipsStep.swift; sourceTree = "<group>"; };
 		470119AACBDFEF4C302EEE96 /* ArticleList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArticleList.swift; sourceTree = "<group>"; };
 		49ADCF1C1F045922EADCC256 /* PrimaryPressStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryPressStyle.swift; sourceTree = "<group>"; };
+		4BEFE9B842FBA2F58F23AA50 /* BreathingEffect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingEffect.swift; sourceTree = "<group>"; };
 		4DF0E1D260CD7FE3C6C25B5D /* ProgressCurve.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressCurve.swift; sourceTree = "<group>"; };
 		50179E73A8F9CDB1A4EDFCF1 /* EventTemplateSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventTemplateSheet.swift; sourceTree = "<group>"; };
 		504A23AAD4FEB9A13FC33832 /* RatingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingPage.swift; sourceTree = "<group>"; };
@@ -311,6 +314,7 @@
 		6F760A49A2FC5BBB1066DB7E /* PageProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageProgress.swift; sourceTree = "<group>"; };
 		7299B5D052E1DD584628F250 /* String+NilIfEmpty.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+NilIfEmpty.swift"; sourceTree = "<group>"; };
 		7329A11523D7779E95837ED3 /* TrainingPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingPlan.swift; sourceTree = "<group>"; };
+		7514B260DD8A8B434CDCCA9D /* ReducedMotionAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReducedMotionAnimation.swift; sourceTree = "<group>"; };
 		761B477EDBEB209582709D20 /* CalendarTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarTab.swift; sourceTree = "<group>"; };
 		7628095FC95661B3484E22CE /* HealthConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthConfig.swift; sourceTree = "<group>"; };
 		78C572D6999B924038A37D8B /* CareEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareEvent.swift; sourceTree = "<group>"; };
@@ -646,6 +650,7 @@
 		6217906C6BE1DC0BA1187C9F /* Theme */ = {
 			isa = PBXGroup;
 			children = (
+				4BEFE9B842FBA2F58F23AA50 /* BreathingEffect.swift */,
 				571E9099009EF837A8F12C17 /* CardBackground.swift */,
 				322DA238D9C4A5B0C1CB3C30 /* CheckMark.swift */,
 				5278D51EB0FB192EF8AF567E /* Chip.swift */,
@@ -660,6 +665,7 @@
 				925A795B4A4F2E67B39E5064 /* PressStyle.swift */,
 				8D2C2B6645FB7967E0E944CA /* PrimaryButton.swift */,
 				49ADCF1C1F045922EADCC256 /* PrimaryPressStyle.swift */,
+				7514B260DD8A8B434CDCCA9D /* ReducedMotionAnimation.swift */,
 				C0881646D35FCD33F062B2C6 /* SectionHeader.swift */,
 				BAC24318758F8078AEBD79FA /* StatusBarScrim.swift */,
 				6870F8121B01FAAB51FFCB69 /* Theme.swift */,
@@ -961,6 +967,7 @@
 				C5B68191B554CB0A209D1E2D /* AvatarFile.swift in Sources */,
 				0A27403E3D0ABC43E48CA3E1 /* BeforeAfterArt.swift in Sources */,
 				C62B21E708AD628B964BB49F /* Benefit.swift in Sources */,
+				D56CD02B4CF18427E10BD45A /* BreathingEffect.swift in Sources */,
 				F37031F7FBCF8C0C4A1DFFF6 /* BreedStep.swift in Sources */,
 				6C14602B2D6EEA8AEA28044C /* CalendarTab.swift in Sources */,
 				0692CE041A0DE3D280C03F17 /* CalendarView.swift in Sources */,
@@ -1098,6 +1105,7 @@
 				CEC3FE3F61B116C8F6830657 /* RailHeader.swift in Sources */,
 				885B113093E423DD88925DF4 /* RatingPage.swift in Sources */,
 				1C3FE5F807FA1AF47A8ABE62 /* ReaderStage.swift in Sources */,
+				B21445DEF641FF1F41A24DE3 /* ReducedMotionAnimation.swift in Sources */,
 				D45ADB1296FB8E0FBC730057 /* ReminderEditor.swift in Sources */,
 				59C450E00ADF5D60C59D6111 /* ReminderSetupView.swift in Sources */,
 				FC3CE2D58733C9BC58C39777 /* Reminders.swift in Sources */,

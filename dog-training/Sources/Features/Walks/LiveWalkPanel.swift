@@ -29,6 +29,7 @@ struct LiveWalkPanel: View {
                     StatTile(value: WalkFormat.clock(max(0, seconds)), label: "Time")
                 }
                 StatTile(value: WalkFormat.distance(tracker.meters, kilometres: model.usesKilometres), label: "Distance")
+                    .motion(Motion.tick, value: tracker.meters)
             }
             .dynamicTypeSize(...Theme.denseTypeLimit)
             PrimaryButton(title: "Stop walking", fill: Theme.danger, ink: Theme.onAccent, action: onStop)

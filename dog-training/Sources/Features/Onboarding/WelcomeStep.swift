@@ -24,6 +24,7 @@ struct WelcomeStep: View {
         VStack(spacing: Theme.Spacing.xl) {
             Spacer(minLength: Theme.Spacing.section)
             Mascot(pose: .welcome, size: Theme.Size.heroArt)
+                .modifier(BreathingEffect())
             VStack(spacing: Theme.Spacing.xs) {
                 Text(title)
                     .font(Theme.Typeface.display)

@@ -40,7 +40,7 @@ struct LevelCard: View {
             .accessibilityValue("\(min(doneToday, dailyGoal)) of \(dailyGoal) steps")
         }
         .card()
-        .animation(Motion.value, value: doneToday)
+        .motion(Motion.value, value: doneToday)
         .dynamicTypeSize(...Theme.denseTypeLimit)
     }
 }

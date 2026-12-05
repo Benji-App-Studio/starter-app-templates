@@ -34,7 +34,7 @@ struct OnboardingHeader: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(section.title)
             .accessibilityValue("Question \(position.index) of \(position.count)")
-            .animation(Motion.value, value: position.index)
+            .motion(Motion.value, value: position.index)
 
             Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
         }

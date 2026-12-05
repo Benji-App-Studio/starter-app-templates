@@ -15,6 +15,9 @@ enum Motion {
     static let tick = Animation.smooth(duration: 0.25)
     /// The clicker button pressing in and back.
     static let click = Animation.smooth(duration: 0.12)
+    /// Biscuit's idle breath on the welcome page, one way; it reverses, so a full breath is twice this.
+    static let breath = Animation.smooth(duration: 2.4)
+    static let breathScale: CGFloat = 1.02
     /// Each line of the "Creating your program" loader filling.
     static let loaderLine: Double = 1.5
     /// How far new content rises while it fades in.

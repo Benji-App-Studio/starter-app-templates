@@ -14,7 +14,7 @@ struct ProgressBar: View {
             }
         }
         .frame(height: Theme.Size.progressBar)
-        .animation(Motion.value, value: value)
+        .motion(Motion.value, value: value)
         .accessibilityElement()
         .accessibilityValue("\(Int(min(max(value, 0), 1) * 100)) percent")
     }

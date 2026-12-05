@@ -138,9 +138,11 @@ struct WalksView: View {
                         WalkRow(walk: walk, kilometres: model.usesKilometres)
                     }
                     .buttonStyle(PressStyle())
+                    .transition(.opacity)
                 }
             }
         }
+        .motion(Motion.quick, value: walks.count)
     }
 
     private func stop() {

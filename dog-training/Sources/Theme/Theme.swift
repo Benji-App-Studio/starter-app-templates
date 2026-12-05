@@ -110,6 +110,8 @@ enum Theme {
     enum Press {
         static let scale: CGFloat = 0.97
         static let opacity: Double = 0.85
+        /// The clicker's inner button pressing in.
+        static let clickerScale: CGFloat = 0.94
     }
 
     /// Disabled controls keep their shape and drop to this opacity.

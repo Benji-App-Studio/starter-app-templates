@@ -5,6 +5,7 @@ import SwiftUI
 struct ClickerView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var clicks = 0
     @State private var pressed = false
     @State private var showsTip = false
@@ -34,7 +35,7 @@ struct ClickerView: View {
                 ZStack {
                     Circle().fill(Theme.mint)
                     Circle().fill(Theme.caramel).padding(Theme.Spacing.xl)
-                        .scaleEffect(pressed ? 0.94 : 1)
+                        .scaleEffect(pressed && !reduceMotion ? Theme.Press.clickerScale : 1)
                     Text("CLICK")
                         .font(Theme.Typeface.title.weight(.heavy))
                         .foregroundStyle(Theme.onCaramel)

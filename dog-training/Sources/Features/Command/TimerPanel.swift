@@ -21,7 +21,7 @@ struct TimerPanel: View {
                             .trim(from: 0, to: remaining / clock.length)
                             .stroke(Theme.accent, style: StrokeStyle(lineWidth: Theme.Stroke.ring, lineCap: .round))
                             .rotationEffect(.degrees(-90))
-                            .animation(Motion.tick, value: remaining)
+                            .motion(Motion.tick, value: remaining)
                         VStack(spacing: Theme.Spacing.xxs) {
                             Text("Time left")
                                 .font(Theme.Typeface.small)

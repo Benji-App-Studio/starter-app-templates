@@ -13,7 +13,7 @@ struct PageProgress: View {
                     .frame(height: Theme.Size.progressBar / 2)
             }
         }
-        .animation(Motion.value, value: current)
+        .motion(Motion.value, value: current)
         .accessibilityElement()
         .accessibilityLabel("Page \(current + 1) of \(count)")
     }
