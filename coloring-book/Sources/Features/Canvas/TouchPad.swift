@@ -96,7 +96,7 @@ final class TouchPad: UIView, UIGestureRecognizerDelegate {
 
     @objc private func pinched(_ recognizer: UIPinchGestureRecognizer) {
         guard recognizer.state == .changed else { return }
-        if abs(recognizer.scale - 1) > 0.02 { didTransform = true }
+        didTransform = true
         onZoom(recognizer.scale, centered(recognizer.location(in: self)))
         recognizer.scale = 1
     }

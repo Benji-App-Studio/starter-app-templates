@@ -17,11 +17,11 @@ struct FillRipple: View {
             } keyframes: { _ in
                 KeyframeTrack(\.scale) {
                     CubicKeyframe(0.2, duration: 0.01)
-                    CubicKeyframe(1, duration: 0.32)
+                    CubicKeyframe(1, duration: Motion.rippleSeconds)
                 }
                 KeyframeTrack(\.opacity) {
                     CubicKeyframe(0.9, duration: 0.01)
-                    CubicKeyframe(0, duration: 0.32)
+                    CubicKeyframe(0, duration: Motion.rippleSeconds)
                 }
             }
             .allowsHitTesting(false)

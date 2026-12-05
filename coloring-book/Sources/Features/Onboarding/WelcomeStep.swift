@@ -17,7 +17,7 @@ struct WelcomeStep: View {
                         .frame(width: 340, height: 340)
                         .clipShape(.circle)
                         .overlay { Circle().strokeBorder(Theme.paperInk, lineWidth: 3) }
-                        .rotationEffect(.degrees(turned ? 0 : -18))
+                        .rotationEffect(.degrees(turned ? 0 : -Motion.arriveTurn))
                 }
                 .accessibilityHidden(true)
 
@@ -50,7 +50,7 @@ struct WelcomeStep: View {
                 turned = true
                 return
             }
-            withAnimation(.smooth(duration: 1.4)) { turned = true }
+            withAnimation(Motion.arrive) { turned = true }
         }
     }
 }

@@ -4,7 +4,6 @@ import SwiftUI
 /// marks pages that need the subscription; a tag marks today's free page.
 struct PageTile: View {
     let page: ColoringPage
-    var showsTitle = true
     let action: () -> Void
 
     @Environment(AppModel.self) private var model
@@ -48,12 +47,10 @@ struct PageTile: View {
                                 .padding(Theme.Spacing.xs)
                         }
                     }
-                if showsTitle {
-                    Text(page.title)
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.ink)
-                        .lineLimit(1)
-                }
+                Text(page.title)
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
             }
         }
         .buttonStyle(PressStyle())

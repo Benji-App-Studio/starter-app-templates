@@ -13,8 +13,6 @@ final class CanvasViewport {
     /// The side of the page at scale 1, set by the surface when it lays out.
     var baseSide: CGFloat = 1
 
-    var isZoomed: Bool { scale > 1.01 }
-
     /// Zooms by `factor` keeping the point under the fingers still. `anchor` is measured from the
     /// centre of the desk.
     func zoom(by factor: CGFloat, anchor: CGPoint) {
@@ -31,11 +29,6 @@ final class CanvasViewport {
     func pan(by translation: CGPoint) {
         offset = CGSize(width: offset.width + translation.x, height: offset.height + translation.y)
         clamp()
-    }
-
-    func reset() {
-        scale = 1
-        offset = .zero
     }
 
     /// A point on the desk, measured from its centre, as page pixels.

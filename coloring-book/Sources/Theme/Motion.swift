@@ -8,8 +8,14 @@ enum Motion {
     static let step = Animation.smooth(duration: 0.34)
     /// Selection and press feedback.
     static let quick = Animation.smooth(duration: 0.18)
-    /// Paint landing on the page: a fill or a finished stroke settling in.
-    static let paint = Animation.smooth(duration: 0.22)
+    /// The welcome mandala turning into place.
+    static let arrive = Animation.smooth(duration: 1.4)
+    /// How far the welcome mandala turns, in degrees.
+    static let arriveTurn: Double = 18
+    /// The ring that opens where a fill lands.
+    static let rippleSeconds: Double = 0.32
+    /// Scale a presented picture grows from.
+    static let presentScale: CGFloat = 0.94
     /// The canvas easing back to fit after a zoom past its limits.
     static let settle = Animation.spring(duration: 0.3, bounce: 0)
     /// The loader's bar and the mosaic tiles arriving.

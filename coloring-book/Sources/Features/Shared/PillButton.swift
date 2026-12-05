@@ -1,17 +1,13 @@
 import SwiftUI
 
-/// The rounded pill used for every main action: filled with the accent, or a quiet grey one.
+/// The rounded pill used for every main action. It is at least `Theme.Size.primaryButton` tall and
+/// grows to two lines at the largest text sizes instead of clipping.
 struct PillButton: View {
-    enum Tone {
-        case accent, quiet
-    }
-
     let title: String
     var systemImage: String?
-    var tone: Tone = .accent
     var isLoading = false
     var isEnabled = true
-    /// Fills the width it is given. Off for the short pills that sit side by side.
+    /// Fills the width it is given. Off for the short pills that sit on their own.
     var expands = true
     let action: () -> Void
 
@@ -23,32 +19,25 @@ struct PillButton: View {
                         Image(systemName: systemImage)
                     }
                     Text(title)
-                        .lineLimit(1)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.center)
                         .minimumScaleFactor(0.8)
                 }
                 .font(Theme.Typeface.headline)
                 .opacity(isLoading ? 0 : 1)
                 if isLoading {
-                    ProgressView().tint(foreground)
+                    ProgressView().tint(Theme.onAccent)
                 }
             }
             .padding(.horizontal, Theme.Spacing.xl)
-            .frame(maxWidth: expands ? .infinity : nil)
-            .frame(height: Theme.Size.primaryButton)
-            .foregroundStyle(foreground)
-            .background(background, in: .capsule)
+            .padding(.vertical, Theme.Spacing.xs)
+            .frame(maxWidth: expands ? .infinity : nil, minHeight: Theme.Size.primaryButton)
+            .foregroundStyle(Theme.onAccent)
+            .background(Theme.accent, in: .rect(cornerRadius: Theme.Size.primaryButton / 2))
             .opacity(isEnabled ? 1 : 0.4)
         }
         .buttonStyle(PressStyle())
         .disabled(!isEnabled || isLoading)
         .animation(Motion.quick, value: isEnabled)
-    }
-
-    private var foreground: Color {
-        tone == .accent ? Theme.onAccent : Theme.ink
-    }
-
-    private var background: Color {
-        tone == .accent ? Theme.accent : Theme.well
     }
 }

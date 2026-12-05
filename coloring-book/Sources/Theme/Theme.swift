@@ -16,7 +16,6 @@ enum Theme {
     static let secondary = Color(light: 0x62594F, dark: 0xB0A698)
     static let muted = Color(light: 0x958B7F, dark: 0x7B7266)
     static let hairline = Color(light: 0x1F1A17, dark: 0xF1ECE4).opacity(0.10)
-    static let danger = Color(light: 0xC2331F, dark: 0xFF7A66)
     static let gold = Color(light: 0xE0A21B, dark: 0xF2BE4A)
     /// The sheet a page is printed on. White in both appearances so the art reads the same.
     static let paper = Color.white

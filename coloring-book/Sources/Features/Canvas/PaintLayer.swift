@@ -45,12 +45,6 @@ final class PaintLayer {
         data.update(repeating: 0, count: side * bytesPerRow)
     }
 
-    func clear(_ rect: PixelRect) {
-        for y in rect.minY...rect.maxY {
-            (data + y * bytesPerRow + rect.minX * 4).update(repeating: 0, count: rect.width * 4)
-        }
-    }
-
     /// Draws a picture upright over the whole layer.
     func draw(_ image: CGImage, alpha: CGFloat = 1, blendMode: CGBlendMode = .normal) {
         context.saveGState()

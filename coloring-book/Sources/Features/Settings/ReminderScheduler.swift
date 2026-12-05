@@ -61,8 +61,4 @@ enum ReminderScheduler {
         UNUserNotificationCenter.current()
             .removePendingNotificationRequests(withIdentifiers: (1...7).map { "\(coloringPrefix)\($0)" })
     }
-
-    static func cancelAll() {
-        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
-    }
 }

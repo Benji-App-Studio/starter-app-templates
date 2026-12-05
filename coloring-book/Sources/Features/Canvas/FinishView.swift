@@ -38,7 +38,7 @@ struct FinishView: View {
                 .clipShape(.rect(cornerRadius: Theme.Radius.control))
                 .shadow(color: .black.opacity(0.12), radius: 18, y: 8)
                 .padding(.horizontal, Theme.Spacing.xl)
-                .scaleEffect(appeared || reduceMotion ? 1 : 0.94)
+                .scaleEffect(appeared || reduceMotion ? 1 : Motion.presentScale)
                 .opacity(appeared ? 1 : 0)
                 .accessibilityLabel("Your picture")
 

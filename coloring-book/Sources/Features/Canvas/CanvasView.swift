@@ -21,7 +21,7 @@ struct CanvasView: View {
     @State private var title = ""
     @State private var loadFailed = false
     @State private var sheet: CanvasSheet?
-    @State private var base = PaletteConfig.palettes[0].paints[3]
+    @State private var base = PaletteConfig.palettes[0].paints[0]
     @State private var shade = 0.5
     @State private var isSampling = false
     @State private var showsFinish = false
