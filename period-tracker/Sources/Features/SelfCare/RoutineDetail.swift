@@ -59,6 +59,7 @@ struct RoutineDetail: View {
         }
         .background(Theme.background)
         .navigationTitle(routine.section)
+        .toolbarVisibility(.hidden, for: .tabBar)
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
             PrimaryButton(title: "Start") { isPlaying = true }

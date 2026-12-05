@@ -119,7 +119,7 @@ struct CycleMath: Sendable {
 
     /// Largest minus smallest of the recent cycle lengths.
     var variation: Int? {
-        let recent = cycleLengths.suffix(Self.window)
+        let recent = cycleLengths.filter { Self.plausibleCycle.contains($0) }.suffix(Self.window)
         guard let low = recent.min(), let high = recent.max(), recent.count > 1 else { return nil }
         return high - low
     }

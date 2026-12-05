@@ -21,6 +21,7 @@ struct OnboardingHeader: View {
             .opacity(canGoBack ? 1 : 0)
             .disabled(!canGoBack)
             .accessibilityLabel("Back")
+            .accessibilityHidden(!canGoBack)
 
             ProgressBar(value: progress)
                 .frame(maxWidth: 140)
@@ -32,6 +33,7 @@ struct OnboardingHeader: View {
                 .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
                 .opacity(skipTitle == nil ? 0 : 1)
                 .disabled(skipTitle == nil)
+                .accessibilityHidden(skipTitle == nil)
         }
         .padding(.horizontal, Theme.Spacing.xs)
         .dynamicTypeSize(...Theme.denseTypeLimit)

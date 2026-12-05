@@ -55,7 +55,7 @@ struct SymptomStatsCard: View {
                             .foregroundStyle(Theme.muted)
                     }
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(item.symptom.title), \(item.days) days")
+                    .accessibilityLabel("\(item.symptom.title), \(item.days == 1 ? "1 day" : "\(item.days) days")")
                 }
             }
         }

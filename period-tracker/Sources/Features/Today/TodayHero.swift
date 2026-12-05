@@ -82,6 +82,20 @@ struct TodayHero: View {
         }
     }
 
+    /// Trying to conceive leads with the fertile window instead of the period countdown.
+    private var conceiveContent: HeroContent? {
+        let today = math.info(for: .now)
+        if today.isFertile || today.isOvulation {
+            return HeroContent(kicker: "Fertile window", headline: today.isOvulation ? "Ovulation Day" : "Fertile Day",
+                               detail: today.chance.title, isAccent: true, buttonTitle: "Period starts")
+        }
+        guard let window = math.nextFertileWindow else { return nil }
+        let days = DayKey.days(from: .now, to: window.lowerBound)
+        guard days > 0 else { return nil }
+        return HeroContent(kicker: "Fertile window in", headline: days == 1 ? "1 Day" : "\(days) Days",
+                           detail: ovulationLine, isAccent: false, buttonTitle: "Period starts")
+    }
+
     private var content: HeroContent {
         if model.goal == .pregnancy, let pregnancy = math.pregnancy {
             return HeroContent(
@@ -91,6 +105,9 @@ struct TodayHero: View {
                 isAccent: true,
                 buttonTitle: "Log symptoms"
             )
+        }
+        if model.goal == .conceive, math.hasData, !isPeriod, let conceive = conceiveContent {
+            return conceive
         }
         switch math.status {
         case .noData:

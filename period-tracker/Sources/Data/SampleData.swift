@@ -11,6 +11,7 @@ enum SampleData {
     ]
 
     static func load(into context: ModelContext, now: Date = .now) {
+        DayLogs.deleteAll(in: context)
         let today = DayKey.of(now)
         for (index, period) in periods.enumerated() {
             let start = DayKey.add(-period.daysAgo, to: today)

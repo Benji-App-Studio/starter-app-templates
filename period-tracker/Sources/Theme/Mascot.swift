@@ -6,7 +6,7 @@ struct Mascot: View {
     var size: CGFloat = Theme.Size.stepArt
 
     var body: some View {
-        Image(pose.assetName)
+        Image(decorative: pose.assetName)
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)
