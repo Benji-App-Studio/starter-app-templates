@@ -54,6 +54,7 @@ struct MonthGrid: View {
             }
             .id(month)
             .transition(Motion.slide(forward: forward, reduceMotion: reduceMotion))
+            .sensoryFeedback(.selection, trigger: month)
         }
         .card(padding: Theme.Spacing.sm)
         .onAppear { month = selection }

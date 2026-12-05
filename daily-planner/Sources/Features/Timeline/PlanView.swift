@@ -44,6 +44,7 @@ struct PlanView: View {
         }
         .scrollIndicators(.hidden)
         .background(Theme.background)
+        .sensoryFeedback(.selection, trigger: monthOpen)
         .onChange(of: model.selectedDay) { old, new in
             forward = new > old
         }
@@ -62,22 +63,26 @@ struct PlanView: View {
             let items = DayPlan.items(for: dayTasks, day: day, now: now)
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                    switch item {
-                    case .task(let task):
-                        TaskRow(task: task, day: day, showsConnector: index < items.count - 1) {
-                            detail = task
-                        } onToggle: {
-                            TaskActions.toggleDone(task, on: day, context: context)
-                        }
-                    case .gap(let start, let end):
-                        GapRow(start: start, end: end) { model.newTask(day: day, start: start) }
-                    case .now(let minute, let next):
-                        NowRow(minute: minute, nextStart: next) {
-                            model.newTask(day: day, start: (minute / 15 + 1) * 15)
+                    Group {
+                        switch item {
+                        case .task(let task):
+                            TaskRow(task: task, day: day, showsConnector: index < items.count - 1) {
+                                detail = task
+                            } onToggle: {
+                                TaskActions.toggleDone(task, on: day, context: context)
+                            }
+                        case .gap(let start, let end):
+                            GapRow(start: start, end: end) { model.newTask(day: day, start: start) }
+                        case .now(let minute, let next):
+                            NowRow(minute: minute, nextStart: next) {
+                                model.newTask(day: day, start: (minute / 15 + 1) * 15)
+                            }
                         }
                     }
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 8)))
                 }
             }
+            .animation(Motion.step, value: items.map(\.id))
         }
     }
 }

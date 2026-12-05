@@ -17,6 +17,8 @@ struct GapRow: View {
                     Text("A window: \(DurationText.gap(minutes)) of potential.")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
+                        .contentTransition(.numericText())
+                        .animation(Motion.quick, value: minutes)
                     AddTaskPill(action: onAdd)
                 }
             } else {

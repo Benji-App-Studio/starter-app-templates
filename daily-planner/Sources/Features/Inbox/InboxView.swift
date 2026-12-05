@@ -10,6 +10,7 @@ struct InboxView: View {
 
     @State private var detail: PlannerTask?
     @State private var showsDone = false
+    @State private var deletes = 0
     @State private var planned = 0
     @State private var added = 0
 
@@ -77,6 +78,8 @@ struct InboxView: View {
         }
         .sensoryFeedback(.success, trigger: planned)
         .sensoryFeedback(.impact(weight: .light), trigger: added)
+        .sensoryFeedback(.warning, trigger: deletes)
+        .sensoryFeedback(.selection, trigger: showsDone)
     }
 
     private func row(_ task: PlannerTask) -> some View {
@@ -91,7 +94,7 @@ struct InboxView: View {
                 .tint(model.tint)
         }
         .swipeActions(edge: .trailing) {
-            Button(role: .destructive) { TaskActions.delete(task, context: context) } label: {
+            Button(role: .destructive) { deletes += 1; TaskActions.delete(task, context: context) } label: {
                 Label("Delete", systemImage: "trash")
             }
         }
@@ -99,7 +102,7 @@ struct InboxView: View {
             Button { plan(task, days: 0) } label: { Label("Plan for today", systemImage: "sun.max") }
             Button { plan(task, days: 1) } label: { Label("Plan for tomorrow", systemImage: "sunrise") }
             Button { model.editor = .edit(task) } label: { Label("Edit", systemImage: "pencil") }
-            Button(role: .destructive) { TaskActions.delete(task, context: context) } label: {
+            Button(role: .destructive) { deletes += 1; TaskActions.delete(task, context: context) } label: {
                 Label("Delete", systemImage: "trash")
             }
         }

@@ -2,6 +2,9 @@ import SwiftUI
 
 /// "How your free trial works": today, the reminder, the day it starts.
 struct TrialTimeline: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown = false
+
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             Text("How your free trial works")
@@ -25,9 +28,13 @@ struct TrialTimeline: View {
                     }
                 }
                 .accessibilityElement(children: .combine)
+                .opacity(shown ? 1 : 0)
+                .offset(y: shown || reduceMotion ? 0 : 8)
+                .animation(Motion.step.delay(0.08 * Double(index)), value: shown)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
+        .onAppear { shown = true }
     }
 }

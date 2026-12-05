@@ -8,6 +8,7 @@ struct SymbolPickerSheet: View {
     let onPick: (String) -> Void
     let onLocked: () -> Void
     @Environment(\.dismiss) private var dismiss
+    @State private var lockedTaps = 0
 
     private let columns = [GridItem(.adaptive(minimum: 52), spacing: Theme.Spacing.xs)]
 
@@ -18,7 +19,7 @@ struct SymbolPickerSheet: View {
                     ForEach(TaskSymbols.all, id: \.self) { name in
                         let locked = !entitled && !TaskSymbols.isFree(name)
                         Button {
-                            if locked { onLocked() } else { onPick(name); dismiss() }
+                            if locked { lockedTaps += 1; onLocked() } else { onPick(name); dismiss() }
                         } label: {
                             Image(systemName: name)
                                 .font(.title3)
@@ -50,5 +51,6 @@ struct SymbolPickerSheet: View {
                 }
             }
         }
+        .sensoryFeedback(.warning, trigger: lockedTaps)
     }
 }

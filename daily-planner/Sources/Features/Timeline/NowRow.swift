@@ -21,6 +21,8 @@ struct NowRow: View {
                 Text(message)
                     .font(Theme.Typeface.caption.weight(.semibold))
                     .foregroundStyle(.tint)
+                    .contentTransition(.numericText(countsDown: true))
+                    .animation(Motion.quick, value: minute)
                 if (nextStart ?? 1440) - minute >= 30 {
                     AddTaskPill(action: onAdd)
                 }
