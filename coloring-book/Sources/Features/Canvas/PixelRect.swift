@@ -25,15 +25,6 @@ struct PixelRect: Equatable {
         maxY = Int(rect.maxY.rounded(.up))
     }
 
-    func union(_ other: PixelRect) -> PixelRect {
-        PixelRect(
-            minX: min(minX, other.minX),
-            minY: min(minY, other.minY),
-            maxX: max(maxX, other.maxX),
-            maxY: max(maxY, other.maxY)
-        )
-    }
-
     func expanded(by amount: Int) -> PixelRect {
         PixelRect(minX: minX - amount, minY: minY - amount, maxX: maxX + amount, maxY: maxY + amount)
     }

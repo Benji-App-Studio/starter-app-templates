@@ -25,7 +25,6 @@ struct LoaderStep: View {
                     }
                 }
             }
-            .overlay(alignment: .top) { TopFade() }
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
@@ -52,7 +51,6 @@ struct LoaderStep: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             Spacer(minLength: 0)
         }
-        .ignoresSafeArea(edges: .top)
         .sensoryFeedback(.success, trigger: finished)
         .task {
             let lines = OnboardingConfig.loaderLines.count

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The app after onboarding: Home, Library and My Work. The canvas and the paywall cover the tabs.
+/// The app after onboarding: Home, Library and My Work. The canvas covers the tabs; sheets raise the paywall themselves.
 struct MainView: View {
     @Environment(AppModel.self) private var model
 
@@ -19,6 +19,5 @@ struct MainView: View {
         }
         .sensoryFeedback(.selection, trigger: model.tab)
         .canvasCover($model.canvasRequest)
-        .paywallCover($model.presentsPaywall)
     }
 }

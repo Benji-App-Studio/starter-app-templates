@@ -47,8 +47,7 @@ final class AppModel {
     var tab: AppTab = .home
     /// The chip the Library shows. Nil is "All".
     var libraryFilter: LibraryFilter = .all
-    /// Things any screen can raise.
-    var presentsPaywall = false
+    /// The canvas, which any tab can raise.
     var canvasRequest: CanvasRequest?
 
     var stage: Stage {
@@ -150,7 +149,6 @@ final class AppModel {
         activePaletteID = PaletteConfig.defaultID
         tab = .home
         libraryFilter = .all
-        presentsPaywall = false
         canvasRequest = nil
         onboardingDone = false
     }

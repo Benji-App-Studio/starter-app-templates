@@ -39,13 +39,6 @@ enum ImageFiles {
         try write(image, to: url, type: .jpeg, quality: quality)
     }
 
-    static func pngData(_ image: CGImage) -> Data? {
-        let data = NSMutableData()
-        guard let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil) else { return nil }
-        CGImageDestinationAddImage(destination, image, nil)
-        return CGImageDestinationFinalize(destination) ? data as Data : nil
-    }
-
     private static func write(_ image: CGImage, to url: URL, type: UTType, quality: Double?) throws {
         guard let destination = CGImageDestinationCreateWithURL(url as CFURL, type.identifier as CFString, 1, nil) else {
             throw CocoaError(.fileWriteUnknown)
