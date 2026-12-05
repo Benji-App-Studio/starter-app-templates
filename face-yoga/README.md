@@ -17,13 +17,15 @@ coach and all art are this template's own. No brand, logo, face or artwork from 
   routine; name; age wheel; gender; the page before the camera; the Day 1 photo; a short
   celebration; two fact cards; three profiles (Today, Day 7, Day 21); a carousel of three sample
   stories; three full-screen yes/no pictures; and a "Generating" page whose four lines fill in
-  turn. A back arrow on every step and a progress line on the questions.
+  turn. A back arrow on every step (it passes over the celebration and the camera, which only
+  make sense going forward) and a progress line on the questions.
 - **Paywall** (soft; the X opens the app): sample portraits, "Unlock All Features", three
   benefits, two plans side by side (1 Week, and 3 Months with its per-week price and a computed
   "SAVE %"), "No payment now", "Try It Free" with a "3 days free trial" tag, the renewal line, and
   Restore, Terms and Privacy. After a purchase: "Subscribed Successfully".
-- **Set-up pages** after the paywall: a notification warm-up (Continue shows the system prompt,
-  "Not now" skips it), then a page that says where your data lives.
+- **Set-up pages** after the paywall: a notification warm-up (Continue shows the system prompt
+  and, when allowed, turns the training reminder on with its default days and time; "Not now"
+  skips it), then a page that says where your data lives.
 - **Exercise tab**: "{name}'s Personal Program" with seven day chips and a paging row of day cards
   (the days that match your focus areas come first), Target Area Exercise, Mira's Courses, Gua Sha
   Massage, Most Popular Program, Skincare Courses, Recommended Activities, Recommended Recipes and
@@ -61,10 +63,12 @@ coach and all art are this template's own. No brand, logo, face or artwork from 
 ### Free and PRO
 
 Free keeps the first two days of the programme, the seven target-area courses, the first
-activity, the first recipe, every article, the diary, photos and statistics. PRO unlocks days
-3–7, Mira's courses, the gua sha course, the popular programmes, the other activities and
-recipes. A locked tap plays a warning haptic and calls `AppModel.presentPaywall()`; `MainView`
-shows the plans as a sheet.
+activity, the first recipe, every article, the diary, photos and statistics. PRO unlocks the
+other five days, Mira's courses, the gua sha course, the popular programmes, the other activities
+and recipes. The two free days are fixed by id the first time the week is shown
+(`AppModel.freeDayIDs`), so changing the focus areas later reorders the week without unlocking
+more. Every entry point asks `AppModel.isLocked(_:)`; a locked tap plays a warning haptic and
+calls `AppModel.presentPaywall()`, and `MainView` shows the plans as a sheet.
 
 ## What differs from the reference, and why
 
