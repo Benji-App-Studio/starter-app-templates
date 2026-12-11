@@ -119,8 +119,20 @@ final class CanvasController {
         guard pages.indices.contains(target) else { return }
         flush()
         endPhotoAdjust()
-        turnDirection = delta > 0 ? 1 : -1
-        pageIndex = target
+        let direction = delta > 0 ? 1 : -1
+        guard direction != turnDirection else {
+            show(target)
+            return
+        }
+        // The outgoing page keeps the transition it last rendered with, so the new direction
+        // has to land one update before the page changes.
+        turnDirection = direction
+        Task { [weak self] in self?.show(target) }
+    }
+
+    private func show(_ index: Int) {
+        guard pages.indices.contains(index) else { return }
+        pageIndex = index
         canUndo = false
         canRedo = false
     }
