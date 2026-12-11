@@ -229,7 +229,8 @@ final class AppModel {
 
     private static func load<Value: RawRepresentable>(_ defaults: UserDefaults, _ key: String) -> Value?
     where Value.RawValue == String {
-        defaults.string(forKey: key).flatMap(Value.init(rawValue:))
+        guard let raw = defaults.string(forKey: key) else { return nil }
+        return Value(rawValue: raw)
     }
 
     private enum Keys {

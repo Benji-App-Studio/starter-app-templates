@@ -4,7 +4,7 @@ import UIKit
 /// The system camera, for taking a progress photo. Only offered on devices that have a camera.
 struct CameraPicker: UIViewControllerRepresentable {
     let onCapture: (Data) -> Void
-    @Environment(\.dismiss) private var dismiss
+    let onClose: () -> Void
 
     static var isAvailable: Bool { UIImagePickerController.isSourceTypeAvailable(.camera) }
 
@@ -18,7 +18,7 @@ struct CameraPicker: UIViewControllerRepresentable {
     func updateUIViewController(_ controller: UIImagePickerController, context: Context) {}
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(onCapture: onCapture) { dismiss() }
+        Coordinator(onCapture: onCapture, onDone: onClose)
     }
 
     final class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {

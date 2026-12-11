@@ -130,6 +130,7 @@
 		DD45C9EC8147B81217DA22E3 /* ProgressPhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D6C20FF6F83DB927D3C561E /* ProgressPhoto.swift */; };
 		DE576520F73D4D81E8041B09 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294C0D4F3B4FBFF273E12610 /* Card.swift */; };
 		DFC633CEA9ED87F4FC1E2E00 /* AchievementBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EE12954C657F43DB209DF41 /* AchievementBadge.swift */; };
+		E483E3954060CA0781AD264A /* AppRoutes.swift in Sources */ = {isa = PBXBuildFile; fileRef = D323C36C8077F41E6DEFC5F2 /* AppRoutes.swift */; };
 		E884A39FBFEE3ACC60FF3A3B /* AchievementKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCAA2A21EFBAE055A6400969 /* AchievementKind.swift */; };
 		E88C48AC487CA679D94E8A90 /* ChallengeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2225322E22C03BC6BC39D954 /* ChallengeCard.swift */; };
 		E9E2598DC0FDA5DF0E9776B5 /* TypingDots.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E6B865061C57475D7A81F7 /* TypingDots.swift */; };
@@ -284,6 +285,7 @@
 		CC8E3ABC27D5C9DFCE678045 /* ClassListRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassListRoute.swift; sourceTree = "<group>"; };
 		CCAA2A21EFBAE055A6400969 /* AchievementKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementKind.swift; sourceTree = "<group>"; };
 		D042CAD71FCD2E1B8DB7760F /* PlanRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanRow.swift; sourceTree = "<group>"; };
+		D323C36C8077F41E6DEFC5F2 /* AppRoutes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRoutes.swift; sourceTree = "<group>"; };
 		D3EC3CB7D5FE012E7C8BDE55 /* PaywallConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallConfig.swift; sourceTree = "<group>"; };
 		D49F20B16FBF2F43D41BED2F /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
 		D56312BF3799964A49A23D83 /* PhotoThumb.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoThumb.swift; sourceTree = "<group>"; };
@@ -326,6 +328,7 @@
 		03527B663B9CAE34E0D1D6E2 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				D323C36C8077F41E6DEFC5F2 /* AppRoutes.swift */,
 				401F268CD64DC838CBD65AEB /* Bolts.swift */,
 				294C0D4F3B4FBFF273E12610 /* Card.swift */,
 				033850F69D81D1A4DA683EE3 /* CheckMark.swift */,
@@ -770,6 +773,7 @@
 				EE87B3EDCAF1FDE013EC3A3D /* ActivityView.swift in Sources */,
 				5982F5089CD639FEC5CF5AF6 /* AppConfig.swift in Sources */,
 				F0E942C5F4D7831CC5BB887D /* AppModel.swift in Sources */,
+				E483E3954060CA0781AD264A /* AppRoutes.swift in Sources */,
 				4345F4B72C0B070BF4656B14 /* Appearance.swift in Sources */,
 				5FF5ADB95AD7B653B8537E31 /* BodyArea.swift in Sources */,
 				B26E09D0F097D32FFB1FBAEC /* Bolts.swift in Sources */,

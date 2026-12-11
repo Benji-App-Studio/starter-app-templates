@@ -60,7 +60,7 @@ struct ProgressPhotosSection: View {
         }
         .photosPicker(isPresented: $picking, selection: $libraryItem, matching: .images)
         .fullScreenCover(isPresented: $showsCamera) {
-            CameraPicker { data in save(data) }
+            CameraPicker { data in save(data) } onClose: { showsCamera = false }
                 .ignoresSafeArea()
         }
         .sheet(item: $viewing) { photo in

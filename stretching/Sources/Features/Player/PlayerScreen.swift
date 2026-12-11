@@ -16,16 +16,21 @@ struct PlayerScreen: View {
             topBar
             if let segment = player.segment {
                 ZStack(alignment: .topLeading) {
-                    Image(segment.pose.art)
-                        .resizable()
-                        .scaledToFit()
-                        .padding(Theme.Spacing.lg)
-                        .scaleEffect(breathing ? Motion.breathScale : 1)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(Theme.Player.stage, in: .rect(cornerRadius: Theme.Radius.card))
-                        .id(segment.pose.id)
-                        .transition(.opacity)
-                        .accessibilityLabel("Noa in \(segment.pose.name)")
+                    // The breathing scale sits on this container, which stays put, so it keeps
+                    // running while each new pose fades in inside it.
+                    ZStack {
+                        Image(segment.pose.art)
+                            .resizable()
+                            .scaledToFit()
+                            .id(segment.pose.id)
+                            .transition(.opacity)
+                    }
+                    .padding(Theme.Spacing.lg)
+                    .scaleEffect(breathing ? Motion.breathScale : 1)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Theme.Player.stage, in: .rect(cornerRadius: Theme.Radius.card))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Noa in \(segment.pose.name)")
                     if let side = segment.side {
                         Text(side == 1 ? "First side" : "Second side")
                             .font(Theme.Typeface.badge)

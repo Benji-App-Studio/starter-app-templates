@@ -127,6 +127,7 @@ struct SettingsView: View {
             }
             .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
                 Button("Reset", role: .destructive) {
+                    model.reminderOn = false
                     deleteData()
                     Reminders.cancelAll()
                     store.resetMock()
@@ -199,14 +200,21 @@ struct SettingsView: View {
 
     private func deleteData() {
         Reminders.cancelAll()
-        try? context.delete(model: ClassSession.self)
-        try? context.delete(model: ProgressPhoto.self)
-        try? context.delete(model: ReportedAchievement.self)
-        try? context.delete(model: ScheduledClass.self)
-        try? context.delete(model: FavoriteClass.self)
+        deleteAll(ClassSession.self)
+        deleteAll(ProgressPhoto.self)
+        deleteAll(ReportedAchievement.self)
+        deleteAll(ScheduledClass.self)
+        deleteAll(FavoriteClass.self)
         try? context.save()
         model.activeProgramID = nil
         if model.reminderOn { applyReminder() }
+    }
+
+    /// Deletes item by item so open lists update straight away.
+    private func deleteAll<Model: PersistentModel>(_ type: Model.Type) {
+        for item in (try? context.fetch(FetchDescriptor<Model>())) ?? [] {
+            context.delete(item)
+        }
     }
 
     private var contactURL: URL {

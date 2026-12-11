@@ -52,8 +52,7 @@ struct HelpMeChooseSheet: View {
                     ToolbarItem(placement: .confirmationAction) { Button("Start over") { reset() } }
                 }
             }
-            .navigationDestination(for: StretchClass.self) { ClassDetailView(item: $0) }
-            .navigationDestination(for: StretchProgram.self) { ProgramDetailView(program: $0) }
+            .appRoutes()
         }
         .sensoryFeedback(.selection, trigger: step)
     }

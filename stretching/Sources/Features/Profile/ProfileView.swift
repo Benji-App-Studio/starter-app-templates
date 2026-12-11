@@ -8,6 +8,7 @@ struct ProfileView: View {
     @State private var birthDate = Date.now
     @State private var weight: Double?
     @State private var height: Double?
+    @State private var hasLoaded = false
 
     var body: some View {
         @Bindable var model = model
@@ -87,7 +88,11 @@ struct ProfileView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
             .onAppear(perform: load)
-            .onChange(of: birthDate) { _, value in model.birthDate = value }
+            .onChange(of: birthDate) { old, value in
+                // load() sets a default first; only a change made after that is saved.
+                if old != value, model.birthDate != nil || hasLoaded { model.birthDate = value }
+                hasLoaded = true
+            }
             .onChange(of: weight) { _, value in
                 model.weightKg = value.map { model.usesMetric ? $0 : $0 * 0.453_592 }
             }

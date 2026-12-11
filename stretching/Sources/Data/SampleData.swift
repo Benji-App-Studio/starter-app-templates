@@ -28,7 +28,8 @@ enum SampleData {
             insert(extras[offset % extras.count], on: date, hour: 18 + offset % 3, context: context, model: model)
         }
 
-        for id in ["hip-opener-basics", "bedtime"] where Catalog.stretchClass(id) != nil {
+        let favorites = Set(((try? context.fetch(FetchDescriptor<FavoriteClass>())) ?? []).map(\.classID))
+        for id in ["hip-opener-basics", "bedtime"] where Catalog.stretchClass(id) != nil && !favorites.contains(id) {
             context.insert(FavoriteClass(classID: id))
         }
         if let tomorrow = calendar.date(byAdding: .day, value: 1, to: today),
@@ -67,7 +68,9 @@ enum SampleData {
     private static func photo(of art: String) -> Data? {
         guard let image = UIImage(named: art) else { return nil }
         let size = CGSize(width: 600, height: 780)
-        let renderer = UIGraphicsImageRenderer(size: size)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let renderer = UIGraphicsImageRenderer(size: size, format: format)
         let result = renderer.image { context in
             UIColor(red: 0.93, green: 0.89, blue: 0.86, alpha: 1).setFill()
             context.fill(CGRect(origin: .zero, size: size))
