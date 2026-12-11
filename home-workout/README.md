@@ -33,7 +33,8 @@ logo, trainer, face or artwork from the reference is used.
 - **Soft paywall** (`Sources/Features/Paywall`): partner art, "Your Burn Plan is ready", yearly
   (7-day trial, per-week price, "Save N%" computed against weekly) and weekly rows, a "Free trial
   enabled" switch that flips between them, "See all plans", then four benefits. The CTA is pinned
-  with Restore, Terms and Privacy. The X continues free. Every lock in the app opens it as a sheet.
+  with Restore, Terms and Privacy; at accessibility sizes only the button stays pinned and the fine
+  print moves to the end of the scroll. The X continues free. Every lock in the app opens it as a sheet.
 - **Today**: "Hi Sam" with the streak and this month's hearts; today's workout with the partner, the
   move count, minutes and rounds, and how many moves were swapped for your limitations; Start
   workout or, once done, Go again; the week strip (done, workout day, rest day); plan progress with
@@ -55,8 +56,8 @@ logo, trainer, face or artwork from the reference is used.
   reminder time; Apple Health; theme; subscription (status, See Rally Pro, Restore, Manage); Terms,
   Privacy, Rate, Contact and Version; delete workout history. In debug builds, Development has
   "Quick timers (5 s moves)", "Load sample data" and "Reset app".
-- Light and dark, Dynamic Type (cards stack at accessibility sizes, the paywall art hides),
-  VoiceOver labels and Reduce Motion fallbacks.
+- Light and dark, Dynamic Type (cards, plan rows and badges stack at accessibility sizes, art
+  shrinks or hides), VoiceOver labels and Reduce Motion fallbacks.
 
 ### Free and Pro
 
