@@ -16,7 +16,8 @@ struct TunerDial: View {
 
     /// Half the sweep of the arc in degrees.
     private let sweep = 62.0
-    private let labels = [-40, -20, 0, 20, 40]
+    // No "0": the resting needle stands there and would cover it.
+    private let labels = [-40, -20, 20, 40]
 
     private var color: Color {
         guard hasSignal else { return Theme.muted }
@@ -97,7 +98,7 @@ struct TunerDial: View {
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text(noteName ?? "–")
                     .font(compact ? Theme.Typeface.answer : Theme.Typeface.note)
-                    .foregroundStyle(hasSignal ? color : Theme.ink)
+                    .foregroundStyle(hasSignal ? color : (noteName == nil ? Theme.track : Theme.ink))
                     .contentTransition(.opacity)
                 if let octave {
                     Text("\(octave)")

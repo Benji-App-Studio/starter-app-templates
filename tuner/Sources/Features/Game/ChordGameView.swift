@@ -104,12 +104,12 @@ struct ChordGameView: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("game-intro")
         .overlay(alignment: .topLeading) {
             CloseButton { onExit(nil) }
                 .padding(.leading, Theme.Spacing.xs)
                 .accessibilityIdentifier("game-close")
         }
-        .accessibilityIdentifier("game-intro")
     }
 
     private func memorize(_ position: Int) -> some View {
@@ -248,7 +248,9 @@ struct ChordGameView: View {
                 .neonGlow(isAnswer ? Theme.success : Theme.danger, isOn: isAnswer || isWrongPick)
         }
         .buttonStyle(PressStyle())
-        .disabled(quiz.isAnswered)
+        // Not .disabled: that would grey out the red and green result. answer() ignores taps
+        // once the question is answered.
+        .allowsHitTesting(!quiz.isAnswered)
         .accessibilityIdentifier("answer-\(name)")
     }
 
@@ -287,7 +289,7 @@ struct ChordGameView: View {
                 .accessibilityAddTraits(.isHeader)
             Text("\(quiz.correct)/\(quiz.questions.count) chords found")
                 .font(Theme.Typeface.title3)
-                .foregroundStyle(Theme.muted)
+                .foregroundStyle(Theme.ink.opacity(0.85))
                 .accessibilityIdentifier("game-score")
             Spacer(minLength: 0)
             VStack(spacing: Theme.Spacing.xs) {

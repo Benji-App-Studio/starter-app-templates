@@ -51,7 +51,7 @@ struct ChordGameLevelsView: View {
                     Text(level.title)
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.ink)
-                    Text("\(level.difficulty) · \(level.chordCount) chords\(level.secondsPerQuestion.map { " · \($0) s each" } ?? "")")
+                    Text("\(level.difficulty) · \(level.chordCount) chords\(level.secondsPerQuestion.map { " · \($0)\u{00A0}s each" } ?? "")")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
                 }

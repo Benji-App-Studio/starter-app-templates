@@ -27,21 +27,26 @@ struct ChordGameSetsView: View {
                             ChordDiagram(shape: ChordLibrary.chord(named: set.chords[0]), leftHanded: model.leftHanded, showsFingers: false)
                                 .frame(width: Theme.Size.thumb)
                                 .opacity(isOpen ? 1 : 0.5)
+                                .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                                HStack(spacing: Theme.Spacing.xs) {
-                                    Text(set.title)
-                                        .font(Theme.Typeface.headline)
-                                        .foregroundStyle(Theme.ink)
-                                    if !isOpen { ProBadge() }
-                                }
+                                Text(set.title)
+                                    .font(Theme.Typeface.headline)
+                                    .foregroundStyle(Theme.ink)
+                                    .fixedSize(horizontal: false, vertical: true)
                                 Text(set.subtitle)
                                     .font(Theme.Typeface.callout.monospaced())
                                     .foregroundStyle(Theme.muted)
+                                    .fixedSize(horizontal: false, vertical: true)
                             }
                             Spacer(minLength: Theme.Spacing.xs)
-                            Label("\(earned)/\(GameLevel.all.count * 3)", systemImage: "star.fill")
-                                .font(Theme.Typeface.caption.weight(.bold).monospacedDigit())
-                                .foregroundStyle(earned > 0 ? Theme.gold : Theme.muted)
+                            // The badge sits over the stars so it never squeezes the title or chords.
+                            VStack(alignment: .trailing, spacing: Theme.Spacing.xs) {
+                                if !isOpen { ProBadge() }
+                                Label("\(earned)/\(GameLevel.all.count * 3)", systemImage: "star.fill")
+                                    .font(Theme.Typeface.caption.weight(.bold).monospacedDigit())
+                                    .foregroundStyle(earned > 0 ? Theme.gold : Theme.muted)
+                            }
+                            .fixedSize()
                         }
                         .padding(Theme.Spacing.md)
                         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))

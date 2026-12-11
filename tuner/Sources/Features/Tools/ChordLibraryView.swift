@@ -71,6 +71,7 @@ struct ChordLibraryView: View {
                             .accessibilityIdentifier("quality-\(item.rawValue)")
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.xl)

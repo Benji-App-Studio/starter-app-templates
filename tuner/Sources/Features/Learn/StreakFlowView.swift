@@ -137,7 +137,7 @@ struct StreakFlowView: View {
                 }
             }
             .animation(Motion.animation(Motion.quick, reduceMotion: reduceMotion), value: goal)
-            Label("You'll be 3x more likely to complete the course!", systemImage: "chart.line.uptrend.xyaxis")
+            Label("A daily goal makes it easier to keep playing.", systemImage: "chart.line.uptrend.xyaxis")
                 .font(Theme.Typeface.callout.weight(.semibold))
                 .foregroundStyle(Theme.success)
                 .fixedSize(horizontal: false, vertical: true)

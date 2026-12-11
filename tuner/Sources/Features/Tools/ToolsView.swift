@@ -6,6 +6,7 @@ import SwiftUI
 struct ToolsView: View {
     @Query private var results: [GameResult]
     @State private var path: [ToolRoute] = []
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let stars = Progress.levelStars(results).values.reduce(0, +)
@@ -20,7 +21,12 @@ struct ToolsView: View {
                     ToolCard(kind: "Tool", title: "Metronome", detail: "Tempo, time signature, subdivisions and tap tempo.",
                              symbol: "metronome.fill", color: Theme.accent, isLarge: true) { path.append(.metronome) }
                         .accessibilityIdentifier("tools-metronome")
-                    HStack(alignment: .top, spacing: Theme.Spacing.md) {
+                    // Side by side like the reference; stacked at accessibility text sizes so the
+                    // words in each card are never broken.
+                    let pair = typeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(spacing: Theme.Spacing.md))
+                        : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Spacing.md))
+                    pair {
                         ToolCard(kind: "Tool", title: "Chords list", detail: "84 chords to see and hear.",
                                  symbol: "square.grid.3x3.fill", color: Theme.violet, isLarge: false) { path.append(.chords) }
                             .accessibilityIdentifier("tools-chords")

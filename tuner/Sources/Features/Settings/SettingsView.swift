@@ -19,6 +19,7 @@ struct SettingsView: View {
     @State private var showsManage = false
     @State private var notice: Notice?
     @State private var confirmsDeleteData = false
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var confirmsResetApp = false
     @State private var resets = 0
     @State private var loads = 0
@@ -28,14 +29,29 @@ struct SettingsView: View {
         NavigationStack {
             List {
                 Section {
-                    Stepper(value: $model.referencePitch, in: 432...446) {
-                        LabeledContent {
-                            Text("\(model.referencePitch) Hz").monospacedDigit().foregroundStyle(Theme.ink)
-                        } label: {
+                    if typeSize.isAccessibilitySize {
+                        // Beside the stepper there is no room for the words at these sizes.
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                             Label("Reference A4", systemImage: "tuningfork")
+                            Stepper(value: $model.referencePitch, in: 432...446) {
+                                Text("\(model.referencePitch) Hz").monospacedDigit().foregroundStyle(Theme.ink)
+                            }
+                            .accessibilityLabel("Reference A4")
+                            .accessibilityValue("\(model.referencePitch) Hz")
+                            .accessibilityIdentifier("settings-pitch")
                         }
+                    } else {
+                        Stepper(value: $model.referencePitch, in: 432...446) {
+                            // An HStack, not LabeledContent: inside a Stepper that stacks the icon
+                            // above the title.
+                            HStack {
+                                Label("Reference A4", systemImage: "tuningfork")
+                                Spacer(minLength: Theme.Spacing.xs)
+                                Text("\(model.referencePitch) Hz").monospacedDigit().foregroundStyle(Theme.ink)
+                            }
+                        }
+                        .accessibilityIdentifier("settings-pitch")
                     }
-                    .accessibilityIdentifier("settings-pitch")
                     Toggle(isOn: $model.leftHanded) {
                         Label("Left-hand mode", systemImage: "hand.raised")
                     }

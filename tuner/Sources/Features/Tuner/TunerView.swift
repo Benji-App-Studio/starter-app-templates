@@ -7,6 +7,7 @@ struct TunerView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var engine = TunerEngine()
     @State private var showsPicker = false
     #if DEBUG
@@ -73,7 +74,11 @@ struct TunerView: View {
 
     private var header: some View {
         @Bindable var model = model
-        return HStack(alignment: .center, spacing: Theme.Spacing.sm) {
+        // At accessibility text sizes AUTO drops under the title so the instrument name can wrap.
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: Theme.Spacing.sm))
+        return layout {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(AppConfig.name)
                     .font(Theme.Typeface.title)
@@ -82,7 +87,7 @@ struct TunerView: View {
                 Button { showsPicker = true } label: {
                     HStack(spacing: Theme.Spacing.xxs) {
                         Text("\(model.instrument.name) · \(model.tuning.name)")
-                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
                         Image(systemName: "chevron.right")
                             .font(Theme.Typeface.small.weight(.bold))
                     }
@@ -94,7 +99,7 @@ struct TunerView: View {
                 .accessibilityIdentifier("tuner-picker")
                 .accessibilityHint("Changes the instrument and tuning")
             }
-            Spacer(minLength: Theme.Spacing.xs)
+            if !typeSize.isAccessibilitySize { Spacer(minLength: Theme.Spacing.xs) }
             Button { model.autoMode.toggle() } label: {
                 Text("AUTO")
                     .font(Theme.Typeface.overline)
