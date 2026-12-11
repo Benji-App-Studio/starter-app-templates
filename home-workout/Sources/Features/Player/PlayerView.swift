@@ -1,0 +1,98 @@
+import SwiftData
+import SwiftUI
+
+/// The full-screen workout. Creates the player and its voice, keeps the screen awake, pauses when
+/// the app goes to the background, and saves the session when the workout ends.
+struct PlayerView: View {
+    let launch: WorkoutLaunch
+    @Environment(AppModel.self) private var model
+    @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var player: WorkoutPlayer?
+    @State private var saved: WorkoutSession?
+
+    var body: some View {
+        ZStack {
+            Theme.background.ignoresSafeArea()
+            if let player {
+                if player.isFinished, let saved {
+                    FinishView(session: saved, partner: launch.partner) { close() }
+                        .transition(.opacity)
+                } else {
+                    PlayerScreen(player: player, onEnd: end, onDiscard: close)
+                        .transition(.opacity)
+                }
+            }
+        }
+        .animation(Motion.screen, value: player?.isFinished)
+        .onAppear(perform: start)
+        .onDisappear {
+            player?.stop()
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { player?.pause() }
+        }
+        .onChange(of: player?.isFinished) { _, finished in
+            guard finished == true else { return }
+            if player?.movesDone == 0 {
+                close()
+            } else {
+                save()
+            }
+        }
+    }
+
+    private func start() {
+        guard player == nil else { return }
+        let coach = Coach()
+        coach.isEnabled = model.voiceCues
+        coach.pitch = launch.partner.voicePitch
+        let player = WorkoutPlayer(launch: launch, coach: coach)
+        self.player = player
+        UIApplication.shared.isIdleTimerDisabled = true
+        player.start()
+    }
+
+    /// Ends early. Keeps the session when at least one move was finished.
+    private func end() {
+        guard let player else { return close() }
+        player.stop()
+        if player.movesDone > 0 {
+            save()
+        }
+        close()
+    }
+
+    private func close() {
+        player?.stop()
+        model.launch = nil
+    }
+
+    private func save() {
+        guard saved == nil, let player, player.movesDone > 0 else { return }
+        let session = WorkoutSession(
+            startedAt: player.startedAt,
+            endedAt: .now,
+            workoutID: launch.workout.id,
+            title: launch.workout.title,
+            seconds: player.activeSeconds,
+            movesDone: player.movesDone,
+            movesTotal: player.totalWorkPhases,
+            rounds: launch.rounds,
+            partner: launch.partner
+        )
+        context.insert(session)
+        try? context.save()
+        saved = session
+        if model.healthOn {
+            let start = session.startedAt
+            let end = session.endedAt
+            let calories = session.calories
+            Task {
+                session.savedToHealth = await HealthWriter().save(start: start, end: end, calories: calories)
+                try? context.save()
+            }
+        }
+    }
+}

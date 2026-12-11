@@ -12,6 +12,9 @@ struct PrimaryButton: View {
             ZStack {
                 Text(title)
                     .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, Theme.Spacing.md)
+                    .padding(.vertical, Theme.Spacing.xs)
                     .contentTransition(.opacity)
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {
@@ -20,7 +23,7 @@ struct PrimaryButton: View {
                 }
             }
             .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.primaryButton)
+            .frame(minHeight: Theme.Size.primaryButton)
             .foregroundStyle(Theme.onAccent)
             .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.control))
             .opacity(isEnabled ? 1 : 0.4)

@@ -34,17 +34,19 @@ enum PaywallStyle {
 enum PaywallConfig {
     /// Without a key the custom paywall is always used.
     static let style: PaywallStyle = .custom
-    static let headline = "Everything, unlocked"
-    static let subheadline = "Full access to every feature, kept on your phone."
+    /// `{plan}` is the plan picked from the goal, e.g. "Burn Plan".
+    static let headline = "Your {plan} is ready"
+    static let subheadline = "Rally Pro unlocks your full plan. The Classic Seven stays free either way."
     static let benefits: [Benefit] = [
-        Benefit(symbol: "infinity", text: "Unlimited entries and history"),
-        Benefit(symbol: "bell", text: "Reminders that fit your day"),
-        Benefit(symbol: "chart.bar", text: "Insights into your progress"),
+        Benefit(symbol: "list.bullet.rectangle", text: "Your four-week plan, built from your answers"),
+        Benefit(symbol: "square.grid.2x2", text: "Every workout: Cardio, Core, Legs, Arms and Quiet"),
+        Benefit(symbol: "arrow.triangle.swap", text: "Moves swapped for your wrists, knees or no jumping"),
+        Benefit(symbol: "repeat", text: "Two and three round workouts"),
     ]
     static let plans: [PlanConfig] = [
         PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 4.99),
         PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 39.99, trialDays: 7),
     ]
     static let defaultPlan: PlanID = .yearly
-    static let footnote = "Cancel anytime in Settings. Payment is charged to your Apple ID."
+    static let footnote = "Renews automatically until you cancel in your App Store settings. Cancel anytime."
 }

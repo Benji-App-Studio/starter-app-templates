@@ -1,130 +1,120 @@
 import SwiftUI
 
-/// One screen for the whole flow. The header and the button never move; only the question in
-/// between changes, fading out while the next one rises in. Nothing is pushed onto a stack.
+/// One screen for every onboarding step: the header and the button stay put while the step in the
+/// middle fades and rises in place. `part` is the stretch before the paywall or the one after it.
 struct OnboardingView: View {
+    let part: OnboardingStep.Part
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var index = 0
+    @State private var step: OnboardingStep
+    @State private var welcomePage = 0
+    @State private var isWorking = false
 
-    private let steps = OnboardingConfig.steps
-    private var step: OnboardingStep { steps[index] }
-    private var isLast: Bool { index == steps.count - 1 }
-
-    private var canContinue: Bool {
-        guard let question = step.question else { return true }
-        return model.answer(question.id) != nil
+    init(part: OnboardingStep.Part) {
+        self.part = part
+        _step = State(initialValue: OnboardingStep.steps(in: part)[0])
     }
+
+    private var steps: [OnboardingStep] { OnboardingStep.steps(in: part) }
 
     var body: some View {
         VStack(spacing: 0) {
-            OnboardingHeader(count: steps.count, index: index, onBack: back)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.xs)
-
+            OnboardingHeader(position: step.rawValue, canGoBack: step != steps.first && step != .building) {
+                go(by: -1)
+            }
             ZStack {
-                OnboardingStepView(step: step)
-                    .id(step.id)
+                content
+                    .id(step)
                     .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            PrimaryButton(title: isLast ? "Get started" : "Continue", isEnabled: canContinue, action: advance)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.md)
         }
         .background(Theme.background)
-        .sensoryFeedback(.impact(weight: .light), trigger: index)
+        .safeAreaInset(edge: .bottom) { buttons }
+        .animation(Motion.step, value: step)
+        .sensoryFeedback(.impact(weight: .light), trigger: step)
     }
 
-    private func advance() {
-        guard canContinue else { return }
-        if isLast {
-            model.onboardingDone = true
-        } else {
-            withAnimation(Motion.step) { index += 1 }
+    @ViewBuilder private var content: some View {
+        switch step {
+        case .welcome: WelcomeStep(page: $welcomePage)
+        case .goal: GoalStep()
+        case .partner: PartnerStep()
+        case .level: LevelStep()
+        case .limitations: LimitationsStep()
+        case .days: DaysStep()
+        case .reminder: ReminderTimeStep()
+        case .notifications: NotificationsStep()
+        case .name: NameStep { go(by: 1) }
+        case .building: BuildingStep { go(by: 1) }
+        case .health: HealthStep()
+        case .ready: ReadyStep()
         }
     }
 
-    private func back() {
-        guard index > 0 else { return }
-        withAnimation(Motion.step) { index -= 1 }
-    }
-}
-
-private struct OnboardingHeader: View {
-    let count: Int
-    let index: Int
-    let onBack: () -> Void
-
-    var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
-            Button("Back", systemImage: "chevron.left", action: onBack)
-                .labelStyle(.iconOnly)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Theme.ink)
-                .frame(width: 44, height: 44)
-                .contentShape(.rect)
-                .opacity(index == 0 ? 0 : 1)
-                .disabled(index == 0)
-
-            HStack(spacing: Theme.Spacing.xxs) {
-                ForEach(0..<count, id: \.self) { item in
-                    Capsule()
-                        .fill(item <= index ? Theme.accent : Theme.hairline)
-                        .frame(height: 4)
-                }
-            }
-            .animation(Motion.step, value: index)
-            .accessibilityElement()
-            .accessibilityLabel("Step \(index + 1) of \(count)")
-
-            Color.clear.frame(width: 44, height: 44)
-        }
-    }
-}
-
-private struct OnboardingStepView: View {
-    @Environment(AppModel.self) private var model
-    let step: OnboardingStep
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                Image(systemName: step.symbol)
-                    .font(.system(size: 36, weight: .regular))
-                    .foregroundStyle(Theme.accent)
-                    .frame(width: 72, height: 72)
-                    .background(Theme.accent.opacity(0.1), in: .rect(cornerRadius: Theme.Radius.card))
-                    .accessibilityHidden(true)
-
-                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                    Text(step.title)
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
-                    Text(step.body)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.secondary)
-                }
-
-                if let question = step.question {
-                    VStack(spacing: Theme.Spacing.sm) {
-                        ForEach(question.options) { option in
-                            OptionRow(
-                                option: option,
-                                isSelected: model.answer(question.id) == option.id
-                            ) {
-                                model.answers[question.id] = option.id
-                            }
-                        }
+    @ViewBuilder private var buttons: some View {
+        VStack(spacing: Theme.Spacing.xs) {
+            switch step {
+            case .welcome:
+                PrimaryButton(title: welcomePage < WelcomeStep.pages.count - 1 ? "Next" : "Get started") {
+                    if welcomePage < WelcomeStep.pages.count - 1 {
+                        welcomePage += 1
+                    } else {
+                        go(by: 1)
                     }
                 }
+            case .notifications:
+                PrimaryButton(title: "Turn on reminders", isLoading: isWorking) { enableReminders() }
+                SecondaryButton(title: "Not now") {
+                    model.reminderOn = false
+                    go(by: 1)
+                }
+            case .name:
+                PrimaryButton(title: "Continue", isEnabled: !model.name.trimmingCharacters(in: .whitespaces).isEmpty) {
+                    go(by: 1)
+                }
+                SecondaryButton(title: "Skip") {
+                    model.name = ""
+                    go(by: 1)
+                }
+            case .building:
+                EmptyView()
+            case .ready:
+                PrimaryButton(title: "Start training") { model.onboardingDone = true }
+            default:
+                PrimaryButton(title: "Continue") { go(by: 1) }
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.xl)
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .defaultScrollAnchor(.center)
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.sm)
+        .padding(.bottom, Theme.Spacing.xs)
+        .background(Theme.background)
+    }
+
+    private func go(by delta: Int) {
+        guard let index = steps.firstIndex(of: step) else { return }
+        let next = index + delta
+        if steps.indices.contains(next) {
+            if steps[next] == .building, delta < 0 {
+                step = .name
+            } else {
+                step = steps[next]
+            }
+        } else if delta > 0, part == .intro {
+            model.planStart = Calendar.current.startOfDay(for: .now)
+            model.introDone = true
+        }
+    }
+
+    private func enableReminders() {
+        isWorking = true
+        Task {
+            let permission = await Reminders.requestPermission()
+            model.reminderOn = permission == .granted
+            await Reminders.apply(isOn: model.reminderOn, weekdays: model.workoutDays, minutes: model.reminderMinutes,
+                                  partner: model.partner, name: model.displayName)
+            isWorking = false
+            go(by: 1)
+        }
     }
 }

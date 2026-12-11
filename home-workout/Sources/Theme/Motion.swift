@@ -1,27 +1,43 @@
 import SwiftUI
 
-/// One easing family and three durations for the whole app. No bounce: motion answers an action
-/// and settles, it never wobbles.
+/// One easing family for the whole app: `.smooth`, never an overshoot. Motion answers an action
+/// and settles. Every animation reads a token here, and with Reduce Motion on, movement becomes a
+/// crossfade and loops stop.
 enum Motion {
     /// Root changes: onboarding to paywall to app.
     static let screen = Animation.smooth(duration: 0.45)
-    /// Content changing in place, like the next onboarding question.
+    /// Content changing in place, like the next onboarding question or the next move.
     static let step = Animation.smooth(duration: 0.34)
     /// Selection and press feedback.
     static let quick = Animation.smooth(duration: 0.18)
+    /// A value moving: progress bars, the plan bar, a heart filling.
+    static let value = Animation.smooth(duration: 0.35)
+    /// The countdown digits and the ring, once a second.
+    static let tick = Animation.smooth(duration: 0.25)
+    /// How long the "Building your plan" step runs before moving on.
+    static let building: Double = 3.2
+    /// How long the confetti falls on the finish screen.
+    static let confetti: Double = 2.4
+    /// How far new content rises while it fades in.
+    static let rise: CGFloat = 12
 
     /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
         reduceMotion
             ? .opacity
             : .asymmetric(
-                insertion: .opacity.combined(with: .offset(y: 10)),
+                insertion: .opacity.combined(with: .offset(y: rise)),
                 removal: .opacity
             )
     }
+
+    /// The animation to use, or none under Reduce Motion.
+    static func animation(_ animation: Animation, reduceMotion: Bool) -> Animation? {
+        reduceMotion ? nil : animation
+    }
 }
 
-/// A press response: a slight dim and scale-down, no spring overshoot.
+/// A press response: a slight dim and scale-down that settles without overshoot.
 struct PressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label

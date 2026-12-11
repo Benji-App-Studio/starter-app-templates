@@ -36,7 +36,7 @@ targets:
         AccentLight: $(ACCENT_LIGHT)
         AccentDark: $(ACCENT_DARK)
         ITSAppUsesNonExemptEncryption: false
-        NSHealthShareUsageDescription: Rally reads your saved workouts so it does not save the same session twice. Nothing leaves your phone.
+        NSHealthShareUsageDescription: "Rally does not read your Health data. It only saves finished workouts when you turn this on in Settings."
         NSHealthUpdateUsageDescription: Rally saves each finished workout to Apple Health, with its length and an estimate of active energy, when you turn this on in Settings.
         UILaunchScreen: {}
         UIApplicationSceneManifest:
