@@ -13,7 +13,7 @@ struct Chip: View {
                 .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
                 .multilineTextAlignment(.leading)
                 .padding(.horizontal, Theme.Spacing.md)
-                .frame(minHeight: Theme.Size.tapTarget - 4)
+                .frame(minHeight: Theme.Size.tapTarget)
                 .background(isSelected ? Theme.accent : Theme.raised, in: .capsule)
                 .overlay { Capsule().strokeBorder(Theme.hairline) }
                 .contentShape(.capsule)

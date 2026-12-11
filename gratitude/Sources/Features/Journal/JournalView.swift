@@ -28,7 +28,9 @@ struct JournalView: View {
                         EmptyState(
                             art: "art-journal-empty",
                             title: "Your journal is waiting",
-                            message: "Write a line or two about something good today. Small things count."
+                            message: model.isNewToJournaling == false
+                                ? "Pick up your practice here. Today's prompt is ready when you are."
+                                : "Start with one line about something good today. Small things count."
                         )
                     } else {
                         SectionHeader(title: search.isEmpty ? "Entries" : "Results")

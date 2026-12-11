@@ -154,6 +154,13 @@ struct EntryEditor: View {
         .onChange(of: pickerItems) { _, items in
             Task { await importPhotos(items) }
         }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") { isWriting = false }
+                    .fontWeight(.semibold)
+            }
+        }
         .sensoryFeedback(.selection, trigger: paper)
         .sensoryFeedback(.selection, trigger: promptChanges)
     }
@@ -176,11 +183,6 @@ struct EntryEditor: View {
             Divider().frame(height: 24)
             PaperPicker(selection: $paper)
             Spacer(minLength: 0)
-            if isWriting {
-                Button("Done") { isWriting = false }
-                    .font(Theme.Typeface.subheadline.weight(.semibold))
-                    .frame(minHeight: Theme.Size.tapTarget)
-            }
         }
         .padding(.horizontal, Theme.Spacing.md)
         .padding(.vertical, Theme.Spacing.xxs)
@@ -227,10 +229,10 @@ struct EntryEditor: View {
                 .padding(.horizontal, Theme.Spacing.sm)
                 .frame(minHeight: Theme.Size.tapTarget - 8)
                 .background(Theme.surface.opacity(0.7), in: .capsule)
-                .contentShape(.capsule)
+                .frame(minHeight: Theme.Size.tapTarget)
+                .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
-        .frame(minHeight: Theme.Size.tapTarget)
     }
 
     private var isChallenge: Bool {

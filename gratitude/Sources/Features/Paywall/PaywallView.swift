@@ -141,18 +141,26 @@ struct PaywallView: View {
 
     private func buy() async {
         let trial = plan?.trialDays
+        // Set before the entitlement flips so the root goes straight to the welcome page, never the app.
+        // Only after onboarding: inside the app the sheet simply closes.
+        if trial != nil && !isSheet { model.showsTrialStarted = true }
         if let message = await store.purchase(selected) {
+            model.showsTrialStarted = false
             notice = Notice(title: "Purchase failed", message: message)
             return
         }
-        guard model.entitled else { return }
+        guard model.entitled else {
+            model.showsTrialStarted = false
+            return
+        }
         purchased = true
+        if isSheet { dismiss() }
         if let trial {
             model.trialStart = .now
+            // The timeline promises a reminder, so ask for permission if it was never asked.
+            _ = await Reminders.requestPermission()
             await Reminders.scheduleTrialEnding(start: .now, trialDays: trial)
-            model.showsTrialStarted = true
         }
-        if isSheet { dismiss() }
     }
 
     private func restore() async {

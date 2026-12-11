@@ -185,7 +185,13 @@ struct AffirmationPlayer: View {
 
     private func play() async {
         speaker.stop()
-        guard !isPaused, !isFinished, let item = current else { return }
+        guard !isPaused, !isFinished, let item = current else {
+            // Paused: the bar empties at once and the slide starts over on Play.
+            var reset = Transaction()
+            reset.disablesAnimations = true
+            withTransaction(reset) { fill = 0 }
+            return
+        }
         var voiceLength: TimeInterval?
         if let file = item.voiceFile, VoiceStore.exists(file) {
             voiceLength = speaker.play(file: file)
