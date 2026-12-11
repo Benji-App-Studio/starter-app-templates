@@ -3,6 +3,8 @@ import SwiftUI
 /// The only place colors, spacing, radii and type are defined. Light and dark are designed together.
 enum Theme {
     /// Marigold, set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK).
+    /// Text stops growing here so the shelf, the canvas tools and the cards keep their shape.
+    static let typeLimit = DynamicTypeSize.accessibility1
     static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
     /// Ink on marigold. Dark in both appearances: white on marigold fails contrast.
     static let onAccent = Color(light: 0x1C1A17, dark: 0x1C1A17)

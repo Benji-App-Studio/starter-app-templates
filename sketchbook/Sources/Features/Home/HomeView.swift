@@ -6,6 +6,7 @@ import SwiftUI
 struct HomeView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(sort: [SortDescriptor(\Journal.sortIndex), SortDescriptor(\Journal.createdAt)]) private var journals: [Journal]
     @State private var path: [HomeRoute] = []
@@ -52,13 +53,14 @@ struct HomeView: View {
             .navigationDestination(for: HomeRoute.self, destination: destination)
         }
         .toast($toast)
-        .sheet(item: $sheet, content: sheetContent)
+        .sheet(item: $sheet) { sheetContent($0).dynamicTypeSize(...Theme.typeLimit) }
         .sheet(item: $shared) { file in
             ShareSheet(url: file.url)
                 .presentationDetents([.medium, .large])
         }
         .fullScreenCover(item: $canvasRequest) { request in
             CanvasView(journal: request.journal, pageIndex: request.pageIndex, context: context)
+                .dynamicTypeSize(...Theme.typeLimit)
         }
         .paywallCover($showsPaywall)
         .confirmationDialog("Delete \(focusedJournal?.title ?? "this journal")?", isPresented: $confirmsDelete, titleVisibility: .visible) {
@@ -191,6 +193,7 @@ struct HomeView: View {
             Spacer()
             Button(action: newJournal) {
                 Label("New journal", systemImage: "plus")
+                    .labelStyle(NewJournalLabelStyle(compact: dynamicTypeSize.isAccessibilitySize))
                     .font(Theme.Typeface.callout.weight(.semibold))
                     .foregroundStyle(Theme.onAccent)
                     .padding(.horizontal, Theme.Spacing.md)
@@ -198,6 +201,7 @@ struct HomeView: View {
                     .background(Theme.accent, in: .capsule)
             }
             .buttonStyle(PressStyle())
+            .accessibilityLabel("New journal")
         }
         .buttonStyle(PressStyle())
         .padding(.horizontal, Theme.Spacing.gutter)

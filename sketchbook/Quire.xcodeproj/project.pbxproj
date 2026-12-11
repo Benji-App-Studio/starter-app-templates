@@ -100,6 +100,7 @@
 		CBAC34B484EDADC296E8AE18 /* PurchaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61B84D9CE52375AE76D038B /* PurchaseStore.swift */; };
 		CE8FA032D7E3983CE4660251 /* FreeTier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3C016529903C46F230493D6 /* FreeTier.swift */; };
 		D5D98C55F85DCCD9BDA6C79D /* JournalsListSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C0ACD187C8A370FBBA48233 /* JournalsListSheet.swift */; };
+		DABBA4559867BD65A382ADDE /* NewJournalLabelStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27FC075358ED4F2D6B9C8FF2 /* NewJournalLabelStyle.swift */; };
 		DB2FCDFF34EB436E314A46ED /* PasscodeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8EFE01E19EC24523D267B2A /* PasscodeSheet.swift */; };
 		DEE88EE68DD3F34BF98410CA /* OtherPlansSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CABB6B9A9F70A3948A7FC1BA /* OtherPlansSheet.swift */; };
 		DF87570F2F1D302AE5960DB8 /* QuireCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3F5E8ACA77F567E22E40CFB /* QuireCanvasView.swift */; };
@@ -130,6 +131,7 @@
 		1FAB1507D5A8A6F5AF6A94A0 /* WorkbooksTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkbooksTile.swift; sourceTree = "<group>"; };
 		1FD570CB59A3D0BB827788F2 /* PageThumbnail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageThumbnail.swift; sourceTree = "<group>"; };
 		240780E1852CC3CED700825F /* DashboardPaywall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardPaywall.swift; sourceTree = "<group>"; };
+		27FC075358ED4F2D6B9C8FF2 /* NewJournalLabelStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewJournalLabelStyle.swift; sourceTree = "<group>"; };
 		2838E1909EF0A2595C2DC982 /* CanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasView.swift; sourceTree = "<group>"; };
 		2A98031561FC4F768CB35534 /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
 		2C0ACD187C8A370FBBA48233 /* JournalsListSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalsListSheet.swift; sourceTree = "<group>"; };
@@ -440,6 +442,7 @@
 				F22E31051F83918030D9F576 /* HomeSheet.swift */,
 				4BC1D63BFC3E989D54F9C659 /* HomeView.swift */,
 				2C0ACD187C8A370FBBA48233 /* JournalsListSheet.swift */,
+				27FC075358ED4F2D6B9C8FF2 /* NewJournalLabelStyle.swift */,
 				7849646C52FC3A047FEAEF6B /* OptionRow.swift */,
 				F058094E90C16F023D9316CE /* SearchSheet.swift */,
 				007BC45118426F2C58004534 /* ShelfItem.swift */,
@@ -641,6 +644,7 @@
 				C43265B256397B5620B65D4F /* MockPurchaseService.swift in Sources */,
 				06F54DCD5824C000B5F4C6F9 /* Motion.swift in Sources */,
 				5194376DA280510C56CF244E /* MovePageSheet.swift in Sources */,
+				DABBA4559867BD65A382ADDE /* NewJournalLabelStyle.swift in Sources */,
 				791B464DC9AE51A425747CA6 /* Notice.swift in Sources */,
 				B9B6769C03115817B46A8CA3 /* OnboardingConfig.swift in Sources */,
 				5E5A732FB595C945CC2DE4A0 /* OnboardingSlideView.swift in Sources */,

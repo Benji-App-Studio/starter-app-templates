@@ -43,6 +43,7 @@ struct PrivateJournalsView: View {
                 hasCode = PasscodeStore.isSet
                 showsCreate = false
             }
+            .dynamicTypeSize(...Theme.typeLimit)
         }
         .paywallCover($showsPaywall)
         .confirmationDialog("Turn off private journals?", isPresented: $confirmsRemove, titleVisibility: .visible) {

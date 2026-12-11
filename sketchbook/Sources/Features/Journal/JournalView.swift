@@ -72,8 +72,9 @@ struct JournalView: View {
         }
         .fullScreenCover(item: $canvasRequest) { request in
             CanvasView(journal: request.journal, pageIndex: request.pageIndex, context: context)
+                .dynamicTypeSize(...Theme.typeLimit)
         }
-        .sheet(isPresented: $showsCustomize) { CustomizeJournalSheet(journal: journal) }
+        .sheet(isPresented: $showsCustomize) { CustomizeJournalSheet(journal: journal).dynamicTypeSize(...Theme.typeLimit) }
         .sheet(item: $movingPage) { page in
             MovePageSheet(page: page, journals: allJournals.filter { $0.id != journal.id && $0.kind != .tutorial }) { target in
                 JournalStore.move(page, to: target)

@@ -7,9 +7,17 @@ struct HomeCard: View {
     let title: String
     let actionTitle: String
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Large text stacks the button under the words so neither is squeezed.
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.md))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+    }
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.md) {
+        layout {
             Image(systemName: symbol)
                 .font(.system(size: 22, weight: .semibold))
                 .foregroundStyle(Theme.accent)
@@ -25,10 +33,11 @@ struct HomeCard: View {
                     .foregroundStyle(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer(minLength: 0)
+            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
             Button(action: action) {
                 Text(actionTitle)
                     .font(Theme.Typeface.callout.weight(.semibold))
+                    .fixedSize()
                     .foregroundStyle(Theme.onAccent)
                     .padding(.horizontal, Theme.Spacing.md)
                     .frame(minHeight: Theme.Size.tap)
@@ -37,6 +46,7 @@ struct HomeCard: View {
             .buttonStyle(PressStyle())
         }
         .padding(Theme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
         .accessibilityElement(children: .contain)
     }

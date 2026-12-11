@@ -6,6 +6,7 @@ extension View {
     func paywallCover(_ isPresented: Binding<Bool>) -> some View {
         fullScreenCover(isPresented: isPresented) {
             PaywallView { isPresented.wrappedValue = false }
+                .dynamicTypeSize(...Theme.typeLimit)
         }
     }
 }

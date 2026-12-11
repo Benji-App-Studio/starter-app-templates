@@ -22,6 +22,7 @@ struct RootView: View {
         }
         .animation(Motion.screen, value: model.stage)
         .preferredColorScheme(model.appearance.colorScheme)
+        .dynamicTypeSize(...Theme.typeLimit)
         .tint(Theme.accent)
     }
 }
