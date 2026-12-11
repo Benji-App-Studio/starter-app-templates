@@ -11,7 +11,7 @@ struct BuildingStep: View {
         "Determining your level",
         "Analyzing your goals",
         "Adapting the program to your lifestyle",
-        "Your program is ready!",
+        "Your program is ready",
     ]
 
     private var isDone: Bool { progress >= 1 }

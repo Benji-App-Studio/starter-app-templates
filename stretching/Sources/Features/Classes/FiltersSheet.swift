@@ -41,7 +41,7 @@ struct FiltersSheet: View {
                             chip(prop.title, on: draft.equipment.contains(prop)) { toggle(&draft.equipment, prop) }
                         }
                     }
-                    Text("Every class works without props. Books, a belt or a towel can stand in for blocks and straps.")
+                    Text("No blocks or strap at home? Two thick books, a belt or a towel stand in for them.")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
                         .padding(.top, -Theme.Spacing.sm)

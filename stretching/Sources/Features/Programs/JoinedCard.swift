@@ -11,7 +11,7 @@ struct JoinedCard: View {
             PoseArt(art: "noa-cheer")
                 .frame(maxHeight: 260)
             VStack(spacing: Theme.Spacing.xs) {
-                Text("You're in!")
+                Text("You're in")
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)

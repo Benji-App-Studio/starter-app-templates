@@ -7,23 +7,38 @@ Read `README.md`, then `../DESIGN-SWIFT.md` if this app lives in the templates r
 
 ```bash
 scripts/check.sh                 # type-check every Swift file; must pass before you finish
-xcodegen generate                # only after editing project.yml (targets, packages, Info.plist keys)
+xcodegen generate                # after adding or removing files, or editing project.yml
 ```
 
 Do not boot simulators from scripts. The owner runs the app.
 
 ## Where things live
 
-- `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans, links.
+- `Sources/Config/` is the copy a non-coder edits: paywall text, plans, the trial timeline and links.
+- The onboarding chat is ordered by `Sources/State/ChatStep.swift`, which also holds Noa's lines. Each
+  question's answers are an enum in `Sources/State/Answers/`, saved in `AppModel` as soon as they are
+  picked, so a relaunch resumes the chat.
+- `Sources/Data/Catalog/` holds the poses, classes and programs. Every class step names a pose id;
+  every program day names a class id. Pose art is `noa-<name>` in the asset catalog.
+- `Sources/Data/Models/` holds the SwiftData models and the derived stats (`StretchStats`).
+- `Sources/Services/` holds speech (`Coach`), Apple Health (`HealthWriter`) and reminders.
 - `Sources/Theme/` is the only place for colors, spacing, radii, type and motion.
 - `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
-- `Sources/State/AppModel.swift` holds what the root view routes on. Feature data goes in SwiftData.
-- `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
+- `RootView` decides chat → paywall → setup → app. Screens change `AppModel`; they never navigate there.
+- Navigation inside the app goes through `.appRoutes()` (`Components/AppRoutes.swift`): push a
+  `StretchClass`, `DayRoute`, `StretchProgram`, `ClassCategory` or `ClassListRoute`.
+- Class and program pages present their own paywall sheet and player cover, so they work inside
+  sheets too.
 
 ## Rules
 
 - Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
   no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file.
-- Motion has no bounce. Use the curves in `Theme/Motion.swift` and respect Reduce Motion.
-- The paywall stays hard: no close button, no skip.
+- Motion has no overshoot. Use the curves in `Theme/Motion.swift` and respect Reduce Motion.
+- The paywall is soft: its X continues on the free tier (seven classes and Full Body Health). Keep it
+  that way.
+- No network calls, accounts or analytics. Apple Health stays write-only and off until the user turns
+  it on. Photos stay on the phone.
+- Ask for notification permission only when the user turns a reminder on, never at launch.
+- No exclamation marks or emoji in copy, and no invented statistics.
 - No TODO comments, placeholder text or unused code in finished work.

@@ -46,7 +46,7 @@ enum ChatStep: Int, CaseIterable, Comparable {
         case .flexibility:
             ["Wherever you are today is the right place to start. Flexibility grows with practice, at any age."]
         case .routine:
-            ["Thanks! Just a few more questions."]
+            ["Thanks. Just a few more questions."]
         case .preferences:
             ["Stretching pairs well with all of these. Short and often beats long and rare, so let's make it a habit."]
         case .water:

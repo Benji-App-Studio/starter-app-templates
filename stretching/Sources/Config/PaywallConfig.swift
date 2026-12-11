@@ -53,7 +53,7 @@ enum PaywallConfig {
     /// The trial timeline shown before the plans, in the order the reference shows it.
     static let timeline: [TrialMilestone] = [
         TrialMilestone(symbol: "lock.open.fill", title: "Today", detail: "Every class and program opens. Start your first class."),
-        TrialMilestone(symbol: "bell.fill", title: "Day 5", detail: "We remind you that your trial is ending, if you turn on reminders."),
+        TrialMilestone(symbol: "heart.fill", title: "Day 5", detail: "See how it feels. You can cancel in your App Store settings at any time."),
         TrialMilestone(symbol: "star.fill", title: "Day 7", detail: "Your subscription starts. Cancel before then and you pay nothing."),
     ]
 }
