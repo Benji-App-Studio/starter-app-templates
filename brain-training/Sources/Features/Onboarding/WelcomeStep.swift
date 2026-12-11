@@ -3,6 +3,15 @@ import SwiftUI
 /// Step one: Pip waves, the app says what it is, and three true facts sit between laurels.
 struct WelcomeStep: View {
     let onStart: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .title3) private var iconRowHeight: CGFloat = 30
+
+    /// Three columns at normal sizes; one fact per line at accessibility sizes so nothing runs off the edge.
+    private var factsLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: Theme.Spacing.md))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Spacing.xs))
+    }
 
     var body: some View {
         FillingScroll {
@@ -21,7 +30,7 @@ struct WelcomeStep: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            HStack(alignment: .top, spacing: Theme.Spacing.xs) {
+            factsLayout {
                 ForEach(OnboardingConfig.welcomeFacts, id: \.text) { fact in
                     VStack(spacing: Theme.Spacing.xs) {
                         HStack(spacing: 2) {
@@ -31,6 +40,7 @@ struct WelcomeStep: View {
                             Image(systemName: "laurel.trailing")
                         }
                         .foregroundStyle(Theme.gold)
+                        .frame(height: iconRowHeight)
                         Text(fact.text)
                             .font(Theme.Typeface.small.weight(.semibold))
                             .foregroundStyle(Theme.ink)

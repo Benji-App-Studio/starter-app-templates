@@ -6,13 +6,27 @@ struct PlanRow: View {
     let isSelected: Bool
     var savings: String?
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// At accessibility sizes the price drops under the name instead of squeezing it letter by letter.
+    private var rowLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+    }
+
+    private var titleLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.xs))
+    }
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Theme.Spacing.md) {
+            rowLayout {
                 CheckMark(isOn: isSelected)
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    HStack(spacing: Theme.Spacing.xs) {
+                    titleLayout {
                         Text(plan.title)
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.ink)
@@ -35,8 +49,10 @@ struct PlanRow: View {
                             .foregroundStyle(Theme.success)
                     }
                 }
-                Spacer(minLength: Theme.Spacing.xs)
-                VStack(alignment: .trailing, spacing: 0) {
+                if !typeSize.isAccessibilitySize {
+                    Spacer(minLength: Theme.Spacing.xs)
+                }
+                VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: 0) {
                     Text(plan.displayPricePerDay)
                         .font(Theme.Typeface.headline)
                         .monospacedDigit()

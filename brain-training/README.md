@@ -29,10 +29,10 @@ The template ships two mock plans (`Sources/Config/PaywallConfig.swift`): Weekly
   improve (multi-select over the six skills, puts those games first); gender; age (wheel); daily
   goal (5, 10 or 20 minutes, which sets the workout length to 3, 4 or 5 games); how you found
   Brightwit. Single-choice steps move on by themselves; there is a back button and a progress bar.
-- **Paywall** (soft, three pages): "Try Pro for free!" with Pip and four benefits; a trial-reminder
+- **Paywall** (soft, three pages): "Try Pro for free!" with Pip holding a trophy; a trial-reminder
   timeline (asks for notification permission, so the app can remind you a day before the trial
-  ends); then the offer: Weekly with the free trial, or all plans with the honest saving of the
-  yearly plan. The X opens the app on the free plan. Locked games and self-checks open the same
+  ends); then the offer: four Pro benefits, Weekly with the free trial, and under "See all plans"
+  the Yearly plan with its saving against weekly. The X opens the app on the free plan. Locked games and self-checks open the same
   offer as a sheet. Restore, Terms and Privacy.
 - **Games**: game of the day (free for everyone that day), category chips, and a colourful tile per
   game with its best score. A game page shows the stage (Iron → Bronze → Silver → Gold → Diamond),

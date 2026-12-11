@@ -83,6 +83,6 @@ struct GameHUD: View {
         .background(Theme.surface, in: .capsule)
         .motion(Motion.quick, value: runner.lives)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(runner.lives) hearts left")
+        .accessibilityLabel(runner.lives == 1 ? "1 heart left" : "\(runner.lives) hearts left")
     }
 }
