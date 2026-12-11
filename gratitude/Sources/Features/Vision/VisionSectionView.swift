@@ -131,7 +131,7 @@ struct VisionSectionView: View {
 
 /// The dashed "Add photos" tile at the end of a section. Nonisolated so the photo picker's
 /// Sendable label closure can create it; its body still runs on the main actor.
-nonisolated struct AddPhotosTile: View {
+nonisolated private struct AddPhotosTile: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.xs) {
             Image(systemName: "plus")
