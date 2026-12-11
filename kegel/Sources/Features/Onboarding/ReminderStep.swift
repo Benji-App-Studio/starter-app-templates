@@ -30,7 +30,7 @@ struct ReminderStep: View {
 
     private var preview: some View {
         HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-            Image("artGoal")
+            Image(decorative: "artGoal")
                 .resizable()
                 .scaledToFill()
                 .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)

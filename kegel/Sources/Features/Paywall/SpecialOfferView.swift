@@ -8,6 +8,7 @@ struct SpecialOfferView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @State private var notice: Notice?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var plan: Plan? { store.plan(.yearlyOffer) }
 
@@ -31,6 +32,7 @@ struct SpecialOfferView: View {
                         .foregroundStyle(Theme.ink)
                         .multilineTextAlignment(.center)
                     priceBox
+                    if typeSize.isAccessibilitySize { fineprint }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.top, Theme.Size.tapTarget + Theme.Spacing.md)
@@ -46,12 +48,11 @@ struct SpecialOfferView: View {
                     PrimaryButton(title: live ? "Continue" : "Offer ended", isLoading: store.isWorking,
                                   isEnabled: plan != nil && live, action: purchase)
                 }
-                Text(OfferConfig.footnote)
-                    .font(Theme.Typeface.small)
-                    .foregroundStyle(Theme.muted)
-                LegalLinks(onRestore: restore)
+                if !typeSize.isAccessibilitySize { fineprint }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.sm)
+            .background { Theme.stage.opacity(0.92).ignoresSafeArea(edges: .bottom) }
             .dynamicTypeSize(...Theme.denseTypeLimit)
         }
         .environment(\.colorScheme, .dark)
@@ -60,10 +61,22 @@ struct SpecialOfferView: View {
         .onAppear { model.startOfferIfNeeded() }
     }
 
+    /// The billing line and legal links: pinned under the button normally, at the end of the
+    /// scroll at accessibility sizes so the pinned footer stays short.
+    private var fineprint: some View {
+        VStack(spacing: Theme.Spacing.xs) {
+            Text(OfferConfig.footnote)
+                .font(Theme.Typeface.small)
+                .foregroundStyle(Theme.muted)
+                .multilineTextAlignment(.center)
+            LegalLinks(onRestore: restore)
+        }
+    }
+
     private var background: some View {
         Theme.stage
             .overlay {
-                Image("artOffer")
+                Image(decorative: "artOffer")
                     .resizable()
                     .scaledToFill()
                     .opacity(0.75)
@@ -96,25 +109,30 @@ struct SpecialOfferView: View {
     }
 
     private var priceBox: some View {
-        HStack {
+        let stacked = typeSize.isAccessibilitySize
+        return (stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+                        : AnyLayout(HStackLayout())) {
             Text(OfferConfig.planTitle)
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
-            Spacer()
-            VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
+            if !stacked { Spacer() }
+            VStack(alignment: stacked ? .leading : .trailing, spacing: Theme.Spacing.xxs) {
                 if let plan {
                     Text(plan.formatted(OfferConfig.regularPrice(for: plan.price)))
                         .font(Theme.Typeface.callout)
                         .strikethrough()
                         .foregroundStyle(Theme.muted)
+                        .lineLimit(1)
                     Text(plan.displayPrice)
                         .font(Theme.Typeface.title2)
                         .foregroundStyle(Theme.ink)
+                        .lineLimit(1)
                 } else {
                     Text("$00.00").font(Theme.Typeface.title2).redacted(reason: .placeholder)
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.lg)
         .overlay {
             RoundedRectangle(cornerRadius: Theme.Radius.row)

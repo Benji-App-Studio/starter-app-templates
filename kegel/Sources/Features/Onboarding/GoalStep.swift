@@ -14,7 +14,7 @@ struct GoalStep: View {
     var body: some View {
         StepScaffold(buttonTitle: "Get started", isEnabled: !selection.isEmpty, onButton: onContinue) {
             VStack(spacing: Theme.Spacing.md) {
-                Image("artGoal")
+                Image(decorative: "artGoal")
                     .resizable()
                     .scaledToFill()
                     .frame(width: Theme.Size.heroArt, height: Theme.Size.heroArt)

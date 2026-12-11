@@ -62,6 +62,8 @@ struct PlanCard: View {
                         .padding(.horizontal, Theme.Spacing.xs)
                         .padding(.vertical, Theme.Spacing.xxs / 2)
                         .background(Theme.gold, in: .capsule)
+                        .lineLimit(1)
+                        .dynamicTypeSize(...Theme.denseTypeLimit)
                 }
             }
             Text("\(plan.displayPrice) / \(plan.period)")
