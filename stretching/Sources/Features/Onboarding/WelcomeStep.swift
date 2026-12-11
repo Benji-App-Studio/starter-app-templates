@@ -6,6 +6,24 @@ struct WelcomeStep: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        Group {
+            if typeSize.isAccessibilitySize {
+                // Large text can be taller than the screen: let it scroll above the pinned button.
+                ScrollView { content }
+                    .scrollBounceBehavior(.basedOnSize)
+            } else {
+                content
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            PrimaryButton(title: "Start training", action: onStart)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.bottom, Theme.Spacing.xs)
+                .background(Theme.background)
+        }
+    }
+
+    private var content: some View {
         VStack(spacing: Theme.Spacing.lg) {
             if !typeSize.isAccessibilitySize {
                 PoseArt(art: "noa-wave", radius: Theme.Radius.card * 2, padding: Theme.Spacing.lg)
@@ -27,10 +45,5 @@ struct WelcomeStep: View {
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.lg)
-        .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: "Start training", action: onStart)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.xs)
-        }
     }
 }

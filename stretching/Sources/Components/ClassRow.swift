@@ -32,6 +32,7 @@ struct ClassRow: View {
                             Text("\(item.minutes) min · \(item.category.title)")
                                 .font(Theme.Typeface.caption)
                                 .foregroundStyle(Theme.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                             Bolts(level: item.difficulty)
                         }
                     }

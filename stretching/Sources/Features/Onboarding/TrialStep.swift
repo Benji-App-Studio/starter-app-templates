@@ -29,6 +29,7 @@ struct TrialStep: View {
                             VStack(spacing: 0) {
                                 Image(systemName: milestone.symbol)
                                     .font(.body.weight(.semibold))
+                                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                                     .foregroundStyle(Theme.onAccent)
                                     .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
                                     .background(Theme.accent, in: .circle)
@@ -62,6 +63,7 @@ struct TrialStep: View {
             PrimaryButton(title: "Continue") { model.chatDone = true }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.xs)
+                .background(Theme.background)
         }
     }
 }

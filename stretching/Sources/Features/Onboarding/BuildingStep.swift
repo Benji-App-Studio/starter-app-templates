@@ -82,6 +82,7 @@ struct BuildingStep: View {
             PrimaryButton(title: "Get my program", isEnabled: isDone) { model.chatStep = .trial }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.xs)
+                .background(Theme.background)
         }
         .sensoryFeedback(.success, trigger: isDone) { _, new in new }
         .task { await build() }

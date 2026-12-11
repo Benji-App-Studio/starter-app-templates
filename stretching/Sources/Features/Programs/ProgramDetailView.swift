@@ -6,6 +6,7 @@ import SwiftUI
 struct ProgramDetailView: View {
     let program: StretchProgram
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Query private var sessions: [ClassSession]
     @State private var joining = false
     @State private var showsPaywall = false
@@ -51,24 +52,39 @@ struct ProgramDetailView: View {
                         ForEach(nextDays, id: \.number) { day in
                             if let item = day.stretchClass {
                                 NavigationLink(value: DayRoute(programID: program.id, day: day.number)) {
-                                    HStack(spacing: Theme.Spacing.sm) {
-                                        Text("Day \(day.number)")
-                                            .font(Theme.Typeface.badge)
-                                            .foregroundStyle(Theme.accent)
-                                            .frame(width: 52, alignment: .leading)
-                                        Text(item.title)
-                                            .font(Theme.Typeface.headline)
-                                            .foregroundStyle(Theme.ink)
-                                            .frame(maxWidth: .infinity, alignment: .leading)
-                                        Text("\(item.minutes) min")
-                                            .font(Theme.Typeface.caption)
-                                            .foregroundStyle(Theme.secondary)
-                                        Image(systemName: "chevron.right")
-                                            .font(.footnote.weight(.bold))
-                                            .foregroundStyle(Theme.muted)
+                                    if typeSize.isAccessibilitySize {
+                                        // Stacked so the day, title and length never break mid-word.
+                                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                                            Text("Day \(day.number) · \(item.minutes) min")
+                                                .font(Theme.Typeface.caption)
+                                                .foregroundStyle(Theme.accent)
+                                            Text(item.title)
+                                                .font(Theme.Typeface.headline)
+                                                .foregroundStyle(Theme.ink)
+                                        }
+                                        .multilineTextAlignment(.leading)
+                                        .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget, alignment: .leading)
+                                        .contentShape(.rect)
+                                    } else {
+                                        HStack(spacing: Theme.Spacing.sm) {
+                                            Text("Day \(day.number)")
+                                                .font(Theme.Typeface.badge)
+                                                .foregroundStyle(Theme.accent)
+                                                .frame(width: 52, alignment: .leading)
+                                            Text(item.title)
+                                                .font(Theme.Typeface.headline)
+                                                .foregroundStyle(Theme.ink)
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                            Text("\(item.minutes) min")
+                                                .font(Theme.Typeface.caption)
+                                                .foregroundStyle(Theme.secondary)
+                                            Image(systemName: "chevron.right")
+                                                .font(.footnote.weight(.bold))
+                                                .foregroundStyle(Theme.muted)
+                                        }
+                                        .frame(minHeight: Theme.Size.tapTarget)
+                                        .contentShape(.rect)
                                     }
-                                    .frame(minHeight: Theme.Size.tapTarget)
-                                    .contentShape(.rect)
                                 }
                                 .buttonStyle(PressStyle())
                             }

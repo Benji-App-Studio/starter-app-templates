@@ -14,31 +14,39 @@ struct ClassTipsSheet: View {
     ]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-            Text("Please read")
-                .font(Theme.Typeface.title)
-                .foregroundStyle(Theme.ink)
-                .accessibilityAddTraits(.isHeader)
-            VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                ForEach(tips, id: \.1) { tip in
-                    Label {
-                        Text(tip.1).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
-                    } icon: {
-                        Image(systemName: tip.0).foregroundStyle(Theme.accent).accessibilityHidden(true)
+        // Scrolls at large text sizes; Start stays pinned and reachable.
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                Text("Please read")
+                    .font(Theme.Typeface.title)
+                    .foregroundStyle(Theme.ink)
+                    .accessibilityAddTraits(.isHeader)
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    ForEach(tips, id: \.1) { tip in
+                        Label {
+                            Text(tip.1).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+                        } icon: {
+                            Image(systemName: tip.0).foregroundStyle(Theme.accent).accessibilityHidden(true)
+                        }
+                        .font(Theme.Typeface.body)
                     }
-                    .font(Theme.Typeface.body)
                 }
+                Toggle("Don't show this again", isOn: $hideNextTime)
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.ink)
             }
-            Toggle("Don't show this again", isOn: $hideNextTime)
-                .font(Theme.Typeface.callout)
-                .foregroundStyle(Theme.ink)
-            Spacer(minLength: 0)
+            .padding(Theme.Spacing.gutter)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom) {
             PrimaryButton(title: "Start") {
                 if hideNextTime { model.showsClassTips = false }
                 onStart()
             }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.bottom, Theme.Spacing.sm)
+            .background(Theme.background)
         }
-        .padding(Theme.Spacing.gutter)
         .background(Theme.background)
         .presentationDetents([.large])
     }

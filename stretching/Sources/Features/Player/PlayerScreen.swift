@@ -14,62 +14,16 @@ struct PlayerScreen: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
             topBar
-            if let segment = player.segment {
-                ZStack(alignment: .topLeading) {
-                    // The breathing scale sits on this container, which stays put, so it keeps
-                    // running while each new pose fades in inside it.
-                    ZStack {
-                        Image(segment.pose.art)
-                            .resizable()
-                            .scaledToFit()
-                            .id(segment.pose.id)
-                            .transition(.opacity)
-                    }
-                    .padding(Theme.Spacing.lg)
-                    .scaleEffect(breathing ? Motion.breathScale : 1)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Theme.Player.stage, in: .rect(cornerRadius: Theme.Radius.card))
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Noa in \(segment.pose.name)")
-                    if let side = segment.side {
-                        Text(side == 1 ? "First side" : "Second side")
-                            .font(Theme.Typeface.badge)
-                            .foregroundStyle(Theme.Player.background)
-                            .padding(.horizontal, Theme.Spacing.sm)
-                            .padding(.vertical, Theme.Spacing.xxs)
-                            .background(Theme.Player.accent, in: .capsule)
-                            .padding(Theme.Spacing.sm)
-                            .contentTransition(.opacity)
-                    }
+            if typeSize.isAccessibilitySize {
+                // Large text: the bar stays put and everything below it scrolls, so nothing is
+                // squeezed or pushed under the status bar.
+                ScrollView {
+                    poseContent.padding(.bottom, Theme.Spacing.sm)
                 }
-                .frame(maxHeight: typeSize.isAccessibilitySize ? 180 : .infinity)
-                .animation(Motion.step, value: segment.pose.id)
-                .animation(Motion.step, value: segment.side)
-
-                VStack(spacing: Theme.Spacing.xs) {
-                    Text(segment.kind == .ready ? "Get ready: \(segment.pose.name)" : segment.pose.name)
-                        .font(Theme.Typeface.title)
-                        .foregroundStyle(Theme.Player.ink)
-                        .multilineTextAlignment(.center)
-                        .contentTransition(.opacity)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(segment.pose.cue)
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.Player.secondary)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .animation(Motion.step, value: player.index)
-
-                HoldRing(seconds: player.secondsLeft, progress: player.segmentProgress, isPaused: player.isPaused)
-
-                controls
-
-                if let next = player.nextPose {
-                    Text("Next: \(next.name)")
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.Player.secondary)
-                }
+                .scrollIndicators(.hidden)
+                .scrollBounceBehavior(.basedOnSize)
+            } else {
+                poseContent
             }
         }
         .padding(.horizontal, Theme.Spacing.gutter)
@@ -93,6 +47,69 @@ struct PlayerScreen: View {
             Button("Keep going", role: .cancel) {}
         } message: {
             Text(player.holdsDone > 0 ? "The poses you finished count toward your points." : "Nothing is saved until you finish a pose.")
+        }
+    }
+
+    private var poseContent: some View {
+        VStack(spacing: Theme.Spacing.md) {
+                if let segment = player.segment {
+                    ZStack(alignment: .topLeading) {
+                        // The breathing scale sits on this container, which stays put, so it keeps
+                        // running while each new pose fades in inside it.
+                        ZStack {
+                            Image(segment.pose.art)
+                                .resizable()
+                                .scaledToFit()
+                                .id(segment.pose.id)
+                                .transition(.opacity)
+                        }
+                        .padding(Theme.Spacing.lg)
+                        .scaleEffect(breathing ? Motion.breathScale : 1)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Theme.Player.stage, in: .rect(cornerRadius: Theme.Radius.card))
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Noa in \(segment.pose.name)")
+                        if let side = segment.side {
+                            Text(side == 1 ? "First side" : "Second side")
+                                .font(Theme.Typeface.badge)
+                                .foregroundStyle(Theme.Player.background)
+                                .padding(.horizontal, Theme.Spacing.sm)
+                                .padding(.vertical, Theme.Spacing.xxs)
+                                .background(Theme.Player.accent, in: .capsule)
+                                .padding(Theme.Spacing.sm)
+                                .contentTransition(.opacity)
+                        }
+                    }
+                    .frame(height: typeSize.isAccessibilitySize ? 220 : nil)
+                    .frame(maxHeight: .infinity)
+                    .animation(Motion.step, value: segment.pose.id)
+                    .animation(Motion.step, value: segment.side)
+
+                    VStack(spacing: Theme.Spacing.xs) {
+                        Text(segment.kind == .ready ? "Get ready: \(segment.pose.name)" : segment.pose.name)
+                            .font(Theme.Typeface.title)
+                            .foregroundStyle(Theme.Player.ink)
+                            .multilineTextAlignment(.center)
+                            .contentTransition(.opacity)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(segment.pose.cue)
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.Player.secondary)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .animation(Motion.step, value: player.index)
+
+                    HoldRing(seconds: player.secondsLeft, progress: player.segmentProgress, isPaused: player.isPaused)
+
+                    controls
+
+                    if let next = player.nextPose {
+                        Text("Next: \(next.name)")
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.Player.secondary)
+                    }
+                }
         }
     }
 

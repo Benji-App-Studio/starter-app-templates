@@ -6,9 +6,17 @@ struct ProgramCard: View {
     let done: Int
     let isActive: Bool
     let isLocked: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Art beside the text, or above it at the accessibility text sizes so words never break.
+    private var layout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+    }
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.md) {
+        layout {
             Image(program.art)
                 .resizable()
                 .scaledToFit()
@@ -39,9 +47,11 @@ struct ProgramCard: View {
             }
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.bold))
-                .foregroundStyle(Theme.muted)
+            if !typeSize.isAccessibilitySize {
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(Theme.muted)
+            }
         }
         .card(padding: Theme.Spacing.sm)
         .accessibilityElement(children: .combine)
