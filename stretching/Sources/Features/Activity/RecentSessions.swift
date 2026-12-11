@@ -3,6 +3,14 @@ import SwiftUI
 /// The last few classes in the range, with their date, minutes and points.
 struct RecentSessions: View {
     let sessions: [ClassSession]
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Thumbnail, title and numbers side by side; stacked at the accessibility text sizes.
+    private var rowLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
@@ -14,7 +22,7 @@ struct RecentSessions: View {
             }
             VStack(spacing: 0) {
                 ForEach(sessions) { session in
-                    HStack(spacing: Theme.Spacing.sm) {
+                    rowLayout {
                         Image(Catalog.stretchClass(session.classID)?.art ?? "noa-wave")
                             .resizable()
                             .scaledToFit()
@@ -29,8 +37,8 @@ struct RecentSessions: View {
                                 .font(Theme.Typeface.caption)
                                 .foregroundStyle(Theme.secondary)
                         }
-                        Spacer(minLength: Theme.Spacing.xs)
-                        VStack(alignment: .trailing, spacing: 2) {
+                        if !typeSize.isAccessibilitySize { Spacer(minLength: Theme.Spacing.xs) }
+                        VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: 2) {
                             Text("\(max(1, session.seconds / 60)) min")
                                 .font(Theme.Typeface.callout.weight(.semibold))
                                 .foregroundStyle(Theme.ink)
@@ -40,6 +48,7 @@ struct RecentSessions: View {
                         }
                     }
                     .padding(.vertical, Theme.Spacing.xs)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .combine)
                     if session.id != sessions.last?.id {
                         Divider().overlay(Theme.hairline)

@@ -40,13 +40,17 @@ struct ClassDetailView: View {
                 }
                 .fixedSize(horizontal: false, vertical: true)
 
-                HStack(spacing: Theme.Spacing.md) {
-                    stat("\(minutes) min", "clock")
-                    stat(minutes == 1 ? "1 point" : "\(minutes) points", "star")
-                    Bolts(level: item.difficulty)
-                    Spacer(minLength: 0)
-                    FavoriteButton(classID: item.id)
-                    ScheduleButton(item: item)
+                // One row when it fits; at large text sizes the stats stack above the buttons.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Theme.Spacing.md) {
+                        stats
+                        Spacer(minLength: 0)
+                        actions
+                    }
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        stats
+                        HStack(spacing: Theme.Spacing.xs) { actions }
+                    }
                 }
 
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
@@ -114,6 +118,17 @@ struct ClassDetailView: View {
 
     private var minutes: Int {
         max(1, Int((Double(item.steps.reduce(0) { $0 + model.level.hold($1.seconds) }) / 60).rounded()))
+    }
+
+    @ViewBuilder private var stats: some View {
+        stat("\(minutes) min", "clock")
+        stat(minutes == 1 ? "1 point" : "\(minutes) points", "star")
+        Bolts(level: item.difficulty)
+    }
+
+    @ViewBuilder private var actions: some View {
+        FavoriteButton(classID: item.id)
+        ScheduleButton(item: item)
     }
 
     private func stat(_ text: String, _ symbol: String) -> some View {

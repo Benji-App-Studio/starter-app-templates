@@ -17,11 +17,14 @@ struct ProgressPhotosSection: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             SectionHeader(title: "Progress photos")
             ScrollView(.horizontal) {
+                // Fixed-size tiles: their labels stop growing at the first accessibility size.
                 HStack(spacing: Theme.Spacing.sm) {
                     Button { addPhoto() } label: {
                         VStack(spacing: Theme.Spacing.xs) {
                             Image(systemName: "camera.fill").font(.title3)
-                            Text("Add a photo").font(Theme.Typeface.caption.weight(.semibold))
+                            Text("Add a photo")
+                                .font(Theme.Typeface.caption.weight(.semibold))
+                                .multilineTextAlignment(.center)
                         }
                         .foregroundStyle(Theme.accent)
                         .frame(width: Theme.Size.photoTile, height: Theme.Size.photoTile * 1.3)
@@ -48,6 +51,7 @@ struct ProgressPhotosSection: View {
                 }
             }
             .scrollIndicators(.hidden)
+            .dynamicTypeSize(...Theme.denseTypeLimit)
             if photos.isEmpty {
                 Text("Take a photo in the same pose every few weeks to see how far you have come. They stay on this iPhone.")
                     .font(Theme.Typeface.caption)

@@ -5,9 +5,19 @@ struct ClassRow: View {
     let item: StretchClass
     var showsSchedule = false
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Side by side, or stacked at the accessibility text sizes so words never break.
+    private func layout(_ spacing: CGFloat) -> AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+            : AnyLayout(HStackLayout(spacing: spacing))
+    }
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
+        let row = layout(Theme.Spacing.sm)
+        let meta = layout(Theme.Spacing.xs)
+        row {
             NavigationLink(value: item) {
                 HStack(spacing: Theme.Spacing.sm) {
                     PoseArt(art: item.art, radius: Theme.Radius.control, padding: Theme.Spacing.xxs)
@@ -18,7 +28,7 @@ struct ClassRow: View {
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.ink)
                             .multilineTextAlignment(.leading)
-                        HStack(spacing: Theme.Spacing.xs) {
+                        meta {
                             Text("\(item.minutes) min · \(item.category.title)")
                                 .font(Theme.Typeface.caption)
                                 .foregroundStyle(Theme.secondary)
@@ -30,9 +40,11 @@ struct ClassRow: View {
                 .contentShape(.rect)
             }
             .buttonStyle(PressStyle())
-            FavoriteButton(classID: item.id)
-            if showsSchedule {
-                ScheduleButton(item: item)
+            HStack(spacing: 0) {
+                FavoriteButton(classID: item.id)
+                if showsSchedule {
+                    ScheduleButton(item: item)
+                }
             }
         }
         .padding(.vertical, Theme.Spacing.xxs)
