@@ -33,6 +33,16 @@ enum Motion {
     /// The slow push-in on vision reel photos.
     static let kenBurns: Double = 4
 
+    /// The idle loop on welcome and empty-state art: one slow breath, back and forth.
+    static let breathing = Animation.smooth(duration: breath).repeatForever(autoreverses: true)
+    /// The vision reel's slow push-in on each photo.
+    static let drift = Animation.smooth(duration: kenBurns)
+
+    /// A clock, not a gesture: the player's segment bar fills at a constant rate.
+    static func timer(_ seconds: Double) -> Animation {
+        .linear(duration: seconds)
+    }
+
     static func staggered(_ index: Int) -> Animation {
         .smooth(duration: 0.3).delay(stagger * Double(index))
     }

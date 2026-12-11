@@ -42,7 +42,7 @@ struct WelcomeStep: View {
         .noticeAlert($notice)
         .onAppear {
             guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: Motion.breath).repeatForever(autoreverses: true)) {
+            withAnimation(Motion.breathing) {
                 breathes = true
             }
         }

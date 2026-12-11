@@ -200,7 +200,7 @@ struct AffirmationPlayer: View {
         }
         let duration = item.duration(voiceLength: voiceLength)
         fill = 0
-        withAnimation(.linear(duration: duration)) { fill = 1 }
+        withAnimation(Motion.timer(duration)) { fill = 1 }
         try? await Task.sleep(for: .seconds(duration))
         guard !Task.isCancelled else { return }
         step(1)

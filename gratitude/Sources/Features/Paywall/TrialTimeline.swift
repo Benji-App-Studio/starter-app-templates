@@ -3,6 +3,8 @@ import SwiftUI
 /// The four trial steps joined by a line: set up (done, struck through), today, reminder, trial ends.
 struct TrialTimeline: View {
     let steps: [TimelineStep]
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isShown = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -33,8 +35,12 @@ struct TrialTimeline: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityValue(step.isDone ? "Done" : "")
+                .opacity(isShown ? 1 : 0)
+                .offset(y: isShown || reduceMotion ? 0 : Motion.rise)
+                .animation(Motion.staggered(index + 1), value: isShown)
             }
         }
+        .onAppear { isShown = true }
     }
 
     private func node(_ step: TimelineStep, isToday: Bool) -> some View {

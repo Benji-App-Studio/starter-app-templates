@@ -93,7 +93,7 @@ private struct ReelPhoto: View {
             .scaleEffect(zoomed ? 1.1 : 1)
             .onAppear {
                 guard !reduceMotion else { return }
-                withAnimation(.easeInOut(duration: Motion.kenBurns)) { zoomed = true }
+                withAnimation(Motion.drift) { zoomed = true }
             }
     }
 }
