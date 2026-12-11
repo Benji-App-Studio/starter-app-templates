@@ -20,7 +20,8 @@ the app icon).
   loops. The spoken cue ("Breathe in", "Hold", "Breathe out") uses the on-device `AVSpeechSynthesizer`.
 - **Reminders** are local notifications, one per reminder, repeating on the weekdays you pick.
 - **Apple Health** is optional and off by default. Turning it on in Profile asks for permission then, and
-  only then; each finished session is saved as mindful minutes. Nothing is read from Health.
+  only then; each finished session is saved as mindful minutes. If access is denied, the switch turns
+  back off with a short note. Nothing is read from Health.
 
 There is no account, no sign-in and no backend. RevenueCat is the only network call (the subscription), and
 it falls back to a built-in mock purchase when no key is set.
