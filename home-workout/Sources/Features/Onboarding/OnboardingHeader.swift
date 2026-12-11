@@ -12,6 +12,7 @@ struct OnboardingHeader: View {
             Button(action: onBack) {
                 Image(systemName: "chevron.left")
                     .font(.body.weight(.semibold))
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     .foregroundStyle(Theme.ink)
                     .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                     .contentShape(.rect)

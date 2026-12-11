@@ -11,7 +11,7 @@ struct LevelStep: View {
         StepScroll {
             StepTitle(title: "How fit are you right now?", subtitle: "Be honest. Rally sets your work and rest times from this.")
             PartnerArt(partner: model.partner, pose: model.level.pose)
-                .frame(height: 220)
+                .artHeight(220)
                 .frame(maxWidth: .infinity)
                 .id(model.level)
                 .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96)))

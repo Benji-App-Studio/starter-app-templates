@@ -3,6 +3,7 @@ import SwiftUI
 /// Step 1: four short pages. The reference's community page is replaced by Rally's streak hearts.
 struct WelcomeStep: View {
     @Binding var page: Int
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     struct Page {
         let partner: Partner
@@ -39,7 +40,7 @@ struct WelcomeStep: View {
         ScrollView {
             VStack(spacing: Theme.Spacing.xl) {
                 PartnerArt(partner: page.partner, pose: page.pose)
-                    .frame(maxHeight: 300)
+                    .frame(maxHeight: typeSize.isAccessibilitySize ? 160 : 300)
                     .overlay(alignment: .bottom) {
                         if page.pose == "cheer" {
                             HeartsView(hearts: 3, size: 28)

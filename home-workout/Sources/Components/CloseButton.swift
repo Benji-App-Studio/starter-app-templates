@@ -9,6 +9,7 @@ struct CloseButton: View {
         Button(action: action) {
             Image(systemName: "xmark")
                 .font(.body.weight(.semibold))
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .foregroundStyle(Theme.secondary)
                 .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                 .background(Theme.well, in: .circle)

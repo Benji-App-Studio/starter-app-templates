@@ -87,6 +87,10 @@ private struct CustomPaywall: View {
                         .font(Theme.Typeface.body)
                     }
                 }
+
+                if typeSize.isAccessibilitySize {
+                    finePrint
+                }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.xs)
@@ -101,6 +105,7 @@ private struct CustomPaywall: View {
             }
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.top, Theme.Spacing.xs)
+            .background(Theme.background)
         }
         .safeAreaInset(edge: .bottom) { footer }
         .noticeAlert($notice)
@@ -130,26 +135,44 @@ private struct CustomPaywall: View {
         }
     }
 
+    /// At accessibility sizes only the button stays pinned (capped so it keeps to two lines);
+    /// the renewal note and the links move to the end of the scroll.
     private var footer: some View {
         VStack(spacing: Theme.Spacing.xs) {
             PrimaryButton(title: ctaTitle, isLoading: store.isWorking, isEnabled: selectedPlan != nil) { buy() }
-            Text(PaywallConfig.footnote)
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.muted)
-                .multilineTextAlignment(.center)
-            HStack(spacing: Theme.Spacing.lg) {
-                Button("Restore") { Task { notice = await store.restore() } }
-                Button("Terms") { openURL(AppConfig.termsURL) }
-                Button("Privacy") { openURL(AppConfig.privacyURL) }
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+            if !typeSize.isAccessibilitySize {
+                finePrint
             }
-            .font(Theme.Typeface.caption.weight(.medium))
-            .foregroundStyle(Theme.secondary)
-            .frame(minHeight: Theme.Size.tapTarget)
-            .disabled(store.isWorking)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.sm)
         .background(Theme.background)
+    }
+
+    private var finePrint: some View {
+        let links = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: Theme.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.lg))
+        return VStack(spacing: Theme.Spacing.xs) {
+            Text(PaywallConfig.footnote)
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.muted)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            links {
+                Button("Restore") { Task { notice = await store.restore() } }
+                    .frame(minHeight: Theme.Size.tapTarget)
+                Button("Terms") { openURL(AppConfig.termsURL) }
+                    .frame(minHeight: Theme.Size.tapTarget)
+                Button("Privacy") { openURL(AppConfig.privacyURL) }
+                    .frame(minHeight: Theme.Size.tapTarget)
+            }
+            .font(Theme.Typeface.caption.weight(.medium))
+            .foregroundStyle(Theme.secondary)
+            .disabled(store.isWorking)
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private func buy() {

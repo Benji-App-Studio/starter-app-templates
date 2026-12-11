@@ -42,6 +42,7 @@ struct AllPlansView: View {
                     dismiss()
                     onBuy()
                 }
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.sm)
                 .background(Theme.background)

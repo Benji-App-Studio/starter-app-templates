@@ -28,6 +28,7 @@ struct OnboardingView: View {
                     .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipped()
         }
         .background(Theme.background)
         .safeAreaInset(edge: .bottom) { buttons }

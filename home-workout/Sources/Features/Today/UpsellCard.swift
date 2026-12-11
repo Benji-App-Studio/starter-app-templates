@@ -10,6 +10,7 @@ struct UpsellCard: View {
             HStack(spacing: Theme.Spacing.md) {
                 Image(systemName: "lock.open.fill")
                     .font(.title3)
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     .foregroundStyle(Theme.onAccent)
                     .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
                     .background(Theme.accent, in: .circle)

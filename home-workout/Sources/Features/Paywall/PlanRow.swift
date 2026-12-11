@@ -12,14 +12,14 @@ struct PlanRow: View {
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: Theme.Spacing.sm) {
                     CheckMark(isOn: isSelected)
-                    names
+                    names(stacked: false)
                     Spacer(minLength: Theme.Spacing.sm)
-                    price
+                    price(alignment: .trailing)
                 }
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     HStack { CheckMark(isOn: isSelected); Spacer() }
-                    names
-                    price
+                    names(stacked: true)
+                    price(alignment: .leading)
                 }
             }
             .foregroundStyle(Theme.ink)
@@ -36,14 +36,20 @@ struct PlanRow: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
-    private var names: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-            HStack(spacing: Theme.Spacing.xs) {
+    /// Side by side when the row fits; at large sizes the savings badge drops below the name.
+    private func names(stacked: Bool) -> some View {
+        let title = stacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.xs))
+        return VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            title {
                 Text(plan.title).font(Theme.Typeface.headline)
                 if let savingsPercent {
                     Text("Save \(savingsPercent)%")
                         .font(Theme.Typeface.badge)
                         .foregroundStyle(Theme.onAccent)
+                        .lineLimit(1)
+                        .fixedSize()
                         .padding(.horizontal, Theme.Spacing.xs)
                         .padding(.vertical, 2)
                         .background(Theme.accent, in: .capsule)
@@ -55,8 +61,8 @@ struct PlanRow: View {
         }
     }
 
-    private var price: some View {
-        VStack(alignment: .trailing, spacing: 0) {
+    private func price(alignment: HorizontalAlignment) -> some View {
+        VStack(alignment: alignment, spacing: 0) {
             Text(plan.displayPricePerWeek)
                 .font(Theme.Typeface.headline)
                 .monospacedDigit()

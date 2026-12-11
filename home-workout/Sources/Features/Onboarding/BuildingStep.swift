@@ -7,6 +7,7 @@ struct BuildingStep: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var done = 0
+    @ScaledMetric(relativeTo: .title3) private var iconWidth: CGFloat = 32
 
     private var lines: [(symbol: String, text: String)] {
         [
@@ -20,7 +21,7 @@ struct BuildingStep: View {
     var body: some View {
         StepScroll {
             PartnerArt(partner: model.partner, pose: "ready")
-                .frame(height: 220)
+                .artHeight(220)
                 .frame(maxWidth: .infinity)
             StepTitle(title: "Building your plan")
             VStack(alignment: .leading, spacing: Theme.Spacing.md) {
@@ -30,7 +31,7 @@ struct BuildingStep: View {
                         Image(systemName: isDone ? "checkmark.circle.fill" : lines[index].symbol)
                             .font(.title3)
                             .foregroundStyle(isDone ? Theme.accent : Theme.muted)
-                            .frame(width: 32)
+                            .frame(width: iconWidth)
                             .contentTransition(.symbolEffect(.replace))
                         Text(lines[index].text)
                             .font(Theme.Typeface.body)

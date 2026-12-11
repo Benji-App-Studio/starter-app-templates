@@ -40,6 +40,7 @@ struct StreakCard: View {
                 Button(action: onInfo) {
                     Image(systemName: "info.circle")
                         .font(.body.weight(.semibold))
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                         .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                 }
                 .accessibilityLabel("How hearts work")

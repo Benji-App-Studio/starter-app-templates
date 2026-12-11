@@ -33,7 +33,7 @@ struct PlansView: View {
                         .buttonStyle(PressStyle())
                     }
                 } header: {
-                    Text("Plans")
+                    Text("Four-week plans")
                 } footer: {
                     Text(model.entitled ? "Switching plans starts the new one today." : "Plans are part of Rally Pro. The Classic Seven is always free.")
                 }

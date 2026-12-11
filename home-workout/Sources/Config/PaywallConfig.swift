@@ -44,8 +44,8 @@ enum PaywallConfig {
         Benefit(symbol: "repeat", text: "Two and three round workouts"),
     ]
     static let plans: [PlanConfig] = [
-        PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 4.99),
         PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 39.99, trialDays: 7),
+        PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 4.99),
     ]
     static let defaultPlan: PlanID = .yearly
     static let footnote = "Renews automatically until you cancel in your App Store settings. Cancel anytime."
