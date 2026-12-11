@@ -6,7 +6,10 @@ import SwiftUI
 @Observable
 final class PurchaseStore {
     private(set) var plans: [Plan] = []
-    private(set) var isWorking = false
+    private(set) var isPurchasing = false
+    private(set) var isRestoring = false
+    /// Either a purchase or a restore is running; both buttons wait.
+    var isWorking: Bool { isPurchasing || isRestoring }
     /// True while plans are being fetched; the paywall shows placeholder rows instead of jumping.
     private(set) var isLoadingPlans = false
     /// True when the store could not be reached; the paywall offers a retry.
@@ -15,8 +18,11 @@ final class PurchaseStore {
     private let service: any PurchaseService
     private weak var model: AppModel?
 
-    var showsDashboardPaywall: Bool {
-        service.supportsDashboardPaywall && PaywallConfig.style == .revenueCat
+    /// The entitlement as the app last heard it; true right after a purchase that went through.
+    var isEntitledNow: Bool { model?.entitled ?? false }
+
+    func plan(_ id: PlanID) -> Plan? {
+        plans.first { $0.id == id }
     }
 
     init(service: any PurchaseService) {
@@ -48,8 +54,8 @@ final class PurchaseStore {
 
     /// Returns an error message to show, or nil when it worked or the person cancelled.
     func purchase(_ planID: PlanID) async -> String? {
-        isWorking = true
-        defer { isWorking = false }
+        isPurchasing = true
+        defer { isPurchasing = false }
         do {
             if try await service.purchase(planID) {
                 model?.entitled = true
@@ -62,8 +68,8 @@ final class PurchaseStore {
 
     /// Describes the outcome for an alert.
     func restore() async -> Notice {
-        isWorking = true
-        defer { isWorking = false }
+        isRestoring = true
+        defer { isRestoring = false }
         do {
             let active = try await service.restore()
             model?.entitled = active

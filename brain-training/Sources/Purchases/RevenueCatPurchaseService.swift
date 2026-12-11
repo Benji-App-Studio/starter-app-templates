@@ -2,8 +2,8 @@
 import Foundation
 import RevenueCat
 
-/// The only file that talks to RevenueCat. Entitlement `pro`, the default offering,
-/// packages `$rc_weekly` and `$rc_annual` (see `PaywallConfig`).
+/// The only file that talks to RevenueCat. Entitlement `pro`, the current offering, packages
+/// `$rc_weekly`, `$rc_three_month`, `$rc_six_month` and `$rc_annual` (see `PaywallConfig`).
 final class RevenueCatPurchaseService: PurchaseService {
     private let apiKey: String
     private var listener: Task<Void, Never>?
@@ -11,8 +11,6 @@ final class RevenueCatPurchaseService: PurchaseService {
     init(apiKey: String) {
         self.apiKey = apiKey
     }
-
-    var supportsDashboardPaywall: Bool { true }
 
     func configure(onChange: @escaping (Bool) -> Void) {
         #if DEBUG
@@ -41,9 +39,10 @@ final class RevenueCatPurchaseService: PurchaseService {
                 title: config.title,
                 displayPrice: product.localizedPriceString,
                 price: product.price,
-                period: config.period,
-                trialDays: product.introductoryDiscount.flatMap(Self.trialDays),
-                currencyCode: product.currencyCode ?? "USD"
+                days: config.days,
+                badge: config.badge,
+                currencyCode: product.currencyCode ?? "USD",
+                trialDays: Self.trialDays(product.introductoryDiscount)
             )
         }
     }
@@ -63,20 +62,21 @@ final class RevenueCatPurchaseService: PurchaseService {
         Self.isEntitled(try await Purchases.shared.restorePurchases())
     }
 
-    private static func isEntitled(_ info: CustomerInfo) -> Bool {
-        info.entitlements.active[AppConfig.entitlementID] != nil
+    /// Free days in the store's introductory offer, 0 when the offer is paid or missing.
+    private static func trialDays(_ discount: StoreProductDiscount?) -> Int {
+        guard let discount, discount.paymentMode == .freeTrial else { return 0 }
+        let period = discount.subscriptionPeriod
+        let unitDays = switch period.unit {
+        case .day: 1
+        case .week: 7
+        case .month: 30
+        case .year: 365
+        }
+        return period.value * unitDays * discount.numberOfPeriods
     }
 
-    private static func trialDays(_ discount: StoreProductDiscount) -> Int? {
-        guard discount.paymentMode == .freeTrial else { return nil }
-        let period = discount.subscriptionPeriod
-        switch period.unit {
-        case .day: return period.value
-        case .week: return period.value * 7
-        case .month: return period.value * 30
-        case .year: return period.value * 365
-        @unknown default: return nil
-        }
+    private static func isEntitled(_ info: CustomerInfo) -> Bool {
+        info.entitlements.active[AppConfig.entitlementID] != nil
     }
 
     enum PurchaseError: LocalizedError {

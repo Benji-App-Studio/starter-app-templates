@@ -7,8 +7,6 @@ final class MockPurchaseService: PurchaseService {
     private let key = "mock.entitled"
     private var onChange: (Bool) -> Void = { _ in }
 
-    var supportsDashboardPaywall: Bool { false }
-
     func configure(onChange: @escaping (Bool) -> Void) {
         self.onChange = onChange
     }
@@ -25,9 +23,10 @@ final class MockPurchaseService: PurchaseService {
                 title: config.title,
                 displayPrice: config.mockPrice.formatted(.currency(code: currency)),
                 price: config.mockPrice,
-                period: config.period,
-                trialDays: config.trialDays,
-                currencyCode: currency
+                days: config.days,
+                badge: config.badge,
+                currencyCode: currency,
+                trialDays: config.mockTrialDays
             )
         }
     }

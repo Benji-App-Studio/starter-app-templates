@@ -1,32 +1,42 @@
 import SwiftUI
 
-/// One easing family and three durations for the whole app. No bounce: motion answers an action
-/// and settles, it never wobbles.
+/// One motion family: `.smooth` with no overshoot, 150–350 ms. Every animation in the app reads a
+/// token here. With Reduce Motion on, movement turns into a crossfade and loops stop.
 enum Motion {
-    /// Root changes: onboarding to paywall to app.
-    static let screen = Animation.smooth(duration: 0.45)
-    /// Content changing in place, like the next onboarding question.
-    static let step = Animation.smooth(duration: 0.34)
-    /// Selection and press feedback.
-    static let quick = Animation.smooth(duration: 0.18)
+    /// Root changes (onboarding, paywall, app), onboarding steps, game phases.
+    static let screen = Animation.smooth(duration: 0.35)
+    /// A selection, a toggle, a tab or chip changing state.
+    static let quick = Animation.smooth(duration: 0.2)
+    /// Press feedback on buttons and cards.
+    static let press = Animation.smooth(duration: 0.15)
+    /// A value moving: a progress bar, a gauge, the score.
+    static let value = Animation.smooth(duration: 0.35)
+    /// Clock and countdown digits.
+    static let tick = Animation.smooth(duration: 0.25)
+    /// The green or red flash after an answer.
+    static let feedback = Animation.smooth(duration: 0.18)
+    /// Rings and the radar drawing in once.
+    static let draw = Animation.smooth(duration: 0.9)
+    /// Pip's idle breath on the welcome page, one way; it reverses, so a full breath is twice this.
+    static let breath = Animation.smooth(duration: 2.8)
+    static let breathScale: CGFloat = 1.025
+    /// How far new content rises while it fades in.
+    static let rise: CGFloat = 12
+    /// How far the "+10" floats up after a correct answer.
+    static let pop: CGFloat = 16
 
-    /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
         reduceMotion
             ? .opacity
-            : .asymmetric(
-                insertion: .opacity.combined(with: .offset(y: 10)),
-                removal: .opacity
-            )
+            : .asymmetric(insertion: .opacity.combined(with: .offset(y: rise)), removal: .opacity)
     }
-}
 
-/// A press response: a slight dim and scale-down, no spring overshoot.
-struct PressStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .opacity(configuration.isPressed ? 0.85 : 1)
-            .animation(Motion.quick, value: configuration.isPressed)
+    /// The achievement banner slides down from the top; with Reduce Motion it fades.
+    static func bannerTransition(reduceMotion: Bool) -> AnyTransition {
+        reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity)
+    }
+
+    static func animation(_ animation: Animation, reduceMotion: Bool) -> Animation? {
+        reduceMotion ? nil : animation
     }
 }
