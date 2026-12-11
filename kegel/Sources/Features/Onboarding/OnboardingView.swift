@@ -20,7 +20,6 @@ struct OnboardingView: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .animation(Motion.screen, value: step)
-        .sensoryFeedback(.impact(weight: .light), trigger: step)
     }
 
     private var topBar: some View {

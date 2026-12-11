@@ -5,6 +5,7 @@ struct LessonsStep: View {
     let onContinue: () -> Void
 
     @State private var page = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let lessons = OnboardingConfig.lessons
 
     var body: some View {
@@ -27,7 +28,7 @@ struct LessonsStep: View {
             PageDots(count: lessons.count, current: page)
             PrimaryButton(title: page < lessons.count - 1 ? "Next" : "Continue") {
                 if page < lessons.count - 1 {
-                    withAnimation(Motion.screen) { page += 1 }
+                    withAnimation(Motion.animation(Motion.screen, reduceMotion: reduceMotion)) { page += 1 }
                 } else {
                     onContinue()
                 }

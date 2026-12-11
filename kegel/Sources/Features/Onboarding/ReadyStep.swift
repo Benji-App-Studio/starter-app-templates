@@ -36,7 +36,7 @@ struct ReadyStep: View {
                 .foregroundStyle(Theme.faint)
         }
         .onAppear {
-            withAnimation(Motion.animation(Motion.draw, reduceMotion: reduceMotion)?.delay(0.3)) { drawn = true }
+            withAnimation(Motion.animation(Motion.draw, reduceMotion: reduceMotion)?.delay(Motion.drawDelay)) { drawn = true }
         }
         .sensoryFeedback(.success, trigger: drawn)
     }

@@ -16,7 +16,7 @@ struct SessionCompleteView: View {
         StepScaffold(buttonTitle: "Done", onButton: onDone) {
             ArtPlate(name: routine.kind == .breathing ? "artBreath" : (routine.kind == .fitness ? "artFitness" : "artAfter"),
                      height: Theme.Size.heroArt)
-                .scaleEffect(shown || reduceMotion ? 1 : 0.96)
+                .scaleEffect(shown || reduceMotion ? 1 : Motion.arrivalScale)
                 .opacity(shown ? 1 : 0)
             StepHeader(title: "Session complete", subtitle: "\(routine.title) is in the book. Nice work.")
             HStack(spacing: Theme.Spacing.sm) {
@@ -32,7 +32,7 @@ struct SessionCompleteView: View {
     }
 
     private func save() {
-        withAnimation(Motion.animation(Motion.screen, reduceMotion: reduceMotion) ?? .linear(duration: 0)) { shown = true }
+        withAnimation(Motion.animation(Motion.screen, reduceMotion: reduceMotion)) { shown = true }
         guard !saved else { return }
         context.insert(SessionRecord(kind: routine.kind, slot: routine.slot, title: routine.title,
                                      seconds: seconds, reps: routine.reps, level: routine.level))

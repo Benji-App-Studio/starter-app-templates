@@ -67,7 +67,7 @@ struct BuildingStep: View {
             if Task.isCancelled { return }
             percent += 1
         }
-        try? await Task.sleep(for: .milliseconds(600))
+        try? await Task.sleep(for: Motion.loaderHold)
         if !Task.isCancelled { onDone() }
     }
 }

@@ -4,11 +4,12 @@ import SwiftUI
 struct FAQRow: View {
     let item: FAQItem
     @State private var isOpen = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             Button {
-                withAnimation(Motion.quick) { isOpen.toggle() }
+                withAnimation(Motion.animation(Motion.quick, reduceMotion: reduceMotion)) { isOpen.toggle() }
             } label: {
                 HStack(alignment: .top, spacing: Theme.Spacing.sm) {
                     Text(item.question)

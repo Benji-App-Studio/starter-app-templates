@@ -84,7 +84,7 @@ floor moves with 15 s rests; breathing is eight slow belly breaths with a longer
 
 ## Design
 
-A forge at night: near-black page `#0B0D10` (light: warm stone `#F4F1EC`), charcoal cards, ember accent
+A forge at night: the app starts dark (Settings › Theme offers Light and System). Near-black page `#0B0D10` (light: warm stone `#F4F1EC`), charcoal cards, ember accent
 `#FF6A2B` (light `#C8441B`), steel blue for release, green for done, gold for premium. SF Pro with rounded
 digits for timers and numbers; all Dynamic Type, with dense rows capped where they would break. Art sits on
 a fixed dark plinth so the bronze reads the same in light and dark. One motion family (`.smooth`, no

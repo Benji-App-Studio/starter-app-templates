@@ -6,6 +6,7 @@ struct GuideView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @State private var page = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let pages: [(art: String, title: String, body: String)] = [
         ("artArm", "1. Find the muscle",
@@ -35,7 +36,7 @@ struct GuideView: View {
             PageDots(count: pages.count, current: page)
             PrimaryButton(title: page < pages.count - 1 ? "Next" : "Got it") {
                 if page < pages.count - 1 {
-                    withAnimation(Motion.screen) { page += 1 }
+                    withAnimation(Motion.animation(Motion.screen, reduceMotion: reduceMotion)) { page += 1 }
                 } else {
                     StepMarker.mark(.guide, in: context)
                     dismiss()

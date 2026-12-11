@@ -57,7 +57,7 @@ struct JourneyChart: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Illustrative chart: pelvic floor strength rising from low in week 1 to high by week 12 with regular training.")
         .onAppear {
-            withAnimation(Motion.animation(Motion.draw, reduceMotion: reduceMotion)?.delay(0.2)) { drawn = true }
+            withAnimation(Motion.animation(Motion.draw, reduceMotion: reduceMotion)?.delay(Motion.drawDelay)) { drawn = true }
         }
     }
 

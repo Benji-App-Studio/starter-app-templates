@@ -30,6 +30,16 @@ enum Motion {
     static let pulseSqueezed: CGFloat = 0.62
     /// The longest the pulse takes to close or open, whatever the hold length.
     static let pulseTravel: Double = 1.2
+    /// Time passing: the player's overall bar moves at the clock's own pace.
+    static let clock = Animation.linear(duration: 1)
+    /// How long before a chart or the before/after bars start drawing, so the page settles first.
+    static let drawDelay: Double = 0.25
+    /// The soft paywall's X waits this long before it fades in.
+    static let closeDelay: Duration = .seconds(1.5)
+    /// The plan loader rests on 100% this long before the result.
+    static let loaderHold: Duration = .milliseconds(600)
+    /// Where arriving art starts before it settles to full size.
+    static let arrivalScale: CGFloat = 0.96
 
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
         reduceMotion

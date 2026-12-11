@@ -112,7 +112,7 @@ struct PlayerView: View {
             }
             ProgressView(value: engine.totalProgress)
                 .tint(Theme.accent)
-                .motion(.linear(duration: 1), value: engine.totalProgress)
+                .motion(Motion.clock, value: engine.totalProgress)
         }
         .dynamicTypeSize(...Theme.denseTypeLimit)
     }

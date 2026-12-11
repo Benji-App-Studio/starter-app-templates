@@ -22,7 +22,7 @@ struct WeekdayPicker: View {
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
                         .background(isOn ? Theme.accent : Theme.well, in: .circle)
                         .contentShape(.rect)
-                        .animation(Motion.quick, value: isOn)
+                        .motion(Motion.quick, value: isOn)
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityLabel(Calendar.current.weekdaySymbols[day - 1])

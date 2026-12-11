@@ -45,7 +45,7 @@ struct PlansView: View {
         .sensoryFeedback(.selection, trigger: selected)
         .sensoryFeedback(.success, trigger: model.entitled) { _, new in new }
         .task {
-            try? await Task.sleep(for: .seconds(1.5))
+            try? await Task.sleep(for: Motion.closeDelay)
             withAnimation(Motion.animation(Motion.screen, reduceMotion: reduceMotion)) { showsClose = true }
         }
     }

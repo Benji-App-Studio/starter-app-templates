@@ -32,7 +32,7 @@ struct LearnTab: View {
                             }
                         }
                     }
-                    .animation(Motion.quick, value: category)
+                    .motion(Motion.quick, value: category)
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                         Text("Questions")
                             .font(Theme.Typeface.title2)
