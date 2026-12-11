@@ -126,8 +126,10 @@ struct RollView: View {
 
     @ViewBuilder
     private func cell(_ item: RollItem) -> some View {
-        let thumb = StoredImage(url: RollFiles.thumbnail(item.id), version: item.recipeData)
-            .aspectRatio(1, contentMode: .fill)
+        // A clear square sets the cell's size; the photo fills it and is cropped to it.
+        let thumb = Color.clear
+            .aspectRatio(1, contentMode: .fit)
+            .overlay { StoredImage(url: RollFiles.thumbnail(item.id), version: item.recipeData) }
             .clipped()
             .contentShape(.rect)
         if isSelecting {

@@ -102,7 +102,8 @@ private struct CollagePreview: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let width = min(proxy.size.width, proxy.size.height * CollageLayout.aspect)
+            // Leave room so the tilted sheet's corners and shadow stay inside the art area.
+            let width = min(proxy.size.width * 0.92, (proxy.size.height - Theme.Spacing.xl) * CollageLayout.aspect)
             CollageCanvas(layout: .trio, images: images, paper: .cream, caption: "Summer, mostly",
                           size: CGSize(width: width, height: width / CollageLayout.aspect))
                 .shadow(color: .black.opacity(0.18), radius: 12, y: 6)
@@ -132,30 +133,35 @@ struct BeforeAfter: View {
 
     var body: some View {
         ZStack {
-            RenderedPhoto(source: source, recipe: before, maxPixel: 1000, contentMode: .fit)
+            labelled(RenderedPhoto(source: source, recipe: before, maxPixel: 1000, contentMode: .fit, takesPrintShape: true),
+                     "Original")
             if showsAfter && !peeking {
-                RenderedPhoto(source: source, recipe: after, maxPixel: 1000, contentMode: .fit)
+                labelled(RenderedPhoto(source: source, recipe: after, maxPixel: 1000, contentMode: .fit, takesPrintShape: true),
+                         FilmCatalog.preset(after.presetID).name)
                     .transition(.opacity)
             }
         }
-        .background(Theme.background)
-        .clipShape(.rect(cornerRadius: Theme.Radius.print))
-        .shadow(color: .black.opacity(0.15), radius: 10, y: 6)
-        .overlay(alignment: .topLeading) {
-            Text(showsAfter && !peeking ? FilmCatalog.preset(after.presetID).name : "Original")
-                .font(Theme.Typeface.label)
-                .foregroundStyle(.white)
-                .padding(.horizontal, Theme.Spacing.sm)
-                .padding(.vertical, Theme.Spacing.xxs)
-                .background(.black.opacity(0.5), in: .capsule)
-                .padding(Theme.Spacing.sm)
-                .contentTransition(.opacity)
-        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .animation(reduceMotion ? Motion.quick : Motion.develop, value: showsAfter)
         .animation(Motion.quick, value: peeking)
+        .contentShape(.rect)
         .onLongPressGesture(minimumDuration: 0.12, perform: {}, onPressingChanged: { peeking = showsAfter && $0 })
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(showsAfter ? "Photo with \(FilmCatalog.preset(after.presetID).name)" : "Original photo")
         .task { source = SampleLibrary.source(sample) }
+    }
+
+    private func labelled(_ photo: RenderedPhoto, _ label: String) -> some View {
+        photo
+            .shadow(color: .black.opacity(0.15), radius: 10, y: 6)
+            .overlay(alignment: .topLeading) {
+                Text(label)
+                    .font(Theme.Typeface.label)
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, Theme.Spacing.sm)
+                    .padding(.vertical, Theme.Spacing.xxs)
+                    .background(.black.opacity(0.5), in: .capsule)
+                    .padding(Theme.Spacing.sm)
+            }
     }
 }

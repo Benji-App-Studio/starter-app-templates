@@ -7,12 +7,15 @@ struct RenderedPhoto: View {
     let recipe: EditRecipe
     var maxPixel: CGFloat = 900
     var contentMode: ContentMode = .fill
+    /// When true the view takes the rendered print's own shape (a border changes it) and shows
+    /// nothing until the first render, instead of a grey placeholder filling the frame.
+    var takesPrintShape = false
 
     @State private var image: RenderedImage?
 
     var body: some View {
         ZStack {
-            Theme.raised
+            if !takesPrintShape { Theme.raised }
             if let image {
                 Image(decorative: image.cgImage, scale: 1)
                     .resizable()
