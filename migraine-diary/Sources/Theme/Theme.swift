@@ -1,0 +1,129 @@
+import SwiftUI
+
+/// The only place colours, spacing, radii, sizes and type are defined. Dark is designed first: a
+/// dim teal room that is easy on sore eyes. Deep teal page, slightly lifted cards, one teal accent
+/// for every action, warm apricot for Plus and for an attack that is still going. The pain scale
+/// keeps its own green-to-red ramp. Light keeps the same roles on warm cream paper.
+enum Theme {
+    /// Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK). Buttons, selections, the log button.
+    static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
+    /// Text and symbols on the accent.
+    static let onAccent = Color(light: 0xFFFFFF, dark: 0x06201C)
+    /// A wash of the accent behind selected tiles and chips.
+    static let accentSoft = Color(light: 0xDCEFE9, dark: 0x173A35)
+    /// Plus, stars, and an attack that is still going.
+    static let warm = Color(light: 0xB45530, dark: 0xF2A07B)
+    static let warmSoft = Color(light: 0xFBE7DC, dark: 0x3A2419)
+    static let onWarm = Color(light: 0xFFFFFF, dark: 0x2A1208)
+    /// "Helped".
+    static let positive = Color(light: 0x2C7A4B, dark: 0x6FD39A)
+    static let positiveSoft = Color(light: 0xDDF0E4, dark: 0x16301F)
+    /// Delete and "didn't help".
+    static let negative = Color(light: 0xB83A2E, dark: 0xFF7A6B)
+    static let negativeSoft = Color(light: 0xF7DEDA, dark: 0x3A1C18)
+
+    /// The soft plate behind spot illustrations, the same in both appearances so the art reads.
+    static let stage = Color(light: 0xE4F1EC, dark: 0x1C3532)
+    static let background = Color(light: 0xF6F1EA, dark: 0x0E1B1A)
+    static let surface = Color(light: 0xFFFFFF, dark: 0x172826)
+    /// Fields, chips, icon wells and the inside of cards.
+    static let well = Color(light: 0xEEE7DD, dark: 0x203533)
+    static let ink = Color(light: 0x13201F, dark: 0xEEF3F0)
+    static let muted = Color(light: 0x53605D, dark: 0xA2B4AF)
+    static let faint = Color(light: 0x7F8A87, dark: 0x6E817D)
+    static let track = Color(light: 0xE4DCD1, dark: 0x27403C)
+    static let hairline = Color(light: 0xE0D8CC, dark: 0x27403C)
+    /// Dimmed backdrop behind dialogs drawn over a full-screen page.
+    static let scrim = Color.black.opacity(0.55)
+
+    /// The pain scale, 0 (none) to 10 (worst): green through yellow and orange to red. Used on the
+    /// scale, the calendar and the charts, always next to the number so colour is never alone.
+    static func pain(_ level: Int) -> Color {
+        let clamped = Double(min(max(level, 0), 10))
+        return Color(hue: (0.36 - clamped * 0.036), saturation: 0.62, brightness: 0.86)
+    }
+
+    /// Ink on a pain colour: dark on the light middle of the ramp, light on the deep red end.
+    static func onPain(_ level: Int) -> Color {
+        level >= 8 ? Color(white: 1) : Color(white: 0.08)
+    }
+
+    nonisolated enum Spacing {
+        static let xxs: CGFloat = 4
+        static let xs: CGFloat = 8
+        static let sm: CGFloat = 12
+        static let md: CGFloat = 16
+        static let lg: CGFloat = 20
+        static let xl: CGFloat = 24
+        static let section: CGFloat = 32
+        static let gutter: CGFloat = 20
+    }
+
+    enum Radius {
+        static let small: CGFloat = 10
+        static let row: CGFloat = 14
+        static let card: CGFloat = 22
+    }
+
+    nonisolated enum Stroke {
+        static let hairline: CGFloat = 1
+        static let selected: CGFloat = 2
+        static let head: CGFloat = 2.5
+    }
+
+    /// The largest text size for chrome drawn inside a fixed shape (day cells, the tab bar, grid
+    /// tiles) and for pinned bottom bars. Everything else grows freely.
+    static let denseTypeLimit = DynamicTypeSize.accessibility1
+
+    enum Size {
+        static let primaryButton: CGFloat = 56
+        static let tapTarget: CGFloat = 44
+        static let icon: CGFloat = 24
+        static let iconWell: CGFloat = 40
+        static let progressBar: CGFloat = 6
+        static let heroArt: CGFloat = 240
+        static let stepArt: CGFloat = 200
+        static let smallArt: CGFloat = 112
+        static let cover: CGFloat = 150
+        static let dayCell: CGFloat = 40
+        static let chart: CGFloat = 170
+        static let tile: CGFloat = 96
+        static let tileIcon: CGFloat = 26
+        static let logButton: CGFloat = 64
+        static let tabBar: CGFloat = 64
+        static let painRow: CGFloat = 46
+        static let face: CGFloat = 132
+        static let head: CGFloat = 300
+        static let thumb: CGFloat = 64
+        static let dot: CGFloat = 8
+    }
+
+    /// SF Rounded for headlines and numbers, so the app ships no font files and reads soft.
+    /// Every style scales with Dynamic Type.
+    enum Typeface {
+        static let display = Font.system(.largeTitle, design: .rounded).weight(.bold)
+        static let title = Font.system(.title, design: .rounded).weight(.bold)
+        static let title2 = Font.system(.title2, design: .rounded).weight(.bold)
+        static let title3 = Font.system(.title3, design: .rounded).weight(.semibold)
+        static let headline = Font.system(.headline, design: .rounded)
+        static let body = Font.system(.body)
+        static let callout = Font.system(.callout)
+        static let caption = Font.system(.footnote)
+        static let small = Font.system(.caption)
+        static let badge = Font.system(.caption, design: .rounded).weight(.bold)
+        static let stat = Font.system(.title, design: .rounded).weight(.bold)
+        /// The pain number beside the face.
+        static let painNumber = Font.system(size: 56, weight: .bold, design: .rounded)
+    }
+
+    /// Press feedback: every tappable card and button dims and settles a little.
+    enum Press {
+        static let scale: CGFloat = 0.97
+        static let opacity: Double = 0.85
+    }
+
+    /// Disabled controls keep their shape and drop to this opacity.
+    static let disabledOpacity: Double = 0.4
+    /// Unpicked tiles once the goal limit is reached.
+    static let dimmedOpacity: Double = 0.45
+}
