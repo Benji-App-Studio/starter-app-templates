@@ -1,16 +1,31 @@
 import SwiftUI
 
-/// The only place colors, spacing, radii and type are defined. Light and dark are designed together.
-enum Theme {
+/// The only place colors, spacing, radii and type are defined. Grainbox is a photo lab: warm print
+/// paper in light mode, the darkroom in dark mode, and one tomato-red accent used rarely. The camera
+/// and editor are always the darkroom, whatever the appearance.
+nonisolated enum Theme {
     /// Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK).
     static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
-    static let onAccent = Color(light: 0xFFFFFF, dark: 0x0E1A16)
-    static let background = Color(light: 0xF5F5F2, dark: 0x111312)
-    static let surface = Color(light: 0xFFFFFF, dark: 0x1B1E1C)
-    static let ink = Color(light: 0x161A18, dark: 0xECEFEC)
-    static let secondary = Color(light: 0x5C625F, dark: 0xA4ABA7)
-    static let muted = Color(light: 0x8C928F, dark: 0x737A76)
-    static let hairline = Color(light: 0x161A18, dark: 0xECEFEC).opacity(0.09)
+    static let onAccent = Color(light: 0xFFFFFF, dark: 0x1B0E09)
+    static let background = Color(light: 0xF4F1EB, dark: 0x121110)
+    static let surface = Color(light: 0xFFFFFF, dark: 0x1C1A18)
+    static let raised = Color(light: 0xE9E5DC, dark: 0x282522)
+    static let ink = Color(light: 0x1B1916, dark: 0xF1EDE6)
+    static let secondary = Color(light: 0x5E5A53, dark: 0xA8A29A)
+    static let muted = Color(light: 0x8E8980, dark: 0x7A746C)
+    static let hairline = Color(light: 0x1B1916, dark: 0xF1EDE6).opacity(0.1)
+    /// Gold for the Pro mark on locked films and tools.
+    static let pro = Color(light: 0xB7862A, dark: 0xE3B45A)
+
+    /// The darkroom: camera, editor and collage canvas chrome. Fixed, not adaptive.
+    enum Darkroom {
+        static let background = Color(red: 0.055, green: 0.051, blue: 0.047)
+        static let panel = Color(red: 0.11, green: 0.10, blue: 0.094)
+        static let control = Color(red: 0.18, green: 0.17, blue: 0.16)
+        static let ink = Color(red: 0.95, green: 0.93, blue: 0.90)
+        static let secondary = Color(red: 0.66, green: 0.63, blue: 0.60)
+        static let accent = Color(red: 1.0, green: 0.48, blue: 0.32)
+    }
 
     enum Spacing {
         static let xxs: CGFloat = 4
@@ -25,28 +40,37 @@ enum Theme {
     }
 
     enum Radius {
+        static let chip: CGFloat = 8
         static let control: CGFloat = 12
         static let card: CGFloat = 20
+        /// Prints are nearly square-cornered, like paper.
+        static let print: CGFloat = 4
     }
 
     enum Size {
         /// Height of the primary button. Never changes between screens.
         static let primaryButton: CGFloat = 54
+        static let shutter: CGFloat = 76
+        static let tap: CGFloat = 44
+        static let filmThumb: CGFloat = 64
     }
 
     enum Typeface {
-        static let display = Font.system(.largeTitle, design: .default, weight: .semibold)
-        static let title = Font.system(.title2, design: .default, weight: .semibold)
+        /// New York for titles: the voice of a photo lab's handwritten envelope.
+        static let display = Font.system(.largeTitle, design: .serif, weight: .semibold)
+        static let title = Font.system(.title2, design: .serif, weight: .semibold)
+        static let sectionTitle = Font.system(.title3, design: .serif, weight: .semibold)
         static let headline = Font.system(.headline)
         static let body = Font.system(.body)
         static let callout = Font.system(.callout)
         static let caption = Font.system(.footnote)
+        static let label = Font.system(.caption, weight: .medium)
     }
 }
 
 extension Color {
     /// A color that follows the light/dark appearance. Hex values as 0xRRGGBB.
-    init(light: UInt32, dark: UInt32) {
+    nonisolated init(light: UInt32, dark: UInt32) {
         self.init(uiColor: UIColor { @Sendable traits in
             UIColor(rgb: traits.userInterfaceStyle == .dark ? dark : light)
         })

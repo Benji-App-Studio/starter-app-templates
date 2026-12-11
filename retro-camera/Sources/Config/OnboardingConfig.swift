@@ -1,65 +1,85 @@
 import Foundation
 
-struct OnboardingOption: Identifiable, Hashable {
-    let id: String
-    let label: String
-    var symbol: String?
-}
+/// The seven onboarding steps, in the reference's order: four that show what the app does, then
+/// three where the person tries a film, a border and the throwaway look on one of our photos.
+/// Edit the copy here; the art for each step lives in `OnboardingArt`.
+enum OnboardingStep: Int, CaseIterable, Identifiable {
+    case simple, films, cameras, collage, tryFilm, tryFrame, tryPocket
 
-struct OnboardingQuestion: Hashable {
-    /// Key the answer is stored under in `AppModel.answers`.
-    let id: String
-    let options: [OnboardingOption]
-}
+    var id: Int { rawValue }
 
-struct OnboardingStep: Identifiable, Hashable {
-    let id: String
-    let title: String
-    let body: String
-    /// SF Symbol shown in the visual slot.
-    let symbol: String
-    /// Single-choice question. The button stays disabled until an option is picked.
-    var question: OnboardingQuestion?
-}
+    var title: String {
+        switch self {
+        case .simple: "Photo editing, kept simple"
+        case .films: "A film for every mood"
+        case .cameras: "Shoot, develop, done"
+        case .collage: "Collages in a minute"
+        case .tryFilm: "That warm film look"
+        case .tryFrame: "Give it a print border"
+        case .tryPocket: "The throwaway camera feel"
+        }
+    }
 
-/// The onboarding flow: welcome, two questions, closing. A niche edits this list; the
-/// last step's button says "Get started" and finishes onboarding.
-enum OnboardingConfig {
-    static let steps: [OnboardingStep] = [
-        OnboardingStep(
-            id: "welcome",
-            title: "Welcome to \(AppConfig.name)",
-            body: "Two quick questions so the app fits the way you want to use it.",
-            symbol: "hand.wave"
-        ),
-        OnboardingStep(
-            id: "goal",
-            title: "What brings you here?",
-            body: "Pick the one that matters most right now.",
-            symbol: "flag",
-            question: OnboardingQuestion(id: "goal", options: [
-                OnboardingOption(id: "start", label: "Start something new", symbol: "sparkle"),
-                OnboardingOption(id: "track", label: "Keep track of my progress", symbol: "chart.line.uptrend.xyaxis"),
-                OnboardingOption(id: "learn", label: "Learn as I go", symbol: "book"),
-                OnboardingOption(id: "curious", label: "Just looking around", symbol: "eye"),
-            ])
-        ),
-        OnboardingStep(
-            id: "frequency",
-            title: "How often will you use it?",
-            body: "This sets a realistic starting pace. You can change it later.",
-            symbol: "calendar",
-            question: OnboardingQuestion(id: "frequency", options: [
-                OnboardingOption(id: "daily", label: "Every day", symbol: "sun.max"),
-                OnboardingOption(id: "few", label: "A few times a week", symbol: "calendar.badge.clock"),
-                OnboardingOption(id: "weekly", label: "Once a week", symbol: "calendar"),
-            ])
-        ),
-        OnboardingStep(
-            id: "ready",
-            title: "You are set",
-            body: "Your answers are saved. Next, pick a plan and start.",
-            symbol: "checkmark.circle"
-        ),
-    ]
+    var line: String {
+        switch self {
+        case .simple: "Twelve films, light leaks, dust and print borders. Everything stays on your phone."
+        case .films: "Warm, cool, faded or black and white. Each one is tuned by hand."
+        case .cameras: "Pick a camera, press the shutter. The film develops the moment you shoot."
+        case .collage: "Drop photos into a template, add a paper colour and a line of text."
+        case .tryFilm: "This is the photo as it came out of the phone."
+        case .tryFrame: "Square crop, cream border, room to write underneath."
+        case .tryPocket: "Hard flash, punchy colour, a little grain."
+        }
+    }
+
+    /// The title after the person has tried it.
+    var triedTitle: String? {
+        switch self {
+        case .tryFilm: "That is Honey 200"
+        case .tryFrame: "Ready for the fridge door"
+        case .tryPocket: "Ready when you are"
+        default: nil
+        }
+    }
+
+    var triedBody: String? {
+        switch self {
+        case .tryFilm: "Same photo, warmer skin and soft gold light. Hold the photo to compare."
+        case .tryFrame: "Every camera has its own border. You can change it in the editor."
+        case .tryPocket: "Your roll is empty and waiting."
+        default: nil
+        }
+    }
+
+    /// The label of the try button, when this step has one.
+    var tryLabel: String? {
+        switch self {
+        case .tryFilm: "Try Honey 200"
+        case .tryFrame: "Try the instant border"
+        case .tryPocket: "Try Pocket Flash"
+        default: nil
+        }
+    }
+
+    var sample: String {
+        switch self {
+        case .tryFilm: "sample-car"
+        case .tryFrame: "sample-dog"
+        case .tryPocket: "sample-tram"
+        default: "sample-seaside"
+        }
+    }
+
+    var recipe: EditRecipe {
+        switch self {
+        case .tryFrame: EditRecipe(presetID: "milkglass", frame: .instant, crop: .square)
+        case .tryPocket: EditRecipe(presetID: "pocketflash", crop: .fourFive)
+        default: EditRecipe(presetID: "honey200", crop: .fourFive)
+        }
+    }
+
+    /// The untouched photo in the same shape, so before and after line up.
+    var beforeRecipe: EditRecipe {
+        EditRecipe(presetID: FilmCatalog.original.id, crop: recipe.crop)
+    }
 }

@@ -1,14 +1,18 @@
 import SwiftUI
 
-/// One easing family and three durations for the whole app. No bounce: motion answers an action
-/// and settles, it never wobbles.
+/// One easing family (`.smooth`, no overshoot) and a calm darkroom tempo. Motion answers an action and
+/// settles. Under Reduce Motion, movement becomes a crossfade and the develop fade is instant.
 enum Motion {
     /// Root changes: onboarding to paywall to app.
     static let screen = Animation.smooth(duration: 0.45)
-    /// Content changing in place, like the next onboarding question.
-    static let step = Animation.smooth(duration: 0.34)
+    /// Content changing in place: the next onboarding step, a tool panel.
+    static let step = Animation.smooth(duration: 0.32)
     /// Selection and press feedback.
     static let quick = Animation.smooth(duration: 0.18)
+    /// A new print appears the way a photo develops: from blank paper to the picture.
+    static let develop = Animation.smooth(duration: 0.8)
+    /// The shutter's blink over the viewfinder.
+    static let shutter = Animation.easeOut(duration: 0.25)
 
     /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
@@ -25,7 +29,7 @@ enum Motion {
 struct PressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .opacity(configuration.isPressed ? 0.85 : 1)
             .animation(Motion.quick, value: configuration.isPressed)
     }

@@ -36,6 +36,8 @@ targets:
         AccentLight: $(ACCENT_LIGHT)
         AccentDark: $(ACCENT_DARK)
         ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: Grainbox uses the camera to take photos and develop them with film looks. Photos stay on this phone.
+        NSPhotoLibraryAddUsageDescription: Grainbox saves your finished prints and collages to Photos when you tap Save.
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false

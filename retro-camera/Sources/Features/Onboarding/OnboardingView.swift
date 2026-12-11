@@ -1,130 +1,96 @@
 import SwiftUI
 
-/// One screen for the whole flow. The header and the button never move; only the question in
-/// between changes, fading out while the next one rises in. Nothing is pushed onto a stack.
+/// Seven steps with a fixed header (progress dashes) and a fixed button; only the middle changes.
+/// The last three steps have two states: first "Try", then the result and "Continue".
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var index = 0
 
-    private let steps = OnboardingConfig.steps
-    private var step: OnboardingStep { steps[index] }
-    private var isLast: Bool { index == steps.count - 1 }
+    @State private var step = OnboardingStep.simple
+    @State private var tried: Set<OnboardingStep> = []
 
-    private var canContinue: Bool {
-        guard let question = step.question else { return true }
-        return model.answer(question.id) != nil
-    }
+    private var isTried: Bool { tried.contains(step) }
+    private var needsTry: Bool { step.tryLabel != nil && !isTried }
 
     var body: some View {
         VStack(spacing: 0) {
-            OnboardingHeader(count: steps.count, index: index, onBack: back)
+            header
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                    OnboardingArt(step: step, isTried: isTried)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 380)
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        Text(isTried ? (step.triedTitle ?? step.title) : step.title)
+                            .font(Theme.Typeface.display)
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .contentTransition(.opacity)
+                        Text(isTried ? (step.triedBody ?? step.line) : step.line)
+                            .font(Theme.Typeface.body)
+                            .foregroundStyle(Theme.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .contentTransition(.opacity)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
                 .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.xs)
-
-            ZStack {
-                OnboardingStepView(step: step)
-                    .id(step.id)
-                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                .padding(.vertical, Theme.Spacing.md)
+                .id(step)
+                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .scrollBounceBehavior(.basedOnSize)
+            .animation(Motion.step, value: step)
+            .animation(Motion.step, value: isTried)
 
-            PrimaryButton(title: isLast ? "Get started" : "Continue", isEnabled: canContinue, action: advance)
+            PrimaryButton(title: needsTry ? (step.tryLabel ?? "Continue") : "Continue", action: advance)
                 .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.md)
+                .padding(.vertical, Theme.Spacing.md)
         }
         .background(Theme.background)
-        .sensoryFeedback(.impact(weight: .light), trigger: index)
+        .sensoryFeedback(.selection, trigger: step)
+        .sensoryFeedback(.success, trigger: tried.count)
+    }
+
+    private var header: some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            Button("Back", systemImage: "chevron.left", action: back)
+                .labelStyle(.iconOnly)
+                .font(.headline)
+                .foregroundStyle(Theme.ink)
+                .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                .opacity(step == .simple ? 0 : 1)
+                .disabled(step == .simple)
+            HStack(spacing: Theme.Spacing.xxs) {
+                ForEach(OnboardingStep.allCases) { item in
+                    Capsule()
+                        .fill(item.rawValue <= step.rawValue ? Theme.accent : Theme.raised)
+                        .frame(height: 4)
+                }
+            }
+            .animation(Motion.step, value: step)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Step \(step.rawValue + 1) of \(OnboardingStep.allCases.count)")
+            Color.clear.frame(width: Theme.Size.tap, height: Theme.Size.tap)
+        }
+        .padding(.horizontal, Theme.Spacing.xs)
     }
 
     private func advance() {
-        guard canContinue else { return }
-        if isLast {
-            model.onboardingDone = true
+        if needsTry {
+            tried.insert(step)
+            return
+        }
+        if let next = OnboardingStep(rawValue: step.rawValue + 1) {
+            step = next
         } else {
-            withAnimation(Motion.step) { index += 1 }
+            model.onboardingDone = true
         }
     }
 
     private func back() {
-        guard index > 0 else { return }
-        withAnimation(Motion.step) { index -= 1 }
-    }
-}
-
-private struct OnboardingHeader: View {
-    let count: Int
-    let index: Int
-    let onBack: () -> Void
-
-    var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
-            Button("Back", systemImage: "chevron.left", action: onBack)
-                .labelStyle(.iconOnly)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Theme.ink)
-                .frame(width: 44, height: 44)
-                .contentShape(.rect)
-                .opacity(index == 0 ? 0 : 1)
-                .disabled(index == 0)
-
-            HStack(spacing: Theme.Spacing.xxs) {
-                ForEach(0..<count, id: \.self) { item in
-                    Capsule()
-                        .fill(item <= index ? Theme.accent : Theme.hairline)
-                        .frame(height: 4)
-                }
-            }
-            .animation(Motion.step, value: index)
-            .accessibilityElement()
-            .accessibilityLabel("Step \(index + 1) of \(count)")
-
-            Color.clear.frame(width: 44, height: 44)
+        if let previous = OnboardingStep(rawValue: step.rawValue - 1) {
+            step = previous
         }
-    }
-}
-
-private struct OnboardingStepView: View {
-    @Environment(AppModel.self) private var model
-    let step: OnboardingStep
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                Image(systemName: step.symbol)
-                    .font(.system(size: 36, weight: .regular))
-                    .foregroundStyle(Theme.accent)
-                    .frame(width: 72, height: 72)
-                    .background(Theme.accent.opacity(0.1), in: .rect(cornerRadius: Theme.Radius.card))
-                    .accessibilityHidden(true)
-
-                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                    Text(step.title)
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
-                    Text(step.body)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.secondary)
-                }
-
-                if let question = step.question {
-                    VStack(spacing: Theme.Spacing.sm) {
-                        ForEach(question.options) { option in
-                            OptionRow(
-                                option: option,
-                                isSelected: model.answer(question.id) == option.id
-                            ) {
-                                model.answers[question.id] = option.id
-                            }
-                        }
-                    }
-                }
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.xl)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .defaultScrollAnchor(.center)
     }
 }
