@@ -11,7 +11,14 @@ struct PlansView: View {
         NavigationStack {
             List {
                 Section {
-                    PlanCard(plan: trainer.plan, isCurrent: true, trainer: trainer)
+                    if model.entitled {
+                        PlanCard(plan: trainer.plan, isCurrent: true, trainer: trainer)
+                    } else {
+                        Button { model.requestPro() } label: {
+                            PlanCard(plan: trainer.plan, isCurrent: true, trainer: trainer)
+                        }
+                        .buttonStyle(PressStyle())
+                    }
                     ForEach(WorkoutPlan.all.filter { $0.goal != model.goal }) { plan in
                         Button {
                             if model.entitled {

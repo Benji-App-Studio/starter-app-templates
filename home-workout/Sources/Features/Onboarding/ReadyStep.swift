@@ -18,7 +18,7 @@ struct ReadyStep: View {
                      model.entitled ? "\(plan.weeks) weeks, \(plan.totalSessions(daysPerWeek: model.workoutDays.count)) workouts" : "Your \(plan.title) unlocks with Pro")
                 fact("calendar", "\(model.workoutDays.count) days a week", "Reminders \(model.reminderOn ? "at \(ReminderClock.label(model.reminderMinutes))" : "off")")
                 fact("timer", "First up: \(workout.title)",
-                     "\(moves.count) moves, about \(model.timing.minutes(moves: moves.count, rounds: model.level.defaultRounds)) minutes")
+                     "\(moves.count) moves, about \(model.timing.minutes(moves: moves.count, rounds: model.startingRounds)) minutes")
                 if !model.limitations.isEmpty {
                     fact("arrow.triangle.swap", "\(moves.filter { $0.swapReason != nil }.count) moves swapped",
                          "For \(model.limitations.map(\.reason).sorted().joined(separator: " and "))")

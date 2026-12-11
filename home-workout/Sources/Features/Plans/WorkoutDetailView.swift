@@ -50,7 +50,7 @@ struct WorkoutDetailView: View {
         .scrollContentBackground(.hidden)
         .background(Theme.background)
         .navigationTitle(workout.title)
-        .onAppear { rounds = model.entitled ? model.level.defaultRounds : 1 }
+        .onAppear { rounds = model.startingRounds }
         .onChange(of: rounds) { _, value in
             if value > 1 && !model.entitled {
                 rounds = 1

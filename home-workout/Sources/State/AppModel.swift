@@ -81,6 +81,9 @@ final class AppModel {
     }
 
     /// What the partner calls you; falls back to a plain greeting word.
+    /// Rounds a workout starts with: the level's default with Pro, one round on the free tier.
+    var startingRounds: Int { entitled ? level.defaultRounds : 1 }
+
     var displayName: String {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? "there" : trimmed

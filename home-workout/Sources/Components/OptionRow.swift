@@ -20,6 +20,7 @@ struct OptionRow: View {
                         .foregroundStyle(isSelected ? Theme.accent : Theme.ink)
                         .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
                         .background(isSelected ? Theme.surface : Theme.well, in: .circle)
+                        .accessibilityHidden(true)
                 }
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(title)

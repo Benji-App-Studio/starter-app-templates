@@ -15,10 +15,11 @@ struct MonthCalendar: View {
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xxs), count: 7), spacing: Theme.Spacing.xs) {
-                ForEach(weekdayHeaders, id: \.self) { symbol in
+                ForEach(Array(weekdayHeaders.enumerated()), id: \.offset) { _, symbol in
                     Text(symbol)
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
+                        .accessibilityHidden(true)
                 }
                 ForEach(Array(cells.enumerated()), id: \.offset) { _, day in
                     if let day {

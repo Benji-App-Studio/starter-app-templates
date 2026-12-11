@@ -7,7 +7,7 @@ struct PartnerArt: View {
     var stage = true
 
     var body: some View {
-        Image(partner.art(pose))
+        Image(decorative: partner.art(pose))
             .resizable()
             .scaledToFit()
             .background {

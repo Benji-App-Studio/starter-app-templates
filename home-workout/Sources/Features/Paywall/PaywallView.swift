@@ -21,6 +21,7 @@ private struct CustomPaywall: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @Environment(\.openURL) private var openURL
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var selected = PaywallConfig.defaultPlan
     @State private var notice: Notice?
     @State private var showsAllPlans = false
@@ -44,10 +45,12 @@ private struct CustomPaywall: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                PartnerArt(partner: model.partner, pose: "cheer")
-                    .frame(height: 180)
-                    .frame(maxWidth: .infinity)
+            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                if !typeSize.isAccessibilitySize {
+                    PartnerArt(partner: model.partner, pose: "cheer")
+                        .frame(height: 140)
+                        .frame(maxWidth: .infinity)
+                }
 
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     Text(PaywallConfig.headline.replacingOccurrences(of: "{plan}", with: model.goal.plan.title))
@@ -59,17 +62,6 @@ private struct CustomPaywall: View {
                         .foregroundStyle(Theme.secondary)
                 }
                 .fixedSize(horizontal: false, vertical: true)
-
-                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                    ForEach(PaywallConfig.benefits) { benefit in
-                        Label {
-                            Text(benefit.text).foregroundStyle(Theme.ink)
-                        } icon: {
-                            Image(systemName: benefit.symbol).foregroundStyle(Theme.accent)
-                        }
-                        .font(Theme.Typeface.body)
-                    }
-                }
 
                 VStack(spacing: Theme.Spacing.sm) {
                     plans
@@ -84,6 +76,17 @@ private struct CustomPaywall: View {
                         .disabled(store.plans.isEmpty)
                 }
                 .animation(Motion.step, value: store.plans.isEmpty)
+
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    ForEach(PaywallConfig.benefits) { benefit in
+                        Label {
+                            Text(benefit.text).foregroundStyle(Theme.ink)
+                        } icon: {
+                            Image(systemName: benefit.symbol).foregroundStyle(Theme.accent)
+                        }
+                        .font(Theme.Typeface.body)
+                    }
+                }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.xs)

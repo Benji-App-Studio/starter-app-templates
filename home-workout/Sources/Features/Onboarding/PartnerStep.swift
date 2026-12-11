@@ -16,6 +16,7 @@ struct PartnerStep: View {
                     card(partner)
                 }
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
         .sensoryFeedback(.selection, trigger: model.partner)
     }
@@ -40,7 +41,7 @@ struct PartnerStep: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(Theme.Spacing.md)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background(isOn ? Theme.accentSoft : Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.Radius.card)

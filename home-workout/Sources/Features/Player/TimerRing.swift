@@ -8,6 +8,10 @@ struct TimerRing: View {
     let isPaused: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    private var secondsLabel: String {
+        seconds == 1 ? "1 second left" : "\(seconds) seconds left"
+    }
+
     var body: some View {
         ZStack {
             Circle().fill(Theme.surface)
@@ -27,7 +31,11 @@ struct TimerRing: View {
         .frame(width: 104, height: 104)
         .dynamicTypeSize(...Theme.denseTypeLimit)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(isPaused ? "Paused, \(seconds) seconds left" : "\(seconds) seconds left")
+        .accessibilityLabel(isPaused ? "Paused, \(secondsLabel)" : secondsLabel)
         .accessibilityAddTraits(.updatesFrequently)
+        // A light tap on each of the last three seconds, so the change is felt without looking.
+        .sensoryFeedback(.impact(weight: .light, intensity: 0.6), trigger: seconds) { _, new in
+            !isPaused && (1...3).contains(new)
+        }
     }
 }

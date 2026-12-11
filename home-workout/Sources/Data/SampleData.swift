@@ -1,22 +1,22 @@
 import Foundation
 import SwiftData
 
-/// Development data: about three weeks of workouts on the chosen days, relative to today, with one
-/// missed workout day so a lost heart shows in Progress.
+/// Development data: about three weeks of workouts on the chosen days, relative to today. The most
+/// recent past workout day is left out, so a lost heart shows in Progress.
 enum SampleData {
     static func load(into context: ModelContext, model: AppModel) {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
-        var skippedOne = false
         let workouts = Workout.all
+        let skipped = (1...7).first { offset in
+            guard let day = calendar.date(byAdding: .day, value: -offset, to: today) else { return false }
+            return model.workoutDays.contains(calendar.component(.weekday, from: day))
+        }
         for offset in stride(from: 24, through: 1, by: -1) {
             guard let day = calendar.date(byAdding: .day, value: -offset, to: today) else { continue }
             let weekday = calendar.component(.weekday, from: day)
             guard model.workoutDays.contains(weekday) else { continue }
-            if !skippedOne, offset < 14 {
-                skippedOne = true
-                continue
-            }
+            if offset == skipped { continue }
             let workout = workouts[offset % workouts.count]
             let minutes = 6 + offset % 4
             let start = calendar.date(bySettingHour: 7 + offset % 11, minute: (offset * 7) % 60, second: 0, of: day) ?? day

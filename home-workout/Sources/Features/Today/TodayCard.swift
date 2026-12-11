@@ -8,7 +8,7 @@ struct TodayCard: View {
     var body: some View {
         let workout = trainer.todaysWorkout
         let moves = workout.moves(for: model.limitations)
-        let rounds = model.entitled ? model.level.defaultRounds : 1
+        let rounds = model.startingRounds
         let swaps = moves.filter { $0.swapReason != nil }.count
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             HStack(alignment: .top) {

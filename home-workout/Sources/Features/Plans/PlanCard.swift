@@ -13,6 +13,9 @@ struct PlanCard: View {
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)
                 Spacer(minLength: Theme.Spacing.xs)
+                if isCurrent && !trainer.model.entitled {
+                    lock
+                }
                 if isCurrent {
                     Text("Your plan")
                         .font(Theme.Typeface.badge)
@@ -21,7 +24,7 @@ struct PlanCard: View {
                         .padding(.vertical, Theme.Spacing.xxs)
                         .background(Theme.accent, in: .capsule)
                 } else if !trainer.model.entitled {
-                    Image(systemName: "lock.fill").foregroundStyle(Theme.muted)
+                    lock
                 }
             }
             Text("\(plan.goal.title). \(plan.summary).")
@@ -45,5 +48,12 @@ struct PlanCard: View {
             }
         }
         .accessibilityElement(children: .combine)
+        .accessibilityHint(trainer.model.entitled ? "" : "Part of Rally Pro")
+    }
+
+    private var lock: some View {
+        Image(systemName: "lock.fill")
+            .foregroundStyle(Theme.muted)
+            .accessibilityHidden(true)
     }
 }

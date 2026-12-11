@@ -80,7 +80,14 @@ struct OnboardingView: View {
             case .building:
                 EmptyView()
             case .ready:
-                PrimaryButton(title: "Start training") { model.onboardingDone = true }
+                PrimaryButton(title: "Start training") {
+                    model.onboardingDone = true
+                    Task {
+                        // Again now that the name is known, so reminders greet by name.
+                        await Reminders.apply(isOn: model.reminderOn, weekdays: model.workoutDays, minutes: model.reminderMinutes,
+                                              partner: model.partner, name: model.displayName)
+                    }
+                }
             default:
                 PrimaryButton(title: "Continue") { go(by: 1) }
             }

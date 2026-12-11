@@ -20,6 +20,7 @@ struct OnboardingHeader: View {
             .opacity(canGoBack ? 1 : 0)
             .disabled(!canGoBack)
             .accessibilityLabel("Back")
+            .accessibilityHidden(!canGoBack)
 
             GeometryReader { proxy in
                 ZStack(alignment: .leading) {
