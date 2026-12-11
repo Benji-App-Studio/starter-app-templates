@@ -66,6 +66,7 @@ struct ChordGameView: View {
         .sensoryFeedback(.success, trigger: rights) { _, _ in model.hapticsOn }
         .sensoryFeedback(.error, trigger: wrongs) { _, _ in model.hapticsOn }
         .sensoryFeedback(trigger: phase) { _, new in
+            guard model.hapticsOn else { return nil }
             // A light tap per stage; the result says how it went instead.
             guard case .results = new else { return .impact(weight: .light) }
             return stars > 0 ? .success : .warning

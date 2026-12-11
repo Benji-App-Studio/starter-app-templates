@@ -26,14 +26,14 @@ its own name, copy, colours and art. None of the reference app's name, logo or p
 - **Tuner.**
   - Instrument and tuning header; Pro tunings open the plans.
   - AUTO string detection.
-  - A needle dial from −50 to +50 cents with the note name. It is green and says "In tune" within ±4 cents; otherwise it says "Tune up" or "Tune down" with the cents.
+  - A needle dial from −50 to +50 cents with the note name. It turns green within ±4 cents, says "Hold it…" while the string settles, then "In tune"; otherwise it says "Tune up" or "Tune down" with the cents.
   - The instrument's headstock, with one button per string. A tuned string keeps a green ring.
   - "All strings in tune" banner.
   - A haptic when a string reaches tune.
   - It listens only while the tab is on screen.
 - **Learn.**
   - A streak flame, the current course as a hero card with progress and Start or Resume, and "Next steps" for the other courses.
-  - Each course has 8 lessons in chapters. A lesson is a series of cards: a note on tab staff or a chord diagram, "Hear it" (synthesized pluck), and a listener that ticks the card when it hears the right pitch ("I played it" works without a mic).
+  - Courses hold 4 to 8 lessons in chapters (33 in all). A lesson is a series of cards: a note on tab staff or a chord diagram, "Hear it" (synthesized pluck), and a listener that ticks the card when it hears the right pitch ("I played it" works without a mic).
   - The end screen shows 1–3 stars, the success and perfect rates, and the max streak. After it:
     - the streak flow: the day lights up on the week
     - a daily-goal picker
