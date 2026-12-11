@@ -139,10 +139,9 @@ struct CustomPaywall: View {
                     }
                 }
             }
-            HStack(spacing: Theme.Spacing.md) {
-                TextLink(title: "Restore") { Task { notice = await store.restore() } }
-                TextLink(title: "Terms") { openURL(AppConfig.termsURL) }
-                TextLink(title: "Privacy") { openURL(AppConfig.privacyURL) }
+            ViewThatFits {
+                HStack(spacing: Theme.Spacing.md) { links }
+                VStack(spacing: 0) { links }
             }
             .font(Theme.Typeface.caption)
             .foregroundStyle(Theme.Dusk.secondary)
@@ -150,6 +149,13 @@ struct CustomPaywall: View {
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.sm)
-        .background(Theme.Dusk.low.opacity(0.92).ignoresSafeArea(edges: .bottom))
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .background(Theme.Dusk.low.ignoresSafeArea(edges: .bottom))
+    }
+
+    @ViewBuilder private var links: some View {
+        TextLink(title: "Restore") { Task { notice = await store.restore() } }
+        TextLink(title: "Terms") { openURL(AppConfig.termsURL) }
+        TextLink(title: "Privacy") { openURL(AppConfig.privacyURL) }
     }
 }
