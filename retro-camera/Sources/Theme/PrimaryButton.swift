@@ -12,6 +12,7 @@ struct PrimaryButton: View {
             ZStack {
                 Text(title)
                     .font(.headline)
+                    .multilineTextAlignment(.center)
                     .contentTransition(.opacity)
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {
@@ -19,8 +20,11 @@ struct PrimaryButton: View {
                         .tint(Theme.onAccent)
                 }
             }
+            // One line at normal sizes; at the largest text sizes the label wraps instead of cutting off.
+            .padding(.vertical, Theme.Spacing.xs)
+            .padding(.horizontal, Theme.Spacing.md)
             .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.primaryButton)
+            .frame(minHeight: Theme.Size.primaryButton)
             .foregroundStyle(Theme.onAccent)
             .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.control))
             .opacity(isEnabled ? 1 : 0.4)

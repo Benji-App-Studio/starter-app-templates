@@ -104,30 +104,37 @@ struct PlanRow: View {
     let isSelected: Bool
     let action: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Theme.Spacing.sm) {
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(isSelected ? Theme.accent : Theme.muted)
-                    .contentTransition(.symbolEffect(.replace))
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    HStack(spacing: Theme.Spacing.xs) {
-                        Text(plan.title).font(Theme.Typeface.headline)
-                        if let savingsPercent {
-                            Text("Save \(savingsPercent)%")
-                                .font(Theme.Typeface.caption.weight(.semibold))
-                                .foregroundStyle(Theme.accent)
+            Group {
+                if typeSize.isAccessibilitySize {
+                    // Stacked, so each line gets the full width at the largest text sizes.
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                        HStack(spacing: Theme.Spacing.xs) {
+                            mark
+                            Text(plan.title).font(Theme.Typeface.headline)
                         }
+                        if let savingsPercent { savings(savingsPercent) }
+                        subtitleText
+                        price
                     }
-                    Text(subtitle)
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    HStack(spacing: Theme.Spacing.sm) {
+                        mark
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                            HStack(spacing: Theme.Spacing.xs) {
+                                Text(plan.title).font(Theme.Typeface.headline)
+                                if let savingsPercent { savings(savingsPercent) }
+                            }
+                            subtitleText
+                        }
+                        Spacer(minLength: Theme.Spacing.sm)
+                        price
+                    }
                 }
-                Spacer(minLength: Theme.Spacing.sm)
-                Text("\(plan.displayPrice) / \(plan.period)")
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .monospacedDigit()
             }
             .foregroundStyle(Theme.ink)
             .padding(Theme.Spacing.md)
@@ -140,6 +147,31 @@ struct PlanRow: View {
         .buttonStyle(PressStyle())
         .animation(Motion.quick, value: isSelected)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private var mark: some View {
+        Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+            .font(.title3)
+            .foregroundStyle(isSelected ? Theme.accent : Theme.muted)
+            .contentTransition(.symbolEffect(.replace))
+    }
+
+    private func savings(_ percent: Int) -> some View {
+        Text("Save \(percent)%")
+            .font(Theme.Typeface.caption.weight(.semibold))
+            .foregroundStyle(Theme.accent)
+    }
+
+    private var subtitleText: some View {
+        Text(subtitle)
+            .font(Theme.Typeface.caption)
+            .foregroundStyle(Theme.secondary)
+    }
+
+    private var price: some View {
+        Text("\(plan.displayPrice) / \(plan.period)")
+            .font(Theme.Typeface.callout.weight(.semibold))
+            .monospacedDigit()
     }
 
     private var subtitle: String {

@@ -31,11 +31,13 @@ private struct TrialPaywall: View {
     @Environment(PurchaseStore.self) private var store
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     @State private var step: PaywallStep
     @State private var selected = PaywallConfig.defaultPlan
     @State private var notice: Notice?
     @State private var isAsking = false
+    @State private var scroll = ScrollPosition(edge: .top)
 
     init(startStep: PaywallStep, onClose: @escaping () -> Void) {
         self.onClose = onClose
@@ -60,13 +62,20 @@ private struct TrialPaywall: View {
             .padding(.horizontal, Theme.Spacing.xs)
 
             ScrollView {
-                content
-                    .padding(.horizontal, Theme.Spacing.gutter)
-                    .padding(.bottom, Theme.Spacing.xl)
-                    .id(step)
-                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                VStack(spacing: Theme.Spacing.xl) {
+                    content
+                    // At the largest text sizes the fine print scrolls with the plans, so the
+                    // pinned footer is only the button.
+                    if step == .plans && typeSize.isAccessibilitySize { planFinePrint }
+                }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.bottom, Theme.Spacing.xl)
+                .id(step)
+                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
+            .scrollPosition($scroll)
             .scrollBounceBehavior(.basedOnSize)
+            .onChange(of: step) { scroll.scrollTo(edge: .top) }
 
             footer
                 .padding(.horizontal, Theme.Spacing.gutter)
@@ -143,21 +152,38 @@ private struct TrialPaywall: View {
         case .plans:
             VStack(spacing: Theme.Spacing.sm) {
                 PrimaryButton(title: ctaTitle, isLoading: store.isWorking, isEnabled: selectedPlan != nil, action: purchase)
-                Text(PaywallConfig.footnote)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
-                    .multilineTextAlignment(.center)
-                HStack(spacing: Theme.Spacing.lg) {
-                    Button("Restore") { Task { notice = await store.restore() } }
-                    Button("Terms") { openURL(AppConfig.termsURL) }
-                    Button("Privacy") { openURL(AppConfig.privacyURL) }
-                }
-                .font(Theme.Typeface.caption.weight(.medium))
-                .foregroundStyle(Theme.secondary)
-                .frame(minHeight: Theme.Size.tap)
-                .disabled(store.isWorking)
+                if !typeSize.isAccessibilitySize { planFinePrint }
             }
         }
+    }
+
+    private var planFinePrint: some View {
+        VStack(spacing: Theme.Spacing.sm) {
+            Text(PaywallConfig.footnote)
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.muted)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.Spacing.lg) { legalLinks }
+                VStack(spacing: 0) { legalLinks }
+            }
+            .font(Theme.Typeface.caption.weight(.medium))
+            .foregroundStyle(Theme.secondary)
+            .disabled(store.isWorking)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder
+    private var legalLinks: some View {
+        Group {
+            Button("Restore") { Task { notice = await store.restore() } }
+            Button("Terms") { openURL(AppConfig.termsURL) }
+            Button("Privacy") { openURL(AppConfig.privacyURL) }
+        }
+        .lineLimit(1)
+        .frame(minHeight: Theme.Size.tap)
     }
 
     private var ctaTitle: String {

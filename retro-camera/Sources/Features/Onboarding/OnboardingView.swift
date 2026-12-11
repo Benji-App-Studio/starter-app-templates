@@ -8,6 +8,7 @@ struct OnboardingView: View {
 
     @State private var step = OnboardingStep.simple
     @State private var tried: Set<OnboardingStep> = []
+    @State private var scroll = ScrollPosition(edge: .top)
 
     private var isTried: Bool { tried.contains(step) }
     private var needsTry: Bool { step.tryLabel != nil && !isTried }
@@ -39,7 +40,9 @@ struct OnboardingView: View {
                 .id(step)
                 .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
+            .scrollPosition($scroll)
             .scrollBounceBehavior(.basedOnSize)
+            .onChange(of: step) { scroll.scrollTo(edge: .top) }
             .animation(Motion.step, value: step)
             .animation(Motion.step, value: isTried)
 
