@@ -128,6 +128,7 @@ struct BeforeAfter: View {
 
     @State private var source: SourceImage?
     @State private var peeking = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -150,7 +151,7 @@ struct BeforeAfter: View {
                 .padding(Theme.Spacing.sm)
                 .contentTransition(.opacity)
         }
-        .animation(Motion.develop, value: showsAfter)
+        .animation(reduceMotion ? Motion.quick : Motion.develop, value: showsAfter)
         .animation(Motion.quick, value: peeking)
         .onLongPressGesture(minimumDuration: 0.12, perform: {}, onPressingChanged: { peeking = showsAfter && $0 })
         .accessibilityElement(children: .ignore)

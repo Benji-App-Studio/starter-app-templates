@@ -7,7 +7,7 @@ import SwiftUI
 struct RollView: View {
     @Environment(StudioModel.self) private var studio
     @Environment(\.modelContext) private var context
-    @Query(sort: \RollItem.createdAt, order: .reverse) private var items: [RollItem]
+    @Query(sort: \RollItem.createdAt, order: .reverse, animation: Motion.step) private var items: [RollItem]
 
     @State private var filter = RollFilter.all
     @State private var isSelecting = false
@@ -17,6 +17,7 @@ struct RollView: View {
     @State private var confirmsDelete = false
     @State private var isSaving = false
     @State private var notice: Notice?
+    @State private var savedCount = 0
 
     private var shown: [RollItem] {
         switch filter {
@@ -93,6 +94,7 @@ struct RollView: View {
             }
             .noticeAlert($notice)
             .sensoryFeedback(.selection, trigger: selection)
+            .sensoryFeedback(.success, trigger: savedCount)
         }
     }
 
@@ -179,6 +181,7 @@ struct RollView: View {
             if let problem = await RollActions.saveToPhotos(chosen) {
                 notice = problem
             } else {
+                savedCount += 1
                 studio.showToast(chosen.count == 1 ? "Saved to Photos" : "\(chosen.count) saved to Photos")
                 isSelecting = false
                 selection = []

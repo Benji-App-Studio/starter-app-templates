@@ -4,13 +4,14 @@ import SwiftUI
 /// settles. Under Reduce Motion, movement becomes a crossfade and the develop fade is instant.
 enum Motion {
     /// Root changes: onboarding to paywall to app.
-    static let screen = Animation.smooth(duration: 0.45)
+    static let screen = Animation.smooth(duration: 0.35)
     /// Content changing in place: the next onboarding step, a tool panel.
     static let step = Animation.smooth(duration: 0.32)
     /// Selection and press feedback.
     static let quick = Animation.smooth(duration: 0.18)
-    /// A new print appears the way a photo develops: from blank paper to the picture.
-    static let develop = Animation.smooth(duration: 0.8)
+    /// A new print appears the way a photo develops: from blank paper to the picture. The one
+    /// motion longer than 350 ms, on purpose: it is the app's signature.
+    static let develop = Animation.smooth(duration: 0.6)
     /// The shutter's blink over the viewfinder.
     static let shutter = Animation.easeOut(duration: 0.25)
 

@@ -8,6 +8,7 @@ struct StoredImage: View {
     var version: Data?
 
     @State private var image: UIImage?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -19,7 +20,7 @@ struct StoredImage: View {
                     .transition(.opacity)
             }
         }
-        .animation(Motion.develop, value: image)
+        .animation(reduceMotion ? nil : Motion.develop, value: image)
         .task(id: LoadKey(url: url, version: version)) {
             image = await ImageFiles.load(url)
         }

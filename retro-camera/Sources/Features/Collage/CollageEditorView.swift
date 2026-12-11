@@ -24,6 +24,7 @@ struct CollageEditorView: View {
     @State private var isSaving = false
     @State private var showsPaywall = false
     @State private var notice: Notice?
+    @State private var savedCount = 0
 
     private var isComplete: Bool { images.count == layout.slotCount }
     private var film: FilmPreset { FilmCatalog.preset(filmID) }
@@ -81,6 +82,7 @@ struct CollageEditorView: View {
         .sensoryFeedback(.selection, trigger: paper)
         .sensoryFeedback(.selection, trigger: filmID)
         .sensoryFeedback(.impact(weight: .light), trigger: images.count)
+        .sensoryFeedback(.success, trigger: savedCount)
         .noticeAlert($notice)
     }
 
@@ -227,6 +229,7 @@ struct CollageEditorView: View {
             defer { isSaving = false }
             do {
                 try await Darkroom.fileCollage(jpeg, in: context)
+                savedCount += 1
                 studio.showToast("Collage saved to your roll")
                 dismiss()
             } catch {

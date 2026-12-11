@@ -11,6 +11,7 @@ struct PrintDetailView: View {
     @State private var isSaving = false
     @State private var confirmsDelete = false
     @State private var notice: Notice?
+    @State private var savedCount = 0
 
     var body: some View {
         if item.modelContext == nil {
@@ -68,6 +69,7 @@ struct PrintDetailView: View {
             }
         }
         .sensoryFeedback(.selection, trigger: item.isFavorite)
+        .sensoryFeedback(.success, trigger: savedCount)
         .confirmationDialog("Delete this print?", isPresented: $confirmsDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
                 // Leave the screen first, then delete, so nothing reads the deleted row.
@@ -105,6 +107,7 @@ struct PrintDetailView: View {
             if let problem = await RollActions.saveToPhotos([item]) {
                 notice = problem
             } else {
+                savedCount += 1
                 studio.showToast("Saved to Photos")
             }
         }

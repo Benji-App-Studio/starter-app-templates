@@ -16,7 +16,7 @@ struct CameraView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Query(sort: \RollItem.createdAt, order: .reverse) private var roll: [RollItem]
+    @Query(sort: \RollItem.createdAt, order: .reverse, animation: Motion.step) private var roll: [RollItem]
 
     @State private var capture = CaptureService()
     @State private var access = CameraAccess.current

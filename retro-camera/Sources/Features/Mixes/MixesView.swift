@@ -7,7 +7,7 @@ struct MixesView: View {
     @Environment(AppModel.self) private var model
     @Environment(StudioModel.self) private var studio
     @Environment(\.modelContext) private var context
-    @Query(sort: \Mix.createdAt, order: .reverse) private var mine: [Mix]
+    @Query(sort: \Mix.createdAt, order: .reverse, animation: Motion.step) private var mine: [Mix]
 
     @State private var pending: EditRecipe?
     @State private var pickerShown = false
