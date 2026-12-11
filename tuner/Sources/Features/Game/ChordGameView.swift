@@ -20,6 +20,8 @@ struct ChordGameView: View {
     @State private var rights = 0
     @State private var wrongs = 0
     @State private var stars = 0
+    /// The result stars light up once after the screen arrives.
+    @State private var starsDrawn = false
     @State private var player = ChordPlayer()
     @State private var advanceTask: Task<Void, Never>?
 
@@ -63,7 +65,11 @@ struct ChordGameView: View {
         .animation(Motion.animation(Motion.quick, reduceMotion: reduceMotion), value: isPaused)
         .sensoryFeedback(.success, trigger: rights) { _, _ in model.hapticsOn }
         .sensoryFeedback(.error, trigger: wrongs) { _, _ in model.hapticsOn }
-        .sensoryFeedback(.impact(weight: .light), trigger: phase)
+        .sensoryFeedback(trigger: phase) { _, new in
+            // A light tap per stage; the result says how it went instead.
+            guard case .results = new else { return .impact(weight: .light) }
+            return stars > 0 ? .success : .warning
+        }
         .task(id: timerKey) { await runTimer() }
         .onDisappear { advanceTask?.cancel() }
     }
@@ -181,6 +187,7 @@ struct ChordGameView: View {
                     .tint(color)
                 Text("\(quiz.correct)/\(quiz.questions.count)")
                     .font(Theme.Typeface.callout.weight(.bold).monospacedDigit())
+                    .contentTransition(.numericText(value: Double(quiz.correct)))
                     .foregroundStyle(Theme.ink)
                     .accessibilityLabel("\(quiz.correct) right so far")
             }
@@ -281,8 +288,11 @@ struct ChordGameView: View {
     private var results: some View {
         VStack(spacing: Theme.Spacing.lg) {
             Spacer(minLength: 0)
-            StarsRow(earned: stars, size: .system(size: Theme.Size.iconWell * 1.3))
+            StarsRow(earned: starsDrawn ? stars : 0, size: .system(size: Theme.Size.iconWell * 1.3))
                 .accessibilityIdentifier("game-stars")
+                .onAppear {
+                    withAnimation(Motion.animation(Motion.draw, reduceMotion: reduceMotion)) { starsDrawn = true }
+                }
             Text(stars > 0 ? "Congrats!" : "Keep practicing!")
                 .font(Theme.Typeface.display)
                 .foregroundStyle(Theme.ink)
@@ -367,6 +377,7 @@ struct ChordGameView: View {
         isPaused = false
         quiz = ChordQuiz(chords: quiz.chords, count: level.questions)
         stars = 0
+        starsDrawn = false
         phase = isLearn ? .memorize(0) : .quiz
         startQuestion()
     }
