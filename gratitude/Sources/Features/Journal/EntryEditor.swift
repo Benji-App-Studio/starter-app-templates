@@ -73,6 +73,7 @@ struct EntryEditor: View {
                 DatePicker("Date", selection: $date, in: ...Date.now, displayedComponents: .date)
                     .font(Theme.Typeface.subheadline.weight(.medium))
                     .foregroundStyle(Theme.secondary)
+                    .dynamicTypeSize(...Theme.denseTypeLimit)
                 Text(prompt)
                     .font(Theme.Typeface.prompt)
                     .foregroundStyle(Theme.ink)
@@ -80,13 +81,11 @@ struct EntryEditor: View {
                     .contentTransition(.opacity)
                     .animation(Motion.quick, value: prompt)
                 if !isChallenge {
-                    HStack(spacing: Theme.Spacing.xs) {
-                        promptButton("New Prompt", systemImage: "arrow.triangle.2.circlepath") {
-                            prompt = PromptPicker.another(than: prompt, for: model.focuses).text
-                            promptChanges += 1
-                        }
-                        promptButton("Show All", systemImage: "list.bullet") { showsPrompts = true }
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: Theme.Spacing.xs) { promptButtons }
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) { promptButtons }
                     }
+                    .dynamicTypeSize(...Theme.denseTypeLimit)
                 }
                 TextEditor(text: $text)
                     .font(Theme.Typeface.page)
@@ -168,6 +167,14 @@ struct EntryEditor: View {
         .sensoryFeedback(.selection, trigger: promptChanges)
     }
 
+    @ViewBuilder private var promptButtons: some View {
+        promptButton("New Prompt", systemImage: "arrow.triangle.2.circlepath") {
+            prompt = PromptPicker.another(than: prompt, for: model.focuses).text
+            promptChanges += 1
+        }
+        promptButton("Show All", systemImage: "list.bullet") { showsPrompts = true }
+    }
+
     private var toolbar: some View {
         // The picker's label closure is Sendable, so it captures plain values.
         let ink = Theme.ink
@@ -187,6 +194,7 @@ struct EntryEditor: View {
             PaperPicker(selection: $paper)
             Spacer(minLength: 0)
         }
+        .dynamicTypeSize(...Theme.denseTypeLimit)
         .padding(.horizontal, Theme.Spacing.md)
         .padding(.vertical, Theme.Spacing.xxs)
         .background(.bar)
@@ -229,6 +237,7 @@ struct EntryEditor: View {
             Label(title, systemImage: systemImage)
                 .font(Theme.Typeface.subheadline.weight(.semibold))
                 .foregroundStyle(Theme.ink)
+                .lineLimit(1)
                 .padding(.horizontal, Theme.Spacing.sm)
                 .frame(minHeight: Theme.Size.tapTarget - 8)
                 .background(Theme.surface.opacity(0.7), in: .capsule)
