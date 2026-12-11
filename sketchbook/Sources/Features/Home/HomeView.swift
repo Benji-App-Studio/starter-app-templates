@@ -75,7 +75,11 @@ struct HomeView: View {
             JournalStore.releasePrivateJournalsWithoutCode(in: context)
             focusFirstJournal()
         }
-        .onChange(of: shelf.count) { focusFirstJournal() }
+        .onChange(of: shelf.count) { old, new in
+            // Journals removed elsewhere (Delete my data) leave the shelf parked on Workbooks.
+            if new < old, focused == .workbooks, let first = shelf.first { focused = .journal(first.id) }
+            focusFirstJournal()
+        }
     }
 
     // MARK: Layout
@@ -226,8 +230,11 @@ struct HomeView: View {
     }
 
     /// Centres the first journal once the shelf has one, unless something is already centred.
+    /// Lands on the first journal when nothing is focused or the focused one was deleted.
     private func focusFirstJournal() {
-        guard focused == nil, let first = shelf.first else { return }
+        if case .journal(let id)? = focused, shelf.contains(where: { $0.id == id }) { return }
+        if focused == .workbooks { return }
+        guard let first = shelf.first else { return }
         focused = .journal(first.id)
     }
 
@@ -321,7 +328,7 @@ struct HomeView: View {
 
     private func togglePrivate(_ journal: Journal) {
         guard !needsUnlock(journal) else { return }
-        guard model.entitled else {
+        guard model.entitled || journal.isPrivate else {
             showsPaywall = true
             return
         }

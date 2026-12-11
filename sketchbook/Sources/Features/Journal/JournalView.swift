@@ -82,6 +82,7 @@ struct JournalView: View {
                 movingPage = nil
                 toast = Toast(symbol: "arrow.right.doc.on.clipboard", text: "Moved to \(target.title)")
             }
+            .dynamicTypeSize(...Theme.typeLimit)
         }
         .photosPicker(isPresented: $showsPhotoPicker, selection: $pickedPhoto, matching: .images)
         .onChange(of: pickedPhoto) { _, item in
@@ -118,7 +119,7 @@ struct JournalView: View {
 
     @ViewBuilder
     private func pageMenu(_ page: Page) -> some View {
-        Button("Import image", systemImage: "photo.badge.plus") {
+        Button(model.entitled ? "Import image" : "Import image (Pro)", systemImage: "photo.badge.plus") {
             if model.entitled {
                 photoTarget = page
                 showsPhotoPicker = true

@@ -46,7 +46,9 @@ Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, 
 - A daily drawing prompt on Home (31, picked by the day of the year) that opens as a new page
 - Six workbooks of five exercises each; two are free, Pro unlocks the rest. Getting one adds a journal
 - A two-question survey that picks your first journal's cover, title and ruling
-- Private journals behind a four-digit code (Pro): frosted covers on Home until unlocked
+- Private journals behind a four-digit code (Pro): frosted covers on Home until unlocked. Sharing,
+  customising, deleting or making one public asks for the code first (then opens the journal), and so
+  does the Private journals screen in Settings. Search and the journals list hide them until unlocked.
 - A daily prompt reminder (local notification), Profile with your counts, light and dark themes
 - Settings with status, restore, manage subscription, terms, privacy, rate, contact, version and
   "Delete my data"; "Load sample data" and "Reset app" in debug builds
@@ -85,7 +87,9 @@ Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, 
   `#1C1A17`, and one accent, marigold `#E8A030`. The covers are the bright thing on the desk, the
   page is the bright thing in the studio.
 - **Type**: New York (serif) bold for titles and the onboarding headlines, SF Pro for everything
-  else, monospaced digits for counts. Everything scales with Dynamic Type.
+  else, monospaced digits for counts. Everything scales with Dynamic Type up to `Theme.typeLimit`
+  (accessibility1), set on the root and on every sheet and cover so the shelf, the tool tray and the
+  keypad keep their shape; at accessibility sizes the Home card stacks and New journal shows its icon.
 - **Art** (`Resources/Assets.xcassets`): made on Sume with `google/nano-banana-2.1` in one
   paper-cut gouache collage style: eight journal covers, six workbook covers, three onboarding
   illustrations, the paywall's stack of sketchbooks (background removed) and the app icon. 19
@@ -203,6 +207,9 @@ scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
   `PagePhoto` (image data, position and size as fractions of the page) in SwiftData. Survey answers,
   profile, canvas options, palettes and the reminder live in `AppModel` (UserDefaults); the private
   journal code lives in the Keychain. Delete my data removes all of it except the subscription.
+- The Keychain needs a signed build. Built with `CODE_SIGNING_ALLOWED=NO`, saving a code fails and the
+  passcode sheet says so instead of locking journals; a journal marked private with no code is made
+  public again at launch.
 - The page is always 768×1024 points. Images export at 2× on the paper colour (or white, from Canvas
   settings); PDFs have one page per journal page.
 - Start Here is made on first launch and does not count toward the three free journals; neither do

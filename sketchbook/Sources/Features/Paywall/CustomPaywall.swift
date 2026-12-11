@@ -77,6 +77,7 @@ struct CustomPaywall: View {
                 showsOtherPlans = false
                 onClose()
             })
+            .dynamicTypeSize(...Theme.typeLimit)
         }
         .sensoryFeedback(.selection, trigger: selected)
         .sensoryFeedback(.selection, trigger: freeAccess)

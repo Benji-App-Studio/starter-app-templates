@@ -45,6 +45,7 @@ struct PaletteRow: View {
                 replace(ref, with: color)
             }
             .presentationDetents([.medium])
+            .dynamicTypeSize(...Theme.typeLimit)
         }
         .confirmationDialog("Delete \(current?.name ?? "this palette")?", isPresented: $confirmsDelete, titleVisibility: .visible) {
             Button("Delete palette", role: .destructive) { deleteCurrent() }

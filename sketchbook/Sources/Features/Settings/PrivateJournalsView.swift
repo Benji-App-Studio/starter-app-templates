@@ -10,11 +10,17 @@ struct PrivateJournalsView: View {
     @State private var showsPaywall = false
     @State private var hasCode = PasscodeStore.isSet
     @State private var confirmsRemove = false
+    @State private var showsUnlock = false
+
+    /// Changing the code or which journals are private needs the current code.
+    private var locked: Bool { hasCode && !model.privateUnlocked }
 
     var body: some View {
         Form {
             Section {
-                if hasCode {
+                if locked {
+                    Button("Enter your code to manage", systemImage: "lock") { showsUnlock = true }
+                } else if hasCode {
                     Button("Change code", systemImage: "key") { showsCreate = true }
                     Button("Turn off private journals", systemImage: "lock.open", role: .destructive) { confirmsRemove = true }
                 } else {
@@ -25,7 +31,7 @@ struct PrivateJournalsView: View {
             } footer: {
                 Text("Private journals show a frosted cover on Home and open with your code. The code is kept in this phone's Keychain.")
             }
-            if hasCode {
+            if hasCode && !locked {
                 Section("Journals") {
                     ForEach(journals.filter { $0.kind != .tutorial }) { journal in
                         @Bindable var journal = journal
@@ -41,7 +47,15 @@ struct PrivateJournalsView: View {
         .sheet(isPresented: $showsCreate) {
             PasscodeSheet(mode: .create) {
                 hasCode = PasscodeStore.isSet
+                model.privateUnlocked = hasCode
                 showsCreate = false
+            }
+            .dynamicTypeSize(...Theme.typeLimit)
+        }
+        .sheet(isPresented: $showsUnlock) {
+            PasscodeSheet(mode: .unlock) {
+                model.privateUnlocked = true
+                showsUnlock = false
             }
             .dynamicTypeSize(...Theme.typeLimit)
         }

@@ -44,6 +44,7 @@ struct WorkbooksView: View {
                 selected = nil
                 onOpened(journal)
             }
+            .dynamicTypeSize(...Theme.typeLimit)
         }
     }
 

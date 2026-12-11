@@ -109,7 +109,6 @@ enum JournalStore {
         return photo
     }
 
-    /// The how-to journal, made once. Comes back after "Delete my data".
     /// A journal can only stay private while a code exists to open it.
     static func releasePrivateJournalsWithoutCode(in context: ModelContext) {
         guard !PasscodeStore.isSet else { return }
@@ -119,6 +118,7 @@ enum JournalStore {
         try? context.save()
     }
 
+    /// The how-to journal, made once. Comes back after "Delete my data".
     static func ensureTutorial(in context: ModelContext) {
         guard !all(context).contains(where: { $0.kind == .tutorial }) else { return }
         let journal = Journal(title: TutorialConfig.journalTitle, coverID: TutorialConfig.coverID, bandHex: TutorialConfig.band, template: .plain, kind: .tutorial, sortIndex: 1000)
