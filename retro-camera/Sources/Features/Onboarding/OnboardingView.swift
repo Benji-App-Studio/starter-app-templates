@@ -21,6 +21,9 @@ struct OnboardingView: View {
                     OnboardingArt(step: step, isTried: isTried)
                         .frame(maxWidth: .infinity)
                         .frame(height: 380)
+                        // The art is a fixed-size picture: its small labels stop growing here so
+                        // film names stay whole at the largest text sizes.
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                         Text(isTried ? (step.triedTitle ?? step.title) : step.title)
                             .font(Theme.Typeface.display)

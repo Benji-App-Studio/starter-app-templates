@@ -23,6 +23,8 @@ struct TrialTimeline: View {
                     VStack(spacing: 0) {
                         Image(systemName: row.symbol)
                             .font(.callout)
+                            // The circle is a fixed 40 pt, so the glyph stops growing with the text.
+                            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                             .foregroundStyle(index == 0 ? Theme.onAccent : Theme.accent)
                             .frame(width: 40, height: 40)
                             .background(index == 0 ? Theme.accent : Theme.raised, in: .circle)

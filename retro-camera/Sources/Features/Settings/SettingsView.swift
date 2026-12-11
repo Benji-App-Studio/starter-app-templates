@@ -108,6 +108,7 @@ struct SettingsView: View {
             }
             .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
                 Button("Reset", role: .destructive) {
+                    dismiss()  // so onboarding is not left behind the Settings sheet
                     store.resetMock()
                     model.reset()
                 }
