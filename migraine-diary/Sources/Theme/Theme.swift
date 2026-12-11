@@ -84,7 +84,9 @@ enum Theme {
         static let gapColumn: CGFloat = 18
         static let bandRadius: CGFloat = 8
         static let ruleWidth: CGFloat = 1
-        static let rowRuleWidth: CGFloat = 0.5
+        static let rowRuleWidth: CGFloat = 1
+        /// The most x-axis labels a printed chart shows; the rest are skipped so they never overlap.
+        static let maxAxisLabels = 5
         static let chartHeight: CGFloat = 110
         static let dateColumn: CGFloat = 96
         static let lengthColumn: CGFloat = 56

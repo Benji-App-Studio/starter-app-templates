@@ -42,6 +42,7 @@ struct RemindersView: View {
             }
         }
         .scrollContentBackground(.hidden)
+        .contentMargins(.bottom, Theme.Size.tabBar + Theme.Spacing.xl, for: .scrollContent)
         .background(Theme.background.ignoresSafeArea())
         .tint(Theme.accent)
         .navigationTitle("Reminders")

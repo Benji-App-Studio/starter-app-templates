@@ -12,16 +12,18 @@ struct RatingPicker: View {
             Label(name, systemImage: symbol)
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
-            HStack(spacing: Theme.Spacing.xs) {
-                ForEach(ReliefRating.choices) { choice in
-                    ChoiceChip(title: choice.title, symbol: choice.symbol, isSelected: rating == choice) {
-                        pick(choice)
-                    }
-                }
-            }
-            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            ChipRow { chips }
         }
         .card(padding: Theme.Spacing.sm)
         .sensoryFeedback(.selection, trigger: rating)
+    }
+
+    /// The three choices.
+    private var chips: some View {
+        ForEach(ReliefRating.choices) { choice in
+            ChoiceChip(title: choice.title, symbol: choice.symbol, isSelected: rating == choice) {
+                pick(choice)
+            }
+        }
     }
 }

@@ -23,6 +23,7 @@ struct LogFlowView: View {
     @State private var adding: ItemKind?
     @State private var editsScreens = false
     @State private var saved = 0
+    @FocusState private var typing: Bool
 
     private var steps: [LogStep] { model.visibleSteps }
     private var step: LogStep { steps[min(index, steps.count - 1)] }
@@ -50,15 +51,19 @@ struct LogFlowView: View {
             }
             .frame(maxHeight: .infinity)
             .clipped()
-            LogFooter(canGoBack: index > 0 || showsSummary,
-                      middle: middleTitle,
-                      nextTitle: showsSummary ? "Save" : nil,
-                      nextEnabled: draft.endIsValid,
-                      onBack: back, onMiddle: middleAction, onNext: next)
+            if !typing {
+                LogFooter(canGoBack: index > 0 || showsSummary,
+                          middle: middleTitle,
+                          nextTitle: showsSummary ? "Save" : nil,
+                          nextEnabled: draft.endIsValid,
+                          onBack: back, onMiddle: middleAction, onNext: next)
+                    .transition(.opacity)
+            }
         }
         .background(Theme.background.ignoresSafeArea())
         .animation(Motion.screen, value: index)
         .animation(Motion.screen, value: showsSummary)
+        .animation(Motion.quick, value: typing)
         .sensoryFeedback(.impact(weight: .light), trigger: index)
         .sensoryFeedback(.success, trigger: saved)
         .confirmationDialog("Close this record?", isPresented: $confirmsClose, titleVisibility: .visible) {
@@ -95,7 +100,7 @@ struct LogFlowView: View {
         case .symptoms, .triggers, .medication:
             if let kind = step.itemKind { ItemStep(kind: kind, draft: draft) }
         case .reliefs: ReliefStep(draft: draft)
-        case .notes: NotesStep(draft: draft)
+        case .notes: NotesStep(draft: draft, focused: $typing)
         }
     }
 

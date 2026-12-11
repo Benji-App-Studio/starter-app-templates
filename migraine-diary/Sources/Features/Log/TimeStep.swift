@@ -13,7 +13,7 @@ struct TimeStep: View {
     var body: some View {
         StepPage(question: "When did it start?") {
             VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                HStack(spacing: Theme.Spacing.xs) {
+                ChipRow {
                     ChoiceChip(title: "Just now", isSelected: startChoice == .now) { pickStart(.now) }
                     ChoiceChip(title: "1 hour ago", isSelected: startChoice == .hourAgo) { pickStart(.hourAgo) }
                     ChoiceChip(title: "Other", isSelected: startChoice == .other) { pickStart(.other) }
@@ -32,7 +32,7 @@ struct TimeStep: View {
                 Text("Has it ended?")
                     .font(Theme.Typeface.title3)
                     .foregroundStyle(Theme.ink)
-                HStack(spacing: Theme.Spacing.xs) {
+                ChipRow {
                     ChoiceChip(title: "Still going", isSelected: endChoice == .ongoing) { pickEnd(.ongoing) }
                     ChoiceChip(title: "Just now", isSelected: endChoice == .now) { pickEnd(.now) }
                     ChoiceChip(title: "Other", isSelected: endChoice == .other) { pickEnd(.other) }

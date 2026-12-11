@@ -54,10 +54,12 @@ struct ExportSheet: View {
                     Text("Period")
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.ink)
-                    HStack(spacing: Theme.Spacing.xs) {
-                        ForEach(ReportOptions.Range.allCases) { range in
-                            ChoiceChip(title: range.title, isSelected: options.range == range) { options.range = range }
-                        }
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: Theme.Spacing.xs) { rangeChips }
+                        LazyVGrid(columns: [GridItem(.flexible(), spacing: Theme.Spacing.xs),
+                                            GridItem(.flexible(), spacing: Theme.Spacing.xs)],
+                                  spacing: Theme.Spacing.xs) { rangeChips }
+                        VStack(spacing: Theme.Spacing.xs) { rangeChips }
                     }
                     if options.range == .custom {
                         DatePicker("From", selection: $options.customStart, in: ...Date.now, displayedComponents: .date)
@@ -90,6 +92,13 @@ struct ExportSheet: View {
         .motion(Motion.quick, value: options.range)
         .sensoryFeedback(.selection, trigger: options.range)
         .onAppear { if options.name.isEmpty { options.name = model.profileName } }
+    }
+
+    /// One chip per period; laid out in a row, two columns or a stack, whichever fits the text size.
+    private var rangeChips: some View {
+        ForEach(ReportOptions.Range.allCases) { range in
+            ChoiceChip(title: range.title, isSelected: options.range == range) { options.range = range }
+        }
     }
 
     private var summaryLine: String {

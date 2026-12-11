@@ -17,6 +17,7 @@ struct RecordScreensView: View {
         .navigationTitle("Recording screens")
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)
+        .contentMargins(.bottom, Theme.Size.tabBar + Theme.Spacing.xl, for: .scrollContent)
         .background(Theme.background.ignoresSafeArea())
         .sensoryFeedback(.selection, trigger: model.hiddenSteps)
     }

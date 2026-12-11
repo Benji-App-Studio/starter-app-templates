@@ -114,6 +114,8 @@ struct ProfileView: View {
                 Button {
                     SampleData.load(into: context, region: model.region)
                     loads += 1
+                    notice = Notice(title: "Sample data loaded",
+                                    message: "\(SampleData.recordCount) example records replaced what was here.")
                 } label: {
                     Label("Load sample data", systemImage: "chart.bar")
                 }
@@ -130,6 +132,7 @@ struct ProfileView: View {
         .tint(Theme.accent)
         .foregroundStyle(Theme.ink)
         .scrollContentBackground(.hidden)
+        .contentMargins(.bottom, Theme.Size.tabBar + Theme.Spacing.xl, for: .scrollContent)
         .background(Theme.background.ignoresSafeArea())
         .navigationTitle("Profile")
         .navigationBarTitleDisplayMode(.inline)

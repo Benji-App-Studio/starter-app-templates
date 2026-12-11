@@ -66,7 +66,7 @@ struct DiaryStats {
 
     /// Attacks per month across the window, oldest first.
     var monthly: [BucketCount] {
-        bucket(by: .month, label: { $0.formatted(.dateTime.month(.abbreviated)) })
+        bucket(by: .month, label: { $0.formatted(.dateTime.month(.abbreviated).year(.twoDigits)) })
     }
 
     /// Medication days per week, oldest first.

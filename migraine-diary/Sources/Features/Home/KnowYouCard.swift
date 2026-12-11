@@ -21,7 +21,7 @@ struct KnowYouCard: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .id(question.id)
                     .transition(.opacity)
-                HStack(spacing: Theme.Spacing.xs) {
+                ChipRow {
                     ForEach(question.options, id: \.self) { option in
                         ChoiceChip(title: option, isSelected: model.answers[question.id] == option) {
                             answer(question, option)

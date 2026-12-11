@@ -14,6 +14,7 @@
 		0A70FBDFAC6FB2B55D66B3CC /* StepScaffold.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FCB0A6F1AA890CB4C11539A /* StepScaffold.swift */; };
 		0C3D9C58A8FB91F3B7983F0D /* ChartCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE61842DE7130FB71C9776E7 /* ChartCard.swift */; };
 		0CAED78E357324F8BAD265FC /* ReportPageFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9AFFBEF18D32DF330E40F76 /* ReportPageFrame.swift */; };
+		0DBF9FC87F93DD903AE1DA07 /* ChipRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55E433262E3C441E48CD95C /* ChipRow.swift */; };
 		0E393D044A66D52B1F8F74F6 /* RegionStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A73D5195E89B49E42AD550E /* RegionStep.swift */; };
 		0F7CA047D43FC087504088E0 /* LogRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCFEF1280CF58B7E99476C28 /* LogRequest.swift */; };
 		110D2D42F5524DCE9D0CAAA3 /* CountBarChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7568A5E409883AC3868BB2D /* CountBarChart.swift */; };
@@ -353,6 +354,7 @@
 		F3285557129E4EC3539C80C3 /* RankedBars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankedBars.swift; sourceTree = "<group>"; };
 		F40C004F355173D97C1381FA /* ItemGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemGrid.swift; sourceTree = "<group>"; };
 		F4AA092D8190221171C35A4E /* PDFKitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFKitView.swift; sourceTree = "<group>"; };
+		F55E433262E3C441E48CD95C /* ChipRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChipRow.swift; sourceTree = "<group>"; };
 		F6DD140FCADF78D2FC074481 /* AttackListPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttackListPane.swift; sourceTree = "<group>"; };
 		F7568A5E409883AC3868BB2D /* CountBarChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountBarChart.swift; sourceTree = "<group>"; };
 		F84DC24FCED9323D200527B1 /* MedTaken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedTaken.swift; sourceTree = "<group>"; };
@@ -450,6 +452,7 @@
 			children = (
 				D092F7BB912C2933E2E3C58F /* AddItemSheet.swift */,
 				9CC8108A73F101CE24E30573 /* ArrangeItemsSheet.swift */,
+				F55E433262E3C441E48CD95C /* ChipRow.swift */,
 				D72A76955183628AC8269777 /* ChoiceChip.swift */,
 				80D99AD96EA12C973B6FFA83 /* DoseSheet.swift */,
 				9A8201A0FAB8F8BCEB8F3E0C /* FaceFeatures.swift */,
@@ -841,6 +844,7 @@
 				66D3129AE420235D81D04B53 /* CardBackground.swift in Sources */,
 				FD852EE875D41537E5866AE7 /* CatalogEntry.swift in Sources */,
 				0C3D9C58A8FB91F3B7983F0D /* ChartCard.swift in Sources */,
+				0DBF9FC87F93DD903AE1DA07 /* ChipRow.swift in Sources */,
 				F8D8034ADA26BE269A09CB86 /* ChoiceChip.swift in Sources */,
 				D87488BD6AB0D34A85A4863E /* ChoiceTile.swift in Sources */,
 				FDAD494298832454CC72B0BB /* Color+Appearance.swift in Sources */,

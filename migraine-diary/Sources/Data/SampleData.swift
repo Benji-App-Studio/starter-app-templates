@@ -48,6 +48,9 @@ enum SampleData {
             triggers: ["trg.screen", "trg.exercise"], meds: [("med.ibuprofen", 1, .helped)], reliefs: [("rel.warm", .helped)], note: ""),
     ]
 
+    /// How many records `load` writes.
+    static var recordCount: Int { days.count }
+
     static func load(into context: ModelContext, region: Region) {
         DataReset.deleteAll(in: context)
         ItemCatalog.seedIfNeeded(in: context, region: region)
