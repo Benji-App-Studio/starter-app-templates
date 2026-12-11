@@ -11,13 +11,13 @@ struct PlansUnavailable: View {
                 .foregroundStyle(Theme.ink)
             Text("Check that you are online, then try again. If it keeps happening, the App Store may be busy.")
                 .font(Theme.Typeface.callout)
-                .foregroundStyle(Theme.secondary)
+                .foregroundStyle(Theme.muted)
             Button("Try again", action: retry)
                 .font(Theme.Typeface.callout.weight(.semibold))
-                .frame(minHeight: 44)
+                .frame(minHeight: Theme.Size.tapTarget)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.md)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
     }
 }

@@ -1,130 +1,123 @@
 import SwiftUI
 
-/// One screen for the whole flow. The header and the button never move; only the question in
-/// between changes, fading out while the next one rises in. Nothing is pushed onto a stack.
+/// The fifteen-step quiz. Owns which step shows; answers go straight into `AppModel` so a relaunch
+/// keeps them. Single-choice answers stay lit for a moment, then the next step rises in.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var index = 0
-
-    private let steps = OnboardingConfig.steps
-    private var step: OnboardingStep { steps[index] }
-    private var isLast: Bool { index == steps.count - 1 }
-
-    private var canContinue: Bool {
-        guard let question = step.question else { return true }
-        return model.answer(question.id) != nil
-    }
+    @State private var step: OnboardingStep = .goal
+    @State private var isAdvancing = false
 
     var body: some View {
         VStack(spacing: 0) {
-            OnboardingHeader(count: steps.count, index: index, onBack: back)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.xs)
-
+            topBar
             ZStack {
-                OnboardingStepView(step: step)
-                    .id(step.id)
+                content
+                    .id(step)
                     .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            PrimaryButton(title: isLast ? "Get started" : "Continue", isEnabled: canContinue, action: advance)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.md)
+            .frame(maxHeight: .infinity)
         }
-        .background(Theme.background)
-        .sensoryFeedback(.impact(weight: .light), trigger: index)
+        .background(Theme.background.ignoresSafeArea())
+        .animation(Motion.screen, value: step)
+        .sensoryFeedback(.impact(weight: .light), trigger: step)
+    }
+
+    private var topBar: some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            Button(action: back) {
+                Image(systemName: "chevron.left")
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(PressStyle())
+            .opacity(step.showsBack ? 1 : 0)
+            .disabled(!step.showsBack)
+            .accessibilityLabel("Back")
+            OnboardingProgress(step: step)
+                .padding(.trailing, Theme.Spacing.gutter)
+        }
+        .padding(.leading, Theme.Spacing.xs)
+        .frame(height: Theme.Size.tapTarget)
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch step {
+        case .goal:
+            GoalStep(question: OnboardingConfig.goal, selection: selection(OnboardingConfig.goal),
+                     onPick: { pick($0, in: OnboardingConfig.goal, advances: false) }, onContinue: advance)
+        case .age, .body:
+            if let question = step.question {
+                ArtGridStep(question: question, selection: selection(question)) { pick($0, in: question) }
+            }
+        case .heard:
+            YesNoStep(question: OnboardingConfig.heard, selection: selection(OnboardingConfig.heard)) {
+                pick($0, in: OnboardingConfig.heard)
+            }
+        case .erection, .finish, .sleep, .habits, .stress, .bladder:
+            if let question = step.question {
+                QuestionStep(question: question, selection: selection(question),
+                             onPick: { pick($0, in: question) }, onContinue: advance)
+            }
+        case .proof:
+            ProofStep(onContinue: advance)
+        case .reminder:
+            ReminderStep(onContinue: advance)
+        case .learn:
+            LessonsStep(onContinue: advance)
+        case .building:
+            BuildingStep(onDone: advance)
+        case .ready:
+            ReadyStep(onContinue: finish)
+        }
+    }
+
+    private func selection(_ question: OnboardingQuestion) -> Set<String> {
+        guard let stored = model.answer(question.id), !stored.isEmpty else { return [] }
+        return Set(stored.split(separator: ",").map(String.init))
+    }
+
+    private func pick(_ option: OnboardingOption, in question: OnboardingQuestion, advances: Bool = true) {
+        guard !isAdvancing else { return }
+        if question.allowsMultiple {
+            var current = selection(question)
+            if current.contains(option.id) {
+                current.remove(option.id)
+            } else if option.isExclusive {
+                current = [option.id]
+            } else {
+                let exclusive = Set(question.options.filter(\.isExclusive).map(\.id))
+                current.subtract(exclusive)
+                current.insert(option.id)
+            }
+            let ordered = question.options.map(\.id).filter(current.contains)
+            model.answers[question.id] = ordered.joined(separator: ",")
+            return
+        }
+        model.answers[question.id] = option.id
+        guard advances else { return }
+        isAdvancing = true
+        Task {
+            try? await Task.sleep(for: Motion.answerHold)
+            isAdvancing = false
+            advance()
+        }
     }
 
     private func advance() {
-        guard canContinue else { return }
-        if isLast {
-            model.onboardingDone = true
-        } else {
-            withAnimation(Motion.step) { index += 1 }
-        }
+        guard let next = step.next else { return finish() }
+        step = next
     }
 
     private func back() {
-        guard index > 0 else { return }
-        withAnimation(Motion.step) { index -= 1 }
+        guard step.showsBack, let previous = step.previous else { return }
+        step = previous
     }
-}
 
-private struct OnboardingHeader: View {
-    let count: Int
-    let index: Int
-    let onBack: () -> Void
-
-    var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
-            Button("Back", systemImage: "chevron.left", action: onBack)
-                .labelStyle(.iconOnly)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Theme.ink)
-                .frame(width: 44, height: 44)
-                .contentShape(.rect)
-                .opacity(index == 0 ? 0 : 1)
-                .disabled(index == 0)
-
-            HStack(spacing: Theme.Spacing.xxs) {
-                ForEach(0..<count, id: \.self) { item in
-                    Capsule()
-                        .fill(item <= index ? Theme.accent : Theme.hairline)
-                        .frame(height: 4)
-                }
-            }
-            .animation(Motion.step, value: index)
-            .accessibilityElement()
-            .accessibilityLabel("Step \(index + 1) of \(count)")
-
-            Color.clear.frame(width: 44, height: 44)
-        }
-    }
-}
-
-private struct OnboardingStepView: View {
-    @Environment(AppModel.self) private var model
-    let step: OnboardingStep
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                Image(systemName: step.symbol)
-                    .font(.system(size: 36, weight: .regular))
-                    .foregroundStyle(Theme.accent)
-                    .frame(width: 72, height: 72)
-                    .background(Theme.accent.opacity(0.1), in: .rect(cornerRadius: Theme.Radius.card))
-                    .accessibilityHidden(true)
-
-                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                    Text(step.title)
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
-                    Text(step.body)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.secondary)
-                }
-
-                if let question = step.question {
-                    VStack(spacing: Theme.Spacing.sm) {
-                        ForEach(question.options) { option in
-                            OptionRow(
-                                option: option,
-                                isSelected: model.answer(question.id) == option.id
-                            ) {
-                                model.answers[question.id] = option.id
-                            }
-                        }
-                    }
-                }
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.xl)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .defaultScrollAnchor(.center)
+    private func finish() {
+        model.onboardingDone = true
     }
 }

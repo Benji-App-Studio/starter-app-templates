@@ -1,0 +1,148 @@
+import SwiftUI
+
+/// The one-time offer shown when the paywall is closed: 60% off the yearly plan while a fifteen
+/// minute countdown runs. Always dark, over the ember-lit art.
+struct SpecialOfferView: View {
+    let onClose: () -> Void
+
+    @Environment(AppModel.self) private var model
+    @Environment(PurchaseStore.self) private var store
+    @State private var notice: Notice?
+
+    private var plan: Plan? { store.plan(.yearlyOffer) }
+
+    var body: some View {
+        ZStack {
+            background
+            ScrollView {
+                VStack(spacing: Theme.Spacing.xl) {
+                    VStack(spacing: Theme.Spacing.xs) {
+                        Text(OfferConfig.title)
+                            .font(Theme.Typeface.title2)
+                            .foregroundStyle(Theme.ink)
+                        Text("\(OfferConfig.percentOff)% Off")
+                            .font(Theme.Typeface.display.weight(.black))
+                            .foregroundStyle(Theme.accent)
+                    }
+                    .multilineTextAlignment(.center)
+                    countdown
+                    Text(OfferConfig.pitch)
+                        .font(Theme.Typeface.title3)
+                        .foregroundStyle(Theme.ink)
+                        .multilineTextAlignment(.center)
+                    priceBox
+                }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Size.tapTarget + Theme.Spacing.md)
+                .frame(maxWidth: .infinity)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .overlay(alignment: .topTrailing) { closeButton }
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: Theme.Spacing.xs) {
+                PrimaryButton(title: "Continue", isLoading: store.isWorking, isEnabled: plan != nil, action: purchase)
+                Text(OfferConfig.footnote)
+                    .font(Theme.Typeface.small)
+                    .foregroundStyle(Theme.muted)
+                LegalLinks(onRestore: restore)
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .dynamicTypeSize(...Theme.denseTypeLimit)
+        }
+        .environment(\.colorScheme, .dark)
+        .noticeAlert($notice)
+        .sensoryFeedback(.success, trigger: model.entitled) { _, new in new }
+        .onAppear { model.startOfferIfNeeded() }
+    }
+
+    private var background: some View {
+        Theme.stage
+            .overlay {
+                Image("artOffer")
+                    .resizable()
+                    .scaledToFill()
+                    .opacity(0.75)
+            }
+            .overlay {
+                LinearGradient(colors: [Theme.stage.opacity(0.2), Theme.stage.opacity(0.85)],
+                               startPoint: .top, endPoint: .bottom)
+            }
+            .clipped()
+            .ignoresSafeArea()
+            .accessibilityHidden(true)
+    }
+
+    private var countdown: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let left = max(0, Int((model.offerDeadline ?? context.date.addingTimeInterval(OfferConfig.duration))
+                .timeIntervalSince(context.date)))
+            HStack(spacing: Theme.Spacing.sm) {
+                CountdownBox(value: left / 60, unit: "min")
+                Text(":")
+                    .font(Theme.Typeface.counter)
+                    .foregroundStyle(Theme.ink)
+                    .accessibilityHidden(true)
+                CountdownBox(value: left % 60, unit: "sec")
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Offer ends in \(left / 60) minutes \(left % 60) seconds")
+        }
+        .dynamicTypeSize(...Theme.denseTypeLimit)
+    }
+
+    private var priceBox: some View {
+        HStack {
+            Text(OfferConfig.planTitle)
+                .font(Theme.Typeface.headline)
+                .foregroundStyle(Theme.ink)
+            Spacer()
+            VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
+                if let plan {
+                    Text(plan.formatted(OfferConfig.regularPrice(for: plan.price)))
+                        .font(Theme.Typeface.callout)
+                        .strikethrough()
+                        .foregroundStyle(Theme.muted)
+                    Text(plan.displayPrice)
+                        .font(Theme.Typeface.title2)
+                        .foregroundStyle(Theme.ink)
+                } else {
+                    Text("$00.00").font(Theme.Typeface.title2).redacted(reason: .placeholder)
+                }
+            }
+        }
+        .padding(Theme.Spacing.lg)
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.Radius.row)
+                .strokeBorder(Theme.ink.opacity(0.6), lineWidth: Theme.Stroke.hairline)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var closeButton: some View {
+        Button(action: onClose) {
+            Image(systemName: "xmark")
+                .font(Theme.Typeface.callout.weight(.semibold))
+                .foregroundStyle(Theme.ink)
+                .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                .background(Theme.well.opacity(0.8), in: .circle)
+                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle())
+        .padding(.trailing, Theme.Spacing.sm)
+        .accessibilityLabel("Close")
+    }
+
+    private func purchase() {
+        Task {
+            if let message = await store.purchase(.yearlyOffer) {
+                notice = Notice(title: "Purchase failed", message: message)
+            }
+        }
+    }
+
+    private func restore() {
+        Task { notice = await store.restore() }
+    }
+}

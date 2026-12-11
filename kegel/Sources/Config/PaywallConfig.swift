@@ -1,50 +1,22 @@
 import Foundation
 
-enum PlanID: String, CaseIterable, Sendable {
-    case weekly
-    case yearly
-}
-
-struct PlanConfig: Sendable {
-    let id: PlanID
-    /// RevenueCat package identifier inside the default offering.
-    let packageID: String
-    let title: String
-    /// Shown per period, e.g. "week" or "year".
-    let period: String
-    /// Price used by the mock purchase when no RevenueCat key is set.
-    let mockPrice: Decimal
-    /// Free-trial length the mock shows. Real trials come from the store product.
-    var trialDays: Int?
-}
-
-struct Benefit: Identifiable {
-    var id: String { text }
-    let symbol: String
-    let text: String
-}
-
-enum PaywallStyle {
-    /// The paywall designed in the RevenueCat dashboard (needs a key).
-    case revenueCat
-    /// The paywall in `Features/Paywall` (works with or without a key).
-    case custom
-}
-
+/// Plans, words and the offer. No plan has a free trial: the paywall is soft (it can be closed),
+/// and closing it opens the one-time special offer.
 enum PaywallConfig {
     /// Without a key the custom paywall is always used.
     static let style: PaywallStyle = .custom
-    static let headline = "Everything, unlocked"
-    static let subheadline = "Full access to every feature, kept on your phone."
-    static let benefits: [Benefit] = [
-        Benefit(symbol: "infinity", text: "Unlimited entries and history"),
-        Benefit(symbol: "bell", text: "Reminders that fit your day"),
-        Benefit(symbol: "chart.bar", text: "Insights into your progress"),
-    ]
+    static let headline = "Your plan is ready"
+    static let subheadline = "Pick how long you want to train. No trial, no surprises: cancel anytime."
+    /// The plan cards on the main paywall, in order.
     static let plans: [PlanConfig] = [
-        PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 4.99),
-        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 39.99, trialDays: 7),
+        PlanConfig(id: .monthly, packageID: "$rc_monthly", title: "1 Month", period: "month", days: 30, mockPrice: 9.99),
+        PlanConfig(id: .halfYear, packageID: "$rc_six_month", title: "6 Months", period: "6 months", days: 182,
+                   mockPrice: 19.99, badge: "Most popular"),
     ]
-    static let defaultPlan: PlanID = .yearly
-    static let footnote = "Cancel anytime in Settings. Payment is charged to your Apple ID."
+    /// The plan the special offer sells.
+    static let offerPlan = PlanConfig(id: .yearlyOffer, packageID: "yearly_offer", title: "Yearly Premium",
+                                      period: "year", days: 365, mockPrice: 23.99)
+    static let allPlans = plans + [offerPlan]
+    static let defaultPlan: PlanID = .halfYear
+    static let footnote = "Billed once per period. Cancel anytime in Settings. Payment is charged to your Apple ID."
 }

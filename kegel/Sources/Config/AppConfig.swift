@@ -3,7 +3,7 @@ import Foundation
 /// Identity and links, read from `Config/App.xcconfig` through Info.plist so a buyer edits one file.
 /// The fallbacks only apply if a key goes missing from the build.
 enum AppConfig {
-    static let name = info("CFBundleDisplayName") ?? "Starter App"
+    static let name = info("CFBundleDisplayName") ?? "Holdfast"
     static let version = info("CFBundleShortVersionString") ?? "1.0.0"
     static let build = info("CFBundleVersion") ?? "1"
     static let supportEmail = info("SupportEmail") ?? "support@example.com"

@@ -19,6 +19,11 @@ final class PurchaseStore {
         service.supportsDashboardPaywall && PaywallConfig.style == .revenueCat
     }
 
+    /// The loaded plan for an id, or nil while plans load or when the store does not offer it.
+    func plan(_ id: PlanID) -> Plan? {
+        plans.first { $0.id == id }
+    }
+
     init(service: any PurchaseService) {
         self.service = service
     }

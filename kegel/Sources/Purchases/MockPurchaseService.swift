@@ -19,14 +19,14 @@ final class MockPurchaseService: PurchaseService {
 
     func plans() async throws -> [Plan] {
         let currency = Locale.current.currency?.identifier ?? "USD"
-        return PaywallConfig.plans.map { config in
+        return PaywallConfig.allPlans.map { config in
             Plan(
                 id: config.id,
                 title: config.title,
                 displayPrice: config.mockPrice.formatted(.currency(code: currency)),
                 price: config.mockPrice,
                 period: config.period,
-                trialDays: config.trialDays,
+                days: config.days,
                 currencyCode: currency
             )
         }
