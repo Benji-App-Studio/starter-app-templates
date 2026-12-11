@@ -48,6 +48,10 @@ enum Theme {
         level >= 8 ? Color(white: 1) : Color(white: 0.08)
     }
 
+    /// A day with an attack whose pain was not logged: neutral, so it never reads as "no pain".
+    static let painUnlogged = Color(light: 0xC9C0B4, dark: 0x4A615D)
+    static let onPainUnlogged = Color(light: 0x13201F, dark: 0xEEF3F0)
+
     /// Fixed colours for the printed doctor report: always light, whatever the phone's appearance.
     enum Print {
         static let page = Color(red: 1, green: 1, blue: 1)

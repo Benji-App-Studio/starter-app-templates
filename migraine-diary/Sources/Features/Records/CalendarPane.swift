@@ -10,8 +10,8 @@ struct CalendarPane: View {
 
     private let calendar = Calendar.current
 
-    private var painByDay: [Date: Int] {
-        DiaryStats(attacks: attacks, from: calendar.date(byAdding: .day, value: -7, to: month), to: monthEnd).painByDay
+    private var monthStats: DiaryStats {
+        DiaryStats(attacks: attacks, from: calendar.date(byAdding: .day, value: -7, to: month), to: monthEnd)
     }
 
     private var monthEnd: Date {
@@ -37,7 +37,9 @@ struct CalendarPane: View {
                     monthButton("chevron.right", 1, "Next month")
                         .disabled(calendar.isDate(month, equalTo: .now, toGranularity: .month))
                 }
-                PainCalendar(month: month, painByDay: painByDay, selectedDay: $selectedDay)
+                let stats = monthStats
+                PainCalendar(month: month, painByDay: stats.painByDay, attackDays: stats.attackDays,
+                             selectedDay: $selectedDay)
                 PainLegend()
             }
             .card(padding: Theme.Spacing.lg)

@@ -131,14 +131,16 @@ struct DiaryStats {
         .sorted { $0.count > $1.count }
     }
 
-    /// Highest pain recorded on each day, for the calendar.
+    /// Highest pain recorded on each day, for the calendar. Days whose records have no pain are left
+    /// out; `attackDays` still has them.
     var painByDay: [Date: Int] {
         var result: [Date: Int] = [:]
         for attack in attacks {
+            guard let pain = attack.pain else { continue }
             var day = calendar.startOfDay(for: attack.start)
             let last = calendar.startOfDay(for: attack.end ?? min(end, .now))
             while day <= last {
-                result[day] = max(result[day] ?? -1, attack.pain ?? 0)
+                result[day] = max(result[day] ?? pain, pain)
                 guard let next = calendar.date(byAdding: .day, value: 1, to: day) else { break }
                 day = next
             }

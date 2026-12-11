@@ -18,7 +18,9 @@ struct MonthGlanceCard: View {
 
     var body: some View {
         let stats = monthStats
-        let recent = DiaryStats(attacks: attacks, from: recentDays.first).painByDay
+        let recentStats = DiaryStats(attacks: attacks, from: recentDays.first)
+        let recent = recentStats.painByDay
+        let recentAttackDays = recentStats.attackDays
         Button {
             model.tab = .records
         } label: {
@@ -41,7 +43,8 @@ struct MonthGlanceCard: View {
                     HStack(spacing: Theme.Spacing.xxs) {
                         ForEach(recentDays, id: \.self) { day in
                             Circle()
-                                .fill(recent[day].map(Theme.pain) ?? Theme.track)
+                                .fill(recent[day].map(Theme.pain)
+                                      ?? (recentAttackDays.contains(day) ? Theme.painUnlogged : Theme.track))
                                 .frame(maxWidth: .infinity)
                                 .aspectRatio(1, contentMode: .fit)
                         }

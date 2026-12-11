@@ -10,6 +10,10 @@ struct TimeStep: View {
     @State private var toast: String?
     @State private var prepared = false
 
+    /// Where "Other" first puts the end: an hour after the start, never later than now. A record
+    /// for an earlier day then starts from a plain guess instead of lasting until today.
+    private static let suggestedLength: TimeInterval = 3600
+
     var body: some View {
         StepPage(question: "When did it start?") {
             VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
@@ -84,14 +88,23 @@ struct TimeStep: View {
         }
     }
 
+    /// Label and time on one line, or stacked when large text would break the time apart.
     private func timeLine(_ label: String, _ date: Date) -> some View {
-        HStack {
-            Text(label)
-                .foregroundStyle(Theme.muted)
-            Spacer()
-            Text(date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()))
-                .foregroundStyle(Theme.ink)
-                .monospacedDigit()
+        let title = Text(label).foregroundStyle(Theme.muted)
+        let value = Text(date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()))
+            .foregroundStyle(Theme.ink)
+            .monospacedDigit()
+        return ViewThatFits(in: .horizontal) {
+            HStack {
+                title
+                Spacer()
+                value.lineLimit(1)
+            }
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                title
+                value
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .font(Theme.Typeface.callout)
         .card()
@@ -125,7 +138,7 @@ struct TimeStep: View {
         case .ongoing: draft.end = nil
         case .now: draft.end = .now
         case .other:
-            otherEnd = draft.end ?? .now
+            otherEnd = draft.end ?? min(draft.start.addingTimeInterval(Self.suggestedLength), .now)
             draft.end = otherEnd
         case .hourAgo: break
         }

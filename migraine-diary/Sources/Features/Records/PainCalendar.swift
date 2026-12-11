@@ -1,10 +1,11 @@
 import SwiftUI
 
-/// The days of one month. A day with a record fills with its highest pain colour; today is
-/// outlined; the picked day gets a ring.
+/// The days of one month. A day with a record fills with its highest pain colour, or a neutral
+/// colour when no pain was logged; today is outlined; the picked day gets a ring.
 struct PainCalendar: View {
     let month: Date
     let painByDay: [Date: Int]
+    let attackDays: Set<Date>
     @Binding var selectedDay: Date?
 
     private let calendar = Calendar.current
@@ -46,6 +47,7 @@ struct PainCalendar: View {
 
     private func cell(_ day: Date) -> some View {
         let pain = painByDay[day]
+        let hasAttack = attackDays.contains(day)
         let isToday = calendar.isDateInToday(day)
         let isPicked = selectedDay == day
         let future = day > .now
@@ -53,10 +55,10 @@ struct PainCalendar: View {
             selectedDay = isPicked ? nil : day
         } label: {
             Text(day, format: .dateTime.day())
-                .font(Theme.Typeface.caption.monospacedDigit().weight(pain == nil ? .regular : .semibold))
-                .foregroundStyle(pain.map(Theme.onPain) ?? (future ? Theme.faint : Theme.ink))
+                .font(Theme.Typeface.caption.monospacedDigit().weight(hasAttack ? .semibold : .regular))
+                .foregroundStyle(ink(pain: pain, hasAttack: hasAttack, future: future))
                 .frame(maxWidth: .infinity, minHeight: Theme.Size.dayCell)
-                .background(pain.map(Theme.pain) ?? .clear, in: .circle)
+                .background(fill(pain: pain, hasAttack: hasAttack), in: .circle)
                 .overlay {
                     if isPicked {
                         Circle().strokeBorder(Theme.ink, lineWidth: Theme.Stroke.selected)
@@ -68,13 +70,24 @@ struct PainCalendar: View {
         }
         .buttonStyle(PressStyle())
         .disabled(future)
-        .accessibilityLabel(accessibility(day, pain: pain))
+        .accessibilityLabel(accessibility(day, pain: pain, hasAttack: hasAttack))
         .accessibilityAddTraits(isPicked ? .isSelected : [])
     }
 
-    private func accessibility(_ day: Date, pain: Int?) -> String {
+    private func fill(pain: Int?, hasAttack: Bool) -> Color {
+        if let pain { return Theme.pain(pain) }
+        return hasAttack ? Theme.painUnlogged : .clear
+    }
+
+    private func ink(pain: Int?, hasAttack: Bool, future: Bool) -> Color {
+        if let pain { return Theme.onPain(pain) }
+        if hasAttack { return Theme.onPainUnlogged }
+        return future ? Theme.faint : Theme.ink
+    }
+
+    private func accessibility(_ day: Date, pain: Int?, hasAttack: Bool) -> String {
         let date = day.formatted(.dateTime.weekday(.wide).day().month(.wide))
-        guard let pain else { return date }
-        return "\(date), attack, highest pain \(pain)"
+        if let pain { return "\(date), attack, highest pain \(pain)" }
+        return hasAttack ? "\(date), attack, pain not logged" : date
     }
 }
