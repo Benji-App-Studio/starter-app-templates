@@ -1,41 +1,40 @@
 import SwiftUI
 
+/// One answer in a choice step. Unselected: a quiet raised row with an empty ring.
+/// Selected: an accent outline, a soft accent wash and a filled tick.
 struct OptionRow: View {
-    let option: OnboardingOption
-    let isSelected: Bool
+    let title: String
+    var art: String?
+    var isSelected: Bool
+    var isMulti = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
-                if let symbol = option.symbol {
-                    Image(systemName: symbol)
-                        .font(.body)
-                        .foregroundStyle(isSelected ? Theme.accent : Theme.secondary)
-                        .frame(width: 24)
-                        .accessibilityHidden(true)
+                if let art {
+                    ArtImage(art)
+                        .frame(width: Theme.Size.spot, height: Theme.Size.spot)
                 }
-                Text(option.label)
-                    .font(Theme.Typeface.body)
+                Text(title)
+                    .font(Theme.Typeface.body.weight(.medium))
                     .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(isSelected ? Theme.accent : Theme.hairline)
-                    .font(.title3)
-                    .contentTransition(.symbolEffect(.replace))
-                    .accessibilityHidden(true)
+                SelectionMark(isSelected: isSelected, isMulti: isMulti)
             }
             .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: 56)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+            .padding(.vertical, Theme.Spacing.xs)
+            .frame(minHeight: Theme.Size.optionRow)
+            .background(isSelected ? Theme.accentSoft : Theme.raised, in: .rect(cornerRadius: Theme.Radius.control))
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.Radius.control)
-                    .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? 1.5 : 1)
+                    .strokeBorder(isSelected ? Theme.accent : .clear, lineWidth: 1.5)
             }
+            .contentShape(.rect(cornerRadius: Theme.Radius.control))
         }
-        .buttonStyle(PressStyle())
+        .buttonStyle(PressStyle(scale: 0.98))
         .animation(Motion.quick, value: isSelected)
-        .sensoryFeedback(.selection, trigger: isSelected) { _, new in new }
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

@@ -15,6 +15,9 @@ final class PurchaseStore {
     private let service: any PurchaseService
     private weak var model: AppModel?
 
+    /// The entitlement as the root view sees it.
+    var isEntitled: Bool { model?.entitled ?? false }
+
     var showsDashboardPaywall: Bool {
         service.supportsDashboardPaywall && PaywallConfig.style == .revenueCat
     }

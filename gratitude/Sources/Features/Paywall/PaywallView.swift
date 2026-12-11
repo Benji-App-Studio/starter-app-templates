@@ -1,165 +1,167 @@
 import SwiftUI
 
-/// The hard paywall: no close button and no way past it except a purchase or a restore.
-/// With a RevenueCat key and `PaywallConfig.style == .revenueCat`, the dashboard paywall is shown.
+/// The soft paywall. After onboarding it can be closed (the close button fades in) and the app opens
+/// in its free version; inside the app it comes back as a sheet when a locked deck, challenge or board
+/// is tapped. The yearly plan's free trial is explained as a timeline with real dates.
 struct PaywallView: View {
+    let isSheet: Bool
+    @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var selected = PaywallConfig.defaultPlan
+    @State private var showsPlans = false
+    @State private var showsClose = false
+    @State private var notice: Notice?
+    @State private var purchased = false
 
     var body: some View {
-        if store.showsDashboardPaywall {
-            DashboardPaywall()
-        } else {
-            CustomPaywall()
+        ZStack(alignment: .topTrailing) {
+            Backdrop()
+            if store.showsDashboardPaywall {
+                DashboardPaywall()
+            } else {
+                content
+            }
+            closeButton
+        }
+        .noticeAlert($notice)
+        .sheet(isPresented: $showsPlans) {
+            PlansSheet(selected: $selected) {
+                showsPlans = false
+                Task { await buy() }
+            }
+        }
+        .sensoryFeedback(.success, trigger: purchased)
+        .task {
+            if isSheet {
+                showsClose = true
+            } else {
+                try? await Task.sleep(for: Motion.closeDelay)
+                withAnimation(Motion.screen) { showsClose = true }
+            }
         }
     }
-}
 
-private struct CustomPaywall: View {
-    @Environment(PurchaseStore.self) private var store
-    @Environment(\.openURL) private var openURL
-    @State private var selected = PaywallConfig.defaultPlan
-    @State private var notice: Notice?
+    private var content: some View {
+        ScrollView {
+            VStack(spacing: Theme.Spacing.xl) {
+                ArtImage("art-star", height: Theme.Size.smallArt)
+                    .padding(.top, Theme.Spacing.xxl)
+                Text(trialDays == nil ? PaywallConfig.plainHeadline : PaywallConfig.trialHeadline)
+                    .font(Theme.Typeface.title)
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                if let trialDays {
+                    TrialTimeline(steps: PaywallConfig.timeline(trialDays: trialDays))
+                } else {
+                    BenefitList()
+                }
+                if store.plansFailed {
+                    PlansUnavailable { Task { await store.loadPlans() } }
+                }
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.bottom, Theme.Spacing.lg)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom) { actions }
+    }
 
-    private var selectedPlan: Plan? { store.plans.first { $0.id == selected } }
+    private var actions: some View {
+        VStack(spacing: Theme.Spacing.xs) {
+            Text(priceLine)
+                .font(Theme.Typeface.subheadline)
+                .foregroundStyle(Theme.secondary)
+                .multilineTextAlignment(.center)
+                .redacted(reason: plan == nil ? .placeholder : [])
+                .fixedSize(horizontal: false, vertical: true)
+            PrimaryButton(title: ctaTitle, isLoading: store.isWorking, isEnabled: plan != nil) {
+                Task { await buy() }
+            }
+            TextLinkButton(title: "View all plans") { showsPlans = true }
+                .disabled(store.plans.isEmpty)
+            PaywallFooter(restore: { Task { await restore() } })
+        }
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.sm)
+        .background(Theme.background)
+        .dynamicTypeSize(...Theme.denseTypeLimit)
+    }
+
+    @ViewBuilder private var closeButton: some View {
+        if showsClose {
+            Button(action: close) {
+                Image(systemName: "xmark")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.muted)
+                    .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                    .background(Theme.raised.opacity(0.8), in: .circle)
+                    .contentShape(.circle)
+            }
+            .buttonStyle(PressStyle())
+            .padding(.trailing, Theme.Spacing.sm)
+            .padding(.top, Theme.Spacing.xs)
+            .accessibilityLabel("Close")
+            .transition(.opacity)
+        }
+    }
+
+    private var plan: Plan? {
+        store.plans.first { $0.id == selected }
+    }
+
+    private var trialDays: Int? {
+        if let plan { return plan.trialDays }
+        return PaywallConfig.plans.first { $0.id == selected }?.trialDays
+    }
 
     private var ctaTitle: String {
-        if let days = selectedPlan?.trialDays { return "Start my \(days)-day free trial" }
+        if let trialDays { return "Start my \(trialDays)-day free trial" }
         return "Continue"
     }
 
-    private var savingsPercent: Int? {
-        guard let weekly = store.plans.first(where: { $0.id == .weekly }),
-              let yearly = store.plans.first(where: { $0.id == .yearly }),
-              weekly.price > 0 else { return nil }
-        let ratio = NSDecimalNumber(decimal: yearly.pricePerWeek / weekly.price).doubleValue
-        let percent = Int(((1 - ratio) * 100).rounded())
-        return percent > 0 ? percent : nil
+    private var priceLine: String {
+        guard let plan else { return "7 days free, then $00.00 per year" }
+        if let days = plan.trialDays {
+            return "\(days) days free, then \(plan.displayPrice) per \(plan.period) (\(plan.displayPricePerMonth) a month)"
+        }
+        return "\(plan.displayPrice) per \(plan.period). Cancel anytime."
     }
 
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                    Text(PaywallConfig.headline)
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
-                    Text(PaywallConfig.subheadline)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.secondary)
-                }
-
-                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                    ForEach(PaywallConfig.benefits) { benefit in
-                        Label {
-                            Text(benefit.text).foregroundStyle(Theme.ink)
-                        } icon: {
-                            Image(systemName: benefit.symbol).foregroundStyle(Theme.accent)
-                        }
-                        .font(Theme.Typeface.body)
-                    }
-                }
-
-                VStack(spacing: Theme.Spacing.sm) {
-                    if store.plans.isEmpty && store.plansFailed && !store.isLoadingPlans {
-                        PlansUnavailable { Task { await store.loadPlans() } }
-                    } else if store.plans.isEmpty {
-                        // Same rows, redacted, so nothing moves when the prices arrive.
-                        ForEach(PaywallConfig.plans, id: \.id) { config in
-                            PlanRow(plan: .placeholder(for: config), savingsPercent: nil, isSelected: config.id == selected) {}
-                                .redacted(reason: .placeholder)
-                                .disabled(true)
-                        }
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("Loading plans")
-                    } else {
-                        ForEach(store.plans) { plan in
-                            PlanRow(
-                                plan: plan,
-                                savingsPercent: plan.id == .yearly ? savingsPercent : nil,
-                                isSelected: plan.id == selected
-                            ) {
-                                selected = plan.id
-                            }
-                        }
-                    }
-                }
-                .animation(Motion.step, value: store.plans.isEmpty)
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.section)
-            .padding(.bottom, Theme.Spacing.xl)
+    private func close() {
+        if isSheet {
+            dismiss()
+        } else {
+            model.paywallDismissed = true
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .background(Theme.background)
-        .safeAreaInset(edge: .bottom) {
-            VStack(spacing: Theme.Spacing.sm) {
-                PrimaryButton(title: ctaTitle, isLoading: store.isWorking, isEnabled: selectedPlan != nil) {
-                    Task {
-                        if let message = await store.purchase(selected) {
-                            notice = Notice(title: "Purchase failed", message: message)
-                        }
-                    }
-                }
-                Text(PaywallConfig.footnote)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
-                    .multilineTextAlignment(.center)
-                HStack(spacing: Theme.Spacing.lg) {
-                    Button("Restore") { Task { notice = await store.restore() } }
-                    Button("Terms") { openURL(AppConfig.termsURL) }
-                    Button("Privacy") { openURL(AppConfig.privacyURL) }
-                }
-                .font(Theme.Typeface.caption.weight(.medium))
-                .foregroundStyle(Theme.secondary)
-                .disabled(store.isWorking)
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.sm)
-            .padding(.bottom, Theme.Spacing.md)
-            .background(Theme.background)
-        }
-        .noticeAlert($notice)
-        .sensoryFeedback(.selection, trigger: selected)
     }
-}
 
-private struct PlanRow: View {
-    let plan: Plan
-    let savingsPercent: Int?
-    let isSelected: Bool
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: Theme.Spacing.sm) {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    HStack(spacing: Theme.Spacing.xs) {
-                        Text(plan.title).font(Theme.Typeface.headline)
-                        if let savingsPercent {
-                            Text("Save \(savingsPercent)%")
-                                .font(Theme.Typeface.caption.weight(.semibold))
-                                .foregroundStyle(Theme.accent)
-                        }
-                    }
-                    Text(plan.id == .yearly ? "\(plan.displayPricePerWeek) a week" : "Billed weekly")
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.secondary)
-                }
-                Spacer(minLength: Theme.Spacing.sm)
-                Text("\(plan.displayPrice) / \(plan.period)")
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .monospacedDigit()
-            }
-            .foregroundStyle(Theme.ink)
-            .padding(Theme.Spacing.md)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-            .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.control)
-                    .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? 1.5 : 1)
-            }
+    private func buy() async {
+        let trial = plan?.trialDays
+        if let message = await store.purchase(selected) {
+            notice = Notice(title: "Purchase failed", message: message)
+            return
         }
-        .buttonStyle(PressStyle())
-        .animation(Motion.quick, value: isSelected)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        guard model.entitled else { return }
+        purchased = true
+        if let trial {
+            model.trialStart = .now
+            await Reminders.scheduleTrialEnding(start: .now, trialDays: trial)
+            model.showsTrialStarted = true
+        }
+        if isSheet { dismiss() }
+    }
+
+    private func restore() async {
+        let result = await store.restore()
+        if model.entitled {
+            if isSheet { dismiss() }
+        } else {
+            notice = result
+        }
     }
 }

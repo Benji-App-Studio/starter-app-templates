@@ -1,50 +1,37 @@
 import Foundation
 
-enum PlanID: String, CaseIterable, Sendable {
-    case weekly
-    case yearly
-}
-
-struct PlanConfig: Sendable {
-    let id: PlanID
-    /// RevenueCat package identifier inside the default offering.
-    let packageID: String
-    let title: String
-    /// Shown per period, e.g. "week" or "year".
-    let period: String
-    /// Price used by the mock purchase when no RevenueCat key is set.
-    let mockPrice: Decimal
-    /// Free-trial length the mock shows. Real trials come from the store product.
-    var trialDays: Int?
-}
-
-struct Benefit: Identifiable {
-    var id: String { text }
-    let symbol: String
-    let text: String
-}
-
-enum PaywallStyle {
-    /// The paywall designed in the RevenueCat dashboard (needs a key).
-    case revenueCat
-    /// The paywall in `Features/Paywall` (works with or without a key).
-    case custom
-}
-
+/// A soft paywall: a yearly plan with a free trial explained as a timeline, plus a monthly plan under
+/// "View all plans". It can be closed; locked decks, challenges and extra boards bring it back as a sheet.
 enum PaywallConfig {
-    /// Without a key the custom paywall is always used.
+    /// Without a RevenueCat key the custom paywall is always used.
     static let style: PaywallStyle = .custom
-    static let headline = "Everything, unlocked"
-    static let subheadline = "Full access to every feature, kept on your phone."
-    static let benefits: [Benefit] = [
-        Benefit(symbol: "infinity", text: "Unlimited entries and history"),
-        Benefit(symbol: "bell", text: "Reminders that fit your day"),
-        Benefit(symbol: "chart.bar", text: "Insights into your progress"),
-    ]
+    static let trialHeadline = "How your free trial works"
+    /// Shown instead when the store product has no free trial.
+    static let plainHeadline = "Unlock all of \(AppConfig.name)"
     static let plans: [PlanConfig] = [
-        PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 4.99),
-        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 39.99, trialDays: 7),
+        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 29.99, trialDays: 7),
+        PlanConfig(id: .monthly, packageID: "$rc_monthly", title: "Monthly", period: "month", mockPrice: 5.99),
     ]
     static let defaultPlan: PlanID = .yearly
     static let footnote = "Cancel anytime in Settings. Payment is charged to your Apple ID."
+    /// What Premium adds, for the plan list and the no-trial paywall.
+    static let benefits: [String] = [
+        "Every affirmation deck and challenge",
+        "As many vision boards as you like",
+        "Your journal, folders and boards, kept on your phone",
+    ]
+
+    /// How many vision boards a free account can keep.
+    static let freeBoards = 1
+
+    static func timeline(trialDays: Int, start: Date = .now) -> [TimelineStep] {
+        let reminderDay = max(trialDays - 2, 1)
+        let end = Calendar.current.date(byAdding: .day, value: trialDays, to: start) ?? start
+        return [
+            TimelineStep(symbol: "checkmark", title: "Set up \(AppConfig.name)", detail: "You created your profile", isDone: true),
+            TimelineStep(symbol: "lock.open", title: "Today: Get Instant Access", detail: "Every deck, challenge and board opens"),
+            TimelineStep(symbol: "bell", title: "Day \(reminderDay): Trial Reminder", detail: "We send you a notification. Cancel anytime in a few taps"),
+            TimelineStep(symbol: "star", title: "Day \(trialDays): Trial Ends", detail: "Your subscription starts on \(end.formatted(.dateTime.month(.wide).day()))"),
+        ]
+    }
 }
