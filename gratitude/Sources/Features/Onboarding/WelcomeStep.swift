@@ -10,25 +10,33 @@ struct WelcomeStep: View {
     @State private var breathes = false
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            Spacer(minLength: Theme.Spacing.lg)
-            ArtImage("art-welcome")
-                .frame(maxHeight: 280)
-                .scaleEffect(breathes ? 1.03 : 1)
-                .padding(.horizontal, Theme.Spacing.xl)
-            VStack(spacing: Theme.Spacing.xs) {
-                Text(OnboardingConfig.welcomeTitle)
-                    .font(Theme.Typeface.display)
-                    .foregroundStyle(Theme.ink)
-                    .accessibilityAddTraits(.isHeader)
-                Text(OnboardingConfig.welcomeSubtitle)
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.secondary)
+        // The intro scrolls at the largest text sizes; at normal sizes it sits centred above the buttons.
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: Theme.Spacing.lg) {
+                    Spacer(minLength: Theme.Spacing.lg)
+                    ArtImage("art-welcome")
+                        .frame(maxHeight: 280)
+                        .scaleEffect(breathes ? 1.03 : 1)
+                        .padding(.horizontal, Theme.Spacing.xl)
+                    VStack(spacing: Theme.Spacing.xs) {
+                        Text(OnboardingConfig.welcomeTitle)
+                            .font(Theme.Typeface.display)
+                            .foregroundStyle(Theme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(OnboardingConfig.welcomeSubtitle)
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.secondary)
+                    }
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    Spacer(minLength: Theme.Spacing.lg)
+                }
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height)
             }
-            .multilineTextAlignment(.center)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, Theme.Spacing.gutter)
-            Spacer(minLength: Theme.Spacing.lg)
+        }
+        .safeAreaInset(edge: .bottom) {
             VStack(spacing: Theme.Spacing.xs) {
                 PrimaryButton(title: "Get Started", action: next)
                 TextLinkButton(title: store.isWorking ? "Checking…" : OnboardingConfig.welcomeExisting) {
@@ -37,7 +45,9 @@ struct WelcomeStep: View {
                 .disabled(store.isWorking)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.sm)
             .padding(.bottom, Theme.Spacing.xs)
+            .background(Theme.background)
         }
         .noticeAlert($notice)
         .onAppear {
