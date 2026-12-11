@@ -140,6 +140,7 @@ final class AppModel {
         paywallDismissed = false
         reminder = DailyReminder()
         hapticsOn = true
+        appearance = .system
         tab = .games
         presentedPaywall = nil
         queuedToasts = []

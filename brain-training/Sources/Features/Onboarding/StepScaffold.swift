@@ -6,6 +6,8 @@ struct StepScaffold<Content: View, Footer: View>: View {
     let title: String
     var subtitle: String?
     var centered = false
+    /// False on single-choice steps: no Continue, so no footer bar painting over the last option.
+    var hasFooter = true
     @ViewBuilder let content: Content
     @ViewBuilder let footer: Footer
 
@@ -37,12 +39,14 @@ struct StepScaffold<Content: View, Footer: View>: View {
         .scrollIndicators(.hidden)
         .statusBarScrim()
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            VStack(spacing: Theme.Spacing.xs) { footer }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.sm)
-                .padding(.bottom, Theme.Spacing.xs)
-                .dynamicTypeSize(...Theme.denseTypeLimit)
-                .background(Theme.background)
+            if hasFooter {
+                VStack(spacing: Theme.Spacing.xs) { footer }
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.top, Theme.Spacing.sm)
+                    .padding(.bottom, Theme.Spacing.xs)
+                    .dynamicTypeSize(...Theme.denseTypeLimit)
+                    .background(Theme.background)
+            }
         }
     }
 }

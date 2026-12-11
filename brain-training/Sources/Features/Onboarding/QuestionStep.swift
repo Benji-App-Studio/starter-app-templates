@@ -11,7 +11,7 @@ struct QuestionStep: View {
     @State private var advancing = false
 
     var body: some View {
-        StepScaffold(title: step.title, subtitle: step.subtitle) {
+        StepScaffold(title: step.title, subtitle: step.subtitle, hasFooter: step.kind != .single) {
             switch step.kind {
             case .single, .multi:
                 VStack(spacing: Theme.Spacing.xs) {
