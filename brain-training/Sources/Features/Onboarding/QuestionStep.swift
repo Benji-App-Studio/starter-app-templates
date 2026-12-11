@@ -1,0 +1,73 @@
+import SwiftUI
+
+/// A question after the welcome: single choice moves on by itself, multi choice and the age wheel
+/// use Continue.
+struct QuestionStep: View {
+    let step: OnboardingStep
+    let onNext: () -> Void
+
+    @Environment(AppModel.self) private var model
+    @State private var wheel = "25-34"
+    @State private var advancing = false
+
+    var body: some View {
+        StepScaffold(title: step.title, subtitle: step.subtitle, hasFooter: step.kind != .single) {
+            switch step.kind {
+            case .single, .multi:
+                VStack(spacing: Theme.Spacing.xs) {
+                    ForEach(step.options) { option in
+                        OptionRow(option: option, isSelected: isSelected(option), isMulti: step.kind == .multi) {
+                            select(option)
+                        }
+                    }
+                }
+            case .wheel:
+                Picker(step.title, selection: $wheel) {
+                    ForEach(step.options) { option in
+                        Text(option.title).tag(option.id)
+                    }
+                }
+                .pickerStyle(.wheel)
+                .frame(maxWidth: .infinity)
+                .card()
+                .accessibilityIdentifier("age-wheel")
+            }
+        } footer: {
+            if step.kind != .single {
+                PrimaryButton(title: "Continue", isEnabled: canContinue) {
+                    if step.kind == .wheel { model.setAnswer(wheel, for: step.id) }
+                    onNext()
+                }
+                .accessibilityIdentifier("onboarding-continue")
+            }
+        }
+        .onAppear {
+            if step.kind == .wheel, let saved = model.answer(step.id) { wheel = saved }
+            advancing = false
+        }
+    }
+
+    private var canContinue: Bool {
+        step.kind == .wheel || !model.choices(step.id).isEmpty
+    }
+
+    private func isSelected(_ option: OnboardingOption) -> Bool {
+        step.kind == .multi ? model.choices(step.id).contains(option.id) : model.answer(step.id) == option.id
+    }
+
+    private func select(_ option: OnboardingOption) {
+        if step.kind == .multi {
+            var picked = model.choices(step.id)
+            if picked.contains(option.id) { picked.remove(option.id) } else { picked.insert(option.id) }
+            model.setAnswer(picked.isEmpty ? nil : picked.sorted().joined(separator: ","), for: step.id)
+            return
+        }
+        guard !advancing else { return }
+        advancing = true
+        model.setAnswer(option.id, for: step.id)
+        Task {
+            try? await Task.sleep(for: .milliseconds(250))
+            onNext()
+        }
+    }
+}
