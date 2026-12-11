@@ -26,6 +26,8 @@ struct PauseMenu: View {
         .padding(Theme.Spacing.xl)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
         .padding(Theme.Spacing.gutter)
+        // Game chrome over the board: capped like the HUD so every row fits on one screen.
+        .dynamicTypeSize(...Theme.denseTypeLimit)
     }
 
     private func row(_ title: String, symbol: String, id: String, action: @escaping () -> Void) -> some View {

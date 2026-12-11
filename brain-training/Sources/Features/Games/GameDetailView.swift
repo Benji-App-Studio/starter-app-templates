@@ -19,6 +19,13 @@ struct GameDetailView: View {
             : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
     }
 
+    /// Score and stage side by side; stacked at accessibility sizes so the stage name stays whole.
+    private var stageLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xs))
+            : AnyLayout(HStackLayout())
+    }
+
     init(game: GameKind) {
         self.game = game
         let id = game.rawValue
@@ -131,7 +138,7 @@ struct GameDetailView: View {
 
     private var stageCard: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            HStack {
+            stageLayout {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text("Best score")
                         .font(Theme.Typeface.caption)
@@ -142,7 +149,9 @@ struct GameDetailView: View {
                         .foregroundStyle(Theme.ink)
                         .accessibilityIdentifier("detail-best")
                 }
-                Spacer()
+                if !typeSize.isAccessibilitySize {
+                    Spacer()
+                }
                 Label(stage.title, systemImage: "shield.fill")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(stage.color)
