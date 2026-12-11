@@ -15,7 +15,10 @@ struct NewFolderTile: View {
                 Text("New folder")
                     .font(Theme.Typeface.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
             }
+            .dynamicTypeSize(...DynamicTypeSize.large)
             .frame(width: Theme.Size.deckCard.width, height: Theme.Size.deckCard.height)
             .background {
                 RoundedRectangle(cornerRadius: Theme.Radius.card)

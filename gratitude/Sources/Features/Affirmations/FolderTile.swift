@@ -16,7 +16,7 @@ struct FolderTile: View {
                 .foregroundStyle(Theme.ink)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
-                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                .dynamicTypeSize(...DynamicTypeSize.large)
                 .multilineTextAlignment(.leading)
             Text("\(folder.items.count) \(folder.items.count == 1 ? "affirmation" : "affirmations")")
                 .font(Theme.Typeface.caption)
