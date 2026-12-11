@@ -1,7 +1,7 @@
 # Notes for AI coding agents
 
 Native SwiftUI app: iOS 26, Swift 6 with MainActor default isolation, SwiftData, StoreKit via RevenueCat.
-Read `README.md`, then `../DESIGN-SWIFT.md` if this app lives in the templates repo.
+Read `README.md`, then `../DESIGN-SWIFT.md` if this app lives in the templates repo. Health copy stays modest and general; nothing here is medical advice.
 
 ## Commands
 
@@ -25,5 +25,5 @@ Do not boot simulators from scripts. The owner runs the app.
 - Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
   no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file.
 - Motion has no bounce. Use the curves in `Theme/Motion.swift` and respect Reduce Motion.
-- The paywall stays hard: no close button, no skip.
+- The paywall is soft (an X after a moment) and closing it opens the special offer. No free trial.
 - No TODO comments, placeholder text or unused code in finished work.
