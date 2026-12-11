@@ -161,8 +161,11 @@ struct ProfileView: View {
 
     private func deleteAll() {
         DataWipe.wipe(context, profile: profile)
-        Task { await Reminders.clearAll() }
-        notice = Notice(title: "Data deleted", message: "Sessions, scores, reminders and favorites are gone from this phone.")
+        Task {
+            await Reminders.clearAll()
+            try? await Task.sleep(for: Motion.dismissDelay)
+            notice = Notice(title: "Data deleted", message: "Sessions, scores, reminders and favorites are gone from this phone.")
+        }
     }
 
     private func resetApp() {

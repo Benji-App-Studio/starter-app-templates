@@ -19,6 +19,9 @@ struct OnboardingView: View {
     @State private var minutes = 3
     @State private var confetti = 0
     @State private var asking = false
+    /// What onboarding has saved so far, so going back and continuing again updates instead of adding.
+    @State private var savedTest: BreathTest?
+    @State private var savedReminder: Reminder?
 
     var body: some View {
         ZStack {
@@ -106,7 +109,7 @@ struct OnboardingView: View {
         case .chart:
             ChartStep()
         case .breathTest:
-            BreathTestPanel(stage: $testStage, onSkip: { go(to: .dayTime) }) { seconds in
+            BreathTestPanel(stage: $testStage, onSkip: skipTest) { seconds in
                 testSeconds = seconds
                 go(to: .score)
                 confetti += 1
@@ -159,8 +162,20 @@ struct OnboardingView: View {
         step = target
     }
 
+    private func skipTest() {
+        testSeconds = nil
+        if let savedTest {
+            context.delete(savedTest)
+            try? context.save()
+            self.savedTest = nil
+        }
+        go(to: .dayTime)
+    }
+
     private func back() {
         switch step {
+        case .plan:
+            go(to: .notifications)
         case .dayTime where testSeconds == nil:
             testStage = .intro
             go(to: .breathTest)
@@ -180,7 +195,14 @@ struct OnboardingView: View {
             testStage = .inhale
         case .score:
             if let testSeconds {
-                context.insert(BreathTest(date: .now, seconds: testSeconds))
+                if let savedTest {
+                    savedTest.date = .now
+                    savedTest.seconds = testSeconds
+                } else {
+                    let test = BreathTest(date: .now, seconds: testSeconds)
+                    context.insert(test)
+                    savedTest = test
+                }
                 try? context.save()
             }
             go(to: .dayTime)
@@ -189,8 +211,13 @@ struct OnboardingView: View {
             Task {
                 if await Reminders.requestPermission() {
                     let time = (dayTime ?? .morning).reminderTime
-                    let reminder = Reminder(hour: time.hour, minute: time.minute)
-                    context.insert(reminder)
+                    let reminder = savedReminder ?? Reminder(hour: time.hour, minute: time.minute)
+                    reminder.hour = time.hour
+                    reminder.minute = time.minute
+                    if savedReminder == nil {
+                        context.insert(reminder)
+                        savedReminder = reminder
+                    }
                     try? context.save()
                     await Reminders.schedule([reminder])
                 }

@@ -66,7 +66,7 @@ struct RemindersView: View {
             NavigationStack { ReminderEditor(reminder: reminder) }
         }
         .onChange(of: reminders.map(\.isOn)) { reschedule() }
-        .task {
+        .task(id: reminders.count) {
             if !reminders.isEmpty, !(await Reminders.requestPermission()) {
                 notice = Notice(title: "Notifications are off",
                                 message: "Allow notifications for \(AppConfig.name) in Settings to get reminders.")

@@ -5,6 +5,9 @@ struct NotifyStep: View {
     let dayTime: DayTime
     let onSkip: () -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var delivered = false
+
     var body: some View {
         VStack(spacing: Theme.Spacing.xl) {
             StepText(lead: "We will help you", emphasis: "stay consistent",
@@ -30,9 +33,15 @@ struct NotifyStep: View {
             .background(.white.opacity(0.92), in: .rect(cornerRadius: Theme.Radius.card))
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Example reminder: Time to breathe, at \(timeText)")
+            .opacity(delivered ? 1 : 0)
+            .offset(y: delivered || reduceMotion ? 0 : -Motion.rise)
             TextLink(title: "Not now", action: onSkip)
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.Dusk.secondary)
+        }
+        .task {
+            try? await Task.sleep(for: .milliseconds(250))
+            withAnimation(Motion.gated(Motion.step, reduceMotion: reduceMotion)) { delivered = true }
         }
     }
 

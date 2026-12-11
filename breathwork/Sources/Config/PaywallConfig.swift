@@ -5,7 +5,7 @@ import Foundation
 enum PaywallConfig {
     /// Without a key the custom paywall is always used.
     static let style: PaywallStyle = .custom
-    static let headline = "Breathe better with Ebbly"
+    static let headline = "Breathe better with \(AppConfig.name)"
     static let subheadline = "Try everything free for 7 days."
     static let benefits: [Benefit] = [
         Benefit(symbol: "moon.zzz", text: "Fall asleep more easily with slow evening breaths"),

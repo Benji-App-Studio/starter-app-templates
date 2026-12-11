@@ -35,6 +35,5 @@ struct DayTimeStep: View {
         }
         .animation(Motion.step, value: dayTime)
         .sensoryFeedback(.selection, trigger: dayTime)
-        .sensoryFeedback(.success, trigger: committed) { _, new in new }
     }
 }
