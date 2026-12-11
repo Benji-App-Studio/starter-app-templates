@@ -8,4 +8,6 @@ struct LogRequest: Identifiable, Hashable {
     var step: LogStep?
     /// Open straight to the summary (tapping a saved record).
     var showSummary = false
+    /// A start time for a new record, e.g. a day picked on the calendar.
+    var start: Date?
 }

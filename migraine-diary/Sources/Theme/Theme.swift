@@ -48,6 +48,19 @@ enum Theme {
         level >= 8 ? Color(white: 1) : Color(white: 0.08)
     }
 
+    /// Fixed colours for the printed doctor report: always light, whatever the phone's appearance.
+    enum Print {
+        static let page = Color(red: 1, green: 1, blue: 1)
+        static let ink = Color(red: 0.08, green: 0.13, blue: 0.12)
+        static let muted = Color(red: 0.36, green: 0.41, blue: 0.40)
+        static let rule = Color(red: 0.86, green: 0.88, blue: 0.87)
+        static let band = Color(red: 0.93, green: 0.96, blue: 0.95)
+        static let accent = Color(red: 0.13, green: 0.46, blue: 0.42)
+        static let pageSize = CGSize(width: 612, height: 792)
+        static let margin: CGFloat = 40
+        static let rowsPerPage = 13
+    }
+
     nonisolated enum Spacing {
         static let xxs: CGFloat = 4
         static let xs: CGFloat = 8

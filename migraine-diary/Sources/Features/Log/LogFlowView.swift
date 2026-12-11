@@ -127,6 +127,9 @@ struct LogFlowView: View {
     private func load() {
         guard !loaded else { return }
         loaded = true
+        if request.attackID == nil, let start = request.start {
+            draft.start = min(start, .now)
+        }
         if let id = request.attackID, let attack = LogDraft.fetch(id, in: context) {
             draft = LogDraft(attack: attack)
             if request.showSummary {
