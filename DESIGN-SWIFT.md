@@ -382,3 +382,62 @@ Each is a new folder built from `base/` as a replica of one market app, fully of
 - **Onboarding and paywall**: Pigment's five steps (welcome, three multi-select quizzes for artwork, palettes and brushes, a preparing page) and its soft "Design your trial" paywall with two trial cards, then the trial timeline with a local reminder.
 - **Core**: a coloring engine in Core Graphics: scanline tap-to-fill under the line work, eight brushes, inside-the-lines mode, undo and redo, pinch zoom, palettes, eyedropper, outline color, Photos import through Core Image.
 - **Tempo**: `.smooth` / `.spring(bounce: 0)`; steps rise 12 pt as they fade; a ring opens where a fill lands (the one canvas motion); counts roll; Reduce Motion = fades, no ring.
+
+### Holdfast — Kegel trainer for men (`kegel`, target `Holdfast`) — replica of Kegel Men: Men's Health
+- **Reference**: a screen-by-screen replica of Kegel Men's flow, layouts and paywall, with our own name, copy, colours and Sume art. None of its brand or pictures. No API: the Community feed, the "Ask" chat, sign-in and tracking are dropped; Ask becomes a bundled FAQ and the blog is eight articles written for the app. Health copy stays modest and general, with "not medical advice" notes.
+- **World**: a forge at night: bronze statues lit by ember light. **Character**: steady, private, matter-of-fact; a coach, not a hype man.
+- **Type**: SF condensed heavy for titles and big numbers, SF for body, monospaced digits for every timer. All Dynamic Type; dense rows (progress bar, countdown, week strip, player header) are capped where they would break, and plan cards stack at accessibility sizes.
+- **Palette**: starts dark: near-black page `#0B0D10`, charcoal cards, ember accent `#FF6A2B` (light theme: warm stone `#F4F1EC`, white cards, ember `#C8441B`); steel blue for release, green for done and "after", red for "before", gold for premium and the offer badge. Art always sits on a fixed dark plinth so the bronze reads the same in both themes.
+- **Surfaces**: rounded cards (20 pt), solid ember slabs for picked answers, ember rounded-rect buttons, system Liquid Glass tab bar; the player and the offer are always dark.
+- **Navigation**: `TabView` — Plan, Learn, Progress, Settings. The player is a full-screen cover; the guide, muscle check, quiz and the in-app paywall or offer are sheets; articles push.
+- **Signature**: the player — an ember pulse that closes to 62% for each squeeze and opens for each release over up to 1.2 s, a ring that fills through every phase, set and rep line, cue and "up next", with a firm tap on squeeze and a light one on release; and the Plan tab's six-step timeline (guide, muscle check, quiz, sessions 1·2·3, core, breathing) under a week strip and level ring.
+- **Onboarding**: 15 steps in the reference's order — goal with emblem, age busts, body types, a value page, heard-of-Kegels tiles, erection, a reminder warm-up with the real prompt, finishing sooner, sleep, habits (multi), stress, bladder and digestion (multi), four lessons, a "Building your plan" ring and checklist, and before/after strength bars.
+- **Paywall**: soft (X after 1.5 s), no trial: 1 Month and 6 Months priced per day, an illustrative 12-week journey chart, what's in the plan with art, Free vs Premium, why it works, Terms / Privacy / Restore. Closing it opens a 15-minute 60%-off Yearly offer with min:sec boxes; the clock persists, a gold badge on the Plan tab reopens it, and it goes dead at 00:00.
+- **Tempo**: `.smooth` 0.15–0.35 s, no overshoot; steps rise 12 pt and fade; answers hold 320 ms before moving on; chart and bars draw once in 0.8 s; Reduce Motion = fades, no loops, the pulse keeps its size and only changes colour.
+
+### Rally — home workouts (`home-workout`, target `Rally`) — replica of Seven: 7 Minute Workout
+- **Reference**: a replica of Seven's flow (14-step onboarding with a soft trial paywall mid-flow, Today, Plans, Progress, Settings), with our own name, words, palette and Sume art. None of its brand, logo, trainers or copy. Dropped for the no-API rule: the community (friends, clubs, challenges), the account, sign-up and email check, and bundle activation. The sign-up, email and profile steps become one local name step; bundle activation becomes the "You're all set" plan summary.
+- **World**: a bright home gym poster: signal red on warm white by day, on deep navy at night. **Character**: upbeat, direct, coach-like.
+- **Type**: SF throughout; large-title semibold for questions and workout names; SF Rounded bold for the countdown, streak and stats; monospaced digits for times and counts.
+- **Palette**: accent red `#E5262B` (dark `#F23B35`, xcconfig), red wash `#FCE4E3` / `#3A1D27`, page `#F7F5F2` / `#0F1224`, surface `#FFFFFF` / `#1A1E36`, well `#EFECE8` / `#242944`, ink navy `#1B1F3B` / `#EEF0F7` (matches the art's outlines), secondary `#555A72` / `#A9AEC4`, rest blue `#2D6CDF` / `#6F9BF0`, done green `#1F9D6B` / `#4CC99A`.
+- **Surfaces**: white 20 pt cards with a hairline edge and no shadow (navy at night); 12 pt option rows that take the red wash, a red border and a filled check when picked; the art sits on a soft round "well" stage; one red 54 pt primary button pinned at the bottom.
+- **Navigation**: root routes onboarding questions → soft paywall (X continues free) → name, plan building, Health, plan summary → `TabView` with Today, Plans, Progress, Settings. The player is a full-screen cover; the paywall is a sheet behind every lock.
+- **Signature**: Juno and Remy, two flat-vector partners in 24 poses each (22 exercises plus ready and cheer), who demonstrate every move and talk you through it with on-device speech (3-2-1, halfway, next move, form tip). Limitations from onboarding swap moves (no jumping → step jacks and marching; wrists → floor moves; knees → no squats, lunges or step-ups) and every swap is named. Streak hearts: three a month, a missed workout day costs one, the streak survives until they run out.
+- **Onboarding**: 14 steps in the reference order: a four-page welcome (seven minutes, a plan built for you, streak hearts in place of the community page, a talking partner), goal, partner, fitness level slider with the partner changing pose, limitations, workout days, reminder time, notification warm-up, the paywall (9) and All plans (10), then name (11), "Building your plan" listing the user's own answers (12), optional Apple Health (13) and the plan summary (14).
+- **Paywall**: soft, with an X that opens the app on the free Classic Seven. Partner art, "Your {plan} is ready", yearly (7-day trial, per-week price, Save %) and weekly rows above the fold, a "Free trial enabled" switch that flips between them, "See all plans" opening an All plans sheet, then four benefits; pinned trial button with Restore · Terms · Privacy. Pro unlocks the plan rotation, five more workouts, plan switching and two or three rounds.
+- **Art**: Sume, Nano Banana Pro: one character sheet, 48 poses plus two push-up redraws, and the app icon (a white heart with motion strokes on red). Cut out locally to transparent 640 px PNGs. Rings, bars, hearts, calendar and confetti are drawn in SwiftUI.
+- **Tempo**: `.smooth` 0.18–0.45 s, no overshoot. Steps rise 12 pt as they fade; the countdown digits roll each second and the ring fills through each phase; the move art crossfades between moves. Reduce Motion turns rises into fades, stops the ring's animation and skips the confetti.
+
+### Grainbox — retro camera (`retro-camera`, target `Grainbox`) — replica of ism: Retro Camera & Vintage
+
+- **Reference**: follows "ism: Retro Camera & Vintage" (ScreensDesign app 1757, 79 recorded screens) screen by screen: its flow, its layouts and its paywall chain. Name, cameras, films, copy and colours are our own, and the art is from Sume.
+  - Nothing of its brand appears, and there are no real camera brand or model names.
+  - Dropped: AI Edits, Remove BG, video import and trim, promo codes, the Instagram link, the tracking prompt and custom fonts. The README lists these.
+- **World**: a small photo lab. Daylight is print paper; the camera, editor and collage maker are the darkroom.
+  - **Character**: patient, tactile, a little nostalgic, never twee.
+- **Type**: New York (the system serif, semibold) for titles; SF for everything else; all Dynamic Type.
+- **Palette**:
+  - Paper `#F4F1EB` (dark `#121110`); white cards (dark `#1C1A18`); raised `#E9E5DC` (dark `#282522`); ink `#1B1916` (dark `#F1EDE6`).
+  - One tomato accent `#D9482B` (dark `#FF7A52`).
+  - Gold `#B7862A` for the Pro lock.
+  - Darkroom: near-black `#0E0D0C`, panels `#1C1A18`, controls `#2E2B29`, warm-white ink, a coral accent.
+- **Surfaces**:
+  - Prints have nearly square corners (4 pt), like paper. Cards are 20 pt; chips are 8–12 pt.
+  - The system tab bar.
+  - The camera, editor and collage maker are full-screen darkroom covers; the in-app paywall is a sheet.
+- **Navigation**: `TabView` with Roll, Collage, Camera (centre), Mixes and Films. Settings opens from the menu button on Roll. Print detail is pushed.
+- **Signature**:
+  - The camera tab's row of four drawn cameras: Pocket, Ranger, Instant and Twin. Each loads a film, a crop and a border, and reshapes the viewfinder.
+  - Every new print develops in from blank paper over 0.6 s.
+- **Engine**:
+  - 12 films as 33³ colour cubes from per-channel tone curves, split toning and saturation, each with its own grain and vignette.
+  - Strength, ten adjustments, light leaks, flare, dust and scratches (drawn in code), three borders and six crops.
+  - All of it lives in `Sources/Film`, with a macOS contact-sheet tool.
+- **Onboarding**: 7 steps in the reference's order. Four show-me pages, then three try steps where the real engine applies Honey 200, the instant border and Pocket Flash to our photo. Fixed header (dashes) and fixed button.
+- **Paywall**: soft. The chain runs offer → trial reminder (local notification permission) → trial timeline (Today / In 2 days / In 3 days, from the plan) → plans. The plans step has before and after, three benefits, weekly with a 3-day trial or yearly, a free-trial switch and an X.
+- **Camera fallback**: when there is no camera, access is denied or access is not asked, the viewfinder says why and offers a photo picker. The shutter then develops the picked photo.
+- **Tempo**:
+  - `.smooth` 180–350 ms with no overshoot; the develop fade is 0.6 s.
+  - The shutter blinks for 0.25 s.
+  - Steps rise 10 pt and fade.
+  - Under Reduce Motion: crossfades, no blink, prints appear at once.

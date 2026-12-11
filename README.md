@@ -32,6 +32,9 @@ and motion, so the ten do not read as one template recoloured. `DESIGN-SWIFT.md`
 | [Supple](face-yoga) | Face yoga and skin diary | Mira, a gouache coach, breathes with every rep; pick areas on a face; progress photos stay on the phone |
 | [Shelfmark](reading-log) | Reading log / book tracker | Replica of Bookly: warm paper and a hedgehog mascot; books added by hand with a cover photo, a full-screen session timer with a wrap-up, goals, streak, Swift Charts stats, leaves that buy colour looks; soft paywall plus a one-time offer |
 | [Inkbloom](coloring-book) | Coloring book | Tap an area and the paint stops at the lines; eight brushes painted in Core Graphics; 32 checked pages, photo import, everything saved on the phone |
+| [Holdfast](kegel) | Kegel / pelvic floor trainer for men | Replica of Kegel Men: a dark forge with bronze-statue art; a 15-step quiz with before/after; daily plan timeline; a full-screen player whose ember pulse closes for every squeeze, with haptics; bundled articles and FAQ; soft paywall (no trial) plus a 60%-off countdown offer |
+| [Rally](home-workout) | Seven-minute workouts | Bodyweight circuits with a drawn partner (Juno or Remy) who demonstrates and calls out every move; a plan from a 14-step onboarding, streak hearts, optional Apple Health saving, all offline |
+| [Grainbox](retro-camera) | Retro film camera and photo lab | Four drawn cameras develop each shot with a hand-tuned film; 12 films, light leaks and print borders from a Core Image colour-cube engine; collages and mixes; prints stay on the phone |
 
 `base/` is the shared starting point (onboarding, paywall, settings, purchases, SwiftData, rebrand
 script) if you want to build a niche that is not on the list. `CONTRACT.md` lists the rules every
