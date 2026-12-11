@@ -23,7 +23,7 @@ struct AchievementBadge: View {
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.muted)
                 .multilineTextAlignment(.center)
-                .lineLimit(2)
+                .lineLimit(3, reservesSpace: true)
         }
         .frame(maxWidth: .infinity)
         .padding(Theme.Spacing.sm)

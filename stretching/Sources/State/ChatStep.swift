@@ -30,7 +30,7 @@ enum ChatStep: Int, CaseIterable, Comparable {
         case .flexibility: ["How flexible are you right now?"]
         case .routine: ["What does a typical day look like for you?"]
         case .exercise: ["How often do you exercise?"]
-        case .birthDate: ["When were you born? It helps me choose safe hold times."]
+        case .birthDate: ["When were you born? It helps me pick comfortable hold times."]
         case .preferences: ["What else do you enjoy? Pick all that apply."]
         case .sleep: ["How many hours do you usually sleep?"]
         case .water: ["How much water do you drink in a day?"]

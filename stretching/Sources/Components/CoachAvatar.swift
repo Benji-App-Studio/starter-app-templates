@@ -5,7 +5,7 @@ struct CoachAvatar: View {
     var size: CGFloat = Theme.Size.chatAvatar
 
     var body: some View {
-        Image("noa-avatar")
+        Image(decorative: "noa-avatar")
             .resizable()
             .scaledToFit()
             .padding(size * 0.06)

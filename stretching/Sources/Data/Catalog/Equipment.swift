@@ -22,11 +22,11 @@ enum Equipment: String, CaseIterable, Identifiable, Codable, Sendable {
     var substitute: String? {
         switch self {
         case .none: nil
-        case .blocks: "Two thick books"
-        case .chair: "A sofa arm or a sturdy stool"
-        case .foamRoller: "A rolled towel"
-        case .pillow: "A folded blanket"
-        case .strap: "A belt or a towel"
+        case .blocks: "two thick books"
+        case .chair: "a sofa arm or a sturdy stool"
+        case .foamRoller: "a rolled towel"
+        case .pillow: "a folded blanket"
+        case .strap: "a belt or a towel"
         case .wall: nil
         }
     }

@@ -9,11 +9,19 @@ struct AchievementsSection: View {
     let reported: [ReportedAchievement]
     let onReport: () -> Void
     @State private var viewing: ReportedAchievement?
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Three badges a row, one at the accessibility text sizes.
+    private var columns: [GridItem] {
+        typeSize.isAccessibilitySize
+            ? [GridItem(.flexible())]
+            : [GridItem(.adaptive(minimum: 100), spacing: Theme.Spacing.sm)]
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             SectionHeader(title: "Achievements")
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: Theme.Spacing.sm)], spacing: Theme.Spacing.sm) {
+            LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
                 ForEach(AchievementKind.earnable) { kind in
                     AchievementBadge(kind: kind, isEarned: stats.earned(kind, photos: photoCount), date: nil)
                 }
@@ -25,7 +33,7 @@ struct AchievementsSection: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
             } else {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: Theme.Spacing.sm)], spacing: Theme.Spacing.sm) {
+                LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
                     ForEach(reported) { item in
                         if let kind = item.kind {
                             Button { viewing = item } label: {

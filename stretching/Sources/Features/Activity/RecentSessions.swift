@@ -34,7 +34,7 @@ struct RecentSessions: View {
                             Text("\(max(1, session.seconds / 60)) min")
                                 .font(Theme.Typeface.callout.weight(.semibold))
                                 .foregroundStyle(Theme.ink)
-                            Text("+\(session.points) points")
+                            Text(session.points == 1 ? "+1 point" : "+\(session.points) points")
                                 .font(Theme.Typeface.caption)
                                 .foregroundStyle(Theme.secondary)
                         }

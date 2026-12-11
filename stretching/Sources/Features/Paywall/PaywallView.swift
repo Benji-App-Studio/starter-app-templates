@@ -150,12 +150,9 @@ private struct CustomPaywall: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             links {
-                Button("Restore") { Task { notice = await store.restore() } }
-                    .frame(minHeight: Theme.Size.tapTarget)
-                Button("Terms") { openURL(AppConfig.termsURL) }
-                    .frame(minHeight: Theme.Size.tapTarget)
-                Button("Privacy") { openURL(AppConfig.privacyURL) }
-                    .frame(minHeight: Theme.Size.tapTarget)
+                Button { Task { notice = await store.restore() } } label: { footerLabel("Restore") }
+                Button { openURL(AppConfig.termsURL) } label: { footerLabel("Terms") }
+                Button { openURL(AppConfig.privacyURL) } label: { footerLabel("Privacy") }
             }
             .font(Theme.Typeface.caption.weight(.medium))
             .foregroundStyle(Theme.secondary)
@@ -170,5 +167,13 @@ private struct CustomPaywall: View {
                 notice = Notice(title: "Purchase failed", message: message)
             }
         }
+    }
+
+    /// A footer link with a full 44 pt tap area around its short label.
+    private func footerLabel(_ title: String) -> some View {
+        Text(title)
+            .padding(.horizontal, Theme.Spacing.xs)
+            .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
+            .contentShape(.rect)
     }
 }

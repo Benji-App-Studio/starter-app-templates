@@ -26,10 +26,11 @@ struct FinishView: View {
                             .foregroundStyle(Theme.Player.secondary)
                     }
                     HStack(spacing: Theme.Spacing.sm) {
-                        tile("\(max(1, session.seconds / 60))", "minutes")
-                        tile("+\(session.points)", "points")
+                        let minutes = max(1, session.seconds / 60)
+                        tile("\(minutes)", minutes == 1 ? "minute" : "minutes")
+                        tile("+\(session.points)", session.points == 1 ? "point" : "points")
                         if session.calories > 0 {
-                            tile("\(session.calories)", "calories")
+                            tile("\(session.calories)", session.calories == 1 ? "calorie" : "calories")
                         }
                     }
                     .dynamicTypeSize(...Theme.denseTypeLimit)

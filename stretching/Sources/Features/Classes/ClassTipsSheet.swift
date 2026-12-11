@@ -24,7 +24,7 @@ struct ClassTipsSheet: View {
                     Label {
                         Text(tip.1).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
                     } icon: {
-                        Image(systemName: tip.0).foregroundStyle(Theme.accent)
+                        Image(systemName: tip.0).foregroundStyle(Theme.accent).accessibilityHidden(true)
                     }
                     .font(Theme.Typeface.body)
                 }

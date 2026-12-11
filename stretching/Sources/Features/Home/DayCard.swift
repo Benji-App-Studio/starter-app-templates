@@ -41,6 +41,7 @@ struct DayCard: View {
         }
         .padding(Theme.Spacing.sm)
         .frame(width: 168)
+        .dynamicTypeSize(...Theme.denseTypeLimit)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
         .overlay {
             RoundedRectangle(cornerRadius: Theme.Radius.card)

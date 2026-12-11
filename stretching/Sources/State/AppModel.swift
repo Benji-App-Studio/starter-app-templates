@@ -124,15 +124,18 @@ final class AppModel {
         return trimmed.isEmpty ? "" : String(trimmed.prefix(1)).uppercased()
     }
 
-    /// The starting level the answers point to: how long you have stretched, and how flexible you feel.
+    /// The starting level the answers point to: how long you have stretched and how flexible you
+    /// feel. From 65 it starts one level gentler, with shorter holds.
     var suggestedLevel: Level {
         let experienced = familiarity == .sixMonths || familiarity == .overYear
         let new = familiarity == nil || familiarity == .never || familiarity == .recently
-        switch flexibility {
-        case .pretty: return experienced ? .advanced : .intermediate
-        case .notAtAll: return experienced ? .intermediate : .beginner
-        default: return new ? .beginner : .intermediate
+        let level: Level = switch flexibility {
+        case .pretty: experienced ? .advanced : .intermediate
+        case .notAtAll: experienced ? .intermediate : .beginner
+        default: new ? .beginner : .intermediate
         }
+        guard let age, age >= 65 else { return level }
+        return Level(rawValue: level.rawValue - 1) ?? .beginner
     }
 
     var recommendedProgram: StretchProgram? {

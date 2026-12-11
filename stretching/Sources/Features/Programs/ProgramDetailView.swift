@@ -80,9 +80,12 @@ struct ProgramDetailView: View {
                 ProgressPhotosSection()
 
                 if isActive {
-                    Button("Leave this program", role: .destructive) { confirmsLeave = true }
-                        .font(Theme.Typeface.callout.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                    Button(role: .destructive) { confirmsLeave = true } label: {
+                        Text("Leave this program")
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                            .contentShape(.rect)
+                    }
+                    .font(Theme.Typeface.callout.weight(.semibold))
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)

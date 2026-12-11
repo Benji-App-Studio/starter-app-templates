@@ -30,7 +30,7 @@ struct StatusCard: View {
                         .monospacedDigit()
                         .foregroundStyle(Theme.onAccent)
                         .contentTransition(.numericText(value: Double(points)))
-                    Text("points")
+                    Text(points == 1 ? "point" : "points")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.onAccent.opacity(0.85))
                 }

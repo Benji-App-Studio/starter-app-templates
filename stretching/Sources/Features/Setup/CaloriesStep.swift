@@ -69,18 +69,24 @@ struct CaloriesStep: View {
         .safeAreaInset(edge: .top) {
             HStack {
                 Spacer()
-                Button("Later") { onDone() }
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
-                    .padding(.horizontal, Theme.Spacing.md)
+                Button { onDone() } label: {
+                    Text("Later")
+                        .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
+                        .contentShape(.rect)
+                }
+                .font(Theme.Typeface.callout.weight(.semibold))
+                .padding(.horizontal, Theme.Spacing.md)
             }
             .background(Theme.background)
         }
         .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: "Get my first class") { save() }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.xs)
-                .background(Theme.background)
+            // Hidden while typing, so it never sits over the fields above the keyboard.
+            if !focused {
+                PrimaryButton(title: "Get my first class") { save() }
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.bottom, Theme.Spacing.xs)
+                    .background(Theme.background)
+            }
         }
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {

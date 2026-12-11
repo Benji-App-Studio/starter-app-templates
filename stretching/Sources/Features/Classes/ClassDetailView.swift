@@ -42,7 +42,7 @@ struct ClassDetailView: View {
 
                 HStack(spacing: Theme.Spacing.md) {
                     stat("\(minutes) min", "clock")
-                    stat("\(minutes) points", "star")
+                    stat(minutes == 1 ? "1 point" : "\(minutes) points", "star")
                     Bolts(level: item.difficulty)
                     Spacer(minLength: 0)
                     FavoriteButton(classID: item.id)
@@ -54,7 +54,7 @@ struct ClassDetailView: View {
                         .font(Theme.Typeface.callout.weight(.semibold))
                         .foregroundStyle(Theme.ink)
                     ForEach(item.props.filter { $0.substitute != nil }) { prop in
-                        Text("No \(prop.title.lowercased())? \(prop.substitute ?? "") work too.")
+                        Text("No \(prop.title.lowercased())? Use \(prop.substitute ?? "") instead.")
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.secondary)
                     }
@@ -121,6 +121,8 @@ struct ClassDetailView: View {
             .font(Theme.Typeface.callout.weight(.semibold))
             .foregroundStyle(Theme.secondary)
             .labelStyle(.titleAndIcon)
+            .lineLimit(1)
+            .fixedSize()
     }
 
     private func start() {

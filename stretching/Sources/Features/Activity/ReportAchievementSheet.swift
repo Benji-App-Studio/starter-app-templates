@@ -55,12 +55,12 @@ struct ReportAchievementSheet: View {
             }
             .scrollContentBackground(.hidden)
             .background(Theme.background)
-            .navigationTitle("Report an achievement")
+            .navigationTitle("New milestone")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Submit") { submit() }.disabled(kind == nil)
+                    Button("Add") { submit() }.disabled(kind == nil)
                 }
             }
             .sensoryFeedback(.selection, trigger: kind)

@@ -26,7 +26,7 @@ struct ChatBubble: View {
                 Spacer(minLength: Theme.Spacing.section)
             }
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel(fromCoach ? "Noa: \(text)" : "You: \(text)")
     }
 }

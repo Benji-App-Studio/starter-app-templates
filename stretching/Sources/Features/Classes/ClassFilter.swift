@@ -16,6 +16,13 @@ struct ClassFilter: Equatable {
         (lengths.isEmpty || lengths.contains(item.length))
             && (difficulties.isEmpty || difficulties.contains(item.difficulty))
             && (equipment.isEmpty || !equipment.isDisjoint(with: item.props))
-            && (areas.isEmpty || areas.contains(item.focus) || item.poses.contains { areas.contains($0.area) })
+            && (areas.isEmpty || worksOn(item))
+    }
+
+    /// A class counts for a body area when that is its focus, or when it is a full-body class
+    /// with at least one pose for that area.
+    private func worksOn(_ item: StretchClass) -> Bool {
+        if areas.contains(item.focus) { return true }
+        return item.focus == .fullBody && item.poses.contains { areas.contains($0.area) }
     }
 }

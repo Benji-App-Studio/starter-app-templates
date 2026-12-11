@@ -36,5 +36,6 @@ struct ClassCard: View {
             .padding(.leading, -Theme.Spacing.sm)
         }
         .frame(width: width)
+        .dynamicTypeSize(...Theme.denseTypeLimit)
     }
 }

@@ -38,11 +38,12 @@ struct ChatScreen: View {
                             coachLines(past.reply)
                         }
                         if revealed {
-                            Group {
+                            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                                 coachLines(step.question)
                                 answers
                                     .padding(.top, Theme.Spacing.xs)
                             }
+                            .id(questionID)
                             .transition(Motion.stepTransition(reduceMotion: reduceMotion))
                         } else {
                             TypingDots()
@@ -56,7 +57,7 @@ struct ChatScreen: View {
                 .scrollDismissesKeyboard(.interactively)
                 .onChange(of: revealed) { _, _ in scrollToEnd(proxy) }
                 .onChange(of: step) { _, _ in scrollToEnd(proxy) }
-                .onAppear { proxy.scrollTo(bottomID, anchor: .bottom) }
+                .defaultScrollAnchor(.bottom, for: .initialOffset)
             }
         }
         .safeAreaInset(edge: .bottom) {
@@ -79,6 +80,7 @@ struct ChatScreen: View {
     // MARK: Pieces
 
     private let bottomID = "chat-bottom"
+    private let questionID = "chat-question"
 
     private var header: some View {
         HStack(spacing: Theme.Spacing.sm) {
@@ -223,9 +225,16 @@ struct ChatScreen: View {
         if let next = step.next { model.chatStep = next }
     }
 
+    /// Once the new question is laid out, brings it to the top so its answers fit below it; while
+    /// Noa is typing, follows the typing dots at the bottom.
     private func scrollToEnd(_ proxy: ScrollViewProxy) {
-        withAnimation(Motion.animation(Motion.step, reduceMotion: reduceMotion)) {
-            proxy.scrollTo(bottomID, anchor: .bottom)
+        let target = revealed ? questionID : bottomID
+        let anchor: UnitPoint = revealed ? .top : .bottom
+        Task {
+            try? await Task.sleep(for: .milliseconds(60))
+            withAnimation(Motion.animation(Motion.step, reduceMotion: reduceMotion)) {
+                proxy.scrollTo(target, anchor: anchor)
+            }
         }
     }
 

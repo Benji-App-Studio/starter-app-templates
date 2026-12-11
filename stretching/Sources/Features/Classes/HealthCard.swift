@@ -21,9 +21,12 @@ struct HealthCard: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button(isAsking ? "Connecting…" : "Connect") { connect() }
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .frame(minHeight: Theme.Size.tapTarget)
+                Button { connect() } label: {
+                    Text(isAsking ? "Connecting…" : "Connect")
+                        .frame(minHeight: Theme.Size.tapTarget)
+                        .contentShape(.rect)
+                }
+                .font(Theme.Typeface.callout.weight(.semibold))
                     .disabled(isAsking)
             }
         }

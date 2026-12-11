@@ -20,9 +20,12 @@ struct ClassesView: View {
                                 .font(Theme.Typeface.section)
                                 .foregroundStyle(Theme.ink)
                             Spacer()
-                            Button("Clear") { filter = ClassFilter() }
-                                .font(Theme.Typeface.callout.weight(.semibold))
-                                .frame(minHeight: Theme.Size.tapTarget)
+                            Button { filter = ClassFilter() } label: {
+                                Text("Clear")
+                                    .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
+                                    .contentShape(.rect)
+                            }
+                            .font(Theme.Typeface.callout.weight(.semibold))
                         }
                         if filtered.isEmpty {
                             ContentUnavailableView("No classes match", systemImage: "line.3.horizontal.decrease.circle",
