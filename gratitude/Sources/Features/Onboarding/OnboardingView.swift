@@ -19,6 +19,7 @@ struct OnboardingView: View {
                     if step != .welcome {
                         OnboardingHeader(progress: step.progress) { goBack() }
                             .transition(.opacity)
+                            .zIndex(1)
                     }
                     page
                         .id(step)

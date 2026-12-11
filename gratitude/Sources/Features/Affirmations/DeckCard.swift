@@ -13,6 +13,8 @@ struct DeckCard: View {
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
                 .lineLimit(2)
+                .minimumScaleFactor(0.8)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }

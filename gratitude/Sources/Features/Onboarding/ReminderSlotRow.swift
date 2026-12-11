@@ -20,6 +20,7 @@ struct ReminderSlotRow: View {
             DatePicker("Time", selection: $model.reminders[index].time, displayedComponents: .hourAndMinute)
                 .font(Theme.Typeface.body.weight(.medium))
                 .foregroundStyle(Theme.ink)
+                .dynamicTypeSize(...Theme.denseTypeLimit)
                 .disabled(!isOn)
                 .opacity(isOn ? 1 : 0.5)
         }

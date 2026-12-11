@@ -36,6 +36,7 @@ struct OnboardingHeader: View {
             Color.clear.frame(width: Theme.Size.tapTarget, height: 1)
         }
         .padding(.horizontal, Theme.Spacing.xs)
-        .padding(.top, Theme.Spacing.xs)
+        .padding(.vertical, Theme.Spacing.xs)
+        .background(Theme.background)
     }
 }
