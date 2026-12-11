@@ -1,6 +1,6 @@
 # Notes for AI coding agents
 
-Native SwiftUI app: iOS 26, Swift 6 with MainActor default isolation, SwiftData, StoreKit via RevenueCat.
+Native SwiftUI app (Ebbly, a breathing app): iOS 26, Swift 6 with MainActor default isolation, SwiftData, StoreKit via RevenueCat.
 Read `README.md`, then `../DESIGN-SWIFT.md` if this app lives in the templates repo.
 
 ## Commands

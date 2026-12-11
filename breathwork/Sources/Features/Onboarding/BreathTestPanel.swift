@@ -65,6 +65,7 @@ struct BreathTestPanel: View {
                 }
             }
         }
+        .sensoryFeedback(.warning, trigger: tooShort) { _, new in new }
         .task(id: stage) {
             guard stage == .inhale else { return }
             filled = false

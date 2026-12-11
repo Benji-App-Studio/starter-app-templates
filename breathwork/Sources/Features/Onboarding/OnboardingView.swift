@@ -45,6 +45,7 @@ struct OnboardingView: View {
                 .ignoresSafeArea()
         }
         .preferredColorScheme(.dark)
+        .sensoryFeedback(.success, trigger: confetti)
         .animation(Motion.gated(Motion.step, reduceMotion: reduceMotion), value: step)
         .animation(Motion.step, value: testStage)
     }

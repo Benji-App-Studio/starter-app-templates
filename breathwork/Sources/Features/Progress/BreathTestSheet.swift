@@ -55,6 +55,7 @@ struct BreathTestSheet: View {
             Confetti(trigger: confetti).ignoresSafeArea()
         }
         .preferredColorScheme(.dark)
+        .sensoryFeedback(.success, trigger: confetti)
         .animation(Motion.step, value: stage)
         .animation(Motion.step, value: seconds)
     }
