@@ -67,7 +67,6 @@ struct PaywallView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.lg)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom) { actions }
     }
 

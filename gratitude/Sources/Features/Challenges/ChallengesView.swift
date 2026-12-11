@@ -24,7 +24,7 @@ struct ChallengesView: View {
                         let isLocked = !challenge.isFree && !model.isPremium
                         Group {
                             if isLocked {
-                                Button { router.showsPaywall = true } label: {
+                                Button { router.openPaywall() } label: {
                                     ChallengeRow(challenge: challenge, isLocked: true, isCompleted: false)
                                 }
                             } else {

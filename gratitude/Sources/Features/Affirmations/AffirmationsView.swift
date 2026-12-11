@@ -77,7 +77,7 @@ struct AffirmationsView: View {
         if deck.isFree || model.isPremium {
             path.append(deck)
         } else {
-            router.showsPaywall = true
+            router.openPaywall()
         }
     }
 

@@ -36,6 +36,7 @@ targets:
         AccentLight: $(ACCENT_LIGHT)
         AccentDark: $(ACCENT_DARK)
         ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: Record your own voice reading an affirmation. Recordings stay on this phone.
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false

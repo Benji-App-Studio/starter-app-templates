@@ -29,7 +29,6 @@ struct StepLayout<Content: View, Actions: View>: View {
             .padding(.top, Theme.Spacing.md)
             .padding(.bottom, Theme.Spacing.xl)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: Theme.Spacing.xs) {
                 actions

@@ -103,7 +103,7 @@ struct VisionView: View {
 
     private func startNewBoard() {
         if !model.isPremium && boards.count >= PaywallConfig.freeBoards {
-            router.showsPaywall = true
+            router.openPaywall()
         } else {
             setsUp = true
         }

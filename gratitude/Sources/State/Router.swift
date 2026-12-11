@@ -11,6 +11,19 @@ final class Router {
     /// A new entry to write, opened from anywhere (the session nudge, a challenge day).
     var draft: EntryDraft?
 
+    /// Opens the paywall sheet, closing Profile first when it is up (one sheet at a time).
+    func openPaywall() {
+        guard showsProfile else {
+            showsPaywall = true
+            return
+        }
+        showsProfile = false
+        Task {
+            try? await Task.sleep(for: .milliseconds(450))
+            showsPaywall = true
+        }
+    }
+
     func writeEntry(_ draft: EntryDraft = EntryDraft()) {
         tab = .journal
         self.draft = draft
