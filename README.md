@@ -28,6 +28,10 @@ and motion, so the ten do not read as one template recoloured. `DESIGN-SWIFT.md`
 | [Goodpup](dog-training) | Dog training | A dog quiz that builds a daily path of lessons, a real clicker, a command trainer with a timer, walks on a map, a care calendar and calming sounds, with Biscuit the puppy in 33 poses, fully offline |
 | [Dayline](daily-planner) | Daily planner | A colourful day timeline with named free time, a "now" countdown, a quarter-hour time wheel, and an Inbox you swipe onto days |
 | [Recallo](flashcards) | Flashcards | Your own cards and nine starter decks we wrote, scheduled with on-device SM-2 spaced repetition: study with Not quite / Got it, type-the-answer, speech, streaks, CSV import and export, fully offline |
+| [Marigold](affirmations) | Daily affirmations | A full-screen feed of themed cards; topics weighted by a 24-step quiz; themes, alternate icons, reminders and a widget, all offline |
+| [Supple](face-yoga) | Face yoga and skin diary | Mira, a gouache coach, breathes with every rep; pick areas on a face; progress photos stay on the phone |
+| [Shelfmark](reading-log) | Reading log / book tracker | Replica of Bookly: warm paper and a hedgehog mascot; books added by hand with a cover photo, a full-screen session timer with a wrap-up, goals, streak, Swift Charts stats, leaves that buy colour looks; soft paywall plus a one-time offer |
+| [Inkbloom](coloring-book) | Coloring book | Tap an area and the paint stops at the lines; eight brushes painted in Core Graphics; 32 checked pages, photo import, everything saved on the phone |
 
 `base/` is the shared starting point (onboarding, paywall, settings, purchases, SwiftData, rebrand
 script) if you want to build a niche that is not on the list. `CONTRACT.md` lists the rules every
