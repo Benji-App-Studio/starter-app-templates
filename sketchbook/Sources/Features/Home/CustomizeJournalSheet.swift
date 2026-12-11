@@ -13,9 +13,13 @@ struct CustomizeJournalSheet: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     HStack {
                         Spacer()
-                        JournalCover(coverID: journal.coverID, band: journal.band, width: 140)
-                            .animation(Motion.quick, value: journal.coverID)
-                            .animation(Motion.quick, value: journal.bandHex)
+                        ZStack {
+                            JournalCover(coverID: journal.coverID, band: journal.band, width: 140)
+                                .id("\(journal.coverID)-\(journal.bandHex)")
+                                .transition(.opacity)
+                        }
+                        .animation(Motion.quick, value: journal.coverID)
+                        .animation(Motion.quick, value: journal.bandHex)
                         Spacer()
                     }
                     section("Name") {

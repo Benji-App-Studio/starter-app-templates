@@ -16,6 +16,7 @@ struct HomeView: View {
     @State private var confirmsDelete = false
     @State private var shared: SharedFile?
     @State private var toast: Toast?
+    @State private var deletions = 0
     @Namespace private var zoom
 
     private var shelf: [Journal] {
@@ -66,6 +67,7 @@ struct HomeView: View {
             Text("All of its pages go too. This cannot be undone.")
         }
         .sensoryFeedback(.selection, trigger: focused)
+        .sensoryFeedback(.warning, trigger: deletions)
         .onAppear {
             JournalStore.ensureTutorial(in: context)
             if focused == nil { focused = shelf.first.map { .journal($0.id) } ?? .workbooks }
@@ -337,6 +339,7 @@ struct HomeView: View {
         let index = shelf.firstIndex { $0.id == journal.id } ?? 0
         JournalStore.delete(journal, in: context)
         try? context.save()
+        deletions += 1
         let remaining = shelf.filter { $0.id != journal.id }
         withAnimation(reduceMotion ? nil : Motion.step) {
             focused = remaining.isEmpty ? .workbooks : .journal(remaining[min(index, remaining.count - 1)].id)

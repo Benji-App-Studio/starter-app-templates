@@ -54,6 +54,10 @@ struct CanvasTopBar: View {
         }
         .padding(.horizontal, Theme.Spacing.sm)
         .padding(.vertical, Theme.Spacing.xs)
+        .animation(Motion.quick, value: controller.canUndo)
+        .animation(Motion.quick, value: controller.canRedo)
+        .animation(Motion.quick, value: controller.pageLabel)
+        .sensoryFeedback(.impact(weight: .light, intensity: 0.6), trigger: controller.historySteps)
         .onChange(of: controller.page?.id, initial: true) {
             ruling = controller.page?.template ?? .plain
         }

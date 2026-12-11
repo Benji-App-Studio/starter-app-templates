@@ -13,6 +13,8 @@ final class CanvasController {
     private(set) var sizes: [DrawingTool: ToolSize] = [:]
     private(set) var canUndo = false
     private(set) var canRedo = false
+    /// Counts undo and redo steps, for the haptic.
+    private(set) var historySteps = 0
     /// Where the page sits inside the canvas, for overlays that line up with it.
     var pageFrame: CGRect = .zero
     var isAdjustingPhotos = false
@@ -97,12 +99,16 @@ final class CanvasController {
     }
 
     func undo() {
+        guard canvas?.undoManager?.canUndo == true else { return }
         canvas?.undoManager?.undo()
+        historySteps += 1
         refreshUndoState()
     }
 
     func redo() {
+        guard canvas?.undoManager?.canRedo == true else { return }
         canvas?.undoManager?.redo()
+        historySteps += 1
         refreshUndoState()
     }
 

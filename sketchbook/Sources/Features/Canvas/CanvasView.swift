@@ -84,7 +84,7 @@ struct CanvasView: View {
             }
         }
         .clipped()
-        .animation(reduceMotion ? Motion.quick : Motion.step, value: controller.page?.id)
+        .animation(reduceMotion ? Motion.quick : Motion.page, value: controller.page?.id)
         .animation(Motion.quick, value: controller.isAdjustingPhotos)
         .accessibilityElement(children: .contain)
         .accessibilityAction(named: "Next page") { controller.turn(by: 1) }

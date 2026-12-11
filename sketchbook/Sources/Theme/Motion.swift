@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One easing family and three durations for the whole app. No bounce: motion answers an action
+/// One easing family and three durations for the whole app. No overshoot: motion answers an action
 /// and settles, it never wobbles.
 enum Motion {
     /// Root changes: onboarding to paywall to app.
@@ -9,6 +9,8 @@ enum Motion {
     static let step = Animation.smooth(duration: 0.34)
     /// Selection and press feedback.
     static let quick = Animation.smooth(duration: 0.18)
+    /// A page sliding in while drawing.
+    static let page = Animation.smooth(duration: 0.32)
 
     /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
