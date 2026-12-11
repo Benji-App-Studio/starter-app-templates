@@ -16,12 +16,15 @@ struct FolderTile: View {
                 .foregroundStyle(Theme.ink)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
-                .dynamicTypeSize(...DynamicTypeSize.large)
                 .multilineTextAlignment(.leading)
             Text("\(folder.items.count) \(folder.items.count == 1 ? "affirmation" : "affirmations")")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
+        // A fixed-size tile: its text stops growing at the default size so words stay whole.
+        .dynamicTypeSize(...DynamicTypeSize.large)
         .padding(Theme.Spacing.md)
         .frame(width: Theme.Size.deckCard.width, height: Theme.Size.deckCard.height, alignment: .leading)
         .background(Theme.Pastel.at(folder.tint), in: .rect(cornerRadius: Theme.Radius.card))
