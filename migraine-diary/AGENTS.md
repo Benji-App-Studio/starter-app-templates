@@ -25,5 +25,8 @@ Do not boot simulators from scripts. The owner runs the app.
 - Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
   no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file.
 - Motion has no bounce. Use the curves in `Theme/Motion.swift` and respect Reduce Motion.
-- The paywall stays hard: no close button, no skip.
+- The paywall is soft: the close button fades in after a short delay and leads into the app.
+- Medical wording: a diary, not a diagnosis. Never suggest a treatment, a dose or a cause; charts
+  describe what was logged. Medication uses generic names only.
+- Offline only: no server, account, sync, analytics or AI service.
 - No TODO comments, placeholder text or unused code in finished work.

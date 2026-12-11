@@ -29,6 +29,8 @@ final class AppModel {
     /// Journey checklist marks that are not visible in the data.
     var viewedReports: Bool { didSet { defaults.set(viewedReports, forKey: Keys.viewedReports) } }
     var madeReport: Bool { didSet { defaults.set(madeReport, forKey: Keys.madeReport) } }
+    /// Discover lessons read, by lesson id.
+    var doneLessons: Set<String> { didSet { defaults.set(Array(doneLessons), forKey: Keys.doneLessons) } }
 
     /// The upgrade sheet over the app (locked cards, Profile, Discover).
     var showsUpgrade = false
@@ -64,6 +66,7 @@ final class AppModel {
         reminders = ReminderSettings(defaults: defaults)
         viewedReports = defaults.bool(forKey: Keys.viewedReports)
         madeReport = defaults.bool(forKey: Keys.madeReport)
+        doneLessons = Set(defaults.stringArray(forKey: Keys.doneLessons) ?? [])
     }
 
     func startLog(_ request: LogRequest = LogRequest()) {
@@ -89,6 +92,7 @@ final class AppModel {
         reminders = ReminderSettings()
         viewedReports = false
         madeReport = false
+        doneLessons = []
         logRequest = nil
         tab = .home
         onboardingDone = false
@@ -107,5 +111,6 @@ final class AppModel {
         static let hiddenHomeCards = "app.hiddenHomeCards"
         static let viewedReports = "app.viewedReports"
         static let madeReport = "app.madeReport"
+        static let doneLessons = "app.doneLessons"
     }
 }
