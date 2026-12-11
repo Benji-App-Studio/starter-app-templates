@@ -103,6 +103,11 @@ struct ProfileView: View {
                 Button(role: .destructive) { confirmsDeleteData = true } label: {
                     Label("Delete all data", systemImage: "trash")
                 }
+                .confirmationDialog("Delete all data?", isPresented: $confirmsDeleteData, titleVisibility: .visible) {
+                    Button("Delete", role: .destructive, action: deleteData)
+                } message: {
+                    Text("Deletes every record and your custom list items, and turns reminders off. This cannot be undone.")
+                }
             } header: {
                 Text("Data")
             } footer: {
@@ -125,6 +130,11 @@ struct ProfileView: View {
                 Button(role: .destructive) { confirmsResetApp = true } label: {
                     Label("Reset app", systemImage: "arrow.counterclockwise")
                 }
+                .confirmationDialog("Reset app?", isPresented: $confirmsResetApp, titleVisibility: .visible) {
+                    Button("Reset", role: .destructive, action: resetApp)
+                } message: {
+                    Text("Clears onboarding, your answers, settings and the mock subscription. Records stay.")
+                }
             }
             #endif
         }
@@ -139,16 +149,6 @@ struct ProfileView: View {
         .manageSubscriptionsSheet(isPresented: $showsManage)
         .sheet(isPresented: $exporting) { ExportSheet() }
         .noticeAlert($notice)
-        .confirmationDialog("Delete all data?", isPresented: $confirmsDeleteData, titleVisibility: .visible) {
-            Button("Delete", role: .destructive, action: deleteData)
-        } message: {
-            Text("Deletes every record and your custom list items, and turns reminders off. This cannot be undone.")
-        }
-        .confirmationDialog("Reset app?", isPresented: $confirmsResetApp, titleVisibility: .visible) {
-            Button("Reset", role: .destructive, action: resetApp)
-        } message: {
-            Text("Clears onboarding, your answers, settings and the mock subscription. Records stay.")
-        }
         .sensoryFeedback(.warning, trigger: resets)
         .sensoryFeedback(.success, trigger: loads)
         .onAppear { name = model.profileName }
