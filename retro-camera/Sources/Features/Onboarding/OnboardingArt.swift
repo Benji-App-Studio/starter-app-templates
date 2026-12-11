@@ -134,7 +134,7 @@ struct BeforeAfter: View {
     var body: some View {
         ZStack {
             labelled(RenderedPhoto(source: source, recipe: before, maxPixel: 1000, contentMode: .fit, takesPrintShape: true),
-                     "Original")
+                     showsAfter && !peeking ? nil : "Original")
             if showsAfter && !peeking {
                 labelled(RenderedPhoto(source: source, recipe: after, maxPixel: 1000, contentMode: .fit, takesPrintShape: true),
                          FilmCatalog.preset(after.presetID).name)
@@ -151,17 +151,23 @@ struct BeforeAfter: View {
         .task { source = SampleLibrary.source(sample) }
     }
 
-    private func labelled(_ photo: RenderedPhoto, _ label: String) -> some View {
+    private func labelled(_ photo: RenderedPhoto, _ label: String?) -> some View {
         photo
             .shadow(color: .black.opacity(0.15), radius: 10, y: 6)
             .overlay(alignment: .topLeading) {
-                Text(label)
-                    .font(Theme.Typeface.label)
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, Theme.Spacing.sm)
-                    .padding(.vertical, Theme.Spacing.xxs)
-                    .background(.black.opacity(0.5), in: .capsule)
-                    .padding(Theme.Spacing.sm)
+                if let label {
+                    labelChip(label)
+                }
             }
+    }
+
+    private func labelChip(_ label: String) -> some View {
+        Text(label)
+            .font(Theme.Typeface.label)
+            .foregroundStyle(.white)
+            .padding(.horizontal, Theme.Spacing.sm)
+            .padding(.vertical, Theme.Spacing.xxs)
+            .background(.black.opacity(0.5), in: .capsule)
+            .padding(Theme.Spacing.sm)
     }
 }

@@ -12,7 +12,8 @@ struct StoredImage: View {
 
     var body: some View {
         ZStack {
-            Theme.raised
+            // A fitted print sits on whatever is behind it, so only a filled tile gets a placeholder.
+            if contentMode == .fill { Theme.raised }
             if let image {
                 Image(uiImage: image)
                     .resizable()
