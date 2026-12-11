@@ -28,7 +28,7 @@ struct ProgressTab: View {
                     if sessions.isEmpty {
                         empty
                     } else {
-                        Text("\(stats.minutesThisWeek()) mindful minutes this week")
+                        Text("^[\(stats.minutesThisWeek()) mindful minute](inflect: true) this week")
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.ink)
                         MonthCalendar(stats: stats)
@@ -116,7 +116,7 @@ struct ProgressTab: View {
                                 .foregroundStyle(Theme.secondary)
                         }
                         Spacer()
-                        Text("\(Formats.clock(session.seconds)) · \(session.breaths) breaths")
+                        Text("\(Formats.clock(session.seconds)) · ^[\(session.breaths) breath](inflect: true)")
                             .font(Theme.Typeface.callout.monospacedDigit())
                             .foregroundStyle(Theme.secondary)
                     }
