@@ -120,6 +120,12 @@ struct ProfileView: View {
                         notice = Notice(title: "Apple Health unavailable", message: "This device does not have Apple Health.")
                     } else if !(await MindfulMinutes.requestAccess()) {
                         profile.healthOn = false
+                    } else if !MindfulMinutes.canSave {
+                        profile.healthOn = false
+                        notice = Notice(
+                            title: "Apple Health is off",
+                            message: "Allow Ebbly to write Mindful Minutes in the Health app, then turn this on again."
+                        )
                     }
                 }
             }

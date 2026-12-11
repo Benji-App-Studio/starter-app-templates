@@ -10,8 +10,7 @@ enum MindfulMinutes {
 
     private static var type: HKCategoryType { HKCategoryType(.mindfulSession) }
 
-    /// Shows the Health sheet. Returns true when the sheet was handled (Health never says whether
-    /// writing was allowed until a save is tried).
+    /// Shows the Health sheet. Returns true when the sheet was handled.
     static func requestAccess() async -> Bool {
         guard isAvailable else { return false }
         do {
@@ -22,8 +21,13 @@ enum MindfulMinutes {
         }
     }
 
+    /// Health reports write access (only read access is hidden), so a "Don't Allow" shows here.
+    static var canSave: Bool {
+        isAvailable && store.authorizationStatus(for: type) == .sharingAuthorized
+    }
+
     static func save(start: Date, end: Date) async {
-        guard isAvailable, store.authorizationStatus(for: type) == .sharingAuthorized else { return }
+        guard canSave else { return }
         let sample = HKCategorySample(type: type, value: HKCategoryValue.notApplicable.rawValue, start: start, end: end)
         try? await store.save(sample)
     }

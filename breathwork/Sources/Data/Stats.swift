@@ -6,7 +6,7 @@ struct Stats {
     var calendar = Calendar.current
 
     var totalBreaths: Int { sessions.reduce(0) { $0 + $1.breaths } }
-    var totalMinutes: Int { sessions.reduce(0) { $0 + $1.seconds } / 60 }
+    var totalMinutes: Int { (sessions.reduce(0) { $0 + $1.seconds } + 30) / 60 }
 
     var practiceDays: Set<Date> {
         Set(sessions.map { calendar.startOfDay(for: $0.date) })
@@ -34,7 +34,7 @@ struct Stats {
     /// Minutes in the current week (Sunday or Monday start, as the calendar says).
     func minutesThisWeek(now: Date = .now) -> Int {
         guard let week = calendar.dateInterval(of: .weekOfYear, for: now) else { return 0 }
-        return sessions.filter { week.contains($0.date) }.reduce(0) { $0 + $1.seconds } / 60
+        return (sessions.filter { week.contains($0.date) }.reduce(0) { $0 + $1.seconds } + 30) / 60
     }
 
     /// The seven days of the current week, for the home strip.
