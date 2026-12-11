@@ -40,7 +40,7 @@ struct ClassRow: View {
                 .contentShape(.rect)
             }
             .buttonStyle(PressStyle())
-            HStack(spacing: 0) {
+            HStack(spacing: Theme.Spacing.sm) {
                 FavoriteButton(classID: item.id)
                 if showsSchedule {
                     ScheduleButton(item: item)

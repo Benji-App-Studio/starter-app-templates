@@ -40,7 +40,8 @@ struct ClassDetailView: View {
                 }
                 .fixedSize(horizontal: false, vertical: true)
 
-                // One row when it fits; at large text sizes the stats stack above the buttons.
+                // One row when it fits; otherwise the stats on one line above the buttons;
+                // at the largest text sizes each stat on its own line.
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: Theme.Spacing.md) {
                         stats
@@ -48,8 +49,12 @@ struct ClassDetailView: View {
                         actions
                     }
                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        HStack(spacing: Theme.Spacing.md) { stats }
+                        HStack(spacing: Theme.Spacing.sm) { actions }
+                    }
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                         stats
-                        HStack(spacing: Theme.Spacing.xs) { actions }
+                        HStack(spacing: Theme.Spacing.sm) { actions }
                     }
                 }
 
