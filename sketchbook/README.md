@@ -48,7 +48,7 @@ Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, 
 - A two-question survey that picks your first journal's cover, title and ruling
 - Private journals behind a four-digit code (Pro): frosted covers on Home until unlocked. Sharing,
   customising, deleting or making one public asks for the code first (then opens the journal), and so
-  does the Private journals screen in Settings. Search and the journals list hide them until unlocked.
+  does the Private journals screen in Settings. Search leaves them out until unlocked; the journals list shows them locked and asks for the code.
 - A daily prompt reminder (local notification), Profile with your counts, light and dark themes
 - Settings with status, restore, manage subscription, terms, privacy, rate, contact, version and
   "Delete my data"; "Load sample data" and "Reset app" in debug builds
