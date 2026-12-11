@@ -116,7 +116,8 @@ struct OfferView: View {
         guard plan.days == 365, let weekly = plans.first(where: { $0.days == 7 }), weekly.price > 0 else { return nil }
         let yearOfWeeks = weekly.price * 52
         guard yearOfWeeks > plan.price else { return nil }
-        let percent = NSDecimalNumber(decimal: (yearOfWeeks - plan.price) / yearOfWeeks * 100).intValue
+        // intValue overflows on a full-precision Decimal quotient and reads 0, so go through Double.
+        let percent = Int(NSDecimalNumber(decimal: (yearOfWeeks - plan.price) / yearOfWeeks * 100).doubleValue)
         return percent > 0 ? "Save \(percent)% against weekly" : nil
     }
 
