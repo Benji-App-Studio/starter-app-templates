@@ -49,6 +49,7 @@ struct OnboardingView: View {
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.muted)
                         .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                        .contentShape(.rect)
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityLabel("Back")

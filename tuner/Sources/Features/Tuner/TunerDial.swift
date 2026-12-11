@@ -9,6 +9,8 @@ struct TunerDial: View {
     /// The target note of the active string, e.g. "E".
     let noteName: String?
     let octave: Int?
+    /// A smaller dial for pictures (onboarding, the paywall phone).
+    var compact = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -34,7 +36,7 @@ struct TunerDial: View {
                     needle(pivot: pivot, radius: radius)
                 }
             }
-            .frame(height: Theme.Size.dialHeight * 0.85)
+            .frame(height: Theme.Size.dialHeight * (compact ? 0.55 : 0.85))
             readout
         }
         .accessibilityElement(children: .ignore)
@@ -94,7 +96,7 @@ struct TunerDial: View {
         VStack(spacing: Theme.Spacing.xxs) {
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text(noteName ?? "–")
-                    .font(Theme.Typeface.note)
+                    .font(compact ? Theme.Typeface.answer : Theme.Typeface.note)
                     .foregroundStyle(hasSignal ? color : Theme.ink)
                     .contentTransition(.opacity)
                 if let octave {
@@ -105,7 +107,7 @@ struct TunerDial: View {
             }
             .shadow(color: isInTune ? Theme.success.opacity(0.6) : .clear, radius: Theme.glowRadius)
             Text(statusText)
-                .font(Theme.Typeface.headline)
+                .font(compact ? Theme.Typeface.caption.weight(.semibold) : Theme.Typeface.headline)
                 .foregroundStyle(hasSignal ? color : Theme.muted)
                 .contentTransition(.opacity)
                 .accessibilityIdentifier("tuner-status")

@@ -54,10 +54,12 @@ struct SlideArt: View {
                 Text("ALL TUNED")
                     .font(Theme.Typeface.overline)
                     .foregroundStyle(Theme.success)
-                TunerDial(cents: 0, hasSignal: true, isInTune: true, noteName: "D", octave: 3)
+                TunerDial(cents: 0, hasSignal: true, isInTune: true, noteName: "D", octave: 3, compact: true)
             }
             .padding(Theme.Spacing.md)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Theme.surface)
+            .clipShape(.rect(cornerRadius: Theme.Radius.card))
             .dynamicTypeSize(...DynamicTypeSize.large)
             HStack(spacing: Theme.Spacing.sm) {
                 instrumentBubble(InstrumentLibrary.bass, color: Theme.magenta, label: "Bass")
@@ -65,7 +67,11 @@ struct SlideArt: View {
                 instrumentBubble(InstrumentLibrary.violin, color: Theme.gold, label: "Violin")
                 instrumentBubble(InstrumentLibrary.ukulele, color: Theme.violet, label: "Ukulele")
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
+        // The dial card takes whatever height the bubbles leave, so the art never grows past its
+        // slot and over the slide's title.
+        .frame(height: Theme.Size.slideArt)
     }
 
     private func instrumentBubble(_ instrument: Instrument, color: Color, label: String) -> some View {

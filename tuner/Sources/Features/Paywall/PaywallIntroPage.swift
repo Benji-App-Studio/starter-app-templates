@@ -39,7 +39,7 @@ struct PaywallIntroPage: View {
             Text("ALL TUNED")
                 .font(Theme.Typeface.overline)
                 .foregroundStyle(Theme.success)
-            TunerDial(cents: 0, hasSignal: true, isInTune: true, noteName: "E", octave: 2)
+            TunerDial(cents: 0, hasSignal: true, isInTune: true, noteName: "E", octave: 2, compact: true)
                 .dynamicTypeSize(...DynamicTypeSize.large)
             Image("HeadstockGuitar6")
                 .resizable()
