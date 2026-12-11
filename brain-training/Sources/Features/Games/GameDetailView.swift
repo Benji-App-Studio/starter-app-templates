@@ -10,6 +10,14 @@ struct GameDetailView: View {
     @Query private var results: [GameResult]
     @State private var isPlaying = false
     @AppStorage("howto.seen") private var seenHowTo = ""
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Art beside the text normally; above it at accessibility sizes so the tagline keeps whole words.
+    private var heroLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.md))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+    }
 
     init(game: GameKind) {
         self.game = game
@@ -96,7 +104,7 @@ struct GameDetailView: View {
     }
 
     private var hero: some View {
-        HStack(spacing: Theme.Spacing.md) {
+        heroLayout {
             GameArt(game: game, size: Theme.Size.smallArt + Theme.Spacing.md)
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 Label(game.category.title, systemImage: game.category.symbol)

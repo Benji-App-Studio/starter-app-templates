@@ -33,8 +33,11 @@ struct PauseMenu: View {
             Label(title, systemImage: symbol)
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, Theme.Spacing.md)
+                .padding(.vertical, Theme.Spacing.xs)
                 .frame(maxWidth: .infinity)
-                .frame(height: Theme.Size.primaryButton)
+                .frame(minHeight: Theme.Size.primaryButton)
                 .background(Theme.well, in: .capsule)
                 .contentShape(.capsule)
         }

@@ -6,9 +6,17 @@ struct SkillGauge: View {
     let score: Int
 
     @State private var drawn = false
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Ring over its name normally; a row at accessibility sizes, where the grid has one column.
+    private var gaugeLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+            : AnyLayout(VStackLayout(spacing: Theme.Spacing.xs))
+    }
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.xs) {
+        gaugeLayout {
             ZStack {
                 Circle().stroke(Theme.track, lineWidth: Theme.Stroke.gauge)
                 Circle()
@@ -28,7 +36,7 @@ struct SkillGauge: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: typeSize.isAccessibilitySize ? .leading : .center)
         .onAppear { drawn = true }
         .motion(Motion.draw, value: drawn)
         .accessibilityElement(children: .ignore)

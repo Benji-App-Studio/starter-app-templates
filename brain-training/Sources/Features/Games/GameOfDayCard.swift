@@ -5,8 +5,17 @@ struct GameOfDayCard: View {
     let game: GameKind
     let best: Int
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Side by side normally; stacked at accessibility sizes so the badge and title keep whole words.
+    private var cardLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.md))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+    }
+
     var body: some View {
-        HStack(spacing: Theme.Spacing.md) {
+        cardLayout {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 Label("Game of the day", systemImage: "sun.max.fill")
                     .font(Theme.Typeface.badge)
@@ -25,13 +34,16 @@ struct GameOfDayCard: View {
                     .font(Theme.Typeface.small.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.85))
             }
-            Spacer(minLength: 0)
+            if !typeSize.isAccessibilitySize {
+                Spacer(minLength: 0)
+            }
             Image(game.artName)
                 .resizable()
                 .scaledToFit()
                 .frame(width: Theme.Size.smallArt, height: Theme.Size.smallArt)
                 .accessibilityHidden(true)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.lg)
         .background(game.category.tileGradient, in: .rect(cornerRadius: Theme.Radius.card))
         .contentShape(.rect(cornerRadius: Theme.Radius.card))

@@ -8,7 +8,12 @@ struct GamesView: View {
     @Query private var results: [GameResult]
     @State private var filter: SkillCategory?
 
-    private let columns = [GridItem(.flexible(), spacing: Theme.Spacing.sm), GridItem(.flexible(), spacing: Theme.Spacing.sm)]
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Two tiles a row; one at accessibility sizes so titles and categories keep whole words.
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: typeSize.isAccessibilitySize ? 1 : 2)
+    }
 
     private var facts: ProgressFacts { ProgressFacts(results: results, workouts: [], tests: []) }
 

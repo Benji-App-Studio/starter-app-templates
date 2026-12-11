@@ -16,8 +16,16 @@ struct BrainView: View {
     }
     private var overall: Int { scores.values.reduce(0, +) / max(1, scores.count) }
 
-    private let badgeColumns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: 3)
-    private let gaugeColumns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: 3)
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Three badges a row; one at accessibility sizes, where each badge is a row of its own.
+    private var badgeColumns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: typeSize.isAccessibilitySize ? 1 : 3)
+    }
+    /// Three gauges a row; one at accessibility sizes, where each gauge is a row of its own.
+    private var gaugeColumns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: typeSize.isAccessibilitySize ? 1 : 3)
+    }
 
     var body: some View {
         NavigationStack {
@@ -114,28 +122,53 @@ struct BrainView: View {
 
     private var radarCard: some View {
         VStack(spacing: Theme.Spacing.sm) {
-            HStack(alignment: .firstTextBaseline) {
+            scoreLayout {
                 Text("Brain score")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.muted)
-                Spacer()
-                Text("\(overall)")
-                    .font(Theme.Typeface.score)
-                    .monospacedDigit()
-                    .foregroundStyle(Theme.ink)
-                    .accessibilityIdentifier("brain-score")
-                Text("/ 100")
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.muted)
+                if !typeSize.isAccessibilitySize {
+                    Spacer()
+                }
+                HStack(alignment: .firstTextBaseline) {
+                    Text("\(overall)")
+                        .font(Theme.Typeface.score)
+                        .monospacedDigit()
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityIdentifier("brain-score")
+                    Text("/ 100")
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.muted)
+                }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
             SkillRadar(scores: scores)
         }
         .card(padding: Theme.Spacing.lg)
     }
 
+    /// Label and score on one line; stacked at accessibility sizes so "Brain score" stays whole.
+    private var scoreLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+    }
+
+    /// Three stat tiles across; stacked rows at accessibility sizes so the labels keep whole words.
+    private var statsLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+    }
+
+    private var statLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+            : AnyLayout(VStackLayout(spacing: Theme.Spacing.xxs))
+    }
+
     private var statsRow: some View {
-        HStack(spacing: Theme.Spacing.sm) {
+        statsLayout {
             stat("Games", value: results.count, symbol: "gamecontroller.fill", color: Theme.accent)
             stat("Streak", value: facts.streak(), symbol: "flame.fill", color: Theme.gold)
             stat("Badges", value: unlocks.count, symbol: "rosette", color: SkillCategory.memory.color)
@@ -143,7 +176,7 @@ struct BrainView: View {
     }
 
     private func stat(_ title: String, value: Int, symbol: String, color: Color) -> some View {
-        VStack(spacing: Theme.Spacing.xxs) {
+        statLayout {
             Image(systemName: symbol).foregroundStyle(color)
             Text(value, format: .number)
                 .font(Theme.Typeface.stat)
@@ -153,8 +186,9 @@ struct BrainView: View {
                 .font(Theme.Typeface.small)
                 .foregroundStyle(Theme.muted)
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: typeSize.isAccessibilitySize ? .leading : .center)
         .padding(.vertical, Theme.Spacing.md)
+        .padding(.horizontal, typeSize.isAccessibilitySize ? Theme.Spacing.md : 0)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("stat-\(title.lowercased())")

@@ -5,6 +5,14 @@ import SwiftUI
 struct TestsView: View {
     @Environment(AppModel.self) private var model
     @Query(sort: \TestResult.takenAt, order: .reverse) private var results: [TestResult]
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Text beside Pip normally; stacked at accessibility sizes so the badge and title keep whole words.
+    private var recommendedLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.md))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+    }
 
     var body: some View {
         NavigationStack {
@@ -52,7 +60,7 @@ struct TestsView: View {
     private var recommended: some View {
         let test = model.recommendedTest
         return NavigationLink(value: test.id) {
-            HStack(spacing: Theme.Spacing.md) {
+            recommendedLayout {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     Text("Recommended for you")
                         .font(Theme.Typeface.badge)
@@ -67,9 +75,12 @@ struct TestsView: View {
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
                 }
-                Spacer(minLength: 0)
+                if !typeSize.isAccessibilitySize {
+                    Spacer(minLength: 0)
+                }
                 Mascot(pose: .clipboard, size: Theme.Size.smallArt)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .card(padding: Theme.Spacing.lg)
             .contentShape(.rect(cornerRadius: Theme.Radius.card))
         }

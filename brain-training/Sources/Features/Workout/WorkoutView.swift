@@ -8,6 +8,14 @@ struct WorkoutView: View {
     @Query private var results: [GameResult]
     @Query private var workouts: [WorkoutDay]
     @State private var session: WorkoutLaunch?
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Streak and best side by side; stacked at accessibility sizes so "streak" stays one word.
+    private var streakLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+            : AnyLayout(HStackLayout())
+    }
 
     private var facts: ProgressFacts { ProgressFacts(results: results, workouts: workouts, tests: []) }
 
@@ -82,7 +90,7 @@ struct WorkoutView: View {
 
     private var streakCard: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            HStack {
+            streakLayout {
                 Label {
                     Text("\(facts.streak()) day streak")
                         .font(Theme.Typeface.title3)
@@ -90,7 +98,9 @@ struct WorkoutView: View {
                 } icon: {
                     Image(systemName: "flame.fill").foregroundStyle(Theme.gold)
                 }
-                Spacer()
+                if !typeSize.isAccessibilitySize {
+                    Spacer()
+                }
                 Text("Best \(facts.longestStreak)")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
