@@ -6,5 +6,5 @@ protocol ChatChoice: CaseIterable, Hashable, Identifiable, RawRepresentable wher
 }
 
 extension ChatChoice {
-    var id: String { rawValue }
+    nonisolated var id: String { rawValue }
 }

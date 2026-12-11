@@ -74,7 +74,6 @@ final class AppModel {
     var showsPaywall = false
     var showsProfile = false
     var showsSettings = false
-    var launch: ClassLaunch?
     var toast: String?
 
     private let defaults: UserDefaults
@@ -177,16 +176,10 @@ final class AppModel {
 
     // MARK: Actions
 
-    /// Opens the paywall over the app, for a locked class or program.
+    /// Opens the paywall from the root, for screens that are not inside a sheet. Class and program
+    /// pages present their own, so it works inside sheets too.
     func requestPro() {
         showsPaywall = true
-    }
-
-    /// Plays a class, or opens the paywall when it is locked.
-    func play(_ item: StretchClass, program: StretchProgram? = nil, day: Int? = nil) {
-        let unlocked = program.map(isUnlocked) ?? isUnlocked(item)
-        guard unlocked else { return requestPro() }
-        launch = ClassLaunch(stretchClass: item, programID: program?.id, programDay: day)
     }
 
     func showToast(_ text: String) {
@@ -195,7 +188,6 @@ final class AppModel {
 
     /// Back to first launch. Used by the development row in Settings.
     func reset() {
-        launch = nil
         showsPaywall = false
         showsProfile = false
         showsSettings = false
