@@ -34,7 +34,8 @@ logo, trainer, face, video or artwork from the reference is used.
   right. Questions: main goal, where to start, how long you have stretched, how flexible you feel,
   your day (desk, on your feet, mixed), how often you exercise, birth date, activities you do (multi
   select), sleep, water and sex. "Building your program" fills a ring and ticks off your answers, then
-  names the program Noa picked. The trial timeline is step 15. Back works on every chat step, the
+  names the program Noa picked (and its starting level: from 65, one level gentler). The trial
+  timeline is step 15. Back works on every chat step, the
   "n/15" bar shows progress, and a relaunch resumes where you left off with your picks restored.
 - **Soft paywall** (`Sources/Features/Paywall`): Noa in your program's pose; "Unlock your Hip
   Mobility program" (the name comes from your answers); yearly with a 7-day trial and a per-week price
@@ -50,7 +51,8 @@ logo, trainer, face, video or artwork from the reference is used.
   The + schedules the class with an optional reminder.
 - **Classes**: your favorites, then seven categories (Flexibility, Mobility, Splits, Back care, Desk
   breaks, Recovery, Relax and sleep) with "N classes | H hours". Filters: duration, difficulty (1 to 4 bolts),
-  props and focus, with a live "Show N classes" and a badge with the filter count.
+  props and focus (a class's own focus, or a full-body class with poses for that area), with a live
+  "Show N classes" and a badge with the filter count.
 - **Class page**: Noa in the main pose, minutes, points and difficulty at your level, props with
   stand-ins, the summary, every pose with its hold, and Start training. "Please read" tips come first
   until you tick "Don't show this again". A card offers Apple Health until it is on.
