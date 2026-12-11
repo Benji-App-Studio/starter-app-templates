@@ -260,7 +260,7 @@ struct SessionView: View {
         try? context.save()
         let all = sessions + (sessions.contains(session) ? [] : [session])
         let stats = Stats(sessions: all)
-        summary = Summary(breaths: breaths, minutes: max(1, length / 60), streak: stats.streak(), total: all.count)
+        summary = Summary(breaths: breaths, minutes: max(1, (length + 30) / 60), streak: stats.streak(), total: all.count)
         if profile.healthOn {
             Task { await MindfulMinutes.save(start: start, end: start.addingTimeInterval(Double(length))) }
         }
