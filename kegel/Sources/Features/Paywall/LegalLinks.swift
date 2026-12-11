@@ -19,12 +19,10 @@ struct LegalLinks: View {
     @ViewBuilder
     private var links: some View {
         Group {
-            Button("Terms of Use") { openURL(AppConfig.termsURL) }
-            Button("Privacy Policy") { openURL(AppConfig.privacyURL) }
-            Button("Restore", action: onRestore)
+            Button { openURL(AppConfig.termsURL) } label: { Text("Terms of Use").fixedSize() }
+            Button { openURL(AppConfig.privacyURL) } label: { Text("Privacy Policy").fixedSize() }
+            Button(action: onRestore) { Text("Restore").fixedSize() }
         }
-        .lineLimit(1)
-        .fixedSize()
         .frame(minHeight: Theme.Size.tapTarget)
     }
 }

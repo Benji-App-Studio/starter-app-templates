@@ -52,7 +52,13 @@ struct SpecialOfferView: View {
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.sm)
-            .background { Theme.stage.opacity(0.92).ignoresSafeArea(edges: .bottom) }
+            .background {
+                // Fades in above the button so the art runs under the footer without a hard edge.
+                LinearGradient(colors: [Theme.stage.opacity(0), Theme.stage.opacity(0.92)],
+                               startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.4))
+                    .padding(.top, -Theme.Spacing.xl)
+                    .ignoresSafeArea(edges: .bottom)
+            }
             .dynamicTypeSize(...Theme.denseTypeLimit)
         }
         .environment(\.colorScheme, .dark)
