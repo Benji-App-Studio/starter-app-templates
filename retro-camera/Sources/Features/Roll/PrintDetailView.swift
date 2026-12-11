@@ -13,8 +13,16 @@ struct PrintDetailView: View {
     @State private var notice: Notice?
 
     var body: some View {
+        if item.modelContext == nil {
+            Theme.Darkroom.background
+        } else {
+            content
+        }
+    }
+
+    private var content: some View {
         VStack(spacing: Theme.Spacing.md) {
-            StoredImage(url: RollFiles.full(item.id), contentMode: .fit)
+            StoredImage(url: RollFiles.full(item.id), contentMode: .fit, version: item.recipeData)
                 .background(Theme.Darkroom.background)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityLabel(item.accessibilityName)
@@ -62,8 +70,12 @@ struct PrintDetailView: View {
         .sensoryFeedback(.selection, trigger: item.isFavorite)
         .confirmationDialog("Delete this print?", isPresented: $confirmsDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
-                Darkroom.delete(item, in: context)
+                // Leave the screen first, then delete, so nothing reads the deleted row.
                 dismiss()
+                Task {
+                    try? await Task.sleep(for: .milliseconds(450))
+                    Darkroom.delete(item, in: context)
+                }
             }
         } message: {
             Text("It is removed from Grainbox. A copy already saved to Photos stays there.")

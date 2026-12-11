@@ -124,7 +124,7 @@ struct RollView: View {
 
     @ViewBuilder
     private func cell(_ item: RollItem) -> some View {
-        let thumb = StoredImage(url: RollFiles.thumbnail(item.id))
+        let thumb = StoredImage(url: RollFiles.thumbnail(item.id), version: item.recipeData)
             .aspectRatio(1, contentMode: .fill)
             .clipped()
             .contentShape(.rect)

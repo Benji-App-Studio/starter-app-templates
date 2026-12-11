@@ -88,7 +88,7 @@ private struct MixesEmptyCard: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             Text(entitled
                  ? "Nothing saved yet. In the editor, open Mix and tap Save as mix."
-                 : "Saving your own mixes comes with Pro. The lab's mixes below work on any photo.")
+                 : "Saving your own mixes comes with Pro. Lab mixes without a lock are free to use on any photo.")
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.secondary)
             if !entitled {

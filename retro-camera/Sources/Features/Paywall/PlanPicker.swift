@@ -89,6 +89,7 @@ struct PlanPicker: View {
         }
         .onAppear { trialOn = hasTrial(selected) }
         .onChange(of: selected) { _, id in trialOn = hasTrial(id) }
+        .onChange(of: store.plans) { trialOn = hasTrial(selected) }
         .onChange(of: trialOn) { _, on in
             guard hasTrial(selected) != on,
                   let plan = store.plans.first(where: { ($0.trialDays != nil) == on }) else { return }

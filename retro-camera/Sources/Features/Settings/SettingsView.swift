@@ -14,6 +14,7 @@ struct SettingsView: View {
     @Environment(\.requestReview) private var requestReview
     @Environment(\.dismiss) private var dismiss
     @Query private var items: [RollItem]
+    @Query private var mixes: [Mix]
     @State private var showsManage = false
     @State private var notice: Notice?
     @State private var confirmsDelete = false
@@ -36,7 +37,11 @@ struct SettingsView: View {
                     if !model.entitled {
                         Button("See Pro", systemImage: "sparkles") {
                             dismiss()
-                            studio.paywallShown = true
+                            // Present after this sheet has gone, or the second sheet is dropped.
+                            Task {
+                                try? await Task.sleep(for: .milliseconds(450))
+                                studio.paywallShown = true
+                            }
                         }
                     }
                     Button {
@@ -50,8 +55,9 @@ struct SettingsView: View {
 
                 Section {
                     LabeledContent("Prints and collages", value: "\(items.count)")
+                    LabeledContent("Mixes", value: "\(mixes.count)")
                     Button("Delete my data", systemImage: "trash", role: .destructive) { confirmsDelete = true }
-                        .disabled(items.isEmpty && model.favoriteFilms.isEmpty)
+                        .disabled(items.isEmpty && mixes.isEmpty && model.favoriteFilms.isEmpty)
                 } header: {
                     Text("Your data")
                 } footer: {

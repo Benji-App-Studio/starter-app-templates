@@ -4,6 +4,8 @@ import SwiftUI
 struct StoredImage: View {
     let url: URL
     var contentMode: ContentMode = .fill
+    /// Changes when the file is rewritten at the same URL (a re-edited print), to load it again.
+    var version: Data?
 
     @State private var image: UIImage?
 
@@ -18,8 +20,13 @@ struct StoredImage: View {
             }
         }
         .animation(Motion.develop, value: image)
-        .task(id: url) {
+        .task(id: LoadKey(url: url, version: version)) {
             image = await ImageFiles.load(url)
         }
+    }
+
+    private struct LoadKey: Equatable {
+        let url: URL
+        let version: Data?
     }
 }
