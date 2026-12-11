@@ -13,6 +13,7 @@ struct TextLinkButton: View {
                 .foregroundStyle(role == .destructive ? Theme.danger : Theme.accent)
                 .multilineTextAlignment(.center)
                 .dynamicTypeSize(...Theme.denseTypeLimit)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
                 .contentShape(.rect)
         }
