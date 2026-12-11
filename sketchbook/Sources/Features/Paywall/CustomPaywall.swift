@@ -59,7 +59,9 @@ struct CustomPaywall: View {
             LinearGradient(colors: [Theme.paywallTop, Theme.paywallBottom], startPoint: .top, endPoint: .center)
                 .ignoresSafeArea()
         }
-        .safeAreaInset(edge: .top) { topBar }
+        .safeAreaInset(edge: .top) {
+            topBar.background(Theme.paywallTop.ignoresSafeArea(edges: .top))
+        }
         .safeAreaInset(edge: .bottom) { footer }
         .noticeAlert($notice)
         .alert(success?.title ?? "", isPresented: $showsSuccess, presenting: success) { _ in

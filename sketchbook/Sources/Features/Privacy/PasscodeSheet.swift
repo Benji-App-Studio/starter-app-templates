@@ -117,8 +117,12 @@ struct PasscodeSheet: View {
         case .create:
             if let first = firstEntry {
                 if first == digits {
-                    PasscodeStore.save(digits)
-                    onSuccess()
+                    if PasscodeStore.save(digits) {
+                        onSuccess()
+                    } else {
+                        firstEntry = nil
+                        fail("The code could not be saved on this phone. Try again.")
+                    }
                 } else {
                     firstEntry = nil
                     fail("The codes did not match. Start again.")

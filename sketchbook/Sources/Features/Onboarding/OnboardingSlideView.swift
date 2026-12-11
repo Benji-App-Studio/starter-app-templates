@@ -7,10 +7,10 @@ struct OnboardingSlideView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             if let image = slide.image {
-                Image(image)
+                Image(decorative: image)
                     .resizable()
                     .scaledToFill()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
                     .clipped()
                     .overlay(alignment: .bottom) {
                         LinearGradient(colors: [.clear, Theme.night], startPoint: .top, endPoint: .bottom)
@@ -24,6 +24,7 @@ struct OnboardingSlideView: View {
             copy
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.lg)
+                .layoutPriority(1)
         }
     }
 
@@ -62,6 +63,7 @@ struct OnboardingSlideView: View {
                             .font(.system(size: 17, weight: .semibold))
                             .foregroundStyle(Theme.accent)
                             .frame(width: 28)
+                            .accessibilityHidden(true)
                         Text(point.text)
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(.white)

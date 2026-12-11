@@ -43,7 +43,7 @@ enum PaywallConfig {
     static let subheadline = "Every tool, every workbook, as many journals as you can fill."
     static let benefits: [Benefit] = [
         Benefit(symbol: "books.vertical", text: "Unlimited journals"),
-        Benefit(symbol: "paintbrush.pointed", text: "Watercolor, Crayon and the Cut tool"),
+        Benefit(symbol: "paintbrush.pointed", text: "Watercolour, crayon and the cut tool"),
         Benefit(symbol: "photo.on.rectangle", text: "Photos on your pages"),
         Benefit(symbol: "eyedropper.halffull", text: "Mix and save your own colours"),
         Benefit(symbol: "lock.rectangle.stack", text: "Private journals and every workbook"),

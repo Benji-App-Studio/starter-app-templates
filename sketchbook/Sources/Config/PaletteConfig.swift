@@ -1,6 +1,6 @@
 import Foundation
 
-/// The palettes a new install starts with. "Reset Color Palettes" in Settings brings these back.
+/// The palettes a new install starts with. "Reset colour palettes" in Canvas settings brings these back.
 enum PaletteConfig {
     static let defaults: [Palette] = [
         Palette(id: "essentials", name: "Essentials", colors: [

@@ -70,8 +70,10 @@ struct HomeView: View {
         .sensoryFeedback(.warning, trigger: deletions)
         .onAppear {
             JournalStore.ensureTutorial(in: context)
-            if focused == nil { focused = shelf.first.map { .journal($0.id) } ?? .workbooks }
+            JournalStore.releasePrivateJournalsWithoutCode(in: context)
+            focusFirstJournal()
         }
+        .onChange(of: shelf.count) { focusFirstJournal() }
     }
 
     // MARK: Layout
@@ -112,7 +114,7 @@ struct HomeView: View {
                         }
                         .id(ShelfItem.journal(journal.id))
                         .accessibilityLabel(journal.title)
-                        .accessibilityValue(journal.isPrivate ? "Private" : "\(journal.pages.count) pages")
+                        .accessibilityValue(journal.isPrivate ? "Private" : journal.pages.count == 1 ? "1 page" : "\(journal.pages.count) pages")
                         .accessibilityHint("Opens the journal")
                     }
                     Button { path.append(.workbooks) } label: { WorkbooksTile() }
@@ -156,7 +158,7 @@ struct HomeView: View {
     }
 
     private var captionDetail: String {
-        guard let journal = focusedJournal else { return "\(WorkbookConfig.workbooks.count) short drawing courses, free to keep" }
+        guard let journal = focusedJournal else { return "\(WorkbookConfig.workbooks.count) short drawing courses" }
         let pages = journal.pages.count == 1 ? "1 page" : "\(journal.pages.count) pages"
         let edited = journal.updatedAt.formatted(.relative(presentation: .named))
         return "\(pages) · Edited \(edited)"
@@ -166,7 +168,9 @@ struct HomeView: View {
         HStack(spacing: Theme.Spacing.md) {
             Menu {
                 if let journal = focusedJournal {
-                    Button("Customize journal", systemImage: "paintbrush") { sheet = .customize(journal.id) }
+                    Button("Customize journal", systemImage: "paintbrush") {
+                        if !needsUnlock(journal) { sheet = .customize(journal.id) }
+                    }
                     if journal.kind != .tutorial {
                         Button(journal.isPrivate ? "Make public" : "Make private", systemImage: journal.isPrivate ? "lock.open" : "lock") {
                             togglePrivate(journal)
@@ -177,10 +181,13 @@ struct HomeView: View {
                 deskIcon("ellipsis", label: "Journal options")
             }
             .disabled(focusedJournal == nil)
+            .opacity(focusedJournal == nil ? 0.4 : 1)
             Button { shareFocused() } label: { deskIcon("square.and.arrow.up", label: "Share journal as PDF") }
                 .disabled(focusedJournal == nil)
+                .opacity(focusedJournal == nil ? 0.4 : 1)
             Button { deleteTapped() } label: { deskIcon("trash", label: focusedJournal?.kind == .tutorial ? "Hide Start Here" : "Delete journal") }
                 .disabled(focusedJournal == nil)
+                .opacity(focusedJournal == nil ? 0.4 : 1)
             Spacer()
             Button(action: newJournal) {
                 Label("New journal", systemImage: "plus")
@@ -212,6 +219,12 @@ struct HomeView: View {
         } else {
             HomeCard(symbol: "sparkles", eyebrow: "Two quick questions", title: "Set up \(AppConfig.name) for how you draw", actionTitle: "Start") { sheet = .survey }
         }
+    }
+
+    /// Centres the first journal once the shelf has one, unless something is already centred.
+    private func focusFirstJournal() {
+        guard focused == nil, let first = shelf.first else { return }
+        focused = .journal(first.id)
     }
 
     // MARK: Destinations
@@ -303,6 +316,7 @@ struct HomeView: View {
     }
 
     private func togglePrivate(_ journal: Journal) {
+        guard !needsUnlock(journal) else { return }
         guard model.entitled else {
             showsPaywall = true
             return
@@ -316,15 +330,22 @@ struct HomeView: View {
         toast = Toast(symbol: journal.isPrivate ? "lock.fill" : "lock.open", text: journal.isPrivate ? "\(journal.title) is private" : "\(journal.title) is public")
     }
 
+    /// A private journal asks for the code before it can be shared, changed or deleted.
+    private func needsUnlock(_ journal: Journal) -> Bool {
+        guard journal.isPrivate, !model.privateUnlocked else { return false }
+        sheet = .unlock(journal.id)
+        return true
+    }
+
     private func shareFocused() {
-        guard let journal = focusedJournal else { return }
+        guard let journal = focusedJournal, !needsUnlock(journal) else { return }
         let data = PageRenderer.pdfData(for: journal.sortedPages, paper: model.exportWithPaper)
         guard let url = PageRenderer.temporaryFile(named: PageRenderer.fileName(journal.title, suffix: "pdf"), data: data) else { return }
         shared = SharedFile(url: url)
     }
 
     private func deleteTapped() {
-        guard let journal = focusedJournal else { return }
+        guard let journal = focusedJournal, !needsUnlock(journal) else { return }
         if journal.kind == .tutorial {
             model.showsStartHere = false
             focused = shelf.first.map { .journal($0.id) } ?? .workbooks

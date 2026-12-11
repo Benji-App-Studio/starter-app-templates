@@ -11,7 +11,7 @@ struct JournalCover: View {
     var body: some View {
         let height = width * 4 / 3
         ZStack(alignment: .leading) {
-            Image(coverID)
+            Image(decorative: coverID)
                 .resizable()
                 .scaledToFill()
                 .frame(width: width, height: height)

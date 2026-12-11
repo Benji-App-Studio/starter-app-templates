@@ -13,7 +13,7 @@ enum DrawingTool: String, CaseIterable, Identifiable, Codable {
         case .pen: "Fountain pen"
         case .marker: "Marker"
         case .felt: "Felt tip"
-        case .watercolor: "Watercolor"
+        case .watercolor: "Watercolour"
         case .crayon: "Crayon"
         case .cut: "Cut"
         }

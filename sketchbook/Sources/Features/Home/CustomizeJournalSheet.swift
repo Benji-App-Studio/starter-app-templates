@@ -34,7 +34,7 @@ struct CustomizeJournalSheet: View {
                         LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
                             ForEach(covers, id: \.self) { cover in
                                 Button { journal.coverID = cover } label: {
-                                    Image(cover)
+                                    Image(decorative: cover)
                                         .resizable()
                                         .scaledToFill()
                                         .frame(width: 74, height: 98)

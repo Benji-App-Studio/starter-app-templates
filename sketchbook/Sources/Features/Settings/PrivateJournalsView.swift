@@ -40,7 +40,7 @@ struct PrivateJournalsView: View {
         .navigationTitle("Private journals")
         .sheet(isPresented: $showsCreate) {
             PasscodeSheet(mode: .create) {
-                hasCode = true
+                hasCode = PasscodeStore.isSet
                 showsCreate = false
             }
         }

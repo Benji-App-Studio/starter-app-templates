@@ -12,7 +12,10 @@ enum PasscodeStore {
         read() == code
     }
 
-    static func save(_ code: String) {
+    /// False when the Keychain refused the code, so the caller can say so instead of locking
+    /// journals behind a code that was never stored.
+    @discardableResult
+    static func save(_ code: String) -> Bool {
         clear()
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
@@ -21,7 +24,7 @@ enum PasscodeStore {
             kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
             kSecValueData as String: Data(code.utf8),
         ]
-        SecItemAdd(query as CFDictionary, nil)
+        return SecItemAdd(query as CFDictionary, nil) == errSecSuccess
     }
 
     static func clear() {

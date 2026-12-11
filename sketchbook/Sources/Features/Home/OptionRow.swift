@@ -13,6 +13,7 @@ struct OptionRow: View {
                     .font(.system(size: 18, weight: .semibold))
                     .frame(width: 28)
                     .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
+                    .accessibilityHidden(true)
                 Text(option.label)
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
@@ -21,6 +22,7 @@ struct OptionRow: View {
                     .font(.system(size: 20))
                     .foregroundStyle(isSelected ? Theme.onAccent : Theme.muted)
                     .contentTransition(.symbolEffect(.replace))
+                    .accessibilityHidden(true)
             }
             .padding(.horizontal, Theme.Spacing.md)
             .frame(minHeight: 58)

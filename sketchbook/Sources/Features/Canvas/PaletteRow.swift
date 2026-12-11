@@ -58,14 +58,16 @@ struct PaletteRow: View {
         HStack(spacing: 0) {
             ForEach(Array(palette.colors.enumerated()), id: \.offset) { offset, hex in
                 let isSelected = controller.color == hex && controller.tool.usesColor
+                // Nine swatches share the row, so each shrinks to its slot on narrow phones.
                 Circle()
                     .fill(Color(hex: hex))
-                    .frame(width: Theme.Size.swatch, height: Theme.Size.swatch)
                     .overlay { Circle().strokeBorder(Color.white.opacity(0.18)) }
                     .padding(3)
                     .overlay {
                         Circle().strokeBorder(Theme.accent, lineWidth: isSelected ? 2.5 : 0)
                     }
+                    .aspectRatio(1, contentMode: .fit)
+                    .frame(maxWidth: Theme.Size.swatch + 6)
                     .frame(maxWidth: .infinity, minHeight: Theme.Size.tap)
                     .contentShape(.rect)
                     .onTapGesture(count: 2) { edit(palette, offset, hex) }
