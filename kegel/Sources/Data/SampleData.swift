@@ -29,7 +29,7 @@ enum SampleData {
                 context.insert(SessionRecord(date: day.addingTimeInterval(21 * 3600), kind: .breathing, slot: 0,
                                              title: breath.title, seconds: breath.totalSeconds, reps: breath.reps, level: level))
             }
-            for step in [PlanStep.guide, .muscleTest, .quiz] where offset > 17 {
+            for step in [PlanStep.guide, .muscleTest, .quiz] where offset == 20 {
                 context.insert(StepCompletion(date: day.addingTimeInterval(8 * 3600), step: step))
             }
             doneDays += 1
