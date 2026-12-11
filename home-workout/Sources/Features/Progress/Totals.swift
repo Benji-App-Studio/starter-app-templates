@@ -6,7 +6,8 @@ struct Totals: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let minutes = sessions.reduce(0) { $0 + $1.seconds } / 60
+        let seconds = sessions.reduce(0) { $0 + $1.seconds }
+        let minutes = Int((Double(seconds) / 60).rounded())
         let calories = sessions.reduce(0) { $0 + $1.calories }
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.md))
