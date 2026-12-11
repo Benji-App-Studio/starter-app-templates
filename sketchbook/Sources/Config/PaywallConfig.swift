@@ -57,5 +57,5 @@ enum PaywallConfig {
     static let defaultPlan: PlanID = .weekly
     static let footnote = "Cancel anytime in Settings. Payment is charged to your Apple ID."
     static let successTitle = "You're all set"
-    static let successMessage = "Your purchase was successful. Enjoy every tool."
+    static let successMessage = "Every tool is now yours."
 }

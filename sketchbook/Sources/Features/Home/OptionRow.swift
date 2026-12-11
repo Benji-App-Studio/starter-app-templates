@@ -17,7 +17,9 @@ struct OptionRow: View {
                 Text(option.label)
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
-                Spacer()
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: 20))
                     .foregroundStyle(isSelected ? Theme.onAccent : Theme.muted)
@@ -25,6 +27,7 @@ struct OptionRow: View {
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.sm)
             .frame(minHeight: 58)
             .background(isSelected ? Theme.accent : Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
             .overlay {

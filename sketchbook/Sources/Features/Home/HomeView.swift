@@ -75,9 +75,12 @@ struct HomeView: View {
             JournalStore.releasePrivateJournalsWithoutCode(in: context)
             focusFirstJournal()
         }
-        .onChange(of: shelf.count) { old, new in
-            // Journals removed elsewhere (Delete my data) leave the shelf parked on Workbooks.
-            if new < old, focused == .workbooks, let first = shelf.first { focused = .journal(first.id) }
+        .onChange(of: shelf.map(\.id)) { old, new in
+            // Journals removed elsewhere (Delete my data, which also remakes Start Here) leave the
+            // shelf parked on Workbooks, so land back on the first journal.
+            if !Set(old).isSubset(of: Set(new)), focused == .workbooks, let first = shelf.first {
+                focused = .journal(first.id)
+            }
             focusFirstJournal()
         }
     }
@@ -229,7 +232,6 @@ struct HomeView: View {
         }
     }
 
-    /// Centres the first journal once the shelf has one, unless something is already centred.
     /// Lands on the first journal when nothing is focused or the focused one was deleted.
     private func focusFirstJournal() {
         if case .journal(let id)? = focused, shelf.contains(where: { $0.id == id }) { return }

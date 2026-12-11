@@ -90,6 +90,8 @@ Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, 
   else, monospaced digits for counts. Everything scales with Dynamic Type up to `Theme.typeLimit`
   (accessibility1), set on the root and on every sheet and cover so the shelf, the tool tray and the
   keypad keep their shape; at accessibility sizes the Home card stacks and New journal shows its icon.
+  System alerts ignore that cap, so their messages use short words that never hyphenate at the
+  largest size; the closing onboarding slide drops its covers and survey rows wrap.
 - **Art** (`Resources/Assets.xcassets`): made on Sume with `google/nano-banana-2.1` in one
   paper-cut gouache collage style: eight journal covers, six workbook covers, three onboarding
   illustrations, the paywall's stack of sketchbooks (background removed) and the app icon. 19

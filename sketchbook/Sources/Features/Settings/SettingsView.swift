@@ -115,12 +115,12 @@ struct SettingsView: View {
                     model.reset()
                 }
             } message: {
-                Text("Clears onboarding, the survey and the mock subscription. Your journals stay.")
+                Text("Shows the intro and the survey again and ends the test plan. Your journals stay.")
             }
             .confirmationDialog("Delete all your data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                 Button("Delete everything", role: .destructive, action: deleteData)
             } message: {
-                Text("Every journal, page, photo and your profile are removed from this phone. Your subscription is not affected. This cannot be undone.")
+                Text("Every journal, page, photo and your profile go from this phone. Your plan stays. This cannot be undone.")
             }
         }
     }

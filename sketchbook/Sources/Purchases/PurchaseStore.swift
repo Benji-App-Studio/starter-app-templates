@@ -74,8 +74,8 @@ final class PurchaseStore {
             let active = try await service.restore()
             model?.entitled = active
             return active
-                ? Notice(title: "Purchases restored", message: "Your subscription is active.")
-                : Notice(title: "Nothing to restore", message: "No active subscription was found for this Apple ID.")
+                ? Notice(title: "Plan restored", message: "Your plan is active again.")
+                : Notice(title: "Nothing to restore", message: "No active plan was found for this Apple ID.")
         } catch {
             return Notice(title: "Restore failed", message: "Check your connection and try again.")
         }
