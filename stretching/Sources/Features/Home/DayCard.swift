@@ -20,6 +20,8 @@ struct DayCard: View {
                 Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(isDone ? Theme.done : Theme.muted)
                     .font(.title3)
+                    .contentTransition(.symbolEffect(.replace))
+                    .animation(Motion.quick, value: isDone)
             }
             Image(item.art)
                 .resizable()

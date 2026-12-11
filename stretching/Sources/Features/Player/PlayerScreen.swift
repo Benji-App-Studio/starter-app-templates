@@ -44,6 +44,7 @@ struct PlayerScreen: View {
                 }
                 .frame(maxHeight: typeSize.isAccessibilitySize ? 180 : .infinity)
                 .animation(Motion.step, value: segment.pose.id)
+                .animation(Motion.step, value: segment.side)
 
                 VStack(spacing: Theme.Spacing.xs) {
                     Text(segment.kind == .ready ? "Get ready: \(segment.pose.name)" : segment.pose.name)
@@ -76,7 +77,11 @@ struct PlayerScreen: View {
         .onAppear { startBreathing() }
         .onChange(of: player.isPaused) { _, _ in startBreathing() }
         .onChange(of: reduceMotion) { _, _ in startBreathing() }
-        .sensoryFeedback(.impact(weight: .medium), trigger: player.index)
+        // A new pose is a medium tap; switching to the second side is a heavier one, so you can
+        // feel the difference with your eyes closed.
+        .sensoryFeedback(trigger: player.index) { _, _ in
+            player.segment?.side == 2 ? .impact(weight: .heavy) : .impact(weight: .medium)
+        }
         .sensoryFeedback(.impact(weight: .light, intensity: 0.6), trigger: player.secondsLeft) { _, new in
             !player.isPaused && (1...3).contains(new)
         }

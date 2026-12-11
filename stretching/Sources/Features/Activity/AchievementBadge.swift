@@ -28,6 +28,7 @@ struct AchievementBadge: View {
         .frame(maxWidth: .infinity)
         .padding(Theme.Spacing.sm)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+        .animation(Motion.value, value: isEarned)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(kind.title), \(isEarned ? "earned" : "locked, \(kind.detail)")")
     }

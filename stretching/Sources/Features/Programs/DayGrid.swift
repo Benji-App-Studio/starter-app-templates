@@ -23,6 +23,7 @@ struct DayGrid: View {
                         .overlay {
                             Circle().strokeBorder(day.number == next ? Theme.accent : .clear, lineWidth: Theme.Stroke.selected)
                         }
+                        .animation(Motion.quick, value: done)
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityLabel("Day \(day.number), \(day.stretchClass?.title ?? "")\(done ? ", done" : "")")

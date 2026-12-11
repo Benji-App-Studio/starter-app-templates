@@ -26,6 +26,7 @@ struct ToastView: View {
             }
         }
         .animation(Motion.step, value: model.toast)
+        .sensoryFeedback(.success, trigger: model.toast) { _, new in new != nil }
         .allowsHitTesting(false)
     }
 }
