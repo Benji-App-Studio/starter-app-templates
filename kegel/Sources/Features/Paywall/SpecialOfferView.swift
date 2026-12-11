@@ -41,7 +41,11 @@ struct SpecialOfferView: View {
         .overlay(alignment: .topTrailing) { closeButton }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: Theme.Spacing.xs) {
-                PrimaryButton(title: "Continue", isLoading: store.isWorking, isEnabled: plan != nil, action: purchase)
+                TimelineView(.periodic(from: .now, by: 1)) { context in
+                    let live = model.offerDeadline.map { context.date < $0 } ?? true
+                    PrimaryButton(title: live ? "Continue" : "Offer ended", isLoading: store.isWorking,
+                                  isEnabled: plan != nil && live, action: purchase)
+                }
                 Text(OfferConfig.footnote)
                     .font(Theme.Typeface.small)
                     .foregroundStyle(Theme.muted)

@@ -115,7 +115,7 @@ struct PlanTab: View {
     private func isDone(_ step: PlanStep) -> Bool {
         switch step {
         case .guide, .muscleTest, .quiz: completions.contains { $0.step == step.rawValue }
-        case .sessions: stats.slotsDoneToday.isSuperset(of: [1, 2])
+        case .sessions: stats.slotsDoneToday.isSuperset(of: model.entitled ? [1, 2] : [1])
         case .core: stats.isDoneToday(.fitness)
         case .breathing: stats.isDoneToday(.breathing)
         }
@@ -154,7 +154,7 @@ struct PlanTab: View {
 
     @ViewBuilder
     private var offerBadge: some View {
-        if let deadline = model.offerDeadline, model.offerIsLive() {
+        if let deadline = model.offerDeadline, !model.entitled {
             OfferBadge(deadline: deadline) { model.presentedPaywall = .offer }
                 .padding(.trailing, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.md)

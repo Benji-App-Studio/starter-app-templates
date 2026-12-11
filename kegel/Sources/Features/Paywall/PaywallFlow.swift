@@ -16,15 +16,24 @@ struct PaywallFlow: View {
             } else if store.showsDashboardPaywall {
                 DashboardPaywall()
                     .overlay(alignment: .topTrailing) {
-                        Button("Close", systemImage: "xmark") { showsOffer = true }
+                        Button("Close", systemImage: "xmark", action: closePlans)
                             .labelStyle(.iconOnly)
                             .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                     }
             } else {
-                PlansView(onClose: { showsOffer = true })
+                PlansView(onClose: closePlans)
                     .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
         }
         .animation(Motion.screen, value: showsOffer)
+    }
+
+    /// The offer shows once: before it starts or while it runs. After it ends, closing goes to the app.
+    private func closePlans() {
+        if model.offerStarted == nil || model.offerIsLive() {
+            showsOffer = true
+        } else {
+            model.paywallDismissed = true
+        }
     }
 }

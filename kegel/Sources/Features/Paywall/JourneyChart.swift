@@ -14,7 +14,7 @@ struct JourneyChart: View {
             Text("Your pelvic floor journey")
                 .font(Theme.Typeface.title2)
                 .foregroundStyle(Theme.ink)
-            Text("The typical path for men who train most days. Everyone is different.")
+            Text("An illustration of how strength can build when you train most days. Everyone is different.")
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.muted)
             GeometryReader { proxy in
