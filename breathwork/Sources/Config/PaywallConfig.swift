@@ -23,5 +23,5 @@ enum PaywallConfig {
         PlanConfig(id: .monthly, packageID: "$rc_monthly", title: "Monthly", period: "month", mockPrice: 9.99),
     ]
     static let defaultPlan: PlanID = .yearly
-    static let footnote = "Cancel anytime in Settings at least a day before the trial ends. Payment is charged to your Apple ID."
+    static let footnote = "Payment is charged to your Apple ID. Cancel anytime in Settings, at least a day before a free trial ends."
 }

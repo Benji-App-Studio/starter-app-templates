@@ -28,11 +28,11 @@ struct CustomPaywall: View {
         ZStack {
             DuskBackground()
             ScrollView {
-                VStack(spacing: Theme.Spacing.xl) {
+                VStack(spacing: Theme.Spacing.lg) {
                     Image("art-orb")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 170, height: 170)
+                        .frame(width: 112, height: 112)
                         .mask(Circle().padding(6))
                         .accessibilityHidden(true)
                     VStack(spacing: Theme.Spacing.xs) {
@@ -45,12 +45,12 @@ struct CustomPaywall: View {
                     }
                     .multilineTextAlignment(.center)
                     benefits
-                    facts
                     plans
                     Text(terms)
                         .font(Theme.Typeface.callout.weight(.semibold))
                         .multilineTextAlignment(.center)
                         .contentTransition(.opacity)
+                    facts
                     Text(PaywallConfig.footnote)
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.Dusk.secondary)
@@ -58,7 +58,7 @@ struct CustomPaywall: View {
                 }
                 .foregroundStyle(Theme.Dusk.ink)
                 .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.lg)
+                .padding(.top, Theme.Spacing.sm)
                 .padding(.bottom, Theme.Spacing.md)
             }
             .scrollBounceBehavior(.basedOnSize)
@@ -71,7 +71,7 @@ struct CustomPaywall: View {
     }
 
     private var benefits: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             ForEach(PaywallConfig.benefits) { benefit in
                 HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
                     Image(systemName: benefit.symbol)

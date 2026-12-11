@@ -65,6 +65,7 @@ struct OnboardingView: View {
             }
             .opacity(canGoBack ? 1 : 0)
             .disabled(!canGoBack)
+            .accessibilityHidden(!canGoBack)
             .accessibilityLabel("Back")
             GeometryReader { proxy in
                 ZStack(alignment: .leading) {
@@ -111,6 +112,7 @@ struct OnboardingView: View {
         case .breathTest:
             BreathTestPanel(stage: $testStage, onSkip: skipTest) { seconds in
                 testSeconds = seconds
+                testStage = .intro
                 go(to: .score)
                 confetti += 1
             }
@@ -142,7 +144,12 @@ struct OnboardingView: View {
     }
 
     private var buttonTitle: String {
-        step == .breathTest && testStage != .intro ? "Breathe out slowly" : step.button
+        guard step == .breathTest else { return step.button }
+        switch testStage {
+        case .intro: return step.button
+        case .inhale: return "Breathing in"
+        case .ready, .timing: return "Hold the circle above"
+        }
     }
 
     private var canContinue: Bool {

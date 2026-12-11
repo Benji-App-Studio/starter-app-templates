@@ -30,6 +30,7 @@ struct BreathTestSheet: View {
                         } else {
                             BreathTestPanel(stage: $stage) { result in
                                 seconds = result
+                                stage = .intro
                                 confetti += 1
                             }
                         }
@@ -62,6 +63,10 @@ struct BreathTestSheet: View {
 
     private var buttonTitle: String {
         if seconds != nil { return "Save score" }
-        return stage == .intro ? "Start the test" : "Breathe out slowly"
+        switch stage {
+        case .intro: return "Start the test"
+        case .inhale: return "Breathing in"
+        case .ready, .timing: return "Hold the circle above"
+        }
     }
 }

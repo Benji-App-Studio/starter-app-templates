@@ -18,6 +18,7 @@ struct NotifyStep: View {
                     .scaledToFill()
                     .frame(width: 40, height: 40)
                     .clipShape(.rect(cornerRadius: 10))
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     HStack {
                         Text(AppConfig.name).font(Theme.Typeface.label)
