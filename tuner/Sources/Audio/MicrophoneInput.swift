@@ -49,7 +49,3 @@ final class MicrophoneInput {
         }
     }
 }
-
-enum MicrophoneError: Error {
-    case noInput
-}
