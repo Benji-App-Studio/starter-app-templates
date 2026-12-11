@@ -6,7 +6,7 @@ struct WelcomeStep: View {
 
     var body: some View {
         StepScaffold {
-            ArtPlate(name: "pose-welcome", height: Theme.Size.heroArt * 1.4)
+            ArtPlate(name: "pose-welcome", height: Theme.Size.welcomeArt)
                 .padding(.top, Theme.Spacing.lg)
             VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                 Text(AppConfig.name)

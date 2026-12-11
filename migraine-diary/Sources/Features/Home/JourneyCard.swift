@@ -3,6 +3,8 @@ import SwiftUI
 /// A short checklist with a percentage. Each open item takes you to where it gets done.
 struct JourneyCard: View {
     let hasRecords: Bool
+    /// Brings the questions card into view (and back, if it was hidden).
+    let onQuestions: () -> Void
 
     @Environment(AppModel.self) private var model
     @State private var exporting = false
@@ -85,7 +87,7 @@ struct JourneyCard: View {
     private func open(_ step: JourneyStep) {
         switch step {
         case .firstRecord: model.startLog()
-        case .questions: break
+        case .questions: onQuestions()
         case .reminder: remindersOpen = true
         case .reports: model.tab = .reports
         case .doctorReport: exporting = true

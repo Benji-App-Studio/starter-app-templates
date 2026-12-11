@@ -6,12 +6,12 @@ struct ReportStat: View {
     let label: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Theme.Print.gapTight) {
             Text(value)
-                .font(.system(size: 18, weight: .bold, design: .rounded))
+                .font(Theme.Print.stat)
                 .foregroundStyle(Theme.Print.ink)
             Text(label)
-                .font(.system(size: 8))
+                .font(Theme.Print.small)
                 .foregroundStyle(Theme.Print.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -23,7 +23,7 @@ struct DoseSheet: View {
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.muted)
                     }
-                    .frame(minWidth: Theme.Size.thumb * 1.4)
+                    .frame(minWidth: Theme.Size.doseValue)
                     .accessibilityElement(children: .combine)
                     stepButton("+½", 0.5)
                     stepButton("+1", 1)

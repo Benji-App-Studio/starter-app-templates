@@ -9,7 +9,7 @@ struct ArticleCard: View {
             Image(article.cover)
                 .resizable()
                 .scaledToFill()
-                .frame(width: Theme.Size.thumb * 1.4, height: Theme.Size.thumb * 1.4)
+                .frame(width: Theme.Size.articleThumb, height: Theme.Size.articleThumb)
                 .clipShape(.rect(cornerRadius: Theme.Radius.row))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {

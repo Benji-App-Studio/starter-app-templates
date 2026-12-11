@@ -111,7 +111,7 @@ struct HeroCard: View {
 
     private var firstCard: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            ArtPlate(name: "pose-calm", height: Theme.Size.stepArt * 0.8)
+            ArtPlate(name: "pose-calm", height: Theme.Size.firstRecordArt)
             Text("Log your first attack")
                 .font(Theme.Typeface.title3)
                 .foregroundStyle(Theme.ink)

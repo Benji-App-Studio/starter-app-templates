@@ -45,7 +45,7 @@ struct ArrangeItemsSheet: View {
                     .onMove(perform: move)
                     .onDelete(perform: delete)
                 } footer: {
-                    Text("Drag to reorder. Hidden items stay in old records. Swipe to delete items you added.")
+                    Text("Drag the handle to reorder. Hidden items stay in old records. Items you added can be deleted with the minus button.")
                 }
             }
             .environment(\.editMode, .constant(.active))

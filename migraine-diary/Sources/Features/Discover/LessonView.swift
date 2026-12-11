@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One lesson. Reading it to the end marks it read.
+/// One lesson. Opening it marks it read.
 struct LessonView: View {
     let lesson: Lesson
     @Environment(AppModel.self) private var model

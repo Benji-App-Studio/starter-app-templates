@@ -17,7 +17,7 @@ struct ProgramCard: View {
                 .clipped()
                 .overlay(alignment: .topLeading) {
                     StatusPill(text: program.badge.rawValue, color: program.needsPlus ? Theme.warm : Theme.accent)
-                        .background(Theme.surface.opacity(0.9), in: .capsule)
+                        .background(Theme.surface.opacity(Theme.overlayOpacity), in: .capsule)
                         .padding(Theme.Spacing.sm)
                 }
                 .accessibilityHidden(true)

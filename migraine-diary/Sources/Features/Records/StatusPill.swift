@@ -10,7 +10,7 @@ struct StatusPill: View {
             .font(Theme.Typeface.badge)
             .foregroundStyle(color)
             .padding(.horizontal, Theme.Spacing.xs)
-            .padding(.vertical, 2)
-            .background(color.opacity(0.16), in: .capsule)
+            .padding(.vertical, Theme.Spacing.hair)
+            .background(color.opacity(Theme.tintOpacity), in: .capsule)
     }
 }

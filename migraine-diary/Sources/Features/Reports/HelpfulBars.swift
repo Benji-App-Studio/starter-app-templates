@@ -25,7 +25,7 @@ struct HelpfulBars: View {
                                 .foregroundStyle(Theme.muted)
                         }
                         GeometryReader { proxy in
-                            HStack(spacing: 2) {
+                            HStack(spacing: Theme.Spacing.hair) {
                                 segment(item.helped, of: item.rated, width: proxy.size.width, color: Theme.positive)
                                 segment(item.somewhat, of: item.rated, width: proxy.size.width, color: Theme.warm)
                                 segment(item.didntHelp, of: item.rated, width: proxy.size.width, color: Theme.faint)

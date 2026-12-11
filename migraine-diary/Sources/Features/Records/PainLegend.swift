@@ -5,7 +5,7 @@ struct PainLegend: View {
     var body: some View {
         HStack(spacing: Theme.Spacing.xs) {
             Text("Mild")
-            HStack(spacing: 2) {
+            HStack(spacing: Theme.Spacing.hair) {
                 ForEach(0...10, id: \.self) { level in
                     Rectangle().fill(Theme.pain(level))
                 }

@@ -14,10 +14,19 @@ Do not boot simulators from scripts. The owner runs the app.
 
 ## Where things live
 
-- `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans, links.
-- `Sources/Theme/` is the only place for colors, spacing, radii, type and motion.
+- `Sources/Config/` is the copy a non-coder edits: app name and links, paywall text and plans.
+- `Sources/Features/Onboarding/` holds the five onboarding steps; `Sources/Data/ItemCatalog.swift` the
+  built-in lists (symptoms, triggers, medication by region, reliefs); `Sources/Data/Library/` the
+  Discover articles and programs.
+- `Sources/Theme/` is the only place for colors, spacing, radii, type and motion, including the fixed
+  sizes of the printed report (`Theme.Print`).
 - `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
-- `Sources/State/AppModel.swift` holds what the root view routes on. Feature data goes in SwiftData.
+- `Sources/State/AppModel.swift` holds what the root view routes on and small preferences. Records
+  (`Attack`) and list items (`DiaryItem`) live in SwiftData; records copy item names so old records
+  never change.
+- `Sources/Features/Notifications/Reminders.swift` schedules every local notification.
+- `Sources/Features/Report/` draws the doctor PDF with ImageRenderer; `Sources/Data/DiaryStats.swift`
+  computes every count the charts and the report show.
 - `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
 
 ## Rules

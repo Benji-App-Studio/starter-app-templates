@@ -7,9 +7,9 @@ struct ReportBarChart: View {
     let buckets: [BucketCount]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Theme.Print.gapSmall) {
             Text(title)
-                .font(.system(size: 10, weight: .semibold))
+                .font(Theme.Print.section)
                 .foregroundStyle(Theme.Print.ink)
             Chart(buckets) { bucket in
                 BarMark(x: .value("Period", bucket.label), y: .value("Count", bucket.count))
@@ -18,15 +18,15 @@ struct ReportBarChart: View {
             .chartYAxis {
                 AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { _ in
                     AxisGridLine().foregroundStyle(Theme.Print.rule)
-                    AxisValueLabel().font(.system(size: 7)).foregroundStyle(Theme.Print.muted)
+                    AxisValueLabel().font(Theme.Print.axis).foregroundStyle(Theme.Print.muted)
                 }
             }
             .chartXAxis {
                 AxisMarks(values: .automatic(desiredCount: 6)) { _ in
-                    AxisValueLabel().font(.system(size: 7)).foregroundStyle(Theme.Print.muted)
+                    AxisValueLabel().font(Theme.Print.axis).foregroundStyle(Theme.Print.muted)
                 }
             }
-            .frame(height: 110)
+            .frame(height: Theme.Print.chartHeight)
         }
     }
 }

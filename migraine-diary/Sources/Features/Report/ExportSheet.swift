@@ -9,6 +9,7 @@ struct ExportSheet: View {
     @State private var options = ReportOptions()
     @State private var file: URL?
     @State private var making = false
+    @State private var notice: Notice?
 
     var body: some View {
         NavigationStack {
@@ -35,6 +36,7 @@ struct ExportSheet: View {
                     }
                 }
             }
+            .noticeAlert($notice)
             .motion(Motion.screen, value: file)
             .sensoryFeedback(.success, trigger: file) { _, new in new != nil }
         }
@@ -99,8 +101,12 @@ struct ExportSheet: View {
         making = true
         if !options.name.isEmpty { model.profileName = options.name }
         let content = ReportContent(attacks: attacks, options: options)
-        file = DoctorReport.make(content)
-        model.madeReport = true
+        if let made = DoctorReport.make(content) {
+            file = made
+            model.madeReport = true
+        } else {
+            notice = Notice(title: "Couldn't make the report", message: "There wasn't room to save the PDF. Free some space on this iPhone and try again.")
+        }
         making = false
     }
 }

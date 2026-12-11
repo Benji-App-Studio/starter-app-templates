@@ -94,7 +94,7 @@ Calm dusk: the app starts dark (Profile › Theme offers Light and System). Deep
 (light: warm paper `#F6F1EA`), teal accent `#6FCDB9` (light `#22766A`), apricot `#F2A07B` for an attack
 in progress and for Plus. Pain runs from green to red on one hue ramp and is always shown with its number
 too. SF Rounded throughout; all Dynamic Type, with dense rows capped where they would break. A small
-character in soft 3D, made from one character sheet, appears on onboarding, the paywall, Home and
+flat-illustrated character, made from one character sheet, appears on onboarding, the paywall, Home and
 empty states. One motion family (`.smooth`, no overshoot); Reduce Motion turns movement into fades and
 stops the carousel. The PDF is always light.
 

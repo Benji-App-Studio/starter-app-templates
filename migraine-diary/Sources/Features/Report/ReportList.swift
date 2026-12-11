@@ -7,12 +7,12 @@ struct ReportList: View {
     var empty = "Nothing logged"
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
+        VStack(alignment: .leading, spacing: Theme.Print.gapLine) {
             Text(title)
-                .font(.system(size: 10, weight: .semibold))
+                .font(Theme.Print.section)
                 .foregroundStyle(Theme.Print.ink)
             if lines.isEmpty {
-                Text(empty).font(.system(size: 9)).foregroundStyle(Theme.Print.muted)
+                Text(empty).font(Theme.Print.item).foregroundStyle(Theme.Print.muted)
             }
             ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
                 HStack {
@@ -20,7 +20,7 @@ struct ReportList: View {
                     Spacer()
                     Text(line.1).foregroundStyle(Theme.Print.muted)
                 }
-                .font(.system(size: 9))
+                .font(Theme.Print.item)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

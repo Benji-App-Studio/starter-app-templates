@@ -11,9 +11,9 @@ struct ReportListPage: View {
         ReportPageFrame(page: page, pageCount: pageCount) {
             VStack(alignment: .leading, spacing: 0) {
                 Text("Records")
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                    .font(Theme.Print.pageTitle)
                     .foregroundStyle(Theme.Print.ink)
-                    .padding(.bottom, 8)
+                    .padding(.bottom, Theme.Print.gap)
                 line(date: "Started", length: "Length", pain: "Pain", medication: "Medication", notes: "Notes", header: true)
                 ForEach(rows) { row in
                     line(date: row.date, length: row.length, pain: row.pain.map(String.init) ?? "–",
@@ -26,20 +26,20 @@ struct ReportListPage: View {
     private func line(date: String, length: String, pain: String, medication: String, notes: String,
                       header: Bool) -> some View {
         VStack(spacing: 0) {
-            HStack(alignment: .top, spacing: 8) {
-                Text(date).frame(width: 96, alignment: .leading)
-                Text(length).frame(width: 56, alignment: .leading)
-                Text(pain).frame(width: 28, alignment: .leading)
+            HStack(alignment: .top, spacing: Theme.Print.gap) {
+                Text(date).frame(width: Theme.Print.dateColumn, alignment: .leading)
+                Text(length).frame(width: Theme.Print.lengthColumn, alignment: .leading)
+                Text(pain).frame(width: Theme.Print.painColumn, alignment: .leading)
                 Text(medication).frame(maxWidth: .infinity, alignment: .leading)
                 if includeNotes {
-                    Text(notes).frame(width: 150, alignment: .leading)
+                    Text(notes).frame(width: Theme.Print.notesColumn, alignment: .leading)
                 }
             }
-            .font(.system(size: 8.5, weight: header ? .semibold : .regular))
+            .font(header ? Theme.Print.tableHeader : Theme.Print.table)
             .foregroundStyle(header ? Theme.Print.muted : Theme.Print.ink)
-            .lineLimit(3)
-            .padding(.vertical, 6)
-            Rectangle().fill(Theme.Print.rule).frame(height: 0.5)
+            .lineLimit(Theme.Print.rowLines)
+            .padding(.vertical, Theme.Print.gapRow)
+            Rectangle().fill(Theme.Print.rule).frame(height: Theme.Print.rowRuleWidth)
         }
     }
 }

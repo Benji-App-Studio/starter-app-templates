@@ -7,9 +7,11 @@ struct HomeView: View {
     @Environment(AppModel.self) private var model
     @Query(sort: \Attack.start, order: .reverse) private var attacks: [Attack]
     @State private var adjusting = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         NavigationStack {
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                     Text(greeting)
@@ -19,12 +21,18 @@ struct HomeView: View {
                     HeroCard(attacks: attacks)
                     if !model.hiddenHomeCards.contains(.questions) {
                         KnowYouCard()
+                            .id(HomeCard.questions)
                     }
                     if !model.hiddenHomeCards.contains(.month) {
                         MonthGlanceCard(attacks: attacks)
                     }
                     if !model.hiddenHomeCards.contains(.journey) {
-                        JourneyCard(hasRecords: !attacks.isEmpty)
+                        JourneyCard(hasRecords: !attacks.isEmpty) {
+                            model.hiddenHomeCards.remove(.questions)
+                            withAnimation(Motion.animation(Motion.screen, reduceMotion: reduceMotion)) {
+                                proxy.scrollTo(HomeCard.questions, anchor: .top)
+                            }
+                        }
                     }
                     Button {
                         adjusting = true
@@ -39,6 +47,7 @@ struct HomeView: View {
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Size.tabBar + Theme.Spacing.xl)
                 .motion(Motion.screen, value: model.hiddenHomeCards)
+            }
             }
             .background(Theme.background.ignoresSafeArea())
             .toolbar {

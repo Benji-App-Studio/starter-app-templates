@@ -59,9 +59,42 @@ enum Theme {
         static let pageSize = CGSize(width: 612, height: 792)
         static let margin: CGFloat = 40
         static let rowsPerPage = 13
+
+        /// Fixed point sizes: a printed page does not follow Dynamic Type.
+        static let title = Font.system(size: 20, weight: .bold, design: .rounded)
+        static let pageTitle = Font.system(size: 14, weight: .bold, design: .rounded)
+        static let stat = Font.system(size: 18, weight: .bold, design: .rounded)
+        static let name = Font.system(size: 12, weight: .semibold)
+        static let body = Font.system(size: 11)
+        static let section = Font.system(size: 10, weight: .semibold)
+        static let meta = Font.system(size: 10)
+        static let item = Font.system(size: 9)
+        static let table = Font.system(size: 8.5)
+        static let tableHeader = Font.system(size: 8.5, weight: .semibold)
+        static let small = Font.system(size: 8)
+        static let axis = Font.system(size: 7)
+
+        static let gapTight: CGFloat = 2
+        static let gapLine: CGFloat = 3
+        static let gapSmall: CGFloat = 4
+        static let gapRow: CGFloat = 6
+        static let gap: CGFloat = 8
+        static let bandPadding: CGFloat = 10
+        static let gapSection: CGFloat = 14
+        static let gapColumn: CGFloat = 18
+        static let bandRadius: CGFloat = 8
+        static let ruleWidth: CGFloat = 1
+        static let rowRuleWidth: CGFloat = 0.5
+        static let chartHeight: CGFloat = 110
+        static let dateColumn: CGFloat = 96
+        static let lengthColumn: CGFloat = 56
+        static let painColumn: CGFloat = 28
+        static let notesColumn: CGFloat = 150
+        static let rowLines = 3
     }
 
     nonisolated enum Spacing {
+        static let hair: CGFloat = 2
         static let xxs: CGFloat = 4
         static let xs: CGFloat = 8
         static let sm: CGFloat = 12
@@ -89,6 +122,10 @@ enum Theme {
     static let denseTypeLimit = DynamicTypeSize.accessibility1
 
     enum Size {
+        static let welcomeArt: CGFloat = 336
+        static let firstRecordArt: CGFloat = 160
+        static let articleThumb: CGFloat = 90
+        static let doseValue: CGFloat = 90
         static let primaryButton: CGFloat = 56
         static let tapTarget: CGFloat = 44
         static let icon: CGFloat = 24
@@ -136,6 +173,10 @@ enum Theme {
     }
 
     /// Disabled controls keep their shape and drop to this opacity.
+    /// A coloured wash behind a symbol or a pill, from its own colour.
+    static let tintOpacity: Double = 0.16
+    /// The surface behind a badge laid over a picture.
+    static let overlayOpacity: Double = 0.9
     static let disabledOpacity: Double = 0.4
     /// Unpicked tiles once the goal limit is reached.
     static let dimmedOpacity: Double = 0.45

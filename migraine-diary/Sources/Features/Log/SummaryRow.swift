@@ -14,7 +14,7 @@ struct SummaryRow: View {
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(tint ?? Theme.accent)
                     .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
-                    .background((tint ?? Theme.accent).opacity(0.16), in: .rect(cornerRadius: Theme.Radius.small))
+                    .background((tint ?? Theme.accent).opacity(Theme.tintOpacity), in: .rect(cornerRadius: Theme.Radius.small))
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(step.title)
                         .font(Theme.Typeface.caption.weight(.semibold))

@@ -8,7 +8,6 @@ struct ReadingBody: View {
     let action: LessonAction?
 
     @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismiss
     @State private var exporting = false
     @State private var reminders = false
 
