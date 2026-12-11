@@ -11,10 +11,10 @@ struct Plan: Identifiable, Hashable {
     let trialDays: Int?
     let currencyCode: String
 
-    /// Price per week, so a yearly plan can be compared with the weekly one.
+    /// Price per week, so the yearly and monthly plans compare on one scale.
     var pricePerWeek: Decimal {
         switch id {
-        case .weekly: price
+        case .monthly: price * 12 / 52
         case .yearly: price / 52
         }
     }

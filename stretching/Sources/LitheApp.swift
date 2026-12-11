@@ -13,6 +13,7 @@ struct LitheApp: App {
                 .environment(store)
                 .task { await store.start(model: model) }
         }
-        .modelContainer(for: Entry.self)
+        .modelContainer(for: [ClassSession.self, ProgressPhoto.self, ReportedAchievement.self,
+                              ScheduledClass.self, FavoriteClass.self])
     }
 }

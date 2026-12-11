@@ -1,7 +1,7 @@
 import Foundation
 
 enum PlanID: String, CaseIterable, Sendable {
-    case weekly
+    case monthly
     case yearly
 }
 
@@ -10,7 +10,7 @@ struct PlanConfig: Sendable {
     /// RevenueCat package identifier inside the default offering.
     let packageID: String
     let title: String
-    /// Shown per period, e.g. "week" or "year".
+    /// Shown per period, e.g. "month" or "year".
     let period: String
     /// Price used by the mock purchase when no RevenueCat key is set.
     let mockPrice: Decimal
@@ -31,20 +31,29 @@ enum PaywallStyle {
     case custom
 }
 
+/// The words and plans on the paywall. The paywall is soft: its X opens the app on the free classes.
 enum PaywallConfig {
     /// Without a key the custom paywall is always used.
     static let style: PaywallStyle = .custom
-    static let headline = "Everything, unlocked"
-    static let subheadline = "Full access to every feature, kept on your phone."
+    /// `{program}` is the program picked from the onboarding answers, e.g. "Hip Mobility".
+    static let headline = "Unlock your {program} program"
+    static let subheadline = "Lithe Pro opens every class and program. The free classes stay free either way."
     static let benefits: [Benefit] = [
-        Benefit(symbol: "infinity", text: "Unlimited entries and history"),
-        Benefit(symbol: "bell", text: "Reminders that fit your day"),
-        Benefit(symbol: "chart.bar", text: "Insights into your progress"),
+        Benefit(symbol: "calendar", text: "Every program, day by day, at your level"),
+        Benefit(symbol: "figure.flexibility", text: "The full class library, with new classes in each update"),
+        Benefit(symbol: "slider.horizontal.3", text: "Filters by length, difficulty, props and body area"),
+        Benefit(symbol: "photo.on.rectangle", text: "Progress photos and achievements, kept on this iPhone"),
     ]
     static let plans: [PlanConfig] = [
-        PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 4.99),
-        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 39.99, trialDays: 7),
+        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 79.99, trialDays: 7),
+        PlanConfig(id: .monthly, packageID: "$rc_monthly", title: "Monthly", period: "month", mockPrice: 9.99),
     ]
     static let defaultPlan: PlanID = .yearly
-    static let footnote = "Cancel anytime in Settings. Payment is charged to your Apple ID."
+    static let footnote = "Renews automatically until you cancel in your App Store settings. Cancel anytime."
+    /// The trial timeline shown before the plans, in the order the reference shows it.
+    static let timeline: [TrialMilestone] = [
+        TrialMilestone(symbol: "lock.open.fill", title: "Today", detail: "Every class and program opens. Start your first class."),
+        TrialMilestone(symbol: "bell.fill", title: "Day 5", detail: "We remind you that your trial is ending, if you turn on reminders."),
+        TrialMilestone(symbol: "star.fill", title: "Day 7", detail: "Your subscription starts. Cancel before then and you pay nothing."),
+    ]
 }
