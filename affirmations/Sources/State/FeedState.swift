@@ -1,0 +1,37 @@
+import Foundation
+
+/// Everything the feed remembers between launches. Saved as one JSON value by `FeedSettings`.
+struct FeedState: Codable, Equatable {
+    /// "general", "favorites", "own", "mix" or a `LibraryCategory` id.
+    var selection = FeedSelection.general
+    /// Topic ids of the person's own mix.
+    var mix: [String] = []
+    /// "theme:<id>", "mix:<id>" or "custom:<uuid>".
+    var themeChoice = ThemeChoice.theme(ThemeCatalog.defaultID).rawValue
+    var recentThemes: [String] = []
+    /// The alternate icon set name, nil for the primary icon.
+    var iconName: String?
+    var mutedWords: [String] = []
+    /// An `AVSpeechSynthesisVoice` identifier, nil for the system default.
+    var voiceID: String?
+    var tracksStreak = true
+    /// Days the person committed to on the streak sheet. 0 until they commit.
+    var streakGoal = 0
+    var watermark = false
+    var reminders = ReminderPlan()
+    /// One-time moments of the first session.
+    var welcomeSeen = false
+    var coachSeen = false
+    var feedSetUp = false
+    var streakIntroSeen = false
+    var shareNudgeSeen = false
+    var reviewAsked = false
+    /// "Remind me later" on the widget page: Profile shows a card until it is closed.
+    var widgetReminder = false
+    /// When the free trial started, for the trial-end reminder.
+    var trialStart: Date?
+    var trialReminder = false
+    var trialSheetSeen = false
+    /// The day the feed order was last shuffled for, as days since the reference date.
+    var shuffleDay = 0
+}
