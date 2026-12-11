@@ -1,0 +1,126 @@
+import SwiftUI
+
+/// Three quick questions (time, body area, class or program) and Noa's pick. Matches your level
+/// and prefers classes you can open.
+struct HelpMeChooseSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var length: ClassLength?
+    @State private var area: BodyArea?
+    @State private var wantsProgram: Bool?
+
+    private var step: Int {
+        if length == nil { return 0 }
+        if area == nil { return 1 }
+        if wantsProgram == nil { return 2 }
+        return 3
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                    ProgressBar(value: Double(step) / 3)
+                    Group {
+                        switch step {
+                        case 0: question("How much time do you have?", options: ClassLength.allCases.map { ($0.id, "\($0.title) · \($0.range)") }) { id in
+                            length = ClassLength(rawValue: id)
+                        }
+                        case 1: question("Where do you want to stretch?", options: BodyArea.allCases.map { ($0.id, $0.title) }) { id in
+                            area = BodyArea(rawValue: id)
+                        }
+                        case 2: question("Take one class, or follow a program?",
+                                         options: [("class", "Take a class"), ("program", "Join a program")]) { id in
+                            wantsProgram = id == "program"
+                        }
+                        default: result
+                        }
+                    }
+                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.md)
+                .animation(Motion.step, value: step)
+            }
+            .background(Theme.background)
+            .navigationTitle("Help me choose")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
+                if step > 0 {
+                    ToolbarItem(placement: .confirmationAction) { Button("Start over") { reset() } }
+                }
+            }
+            .appRoutes()
+        }
+        .sensoryFeedback(.selection, trigger: step)
+    }
+
+    private func question(_ title: String, options: [(String, String)], pick: @escaping (String) -> Void) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+            ChatBubble(text: title, showsAvatar: true)
+            VStack(alignment: .trailing, spacing: Theme.Spacing.xs) {
+                ForEach(options, id: \.0) { option in
+                    ChoicePill(title: option.1, isSelected: false) { pick(option.0) }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .trailing)
+        }
+    }
+
+    @ViewBuilder private var result: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+            if wantsProgram == true, let program = pickedProgram {
+                ChatBubble(text: "Try \(program.title): \(program.dayCount) days, about \(program.averageMinutes) minutes a day.", showsAvatar: true)
+                NavigationLink(value: program) {
+                    HStack(spacing: Theme.Spacing.md) {
+                        PoseArt(art: program.art, radius: Theme.Radius.control, padding: Theme.Spacing.xs)
+                            .frame(width: 96, height: 96)
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                            Text(program.title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
+                            Text(program.summary).font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
+                        }
+                        .multilineTextAlignment(.leading)
+                    }
+                    .card(padding: Theme.Spacing.sm)
+                }
+                .buttonStyle(PressStyle())
+            } else if let item = pickedClass {
+                ChatBubble(text: "\(item.title) fits: \(item.minutes) minutes for your \(item.focus.title.lowercased()).", showsAvatar: true)
+                ClassRow(item: item)
+                    .card(padding: Theme.Spacing.sm)
+                Text("Tap the class to see its poses and start.")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
+            }
+        }
+    }
+
+    private var pickedClass: StretchClass? {
+        let maxDifficulty = model.level.rawValue + 1
+        let pool = Catalog.classes.filter { $0.difficulty <= maxDifficulty }
+        let ranked = pool.sorted { score($0) > score($1) }
+        return ranked.first
+    }
+
+    private func score(_ item: StretchClass) -> Int {
+        var value = 0
+        if item.focus == area { value += 4 }
+        if item.poses.contains(where: { $0.area == area }) { value += 1 }
+        if item.length == length { value += 3 }
+        if model.isUnlocked(item) { value += 2 }
+        if item.category == model.goal?.category { value += 1 }
+        return value
+    }
+
+    private var pickedProgram: StretchProgram? {
+        Catalog.programs.first { $0.focus == area && !$0.isChallenge } ?? model.recommendedProgram
+    }
+
+    private func reset() {
+        length = nil
+        area = nil
+        wantsProgram = nil
+    }
+}
