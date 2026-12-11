@@ -27,7 +27,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Tonic listens to your instrument to tune it and to check the notes you play in lessons. Sound is analysed on your phone and never recorded or sent anywhere.</string>
+	<string>$(APP_DISPLAY_NAME) listens to your instrument to tune it and to check the notes you play in lessons. Sound is analysed on your phone and never recorded or sent anywhere.</string>
 	<key>PrivacyURL</key>
 	<string>$(PRIVACY_URL)</string>
 	<key>RevenueCatAPIKey</key>

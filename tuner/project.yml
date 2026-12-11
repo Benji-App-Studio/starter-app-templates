@@ -36,7 +36,7 @@ targets:
         AccentLight: $(ACCENT_LIGHT)
         AccentDark: $(ACCENT_DARK)
         ITSAppUsesNonExemptEncryption: false
-        NSMicrophoneUsageDescription: "Tonic listens to your instrument to tune it and to check the notes you play in lessons. Sound is analysed on your phone and never recorded or sent anywhere."
+        NSMicrophoneUsageDescription: "$(APP_DISPLAY_NAME) listens to your instrument to tune it and to check the notes you play in lessons. Sound is analysed on your phone and never recorded or sent anywhere."
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
