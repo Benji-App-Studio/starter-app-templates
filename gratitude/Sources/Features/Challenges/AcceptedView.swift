@@ -4,6 +4,7 @@ import SwiftUI
 struct AcceptedView: View {
     let challenge: Challenge
     let start: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isShown = false
 
     var body: some View {
@@ -11,7 +12,7 @@ struct AcceptedView: View {
             Spacer(minLength: Theme.Spacing.md)
             ArtImage("art-star")
                 .frame(maxHeight: 200)
-                .scaleEffect(isShown ? 1 : 0.9)
+                .scaleEffect(isShown || reduceMotion ? 1 : 0.9)
                 .opacity(isShown ? 1 : 0)
             VStack(spacing: Theme.Spacing.xs) {
                 Text("You are awesome!")

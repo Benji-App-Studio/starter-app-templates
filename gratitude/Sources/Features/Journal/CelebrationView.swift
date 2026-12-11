@@ -4,6 +4,7 @@ import SwiftUI
 struct CelebrationView: View {
     let celebration: Celebration
     let done: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isShown = false
 
     var body: some View {
@@ -11,7 +12,7 @@ struct CelebrationView: View {
             Spacer(minLength: Theme.Spacing.md)
             ArtImage(art)
                 .frame(maxHeight: 220)
-                .scaleEffect(isShown ? 1 : 0.92)
+                .scaleEffect(isShown || reduceMotion ? 1 : 0.92)
                 .opacity(isShown ? 1 : 0)
             VStack(spacing: Theme.Spacing.xs) {
                 Text(title)
@@ -28,7 +29,7 @@ struct CelebrationView: View {
                 ForEach(Array(stats.enumerated()), id: \.offset) { index, stat in
                     StatTile(value: stat.value, label: stat.label, symbol: stat.symbol, tint: Theme.Pastel.at(index + 1))
                         .opacity(isShown ? 1 : 0)
-                        .offset(y: isShown ? 0 : Motion.rise)
+                        .offset(y: isShown || reduceMotion ? 0 : Motion.rise)
                         .animation(Motion.staggered(index + 1), value: isShown)
                 }
             }

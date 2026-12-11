@@ -4,6 +4,7 @@ import SwiftUI
 struct TrialStartedView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isShown = false
 
     var body: some View {
@@ -16,7 +17,7 @@ struct TrialStartedView: View {
                 Spacer(minLength: Theme.Spacing.lg)
                 ArtImage("art-celebrate")
                     .frame(maxHeight: 240)
-                    .scaleEffect(isShown ? 1 : 0.9)
+                    .scaleEffect(isShown || reduceMotion ? 1 : 0.9)
                     .opacity(isShown ? 1 : 0)
                 VStack(spacing: Theme.Spacing.xs) {
                     Text("Your \(trialDays)-day free trial has started")
