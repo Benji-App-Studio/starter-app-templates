@@ -1,0 +1,206 @@
+import StoreKit
+import SwiftData
+import SwiftUI
+
+/// Rally's own rows (workout, reminders, Apple Health, data) above the rows every template keeps:
+/// Theme, Status, Restore, Manage subscription, Terms, Privacy, Rate, Contact, Version.
+struct SettingsView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(PurchaseStore.self) private var store
+    @Environment(\.modelContext) private var context
+    @Environment(\.openURL) private var openURL
+    @Environment(\.requestReview) private var requestReview
+    @State private var showsManage = false
+    @State private var notice: Notice?
+    @State private var confirmsReset = false
+    @State private var confirmsDelete = false
+    @State private var reminderTime = Date.now
+    @State private var reminderOn = false
+    @State private var healthOn = false
+    @State private var health = HealthWriter()
+
+    var body: some View {
+        @Bindable var model = model
+        NavigationStack {
+            Form {
+                Section("Workout") {
+                    TextField("Your name", text: $model.name)
+                        .textContentType(.givenName)
+                    Picker("Partner", selection: $model.partner) {
+                        ForEach(Partner.allCases) { Text($0.name).tag($0) }
+                    }
+                    Picker("Level", selection: $model.level) {
+                        ForEach(FitnessLevel.allCases) { Text($0.title).tag($0) }
+                    }
+                    NavigationLink {
+                        LimitationsSettings()
+                    } label: {
+                        LabeledContent("Work around", value: model.limitations.isEmpty ? "Nothing" : model.limitations.map(\.title).sorted().joined(separator: ", "))
+                    }
+                    Toggle("Spoken cues", isOn: $model.voiceCues)
+                }
+
+                Section {
+                    WeekdayChips(days: $model.workoutDays)
+                        .listRowInsets(EdgeInsets(top: Theme.Spacing.sm, leading: Theme.Spacing.md, bottom: Theme.Spacing.sm, trailing: Theme.Spacing.md))
+                    Toggle("Reminders", isOn: $reminderOn)
+                    if model.reminderOn {
+                        DatePicker("Time", selection: $reminderTime, displayedComponents: .hourAndMinute)
+                    }
+                } header: {
+                    Text("Workout days")
+                } footer: {
+                    Text("Only workout days can cost a heart. Reminders come on these days.")
+                }
+
+                Section {
+                    Toggle("Save to Apple Health", isOn: $healthOn)
+                        .disabled(!HealthWriter.isAvailable)
+                } header: {
+                    Text("Apple Health")
+                } footer: {
+                    Text(HealthWriter.isAvailable
+                         ? "Saves each finished workout with its length and an estimate of active energy. Rally reads nothing from Health."
+                         : "Apple Health is not available on this device.")
+                }
+
+                Section("Appearance") {
+                    Picker("Theme", selection: $model.appearance) {
+                        ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                    }
+                }
+
+                Section("Subscription") {
+                    LabeledContent("Status", value: model.entitled ? "Rally Pro" : "Free")
+                    if !model.entitled {
+                        Button("See Rally Pro", systemImage: "sparkles") { model.requestPro() }
+                    }
+                    Button {
+                        Task { notice = await store.restore() }
+                    } label: {
+                        Label(store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
+                    }
+                    .disabled(store.isWorking)
+                    Button("Manage subscription", systemImage: "creditcard") { showsManage = true }
+                }
+
+                Section("About") {
+                    Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
+                    Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
+                    Button("Rate the app", systemImage: "star") { requestReview() }
+                    Button("Contact us", systemImage: "envelope") { openURL(contactURL) }
+                    LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
+                }
+
+                Section {
+                    Button("Delete workout history", systemImage: "trash", role: .destructive) { confirmsDelete = true }
+                } footer: {
+                    Text("Everything Rally stores stays on this phone.")
+                }
+
+                #if DEBUG
+                Section("Development") {
+                    Toggle("Quick timers (5 s moves)", isOn: $model.quickTimers)
+                    Button("Load sample data", systemImage: "tray.and.arrow.down") {
+                        SampleData.load(into: context, model: model)
+                        notice = Notice(title: "Sample data loaded", message: "About three weeks of workouts, with one missed day.")
+                    }
+                    Button("Reset app", systemImage: "arrow.counterclockwise", role: .destructive) {
+                        confirmsReset = true
+                    }
+                }
+                #endif
+            }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background)
+            .foregroundStyle(Theme.ink)
+            .navigationTitle("Settings")
+            .manageSubscriptionsSheet(isPresented: $showsManage)
+            .noticeAlert($notice)
+            .confirmationDialog("Delete all workout history?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                Button("Delete history", role: .destructive) { deleteHistory() }
+            } message: {
+                Text("Your streak, calendar and totals start over. Workouts already saved to Apple Health stay there.")
+            }
+            .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                Button("Reset", role: .destructive) {
+                    deleteHistory()
+                    Reminders.cancelAll()
+                    store.resetMock()
+                    model.reset()
+                }
+            } message: {
+                Text("Clears onboarding, the mock subscription and all workouts.")
+            }
+            .onAppear {
+                reminderTime = ReminderClock.date(from: model.reminderMinutes)
+                reminderOn = model.reminderOn
+                healthOn = model.healthOn
+            }
+            .onChange(of: reminderTime) { _, value in
+                model.reminderMinutes = ReminderClock.minutes(from: value)
+                scheduleReminders()
+            }
+            .onChange(of: model.workoutDays) { _, _ in scheduleReminders() }
+            .onChange(of: model.partner) { _, _ in scheduleReminders() }
+            .onChange(of: reminderOn) { _, wantsOn in setReminders(wantsOn) }
+            .onChange(of: healthOn) { _, wantsOn in setHealth(wantsOn) }
+            .sensoryFeedback(.selection, trigger: model.partner)
+            .sensoryFeedback(.selection, trigger: model.level)
+        }
+    }
+
+    private func setReminders(_ wantsOn: Bool) {
+        guard wantsOn != model.reminderOn else { return }
+        guard wantsOn else {
+            model.reminderOn = false
+            Reminders.cancelAll()
+            return
+        }
+        Task {
+            let permission = await Reminders.requestPermission()
+            if permission == .granted {
+                model.reminderOn = true
+                scheduleReminders()
+            } else {
+                reminderOn = false
+                notice = Notice(title: "Notifications are off",
+                                message: "Allow notifications for Rally in the Settings app to get workout reminders.")
+            }
+        }
+    }
+
+    private func setHealth(_ wantsOn: Bool) {
+        guard wantsOn != model.healthOn else { return }
+        guard wantsOn else {
+            model.healthOn = false
+            return
+        }
+        Task {
+            if await health.requestAccess() {
+                model.healthOn = true
+            } else {
+                healthOn = false
+                notice = Notice(title: "Apple Health is off",
+                                message: "Allow Rally to save workouts in the Health app, under Sharing, then try again.")
+            }
+        }
+    }
+
+    private func scheduleReminders() {
+        Task {
+            await Reminders.apply(isOn: model.reminderOn, weekdays: model.workoutDays, minutes: model.reminderMinutes,
+                                  partner: model.partner, name: model.displayName)
+        }
+    }
+
+    private func deleteHistory() {
+        try? context.delete(model: WorkoutSession.self)
+        try? context.save()
+    }
+
+    private var contactURL: URL {
+        let subject = "\(AppConfig.name) feedback".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+        return URL(string: "mailto:\(AppConfig.supportEmail)?subject=\(subject)")!
+    }
+}

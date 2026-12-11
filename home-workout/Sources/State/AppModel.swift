@@ -1,0 +1,145 @@
+import Observation
+import SwiftUI
+
+/// The small persisted state the root view routes on, plus the onboarding answers and preferences.
+/// Workout history never goes here; it lives in SwiftData.
+@Observable
+final class AppModel {
+    /// Same order as the reference onboarding: questions, then the soft paywall, then the
+    /// profile and the plan being built.
+    enum Stage: Hashable {
+        case intro, paywall, finish, app
+    }
+
+    enum Tab: Hashable {
+        case today, plans, progress, settings
+    }
+
+    // MARK: Routing
+
+    var introDone: Bool { didSet { defaults.set(introDone, forKey: Keys.introDone) } }
+    var paywallSeen: Bool { didSet { defaults.set(paywallSeen, forKey: Keys.paywallSeen) } }
+    var onboardingDone: Bool { didSet { defaults.set(onboardingDone, forKey: Keys.onboardingDone) } }
+    /// Last known entitlement. Refreshed by `PurchaseStore`.
+    var entitled: Bool { didSet { defaults.set(entitled, forKey: Keys.entitled) } }
+
+    var stage: Stage {
+        if !introDone { return .intro }
+        if !paywallSeen && !entitled { return .paywall }
+        if !onboardingDone { return .finish }
+        return .app
+    }
+
+    // MARK: Answers and preferences
+
+    var name: String { didSet { defaults.set(name, forKey: Keys.name) } }
+    var goal: Goal { didSet { defaults.set(goal.rawValue, forKey: Keys.goal) } }
+    var partner: Partner { didSet { defaults.set(partner.rawValue, forKey: Keys.partner) } }
+    var level: FitnessLevel { didSet { defaults.set(level.rawValue, forKey: Keys.level) } }
+    var limitations: Set<Limitation> {
+        didSet { defaults.set(limitations.map(\.rawValue).sorted(), forKey: Keys.limitations) }
+    }
+    /// Calendar weekdays, 1 = Sunday.
+    var workoutDays: Set<Int> { didSet { defaults.set(workoutDays.sorted(), forKey: Keys.workoutDays) } }
+    var reminderOn: Bool { didSet { defaults.set(reminderOn, forKey: Keys.reminderOn) } }
+    var reminderMinutes: Int { didSet { defaults.set(reminderMinutes, forKey: Keys.reminderMinutes) } }
+    var voiceCues: Bool { didSet { defaults.set(voiceCues, forKey: Keys.voiceCues) } }
+    var healthOn: Bool { didSet { defaults.set(healthOn, forKey: Keys.healthOn) } }
+    var planStart: Date { didSet { defaults.set(planStart, forKey: Keys.planStart) } }
+    var appearance: Appearance { didSet { defaults.set(appearance.rawValue, forKey: Keys.appearance) } }
+    /// Development only: five-second moves and three-second rests, so a full workout can be checked quickly.
+    var quickTimers: Bool { didSet { defaults.set(quickTimers, forKey: Keys.quickTimers) } }
+
+    // MARK: Screen state, not persisted
+
+    var tab: Tab = .today
+    var showsPaywall = false
+    var launch: WorkoutLaunch?
+
+    private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        introDone = defaults.bool(forKey: Keys.introDone)
+        paywallSeen = defaults.bool(forKey: Keys.paywallSeen)
+        onboardingDone = defaults.bool(forKey: Keys.onboardingDone)
+        entitled = defaults.bool(forKey: Keys.entitled)
+        name = defaults.string(forKey: Keys.name) ?? ""
+        goal = Goal(rawValue: defaults.string(forKey: Keys.goal) ?? "") ?? .getFit
+        partner = Partner(rawValue: defaults.string(forKey: Keys.partner) ?? "") ?? .juno
+        level = FitnessLevel(rawValue: defaults.object(forKey: Keys.level) as? Int ?? 1) ?? .intermediate
+        limitations = Set((defaults.stringArray(forKey: Keys.limitations) ?? []).compactMap(Limitation.init))
+        let days = defaults.array(forKey: Keys.workoutDays) as? [Int] ?? [2, 4, 6]
+        workoutDays = Set(days)
+        reminderOn = defaults.bool(forKey: Keys.reminderOn)
+        reminderMinutes = defaults.object(forKey: Keys.reminderMinutes) as? Int ?? 18 * 60
+        voiceCues = defaults.object(forKey: Keys.voiceCues) as? Bool ?? true
+        healthOn = defaults.bool(forKey: Keys.healthOn)
+        planStart = defaults.object(forKey: Keys.planStart) as? Date ?? Calendar.current.startOfDay(for: .now)
+        appearance = Appearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
+        quickTimers = defaults.bool(forKey: Keys.quickTimers)
+    }
+
+    /// What the partner calls you; falls back to a plain greeting word.
+    /// Rounds a workout starts with: the level's default with Pro, one round on the free tier.
+    var startingRounds: Int { entitled ? level.defaultRounds : 1 }
+
+    var displayName: String {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? "there" : trimmed
+    }
+
+    var timing: WorkoutTiming {
+        #if DEBUG
+        if quickTimers { return .quick }
+        #endif
+        return WorkoutTiming(level: level)
+    }
+
+    /// Opens the paywall over the app, for a locked workout or plan.
+    func requestPro() {
+        showsPaywall = true
+    }
+
+    /// Back to first launch. Used by the development row in Settings.
+    func reset() {
+        launch = nil
+        showsPaywall = false
+        tab = .today
+        name = ""
+        goal = .getFit
+        partner = .juno
+        level = .intermediate
+        limitations = []
+        workoutDays = [2, 4, 6]
+        reminderOn = false
+        reminderMinutes = 18 * 60
+        voiceCues = true
+        healthOn = false
+        planStart = Calendar.current.startOfDay(for: .now)
+        entitled = false
+        paywallSeen = false
+        onboardingDone = false
+        introDone = false
+    }
+
+    private enum Keys {
+        static let introDone = "app.introDone"
+        static let paywallSeen = "app.paywallSeen"
+        static let onboardingDone = "app.onboardingDone"
+        static let entitled = "app.entitled"
+        static let name = "app.name"
+        static let goal = "app.goal"
+        static let partner = "app.partner"
+        static let level = "app.level"
+        static let limitations = "app.limitations"
+        static let workoutDays = "app.workoutDays"
+        static let reminderOn = "app.reminderOn"
+        static let reminderMinutes = "app.reminderMinutes"
+        static let voiceCues = "app.voiceCues"
+        static let healthOn = "app.healthOn"
+        static let planStart = "app.planStart"
+        static let appearance = "app.appearance"
+        static let quickTimers = "app.quickTimers"
+    }
+}
