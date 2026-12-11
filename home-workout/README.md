@@ -1,61 +1,175 @@
-# Starter base (native SwiftUI)
+# Rally
 
-The shared starting point the ten templates are built from: onboarding that personalizes the app, a
-hard paywall wired for RevenueCat with a built-in mock purchase, a placeholder core feature stored with
-SwiftData, and Settings. Native iOS only (SwiftUI, iOS 26, Swift 6). Use it to build a niche that is not
-in the repo; copy the plumbing, then design the screens for your niche (see `../DESIGN-SWIFT.md`).
+A native SwiftUI home-workout app: seven-minute bodyweight circuits with a drawn workout partner,
+Juno or Remy, who demonstrates every move and talks you through it out loud. A 14-step onboarding
+builds a four-week plan, a soft paywall offers a free trial, then four tabs: Today, Plans, Progress
+and Settings. Streak hearts forgive a missed day. Finished workouts can be saved to Apple Health.
+Everything stays on the phone in SwiftData; there is no account. iOS 26, Swift 6, SwiftUI only.
+
+The flow, the order of the steps and the screen structure follow Seven: 7 Minute Workout on the App
+Store. The name, colours, type, copy, characters and all art are this template's own. No brand,
+logo, trainer, face or artwork from the reference is used.
+
+### Dropped or made local (no API, no server, no account)
+
+- **Community** (friends, clubs, challenges, leaderboards): dropped. The welcome page that sold it
+  now explains streak hearts.
+- **Account, sign-up and email verification**: dropped. The sign-up and profile steps became one
+  local "What should Juno call you?" step (it names your partner).
+- **Bundle activation** after purchase: replaced by the "You're all set" plan summary.
+- **Sync across devices and the web**: dropped. History lives in SwiftData on the phone.
+- **Trainer videos and voice recordings**: replaced by bundled still art for each move and spoken
+  cues from `AVSpeechSynthesizer`, on device.
 
 ## Features
 
-- One-screen onboarding: the header and button stay put while each question changes in place
-- Hard paywall (no close) with plan selection, computed weekly price and savings, trial wording
-- RevenueCat behind one protocol; a mock purchase when no key is set, so everything runs out of the box
-- SwiftData example model, list, add sheet and empty state
-- Settings: Theme, Status, Restore purchases, Manage subscription (native sheet), Terms, Privacy, Rate,
-  Contact, Version, and Reset app in debug builds
+- **Onboarding** (14 steps, `Sources/Features/Onboarding`): a four-page welcome; goal (lose weight,
+  get strong, get fit); partner (Juno or Remy); fitness level on a slider, with the partner changing
+  pose and the work, rest and rounds shown; limitations (wrist pain, no jumping, knee pain) with
+  "None of these" clearing the rest and a live count of swapped moves; workout days; reminder time;
+  a notification warm-up before the system prompt. Then the paywall (step 9) and All plans (10),
+  name (11), "Building your plan" listing your own answers (12), an optional Apple Health switch
+  (13) and "You're all set" (14). Back on every step after the first and one progress bar.
+- **Soft paywall** (`Sources/Features/Paywall`): partner art, "Your Burn Plan is ready", yearly
+  (7-day trial, per-week price, "Save N%" computed against weekly) and weekly rows, a "Free trial
+  enabled" switch that flips between them, "See all plans", then four benefits. The CTA is pinned
+  with Restore, Terms and Privacy. The X continues free. Every lock in the app opens it as a sheet.
+- **Today**: "Hi Sam" with the streak and this month's hearts; today's workout with the partner, the
+  move count, minutes and rounds, and how many moves were swapped for your limitations; Start
+  workout or, once done, Go again; the week strip (done, workout day, rest day); plan progress with
+  Pro or an upsell card on the free tier.
+- **Player** (full screen): a get-ready phase, then work and rest phases with a countdown ring, the
+  partner's art for the move, the form cue and the swap reason. Pause, Resume and Skip (a skipped
+  move is not counted). The X asks before ending. Spoken cues: "get ready, first up", the move name
+  and its form tip, "halfway", the last three seconds, "rest, next", the round change and the
+  finish, in Juno's or Remy's pitch. Spoken cues can be turned off in Settings. The idle timer stays off
+  and the player pauses when the app leaves the screen. The finish screen shows minutes, moves,
+  estimated calories, the streak and hearts, with confetti.
+- **Plans**: three four-week plans (Burn, Strength, Everyday Fit), yours first with progress, and all
+  six workouts. A workout opens its detail: partner picker, rounds (1 to 3), the move list with
+  swaps named, and Start.
+- **Progress**: streak card with best streak and hearts (an info button explains the rule), this
+  month's calendar (done, workout day, missed), totals (workouts, active minutes, calories) and the
+  history with swipe to delete. An empty state when there is nothing yet.
+- **Settings**: name, partner, level, limitations and spoken cues; workout days, reminders and
+  reminder time; Apple Health; theme; subscription (status, See Rally Pro, Restore, Manage); Terms,
+  Privacy, Rate, Contact and Version; delete workout history. In debug builds, Development has
+  "Quick timers (5 s moves)", "Load sample data" and "Reset app".
+- Light and dark, Dynamic Type (cards stack at accessibility sizes, the paywall art hides),
+  VoiceOver labels and Reduce Motion fallbacks.
 
-## Set up in five minutes
+### Free and Pro
 
-1. **Open it.** Double-click `Starter.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press Run.
-   Xcode fetches RevenueCat the first time. No key is needed: the paywall uses a built-in mock purchase.
-2. **Make it yours.** Open `Config/App.xcconfig`, the only setup file, and fill in the name, bundle id,
-   Apple team id, support email, Terms and Privacy links, and accent colours. Or run:
-   ```bash
-   scripts/rebrand.sh --name "Your App" --bundle com.you.yourapp --accent "#1F6F5F" --email you@yourapp.com
-   ```
-3. **Connect RevenueCat.** In RevenueCat create the `pro` entitlement and a default offering with
-   `$rc_weekly` and `$rc_annual` packages attached to your App Store products. Copy
-   `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your public iOS key.
-   Set `PaywallConfig.style` to `.revenueCat` if you want the paywall designed in the RevenueCat dashboard.
-4. **Change the words.** Onboarding questions, paywall copy and plans are in `Sources/Config/`.
-5. **Hand the rest to your AI tool.** "Read AGENTS.md and ../DESIGN-SWIFT.md. Replace Features/Home with
-   <your core feature>, keep the onboarding, paywall and Settings contracts."
+Free: the Classic Seven (12 moves) every day, one round, every setting, the streak and history.
+Pro: the four-week plan rotation, the five other workouts (Cardio Blast, Core Seven, Legs and
+Glutes, Arms and Chest, Quiet Seven), switching plans and two or three rounds. A locked tap calls
+`AppModel.requestPro()` and `RootView` shows the paywall sheet.
+
+### Streak hearts
+
+You get three hearts each calendar month. A workout day that passes without a workout costs one
+heart and the streak carries on. A miss with no hearts left resets the streak to zero and refills
+the hearts. Today never counts as missed. The rule is in `Sources/Data/Streak.swift`.
+
+### Moves and timing
+
+22 exercises in `Sources/Data/Exercise.swift`, each with a form cue. Limitations swap moves in a
+chain (jumping jacks become step jacks and high knees become marching; with sore wrists push-ups
+become glute bridges and the plank a forearm plank; with sore knees squats become calf raises,
+lunges side leg raises and step-ups standing crunches). Level sets
+work and rest: Beginner 30 s / 15 s, Intermediate 30 s / 10 s, Advanced 40 s / 10 s and two rounds.
+Calories are estimated at 8 kcal per active minute and always shown as "about".
+
+## Screens
+
+Onboarding (14) · Paywall · All plans · Today · Plans · Workout detail · Player · Finish ·
+Progress · How hearts work · Settings · Limitations settings
+
+## Design decisions
+
+- **Palette** (`Sources/Theme/Theme.swift`): signal red `#E5262B` (dark `#F23B35`, set in
+  `Config/App.xcconfig`), red wash `#FCE4E3`, warm page `#F7F5F2` (dark navy `#0F1224`), white
+  surfaces (dark `#1A1E36`), ink navy `#1B1F3B` to match the art's outlines, rest blue `#2D6CDF`,
+  done green `#1F9D6B`.
+- **Type**: SF throughout; large-title semibold for questions and workout names; SF Rounded bold for
+  the countdown, streak and stats, with monospaced digits.
+- **Surfaces**: white 20 pt cards with a hairline edge, option rows that take the red wash, a red
+  border and a filled check when picked, the art on a soft round stage, one pinned red button.
+- **Art**: Juno and Remy in 24 poses each (22 moves plus ready and cheer) and the app icon, made with
+  Sume (`google/nano-banana-pro`) and cut out locally to transparent PNGs. Rings, bars, hearts, the
+  calendar and confetti are drawn in SwiftUI.
+- **Motion** (`Sources/Theme/Motion.swift`): one `.smooth` family with no overshoot. Steps rise and
+  fade, digits roll, the ring fills through each phase and the move art crossfades. Reduce Motion
+  turns movement into fades and skips the confetti. Haptics: selection on choices, a light tap on
+  the last three seconds of a phase, medium on each new move, success on finishing and on Pro.
+- **Apple Health** is off by default. Turning it on (step 13 or Settings) asks for write access to
+  workouts and active energy only; Rally reads nothing.
+
+## Run it
+
+1. Double-click `Rally.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press Run. No
+   RevenueCat key is needed: purchases use a built-in mock.
+2. In Settings › Development, turn on "Quick timers (5 s moves)" to walk a whole workout in about two
+   minutes, and use "Load sample data" for three weeks of history with one missed day.
+3. Spoken cues need the device volume up; the simulator speaks through the Mac.
+
+## Connect RevenueCat
+
+Create the subscriptions in App Store Connect, a `pro` entitlement and a default offering with
+`$rc_annual` (with the 7-day trial) and `$rc_weekly`. Copy `Config/Secrets.example.xcconfig` to
+`Config/Secrets.xcconfig` (git-ignored) and paste your public iOS key. Set `PaywallConfig.style` to
+`.revenueCat` to use a paywall designed in the RevenueCat dashboard instead of the built-in one.
+
+## Rebrand
+
+Fill in `Config/App.xcconfig` (name, bundle id, team, support email, Terms and Privacy links, accent
+colours), or run:
+
+```bash
+scripts/rebrand.sh --name "Sweat Seven" --bundle com.you.sweatseven --accent "#E5262B" --accent-dark "#F23B35" --email you@sweatseven.app
+```
+
+Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset` (1024 x 1024, no alpha). Paywall
+copy and plans are in `Sources/Config/PaywallConfig.swift`; workouts in `Sources/Data/Workout.swift`;
+plans in `Sources/Data/WorkoutPlan.swift`.
 
 ## Ship it
 
-Set your team in Signing & Capabilities, archive (Product › Archive) and upload to App Store Connect.
+1. Join the Apple Developer Program and set your team in Signing & Capabilities.
+2. Create the app and the subscriptions in App Store Connect with the same bundle id. Add the
+   HealthKit capability on the App ID.
+3. Product › Archive, then Distribute App.
+4. Fill in the listing (Terms URL from `Config/App.xcconfig`), test the paywall with a Sandbox tester
+   and submit. Keep the listing free of medical claims; calories are estimates.
 
 ## Folder map
 
 ```
-project.yml               XcodeGen spec the .xcodeproj was generated from
-Config/                   App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
+project.yml, Rally.xcodeproj   XcodeGen spec and the generated project
+Config/                        App.xcconfig (the one setup file), Secrets.example.xcconfig
 Sources/
-  StarterApp.swift        app entry, model container, environment
-  RootView.swift          onboarding → paywall → app, crossfaded; MainView tabs
-  Config/                 AppConfig, OnboardingConfig, PaywallConfig: the copy a non-coder edits
-  State/AppModel.swift    persisted onboarding, answers, entitlement, appearance
-  Purchases/              PurchaseService protocol, mock, RevenueCat, PurchaseStore
-  Theme/                  colors, spacing, type, motion, primary button, alerts
-  Data/                   SwiftData models
-  Features/               Onboarding, Paywall, Home, Settings
-  Resources/              Assets, Info.plist
-scripts/check.sh          type-check every Swift file for iOS, no simulator
-scripts/rebrand.sh        fills in Config/App.xcconfig from the command line
+  RallyApp.swift               entry: model container, AppModel, purchases
+  RootView.swift               intro → paywall → finish → app, paywall sheet, player cover
+  MainView.swift               the four tabs
+  Config/                      AppConfig, PaywallConfig (copy and plans)
+  State/                       AppModel (persisted answers and settings), Trainer (what to train),
+                               Goal, Partner, FitnessLevel, Limitation, Appearance, ReminderClock
+  Data/                        Exercise, Workout, Move, WorkoutPlan, WorkoutTiming, WorkoutLaunch,
+                               WorkoutSession (SwiftData), Streak, SampleData
+  Services/                    Coach (speech), HealthWriter, Reminders, NotificationPermission
+  Purchases/                   PurchaseService, mock, RevenueCat, PurchaseStore
+  Theme/                       colours, spacing, type, motion, buttons, alerts
+  Components/                  option rows, check marks, partner art, hearts, chips, cards, bars
+  Features/                    Onboarding, Paywall, Today, Plans, Player, Progress, Settings
+  Resources/                   Assets (Juno and Remy poses, icon), Info.plist
+scripts/check.sh               type-check every Swift file for iOS, no simulator
+scripts/rebrand.sh             fills in Config/App.xcconfig from the command line
 ```
 
 ## Checks and notes
 
-- `scripts/check.sh` type-checks the whole app (RevenueCat files are compiled by Xcode, not by this script).
-- A full `xcodebuild` for a generic simulator destination succeeded with RevenueCat 5.106.0.
-- Motion uses one curve family with no bounce (`Theme/Motion.swift`) and falls back to fades under Reduce Motion.
+- `scripts/check.sh` type-checks the app with zero warnings (RevenueCat files are compiled by Xcode).
+- A full `xcodebuild` for the simulator succeeds; the app was walked end to end on an iPhone
+  simulator in light, dark and the largest Dynamic Type.
+- Not verifiable on the simulator: hearing the spoken cues on a phone, saving to Apple Health on a
+  device, and haptics. They are wired with the system APIs and need a device check before shipping.
