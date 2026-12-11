@@ -27,5 +27,6 @@ struct MainView: View {
             LogFlowView(request: request)
         }
         .sensoryFeedback(.selection, trigger: model.tab)
+        .sensoryFeedback(.impact(weight: .medium), trigger: model.logRequest?.id) { old, new in old == nil && new != nil }
     }
 }

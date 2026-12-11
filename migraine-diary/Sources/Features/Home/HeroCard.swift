@@ -11,6 +11,13 @@ struct HeroCard: View {
     @State private var ended = 0
 
     private var ongoing: Attack? { attacks.first { $0.isOngoing } }
+
+    /// Which card shows, so the change between them crossfades.
+    private var state: String {
+        if let ongoing { return "ongoing-\(ongoing.id)" }
+        if let unfinished { return "unfinished-\(unfinished.id)" }
+        return attacks.isEmpty ? "first" : "calm"
+    }
     private var unfinished: Attack? { attacks.first { $0.resumeStep != nil && !$0.isOngoing } }
 
     var body: some View {
@@ -25,6 +32,9 @@ struct HeroCard: View {
                 firstCard
             }
         }
+        .id(state)
+        .transition(.opacity)
+        .motion(Motion.screen, value: state)
         .sensoryFeedback(.success, trigger: ended)
     }
 
