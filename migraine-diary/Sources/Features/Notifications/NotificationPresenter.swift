@@ -18,16 +18,18 @@ final class NotificationPresenter: NSObject, UNUserNotificationCenterDelegate {
         [.banner, .list, .sound]
     }
 
+    /// The completion-handler form, not the async one: the async form finishes off the main
+    /// thread, and UIKit stops the app when the system's handler runs there.
     nonisolated func userNotificationCenter(
         _ center: UNUserNotificationCenter,
-        didReceive response: UNNotificationResponse
-    ) async {
-        guard let raw = response.notification.request.content.userInfo[Reminders.attackKey] as? String,
-              let id = UUID(uuidString: raw) else { return }
-        await open(id)
-    }
-
-    private func open(_ id: UUID) {
-        onOpen(id)
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping @Sendable () -> Void
+    ) {
+        let raw = response.notification.request.content.userInfo[Reminders.attackKey] as? String
+        let id = raw.flatMap(UUID.init(uuidString:))
+        Task { @MainActor in
+            if let id { self.onOpen(id) }
+            completionHandler()
+        }
     }
 }
