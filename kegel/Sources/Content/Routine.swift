@@ -17,7 +17,9 @@ struct Routine: Identifiable, Sendable {
         phases.filter { $0.kind.countsAsRep }.count
     }
 
+    /// Rounded to the minute: "1 min", "4 min".
     var durationText: String {
-        Duration.seconds(totalSeconds).formatted(.units(allowed: [.minutes, .seconds], width: .abbreviated))
+        let minutes = max(1, Int((Double(totalSeconds) / 60).rounded()))
+        return "\(minutes) min"
     }
 }

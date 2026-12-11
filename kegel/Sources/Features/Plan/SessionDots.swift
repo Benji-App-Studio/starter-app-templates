@@ -27,14 +27,16 @@ struct SessionDots: View {
                             }
                         }
                         .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                        Text(slot == Program.sessionsPerDay ? "Optional" : " ")
+                        Text("Optional")
                             .font(Theme.Typeface.small)
                             .foregroundStyle(Theme.faint)
+                            .opacity(slot == Program.sessionsPerDay ? 1 : 0)
+                            .accessibilityHidden(true)
                     }
                 }
                 .buttonStyle(PressStyle())
                 .motion(Motion.quick, value: isDone)
-                .accessibilityLabel("Session \(slot)\(isDone ? ", done" : "")\(locked && !isDone ? ", premium" : "")")
+                .accessibilityLabel("Session \(slot)\(slot == Program.sessionsPerDay ? ", optional" : "")\(isDone ? ", done" : "")\(locked && !isDone ? ", premium" : "")")
             }
         }
         .dynamicTypeSize(...Theme.denseTypeLimit)

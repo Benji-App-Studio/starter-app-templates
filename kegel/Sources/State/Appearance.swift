@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The theme picked in Settings. Holdfast follows the system until someone picks otherwise.
+/// The theme picked in Settings. Holdfast starts dark, like a gym at night, until someone picks otherwise.
 enum Appearance: String, CaseIterable, Identifiable {
     case system, light, dark
 

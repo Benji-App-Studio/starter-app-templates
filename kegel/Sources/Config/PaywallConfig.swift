@@ -18,5 +18,5 @@ enum PaywallConfig {
                                       period: "year", days: 365, mockPrice: 23.99)
     static let allPlans = plans + [offerPlan]
     static let defaultPlan: PlanID = .halfYear
-    static let footnote = "Billed once per period. Cancel anytime in Settings. Payment is charged to your Apple ID."
+    static let footnote = "Renews automatically each period until you cancel. Cancel anytime in Settings. Payment is charged to your Apple ID."
 }

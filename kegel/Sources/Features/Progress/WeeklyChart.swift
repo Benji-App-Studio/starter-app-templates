@@ -18,7 +18,7 @@ struct WeeklyChart: View {
             }
             .chartXAxis {
                 AxisMarks(values: .stride(by: .day)) { _ in
-                    AxisValueLabel(format: .dateTime.weekday(.narrow))
+                    AxisValueLabel(format: .dateTime.weekday(.narrow), centered: true)
                         .foregroundStyle(Theme.muted)
                 }
             }

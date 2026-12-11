@@ -31,7 +31,7 @@ enum Reminders {
         for weekday in reminder.weekdays {
             let content = UNMutableNotificationContent()
             content.title = "Time for your Kegels"
-            content.body = "About three minutes. Today's session is ready when you are."
+            content.body = "A minute or two. Today's session is ready when you are."
             content.sound = .default
             var components = DateComponents()
             components.weekday = weekday

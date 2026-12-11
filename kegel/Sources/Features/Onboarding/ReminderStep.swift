@@ -47,7 +47,7 @@ struct ReminderStep: View {
                 }
                 Text("Time for your Kegels")
                     .font(Theme.Typeface.headline)
-                Text("About three minutes. Today's session is ready when you are.")
+                Text("A minute or two. Today's session is ready when you are.")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.muted)
             }

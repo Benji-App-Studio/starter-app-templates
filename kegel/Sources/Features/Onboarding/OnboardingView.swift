@@ -36,6 +36,7 @@ struct OnboardingView: View {
             .opacity(step.showsBack ? 1 : 0)
             .disabled(!step.showsBack)
             .accessibilityLabel("Back")
+            .accessibilityHidden(!step.showsBack)
             OnboardingProgress(step: step)
                 .padding(.trailing, Theme.Spacing.gutter)
         }

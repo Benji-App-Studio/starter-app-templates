@@ -65,7 +65,7 @@ struct PlayerView: View {
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.muted)
                         .contentTransition(.opacity)
-                    PulseView(phase: phase, remaining: engine.remaining, progress: engine.phaseProgress,
+                    PulseView(phase: phase, remaining: engine.remaining, progress: engine.phaseProgress(at:),
                               isPaused: engine.isPaused)
                     Text(phase.cue)
                         .font(Theme.Typeface.body)
@@ -117,13 +117,16 @@ struct PlayerView: View {
         .dynamicTypeSize(...Theme.denseTypeLimit)
     }
 
-    @ViewBuilder
+    /// Always takes its line, so the controls never jump when it appears.
     private var upNext: some View {
-        if let next = engine.nextPhase, next.setName != engine.phase?.setName || engine.phase?.kind == .ready {
-            Label("Up next: \(next.setName)", systemImage: "forward")
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.faint)
-        }
+        let next = engine.nextPhase
+        let shows = next.map { $0.setName != engine.phase?.setName || engine.phase?.kind == .ready } ?? false
+        return Label("Up next: \(next?.setName ?? "")", systemImage: "forward")
+            .font(Theme.Typeface.caption)
+            .foregroundStyle(Theme.faint)
+            .opacity(shows ? 1 : 0)
+            .accessibilityHidden(!shows)
+            .animation(Motion.quick, value: shows)
     }
 
     private var controls: some View {

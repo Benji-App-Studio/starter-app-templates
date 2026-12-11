@@ -12,7 +12,7 @@ struct ArtPlate: View {
             .frame(height: height)
             .frame(maxWidth: .infinity)
             .overlay {
-                Image(name)
+                Image(decorative: name)
                     .resizable()
                     .aspectRatio(contentMode: contentMode)
             }

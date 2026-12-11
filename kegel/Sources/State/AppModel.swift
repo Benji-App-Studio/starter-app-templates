@@ -36,7 +36,7 @@ final class AppModel {
         answers = defaults.dictionary(forKey: Keys.answers) as? [String: String] ?? [:]
         entitled = defaults.bool(forKey: Keys.entitled)
         paywallDismissed = defaults.bool(forKey: Keys.paywallDismissed)
-        appearance = Appearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
+        appearance = Appearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .dark
         reminder = KegelReminder(defaults: defaults)
         offerStarted = defaults.object(forKey: Keys.offerStarted) as? Date
     }

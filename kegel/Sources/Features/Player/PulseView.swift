@@ -5,7 +5,8 @@ import SwiftUI
 struct PulseView: View {
     let phase: Phase
     let remaining: Int
-    let progress: Double
+    /// 0–1 through the phase at a moment; the ring reads it every frame.
+    let progress: (Date) -> Double
     let isPaused: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -28,11 +29,12 @@ struct PulseView: View {
         ZStack {
             Circle()
                 .stroke(Theme.track, lineWidth: Theme.Stroke.ring)
-            Circle()
-                .trim(from: 0, to: progress)
-                .stroke(tint, style: StrokeStyle(lineWidth: Theme.Stroke.ring, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-                .motion(.linear(duration: 1), value: progress)
+            TimelineView(.animation(minimumInterval: reduceMotion ? 1 : nil, paused: isPaused)) { context in
+                Circle()
+                    .trim(from: 0, to: progress(context.date))
+                    .stroke(tint, style: StrokeStyle(lineWidth: Theme.Stroke.ring, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+            }
             Circle()
                 .fill(RadialGradient(colors: [tint.opacity(0.95), tint.opacity(0.35)],
                                      center: .center, startRadius: 0, endRadius: Theme.Size.pulse / 2))

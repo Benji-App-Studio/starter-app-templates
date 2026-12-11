@@ -14,7 +14,7 @@ struct ArtGridStep: View {
     }
 
     private var artHeight: CGFloat {
-        question.options.count == 3 && !typeSize.isAccessibilitySize ? Theme.Size.ageArt * 1.3 : Theme.Size.ageArt
+        question.options.count == 3 && !typeSize.isAccessibilitySize ? Theme.Size.ageArt : Theme.Size.bodyArt
     }
 
     var body: some View {

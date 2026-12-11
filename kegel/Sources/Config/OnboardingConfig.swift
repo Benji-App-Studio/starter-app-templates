@@ -80,7 +80,7 @@ enum OnboardingConfig {
         options: [
             OnboardingOption(id: "frequent", label: "I need to urinate often", symbol: "drop"),
             OnboardingOption(id: "leaks", label: "Occasional leaks or dribbles", symbol: "drop.halffull"),
-            OnboardingOption(id: "constipation", label: "Constipation", symbol: "tortoise"),
+            OnboardingOption(id: "constipation", label: "Constipation", symbol: "hourglass"),
             OnboardingOption(id: "digestion", label: "Digestion trouble", symbol: "fork.knife"),
             OnboardingOption(id: "none", label: "None of these", symbol: "hand.thumbsup", isExclusive: true),
         ],
@@ -92,7 +92,7 @@ enum OnboardingConfig {
     static let proofTitle = "Built for men who'd rather train than guess"
     static let proofBody = "Pelvic floor exercises are widely recommended for men's bladder control and sexual health. Holdfast turns them into a plan you can follow in a few minutes a day."
     static let proofPoints = [
-        ("timer", "3 short sessions a day, about 3 minutes each"),
+        ("timer", "Up to 3 short sessions a day, a minute or two each"),
         ("chart.line.uptrend.xyaxis", "Holds get longer as you level up"),
         ("lock", "Private: everything stays on this phone"),
     ]

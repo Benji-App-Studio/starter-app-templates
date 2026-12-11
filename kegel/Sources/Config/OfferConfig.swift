@@ -11,7 +11,9 @@ enum OfferConfig {
     static let footnote = "Billed yearly. Cancel anytime."
 
     /// The struck-through "before" price for the offer.
+    /// The struck-through price: the offer price before the discount, ending in .99.
     static func regularPrice(for offerPrice: Decimal) -> Decimal {
-        offerPrice / Decimal(100 - percentOff) * 100
+        let raw = NSDecimalNumber(decimal: offerPrice / Decimal(100 - percentOff) * 100).doubleValue
+        return Decimal(raw.rounded(.up)) - Decimal(1) / 100
     }
 }

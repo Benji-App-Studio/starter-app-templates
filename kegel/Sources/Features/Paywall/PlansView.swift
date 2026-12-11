@@ -75,7 +75,7 @@ struct PlansView: View {
             ForEach([
                 ("figure.mind.and.body", "A well-known method", "Pelvic floor training, done properly, with a guide that shows you when to squeeze."),
                 ("lock.shield", "Private by design", "No account, nothing uploaded. Your answers and sessions stay on this phone."),
-                ("clock", "Minutes, not hours", "Each session takes about three minutes, wherever you are."),
+                ("clock", "Minutes, not hours", "Each session takes a minute or two, wherever you are."),
             ], id: \.1) { item in
                 HStack(alignment: .top, spacing: Theme.Spacing.sm) {
                     Image(systemName: item.0)

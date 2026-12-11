@@ -90,8 +90,8 @@ enum Theme {
         static let dayCell: CGFloat = 40
         static let chart: CGFloat = 150
         static let answerTile: CGFloat = 132
-        static let ageArt: CGFloat = 132
-        static let bodyArt: CGFloat = 56
+        static let ageArt: CGFloat = 172
+        static let bodyArt: CGFloat = 190
     }
 
     /// SF with a condensed heavy display face for headlines and numbers, so the app ships no font

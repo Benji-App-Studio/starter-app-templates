@@ -11,6 +11,8 @@ final class PlayerEngine {
     private(set) var elapsed = 0
     private(set) var isPaused = false
     private(set) var isFinished = false
+    /// When the clock last ticked, so the phase ring can fill smoothly between ticks.
+    private(set) var tickedAt = Date.now
     private var loop: Task<Void, Never>?
 
     init(routine: Routine) {
@@ -26,10 +28,11 @@ final class PlayerEngine {
         routine.phases.indices.contains(index + 1) ? routine.phases[index + 1] : nil
     }
 
-    /// 0–1 through the current phase.
-    var phaseProgress: Double {
+    /// 0–1 through the current phase at `date`, counting the part of the second since the last tick.
+    func phaseProgress(at date: Date) -> Double {
         guard let phase, phase.seconds > 0 else { return 1 }
-        return Double(phase.seconds - remaining) / Double(phase.seconds)
+        let partial = isPaused ? 0 : min(1, max(0, date.timeIntervalSince(tickedAt)))
+        return min(1, (Double(phase.seconds - remaining) + partial) / Double(phase.seconds))
     }
 
     /// 0–1 through the whole routine.
@@ -42,12 +45,14 @@ final class PlayerEngine {
 
     func start() {
         guard loop == nil, !isFinished else { return }
+        tickedAt = .now
         loop = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
                 guard let self, !Task.isCancelled else { return }
                 if self.isFinished { return }
                 if !self.isPaused { self.tick() }
+                self.tickedAt = .now
             }
         }
     }
