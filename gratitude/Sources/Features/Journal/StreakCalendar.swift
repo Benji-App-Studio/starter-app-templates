@@ -12,6 +12,8 @@ struct StreakCalendar: View {
                 Text(month.formatted(.dateTime.month(.wide).year()))
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                     .contentTransition(.opacity)
                 Spacer()
                 stepButton("chevron.left", label: "Previous month", by: -1)

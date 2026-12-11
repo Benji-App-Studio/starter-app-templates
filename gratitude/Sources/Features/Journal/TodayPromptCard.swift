@@ -4,6 +4,7 @@ import SwiftUI
 struct TodayPromptCard: View {
     let prompt: String
     let write: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Button(action: write) {
@@ -24,8 +25,10 @@ struct TodayPromptCard: View {
                         .padding(.top, Theme.Spacing.xxs)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                ArtImage("icon-journal")
-                    .frame(width: 64, height: 64)
+                if !typeSize.isAccessibilitySize {
+                    ArtImage("icon-journal")
+                        .frame(width: 64, height: 64)
+                }
             }
             .padding(Theme.Spacing.lg)
             .background(Theme.Pastel.butter, in: .rect(cornerRadius: Theme.Radius.card))

@@ -13,6 +13,7 @@ struct VisionPhotoTile: View {
                         .font(Theme.Typeface.subheadline.weight(.semibold))
                         .foregroundStyle(.white)
                         .lineLimit(2)
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                         .multilineTextAlignment(.leading)
                         .padding(Theme.Spacing.sm)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -20,6 +21,7 @@ struct VisionPhotoTile: View {
                 }
             }
             .clipShape(.rect(cornerRadius: Theme.Radius.control))
+            .contentShape(.rect(cornerRadius: Theme.Radius.control))
             .accessibilityElement()
             .accessibilityLabel(photo.caption.isEmpty ? "Photo" : photo.caption)
             .accessibilityHint("Edit caption")

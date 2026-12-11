@@ -25,15 +25,20 @@ struct VisionSectionView: View {
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
-                Menu("Section", systemImage: "ellipsis") {
+                Menu {
                     Button("Rename", systemImage: "pencil") {
                         newName = section.name
                         renames = true
                     }
                     Button("Delete section", systemImage: "trash", role: .destructive) { confirmsDelete = true }
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Theme.accent)
+                        .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                        .contentShape(.rect)
                 }
-                .labelStyle(.iconOnly)
-                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                .accessibilityLabel("\(section.name) options")
             }
             if section.photos.isEmpty && !isImporting {
                 emptySection
@@ -140,6 +145,7 @@ nonisolated private struct AddPhotosTile: View {
                 .font(Theme.Typeface.subheadline.weight(.semibold))
         }
         .foregroundStyle(Theme.accent)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .aspectRatio(0.8, contentMode: .fit)
         .background {

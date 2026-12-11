@@ -23,6 +23,7 @@ struct StatTile: View {
                 .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        .dynamicTypeSize(...Theme.denseTypeLimit)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.md)
         .background(tint, in: .rect(cornerRadius: Theme.Radius.card))

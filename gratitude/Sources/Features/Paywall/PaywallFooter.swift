@@ -19,6 +19,8 @@ struct PaywallFooter: View {
             Text(title)
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.muted)
+                .lineLimit(1)
+                .fixedSize()
                 .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
                 .contentShape(.rect)
         }

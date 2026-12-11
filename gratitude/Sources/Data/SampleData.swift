@@ -21,7 +21,7 @@ enum SampleData {
             (1, "Who made your day a little easier?", "Sam covered my shift so I could see Mum. I need to bake him something this weekend.", []),
             (2, "What is something small you enjoyed today?", "The first coffee on the balcony before anyone else was awake. Quiet and warm.", ["sample-4"]),
             (3, "What did your body let you do today?", "Walked to work and back. Legs a bit sore but it felt good to move.", []),
-            (4, "What is one thing you are looking forward to?", "The weekend trip. I keep looking at the photos of the lake.", ["sample-1", "sample-3"]),
+            (4, "What is one thing you are looking forward to?", "The weekend trip. I keep looking at the photos of the sea.", ["sample-1", "sample-4"]),
             (6, "Which friend are you grateful for, and why?", "Lena, for listening for an hour without once trying to fix it.", []),
             (7, "What went better than you expected?", "The presentation. I was so nervous and it was fine, people even asked questions.", []),
             (9, "What made your home feel like home today?", "Fresh sheets and the window open. Simple things.", ["sample-6"]),
@@ -61,10 +61,10 @@ enum SampleData {
         let board = VisionBoard(name: "My Dream Life")
         context.insert(board)
         let sections: [(String, [(String, String)])] = [
-            ("Travel", [("sample-1", "A week by the lake"), ("sample-3", "Sunrise hike")]),
-            ("Home", [("sample-6", "A sunny reading corner")]),
-            ("Health", [("sample-4", "Slow mornings"), ("sample-5", "Run my first 10k")]),
-            ("Creativity", [("sample-2", "")]),
+            ("Travel", [("sample-1", "A week by the sea"), ("sample-4", "A cabin in the mountains")]),
+            ("Home", [("sample-2", "A sunny reading corner"), ("sample-3", "A garden of my own")]),
+            ("Health", [("sample-5", "Slow mornings")]),
+            ("Friends", [("sample-6", "")]),
         ]
         board.sections = sections.enumerated().map { order, item in
             let section = VisionSection(name: item.0, order: order)

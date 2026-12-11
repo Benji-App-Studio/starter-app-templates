@@ -18,6 +18,7 @@ struct PhotoView: View {
                 }
             }
             .clipped()
+            .contentShape(.rect)
             .animation(Motion.quick, value: image == nil)
             .task(id: data) {
                 guard let small = await ImageImport.downsample(data, maxPixel: maxPixel) else { return }

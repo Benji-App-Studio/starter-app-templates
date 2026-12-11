@@ -114,7 +114,10 @@ struct EntryEditor: View {
         .scrollDismissesKeyboard(.interactively)
         .background(Theme.Pastel.at(paper).ignoresSafeArea())
         .animation(Motion.quick, value: paper)
-        .safeAreaInset(edge: .bottom) { toolbar }
+        .safeAreaInset(edge: .bottom) {
+            if !isWriting { toolbar.transition(.opacity) }
+        }
+        .animation(Motion.quick, value: isWriting)
         .navigationTitle(entry == nil ? "New Entry" : "Entry")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
