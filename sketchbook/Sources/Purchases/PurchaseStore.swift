@@ -46,17 +46,23 @@ final class PurchaseStore {
         }
     }
 
-    /// Returns an error message to show, or nil when it worked or the person cancelled.
-    func purchase(_ planID: PlanID) async -> String? {
+    /// True when every plan can also be bought without a trial, so the paywall can offer the switch.
+    var offersTrialChoice: Bool {
+        !plans.isEmpty && plans.allSatisfy(\.hasDirectOption)
+    }
+
+    /// `.purchased` when it went through, `.cancelled` when the person backed out, or a message to show.
+    func purchase(_ planID: PlanID, withTrial: Bool = true) async -> PurchaseOutcome {
         isWorking = true
         defer { isWorking = false }
         do {
-            if try await service.purchase(planID) {
+            if try await service.purchase(planID, withTrial: withTrial) {
                 model?.entitled = true
+                return .purchased
             }
-            return nil
+            return .cancelled
         } catch {
-            return "The purchase did not go through. \(error.localizedDescription)"
+            return .failed("The purchase did not go through. \(error.localizedDescription)")
         }
     }
 

@@ -27,12 +27,13 @@ final class MockPurchaseService: PurchaseService {
                 price: config.mockPrice,
                 period: config.period,
                 trialDays: config.trialDays,
-                currencyCode: currency
+                currencyCode: currency,
+                hasDirectOption: config.directPackageID != nil
             )
         }
     }
 
-    func purchase(_ planID: PlanID) async throws -> Bool {
+    func purchase(_ planID: PlanID, withTrial: Bool) async throws -> Bool {
         try await Task.sleep(for: .milliseconds(800))
         defaults.set(true, forKey: key)
         onChange(true)

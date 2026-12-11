@@ -10,6 +10,8 @@ struct Plan: Identifiable, Hashable {
     let period: String
     let trialDays: Int?
     let currencyCode: String
+    /// The same plan can also be bought without a trial (see `PlanConfig.directPackageID`).
+    var hasDirectOption = false
 
     /// Price per week, so a yearly plan can be compared with the weekly one.
     var pricePerWeek: Decimal {
@@ -37,8 +39,9 @@ protocol PurchaseService: AnyObject {
     func configure(onChange: @escaping (Bool) -> Void)
     func isEntitled() async throws -> Bool
     func plans() async throws -> [Plan]
-    /// True when the purchase went through, false when the person cancelled.
-    func purchase(_ planID: PlanID) async throws -> Bool
+    /// True when the purchase went through, false when the person cancelled. `withTrial` false buys
+    /// the plan's no-trial package.
+    func purchase(_ planID: PlanID, withTrial: Bool) async throws -> Bool
     /// The entitlement after restoring.
     func restore() async throws -> Bool
     /// True when the paywall designed in the RevenueCat dashboard can be shown.

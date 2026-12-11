@@ -3,7 +3,8 @@ import Foundation
 import RevenueCat
 
 /// The only file that talks to RevenueCat. Entitlement `pro`, the default offering,
-/// packages `$rc_weekly` and `$rc_annual` (see `PaywallConfig`).
+/// packages `$rc_weekly` and `$rc_annual` with a free trial, and optionally `weekly_direct` and
+/// `annual_direct` without one (see `PaywallConfig`).
 final class RevenueCatPurchaseService: PurchaseService {
     private let apiKey: String
     private var listener: Task<Void, Never>?
@@ -43,15 +44,17 @@ final class RevenueCatPurchaseService: PurchaseService {
                 price: product.price,
                 period: config.period,
                 trialDays: product.introductoryDiscount.flatMap(Self.trialDays),
-                currencyCode: product.currencyCode ?? "USD"
+                currencyCode: product.currencyCode ?? "USD",
+                hasDirectOption: packages.contains { $0.identifier == config.directPackageID }
             )
         }
     }
 
-    func purchase(_ planID: PlanID) async throws -> Bool {
+    func purchase(_ planID: PlanID, withTrial: Bool) async throws -> Bool {
         let config = PaywallConfig.plans.first { $0.id == planID }
+        let packageID = withTrial ? config?.packageID : (config?.directPackageID ?? config?.packageID)
         let offerings = try await Purchases.shared.offerings()
-        guard let package = offerings.current?.availablePackages.first(where: { $0.identifier == config?.packageID }) else {
+        guard let package = offerings.current?.availablePackages.first(where: { $0.identifier == packageID }) else {
             throw PurchaseError.missingPackage
         }
         let result = try await Purchases.shared.purchase(package: package)

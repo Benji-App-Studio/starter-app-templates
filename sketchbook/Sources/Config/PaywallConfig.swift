@@ -7,8 +7,11 @@ enum PlanID: String, CaseIterable, Sendable {
 
 struct PlanConfig: Sendable {
     let id: PlanID
-    /// RevenueCat package identifier inside the default offering.
+    /// RevenueCat package identifier inside the default offering. This product carries the free trial.
     let packageID: String
+    /// Optional package for the same plan with no trial. When every plan has one, the paywall shows
+    /// the "free access" switch; turning it off buys this package instead.
+    var directPackageID: String?
     let title: String
     /// Shown per period, e.g. "week" or "year".
     let period: String
@@ -16,6 +19,8 @@ struct PlanConfig: Sendable {
     let mockPrice: Decimal
     /// Free-trial length the mock shows. Real trials come from the store product.
     var trialDays: Int?
+    /// Small tag over the card, e.g. "Most popular".
+    var badge: String?
 }
 
 struct Benefit: Identifiable {
@@ -34,17 +39,23 @@ enum PaywallStyle {
 enum PaywallConfig {
     /// Without a key the custom paywall is always used.
     static let style: PaywallStyle = .custom
-    static let headline = "Everything, unlocked"
-    static let subheadline = "Full access to every feature, kept on your phone."
+    static let headline = "Get the full \(AppConfig.name) studio"
+    static let subheadline = "Every tool, every workbook, as many journals as you can fill."
     static let benefits: [Benefit] = [
-        Benefit(symbol: "infinity", text: "Unlimited entries and history"),
-        Benefit(symbol: "bell", text: "Reminders that fit your day"),
-        Benefit(symbol: "chart.bar", text: "Insights into your progress"),
+        Benefit(symbol: "books.vertical", text: "Unlimited journals"),
+        Benefit(symbol: "paintbrush.pointed", text: "Watercolor, Crayon and the Cut tool"),
+        Benefit(symbol: "photo.on.rectangle", text: "Photos on your pages"),
+        Benefit(symbol: "eyedropper.halffull", text: "Mix and save your own colours"),
+        Benefit(symbol: "lock.rectangle.stack", text: "Private journals and every workbook"),
     ]
     static let plans: [PlanConfig] = [
-        PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 4.99),
-        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 39.99, trialDays: 7),
+        PlanConfig(id: .weekly, packageID: "$rc_weekly", directPackageID: "weekly_direct", title: "Weekly", period: "week",
+                   mockPrice: 9.99, trialDays: 7, badge: "Most popular"),
+        PlanConfig(id: .yearly, packageID: "$rc_annual", directPackageID: "annual_direct", title: "Yearly", period: "year",
+                   mockPrice: 99.99, trialDays: 7),
     ]
-    static let defaultPlan: PlanID = .yearly
+    static let defaultPlan: PlanID = .weekly
     static let footnote = "Cancel anytime in Settings. Payment is charged to your Apple ID."
+    static let successTitle = "You're all set"
+    static let successMessage = "Your purchase was successful. Enjoy every tool."
 }
