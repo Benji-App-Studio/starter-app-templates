@@ -36,6 +36,13 @@ struct GameHUD: View {
                     .contentTransition(.numericText())
                     .accessibilityIdentifier("game-score")
             }
+            .overlay(alignment: .bottomTrailing) {
+                if let feedback = runner.feedback, feedback.isCorrect, feedback.points > 0 {
+                    PointsPop(points: feedback.points)
+                        .id(feedback.id)
+                        .offset(y: Theme.Spacing.lg)
+                }
+            }
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Level \(runner.level), score \(runner.score)")
         }

@@ -73,7 +73,7 @@ final class FlashGridGame {
     }
 
     private func clearLevel() {
-        runner.scoreCorrect(points: 20 * level)
+        runner.addBonus(20 * level)
         stage = .reveal
         if level == Self.lastLevel {
             runner.end()

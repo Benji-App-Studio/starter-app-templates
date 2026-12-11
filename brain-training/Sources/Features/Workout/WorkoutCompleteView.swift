@@ -55,6 +55,7 @@ struct WorkoutCompleteView: View {
                 .background(Theme.background)
         }
         .overlay { ConfettiView() }
+        .overlay(alignment: .top) { AchievementToastHost() }
     }
 
     private func todayScore(_ game: GameKind) -> Int {

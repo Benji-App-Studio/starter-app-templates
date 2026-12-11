@@ -6,6 +6,12 @@ struct PaywallIntroPage: View {
     let onClose: () -> Void
 
     var body: some View {
+        FillingScroll {
+            content
+        }
+    }
+
+    private var content: some View {
         VStack(spacing: Theme.Spacing.lg) {
             HStack {
                 Spacer()

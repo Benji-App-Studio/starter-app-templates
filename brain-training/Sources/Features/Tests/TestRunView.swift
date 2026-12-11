@@ -40,6 +40,7 @@ struct TestRunView: View {
             }
         }
         .motion(Motion.screen, value: stage)
+        .overlay(alignment: .top) { AchievementToastHost() }
     }
 
     private var questions: some View {

@@ -26,6 +26,7 @@ struct FlashGridBoard: View {
                     .accessibilityLabel("Tile \(cell / game.side + 1), \(cell % game.side + 1)")
                     .accessibilityIdentifier("cell-\(cell)")
                     .accessibilityAddTraits(game.found.contains(cell) ? .isSelected : [])
+                    .accessibilityValue(stateLabel(cell))
                 }
             }
             .aspectRatio(1, contentMode: .fit)
@@ -59,6 +60,17 @@ struct FlashGridBoard: View {
             }
             .aspectRatio(1, contentMode: .fit)
             .contentShape(.rect)
+    }
+
+    /// Lit tiles are told apart by more than colour: VoiceOver (and test tools) read the state.
+    private func stateLabel(_ cell: Int) -> String {
+        if game.miss == cell { return "wrong" }
+        if game.found.contains(cell) { return "found" }
+        switch game.stage {
+        case .showing: return game.lit.contains(cell) ? "lit" : ""
+        case .reveal: return game.lit.contains(cell) ? "missed" : ""
+        case .recall: return ""
+        }
     }
 
     /// Shows the tiles, switches to recall, and moves on after a reveal. A pause cancels the

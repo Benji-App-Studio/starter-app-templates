@@ -45,9 +45,9 @@ struct UnscrambleView: View {
                 Button { isAnswer ? game.unpick(tile) : game.pick(tile) } label: {
                     Text(String(tile.letter))
                         .font(Theme.Typeface.title2)
-                        .foregroundStyle(isAnswer ? Theme.onBoard : Theme.ink)
+                        .foregroundStyle(isAnswer ? Theme.onBoard : Theme.onTile)
                         .frame(width: Theme.Size.letterTile, height: Theme.Size.letterTile)
-                        .background(isAnswer ? SkillCategory.words.color : Color(light: 0xFFFFFF, dark: 0xFFFFFF),
+                        .background(isAnswer ? SkillCategory.words.tile : Color(light: 0xFFFFFF, dark: 0xFFFFFF),
                                     in: .rect(cornerRadius: Theme.Radius.small))
                         .contentShape(.rect(cornerRadius: Theme.Radius.small))
                 }

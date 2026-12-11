@@ -20,6 +20,11 @@ enum Theme {
     static let gold = Color(light: 0xC98A00, dark: 0xFFC53D)
     static let goldSoft = Color(light: 0xFFF0C7, dark: 0x3A3020)
     static let onGold = Color(light: 0x2B1F00, dark: 0x2B1F00)
+    /// Solid right / wrong fills that carry white text and symbols, the same in both appearances.
+    static let successFill = Color(light: 0x16834F, dark: 0x16834F)
+    static let dangerFill = Color(light: 0xC62F3B, dark: 0xC62F3B)
+    /// Dark text on the white letter tiles of the game board.
+    static let onTile = Color(light: 0x1E1B2E, dark: 0x1E1B2E)
 
     static let background = Color(light: 0xFFF7EC, dark: 0x12142B)
     static let surface = Color(light: 0xFFFFFF, dark: 0x1D2042)

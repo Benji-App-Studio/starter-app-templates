@@ -7,11 +7,11 @@ struct CategoryChips: View {
     var body: some View {
         ScrollView(.horizontal) {
             HStack(spacing: Theme.Spacing.xs) {
-                chip(title: "All", symbol: "square.grid.2x2.fill", isOn: selection == nil, color: Theme.accent) {
+                chip(title: "All", symbol: "square.grid.2x2.fill", isOn: selection == nil, color: Theme.accent, ink: Theme.onAccent) {
                     selection = nil
                 }
                 ForEach(SkillCategory.allCases) { category in
-                    chip(title: category.title, symbol: category.symbol, isOn: selection == category, color: category.color) {
+                    chip(title: category.title, symbol: category.symbol, isOn: selection == category, color: category.tile, ink: .white) {
                         selection = selection == category ? nil : category
                     }
                 }
@@ -22,11 +22,11 @@ struct CategoryChips: View {
         .motion(Motion.quick, value: selection)
     }
 
-    private func chip(title: String, symbol: String, isOn: Bool, color: Color, action: @escaping () -> Void) -> some View {
+    private func chip(title: String, symbol: String, isOn: Bool, color: Color, ink: Color, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(title, systemImage: symbol)
                 .font(Theme.Typeface.callout.weight(.semibold))
-                .foregroundStyle(isOn ? .white : Theme.ink)
+                .foregroundStyle(isOn ? ink : Theme.ink)
                 .padding(.horizontal, Theme.Spacing.md)
                 .frame(minHeight: Theme.Size.tapTarget)
                 .background(isOn ? color : Theme.surface, in: .capsule)

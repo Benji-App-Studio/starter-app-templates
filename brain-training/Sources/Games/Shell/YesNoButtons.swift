@@ -8,8 +8,8 @@ struct YesNoButtons: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            button(title: "No", symbol: "xmark", fill: Theme.danger, value: false)
-            button(title: "Yes", symbol: "checkmark", fill: Theme.success, value: true)
+            button(title: "No", symbol: "xmark", fill: Theme.dangerFill, value: false)
+            button(title: "Yes", symbol: "checkmark", fill: Theme.successFill, value: true)
         }
         .disabled(!isEnabled)
         .dynamicTypeSize(...Theme.denseTypeLimit)

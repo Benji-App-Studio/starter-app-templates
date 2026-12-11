@@ -5,6 +5,12 @@ struct WelcomeStep: View {
     let onStart: () -> Void
 
     var body: some View {
+        FillingScroll {
+            content
+        }
+    }
+
+    private var content: some View {
         VStack(spacing: Theme.Spacing.xl) {
             Spacer(minLength: 0)
             Mascot(pose: .wave, size: Theme.Size.heroArt)

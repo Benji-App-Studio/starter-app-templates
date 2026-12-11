@@ -8,10 +8,18 @@ struct SwiftMatchBoard: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.lg) {
-            Text(game.isFirst ? "Remember this card" : "Same as the card before?")
-                .font(Theme.Typeface.headline)
-                .foregroundStyle(Theme.onBoard)
-                .frame(minHeight: Theme.Size.tapTarget)
+            VStack(spacing: Theme.Spacing.xxs) {
+                Text(game.isFirst ? "Remember this card" : "Same as the card before?")
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.onBoard)
+                Text("Card \(game.cardID + 1)")
+                    .font(Theme.Typeface.small.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(Theme.onBoard.opacity(0.7))
+                    .contentTransition(.numericText())
+                    .accessibilityIdentifier("match-count")
+            }
+            .frame(minHeight: Theme.Size.tapTarget)
             Spacer(minLength: 0)
             ZStack {
                 RoundedRectangle(cornerRadius: Theme.Radius.tile)

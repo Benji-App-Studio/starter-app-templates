@@ -126,6 +126,12 @@ final class GameRunner {
         feedback = AnswerFeedback(isCorrect: true, points: points)
     }
 
+    /// Points that are not an answer (a cleared-level bonus): score only, no tally.
+    func addBonus(_ points: Int) {
+        guard phase == .playing else { return }
+        score += points
+    }
+
     func scoreWrong() {
         guard phase == .playing else { return }
         incorrect += 1

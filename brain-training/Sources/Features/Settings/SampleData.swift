@@ -2,9 +2,11 @@ import Foundation
 import SwiftData
 
 /// Development only: two weeks of rounds in every game, a five-day workout streak and two
-/// self-checks, so every tab and chart has something to show. Achievements are worked out from it.
+/// self-checks, so every tab and chart has something to show. Replaces what is there, so loading
+/// twice does not double up. Achievements are worked out from it.
 enum SampleData {
     static func load(into context: ModelContext, now: Date = .now) {
+        DataReset.deleteAll(in: context)
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: now)
         var generator = SeededGenerator(seed: 7)
@@ -18,7 +20,8 @@ enum SampleData {
                 let score = Int(step * (0.8 + growth * 3.2) * Double.random(in: 0.85...1.15, using: &generator))
                 let correct = max(4, score / max(10, game.stageStep / 12))
                 let incorrect = Int.random(in: 0...4, using: &generator)
-                let played = calendar.date(byAdding: .minute, value: 9 * 60 + offset * 7, to: day) ?? day
+                let stamped = calendar.date(byAdding: .minute, value: 9 * 60 + offset * 7, to: day) ?? day
+                let played = min(stamped, now.addingTimeInterval(Double(offset - 10) * 60))
                 let result = GameResult(game: game, score: score, correct: correct, incorrect: incorrect,
                                         level: min(12, 1 + Int(growth * 7) + offset), playedAt: played,
                                         inWorkout: dayBack < 5 && dayBack > 0)

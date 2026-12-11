@@ -10,7 +10,7 @@ struct WorkoutRow: View {
     var body: some View {
         HStack(spacing: Theme.Spacing.md) {
             ZStack {
-                Circle().fill(isDone ? Theme.success : (isNext ? Theme.accent : Theme.track))
+                Circle().fill(isDone ? Theme.successFill : (isNext ? Theme.accent : Theme.track))
                 if isDone {
                     Image(systemName: "checkmark").font(.headline.weight(.bold)).foregroundStyle(.white)
                 } else {

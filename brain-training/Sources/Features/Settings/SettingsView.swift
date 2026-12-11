@@ -185,7 +185,6 @@ struct SettingsView: View {
         DataReset.deleteAll(in: context)
         model.reminder.isOn = false
         reminderOn = false
-        Reminders.cancelAll()
         resets += 1
     }
 

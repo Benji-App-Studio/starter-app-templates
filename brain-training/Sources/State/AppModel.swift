@@ -34,6 +34,8 @@ final class AppModel {
     /// The achievement banner currently showing.
     var toast: Toast?
     private var queuedToasts: [Toast] = []
+    /// The one timer that moves the banner on, so every place that shows it agrees.
+    private var toastTask: Task<Void, Never>?
 
     var stage: Stage {
         if !onboardingDone { return .onboarding }
@@ -92,7 +94,7 @@ final class AppModel {
     /// The self-check to recommend first, from "What would you like to uncover about yourself?".
     var recommendedTest: SelfTest {
         let picked = choices(OnboardingConfig.uncoverID)
-        return TestLibrary.all.first { picked.contains($0.id) } ?? TestLibrary.reasoning
+        return TestLibrary.all.first { picked.contains($0.id) && canTake($0) } ?? TestLibrary.reasoning
     }
 
     // MARK: Access
@@ -119,8 +121,16 @@ final class AppModel {
         if toast == nil { showNextToast() }
     }
 
+    /// Shows the next queued banner (or none) and holds it for 2.6 seconds.
     func showNextToast() {
+        toastTask?.cancel()
         toast = queuedToasts.isEmpty ? nil : queuedToasts.removeFirst()
+        guard toast != nil else { return }
+        toastTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(2.6))
+            guard !Task.isCancelled else { return }
+            self?.showNextToast()
+        }
     }
 
     /// Back to first launch. Used by the development row in Settings.
@@ -133,6 +143,7 @@ final class AppModel {
         tab = .games
         presentedPaywall = nil
         queuedToasts = []
+        toastTask?.cancel()
         toast = nil
         onboardingDone = false
     }

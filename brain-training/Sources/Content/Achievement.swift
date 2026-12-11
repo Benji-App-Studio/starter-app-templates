@@ -59,7 +59,7 @@ enum Achievement: String, CaseIterable, Identifiable, Sendable {
     }
 
     var color: Color {
-        let colors = SkillCategory.allCases.map(\.color)
+        let colors = SkillCategory.allCases.map(\.tile)
         let index = Self.allCases.firstIndex(of: self) ?? 0
         return colors[index % colors.count]
     }

@@ -21,6 +21,7 @@ struct RootView: View {
         }
         .animation(Motion.screen, value: model.stage)
         .sensoryFeedback(.success, trigger: model.entitled) { old, new in !old && new }
+        .sensoryFeedback(.success, trigger: model.toast) { _, new in new != nil }
         .preferredColorScheme(model.appearance.colorScheme)
         .tint(Theme.accent)
     }

@@ -22,6 +22,7 @@
 		0EE9DCFFB184428DE35486F9 /* WeekStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CE9C87F8F391C1814835BD /* WeekStrip.swift */; };
 		0F92017577A93641BD5BFB53 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF7594CF6E671D70DDD2CA33 /* SettingsView.swift */; };
 		122EA4A07B472C0E39306A25 /* PauseMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6134BC8752052DC5D2FC0E2D /* PauseMenu.swift */; };
+		127B165569402C6479B3B322 /* PointsPop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 953A7A0369BA3C3964B465A3 /* PointsPop.swift */; };
 		174C8FA96DC0A4AA10DCD63C /* TestResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F68AB3C4D43C8B91E3E924C /* TestResult.swift */; };
 		176A676672A566BEAA7AAE3F /* Mascot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765C0F0237D8D0CC4AB0A286 /* Mascot.swift */; };
 		181498B773A6F5D0CD865316 /* Notice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1792D222DE8E3CECF45734F4 /* Notice.swift */; };
@@ -38,6 +39,7 @@
 		36197797F6B239FFB8AC0D90 /* AchievementToastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5F79CA53CC7806236465944 /* AchievementToastView.swift */; };
 		361AFED7D0426A2999EEBE8B /* ActiveGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E5AE4F7EA61FC4E2258A111 /* ActiveGame.swift */; };
 		372A6B2F5A822E96A44671BB /* TargetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2436EC278A266A5AC85A81C6 /* TargetCard.swift */; };
+		376C13B644F3A5F29BF84E20 /* FillingScroll.swift in Sources */ = {isa = PBXBuildFile; fileRef = 313A5521334FAE3FF3BA2BB9 /* FillingScroll.swift */; };
 		3A93E6606A45305914E8D11D /* WorkoutStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 564F4A7AD45803834E1E7A2B /* WorkoutStep.swift */; };
 		3ADFC8130FBFF25C56327CFE /* AchievementCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47AB39679E05A180BBF435F6 /* AchievementCenter.swift */; };
 		3E9473B49B947DFC2F37CE1F /* NotificationPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = D689179903AA731BF23C59C2 /* NotificationPermission.swift */; };
@@ -104,6 +106,7 @@
 		A4D1CABCC13FEF4CFA708922 /* Benefit.swift in Sources */ = {isa = PBXBuildFile; fileRef = B17F86F6ABEAD460B399B4D3 /* Benefit.swift */; };
 		A671F8BF1D8F502FA72CC644 /* ShakeEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF22C940C04FC111E70808B4 /* ShakeEffect.swift */; };
 		A8E5AB4819A931F33DFBA84B /* PlanConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FD8C746B26A492534149455 /* PlanConfig.swift */; };
+		A9D2E2C3188456788FD2B109 /* GameHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 142A18F081C1C6EA06E6E544 /* GameHaptics.swift */; };
 		AFBDE7E4748A21DB41963F19 /* GameArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AA517D463C8957270F99EFD /* GameArt.swift */; };
 		B16E5196D54C293EB73DC6EB /* StatusBarScrim.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3047AD4EF34C0B631D2A7BB9 /* StatusBarScrim.swift */; };
 		B7601D85631A5D760795A79D /* WorkoutRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80A9D331627F8D09D9B638F /* WorkoutRow.swift */; };
@@ -174,6 +177,7 @@
 		0F68AB3C4D43C8B91E3E924C /* TestResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestResult.swift; sourceTree = "<group>"; };
 		106B00CCD4BF2328430CC92A /* SkillCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillCategory.swift; sourceTree = "<group>"; };
 		11A27A1961144B30766FFB31 /* AchievementDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementDetailSheet.swift; sourceTree = "<group>"; };
+		142A18F081C1C6EA06E6E544 /* GameHaptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameHaptics.swift; sourceTree = "<group>"; };
 		1792D222DE8E3CECF45734F4 /* Notice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notice.swift; sourceTree = "<group>"; };
 		1AC138A1E309F8867879DB78 /* FlashGridBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashGridBoard.swift; sourceTree = "<group>"; };
 		1C2B29251CBD7267EFD468BF /* SkillGauge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillGauge.swift; sourceTree = "<group>"; };
@@ -187,6 +191,7 @@
 		2E3406F852E8AB685AC36F35 /* GameSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSession.swift; sourceTree = "<group>"; };
 		2EA6FB46EDAB2EC891F1BBF0 /* ResultsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsCard.swift; sourceTree = "<group>"; };
 		3047AD4EF34C0B631D2A7BB9 /* StatusBarScrim.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarScrim.swift; sourceTree = "<group>"; };
+		313A5521334FAE3FF3BA2BB9 /* FillingScroll.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FillingScroll.swift; sourceTree = "<group>"; };
 		31FCA1E43244677F95A8C0E9 /* LinkButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkButton.swift; sourceTree = "<group>"; };
 		32005914776EBD6788BC544D /* PurchaseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseStore.swift; sourceTree = "<group>"; };
 		32BD164B15147E31C9AD8B6C /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
@@ -251,6 +256,7 @@
 		8EF1216E4C4DC2A7AB4CBF4D /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		92880DF8821B02E166748481 /* Toast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Toast.swift; sourceTree = "<group>"; };
 		92BA99B2178120CA61A16EB9 /* NextInLineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextInLineView.swift; sourceTree = "<group>"; };
+		953A7A0369BA3C3964B465A3 /* PointsPop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointsPop.swift; sourceTree = "<group>"; };
 		989FBB45A277315F52B7263D /* WorkoutCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutCompleteView.swift; sourceTree = "<group>"; };
 		9A7B1A44D9480FD13D024395 /* PaywallFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallFlowView.swift; sourceTree = "<group>"; };
 		9AC1D55129CB4A9235D964E9 /* WorkoutDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutDay.swift; sourceTree = "<group>"; };
@@ -358,6 +364,7 @@
 				EB4C70F2AB6C52B8F29940E0 /* Distractors.swift */,
 				C8D10F1E34E4E68BE4810342 /* EndCard.swift */,
 				E309BA784C6192901E94D8D9 /* GameBoardView.swift */,
+				142A18F081C1C6EA06E6E544 /* GameHaptics.swift */,
 				786D51B62123124FAAA933CD /* GameHUD.swift */,
 				3ADEBE52186999213A9E3496 /* GamePhase.swift */,
 				ACB6159AA34A0F0103DB0C33 /* GamePlayView.swift */,
@@ -365,6 +372,7 @@
 				2E3406F852E8AB685AC36F35 /* GameSession.swift */,
 				50A69A83EE5A9963FA1BCAAD /* HowToCard.swift */,
 				6134BC8752052DC5D2FC0E2D /* PauseMenu.swift */,
+				953A7A0369BA3C3964B465A3 /* PointsPop.swift */,
 				3C03234AAA555C5258FD9878 /* RatingFaces.swift */,
 				2EA6FB46EDAB2EC891F1BBF0 /* ResultsCard.swift */,
 				CF22C940C04FC111E70808B4 /* ShakeEffect.swift */,
@@ -583,6 +591,7 @@
 				06BA586B96267A43E54B888B /* CheckMark.swift */,
 				A87E02297A7DB6210922A5FF /* Color+Appearance.swift */,
 				AC9121548EC49A2EB4DABBA3 /* ConfettiView.swift */,
+				313A5521334FAE3FF3BA2BB9 /* FillingScroll.swift */,
 				009CFD28B9B615CBABDFA8C2 /* FlowLayout.swift */,
 				31FCA1E43244677F95A8C0E9 /* LinkButton.swift */,
 				765C0F0237D8D0CC4AB0A286 /* Mascot.swift */,
@@ -808,6 +817,7 @@
 				68464F3635BF344A896D150E /* DataReset.swift in Sources */,
 				0141F77A535988862C4271E3 /* Distractors.swift in Sources */,
 				2173FCAA73D5AA09F935C0BA /* EndCard.swift in Sources */,
+				376C13B644F3A5F29BF84E20 /* FillingScroll.swift in Sources */,
 				B7EEF30E5B539E0C327E890A /* FlashGridBoard.swift in Sources */,
 				F3A007E8A547B323649497F8 /* FlashGridGame.swift in Sources */,
 				B8400F0CAFCC76EA37E9B216 /* FlowChips.swift in Sources */,
@@ -816,6 +826,7 @@
 				E4A8AC7D36DD138D660B41F0 /* GameBoardView.swift in Sources */,
 				23CAF40BA5263786F053EB5B /* GameDetailView.swift in Sources */,
 				459DA8E7EEE8FCDE511935C6 /* GameHUD.swift in Sources */,
+				A9D2E2C3188456788FD2B109 /* GameHaptics.swift in Sources */,
 				67F747C8354C594819FEEC3E /* GameKind.swift in Sources */,
 				ED1A20E7D5171D40106F0FAA /* GameOfDayCard.swift in Sources */,
 				BEAF999EFBA36CF95ED6E9B8 /* GamePhase.swift in Sources */,
@@ -866,6 +877,7 @@
 				A8E5AB4819A931F33DFBA84B /* PlanConfig.swift in Sources */,
 				F3A0AD06A5C9BD25F268B857 /* PlanID.swift in Sources */,
 				3095B3A3825AAB940EE4CE53 /* PlanRow.swift in Sources */,
+				127B165569402C6479B3B322 /* PointsPop.swift in Sources */,
 				D97A76175A0C9D38C690136F /* PressStyle.swift in Sources */,
 				2CAAC490BBC7747B5BDEB87E /* PrimaryButton.swift in Sources */,
 				BB4F432B2C6DE538CF85E889 /* PrimaryPressStyle.swift in Sources */,

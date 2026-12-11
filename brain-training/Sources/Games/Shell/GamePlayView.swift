@@ -23,6 +23,8 @@ struct GamePlayView: View {
     @State private var bestBefore: Int
     @State private var saved: GameResult?
     @State private var rating: Int?
+    @State private var isFlashing = false
+    @State private var flashColor = Theme.success
 
     init(game: GameKind, best: Int, step: WorkoutStep? = nil, showHowTo: Bool = true,
          onSaved: ((ModelContext) -> Void)? = nil, onFinish: @escaping () -> Void, onExit: @escaping () -> Void) {
@@ -52,6 +54,16 @@ struct GamePlayView: View {
         .onChange(of: runner.phase) { _, phase in
             if phase == .ended { save() }
         }
+        .onChange(of: runner.feedback) { _, feedback in
+            guard let feedback else { return }
+            flashColor = feedback.isCorrect ? Theme.success : Theme.danger
+            isFlashing = true
+            Task {
+                try? await Task.sleep(for: .milliseconds(180))
+                isFlashing = false
+            }
+        }
+        .modifier(GameHaptics(runner: runner, isNewBest: isNewBest, isOn: model.hapticsOn))
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { runner.pause() }
         }
@@ -60,6 +72,7 @@ struct GamePlayView: View {
             try? context.save()
         }
         .statusBarHidden(runner.phase == .playing)
+        .overlay(alignment: .top) { AchievementToastHost() }
     }
 
     /// Play and pause share one layout so the board stays put under the pause menu.
@@ -80,15 +93,17 @@ struct GamePlayView: View {
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
         case .target:
-            VStack {
-                HStack {
+            FillingScroll {
+                VStack {
+                    HStack {
+                        Spacer()
+                        CloseButton(action: onExit)
+                            .accessibilityIdentifier("game-close")
+                    }
                     Spacer()
-                    CloseButton(action: onExit)
-                        .accessibilityIdentifier("game-close")
+                    TargetCard(target: runner.target) { runner.startCountdown() }
+                    Spacer()
                 }
-                Spacer()
-                TargetCard(target: runner.target) { runner.startCountdown() }
-                Spacer()
             }
         case .countdown:
             CountdownView(value: runner.countdown)
@@ -115,6 +130,13 @@ struct GamePlayView: View {
             VStack(spacing: Theme.Spacing.md) {
                 GameHUD(runner: runner)
                 GameBoardView(board: session.board, isActive: runner.phase == .playing)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: Theme.Radius.tile)
+                            .strokeBorder(flashColor, lineWidth: 4)
+                            .opacity(isFlashing ? 1 : 0)
+                            .allowsHitTesting(false)
+                    }
+                    .motion(Motion.feedback, value: isFlashing)
             }
             .blur(radius: runner.phase == .paused ? 12 : 0)
             .allowsHitTesting(runner.phase == .playing)

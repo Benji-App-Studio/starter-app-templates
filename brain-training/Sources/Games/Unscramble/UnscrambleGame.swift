@@ -67,7 +67,7 @@ final class UnscrambleGame {
         var letters = Array(word)
         repeat {
             letters.shuffle()
-        } while answers.contains(String(letters)) && Set(letters).count > 1
+        } while (answers.contains(String(letters)) || WordList.neverShow.contains(String(letters))) && Set(letters).count > 1
         pool = letters.enumerated().map { LetterTile(id: $0.offset, letter: $0.element) }
         picked = []
         wordID += 1

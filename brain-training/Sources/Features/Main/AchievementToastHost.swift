@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Slides an earned achievement in from the top, holds it, then shows the next one queued. Lives
-/// above every sheet's parent so it shows after a game or self-check too.
+/// Shows the current achievement banner, sliding in from the top. Pure view: `AppModel` holds the
+/// queue and the timer, so the tab view and the full-screen game, workout and self-check covers
+/// can each place one and they stay in step.
 struct AchievementToastHost: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -12,14 +13,9 @@ struct AchievementToastHost: View {
                 AchievementToastView(achievement: toast.achievement)
                     .id(toast.id)
                     .transition(Motion.bannerTransition(reduceMotion: reduceMotion))
-                    .task(id: toast.id) {
-                        try? await Task.sleep(for: .seconds(2.6))
-                        model.showNextToast()
-                    }
                     .onTapGesture { model.showNextToast() }
             }
         }
         .motion(Motion.screen, value: model.toast)
-        .sensoryFeedback(.success, trigger: model.toast) { _, new in new != nil }
     }
 }

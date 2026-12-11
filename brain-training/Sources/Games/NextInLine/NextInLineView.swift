@@ -17,7 +17,7 @@ struct NextInLineView: View {
                     ForEach(Array(game.sequence.terms.enumerated()), id: \.offset) { _, term in
                         chip(Text(term, format: .number), fill: Theme.boardCell)
                     }
-                    chip(Text("?"), fill: SkillCategory.logic.color)
+                    chip(Text("?"), fill: SkillCategory.logic.tile)
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(game.sequence.terms.map(String.init).joined(separator: ", ") + ", then what?")
