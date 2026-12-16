@@ -26,8 +26,10 @@ struct InboxView: View {
                         .accessibilityAddTraits(.isHeader)
                     QuickAddField(onAdd: add)
                 }
-                .listRowInsets(EdgeInsets(top: Theme.Spacing.xs, leading: Theme.Spacing.gutter,
-                                          bottom: Theme.Spacing.md, trailing: Theme.Spacing.gutter))
+                // The list already sits at the screen margin; no extra inset, so the title lines up
+                // with the Timeline's.
+                .listRowInsets(EdgeInsets(top: Theme.Spacing.xs, leading: 0,
+                                          bottom: Theme.Spacing.md, trailing: 0))
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
             }

@@ -146,7 +146,7 @@ struct TaskEditorView: View {
         } else {
             EditorSection(title: "When?") {
                 VStack(spacing: Theme.Spacing.xs) {
-                    TimeWheel(minute: $draft.startMinute, duration: draft.duration, color: color)
+                    TimeWheel(minute: $draft.startMinute, duration: draft.duration, color: color, width: 210)
                     Button { showsDay = true } label: {
                         Label(TimeText.shortDate(draft.day), systemImage: "calendar")
                             .font(Theme.Typeface.callout.weight(.medium))

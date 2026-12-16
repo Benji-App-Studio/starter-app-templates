@@ -24,8 +24,9 @@ struct NotificationPrompt: View {
         .safeAreaInset(edge: .bottom) { actions }
         .background(Theme.background)
         .accessibilityAddTraits(.isModal)
-        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.height(470), .large])
+        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.height(380), .large])
         .presentationCornerRadius(Theme.Radius.sheet)
+        .presentationDragIndicator(.hidden)
         .interactiveDismissDisabled(asking)
         .onAppear {
             withAnimation(Motion.screen.delay(0.25)) { shown = true }

@@ -17,15 +17,15 @@ struct DayBackdrop: View {
                     Image(decorative: "deco-moon")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: size.width * 0.42)
+                        .frame(width: size.width * 0.36)
                         .rotationEffect(.degrees(-18))
-                        .position(x: size.width * 0.14, y: size.height * 0.58)
+                        .position(x: size.width * 0.06, y: size.height * 0.6)
                 } else {
                     Image(decorative: "deco-sun")
                         .resizable()
                         .scaledToFit()
                         .frame(width: size.width * 0.44)
-                        .position(x: size.width * 0.78, y: size.height * 0.47)
+                        .position(x: size.width * 0.86, y: size.height * 0.45)
                     Image(decorative: "deco-cloud")
                         .resizable()
                         .scaledToFit()
@@ -67,6 +67,8 @@ private struct Stars: View {
                 let y = CGFloat(seed >> 33 % 10_000) / 10_000 * size.height
                 seed = seed &* 6364136223846793005 &+ 1442695040888963407
                 let radius = 0.8 + CGFloat(seed >> 60) / 16 * 1.8
+                // Keep the wheel's column clear so no star ever sits on a time.
+                if x > size.width * 0.24 && x < size.width * 0.76 { continue }
                 let rect = CGRect(x: x - radius, y: y - radius, width: radius * 2, height: radius * 2)
                 context.fill(Path(ellipseIn: rect), with: .color(Color(light: 0xFFE38A, dark: 0xFFE38A).opacity(0.85)))
             }

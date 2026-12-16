@@ -160,15 +160,19 @@ struct OnboardingView: View {
                         .font(Theme.Typeface.callout)
                         .foregroundStyle(Theme.secondary)
                     ScrollView(.horizontal) {
-                        LazyHGrid(rows: [GridItem(.fixed(56), spacing: Theme.Spacing.sm),
-                                         GridItem(.fixed(56))], spacing: Theme.Spacing.sm) {
-                            ForEach(TaskSuggestion.common) { suggestion in
-                                SuggestionTile(suggestion: suggestion,
-                                               isSelected: draft.trimmedTitle == suggestion.title) {
-                                    draft.title = suggestion.title
-                                    draft.symbol = suggestion.symbol
-                                    draft.symbolPicked = true
-                                    draft.duration = suggestion.duration
+                        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                            ForEach(0..<2, id: \.self) { row in
+                                HStack(spacing: Theme.Spacing.sm) {
+                                    ForEach(Array(TaskSuggestion.common.enumerated()).filter { $0.offset % 2 == row },
+                                            id: \.element.id) { _, suggestion in
+                                        SuggestionTile(suggestion: suggestion,
+                                                       isSelected: draft.trimmedTitle == suggestion.title) {
+                                            draft.title = suggestion.title
+                                            draft.symbol = suggestion.symbol
+                                            draft.symbolPicked = true
+                                            draft.duration = suggestion.duration
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -176,10 +180,11 @@ struct OnboardingView: View {
                         .padding(.vertical, 2)
                     }
                     .scrollIndicators(.hidden)
+                    .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, -Theme.Spacing.gutter)
                 }
                 .dynamicTypeSize(...Theme.denseTypeLimit)
-                Spacer(minLength: 0)
+                Spacer(minLength: 0).frame(maxHeight: Theme.Spacing.section)
             }
             .onChange(of: draft.title) { _, title in
                 // Typing over a suggestion goes back to guessing the icon from the words.
@@ -206,6 +211,7 @@ struct OnboardingView: View {
                 Button { showsDuration = true } label: {
                     Text("Need a different duration?")
                         .font(Theme.Typeface.subheadline.weight(.medium))
+                        .foregroundStyle(.tint)
                         .frame(minHeight: Theme.Size.target)
                         .contentShape(.rect)
                 }

@@ -25,7 +25,7 @@ struct PlanSummaryRow: View {
                     }
                 if showsConnector {
                     DashedConnector(color: color.color.opacity(0.55))
-                        .frame(width: 44, height: 22)
+                        .frame(width: 44, height: 34)
                 }
             }
             VStack(alignment: .leading, spacing: 2) {

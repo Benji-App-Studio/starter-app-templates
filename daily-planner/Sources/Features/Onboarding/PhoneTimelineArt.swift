@@ -46,7 +46,7 @@ struct PhoneTimelineArt: View {
                             }
                         if index < rows.count - 1 {
                             DashedConnector(color: row.color.color.opacity(0.6))
-                                .frame(width: 30, height: 14)
+                                .frame(width: 30, height: 24)
                         }
                     }
                     VStack(alignment: .leading, spacing: 1) {
@@ -68,7 +68,7 @@ struct PhoneTimelineArt: View {
         }
         .padding(Theme.Spacing.md)
         .padding(.top, Theme.Spacing.lg)
-        .frame(height: 300)
+        .frame(height: 390)
         .background(Theme.surface, in: .rect(cornerRadius: 34))
         .overlay(RoundedRectangle(cornerRadius: 34).strokeBorder(Theme.ink.opacity(0.85), lineWidth: 7))
         .overlay(alignment: .top) {
@@ -84,6 +84,7 @@ struct PhoneTimelineArt: View {
         }
         .shadow(color: .black.opacity(0.15), radius: 18, y: 10)
         .dynamicTypeSize(.large)
+        .accessibilityElement(children: .ignore)
         .accessibilityHidden(true)
     }
 }

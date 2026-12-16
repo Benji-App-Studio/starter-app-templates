@@ -17,7 +17,7 @@ struct ColorScribbles: View {
                     .frame(width: width * 0.42)
                     .rotationEffect(.degrees(-10))
                     .opacity(0.55)
-                    .position(x: width * 0.98, y: height * 0.12)
+                    .position(x: width * 1.02, y: height * 0.3)
                 Image(decorative: "deco-scribble-mint")
                     .resizable()
                     .scaledToFit()

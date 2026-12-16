@@ -20,7 +20,14 @@ struct AllPlansSheet: View {
 
     private var plans: some View {
         VStack(spacing: Theme.Spacing.md) {
-            HighlightTitle(before: "Choose a ", highlight: "plan", font: Theme.Typeface.title2)
+            HStack {
+                Text("Choose a plan")
+                    .font(Theme.Typeface.title2)
+                    .foregroundStyle(Theme.ink)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer()
+                SheetCloseButton { dismiss() }
+            }
                 .padding(.top, Theme.Spacing.lg)
             Laurel(text: "Private by design · works offline")
             VStack(spacing: Theme.Spacing.sm) {

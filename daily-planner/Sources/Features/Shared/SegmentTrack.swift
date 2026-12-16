@@ -55,7 +55,7 @@ struct SegmentTrack<Option: Hashable>: View {
                     .minimumScaleFactor(0.7)
             }
             .font(selected ? Theme.Typeface.subheadline.weight(.semibold) : Theme.Typeface.subheadline)
-            .foregroundStyle(selected ? Theme.onAccent : washed ? color : Theme.muted)
+            .foregroundStyle(selected ? Theme.onAccent : washed ? Theme.secondary : Theme.muted)
             .frame(maxWidth: .infinity, minHeight: Theme.Size.target)
             .background {
                 if selected {
@@ -66,7 +66,7 @@ struct SegmentTrack<Option: Hashable>: View {
                 } else if washed {
                     UnevenRoundedRectangle(topLeadingRadius: index == 0 ? Theme.Radius.chip : 0,
                                            bottomLeadingRadius: index == 0 ? Theme.Radius.chip : 0)
-                        .fill(color.opacity(0.14))
+                        .fill(color.opacity(0.1))
                 }
             }
             .contentShape(.rect)

@@ -12,6 +12,7 @@ struct TaskDetailSheet: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @State private var confirmsDelete = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let done = task.isDone(on: day)
@@ -91,7 +92,9 @@ struct TaskDetailSheet: View {
             .padding(.top, Theme.Spacing.sm)
         }
         .background(Theme.background)
-        .presentationDetents([.medium, .large])
+        // A bare task gets a card that fits it; a checklist or notes get room to grow.
+        .presentationDetents(task.subtasks.isEmpty && task.notes.isEmpty && !typeSize.isAccessibilitySize
+                             ? [.height(320), .large] : [.medium, .large])
         .presentationCornerRadius(Theme.Radius.sheet)
         .sensoryFeedback(.success, trigger: done) { _, new in new }
         .confirmationDialog("Are you sure you want to delete this task?", isPresented: $confirmsDelete,
