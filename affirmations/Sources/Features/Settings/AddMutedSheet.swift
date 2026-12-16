@@ -41,7 +41,7 @@ struct AddMutedSheet: View {
             .padding(.vertical, Theme.Spacing.md)
             .background(Theme.background)
             .navigationTitle("Add muted content")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }

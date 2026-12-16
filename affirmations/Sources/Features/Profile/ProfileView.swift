@@ -56,7 +56,7 @@ struct ProfileView: View {
             }
             .profileList()
             .navigationTitle(AppConfig.name)
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Done") { dismiss() }

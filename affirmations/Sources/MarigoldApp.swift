@@ -8,6 +8,10 @@ struct MarigoldApp: App {
     @State private var store = PurchaseStore(service: PurchaseServiceFactory.make())
     @State private var speaker = Speaker()
 
+    init() {
+        NavigationTitleStyle.apply()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()

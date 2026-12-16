@@ -31,7 +31,7 @@ struct NameView: View {
         .padding(.vertical, Theme.Spacing.md)
         .background(Theme.background)
         .navigationTitle("Name")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .onAppear {
             name = model.profile.name
             isFocused = true

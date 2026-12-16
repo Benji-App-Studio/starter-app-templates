@@ -71,7 +71,7 @@ struct ThemeEditorView: View {
             }
             .background(Theme.background)
             .navigationTitle(existing == nil ? "New theme" : "Edit theme")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }

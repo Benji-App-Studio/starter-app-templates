@@ -122,7 +122,7 @@ struct SettingsView: View {
         }
         .profileList()
         .navigationTitle("Settings")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .manageSubscriptionsSheet(isPresented: $showsManage)
         .paywallSheet(isPresented: $showsPaywall)
         .noticeAlert($notice)

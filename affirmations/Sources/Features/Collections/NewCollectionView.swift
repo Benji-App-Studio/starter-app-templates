@@ -33,7 +33,7 @@ struct NewCollectionView: View {
         .padding(.vertical, Theme.Spacing.md)
         .background(Theme.background)
         .navigationTitle("New collection")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .onAppear {
             if name.isEmpty { name = "Collection \(collections.count + 1)" }
             isFocused = true

@@ -36,7 +36,7 @@ struct CollectionsView: View {
         }
         .background(Theme.background)
         .navigationTitle("Collections")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("New collection", systemImage: "plus", action: startNew)

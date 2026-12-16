@@ -37,7 +37,7 @@ struct OwnEditorSheet: View {
             .padding(.vertical, Theme.Spacing.md)
             .background(Theme.background)
             .navigationTitle(existing == nil ? "New affirmation" : "Edit affirmation")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }

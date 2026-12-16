@@ -36,7 +36,7 @@ struct FavoritesView: View {
         }
         .background(Theme.background)
         .navigationTitle("Favorites")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .fullScreenCover(item: $shared) { ShareView(card: $0) }
         .sensoryFeedback(.impact(weight: .light), trigger: favorites.count)
     }

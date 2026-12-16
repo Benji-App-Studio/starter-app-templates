@@ -27,7 +27,7 @@ struct GenderView: View {
         }
         .background(Theme.background)
         .navigationTitle("Gender identity")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .sensoryFeedback(.selection, trigger: model.profile.gender)
     }
 }

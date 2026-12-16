@@ -61,7 +61,7 @@ struct RemindersView: View {
         }
         .background(Theme.background)
         .navigationTitle("Reminders")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .animation(Motion.quick, value: permission)
         .animation(Motion.quick, value: isOn)
         .sensoryFeedback(.impact(weight: .light), trigger: isOn)

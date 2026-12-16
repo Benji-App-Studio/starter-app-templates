@@ -40,7 +40,7 @@ struct TopicListSheet: View {
             .scrollContentBackground(.hidden)
             .background(Theme.background)
             .navigationTitle("Topics")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }

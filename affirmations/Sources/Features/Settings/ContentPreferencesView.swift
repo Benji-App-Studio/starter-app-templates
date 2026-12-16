@@ -25,7 +25,7 @@ struct ContentPreferencesView: View {
         }
         .background(Theme.background)
         .navigationTitle("Content preferences")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .sensoryFeedback(.selection, trigger: model.profile.topics)
     }
 

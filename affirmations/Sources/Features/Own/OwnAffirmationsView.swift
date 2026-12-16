@@ -51,7 +51,7 @@ struct OwnAffirmationsView: View {
         }
         .background(Theme.background)
         .navigationTitle("Your own")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("New affirmation", systemImage: "plus", action: startNew)

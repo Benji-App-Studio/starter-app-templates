@@ -4,6 +4,7 @@ import SwiftUI
 /// through where a review quote would sit.
 struct WelcomeStep: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var lineIndex = 0
 
     private let lines = OnboardingConfig.welcomeLineIDs.compactMap { AffirmationLibrary.line(id: $0)?.text }
@@ -52,7 +53,10 @@ struct WelcomeStep: View {
     private var promise: some View {
         VStack(spacing: Theme.Spacing.xl) {
             HStack(spacing: Theme.Spacing.sm) {
-                Image(systemName: "laurel.leading")
+                // At the largest sizes the laurels would squeeze the count into broken words.
+                if !typeSize.isAccessibilitySize {
+                    Image(systemName: "laurel.leading")
+                }
                 VStack(spacing: 2) {
                     Text("\(AffirmationLibrary.all.count) affirmations")
                         .font(Theme.Typeface.title2.weight(.medium))
@@ -60,7 +64,10 @@ struct WelcomeStep: View {
                         .font(Theme.Typeface.subheadline)
                         .foregroundStyle(Theme.secondary)
                 }
-                Image(systemName: "laurel.trailing")
+                .multilineTextAlignment(.center)
+                if !typeSize.isAccessibilitySize {
+                    Image(systemName: "laurel.trailing")
+                }
             }
             .font(.system(size: 44, weight: .light))
             .foregroundStyle(Theme.ink)

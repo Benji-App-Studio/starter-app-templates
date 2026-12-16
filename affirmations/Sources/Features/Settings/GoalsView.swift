@@ -53,7 +53,7 @@ struct GoalsView: View {
         .scrollDismissesKeyboard(.interactively)
         .background(Theme.background)
         .navigationTitle("Goals")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .safeAreaInset(edge: .bottom) {
             PrimaryButton(title: "Save", action: save)
                 .padding(.horizontal, Theme.Spacing.gutter)

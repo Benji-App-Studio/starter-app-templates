@@ -43,7 +43,7 @@ struct MutedContentView: View {
         }
         .background(Theme.background)
         .navigationTitle("Muted content")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("Add") { adds = true }

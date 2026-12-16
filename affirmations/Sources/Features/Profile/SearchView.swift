@@ -48,7 +48,7 @@ struct SearchView: View {
         }
         .profileList()
         .navigationTitle("Search")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Words in an affirmation")
         .paywallSheet(isPresented: $showsPaywall)
         .sensoryFeedback(.impact(weight: .light), trigger: favorites.count)

@@ -23,7 +23,7 @@ struct StreakSettingsView: View {
         }
         .background(Theme.background)
         .navigationTitle("Streak")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .sensoryFeedback(.impact(weight: .light), trigger: settings.state.tracksStreak)
     }
 }

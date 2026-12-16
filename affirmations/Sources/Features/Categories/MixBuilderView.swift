@@ -39,7 +39,7 @@ struct MixBuilderView: View {
             .scrollContentBackground(.hidden)
             .background(Theme.background)
             .navigationTitle("Your mix")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
