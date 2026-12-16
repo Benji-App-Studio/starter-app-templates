@@ -108,6 +108,9 @@ enum Theme {
         static let lessonRow: CGFloat = 76
         static let pledgeArt: CGFloat = 240
         static let settingsRow: CGFloat = 72
+        static let floatingPill: CGFloat = 48
+        /// The day circle in the calendar's week strip.
+        static let dayDisc: CGFloat = 38
         static let stepArt: CGFloat = 160
         static let smallArt: CGFloat = 96
         static let thumb: CGFloat = 64

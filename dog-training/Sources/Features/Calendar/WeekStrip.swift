@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Seven days with arrows to move a week, a dot under days with events, and the chosen day filled.
+/// Seven days with arrows to move a week: the weekday over the date in a circle, filled dark for
+/// the chosen day and ringed for today, with a dot under days that have events.
 struct WeekStrip: View {
     @Binding var selection: Date
     let marked: Set<Date>
@@ -25,27 +26,29 @@ struct WeekStrip: View {
             HStack(spacing: Theme.Spacing.xxs) {
                 ForEach(days, id: \.self) { day in
                     let isOn = Calendar.current.isDate(day, inSameDayAs: selection)
+                    let isToday = Calendar.current.isDateInToday(day)
                     Button { selection = Calendar.current.startOfDay(for: day) } label: {
-                        VStack(spacing: Theme.Spacing.xxs) {
+                        VStack(spacing: Theme.Spacing.xs) {
                             Text(day.formatted(.dateTime.weekday(.narrow)))
                                 .font(Theme.Typeface.small)
-                                .foregroundStyle(isOn ? Theme.onAccent : Theme.muted)
+                                .foregroundStyle(Theme.muted)
                             Text(day.formatted(.dateTime.day()))
                                 .font(Theme.Typeface.headline.monospacedDigit())
-                                .foregroundStyle(isOn ? Theme.onAccent : Theme.ink)
+                                .foregroundStyle(isOn ? Theme.background : Theme.ink)
+                                .frame(width: Theme.Size.dayDisc, height: Theme.Size.dayDisc)
+                                .background(isOn ? Theme.ink : .clear, in: .circle)
+                                .overlay {
+                                    if isToday && !isOn {
+                                        Circle().strokeBorder(Theme.outline, lineWidth: Theme.Stroke.selected)
+                                    }
+                                }
                             Circle()
-                                .fill(isOn ? Theme.onAccent : Theme.accent)
+                                .fill(Theme.accent)
                                 .frame(width: 5, height: 5)
                                 .opacity(marked.contains(Calendar.current.startOfDay(for: day)) ? 1 : 0)
                         }
-                        .frame(maxWidth: .infinity, minHeight: Theme.Size.dayCell + Theme.Spacing.md)
-                        .background(isOn ? Theme.accent : Theme.surface, in: .rect(cornerRadius: Theme.Radius.small))
-                        .overlay {
-                            if Calendar.current.isDateInToday(day) && !isOn {
-                                RoundedRectangle(cornerRadius: Theme.Radius.small).strokeBorder(Theme.accent, lineWidth: Theme.Stroke.hairline)
-                            }
-                        }
-                        .contentShape(.rect(cornerRadius: Theme.Radius.small))
+                        .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                        .contentShape(.rect)
                         .animation(Motion.quick, value: isOn)
                     }
                     .buttonStyle(PressStyle())

@@ -103,6 +103,7 @@
 		71B4FE18F3DC801492F830DD /* TimerPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EB792F8F680641A15EE3F13 /* TimerPanel.swift */; };
 		720612730EDAD6C06A5056B1 /* ChecklistTick.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10741EF13992F68DA4BFFBE7 /* ChecklistTick.swift */; };
 		726FFA373C0195E40C7CED03 /* PassportCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 246070E5B3D9B021180D833D /* PassportCard.swift */; };
+		7549ED169B5E45B700CE4C2E /* FloatingAddButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AE315C60F31627C08F5E349 /* FloatingAddButton.swift */; };
 		754E8FF83397ABF4B36FF687 /* SleepTimerPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F176611D69C709D7B92B836 /* SleepTimerPicker.swift */; };
 		7608042CA0A7FE191BF172C3 /* CommitmentConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E080A2451B95C2BA3E24C32 /* CommitmentConfig.swift */; };
 		76D409D698C71AEA832E5112 /* MockPurchaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DE23E17184BF29A7ED42077 /* MockPurchaseService.swift */; };
@@ -321,6 +322,7 @@
 		57F10FA8DC193B631406B49B /* BadgeLabelStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeLabelStyle.swift; sourceTree = "<group>"; };
 		589C6662D1979FEF087F79E4 /* articles.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = articles.json; sourceTree = "<group>"; };
 		5997CCEB35EA88B98F434942 /* AvatarFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarFile.swift; sourceTree = "<group>"; };
+		5AE315C60F31627C08F5E349 /* FloatingAddButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingAddButton.swift; sourceTree = "<group>"; };
 		5C0F089D342C5CF56499AEF6 /* CommitmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommitmentView.swift; sourceTree = "<group>"; };
 		5C593952199E6A45CB22228B /* WalkRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkRow.swift; sourceTree = "<group>"; };
 		5CF69F5D5543FEA9DF5A253E /* OnboardingConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingConfig.swift; sourceTree = "<group>"; };
@@ -623,6 +625,7 @@
 				E4941A16E900D1FD8DB43934 /* EmptyState.swift */,
 				7F867D0EA08EBAACB0BD5F8D /* FavoriteAction.swift */,
 				654BAE6F85F39401A177D204 /* FavoriteButton.swift */,
+				5AE315C60F31627C08F5E349 /* FloatingAddButton.swift */,
 				115A07EB2CACEA900F3554B3 /* PillButton.swift */,
 				2C7919E81FAB0D79EF16E4CC /* ProgressBar.swift */,
 				0A1A7341311E2500903CCB59 /* ReminderEditor.swift */,
@@ -1094,6 +1097,7 @@
 				821D3D7BE41B26B90403AD18 /* ExploreView.swift in Sources */,
 				8E49865260E1F8C5CF8D347B /* FavoriteAction.swift in Sources */,
 				DE0A02ED3FB43A9222AB5664 /* FavoriteButton.swift in Sources */,
+				7549ED169B5E45B700CE4C2E /* FloatingAddButton.swift in Sources */,
 				BF63785193555B39409654BF /* FlowLayout.swift in Sources */,
 				2DCAF4604DA0A88762EF90CF /* GenderStep.swift in Sources */,
 				01D7964F2DCF9B296EEEC675 /* GoalSheet.swift in Sources */,

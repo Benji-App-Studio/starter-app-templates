@@ -1,8 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// The care calendar: a week strip, then the day's events (with Add event) or the day's health
-/// check.
+/// The care calendar: a week strip, then the chosen day on a white panel with its events or its
+/// health check, and a floating Add event pill.
 struct CalendarView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -24,24 +24,23 @@ struct CalendarView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    PillSegments(options: CalendarTab.allCases, selection: $tab) { $0.title }
-                    WeekStrip(selection: $day, marked: markedDays)
-                    Text(day.formatted(.dateTime.weekday(.wide).day().month(.wide)))
-                        .font(Theme.Typeface.title3)
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    switch tab {
-                    case .events: eventList
-                    case .health: HealthCheckEditor(day: day).id(day)
+                    VStack(spacing: Theme.Spacing.md) {
+                        PillSegments(options: CalendarTab.allCases, selection: $tab) { $0.title }
+                        WeekStrip(selection: $day, marked: markedDays)
                     }
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    panel
                 }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.section)
                 .animation(Motion.quick, value: tab)
                 .animation(Motion.quick, value: day)
             }
             .scrollIndicators(.hidden)
-            .background(Theme.background)
+            .boneBackground(.top)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if tab == .events {
+                    FloatingAddButton(title: "Add event") { picksTemplate = true }
+                }
+            }
             .navigationTitle("Calendar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -88,6 +87,29 @@ struct CalendarView: View {
             }
             .motion(Motion.quick, value: dayEvents.count)
         }
-        PrimaryButton(title: "Add event") { picksTemplate = true }
+    }
+
+    /// The chosen day on a white panel with rounded top corners, running to the bottom of the page.
+    private var panel: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+            Text(day.formatted(.dateTime.weekday(.wide).day().month(.wide)))
+                .font(Theme.Typeface.title2)
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+            switch tab {
+            case .events: eventList
+            case .health: HealthCheckEditor(day: day).id(day)
+            }
+        }
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.xl)
+        .padding(.bottom, Theme.Spacing.section)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(alignment: .top) {
+            // Runs on past the content, so the panel always reaches the bottom of the screen.
+            UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.card, topTrailingRadius: Theme.Radius.card)
+                .fill(Theme.surface)
+                .padding(.bottom, -Theme.Size.courseHero * 4)
+        }
     }
 }
