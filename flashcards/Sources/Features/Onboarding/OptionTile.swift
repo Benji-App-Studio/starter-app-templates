@@ -14,6 +14,8 @@ struct OptionTile: View {
                     .foregroundStyle(option.tint ?? Theme.accent)
             }
         }
+        // A fixed tile: past xxxLarge the symbol would spill out of it.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .frame(width: 36, height: 36)
         .background(Theme.surface, in: .rect(cornerRadius: 10))
         .accessibilityHidden(true)

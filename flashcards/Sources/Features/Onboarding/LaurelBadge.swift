@@ -16,7 +16,8 @@ struct LaurelBadge: View {
                     .font(.caption2)
                     .foregroundStyle(Theme.muted)
             }
-            .fixedSize()
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
             Image(systemName: "laurel.trailing")
         }
         .font(.title2)

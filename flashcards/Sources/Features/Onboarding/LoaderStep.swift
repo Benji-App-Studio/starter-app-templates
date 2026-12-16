@@ -13,19 +13,24 @@ struct LoaderStep: View {
     ]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-            Text("Personalizing your experience…")
-                .font(Theme.Typeface.display)
-                .foregroundStyle(Theme.ink)
-                .padding(.top, Theme.Spacing.section)
-            VStack(spacing: Theme.Spacing.xl) {
-                ForEach(rows.indices, id: \.self) { index in
-                    row(index)
+        // Scrolls only when large text makes the rows taller than the screen.
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.section) {
+                Text("Personalizing your experience…")
+                    .font(Theme.Typeface.display)
+                    .foregroundStyle(Theme.ink)
+                    .padding(.top, Theme.Spacing.section)
+                VStack(spacing: Theme.Spacing.xl) {
+                    ForEach(rows.indices, id: \.self) { index in
+                        row(index)
+                    }
                 }
             }
-            Spacer()
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.hidden)
         .haptic(.selection, trigger: filled)
         .task {
             for index in rows.indices {
@@ -45,6 +50,7 @@ struct LoaderStep: View {
                     Text(rows[index].0).font(Theme.Typeface.body).foregroundStyle(Theme.ink)
                     Text(rows[index].1).font(Theme.Typeface.caption).foregroundStyle(Theme.muted)
                 }
+                .fixedSize(horizontal: false, vertical: true)
                 Spacer()
                 Image(systemName: done ? "checkmark.circle.fill" : "circle")
                     .font(.title3)

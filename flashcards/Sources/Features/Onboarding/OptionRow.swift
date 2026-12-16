@@ -15,6 +15,7 @@ struct OptionRow: View {
                 Text(option.label)
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if let symbol = isSelected ? "checkmark" : accessory {
                     Image(systemName: symbol)
@@ -25,6 +26,7 @@ struct OptionRow: View {
                 }
             }
             .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.xs)
             .frame(minHeight: Theme.Size.optionRow)
             .background(isSelected ? Theme.accentSoft : Theme.field, in: .rect(cornerRadius: Theme.Radius.row))
             .overlay {

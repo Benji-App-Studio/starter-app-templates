@@ -27,19 +27,23 @@ struct WelcomeStep: View {
                         .foregroundStyle(Theme.ink)
                         .multilineTextAlignment(.center)
                 }
-                VStack(spacing: Theme.Spacing.xs) {
-                    HStack(spacing: Theme.Spacing.lg) {
-                        LaurelBadge(title: "Works offline", detail: "everywhere")
-                        LaurelBadge(title: "No account", detail: "needed")
+                ViewThatFits(in: .horizontal) {
+                    VStack(spacing: Theme.Spacing.xs) {
+                        HStack(spacing: Theme.Spacing.lg) { offlineBadge; accountBadge }
+                        repetitionBadge
                     }
-                    LaurelBadge(title: "Spaced repetition", detail: "built in")
+                    VStack(spacing: Theme.Spacing.xs) { offlineBadge; accountBadge; repetitionBadge }
                 }
                 Spacer(minLength: 0)
             }
             PrimaryButton(title: "Get started", action: next)
+                .padding(.horizontal, Theme.Spacing.gutter)
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.md)
         .padding(.bottom, Theme.Spacing.md)
     }
+
+    private var offlineBadge: some View { LaurelBadge(title: "Works offline", detail: "everywhere") }
+    private var accountBadge: some View { LaurelBadge(title: "No account", detail: "needed") }
+    private var repetitionBadge: some View { LaurelBadge(title: "Spaced repetition", detail: "built in") }
 }

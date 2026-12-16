@@ -41,6 +41,8 @@ struct RepetitionHops: View {
                     .position(x: step * (CGFloat(labels.count) + 0.5), y: 10)
             }
         }
+        // Labels sit at fixed points on the chart, so they stop growing here; VoiceOver reads the label below.
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Reviews after \(labels.formatted()), then learned")
     }

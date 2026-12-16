@@ -33,8 +33,8 @@ struct NotifyStep: View {
                         .contentShape(.rect)
                 }
             }
+            .padding(.horizontal, Theme.Spacing.gutter)
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.bottom, Theme.Spacing.xs)
     }
 

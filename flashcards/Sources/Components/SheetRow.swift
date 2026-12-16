@@ -16,6 +16,7 @@ struct SheetRow: View {
                     Image(systemName: symbol)
                         .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.accent)
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                         .frame(width: 36, height: 36)
                         .background(Theme.surface, in: .rect(cornerRadius: 10))
                         .accessibilityHidden(true)

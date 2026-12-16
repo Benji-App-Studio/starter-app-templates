@@ -38,6 +38,8 @@ struct ForgettingCurve: View {
                 .stroke(Theme.accent, style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
             }
         }
+        // Labels sit at fixed points on the chart, so they stop growing here; VoiceOver reads the label below.
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Chart: memory drops fast without review and stays high with spaced reviews")
     }

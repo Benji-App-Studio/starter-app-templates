@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ScienceStep: View {
+    @ScaledMetric(relativeTo: .caption) private var swatchLift: CGFloat = 4
     let next: () -> Void
 
     var body: some View {
@@ -21,9 +22,10 @@ struct ScienceStep: View {
                 ForgettingCurve()
                     .frame(height: 120)
                     .padding(.top, Theme.Spacing.xs)
-                HStack(spacing: Theme.Spacing.md) {
-                    legend(Theme.muted, "Without review")
-                    legend(Theme.accent, "With spaced reviews")
+                // Side by side when both fit on one line, stacked at large text sizes.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Theme.Spacing.md) { legendItems }
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) { legendItems }
                 }
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)
@@ -35,14 +37,22 @@ struct ScienceStep: View {
                 Spacer(minLength: 0)
             }
             PrimaryButton(title: "Continue", action: next)
+                .padding(.horizontal, Theme.Spacing.gutter)
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.bottom, Theme.Spacing.md)
     }
 
+    @ViewBuilder private var legendItems: some View {
+        legend(Theme.muted, "Without review")
+        legend(Theme.accent, "With spaced reviews")
+    }
+
     private func legend(_ color: Color, _ text: String) -> some View {
-        HStack(spacing: Theme.Spacing.xxs) {
+        let lift = swatchLift
+        return HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
             Capsule().fill(color).frame(width: 14, height: 4)
+                // Sits at the middle of the first line, also when the label wraps.
+                .alignmentGuide(.firstTextBaseline) { $0.height / 2 + lift }
             Text(text)
         }
     }

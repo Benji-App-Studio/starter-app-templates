@@ -21,8 +21,8 @@ struct HabitsIntroStep: View {
                 Spacer(minLength: 0)
             }
             PrimaryButton(title: "Continue", action: next)
+                .padding(.horizontal, Theme.Spacing.gutter)
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.bottom, Theme.Spacing.md)
     }
 }
