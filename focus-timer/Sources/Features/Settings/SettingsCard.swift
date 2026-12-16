@@ -72,7 +72,7 @@ struct SettingsCard: View {
                     #endif
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.sm)
+                .padding(.vertical, Theme.Spacing.xl)
                 .frame(maxWidth: Theme.Size.cardMaxWidth + Theme.Spacing.gutter * 2)
                 .frame(maxWidth: .infinity)
             }
@@ -80,10 +80,13 @@ struct SettingsCard: View {
             .scrollIndicators(.hidden)
             // Boards scrolled past the edges fade out rather than slide under the status bar.
             .mask {
-                LinearGradient(
-                    stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.03), .init(color: .black, location: 0.97), .init(color: .clear, location: 1)],
-                    startPoint: .top, endPoint: .bottom
-                )
+                // A fixed fade band at each edge; the boards are padded by the same amount, so at
+                // rest nothing sits inside the fade.
+                VStack(spacing: 0) {
+                    LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: Theme.Spacing.xl)
+                    Color.black
+                    LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: Theme.Spacing.xl)
+                }
             }
             CloseButton(action: onClose)
         }

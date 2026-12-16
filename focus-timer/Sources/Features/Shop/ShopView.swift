@@ -46,10 +46,12 @@ struct ShopView: View {
             .padding(.vertical, Theme.Spacing.xs)
             .background(alignment: .top) {
                 // Scrolled tiles fade out under the pills instead of running through them.
-                LinearGradient(
-                    stops: [.init(color: Theme.shopBackground, location: 0.7), .init(color: Theme.shopBackground.opacity(0), location: 1)],
-                    startPoint: .top, endPoint: .bottom
-                )
+                VStack(spacing: 0) {
+                    Theme.shopBackground
+                    LinearGradient(colors: [Theme.shopBackground, Theme.shopBackground.opacity(0)], startPoint: .top, endPoint: .bottom)
+                        .frame(height: Theme.Spacing.lg)
+                }
+                .padding(.bottom, -Theme.Spacing.lg)
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
             }

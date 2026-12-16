@@ -73,6 +73,7 @@ struct RoomView: View {
                 // A toast takes the bubble's place for its moment; the two never stack.
                 .opacity(toast == nil ? 1 : 0)
                 .animation(Motion.card, value: toast)
+                .accessibilityHidden(toast != nil)
             RoomArt(
                 items: RoomSlot.allCases.compactMap(room.item(in:)),
                 pet: isFocusing ? nil : (room.skin, pose),
