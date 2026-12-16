@@ -34,10 +34,8 @@ struct ScienceStep: View {
                 .transition(.opacity)
             Spacer(minLength: 0)
             VStack(spacing: Theme.Spacing.xs) {
-                ProgressView(value: progress)
-                    .tint(Theme.ink)
-                    .frame(maxWidth: 220)
-                Text("Creating your plan")
+                LoadingBar(progress: progress)
+                Text("Creating your custom plan")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.body)
             }
@@ -68,5 +66,6 @@ struct ScienceStep: View {
         .padding(Theme.Spacing.lg)
         .frame(maxWidth: .infinity, minHeight: 240)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.panel))
+        .padding(.horizontal, Theme.Spacing.lg)
     }
 }

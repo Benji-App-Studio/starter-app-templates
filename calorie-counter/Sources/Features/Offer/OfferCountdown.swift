@@ -7,9 +7,9 @@ struct OfferCountdown: View {
 
     var body: some View {
         let total = Int(remaining.rounded(.up))
-        HStack(spacing: Theme.Spacing.xs) {
+        HStack(alignment: .top, spacing: Theme.Spacing.xxs) {
             CountdownTile(value: total / 86_400, unit: "days")
-            CountdownTile(value: total / 3_600 % 24, unit: "hours")
+            CountdownTile(value: total / 3_600 % 24, unit: "hr")
             CountdownTile(value: total / 60 % 60, unit: "min")
             CountdownTile(value: total % 60, unit: "sec")
         }

@@ -3,6 +3,7 @@ import SwiftUI
 /// A note from Berry while the answers save. (No real-person testimonials in the template.)
 struct QuoteStep: View {
     let context: QuizContext
+    @State private var progress = 0.0
 
     var body: some View {
         QuizPage(background: Theme.peach, alignment: .center) {
@@ -18,16 +19,18 @@ struct QuoteStep: View {
             Text("Berry, your \(AppConfig.name) coach")
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.body)
-            HStack(spacing: Theme.Spacing.xs) {
-                ProgressView()
+            VStack(spacing: Theme.Spacing.xs) {
+                LoadingBar(progress: progress)
                 Text("Saving your answers")
                     .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.muted)
+                    .foregroundStyle(Theme.body)
             }
+            .padding(.top, Theme.Spacing.md)
         } bar: {
             EmptyView()
         }
         .task {
+            withAnimation(.linear(duration: 2.4)) { progress = 1 }
             try? await Task.sleep(for: .seconds(2.6))
             context.next()
         }

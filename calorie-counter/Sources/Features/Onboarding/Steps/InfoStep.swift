@@ -8,7 +8,7 @@ struct InfoStep: View {
     private var tint: Color { context.step.section?.tint ?? Theme.skyTint }
 
     var body: some View {
-        QuizPage(section: context.step.section, progress: context.progress, background: tint,
+        QuizPage(section: context.step.section, progress: context.progress, showsBar: false, background: tint,
                  alignment: info.centered ? .center : .leading) {
             if let art = info.art {
                 Art(art, height: 200)

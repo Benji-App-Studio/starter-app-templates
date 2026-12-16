@@ -8,7 +8,7 @@ struct DietChartStep: View {
 
     var body: some View {
         QuizPage(section: context.step.section, progress: context.progress,
-                 background: context.step.section?.tint ?? Theme.paper) {
+                 background: QuizSection.profile.tint) {
             Text("There is no one-size-fits-all diet.")
                 .font(Theme.Typeface.display)
                 .foregroundStyle(Theme.ink)

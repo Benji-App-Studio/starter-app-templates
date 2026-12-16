@@ -18,6 +18,7 @@ struct TargetStep: View {
                         serifLead: true)
             MeasureField(label: "Target weight", text: $target, unit: answers.imperial ? "lb" : "kg",
                          isAnswered: showsPace, section: section, focus: $focus)
+                .padding(.top, -Theme.Spacing.md)
             if let message = validation, !target.isEmpty {
                 Text(message)
                     .font(Theme.Typeface.footnote)
@@ -25,12 +26,14 @@ struct TargetStep: View {
             }
             if showsPace {
                 QuizHeading(title: "What pace do you want to reach your goal at?")
+                    .padding(.top, Theme.Spacing.lg)
                     .transition(.opacity)
                 PaceSlider(value: $pace, tint: section.color)
                     .transition(.opacity)
             }
         } bar: {
-            BottomActionBar(title: "Next", isEnabled: targetKg != nil && validation == nil, onBack: back, onPrimary: next)
+            BottomActionBar(title: "Next", isEnabled: targetKg != nil && validation == nil, onBack: back, onPrimary: next,
+                            docked: focus)
         }
         .animation(Motion.step, value: showsPace)
         .onAppear {

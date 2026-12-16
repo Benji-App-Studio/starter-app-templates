@@ -69,10 +69,19 @@ enum Theme {
     enum Size {
         static let button: CGFloat = 56
         static let option: CGFloat = 60
+        /// A one-line answer pill, like gender.
+        static let pill: CGFloat = 40
+        /// The pace slider's thick track and its grip thumb.
+        static let paceTrack: CGFloat = 10
+        static let paceThumb: CGFloat = 30
+        /// The round illustration in a quiz "plan updated" sheet.
+        static let feedbackBadge: CGFloat = 92
         static let target: CGFloat = 44
-        static let checkbox: CGFloat = 22
-        static let mealIcon: CGFloat = 52
-        static let ring: CGFloat = 156
+        static let checkbox: CGFloat = 20
+        /// The quiz bar's height, and the width of a section that isn't the current one.
+        static let progressBar: CGFloat = 3
+        static let shortSegment: CGFloat = 24
+        static let mealIcon: CGFloat = 40
     }
 
     /// Serif display for headlines and numbers people should feel; rounded sans for everything else.
@@ -81,7 +90,7 @@ enum Theme {
         static let hero = Font.system(.largeTitle, design: .serif)
         static let display = Font.system(.title, design: .serif)
         static let displaySmall = Font.system(.title2, design: .serif)
-        static let question = Font.system(.title2, design: .rounded)
+        static let question = Font.system(.title3, design: .rounded).weight(.medium)
         static let lead = Font.system(.title3, design: .rounded)
         static let body = Font.system(.body, design: .rounded)
         static let bodyBold = Font.system(.body, design: .rounded).weight(.semibold)
@@ -89,6 +98,12 @@ enum Theme {
         static let callout = Font.system(.callout, design: .rounded)
         static let footnote = Font.system(.footnote, design: .rounded)
         static let caption = Font.system(.caption, design: .rounded).weight(.medium)
+        /// A typed number in the quiz's body form.
+        static let field = Font.system(.title, design: .rounded)
+        /// A plan's name and price on the paywall.
+        static let planName = Font.system(.title3, design: .rounded).weight(.semibold)
+        /// The quiz section chip.
+        static let chip = Font.system(.subheadline, design: .rounded).weight(.semibold)
         static let button = Font.system(.headline, design: .rounded)
         static let number = Font.system(.title, design: .serif).monospacedDigit()
         static let bigNumber = Font.system(.largeTitle, design: .serif).monospacedDigit()

@@ -20,49 +20,70 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var model = model
         NavigationStack {
-            Form {
-                Section("My profile") {
-                    NavigationLink("My goals") { GoalsView() }
-                    Button("Diary settings") { showsDiary = true }
-                    Picker("Appearance", selection: $model.appearance) {
-                        ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    header("My profile")
+                    NavigationLink { GoalsView() } label: {
+                        SettingsRow(title: "My goals", subtitle: "\(model.dailyTarget) Cal a day")
                     }
-                }
-                Section("Subscription") {
-                    LabeledContent("Status", value: model.entitled ? "Premium" : "Free")
-                    if !model.entitled {
-                        Button("Unlock Premium") { showsUpsell = true }
+                    Button { showsDiary = true } label: {
+                        SettingsRow(title: "Diary settings", subtitle: "Water, fasting and meals")
                     }
-                    Button(store.isWorking ? "Restoring…" : "Restore purchase") {
-                        Task { notice = await store.restore() }
+                    Menu {
+                        Picker("Appearance", selection: $model.appearance) {
+                            ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                        }
+                    } label: {
+                        SettingsRow(title: "Appearance", subtitle: model.appearance.title, trailing: "chevron.up.chevron.down")
+                    }
+                    header("Subscription")
+                    if model.entitled {
+                        SettingsRow(title: "Premium", subtitle: "Thank you for your support", trailing: "checkmark.seal.fill")
+                    } else {
+                        Button { showsUpsell = true } label: {
+                            SettingsRow(title: "Unlock Premium", subtitle: "Your plan, recipes and coaching", trailing: "lock.fill")
+                        }
+                    }
+                    Button { Task { notice = await store.restore() } } label: {
+                        SettingsRow(title: store.isWorking ? "Restoring…" : "Restore purchase")
                     }
                     .disabled(store.isWorking)
-                    Button("Manage subscription") { showsManage = true }
-                }
-                Section("Other") {
-                    Button("Contact us") { openURL(AppConfig.contactURL) }
-                    Button("Rate \(AppConfig.name)") { requestReview() }
-                    ShareLink(item: "I'm tracking my meals with \(AppConfig.name). Join me!") { Text("Invite friends") }
-                    Button("Terms of use") { openURL(AppConfig.termsURL) }
-                    Button("Privacy policy") { openURL(AppConfig.privacyURL) }
-                }
-                Section {
-                    Button("Delete all my data", role: .destructive) { confirmsDelete = true }
-                } footer: {
-                    Text("Version \(AppConfig.version) (\(AppConfig.build))")
-                }
-                #if DEBUG
-                Section("Development") {
-                    Button("Load sample data") { loadSample() }
-                    Button("Reset to first launch", role: .destructive) {
+                    Button { showsManage = true } label: { SettingsRow(title: "Manage subscription") }
+                    header("Other")
+                    Button { openURL(AppConfig.contactURL) } label: { SettingsRow(title: "Contact us") }
+                    Button { requestReview() } label: { SettingsRow(title: "Rate \(AppConfig.name)") }
+                    ShareLink(item: "I'm tracking my meals with \(AppConfig.name). Join me!") {
+                        SettingsRow(title: "Invite friends", trailing: "square.and.arrow.up")
+                    }
+                    Button { openURL(AppConfig.termsURL) } label: { SettingsRow(title: "Terms of use") }
+                    Button { openURL(AppConfig.privacyURL) } label: { SettingsRow(title: "Privacy policy") }
+                    Button { confirmsDelete = true } label: {
+                        SettingsRow(title: "Delete all my data", trailing: "trash", titleColor: Theme.over)
+                    }
+                    .padding(.top, Theme.Spacing.md)
+                    #if DEBUG
+                    header("Development")
+                    Button { loadSample() } label: { SettingsRow(title: "Load sample data") }
+                    Button {
                         try? SampleData.deleteAll(in: context)
                         store.resetMock()
                         model.reset()
                         dismiss()
+                    } label: {
+                        SettingsRow(title: "Reset to first launch", titleColor: Theme.over)
                     }
+                    #endif
+                    Text("Version \(AppConfig.version) (\(AppConfig.build))")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.muted)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, Theme.Spacing.lg)
                 }
-                #endif
+                .buttonStyle(PressStyle())
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.bottom, Theme.Spacing.xl)
             }
+            .background(Theme.card.ignoresSafeArea())
             .tint(Theme.ink)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
@@ -79,6 +100,15 @@ struct SettingsView: View {
             }
             .noticeAlert($notice)
         }
+    }
+
+    private func header(_ title: String) -> some View {
+        Text(title)
+            .font(Theme.Typeface.body)
+            .foregroundStyle(Theme.muted)
+            .padding(.top, Theme.Spacing.lg)
+            .padding(.leading, Theme.Spacing.xxs)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private func deleteAll() {

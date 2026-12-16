@@ -4,6 +4,9 @@ import SwiftUI
 struct CarouselStep: View {
     let context: QuizContext
     @State private var page: Int? = 0
+    @State private var dragging = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
 
     private let pages: [(art: String, tint: Color, text: String)] = [
         ("spot-fruit-mix", Theme.mint, "Congrats on taking the first step!"),
@@ -37,17 +40,23 @@ struct CarouselStep: View {
             .scrollTargetBehavior(.paging)
             .scrollPosition(id: $page)
             .scrollIndicators(.hidden)
+            .onScrollPhaseChange { _, phase in dragging = phase.isScrolling }
             PageDots(count: pages.count, current: page ?? 0)
         }
         .safeAreaInset(edge: .bottom) {
-            BottomActionBar(title: (page ?? 0) == pages.count - 1 ? "Next" : "Continue", onBack: context.back) {
-                if let current = page, current < pages.count - 1 {
-                    withAnimation(Motion.screen) { page = current + 1 }
-                } else {
-                    context.next()
-                }
-            }
+            // Earlier pages turn by themselves; the button only appears on the last one.
+            BottomActionBar(title: (page ?? 0) == pages.count - 1 ? "Next" : nil, onBack: context.back,
+                            onPrimary: context.next)
+                .animation(Motion.quick, value: page)
         }
         .background(Theme.paper.ignoresSafeArea())
+        // Pages turn by themselves every few seconds and wait while the person is swiping. With
+        // VoiceOver on they stay put, so nothing moves out from under the reader.
+        .task(id: page) {
+            guard !voiceOver else { return }
+            try? await Task.sleep(for: .seconds(3))
+            guard !dragging, let current = page, current < pages.count - 1 else { return }
+            withAnimation(reduceMotion ? nil : Motion.screen) { page = current + 1 }
+        }
     }
 }

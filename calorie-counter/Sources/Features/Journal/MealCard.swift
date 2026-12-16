@@ -13,25 +13,25 @@ struct MealCard: View {
 
     var body: some View {
         let eaten = logs.reduce(0) { $0 + $1.calories }
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
             HStack(spacing: Theme.Spacing.sm) {
                 Art("meal-\(meal.rawValue)", height: Theme.Size.mealIcon)
                     .frame(width: Theme.Size.mealIcon)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(meal.label)
-                        .font(Theme.Typeface.headline)
+                        .font(Theme.Typeface.bodyBold)
                         .foregroundStyle(Theme.ink)
                     Text("\(eaten) / \(meal.budget(of: target)) Cal")
-                        .font(Theme.Typeface.callout)
+                        .font(Theme.Typeface.footnote)
                         .foregroundStyle(Theme.muted)
                         .monospacedDigit()
                 }
                 Spacer()
                 Button(action: onAdd) {
                     Image(systemName: "plus")
-                        .font(.body.weight(.bold))
+                        .font(.callout.weight(.bold))
                         .foregroundStyle(Theme.onButton)
-                        .frame(width: 40, height: 40)
+                        .frame(width: 34, height: 34)
                         .background(Theme.button, in: .circle)
                         .frame(width: Theme.Size.target, height: Theme.Size.target)
                         .contentShape(.rect)
@@ -41,24 +41,12 @@ struct MealCard: View {
             }
             ForEach(logs) { log in
                 Button { onEdit(log) } label: {
-                    HStack {
-                        Text(log.name)
-                            .font(Theme.Typeface.callout)
-                            .foregroundStyle(Theme.body)
-                            .lineLimit(1)
-                        Spacer()
-                        Text("\(log.calories) Cal")
-                            .font(Theme.Typeface.callout)
-                            .foregroundStyle(Theme.muted)
-                            .monospacedDigit()
-                        Image(systemName: "chevron.right")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(Theme.muted)
-                            .accessibilityHidden(true)
-                    }
-                    .padding(.leading, Theme.Size.mealIcon + Theme.Spacing.sm)
-                    .frame(minHeight: Theme.Size.target)
-                    .contentShape(.rect)
+                    Text("\(log.name)  \(Text("\(log.calories) Cal").foregroundStyle(Theme.muted))")
+                        .foregroundStyle(Theme.body)
+                        .font(Theme.Typeface.callout)
+                        .lineLimit(2)
+                        .frame(maxWidth: .infinity, minHeight: Theme.Size.target - Theme.Spacing.xs, alignment: .leading)
+                        .contentShape(.rect)
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityHint("Change the servings or delete")
@@ -70,7 +58,18 @@ struct MealCard: View {
             }
         }
         .animation(Motion.row, value: logs.map(\.persistentModelID))
-        .padding(Theme.Spacing.md)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+        // An empty meal is a plain row with a hairline under it; once food is in, it becomes a card.
+        .padding(.horizontal, logs.isEmpty ? 0 : Theme.Spacing.sm)
+        .padding(.vertical, logs.isEmpty ? Theme.Spacing.xs : Theme.Spacing.sm)
+        .background {
+            if !logs.isEmpty {
+                RoundedRectangle(cornerRadius: Theme.Radius.card).strokeBorder(Theme.hairline, lineWidth: 1.5)
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if logs.isEmpty {
+                Rectangle().fill(Theme.hairline).frame(height: 1)
+            }
+        }
     }
 }

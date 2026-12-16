@@ -1,8 +1,9 @@
 import SwiftData
 import SwiftUI
 
-/// The diary. A tinted header with the streak and day switcher, the calorie summary, the offer while
-/// it lasts, the four meals, fasting, activities, water and Berry's seed.
+/// The diary. The streak and calorie summary sit on a tint (grey on a day with nothing logged); a
+/// white sheet slides over it with the day switcher pinned on top, then the offer while it lasts,
+/// the four meals, Berry's seed, fasting, activities and water.
 struct JournalView: View {
     @Environment(AppModel.self) private var model
     @State private var day = DayKey.today
@@ -11,16 +12,13 @@ struct JournalView: View {
 
     var body: some View {
         let streak = Streak.count(days: Set(allLogs.map(\.day)))
+        let tint = allLogs.contains { $0.day == day } ? Theme.blush : Theme.card
         ScrollView {
-            VStack(spacing: Theme.Spacing.md) {
-                JournalHeader(day: $day, streak: streak)
-                JournalDay(day: day, streak: streak, sheet: $sheet)
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.lg)
+            JournalDay(day: $day, streak: streak, tint: tint, sheet: $sheet)
         }
-        .background(alignment: .top) { Theme.blush.frame(height: 320).ignoresSafeArea() }
-        .background(Theme.card.ignoresSafeArea())
+        .background(alignment: .top) { tint.frame(height: 360).ignoresSafeArea() }
+        .background(Theme.paper.ignoresSafeArea())
+        .animation(Motion.screen, value: tint)
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case let .addFood(meal): AddFoodSheet(meal: meal, day: day)

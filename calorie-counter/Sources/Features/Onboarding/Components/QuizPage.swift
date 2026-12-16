@@ -5,6 +5,7 @@ import SwiftUI
 struct QuizPage<Content: View, Bar: View>: View {
     var section: QuizSection?
     var progress: Double = 0
+    var showsBar = true
     var background: Color = Theme.paper
     var alignment: HorizontalAlignment = .leading
     /// Form steps anchor to the bottom so the field being typed in stays above the bar and keyboard.
@@ -26,13 +27,19 @@ struct QuizPage<Content: View, Bar: View>: View {
         .defaultScrollAnchor(anchorsToBottom ? .bottom : .top)
         .safeAreaInset(edge: .top, spacing: 0) {
             if let section {
-                QuizProgressHeader(section: section, progress: progress)
+                QuizProgressHeader(section: section, progress: progress, showsBar: showsBar)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.bottom, Theme.Spacing.xs)
                     .background(background)
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            bar.background(background)
+            bar.background {
+                LinearGradient(stops: [.init(color: background.opacity(0), location: 0),
+                                       .init(color: background, location: 0.4)],
+                               startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea()
+            }
         }
         .background(background.ignoresSafeArea())
     }
