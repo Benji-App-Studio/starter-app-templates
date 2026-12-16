@@ -56,15 +56,16 @@ shows these; real prices come from App Store Connect through RevenueCat).
    and a SHARE MY WIN chip. Scroll down for today's tip, the four challenges and the tips library.
 4. **Add drink sheet**: the drink's own cup, drawn large; drag the white handle, tap the pale cup for
    the usual size, or open a keypad for an exact amount; "+ WATER" in the drink's colour.
-5. **Collection sheet**: today's goal unlocks the next character (ADOPT THEM); tap any collected one to
-   make it today's; challenge characters show what wins them; locked ones past the fourth need Pro.
+5. **Collection sheet**: SHUFFLE, the next character in a soft circle; today's goal unlocks them
+   (ADOPT THEM); a five-column grid where tapping any collected one makes it today's (a big check); challenge characters show what wins them; locked ones past the fourth need Pro.
 6. **Challenges**: detail page (rule, benefits, I'M IN), "Day one starts now!", ten day dots
    with today's status, TRY AGAIN after a missed day, GIVE UP, and "You won <character>!" at the end.
    Fizz-Free Fox (no sugary drinks), Cozy Koala (no caffeine), Mocktail Moose (no alcohol), Early
    Rooster (a drink before 10:00).
 7. **Tips**: stories with progress bars (tap to go on), three free each day; the library by category.
 8. **Share my win**: a share card (the character, "Thursday, well watered!", the amount, drink count)
-   through the share sheet. After the first character is collected, a one-time rating ask.
+   through the share sheet. After the first character is collected, a one-time rating ask on the
+   accent page with the new friend standing big and HIGH FIVE!
 9. **History**: streak, 7-day average and goals met; the month as rings that fill with each day's share
    of its goal; the chosen day's drinks, tap to change the amount or delete.
 10. **Settings**: the Pro pass; a reminders card and a goal card at the top, then each row on its own

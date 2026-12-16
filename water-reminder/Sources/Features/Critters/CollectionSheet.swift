@@ -14,13 +14,29 @@ struct CollectionSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var collectedNow = 0
 
-    private let columns = [GridItem(.adaptive(minimum: 84), spacing: Theme.Spacing.xs)]
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xxs), count: typeSize.isAccessibilitySize ? 3 : 5)
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                 HStack {
-                    TextAction(title: "SHUFFLE", color: Theme.accentInk, action: shuffle)
+                    Button(action: shuffle) {
+                        Label("SHUFFLE", systemImage: "shuffle")
+                            .font(Theme.Typeface.label)
+                            .tracking(0.6)
+                            .foregroundStyle(Theme.accentInk)
+                            .padding(.horizontal, Theme.Spacing.md)
+                            .frame(minHeight: Theme.Size.closeButton)
+                            .background(Theme.accentWash, in: .capsule)
+                            .frame(minHeight: Theme.Size.hit)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(PressStyle())
+                    .disabled(rewards.collected.count < 2)
                     Spacer()
                     CloseButton { dismiss() }
                 }
@@ -46,15 +62,17 @@ struct CollectionSheet: View {
                     Image(next.imageName)
                         .resizable().renderingMode(ready ? .original : .template).scaledToFit()
                         .foregroundStyle(Theme.silhouette)
+                        .padding(Theme.Spacing.sm)
                         .frame(width: Theme.Size.featured, height: Theme.Size.featured)
+                        .background(Theme.coral.opacity(0.1), in: .circle)
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                         Text(ready ? next.name : "Who's next?")
-                            .font(Theme.Typeface.title3).foregroundStyle(Theme.ink)
-                        Text(ready ? next.line : "Finish today's hydration goal to collect a new character.")
-                            .font(Theme.Typeface.subheadline).foregroundStyle(Theme.secondary)
+                            .font(Theme.Typeface.title2).foregroundStyle(Theme.ink)
+                        Text(ready ? next.line : "Reach today's goal to meet a new friend tomorrow.")
+                            .font(Theme.Typeface.callout).foregroundStyle(Theme.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                         Text("\(rewards.collected.count) of \(CritterCatalog.all.count) collected")
-                            .font(Theme.Typeface.caption.weight(.semibold)).foregroundStyle(Theme.accentInk)
+                            .font(Theme.Typeface.callout.weight(.semibold)).foregroundStyle(Theme.accentInk)
                     }
                     Spacer(minLength: 0)
                 }
@@ -63,8 +81,7 @@ struct CollectionSheet: View {
                     allowed ? collect() : onPaywall()
                 }
             }
-            .padding(Theme.Spacing.md)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+            .padding(.vertical, Theme.Spacing.xs)
         } else {
             Text("You have collected every daily character. Wow!")
                 .font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
@@ -73,11 +90,12 @@ struct CollectionSheet: View {
 
     private func section(title: String, critters: [Critter], note: String?) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            SectionTitle(title: title, done: critters.filter(rewards.isCollected).count, total: critters.count, color: Theme.accentInk)
+            SectionTitle(title: title, done: critters.filter(rewards.isCollected).count, total: critters.count,
+                         color: Theme.accentInk, font: Theme.Typeface.display)
             if let note {
                 Text(note).font(Theme.Typeface.subheadline).foregroundStyle(Theme.secondary)
             }
-            LazyVGrid(columns: columns, spacing: Theme.Spacing.xs) {
+            LazyVGrid(columns: columns, spacing: Theme.Spacing.xxs) {
                 ForEach(critters) { critter in
                     CritterCell(critter: critter, collected: rewards.isCollected(critter),
                                 active: rewards.activeCritterID == critter.id) {

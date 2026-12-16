@@ -6,13 +6,14 @@ struct SectionTitle: View {
     var done: Int?
     var total: Int?
     var color: Color = Theme.ink
+    var font: Font = Theme.Typeface.title2
     var action: (() -> Void)?
 
     var body: some View {
         HStack(spacing: Theme.Spacing.xs) {
             if let done, let total { CountChip(done: done, total: total, tint: color == Theme.ink ? Theme.accent : color) }
             Text(title)
-                .font(Theme.Typeface.title2)
+                .font(font)
                 .foregroundStyle(color)
                 .accessibilityAddTraits(.isHeader)
             Spacer()

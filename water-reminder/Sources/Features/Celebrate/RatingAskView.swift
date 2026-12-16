@@ -1,7 +1,8 @@
 import StoreKit
 import SwiftUI
 
-/// After the first character is collected: a friendly ask for a rating, once.
+/// After the first character is collected: a friendly ask for a rating, once, on the accent page
+/// with the new friend standing big in the middle.
 struct RatingAskView: View {
     let critter: Critter
 
@@ -9,30 +10,38 @@ struct RatingAskView: View {
     @Environment(\.requestReview) private var requestReview
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
+        VStack(spacing: Theme.Spacing.md) {
+            Spacer(minLength: Theme.Spacing.lg)
             Image(critter.imageName)
                 .resizable()
                 .scaledToFit()
-                .frame(height: 200)
-                .padding(.top, Theme.Spacing.xl)
-            Text("Enjoying \(AppConfig.name)?")
-                .font(Theme.Typeface.title)
-                .foregroundStyle(Theme.ink)
-            Text("\(critter.name) would love a few stars. A rating helps other people find us.")
-                .font(Theme.Typeface.callout)
+                .frame(maxWidth: Theme.Size.ratingCharacter, maxHeight: Theme.Size.ratingCharacter)
+                .accessibilityHidden(true)
+            Spacer(minLength: Theme.Spacing.lg)
+            Text("NICE! \(critter.name.uppercased()) IS YOURS")
+                .font(Theme.Typeface.label)
+                .tracking(0.8)
+                .foregroundStyle(.white.opacity(0.75))
                 .multilineTextAlignment(.center)
-                .foregroundStyle(Theme.secondary)
-            Spacer()
-            PillButton(title: "SURE, I'LL RATE", systemImage: "hand.raised.fill", expands: true) {
+            Text("A few stars from you help a small team make more friends like this.")
+                .font(Theme.Typeface.title2)
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            PillButton(title: "HIGH FIVE!", systemImage: "hands.clap.fill",
+                       height: Theme.Size.pillButtonLarge, font: Theme.Typeface.buttonLarge) {
                 dismiss()
                 requestReview()
             }
-            TextAction(title: "NOT NOW") { dismiss() }
+            .frame(minWidth: Theme.Size.pillWidth + Theme.Spacing.section)
+            .padding(.top, Theme.Spacing.sm)
+            TextAction(title: "NOT NOW", color: .white.opacity(0.8)) { dismiss() }
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.bottom, Theme.Spacing.md)
-        .background(Theme.background)
-        .presentationDetents([.medium, .large])
+        .padding(.horizontal, Theme.Spacing.section)
+        .padding(.bottom, Theme.Spacing.sm)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.accent)
+        .presentationDetents([.large])
         .presentationCornerRadius(Theme.Radius.sheet)
     }
 }

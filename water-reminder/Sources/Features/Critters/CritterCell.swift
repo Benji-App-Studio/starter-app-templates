@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// One character in the collection: in colour when collected (check when active), a pale
-/// silhouette when not.
+/// One character in the collection, on a pale portrait tile: in colour when collected, with a
+/// big check over it when active; a faint silhouette when not.
 struct CritterCell: View {
     let critter: Critter
     let collected: Bool
@@ -11,8 +11,8 @@ struct CritterCell: View {
     var body: some View {
         Button(action: action) {
             ZStack {
-                RoundedRectangle(cornerRadius: Theme.Radius.control)
-                    .fill(Theme.accentWash)
+                RoundedRectangle(cornerRadius: Theme.Radius.cell)
+                    .fill(Theme.accentWash.opacity(0.6))
                 Group {
                     if collected {
                         Image(critter.imageName).resizable().scaledToFit()
@@ -21,23 +21,19 @@ struct CritterCell: View {
                             .foregroundStyle(Theme.silhouette)
                     }
                 }
-                .padding(Theme.Spacing.xs)
+                .padding(.horizontal, Theme.Spacing.xxs)
+                .padding(.vertical, Theme.Spacing.xs)
             }
-            .aspectRatio(1, contentMode: .fit)
-            .overlay(alignment: .bottomTrailing) {
+            .aspectRatio(Theme.Size.cellAspect, contentMode: .fit)
+            .overlay {
                 if active {
                     Image(systemName: "checkmark")
-                        .font(.system(size: 11, weight: .heavy))
+                        .font(Theme.Typeface.headline.weight(.heavy))
                         .foregroundStyle(.white)
-                        .frame(width: 24, height: 24)
+                        .frame(width: Theme.Size.activeCheck, height: Theme.Size.activeCheck)
                         .background(Theme.accent, in: .circle)
-                        .padding(Theme.Spacing.xxs)
                         .transition(.scale.combined(with: .opacity))
                 }
-            }
-            .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.control)
-                    .strokeBorder(Theme.accent, lineWidth: active ? Theme.Stroke.selected : 0)
             }
         }
         .buttonStyle(PressStyle())

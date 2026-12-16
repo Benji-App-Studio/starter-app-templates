@@ -98,6 +98,7 @@ enum Theme {
         static let settingsRow: CGFloat = 22
         static let rowIcon: CGFloat = 10
         static let settingsCard: CGFloat = 30
+        static let cell: CGFloat = 12
         static let card: CGFloat = 24
         static let sheet: CGFloat = 32
         /// The reminders scene and other big illustrated cards.
@@ -141,6 +142,10 @@ enum Theme {
         static let paywallHeroWidth: CGFloat = 260
         static let proBadge: CGFloat = 52
         static let trophy: CGFloat = 96
+        /// Collection tiles are a little taller than wide.
+        static let cellAspect: CGFloat = 0.83
+        static let activeCheck: CGFloat = 40
+        static let ratingCharacter: CGFloat = 270
         static let iconButton: CGFloat = 40
         /// The character on Home and in onboarding.
         static let heroCharacter: CGFloat = 340
@@ -171,7 +176,7 @@ enum Theme {
         static let usualCup: CGFloat = 40
         static let collectionCell: CGFloat = 96
         static let avatar: CGFloat = 52
-        static let featured: CGFloat = 96
+        static let featured: CGFloat = 110
         static let challengeArt: CGFloat = 150
         static let tipCardHeight: CGFloat = 340
         static let tipThumb: CGFloat = 170
