@@ -3,7 +3,7 @@ import Foundation
 extension Catalog {
     static let classes: [StretchClass] = [
         // Flexibility
-        StretchClass(id: "daily-stretch", title: "Daily Stretch", subtitle: "Six minutes for the whole body",
+        StretchClass(id: "daily-stretch", title: "Daily Stretch", subtitle: "A short reset for the whole body",
                      category: .flexibility, difficulty: 1, focus: .fullBody, props: [.none],
                      summary: "A calm full-body routine you can do every day. Hips, back and hamstrings, each held long enough to let go.",
                      steps: [.init("child-pose", 60), .init("cat", 40), .init("cow", 40), .init("low-lunge", 60),
@@ -15,7 +15,7 @@ extension Catalog {
                      steps: [.init("forward-fold", 90), .init("butterfly", 90), .init("pigeon", 120), .init("half-split", 90),
                              .init("seated-twist", 60), .init("cobra", 60), .init("child-pose", 90), .init("supine-twist", 90),
                              .init("knees-to-chest", 60)]),
-        StretchClass(id: "long-hold-flex", title: "Long Hold Flexibility", subtitle: "Fifteen minutes of deep range",
+        StretchClass(id: "long-hold-flex", title: "Long Hold Flexibility", subtitle: "Slow, deep range",
                      category: .flexibility, difficulty: 3, focus: .fullBody, props: [.blocks, .strap],
                      summary: "For people who already stretch: two-minute holds in straddle, pigeon and half split. Blocks bring the floor closer.",
                      steps: [.init("forward-fold", 120), .init("straddle", 120), .init("pigeon", 150), .init("half-split", 120),
@@ -32,13 +32,13 @@ extension Catalog {
                              .init("straddle", 90), .init("child-pose", 60)]),
 
         // Mobility
-        StretchClass(id: "morning-wake-up", title: "Morning Wake-Up", subtitle: "Five minutes to start moving",
+        StretchClass(id: "morning-wake-up", title: "Morning Wake-Up", subtitle: "A gentle start to the day",
                      category: .mobility, difficulty: 1, focus: .fullBody, props: [.none],
                      summary: "Wake up your spine, hips and hamstrings before the day starts. Do it next to your bed.",
                      steps: [.init("cat", 45), .init("cow", 45), .init("down-dog", 40), .init("low-lunge", 60),
                              .init("standing-fold", 45), .init("side-bend", 40)],
                      isFree: true),
-        StretchClass(id: "full-body-flow", title: "Full Body Flow", subtitle: "Every major area in nine minutes",
+        StretchClass(id: "full-body-flow", title: "Full Body Flow", subtitle: "Every major area in one flow",
                      category: .mobility, difficulty: 2, focus: .fullBody, props: [.none],
                      summary: "A steady flow through standing, kneeling and floor stretches.",
                      steps: [.init("cat", 45), .init("cow", 45), .init("down-dog", 60), .init("low-lunge", 75), .init("triangle", 60),
@@ -59,7 +59,7 @@ extension Catalog {
                      summary: "Counter a day of screens and steering wheels by opening the front of your body.",
                      steps: [.init("shoulder-cross", 60), .init("down-dog", 60), .init("cobra", 60), .init("bridge", 60),
                              .init("side-bend", 60), .init("child-pose", 60)]),
-        StretchClass(id: "morning-mobility-plus", title: "Morning Mobility Plus", subtitle: "Ten minutes, standing and floor",
+        StretchClass(id: "morning-mobility-plus", title: "Morning Mobility Plus", subtitle: "Standing and floor work",
                      category: .mobility, difficulty: 3, focus: .fullBody, props: [.none],
                      summary: "A fuller morning class with longer lunges, triangle and bridge.",
                      steps: [.init("cat", 45), .init("cow", 45), .init("down-dog", 60), .init("low-lunge", 90), .init("triangle", 75),
@@ -82,7 +82,7 @@ extension Catalog {
                      summary: "Work toward a middle split with butterfly, triangle and two long straddles.",
                      steps: [.init("butterfly", 90), .init("straddle", 120), .init("triangle", 75), .init("low-lunge", 75),
                              .init("straddle", 120), .init("child-pose", 60)]),
-        StretchClass(id: "full-split-session", title: "Full Split Session", subtitle: "Fifteen minutes for advanced stretchers",
+        StretchClass(id: "full-split-session", title: "Full Split Session", subtitle: "For advanced stretchers",
                      category: .splits, difficulty: 4, focus: .hamstrings, props: [.blocks],
                      summary: "Everything for the splits in one long class. Only go as deep as you can breathe easily.",
                      steps: [.init("low-lunge", 120), .init("half-split", 150), .init("pigeon", 150), .init("front-split", 120),
@@ -90,7 +90,7 @@ extension Catalog {
                      isNew: true),
 
         // Back care
-        StretchClass(id: "gentle-back", title: "Gentle Back Relief", subtitle: "Five soft minutes for your back",
+        StretchClass(id: "gentle-back", title: "Gentle Back Relief", subtitle: "Soft relief for your back",
                      category: .backCare, difficulty: 1, focus: .back, props: [.none],
                      summary: "Easy, lying-down stretches for a stiff lower back. Stop anything that hurts.",
                      steps: [.init("knees-to-chest", 60), .init("cat", 45), .init("cow", 45), .init("child-pose", 75),
@@ -101,7 +101,7 @@ extension Catalog {
                      summary: "Tight hips pull on the lower back. This class works on both, with a pillow for comfort.",
                      steps: [.init("knees-to-chest", 60), .init("figure-four", 75), .init("supine-twist", 90), .init("bridge", 45),
                              .init("cobra", 45), .init("child-pose", 90), .init("cat", 45), .init("cow", 45)]),
-        StretchClass(id: "posture-reset", title: "Posture Reset", subtitle: "Stand taller in five minutes",
+        StretchClass(id: "posture-reset", title: "Posture Reset", subtitle: "Stand a little taller",
                      category: .backCare, difficulty: 1, focus: .shoulders, props: [.wall],
                      summary: "Open your chest and wake up your upper back after hours of looking down.",
                      steps: [.init("shoulder-cross", 45), .init("neck-stretch", 45), .init("cobra", 45), .init("cat", 40),
@@ -127,7 +127,7 @@ extension Catalog {
                      isNew: true),
 
         // Recovery
-        StretchClass(id: "post-gym", title: "Post-Gym Cool Down", subtitle: "Six minutes after any workout",
+        StretchClass(id: "post-gym", title: "Post-Gym Cool Down", subtitle: "Ease down after any workout",
                      category: .recovery, difficulty: 1, focus: .fullBody, props: [.none],
                      summary: "Bring your heart rate down and stretch the muscles you just used.",
                      steps: [.init("child-pose", 60), .init("down-dog", 45), .init("cobra", 45), .init("quad-stretch", 45),
@@ -143,7 +143,7 @@ extension Catalog {
                      summary: "For cyclists, runners and anyone who sits: long lunges, quads and pigeon.",
                      steps: [.init("low-lunge", 90), .init("quad-stretch", 60), .init("bridge", 45), .init("half-split", 60),
                              .init("pigeon", 90), .init("child-pose", 60)]),
-        StretchClass(id: "legs-deep-recovery", title: "Legs Deep Recovery", subtitle: "Eleven minutes after a hard day",
+        StretchClass(id: "legs-deep-recovery", title: "Legs Deep Recovery", subtitle: "Let go after a hard day",
                      category: .recovery, difficulty: 3, focus: .legs, props: [.foamRoller],
                      summary: "Long holds for tired legs. Roll your calves and quads first if you have a foam roller.",
                      steps: [.init("quad-stretch", 90), .init("half-split", 120), .init("pigeon", 120), .init("standing-fold", 90),
@@ -151,13 +151,13 @@ extension Catalog {
                      isNew: true),
 
         // Relax and sleep
-        StretchClass(id: "bedtime", title: "Bedtime Stretch", subtitle: "Six quiet minutes before sleep",
+        StretchClass(id: "bedtime", title: "Bedtime Stretch", subtitle: "Quiet holds before sleep",
                      category: .relax, difficulty: 1, focus: .back, props: [.pillow],
                      summary: "Slow floor stretches to tell your body the day is done. Do them on your bed if you like.",
                      steps: [.init("child-pose", 75), .init("knees-to-chest", 60), .init("supine-twist", 75), .init("figure-four", 75),
                              .init("butterfly", 60)],
                      isFree: true),
-        StretchClass(id: "deep-relax", title: "Deep Relax", subtitle: "Ten minutes, long and slow",
+        StretchClass(id: "deep-relax", title: "Deep Relax", subtitle: "Long and slow",
                      category: .relax, difficulty: 2, focus: .fullBody, props: [.pillow],
                      summary: "Two-minute holds and long breaths. Turn the lights down.",
                      steps: [.init("forward-fold", 90), .init("butterfly", 90), .init("child-pose", 120), .init("supine-twist", 120),
