@@ -25,7 +25,10 @@ struct ProgramCard: View {
                         .padding(.top, Theme.Spacing.md)
                 }
             }
-            .overlay(alignment: .topTrailing) { status.padding(Theme.Spacing.sm) }
+            .overlay(alignment: .topTrailing) {
+                // Kept small at large text sizes so it never covers Mira's face.
+                status.padding(Theme.Spacing.sm).dynamicTypeSize(...Theme.denseTypeLimit)
+            }
             .clipShape(.rect(cornerRadius: Theme.Radius.card))
             .contentShape(.rect(cornerRadius: Theme.Radius.card))
         }
@@ -52,9 +55,13 @@ struct ProgramCard: View {
             Label(isLocked ? "Unlock" : (isDone ? "Practise again" : "Start"), systemImage: isLocked ? "lock.fill" : "play.fill")
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.onAccent)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .padding(.horizontal, Theme.Spacing.md)
                 .frame(maxWidth: .infinity)
-                .frame(height: Theme.Size.cardButton)
+                .frame(minHeight: Theme.Size.cardButton)
                 .background(Theme.accent, in: .capsule)
+                .dynamicTypeSize(...Theme.denseTypeLimit)
                 .padding(.top, Theme.Spacing.xs)
         }
         .padding(Theme.Spacing.md)

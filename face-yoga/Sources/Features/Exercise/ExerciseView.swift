@@ -19,6 +19,10 @@ struct ExerciseView: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                     ProgramSection(title: "\(model.profile.possessive)\nPersonal Program", days: days, doneIDs: doneIDs,
                                    isLocked: isLocked, onOpen: open)
+                    // The reference floats this over the list, where it covers section titles; here
+                    // it sits in the flow under the programme so nothing is ever hidden.
+                    IntroBanner { path.append(ArticlesConfig.intro) }
+                        .padding(.horizontal, Theme.Spacing.gutter)
                     section("Target Area Exercise") {
                         row {
                             ForEach(CatalogConfig.targetAreas) { course in
@@ -90,11 +94,6 @@ struct ExerciseView: View {
             }
             .scrollIndicators(.hidden)
             .topWash()
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                IntroBanner { path.append(ArticlesConfig.intro) }
-                    .padding(.horizontal, Theme.Spacing.gutter)
-                    .padding(.bottom, Theme.Spacing.xs)
-            }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Workout.self) { WorkoutDetailView(workout: $0) }
             .navigationDestination(for: Course.self) { CourseDetailView(course: $0) }

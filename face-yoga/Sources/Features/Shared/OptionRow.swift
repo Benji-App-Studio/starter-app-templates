@@ -16,7 +16,7 @@ struct OptionRow: View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
                 if let art = option.art {
-                    Image(art)
+                    Image(decorative: art)
                         .resizable()
                         .scaledToFill()
                         .frame(width: leadingSize, height: leadingSize)

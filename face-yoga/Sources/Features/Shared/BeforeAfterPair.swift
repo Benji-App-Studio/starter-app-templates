@@ -46,10 +46,10 @@ struct BeforeAfterPair: View {
             Color.clear
                 .frame(maxWidth: .infinity)
                 .frame(height: height)
-                .overlay(alignment: .top) { Image(art).resizable().scaledToFill() }
+                .overlay(alignment: .top) { Image(decorative: art).resizable().scaledToFill() }
                 .clipped()
         } else {
-            Image(art)
+            Image(decorative: art)
                 .resizable()
                 .aspectRatio(4 / 5, contentMode: .fit)
         }

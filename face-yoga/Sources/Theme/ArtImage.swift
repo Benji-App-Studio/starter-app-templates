@@ -6,10 +6,16 @@ struct ArtImage: View {
     var label: String?
 
     var body: some View {
-        Image(name)
-            .resizable()
-            .scaledToFit()
-            .accessibilityHidden(label == nil)
-            .accessibilityLabel(label ?? "")
+        if let label {
+            Image(name)
+                .resizable()
+                .scaledToFit()
+                .accessibilityLabel(label)
+        } else {
+            Image(decorative: name)
+                .resizable()
+                .scaledToFit()
+                .accessibilityHidden(true)
+        }
     }
 }

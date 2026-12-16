@@ -3,6 +3,7 @@ import SwiftUI
 /// "Exercise" on Today: the minutes trained that day, the routines done and the areas they
 /// covered, or a nudge to start one.
 struct ExerciseDayCard: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let sessions: [WorkoutSession]
     let isToday: Bool
     let onStart: () -> Void
@@ -35,13 +36,20 @@ struct ExerciseDayCard: View {
                         HStack(spacing: Theme.Spacing.sm) {
                             let workout = CatalogConfig.workout(id: session.workoutID)
                             ArtCircle(name: workout?.art ?? Art.miraFront, size: Theme.Size.iconWell, tint: workout?.tint ?? .peach)
-                            Text(session.title)
-                                .font(Theme.Typeface.callout)
-                                .foregroundStyle(Theme.ink)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            Text(TrainingStats.clock(session.seconds))
-                                .font(Theme.Typeface.caption.monospacedDigit())
-                                .foregroundStyle(Theme.muted)
+                            // The time goes under the name at large text sizes, so the name never
+                            // breaks inside a word.
+                            let layout = typeSize.isAccessibilitySize
+                                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+                                : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+                            layout {
+                                Text(session.title)
+                                    .font(Theme.Typeface.callout)
+                                    .foregroundStyle(Theme.ink)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                Text(TrainingStats.clock(session.seconds))
+                                    .font(Theme.Typeface.caption.monospacedDigit())
+                                    .foregroundStyle(Theme.muted)
+                            }
                         }
                         .accessibilityElement(children: .combine)
                     }

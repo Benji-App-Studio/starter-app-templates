@@ -36,7 +36,7 @@ struct NotificationStep: View {
 
     private func polaroid(_ art: String, _ label: String, angle: Double) -> some View {
         VStack(spacing: Theme.Spacing.xs) {
-            Image(art)
+            Image(decorative: art)
                 .resizable()
                 .aspectRatio(4 / 5, contentMode: .fit)
                 .clipShape(.rect(cornerRadius: Theme.Radius.small))

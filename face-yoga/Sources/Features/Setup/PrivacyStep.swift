@@ -36,7 +36,7 @@ struct PrivacyStep: View {
                                     let item = orbit[index]
                                     let radians = (item.angle + turn * (item.ring < 1 ? -1 : 1)) * .pi / 180
                                     let radius = side * (item.ring < 1 ? Self.inner : Self.outer)
-                                    Image(item.art)
+                                    Image(decorative: item.art)
                                         .resizable()
                                         .scaledToFill()
                                         .frame(width: side * Self.portrait, height: side * Self.portrait)

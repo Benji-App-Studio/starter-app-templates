@@ -7,7 +7,7 @@ struct BadgeMedal: View {
 
     var body: some View {
         if let medal = badge.medal {
-            Image(medal)
+            Image(decorative: medal)
                 .resizable()
                 .scaledToFit()
                 .saturation(isEarned ? 1 : 0)

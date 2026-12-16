@@ -12,7 +12,7 @@ struct IconWell: View {
     var body: some View {
         Group {
             if let art {
-                Image(art)
+                Image(decorative: art)
                     .resizable()
                     .scaledToFit()
                     .padding(size * Theme.Size.iconInset)

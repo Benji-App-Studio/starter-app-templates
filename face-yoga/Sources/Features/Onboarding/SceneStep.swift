@@ -15,7 +15,7 @@ struct SceneStep: View {
         ZStack {
             Theme.camera
                 .overlay {
-                    Image(art)
+                    Image(decorative: art)
                         .resizable()
                         .scaledToFill()
                         .accessibilityHidden(true)
