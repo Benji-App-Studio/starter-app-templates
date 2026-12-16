@@ -60,14 +60,14 @@ struct TaskEditorView: View {
             .animation(Motion.step, value: draft.title.isEmpty)
         }
         .scrollDismissesKeyboard(.immediately)
-        .background(Theme.background)
+        .background(Theme.surface)
         .safeAreaInset(edge: .top, spacing: 0) { header }
         .safeAreaInset(edge: .bottom) {
             PrimaryButton(title: "\(titleWord)Task", fill: color, action: save)
                 .disabled(!draft.canSave)
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.sm)
-                .background(Theme.background)
+                .background(Theme.surface)
         }
         .tint(color)
         .animation(Motion.quick, value: draft.color)
@@ -124,7 +124,7 @@ struct TaskEditorView: View {
         .padding(.trailing, Theme.Spacing.sm)
         .padding(.top, Theme.Spacing.lg)
         .padding(.bottom, Theme.Spacing.xs)
-        .background(Theme.background)
+        .background(Theme.surface)
         .overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
     }
 
