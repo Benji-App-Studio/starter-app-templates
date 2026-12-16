@@ -30,7 +30,7 @@ coach and all art are this template's own. No brand, logo, face or artwork from 
 - **Exercise tab**: "{name}'s Personal Program" with seven day chips and a paging row of day cards
   (the days that match your focus areas come first), Target Area Exercise, Mira's Courses, Gua Sha
   Massage, Most Popular Program, Skincare Courses, Recommended Activities, Recommended Recipes and
-  Beauty Tips, plus a "What Is Face Yoga?" banner above the tab bar.
+  Beauty Tips, with a "What Is Face Yoga?" banner under the programme.
 - **Routine and course pages**: About (opens on tap), Benefits, the moves or the lessons, focus
   areas, and Start Training.
 - **Exercise player**: Mira's picture for the move, a 3-2-1 get-ready count, one segment per move,
