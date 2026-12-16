@@ -180,6 +180,8 @@ enum Theme {
         static let challengeHeaderText: CGFloat = 120
         static let tipThumb: CGFloat = 170
         static let tipStripWidth: CGFloat = 140
+        static let tipDoneWidth: CGFloat = 230
+        static let tipDoneHeight: CGFloat = 300
         /// Drinks list columns, shared by the header and the rows.
         static let sizeColumn: CGFloat = 64
         static let hydrationColumn: CGFloat = 60

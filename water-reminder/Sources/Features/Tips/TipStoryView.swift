@@ -75,7 +75,7 @@ struct TipStoryView: View {
                 .font(Theme.Typeface.display)
                 .foregroundStyle(ink)
             TipCard(tip: tip, isRead: true)
-                .frame(width: 230, height: 300)
+                .frame(width: Theme.Size.tipDoneWidth, height: Theme.Size.tipDoneHeight)
                 .overlay(alignment: .bottomTrailing) {
                     Image("trophy")
                         .resizable()
@@ -85,7 +85,17 @@ struct TipStoryView: View {
                         .accessibilityHidden(true)
                 }
             Spacer()
-            PillButton(title: "DONE", tint: ink, foreground: .white) { dismiss() }
+            ShareLink(item: "\(tip.title): a hydration tip from \(AppConfig.name).") {
+                Label("TELL FRIENDS", systemImage: "hands.clap.fill")
+                    .font(Theme.Typeface.buttonLarge)
+                    .tracking(0.6)
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, Theme.Spacing.xl)
+                    .frame(minWidth: Theme.Size.pillWidth + Theme.Spacing.section, minHeight: Theme.Size.pillButtonLarge)
+                    .background(ink, in: .capsule)
+            }
+            .buttonStyle(PressStyle())
+            TextAction(title: "DONE", color: ink.opacity(0.7)) { dismiss() }
         }
         .frame(maxWidth: .infinity)
         .padding(.bottom, Theme.Spacing.md)
