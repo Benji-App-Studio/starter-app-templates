@@ -88,7 +88,11 @@ enum Theme {
         static let areaFace: CGFloat = 190
         static let targetCircle: CGFloat = 76
         static let dayChip: CGFloat = 40
-        static let programCard: CGFloat = 400
+        static let programCard: CGFloat = 420
+        /// The height of the pose at the top of a programme card.
+        static let programArt: CGFloat = 250
+        /// The Start button inside a card.
+        static let cardButton: CGFloat = 48
         static let courseCard: CGFloat = 150
         static let recipeCard: CGFloat = 150
         static let tipCard: CGFloat = 260
