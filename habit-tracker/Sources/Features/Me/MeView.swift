@@ -55,26 +55,30 @@ struct MeView: View {
             Image("dot-proud")
                 .resizable()
                 .scaledToFit()
+                .padding(Theme.Spacing.xxs)
                 .frame(width: Theme.Size.avatar, height: Theme.Size.avatar)
                 .background(Theme.surface, in: .circle)
+                .overlay(Circle().stroke(model.entitled ? Theme.gold : Theme.track, lineWidth: Theme.Line.selection))
                 .overlay(alignment: .top) {
                     Image(systemName: "crown.fill")
-                        .font(Theme.Typeface.caption)
+                        .font(Theme.Typeface.bodyStrong)
                         .foregroundStyle(model.entitled ? Theme.gold : Theme.muted)
-                        .offset(y: -Theme.Spacing.sm)
+                        .alignmentGuide(.top) { $0[VerticalAlignment.center] }
                 }
+                .padding(.top, Theme.Spacing.xs)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            VStack(alignment: .leading, spacing: 0) {
                 Button {
                     name = model.profileName
                     naming = true
                 } label: {
                     HStack(spacing: Theme.Spacing.xs) {
                         Text(model.profileName.isEmpty ? "No Name" : model.profileName)
-                            .font(Theme.Typeface.heading)
+                            .font(Theme.Typeface.title)
                             .foregroundStyle(Theme.ink)
                             .lineLimit(1)
-                        Image(systemName: "pencil").font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
+                            .minimumScaleFactor(0.7)
+                        Image(systemName: "pencil").font(Theme.Typeface.bodyStrong).foregroundStyle(Theme.secondary)
                     }
                     .frame(minHeight: Theme.Size.tapTarget)
                     .contentShape(.rect)
@@ -85,18 +89,26 @@ struct MeView: View {
                 Button {
                     if !model.entitled { model.paywallRequest = true }
                 } label: {
-                    Text(model.entitled ? "Premium Member" : "Free plan · Upgrade")
-                        .font(Theme.Typeface.micro)
+                    Label(model.entitled ? "Premium Member" : "Free plan · Upgrade", systemImage: model.entitled ? "diamond.fill" : "sparkles")
+                        .font(Theme.Typeface.captionStrong)
                         .foregroundStyle(model.entitled ? Theme.gold : Theme.accent)
-                        .padding(.horizontal, Theme.Spacing.xs)
+                        .padding(.horizontal, model.entitled ? 0 : Theme.Spacing.xs)
                         .padding(.vertical, Theme.Spacing.xxs)
-                        .background(Theme.surface, in: .capsule)
+                        .background(model.entitled ? .clear : Theme.surface, in: .capsule)
                 }
                 .buttonStyle(PressStyle())
                 .disabled(model.entitled)
             }
             Spacer(minLength: 0)
-            CircleIconButton(symbol: "gearshape.fill", label: "Settings") { path.append(.settings) }
+            Button { path.append(.settings) } label: {
+                Image(systemName: "gearshape")
+                    .font(.system(size: Theme.Size.tabIcon + Theme.Spacing.xxs, weight: .medium))
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityLabel("Settings")
         }
         .padding(.top, Theme.Spacing.lg)
         .padding(.bottom, Theme.Spacing.xs)
