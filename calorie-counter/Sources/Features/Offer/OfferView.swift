@@ -16,17 +16,18 @@ struct OfferView: View {
             let remaining = model.offerRemaining(at: timeline.date)
             ScrollView {
                 VStack(spacing: Theme.Spacing.lg) {
-                    Art("berry-gift", height: 180).breathing()
-                        .padding(.top, Theme.Spacing.lg)
+                    Art("berry-gift", height: 120).breathing()
+                        .padding(.top, Theme.Spacing.xl)
                     VStack(spacing: Theme.Spacing.xs) {
                         Text("Congratulations!")
                             .font(Theme.Typeface.hero)
                             .foregroundStyle(Theme.ink)
+                            .accessibilityAddTraits(.isHeader)
                         Text(remaining == nil
                              ? "This offer has run out, but every plan still starts with your full program."
-                             : "You unlocked \(discount)% off your first year.")
-                            .font(Theme.Typeface.body)
-                            .foregroundStyle(Theme.body)
+                             : "You have unlocked \(discount)% off! Don't miss this opportunity.")
+                            .font(Theme.Typeface.lead)
+                            .foregroundStyle(Theme.muted)
                             .multilineTextAlignment(.center)
                     }
                     offerCard(remaining: remaining)
@@ -50,68 +51,67 @@ struct OfferView: View {
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.xs)
-                .background(Theme.lilac)
+                .background(Theme.paper)
             }
         }
-        .background(Theme.lilac.ignoresSafeArea())
-        .overlay(alignment: .topTrailing) {
+        .background(Theme.paper.ignoresSafeArea())
+        .overlay { Confetti() }
+        .overlay(alignment: .topLeading) {
             Button { if let onClose { onClose() } else { model.funnel = .notifications } } label: {
                 Image(systemName: "xmark")
-                    .font(.body.weight(.semibold))
+                    .font(.title3.weight(.light))
                     .frame(width: Theme.Size.target, height: Theme.Size.target)
                     .contentShape(.rect)
             }
             .buttonStyle(PressStyle())
-            .foregroundStyle(Theme.muted)
+            .foregroundStyle(Theme.ink)
             .accessibilityLabel("Close")
-            .padding(.trailing, Theme.Spacing.xs)
+            .padding(.leading, Theme.Spacing.xs)
         }
         .onAppear { model.startOfferIfNeeded() }
         .noticeAlert($notice)
     }
 
+    /// The card: a sky band with the countdown, a navy price pill sitting on the band's curve, and a
+    /// "-75%" sash across the corner.
     private func offerCard(remaining: TimeInterval?) -> some View {
         let offer = store.plan(.offer)
-        let yearly = store.plan(.yearly)
-        return VStack(spacing: Theme.Spacing.md) {
-            Text("Special Offer")
-                .font(Theme.Typeface.lead.weight(.bold))
-                .foregroundStyle(Theme.ink)
-            if let remaining {
-                OfferCountdown(remaining: remaining)
-            }
-            VStack(spacing: Theme.Spacing.xxs) {
-                if let yearly {
-                    Text(yearly.displayPrice)
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.muted)
-                        .strikethrough()
-                        .accessibilityLabel("Was \(yearly.displayPrice)")
-                }
-                Text(offer.map { "\($0.displayPricePerMonth) / month" } ?? " ")
-                    .font(Theme.Typeface.number)
+        return VStack(spacing: 0) {
+            VStack(spacing: Theme.Spacing.md) {
+                Text("Special Offer")
+                    .font(Theme.Typeface.displaySmall)
                     .foregroundStyle(Theme.ink)
-                Text(offer.map { "12 months for \($0.displayPrice)" } ?? " ")
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.body)
+                if let remaining {
+                    OfferCountdown(remaining: remaining)
+                }
             }
-            .redacted(reason: offer == nil ? .placeholder : [])
-            .padding(.vertical, Theme.Spacing.sm)
+            .padding(.top, Theme.Spacing.lg)
+            .padding(.bottom, Theme.Spacing.xxl + Theme.Spacing.md)
             .frame(maxWidth: .infinity)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.field))
+            .background(Theme.skyTint, in: ArcBand())
+            VStack(spacing: 2) {
+                HStack(alignment: .firstTextBaseline, spacing: 2) {
+                    Text(offer?.displayPricePerMonth ?? "$0.00")
+                        .font(.system(.title, design: .rounded).weight(.bold))
+                    Text("/month")
+                        .font(Theme.Typeface.callout.weight(.semibold))
+                }
+                Text(offer.map { "12 months for \($0.displayPrice)" } ?? "12 months")
+                    .font(Theme.Typeface.footnote)
+                    .opacity(0.75)
+            }
+            .foregroundStyle(Theme.onButton)
+            .padding(.horizontal, Theme.Spacing.lg)
+            .padding(.vertical, Theme.Spacing.sm)
+            .background(Theme.button, in: .rect(cornerRadius: Theme.Radius.tile))
+            .redacted(reason: offer == nil ? .placeholder : [])
+            .padding(.top, -(Theme.Spacing.xxl))
+            .padding(.bottom, Theme.Spacing.lg)
         }
-        .padding(Theme.Spacing.md)
-        .padding(.top, Theme.Spacing.xs)
-        .background(Theme.peach, in: .rect(cornerRadius: Theme.Radius.card))
-        .overlay(alignment: .topTrailing) {
-            Text("-\(discount)%")
-                .font(Theme.Typeface.headline)
-                .foregroundStyle(.white)
-                .padding(.horizontal, Theme.Spacing.sm)
-                .padding(.vertical, Theme.Spacing.xxs)
-                .background(Theme.accent, in: .capsule)
-                .offset(x: -Theme.Spacing.sm, y: -Theme.Spacing.sm)
-        }
+        .background(Theme.surface)
+        .overlay(alignment: .topLeading) { CornerRibbon(text: "-\(discount)%") }
+        .clipShape(.rect(cornerRadius: Theme.Radius.card))
+        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card).strokeBorder(Theme.hairline))
         .opacity(remaining == nil ? 0.6 : 1)
     }
 }

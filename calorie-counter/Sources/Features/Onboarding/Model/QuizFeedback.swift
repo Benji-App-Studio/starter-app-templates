@@ -9,4 +9,7 @@ struct QuizFeedback: Identifiable {
     var when: (QuizAnswers) -> Bool = { _ in true }
 
     var id: String { title }
+
+    /// The small corner badge: a tick when the plan changed, a plus when something was added to it.
+    var badge: String { title.hasPrefix("Added") ? "plus" : "checkmark" }
 }

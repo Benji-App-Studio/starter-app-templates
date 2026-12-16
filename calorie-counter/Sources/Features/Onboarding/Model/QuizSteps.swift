@@ -13,8 +13,8 @@ enum QuizSteps {
     private static let profile: [QuizStep] = [
         QuizStep("welcome", nil, .welcome),
         QuizStep("carousel", nil, .carousel),
-        QuizStep("name", .profile, .name),
-        QuizStep("goal", .profile, .choice(QuizQuestion(
+        QuizStep("name", nil, .name),
+        QuizStep("goal", nil, .choice(QuizQuestion(
             id: "goal",
             lead: { "Hello \($0.displayName)!" },
             title: { _ in "So, what brings you here?" },
@@ -24,7 +24,7 @@ enum QuizSteps {
             id: "heard",
             title: { _ in "How did you hear about \(app)?" },
             options: { _ in QuizOption.list("Instagram / Facebook", "TikTok", "YouTube", "App Store", "Friends / Family",
-                                  "Influencer", "Online search", "Ad in another app", "Health professional", "Other") }
+                                  "Influencer", "Online search (Google, etc.)", "Ad in another app", "Doctors / Health professionals", "Other") }
         ))),
         QuizStep("reasons", .profile, .choice(QuizQuestion(
             id: "reasons", layout: .multi,
@@ -47,12 +47,12 @@ enum QuizSteps {
         QuizStep("gender", .profile, .choice(QuizQuestion(
             id: "gender", layout: .pills,
             title: { _ in "What is your gender?" },
-            options: { _ in [QuizOption("female", "Female"), QuizOption("male", "Male"),
+            options: { _ in [QuizOption("male", "Male"), QuizOption("female", "Female"),
                              QuizOption("nonbinary", "Non-binary"), QuizOption("private", "Prefer not to say")] }
         ))),
         QuizStep("body", .profile, .body),
         QuizStep("target", .profile, .target, include: { $0.goal.asksTargetWeight }),
-        QuizStep("dietChart", .profile, .dietChart),
+        QuizStep("dietChart", nil, .dietChart),
         QuizStep("event", .profile, .choice(QuizQuestion(
             id: "event",
             lead: { _ in "Something to look forward to can be a big motivator." },
@@ -88,7 +88,7 @@ enum QuizSteps {
         QuizStep("conditions", .profile, .choice(QuizQuestion(
             id: "conditions", layout: .multi,
             title: { _ in "Have you ever had any of the following conditions?" },
-            options: { _ in QuizOption.list("High blood pressure", "Diabetes", "Depression", "An eating disorder", "Other")
+            options: { _ in QuizOption.list("Hypertension or high blood pressure", "Diabetes", "Depression", "Eating disorders (anorexia, bulimia)", "Other")
                 + [QuizOption("none", "None")] },
             exclusive: "none"
         ))),
@@ -189,7 +189,7 @@ enum QuizSteps {
             id: "pastMethods", layout: .multi,
             title: { _ in "The last time you tried, what did you do?" },
             options: { _ in QuizOption.list("Eat balanced", "Intermittent fasting", "Calorie counting", "Gym", "Nutritionist",
-                                  "Restrictive dieting", "Another app", "Other") }
+                                  "Restrictive dieting", "Weight-loss surgery", "Weight loss app", "Other") }
         )), include: { $0["tried"] == "yes" }),
         QuizStep("lastAttempt", .environment, .choice(QuizQuestion(
             id: "lastAttempt",

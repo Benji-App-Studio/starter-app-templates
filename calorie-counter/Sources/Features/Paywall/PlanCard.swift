@@ -14,22 +14,22 @@ struct PlanCard: View {
             HStack(alignment: .center, spacing: Theme.Spacing.sm) {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(plan.title)
-                        .font(Theme.Typeface.headline)
+                        .font(Theme.Typeface.planName)
                     if plan.months > 1 {
                         Text("\(plan.months) mo · \(plan.displayPrice)")
-                            .font(Theme.Typeface.callout)
+                            .font(Theme.Typeface.body)
                     }
                 }
                 Spacer(minLength: Theme.Spacing.xs)
                 Text(plan.months > 1 ? "\(plan.displayPricePerMonth) / mo" : "\(plan.displayPrice) / mo")
-                    .font(Theme.Typeface.headline)
+                    .font(Theme.Typeface.planName.weight(.bold))
             }
             .foregroundStyle(isSelected ? Theme.ink : Theme.muted)
             .redacted(reason: isLoading ? .placeholder : [])
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.top, badge == nil ? Theme.Spacing.md : Theme.Spacing.lg)
             .padding(.bottom, Theme.Spacing.md)
-            .frame(maxWidth: .infinity, minHeight: 84)
+            .frame(maxWidth: .infinity, minHeight: plan.months > 1 ? 80 : 56)
             .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.Radius.card)
@@ -38,7 +38,7 @@ struct PlanCard: View {
             .overlay(alignment: .topLeading) {
                 if let badge {
                     Text(badge)
-                        .font(Theme.Typeface.caption.weight(.bold))
+                        .font(Theme.Typeface.footnote.weight(.bold))
                         .foregroundStyle(.white)
                         .padding(.horizontal, Theme.Spacing.sm)
                         .padding(.vertical, Theme.Spacing.xxs)

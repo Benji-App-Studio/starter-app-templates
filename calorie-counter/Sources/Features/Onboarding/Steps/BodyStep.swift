@@ -20,33 +20,72 @@ struct BodyStep: View {
 
     var body: some View {
         QuizPage(section: context.step.section, progress: context.progress, anchorsToBottom: true) {
-            QuizHeading(title: "How old are you?")
-            MeasureField(label: "Age", text: $age, unit: "years", isAnswered: stage > 0, section: section, focus: $ageFocus, keyboard: .numberPad)
+            group("How old are you?") {
+                MeasureField(label: "Age", text: $age, unit: "years", isAnswered: stage > 0, section: section,
+                             focus: $ageFocus, keyboard: .numberPad)
+            }
             if stage >= 1 {
-                HStack {
-                    QuizHeading(title: "What is your height?")
-                    UnitToggle(options: ["cm", "ft"], selection: $imperial, section: section)
-                }
-                .transition(.opacity)
-                if imperial == 1 {
-                    HStack(spacing: Theme.Spacing.xs) {
-                        MeasureField(label: "Feet", text: $feet, unit: "ft", isAnswered: stage > 1, section: section, focus: $heightFocus)
-                        MeasureField(label: "Inches", text: $inches, unit: "in", isAnswered: stage > 1, section: section, focus: $inchFocus)
+                group("What is your height?") {
+                    if imperial == 1 {
+                        HStack(spacing: Theme.Spacing.xs) {
+                            MeasureField(label: "Feet", text: $feet, unit: "ft", isAnswered: stage > 1, section: section,
+                                         focus: $heightFocus, keyboard: .numberPad, onUnit: switchUnits)
+                            MeasureField(label: "Inches", text: $inches, unit: "in", isAnswered: stage > 1, section: section,
+                                         focus: $inchFocus, keyboard: .numberPad)
+                        }
+                    } else {
+                        MeasureField(label: "Height", text: $heightCm, unit: "cm", isAnswered: stage > 1, section: section,
+                                     focus: $heightFocus, keyboard: .numberPad, onUnit: switchUnits)
                     }
-                } else {
-                    MeasureField(label: "Height", text: $heightCm, unit: "cm", isAnswered: stage > 1, section: section, focus: $heightFocus)
                 }
+                .padding(.top, Theme.Spacing.lg)
+                .transition(.opacity)
             }
             if stage >= 2 {
-                QuizHeading(title: "What is your current weight?")
-                    .transition(.opacity)
-                MeasureField(label: "Weight", text: $weight, unit: imperial == 1 ? "lb" : "kg", section: section, focus: $weightFocus)
+                group("What is your current weight?") {
+                    MeasureField(label: "Weight", text: $weight, unit: imperial == 1 ? "lb" : "kg", section: section,
+                                 focus: $weightFocus, onUnit: switchUnits)
+                }
+                .padding(.top, Theme.Spacing.lg)
+                .transition(.opacity)
             }
         } bar: {
-            BottomActionBar(title: "Next", isEnabled: isValid, onBack: back, onPrimary: next)
+            BottomActionBar(title: "Next", isEnabled: isValid, onBack: back, onPrimary: next, docked: typing)
         }
         .animation(Motion.step, value: stage)
         .onAppear(perform: load)
+    }
+
+    private var typing: Bool { ageFocus || heightFocus || inchFocus || weightFocus }
+
+    /// A question and its field, close together; the groups themselves sit further apart.
+    private func group(_ title: String, @ViewBuilder field: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            QuizHeading(title: title)
+            field()
+        }
+    }
+
+    /// Converts what is typed so far, so switching units never loses an answer.
+    private func switchUnits() {
+        if imperial == 0 {
+            if let cm = Double(heightCm) {
+                let total = Int((cm / 2.54).rounded())
+                feet = String(total / 12)
+                inches = String(total % 12)
+            }
+            if let kg = Double(weight.replacingOccurrences(of: ",", with: ".")) {
+                weight = String(Int((kg * Units.poundsPerKilo).rounded()))
+            }
+            imperial = 1
+        } else {
+            let totalInches = (Double(feet) ?? 0) * 12 + (Double(inches) ?? 0)
+            if totalInches > 0 { heightCm = String(Int((totalInches * 2.54).rounded())) }
+            if let lb = Double(weight.replacingOccurrences(of: ",", with: ".")) {
+                weight = (lb / Units.poundsPerKilo).formatted(.number.precision(.fractionLength(0...1)))
+            }
+            imperial = 0
+        }
     }
 
     private var ageValue: Int? { Int(age).flatMap { (13...100).contains($0) ? $0 : nil } }

@@ -1,104 +1,137 @@
 import SwiftUI
 
-/// Three pages after the funnel: the daily goal with its macros, then two tips on how logging works.
+/// Three beats on one scene after the funnel: the daily goal on an empty ring, then the ring filling
+/// as three meals tick off, then "Great day!". Only the words and the ring change; the camp stays.
 struct DailyGoalView: View {
     @Environment(AppModel.self) private var model
-    @State private var page = 0
+    @State private var step = 0
     @State private var revealed = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    var body: some View {
-        VStack(spacing: 0) {
-            TabView(selection: $page) {
-                goalPage.tag(0)
-                tipPage(art: "food-banana", title: "Log what you eat",
-                        body: "Search a food, pick a portion, done. Every meal you log fills your day.").tag(1)
-                tipPage(art: "spot-carrot-rice", title: "Fill your circle",
-                        body: "Aim to close your ring by evening without going far past it. Berry cheers each meal.").tag(2)
-            }
-            .tabViewStyle(.page(indexDisplayMode: .never))
-            PageDots(count: 3, current: page)
-                .padding(.vertical, Theme.Spacing.sm)
-            Button(page < 2 ? "Next" : "Let's go") {
-                if page < 2 {
-                    withAnimation(Motion.step) { page += 1 }
-                } else {
-                    model.funnel = .firstMeal
-                }
-            }
-            .buttonStyle(.primary)
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.xs)
-        }
-        .background(LinearGradient(colors: [Theme.skyTint, Theme.paper], startPoint: .top, endPoint: .bottom).ignoresSafeArea())
-        .overlay { if page == 0 && revealed { Confetti() } }
-        .task {
-            try? await Task.sleep(for: .milliseconds(300))
-            withAnimation(Motion.ring(reduceMotion: reduceMotion)) { revealed = true }
-        }
-    }
+    private let titles = [
+        "Here's your daily nutritional goal",
+        "Log your foods to reach your daily goal",
+        "It's easy and fun! Just fill your circle",
+    ]
+    @ScaledMetric(relativeTo: .largeTitle) private var ringSize: CGFloat = 132
 
-    private var goalPage: some View {
-        let macros = model.macroTargets
-        return ScrollView {
+    var body: some View {
+        ScrollView {
             VStack(spacing: Theme.Spacing.lg) {
-                Text("Your daily goal")
+                Text(titles[step])
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
                     .padding(.top, Theme.Spacing.xl)
-                ZStack {
-                    Circle().stroke(Theme.track, lineWidth: 14)
-                    Circle()
-                        .trim(from: 0, to: revealed ? 1 : 0)
-                        .stroke(Theme.accent, style: StrokeStyle(lineWidth: 14, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
-                    VStack(spacing: 0) {
-                        Text(model.dailyTarget, format: .number)
-                            .font(Theme.Typeface.bigNumber)
-                            .foregroundStyle(Theme.ink)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.5)
-                        Text("Cal / day")
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.muted)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.5)
+                    .id(step)
+                    .transition(.opacity)
+                    .accessibilityAddTraits(.isHeader)
+                ring
+                if step == 0 {
+                    macros.transition(.opacity)
+                } else {
+                    VStack(spacing: Theme.Spacing.sm) {
+                        foods
+                        if step == 2 {
+                            Text("Great day!")
+                                .font(Theme.Typeface.lead.weight(.semibold))
+                                .foregroundStyle(Theme.leaf)
+                                .transition(.opacity)
+                        }
                     }
+                    .transition(.opacity)
                 }
-                .frame(width: Theme.Size.ring, height: Theme.Size.ring)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(model.dailyTarget) calories a day")
-                MacroRingRow(count: 4) {
-                    MacroRing(label: "Carbs", grams: Int(macros.carbs), color: Theme.carbs, progress: revealed ? 1 : 0)
-                    MacroRing(label: "Protein", grams: Int(macros.protein), color: Theme.protein, progress: revealed ? 1 : 0)
-                    MacroRing(label: "Fat", grams: Int(macros.fat), color: Theme.fat, progress: revealed ? 1 : 0)
-                    MacroRing(label: "Fiber", grams: Int(macros.fiber), color: Theme.fiber, progress: revealed ? 1 : 0)
-                }
-                CampScene()
-                    .frame(height: 160)
-                    .overlay(alignment: .bottomLeading) {
-                        Art("berry-relax", height: 90).padding(.leading, Theme.Spacing.lg)
-                    }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
+            .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 0) {
+                CampScene()
+                    .frame(height: 110)
+                    .overlay(alignment: .bottomLeading) {
+                        Art("berry-relax", height: 84).padding(.leading, Theme.Spacing.lg)
+                    }
+                Button("Next") {
+                    if step < 2 {
+                        withAnimation(reduceMotion ? nil : Motion.step) { step += 1 }
+                    } else {
+                        model.funnel = .firstMeal
+                    }
+                }
+                .buttonStyle(.primary)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.xs)
+                .background(Theme.paper)
+            }
+        }
+        .background(LinearGradient(colors: [Theme.skyTint, Theme.blush, Theme.paper],
+                                   startPoint: .top, endPoint: .bottom).ignoresSafeArea())
+        .overlay { if step == 2 { Confetti() } }
+        .sensoryFeedback(.success, trigger: step == 2)
+        .task {
+            try? await Task.sleep(for: .milliseconds(300))
+            revealed = true
+        }
     }
 
-    private func tipPage(art: String, title: String, body: String) -> some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            Spacer(minLength: Theme.Spacing.xl)
-            Art(art, height: 200)
-            Text(title)
-                .font(Theme.Typeface.display)
-                .foregroundStyle(Theme.ink)
-                .multilineTextAlignment(.center)
-            Text(body)
-                .font(Theme.Typeface.body)
-                .foregroundStyle(Theme.body)
-                .multilineTextAlignment(.center)
-            Spacer(minLength: 0)
+    /// The goal on a white disc. Empty at first; it fills green once the meals are in.
+    private var ring: some View {
+        ZStack {
+            Circle().fill(Theme.surface)
+            Circle().stroke(Theme.mint, lineWidth: 10)
+            Circle()
+                .trim(from: 0, to: step >= 1 ? 1 : 0)
+                .stroke(Theme.leaf, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+                .animation(Motion.ring(reduceMotion: reduceMotion), value: step)
+            VStack(spacing: 0) {
+                Text(model.dailyTarget, format: .number)
+                    .font(Theme.Typeface.bigNumber)
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                Text("Calorie goal")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.muted)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+            }
+            .padding(Theme.Spacing.md)
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
+        .frame(width: min(ringSize, 220), height: min(ringSize, 220))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Calorie goal, \(model.dailyTarget) a day")
+    }
+
+    private var macros: some View {
+        let macros = model.macroTargets
+        return MacroRingRow(count: 4) {
+            MacroRing(label: "Fat", grams: Int(macros.fat), color: Theme.fat, progress: revealed ? 1 : 0)
+            MacroRing(label: "Protein", grams: Int(macros.protein), color: Theme.protein, progress: revealed ? 1 : 0)
+            MacroRing(label: "Carbs", grams: Int(macros.carbs), color: Theme.carbs, progress: revealed ? 1 : 0)
+            MacroRing(label: "Fiber", grams: Int(macros.fiber), color: Theme.fiber, progress: revealed ? 1 : 0)
+        }
+        .animation(Motion.ring(reduceMotion: reduceMotion), value: revealed)
+    }
+
+    /// Three meals in round tiles, each with a green tick, standing for a logged day.
+    private var foods: some View {
+        HStack(spacing: Theme.Spacing.md) {
+            ForEach(["food-banana", "spot-water-salad", "food-burger"], id: \.self) { art in
+                Art(art, height: 40)
+                    .frame(width: 64, height: 64)
+                    .background(Theme.surface, in: .circle)
+                    .overlay(alignment: .topTrailing) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.title3)
+                            .foregroundStyle(.white, Theme.tick)
+                            .offset(x: 4, y: -4)
+                    }
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Three meals logged")
     }
 }

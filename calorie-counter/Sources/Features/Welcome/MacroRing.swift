@@ -7,7 +7,7 @@ struct MacroRing: View {
     let color: Color
     var progress: Double = 1
     /// Grows with the text size, up to a size where two rings still fit side by side.
-    @ScaledMetric(relativeTo: .caption) private var ring: CGFloat = 60
+    @ScaledMetric(relativeTo: .caption) private var ring: CGFloat = 54
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xs) {
@@ -17,7 +17,7 @@ struct MacroRing: View {
                     .trim(from: 0, to: progress)
                     .stroke(color, style: StrokeStyle(lineWidth: 6, lineCap: .round))
                     .rotationEffect(.degrees(-90))
-                Text("\(grams) g")
+                Text("\(grams)g")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.ink)
                     .minimumScaleFactor(0.7)

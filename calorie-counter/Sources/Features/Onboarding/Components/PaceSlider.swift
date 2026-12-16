@@ -1,47 +1,79 @@
 import SwiftUI
 
-/// A three-stop slider: slowly but surely, in the middle, as fast as possible.
+/// A three-stop pace slider on a thick track: the chosen stop and every slower one take the section
+/// colour, faster ones stay muted. Drag or tap anywhere on the track; VoiceOver gets a real slider.
 struct PaceSlider: View {
     @Binding var value: Double
     var tint: Color = Theme.accent
 
-    private let stops = [("tortoise.fill", "Slowly but surely"), ("figure.walk", "In the middle"), ("hare.fill", "As fast as possible")]
+    private let stops = [("tortoise", "Slowly but surely"), ("figure.walk", "In the middle"), ("hare", "As fast as possible")]
+    private var index: Int { Int(value.rounded()) }
 
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {
             HStack {
-                ForEach(stops.indices, id: \.self) { index in
-                    Image(systemName: stops[index].0)
+                ForEach(stops.indices, id: \.self) { stop in
+                    Image(systemName: stops[stop].0)
                         .font(.title2)
-                        .foregroundStyle(Int(value) == index ? tint : Theme.muted)
-                        .frame(maxWidth: .infinity, alignment: alignment(index))
+                        .foregroundStyle(stop <= index ? tint : Theme.muted)
+                        .frame(maxWidth: .infinity, alignment: alignment(stop))
                 }
             }
-            .accessibilityHidden(true)
-            Slider(value: $value, in: 0...2, step: 1)
-                .tint(tint)
-                .accessibilityLabel("Pace")
-                .accessibilityValue(stops[Int(value)].1)
+            track
             HStack(alignment: .top) {
-                ForEach(stops.indices, id: \.self) { index in
-                    Text(stops[index].1)
-                        .font(Int(value) == index ? Theme.Typeface.callout.weight(.semibold) : Theme.Typeface.callout)
-                        .foregroundStyle(Int(value) == index ? Theme.ink : Theme.muted)
-                        .multilineTextAlignment(textAlignment(index))
-                        .frame(maxWidth: .infinity, alignment: alignment(index))
+                ForEach(stops.indices, id: \.self) { stop in
+                    Text(stops[stop].1)
+                        .font(stop == index ? Theme.Typeface.body.weight(.semibold) : Theme.Typeface.body)
+                        .foregroundStyle(stop <= index ? Theme.ink : Theme.muted)
+                        .multilineTextAlignment(textAlignment(stop))
+                        .frame(maxWidth: .infinity, alignment: alignment(stop))
                 }
             }
-            .accessibilityHidden(true)
         }
-        .sensoryFeedback(.selection, trigger: value)
-        .animation(Motion.quick, value: value)
+        .accessibilityRepresentation {
+            Slider(value: $value, in: 0...2, step: 1) { Text("Pace") }
+                .accessibilityValue(stops[index].1)
+        }
+        .sensoryFeedback(.selection, trigger: index)
+        .animation(Motion.quick, value: index)
     }
 
-    private func alignment(_ index: Int) -> Alignment {
-        [.leading, .center, .trailing][index]
+    private var track: some View {
+        GeometryReader { proxy in
+            let thumb = Theme.Size.paceThumb
+            let usable = proxy.size.width - thumb
+            let x = usable * CGFloat(index) / 2
+            ZStack(alignment: .leading) {
+                Capsule().fill(Theme.track)
+                    .frame(height: Theme.Size.paceTrack)
+                Capsule().fill(tint.opacity(0.3))
+                    .frame(width: x + thumb, height: Theme.Size.paceTrack)
+                Circle().fill(tint)
+                    .overlay {
+                        HStack(spacing: 3) {
+                            ForEach(0..<3, id: \.self) { _ in
+                                Capsule().fill(.white).frame(width: 2, height: 10)
+                            }
+                        }
+                    }
+                    .frame(width: thumb, height: thumb)
+                    .offset(x: x)
+            }
+            .frame(maxHeight: .infinity)
+            .contentShape(.rect)
+            .gesture(DragGesture(minimumDistance: 0).onChanged { drag in
+                let raw = (drag.location.x - thumb / 2) / max(usable, 1) * 2
+                value = Double(min(max(Int(raw.rounded()), 0), 2))
+            })
+        }
+        .frame(height: Theme.Size.target)
     }
 
-    private func textAlignment(_ index: Int) -> TextAlignment {
-        [.leading, .center, .trailing][index]
+    private func alignment(_ stop: Int) -> Alignment {
+        [.leading, .center, .trailing][stop]
+    }
+
+    private func textAlignment(_ stop: Int) -> TextAlignment {
+        [.leading, .center, .trailing][stop]
     }
 }

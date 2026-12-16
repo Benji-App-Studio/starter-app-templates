@@ -18,9 +18,7 @@ struct LoaderStep: View {
             Text("Building your plan…")
                 .font(Theme.Typeface.lead)
                 .foregroundStyle(Theme.ink)
-            ProgressView(value: progress)
-                .tint(Theme.accent)
-                .frame(maxWidth: 220)
+            LoadingBar(progress: progress)
             Spacer()
         }
         .padding(Theme.Spacing.gutter)
