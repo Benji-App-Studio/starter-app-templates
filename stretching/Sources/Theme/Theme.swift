@@ -17,6 +17,8 @@ enum Theme {
     static let secondary = Color(light: 0x5F5167, dark: 0xBCB0C3)
     static let muted = Color(light: 0x8A7E90, dark: 0x8C8093)
     static let hairline = Color(light: 0x2B1B33, dark: 0xF3ECF5).opacity(0.1)
+    /// The border of an answer box or a form field that is not chosen or active.
+    static let outline = Color(light: 0x2B1B33, dark: 0xF3ECF5).opacity(0.18)
     /// Difficulty bolts and points.
     static let bolt = Color(light: 0xC77A12, dark: 0xF2B54A)
     /// A finished day, a saved class.
@@ -52,7 +54,9 @@ enum Theme {
     enum Radius {
         static let control: CGFloat = 14
         static let card: CGFloat = 22
-        static let bubble: CGFloat = 20
+        static let bubble: CGFloat = 18
+        /// Answer boxes, form fields and the compact buttons beside them.
+        static let option: CGFloat = 12
     }
 
     enum Size {
@@ -60,12 +64,14 @@ enum Theme {
         static let primaryButton: CGFloat = 54
         static let tapTarget: CGFloat = 44
         static let iconWell: CGFloat = 40
-        static let optionHeight: CGFloat = 56
+        /// An answer box or a form field.
+        static let optionHeight: CGFloat = 50
         static let progressBar: CGFloat = 6
         static let avatar: CGFloat = 36
-        static let chatAvatar: CGFloat = 32
+        static let chatAvatar: CGFloat = 44
         static let dayCircle: CGFloat = 40
-        static let classThumb: CGFloat = 72
+        /// A class picture in a list, a little wider than tall.
+        static let classThumb = CGSize(width: 108, height: 84)
         static let photoTile: CGFloat = 96
         static let poseStage: CGFloat = 300
         static let ring: CGFloat = 92

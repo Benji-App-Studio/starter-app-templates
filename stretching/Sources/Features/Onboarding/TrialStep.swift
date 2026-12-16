@@ -4,7 +4,6 @@ import SwiftUI
 struct TrialStep: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var trialDays: Int {
         store.plans.compactMap(\.trialDays).first ?? PaywallConfig.plans.compactMap(\.trialDays).first ?? 7
@@ -12,51 +11,46 @@ struct TrialStep: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                if !typeSize.isAccessibilitySize {
-                    PoseArt(art: "noa-cheer")
-                        .frame(height: 180)
-                }
+            VStack(spacing: Theme.Spacing.xl) {
                 Text("How your free \(trialDays)-day trial works")
-                    .font(Theme.Typeface.display)
+                    .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
 
-                VStack(alignment: .leading, spacing: 0) {
+                VStack(spacing: Theme.Spacing.xs) {
                     ForEach(Array(PaywallConfig.timeline.enumerated()), id: \.offset) { index, milestone in
-                        HStack(alignment: .top, spacing: Theme.Spacing.md) {
-                            VStack(spacing: 0) {
-                                Image(systemName: milestone.symbol)
-                                    .font(.body.weight(.semibold))
-                                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-                                    .foregroundStyle(Theme.onAccent)
-                                    .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
-                                    .background(Theme.accent, in: .circle)
-                                if index < PaywallConfig.timeline.count - 1 {
-                                    Rectangle()
-                                        .fill(Theme.accent.opacity(0.3))
-                                        .frame(width: 3)
-                                        .frame(minHeight: Theme.Spacing.xl)
-                                }
-                            }
-                            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                                Text(milestone.title)
-                                    .font(Theme.Typeface.headline)
-                                    .foregroundStyle(Theme.ink)
-                                Text(milestone.detail)
-                                    .font(Theme.Typeface.callout)
-                                    .foregroundStyle(Theme.secondary)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                            .padding(.bottom, Theme.Spacing.lg)
+                        VStack(spacing: Theme.Spacing.xs) {
+                            // Today is filled: it is the step you are on. The later ones are outlines.
+                            Image(systemName: milestone.symbol)
+                                .font(.body.weight(.semibold))
+                                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                                .foregroundStyle(index == 0 ? Theme.onAccent : Theme.accent)
+                                .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                                .background(index == 0 ? Theme.accent : Theme.accentSoft, in: .circle)
+                                .padding(.bottom, Theme.Spacing.xxs)
+                                .accessibilityHidden(true)
+                            Text(milestone.title)
+                                .font(Theme.Typeface.headline)
+                                .foregroundStyle(Theme.ink)
+                            Text(milestone.detail)
+                                .font(Theme.Typeface.callout)
+                                .foregroundStyle(Theme.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
+                        .multilineTextAlignment(.center)
+                        .padding(.vertical, Theme.Spacing.lg)
+                        .padding(.horizontal, Theme.Spacing.md)
+                        .frame(maxWidth: .infinity)
+                        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
                         .accessibilityElement(children: .combine)
                     }
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.lg)
+            .padding(.top, Theme.Spacing.section)
+            .padding(.bottom, Theme.Spacing.lg)
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom) {

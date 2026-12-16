@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A class in a list: art, title, length, points and difficulty, then the heart.
+/// A class in a list: its picture, title and subtitle, length and difficulty, then the heart.
 struct ClassRow: View {
     let item: StretchClass
     var showsSchedule = false
@@ -21,16 +21,21 @@ struct ClassRow: View {
             NavigationLink(value: item) {
                 HStack(spacing: Theme.Spacing.sm) {
                     PoseArt(art: item.art, radius: Theme.Radius.control, padding: Theme.Spacing.xxs)
-                        .frame(width: Theme.Size.classThumb, height: Theme.Size.classThumb)
+                        .frame(width: Theme.Size.classThumb.width, height: Theme.Size.classThumb.height)
                         .overlay(alignment: .topTrailing) { LockBadge(isLocked: !model.isUnlocked(item), compact: true) }
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                         Text(item.title)
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.ink)
                             .multilineTextAlignment(.leading)
+                        Text(item.subtitle)
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.secondary)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                         meta {
-                            Text("\(item.minutes) min · \(item.category.title)")
-                                .font(Theme.Typeface.caption)
+                            Text("\(item.minutes) min")
+                                .font(Theme.Typeface.caption.weight(.medium))
                                 .foregroundStyle(Theme.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
                             Bolts(level: item.difficulty)

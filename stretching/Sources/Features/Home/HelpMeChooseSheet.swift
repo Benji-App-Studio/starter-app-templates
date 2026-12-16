@@ -21,7 +21,7 @@ struct HelpMeChooseSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    ProgressBar(value: Double(step) / 3)
+                    ProgressBar(value: Double(step) / 3, height: 4)
                     Group {
                         switch step {
                         case 0: question("How much time do you have?", options: ClassLength.allCases.map { ($0.id, "\($0.title) · \($0.range)") }) { id in
@@ -47,10 +47,12 @@ struct HelpMeChooseSheet: View {
             .navigationTitle("Help me choose")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
                 if step > 0 {
-                    ToolbarItem(placement: .confirmationAction) { Button("Start over") { reset() } }
+                    ToolbarItem(placement: .navigation) {
+                        Button("Back", systemImage: "chevron.left") { back() }
+                    }
                 }
+                ToolbarItem(placement: .confirmationAction) { Button("Close") { dismiss() } }
             }
             .appRoutes()
         }
@@ -58,21 +60,27 @@ struct HelpMeChooseSheet: View {
     }
 
     private func question(_ title: String, options: [(String, String)], pick: @escaping (String) -> Void) -> some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            ChatBubble(text: title, showsAvatar: true)
-            VStack(alignment: .trailing, spacing: Theme.Spacing.xs) {
+        VStack(spacing: Theme.Spacing.xl) {
+            Text(title)
+                .font(Theme.Typeface.title)
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            VStack(spacing: Theme.Spacing.xs) {
                 ForEach(options, id: \.0) { option in
-                    ChoicePill(title: option.1, isSelected: false) { pick(option.0) }
+                    OptionBox(title: option.1, isSelected: false, fillsWidth: true) { pick(option.0) }
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .trailing)
         }
+        .padding(.top, Theme.Spacing.md)
     }
 
     @ViewBuilder private var result: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             if wantsProgram == true, let program = pickedProgram {
-                ChatBubble(text: "Try \(program.title): \(program.dayCount) days, about \(program.averageMinutes) minutes a day.", showsAvatar: true)
+                ChatBubble(text: "Try \(program.title): \(program.dayCount) days, about \(program.averageMinutes) minutes a day.")
                 NavigationLink(value: program) {
                     HStack(spacing: Theme.Spacing.md) {
                         PoseArt(art: program.art, radius: Theme.Radius.control, padding: Theme.Spacing.xs)
@@ -87,7 +95,7 @@ struct HelpMeChooseSheet: View {
                 }
                 .buttonStyle(PressStyle())
             } else if let item = pickedClass {
-                ChatBubble(text: "\(item.title) fits: \(item.minutes) minutes for your \(item.focus.title.lowercased()).", showsAvatar: true)
+                ChatBubble(text: "\(item.title) fits: \(item.minutes) minutes for your \(item.focus.title.lowercased()).")
                 ClassRow(item: item)
                     .card(padding: Theme.Spacing.sm)
                 Text("Tap the class to see its poses and start.")
@@ -118,9 +126,14 @@ struct HelpMeChooseSheet: View {
         Catalog.programs.first { $0.focus == area && !$0.isChallenge } ?? model.recommendedProgram
     }
 
-    private func reset() {
-        length = nil
-        area = nil
-        wantsProgram = nil
+    /// Back undoes the last answer, one question at a time.
+    private func back() {
+        if wantsProgram != nil {
+            wantsProgram = nil
+        } else if area != nil {
+            area = nil
+        } else {
+            length = nil
+        }
     }
 }

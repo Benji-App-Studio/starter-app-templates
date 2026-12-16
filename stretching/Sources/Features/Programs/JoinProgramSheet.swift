@@ -1,33 +1,37 @@
 import SwiftUI
 
-/// Choose a level and a reminder time, then Start program. Asking for notification permission
-/// happens here, only if Reminders is switched on.
+/// A short sheet: choose a level and a reminder time, then Start program. Asking for notification
+/// permission happens here, only if Reminders is switched on.
 struct JoinProgramSheet: View {
     let program: StretchProgram
     let onJoined: () -> Void
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var level = Level.beginner
     @State private var time = ReminderClock.date(from: 19 * 60)
     @State private var remind = true
+    @State private var pickingTime = false
     @State private var isJoining = false
     @State private var joined = false
+    @State private var detent = PresentationDetent.medium
 
     var body: some View {
-        NavigationStack {
+        ZStack {
             if joined {
                 JoinedCard(program: program) {
                     dismiss()
                     onJoined()
                 }
-                .background(Theme.background)
                 .transition(.opacity)
             } else {
                 form
             }
         }
+        .background(Theme.background)
         .animation(Motion.step, value: joined)
-        .presentationDetents([.large])
+        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large], selection: $detent)
+        .presentationDragIndicator(.visible)
         .onAppear {
             level = model.level
             time = ReminderClock.date(from: model.reminderMinutes)
@@ -35,52 +39,58 @@ struct JoinProgramSheet: View {
     }
 
     private var form: some View {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    Text(program.title)
-                        .font(Theme.Typeface.title)
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                SheetHeader(title: program.title) { dismiss() }
+
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    Menu {
+                        Picker("Your level", selection: $level) {
+                            ForEach(Level.allCases) { Text($0.title).tag($0) }
+                        }
+                    } label: {
+                        OutlinedField(label: "Your level", value: level.title, symbol: "chevron.up.chevron.down")
+                    }
+                    .accessibilityLabel("Your level, \(level.title)")
+                    Text(level.detail)
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.secondary)
+                        .padding(.leading, Theme.Spacing.xxs)
+                }
+
+                VStack(spacing: Theme.Spacing.sm) {
+                    Toggle("Reminders", isOn: $remind)
+                        .font(Theme.Typeface.body)
                         .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                        Text("Your level").font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
-                        ForEach(Level.allCases) { option in
-                            LevelRow(level: option, isSelected: level == option) { level = option }
+                        .frame(minHeight: Theme.Size.tapTarget)
+                    if remind {
+                        FieldButton(label: "Remind me at", value: time.formatted(date: .omitted, time: .shortened),
+                                    symbol: "clock", isActive: pickingTime) {
+                            pickingTime.toggle()
+                            if pickingTime { detent = .large }
                         }
-                    }
-
-                    VStack(spacing: 0) {
-                        Toggle("Reminders", isOn: $remind)
-                            .font(Theme.Typeface.body)
-                            .frame(minHeight: Theme.Size.tapTarget + Theme.Spacing.xs)
-                        if remind {
-                            Divider().overlay(Theme.hairline)
+                        if pickingTime {
                             DatePicker("Remind me at", selection: $time, displayedComponents: .hourAndMinute)
-                                .font(Theme.Typeface.body)
-                                .frame(minHeight: Theme.Size.tapTarget + Theme.Spacing.xs)
+                                .datePickerStyle(.wheel)
+                                .labelsHidden()
+                                .frame(maxWidth: .infinity)
                         }
                     }
-                    .foregroundStyle(Theme.ink)
-                    .padding(.horizontal, Theme.Spacing.md)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
-                    .animation(Motion.step, value: remind)
                 }
+                .animation(Motion.step, value: remind)
+                .animation(Motion.step, value: pickingTime)
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.xs)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom) {
+            PrimaryButton(title: "Start program", isLoading: isJoining) { join() }
                 .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.md)
-            }
-            .background(Theme.background)
-            .safeAreaInset(edge: .bottom) {
-                PrimaryButton(title: "Start program", isLoading: isJoining) { join() }
-                    .padding(.horizontal, Theme.Spacing.gutter)
-                    .padding(.bottom, Theme.Spacing.xs)
-                    .background(Theme.background)
-            }
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
-            }
-            .sensoryFeedback(.selection, trigger: level)
+                .padding(.vertical, Theme.Spacing.xs)
+                .background(Theme.background)
+        }
+        .sensoryFeedback(.selection, trigger: level)
     }
 
     private func join() {
@@ -97,6 +107,7 @@ struct JoinProgramSheet: View {
             }
             await Reminders.applyDaily(isOn: model.reminderOn, minutes: model.reminderMinutes, programTitle: program.title)
             isJoining = false
+            detent = .medium
             joined = true
         }
     }

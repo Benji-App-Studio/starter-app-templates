@@ -5,7 +5,7 @@ struct TypingDots: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: Theme.Spacing.xs) {
+        HStack(alignment: .center, spacing: Theme.Spacing.sm) {
             CoachAvatar()
             TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion)) { timeline in
                 let time = timeline.date.timeIntervalSinceReferenceDate
@@ -20,7 +20,7 @@ struct TypingDots: View {
             }
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.md)
-            .background(Theme.bubble, in: .rect(cornerRadius: Theme.Radius.bubble))
+            .background(Theme.bubble, in: .capsule)
             Spacer()
         }
         .accessibilityElement()

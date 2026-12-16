@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Please read" before a class: a few safety and comfort tips, with Don't show this again.
+/// "Before you start", shown before a class: a few safety and comfort tips, with Don't show this again.
 struct ClassTipsSheet: View {
     let onStart: () -> Void
     @Environment(AppModel.self) private var model
@@ -17,9 +17,10 @@ struct ClassTipsSheet: View {
         // Scrolls at large text sizes; Start stays pinned and reachable.
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                Text("Please read")
+                Text("Before you start")
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)
+                    .frame(maxWidth: .infinity)
                     .accessibilityAddTraits(.isHeader)
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     ForEach(tips, id: \.1) { tip in
@@ -31,9 +32,19 @@ struct ClassTipsSheet: View {
                         .font(Theme.Typeface.body)
                     }
                 }
-                Toggle("Don't show this again", isOn: $hideNextTime)
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.ink)
+                Button { hideNextTime.toggle() } label: {
+                    HStack(spacing: Theme.Spacing.sm) {
+                        CheckMark(isOn: hideNextTime, isSquare: true)
+                        Text("Don't show this again")
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.ink)
+                    }
+                    .frame(minHeight: Theme.Size.tapTarget)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(hideNextTime ? .isSelected : [])
+                .sensoryFeedback(.selection, trigger: hideNextTime)
             }
             .padding(Theme.Spacing.gutter)
         }
