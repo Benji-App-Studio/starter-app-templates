@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The picture a book's numbers are shared as. Fixed colours and sizes: it is rendered to an image.
+/// The picture a book's numbers are shared as, in one of the `InfographicStyle` looks.
+/// Fixed colours and sizes: it is rendered to an image.
 struct InfographicCard: View {
     let title: String
     let author: String
@@ -10,11 +11,10 @@ struct InfographicCard: View {
     let dates: String
     let stats: [(value: String, label: String)]
     let accent: Color
+    var style: InfographicStyle = .paper
 
-    private let paper = Color(light: 0xFAF5EC, dark: 0xFAF5EC)
-    private let ink = Color(light: 0x2B2118, dark: 0x2B2118)
-    private let muted = Color(light: 0x6F6254, dark: 0x6F6254)
-    private let gold = Color(light: 0xD99A0B, dark: 0xD99A0B)
+    private var ink: Color { style.ink }
+    private var muted: Color { style.muted }
 
     var body: some View {
         VStack(spacing: 14) {
@@ -44,7 +44,7 @@ struct InfographicCard: View {
                                 Image(systemName: rating >= Double(index) ? "star.fill"
                                       : rating >= Double(index) - 0.5 ? "star.leadinghalf.filled" : "star")
                                     .font(.system(size: 12))
-                                    .foregroundStyle(gold)
+                                    .foregroundStyle(style.star)
                             }
                         }
                     }
@@ -67,7 +67,7 @@ struct InfographicCard: View {
                     }
                     .padding(.horizontal, 14)
                     .padding(.vertical, 10)
-                    .background(.white, in: .rect(cornerRadius: 12))
+                    .background(style.row, in: .rect(cornerRadius: 12))
                 }
             }
             HStack(spacing: 4) {
@@ -76,12 +76,12 @@ struct InfographicCard: View {
                     .foregroundStyle(muted)
                 Text(AppConfig.name)
                     .font(.system(size: 15, weight: .bold, design: .serif).italic())
-                    .foregroundStyle(accent)
+                    .foregroundStyle(style.highlight(accent: accent))
             }
         }
         .padding(20)
         .frame(width: 320)
-        .background(paper)
+        .background(style.background)
         .clipShape(.rect(cornerRadius: 24))
     }
 }

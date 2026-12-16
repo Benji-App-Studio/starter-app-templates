@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// Which book of the pager is showing. More than seven books collapse to a "3 of 12" label.
+/// Which page of a pager is showing (a book, by default). More than seven books collapse to a "3 of 12" label.
 struct PageDots: View {
     let count: Int
     let index: Int
+    var noun = "Book"
 
     var body: some View {
         Group {
@@ -26,6 +27,6 @@ struct PageDots: View {
         .frame(height: Theme.Spacing.md)
         .animation(Motion.quick, value: index)
         .accessibilityElement()
-        .accessibilityLabel("Book \(index + 1) of \(count)")
+        .accessibilityLabel("\(noun) \(index + 1) of \(count)")
     }
 }
