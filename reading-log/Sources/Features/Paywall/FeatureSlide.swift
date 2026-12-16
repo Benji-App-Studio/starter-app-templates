@@ -7,7 +7,7 @@ struct FeatureSlide: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            Image(slide.art)
+            Image(art: slide.art)
                 .resizable()
                 .scaledToFit()
                 .frame(width: Theme.Size.featureArt, height: Theme.Size.featureArt)

@@ -39,7 +39,7 @@ struct WelcomeStep: View {
             }
             .card()
 
-            Image(.welcomeScene)
+            Image(art: .welcomeScene)
                 .resizable()
                 .scaledToFit()
                 .frame(maxWidth: Theme.Size.sceneWidth)

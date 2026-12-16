@@ -20,15 +20,17 @@ struct LevelUpStep: View {
                 Circle()
                     .fill(Theme.onAccent.opacity(0.14))
                     .frame(width: Theme.Size.ring, height: Theme.Size.ring)
-                Image(.star)
+                Image(art: .star)
                     .resizable()
                     .scaledToFit()
                     .frame(width: Theme.Size.stepArt, height: Theme.Size.stepArt)
                 Text("\(level)")
                     .font(Theme.Typeface.bigNumber)
                     .monospacedDigit()
-                    .foregroundStyle(Theme.ink)
-                    .offset(y: -Theme.Spacing.xxs)
+                    .foregroundStyle(Theme.onGold)
+                    // The star's body sits a little under the picture's centre (measured on the
+                    // art: about 54% down, below the ribbon).
+                    .offset(y: Theme.Spacing.xs)
             }
             .scaleEffect(shown || reduceMotion ? 1 : 0.6)
             .opacity(shown ? 1 : 0)

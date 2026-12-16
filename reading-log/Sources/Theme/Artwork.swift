@@ -16,8 +16,9 @@ nonisolated enum Artwork: String, CaseIterable, Sendable {
 }
 
 extension Image {
-    /// A decorative illustration: it scales to fit and VoiceOver skips it.
-    init(_ artwork: Artwork) {
+    /// The illustration's image. Labelled `art:` so it never clashes with the asset symbols Xcode
+    /// generates. Callers size it and hide it from VoiceOver.
+    init(art artwork: Artwork) {
         self.init(artwork.rawValue)
     }
 }

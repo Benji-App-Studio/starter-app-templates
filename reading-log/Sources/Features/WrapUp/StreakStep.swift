@@ -20,7 +20,7 @@ struct StreakStep: View {
 
     var body: some View {
         WrapUpScaffold(title: "Reading streak") {
-            Image(.streak)
+            Image(art: .streak)
                 .resizable()
                 .scaledToFit()
                 .frame(width: Theme.Size.badgeArt, height: Theme.Size.badgeArt)

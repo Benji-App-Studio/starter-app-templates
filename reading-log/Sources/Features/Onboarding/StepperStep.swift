@@ -18,7 +18,7 @@ struct StepperStep: View {
 
     var body: some View {
         StepScaffold {
-            Image(.quillShelf)
+            Image(art: .quillShelf)
                 .resizable()
                 .scaledToFit()
                 .frame(maxWidth: Theme.Size.heroArt)

@@ -11,7 +11,7 @@ struct ProFeaturesView: View {
             VStack(spacing: Theme.Spacing.sm) {
                 ForEach(PaywallConfig.slides) { slide in
                     HStack(spacing: Theme.Spacing.md) {
-                        Image(slide.art)
+                        Image(art: slide.art)
                             .resizable()
                             .scaledToFit()
                             .padding(Theme.Spacing.xs)
