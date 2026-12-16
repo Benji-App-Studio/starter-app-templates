@@ -55,10 +55,10 @@ logo, trainer, face or artwork from the reference is used.
   partner, stops the clock and the voice; Resume counts a move back in from 3. Restart and skip (a
   skipped move is not counted) sit either side of the main button, which always says what it will
   do: Start, Resume or Pause. A panel at the bottom shows what is next and an info button for the
-  form tip and swap reason. The X asks before ending. Spoken cues are short: the first move and its
-  tip on opening, the count-in and "go", "halfway" on long moves, the last three seconds, "rest,
-  next" (with the tip in the first round), the round change and the finish, in Juno's or Remy's
-  pitch. Cues can be turned off in Settings, and "Start moves on their own" there brings back a
+  form tip and swap reason. The X asks before ending. Spoken cues are few and short: the first move
+  on opening, "3, 2, 1, go" on the count-in, the last three seconds of a move, "rest, next" with
+  the coming move, the round change and the finish, in Juno's or Remy's pitch. Nothing is said
+  while the player waits for you. Cues can be turned off in Settings, and "Start moves on their own" there brings back a
   continuous interval timer where rests roll into the next move. The idle timer stays off and the
   player pauses when the app leaves the screen. The finish screen shows "Workout complete", a medal,
   minutes moving, moves and estimated calories, and the streak with hearts, with confetti.
@@ -193,10 +193,14 @@ scripts/rebrand.sh             fills in Config/App.xcconfig from the command lin
 
 - `scripts/check.sh` type-checks the app with zero warnings (RevenueCat files are compiled by Xcode).
 - A full `xcodebuild` for the simulator succeeds. On an iPhone simulator the app was walked through
-  in light mode at the default text size, and every main screen was checked in dark mode at the
-  largest Dynamic Type size. The reworked player was checked in light mode at the default size with
-  quick timers: it holds before the first move, counts in, pauses and resumes, rests, holds again
-  before the next move, skips, and finishes. Not re-checked after the last fixes: the Progress totals
-  tiles at the largest size, light mode at the largest size, and the player in dark mode.
+  in light mode at the default text size. In dark mode at the largest Dynamic Type size, these were
+  checked: the paywall, the name, building, Health and summary steps, Today, Plans, workout detail
+  and the rounds sheet, Settings, the player (holding, get ready, rest), the finish screen and
+  Progress (calendar, stats tiles, history). The onboarding question steps were not re-checked at the
+  largest size after the rework, and light mode at the largest size was not checked.
+- The player was checked with quick timers: it holds before the first move, counts in, pauses (by
+  the button and by tapping the partner) and resumes, rests, holds again before the next move,
+  skips, and finishes counting only completed moves. With "Start moves on their own" on, the rest
+  rolls straight into the next move. The voice itself was not listened to.
 - Not verifiable on the simulator: hearing the spoken cues on a phone, saving to Apple Health on a
   device, and haptics. They are wired with the system APIs and need a device check before shipping.

@@ -33,7 +33,7 @@ struct PlayerScreen: View {
             .sensoryFeedback(.selection, trigger: player.status)
             .confirmationDialog("End this workout?", isPresented: $confirmsEnd, titleVisibility: .visible) {
                 if player.movesDone > 0 {
-                    Button("End and save \(player.movesDone) moves") { onEnd() }
+                    Button(player.movesDone == 1 ? "End and save 1 move" : "End and save \(player.movesDone) moves") { onEnd() }
                 }
                 Button("End without saving", role: .destructive) { onDiscard() }
                 Button("Keep going", role: .cancel) { player.resume() }
@@ -130,7 +130,19 @@ struct PlayerScreen: View {
         .frame(maxWidth: 380, maxHeight: .infinity)
         .padding(.horizontal, Theme.Spacing.lg)
         .animation(Motion.step, value: phase.move.exercise)
-        .accessibilityHidden(true)
+        .accessibilityLabel(stageLabel)
+        .accessibilityHidden(stageLabel.isEmpty)
+    }
+
+    /// What tapping the partner does, for VoiceOver. Empty when it does nothing.
+    private var stageLabel: String {
+        switch player.status {
+        case .running, .countingIn:
+            return player.phase?.kind == .work || player.autoContinue ? "Pause" : ""
+        case .paused: return "Resume"
+        case .holding: return "Start \(startTitle)"
+        case .finished: return ""
+        }
     }
 
     /// Tapping the partner pauses and resumes a move, or starts one that is waiting.
@@ -167,6 +179,7 @@ struct PlayerScreen: View {
                     .frame(width: 76, height: 76)
                     .background(Theme.ink.opacity(0.55), in: .circle)
                     .transition(.opacity)
+                    .accessibilityHidden(true)
             }
         }
         .contentShape(.circle)

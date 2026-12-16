@@ -5,6 +5,7 @@ struct MonthCalendar: View {
     let sessions: [WorkoutSession]
     let workoutDays: Set<Int>
     let missed: [Date]
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let calendar = Calendar.current
@@ -38,7 +39,8 @@ struct MonthCalendar: View {
                 }
             }
             .dynamicTypeSize(...Theme.denseTypeLimit)
-            HStack(spacing: Theme.Spacing.md) {
+            // At accessibility sizes the three keys stack, so no word breaks across lines.
+            legendLayout {
                 legend(Theme.done, "Done")
                 legend(Theme.accentSoft, "Workout day")
                 legend(Theme.muted.opacity(0.3), "Missed")
@@ -47,6 +49,12 @@ struct MonthCalendar: View {
             .foregroundStyle(Theme.secondary)
         }
         .card()
+    }
+
+    private var legendLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
     }
 
     private var weekdayHeaders: [String] {

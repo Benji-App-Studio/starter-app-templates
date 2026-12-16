@@ -5,7 +5,8 @@ import Observation
 ///
 /// Nothing moves until they say so: the player opens holding on the first move, and by default it
 /// holds again when each rest ends. Tapping Start counts them in ("3, 2, 1, go") so they can get into
-/// position, and only then does the move's clock run. Pausing stops the clock and the voice, and
+/// position, and only then does the move's clock run. The voice says little: the first move, the
+/// count-in, the last three seconds of a move, and what comes next when a rest starts. Pausing stops the clock and the voice, and
 /// resuming a move counts them in again. With `autoContinue` on, rests roll into the next move with
 /// a spoken 3, 2, 1, as a classic interval timer does.
 ///
@@ -102,7 +103,7 @@ final class WorkoutPlayer {
             }
         }
         if let move = phase?.move {
-            coach.say("First up, \(move.exercise.title). \(move.exercise.tip) Tap start when you're ready.")
+            coach.say("First up, \(move.exercise.title). Tap start when you're ready.")
         }
     }
 
@@ -183,7 +184,7 @@ final class WorkoutPlayer {
             let whole = max(0, Int(left.rounded(.up)))
             if whole != countIn {
                 countIn = whole
-                if whole > 0 { coach.say("\(whole)") }
+                if (1...3).contains(whole) { coach.say("\(whole)") }
             }
             if left <= 0 {
                 coach.say("Go")
@@ -206,7 +207,7 @@ final class WorkoutPlayer {
         status = .countingIn
         countIn = seconds
         countInEnd = .now.addingTimeInterval(TimeInterval(seconds))
-        coach.say("\(seconds)")
+        if seconds <= 3 { coach.say("\(seconds)") }
     }
 
     private func startRunningClock() {
@@ -235,19 +236,18 @@ final class WorkoutPlayer {
         let phase = phases[next]
         switch phase.kind {
         case .rest:
-            let tip = phase.round == 1 ? " \(phase.move.exercise.tip)" : ""
-            coach.say("Rest. Next, \(phase.move.exercise.title).\(tip)")
+            coach.say("Rest. Next, \(phase.move.exercise.title).")
             startRunningClock()
         case .roundRest:
-            coach.say("Round \(phase.round - 1) done. Take a breather before round \(phase.round).")
+            coach.say("Round \(phase.round - 1) done.")
             startRunningClock()
         case .work:
             if autoContinue {
                 coach.say("\(phase.move.exercise.title). Go")
                 startRunningClock()
             } else {
+                // Quiet: the screen says what is next and waits for Start.
                 status = .holding
-                coach.say("Ready when you are.")
             }
         }
     }
@@ -272,9 +272,7 @@ final class WorkoutPlayer {
         guard let phase else { return }
         switch phase.kind {
         case .work:
-            if phase.seconds >= 20, seconds == phase.seconds / 2 {
-                coach.say("Halfway")
-            } else if (1...3).contains(seconds), phase.seconds > 5 {
+            if (1...3).contains(seconds), phase.seconds > 5 {
                 coach.say("\(seconds)")
             }
         case .rest, .roundRest:
