@@ -5,7 +5,15 @@ extension View {
     /// can press. Selected tiles take the mint edge and a mint wash.
     func tileBackground(isSelected: Bool, radius: CGFloat = Theme.Radius.button) -> some View {
         let edge = isSelected ? Theme.select : Theme.hairline
-        return background(isSelected ? Theme.selectTint : Theme.surface, in: .rect(cornerRadius: radius))
+        // The face is opaque (surface under the wash) so the edge shape behind it only shows below.
+        return background {
+                RoundedRectangle(cornerRadius: radius)
+                    .fill(Theme.surface)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: radius)
+                            .fill(isSelected ? Theme.selectTint : .clear)
+                    }
+            }
             .overlay {
                 RoundedRectangle(cornerRadius: radius)
                     .strokeBorder(edge, lineWidth: isSelected ? Theme.Size.selectBorder : Theme.Line.hairline)

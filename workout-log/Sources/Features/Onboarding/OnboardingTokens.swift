@@ -30,6 +30,8 @@ extension Theme.Size {
     static let phoneHeight: CGFloat = 360
     /// The 3D thumbnail on an equipment row.
     static let equipmentThumb: CGFloat = 44
+    /// Width of a week mark over the pace slider, about the native thumb's, so marks centre on stops.
+    static let paceMark: CGFloat = 34
     /// A small body map beside a muscle option.
     static let muscleIcon: CGFloat = 40
     /// The figure on the plan's workout card.
