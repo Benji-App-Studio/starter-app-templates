@@ -89,6 +89,10 @@ enum Theme {
         static let stepArt: CGFloat = 160
         /// The big scene on the "Do you want …?" steps.
         static let sceneArt: CGFloat = 280
+        /// Today's tracker rings.
+        static let trackerRing: CGFloat = 60
+        static let trackerStroke: CGFloat = 5
+        static let trackerGlyph: CGFloat = 20
         /// The outlined "No" beside a wide "Yes".
         static let narrowButton: CGFloat = 112
         /// The opening quote mark on statement cards (a symbol, fixed so it never crowds the text).

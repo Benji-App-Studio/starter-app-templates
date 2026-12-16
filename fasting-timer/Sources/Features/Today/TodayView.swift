@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Today: the header row, the next-fast card, the four trackers, the reward card while the offer
+/// Today: the header row, the next-fast card, the four tracker rings, the reward card while the offer
 /// runs, "This is your plan for today" and the healthy habits.
 struct TodayView: View {
     @Environment(AppModel.self) private var model
@@ -15,6 +15,7 @@ struct TodayView: View {
     @State private var tracker: TrackerSheet?
     @State private var showsStats = false
     @State private var starts = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var profile: Profile { model.profile }
     private var running: Fast? { fasts.first(where: \.isRunning) }
@@ -38,25 +39,25 @@ struct TodayView: View {
                                      onStart: start, onOpen: { model.tab = .fast })
                     }
 
-                    ScrollView(.horizontal) {
-                        HStack(spacing: Theme.Spacing.sm) {
-                            TrackerTile(title: "Water", symbol: "drop.fill", tint: Theme.water,
-                                        value: liters(today?.waterMilliliters ?? 0), goal: "of \(liters(profile.waterGoalMl))",
-                                        progress: Double(today?.waterMilliliters ?? 0) / Double(profile.waterGoalMl)) { tracker = .water }
-                            TrackerTile(title: "Steps", symbol: "figure.walk", tint: Theme.success,
-                                        value: (today?.steps ?? 0).formatted(), goal: "of \(profile.stepGoal.formatted())",
-                                        progress: Double(today?.steps ?? 0) / Double(profile.stepGoal)) { tracker = .steps }
-                            TrackerTile(title: "Weight", symbol: "scalemass.fill", tint: Theme.accent,
-                                        value: weightChange, goal: "since start",
-                                        progress: weightProgress) { tracker = .weight }
-                            TrackerTile(title: "Meals", symbol: "fork.knife", tint: Theme.apricot,
-                                        value: "\(mealsToday.count)", goal: "of \(profile.mealsPerDay)",
-                                        progress: Double(mealsToday.count) / Double(max(profile.mealsPerDay, 1))) { model.tab = .meals }
-                        }
-                        .padding(.horizontal, Theme.Spacing.gutter)
+                    let trackers = typeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(spacing: Theme.Spacing.sm))
+                        : AnyLayout(HStackLayout(spacing: Theme.Spacing.xs))
+                    trackers {
+                        TrackerTile(title: "Water", symbol: "drop.fill", tint: Theme.water,
+                                    value: liters(today?.waterMilliliters ?? 0), goal: "of \(liters(profile.waterGoalMl))",
+                                    progress: Double(today?.waterMilliliters ?? 0) / Double(profile.waterGoalMl)) { tracker = .water }
+                        TrackerTile(title: "Steps", symbol: "figure.walk", tint: Theme.success,
+                                    value: (today?.steps ?? 0).formatted(), goal: "of \(profile.stepGoal.formatted())",
+                                    progress: Double(today?.steps ?? 0) / Double(profile.stepGoal)) { tracker = .steps }
+                        TrackerTile(title: "Weight", symbol: "scalemass.fill", tint: Theme.accent,
+                                    value: weightChange, goal: "since start",
+                                    progress: weightProgress) { tracker = .weight }
+                        TrackerTile(title: "Meals", symbol: "fork.knife", tint: Theme.apricot,
+                                    value: "\(mealsToday.count)/\(profile.mealsPerDay)", goal: "meals logged",
+                                    progress: Double(mealsToday.count) / Double(max(profile.mealsPerDay, 1))) { model.tab = .meals }
                     }
-                    .scrollIndicators(.hidden)
-                    .padding(.horizontal, -Theme.Spacing.gutter)
+                    .padding(.vertical, Theme.Spacing.xs)
+                    .card(padding: Theme.Spacing.sm)
 
                     if model.offerIsLive, let deadline = model.offerDeadline {
                         RewardCard(deadline: deadline) { model.presentPaywall(.offer) }
