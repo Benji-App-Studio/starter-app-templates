@@ -51,17 +51,20 @@ def envelope(t, length, attack, release):
     return 1.0
 
 
-def glide(name, start_hz, end_hz, length):
-    """A soft tone that slides between two notes: up for breathing in, down for breathing out."""
+def chime(name, notes, length, attack=0.35):
+    """A soft, steady chime: pure sine notes that swell in and fade out, with no pitch slide.
+    A faint, slow shimmer keeps it warm instead of electronic."""
     samples = []
-    phase = 0.0
     for i in range(int(length * RATE)):
         t = i / RATE
-        mix = 0.5 - 0.5 * math.cos(math.pi * t / length)
-        hz = start_hz + (end_hz - start_hz) * mix
-        phase += TAU * hz / RATE
-        tone = math.sin(phase) + 0.28 * math.sin(2 * phase) + 0.08 * math.sin(3 * phase)
-        samples.append(tone * envelope(t, length, 0.22, 0.55))
+        rise = 0.5 - 0.5 * math.cos(math.pi * min(1.0, t / attack))
+        fall = math.exp(-max(0.0, t - attack) * 2.2)
+        value = 0.0
+        for index, hz in enumerate(notes):
+            level = 1.0 if index == 0 else 0.45
+            value += level * math.sin(TAU * hz * t) + 0.12 * level * math.sin(TAU * hz * 2 * t)
+        shimmer = 1.0 + 0.06 * math.sin(TAU * 4.5 * t)
+        samples.append(value * rise * fall * shimmer * envelope(t, length, 0.01, 0.3))
     write(name, samples)
 
 
@@ -135,8 +138,8 @@ def drift(name, length=24.0):
 
 
 if __name__ == "__main__":
-    glide("cue-inhale", 196.0, 293.66, 1.3)
-    glide("cue-exhale", 293.66, 196.0, 1.5)
+    chime("cue-inhale", [329.63, 493.88], 1.6)
+    chime("cue-exhale", [220.0, 329.63], 1.9, attack=0.45)
     write("cue-hold", bell([392.0], 1.4))
     write("cue-finish", bell([392.0, 493.88, 587.33, 783.99], 3.2, spacing=0.22))
     tick("cue-tick")

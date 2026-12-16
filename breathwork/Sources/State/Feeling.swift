@@ -14,6 +14,17 @@ enum Feeling: Int, CaseIterable, Identifiable {
         }
     }
 
+    /// The glass icon in the asset catalog, used on the check-in rows.
+    var icon: String {
+        switch self {
+        case .tense: "icon-bolt"
+        case .restless: "icon-wind"
+        case .okay: "icon-afternoon"
+        case .calm: "icon-leaf"
+        case .great: "icon-sun"
+        }
+    }
+
     var symbol: String {
         switch self {
         case .tense: "bolt.horizontal"

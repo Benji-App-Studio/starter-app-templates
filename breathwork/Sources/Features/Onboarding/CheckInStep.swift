@@ -10,7 +10,7 @@ struct CheckInStep: View {
                      detail: "Just for you. It stays on this phone and shows in Progress.")
             VStack(spacing: Theme.Spacing.sm) {
                 ForEach(Feeling.allCases) { option in
-                    DuskOptionRow(title: option.title, symbol: option.symbol, isSelected: feeling == option) {
+                    DuskOptionRow(title: option.title, icon: option.icon, isSelected: feeling == option) {
                         feeling = option
                     }
                 }

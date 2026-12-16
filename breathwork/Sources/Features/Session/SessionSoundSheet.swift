@@ -19,7 +19,8 @@ struct SessionSoundSheet: View {
                             } label: {
                                 VStack(spacing: Theme.Spacing.xs) {
                                     Circle()
-                                        .fill(LinearGradient(colors: backdrop.colors, startPoint: .top, endPoint: .bottom))
+                                        .fill(RadialGradient(colors: backdrop.colors.reversed(), center: .init(x: 0.35, y: 0.3),
+                                                             startRadius: 1, endRadius: 30))
                                         .frame(width: 40, height: 40)
                                         .overlay { Circle().strokeBorder(.white.opacity(0.3), lineWidth: 1) }
                                     Text(backdrop.title)

@@ -1,47 +1,49 @@
 import SwiftUI
 
-/// The floating benefit pills on steps 2 and 3. On step 3 they lie tumbled at the bottom.
+/// The benefit pills on steps 2 and 3. On step 2 they float in a loose cloud; on step 3 they fall
+/// and come to rest in a tilted pile at the bottom.
 struct BenefitPills: View {
     var tumbled = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = false
+    @State private var fallen = false
 
-    private static let pills: [(String, String)] = [
-        ("Sleep", "moon.zzz"), ("Mood", "sun.max"), ("Energy", "bolt"), ("Focus", "scope"),
-        ("Stress", "wind"), ("Heart", "heart"), ("Calm", "leaf"), ("Stamina", "figure.walk"),
+    private static let pills: [(title: String, icon: String)] = [
+        ("Sleep", "icon-moon"), ("Mood", "icon-sun"), ("Energy", "icon-bolt"), ("Focus", "icon-focus"),
+        ("Stress", "icon-wind"), ("Heart", "icon-heart"), ("Calm", "icon-leaf"), ("Stamina", "icon-mountain"),
     ]
-    /// Tilt and nudge per pill for the tumbled pile.
-    private static let tumble: [(Double, CGFloat)] = [
-        (-8, 6), (12, -4), (-14, 10), (6, -2), (-4, 8), (16, 0), (-10, -6), (9, 4),
-    ]
+    /// Tilt per pill: a slight lean while floating, a real tilt once fallen.
+    private static let tilt: [Double] = [-10, 8, -5, 12, -14, 6, -7, 11]
+    private static let lean: [Double] = [-3, 2, 3, -2, 2, -3, -2, 3]
 
     var body: some View {
-        let rows = [Array(Self.pills[0..<3]), Array(Self.pills[3..<5]), Array(Self.pills[5..<8])]
-        VStack(spacing: tumbled ? -6 : Theme.Spacing.md) {
-            ForEach(Array(rows.enumerated()), id: \.offset) { r, row in
-                HStack(spacing: tumbled ? -4 : Theme.Spacing.md) {
-                    ForEach(Array(row.enumerated()), id: \.offset) { c, pill in
-                        let index = (r == 0 ? 0 : r == 1 ? 3 : 5) + c
-                        Label(pill.0, systemImage: pill.1)
-                            .font(Theme.Typeface.callout.weight(.semibold))
-                            .foregroundStyle(Theme.Dusk.ink)
-                            .padding(.horizontal, Theme.Spacing.md)
-                            .padding(.vertical, Theme.Spacing.sm)
-                            .background(Theme.Dusk.card, in: .capsule)
-                            .overlay { Capsule().strokeBorder(Theme.Dusk.cardStroke, lineWidth: 1) }
-                            .rotationEffect(.degrees(tumbled && shown ? Self.tumble[index].0 : 0))
-                            .offset(y: tumbled && shown ? Self.tumble[index].1 : 0)
-                            .offset(x: !tumbled && r == 1 ? 24 : 0)
-                    }
+        PillScatter(piled: fallen) {
+            ForEach(Array(Self.pills.enumerated()), id: \.offset) { index, pill in
+                HStack(spacing: Theme.Spacing.xs) {
+                    IconImage(name: pill.icon, size: 24)
+                    Text(pill.title)
+                        .font(Theme.Typeface.callout.weight(.semibold))
+                        .lineLimit(1)
                 }
+                .foregroundStyle(Theme.Dusk.ink)
+                .padding(.leading, Theme.Spacing.sm)
+                .padding(.trailing, Theme.Spacing.md)
+                .padding(.vertical, Theme.Spacing.xs)
+                .background(Theme.Dusk.glass, in: .capsule)
+                .overlay { Capsule().strokeBorder(Theme.Dusk.cardStroke, lineWidth: 1) }
+                .rotationEffect(.degrees(reduceMotion ? 0 : (fallen ? Self.tilt[index] : Self.lean[index])))
             }
         }
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .opacity(shown ? 1 : 0)
         .offset(y: shown || reduceMotion ? 0 : Motion.rise)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Sleep, mood, energy, focus, stress, heart, calm and stamina")
-        .onAppear {
+        .task {
             withAnimation(Motion.gated(.smooth(duration: 0.7), reduceMotion: reduceMotion)) { shown = true }
+            guard tumbled else { return }
+            try? await Task.sleep(for: .milliseconds(reduceMotion ? 0 : 450))
+            withAnimation(Motion.gated(.easeIn(duration: 0.55), reduceMotion: reduceMotion)) { fallen = true }
         }
     }
 }

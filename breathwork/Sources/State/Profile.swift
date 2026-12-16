@@ -28,7 +28,7 @@ final class Profile {
         dailyMinutes = minutes > 0 ? minutes : 3
         feeling = Feeling(rawValue: defaults.integer(forKey: Keys.feeling))
         favorites = defaults.stringArray(forKey: Keys.favorites) ?? []
-        tone = Tone(rawValue: defaults.string(forKey: Keys.tone) ?? "") ?? .glide
+        tone = Tone(rawValue: defaults.string(forKey: Keys.tone) ?? "") ?? .chime
         soundscape = Soundscape(rawValue: defaults.string(forKey: Keys.soundscape) ?? "") ?? .tide
         vibration = defaults.object(forKey: Keys.vibration) as? Bool ?? true
         voice = defaults.bool(forKey: Keys.voice)
@@ -58,7 +58,7 @@ final class Profile {
         dailyMinutes = 3
         feeling = nil
         favorites = []
-        tone = .glide
+        tone = .chime
         soundscape = .tide
         vibration = true
         voice = false

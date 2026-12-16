@@ -9,7 +9,7 @@ struct GoalsStep: View {
             StepText(emphasis: "What would you like help with?", detail: "Choose all that apply.")
             VStack(spacing: Theme.Spacing.sm) {
                 ForEach(Goal.allCases) { goal in
-                    DuskOptionRow(title: goal.title, symbol: goal.symbol, isSelected: goals.contains(goal), multiple: true) {
+                    DuskOptionRow(title: goal.title, icon: goal.icon, isSelected: goals.contains(goal), multiple: true) {
                         if let index = goals.firstIndex(of: goal) {
                             goals.remove(at: index)
                         } else {

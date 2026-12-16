@@ -49,10 +49,23 @@ struct ProgressTab: View {
         VStack(spacing: Theme.Spacing.md) {
             SectionHeader(title: "Breath Score")
             if let latest = tests.first {
-                HStack(spacing: Theme.Spacing.lg) {
-                    ScoreRing(score: latest.score, size: 112, lineWidth: 10, track: Theme.hairline, ink: Theme.ink)
-                        .id(latest.persistentModelID)
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                VStack(spacing: Theme.Spacing.sm) {
+                    BreathBloom(size: 200, lineWidth: 1.6) {
+                        VStack(spacing: 0) {
+                            Text("\(latest.score)")
+                                .font(.system(size: 52, weight: .semibold, design: .rounded).monospacedDigit())
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.5)
+                            Text("out of 100")
+                                .font(Theme.Typeface.caption)
+                                .foregroundStyle(Theme.secondary)
+                        }
+                        .foregroundStyle(Theme.ink)
+                    }
+                    .id(latest.persistentModelID)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Breath Score \(latest.score) out of 100")
+                    VStack(spacing: Theme.Spacing.xxs) {
                         Text("\(Formats.seconds(latest.seconds)) s breath out")
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.ink)
@@ -63,8 +76,10 @@ struct ProgressTab: View {
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.muted)
                     }
-                    Spacer(minLength: 0)
+                    .multilineTextAlignment(.center)
+                    .accessibilityElement(children: .combine)
                 }
+                .frame(maxWidth: .infinity)
             } else {
                 Text("Time one slow breath out to get a starting score.")
                     .font(Theme.Typeface.callout)
@@ -116,7 +131,7 @@ struct ProgressTab: View {
                                 .foregroundStyle(Theme.secondary)
                         }
                         Spacer()
-                        Text("\(Formats.clock(session.seconds)) · ^[\(session.breaths) breath](inflect: true)")
+                        Text("\(Formats.clock(session.seconds)), ^[\(session.breaths) breath](inflect: true)")
                             .font(Theme.Typeface.callout.monospacedDigit())
                             .foregroundStyle(Theme.secondary)
                     }

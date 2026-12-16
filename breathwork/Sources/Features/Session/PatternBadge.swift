@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The pattern of the exercise playing, e.g. "in 4 · hold 7 · out 8".
+/// The pattern of the exercise playing, e.g. "in 4, hold 7, out 8".
 struct PatternBadge: View {
     let exercise: Exercise
 

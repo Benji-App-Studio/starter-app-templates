@@ -9,7 +9,7 @@ struct CategoryView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                Image(category.art)
+                Image(decorative: category.art)
                     .resizable()
                     .scaledToFill()
                     .frame(height: 200)
@@ -22,7 +22,7 @@ struct CategoryView: View {
                     }
                 }
                 ForEach(Catalog.routines.filter { $0.category == category }) { routine in
-                    ArtTile(title: routine.name, subtitle: "Routine · \(Formats.minutes(routine.minutes))",
+                    ArtTile(title: routine.name, subtitle: "Routine, \(Formats.minutes(routine.minutes))",
                             category: routine.category, favoriteID: routine.id, height: 120) {
                         plan = .routine(routine)
                     }

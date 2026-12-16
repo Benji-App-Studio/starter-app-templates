@@ -6,7 +6,6 @@ import SwiftUI
 struct CustomPaywall: View {
     @Environment(PurchaseStore.self) private var store
     @Environment(\.openURL) private var openURL
-    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var selected = PaywallConfig.defaultPlan
     @State private var notice: Notice?
 
@@ -28,19 +27,25 @@ struct CustomPaywall: View {
         ZStack {
             DuskBackground()
             ScrollView {
-                VStack(spacing: Theme.Spacing.lg) {
-                    Image("art-orb")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 112, height: 112)
-                        .mask(Circle().padding(6))
-                        .accessibilityHidden(true)
-                    VStack(spacing: Theme.Spacing.xs) {
-                        Text(PaywallConfig.headline)
-                            .font(Theme.Typeface.hero)
-                            .accessibilityAddTraits(.isHeader)
+                VStack(spacing: Theme.Spacing.md) {
+                    ZStack {
+                        RayBurst(color: Theme.Dusk.peach)
+                        OrbArt(size: 116)
+                    }
+                    .frame(width: 136, height: 136)
+                    .padding(.bottom, -Theme.Spacing.sm)
+                    .accessibilityHidden(true)
+                    VStack(spacing: Theme.Spacing.sm) {
+                        VStack(spacing: 0) {
+                            Text(PaywallConfig.headline)
+                                .font(Theme.Typeface.statement)
+                            Text(PaywallConfig.headlineEmphasis)
+                                .font(Theme.Typeface.emphasis)
+                        }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityAddTraits(.isHeader)
                         Text(PaywallConfig.subheadline)
-                            .font(Theme.Typeface.body)
+                            .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.Dusk.secondary)
                     }
                     .multilineTextAlignment(.center)
@@ -73,38 +78,46 @@ struct CustomPaywall: View {
     private var benefits: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             ForEach(PaywallConfig.benefits) { benefit in
-                HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
-                    Image(systemName: benefit.symbol)
-                        .foregroundStyle(Theme.Dusk.coral)
-                        .frame(width: 26)
-                        .accessibilityHidden(true)
+                HStack(spacing: Theme.Spacing.sm) {
+                    IconImage(name: benefit.icon, size: 32)
                     Text(benefit.text)
-                        .font(Theme.Typeface.callout)
+                        .font(Theme.Typeface.callout.weight(.medium))
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.md)
-        .background(Theme.Dusk.card, in: .rect(cornerRadius: Theme.Radius.card))
+        .background(Theme.Dusk.glass, in: .rect(cornerRadius: Theme.Radius.card))
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.Radius.card)
+                .strokeBorder(Theme.Dusk.cardStroke, lineWidth: 1)
+        }
     }
 
     private var facts: some View {
         HStack(spacing: 0) {
-            ForEach(PaywallConfig.facts, id: \.label) { fact in
+            ForEach(Array(PaywallConfig.facts.enumerated()), id: \.offset) { index, fact in
+                if index > 0 {
+                    Rectangle()
+                        .fill(Theme.Dusk.cardStroke)
+                        .frame(width: 1)
+                        .padding(.vertical, Theme.Spacing.xxs)
+                }
                 VStack(spacing: 2) {
-                    Text(fact.value).font(Theme.Typeface.title.monospacedDigit())
+                    Text(fact.value).font(Theme.Typeface.title3.monospacedDigit())
                     Text(fact.label).font(Theme.Typeface.caption).foregroundStyle(Theme.Dusk.secondary)
                 }
                 .frame(maxWidth: .infinity)
                 .accessibilityElement(children: .combine)
             }
         }
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.vertical, Theme.Spacing.xs)
     }
 
     @ViewBuilder private var plans: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(spacing: Theme.Spacing.lg))
-            : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+        let layout = VStackLayout(spacing: Theme.Spacing.md)
         Group {
             if store.plans.isEmpty && store.plansFailed && !store.isLoadingPlans {
                 PlansUnavailable { Task { await store.loadPlans() } }

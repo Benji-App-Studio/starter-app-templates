@@ -11,10 +11,10 @@ struct Exercise: Identifiable, Hashable, Sendable {
     /// Seconds for one full cycle.
     var cycle: Double { phases.reduce(0) { $0 + $1.seconds } }
 
-    /// "in 4 · hold 4 · out 6".
+    /// "in 4, hold 4, out 6".
     var patternText: String {
         phases.map { "\($0.label?.lowercased() ?? $0.kind.short) \(Formats.beat($0.seconds))" }
-            .joined(separator: " · ")
+            .joined(separator: ", ")
     }
 
     /// Breaths per minute, rounded.

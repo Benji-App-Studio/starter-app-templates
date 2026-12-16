@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// After a session: the breath count in a ring, a short line, the streak and total sessions.
+/// After a session: the breath count inside Ebbly's bloom, a short line, the streak and total sessions.
 struct SessionSummary: View {
     let breaths: Int
     let minutes: Int
@@ -12,41 +12,14 @@ struct SessionSummary: View {
     @State private var shown = false
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.xl) {
-            Spacer(minLength: Theme.Spacing.md)
-            ZStack {
-                Circle()
-                    .stroke(.white.opacity(0.12), lineWidth: 10)
-                Circle()
-                    .trim(from: 0, to: shown ? 1 : 0)
-                    .stroke(Theme.breathGradient, style: StrokeStyle(lineWidth: 10, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                VStack(spacing: 0) {
-                    Text("\(shown ? breaths : 0)")
-                        .font(.system(size: 64, weight: .bold, design: .rounded).monospacedDigit())
-                        .contentTransition(.numericText(value: Double(shown ? breaths : 0)))
-                    Text(breaths == 1 ? "breath" : "breaths")
-                        .font(Theme.Typeface.headline)
-                        .opacity(0.8)
-                }
+        VStack(spacing: Theme.Spacing.md) {
+            ScrollView {
+                content
+                    .padding(.vertical, Theme.Spacing.xl)
             }
-            .frame(width: 200, height: 200)
-            .accessibilityElement(children: .combine)
-
-            Text(line)
-                .font(Theme.Typeface.title3)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-
-            HStack(spacing: 0) {
-                tile("Streak", value: streak, unit: streak == 1 ? "day" : "days")
-                Rectangle().fill(Theme.Dusk.cardStroke).frame(width: 1)
-                tile("Sessions", value: total, unit: "in total")
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            .background(Theme.Dusk.card, in: .rect(cornerRadius: Theme.Radius.card))
-            Spacer(minLength: Theme.Spacing.md)
-            PrimaryButton(title: "Done", look: .dusk, action: done)
+            .scrollBounceBehavior(.basedOnSize)
+            .defaultScrollAnchor(.center)
+            PrimaryButton(title: "Continue", look: .dusk, action: done)
         }
         .foregroundStyle(Theme.Dusk.ink)
         .padding(Theme.Spacing.gutter)
@@ -54,6 +27,43 @@ struct SessionSummary: View {
             withAnimation(Motion.gated(Motion.draw, reduceMotion: reduceMotion)) { shown = true }
         }
         .sensoryFeedback(.success, trigger: shown) { _, new in new }
+    }
+
+    private var content: some View {
+        VStack(spacing: Theme.Spacing.xl) {
+            VStack(spacing: Theme.Spacing.lg) {
+                Wordmark()
+                    .accessibilityHidden(true)
+                BreathBloom(size: 236) {
+                    VStack(spacing: 0) {
+                        Text("\(shown ? breaths : 0)")
+                            .font(.system(size: 64, weight: .semibold, design: .rounded).monospacedDigit())
+                            .contentTransition(.numericText(value: Double(shown ? breaths : 0)))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
+                        Text(breaths == 1 ? "Breath" : "Breaths")
+                            .font(Theme.Typeface.headline)
+                            .opacity(0.8)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+            }
+            Text(line)
+                .font(Theme.Typeface.emphasisSmall)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 0) {
+                tile("Streak", value: streak, unit: streak == 1 ? "day" : "days")
+                Rectangle().fill(Theme.Dusk.cardStroke).frame(width: 1)
+                tile("Sessions", value: total, unit: "in total")
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .background(Theme.Dusk.glass, in: .rect(cornerRadius: Theme.Radius.card))
+            .overlay {
+                RoundedRectangle(cornerRadius: Theme.Radius.card)
+                    .strokeBorder(Theme.Dusk.cardStroke, lineWidth: 1)
+            }
+        }
     }
 
     private var line: String {

@@ -11,7 +11,7 @@ struct DayTimeStep: View {
             StepText(emphasis: "When would you like to breathe?", detail: "All you need is a few minutes a day.")
             VStack(spacing: Theme.Spacing.sm) {
                 ForEach(DayTime.allCases) { option in
-                    DuskOptionRow(title: option.title, symbol: option.symbol, isSelected: dayTime == option) {
+                    DuskOptionRow(title: option.title, icon: option.icon, isSelected: dayTime == option) {
                         dayTime = option
                     }
                 }

@@ -56,34 +56,41 @@ struct OnboardingView: View {
     // MARK: Header
 
     private var header: some View {
-        HStack(spacing: Theme.Spacing.sm) {
-            Button(action: back) {
-                Image(systemName: "chevron.left")
-                    .font(.body.weight(.semibold))
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                    .contentShape(.rect)
-            }
-            .opacity(canGoBack ? 1 : 0)
-            .disabled(!canGoBack)
-            .accessibilityHidden(!canGoBack)
-            .accessibilityLabel("Back")
-            GeometryReader { proxy in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.Dusk.card)
-                    Capsule().fill(Theme.Dusk.coral)
-                        .frame(width: proxy.size.width * progress)
+        VStack(spacing: Theme.Spacing.xs) {
+            HStack(spacing: 0) {
+                Button(action: back) {
+                    Image(systemName: "chevron.left")
+                        .font(.body.weight(.semibold))
+                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                        .contentShape(.rect)
                 }
+                .opacity(canGoBack ? 1 : 0)
+                .disabled(!canGoBack)
+                .accessibilityHidden(!canGoBack)
+                .accessibilityLabel("Back")
+                Spacer(minLength: Theme.Spacing.xs)
+                Wordmark()
+                    .accessibilityHidden(true)
+                Spacer(minLength: Theme.Spacing.xs)
+                Color.clear.frame(width: Theme.Size.tap, height: Theme.Size.tap)
             }
-            .frame(height: 6)
-            .accessibilityElement()
-            .accessibilityLabel("Step \(step.rawValue + 1) of \(OnboardingStep.allCases.count)")
-            Text(AppConfig.name)
-                .font(Theme.Typeface.label)
-                .frame(minWidth: Theme.Size.tap)
-                .accessibilityHidden(true)
+            .padding(.horizontal, Theme.Spacing.xs)
+            Capsule()
+                .fill(Theme.Dusk.glass)
+                .frame(height: 3)
+                .overlay {
+                    Capsule()
+                        .fill(LinearGradient(colors: [Theme.Dusk.peach, Theme.Dusk.coral],
+                                             startPoint: .leading, endPoint: .trailing))
+                        .scaleEffect(x: progress, anchor: .leading)
+                }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .opacity(step == .welcome ? 0 : 1)
+                .accessibilityElement()
+                .accessibilityLabel("Step \(step.rawValue + 1) of \(OnboardingStep.allCases.count)")
+                .accessibilityHidden(step == .welcome)
         }
         .foregroundStyle(Theme.Dusk.ink)
-        .padding(.horizontal, Theme.Spacing.sm)
         .animation(Motion.fill, value: step)
     }
 

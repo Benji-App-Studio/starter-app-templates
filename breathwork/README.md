@@ -9,14 +9,14 @@ take in onboarding and can retake any time. iOS 26, Swift 6, SwiftData, light an
 
 The flow follows a top breathing app screen by screen (14-step onboarding with a breath-hold test, a hard
 paywall with a free trial, four tabs). The name, the dusk-gradient palette, the copy and every picture are
-Ebbly's own: the art is original Sume illustration (six category paintings, the orb, an unwind scene and
-the app icon).
+Ebbly's own: the art is original Sume illustration (six category paintings, the orb, an unwind scene, twelve
+small glass icons cut out with no background, and the app icon).
 
 ## Fully offline
 
 - **Exercises** are data in `Sources/Catalog/` (12 exercises, 4 routines). Nothing is streamed.
 - **Audio cues** ship in the app. They are synthesized by `scripts/make-audio.py` (Python standard library
-  plus `afconvert`): inhale and exhale glides, a hold chime, a finish bell, a tick and two soft soundscape
+  plus `afconvert`): soft inhale and exhale chimes, a hold chime, a finish bell, a tick and two soft soundscape
   loops. The spoken cue ("Breathe in", "Hold", "Breathe out") uses the on-device `AVSpeechSynthesizer`.
 - **Reminders** are local notifications, one per reminder, repeating on the weekdays you pick.
 - **Apple Health** is optional and off by default. Turning it on in Profile asks for permission then, and
@@ -42,15 +42,16 @@ what is inside).
   with confetti and Try again, the time of day you want to breathe (a press-and-hold "high five" to
   commit), a reminder warm-up with a sample notification, "Building your plan" from your own answers, and
   the plan with your first exercise and daily minutes.
-- **Paywall** (hard): orb art, three benefits, facts about what is inside, yearly with a 7-day free trial
-  and monthly, the trial terms, and Restore, Terms and Privacy under the pinned button. No close button.
-- **Home**: streak, this week, the quote of the day, the daily breath with a length picker, routines, four
+- **Paywall** (hard): orb art, three benefits with glass icons, facts about what is inside, yearly with a 7-day free trial
+  and monthly as stacked rows, the trial terms, and Restore, Terms and Privacy under the pinned button. No close button.
+- **Home**: streak, this week, a dusk panel with the quote of the day and the white Start between the
+  haptics switch and the sound sheet, a length picker, routines, four
   exercises for your goals, and a way in by feeling. Bell opens reminders, heart opens favorites.
 - **Player**: intro with the pattern and a length picker, then the orb, phase label and countdown, routine
   segment names, time left, pause, stop, and a sheet for background colour, soundscape, breath tone,
-  haptics and the spoken cue. A summary shows breaths, streak and sessions. Sessions of 30 s or more count.
+  haptics and the spoken cue. A summary shows breaths inside the bloom, streak and sessions. Sessions of 30 s or more count.
 - **Explore**: search, filter chips by feeling, every exercise as a painted tile, routines.
-- **Progress**: streak, breaths and minutes, the Breath Score ring with change since your first test and a
+- **Progress**: streak, breaths and minutes, the Breath Score inside the bloom with change since your first test and a
   retake, mindful minutes this week, a month calendar, recent sessions, and an empty state that starts a
   1-minute breath.
 - **Profile**: goals, breathing time, daily minutes, reminders (add, edit, days, which exercise, swipe to

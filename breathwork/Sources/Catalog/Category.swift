@@ -15,6 +15,18 @@ enum Category: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// The glass icon in the asset catalog, used on the Home feeling tiles.
+    var icon: String {
+        switch self {
+        case .calm: "icon-leaf"
+        case .sleep: "icon-night"
+        case .energize: "icon-bolt"
+        case .focus: "icon-focus"
+        case .relief: "icon-wind"
+        case .balance: "icon-mountain"
+        }
+    }
+
     var symbol: String {
         switch self {
         case .calm: "water.waves"
