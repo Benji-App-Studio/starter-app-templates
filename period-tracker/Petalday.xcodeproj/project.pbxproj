@@ -49,6 +49,7 @@
 		37831E19E03DFBAE15A03361 /* SectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B542F8B589D045B27C275230 /* SectionHeader.swift */; };
 		37A8D7BF69EF1647A561D496 /* BuddyTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 096D2B4C8301CAB8D1C67080 /* BuddyTile.swift */; };
 		38C35DDEF41EBAEAF65BCE6B /* TodayHero.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44826FAB87F38EDB74FD6FF6 /* TodayHero.swift */; };
+		3FE1B88004CD2220BF28E0D4 /* PillToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AE2CB26C232CFA6765730EE /* PillToggle.swift */; };
 		400CFB4CDF97F6EEFFC15E10 /* WaterCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FD960066AE5A7681531CB05 /* WaterCounter.swift */; };
 		40D3F93ECE5AB3C42DDA7E75 /* NotificationPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = 575CF94AF7E3F87E86B82086 /* NotificationPermission.swift */; };
 		413863DBD30E8DCFA789E9DF /* CycleReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 060B37AB9B2C4A79245BF421 /* CycleReport.swift */; };
@@ -68,6 +69,7 @@
 		56355FE2DFD0EE6C4C266226 /* ProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F06BE53734FB81EC105C01 /* ProgressBar.swift */; };
 		5ECCE17CCB62B00E7AEA907F /* Routine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E11554AA08E17FE59618A720 /* Routine.swift */; };
 		62DD445E890913F1DA151C78 /* ThemeStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7531756570787EB04DC8E6AC /* ThemeStep.swift */; };
+		63ED6C1949AB0EFBDAD5F553 /* SoftButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = C928CEEB94C5D5E8A4EB4F41 /* SoftButton.swift */; };
 		64EFB4DE4E746308B1282124 /* PurchaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D180F80CB2140DC2CA0476B /* PurchaseStore.swift */; };
 		692F10337FA6B4CCA5C0F041 /* Symptom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BA927687D96123C21C19390 /* Symptom.swift */; };
 		6DF802435D359726DCD8149F /* NextDatesCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7348E8A12DBC9452E0C67AC7 /* NextDatesCard.swift */; };
@@ -262,6 +264,7 @@
 		98238740F652FEE303B16556 /* PeriodSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodSelection.swift; sourceTree = "<group>"; };
 		98E132CDE60555E655D1A148 /* Article.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Article.swift; sourceTree = "<group>"; };
 		997A4EEA2B7191BC17BB7E2F /* MockNotification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockNotification.swift; sourceTree = "<group>"; };
+		9AE2CB26C232CFA6765730EE /* PillToggle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PillToggle.swift; sourceTree = "<group>"; };
 		9BA927687D96123C21C19390 /* Symptom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Symptom.swift; sourceTree = "<group>"; };
 		9CE1A3B6189DC97676B8DE9C /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
 		9DD292B63A8CD3F14899C67C /* NumberWheel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberWheel.swift; sourceTree = "<group>"; };
@@ -302,6 +305,7 @@
 		C7F6D5E792056ADB2446E0EB /* CycleDaySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CycleDaySheet.swift; sourceTree = "<group>"; };
 		C864DD70CF1F97852B60E540 /* PeriodMonthsScroller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodMonthsScroller.swift; sourceTree = "<group>"; };
 		C87669C5DB71FB88A9E244B6 /* NumberWheelStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberWheelStep.swift; sourceTree = "<group>"; };
+		C928CEEB94C5D5E8A4EB4F41 /* SoftButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoftButton.swift; sourceTree = "<group>"; };
 		C94C7FCE8732D1DF15DFD076 /* TodayCarousel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayCarousel.swift; sourceTree = "<group>"; };
 		D0AB02574A16DE5EFB7D0A08 /* SplashStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashStep.swift; sourceTree = "<group>"; };
 		D11D61D82B32AAC142A8A954 /* PainReliefStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PainReliefStep.swift; sourceTree = "<group>"; };
@@ -613,11 +617,13 @@
 				1AF892660A54531F6765A27D /* Notice.swift */,
 				9DD292B63A8CD3F14899C67C /* NumberWheel.swift */,
 				563FAFFEAC6E1B131B20728E /* PercentBar.swift */,
+				9AE2CB26C232CFA6765730EE /* PillToggle.swift */,
 				AD6C4694F26F41457B44606F /* PressStyle.swift */,
 				77AEA1FC15FE23A759D909EF /* PrimaryButton.swift */,
 				7270CFE73BA7F7B2DECA0EF1 /* PrimaryPressStyle.swift */,
 				F0F06BE53734FB81EC105C01 /* ProgressBar.swift */,
 				B542F8B589D045B27C275230 /* SectionHeader.swift */,
+				C928CEEB94C5D5E8A4EB4F41 /* SoftButton.swift */,
 				74F6B796EB838CF94F40EE07 /* Theme.swift */,
 			);
 			path = Theme;
@@ -868,6 +874,7 @@
 				4599F9703185B76D209FBA1D /* PetaldayApp.swift in Sources */,
 				2A3B68AF9FCC0814AE32BC5B /* PhaseBar.swift in Sources */,
 				DE58BDE97ABC58E87333886B /* PhaseCard.swift in Sources */,
+				3FE1B88004CD2220BF28E0D4 /* PillToggle.swift in Sources */,
 				18355A9EC5B765EDF9A08ED7 /* PlansUnavailable.swift in Sources */,
 				2425E8D19AB90A4BEECB8802 /* PressStyle.swift in Sources */,
 				2E4DFF417FF711C68E764844 /* PrimaryButton.swift in Sources */,
@@ -898,6 +905,7 @@
 				B2E5D72C35B97B37987166FE /* SelfCareTopic.swift in Sources */,
 				745E6B381DB8078D73ECAA08 /* SelfCareView.swift in Sources */,
 				3583F1D058F8EC21706C5770 /* SettingsView.swift in Sources */,
+				63ED6C1949AB0EFBDAD5F553 /* SoftButton.swift in Sources */,
 				0108EC9F0034ED484F1F3EA2 /* SplashStep.swift in Sources */,
 				12B99FE9545F4F2F35716E93 /* StarRating.swift in Sources */,
 				8BB68B56DDB1893CE4CE4829 /* StatTile.swift in Sources */,

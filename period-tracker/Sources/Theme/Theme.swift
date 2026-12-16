@@ -75,6 +75,8 @@ enum Theme {
 
     enum Size {
         static let primaryButton: CGFloat = 58
+        static let softButton: CGFloat = 48
+        static let pillToggle: CGFloat = 34
         static let tapTarget: CGFloat = 44
         static let optionHeight: CGFloat = 58
         static let goalCard: CGFloat = 100
