@@ -32,7 +32,7 @@ struct HistoryView: View {
         }
         .background(Theme.background)
         .navigationTitle("History")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("Clear") { confirmsClear = true }

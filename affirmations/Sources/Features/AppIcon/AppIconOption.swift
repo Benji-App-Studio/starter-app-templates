@@ -18,5 +18,8 @@ struct AppIconOption: Identifiable, Hashable {
         AppIconOption(id: "ink", title: "Ink", setName: "AppIcon-Ink"),
         AppIconOption(id: "blush", title: "Blush", setName: "AppIcon-Blush"),
         AppIconOption(id: "sky", title: "Sky", setName: "AppIcon-Sky"),
+        AppIconOption(id: "night", title: "Night", setName: "AppIcon-Night"),
+        AppIconOption(id: "clouds", title: "Clouds", setName: "AppIcon-Clouds"),
+        AppIconOption(id: "lake", title: "Lake", setName: "AppIcon-Lake"),
     ]
 }

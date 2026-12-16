@@ -33,7 +33,7 @@ struct AddToCollectionSheet: View {
                 }
             }
             .navigationTitle("Add to collection")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(collections.isEmpty ? "Cancel" : "Done") { dismiss() }

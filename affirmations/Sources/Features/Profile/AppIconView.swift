@@ -14,6 +14,6 @@ struct AppIconView: View {
         }
         .background(Theme.background)
         .navigationTitle("App icon")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
     }
 }

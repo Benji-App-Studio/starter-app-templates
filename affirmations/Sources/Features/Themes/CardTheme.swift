@@ -14,5 +14,5 @@ struct CardTheme: Identifiable, Hashable {
     var isFree = false
     var tags: Set<ThemeTag> = []
 
-    var textColor: Color { lightText ? .white : Color(hex: 0x1D2B22) }
+    var textColor: Color { lightText ? Theme.onCard : Color(hex: 0x1D2B22) }
 }

@@ -43,7 +43,7 @@ struct CollectionDetailView: View {
         }
         .background(Theme.background)
         .navigationTitle(collection.name)
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu("More", systemImage: "ellipsis.circle") {

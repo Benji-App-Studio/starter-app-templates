@@ -21,16 +21,11 @@ struct NameStep: View {
                     .focused($isFocused)
                     .onSubmit(onSubmit)
                     .padding(.horizontal, Theme.Spacing.md)
-                    .frame(minHeight: Theme.Size.optionRow)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: Theme.Radius.control)
-                            .strokeBorder(isFocused ? Theme.action : Theme.hairline, lineWidth: isFocused ? 1.5 : 1)
-                    }
-                    .animation(Motion.quick, value: isFocused)
+                    .frame(minHeight: Theme.Size.formRow)
+                    .fieldCard(isFocused: isFocused)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.md)
+            .padding(.top, Theme.Spacing.lg)
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)

@@ -26,8 +26,8 @@ struct AddMutedSheet: View {
                     .submitLabel(.done)
                     .onSubmit(save)
                     .padding(.horizontal, Theme.Spacing.md)
-                    .frame(minHeight: Theme.Size.optionRow)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                    .frame(minHeight: Theme.Size.formRow)
+                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.button))
                 if isDuplicate {
                     Label("That one is already muted", systemImage: "info.circle")
                         .font(Theme.Typeface.caption)
@@ -41,7 +41,7 @@ struct AddMutedSheet: View {
             .padding(.vertical, Theme.Spacing.md)
             .background(Theme.background)
             .navigationTitle("Add muted content")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }

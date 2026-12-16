@@ -20,7 +20,7 @@ struct WidgetsHelpView: View {
         }
         .background(Theme.background)
         .navigationTitle("Widgets")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
     }
 }
 

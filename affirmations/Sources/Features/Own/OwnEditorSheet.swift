@@ -23,7 +23,7 @@ struct OwnEditorSheet: View {
                     .lineLimit(4...7)
                     .focused($isFocused)
                     .padding(Theme.Spacing.md)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.button))
                 Text("\(text.count)/\(limit)")
                     .font(Theme.Typeface.caption)
                     .monospacedDigit()
@@ -37,7 +37,7 @@ struct OwnEditorSheet: View {
             .padding(.vertical, Theme.Spacing.md)
             .background(Theme.background)
             .navigationTitle(existing == nil ? "New affirmation" : "Edit affirmation")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }

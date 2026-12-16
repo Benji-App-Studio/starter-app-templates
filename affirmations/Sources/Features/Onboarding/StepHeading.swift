@@ -10,11 +10,13 @@ struct StepHeading: View {
             Text(title)
                 .font(Theme.Typeface.title)
                 .foregroundStyle(Theme.ink)
+                .lineSpacing(2)
                 .accessibilityAddTraits(.isHeader)
             if !subtitle.isEmpty {
                 Text(subtitle)
-                    .font(Theme.Typeface.body)
+                    .font(Theme.Typeface.subtitle)
                     .foregroundStyle(Theme.secondary)
+                    .lineSpacing(4)
             }
         }
         .multilineTextAlignment(.center)

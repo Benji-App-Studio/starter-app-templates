@@ -11,7 +11,7 @@ struct ChoiceStep: View {
         ScrollView {
             VStack(spacing: Theme.Spacing.xl) {
                 StepHeading(title: step.title(name: name), subtitle: step.subtitle)
-                VStack(spacing: Theme.Spacing.sm) {
+                VStack(spacing: Theme.Spacing.optionGap) {
                     ForEach(step.options) { option in
                         OptionRow(option: option, isSelected: selected.contains(option.id)) {
                             onPick(option)
@@ -20,7 +20,7 @@ struct ChoiceStep: View {
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.md)
+            .padding(.top, Theme.Spacing.lg)
             .padding(.bottom, Theme.Spacing.xl)
         }
         .scrollBounceBehavior(.basedOnSize)

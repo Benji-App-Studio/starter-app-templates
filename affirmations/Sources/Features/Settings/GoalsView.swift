@@ -40,7 +40,7 @@ struct GoalsView: View {
                         .foregroundStyle(Theme.ink)
                         .lineLimit(5...8)
                         .padding(Theme.Spacing.md)
-                        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.button))
                     Text("\(goals.count)/\(limit)")
                         .font(Theme.Typeface.caption)
                         .monospacedDigit()
@@ -53,7 +53,7 @@ struct GoalsView: View {
         .scrollDismissesKeyboard(.interactively)
         .background(Theme.background)
         .navigationTitle("Goals")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .safeAreaInset(edge: .bottom) {
             PrimaryButton(title: "Save", action: save)
                 .padding(.horizontal, Theme.Spacing.gutter)

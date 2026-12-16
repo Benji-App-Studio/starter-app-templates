@@ -26,7 +26,7 @@ enum CardFont: String, CaseIterable, Identifiable {
     /// The caller passes a size it already scaled for Dynamic Type.
     func font(size: CGFloat) -> Font {
         switch self {
-        case .serif: .system(size: size, weight: .medium, design: .serif)
+        case .serif: .system(size: size, weight: .regular, design: .serif)
         case .serifItalic: .system(size: size, weight: .regular, design: .serif).italic()
         case .rounded: .system(size: size, weight: .semibold, design: .rounded)
         case .sans: .system(size: size, weight: .semibold)

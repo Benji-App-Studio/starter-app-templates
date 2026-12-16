@@ -15,15 +15,15 @@ struct StreakSettingsView: View {
                     .foregroundStyle(Theme.ink)
                     .tint(Theme.success)
                     .padding(.horizontal, Theme.Spacing.md)
-                    .frame(minHeight: Theme.Size.optionRow)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                    .frame(minHeight: Theme.Size.formRow)
+                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.button))
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.md)
         }
         .background(Theme.background)
         .navigationTitle("Streak")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .sensoryFeedback(.impact(weight: .light), trigger: settings.state.tracksStreak)
     }
 }

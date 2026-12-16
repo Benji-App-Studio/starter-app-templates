@@ -26,7 +26,7 @@ struct VoiceView: View {
         }
         .profileList()
         .navigationTitle("Voice")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .onAppear { voices = Speaker.voices }
         .onDisappear { speaker.stop() }
         .sensoryFeedback(.selection, trigger: settings.state.voiceID)

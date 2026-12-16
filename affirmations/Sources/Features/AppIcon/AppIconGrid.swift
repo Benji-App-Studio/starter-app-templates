@@ -6,10 +6,10 @@ struct AppIconGrid: View {
     @Environment(FeedSettings.self) private var settings
     @State private var failed: Notice?
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.md), count: 3)
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xl), count: 3)
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: Theme.Spacing.md) {
+        LazyVGrid(columns: columns, spacing: Theme.Spacing.xl) {
             ForEach(AppIconOption.all) { option in
                 let isSelected = settings.state.iconName == option.setName
                 Button { pick(option) } label: {
@@ -17,14 +17,21 @@ struct AppIconGrid: View {
                         .resizable()
                         .aspectRatio(1, contentMode: .fit)
                         .clipShape(.rect(cornerRadius: Theme.Radius.card))
+                        .padding(isSelected ? 5 : 0)
+                        .background {
+                            RoundedRectangle(cornerRadius: Theme.Radius.card + 5)
+                                .fill(Theme.surface.opacity(isSelected ? 0.9 : 0))
+                                .strokeBorder(Theme.action.opacity(isSelected ? 0.9 : 0), lineWidth: 1.5)
+                        }
                         .overlay {
                             RoundedRectangle(cornerRadius: Theme.Radius.card)
-                                .strokeBorder(isSelected ? Theme.action : Theme.hairline, lineWidth: isSelected ? 3 : 1)
+                                .strokeBorder(Theme.hairline, lineWidth: isSelected ? 0 : 1)
+                                .padding(isSelected ? 5 : 0)
                         }
                         .overlay(alignment: .topTrailing) {
                             SelectionMark(isSelected: isSelected)
                                 .opacity(isSelected ? 1 : 0)
-                                .padding(Theme.Spacing.xs)
+                                .offset(x: 6, y: -6)
                         }
                         .shadow(color: .black.opacity(isSelected ? 0.16 : 0.06), radius: isSelected ? 10 : 4, y: 3)
                 }

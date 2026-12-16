@@ -22,8 +22,8 @@ struct NameView: View {
                 .submitLabel(.done)
                 .onSubmit(save)
                 .padding(.horizontal, Theme.Spacing.md)
-                .frame(minHeight: Theme.Size.optionRow)
-                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                .frame(minHeight: Theme.Size.formRow)
+                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.button))
             Spacer()
             PrimaryButton(title: "Save", action: save)
         }
@@ -31,7 +31,7 @@ struct NameView: View {
         .padding(.vertical, Theme.Spacing.md)
         .background(Theme.background)
         .navigationTitle("Name")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .onAppear {
             name = model.profile.name
             isFocused = true

@@ -20,8 +20,8 @@ struct RemindersView: View {
                     .foregroundStyle(Theme.ink)
                     .tint(Theme.success)
                     .padding(.horizontal, Theme.Spacing.md)
-                    .frame(minHeight: Theme.Size.optionRow)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                    .frame(minHeight: Theme.Size.formRow)
+                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.button))
 
                 if permission == .needsSettings || permission == .denied {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
@@ -39,7 +39,7 @@ struct RemindersView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(Theme.Spacing.md)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.button))
                     .transition(.opacity)
                 }
 
@@ -61,7 +61,7 @@ struct RemindersView: View {
         }
         .background(Theme.background)
         .navigationTitle("Reminders")
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .animation(Motion.quick, value: permission)
         .animation(Motion.quick, value: isOn)
         .sensoryFeedback(.impact(weight: .light), trigger: isOn)

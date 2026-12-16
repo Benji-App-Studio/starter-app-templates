@@ -14,21 +14,23 @@ struct OptionRow: View {
                     OptionGlyph(symbol: symbol)
                 }
                 Text(option.label)
-                    .font(Theme.Typeface.body)
+                    .font(Theme.Typeface.callout.weight(.medium))
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 SelectionMark(isSelected: isSelected)
             }
-            .padding(.horizontal, Theme.Spacing.md)
-            .padding(.vertical, Theme.Spacing.sm)
+            .padding(.leading, Theme.Spacing.md)
+            .padding(.trailing, Theme.Spacing.sm + 2)
+            .padding(.vertical, Theme.Spacing.xs + 2)
             .frame(minHeight: Theme.Size.optionRow)
-            .background(Theme.surface.opacity(isSelected ? 1 : 0.7), in: .rect(cornerRadius: Theme.Radius.control))
+            .background(isSelected ? Theme.surface : Theme.cardFill, in: .rect(cornerRadius: Theme.Radius.button))
             .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.control)
-                    .strokeBorder(isSelected ? Theme.action : Theme.hairline, lineWidth: isSelected ? 1.5 : 1)
+                RoundedRectangle(cornerRadius: Theme.Radius.button)
+                    .strokeBorder(isSelected ? Theme.action.opacity(0.85) : Theme.cardStroke, lineWidth: isSelected ? 1.5 : 1)
             }
-            .contentShape(.rect(cornerRadius: Theme.Radius.control))
+            .shadow(color: .black.opacity(isSelected ? 0.06 : 0.025), radius: isSelected ? 8 : 4, y: 2)
+            .contentShape(.rect(cornerRadius: Theme.Radius.button))
         }
         .buttonStyle(PressStyle())
         .animation(Motion.quick, value: isSelected)
