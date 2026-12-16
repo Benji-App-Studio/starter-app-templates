@@ -10,8 +10,6 @@ struct TutorialView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            NavTitle("Tutorial")
-                .frame(minHeight: Theme.Size.hit)
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
@@ -55,6 +53,11 @@ struct TutorialView: View {
                 .padding(.bottom, Theme.Spacing.xxl)
             }
             .scrollIndicators(.hidden)
+            // The bar rides on the scroll view so content fades softly beneath it, never cut mid-glyph.
+            .safeAreaBar(edge: .top) {
+                NavTitle("Tutorial")
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.hit)
+            }
         }
         .paperBackground()
         .sheet(item: $guide) { GuideSheet(guide: $0) }

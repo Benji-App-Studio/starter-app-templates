@@ -33,13 +33,6 @@ struct TransactionsView: View {
             .sorted { $0.key > $1.key }
 
         VStack(spacing: 0) {
-            bar(period)
-            if searching {
-                SearchField(prompt: "Search transactions", text: $query)
-                    .padding(.horizontal, Theme.Spacing.gutter)
-                    .padding(.bottom, Theme.Spacing.xs)
-                    .transition(.opacity)
-            }
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                     if showsCalendar, allowsCalendar {
@@ -63,6 +56,18 @@ struct TransactionsView: View {
                 .padding(.bottom, Theme.Size.fab + Theme.Spacing.xxl)
             }
             .scrollIndicators(.hidden)
+            // The bar rides on the scroll view so content fades softly beneath it, never cut mid-glyph.
+            .safeAreaBar(edge: .top) {
+                VStack(spacing: 0) {
+                    bar(period)
+                    if searching {
+                        SearchField(prompt: "Search transactions", text: $query)
+                            .padding(.horizontal, Theme.Spacing.gutter)
+                            .padding(.bottom, Theme.Spacing.xs)
+                            .transition(.opacity)
+                    }
+                }
+            }
             .scrollDismissesKeyboard(.immediately)
         }
         .paperBackground()

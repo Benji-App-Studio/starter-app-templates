@@ -19,5 +19,7 @@ struct FormRow<Value: View>: View {
             .frame(minHeight: Theme.Size.row)
             HairlineRule()
         }
+        // The whole row is the target, not just its words: the gap in the middle is tappable too.
+        .contentShape(.rect)
     }
 }

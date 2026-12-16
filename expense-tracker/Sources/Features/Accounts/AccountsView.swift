@@ -13,8 +13,6 @@ struct AccountsView: View {
     var body: some View {
         let netWorth = accounts.reduce(0) { $0 + $1.balance }
         VStack(spacing: 0) {
-            NavTitle("Accounts")
-                .frame(minHeight: Theme.Size.hit)
             ScrollView {
                 VStack(spacing: Theme.Spacing.md) {
                     VStack(spacing: 0) {
@@ -46,12 +44,19 @@ struct AccountsView: View {
                 .padding(.bottom, Theme.Spacing.lg)
             }
             .scrollIndicators(.hidden)
-
-            Button("Create new account", action: create)
-                .buttonStyle(.solid)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.xs)
-                .padding(.bottom, Theme.Spacing.md)
+            // The bar rides on the scroll view so content fades softly beneath it, never cut mid-glyph.
+            .safeAreaBar(edge: .top) {
+                NavTitle("Accounts")
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.hit)
+            }
+            // Pinned like the top bar, so cards fade beneath it instead of sliding under a hard edge.
+            .safeAreaBar(edge: .bottom) {
+                Button("Create new account", action: create)
+                    .buttonStyle(.solid)
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.top, Theme.Spacing.xs)
+                    .padding(.bottom, Theme.Spacing.md)
+            }
         }
         .paperBackground()
         .sheet(item: $editing) { AccountEditor(account: $0) }

@@ -107,18 +107,26 @@ struct EntryEditor: View {
         .sensoryFeedback(.warning, trigger: confirmsDelete) { _, new in new && model.haptics }
     }
 
+    private var amountPrompt: String { model.decimals ? "0.00" : "0" }
+
     private var amountInput: some View {
         HStack(alignment: .firstTextBaseline, spacing: 2) {
             Text(Money.symbol(model.currency))
                 .font(.system(size: amountSize * 0.7, weight: .light))
                 .foregroundStyle(Theme.secondary)
-            TextField("Amount", text: $amountText, prompt: Text(model.decimals ? "0.00" : "0").foregroundStyle(Theme.muted))
+            // A hidden copy of the text sizes the field, so the symbol hugs whatever is typed
+            // instead of keeping the prompt's width.
+            Text(amountText.isEmpty ? amountPrompt : amountText)
                 .font(.system(size: amountSize, weight: .regular).monospacedDigit())
-                .foregroundStyle(Theme.ink)
-                .keyboardType(model.decimals ? .decimalPad : .numberPad)
-                .focused($amountFocused)
-                .fixedSize()
-                .multilineTextAlignment(.center)
+                .hidden()
+                .overlay {
+                    TextField("Amount", text: $amountText, prompt: Text(amountPrompt).foregroundStyle(Theme.muted))
+                        .font(.system(size: amountSize, weight: .regular).monospacedDigit())
+                        .foregroundStyle(Theme.ink)
+                        .keyboardType(model.decimals ? .decimalPad : .numberPad)
+                        .focused($amountFocused)
+                        .multilineTextAlignment(.center)
+                }
         }
         .frame(maxWidth: .infinity)
         .contentShape(.rect)

@@ -7,14 +7,14 @@ struct AddButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: "plus")
-                .font(.system(size: 26, weight: .regular))
+                .font(.system(size: 24, weight: .regular))
                 .foregroundStyle(Theme.onAccent)
                 .frame(width: Theme.Size.fab, height: Theme.Size.fab)
                 .background {
                     Image(decorative: "WashBlot")
                         .resizable()
                         .scaledToFit()
-                        .scaleEffect(1.5)
+                        .scaleEffect(1.18)
                         .foregroundStyle(Theme.accent)
                         .background(Theme.accent.opacity(0.92), in: .circle)
                 }

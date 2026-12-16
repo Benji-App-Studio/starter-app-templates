@@ -94,7 +94,7 @@ enum Theme {
         static let entryAmount: CGFloat = 48
         static let disc: CGFloat = 32
         static let discLarge: CGFloat = 44
-        static let fab: CGFloat = 60
+        static let fab: CGFloat = 56
         static let tickBar: CGFloat = 28
         static let tickBarSmall: CGFloat = 16
         static let donut: CGFloat = 232
