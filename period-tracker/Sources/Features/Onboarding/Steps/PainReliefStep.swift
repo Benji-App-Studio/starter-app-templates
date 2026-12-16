@@ -13,30 +13,37 @@ struct PainReliefStep: View {
                     title: "Period pain relief",
                     subtitle: "Guided routines help ease cramps in a few calm minutes."
                 )
-                ZStack(alignment: .bottomLeading) {
-                    routine.color
-                    Mascot(pose: .yoga, size: Theme.Size.heroArt)
-                        .frame(maxWidth: .infinity, alignment: .trailing)
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text(routine.title)
-                            .font(Theme.Typeface.title3)
-                            .foregroundStyle(Theme.ink)
-                        Text("\(routine.minutes) minutes · \(routine.poses.count) poses")
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.muted)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    Text(routine.title)
+                        .font(Theme.Typeface.title)
+                        .foregroundStyle(Theme.ink)
+                    Text("\(routine.minutes) minutes · \(routine.poses.count) poses")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.muted)
+                    // Text and art share no space, so a long title or large text never runs into Posy.
+                    HStack(alignment: .bottom) {
+                        Image(systemName: "play.fill")
+                            .font(Theme.Typeface.headline)
+                            .foregroundStyle(Theme.accent)
+                            .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                            .background(Theme.surface, in: .circle)
+                            .accessibilityHidden(true)
+                        Spacer(minLength: Theme.Spacing.sm)
+                        Mascot(pose: .yoga, size: Theme.Size.stepArt)
                     }
-                    .padding(Theme.Spacing.md)
-                    .frame(maxWidth: 200, alignment: .leading)
+                    .padding(.top, Theme.Spacing.xs)
                 }
-                .frame(height: 240)
-                .clipShape(.rect(cornerRadius: Theme.Radius.card))
+                .padding([.top, .horizontal], Theme.Spacing.lg)
+                .padding(.bottom, Theme.Spacing.sm)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(routine.color, in: .rect(cornerRadius: Theme.Radius.card))
                 VStack(spacing: Theme.Spacing.xs) {
                     ForEach(Array(routine.poses.enumerated()), id: \.element.id) { index, pose in
                         HStack(spacing: Theme.Spacing.sm) {
                             Text("\(index + 1)")
                                 .font(Theme.Typeface.badge)
                                 .foregroundStyle(Theme.onAccent)
-                                .frame(width: 24, height: 24)
+                                .frame(width: Theme.Size.check, height: Theme.Size.check)
                                 .background(Theme.accent, in: .circle)
                             Text(pose.name)
                                 .font(Theme.Typeface.callout)

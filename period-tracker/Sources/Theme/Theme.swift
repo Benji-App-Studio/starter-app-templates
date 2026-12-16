@@ -109,6 +109,11 @@ enum Theme {
         static let cardRing: CGFloat = 64
         static let sheetRing: CGFloat = 132
         static let dayCell: CGFloat = 40
+        /// A day on the period-date pickers: label, date and check circle.
+        static let periodCell: CGFloat = 72
+        static let periodCheck: CGFloat = 26
+        /// The short pink mark under each month's name on the period-date pickers.
+        static let monthMark: CGFloat = 28
         static let miniCell: CGFloat = 14
         static let themePreview: CGFloat = 200
         static let chart: CGFloat = 180
