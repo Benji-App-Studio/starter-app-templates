@@ -125,6 +125,10 @@ enum Theme {
         static let soundTile: CGFloat = 168
         static let heroTile: CGFloat = 220
         static let heroTileArt: CGFloat = 132
+        /// The full-width Troubleshooting tile, Biscuit on it, and its progress bar.
+        static let wideTile: CGFloat = 140
+        static let wideTileArt: CGFloat = 108
+        static let wideTileBar: CGFloat = 60
         static let dot: CGFloat = 8
         static let dotActive: CGFloat = 10
         static let planTile: CGFloat = 132

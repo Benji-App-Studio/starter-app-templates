@@ -27,7 +27,7 @@ struct CommandsCatalogView: View {
     }
 
     private var columns: [GridItem] {
-        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: typeSize.isAccessibilitySize ? 1 : 2)
+        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.md), count: typeSize.isAccessibilitySize ? 1 : 2)
     }
 
     var body: some View {
@@ -45,7 +45,7 @@ struct CommandsCatalogView: View {
                 if commands.isEmpty {
                     EmptyState(pose: .sit, title: "Nothing here yet", message: "Try another filter, or start training a command.")
                 } else {
-                    LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
+                    LazyVGrid(columns: columns, spacing: Theme.Spacing.md) {
                         ForEach(commands) { command in
                             NavigationLink(value: Route.command(command.id)) {
                                 CommandCard(command: command, isMastered: masteredIDs.contains(command.id), width: nil)

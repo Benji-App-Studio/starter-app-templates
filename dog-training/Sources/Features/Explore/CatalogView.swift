@@ -27,7 +27,7 @@ struct CatalogView: View {
     }
 
     private var columns: [GridItem] {
-        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: typeSize.isAccessibilitySize ? 1 : 2)
+        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.md), count: typeSize.isAccessibilitySize ? 1 : 2)
     }
 
     var body: some View {
@@ -44,8 +44,19 @@ struct CatalogView: View {
                 .scrollClipDisabled()
                 if courses.isEmpty {
                     EmptyState(pose: .sleepy, title: "Nothing here yet", message: emptyMessage)
+                } else if kind == .troubleshooting {
+                    // Problems read as a list: one wide tile each, as in the reference.
+                    LazyVStack(spacing: Theme.Spacing.sm) {
+                        ForEach(courses) { course in
+                            NavigationLink(value: Route.course(course.id)) {
+                                CourseWideCard(course: course, done: progress.lessonsDone(in: course),
+                                               isLocked: !course.isFree && !model.entitled)
+                            }
+                            .buttonStyle(PressStyle())
+                        }
+                    }
                 } else {
-                    LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
+                    LazyVGrid(columns: columns, spacing: Theme.Spacing.md) {
                         ForEach(courses) { course in
                             NavigationLink(value: Route.course(course.id)) {
                                 CourseCard(course: course, done: progress.lessonsDone(in: course),

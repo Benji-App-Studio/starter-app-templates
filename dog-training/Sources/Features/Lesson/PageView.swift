@@ -1,10 +1,11 @@
 import SwiftUI
 
 /// One page of a lesson, command or article: Biscuit on a soft fill, the heading, the text and an
-/// optional tip.
-struct PageView: View {
+/// optional tip, and an optional footer (the lesson's "Was it helpful?").
+struct PageView<Footer: View>: View {
     let page: LessonPage
     var fill: Color = Theme.accentSoft
+    @ViewBuilder var footer: Footer
 
     var body: some View {
         ScrollView {
@@ -35,11 +36,19 @@ struct PageView: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityLabel("Tip: \(tip)")
                 }
+                footer
+                    .padding(.top, Theme.Spacing.xs)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.md)
         }
         .scrollIndicators(.hidden)
         .scrollBounceBehavior(.basedOnSize)
+    }
+}
+
+extension PageView where Footer == EmptyView {
+    init(page: LessonPage, fill: Color = Theme.accentSoft) {
+        self.init(page: page, fill: fill) { EmptyView() }
     }
 }

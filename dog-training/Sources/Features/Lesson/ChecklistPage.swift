@@ -1,9 +1,11 @@
 import SwiftData
 import SwiftUI
 
-/// The rows of a checklist lesson. Ticks are saved as they change.
-struct ChecklistPage: View {
+/// The rows of a checklist lesson, then the footer (the lesson's "Was it helpful?"). Ticks are
+/// saved as they change.
+struct ChecklistPage<Footer: View>: View {
     let lesson: Lesson
+    @ViewBuilder var footer: Footer
 
     @Environment(\.modelContext) private var context
     @Query private var ticks: [ChecklistTick]
@@ -45,6 +47,8 @@ struct ChecklistPage: View {
                         .accessibilityAddTraits(isOn ? .isSelected : [])
                     }
                 }
+                footer
+                    .padding(.top, Theme.Spacing.md)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.md)
