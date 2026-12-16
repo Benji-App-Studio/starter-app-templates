@@ -10,6 +10,29 @@ struct GoalCelebrationView: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xl) {
+            // Fits as it is, or scrolls above Next at the largest text sizes instead of being cut off.
+            ViewThatFits(in: .vertical) {
+                story
+                ScrollView { story }
+                    .scrollBounceBehavior(.basedOnSize)
+            }
+            Button("Next", action: onClose)
+                .font(Theme.Typeface.flowButton)
+                .foregroundStyle(Theme.onCelebration)
+                .padding(.horizontal, Theme.Spacing.xl)
+                .frame(minHeight: Theme.Size.tapTarget)
+                .contentShape(.rect)
+                .buttonStyle(PressStyle())
+        }
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.bottom, Theme.Spacing.xs)
+        .background { CelebrationBackground() }
+        .sensoryFeedback(.success, trigger: shown)
+        .onAppear(perform: reveal)
+    }
+
+    private var story: some View {
+        VStack(spacing: Theme.Spacing.xl) {
             Spacer(minLength: 0)
             Text("Goal achieved! What progress!")
                 .font(Theme.Typeface.display)
@@ -44,13 +67,7 @@ struct GoalCelebrationView: View {
             .scaleEffect(shown || reduceMotion ? 1 : 0.92)
             .opacity(shown ? 1 : 0)
             Spacer(minLength: 0)
-            PrimaryButton(title: "Next", tint: Theme.onCelebration, foreground: Theme.celebrationBottom, action: onClose)
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.bottom, Theme.Spacing.xs)
-        .background { CelebrationBackground() }
-        .sensoryFeedback(.success, trigger: shown)
-        .onAppear(perform: reveal)
     }
 
     private func reveal() {

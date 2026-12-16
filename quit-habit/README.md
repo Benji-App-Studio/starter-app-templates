@@ -89,15 +89,15 @@ Sources: [64] apps.apple.com/us/app/i-am-sober/id672904239 · [65] apps.apple.co
 
 | Screen | What is on it |
 |---|---|
-| Onboarding | Morning sky; Back and a progress bar on quiz pages; Nimbus asks each question in a bubble; answer rows, chips or a field; Continue pinned at the bottom |
-| Paywall | Hero art, headline, four benefits, three radio plan rows, the button, billing line, free version, Restore · Terms · Privacy |
+| Onboarding | Morning sky; an edge-to-edge progress bar and a quiet Back on quiz pages; Nimbus asks each question in a tailed bubble; outlined answer rows and chips (bold accent text when picked), centred accent fields, native wheels docked where the keyboard would be (quit date, currency); chat pages with name-tagged bubbles over the characters on the hill; a compact centred Continue pill |
+| Paywall | Hero art, accent headline with a short rule, ring-bullet benefits, three plan rows between hairlines with a round check, the button, billing line, free version, Restore, Terms - Privacy |
 | Progress | Avatar and level, check-in pill, week strip, smoke-free card, three figures, next goal, 3 × 3 goal grid, challenges, statistics and tip |
 | Progress, before quitting | "Your quit day" countdown or "Set my quit date"; figures at 0 with "These start counting on your quit day" |
 | Metric page | The figure set large, how it's worked out, four forecast rows (or Change my quit date) |
 | Goal category | Title in the category colour, "n / total", a timeline of goals with percentages |
 | Trophies | "n / 12", a note, two columns of badges with dates; locked ones grey with how to win them |
 | + sheet | Close, "I feel like smoking", six coloured tiles |
-| Craving, check-in, challenge, substitutes | Back/Close, an accent title, the page's control, the button pinned at the bottom |
+| Craving, check-in, challenge, substitutes | Back/Close, an accent title, the page's control, a compact pill in the flow's colour (mint, sun, coral) near the bottom |
 | Breathing session | Time left, the circle, Breathe in / Hold / Breathe out |
 | Trophy / goal moment | Deep blue page, the badge or category icon, title, reason and date or "+50", Share / Next |
 | Diary | Timeline with faces and icons |

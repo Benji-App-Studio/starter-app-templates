@@ -16,9 +16,18 @@ struct PaywallFooter: View {
             QuietButton(title: PaywallConfig.freeVersion, action: onFree)
                 .disabled(store.isWorking)
         }
+        // Pinned, so it stops growing at the largest standard size and leaves the plans room to scroll.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.sm)
         .background(Theme.background)
+        .background(alignment: .top) {
+            // Plans scrolling under the footer fade out instead of being cut at a hard edge.
+            LinearGradient(colors: [Theme.background.opacity(0), Theme.background], startPoint: .top, endPoint: .bottom)
+                .frame(height: Theme.Spacing.section)
+                .offset(y: -Theme.Spacing.section)
+                .allowsHitTesting(false)
+        }
     }
 
     private var title: String {

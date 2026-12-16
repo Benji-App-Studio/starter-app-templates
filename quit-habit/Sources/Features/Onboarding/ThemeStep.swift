@@ -3,13 +3,21 @@ import SwiftUI
 /// "Choose your theme" — applies at once.
 struct ThemeStep: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     let onContinue: () -> Void
+
+    /// Three across, or one per row at accessibility sizes so each name fits whole.
+    private var cardLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                 MascotBubble(text: "Choose your theme", art: .nimbusPoint)
-                HStack(spacing: Theme.Spacing.sm) {
+                cardLayout {
                     ForEach(Appearance.allCases) { appearance in
                         ThemeCard(appearance: appearance, isSelected: model.appearance == appearance) {
                             model.appearance = appearance

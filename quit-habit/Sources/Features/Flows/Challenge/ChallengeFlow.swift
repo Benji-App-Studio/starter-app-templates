@@ -35,24 +35,24 @@ struct ChallengeFlow: View {
     @ViewBuilder private var page: some View {
         switch step {
         case .intro:
-            FlowPage(title: "Set a challenge", accent: accent, leading: .close, onLeading: router.close, buttonTitle: "Let's go", onContinue: { go(.kind) }) {
+            FlowPage(title: "Set a challenge", accent: accent, buttonTint: accent, buttonForeground: Theme.onCoral, leading: .close, onLeading: router.close, buttonTitle: "Let's go", onContinue: { go(.kind) }) {
                 Text("Give the money and the days you win back a purpose: something to save for, or a day to reach.")
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.ink)
                 Art.exTarget.image.resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: Theme.Size.hero).accessibilityHidden(true)
             }
         case .kind:
-            FlowPage(title: "Budget or date?", accent: accent, onLeading: back, canContinue: kind != nil, onContinue: { go(.name) }) {
+            FlowPage(title: "Budget or date?", accent: accent, buttonTint: accent, buttonForeground: Theme.onCoral, onLeading: back, canContinue: kind != nil, onContinue: { go(.name) }) {
                 ForEach(ChallengeKind.allCases) { item in
                     AnswerRow(title: "\(item.title): \(item.detail)", symbol: item.symbol, isSelected: kind == item) { kind = item }
                 }
             }
         case .name:
-            FlowPage(title: "Name your challenge", accent: accent, onLeading: back, canContinue: !trimmed(name).isEmpty, onContinue: { go(.target) }) {
+            FlowPage(title: "Name your challenge", accent: accent, buttonTint: accent, buttonForeground: Theme.onCoral, onLeading: back, canContinue: !trimmed(name).isEmpty, onContinue: { go(.target) }) {
                 field("New bike, trip to Lisbon…", text: $name)
             }
         case .target:
-            FlowPage(title: kind == .date ? "Which day?" : "How much will it cost?", accent: accent, onLeading: back,
+            FlowPage(title: kind == .date ? "Which day?" : "How much will it cost?", accent: accent, buttonTint: accent, buttonForeground: Theme.onCoral, onLeading: back,
                      canContinue: kind == .date || (budget ?? 0) > 0, onContinue: { go(.symbol) }) {
                 if kind == .date {
                     DatePicker("Date", selection: $targetDate, in: Date.now..., displayedComponents: .date)
@@ -66,11 +66,11 @@ struct ChallengeFlow: View {
                 }
             }
         case .symbol:
-            FlowPage(title: "Pick an icon", accent: accent, onLeading: back, canContinue: symbol != nil, onContinue: { go(.plan) }) {
+            FlowPage(title: "Pick an icon", accent: accent, buttonTint: accent, buttonForeground: Theme.onCoral, onLeading: back, canContinue: symbol != nil, onContinue: { go(.plan) }) {
                 SymbolGrid(symbols: ChallengeScale.symbols, selection: $symbol, tint: accent)
             }
         case .plan:
-            FlowPage(title: "Great job! Ready for the next step?", accent: accent, onLeading: back, buttonTitle: "Continue", onContinue: { go(.effort) }) {
+            FlowPage(title: "Great job! Ready for the next step?", accent: accent, buttonTint: accent, buttonForeground: Theme.onCoral, onLeading: back, buttonTitle: "Continue", onContinue: { go(.effort) }) {
                 ForEach(Array(["How much effort it takes", "How confident you are", "Why it matters and your first step"].enumerated()), id: \.offset) { index, text in
                     Label(text, systemImage: "\(index + 1).circle.fill")
                         .font(Theme.Typeface.label)
@@ -82,19 +82,19 @@ struct ChallengeFlow: View {
         case .confidence:
             scalePage("How confident are you?", options: ChallengeScale.confidence, selection: $confidence, next: .why)
         case .why:
-            FlowPage(title: "Why is it important to you?", accent: accent, onLeading: back, canContinue: !trimmed(why).isEmpty, onContinue: { go(.firstStep) }) {
+            FlowPage(title: "Why is it important to you?", accent: accent, buttonTint: accent, buttonForeground: Theme.onCoral, onLeading: back, canContinue: !trimmed(why).isEmpty, onContinue: { go(.firstStep) }) {
                 field("Because…", text: $why)
             }
         case .firstStep:
-            FlowPage(title: "What is your first step?", accent: accent, onLeading: back, canContinue: !trimmed(firstStep).isEmpty, onContinue: { go(.review) }) {
+            FlowPage(title: "What is your first step?", accent: accent, buttonTint: accent, buttonForeground: Theme.onCoral, onLeading: back, canContinue: !trimmed(firstStep).isEmpty, onContinue: { go(.review) }) {
                 field("This week I will…", text: $firstStep)
             }
         case .review:
-            FlowPage(title: "My challenge", accent: accent, onLeading: back, buttonTitle: "Save my challenge", onContinue: save) {
+            FlowPage(title: "My challenge", accent: accent, buttonTint: accent, buttonForeground: Theme.onCoral, onLeading: back, buttonTitle: "Save my challenge", onContinue: save) {
                 ChallengeReview(name: trimmed(name), symbol: symbol ?? "star", detail: detail, why: trimmed(why), firstStep: trimmed(firstStep))
             }
         case .done:
-            FlowPage(title: "Well done, \(model.profile.displayName)!", accent: accent, leading: .close, onLeading: router.close, buttonTitle: "Done", onContinue: router.close) {
+            FlowPage(title: "Well done, \(model.profile.displayName)!", accent: accent, buttonTint: accent, buttonForeground: Theme.onCoral, leading: .close, onLeading: router.close, buttonTitle: "Done", onContinue: router.close) {
                 Text("Your challenge is on your Progress page. Each smoke-free day moves it forward.")
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.ink)
@@ -110,7 +110,7 @@ struct ChallengeFlow: View {
     }
 
     private func scalePage(_ title: String, options: [String], selection: Binding<Int?>, next: ChallengeStep) -> some View {
-        FlowPage(title: title, accent: accent, onLeading: back, canContinue: selection.wrappedValue != nil, onContinue: { go(next) }) {
+        FlowPage(title: title, accent: accent, buttonTint: accent, buttonForeground: Theme.onCoral, onLeading: back, canContinue: selection.wrappedValue != nil, onContinue: { go(next) }) {
             ForEach(Array(options.enumerated()), id: \.offset) { index, option in
                 AnswerRow(title: option, isSelected: selection.wrappedValue == index) { selection.wrappedValue = index }
             }

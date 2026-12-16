@@ -14,15 +14,15 @@ struct SettingsButtonRow: View {
 
     var body: some View {
         Button(action: action) {
-            SettingsRowLayout(symbol: symbol, title: title, subtitle: subtitle, isDestructive: isDestructive, showsDivider: showsDivider) {
+            SettingsRowLayout(symbol: symbol, title: title, subtitle: subtitle, isDestructive: isDestructive, showsDivider: showsDivider, keepsTrailingInline: value == nil) {
                 HStack(spacing: Theme.Spacing.xs) {
                     if let value {
                         Text(value)
                             .font(Theme.Typeface.label)
                             .foregroundStyle(Theme.secondary)
                             .monospacedDigit()
-                            .lineLimit(1)
-                            .minimumScaleFactor(Theme.Scale.label)
+                            .multilineTextAlignment(.trailing)
+                            .lineLimit(2)
                     }
                     if let accessory {
                         Image(systemName: accessory)

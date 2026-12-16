@@ -23,6 +23,7 @@ struct DashboardView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .background(Theme.background)
+            .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: DashboardRoute.self) { route in
                 switch route {

@@ -1,34 +1,50 @@
 import SwiftUI
 
+/// The paywall's top: Nimbus and Pip with the flag, the accent title with a short rule under it,
+/// a bold line, and the three benefits with ring bullets.
 struct PaywallHeader: View {
+    /// The ring bullet grows with the benefit text beside it.
+    @ScaledMetric(relativeTo: .callout) private var ringBullet = Theme.Size.ringBullet
+
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
+        let bulletLift = ringBullet * 0.15
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             Art.paywallHero.image
                 .resizable()
                 .scaledToFit()
-                .frame(maxWidth: Theme.Size.hero, maxHeight: Theme.Size.exploreCard)
-            VStack(spacing: Theme.Spacing.xs) {
+                .frame(maxHeight: Theme.Size.paywallArt)
+                .frame(maxWidth: .infinity)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 Text(PaywallConfig.headline)
                     .font(Theme.Typeface.display)
-                    .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.center)
+                    .foregroundStyle(Theme.accentInk)
                     .accessibilityAddTraits(.isHeader)
-                Text(PaywallConfig.subheadline)
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.secondary)
-                    .multilineTextAlignment(.center)
+                Capsule()
+                    .fill(Theme.accent)
+                    .frame(width: Theme.Size.tapTarget * 2, height: Theme.Size.titleRule)
+                    .accessibilityHidden(true)
             }
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            Text(PaywallConfig.subheadline)
+                .font(Theme.Typeface.labelStrong)
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 ForEach(PaywallConfig.benefits) { benefit in
-                    Label {
-                        Text(benefit.text).foregroundStyle(Theme.ink)
-                    } icon: {
-                        Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.mint)
+                    HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
+                        Circle()
+                            .strokeBorder(Theme.accent, lineWidth: 4)
+                            .frame(width: ringBullet, height: ringBullet)
+                            .alignmentGuide(.firstTextBaseline) { $0[.bottom] - bulletLift }
+                            .accessibilityHidden(true)
+                        Text(benefit.text)
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    .font(Theme.Typeface.label)
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

@@ -37,6 +37,7 @@ struct ExploreView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .background(Theme.background)
+            .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: ExploreSection.self) { TopicView(section: $0) }
             .navigationDestination(for: Article.self) { ArticleView(article: $0) }

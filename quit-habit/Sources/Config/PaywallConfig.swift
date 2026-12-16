@@ -37,7 +37,7 @@ enum PaywallStyle {
 /// The benefits list is exactly what Premium unlocks in the app.
 enum PaywallConfig {
     static let style: PaywallStyle = .custom
-    static let headline = "Unlock Clearstreak Premium"
+    static let headline = "Unlock \(AppConfig.name)"
     static let subheadline = "Everything you need for every craving, every day."
     static let benefits: [Benefit] = [
         Benefit(text: "All four breathing exercises"),

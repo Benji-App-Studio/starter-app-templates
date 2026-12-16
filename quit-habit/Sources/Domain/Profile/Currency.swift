@@ -4,11 +4,15 @@ import Foundation
 nonisolated enum Currency {
     static let codes = ["USD", "EUR", "GBP", "CAD", "AUD", "INR", "JPY", "CHF", "SEK", "BRL"]
 
+    /// Fixed symbols for the offered codes: looking one up through the installed locales returned a
+    /// different spelling ("$" or "US$") depending on which locale matched first.
+    private static let symbols = [
+        "USD": "$", "EUR": "€", "GBP": "£", "CAD": "CA$", "AUD": "A$",
+        "INR": "₹", "JPY": "¥", "CHF": "CHF", "SEK": "kr", "BRL": "R$",
+    ]
+
     static func symbol(for code: String) -> String {
-        let locale = Locale.availableIdentifiers.lazy
-            .map(Locale.init(identifier:))
-            .first { $0.currency?.identifier == code }
-        return locale?.currencySymbol ?? code
+        symbols[code] ?? code
     }
 
     static func format(_ amount: Double, code: String, fractions: Bool = false) -> String {
