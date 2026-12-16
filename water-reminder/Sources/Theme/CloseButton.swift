@@ -8,10 +8,10 @@ struct CloseButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: "xmark")
-                .font(.system(size: 13, weight: .bold))
-                .foregroundStyle(Theme.secondary)
-                .frame(width: 32, height: 32)
-                .background(Theme.surface, in: .circle)
+                .font(.system(size: 15, weight: .heavy))
+                .foregroundStyle(.white)
+                .frame(width: Theme.Size.closeButton, height: Theme.Size.closeButton)
+                .background(Theme.closeFill, in: .circle)
                 .frame(width: Theme.Size.hit, height: Theme.Size.hit)
                 .contentShape(.circle)
         }

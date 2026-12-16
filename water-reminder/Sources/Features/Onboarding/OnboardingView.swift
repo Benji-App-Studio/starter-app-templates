@@ -9,7 +9,7 @@ struct OnboardingView: View {
     @State private var step: OnboardingStep = .intro
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
+        ZStack(alignment: .topTrailing) {
             Group {
                 switch step {
                 case .intro: IntroStepView(onNext: advance)
@@ -24,16 +24,10 @@ struct OnboardingView: View {
             .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-            if let previous = step.previous, step != .loader {
-                Button { go(previous) } label: {
-                    Image(systemName: "chevron.left")
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(step == .goal ? Theme.onQuiz : Theme.secondary)
-                        .frame(width: Theme.Size.hit, height: Theme.Size.hit)
-                        .contentShape(.rect)
-                }
-                .accessibilityLabel("Back")
-                .padding(.leading, Theme.Spacing.xs)
+            if step.skippable {
+                TextAction(title: "SKIP", color: Theme.quiet, action: advance)
+                    .padding(.trailing, Theme.Spacing.xs)
+                    .transition(.opacity)
             }
         }
         .background(Theme.background)

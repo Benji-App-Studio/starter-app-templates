@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// One answer in a quiz sheet: a symbol, the title and a ring that fills when chosen.
+/// One answer in a quiz sheet: the title on the left and a line icon on the right, on a pale
+/// rounded row. The chosen one gets an accent outline.
 struct QuizOption: View {
     let title: String
     let symbol: String
@@ -10,28 +11,25 @@ struct QuizOption: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
-                Image(systemName: symbol)
-                    .font(Theme.Typeface.title3)
-                    .foregroundStyle(isSelected ? .white : Theme.accent)
-                    .frame(width: Theme.Size.iconButton, height: Theme.Size.iconButton)
-                    .background(isSelected ? Theme.accent : Theme.accentWash, in: .circle)
                 Text(title)
-                    .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
-                Spacer()
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(Theme.Typeface.title3)
-                    .foregroundStyle(isSelected ? Theme.accent : Theme.muted)
-                    .contentTransition(.symbolEffect(.replace))
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.leading)
+                Spacer(minLength: Theme.Spacing.xs)
+                Image(systemName: symbol)
+                    .font(Theme.Typeface.title2.weight(.regular))
+                    .foregroundStyle(isSelected ? Theme.accent : Theme.ink)
+                    .frame(width: Theme.Size.symbolColumn + Theme.Spacing.xs)
             }
-            .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: Theme.Size.row + 8)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+            .padding(.horizontal, Theme.Spacing.lg)
+            .padding(.vertical, Theme.Spacing.sm)
+            .frame(minHeight: Theme.Size.quizRow)
+            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.option))
             .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.control)
+                RoundedRectangle(cornerRadius: Theme.Radius.option)
                     .strokeBorder(isSelected ? Theme.accent : .clear, lineWidth: Theme.Stroke.selected)
             }
-            .contentShape(.rect(cornerRadius: Theme.Radius.control))
+            .contentShape(.rect(cornerRadius: Theme.Radius.option))
             .animation(Motion.quick, value: isSelected)
         }
         .buttonStyle(PressStyle())

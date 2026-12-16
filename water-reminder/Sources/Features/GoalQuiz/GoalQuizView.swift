@@ -1,9 +1,10 @@
 import SwiftData
 import SwiftUI
 
-/// The goal quiz on its blue page. It starts with the common goal and CALCULATE YOUR GOAL, asks four
-/// questions in sheets, then shows the recommendation with the answers as cards to change, Custom goal,
-/// and DONE. Used in onboarding and from Settings.
+/// The goal quiz on its blue page under a wavy waterline, with Pip floating by. It starts with the
+/// typical goal and WORK OUT MY GOAL, asks four questions in sheets, then shows the recommendation
+/// with the answers as capsules to change, CUSTOM GOAL, and DONE in the corner. Used in onboarding
+/// and from Settings.
 struct GoalQuizView: View {
     var startsAtSummary = false
     let onFinish: () -> Void
@@ -18,36 +19,48 @@ struct GoalQuizView: View {
     @State private var launch: QuizLaunch?
     @State private var editsCustom = false
     @State private var loaded = false
+    @State private var explains = false
 
     private var recommended: Int { GoalMath.recommendedGoalMl(answers) }
     private var goal: Int { custom ?? (showsSummary ? recommended : GoalMath.commonGoalMl) }
 
     var body: some View {
         @Bindable var settings = settings
-        ZStack {
-            Theme.quizPage.ignoresSafeArea()
-            DriftingShapes(moving: settings.animations && !reduceMotion).ignoresSafeArea()
-            VStack(spacing: Theme.Spacing.lg) {
-                Spacer(minLength: Theme.Spacing.md)
-                Text(showsSummary ? "Your daily goal" : "Let's find your\ndaily goal")
-                    .font(Theme.Typeface.display)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(Theme.onQuiz)
-                    .minimumScaleFactor(Theme.Scale.hero)
-                    .contentTransition(.opacity)
-                goalBadge
-                if showsSummary { summary.transition(Motion.stepTransition(reduceMotion: reduceMotion)) }
-                Spacer(minLength: Theme.Spacing.md)
-                actions
-                Text("Your answers stay on this phone")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.onQuiz.opacity(0.75))
-                    .multilineTextAlignment(.center)
+        ZStack(alignment: .topTrailing) {
+            ZStack {
+                Theme.quizPage
+                DriftingShapes(moving: settings.animations && !reduceMotion)
             }
+            .clipShape(WaveEdge())
+            .ignoresSafeArea(edges: .bottom)
+            .padding(.top, Theme.Spacing.xxs)
+            Image("pip-fly")
+                .resizable()
+                .scaledToFit()
+                .frame(width: Theme.Size.quizCharacter)
+                .offset(x: Theme.Spacing.md, y: Theme.Size.quizCharacter * 0.9)
+                .accessibilityHidden(true)
+            VStack(spacing: Theme.Spacing.section) {
+                Spacer(minLength: Theme.Size.quizCharacter)
+                goalBadge
+                if showsSummary {
+                    summary.transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                }
+                actions
+                Spacer(minLength: Theme.Spacing.md)
+            }
+            .frame(maxWidth: .infinity)
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.sm)
             .animation(Motion.step, value: showsSummary)
+            if showsSummary {
+                PillButton(title: "DONE", height: Theme.Size.pillButtonSmall, font: Theme.Typeface.label, action: save)
+                    .fixedSize()
+                    .padding(.trailing, Theme.Spacing.md)
+                    .padding(.top, Theme.Spacing.xs)
+                    .transition(.opacity)
+            }
         }
+        .background(Theme.background)
         .sheet(item: $launch) { launch in
             QuizSheet(answers: $answers, weightUnit: $settings.weightUnit, start: launch.start,
                       singleStep: launch.singleStep, hapticsOn: settings.haptics) {
@@ -71,23 +84,45 @@ struct GoalQuizView: View {
 
     private var goalBadge: some View {
         VStack(spacing: Theme.Spacing.xxs) {
-            Text(showsSummary ? (custom == nil ? "Recommended for you" : "Custom goal") : "Typical goal")
-                .font(Theme.Typeface.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.secondary)
+            Button { explains = true } label: {
+                HStack(spacing: Theme.Spacing.xxs) {
+                    Text(showsSummary ? (custom == nil ? "Recommended goal" : "Custom goal") : "Typical goal")
+                    Image(systemName: "info.circle.fill")
+                }
+                .font(Theme.Typeface.headline)
+                .foregroundStyle(Theme.onQuiz.opacity(0.6))
+                .frame(minHeight: Theme.Size.hit)
+                .contentShape(.rect)
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityHint("How the goal is worked out")
+            .popover(isPresented: $explains) {
+                Text("Worked out from your weight, how active you are and the weather. Drinks count by how much they hydrate, so coffee counts a little less than water.")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.ink)
+                    .padding(Theme.Spacing.md)
+                    .frame(idealWidth: 280)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .presentationCompactAdaptation(.popover)
+            }
             Text(Volume.amount(goal, in: settings.unit))
-                .font(Theme.Typeface.numeralHero)
-                .foregroundStyle(Theme.accentInk)
+                .font(Theme.Typeface.numeralQuiz)
+                .foregroundStyle(Theme.onQuiz)
+                .lineLimit(1)
+                .minimumScaleFactor(Theme.Scale.hero)
                 .contentTransition(.numericText(value: Double(goal)))
                 .animation(Motion.fill, value: goal)
+            Text(showsSummary ? "Your daily goal" : "Let's work out yours")
+                .font(Theme.Typeface.title2)
+                .foregroundStyle(Theme.onQuiz)
+                .multilineTextAlignment(.center)
+                .contentTransition(.opacity)
         }
-        .padding(.vertical, Theme.Spacing.lg)
-        .frame(maxWidth: .infinity)
-        .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.card))
         .accessibilityElement(children: .combine)
     }
 
     private var summary: some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: Theme.Spacing.sm), GridItem(.flexible())], spacing: Theme.Spacing.sm) {
+        VStack(spacing: Theme.Spacing.xxs) {
             SummaryCard(label: "Sex", value: answers.sex?.title ?? "–", symbol: answers.sex?.symbol ?? "person") {
                 launch = QuizLaunch(start: .sex, singleStep: true)
             }
@@ -110,17 +145,17 @@ struct GoalQuizView: View {
 
     @ViewBuilder private var actions: some View {
         if showsSummary {
-            HStack {
-                TextAction(title: custom == nil ? "CUSTOM GOAL" : "USE RECOMMENDED", color: Theme.onQuiz) {
-                    if custom == nil { editsCustom = true } else { custom = nil }
-                }
+            TextAction(title: custom == nil ? "CUSTOM GOAL" : "USE RECOMMENDED", color: Theme.onQuiz.opacity(0.7)) {
+                if custom == nil { editsCustom = true } else { custom = nil }
             }
-            PillButton(title: "DONE", tint: Theme.card, foreground: Theme.ink, expands: true, action: save)
         } else {
-            PillButton(title: "WORK OUT MY GOAL", tint: Theme.card, foreground: Theme.ink, expands: true) {
-                launch = QuizLaunch(start: .sex, singleStep: false)
+            VStack(spacing: Theme.Spacing.xs) {
+                PillButton(title: "WORK OUT MY GOAL") {
+                    launch = QuizLaunch(start: .sex, singleStep: false)
+                }
+                .frame(minWidth: Theme.Size.pillWidth + Theme.Spacing.section)
+                TextAction(title: "USE THE TYPICAL GOAL", color: Theme.onQuiz.opacity(0.7), action: save)
             }
-            TextAction(title: "USE THE TYPICAL GOAL", color: Theme.onQuiz, action: save)
         }
     }
 

@@ -10,7 +10,7 @@ struct TextAction: View {
         Button(action: action) {
             Text(title)
                 .font(Theme.Typeface.tinyLabel)
-                .tracking(0.6)
+                .tracking(1)
                 .foregroundStyle(color)
                 .padding(.horizontal, Theme.Spacing.xs)
                 .frame(minHeight: Theme.Size.hit)

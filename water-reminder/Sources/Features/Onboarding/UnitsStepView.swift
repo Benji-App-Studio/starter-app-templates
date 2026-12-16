@@ -1,52 +1,65 @@
 import SwiftUI
 
-/// Units: the character waits behind a dimmed card asking for ml or oz. SKIP keeps the default.
+/// Units: the first-sip screen waits, dimmed, behind a card asking for ml or oz. SKIP (in the
+/// top corner, from `OnboardingView`) keeps the default.
 struct UnitsStepView: View {
     let onNext: () -> Void
 
     @Environment(HydrationSettings.self) private var settings
+    @Environment(Rewards.self) private var rewards
     @State private var picked: VolumeUnit?
+    @State private var shows = false
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            VStack {
-                Spacer()
-                Image("pip-face")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(maxHeight: Theme.Size.onboardingCharacter)
-                    .accessibilityHidden(true)
-                Spacer()
-                Spacer()
-            }
-            .frame(maxWidth: .infinity)
-            Theme.scrim.ignoresSafeArea()
-            VStack(spacing: Theme.Spacing.md) {
-                Text("Which units do you use?")
-                    .font(Theme.Typeface.title)
-                    .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.center)
-                    .padding(.top, Theme.Spacing.xl)
-                ForEach(VolumeUnit.allCases) { unit in
-                    QuizOption(title: unit == .ml ? "Millilitres (ml)" : "Fluid ounces (oz)",
-                               symbol: unit == .ml ? "drop" : "drop.halffull",
-                               isSelected: (picked ?? settings.unit) == unit && picked != nil) {
-                        guard picked == nil else { return }
-                        picked = unit
-                        settings.unit = unit
-                        Task {
-                            try? await Task.sleep(for: Motion.addLinger)
-                            onNext()
-                        }
-                    }
-                }
-                TextAction(title: "SKIP", action: onNext)
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.md)
-            .background(Theme.background, in: UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.sheet, topTrailingRadius: Theme.Radius.sheet))
-            .ignoresSafeArea(edges: .bottom)
+            FirstSipStage(critter: rewards.activeCritter)
+                .accessibilityHidden(true)
+            Theme.scrim
+                .ignoresSafeArea()
+                .opacity(shows ? 1 : 0)
+            card
+                .offset(y: shows ? 0 : 400)
+        }
+        .task {
+            try? await Task.sleep(for: .milliseconds(250))
+            withAnimation(Motion.sheet) { shows = true }
         }
         .haptic(.selection, trigger: picked, enabled: settings.haptics)
+    }
+
+    private var card: some View {
+        VStack(spacing: Theme.Spacing.section - Theme.Spacing.xxs) {
+            Text("Which units\ndo you use?")
+                .font(Theme.Typeface.title)
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            VStack(spacing: Theme.Spacing.sm) {
+                ForEach([VolumeUnit.oz, .ml]) { unit in
+                    PillButton(title: unit == .ml ? "ml (millilitres)" : "oz (fluid ounces)",
+                               tint: picked == nil || picked == unit ? Theme.accent : Theme.accent.opacity(Theme.Opacity.disabled),
+                               foreground: .white, tracking: 0) {
+                        choose(unit)
+                    }
+                    .frame(width: Theme.Size.pillWidth + Theme.Spacing.section)
+                }
+            }
+        }
+        .padding(.top, Theme.Spacing.section + Theme.Spacing.xs)
+        .padding(.bottom, Theme.Spacing.section + Theme.Spacing.md)
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .frame(maxWidth: .infinity)
+        .background(Theme.background, in: UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.card, topTrailingRadius: Theme.Radius.card))
+        .ignoresSafeArea(edges: .bottom)
+    }
+
+    private func choose(_ unit: VolumeUnit) {
+        guard picked == nil else { return }
+        picked = unit
+        settings.unit = unit
+        Task {
+            try? await Task.sleep(for: Motion.addLinger)
+            onNext()
+        }
     }
 }

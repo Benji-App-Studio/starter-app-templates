@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// The built-in paywall: the character holding a trophy, a rotating line of what Pro unlocks, the
-/// headline, Lifetime and yearly cards, the free-trial switch and the button. Closable with X.
+/// The built-in paywall: art and a check line that change together through what Pro unlocks, the
+/// headline, the Lifetime and yearly cards (the chosen yearly card carries the trial terms), the
+/// free-trial switch and the big button. Closable with X.
 struct CustomPaywall: View {
     let onClose: () -> Void
 
@@ -9,6 +10,7 @@ struct CustomPaywall: View {
     @Environment(HydrationSettings.self) private var settings
     @Environment(PurchaseStore.self) private var store
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var yearlySelected = true
     @State private var trialOn = true
     @State private var remindsTrialEnd = true
@@ -28,25 +30,22 @@ struct CustomPaywall: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.lg) {
-                Image("paywall-hero")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: Theme.Size.paywallHero * 1.3)
-                    .accessibilityHidden(true)
-                HighlightTicker()
-                Text(PaywallConfig.headline)
-                    .font(Theme.Typeface.display)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(Theme.ink)
-                    .accessibilityAddTraits(.isHeader)
+                VStack(spacing: Theme.Spacing.xs) {
+                    HighlightTicker(animates: settings.animations && !reduceMotion)
+                    Text(PaywallConfig.headline)
+                        .font(Theme.Typeface.title2)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                }
                 plans
+                    .padding(.top, Theme.Spacing.md)
                 if yearlySelected, hasTrialChoice, trialDays != nil { trialSwitch }
-                if usesTrial { trialDetails }
                 features
                 if typeSize.isAccessibilitySize { legal }
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.xl)
+            .padding(.horizontal, Theme.Spacing.paywallGutter)
+            .padding(.top, Theme.Size.closeButton + Theme.Spacing.md)
             .padding(.bottom, Theme.Spacing.lg)
             .animation(Motion.quick, value: yearlySelected)
             .animation(Motion.quick, value: usesTrial)
@@ -54,7 +53,9 @@ struct CustomPaywall: View {
         .scrollIndicators(.hidden)
         .background(Theme.background)
         .overlay(alignment: .topTrailing) {
-            CloseButton(action: onClose).padding(Theme.Spacing.sm)
+            CloseButton(action: onClose)
+                .padding(.trailing, Theme.Spacing.md)
+                .padding(.top, Theme.Spacing.xs)
         }
         .safeAreaInset(edge: .bottom) { footer }
         .noticeAlert($notice)
@@ -76,45 +77,66 @@ struct CustomPaywall: View {
         } else {
             VStack(spacing: Theme.Spacing.sm) {
                 if let lifetime = store.plan(.lifetime) {
-                    PlanCard(title: lifetime.title, price: "\(lifetime.displayPrice), yours for good", isSelected: !yearlySelected) {
+                    PlanCard(title: "\(lifetime.title), pay once", price: "\(lifetime.displayPrice) · no renewals",
+                             isSelected: !yearlySelected) {
                         yearlySelected = false
                     }
                 }
                 if let yearly {
-                    PlanCard(title: yearly.title, price: "\(yearly.displayPrice) per year",
-                             compareAt: yearly.displayCompareAtPrice, badge: PaywallConfig.yearlyBadge,
-                             isSelected: yearlySelected) {
+                    PlanCard(title: "Save with yearly", price: "\(yearly.displayPrice) per year",
+                             compareAt: yearly.displayCompareAtPrice, note: "Cancel anytime",
+                             badge: PaywallConfig.yearlyBadge, isSelected: yearlySelected) {
                         yearlySelected = true
+                    } extra: {
+                        if usesTrial { trialTerms }
                     }
                 }
             }
         }
     }
 
+    /// Inside the chosen yearly card: when the first payment is, and the reminder before it.
+    private var trialTerms: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            Label {
+                Text("No payment until \(trialEnd.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))")
+            } icon: {
+                checkDisc(on: true)
+            }
+            Button { remindsTrialEnd.toggle() } label: {
+                Label {
+                    Text("Remind me before the trial ends")
+                } icon: {
+                    checkDisc(on: remindsTrialEnd)
+                }
+                .frame(minHeight: Theme.Size.hit - Theme.Spacing.sm)
+                .contentShape(.rect)
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityAddTraits(remindsTrialEnd ? .isSelected : [])
+        }
+        .font(Theme.Typeface.callout.weight(.semibold))
+        .foregroundStyle(Theme.ink)
+    }
+
+    private func checkDisc(on: Bool) -> some View {
+        Image(systemName: on ? "checkmark.circle.fill" : "circle")
+            .foregroundStyle(on ? Theme.accent : Theme.muted)
+            .contentTransition(.symbolEffect(.replace))
+    }
+
     private var trialSwitch: some View {
         Toggle(isOn: $trialOn) {
-            Text(trialOn ? "\(trialDays ?? 7)-day free trial is on" : "Want to test it first? \(trialDays ?? 7) days free")
-                .font(Theme.Typeface.headline)
+            Text(trialOn ? "\(trialDays ?? 7)-day free trial is on" : "Try it free for \(trialDays ?? 7) days")
+                .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.ink)
                 .contentTransition(.opacity)
         }
-        .tint(Theme.mint)
-        .padding(.horizontal, Theme.Spacing.md)
-        .frame(minHeight: Theme.Size.row)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-        .transition(.opacity)
-    }
-
-    private var trialDetails: some View {
-        VStack(spacing: Theme.Spacing.xs) {
-            Label("Free until \(trialEnd.formatted(.dateTime.month(.wide).day()))", systemImage: "calendar")
-                .font(Theme.Typeface.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.ink)
-            Toggle("Send me a note before the trial ends", isOn: $remindsTrialEnd)
-                .font(Theme.Typeface.subheadline)
-                .foregroundStyle(Theme.secondary)
-                .tint(Theme.accent)
-        }
+        .tint(Theme.button)
+        .padding(.leading, Theme.Spacing.lg)
+        .padding(.trailing, Theme.Spacing.md)
+        .frame(minHeight: Theme.Size.row + Theme.Spacing.xs)
+        .background(Theme.surface, in: .capsule)
         .transition(.opacity)
     }
 
@@ -141,12 +163,16 @@ struct CustomPaywall: View {
 
     /// The button stays pinned; at accessibility text sizes the small print moves into the scroll so the plans keep the screen.
     private var footer: some View {
-        VStack(spacing: Theme.Spacing.xxs) {
-            PillButton(title: usesTrial ? "Start free trial" : "Continue",
-                       isLoading: store.isWorking, isEnabled: store.plan(selectedID) != nil, expands: true, action: purchase)
+        VStack(spacing: Theme.Spacing.xs) {
+            PillButton(title: usesTrial ? "Start my \(trialDays ?? 7) days free" : "Continue",
+                       tint: usesTrial ? Theme.button : Theme.accent, foreground: usesTrial ? Theme.onButton : .white,
+                       isLoading: store.isWorking, isEnabled: store.plan(selectedID) != nil, expands: true,
+                       height: Theme.Size.pillButtonLarge, font: Theme.Typeface.buttonLarge, tracking: 0,
+                       action: purchase)
+                .animation(Motion.quick, value: usesTrial)
             if !typeSize.isAccessibilitySize { legal }
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.horizontal, Theme.Spacing.paywallGutter)
         .padding(.top, Theme.Spacing.sm)
         .background(Theme.background)
     }
