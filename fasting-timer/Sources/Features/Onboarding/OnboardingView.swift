@@ -60,6 +60,18 @@ struct OnboardingView: View {
         .background(background.ignoresSafeArea())
         .animation(Motion.screen, value: index)
         .sensoryFeedback(.impact(weight: .light), trigger: advances)
+        .onAppear(perform: jumpForDebugging)
+    }
+
+    /// Debug builds only: launch with `-debugStep <step id>` (for example `-debugStep weight`) to
+    /// open onboarding on that step while checking layouts.
+    private func jumpForDebugging() {
+        #if DEBUG
+        if let id = UserDefaults.standard.string(forKey: "debugStep"),
+           let found = steps.firstIndex(where: { $0.id == id }) {
+            index = found
+        }
+        #endif
     }
 
     private func next() {
