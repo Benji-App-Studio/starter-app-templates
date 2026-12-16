@@ -252,6 +252,7 @@
 		E32639E7FA5DC9A5A262924B /* OnboardingPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B8464FC2C9E3344424E2F52 /* OnboardingPage.swift */; };
 		E5C58234D3042DBD28042FCA /* NextGoalCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C8C70CC273382A778B170BF /* NextGoalCard.swift */; };
 		E7E73F62352F8ECCF26FC31D /* PackCostStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3500277D9C0E13507DF8F5B2 /* PackCostStep.swift */; };
+		E837408C488E0DEFF7010589 /* AppColorScheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26FFC4BA6CB3C70EF0A2F39D /* AppColorScheme.swift */; };
 		E86DE00949ECDC9976E5012B /* MockPurchaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFCB6E298E120502FC03F374 /* MockPurchaseService.swift */; };
 		E8E9D20E1BBF85216E9FEA2D /* BreathingExercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 699D4466E5700C627B3038B9 /* BreathingExercise.swift */; };
 		EAB5EF0037EC92BB5C4214F0 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = F96AF956BABFB8D403AC301C /* RevenueCat */; };
@@ -310,6 +311,7 @@
 		23C4AD21991E2A7F5B822F27 /* GoalBook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalBook.swift; sourceTree = "<group>"; };
 		26A669CDFEBD67D0D238D5B3 /* MetricDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricDetailView.swift; sourceTree = "<group>"; };
 		26D8E77B40091526FA6D236B /* BreatheFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreatheFlow.swift; sourceTree = "<group>"; };
+		26FFC4BA6CB3C70EF0A2F39D /* AppColorScheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColorScheme.swift; sourceTree = "<group>"; };
 		27BFDFA5F7198528B1329B78 /* KeepProgressStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepProgressStep.swift; sourceTree = "<group>"; };
 		29B50238C8D960EE6F43F389 /* SettingsButtonRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsButtonRow.swift; sourceTree = "<group>"; };
 		2A4A4FAA9C25E0A4D21BCE91 /* BreatheStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreatheStep.swift; sourceTree = "<group>"; };
@@ -623,6 +625,7 @@
 			isa = PBXGroup;
 			children = (
 				9A4A60E06EE6D8F2638CBA71 /* AnswerRow.swift */,
+				26FFC4BA6CB3C70EF0A2F39D /* AppColorScheme.swift */,
 				B73A075F735C0DB93E9EDB33 /* BubbleShape.swift */,
 				6CBB9711D19B5D5883D2DCF8 /* Card.swift */,
 				370BB5DD1DBA4671C3FFA10A /* ChoiceChip.swift */,
@@ -1192,6 +1195,7 @@
 				0479CB8A6D19F43D56F04F1E /* ActionsSheet.swift in Sources */,
 				AB05A24B5BB8E2F708362224 /* Affirmations.swift in Sources */,
 				E11179C359778000DB1D0F34 /* AnswerRow.swift in Sources */,
+				E837408C488E0DEFF7010589 /* AppColorScheme.swift in Sources */,
 				C1843231201A4840D6F663B7 /* AppConfig.swift in Sources */,
 				A72D55896A3F90317A00DBAB /* AppModel.swift in Sources */,
 				88525BB69AD6389350A22668 /* Appearance.swift in Sources */,

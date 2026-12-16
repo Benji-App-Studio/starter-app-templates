@@ -4,6 +4,9 @@ import SwiftUI
 /// the rows every template keeps: Theme, Status, Premium, Restore, Manage subscription, Terms,
 /// Privacy, Rate, Contact, Version, plus Data and, in debug builds, Development.
 struct SettingsView: View {
+    /// Closes the sheet; the Close bar sits inside the stack so the scroll content starts below it.
+    let onClose: () -> Void
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -25,7 +28,10 @@ struct SettingsView: View {
             .scrollBounceBehavior(.basedOnSize)
             .scrollEdgeEffectStyle(.hard, for: .top)
             .background(Theme.background)
-            .statusBarScrim()
+            .safeAreaInset(edge: .top, spacing: 0) {
+                FlowHeader(leading: .close, onLeading: onClose)
+                    .background(Theme.background)
+            }
             .toolbar(.hidden, for: .navigationBar)
         }
     }

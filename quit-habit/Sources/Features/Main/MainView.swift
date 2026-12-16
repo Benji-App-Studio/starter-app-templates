@@ -34,11 +34,13 @@ struct MainView: View {
         .fullScreenCover(item: $router.sheet, onDismiss: showNextCelebration) { sheet in
             MainSheetView(sheet: sheet)
                 .environment(router)
+                .appColorScheme()
         }
         .background {
             Color.clear
                 .fullScreenCover(item: $celebration, onDismiss: showNextCelebration) { item in
                     CelebrationView(celebration: item, onClose: closeCelebration)
+                        .appColorScheme()
                 }
         }
         .onChange(of: celebrations.queue) { showNextCelebration() }
