@@ -11,16 +11,16 @@ struct OnboardingPage: View {
         case .welcome:
             WelcomeStep(onContinue: advance)
         case .chatIntro:
-            ChatStep(lines: [ChatLine(art: .nimbusWave, text: "Hi, I'm Nimbus! I'll be with you at every step, from today to your very last craving.")], onContinue: advance)
+            ChatStep(lines: [ChatLine(speaker: .nimbus, text: "Hi, I'm Nimbus! I'll be with you at **every step**, from today to your very last craving.")], art: .nimbusWave, onContinue: advance)
         case .chatProgram:
-            ChatStep(lines: [ChatLine(art: .nimbusPoint, text: "Clearstreak turns your answers into a plan: a live counter, goals that fit your habits and a toolbox for every craving.")], onContinue: advance)
+            ChatStep(lines: [ChatLine(speaker: .nimbus, text: "Clearstreak turns your answers into **a plan of your own**: a live counter, goals that fit your habits and a toolbox for every craving.")], art: .nimbusPoint, onContinue: advance)
         case .chatSteps:
-            ChatStep(lines: [ChatLine(art: .nimbusThink, text: "We keep it simple: small steps every day, and every win counted. You'll see progress from the very first hour.")], onContinue: advance)
+            ChatStep(lines: [ChatLine(speaker: .nimbus, text: "We keep it simple: **small steps every day**, and every win counted. You'll see progress from the very first hour.")], art: .nimbusThink, onContinue: advance)
         case .chatDuo:
             ChatStep(lines: [
-                ChatLine(art: .nimbusWave, text: "Ready to start your journey? Let's set up your plan first."),
-                ChatLine(art: .pipCheer, text: "I'll help you with that!"),
-            ], onContinue: advance)
+                ChatLine(speaker: .nimbus, text: "Ready to start your journey? Let's set up your plan first."),
+                ChatLine(speaker: .pip, text: "**I'll help you with that!**"),
+            ], art: .duoNotepad, onContinue: advance)
         case .name:
             NameStep(flow: flow, onContinue: advance)
         case .identity:

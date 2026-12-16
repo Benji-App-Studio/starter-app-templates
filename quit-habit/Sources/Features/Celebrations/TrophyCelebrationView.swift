@@ -39,7 +39,13 @@ struct TrophyCelebrationView: View {
             }
             .foregroundStyle(Theme.onCelebration)
             Spacer(minLength: 0)
-            PrimaryButton(title: "Close", tint: Theme.onCelebration, foreground: Theme.celebrationBottom, action: onClose)
+            Button("Close", action: onClose)
+                .font(Theme.Typeface.flowButton)
+                .foregroundStyle(Theme.onCelebration)
+                .padding(.horizontal, Theme.Spacing.xl)
+                .frame(minHeight: Theme.Size.tapTarget)
+                .contentShape(.rect)
+                .buttonStyle(PressStyle())
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.bottom, Theme.Spacing.xs)

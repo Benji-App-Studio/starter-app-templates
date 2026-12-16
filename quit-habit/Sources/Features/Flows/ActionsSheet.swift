@@ -10,7 +10,7 @@ struct ActionsSheet: View {
             FlowHeader(leading: .close, onLeading: router.close)
             ScrollView {
                 VStack(spacing: Theme.Spacing.lg) {
-                    PrimaryButton(title: "I feel like smoking", systemImage: "flame", tint: Theme.mint) {
+                    PrimaryButton(title: "I feel like smoking", systemImage: "flame", tint: Theme.mint, foreground: Theme.onMint) {
                         router.open(.craving(overcame: false))
                     }
                     LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {

@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// A single-choice answer card (onboarding questions, context lists). Tapping a selected row keeps
-/// it selected, like a radio button; VoiceOver hears "selected".
+/// A single-choice answer (onboarding questions, flow options): an outlined row, no radio. The chosen
+/// one takes a 2 pt accent outline and bold accent text. Tapping a selected row keeps it selected, like
+/// a radio button; VoiceOver hears "selected".
 struct AnswerRow: View {
     let title: String
     var symbol: String?
@@ -20,15 +21,10 @@ struct AnswerRow: View {
                         .accessibilityHidden(true)
                 }
                 Text(title)
-                    .font(Theme.Typeface.label)
-                    .foregroundStyle(Theme.ink)
+                    .font(isSelected ? Theme.Typeface.optionSelected : Theme.Typeface.option)
+                    .foregroundStyle(isSelected ? Theme.accentInk : Theme.ink)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(isSelected ? Theme.accent : Theme.unselected)
-                    .contentTransition(.symbolEffect(.replace))
-                    .accessibilityHidden(true)
             }
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.sm)

@@ -1,29 +1,27 @@
 import SwiftUI
 
-/// Back on the left and, on quiz pages, the thin progress bar.
+/// On quiz pages, a thin progress bar across the top edge; under it a quiet "Back".
 struct OnboardingTopBar: View {
     let flow: OnboardingFlow
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.xs) {
-            HStack {
-                if flow.step.allowsBack, flow.path.count > 1 {
-                    Button("Back", action: flow.back)
-                        .font(Theme.Typeface.label)
-                        .foregroundStyle(Theme.accentInk)
-                        .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget, alignment: .leading)
-                        .buttonStyle(PressStyle())
-                } else {
-                    Color.clear.frame(height: Theme.Size.tapTarget)
-                }
-                Spacer()
-            }
-            if flow.step.isQuiz {
-                ProgressBar(value: flow.progress, height: 4)
-                    .accessibilityLabel("Questionnaire progress")
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            ProgressBar(value: flow.step.showsProgress ? flow.progress : 0, height: Theme.Size.topBar, isSquare: true)
+                .opacity(flow.step.showsProgress ? 1 : 0)
+                .accessibilityLabel("Questionnaire progress")
+                .accessibilityHidden(!flow.step.showsProgress)
+            if flow.step.allowsBack, flow.path.count > 1 {
+                Button("Back", action: flow.back)
+                    .font(Theme.Typeface.quiet)
+                    .foregroundStyle(Theme.secondary)
+                    .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget, alignment: .leading)
+                    .contentShape(.rect)
+                    .buttonStyle(PressStyle())
+                    .padding(.horizontal, Theme.Spacing.gutter)
+            } else {
+                Color.clear.frame(height: Theme.Size.tapTarget)
             }
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
-        .animation(Motion.quick, value: flow.step.isQuiz)
+        .animation(Motion.quick, value: flow.step.showsProgress)
     }
 }

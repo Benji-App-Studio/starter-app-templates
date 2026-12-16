@@ -1,10 +1,13 @@
 import SwiftUI
 
-/// The page every logging flow uses: Back or Close, an accent title, scrolling content, and the
-/// main button pinned at the bottom.
+/// The page every logging flow uses: Back or Close, an accent title, scrolling content, and a
+/// compact pill in the flow's colour near the bottom.
 struct FlowPage<Content: View>: View {
     var title: String?
     var accent = Theme.accentInk
+    /// The pill's fill and label; each flow has its own (mint craving, sun check-in, coral challenge).
+    var buttonTint = Theme.accent
+    var buttonForeground = Theme.onAccent
     var leading: FlowHeaderButton = .back
     let onLeading: () -> Void
     var buttonTitle: String? = "Next"
@@ -33,9 +36,11 @@ struct FlowPage<Content: View>: View {
             .scrollDismissesKeyboard(.interactively)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if let buttonTitle {
-                    PrimaryButton(title: buttonTitle, isEnabled: canContinue, action: onContinue)
+                    PrimaryButton(title: buttonTitle, tint: buttonTint, foreground: buttonForeground, isEnabled: canContinue, isCompact: true, action: onContinue)
                         .padding(.horizontal, Theme.Spacing.gutter)
-                        .padding(.vertical, Theme.Spacing.sm)
+                        .padding(.top, Theme.Spacing.md)
+                        .padding(.bottom, Theme.Spacing.sm)
+                        .frame(maxWidth: .infinity)
                         .background(Theme.background)
                 }
             }

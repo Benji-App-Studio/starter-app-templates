@@ -7,22 +7,22 @@ struct ReassuranceStep: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+            VStack(spacing: Theme.Spacing.lg) {
                 Text("We know that quitting smoking can seem daunting.")
-                    .font(Theme.Typeface.display)
+                    .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.accentInk)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, Theme.Spacing.md)
                     .accessibilityAddTraits(.isHeader)
-                Text("Here's how Clearstreak helps with what worries you most.")
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.secondary)
                 ForEach(fears.prefix(3)) { fear in
                     ReassuranceCard(fear: fear)
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.md)
+            .padding(.top, Theme.Spacing.xs)
+            .padding(.bottom, Theme.Spacing.md)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .footerButton("Continue", action: onContinue)
+        .footerButton("Continue", fade: .clear, action: onContinue)
     }
 }

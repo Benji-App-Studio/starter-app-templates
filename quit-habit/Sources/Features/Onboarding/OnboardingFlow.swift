@@ -14,9 +14,9 @@ final class OnboardingFlow {
 
     /// The share of the questionnaire done, for the thin bar at the top.
     var progress: Double {
-        let quiz = OnboardingStep.allCases.filter(\.isQuiz)
-        guard let index = quiz.firstIndex(of: step) else { return 0 }
-        return Double(index + 1) / Double(quiz.count)
+        let steps = OnboardingStep.allCases.filter(\.showsProgress)
+        guard let index = steps.firstIndex(of: step) else { return 0 }
+        return Double(index + 1) / Double(steps.count)
     }
 
     func advance(now: Date = .now) {

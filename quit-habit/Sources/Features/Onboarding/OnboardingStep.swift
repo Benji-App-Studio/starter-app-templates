@@ -17,6 +17,12 @@ enum OnboardingStep: Hashable, CaseIterable {
         }
     }
 
+    /// The questionnaire stretch, from the name to the pack price, shows the bar at the top edge,
+    /// including the pages between questions.
+    var showsProgress: Bool {
+        isQuiz || self == .reassurance || self == .stayQuit || self == .circle
+    }
+
     /// Pages with no Back: the first page, the automatic loader and everything after the plan is made.
     var allowsBack: Bool {
         switch self {

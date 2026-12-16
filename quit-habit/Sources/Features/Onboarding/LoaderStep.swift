@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Customizing your plan..." — fills for a moment, then moves on by itself.
+/// "Customizing your plan..." in Nimbus's bubble while the bar fills, then it moves on by itself.
 struct LoaderStep: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let onDone: () -> Void
@@ -8,28 +8,22 @@ struct LoaderStep: View {
     @State private var done = false
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.xl) {
-            Spacer()
+        VStack(spacing: Theme.Spacing.lg) {
+            Spacer(minLength: Theme.Spacing.md)
+            ChatBubble(line: ChatLine(speaker: .nimbus, title: "Customizing your plan...", text: "Based on what you've shared today, we're confident we've put together **a great program for you!**"))
+                .padding(.horizontal, Theme.Spacing.gutter)
             Art.nimbusClipboard.image
                 .resizable()
                 .scaledToFit()
-                .frame(maxWidth: Theme.Size.hero, maxHeight: Theme.Size.hero)
-            VStack(spacing: Theme.Spacing.sm) {
-                Text("Customizing your plan...")
-                    .font(Theme.Typeface.display)
-                    .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-                Text("Based on what you've shared, we're putting together the right program for you.")
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.secondary)
-                    .multilineTextAlignment(.center)
-            }
+                .frame(maxHeight: Theme.Size.hero)
+                .accessibilityHidden(true)
             ProgressBar(value: filled ? 1 : 0.05)
                 .animation(reduceMotion ? nil : Motion.loaderFill, value: filled)
-            Spacer()
+                .padding(.horizontal, Theme.Spacing.section * 2)
+                .padding(.bottom, Theme.Spacing.section)
+                .accessibilityLabel("Building your plan")
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
+        .background { SkyBackground(showsHills: true) }
         .sensoryFeedback(.success, trigger: done)
         .task {
             filled = true
