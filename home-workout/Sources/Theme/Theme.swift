@@ -21,6 +21,8 @@ enum Theme {
     static let rest = Color(light: 0x2D6CDF, dark: 0x6F9BF0)
     /// A finished day on the calendar and the week strip.
     static let done = Color(light: 0x1F9D6B, dark: 0x4CC99A)
+    /// The player's field during rests. The same in both appearances so white text keeps its contrast.
+    static let restField = Color(light: 0x2D6CDF, dark: 0x2D6CDF)
     /// Secondary text on an accent or rest field (the player, headers, the paywall hero).
     static let onAccentSecondary = Color.white.opacity(0.82)
     /// A warm yellow for the move count on the player's red and blue fields. Large text only.
@@ -59,8 +61,6 @@ enum Theme {
         static let iconWell: CGFloat = 40
         static let optionHeight: CGFloat = 64
         static let progressBar: CGFloat = 6
-        static let timerRing: CGFloat = 220
-        static let ringStroke: CGFloat = 12
         static let heart: CGFloat = 22
     }
 

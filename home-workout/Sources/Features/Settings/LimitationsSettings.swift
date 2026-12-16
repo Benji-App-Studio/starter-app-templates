@@ -1,25 +1,29 @@
 import SwiftUI
 
-/// The limitations, editable after onboarding. Every workout updates at once.
+/// The limitations, editable after onboarding, as the same switches onboarding uses. Every workout
+/// updates at once.
 struct LimitationsSettings: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.Spacing.sm) {
+        @Bindable var model = model
+        Form {
+            Section {
                 ForEach(Limitation.allCases) { limitation in
-                    OptionRow(title: limitation.title, subtitle: limitation.detail, symbol: limitation.symbol,
-                              isSelected: model.limitations.contains(limitation), isSquare: true) {
-                        if model.limitations.contains(limitation) {
-                            model.limitations.remove(limitation)
-                        } else {
-                            model.limitations.insert(limitation)
+                    Toggle(isOn: $model.limitations[contains: limitation]) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(limitation.title)
+                            Text(limitation.detail)
+                                .font(Theme.Typeface.caption)
+                                .foregroundStyle(Theme.secondary)
                         }
                     }
                 }
+            } footer: {
+                Text("Moves that strain these are swapped for gentler ones in every workout.")
             }
-            .padding(Theme.Spacing.gutter)
         }
+        .scrollContentBackground(.hidden)
         .background(Theme.background)
         .navigationTitle("Work around")
         .sensoryFeedback(.selection, trigger: model.limitations)

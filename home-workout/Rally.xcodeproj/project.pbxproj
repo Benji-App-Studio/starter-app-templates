@@ -49,7 +49,6 @@
 		6C1CFFE494A8224CCB940A82 /* FinishView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C503054CC431B157524454FC /* FinishView.swift */; };
 		6CF8D3BCE2E5DFDE56DB7906 /* Exercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DEA045F8A2E93F3E5C6E4DA /* Exercise.swift */; };
 		6EFD86A85A20142A386D03B7 /* LevelStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38FA5108A819AB20B09C99C7 /* LevelStep.swift */; };
-		74BD95FD6196D49C7C7B48CA /* TimerRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D8721889D2702853B6E0153 /* TimerRing.swift */; };
 		7923F348CA713A8ABB120D4B /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 878A1101F54E4546999DF64E /* PrimaryButton.swift */; };
 		7935EF5A43AF1AE85A6AC742 /* PlayerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CDEEB080FB21EF9A87F0079 /* PlayerScreen.swift */; };
 		7FC313F605583278C47C5CE3 /* ProgressScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E706FCDFD057FAD727F340 /* ProgressScreen.swift */; };
@@ -75,7 +74,6 @@
 		AFB557BCF04E8B18ADDCA50C /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9A604558DE2B80DE733CD73 /* WorkoutSession.swift */; };
 		B178697BD7EDEC1A235C5FA8 /* LimitationsSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24C96B1FFB320B8395547F0E /* LimitationsSettings.swift */; };
 		B1849DB92C9F0A38C0072745 /* CheckMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80868E5CC5216B19E76B9349 /* CheckMark.swift */; };
-		B36373B203E347BD4865C635 /* WeekStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 694EA6DEC66D52C617A1E0C5 /* WeekStrip.swift */; };
 		B4B0C7BAC1819CAA1F5CAD07 /* WorkoutPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04DE1CE8480936B8C0860167 /* WorkoutPlayer.swift */; };
 		B8E2451C181288FA098671D1 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DAD0EBF5E52754A17A6E64 /* AppModel.swift */; };
 		BB3B8C82E9631FD1CC876667 /* HealthWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92397AAB17FC848317E3BD0A /* HealthWriter.swift */; };
@@ -132,7 +130,6 @@
 		38FA5108A819AB20B09C99C7 /* LevelStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelStep.swift; sourceTree = "<group>"; };
 		3A3C7A10399F46E9D67C3C61 /* WorkoutDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutDetailView.swift; sourceTree = "<group>"; };
 		3C14640FE1EE1DC0616811E6 /* CloseButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloseButton.swift; sourceTree = "<group>"; };
-		3D8721889D2702853B6E0153 /* TimerRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerRing.swift; sourceTree = "<group>"; };
 		3E20272B1B9A7352FDDD6A68 /* MoveRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveRow.swift; sourceTree = "<group>"; };
 		41BA51B3C80CF9A512E6C49A /* PlanCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanCard.swift; sourceTree = "<group>"; };
 		4272BD9DFA57902EE82ED6CF /* PartnerStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartnerStep.swift; sourceTree = "<group>"; };
@@ -150,7 +147,6 @@
 		64F8122EEDEA10D2E62726D1 /* PlanProgressCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanProgressCard.swift; sourceTree = "<group>"; };
 		684CF22A37B296A62A7FCE47 /* FitnessLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitnessLevel.swift; sourceTree = "<group>"; };
 		6910786BAF410E2FF0A17E30 /* ReminderTimeStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderTimeStep.swift; sourceTree = "<group>"; };
-		694EA6DEC66D52C617A1E0C5 /* WeekStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekStrip.swift; sourceTree = "<group>"; };
 		69FF2653CD9849779455145F /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
 		6BC08449BD63EB68717D0A0F /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		6C0DC110F461A12B03597BFD /* Notice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notice.swift; sourceTree = "<group>"; };
@@ -296,7 +292,6 @@
 				C503054CC431B157524454FC /* FinishView.swift */,
 				6CDEEB080FB21EF9A87F0079 /* PlayerScreen.swift */,
 				954E89CE430E1A40157106B9 /* PlayerView.swift */,
-				3D8721889D2702853B6E0153 /* TimerRing.swift */,
 				7B4A9019F92E1F4A34E84FDD /* WorkoutPhase.swift */,
 				04DE1CE8480936B8C0860167 /* WorkoutPlayer.swift */,
 			);
@@ -455,7 +450,6 @@
 				2D4514659C09FB699BB84C1D /* TodayCard.swift */,
 				06FDD0DFCF6884FFF7F6CFEE /* TodayView.swift */,
 				CAF36D1EE2595D31C7F5042B /* UpsellCard.swift */,
-				694EA6DEC66D52C617A1E0C5 /* WeekStrip.swift */,
 			);
 			path = Today;
 			sourceTree = "<group>";
@@ -637,14 +631,12 @@
 				FE1EDCDD10B5E1264460C190 /* Streak.swift in Sources */,
 				10D08212932225CBA17CC3E3 /* StreakCard.swift in Sources */,
 				4CB968CBF91A6682D572E232 /* Theme.swift in Sources */,
-				74BD95FD6196D49C7C7B48CA /* TimerRing.swift in Sources */,
 				2979B717A90A2C83839FEED4 /* TodayCard.swift in Sources */,
 				F24D511ED73767278BC93BAB /* TodayView.swift in Sources */,
 				99C73316A1226DD7C32CABA3 /* Totals.swift in Sources */,
 				C706D57CFC2769CEF0F6BF80 /* Trainer.swift in Sources */,
 				D68119D9A5E6DED05336CCBB /* TrialToggle.swift in Sources */,
 				DDCCEFAB5AB9E1A674CCD0D4 /* UpsellCard.swift in Sources */,
-				B36373B203E347BD4865C635 /* WeekStrip.swift in Sources */,
 				60AF60FDBE8E9388AFD4044B /* WeekdayChips.swift in Sources */,
 				4560E42799D1CEA1677CCAB8 /* WelcomeStep.swift in Sources */,
 				DC012A934C9E72746EB4B95F /* Workout.swift in Sources */,

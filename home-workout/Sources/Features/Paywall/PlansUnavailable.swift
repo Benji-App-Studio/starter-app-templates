@@ -18,6 +18,6 @@ struct PlansUnavailable: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.md)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
     }
 }

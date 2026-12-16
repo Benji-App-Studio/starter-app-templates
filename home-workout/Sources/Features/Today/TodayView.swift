@@ -29,13 +29,7 @@ struct TodayView: View {
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .ignoresSafeArea(edges: .top)
-                .background {
-                    VStack(spacing: 0) {
-                        Theme.accent.frame(height: 360)
-                        Theme.background
-                    }
-                    .ignoresSafeArea()
-                }
+                .background(Theme.background)
                 .toolbarVisibility(.hidden, for: .navigationBar)
                 .navigationDestination(for: String.self) { id in
                     if let workout = Workout.with(id: id) {
@@ -66,7 +60,8 @@ struct TodayView: View {
         .padding(.top, topInset + Theme.Spacing.md)
         .padding(.bottom, Theme.Spacing.section * 2 + Theme.Spacing.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.accent)
+        // Reaches above the top so a pull-down shows more red, not a gap.
+        .background(Theme.accent.padding(.top, -600))
     }
 
     private func streakChip(_ trainer: Trainer) -> some View {

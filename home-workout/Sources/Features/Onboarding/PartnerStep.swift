@@ -12,13 +12,13 @@ struct PartnerStep: View {
         StepScroll(title: "Who do you want to train with?") {
             ScrollView(.horizontal) {
                 LazyHStack(spacing: 0) {
-                    ForEach(Partner.allCases) { partner in
+                    ForEach(Partner.allCases, id: \.self) { partner in
                         Button { select(partner) } label: {
                             PartnerArt(partner: partner, pose: "ready", stage: false)
                                 .frame(height: typeSize.isAccessibilitySize ? 200 : 340)
                         }
                         .buttonStyle(.plain)
-                        .containerRelativeFrame(.horizontal) { width, _ in width * 0.66 }
+                        .containerRelativeFrame(.horizontal)
                         .scrollTransition(.interactive) { view, phase in
                             view
                                 .scaleEffect(phase.isIdentity ? 1 : 0.62, anchor: .bottom)
@@ -32,7 +32,7 @@ struct PartnerStep: View {
             }
             .scrollTargetBehavior(.viewAligned)
             .scrollPosition(id: $shown, anchor: .center)
-            .contentMargins(.horizontal, 60, for: .scrollContent)
+            .contentMargins(.horizontal, 84, for: .scrollContent)
             .scrollIndicators(.hidden)
             .padding(.horizontal, -Theme.Spacing.gutter)
 

@@ -9,7 +9,7 @@ struct ReadyStep: View {
         StepScroll(title: "Your plan is ready, \(model.displayName)") {
             VStack(spacing: 0) {
                 summary
-                    .padding(.bottom, Theme.Spacing.section + Theme.Spacing.md)
+                    .padding(.bottom, Theme.Spacing.section + Theme.Spacing.md + Theme.Spacing.sm)
                     .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.hero))
                 Medallion(image: "badge-calendar", size: 76)
                     .padding(.top, -(Theme.Spacing.section + Theme.Spacing.md + 6))

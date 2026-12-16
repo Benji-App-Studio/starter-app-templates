@@ -67,19 +67,13 @@ private struct CustomPaywall: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .ignoresSafeArea(edges: .top)
-            .background {
-                VStack(spacing: 0) {
-                    Theme.accent.frame(height: 320)
-                    Theme.background
-                }
-                .ignoresSafeArea()
-            }
-            .overlay(alignment: .topTrailing) {
-                CloseButton(label: "Close and continue free", action: onClose)
-                    .padding(.horizontal, Theme.Spacing.md)
-                    .padding(.top, Theme.Spacing.xs)
-            }
+            .background(Theme.background)
             .safeAreaInset(edge: .bottom) { footer }
+        }
+        .overlay(alignment: .topTrailing) {
+            CloseButton(label: "Close and continue free", action: onClose)
+                .padding(.horizontal, Theme.Spacing.md)
+                .padding(.top, Theme.Spacing.xs)
         }
         .noticeAlert($notice)
         .sensoryFeedback(.selection, trigger: selected)
@@ -93,13 +87,13 @@ private struct CustomPaywall: View {
         VStack(spacing: Theme.Spacing.md) {
             if !typeSize.isAccessibilitySize {
                 PartnerArt(partner: model.partner, pose: "cheer", stage: false)
-                    .padding(Theme.Spacing.sm)
-                    .frame(width: 112, height: 112)
+                    .padding(Theme.Spacing.xs)
+                    .frame(width: 88, height: 88)
                     .background(Theme.surface, in: .circle)
             }
             VStack(spacing: Theme.Spacing.xs) {
                 Text(PaywallConfig.headline.replacingOccurrences(of: "{plan}", with: model.goal.plan.title))
-                    .font(Theme.Typeface.display)
+                    .font(.system(.title, weight: .bold))
                     .foregroundStyle(Theme.onAccent)
                     .accessibilityAddTraits(.isHeader)
                 Text(PaywallConfig.subheadline)
@@ -108,7 +102,7 @@ private struct CustomPaywall: View {
             }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 ForEach(PaywallConfig.benefits) { benefit in
                     Label {
                         Text(benefit.text)
@@ -125,10 +119,11 @@ private struct CustomPaywall: View {
             .padding(.top, Theme.Spacing.xxs)
         }
         .padding(.horizontal, Theme.Spacing.gutter + Theme.Spacing.xxs)
-        .padding(.top, topInset + Theme.Spacing.section)
-        .padding(.bottom, Theme.Spacing.section + Theme.Spacing.md)
+        .padding(.top, topInset + Theme.Spacing.lg)
+        .padding(.bottom, Theme.Spacing.section + Theme.Spacing.xs)
         .frame(maxWidth: .infinity)
-        .background(ArcShape(depth: 22).fill(Theme.accent))
+        // Reaches above the top so a pull-down shows more red, not a gap.
+        .background(ArcShape(depth: 22).fill(Theme.accent).padding(.top, -600))
     }
 
     @ViewBuilder private var trialToggle: some View {

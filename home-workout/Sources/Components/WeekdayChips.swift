@@ -4,7 +4,8 @@ import SwiftUI
 /// phone. Chosen days fill with the accent; the rest sit on a pale wash. At least one stays on.
 struct WeekdayChips: View {
     @Binding var days: Set<Int>
-    var chipWidth: CGFloat = 78
+    /// Four chips and three gaps fill a row, so seven fall into four and three.
+    @State private var chipWidth: CGFloat = 76
 
     private var ordered: [Int] {
         let first = Calendar.current.firstWeekday
@@ -16,6 +17,9 @@ struct WeekdayChips: View {
             ForEach(ordered, id: \.self) { weekday in
                 chip(weekday)
             }
+        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
+            chipWidth = max(60, ((width - 3 * Theme.Spacing.sm) / 4).rounded(.down) - 1)
         }
         .sensoryFeedback(.selection, trigger: days)
     }

@@ -101,7 +101,7 @@ struct OnboardingView: View {
     private var finePrint: some View {
         let terms = AppConfig.termsURL.absoluteString
         let privacy = AppConfig.privacyURL.absoluteString
-        return Text(LocalizedStringKey("By continuing you accept our [Terms of Use](\(terms)) and [Privacy Policy](\(privacy))"))
+        return Text(LocalizedStringKey("Going on means you agree to the [Terms](\(terms)) and the [Privacy Policy](\(privacy))"))
             .font(Theme.Typeface.caption)
             .foregroundStyle(Theme.secondary)
             .tint(Theme.ink)

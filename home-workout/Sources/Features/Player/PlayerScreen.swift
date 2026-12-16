@@ -45,7 +45,7 @@ struct PlayerScreen: View {
     }
 
     private func field(_ phase: WorkoutPhase) -> Color {
-        phase.kind == .work ? Theme.accent : Theme.rest
+        phase.kind == .work ? Theme.accent : Theme.restField
     }
 
     private func topBar(_ phase: WorkoutPhase) -> some View {
