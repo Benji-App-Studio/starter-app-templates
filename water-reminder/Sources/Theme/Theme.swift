@@ -25,7 +25,6 @@ enum Theme {
     static let ink = Color(light: Palette.inkLight, dark: Palette.inkDark)
     static let secondary = Color(light: 0x5D6B80, dark: 0x9AA9BE)
     static let muted = Color(light: 0xB7C2D0, dark: 0x45526A)
-    static let hairline = Color(light: 0xE3E8EF, dark: 0x27344A)
 
     /// The empty character the day's drinks fill.
     static let silhouette = Color(light: 0xEEF0F4, dark: 0x243044)
@@ -106,7 +105,6 @@ enum Theme {
     }
 
     enum Stroke {
-        static let hairline: CGFloat = 1
         static let selected: CGFloat = 2.5
         static let plan: CGFloat = 3
         static let cup: CGFloat = 2
@@ -115,7 +113,6 @@ enum Theme {
     enum Opacity {
         static let disabled = 0.4
         static let pressed = 0.85
-        static let faded = 0.3
     }
 
     enum Scale {
@@ -174,10 +171,7 @@ enum Theme {
         static let sheetCupHeight: CGFloat = 340
         static let levelHandle: CGFloat = 44
         static let usualCup: CGFloat = 40
-        static let collectionCell: CGFloat = 96
-        static let avatar: CGFloat = 52
         static let featured: CGFloat = 110
-        static let challengeArt: CGFloat = 150
         static let tipCardHeight: CGFloat = 400
         static let challengeCard: CGFloat = 140
         static let challengeCritter: CGFloat = 124
@@ -197,7 +191,6 @@ enum Theme {
         static let loaderPercent: CGFloat = 44
         static let dayCell: CGFloat = 40
         static let swatch: CGFloat = 36
-        static let keyHeight: CGFloat = 52
         static let paywallHero: CGFloat = 150
         static let planCard: CGFloat = 84
         static let planCheck: CGFloat = 26
@@ -225,7 +218,6 @@ enum Theme {
         static let numeralHero = Font.system(.largeTitle, design: .rounded, weight: .bold).scaled(by: 1.25)
         /// The amount under the add sheet's cup.
         static let numeralSheet = Font.system(.largeTitle, design: .rounded, weight: .bold)
-        static let numeralGiant = Font.system(.largeTitle, design: .rounded, weight: .medium).scaled(by: 1.7)
         static let numeral = Font.system(.title2, design: .rounded, weight: .bold)
         /// The goal on the quiz page, big and white.
         static let numeralQuiz = Font.system(.largeTitle, design: .rounded, weight: .bold).scaled(by: 1.9)
