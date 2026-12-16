@@ -20,6 +20,15 @@ enum DayTime: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The glass icon in the asset catalog.
+    var icon: String {
+        switch self {
+        case .morning: "icon-sunrise"
+        case .afternoon: "icon-afternoon"
+        case .evening: "icon-night"
+        }
+    }
+
     /// Hour and minute of the default reminder.
     var reminderTime: (hour: Int, minute: Int) {
         switch self {

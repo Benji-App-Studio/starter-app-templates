@@ -11,9 +11,24 @@ struct PlanStep: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.xl) {
             StepText(lead: "Your plan", emphasis: "is ready")
+            FlowLayout(spacing: Theme.Spacing.xs, lineSpacing: Theme.Spacing.xs) {
+                ForEach(goals.isEmpty ? [Goal.stress] : goals) { goal in
+                    HStack(spacing: Theme.Spacing.xs) {
+                        IconImage(name: goal.icon, size: 22)
+                        Text(goal.chip)
+                            .font(Theme.Typeface.callout.weight(.semibold))
+                    }
+                    .foregroundStyle(Theme.Dusk.onLight)
+                    .padding(.leading, Theme.Spacing.sm)
+                    .padding(.trailing, Theme.Spacing.md)
+                    .padding(.vertical, Theme.Spacing.xs)
+                    .background(.white, in: .capsule)
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Goals: \(goals.isEmpty ? Goal.stress.chip : goals.map(\.chip).joined(separator: ", "))")
             VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                row("target", "Goals", goals.isEmpty ? "Feel calmer" : goals.map(\.chip).joined(separator: ", "))
-                row("lungs", "Start with", "\(exercise.name) · \(exercise.patternText)")
+                row("lungs", "Start with", "\(exercise.name), \(exercise.patternText)")
                 if let dayTime { row(dayTime.symbol, "When", dayTime.title) }
                 if let score { row("gauge.with.needle", "Breath Score", "\(score) to start") }
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
@@ -40,7 +55,11 @@ struct PlanStep: View {
                 }
             }
             .padding(Theme.Spacing.md)
-            .background(Theme.Dusk.card, in: .rect(cornerRadius: Theme.Radius.card))
+            .background(Theme.Dusk.glass, in: .rect(cornerRadius: Theme.Radius.card))
+            .overlay {
+                RoundedRectangle(cornerRadius: Theme.Radius.card)
+                    .strokeBorder(Theme.Dusk.cardStroke, lineWidth: 1)
+            }
         }
         .animation(Motion.quick, value: minutes)
         .sensoryFeedback(.selection, trigger: minutes)

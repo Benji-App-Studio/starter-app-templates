@@ -27,7 +27,7 @@ struct RemindersView: View {
                             Text(reminder.time.formatted(date: .omitted, time: .shortened))
                                 .font(Theme.Typeface.title3.monospacedDigit())
                                 .foregroundStyle(Theme.ink)
-                            Text("\(reminder.daysText) · \(reminder.exerciseName)")
+                            Text("\(reminder.daysText), \(reminder.exerciseName)")
                                 .font(Theme.Typeface.caption)
                                 .foregroundStyle(Theme.secondary)
                         }

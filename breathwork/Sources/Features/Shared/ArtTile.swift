@@ -7,6 +7,8 @@ struct ArtTile: View {
     let category: Category
     let favoriteID: String
     var height: CGFloat = 190
+    /// Shows a small white Play pill under the subtitle (the Home routines).
+    var showsPlay = false
     let action: () -> Void
 
     var body: some View {
@@ -28,6 +30,16 @@ struct ArtTile: View {
                     Text(subtitle)
                         .font(Theme.Typeface.label)
                         .opacity(0.85)
+                    if showsPlay {
+                        Label("Play", systemImage: "play.fill")
+                            .font(Theme.Typeface.label)
+                            .foregroundStyle(Theme.Dusk.onLight)
+                            .padding(.horizontal, Theme.Spacing.sm)
+                            .padding(.vertical, Theme.Spacing.xs)
+                            .background(.white, in: .capsule)
+                            .padding(.top, Theme.Spacing.xs)
+                            .accessibilityHidden(true)
+                    }
                 }
                 .foregroundStyle(.white)
                 .padding(Theme.Spacing.sm)

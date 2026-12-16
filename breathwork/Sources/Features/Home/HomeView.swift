@@ -9,6 +9,7 @@ struct HomeView: View {
     @State private var plan: SessionPlan?
     @State private var showReminders = false
     @State private var showFavorites = false
+    @State private var showSounds = false
 
     var body: some View {
         @Bindable var profile = profile
@@ -42,6 +43,9 @@ struct HomeView: View {
             .sheet(isPresented: $showFavorites) {
                 NavigationStack { FavoritesView(showsDone: true) }
             }
+            .sheet(isPresented: $showSounds) {
+                SessionSoundSheet()
+            }
         }
     }
 
@@ -54,12 +58,9 @@ struct HomeView: View {
                 .frame(minHeight: 36)
                 .background(Theme.surface, in: .capsule)
                 .accessibilityLabel("\(streak) day streak")
-            Spacer()
-            Text(AppConfig.name)
-                .font(Theme.Typeface.title3)
-                .foregroundStyle(Theme.ink)
-                .accessibilityAddTraits(.isHeader)
-            Spacer()
+            Spacer(minLength: Theme.Spacing.xs)
+            Wordmark(color: Theme.ink)
+            Spacer(minLength: Theme.Spacing.xs)
             iconButton("bell", label: "Reminders") { showReminders = true }
             iconButton("heart", label: "Favorites") { showFavorites = true }
         }
@@ -78,57 +79,85 @@ struct HomeView: View {
         .accessibilityLabel(label)
     }
 
+    /// The daily breath on a fixed dusk panel: the quote of the day, the white Start circle between
+    /// the haptics switch and the sound sheet, and the length under it.
     private func daily(minutes: Binding<Int>) -> some View {
         let exercise = profile.dailyExercise
         let quote = Quotes.today()
-        return VStack(spacing: Theme.Spacing.lg) {
-            VStack(spacing: Theme.Spacing.xxs) {
+        return VStack(spacing: Theme.Spacing.xl) {
+            VStack(spacing: Theme.Spacing.xs) {
                 Text("“\(quote.text)”")
-                    .font(.system(.title3, design: .serif).italic())
-                    .foregroundStyle(Theme.ink)
+                    .font(Theme.Typeface.emphasisSmall)
+                    .foregroundStyle(Theme.Dusk.ink)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(quote.author)
                     .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
+                    .foregroundStyle(Theme.Dusk.secondary)
             }
             .multilineTextAlignment(.center)
             .accessibilityElement(children: .combine)
-            Button {
-                plan = .exercise(exercise, minutes: minutes.wrappedValue)
-            } label: {
-                VStack(spacing: 2) {
-                    Text("Start")
-                        .font(Theme.Typeface.display)
-                    Text(exercise.name)
-                        .font(Theme.Typeface.label)
-                        .opacity(0.9)
+            HStack(spacing: 0) {
+                RoundControl(symbol: profile.vibration ? "iphone.radiowaves.left.and.right" : "iphone.slash",
+                             label: profile.vibration ? "Breath haptics on" : "Breath haptics off") {
+                    profile.vibration.toggle()
                 }
-                .foregroundStyle(.white)
-                .frame(width: 156, height: 156)
-                .background(Theme.breathGradient, in: .circle)
-                .shadow(color: Color(rgb: 0xE0457B).opacity(0.35), radius: 24, y: 8)
+                .frame(maxWidth: .infinity)
+                Button {
+                    plan = .exercise(exercise, minutes: minutes.wrappedValue)
+                } label: {
+                    VStack(spacing: 2) {
+                        Text("Start")
+                            .font(Theme.Typeface.title)
+                        Text(exercise.name)
+                            .font(Theme.Typeface.label)
+                            .opacity(0.6)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                    }
+                    .padding(.horizontal, Theme.Spacing.sm)
+                    .foregroundStyle(Theme.Dusk.onLight)
+                    .frame(width: Theme.Size.start, height: Theme.Size.start)
+                    .background(.white, in: .circle)
+                    .shadow(color: .white.opacity(0.35), radius: 28)
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityLabel("Start daily breath, \(exercise.name), \(Formats.minutes(minutes.wrappedValue))")
+                RoundControl(symbol: "slider.horizontal.3", label: "Sound and feel") { showSounds = true }
+                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(PressStyle())
-            .accessibilityLabel("Start daily breath, \(exercise.name), \(Formats.minutes(minutes.wrappedValue))")
             Menu {
                 Picker("Minutes", selection: minutes) {
                     ForEach(Catalog.durations, id: \.self) { Text(Formats.minutes($0)).tag($0) }
                 }
             } label: {
-                HStack(spacing: Theme.Spacing.xxs) {
-                    Text("\(Formats.minutes(minutes.wrappedValue)) · \(exercise.patternText)")
+                HStack(spacing: Theme.Spacing.xs) {
+                    Text(Formats.minutes(minutes.wrappedValue))
                     Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold))
                 }
                 .font(Theme.Typeface.callout.weight(.semibold))
-                .foregroundStyle(Theme.ink)
-                .padding(.horizontal, Theme.Spacing.md)
+                .foregroundStyle(Theme.Dusk.ink)
+                .padding(.horizontal, Theme.Spacing.lg)
                 .frame(minHeight: Theme.Size.tap)
-                .background(Theme.hairline, in: .capsule)
+                .background(Theme.Dusk.glass, in: .capsule)
+                .overlay { Capsule().strokeBorder(Theme.Dusk.cardStroke, lineWidth: 1) }
             }
             .accessibilityLabel("Daily length, \(Formats.minutes(minutes.wrappedValue))")
         }
+        .padding(.horizontal, Theme.Spacing.lg)
+        .padding(.vertical, Theme.Spacing.xl)
         .frame(maxWidth: .infinity)
-        .card(padding: Theme.Spacing.lg)
+        .background {
+            ZStack {
+                Theme.Dusk.gradient
+                RadialGradient(colors: [Theme.Dusk.coral.opacity(0.4), .clear],
+                               center: .init(x: 0.5, y: 1.1), startRadius: 10, endRadius: 320)
+            }
+            .clipShape(.rect(cornerRadius: Theme.Radius.panel))
+        }
+        .environment(\.colorScheme, .dark)
         .sensoryFeedback(.selection, trigger: minutes.wrappedValue)
+        .sensoryFeedback(.selection, trigger: profile.vibration)
     }
 
     private var routines: some View {
@@ -138,7 +167,7 @@ struct HomeView: View {
                 HStack(spacing: Theme.Spacing.sm) {
                     ForEach(Catalog.routines) { routine in
                         ArtTile(title: routine.name, subtitle: Formats.minutes(routine.minutes),
-                                category: routine.category, favoriteID: routine.id, height: 210) {
+                                category: routine.category, favoriteID: routine.id, height: 220, showsPlay: true) {
                             plan = .routine(routine)
                         }
                         .frame(width: 160)

@@ -82,12 +82,13 @@ struct SessionView: View {
                         PatternBadge(exercise: first)
                     }
                     Text(player.plan.title)
-                        .font(Theme.Typeface.hero)
+                        .font(Theme.Typeface.emphasis)
                         .multilineTextAlignment(.center)
+                        .accessibilityAddTraits(.isHeader)
                     Text(player.plan.summary)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.Dusk.secondary)
+                        .font(Theme.Typeface.body.weight(.medium))
                         .multilineTextAlignment(.center)
+                        .lineSpacing(2)
                     if player.plan.isRoutine {
                         VStack(spacing: Theme.Spacing.xs) {
                             ForEach(Array(player.plan.segments.enumerated()), id: \.offset) { index, segment in
@@ -112,18 +113,28 @@ struct SessionView: View {
                 .padding(.top, Theme.Spacing.xl)
             }
             .scrollBounceBehavior(.basedOnSize)
-            VStack(spacing: Theme.Spacing.md) {
-                Button {
-                    player.start()
-                } label: {
-                    Text("Start")
-                        .font(Theme.Typeface.title)
-                        .foregroundStyle(Theme.Dusk.onLight)
-                        .frame(width: 128, height: 128)
-                        .background(.white, in: .circle)
-                        .shadow(color: Theme.Dusk.coral.opacity(0.5), radius: 30)
+            VStack(spacing: Theme.Spacing.lg) {
+                HStack(spacing: 0) {
+                    RoundControl(symbol: profile.vibration ? "iphone.radiowaves.left.and.right" : "iphone.slash",
+                                 label: profile.vibration ? "Breath haptics on" : "Breath haptics off") {
+                        profile.vibration.toggle()
+                    }
+                    .frame(maxWidth: .infinity)
+                    Button {
+                        player.start()
+                    } label: {
+                        Text("Start")
+                            .font(Theme.Typeface.title)
+                            .foregroundStyle(Theme.Dusk.onLight)
+                            .frame(width: Theme.Size.start, height: Theme.Size.start)
+                            .background(.white, in: .circle)
+                            .shadow(color: .white.opacity(0.35), radius: 28)
+                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                    }
+                    .buttonStyle(PressStyle())
+                    RoundControl(symbol: "slider.horizontal.3", label: "Sound and feel") { showSounds = true }
+                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(PressStyle())
                 lengthPicker
             }
             .padding(.bottom, Theme.Spacing.xl)
@@ -168,19 +179,32 @@ struct SessionView: View {
             VStack(spacing: Theme.Spacing.lg) {
                 topBar(showPattern: true, exercise: segment.exercise)
                 if player.plan.isRoutine {
-                    Text("\(frame.segment + 1) of \(player.plan.segments.count) · \(segment.exercise.name)")
+                    Text("\(frame.segment + 1) of \(player.plan.segments.count): \(segment.exercise.name)")
                         .font(Theme.Typeface.callout.weight(.semibold))
                         .foregroundStyle(Theme.Dusk.secondary)
                         .contentTransition(.opacity)
                 }
                 BreathOrb(frame: frame)
                     .padding(.horizontal, Theme.Spacing.lg)
-                Text(Formats.clock(player.remaining(at: timeline.date)))
-                    .font(Theme.Typeface.callout.weight(.semibold).monospacedDigit())
-                    .padding(.horizontal, Theme.Spacing.md)
-                    .padding(.vertical, Theme.Spacing.xs)
-                    .background(Theme.Dusk.card, in: .capsule)
-                    .accessibilityLabel("\(player.remaining(at: timeline.date)) seconds left")
+                VStack(spacing: Theme.Spacing.sm) {
+                    Capsule()
+                        .fill(Theme.Dusk.glass)
+                        .frame(height: 3)
+                        .overlay {
+                            Capsule()
+                                .fill(.white.opacity(0.85))
+                                .scaleEffect(x: min(1, player.elapsed(at: timeline.date) / max(1, player.plan.seconds)),
+                                             anchor: .leading)
+                        }
+                        .padding(.horizontal, Theme.Spacing.section)
+                        .accessibilityHidden(true)
+                    Text(Formats.clock(player.remaining(at: timeline.date)))
+                        .font(Theme.Typeface.callout.weight(.semibold).monospacedDigit())
+                        .padding(.horizontal, Theme.Spacing.md)
+                        .padding(.vertical, Theme.Spacing.xs)
+                        .background(Theme.Dusk.card, in: .capsule)
+                        .accessibilityLabel("\(player.remaining(at: timeline.date)) seconds left")
+                }
                 controls
                     .padding(.bottom, Theme.Spacing.lg)
             }
@@ -227,6 +251,9 @@ struct SessionView: View {
                     .background(Theme.Dusk.card, in: .circle)
             }
             .accessibilityLabel("Sound and feel")
+            .opacity(showPattern ? 1 : 0)
+            .disabled(!showPattern)
+            .accessibilityHidden(!showPattern)
         }
         .foregroundStyle(Theme.Dusk.ink)
         .padding(.horizontal, Theme.Spacing.gutter)

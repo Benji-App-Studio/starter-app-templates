@@ -33,7 +33,7 @@ struct ExploreView: View {
                             SectionHeader(title: "Routines")
                             ForEach(routines) { routine in
                                 ArtTile(title: routine.name,
-                                        subtitle: "\(Formats.minutes(routine.minutes)) · \(routine.blurb)",
+                                        subtitle: "\(Formats.minutes(routine.minutes)), \(routine.blurb)",
                                         category: routine.category, favoriteID: routine.id, height: 120) {
                                     plan = .routine(routine)
                                 }

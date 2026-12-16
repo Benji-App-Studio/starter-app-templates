@@ -1,9 +1,11 @@
 import SwiftUI
 
-/// An answer row on the dusk background. Selected: white with dark text; unselected: translucent.
+/// An answer row on the dusk background. Selected: solid white with dark text; unselected: a quiet
+/// translucent wash with a hairline. Leads with a glass icon when it has one, else an SF Symbol.
 struct DuskOptionRow: View {
     let title: String
-    let symbol: String
+    var symbol = "circle"
+    var icon: String?
     let isSelected: Bool
     var multiple = false
     let action: () -> Void
@@ -11,30 +13,38 @@ struct DuskOptionRow: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
-                Image(systemName: symbol)
-                    .font(.body.weight(.semibold))
-                    .frame(width: 28)
-                    .accessibilityHidden(true)
+                Group {
+                    if let icon {
+                        IconImage(name: icon, size: 32)
+                    } else {
+                        Image(systemName: symbol)
+                            .font(.body.weight(.semibold))
+                            .accessibilityHidden(true)
+                    }
+                }
+                .frame(width: 32)
                 Text(title)
-                    .font(Theme.Typeface.headline)
+                    .font(Theme.Typeface.body.weight(.semibold))
                     .multilineTextAlignment(.leading)
-                Spacer(minLength: 0)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 if multiple {
                     Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                         .font(.title3)
-                        .foregroundStyle(isSelected ? Theme.Dusk.coral : Theme.Dusk.secondary)
+                        .foregroundStyle(isSelected ? Theme.Dusk.coral : Theme.Dusk.cardStroke)
                         .contentTransition(.symbolEffect(.replace))
                         .accessibilityHidden(true)
                 }
             }
             .padding(.horizontal, Theme.Spacing.md)
-            .frame(maxWidth: .infinity, minHeight: 56)
+            .padding(.vertical, Theme.Spacing.sm)
+            .frame(minHeight: 60)
             .foregroundStyle(isSelected ? Theme.Dusk.onLight : Theme.Dusk.ink)
-            .background(isSelected ? Color.white : Theme.Dusk.card, in: .rect(cornerRadius: Theme.Radius.control))
+            .background(isSelected ? Color.white : Theme.Dusk.glass, in: .rect(cornerRadius: Theme.Radius.control))
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.Radius.control)
                     .strokeBorder(isSelected ? .clear : Theme.Dusk.cardStroke, lineWidth: 1)
             }
+            .contentShape(.rect(cornerRadius: Theme.Radius.control))
         }
         .buttonStyle(PressStyle())
         .animation(Motion.quick, value: isSelected)

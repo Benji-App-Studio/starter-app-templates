@@ -5,12 +5,14 @@ import Foundation
 enum PaywallConfig {
     /// Without a key the custom paywall is always used.
     static let style: PaywallStyle = .custom
-    static let headline = "Breathe better with \(AppConfig.name)"
+    /// The headline in two parts: a plain line and a serif italic line under it.
+    static let headline = "Breathe better"
+    static let headlineEmphasis = "with \(AppConfig.name)"
     static let subheadline = "Try everything free for 7 days."
     static let benefits: [Benefit] = [
-        Benefit(symbol: "moon.zzz", text: "Fall asleep more easily with slow evening breaths"),
-        Benefit(symbol: "wind", text: "Take the edge off stress in a few minutes"),
-        Benefit(symbol: "sun.max", text: "Find steady energy and focus for the day"),
+        Benefit(icon: "icon-moon", text: "Fall asleep more easily with slow evening breaths"),
+        Benefit(icon: "icon-wind", text: "Take the edge off stress in a few minutes"),
+        Benefit(icon: "icon-sun", text: "Find steady energy and focus for the day"),
     ]
     /// Plain facts about what is inside, in place of reviews and press logos.
     static let facts: [(value: String, label: String)] = [

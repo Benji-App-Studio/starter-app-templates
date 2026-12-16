@@ -30,13 +30,13 @@ struct HoldButton: View {
             }
             VStack(spacing: Theme.Spacing.xxs) {
                 Image(systemName: symbol)
-                    .font(.system(size: 40, weight: .regular))
+                    .font(.system(size: 44, weight: .light))
                 Text(caption)
                     .font(Theme.Typeface.label)
             }
             .foregroundStyle(Theme.Dusk.onLight)
         }
-        .frame(width: 128, height: 128)
+        .frame(width: 148, height: 148)
         .scaleEffect(isPressed && !reduceMotion ? 0.96 : 1)
         .animation(Motion.quick, value: isPressed)
         .contentShape(.circle)

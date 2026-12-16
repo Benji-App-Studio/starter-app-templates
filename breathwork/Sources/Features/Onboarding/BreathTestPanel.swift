@@ -16,10 +16,7 @@ struct BreathTestPanel: View {
         VStack(spacing: Theme.Spacing.xl) {
             switch stage {
             case .intro:
-                Image(systemName: "lungs.fill")
-                    .font(.system(size: 64))
-                    .foregroundStyle(Theme.Dusk.coral)
-                    .accessibilityHidden(true)
+                IconImage(name: "icon-lungs", size: 112)
                 StepText(emphasis: "A quick breath test",
                          detail: "It times one slow breath out. Sit comfortably. It takes about half a minute.")
                 if let onSkip {
@@ -49,7 +46,7 @@ struct BreathTestPanel: View {
                     .foregroundStyle(Theme.Dusk.ink)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
-                HoldButton(symbol: "hand.point.up.left", caption: "Hold here") {
+                HoldButton(symbol: "touchid", caption: "Hold here") {
                     pressedAt = .now
                     tooShort = false
                     stage = .timing

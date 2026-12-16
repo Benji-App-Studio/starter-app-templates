@@ -8,8 +8,17 @@ struct ScoreStep: View {
     var body: some View {
         let score = BreathScore.score(seconds: seconds)
         VStack(spacing: Theme.Spacing.xl) {
-            StepText(lead: "Your breath out lasted \(Formats.seconds(seconds)) seconds", emphasis: "Your Breath Score")
-            ScoreRing(score: score)
+            VStack(spacing: Theme.Spacing.xxs) {
+                Text("\(Formats.seconds(seconds)) seconds")
+                    .font(Theme.Typeface.emphasis)
+                Text("Your Breath Score is")
+                    .font(Theme.Typeface.statement)
+            }
+            .foregroundStyle(Theme.Dusk.ink)
+            .multilineTextAlignment(.center)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            ScoreRing(score: score, size: 200, lineWidth: 14)
             Text(BreathScore.note(for: score))
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.Dusk.secondary)

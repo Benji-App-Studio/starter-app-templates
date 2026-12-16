@@ -3,7 +3,6 @@ import SwiftUI
 /// Steps 2 to 5: a visual and a short statement.
 struct StatementStep: View {
     let step: OnboardingStep
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(spacing: Theme.Spacing.section) {
@@ -18,14 +17,14 @@ struct StatementStep: View {
                 BenefitPills(tumbled: true)
             case .fewMinutes:
                 ZStack {
-                    Circle()
-                        .fill(RadialGradient(colors: [Theme.Dusk.coral.opacity(0.5), .clear],
-                                             center: .center, startRadius: 4, endRadius: 110))
-                        .frame(width: 220, height: 220)
-                    Image(systemName: "wind")
-                        .font(.system(size: 64, weight: .medium))
-                        .foregroundStyle(Theme.Dusk.ink)
+                    RayBurst(color: Theme.Dusk.peach)
+                    Image("art-orb")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 210, height: 210)
+                        .blendMode(.screen)
                 }
+                .frame(width: 240, height: 240)
                 .accessibilityHidden(true)
                 StepText(lead: "The good news:", emphasis: "a few minutes a day",
                          detail: "Short sessions you actually do beat long ones you skip. Most here take three to five minutes.")

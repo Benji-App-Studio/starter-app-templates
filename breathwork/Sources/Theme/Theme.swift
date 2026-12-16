@@ -30,6 +30,8 @@ enum Theme {
         static let secondary = Color.white.opacity(0.74)
         static let card = Color.white.opacity(0.1)
         static let cardStroke = Color.white.opacity(0.14)
+        /// A quieter wash for chips that float over the gradient.
+        static let glass = Color.white.opacity(0.08)
         /// Text on a selected (white) card or the white pill button.
         static let onLight = Color(rgb: 0x1E1638)
 
@@ -61,6 +63,8 @@ enum Theme {
         static let chip: CGFloat = 12
         static let control: CGFloat = 16
         static let card: CGFloat = 24
+        /// The big dusk panels (the Home hero).
+        static let panel: CGFloat = 32
     }
 
     enum Size {
@@ -70,6 +74,10 @@ enum Theme {
         static let tap: CGFloat = 44
         /// The round controls under the player orb.
         static let control: CGFloat = 52
+        /// The white Start circle on Home and in the player.
+        static let start: CGFloat = 132
+        /// A small rendered icon inside a row or pill.
+        static let icon: CGFloat = 28
     }
 
     enum Typeface {
@@ -84,6 +92,16 @@ enum Theme {
         static let label = Font.system(.caption, design: .rounded, weight: .semibold)
         /// Counters, scores and timers.
         static let number = Font.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit()
+        /// The plain half of a statement headline ("How you breathe").
+        static let statement = Font.system(.title2, design: .default, weight: .semibold)
+        /// The serif italic half of a statement headline ("shapes how you feel"). Ebbly's voice.
+        static let emphasis = Font.system(.largeTitle, design: .serif, weight: .regular).italic()
+        /// A smaller serif italic for quotes and accents inside a sentence.
+        static let emphasisSmall = Font.system(.title2, design: .serif, weight: .regular).italic()
+        /// A question on its own ("When would you like to breathe?").
+        static let question = Font.system(.title, design: .default, weight: .bold)
+        /// The lowercase wordmark in headers.
+        static let wordmark = Font.system(.title3, design: .rounded, weight: .semibold)
     }
 }
 

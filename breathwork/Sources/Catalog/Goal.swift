@@ -35,6 +35,17 @@ enum Goal: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// The glass icon in the asset catalog, used on the dusk screens.
+    var icon: String {
+        switch self {
+        case .sleep: "icon-moon"
+        case .stress: "icon-wind"
+        case .mood: "icon-sun"
+        case .energy: "icon-bolt"
+        case .health: "icon-heart"
+        }
+    }
+
     /// The categories recommended for this goal, best first.
     var categories: [Category] {
         switch self {
