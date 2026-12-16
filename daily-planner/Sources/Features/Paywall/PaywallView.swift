@@ -16,18 +16,27 @@ struct PaywallView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.lg) {
-                Image(decorative: "pro-badge")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 130)
-                    .accessibilityHidden(true)
-                VStack(spacing: Theme.Spacing.xs) {
-                    HighlightTitle(before: "\(AppConfig.name) ", highlight: "Pro", font: Theme.Typeface.display)
-                    Text("Plan once. Let your days repeat themselves.")
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.secondary)
-                        .multilineTextAlignment(.center)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    HStack(spacing: Theme.Spacing.xs) {
+                        Text("\(AppConfig.name) Pro")
+                        Image(systemName: "star.fill").font(.title3).accessibilityHidden(true)
+                    }
+                    .font(Theme.Typeface.title)
+                    .foregroundStyle(.tint)
+                    HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
+                        Text("VS")
+                            .font(Theme.Typeface.title3)
+                            .foregroundStyle(Theme.muted)
+                        Text("\(AppConfig.name) Free")
+                            .font(Theme.Typeface.title)
+                            .foregroundStyle(Theme.ink)
+                    }
+                    .padding(.leading, Theme.Spacing.section)
                 }
+                .frame(maxWidth: .infinity, alignment: .center)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("\(AppConfig.name) Pro versus \(AppConfig.name) Free")
+                .accessibilityAddTraits(.isHeader)
                 FeatureTable()
                 TrialTimeline()
                 VStack(spacing: Theme.Spacing.xs) {
@@ -64,7 +73,7 @@ struct PaywallView: View {
 
     private var bottomBar: some View {
         VStack(spacing: Theme.Spacing.xs) {
-            Text(offerLine)
+            offerLine
                 .font(Theme.Typeface.subheadline)
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
@@ -74,25 +83,33 @@ struct PaywallView: View {
             if !isSheet {
                 Button(action: onClose) {
                     Text("Skip For Now")
-                        .font(Theme.Typeface.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.secondary)
-                        .frame(maxWidth: .infinity, minHeight: Theme.Size.target)
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(.tint)
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                        .background(.tint.opacity(0.12), in: .rect(cornerRadius: Theme.Radius.control))
                         .contentShape(.rect)
                 }
+                .buttonStyle(PressStyle())
             }
             PaywallLinks(onAllPlans: { showsPlans = true }) {
                 Task { notice = await store.restore() }
             }
         }
         .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.top, Theme.Spacing.sm)
-        .background(Theme.background.shadow(.drop(color: .black.opacity(0.06), radius: 8, y: -2)))
+        .padding(.top, Theme.Spacing.md)
+        .background {
+            UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.sheet, topTrailingRadius: Theme.Radius.sheet)
+                .fill(Theme.surface)
+                .shadow(color: .black.opacity(0.08), radius: 16, y: -4)
+                .ignoresSafeArea(edges: .bottom)
+        }
     }
 
-    private var offerLine: String {
-        guard let yearly else { return "Try 3 days for free, then just $14.99 / year." }
-        let days = yearly.trialDays ?? 3
-        return "Try \(days) days for free, then just \(yearly.displayPrice) / year."
+    /// "Try 3 days for free, then just **$14.99 / year**."
+    private var offerLine: Text {
+        let days = yearly?.trialDays ?? 3
+        let price = yearly?.displayPrice ?? "$14.99"
+        return Text("Try \(days) days for free, then just \(Text("\(price) / year").fontWeight(.bold)).")
     }
 
     private func buy(_ plan: PlanID) {
