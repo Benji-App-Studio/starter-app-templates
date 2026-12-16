@@ -17,7 +17,8 @@ struct ChoiceStep: View {
     @State private var isLeaving = false
 
     private var leadingSize: CGFloat {
-        options.contains { $0.art != nil } ? Theme.Size.thumb : Theme.Size.iconWell
+        if options.contains(where: { $0.art != nil }) { return Theme.Size.thumb }
+        return options.contains { $0.icon != nil } ? Theme.Size.optionIcon : Theme.Size.iconWell
     }
 
     var body: some View {

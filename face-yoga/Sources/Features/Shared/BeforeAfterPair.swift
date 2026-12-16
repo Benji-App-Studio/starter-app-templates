@@ -5,6 +5,10 @@ struct BeforeAfterPair: View {
     let pair: Int
     var labels = ["Before", "After"]
     var showsBadge = true
+    /// A fixed height: each portrait fills its half and is cropped, instead of keeping 4:5.
+    var height: CGFloat?
+    /// Extra room under the tags, for a page that rises over the pair's lower edge.
+    var tagLift: CGFloat = 0
 
     var body: some View {
         HStack(spacing: 2) {
@@ -25,9 +29,7 @@ struct BeforeAfterPair: View {
     }
 
     private func half(_ art: String, _ label: String) -> some View {
-        Image(art)
-            .resizable()
-            .aspectRatio(4 / 5, contentMode: .fit)
+        portrait(art)
             .overlay(alignment: .bottom) {
                 Text(label)
                     .font(Theme.Typeface.badge)
@@ -35,7 +37,21 @@ struct BeforeAfterPair: View {
                     .padding(.horizontal, Theme.Spacing.xs)
                     .padding(.vertical, Theme.Spacing.xxs)
                     .background(Theme.surface.opacity(0.85), in: .capsule)
-                    .padding(.bottom, Theme.Spacing.xs)
+                    .padding(.bottom, Theme.Spacing.xs + tagLift)
             }
+    }
+
+    @ViewBuilder private func portrait(_ art: String) -> some View {
+        if let height {
+            Color.clear
+                .frame(maxWidth: .infinity)
+                .frame(height: height)
+                .overlay(alignment: .top) { Image(art).resizable().scaledToFill() }
+                .clipped()
+        } else {
+            Image(art)
+                .resizable()
+                .aspectRatio(4 / 5, contentMode: .fit)
+        }
     }
 }

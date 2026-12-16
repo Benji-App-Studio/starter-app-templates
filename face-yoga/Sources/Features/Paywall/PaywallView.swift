@@ -24,7 +24,7 @@ struct PaywallView: View {
             VStack(spacing: 0) {
                 // The sample portraits run edge to edge under the status bar, and the page rises
                 // over their lower edge like a sheet.
-                BeforeAfterPair(pair: 1, showsBadge: false)
+                BeforeAfterPair(pair: 1, showsBadge: false, height: Theme.Size.paywallHero + Theme.Radius.sheet, tagLift: Theme.Radius.sheet)
                     .dynamicTypeSize(...Theme.illustrationTypeLimit)
                 VStack(spacing: Theme.Spacing.lg) {
                     HStack(spacing: Theme.Spacing.xs) {

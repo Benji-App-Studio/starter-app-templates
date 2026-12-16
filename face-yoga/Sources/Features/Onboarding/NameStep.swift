@@ -22,7 +22,7 @@ struct NameStep: View {
                 .focused($focused)
                 .onSubmit(leave)
                 .padding(.horizontal, Theme.Spacing.md)
-                .frame(minHeight: Theme.Size.optionHeight + Theme.Spacing.md)
+                .frame(minHeight: Theme.Size.answerField)
                 .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
                 .overlay {
                     RoundedRectangle(cornerRadius: Theme.Radius.row)

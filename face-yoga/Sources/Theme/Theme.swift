@@ -72,7 +72,17 @@ enum Theme {
     enum Size {
         static let primaryButton: CGFloat = 56
         static let tapTarget: CGFloat = 44
-        static let optionHeight: CGFloat = 64
+        static let optionHeight: CGFloat = 72
+        /// A painted icon at the start of an answer row.
+        static let optionIcon: CGFloat = 48
+        /// The single-value answer box on the name and age questions.
+        static let answerField: CGFloat = 96
+        /// The white part of a stat tile, under its title band.
+        static let statValue: CGFloat = 56
+        /// A painted icon in a diary grid.
+        static let diaryIcon: CGFloat = 56
+        /// How much of the paywall's sample portraits shows above the page.
+        static let paywallHero: CGFloat = 190
         static let icon: CGFloat = 24
         static let iconWell: CGFloat = 40
         /// The margin inside an icon well around a painted icon, as a share of the well.
