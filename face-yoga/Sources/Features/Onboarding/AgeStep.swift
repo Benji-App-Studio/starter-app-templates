@@ -1,37 +1,59 @@
 import SwiftUI
 
-/// "How old are you?" A wheel in the same box the name field uses.
+/// "How old are you?" One centred number field in the same box the name question uses, with the
+/// number pad. Continue waits for an age between 16 and 90.
 struct AgeStep: View {
     let title: String
     let onNext: () -> Void
 
     @Environment(AppModel.self) private var model
-    @State private var age = AgeStep.fallback
+    @State private var text = ""
+    @FocusState private var focused: Bool
 
     private static let range = 16...90
-    private static let fallback = 30
+    private var age: Int? { Int(text).flatMap { Self.range.contains($0) ? $0 : nil } }
+    private var showsHint: Bool { !text.isEmpty && age == nil && text.count >= 2 }
 
     var body: some View {
         StepScaffold(title: title) {
-            Picker("Age", selection: $age) {
-                ForEach(Self.range, id: \.self) { value in
-                    Text("\(value)").font(Theme.Typeface.title2).tag(value)
-                }
+            VStack(spacing: Theme.Spacing.xs) {
+                TextField("Your age", text: $text)
+                    .font(Theme.Typeface.title2.monospacedDigit())
+                    .multilineTextAlignment(.center)
+                    .keyboardType(.numberPad)
+                    .focused($focused)
+                    .padding(.horizontal, Theme.Spacing.md)
+                    .frame(minHeight: Theme.Size.answerField)
+                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: Theme.Radius.row)
+                            .strokeBorder(focused ? Theme.accent : Theme.hairline, lineWidth: Theme.Stroke.selected)
+                    }
+                    .accessibilityLabel("Age")
+                Text("Ages \(Self.range.lowerBound) to \(Self.range.upperBound)")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(showsHint ? Theme.accent : Theme.muted)
+                    .animation(Motion.quick, value: showsHint)
             }
-            .pickerStyle(.wheel)
-            .frame(maxWidth: .infinity)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
-            .padding(.top, Theme.Spacing.md)
+            .padding(.top, Theme.Spacing.section)
         } footer: {
-            PrimaryButton(title: "Continue", action: onNext)
+            PrimaryButton(title: "Continue", isEnabled: age != nil, action: leave)
         }
         .onAppear {
-            age = model.answer(Profile.Key.age).flatMap(Int.init) ?? Self.fallback
-            model.setAnswer("\(age)", for: Profile.Key.age)
+            text = model.answer(Profile.Key.age) ?? ""
+            focused = true
         }
-        .onChange(of: age) { _, value in
-            model.setAnswer("\(value)", for: Profile.Key.age)
+        .onChange(of: text) { _, value in
+            let digits = String(value.filter(\.isNumber).prefix(2))
+            if digits != value { text = digits }
+            model.setAnswer(age.map(String.init), for: Profile.Key.age)
         }
-        .sensoryFeedback(.selection, trigger: age)
+    }
+
+    /// Puts the keyboard away before the next step comes in.
+    private func leave() {
+        guard age != nil else { return }
+        focused = false
+        onNext()
     }
 }

@@ -16,7 +16,10 @@ struct PrimaryButton: View {
                 Text(title)
                     .font(Theme.Typeface.headline)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(0.7)
+                    // The capsule keeps one height everywhere, so its title stops growing at the
+                    // first accessibility size instead of being cut off.
+                    .dynamicTypeSize(...Theme.denseTypeLimit)
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {
                     ProgressView().tint(ink)

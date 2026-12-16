@@ -38,7 +38,19 @@ struct DiarySheet: View {
     private var draft: Draft { Draft(skin: skin, concerns: concerns, sleep: sleep, routine: routine, other: other, note: note) }
     private var hasChanges: Bool { draft != original || newPhoto != nil }
     private static let noteID = "note"
-    private let columns = [GridItem(.adaptive(minimum: 62), spacing: Theme.Spacing.xs, alignment: .top)]
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// As in the reference: short lists sit on four columns, longer ones on five, both
+    /// left-aligned so every section lines up. Large text falls back to wider wrapping cells.
+    private func columns(for count: Int) -> [GridItem] {
+        if typeSize.isAccessibilitySize {
+            return [GridItem(.adaptive(minimum: 96), spacing: Theme.Spacing.xs, alignment: .top)]
+        }
+        // Five across only at default sizes; one step up the labels need the room.
+        let wide = count > 4 && typeSize <= .large ? 5 : 4
+        let across = typeSize > .xLarge ? 3 : wide
+        return Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs, alignment: .top), count: across)
+    }
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -184,7 +196,7 @@ struct DiarySheet: View {
     }
 
     private func grid(_ options: [DiaryOption], isOn: @escaping (String) -> Bool, toggle: @escaping (String) -> Void) -> some View {
-        LazyVGrid(columns: columns, alignment: .leading, spacing: Theme.Spacing.sm) {
+        LazyVGrid(columns: columns(for: options.count), alignment: .leading, spacing: Theme.Spacing.md) {
             ForEach(options) { option in
                 DiaryChip(option: option, isSelected: isOn(option.id)) {
                     toggle(option.id)

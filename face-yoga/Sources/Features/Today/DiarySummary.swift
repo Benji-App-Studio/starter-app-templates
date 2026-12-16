@@ -25,7 +25,7 @@ struct DiarySummary: View {
                 LazyVGrid(columns: columns, alignment: .leading, spacing: Theme.Spacing.sm) {
                     ForEach(entry.chosenOptions) { option in
                         VStack(spacing: Theme.Spacing.xxs) {
-                            IconWell(symbol: option.symbol, tint: option.tint, size: 48)
+                            IconWell(symbol: option.symbol, art: option.icon, tint: option.tint, size: 48)
                             Text(option.title)
                                 .font(.caption)
                                 .foregroundStyle(Theme.ink)

@@ -59,7 +59,7 @@ final class DiaryEntry {
             + DiaryConfig.other.map(\.id).filter(other.contains)
         return ids.compactMap(DiaryConfig.option).map { option in
             guard let level = concerns[option.id], DiaryConfig.severity.indices.contains(level) else { return option }
-            return DiaryOption(id: option.id, title: "\(option.title)\n\(DiaryConfig.severity[level])", symbol: option.symbol, tint: option.tint)
+            return DiaryOption(id: option.id, title: "\(option.title)\n\(DiaryConfig.severity[level])", symbol: option.symbol, icon: option.icon, tint: option.tint)
         }
     }
 }

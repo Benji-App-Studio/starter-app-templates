@@ -33,6 +33,8 @@ enum Theme {
     static let scrim = Color(light: 0x1B1210, dark: 0x000000)
     /// The camera screen and the letterbox behind full-screen art are black in both appearances.
     static let camera = Color(light: 0x000000, dark: 0x000000)
+    /// The dark page behind a badge just earned, in both appearances.
+    static let stage = Color(light: 0x241915, dark: 0x140E0C)
     /// Dark text on a white control over art.
     static let inkOnArt = Color(light: 0x1B1210, dark: 0x1B1210)
 
@@ -70,20 +72,39 @@ enum Theme {
     enum Size {
         static let primaryButton: CGFloat = 56
         static let tapTarget: CGFloat = 44
-        static let optionHeight: CGFloat = 64
+        static let optionHeight: CGFloat = 72
+        /// A painted icon at the start of an answer row.
+        static let optionIcon: CGFloat = 48
+        /// The single-value answer box on the name and age questions.
+        static let answerField: CGFloat = 96
+        /// The white part of a stat tile, under its title band.
+        static let statValue: CGFloat = 56
+        /// A painted icon in a diary grid.
+        static let diaryIcon: CGFloat = 56
+        /// How much of the paywall's sample portraits shows above the page.
+        static let paywallHero: CGFloat = 190
         static let icon: CGFloat = 24
         static let iconWell: CGFloat = 40
+        /// The margin inside an icon well around a painted icon, as a share of the well.
+        static let iconInset: CGFloat = 0.14
         static let check: CGFloat = 24
         static let progressBar: CGFloat = 6
         static let heroArt: CGFloat = 280
         static let stepArt: CGFloat = 200
         static let smallArt: CGFloat = 96
         static let thumb: CGFloat = 56
+        static let benefitIcon: CGFloat = 48
         static let areaBubble: CGFloat = 72
         static let areaFace: CGFloat = 190
         static let targetCircle: CGFloat = 76
         static let dayChip: CGFloat = 40
-        static let programCard: CGFloat = 400
+        /// One day in the Today tab's week strip.
+        static let weekDay: CGFloat = 70
+        static let programCard: CGFloat = 420
+        /// The height of the pose at the top of a programme card.
+        static let programArt: CGFloat = 250
+        /// The Start button inside a card.
+        static let cardButton: CGFloat = 48
         static let courseCard: CGFloat = 150
         static let recipeCard: CGFloat = 150
         static let tipCard: CGFloat = 260
@@ -93,6 +114,7 @@ enum Theme {
         static let shutter: CGFloat = 76
         static let chart: CGFloat = 160
         static let badge: CGFloat = 72
+        static let medal: CGFloat = 200
         static let avatar: CGFloat = 64
         static let nutritionRing: CGFloat = 72
     }

@@ -52,7 +52,7 @@ struct LoaderStep: View {
 
     private func reviewCard(_ item: ShowcaseConfig.Review) -> some View {
         HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-            Image(item.art)
+            Image(decorative: item.art)
                 .resizable()
                 .scaledToFill()
                 .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)

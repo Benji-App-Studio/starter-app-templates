@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// The plans page: sample portraits, the headline between laurels, three benefits, two plan
-/// cards side by side, and "Try It Free". The X closes it.
+/// The plans page: sample portraits edge to edge, then the page rising over them with the
+/// headline between laurels, three benefits, two plan cards side by side, and "Try It Free".
+/// The X closes it.
 struct PaywallView: View {
     let onClose: () -> Void
     /// Called after a purchase or restore went through. The in-app sheet closes itself with it;
@@ -20,52 +21,57 @@ struct PaywallView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.md) {
-                BeforeAfterPair(pair: 1, showsBadge: false)
-                    .clipShape(.rect(cornerRadius: Theme.Radius.row))
-                    .frame(maxHeight: 132)
+            VStack(spacing: 0) {
+                // The sample portraits run edge to edge under the status bar, and the page rises
+                // over their lower edge like a sheet.
+                BeforeAfterPair(pair: 1, showsBadge: false, height: Theme.Size.paywallHero + Theme.Radius.sheet, tagLift: Theme.Radius.sheet)
                     .dynamicTypeSize(...Theme.illustrationTypeLimit)
-                HStack(spacing: Theme.Spacing.xs) {
-                    Image(systemName: "laurel.leading")
-                    Text(PaywallConfig.headline)
-                        .font(Theme.Typeface.title)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
-                    Image(systemName: "laurel.trailing")
-                }
-                .foregroundStyle(Theme.ink)
-                .imageScale(.large)
-                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    ForEach(PaywallConfig.benefits) { benefit in
-                        HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-                            IconWell(symbol: benefit.symbol, tint: benefit.tint)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(benefit.title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
-                                Text(benefit.text).font(Theme.Typeface.callout).foregroundStyle(Theme.muted)
-                                    .fixedSize(horizontal: false, vertical: true)
+                VStack(spacing: Theme.Spacing.lg) {
+                    HStack(spacing: Theme.Spacing.xs) {
+                        Image(systemName: "laurel.leading")
+                        Text(PaywallConfig.headline)
+                            .font(Theme.Typeface.title)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityAddTraits(.isHeader)
+                        Image(systemName: "laurel.trailing")
+                    }
+                    .foregroundStyle(Theme.ink)
+                    .imageScale(.large)
+                    VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                        ForEach(PaywallConfig.benefits) { benefit in
+                            HStack(alignment: .center, spacing: Theme.Spacing.sm) {
+                                IconWell(symbol: benefit.symbol, art: benefit.icon, tint: benefit.tint, size: Theme.Size.benefitIcon)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(benefit.title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
+                                    Text(benefit.text).font(Theme.Typeface.callout).foregroundStyle(Theme.muted)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
                             }
+                            .accessibilityElement(children: .combine)
                         }
-                        .accessibilityElement(children: .combine)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    VStack(spacing: Theme.Spacing.sm) {
+                        Text(PaywallConfig.plansTitle)
+                            .font(Theme.Typeface.headline)
+                            .foregroundStyle(Theme.ink)
+                        planCards
                     }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Text(PaywallConfig.plansTitle)
-                    .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
-                planCards
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.xl)
+                .padding(.bottom, Theme.Spacing.lg)
+                .background(Theme.background, in: UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.sheet, topTrailingRadius: Theme.Radius.sheet))
+                .padding(.top, -Theme.Radius.sheet)
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.lg)
         }
         .scrollIndicators(.hidden)
-        .safeAreaInset(edge: .top, spacing: 0) {
-            HStack {
-                CloseButton(action: onClose)
-                Spacer()
-            }
-            .padding(.horizontal, Theme.Spacing.xs)
-            .background(Theme.background.ignoresSafeArea(edges: .top))
+        .ignoresSafeArea(edges: .top)
+        .overlay(alignment: .topLeading) {
+            CloseButton(action: onClose)
+                .background(Theme.surface.opacity(0.85), in: .circle)
+                .padding(.horizontal, Theme.Spacing.sm)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: Theme.Spacing.xxs) {

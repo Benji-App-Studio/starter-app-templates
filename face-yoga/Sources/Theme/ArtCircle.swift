@@ -7,7 +7,7 @@ struct ArtCircle: View {
     var tint: Tint = .peach
 
     var body: some View {
-        Image(name)
+        Image(decorative: name)
             .resizable()
             .scaledToFill()
             .frame(width: size, height: size)

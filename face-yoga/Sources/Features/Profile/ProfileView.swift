@@ -20,14 +20,7 @@ struct ProfileView: View {
         points.contains { $0.kind == .checkIn && Calendar.current.isDateInToday($0.date) }
     }
     private var earned: Set<String> {
-        let stats = TrainingStats(sessions: sessions)
-        var ids: Set<String> = []
-        if !sessions.isEmpty { ids.formUnion([BadgesConfig.firstWorkout.id, BadgesConfig.firstDay.id]) }
-        if stats.bestStreak >= 3 { ids.insert(BadgesConfig.streak3.id) }
-        if stats.bestStreak >= 7 { ids.insert(BadgesConfig.streak7.id) }
-        if entries.contains(where: { $0.selfieFile != nil }) { ids.insert(BadgesConfig.firstPhoto.id) }
-        if sessions.count >= 10 { ids.insert(BadgesConfig.tenWorkouts.id) }
-        return ids
+        BadgeProgress.earned(sessions: sessions, hasPhoto: entries.contains { $0.selfieFile != nil })
     }
 
     var body: some View {

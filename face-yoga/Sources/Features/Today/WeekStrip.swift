@@ -19,18 +19,21 @@ struct WeekStrip: View {
                 let isSelected = day == selected
                 Button { selected = day } label: {
                     VStack(spacing: Theme.Spacing.xxs) {
+                        // The picked day grows, as in the reference, so the strip reads at a glance.
                         Text(day, format: .dateTime.day())
-                            .font(Theme.Typeface.headline)
-                            .foregroundStyle(isSelected ? Theme.accent : Theme.ink)
+                            .font(isSelected ? Theme.Typeface.title3.weight(.bold) : Theme.Typeface.headline)
+                            .foregroundStyle(isSelected ? Theme.accent : (day > today ? Theme.muted : Theme.ink))
+                            .monospacedDigit()
                         Text(day, format: .dateTime.weekday(.abbreviated))
                             .font(.caption2)
-                            .foregroundStyle(Theme.muted)
+                            .foregroundStyle(isSelected ? Theme.accent : Theme.muted)
                         Circle()
                             .fill(marked.contains(day) ? Theme.accent : .clear)
                             .frame(width: 5, height: 5)
                     }
-                    .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget + Theme.Spacing.md)
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.weekDay)
                     .background(isSelected ? Theme.surface : .clear, in: .rect(cornerRadius: Theme.Radius.small))
+                    .shadow(color: isSelected ? Theme.ink.opacity(0.06) : .clear, radius: 6, y: 2)
                     .contentShape(.rect)
                 }
                 .buttonStyle(PressStyle())

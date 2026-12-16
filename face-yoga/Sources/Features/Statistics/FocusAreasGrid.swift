@@ -5,7 +5,12 @@ struct FocusAreasGrid: View {
     let stats: TrainingStats
     let focus: Set<FaceArea>
 
-    private let columns = [GridItem(.flexible(), spacing: Theme.Spacing.sm), GridItem(.flexible(), spacing: Theme.Spacing.sm)]
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Two across; one at large text sizes so area names and "min" never break inside a word.
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: typeSize.isAccessibilitySize ? 1 : 2)
+    }
 
     var body: some View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: Theme.Spacing.md) {
@@ -16,6 +21,7 @@ struct FocusAreasGrid: View {
                             if focus.contains(area) {
                                 Image(systemName: "star.circle.fill")
                                     .foregroundStyle(Theme.onAccent, Theme.accent)
+                                    .dynamicTypeSize(...Theme.illustrationTypeLimit)
                                     .offset(x: 4, y: -4)
                             }
                         }

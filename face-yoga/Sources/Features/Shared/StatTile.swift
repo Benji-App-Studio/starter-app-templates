@@ -22,7 +22,7 @@ struct StatTile: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
-            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.statValue)
             .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.small))
             .padding([.horizontal, .bottom], Theme.Spacing.xxs + 2)
         }

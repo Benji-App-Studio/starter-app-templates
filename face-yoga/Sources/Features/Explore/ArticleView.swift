@@ -22,7 +22,7 @@ struct ArticleView: View {
                     .accessibilityAddTraits(.isHeader)
                 Pill(text: article.tag, fill: Theme.accentSoft, ink: Theme.accent)
                 if let art = article.art {
-                    Image(art)
+                    Image(decorative: art)
                         .resizable()
                         .scaledToFit()
                         .frame(maxWidth: .infinity)

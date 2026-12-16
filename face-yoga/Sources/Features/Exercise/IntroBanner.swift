@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The banner that floats above the tab bar on the Exercise tab.
+/// "What Is Face Yoga?": the capsule under the programme on the Exercise tab.
 struct IntroBanner: View {
     let action: () -> Void
 

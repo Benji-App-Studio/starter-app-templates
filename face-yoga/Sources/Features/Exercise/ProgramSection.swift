@@ -37,7 +37,7 @@ struct ProgramSection: View {
             ScrollView(.horizontal) {
                 LazyHStack(spacing: Theme.Spacing.sm) {
                     ForEach(days.indices, id: \.self) { index in
-                        ProgramCard(workout: days[index], dayLabel: "Day \(index + 1) of \(days.count)",
+                        ProgramCard(workout: days[index], day: index + 1, total: days.count,
                                     isDone: doneIDs.contains(days[index].id), isLocked: isLocked(days[index])) {
                             onOpen(days[index])
                         }

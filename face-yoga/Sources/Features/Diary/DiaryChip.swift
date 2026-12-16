@@ -8,8 +8,8 @@ struct DiaryChip: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: Theme.Spacing.xxs) {
-                IconWell(symbol: option.symbol, tint: option.tint, size: 52)
+            VStack(spacing: Theme.Spacing.xs) {
+                IconWell(symbol: option.symbol, art: option.icon, tint: option.tint, size: Theme.Size.diaryIcon)
                     .overlay { Circle().strokeBorder(isSelected ? Theme.accent : .clear, lineWidth: Theme.Stroke.selected) }
                     .overlay(alignment: .topTrailing) {
                         Image(systemName: "checkmark.circle.fill")
@@ -22,6 +22,8 @@ struct DiaryChip: View {
                     }
                 Text(option.title)
                     .font(.caption)
+                    .allowsTightening(true)
+                    .minimumScaleFactor(0.85)
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
                     .lineLimit(2, reservesSpace: true)

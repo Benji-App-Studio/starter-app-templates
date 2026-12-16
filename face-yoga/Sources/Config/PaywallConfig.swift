@@ -5,9 +5,9 @@ import Foundation
 enum PaywallConfig {
     static let headline = "Unlock All Features"
     static let benefits: [Benefit] = [
-        Benefit(symbol: "heart.fill", tint: .blush, title: "Every routine", text: "all 7 days, every course, gua sha"),
-        Benefit(symbol: "list.clipboard.fill", tint: .peach, title: "Personal plan", text: "built around your focus areas"),
-        Benefit(symbol: "camera.fill", tint: .sage, title: "Track your progress", text: "photos and a diary, on your phone"),
+        Benefit(symbol: "heart.fill", icon: "ic-face-yoga", tint: .blush, title: "Every routine", text: "all 7 days, every course, gua sha"),
+        Benefit(symbol: "list.clipboard.fill", icon: Art.plan, tint: .peach, title: "Personal plan", text: "built around your focus areas"),
+        Benefit(symbol: "camera.fill", icon: "badge-first-photo", tint: .sage, title: "Track your progress", text: "photos and a diary, on your phone"),
     ]
     static let plansTitle = "Choose your free trial plan"
     static let plans: [PlanConfig] = [

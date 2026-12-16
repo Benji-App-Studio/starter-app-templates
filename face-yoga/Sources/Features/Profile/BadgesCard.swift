@@ -4,7 +4,13 @@ import SwiftUI
 struct BadgesCard: View {
     let earned: Set<String>
 
-    private let columns = [GridItem(.adaptive(minimum: 88), spacing: Theme.Spacing.sm, alignment: .top)]
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Three across normally; at accessibility sizes two, so the names wrap instead of truncating.
+    private var columns: [GridItem] {
+        let count = typeSize.isAccessibilitySize ? 2 : 3
+        return Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm, alignment: .top), count: count)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
@@ -20,18 +26,15 @@ struct BadgesCard: View {
                 ForEach(BadgesConfig.all) { badge in
                     let isEarned = earned.contains(badge.id)
                     VStack(spacing: Theme.Spacing.xs) {
-                        Image(systemName: badge.symbol)
-                            .font(.title)
-                            .foregroundStyle(isEarned ? badge.tint.ink : Theme.muted.opacity(0.6))
+                        BadgeMedal(badge: badge, isEarned: isEarned)
                             .frame(width: Theme.Size.badge, height: Theme.Size.badge)
-                            .background(isEarned ? badge.tint.color : Theme.well, in: .circle)
-                            .overlay { Circle().strokeBorder(isEarned ? badge.tint.ink.opacity(0.5) : Theme.hairline, lineWidth: 2) }
                             .scaleEffect(isEarned ? 1 : 0.94)
                         Text(badge.title)
                             .font(Theme.Typeface.caption.weight(.medium))
                             .foregroundStyle(isEarned ? Theme.ink : Theme.muted)
                             .multilineTextAlignment(.center)
-                            .lineLimit(2, reservesSpace: true)
+                            .lineLimit(typeSize.isAccessibilitySize ? 3 : 2, reservesSpace: true)
+                            .minimumScaleFactor(0.85)
                     }
                     .frame(maxWidth: .infinity)
                     .animation(Motion.value, value: isEarned)
