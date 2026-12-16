@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Pro Features": everything PRO adds, one card each, with Get Pro and Restore at the end.
+/// "Pro Features": everything PRO adds, one illustrated card each, with Get Pro and Restore at the end.
 struct ProFeaturesView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
@@ -10,12 +10,14 @@ struct ProFeaturesView: View {
         ScrollView {
             VStack(spacing: Theme.Spacing.sm) {
                 ForEach(PaywallConfig.slides) { slide in
-                    HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-                        Image(systemName: slide.symbol)
-                            .font(.title3)
-                            .foregroundStyle(Theme.accent)
-                            .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
-                            .background(Theme.accentSoft, in: .circle)
+                    HStack(spacing: Theme.Spacing.md) {
+                        Image(slide.art)
+                            .resizable()
+                            .scaledToFit()
+                            .padding(Theme.Spacing.xs)
+                            .frame(width: Theme.Size.listArt, height: Theme.Size.listArt)
+                            .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.row))
+                            .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                             Text(slide.title)
                                 .font(Theme.Typeface.headline)

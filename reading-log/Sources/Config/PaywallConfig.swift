@@ -9,17 +9,17 @@ nonisolated enum PaywallConfig {
     static let headline = "Finish your reading list with PRO"
 
     static let slides: [PaywallSlide] = [
-        PaywallSlide(symbol: "books.vertical.fill", title: "Unlimited books",
+        PaywallSlide(art: .featureBooks, title: "Unlimited books",
                      text: "Add as many books as you want. The \(freeBookLimit)-book limit is lifted."),
-        PaywallSlide(symbol: "chart.line.uptrend.xyaxis", title: "All-time statistics",
+        PaywallSlide(art: .featureStats, title: "All-time statistics",
                      text: "See your reading by month, by year and since your first page."),
-        PaywallSlide(symbol: "doc.richtext.fill", title: "Book summary",
+        PaywallSlide(art: .featureSummary, title: "Book summary",
                      text: "Turn a book's quotes, thoughts and words into a PDF you can print or share."),
-        PaywallSlide(symbol: "paintpalette.fill", title: "Every look",
+        PaywallSlide(art: .featureLooks, title: "Every look",
                      text: "Unlock all colour looks without spending leaves."),
-        PaywallSlide(symbol: "list.bullet.rectangle.portrait.fill", title: "Session details",
+        PaywallSlide(art: .featureSessions, title: "Session details",
                      text: "Pace, minutes per page and pages per hour for every reading session."),
-        PaywallSlide(symbol: "square.stack.3d.up.fill", title: "Unlimited shelves",
+        PaywallSlide(art: .featureShelves, title: "Unlimited shelves",
                      text: "Make as many of your own shelves as you like."),
     ]
 

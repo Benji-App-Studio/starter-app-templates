@@ -18,7 +18,11 @@ struct StepperStep: View {
 
     var body: some View {
         StepScaffold {
-            Mascot(pose: .clipboard, size: Theme.Size.stepArt)
+            Image(.quillShelf)
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: Theme.Size.heroArt)
+                .accessibilityHidden(true)
             Text(step.text)
                 .font(Theme.Typeface.title2)
                 .foregroundStyle(Theme.ink)

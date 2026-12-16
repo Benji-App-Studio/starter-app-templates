@@ -92,7 +92,8 @@ The reference leans on a book database and a server in places. This template has
   buttons, SF for body text. Text follows Dynamic Type up to `Theme.typeLimit`.
 - **Surfaces**: rounded white cards on paper, 14 pt rounded-rectangle buttons, sheets with a serif
   title and a close button, a dark "night" card for recommendations and quotes.
-- **Art**: Quill in twelve poses, eight invented sample book covers and the app icon, generated
+- **Art**: Quill in twelve poses plus two scenes, eight spot illustrations (the six PRO features,
+  the streak flame and the level star), eight invented sample book covers and the app icon, generated
   with Sume (`google/nano-banana-pro`, cut out with `sume/rmbg-1.0`). Prompts and costs are logged
   in `../../template-references/bookly/gen/prompts.md`. Books without a photo get a cloth cover
   drawn in SwiftUI from the title.

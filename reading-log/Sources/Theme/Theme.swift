@@ -90,6 +90,15 @@ nonisolated enum Theme {
         static let swatch: CGFloat = 56
         static let calendarCell: CGFloat = 44
         static let planCard: CGFloat = 132
+        /// The round plate a paywall feature picture sits on.
+        static let featurePlate: CGFloat = 200
+        static let featureArt: CGFloat = 150
+        /// Plate, name and up to three lines of text.
+        static let featureSlide: CGFloat = 330
+        static let listArt: CGFloat = 72
+        static let badgeArt: CGFloat = 140
+        /// Width of a wide scene, such as the welcome island.
+        static let sceneWidth: CGFloat = 320
     }
 
     /// Covers keep the proportion of a paperback.

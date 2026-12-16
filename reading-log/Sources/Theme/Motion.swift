@@ -19,6 +19,8 @@ nonisolated enum Motion {
     static let slide = Animation.smooth(duration: 0.35)
     /// Seconds each paywall slide stays before the carousel moves on.
     static let slideHold: Double = 3.2
+    /// Wait after arriving in the app before asking for a rating.
+    static let reviewDelay: Double = 1.2
     /// Seconds each line of the "preparing" loader takes.
     static let loaderLine: Double = 1.1
     /// The mascot's idle breath: one cycle in seconds and how far it grows.

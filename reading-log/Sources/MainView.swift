@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftData
 import SwiftUI
 
@@ -7,6 +8,7 @@ import SwiftUI
 struct MainView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
+    @Environment(\.requestReview) private var requestReview
     @State private var router = LibraryRouter()
     @AppStorage("library.seededShelves") private var seededShelves = false
 
@@ -53,6 +55,14 @@ struct MainView: View {
         }
         .onChange(of: model.entitled) { _, entitled in
             if entitled { model.presentedPaywall = nil }
+        }
+        .task {
+            // Right after the first-run flow, as the reference does: the system decides whether
+            // the prompt shows, and it never shows twice from here.
+            guard !model.reviewAsked else { return }
+            model.reviewAsked = true
+            try? await Task.sleep(for: .seconds(Motion.reviewDelay))
+            if model.presentedPaywall == nil { requestReview() }
         }
         .task {
             guard !seededShelves else { return }

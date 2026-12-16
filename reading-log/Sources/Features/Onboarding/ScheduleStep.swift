@@ -9,6 +9,7 @@ struct ScheduleStep: View {
     @State private var weekdays = OnboardingConfig.defaultWeekdays
     @State private var time = Calendar.current.date(bySettingHour: OnboardingConfig.defaultHour, minute: 0, second: 0, of: .now) ?? .now
     @State private var isAsking = false
+    @State private var isPickingTime = false
 
     var body: some View {
         StepScaffold(spacing: Theme.Spacing.lg) {
@@ -28,14 +29,33 @@ struct ScheduleStep: View {
                     .multilineTextAlignment(.center)
             }
             WeekdayPicker(weekdays: $weekdays)
-            DatePicker("Reading time", selection: $time, displayedComponents: .hourAndMinute)
-                .labelsHidden()
-                .datePickerStyle(.compact)
-                .frame(minHeight: Theme.Size.tapTarget)
+            Button { isPickingTime = true } label: {
+                HStack(spacing: Theme.Spacing.xs) {
+                    Image(systemName: "clock")
+                        .foregroundStyle(Theme.accent)
+                    Text(time, format: .dateTime.hour().minute())
+                        .monospacedDigit()
+                        .foregroundStyle(Theme.ink)
+                    Image(systemName: "chevron.down")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Theme.muted)
+                }
+                .font(Theme.Typeface.stat)
+                .padding(.horizontal, Theme.Spacing.xl)
+                .frame(minHeight: Theme.Size.primaryButton)
+                .background(Theme.surface, in: .capsule)
+                .overlay { Capsule().strokeBorder(Theme.hairline, lineWidth: Theme.Stroke.hairline) }
+                .contentShape(.capsule)
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityLabel("Reading time")
+            .accessibilityValue(Text(time, format: .dateTime.hour().minute()))
+            .accessibilityHint("Opens the time picker")
         } footer: {
             PrimaryButton(title: "Continue", isLoading: isAsking, isEnabled: !weekdays.isEmpty, action: save)
         }
         .onAppear(perform: restore)
+        .sheet(isPresented: $isPickingTime) { TimeWheelSheet(time: $time) }
     }
 
     private func restore() {

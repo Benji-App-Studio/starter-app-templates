@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The opening page: the headline, three plain facts where the reference shows press logos, and
-/// Quill beside a stack of books.
+/// Quill waving beside a stack of books on a little island.
 struct WelcomeStep: View {
     let onNext: () -> Void
 
@@ -39,7 +39,11 @@ struct WelcomeStep: View {
             }
             .card()
 
-            Mascot(pose: .welcome, size: Theme.Size.heroArt, breathes: true)
+            Image(.welcomeScene)
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: Theme.Size.sceneWidth)
+                .accessibilityHidden(true)
         } footer: {
             PrimaryButton(title: "Continue", action: onNext)
         }

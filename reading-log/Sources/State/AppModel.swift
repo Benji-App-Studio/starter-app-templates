@@ -58,6 +58,8 @@ final class AppModel {
     var showsShareAfterSession: Bool { didSet { defaults.set(showsShareAfterSession, forKey: Keys.showsShare) } }
     var usesDetailedWrapUp: Bool { didSet { defaults.set(usesDetailedWrapUp, forKey: Keys.detailedWrapUp) } }
     var timerTipSeen: Bool { didSet { defaults.set(timerTipSeen, forKey: Keys.timerTipSeen) } }
+    /// The system rating prompt is asked for once, on the first arrival in the app.
+    var reviewAsked: Bool { didSet { defaults.set(reviewAsked, forKey: Keys.reviewAsked) } }
     var activeSession: ActiveSession? { didSet { save(activeSession, Keys.activeSession) } }
 
     // MARK: Navigation (not persisted)
@@ -103,6 +105,7 @@ final class AppModel {
         showsShareAfterSession = defaults.object(forKey: Keys.showsShare) as? Bool ?? true
         usesDetailedWrapUp = defaults.object(forKey: Keys.detailedWrapUp) as? Bool ?? true
         timerTipSeen = defaults.bool(forKey: Keys.timerTipSeen)
+        reviewAsked = defaults.bool(forKey: Keys.reviewAsked)
         activeSession = Self.load(defaults, Keys.activeSession)
     }
 
@@ -199,6 +202,7 @@ final class AppModel {
         offerUsed = false
         palette = .ember
         timerTipSeen = false
+        reviewAsked = false
         tab = .books
         presentedPaywall = nil
         onboardingDone = false
@@ -244,6 +248,7 @@ final class AppModel {
         static let showsShare = "app.showsShare"
         static let detailedWrapUp = "app.detailedWrapUp"
         static let timerTipSeen = "app.timerTipSeen"
+        static let reviewAsked = "app.reviewAsked"
         static let activeSession = "app.activeSession"
     }
 }
