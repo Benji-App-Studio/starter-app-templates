@@ -104,6 +104,7 @@
 		8FCDEDF23FE226A79043E9CF /* StudyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 589ED58C2CEBFA468F7294A9 /* StudyView.swift */; };
 		91EBA0D7F5DD14B79E294474 /* DashboardPaywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A9145E300417214370084B /* DashboardPaywall.swift */; };
 		924F9661BD9281A723365D33 /* SectionLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8848CA2B4590C97CBEA02DA6 /* SectionLabel.swift */; };
+		93F8277577D695C1CFF1EFE0 /* CenteredScroll.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B8BFB51D5FD86ABAC52F46C /* CenteredScroll.swift */; };
 		95B8977B1C269BB8910B9C79 /* FlipCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BA2EDCF437E06792098109F /* FlipCard.swift */; };
 		97C559F63B4A356C4A8B79F9 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1A9A2B8130ABDDA8129635 /* SettingsView.swift */; };
 		9B2F53A658E83ACC0675729D /* CurveStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7816C797BA404FD1C214D95B /* CurveStep.swift */; };
@@ -204,6 +205,7 @@
 		3988024EDC3EE5410F07CC1A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3A02BA93B56F1EE6D14422CC /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		3A17115387BA05B3D720024B /* LibraryCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryCategory.swift; sourceTree = "<group>"; };
+		3B8BFB51D5FD86ABAC52F46C /* CenteredScroll.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CenteredScroll.swift; sourceTree = "<group>"; };
 		3FA454F13CCC8F6E1BCDF8DA /* AlgorithmList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlgorithmList.swift; sourceTree = "<group>"; };
 		42557479FD468BA0BAC457DD /* HomeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSheet.swift; sourceTree = "<group>"; };
 		429C4C33209543F5A87986A5 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
@@ -658,6 +660,7 @@
 			children = (
 				64497BC4832190AEA93F7810 /* BottomTray.swift */,
 				AB09725A703C07F9A4698399 /* CardAppearance.swift */,
+				3B8BFB51D5FD86ABAC52F46C /* CenteredScroll.swift */,
 				5339C2E8FB1C46F9B3090FA1 /* DeckIcon.swift */,
 				83773037F88E71B0DFF2596E /* EmojiPicker.swift */,
 				429C4C33209543F5A87986A5 /* EmptyStateView.swift */,
@@ -775,6 +778,7 @@
 				E550D68432BAB3AF41727007 /* CardRow.swift in Sources */,
 				F4925D1F5B1CBB15A882963A /* CardSort.swift in Sources */,
 				3157F52C5BBD0B0ACC2FF6C5 /* CardStyle.swift in Sources */,
+				93F8277577D695C1CFF1EFE0 /* CenteredScroll.swift in Sources */,
 				F012647B0C1E6CD4DEFDC53F /* ChoiceStep.swift in Sources */,
 				264CAB8BB5AEA7421FD08A0B /* CreateMenuSheet.swift in Sources */,
 				9B2F53A658E83ACC0675729D /* CurveStep.swift in Sources */,

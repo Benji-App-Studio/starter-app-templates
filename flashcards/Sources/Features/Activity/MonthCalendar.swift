@@ -83,6 +83,8 @@ struct MonthCalendar: View {
                     }
                 }
             }
+            // Fixed day cells: past xxxLarge the numbers would not fit their circles.
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .id(month)
             .transition(.opacity)
         }

@@ -175,6 +175,7 @@ struct DeckSettingsView: View {
                             .frame(height: 44)
                             .overlay {
                                 Text("Aa").font(.headline).foregroundStyle(style.ink)
+                                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                             }
                             .overlay {
                                 RoundedRectangle(cornerRadius: 10)

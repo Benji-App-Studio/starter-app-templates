@@ -11,30 +11,32 @@ struct PrivacyStep: View {
     ]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-            Spacer(minLength: 0)
-            Image("art-lock")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 64, height: 64)
-                .accessibilityHidden(true)
-            StatementText(parts: [
-                ("0 sign-ups", true),
-                (". Your learning stays private by design", false),
-            ])
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                ForEach(points, id: \.1) { point in
-                    HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
-                        Image(systemName: point.0)
-                            .foregroundStyle(Theme.accent)
-                            .frame(width: 24)
-                            .accessibilityHidden(true)
-                        Text(point.1).foregroundStyle(Theme.ink)
+        VStack(spacing: Theme.Spacing.md) {
+            CenteredScroll(alignment: .leading, spacing: Theme.Spacing.lg) {
+                Spacer(minLength: 0)
+                Image("art-lock")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 64, height: 64)
+                    .accessibilityHidden(true)
+                StatementText(parts: [
+                    ("0 sign-ups", true),
+                    (". Your learning stays private by design", false),
+                ])
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                    ForEach(points, id: \.1) { point in
+                        HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
+                            Image(systemName: point.0)
+                                .foregroundStyle(Theme.accent)
+                                .frame(width: 24)
+                                .accessibilityHidden(true)
+                            Text(point.1).foregroundStyle(Theme.ink)
+                        }
+                        .font(Theme.Typeface.callout)
                     }
-                    .font(Theme.Typeface.callout)
                 }
+                Spacer(minLength: 0)
             }
-            Spacer(minLength: 0)
             PrimaryButton(title: "Continue", action: next)
         }
         .padding(.horizontal, Theme.Spacing.gutter)

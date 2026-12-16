@@ -23,7 +23,8 @@ struct NotificationMock: View {
                         .frame(maxWidth: .infinity)
                 }
                 .font(Theme.Typeface.callout)
-                .frame(height: 44)
+                .padding(.vertical, Theme.Spacing.xs)
+                .frame(minHeight: 44)
             }
             .frame(maxWidth: 260)
             .background(Theme.surface, in: .rect(cornerRadius: 14))

@@ -7,23 +7,22 @@ struct NotifyStep: View {
     @State private var asking = false
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            Text("Stay on track with a daily reminder")
-                .font(Theme.Typeface.display)
-                .foregroundStyle(Theme.ink)
-                .multilineTextAlignment(.center)
-                .padding(.top, Theme.Spacing.lg)
-            Spacer(minLength: 0)
-            Text("💡 One nudge a day, at a time you choose, only when cards are due.")
-                .font(Theme.Typeface.callout)
-                .foregroundStyle(Theme.secondary)
-                .multilineTextAlignment(.center)
-            NotificationMock()
-            Text("You can change the time or turn it off in Settings.")
-                .font(Theme.Typeface.callout)
-                .foregroundStyle(Theme.secondary)
-                .multilineTextAlignment(.center)
-            Spacer(minLength: 0)
+        VStack(spacing: Theme.Spacing.md) {
+            CenteredScroll(spacing: Theme.Spacing.lg) {
+                Text("Stay on track with a daily reminder")
+                    .font(Theme.Typeface.display)
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                Text("💡 One nudge a day, at a time you choose, only when cards are due.")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .multilineTextAlignment(.center)
+                NotificationMock()
+                Text("You can change the time or turn it off in Settings.")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .multilineTextAlignment(.center)
+            }
             VStack(spacing: Theme.Spacing.xxs) {
                 PrimaryButton(title: "Continue", isLoading: asking, action: ask)
                 Button { next() } label: {
