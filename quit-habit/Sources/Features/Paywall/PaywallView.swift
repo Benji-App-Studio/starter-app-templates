@@ -24,6 +24,7 @@ struct PaywallView: View {
             .padding(.bottom, Theme.Spacing.md)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .statusBarScrim()
         .safeAreaInset(edge: .bottom, spacing: 0) {
             PaywallFooter(selected: selected, onPurchase: purchase, onFree: onClose)
         }
