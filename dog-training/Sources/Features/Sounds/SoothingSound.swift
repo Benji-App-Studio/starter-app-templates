@@ -36,6 +36,17 @@ nonisolated enum SoothingSound: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// Biscuit on the sound's tile.
+    var pose: MascotPose {
+        switch self {
+        case .sweetDreams: .sleepy
+        case .rain: .relax
+        case .ocean: .walk
+        case .heartbeat: .alone
+        case .softFan: .relax
+        }
+    }
+
     /// Free users can play the first one.
     var isFree: Bool { self == .sweetDreams }
 }

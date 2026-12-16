@@ -36,7 +36,7 @@ struct CatalogView: View {
                 ScrollView(.horizontal) {
                     HStack(spacing: Theme.Spacing.xs) {
                         ForEach(CatalogFilter.allCases) { option in
-                            Chip(title: option.title, isSelected: filter == option) { filter = option }
+                            Chip(title: option.title, isSelected: filter == option, look: .filter) { filter = option }
                         }
                     }
                 }

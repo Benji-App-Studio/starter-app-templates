@@ -14,7 +14,7 @@ struct SleepTimerPicker: View {
                 .foregroundStyle(Theme.ink)
             HStack(spacing: Theme.Spacing.xs) {
                 ForEach(options, id: \.self) { option in
-                    Chip(title: option.map { "\($0) min" } ?? "Off", isSelected: minutes == option) {
+                    Chip(title: option.map { "\($0) min" } ?? "Off", isSelected: minutes == option, look: .filter) {
                         minutes = option
                         player.setTimer(minutes: option)
                     }

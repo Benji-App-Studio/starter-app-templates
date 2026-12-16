@@ -118,6 +118,8 @@ struct SettingsView: View {
             #endif
         }
         .font(Theme.Typeface.body)
+        .labelStyle(.badge)
+        .listSectionSpacing(Theme.Spacing.lg)
         .tint(Theme.accent)
         .foregroundStyle(Theme.ink)
         .scrollContentBackground(.hidden)

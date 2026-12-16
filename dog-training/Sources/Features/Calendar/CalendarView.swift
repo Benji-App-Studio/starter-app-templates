@@ -24,10 +24,7 @@ struct CalendarView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    Picker("Section", selection: $tab) {
-                        ForEach(CalendarTab.allCases) { Text($0.title).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
+                    PillSegments(options: CalendarTab.allCases, selection: $tab) { $0.title }
                     WeekStrip(selection: $day, marked: markedDays)
                     Text(day.formatted(.dateTime.weekday(.wide).day().month(.wide)))
                         .font(Theme.Typeface.title3)

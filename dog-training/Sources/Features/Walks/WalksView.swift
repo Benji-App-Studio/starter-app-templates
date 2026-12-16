@@ -49,7 +49,6 @@ struct WalksView: View {
         .sheet(isPresented: $adding) { WalkEditor(walk: nil) }
         .sensoryFeedback(.success, trigger: finished)
         .sensoryFeedback(.impact(weight: .medium), trigger: started)
-        .sensoryFeedback(.selection, trigger: range)
     }
 
     private var startCard: some View {
@@ -101,10 +100,7 @@ struct WalksView: View {
                 .font(Theme.Typeface.title2)
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
-            Picker("Range", selection: $range) {
-                ForEach(WalkRange.allCases) { Text($0.title).tag($0) }
-            }
-            .pickerStyle(.segmented)
+            PillSegments(options: WalkRange.allCases, selection: $range) { $0.title }
             StatRow {
                 StatTile(value: WalkFormat.duration(inRange.reduce(0) { $0 + $1.seconds }), label: "Walking time")
                 StatTile(value: WalkFormat.distance(inRange.reduce(0) { $0 + $1.meters }, kilometres: model.usesKilometres),

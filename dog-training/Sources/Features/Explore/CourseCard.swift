@@ -1,53 +1,63 @@
 import SwiftUI
 
-/// A course on the rails and in the grids: Biscuit on the course colour, the title, lesson count and
-/// progress, a heart, and a crown when it needs a subscription.
+/// A course on the rails and in the grids: a full-colour tile with Biscuit on top and the lesson
+/// count, title and progress in white below, a heart on a white disc, and a crown when it needs a
+/// subscription. Art and text sit in separate bands, so they never overlap.
 struct CourseCard: View {
     let course: Course
     let done: Int
     var isLocked = false
     var width: CGFloat? = Theme.Size.tile
 
+    private var isComplete: Bool { done == course.lessons.count }
+    private var fill: Color { TilePalette.color(for: course.id) }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            Mascot(pose: course.pose, size: Theme.Size.smallArt)
+        VStack(alignment: .leading, spacing: 0) {
+            Mascot(pose: course.pose, size: Theme.Size.tileArt)
                 .frame(maxWidth: .infinity)
-                .frame(height: Theme.Size.smallArt + Theme.Spacing.md)
-                .background(course.kind.fill, in: .rect(cornerRadius: Theme.Radius.row))
-                .overlay(alignment: .topTrailing) {
-                    FavoriteButton(id: course.id)
-                }
-                .overlay(alignment: .topLeading) {
-                    if isLocked {
-                        Image(systemName: "crown.fill")
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(Theme.onCaramel)
-                            .padding(Theme.Spacing.xs)
-                            .background(Theme.caramel, in: .circle)
-                            .padding(Theme.Spacing.xs)
-                            .accessibilityLabel("Included with a subscription")
-                    }
-                }
-            Text(course.title)
-                .font(Theme.Typeface.headline)
-                .foregroundStyle(Theme.ink)
-                .lineLimit(2, reservesSpace: true)
-                .multilineTextAlignment(.leading)
-            Text(done == course.lessons.count ? "Completed" : course.lessons.count == 1 ? "1 lesson" : "\(course.lessons.count) lessons")
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(done == course.lessons.count ? Theme.mint : Theme.muted)
-            ProgressBar(value: Double(done) / Double(max(course.lessons.count, 1)), fill: Theme.mint)
+                .frame(height: Theme.Size.tileArt)
+                .padding(.top, Theme.Spacing.sm)
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                Text(isComplete ? "Completed" : course.lessons.count == 1 ? "1 lesson" : "\(course.lessons.count) lessons")
+                    .font(Theme.Typeface.small.weight(.semibold))
+                    .foregroundStyle(.white.opacity(0.85))
+                Text(course.title)
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(.white)
+                    .lineLimit(2, reservesSpace: true)
+                    .multilineTextAlignment(.leading)
+                ProgressBar(value: Double(done) / Double(max(course.lessons.count, 1)), fill: .white,
+                            track: .white.opacity(0.25))
+                    .padding(.top, Theme.Spacing.xxs)
+            }
+            .padding(.horizontal, Theme.Spacing.sm)
+            .padding(.bottom, Theme.Spacing.sm)
         }
-        .padding(Theme.Spacing.sm)
         .frame(width: width)
         .frame(maxWidth: width == nil ? .infinity : nil)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
-        .contentShape(.rect(cornerRadius: Theme.Radius.card))
+        .background(fill, in: .rect(cornerRadius: Theme.Radius.row))
+        .overlay(alignment: .topTrailing) {
+            FavoriteButton(id: course.id, onTile: true)
+                .padding(Theme.Spacing.xxs)
+        }
+        .overlay(alignment: .topLeading) {
+            if isLocked {
+                Image(systemName: "crown.fill")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Theme.onSun)
+                    .frame(width: Theme.Size.heartDisc, height: Theme.Size.heartDisc)
+                    .background(Theme.sun, in: .circle)
+                    .padding(Theme.Spacing.xs + Theme.Spacing.xxs)
+                    .accessibilityHidden(true)
+            }
+        }
+        .contentShape(.rect(cornerRadius: Theme.Radius.row))
         .favoriteAction(id: course.id, label: course.title, value: accessibilityValue)
     }
 
     private var accessibilityValue: String {
-        let progress = done == course.lessons.count ? "Completed" : course.lessons.count == 1 ? "Not started" : "\(done) of \(course.lessons.count) lessons done"
+        let progress = isComplete ? "Completed" : course.lessons.count == 1 ? "Not started" : "\(done) of \(course.lessons.count) lessons done"
         return isLocked ? "\(progress), included with a subscription" : progress
     }
 }
