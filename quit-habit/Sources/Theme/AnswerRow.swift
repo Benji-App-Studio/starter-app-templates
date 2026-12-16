@@ -4,6 +4,8 @@ import SwiftUI
 /// one takes a 2 pt accent outline and bold accent text. Tapping a selected row keeps it selected, like
 /// a radio button; VoiceOver hears "selected".
 struct AnswerRow: View {
+    /// The icon column grows with Dynamic Type so large symbols never run into the label.
+    @ScaledMetric(relativeTo: .body) private var symbolWidth = Theme.Size.symbol
     let title: String
     var symbol: String?
     let isSelected: Bool
@@ -17,7 +19,7 @@ struct AnswerRow: View {
                     Image(systemName: symbol)
                         .font(.body.weight(.semibold))
                         .foregroundStyle(isSelected ? Theme.accentInk : Theme.secondary)
-                        .frame(width: Theme.Size.symbol)
+                        .frame(width: symbolWidth)
                         .accessibilityHidden(true)
                 }
                 Text(title)

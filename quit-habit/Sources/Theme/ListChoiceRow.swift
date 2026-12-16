@@ -3,6 +3,8 @@ import SwiftUI
 /// A plain single-choice row for long lists (craving contexts): the answer on the page with a hairline
 /// under it; picked, the text turns bold in the flow's colour and a small ring appears at the right.
 struct ListChoiceRow: View {
+    /// The icon column grows with Dynamic Type so large symbols never run into the label.
+    @ScaledMetric(relativeTo: .body) private var symbolWidth = Theme.Size.listSymbol
     let title: String
     var symbol: String?
     var tint = Theme.accentInk
@@ -17,7 +19,7 @@ struct ListChoiceRow: View {
                         Image(systemName: symbol)
                             .font(.callout)
                             .foregroundStyle(isSelected ? tint : Theme.muted)
-                            .frame(width: Theme.Size.listSymbol)
+                            .frame(width: symbolWidth)
                             .accessibilityHidden(true)
                     }
                     Text(title)

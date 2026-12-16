@@ -41,7 +41,11 @@ struct FlowPage<Content: View>: View {
                         .padding(.top, Theme.Spacing.md)
                         .padding(.bottom, Theme.Spacing.sm)
                         .frame(maxWidth: .infinity)
-                        .background(Theme.background)
+                        .background(alignment: .top) {
+                            LinearGradient(colors: [Theme.background.opacity(0), Theme.background], startPoint: .top, endPoint: .center)
+                                .ignoresSafeArea()
+                                .allowsHitTesting(false)
+                        }
                 }
             }
         }

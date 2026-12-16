@@ -21,6 +21,12 @@ struct MainTabItem: View {
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
+        // Like the system tab bar: capped size, and the large content viewer shows the label on a
+        // long press at accessibility sizes.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .accessibilityShowsLargeContentViewer {
+            Label(tab.title, systemImage: tab.symbol)
+        }
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
