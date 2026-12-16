@@ -95,7 +95,7 @@ enum Theme {
         static let checkBadge: CGFloat = 24
         static let planCardWidth: CGFloat = 168
         static let planCardHeight: CGFloat = 176
-        static let graphHeight: CGFloat = 260
+        static let graphHeight: CGFloat = 320
         /// The milestone rings on the onboarding habit curve.
         static let graphDot: CGFloat = 16
         static let chartHeight: CGFloat = 140
@@ -119,6 +119,9 @@ enum Theme {
         /// The phone outline around onboarding feature mockups.
         static let phoneMock: CGFloat = 280
         static let phoneIsland: CGFloat = 72
+        /// The day rings in the onboarding Home mockup.
+        static let mockDay: CGFloat = 24
+        static let mockRing: CGFloat = 56
     }
 
     enum Opacity {

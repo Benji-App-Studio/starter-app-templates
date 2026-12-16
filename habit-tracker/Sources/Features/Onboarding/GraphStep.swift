@@ -68,6 +68,8 @@ struct GraphStep: View {
             }
             .frame(height: Theme.Size.graphHeight)
             .padding(.top, Theme.Spacing.xl)
+            // Room on the right for the last seal and its label, which sit on the plot's edge.
+            .padding(.trailing, Theme.Spacing.lg)
 
             HStack(spacing: 0) {
                 ForEach(OnboardingConfig.graphStages, id: \.self) { stage in
@@ -79,6 +81,7 @@ struct GraphStep: View {
                         .frame(maxWidth: .infinity)
                 }
             }
+            .padding(.trailing, Theme.Spacing.lg)
         }
     }
 

@@ -22,8 +22,12 @@ struct WelcomeStep: View {
             StepText(title: OnboardingConfig.welcomeTitle, message: OnboardingConfig.welcomeMessage)
                 .padding(.vertical, Theme.Spacing.xl)
                 .frame(maxWidth: .infinity)
-                .background(Theme.surface, in: UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.sheet, topTrailingRadius: Theme.Radius.sheet))
-                .ignoresSafeArea(edges: .bottom)
+                // Only the white runs on under the pinned button; the text stays clear of it.
+                .background {
+                    UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.sheet, topTrailingRadius: Theme.Radius.sheet)
+                        .fill(Theme.surface)
+                        .ignoresSafeArea(edges: .bottom)
+                }
         }
     }
 

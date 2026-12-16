@@ -10,7 +10,7 @@ struct PromiseStep: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
             HStack(spacing: Theme.Spacing.xs) {
                 Image("sparkle").resizable().scaledToFit()
-                    .frame(width: Theme.Size.checkBadge, height: Theme.Size.checkBadge)
+                    .frame(width: Theme.Size.checkBadge + Theme.Spacing.sm, height: Theme.Size.checkBadge + Theme.Spacing.sm)
                     .accessibilityHidden(true)
                 Text(OnboardingConfig.promiseTitle)
                     .font(Theme.Typeface.title)

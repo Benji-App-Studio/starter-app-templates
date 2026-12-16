@@ -113,7 +113,7 @@ struct MoodPickerSheet: View {
 
     private func reasons(_ mood: Mood) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-            VStack(spacing: Theme.Spacing.xs) {
+            VStack(spacing: Theme.Spacing.sm) {
                 Text(Date.now.formatted(date: .omitted, time: .shortened))
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
@@ -129,8 +129,8 @@ struct MoodPickerSheet: View {
                     .background(alignment: .bottom) { brush(mood.color) }
             }
             .padding(.vertical, Theme.Spacing.lg)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
             .frame(maxWidth: .infinity)
+            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
             Text(MoodConfig.reasonPrompt).font(Theme.Typeface.heading).foregroundStyle(Theme.ink)
             chips("Feelings", MoodConfig.feelings, selection: $feelings)
             chips("About", MoodConfig.impacts, selection: $impacts)
