@@ -27,8 +27,22 @@ struct ComparisonCard: View {
             .foregroundStyle(comparison.change.map { $0 >= 0 ? Theme.mint : Theme.Metric.calories } ?? Theme.secondary)
             row(comparison.nowLabel, comparison.now, tint: metric.color)
             row(comparison.beforeLabel, comparison.before, tint: Theme.muted)
+            if comparison.change != nil {
+                Text(sentence)
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .card()
+    }
+
+    /// "That's 581 steps more than the week before."
+    private var sentence: String {
+        let difference = comparison.now - comparison.before
+        guard abs(difference) >= 0.05 else { return "Right in line with \(comparison.beforeLabel.lowercased())." }
+        let amount = metric == .minutes ? metric.format(abs(difference)) : "\(metric.format(abs(difference))) \(unit)"
+        return "That's \(amount) \(difference > 0 ? "more" : "fewer") than \(comparison.beforeLabel.lowercased())."
     }
 
     private func row(_ title: String, _ value: Double, tint: Color) -> some View {

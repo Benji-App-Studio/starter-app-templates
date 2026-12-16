@@ -15,10 +15,11 @@ struct AverageDayCard: View {
             Text("Average day")
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
-            if let peak {
-                Text("You move most around \(hourLabel(peak)).")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
+            HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.lg) {
+                figure("Average", value: Int(hourly.reduce(0, +).rounded()).formatted(), unit: "steps", tint: Theme.ink)
+                if let peak {
+                    figure("Best hour", value: hourLabel(peak), unit: nil, tint: Theme.mint)
+                }
             }
             Chart(Array(hourly.enumerated()), id: \.offset) { hour, value in
                 BarMark(x: .value("Hour", hour), y: .value("Steps", value))
@@ -35,8 +36,35 @@ struct AverageDayCard: View {
             .frame(height: Theme.Size.chartCompact)
             .dynamicTypeSize(...Theme.TypeCap.chart)
             .accessibilityLabel("Average steps by hour")
+            if let peak {
+                Text("You're most active between \(hourLabel(peak)) and \(hourLabel((peak + 1) % 24)), with \(Int(hourly[peak].rounded()).formatted()) steps on average.")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .card()
+    }
+
+    /// A small caps label over a big number, like the other insight cards.
+    private func figure(_ title: String, value: String, unit: String?, tint: Color) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            Text(title.uppercased())
+                .font(Theme.Typeface.micro)
+                .foregroundStyle(tint == Theme.ink ? Theme.muted : tint)
+            HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xxs) {
+                Text(value)
+                    .font(Theme.Typeface.title)
+                    .monospacedDigit()
+                    .foregroundStyle(tint)
+                if let unit {
+                    Text(unit)
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.secondary)
+                }
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func hourLabel(_ hour: Int) -> String {

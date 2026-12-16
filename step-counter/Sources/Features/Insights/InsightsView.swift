@@ -182,7 +182,7 @@ struct InsightsView: View {
         let before = index.activity(on: previous.start)
         let fullBefore = before.map { metric.value(of: $0, profile: profile) } ?? 0
         guard offset == 0, let before, before.steps > 0 else {
-            return PeriodComparison(title: "Against the day before", nowLabel: "This day", beforeLabel: "Day before",
+            return PeriodComparison(title: "Against the day before", nowLabel: "This day", beforeLabel: "The day before",
                                     now: headline, before: fullBefore)
         }
         let hour = calendar.component(.hour, from: .now)

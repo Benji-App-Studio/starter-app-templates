@@ -21,6 +21,9 @@ enum DayPart: Int, CaseIterable, Identifiable {
         }
     }
 
+    /// For a sentence: "in the evening", "at night".
+    var phrase: String { self == .night ? "at night" : "in the \(title.lowercased())" }
+
     var symbol: String {
         switch self {
         case .morning: "sunrise"

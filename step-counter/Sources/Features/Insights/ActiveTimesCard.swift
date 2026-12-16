@@ -35,6 +35,13 @@ struct ActiveTimesCard: View {
                 }
                 .accessibilityElement(children: .combine)
             }
+            if let top = parts.max(by: { $0.value < $1.value }), top.value > 0 {
+                let share = Double(top.value) / Double(total)
+                Text("You're most active \(top.key.phrase), with \(share.formatted(.percent.precision(.fractionLength(0)))) of your steps.")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .card()
     }
