@@ -30,20 +30,21 @@ struct OnboardingSlideView: View {
     }
 
     private var copy: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
             Text(slide.title)
                 .font(Theme.Typeface.display)
                 .foregroundStyle(.white)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             Text(slide.lead)
-                .font(Theme.Typeface.headline)
-                .foregroundStyle(Theme.accent)
+                .font(Theme.Typeface.lead)
+                .foregroundStyle(.white.opacity(0.86))
                 .fixedSize(horizontal: false, vertical: true)
             Text(slide.body)
-                .font(Theme.Typeface.body)
-                .foregroundStyle(.white.opacity(0.78))
+                .font(Theme.Typeface.callout)
+                .foregroundStyle(.white.opacity(0.7))
                 .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, Theme.Spacing.xs)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
