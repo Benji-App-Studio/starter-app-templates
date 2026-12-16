@@ -72,7 +72,7 @@ shows these; real prices come from App Store Connect through RevenueCat).
 9. **History**: streak, 7-day average and goals met; the month as rings that fill with each day's share
    of its goal; the chosen day's drinks, tap to change the amount or delete.
 10. **Settings**: the Pro pass; a reminders card and a goal card at the top, then each row on its own
-    card. Reminders (on/off, smart, From / Until, every 30 min to 4 h, days of the
+    card. Reminders (on/off, Smart or Every time, From / Until rows that open a time wheel, every 30 min to 4 h, days of the
     week, with permission handling); Daily goal (the quiz's summary, recalculate or custom); Drinks
     (CREATE A DRINK on top, switch each on or off for Home, CHANGE ORDER to drag, edit size, cup, colour, hydration, caffeine,
     sugar, alcohol, Create drink with Pro); units, weight units, theme, animations, haptics;

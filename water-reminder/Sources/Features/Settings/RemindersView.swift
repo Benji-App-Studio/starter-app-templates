@@ -11,6 +11,7 @@ struct RemindersView: View {
     @State private var showsDenied = false
     @State private var start = Date.now
     @State private var end = Date.now
+    @State private var editing: WindowEdge?
 
     var body: some View {
         @Bindable var settings = settings
@@ -54,14 +55,8 @@ struct RemindersView: View {
                 }
 
                 SettingsSection(title: "Schedule") {
-                    SettingsRow(title: "From", systemImage: "sunrise.fill", tint: Theme.gold, controlSaysTitle: true) {
-                        DatePicker("From", selection: $start, displayedComponents: .hourAndMinute)
-                            .labelsHidden()
-                    }
-                    SettingsRow(title: "Until", systemImage: "moon.fill", tint: Theme.loaderDeep, controlSaysTitle: true) {
-                        DatePicker("Until", selection: $end, displayedComponents: .hourAndMinute)
-                            .labelsHidden()
-                    }
+                    timeRow("From", time: start, systemImage: "sunrise.fill", tint: Theme.gold) { editing = .from }
+                    timeRow("Until", time: end, systemImage: "moon.fill", tint: Theme.loaderDeep) { editing = .until }
                     SettingsRow(title: "Every", systemImage: "timer", tint: Theme.mint, controlSaysTitle: true) {
                         Picker("Every", selection: $settings.reminderInterval) {
                             ForEach(ReminderConfig.intervals, id: \.self) { Text(ReminderSchedule.intervalText($0)).tag($0) }
@@ -89,6 +84,12 @@ struct RemindersView: View {
         .background(Theme.background)
         .navigationTitle("Reminders")
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $editing) { edge in
+            switch edge {
+            case .from: TimeSheet(title: "From", time: $start)
+            case .until: TimeSheet(title: "Until", time: $end)
+            }
+        }
         .task { access = await Reminders.access() }
         .onAppear {
             start = Self.date(settings.reminderStart)
@@ -108,6 +109,23 @@ struct RemindersView: View {
         } message: {
             Text(ReminderConfig.deniedMessage)
         }
+    }
+
+    private func timeRow(_ title: String, time: Date, systemImage: String, tint: Color,
+                         action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            SettingsRow(title: title, systemImage: systemImage, tint: tint) {
+                Text(time.formatted(date: .omitted, time: .shortened))
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.accentInk)
+                    .padding(.horizontal, Theme.Spacing.sm)
+                    .padding(.vertical, Theme.Spacing.xxs)
+                    .background(Theme.accentWash, in: .capsule)
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityHint("Opens a time wheel")
     }
 
     private var summary: String {
