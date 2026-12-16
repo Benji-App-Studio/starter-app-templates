@@ -155,6 +155,19 @@ scripts/rebrand.sh              fills in Config/App.xcconfig from the command li
     in code.
   - Not run in the simulator, checked in code only: the Pro pie payout (needs a 10-minute
     batch), and pressed states and motion smoothness (stills can't show them).
+- The recipe-board polish pass was toured again on the same simulator, against the reference
+  frames: the story (naming with the keyboard up, the treats and room beats), focus setup, a
+  running batch, STOP BAKING, OH NO IT BURNT, settings scrolled to the bottom, sample data,
+  decorate, picking a piece and the purchase card, the shop scrolled, the paywall and EDIT PIPBUN
+  in light; the welcome, the treats beat, the room, settings, the shop and the paywall in dark.
+  Overlaps found there were fixed and rechecked. A last tour in dark from a fresh install
+  checked naming with the keyboard up, EDIT PIP on a locked look, the shop band scrolled, NOT
+  ENOUGH PIES, PRO NEEDED, NOT ENOUGH COOKIES, settings (the room chrome hidden behind it),
+  credits, and TAKE IT OUT with CONFIRM after sample data. It found that NOT ENOUGH PIES had no
+  way back without Pro; it now has the close button (built and type-checked, not re-toured).
+  COLLECT, the break prompt and END BREAK were not re-run after this pass.
+  Button labels were measured with the bundled font; side-by-side pairs share the row equally
+  in smaller type and wrap, so they stay inside the sheet.
 - Known gaps:
   - There is no music, only short system sounds.
   - Strict focus can only tell a screen lock from leaving the app when the device has a passcode

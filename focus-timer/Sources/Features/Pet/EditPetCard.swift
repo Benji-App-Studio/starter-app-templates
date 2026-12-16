@@ -14,13 +14,14 @@ struct EditPetCard: View {
     @FocusState private var nameFocused: Bool
 
     var body: some View {
-        CardShell(title: "EDIT \(room.petName)", onClose: onClose) {
+        CardShell(title: "EDIT \(room.petName)") {
             Text(skin.name)
-                .font(Theme.Typeface.headline)
-                .foregroundStyle(Theme.ink)
+                .font(Theme.Typeface.label)
+                .tracking(Theme.Typeface.tracking)
+                .foregroundStyle(Theme.inkSoft)
                 .contentTransition(.opacity)
             HStack(spacing: Theme.Spacing.sm) {
-                arrow("chevron.left", label: "Previous look", enabled: index > 0) { forward = false; index -= 1 }
+                arrow("arrowshape.left", label: "Previous look", enabled: index > 0) { forward = false; index -= 1 }
                 ZStack {
                     PetView(skin: skin, pose: .idle, size: Theme.Size.pose * 0.75)
                         .opacity(owned ? 1 : Theme.Opacity.locked)
@@ -38,20 +39,21 @@ struct EditPetCard: View {
                     }
                 }
                 .frame(maxWidth: .infinity)
-                arrow("chevron.right", label: "Next look", enabled: index < Catalog.skins.count - 1) { forward = true; index += 1 }
+                arrow("arrowshape.right", label: "Next look", enabled: index < Catalog.skins.count - 1) { forward = true; index += 1 }
             }
             NameField(text: $name, focused: $nameFocused)
-            HStack(spacing: Theme.Spacing.sm) {
+            HStack(spacing: Theme.Spacing.md) {
                 Button("CANCEL", action: onClose)
-                    .buttonStyle(.ink(.coral))
+                    .buttonStyle(.pair(.coral))
                 if owned {
                     Button("SAVE", action: save)
-                        .buttonStyle(.ink(.cream))
+                        .buttonStyle(.pair(.cream))
                 } else {
                     Button("SEE IN SHOP", action: onShop)
-                        .buttonStyle(.ink(.honey))
+                        .buttonStyle(.pair(.honey))
                 }
             }
+            .padding(.top, Theme.Spacing.xs)
         }
         .animation(Motion.quick, value: index)
         .sensoryFeedback(.selection, trigger: index)
@@ -72,12 +74,14 @@ struct EditPetCard: View {
 
     private func arrow(_ symbol: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: symbol)
-                .font(.system(size: 18, weight: .black))
-                .foregroundStyle(Theme.ink)
-                .frame(width: Theme.Size.hit, height: Theme.Size.hit)
-                .background(Circle().fill(Theme.honey))
-                .overlay(Circle().strokeBorder(Theme.ink, lineWidth: Theme.Stroke.thin))
+            // A coral arrowhead with a plum outline: the filled symbol under its outline.
+            ZStack {
+                Image(systemName: "\(symbol).fill").foregroundStyle(Theme.coral)
+                Image(systemName: symbol).foregroundStyle(Theme.ink)
+            }
+            .font(.system(size: 34, weight: .bold))
+            .frame(width: Theme.Size.hit, height: Theme.Size.hit)
+            .accessibilityHidden(true)
         }
         .buttonStyle(PressStyle())
         .disabled(!enabled)

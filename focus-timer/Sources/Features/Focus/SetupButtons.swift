@@ -9,7 +9,7 @@ struct SetupButtons: View {
         VStack(spacing: Theme.Spacing.xs) {
             FocusBoardButton(title: "START", action: onStart)
             Button("BACK", action: onBack)
-                .buttonStyle(.ink(.coral, height: Theme.Size.smallButton, fullWidth: false))
+                .buttonStyle(.compact(.coral, height: Theme.Size.smallButton, minWidth: Theme.Size.hit * 2))
         }
         .padding(.horizontal, Theme.Spacing.gutter)
     }

@@ -6,15 +6,15 @@ struct UpsellCard: View {
     let onClose: () -> Void
 
     var body: some View {
-        CardShell(title: PaywallConfig.upsellTitle, onClose: onClose) {
+        CardShell(title: PaywallConfig.upsellTitle) {
             PetView(skin: Catalog.defaultSkin, pose: .mug, size: Theme.Size.pose * 0.6)
             VStack(spacing: Theme.Spacing.sm) {
                 ForEach(PaywallConfig.benefits) { BenefitRow(benefit: $0) }
             }
             Button(PaywallConfig.upsellButton, action: onPro)
-                .buttonStyle(.ink(.coral))
+                .buttonStyle(.compact(.coral))
             Button("MAYBE LATER", action: onClose)
-                .buttonStyle(.ink(.cream, height: Theme.Size.smallButton))
+                .buttonStyle(.compact(.cream, height: Theme.Size.smallButton))
         }
     }
 }

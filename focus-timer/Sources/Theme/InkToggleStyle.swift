@@ -2,8 +2,11 @@ import SwiftUI
 
 /// A storybook switch: a cream track that turns sage when on, a plum-outlined knob.
 struct InkToggleStyle: ToggleStyle {
+    /// The switch before its label, as a single line set on the room; settings rows keep it after.
+    var leading = false
+
     func makeBody(configuration: Configuration) -> some View {
-        InkToggle(configuration: configuration)
+        InkToggle(configuration: configuration, leading: leading)
     }
 }
 
@@ -11,6 +14,7 @@ struct InkToggleStyle: ToggleStyle {
 /// switch the app turns back (strict focus without Pro) never plays twice.
 private struct InkToggle: View {
     let configuration: ToggleStyleConfiguration
+    let leading: Bool
     @State private var flips = 0
 
     var body: some View {
@@ -19,9 +23,14 @@ private struct InkToggle: View {
             flips += 1
         } label: {
             HStack(spacing: Theme.Spacing.sm) {
-                configuration.label
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                track(isOn: configuration.isOn)
+                if leading {
+                    track(isOn: configuration.isOn)
+                    configuration.label
+                } else {
+                    configuration.label
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    track(isOn: configuration.isOn)
+                }
             }
             .frame(minHeight: Theme.Size.hit)
             .contentShape(Rectangle())
@@ -50,4 +59,5 @@ private struct InkToggle: View {
 
 extension ToggleStyle where Self == InkToggleStyle {
     static var ink: InkToggleStyle { InkToggleStyle() }
+    static func ink(leading: Bool) -> InkToggleStyle { InkToggleStyle(leading: leading) }
 }

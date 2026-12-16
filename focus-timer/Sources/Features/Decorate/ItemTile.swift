@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// One choice on the pick card: the art, its name and price (or OWNED), outlined when selected.
+/// One choice on the pick card: its price (or OWNED) in the corner, the art, its name under it,
+/// outlined in coral when selected.
 struct ItemTile: View {
     let item: DecorItem
     let owned: Bool
@@ -11,24 +12,29 @@ struct ItemTile: View {
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: Theme.Radius.tile, style: .continuous)
         Button(action: action) {
-            VStack(spacing: Theme.Spacing.xs) {
+            VStack(spacing: Theme.Spacing.xxs) {
+                // Price (or where it stands) first, top left, the way a shelf tag hangs.
+                Group {
+                    if placed {
+                        tag("IN ROOM")
+                    } else if owned {
+                        tag("OWNED")
+                    } else {
+                        PriceTag(price: item.price)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 Image(decorative: item.art)
                     .resizable()
                     .scaledToFit()
                     .frame(height: Theme.Size.tileArt)
+                    .frame(maxHeight: .infinity)
                 Text(item.name)
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
-                    .lineLimit(2)
+                    .lineLimit(2, reservesSpace: true)
                     .minimumScaleFactor(Theme.Typeface.fit)
-                if placed {
-                    tag("IN ROOM")
-                } else if owned {
-                    tag("OWNED")
-                } else {
-                    PriceTag(price: item.price)
-                }
             }
             .padding(Theme.Spacing.sm)
             .frame(maxWidth: .infinity, maxHeight: .infinity)

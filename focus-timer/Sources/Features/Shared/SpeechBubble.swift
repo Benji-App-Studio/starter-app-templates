@@ -1,9 +1,11 @@
 import SwiftUI
 
-/// A cream bubble with the pet's words. New text types on letter by letter; with Reduce Motion it
-/// appears at once. VoiceOver always reads the whole line.
+/// A soft cream bubble with the pet's words, one width for every line. New text types on letter by
+/// letter; with Reduce Motion it appears at once. VoiceOver always reads the whole line. `plain`
+/// drops the bubble and sets the words straight on the dimmed room, for a running session.
 struct SpeechBubble: View {
     let text: String
+    var plain = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = 0
 
@@ -17,13 +19,14 @@ struct SpeechBubble: View {
                 Text(String(text.prefix(shown)))
                     .font(Theme.Typeface.label)
                     .multilineTextAlignment(.center)
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(plain ? Theme.onColor : Theme.ink)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
-            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.horizontal, Theme.Spacing.lg)
             .padding(.vertical, Theme.Spacing.sm)
-            .background(Capsule().fill(Theme.cream))
-            .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: Theme.Stroke.thin))
+            .frame(minWidth: Theme.Size.bubble)
+            .background(Capsule().fill(plain ? .clear : Theme.bubble))
+            .animation(Motion.tint, value: plain)
             .accessibilityElement()
             .accessibilityLabel(text)
             .task(id: text) { await type() }

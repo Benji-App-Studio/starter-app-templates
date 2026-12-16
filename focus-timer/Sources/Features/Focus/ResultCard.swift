@@ -23,7 +23,7 @@ struct ResultCard: View {
                     if reward.pies > 0 { earned(.pies, reward.pies) }
                 }
                 Button("COLLECT", action: onDone)
-                    .buttonStyle(.ink(.sage))
+                    .buttonStyle(.compact(.sage))
             }
             .task { await countUp() }
         default:
@@ -34,7 +34,7 @@ struct ResultCard: View {
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
                 Button("OKAY", action: onDone)
-                    .buttonStyle(.ink(.cream))
+                    .buttonStyle(.compact(.cream))
             }
         }
     }
