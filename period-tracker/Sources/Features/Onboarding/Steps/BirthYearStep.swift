@@ -18,11 +18,7 @@ struct BirthYearStep: View {
                     title: "What's your birth year?",
                     subtitle: "Cycles change with age, so this helps us tune predictions."
                 )
-                Picker("Birth year", selection: $year) {
-                    ForEach(years, id: \.self) { Text(String($0)).tag($0) }
-                }
-                .pickerStyle(.wheel)
-                .frame(maxWidth: 240)
+                NumberWheel(label: "Birth year", values: years, selection: $year)
             }
         }
         .sensoryFeedback(.selection, trigger: year)

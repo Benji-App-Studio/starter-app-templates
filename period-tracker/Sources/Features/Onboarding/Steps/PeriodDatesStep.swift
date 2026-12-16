@@ -14,7 +14,7 @@ struct PeriodDatesStep: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {
             Text(title)
-                .font(Theme.Typeface.title3)
+                .font(Theme.Typeface.title)
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, Theme.Spacing.gutter)

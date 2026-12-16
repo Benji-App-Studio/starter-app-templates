@@ -23,6 +23,10 @@ struct PeriodMonthsScroller: View {
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.xs)
+            Rectangle()
+                .fill(Theme.hairline)
+                .frame(height: Theme.Stroke.hairline)
+                .accessibilityHidden(true)
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(spacing: Theme.Spacing.lg) {
@@ -34,6 +38,7 @@ struct PeriodMonthsScroller: View {
                         }
                     }
                     .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.top, Theme.Spacing.sm)
                     .padding(.bottom, Theme.Spacing.lg)
                 }
                 .onAppear { proxy.scrollTo(monthStarts.last, anchor: .bottom) }

@@ -12,6 +12,8 @@ struct MonthHeader: View {
             Text(month.formatted(.dateTime.month(.wide).year()))
                 .font(Theme.Typeface.title3)
                 .foregroundStyle(Theme.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
                 .contentTransition(.numericText())
             Spacer()
             arrow("chevron.right", label: "Next month", step: 1)

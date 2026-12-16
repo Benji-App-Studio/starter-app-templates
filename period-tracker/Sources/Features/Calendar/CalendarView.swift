@@ -2,8 +2,8 @@ import SwiftData
 import SwiftUI
 
 /// Calendar, as the reference: Month and Year, logged and predicted periods, the fertile window and
-/// ovulation, today and the chosen day. Below the month sit "Edit period" and a summary of the chosen
-/// day that opens the day editor.
+/// ovulation, today and the chosen day. Below the month sit "Edit period" and "Add note", then a
+/// summary of the chosen day that opens the day editor.
 struct CalendarView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -19,12 +19,7 @@ struct CalendarView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: Theme.Spacing.lg) {
-                    Picker("View", selection: $mode) {
-                        ForEach(CalendarMode.allCases) { mode in
-                            Text(mode.title).tag(mode)
-                        }
-                    }
-                    .pickerStyle(.segmented)
+                    PillToggle(options: CalendarMode.allCases, selection: $mode, title: \.title)
 
                     switch mode {
                     case .month:
@@ -40,17 +35,15 @@ struct CalendarView: View {
                             CalendarLegend(showsFertility: model.showsFertilityLine)
                         }
                         .card()
-                        .gesture(swipe)
-                        Button {
-                            showsEditPeriod = true
-                        } label: {
-                            Label("Edit period dates", systemImage: "drop.fill")
-                                .font(Theme.Typeface.headline)
-                                .foregroundStyle(Theme.onAccent)
-                                .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButton)
-                                .background(Theme.accent, in: .capsule)
+                        .simultaneousGesture(swipe)
+                        AdaptiveRow {
+                            SoftButton(title: "Edit period", symbol: "drop.fill") {
+                                showsEditPeriod = true
+                            }
+                            SoftButton(title: "Add note", symbol: "square.and.pencil", fill: Theme.violetSoft, ink: Theme.violet) {
+                                model.openLog(selected)
+                            }
                         }
-                        .buttonStyle(PressStyle())
                         DaySummaryCard(
                             day: selected,
                             info: math.info(for: selected, loggedPeriod: byDay[selected]?.isPeriod ?? false),

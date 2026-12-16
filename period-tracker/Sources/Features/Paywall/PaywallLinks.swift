@@ -9,9 +9,9 @@ struct PaywallLinks: View {
     var body: some View {
         HStack(spacing: Theme.Spacing.xs) {
             Button("Restore purchase", action: onRestore)
-            Text("|").foregroundStyle(Theme.hairline)
+            Text("|").foregroundStyle(Theme.hairline).accessibilityHidden(true)
             Button("Terms of use", action: onTerms)
-            Text("|").foregroundStyle(Theme.hairline)
+            Text("|").foregroundStyle(Theme.hairline).accessibilityHidden(true)
             Button("Privacy", action: onPrivacy)
         }
         .font(Theme.Typeface.small)

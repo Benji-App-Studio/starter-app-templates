@@ -25,6 +25,7 @@ struct CyclesCard: View {
                 StatTile(value: "\(math.averagePeriod)", unit: "days", title: "Average period")
                 StatTile(value: math.variation.map { "±\(($0 + 1) / 2)" } ?? "–", unit: "days", title: "Variation")
             }
+            .fixedSize(horizontal: false, vertical: true)
             if math.cycleLengths.isEmpty {
                 Text(math.hasData
                      ? "Log your next period to see your first full cycle."

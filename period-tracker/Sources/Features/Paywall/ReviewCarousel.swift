@@ -16,6 +16,7 @@ struct ReviewCarousel: View {
             }
             .font(.title3)
             .foregroundStyle(Theme.star)
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel("Five stars")
             VStack(spacing: Theme.Spacing.xxs) {
                 Text(review.text)

@@ -64,7 +64,9 @@ struct RoutineDetail: View {
         .safeAreaInset(edge: .bottom) {
             PrimaryButton(title: "Start") { isPlaying = true }
                 .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.sm)
                 .padding(.bottom, Theme.Spacing.xs)
+                .background(Theme.background)
         }
         .fullScreenCover(isPresented: $isPlaying) {
             RoutinePlayer(routine: routine)

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// "Building your plan": four stages, each with a headline and a picture, while the bar fills
-/// 30, 47, 76 and 100 percent, as in the reference. Moves on by itself.
+/// "Building your plan": four stages, each with a big Posy and a headline, while a wide bar with
+/// its percentage inside the fill reaches 30, 47, 76 and 100 percent, as in the reference. Moves on by itself.
 struct BuildingStep: View {
     let onDone: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -17,20 +17,13 @@ struct BuildingStep: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.xl) {
             Spacer(minLength: Theme.Spacing.section)
-            ZStack {
-                Circle()
-                    .stroke(Theme.track, lineWidth: Theme.Stroke.bigRing)
-                Circle()
-                    .trim(from: 0, to: Double(stages[stage].percent) / 100)
-                    .stroke(Theme.accent, style: StrokeStyle(lineWidth: Theme.Stroke.bigRing, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                Mascot(pose: stages[stage].pose, size: Theme.Size.stepArt)
-                    .id(stage)
-                    .transition(.opacity)
-            }
-            .frame(width: Theme.Size.heroArt + 40, height: Theme.Size.heroArt + 40)
+            Mascot(pose: stages[stage].pose, size: Theme.Size.sceneArt)
+                .id(stage)
+                .transition(.opacity)
+                .frame(maxWidth: .infinity)
+                .background(Theme.violetSoft.opacity(0.6), in: .circle)
             Text(stages[stage].title)
-                .font(Theme.Typeface.title)
+                .font(Theme.Typeface.stepTitle)
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
                 .id("title-\(stage)")
@@ -42,15 +35,7 @@ struct BuildingStep: View {
                     .transition(.opacity)
             }
             Spacer(minLength: Theme.Spacing.section)
-            HStack(spacing: Theme.Spacing.sm) {
-                ProgressBar(value: Double(stages[stage].percent) / 100, height: 10)
-                Text("\(stages[stage].percent)%")
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
-                    .monospacedDigit()
-                    .contentTransition(.numericText(value: Double(stages[stage].percent)))
-                    .frame(minWidth: 48, alignment: .trailing)
-            }
+            PercentBar(percent: stages[stage].percent)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.bottom, Theme.Spacing.xl)

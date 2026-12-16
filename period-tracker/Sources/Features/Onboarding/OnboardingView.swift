@@ -21,6 +21,8 @@ struct OnboardingView: View {
                     onSkip: skip
                 )
                 .transition(.opacity)
+                // Drawn above the step so a step's tinted band can run up behind it.
+                .zIndex(1)
             }
             ZStack {
                 stepView
@@ -49,13 +51,13 @@ struct OnboardingView: View {
             YesNoStep(
                 title: "Is your menstrual cycle regular?",
                 subtitle: "Regular means your cycle length changes by less than 7 days.",
-                pose: .calendar, backdrop: Theme.violetSoft, allowsNotSure: true,
+                pose: .planner, backdrop: Theme.violetSoft, allowsNotSure: true,
                 selected: model.answer(AnswerKey.regular)
             ) { answer(AnswerKey.regular, $0) }
         case .unexpected:
             YesNoStep(
                 title: "Does your period start unexpectedly?",
-                pose: .think, backdrop: Theme.accentSoft, allowsNotSure: true,
+                pose: .surprised, backdrop: Theme.accentSoft, allowsNotSure: true,
                 selected: model.answer(AnswerKey.unexpected)
             ) { answer(AnswerKey.unexpected, $0) }
         case .notifications:
@@ -63,7 +65,7 @@ struct OnboardingView: View {
         case .cramps:
             YesNoStep(
                 title: "Have you ever had period cramps?",
-                pose: .cozy, backdrop: Theme.Phase.fertileSoft, allowsNotSure: true,
+                pose: .snuggle, backdrop: Theme.Phase.fertileSoft, allowsNotSure: true,
                 selected: model.answer(AnswerKey.cramps)
             ) { answer(AnswerKey.cramps, $0) }
         case .painRelief:
@@ -74,7 +76,7 @@ struct OnboardingView: View {
             YesNoStep(
                 title: "Are you on birth control?",
                 subtitle: "If you are, we hide the chance of getting pregnant. You can change this later.",
-                pose: .shield, backdrop: Theme.violetSoft, allowsNotSure: false,
+                pose: .care, backdrop: Theme.accentSoft, allowsNotSure: false,
                 selected: model.answer(AnswerKey.birthControl)
             ) { answer(AnswerKey.birthControl, $0) }
         case .weCanHelp:

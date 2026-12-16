@@ -15,7 +15,7 @@ struct MiniMonth: View {
                 .font(Theme.Typeface.caption.weight(.semibold))
                 .foregroundStyle(DayKey.monthStart(.now) == month ? Theme.accent : Theme.ink)
             LazyVGrid(columns: columns, spacing: 2) {
-                ForEach(Array(DayKey.grid(for: month).enumerated()), id: \.offset) { _, day in
+                ForEach(Array(sixWeeks.enumerated()), id: \.offset) { _, day in
                     if let day {
                         dot(for: day)
                     } else {
@@ -26,6 +26,12 @@ struct MiniMonth: View {
         }
         .padding(Theme.Spacing.sm)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
+    }
+
+    /// The month's days padded to six full weeks, so every mini month is the same height.
+    private var sixWeeks: [Date?] {
+        let days = DayKey.grid(for: month)
+        return days + Array(repeating: nil, count: max(0, 42 - days.count))
     }
 
     private func dot(for day: Date) -> some View {
