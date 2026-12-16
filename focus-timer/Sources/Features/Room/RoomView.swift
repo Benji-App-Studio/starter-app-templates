@@ -70,6 +70,9 @@ struct RoomView: View {
             SpeechBubble(text: bubble, plain: isFocusing)
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .modifier(Dimmed(on: isDimmed && !isFocusing))
+                // A toast takes the bubble's place for its moment; the two never stack.
+                .opacity(toast == nil ? 1 : 0)
+                .animation(Motion.card, value: toast)
             RoomArt(
                 items: RoomSlot.allCases.compactMap(room.item(in:)),
                 pet: isFocusing ? nil : (room.skin, pose),
@@ -150,6 +153,7 @@ struct RoomView: View {
                     Spacer(minLength: Theme.Spacing.xs)
                     Button("DONE\nDECORATING") { mode = .home }
                         .buttonStyle(.compact(minWidth: Theme.Size.pairButton))
+                        .accessibilityLabel("Done decorating")
                     Spacer(minLength: Theme.Spacing.xs)
                     ArtButton(art: "icon-settings", size: Theme.Size.stackIcon, label: "Settings") { show(.settings) }
                 }

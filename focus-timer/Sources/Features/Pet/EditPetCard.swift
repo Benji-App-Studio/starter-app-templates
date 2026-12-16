@@ -81,6 +81,7 @@ struct EditPetCard: View {
             }
             .font(.system(size: 34, weight: .bold))
             .frame(width: Theme.Size.hit, height: Theme.Size.hit)
+            .accessibilityHidden(true)
         }
         .buttonStyle(PressStyle())
         .disabled(!enabled)

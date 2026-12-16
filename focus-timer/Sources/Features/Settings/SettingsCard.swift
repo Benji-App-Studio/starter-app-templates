@@ -78,6 +78,13 @@ struct SettingsCard: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
+            // Boards scrolled past the edges fade out rather than slide under the status bar.
+            .mask {
+                LinearGradient(
+                    stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.03), .init(color: .black, location: 0.97), .init(color: .clear, location: 1)],
+                    startPoint: .top, endPoint: .bottom
+                )
+            }
             CloseButton(action: onClose)
         }
         .manageSubscriptionsSheet(isPresented: $showsManage)

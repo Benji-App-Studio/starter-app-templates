@@ -13,11 +13,14 @@ struct StoryArt: View {
                 cloud
             case .treats:
                 cloud
-                HStack(spacing: Theme.Spacing.section * 3) {
-                    treat(Currency.cookies.icon)
-                    treat(Currency.pies.icon)
+                // The treats float above the pet's ears, in the heading slot this beat leaves
+                // empty, so nothing overlaps the pet and the pet keeps its height.
+                HStack(spacing: Theme.Size.storyPose * 0.45) {
+                    treat(Currency.cookies.icon).rotationEffect(.degrees(-8))
+                    treat(Currency.pies.icon).rotationEffect(.degrees(8))
                 }
                 .frame(maxHeight: .infinity, alignment: .top)
+                .offset(y: -Theme.Size.storyHeading)
             case .room:
                 StoryRoom()
             }

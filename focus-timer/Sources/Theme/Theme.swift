@@ -95,7 +95,7 @@ enum Theme {
         static let pairButton: CGFloat = 132
         /// The rolling pin across the top of every card, and the wheat sprig in its corner.
         static let cardPin: CGFloat = 150
-        static let cardSprig: CGFloat = 40
+        static let cardSprig: CGFloat = 54
         /// The folded corner of a card's recipe sheet.
         static let dogEar: CGFloat = 24
         /// The speech bubble keeps one width, so short and long lines read as the same bubble.
@@ -115,7 +115,7 @@ enum Theme {
         /// The slot above the pet that holds the naming beat's heading, kept empty elsewhere.
         static let storyHeading: CGFloat = 64
         /// The two treats floating over the pet on the "the longer you focus" beat.
-        static let storyTreat: CGFloat = 96
+        static let storyTreat: CGFloat = 84
         /// How far the story's answer button sits above the home indicator.
         static let storyButtonLift: CGFloat = 56
         static let roomPet: CGFloat = 0.27

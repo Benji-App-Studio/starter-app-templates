@@ -44,6 +44,15 @@ struct ShopView: View {
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.xs)
+            .background(alignment: .top) {
+                // Scrolled tiles fade out under the pills instead of running through them.
+                LinearGradient(
+                    stops: [.init(color: Theme.shopBackground, location: 0.7), .init(color: Theme.shopBackground.opacity(0), location: 1)],
+                    startPoint: .top, endPoint: .bottom
+                )
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+            }
         }
         .safeAreaInset(edge: .bottom) {
             // Closing sits under the thumb, centred, the way the room's cards close.

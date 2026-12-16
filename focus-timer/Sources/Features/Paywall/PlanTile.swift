@@ -37,15 +37,15 @@ struct PlanTile: View {
             .background(shape.fill(selected ? Theme.paper : Theme.creamDeep))
             .overlay(shape.strokeBorder(Theme.ink, lineWidth: Theme.Stroke.thin))
             // The chosen plan wears a thick sage ring outside its outline.
-            .padding(selected ? Theme.Spacing.xxs : 0)
+            .padding(selected ? Theme.Spacing.xs : 0)
             .background {
                 if selected {
-                    let ring = RoundedRectangle(cornerRadius: Theme.Radius.tile + Theme.Spacing.xxs, style: .continuous)
+                    let ring = RoundedRectangle(cornerRadius: Theme.Radius.tile + Theme.Spacing.xs, style: .continuous)
                     ring.fill(Theme.sage)
                     ring.strokeBorder(Theme.ink, lineWidth: Theme.Stroke.ink)
                 }
             }
-            .padding(selected ? 0 : Theme.Spacing.xxs)
+            .padding(selected ? 0 : Theme.Spacing.xs)
             .overlay(alignment: .top) {
                 if let saving {
                     Text("SAVE \(saving)%")
