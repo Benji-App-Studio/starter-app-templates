@@ -96,6 +96,7 @@ nonisolated enum Theme {
         /// Plate, name and up to three lines of text.
         static let featureSlide: CGFloat = 330
         static let listArt: CGFloat = 72
+        static let cardArt: CGFloat = 60
         static let badgeArt: CGFloat = 140
         /// Width of a wide scene, such as the welcome island.
         static let sceneWidth: CGFloat = 320
