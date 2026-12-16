@@ -9,6 +9,36 @@ struct SearchSheet: View {
 
     private var results: [ColoringPage] { Library.search(text) }
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var suggestionColumns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.lg, alignment: .leading), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
+    }
+
+    /// A suggested search: the magnifier and the word in the accent, over a hairline.
+    private func suggestion(_ term: String) -> some View {
+        Button {
+            text = term
+        } label: {
+            HStack(spacing: Theme.Spacing.xs) {
+                Image(systemName: "magnifyingglass")
+                    .font(.callout.weight(.medium))
+                Text(term)
+                    .font(Theme.Typeface.body.weight(.medium))
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(Theme.accent)
+            .frame(minHeight: Theme.Size.tap + Theme.Spacing.sm)
+            .overlay(alignment: .bottom) {
+                Rectangle().fill(Theme.hairline).frame(height: 1)
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel("Search for \(term)")
+    }
+
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
             SheetHeader(title: "Search the Library", onClose: { dismiss() })
@@ -34,13 +64,19 @@ struct SearchSheet: View {
             ScrollView {
                 if text.trimmingCharacters(in: .whitespaces).isEmpty {
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                        Text("Try a collection")
-                            .font(Theme.Typeface.caption.weight(.medium))
-                            .foregroundStyle(Theme.secondary)
-                        FlowChips(titles: Library.categories.map(\.title)) { text = $0 }
+                        Text("Suggested")
+                            .font(Theme.Typeface.title)
+                            .foregroundStyle(Theme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        LazyVGrid(columns: suggestionColumns, alignment: .leading, spacing: 0) {
+                            ForEach(Library.categories) { category in
+                                suggestion(category.title)
+                            }
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.top, Theme.Spacing.xs)
                 } else if results.isEmpty {
                     ContentUnavailableView.search(text: text)
                         .padding(.top, Theme.Spacing.section)

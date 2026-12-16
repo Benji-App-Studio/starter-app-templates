@@ -42,7 +42,7 @@ struct AdjustView: View {
             }
 
             Spacer(minLength: 0)
-            PillButton(title: "Done", isEnabled: inks[style] != nil) {
+            PillButton(title: "Done", isEnabled: inks[style] != nil, expands: false) {
                 if let ink = inks[style] { onDone(ink) }
             }
         }

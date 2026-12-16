@@ -71,7 +71,7 @@ struct CropView: View {
             .foregroundStyle(Theme.ink)
 
             Spacer(minLength: 0)
-            PillButton(title: "Next") { onNext(cropRect) }
+            PillButton(title: "Next", expands: false) { onNext(cropRect) }
         }
         .animation(Motion.quick, value: isChanged)
     }

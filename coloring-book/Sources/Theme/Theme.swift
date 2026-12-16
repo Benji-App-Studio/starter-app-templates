@@ -42,7 +42,11 @@ enum Theme {
 
     enum Size {
         /// Height of the primary button. Never changes between screens.
-        static let primaryButton: CGFloat = 54
+        static let primaryButton: CGFloat = 50
+        /// Narrowest a centred pill gets, so a short label like "Next" still reads as the main action.
+        static let pill: CGFloat = 200
+        /// The paywall's call to action carries a price, so it is wider.
+        static let widePill: CGFloat = 280
         /// Smallest tap target.
         static let tap: CGFloat = 44
         static let swatch: CGFloat = 30
@@ -50,9 +54,10 @@ enum Theme {
     }
 
     enum Typeface {
-        static let display = Font.system(.largeTitle, design: .rounded, weight: .bold)
-        static let title = Font.system(.title2, design: .rounded, weight: .bold)
-        static let section = Font.system(.title3, design: .rounded, weight: .semibold)
+        /// Titles are set in a medium weight: the art carries the weight on these pages, not the type.
+        static let display = Font.system(.title, design: .rounded, weight: .semibold)
+        static let title = Font.system(.title2, design: .rounded, weight: .semibold)
+        static let section = Font.system(.title3, design: .rounded, weight: .medium)
         static let headline = Font.system(.headline, design: .rounded)
         static let body = Font.system(.body)
         static let callout = Font.system(.callout)

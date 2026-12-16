@@ -28,15 +28,15 @@ struct TrialOptionCard: View {
                             .scaleEffect(isSelected ? 1 : 0.01)
                             .opacity(isSelected ? 1 : 0)
                     }
-                    .frame(width: 34, height: 34)
+                    .frame(width: 38, height: 38)
             }
             .padding(.horizontal, Theme.Spacing.lg)
             .padding(.vertical, Theme.Spacing.md)
             .frame(maxWidth: .infinity, minHeight: 84, alignment: .leading)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
             .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.card)
-                    .strokeBorder(isSelected ? Theme.accent : Theme.muted.opacity(0.45), lineWidth: isSelected ? 2.5 : 1.5)
+                RoundedRectangle(cornerRadius: Theme.Radius.control)
+                    .strokeBorder(isSelected ? Theme.accent : Theme.muted.opacity(0.45), lineWidth: isSelected ? 3 : 1.5)
             }
         }
         .buttonStyle(PressStyle())

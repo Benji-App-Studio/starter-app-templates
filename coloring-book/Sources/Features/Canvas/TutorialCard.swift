@@ -8,17 +8,16 @@ struct TutorialCard: View {
     @State private var step = 0
 
     private struct Page {
-        let symbol: String
-        let cover: String
+        let art: String
         let title: String
         let body: String
         let button: String
     }
 
     private let pages = [
-        Page(symbol: "hand.tap.fill", cover: "cover-flowers", title: "Coloring with Fill",
+        Page(art: "tutorial-fill", title: "Coloring with Fill",
              body: "With the Fill tool, tap anywhere to fill an area with color.", button: "Next"),
-        Page(symbol: "hand.pinch.fill", cover: "cover-mandalas", title: "Pan and Zoom",
+        Page(art: "tutorial-pinch", title: "Pan and Zoom",
              body: "Pinch with two fingers to zoom. Drag with two fingers to move the page.", button: "Start Coloring"),
     ]
 
@@ -30,19 +29,12 @@ struct TutorialCard: View {
                 CircleButton(systemImage: "xmark", label: "Close", action: onDone)
             }
             Spacer(minLength: 0)
-            Image(decorative: page.cover)
+            Image(decorative: page.art)
                 .resizable()
-                .scaledToFill()
-                .frame(maxWidth: 300)
-                .aspectRatio(1, contentMode: .fit)
+                .scaledToFit()
+                .frame(maxWidth: 340)
                 .clipShape(.rect(cornerRadius: Theme.Radius.card))
-                .overlay(alignment: .bottomTrailing) {
-                    Image(systemName: page.symbol)
-                        .font(.system(size: 64))
-                        .foregroundStyle(.white)
-                        .shadow(color: .black.opacity(0.35), radius: 6, y: 2)
-                        .padding(Theme.Spacing.lg)
-                }
+                .overlay { RoundedRectangle(cornerRadius: Theme.Radius.card).strokeBorder(Theme.hairline) }
                 .id(step)
                 .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             VStack(spacing: Theme.Spacing.xs) {

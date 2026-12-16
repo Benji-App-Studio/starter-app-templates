@@ -13,12 +13,12 @@ struct QuickAction: View {
                 Image(systemName: systemImage)
                     .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.accent)
-                    .frame(width: 24)
+                    .frame(minWidth: 24)
                 Text(title)
                     .font(Theme.Typeface.callout.weight(.semibold))
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                    .minimumScaleFactor(0.7)
                 Spacer(minLength: 0)
                 if showsChevron {
                     Image(systemName: "chevron.down")
@@ -27,6 +27,7 @@ struct QuickAction: View {
                 }
             }
             .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.xs)
             .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButton - 4)
             .background(Theme.surface, in: .capsule)
             .overlay { Capsule().strokeBorder(Theme.hairline) }

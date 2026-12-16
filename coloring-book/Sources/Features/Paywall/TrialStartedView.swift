@@ -37,7 +37,7 @@ struct TrialStartedView: View {
             }
 
             VStack(spacing: Theme.Spacing.xs) {
-                PillButton(title: "Remind Me", isLoading: isScheduling, action: remind)
+                PillButton(title: "Remind Me", isLoading: isScheduling, expands: false, action: remind)
                 TextButton(title: "Maybe later", font: Theme.Typeface.headline, action: onClose)
             }
             Spacer(minLength: 0)

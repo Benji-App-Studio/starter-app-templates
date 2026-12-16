@@ -59,7 +59,8 @@ struct OnboardingView: View {
                     .id(step)
                     .transition(Motion.stepTransition(reduceMotion: reduceMotion))
 
-                    PillButton(title: "Continue", isEnabled: canContinue, action: next)
+                    PillButton(title: "Continue", isEnabled: canContinue, expands: false, action: next)
+                        .frame(maxWidth: .infinity)
                         .padding(.horizontal, Theme.Spacing.gutter)
                         .padding(.top, Theme.Spacing.sm)
                         .padding(.bottom, Theme.Spacing.md)

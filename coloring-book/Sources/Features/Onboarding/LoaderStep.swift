@@ -18,9 +18,14 @@ struct LoaderStep: View {
                 ForEach(0..<2, id: \.self) { row in
                     HStack(spacing: 0) {
                         ForEach(0..<4, id: \.self) { column in
-                            Image(decorative: covers[(row * 4 + column) % covers.count])
-                                .resizable()
-                                .aspectRatio(1, contentMode: .fit)
+                            Color.clear
+                                .aspectRatio(0.84, contentMode: .fit)
+                                .overlay {
+                                    Image(decorative: covers[(row * 4 + column) % covers.count])
+                                        .resizable()
+                                        .scaledToFill()
+                                }
+                                .clipped()
                         }
                     }
                 }

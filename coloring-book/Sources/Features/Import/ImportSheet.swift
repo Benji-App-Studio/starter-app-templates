@@ -100,17 +100,17 @@ struct ImportSheet: View {
     private var pick: some View {
         VStack(spacing: Theme.Spacing.lg) {
             Spacer(minLength: 0)
-            Image(systemName: "photo.on.rectangle.angled")
-                .font(.system(size: 64, weight: .light))
-                .foregroundStyle(Theme.accent)
-                .frame(width: 180, height: 180)
-                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+            Image(decorative: "import-art")
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: 300)
+                .clipShape(.rect(cornerRadius: Theme.Radius.card))
                 .overlay { RoundedRectangle(cornerRadius: Theme.Radius.card).strokeBorder(Theme.hairline) }
-                .accessibilityHidden(true)
             Text("Load a picture and turn it into a page to color.")
                 .font(Theme.Typeface.body)
-                .foregroundStyle(Theme.ink)
+                .foregroundStyle(Theme.secondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             VStack(spacing: Theme.Spacing.sm) {
                 PhotosPicker(selection: $item, matching: .images) {
