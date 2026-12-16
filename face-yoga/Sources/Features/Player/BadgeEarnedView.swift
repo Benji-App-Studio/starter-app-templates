@@ -11,31 +11,39 @@ struct BadgeEarnedView: View {
     @State private var card: Image?
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            Spacer(minLength: Theme.Spacing.section)
-            BadgeMedal(badge: badge, isEarned: true)
-                .frame(width: Theme.Size.medal, height: Theme.Size.medal)
-                .overlay { ConfettiBurst().frame(width: Theme.Size.heroArt * 1.2, height: Theme.Size.heroArt * 1.2) }
-            VStack(spacing: Theme.Spacing.xs) {
-                Text("New badge")
-                    .font(Theme.Typeface.caption.weight(.semibold))
-                    .foregroundStyle(Theme.onArt.opacity(0.7))
-                Text(badge.title)
-                    .font(Theme.Typeface.title)
-                    .foregroundStyle(Theme.onArt)
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-                Text(badge.detail)
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.onArt.opacity(0.8))
-                    .multilineTextAlignment(.center)
-                Text(Date.now, format: .dateTime.day().month(.wide).year())
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.onArt.opacity(0.6))
-                    .padding(.top, Theme.Spacing.xxs)
+        // Scrolls when large text makes it taller than the screen; the buttons stay at the bottom.
+        ScrollView {
+            VStack(spacing: Theme.Spacing.lg) {
+                BadgeMedal(badge: badge, isEarned: true)
+                    .frame(width: Theme.Size.medal, height: Theme.Size.medal)
+                    .overlay { ConfettiBurst().frame(width: Theme.Size.heroArt * 1.2, height: Theme.Size.heroArt * 1.2) }
+                    .padding(.top, Theme.Spacing.section * 2)
+                VStack(spacing: Theme.Spacing.xs) {
+                    Text("New badge")
+                        .font(Theme.Typeface.caption.weight(.semibold))
+                        .foregroundStyle(Theme.onArt.opacity(0.7))
+                    Text(badge.title)
+                        .font(Theme.Typeface.title)
+                        .foregroundStyle(Theme.onArt)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(badge.detail)
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.onArt.opacity(0.8))
+                    Text(Date.now, format: .dateTime.day().month(.wide).year())
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.onArt.opacity(0.6))
+                        .padding(.top, Theme.Spacing.xxs)
+                }
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             }
-            .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: Theme.Spacing.section)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.bottom, Theme.Spacing.xl)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.hidden)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: Theme.Spacing.sm) {
                 PrimaryButton(title: "Continue", fill: Theme.onArt, ink: Theme.inkOnArt, action: onContinue)
                 if let card {
@@ -51,11 +59,12 @@ struct BadgeEarnedView: View {
                     .buttonStyle(PressStyle())
                 }
             }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.sm)
+            .padding(.bottom, Theme.Spacing.xs)
+            .background(Theme.stage)
             .dynamicTypeSize(...Theme.denseTypeLimit)
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.bottom, Theme.Spacing.xs)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.stage.ignoresSafeArea())
         .sensoryFeedback(.success, trigger: shown)
         .onAppear {

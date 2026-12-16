@@ -231,7 +231,11 @@ struct PlayerView: View {
         context.insert(session)
         Journal.award(.workout, in: context)
         let gained = earnedBadges().subtracting(before)
-        badgeQueue = BadgesConfig.all.filter { gained.contains($0.id) }
+        // A first routine earns First Routine and First Active Day together: one page is enough,
+        // and both still show in My Badges.
+        var shown = gained
+        if shown.contains(BadgesConfig.firstWorkout.id) { shown.remove(BadgesConfig.firstDay.id) }
+        badgeQueue = BadgesConfig.all.filter { shown.contains($0.id) }
         saved = session
     }
 

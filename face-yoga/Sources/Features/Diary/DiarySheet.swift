@@ -46,7 +46,10 @@ struct DiarySheet: View {
         if typeSize.isAccessibilitySize {
             return [GridItem(.adaptive(minimum: 96), spacing: Theme.Spacing.xs, alignment: .top)]
         }
-        return Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs, alignment: .top), count: count > 4 ? 5 : 4)
+        // Five across only at default sizes; one step up the labels need the room.
+        let wide = count > 4 && typeSize <= .large ? 5 : 4
+        let across = typeSize > .xLarge ? 3 : wide
+        return Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs, alignment: .top), count: across)
     }
 
     var body: some View {

@@ -21,7 +21,9 @@ struct DiaryChip: View {
                             .accessibilityHidden(true)
                     }
                 Text(option.title)
-                    .font(Theme.Typeface.caption)
+                    .font(.caption)
+                    .allowsTightening(true)
+                    .minimumScaleFactor(0.85)
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
                     .lineLimit(2, reservesSpace: true)
