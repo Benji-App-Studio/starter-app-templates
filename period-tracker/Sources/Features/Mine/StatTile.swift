@@ -24,6 +24,7 @@ struct StatTile: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.sm)
+        .frame(maxHeight: .infinity, alignment: .top)
         .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.small))
         .accessibilityElement(children: .combine)
     }

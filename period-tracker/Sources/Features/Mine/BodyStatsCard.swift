@@ -29,11 +29,13 @@ struct BodyStatsCard: View {
                 StatTile(value: "\(today?.waterGlasses ?? 0)", unit: "/ \(CycleConfig.waterGoalGlasses)", title: "Glasses today")
                 StatTile(value: weekWater.formatted(.number.precision(.fractionLength(1))), unit: "a day", title: "Water this week")
             }
+            .fixedSize(horizontal: false, vertical: true)
             AdaptiveRow {
                 StatTile(value: latestWeight.map { $0.formatted(.number.precision(.fractionLength(0...1))) } ?? "–", unit: "kg", title: "Latest weight")
                 StatTile(value: latestTemperature.map { $0.formatted(.number.precision(.fractionLength(1))) } ?? "–", unit: "°C", title: "Latest temp.")
                 StatTile(value: "\(monthWorkouts)", unit: "", title: "Workouts this month")
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
         .card()
     }

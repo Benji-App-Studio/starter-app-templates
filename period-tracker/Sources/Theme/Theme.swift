@@ -86,7 +86,7 @@ enum Theme {
         static let wheelRow: CGFloat = 64
         static let wheelNumber: CGFloat = 40
         /// The illustrated scenes on the yes/no questions.
-        static let sceneArt: CGFloat = 260
+        static let sceneArt: CGFloat = 300
         /// How far a step's tinted band reaches up past its own top, behind the header and the
         /// status bar, so the colour runs to the top of the screen.
         static let backdropReach: CGFloat = 400

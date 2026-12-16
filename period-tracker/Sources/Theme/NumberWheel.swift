@@ -25,27 +25,10 @@ struct NumberWheel: View {
     }
 
     var body: some View {
-        ScrollView(.vertical) {
-            LazyVStack(spacing: 0) {
-                ForEach(values, id: \.self) { value in
-                    row(value)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: rowHeight)
-                        .contentShape(.rect)
-                        .onTapGesture { move(to: value) }
-                        .scrollTransition(axis: .vertical) { content, phase in
-                            content
-                                .opacity(1 - min(abs(phase.value), 1) * 0.55)
-                                .scaleEffect(1 - min(abs(phase.value), 1) * 0.18)
-                        }
-                }
-            }
-            .scrollTargetLayout()
+        ScrollViewReader { proxy in
+            wheel
+                .onAppear { proxy.scrollTo(selection, anchor: .center) }
         }
-        .contentMargins(.vertical, rowHeight * (visibleRows - 1) / 2, for: .scrollContent)
-        .scrollTargetBehavior(.viewAligned)
-        .scrollPosition(id: $centered, anchor: .center)
-        .scrollIndicators(.hidden)
         .frame(height: rowHeight * visibleRows)
         .background {
             RoundedRectangle(cornerRadius: Theme.Radius.row)
@@ -81,6 +64,32 @@ struct NumberWheel: View {
             @unknown default: break
             }
         }
+    }
+
+    /// The scrolling column itself, exactly five rows tall so its centre is the band's centre.
+    private var wheel: some View {
+        ScrollView(.vertical) {
+            VStack(spacing: 0) {
+                ForEach(values, id: \.self) { value in
+                    row(value)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: rowHeight)
+                        .contentShape(.rect)
+                        .onTapGesture { move(to: value) }
+                        .scrollTransition(axis: .vertical) { content, phase in
+                            content
+                                .opacity(1 - min(abs(phase.value), 1) * 0.55)
+                                .scaleEffect(1 - min(abs(phase.value), 1) * 0.18)
+                        }
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .contentMargins(.vertical, rowHeight * (visibleRows - 1) / 2, for: .scrollContent)
+        .scrollTargetBehavior(.viewAligned)
+        .scrollPosition(id: $centered, anchor: .center)
+        .scrollIndicators(.hidden)
+        .frame(height: rowHeight * visibleRows)
     }
 
     private func row(_ value: Int) -> some View {
