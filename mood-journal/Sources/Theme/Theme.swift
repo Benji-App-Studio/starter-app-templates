@@ -118,6 +118,9 @@ enum Theme {
         static let peekPip: CGFloat = 90
         /// Profile's stacked "Edit profile" button.
         static let editButton = CGSize(width: 118, height: 46)
+        /// The task sheet's day chips and its round minus and plus.
+        static let dayChip: CGFloat = 30
+        static let stepCircle: CGFloat = 28
         static let carouselCard: CGFloat = 148
         static let avatar: CGFloat = 96
         static let moodFace: CGFloat = 120

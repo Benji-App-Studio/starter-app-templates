@@ -32,6 +32,7 @@
 		1BBBFCAD6B85BCB8F57F46B0 /* TestSearchResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12BA2151594D1FF8CB7E260 /* TestSearchResults.swift */; };
 		1F1E61E01265094A779355AE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 066C3FFC2F2BD214C454596A /* Assets.xcassets */; };
 		2171208CDBFFECC53C3E3156 /* DaymoodApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12EB8F8E620B9C4D5A0474F3 /* DaymoodApp.swift */; };
+		21DA7BB8D93C184A4C79C0ED /* RoutineActionTint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FADAD0FC29514698712BDDE /* RoutineActionTint.swift */; };
 		23BDE60C8A8BB50BB01B22D8 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82A13A06F4FDB0D852E518AB /* Theme.swift */; };
 		27BF8C02212125614C84C02E /* DataReset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42E5EAC946D291F7CC7BDAB2 /* DataReset.swift */; };
 		285DA5F7AB149A1CEC549132 /* FeedCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF855C045EE752AA1C6B79FA /* FeedCard.swift */; };
@@ -279,6 +280,7 @@
 		6AFCFF08A1AC463572DA4022 /* NotifyStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotifyStep.swift; sourceTree = "<group>"; };
 		6C7BE64645CC9AB49CE43B88 /* JoyDownCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoyDownCard.swift; sourceTree = "<group>"; };
 		6F11DBAF1D770D8A42E39CA6 /* Streak.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Streak.swift; sourceTree = "<group>"; };
+		6FADAD0FC29514698712BDDE /* RoutineActionTint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutineActionTint.swift; sourceTree = "<group>"; };
 		710127C647AADF55EA1F3770 /* SampleJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleJournal.swift; sourceTree = "<group>"; };
 		719554BB9F31863042121782 /* FeedItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedItem.swift; sourceTree = "<group>"; };
 		743C72C902E2D9DC5C84E4E4 /* TrialInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrialInfo.swift; sourceTree = "<group>"; };
@@ -545,6 +547,7 @@
 				7C8925AE5340F7B551BCB1B9 /* AvatarView.swift */,
 				B43862DDCC853F28A0071BEB /* MailLink.swift */,
 				5BE7E91CA472F23C85C62DAF /* PhotoLoader.swift */,
+				6FADAD0FC29514698712BDDE /* RoutineActionTint.swift */,
 				46E2C7D1C2843E4BF50506E1 /* RoutineRunner.swift */,
 				C54116540C3DD3E515B7F699 /* TaskRow.swift */,
 				09614E940C2A304C0708D48F /* TestCard.swift */,
@@ -1004,6 +1007,7 @@
 				0DCCA2560E1DD1C5C6627610 /* RingDialog.swift in Sources */,
 				CFD36B12EF2AD0BBBC498CA0 /* RootView.swift in Sources */,
 				CD93A66A3E09EA076B6EA78F /* RoutineAction.swift in Sources */,
+				21DA7BB8D93C184A4C79C0ED /* RoutineActionTint.swift in Sources */,
 				8569EFAADA12D64F5650D517 /* RoutineCard.swift in Sources */,
 				9AA889E7E33877D1E0D4175E /* RoutineConfig.swift in Sources */,
 				7CC70D63D5FC2C90E8620248 /* RoutineDay.swift in Sources */,

@@ -64,13 +64,5 @@ struct TaskRow: View {
         }
     }
 
-    private var tint: (fill: Color, ink: Color) {
-        switch entry.task.action {
-        case .mood: (Theme.Tint.sun, Theme.Tint.sunInk)
-        case .gratitude: (Theme.Tint.rose, Theme.Tint.roseInk)
-        case .anxiety, .breathing: (Theme.Tint.sky, Theme.Tint.skyInk)
-        case .worry, .check: (Theme.Tint.sage, Theme.Tint.sageInk)
-        case .test: (Theme.plumTint, Theme.plum)
-        }
-    }
+    private var tint: (fill: Color, ink: Color) { entry.task.action.tint }
 }
