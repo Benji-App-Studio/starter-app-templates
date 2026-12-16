@@ -7,6 +7,7 @@ struct TaskEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @Environment(ToastCenter.self) private var toasts
+    @Environment(\.dynamicTypeSize) private var typeSize
     let mode: TaskEditorMode
     /// Runs after a save, so Add New Task can close too.
     var saved: () -> Void = {}
@@ -29,6 +30,7 @@ struct TaskEditorView: View {
                     VStack(spacing: Theme.Spacing.xs) {
                         Image(systemName: symbol)
                             .font(.system(.title3, weight: .semibold))
+                            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                             .foregroundStyle(tint.ink)
                             .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                             .background(tint.fill, in: .rect(cornerRadius: Theme.Radius.small))
@@ -55,12 +57,17 @@ struct TaskEditorView: View {
                             withAnimation(Motion.quick) { picksDate.toggle() }
                         } label: {
                             HStack(spacing: Theme.Spacing.sm) {
-                                Image(systemName: "calendar")
-                                    .foregroundStyle(Theme.accent)
-                                Text(startDate.formatted(date: .complete, time: .omitted))
+                                if !typeSize.isAccessibilitySize {
+                                    Image(systemName: "calendar")
+                                        .foregroundStyle(Theme.accent)
+                                }
+                                // The short date at accessibility sizes, so no word breaks mid-way.
+                                Text(startDate.formatted(date: typeSize.isAccessibilitySize ? .abbreviated : .complete,
+                                                         time: .omitted))
                                     .foregroundStyle(Theme.ink)
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.8)
+                                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                                    .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.8)
+                                    .multilineTextAlignment(.leading)
                                 Spacer()
                                 Image(systemName: "chevron.down")
                                     .font(.system(.footnote, weight: .semibold))
@@ -76,12 +83,19 @@ struct TaskEditorView: View {
                     }
                 }
                 Section("Repeat") {
-                    HStack(spacing: Theme.Spacing.sm) {
-                        Image(systemName: "number")
-                            .foregroundStyle(Theme.accent)
-                        Text("Times Per Day")
-                            .foregroundStyle(Theme.ink)
-                        Spacer()
+                    // At accessibility sizes the stepper moves under its label, so the words never break.
+                    let rowLayout = typeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+                        : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+                    rowLayout {
+                        HStack(spacing: Theme.Spacing.sm) {
+                            Image(systemName: "number")
+                                .foregroundStyle(Theme.accent)
+                            Text("Times Per Day")
+                                .foregroundStyle(Theme.ink)
+                        }
+                        Spacer(minLength: 0)
+                        HStack(spacing: Theme.Spacing.sm) {
                         stepButton("minus", tint: Theme.fill, ink: Theme.secondary, label: "Fewer times") {
                             timesPerDay = max(1, timesPerDay - 1)
                         }
@@ -96,6 +110,7 @@ struct TaskEditorView: View {
                             timesPerDay = min(RoutineConfig.maxTimesPerDay, timesPerDay + 1)
                         }
                         .disabled(timesPerDay >= RoutineConfig.maxTimesPerDay)
+                        }
                     }
                     .animation(Motion.quick, value: timesPerDay)
                     .sensoryFeedback(.selection, trigger: timesPerDay)
@@ -105,26 +120,31 @@ struct TaskEditorView: View {
                     HStack(spacing: Theme.Spacing.sm) {
                         Image(systemName: "arrow.2.squarepath")
                             .foregroundStyle(Theme.accent)
-                        Text(daily ? "Daily" : "Custom")
+                        Text(daily ? "Every day" : "Custom days")
                             .foregroundStyle(Theme.ink)
-                    }
-                    HStack(spacing: Theme.Spacing.xxs) {
+                        Spacer()
                         Button { daily = true; days = Set(1...7) } label: {
                             Text("Daily")
                                 .font(Theme.Typeface.captionBold)
                                 .foregroundStyle(daily ? Theme.accent : Theme.secondary)
+                                .lineLimit(1)
+                                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                                 .padding(.horizontal, Theme.Spacing.sm)
                                 .frame(minHeight: Theme.Size.dayChip)
                                 .background(daily ? Theme.accent.opacity(0.14) : Theme.fill, in: .capsule)
                         }
                         .buttonStyle(.plain)
+                        .fixedSize()
                         .accessibilityAddTraits(daily ? .isSelected : [])
+                    }
+                    HStack(spacing: Theme.Spacing.xxs) {
                         ForEach(weekdays, id: \.value) { day in
                             let isOn = daily || days.contains(day.value)
                             Button { pick(day.value) } label: {
                                 Text(day.label)
                                     .font(Theme.Typeface.captionBold)
                                     .foregroundStyle(isOn ? Theme.accent : Theme.secondary)
+                                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                                     .frame(width: Theme.Size.dayChip, height: Theme.Size.dayChip)
                                     .background(isOn ? Theme.accent.opacity(0.14) : Theme.fill, in: .circle)
                                     .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
@@ -221,6 +241,7 @@ struct TaskEditorView: View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.system(.caption, weight: .bold))
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                 .foregroundStyle(ink)
                 .frame(width: Theme.Size.stepCircle, height: Theme.Size.stepCircle)
                 .background(tint, in: .circle)

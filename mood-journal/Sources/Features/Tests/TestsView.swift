@@ -88,7 +88,7 @@ struct TestsView: View {
                 }
             }
             .padding(.horizontal, Theme.Spacing.sm)
-            .frame(height: Theme.Size.searchField)
+            .frame(minHeight: Theme.Size.searchField)
             .background(searching ? AnyShapeStyle(Theme.card) : AnyShapeStyle(.ultraThinMaterial),
                         in: .rect(cornerRadius: Theme.Radius.small))
             .contentShape(.rect)

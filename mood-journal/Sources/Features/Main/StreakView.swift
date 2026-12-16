@@ -61,21 +61,23 @@ struct StreakView: View {
                     .scaledToFit()
                     .frame(height: settled ? Theme.Size.streakFlameSmall : Theme.Size.streakFlame)
                     .scaleEffect(arrived || reduceMotion ? 1 : 0.5)
-                    .overlay(alignment: .center) {
-                        if settled {
-                            count(streak, size: 44)
-                                .offset(y: Theme.Spacing.md)
-                        }
-                    }
                     .accessibilityHidden(true)
             }
             .frame(height: settled ? 180 : nil)
-            if !settled {
+            if settled {
+                // Settled: the count sits beside its words, never on the art.
+                HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
+                    count(streak, size: 44)
+                    Text("day streak")
+                        .font(.system(.title2, design: .rounded, weight: .bold))
+                        .foregroundStyle(Theme.flame)
+                }
+            } else {
                 count(streak, size: 104)
+                Text("day streak")
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                    .foregroundStyle(Theme.flame)
             }
-            Text("day streak")
-                .font(.system(settled ? .title2 : .largeTitle, design: .rounded, weight: .bold))
-                .foregroundStyle(Theme.flame)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(streak.current) day streak")

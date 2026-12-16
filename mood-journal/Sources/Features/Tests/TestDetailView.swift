@@ -11,6 +11,8 @@ struct TestDetailView: View {
     @State private var running: TestRecord?
     @State private var showsResult: TestRecord?
     @State private var expanded = false
+    /// The open record "Get started" would clear, while its confirm card is up.
+    @State private var restarting: TestRecord?
 
     var body: some View {
         let records = allRecords.filter { $0.testID == test.id }
@@ -122,6 +124,11 @@ struct TestDetailView: View {
             }
         }
         .toolbarVisibility(.hidden, for: .tabBar)
+        .centeredDialog(isPresented: Binding(get: { restarting != nil }, set: { if !$0 { restarting = nil } }),
+                        title: "Start over?",
+                        message: "Your answers so far will be cleared.",
+                        actions: [DialogAction(title: "Cancel", role: .cancel),
+                                  DialogAction(title: "Start over", role: .destructive) { restart() }])
         .navigationTitle(test.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -166,9 +173,9 @@ struct TestDetailView: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
                 PrimaryButton(title: hasResult ? "Retake" : "Get started", halo: true) {
-                    if let inProgress {
-                        // Starting over reuses the open record with its answers cleared.
-                        inProgress.answers = Array(repeating: -1, count: test.questions.count)
+                    if let inProgress, inProgress.answeredCount > 0 {
+                        restarting = inProgress
+                    } else if let inProgress {
                         running = inProgress
                     } else {
                         let record = TestRecord(testID: test.id, questionCount: test.questions.count)
@@ -177,6 +184,17 @@ struct TestDetailView: View {
                     }
                 }
             }
+        }
+    }
+
+    /// Starting over reuses the open record with its answers cleared.
+    /// The runner opens once the confirm card has left, so the two covers never overlap.
+    private func restart() {
+        guard let record = restarting else { return }
+        record.answers = Array(repeating: -1, count: test.questions.count)
+        Task {
+            try? await Task.sleep(for: .milliseconds(450))
+            running = record
         }
     }
 }

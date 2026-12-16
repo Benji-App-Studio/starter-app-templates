@@ -42,6 +42,7 @@ struct AddTaskView: View {
         HStack(spacing: Theme.Spacing.sm) {
             Image(systemName: "flag.fill")
                 .font(.system(.callout, weight: .semibold))
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                 .foregroundStyle(Theme.flame)
                 .frame(width: Theme.Size.taskIcon, height: Theme.Size.taskIcon)
                 .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.small - 3))
@@ -59,6 +60,7 @@ struct AddTaskView: View {
             Button(action: addCustom) {
                 Image(systemName: "plus")
                     .font(.system(.callout, weight: .bold))
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                     .foregroundStyle(Theme.flame)
                     .frame(width: Theme.Size.smallIcon, height: Theme.Size.smallIcon)
                     .background(Theme.card, in: .circle)
@@ -81,6 +83,7 @@ struct AddTaskView: View {
         HStack(spacing: Theme.Spacing.sm) {
             Image(systemName: pick.symbol)
                 .font(.system(.callout, weight: .semibold))
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                 .foregroundStyle(pick.action.tint.ink)
                 .frame(width: Theme.Size.taskIcon, height: Theme.Size.taskIcon)
                 .background(pick.action.tint.fill, in: .rect(cornerRadius: Theme.Radius.small - 3))
@@ -95,6 +98,7 @@ struct AddTaskView: View {
             Spacer(minLength: Theme.Spacing.xs)
             Image(systemName: "plus")
                 .font(.system(.footnote, weight: .bold))
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                 .foregroundStyle(Theme.accent)
                 .frame(width: Theme.Size.smallIcon, height: Theme.Size.smallIcon)
                 .background(Theme.accent.opacity(0.12), in: .circle)

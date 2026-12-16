@@ -32,13 +32,13 @@ struct JoyDownCard: View {
                         .font(Theme.Typeface.subheadline)
                         .foregroundStyle(Theme.ink)
                     GeometryReader { proxy in
-                        RoundedRectangle(cornerRadius: 6)
+                        RoundedRectangle(cornerRadius: Theme.Radius.small / 2)
                             .fill(LinearGradient(colors: [color, color.opacity(0.45)], startPoint: .leading, endPoint: .trailing))
                             .frame(width: max(Theme.Size.joyDownMin, proxy.size.width * row.share))
                             .overlay(alignment: .leading) {
                                 Text(row.share, format: .percent.precision(.fractionLength(0)))
                                     .font(Theme.Typeface.captionBold)
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(Theme.onAccent)
                                     .padding(.leading, Theme.Spacing.xs)
                             }
                     }
