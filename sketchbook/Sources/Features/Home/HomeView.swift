@@ -156,21 +156,35 @@ struct HomeView: View {
                 .lineLimit(2)
                 .multilineTextAlignment(.center)
                 .contentTransition(.opacity)
-            Text(captionDetail)
-                .font(Theme.Typeface.subheadline)
-                .foregroundStyle(Theme.deskSecondary)
-                .contentTransition(.opacity)
+            // Side by side when they fit, one under the other at large text sizes.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.Spacing.md) { captionLabels }
+                VStack(spacing: Theme.Spacing.xxs) { captionLabels }
+            }
+            .font(Theme.Typeface.subheadline)
+            .foregroundStyle(Theme.deskSecondary)
+            .contentTransition(.opacity)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .animation(Motion.quick, value: focused)
         .accessibilityElement(children: .combine)
     }
 
-    private var captionDetail: String {
-        guard let journal = focusedJournal else { return "\(WorkbookConfig.workbooks.count) short drawing courses" }
+    private var captionLabels: some View {
+        ForEach(captionDetails, id: \.text) { detail in
+            Label(detail.text, systemImage: detail.symbol)
+                .labelStyle(CaptionLabelStyle())
+        }
+    }
+
+    /// The small lines under the title: page count and last edit, or what Workbooks holds.
+    private var captionDetails: [(symbol: String, text: String)] {
+        guard let journal = focusedJournal else {
+            return [("book.pages", "\(WorkbookConfig.workbooks.count) short drawing courses")]
+        }
         let pages = journal.pages.count == 1 ? "1 page" : "\(journal.pages.count) pages"
         let edited = journal.updatedAt.formatted(.relative(presentation: .named))
-        return "\(pages) · Edited \(edited)"
+        return [("scribble", pages), ("clock", "Edited \(edited)")]
     }
 
     private var actions: some View {

@@ -26,7 +26,7 @@ struct SearchSheet: View {
             for (offset, page) in journal.sortedPages.enumerated() {
                 let text = page.prompt ?? TutorialConfig.step(page.tutorialStepID)?.title
                 if let text, text.localizedStandardContains(needle) {
-                    results.append(Hit(journal: journal, pageIndex: offset, title: text, detail: "\(journal.title) · page \(offset + 1)"))
+                    results.append(Hit(journal: journal, pageIndex: offset, title: text, detail: "\(journal.title), page \(offset + 1)"))
                 }
             }
         }
