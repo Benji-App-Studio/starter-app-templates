@@ -1,13 +1,16 @@
 import SwiftUI
 
-/// A horizontal ruler of sleep lengths, 6 to 10 hours in quarter hours. The tick under the centre
-/// line is the value; VoiceOver adjusts it by swiping up and down.
+/// A horizontal ruler of sleep lengths, 6 to 10 hours in quarter hours. Hour numbers float above
+/// their ticks; the round bubble in the centre shows the value and its line drops through the
+/// ticks. VoiceOver adjusts it by swiping up and down.
 struct GoalRuler: View {
     @Binding var minutes: Int
     @State private var position: Int?
 
     static let values = Array(stride(from: 360, through: 600, by: 15))
-    private let spacing: CGFloat = 20
+    private let spacing: CGFloat = 18
+    private let bubble: CGFloat = 92
+    private let tickHeight: CGFloat = 64
 
     var body: some View {
         GeometryReader { proxy in
@@ -25,14 +28,11 @@ struct GoalRuler: View {
             .scrollTargetBehavior(.viewAligned)
             .safeAreaPadding(.horizontal, max(0, proxy.size.width / 2 - spacing / 2))
             .scrollPosition(id: $position, anchor: .center)
-            .overlay {
-                Capsule()
-                    .fill(Theme.moon)
-                    .frame(width: 3, height: Theme.Size.ruler)
-                    .allowsHitTesting(false)
-            }
+            .overlay(alignment: .top) { marker.allowsHitTesting(false) }
         }
-        .frame(height: Theme.Size.ruler + Theme.Spacing.lg)
+        .frame(height: bubble + Theme.Spacing.lg + tickHeight)
+        // Fixed geometry: the numbers stop growing so the bubble always covers the middle one.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .onAppear { position = minutes }
         .onChange(of: position) { _, new in
             if let new { minutes = new }
@@ -49,17 +49,34 @@ struct GoalRuler: View {
         }
     }
 
+    /// The bubble with the value, and the line under it through the ticks.
+    private var marker: some View {
+        VStack(spacing: 0) {
+            Text(NightFormat.goalCompact(minutes))
+                .font(Theme.Typeface.hero.monospacedDigit())
+                .foregroundStyle(Theme.onSky)
+                .contentTransition(.numericText())
+                .animation(Motion.quick, value: minutes)
+                .frame(width: bubble, height: bubble)
+                .background(Theme.skyTop, in: .circle)
+                .overlay { Circle().strokeBorder(Theme.onSky, lineWidth: 2.5) }
+            Rectangle()
+                .fill(Theme.onSky)
+                .frame(width: 2.5, height: Theme.Spacing.lg + tickHeight)
+        }
+    }
+
     private func tick(_ value: Int) -> some View {
         let isHour = value.isMultiple(of: 60)
-        return VStack(spacing: Theme.Spacing.xxs) {
-            Capsule()
-                .fill(Theme.onSky.opacity(isHour ? 0.9 : 0.4))
-                .frame(width: isHour ? 2 : 1, height: isHour ? Theme.Size.ruler * 0.7 : Theme.Size.ruler * 0.4)
-            Text(isHour ? "\(value / 60)h" : " ")
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.onSkySecondary)
+        return VStack(spacing: Theme.Spacing.lg) {
+            Text(isHour ? "\(value / 60)" : " ")
+                .font(Theme.Typeface.rulerNumber)
+                .foregroundStyle(Theme.onSky.opacity(0.55))
                 .fixedSize()
+                .frame(height: bubble)
+            Rectangle()
+                .fill(Theme.onSky.opacity(isHour ? 0.6 : 0.3))
+                .frame(width: Theme.Stroke.hairline, height: tickHeight)
         }
-        .frame(height: Theme.Size.ruler + Theme.Spacing.lg, alignment: .bottom)
     }
 }

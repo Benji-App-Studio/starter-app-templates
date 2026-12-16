@@ -25,6 +25,7 @@ struct HomeView: View {
                     }
                 }
                 .scrollIndicators(.hidden)
+                .fullBleedRow()
 
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     SectionHeader(title: "Made for tonight", actionTitle: "See all") { model.tab = .sounds }
@@ -43,6 +44,7 @@ struct HomeView: View {
                     }
                     .scrollTargetBehavior(.viewAligned)
                     .scrollIndicators(.hidden)
+                    .fullBleedRow()
                 }
 
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
@@ -58,12 +60,13 @@ struct HomeView: View {
                         }
                     }
                     .scrollIndicators(.hidden)
+                    .fullBleedRow()
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.md)
         }
-        .background(Theme.background)
+        .background { AppBackdrop() }
         .sheet(isPresented: $showsTimer) {
             DurationSheet(target: .tonight, initialMinutes: mixer.timerMinutes)
         }

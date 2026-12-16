@@ -12,10 +12,22 @@ enum OnboardingConfig {
 
     /// The four cards around the loader ring. Facts about the app, not claims about results.
     static let stats: [StatCard] = [
-        StatCard(value: "\(SoundLibrary.all.count)", label: "sounds to mix"),
-        StatCard(value: "\(SoundLibrary.maxPerMix)", label: "sounds in one mix"),
-        StatCard(value: "\(MixLibrary.all.count)", label: "mixes made for tonight"),
-        StatCard(value: "0", label: "accounts or ads"),
+        StatCard(symbol: "zzz", value: "\(SoundLibrary.all.count)", label: "sounds to mix"),
+        StatCard(symbol: "slider.horizontal.3", value: "\(SoundLibrary.maxPerMix)", label: "sounds in one mix"),
+        StatCard(symbol: "moon.stars.fill", value: "\(MixLibrary.all.count)", label: "mixes made for tonight"),
+        StatCard(symbol: "hand.raised.fill", value: "0", label: "accounts or ads"),
+    ]
+
+    /// The laurel at the top of the loader, and the line under it.
+    static let loaderBadge = "MADE FOR\nQUIET NIGHTS"
+    static let loaderHeadline = "Everything you need for a slow, quiet night"
+
+    /// The sample night on the timer page: what the app keeps, in order.
+    static let nightLog: [NightLogLine] = [
+        NightLogLine(symbol: "play.fill", label: "Rainy window started", time: "10:48 PM"),
+        NightLogLine(symbol: "timer", label: "Timer set for 45 min", time: "10:48 PM"),
+        NightLogLine(symbol: "speaker.wave.1.fill", label: "Fading out", time: "11:28 PM"),
+        NightLogLine(symbol: "moon.zzz.fill", label: "Quiet until morning", time: "11:33 PM"),
     ]
 
     static let welcomeFootnote = "Already subscribed?"
@@ -24,19 +36,19 @@ enum OnboardingConfig {
         OnboardingStep(
             id: "welcome",
             title: "Welcome",
-            body: "Let's set up your first night of slow, quiet sleep.",
+            body: "Let's begin your journey to peaceful sleep",
             kind: .welcome
         ),
         OnboardingStep(
             id: "proof",
             kicker: "Made for slow, quiet nights",
-            title: "Sound you can shape to your room",
-            body: "",
+            title: "The sleep sounds you shape yourself",
+            body: "Every sound at its own level, faded out on your timer.",
             kind: .socialProof
         ),
         OnboardingStep(
             id: "before-after",
-            title: "A sleep routine changes the week",
+            title: "Unlock the power of a sleep routine",
             body: "The same sounds at the same time tell your body the day is over.",
             kind: .beforeAfter
         ),
@@ -45,22 +57,22 @@ enum OnboardingConfig {
             title: "How satisfied are you with your sleep?",
             body: "",
             kind: .question(OnboardingQuestion(id: "satisfaction", options: [
-                OnboardingOption(id: "very-satisfied", label: "Very satisfied", symbol: "face.smiling"),
-                OnboardingOption(id: "neutral", label: "Neutral", symbol: "minus.circle"),
-                OnboardingOption(id: "unsatisfied", label: "Unsatisfied", symbol: "cloud"),
-                OnboardingOption(id: "very-unsatisfied", label: "Very unsatisfied", symbol: "cloud.bolt"),
+                OnboardingOption(id: "very-satisfied", label: "Very satisfied", badge: "face-great"),
+                OnboardingOption(id: "neutral", label: "Neutral", badge: "face-okay"),
+                OnboardingOption(id: "unsatisfied", label: "Unsatisfied", badge: "face-poor"),
+                OnboardingOption(id: "very-unsatisfied", label: "Very unsatisfied", badge: "face-bad"),
             ]))
         ),
         OnboardingStep(
             id: "reinforcement",
-            title: "Don't worry, we're here to help",
-            body: "A steady bedtime sound makes falling asleep easier night after night. Give it a week.",
+            title: "Don't worry!\nWe're here to help",
+            body: "A steady bedtime sound makes falling asleep easier **night after night**. Most people feel the change within **one week**.",
             kind: .reinforcement
         ),
         OnboardingStep(
             id: "goals",
             title: "What can we help you with?",
-            body: "Pick as many as you like.",
+            body: "We are here for you.",
             kind: .question(OnboardingQuestion(id: "goals", options: [
                 OnboardingOption(id: "fall-asleep", label: "Fall asleep faster", art: "icon-rain"),
                 OnboardingOption(id: "sleep-all-night", label: "Sleep all night", art: "icon-fan"),
@@ -74,20 +86,19 @@ enum OnboardingConfig {
         ),
         OnboardingStep(
             id: "hours",
-            title: "How many hours of sleep are you getting?",
+            title: "How many hours of sleep are you currently getting?",
             body: "",
             kind: .question(OnboardingQuestion(id: "hours", options: [
-                OnboardingOption(id: "under-5", label: "Less than 5 hours", symbol: "circle.dotted"),
-                OnboardingOption(id: "5", label: "5 hours", symbol: "circle.lefthalf.filled"),
-                OnboardingOption(id: "6", label: "6 hours", symbol: "circle.bottomrighthalf.pattern.checkered"),
-                OnboardingOption(id: "7-plus", label: "More than 7 hours", symbol: "circle.fill"),
+                OnboardingOption(id: "under-5", label: "Less than 5 hours", gauge: 0.3),
+                OnboardingOption(id: "5", label: "5 hours", gauge: 0.5),
+                OnboardingOption(id: "6", label: "6 hours", gauge: 0.7),
+                OnboardingOption(id: "7-plus", label: "More than 7 hours", gauge: 0.92),
             ]))
         ),
         OnboardingStep(
             id: "sex",
-            kicker: "Hormones can shape sleep patterns",
-            title: "Which option describes you?",
-            body: "",
+            title: "Sex and hormone levels can influence sleep patterns",
+            body: "Which option best describes you?",
             kind: .question(OnboardingQuestion(id: "sex", options: [
                 OnboardingOption(id: "female", label: "Female"),
                 OnboardingOption(id: "male", label: "Male"),
@@ -96,60 +107,57 @@ enum OnboardingConfig {
         ),
         OnboardingStep(
             id: "age",
-            kicker: "Sleep needs change as we age",
-            title: "Which age group are you in?",
-            body: "",
+            title: "As we age, our sleep needs and challenges change",
+            body: "Please select your age group.",
             kind: .question(OnboardingQuestion(id: "age", options: [
-                OnboardingOption(id: "18-24", label: "18 to 24"),
-                OnboardingOption(id: "25-34", label: "25 to 34"),
-                OnboardingOption(id: "35-44", label: "35 to 44"),
-                OnboardingOption(id: "45-54", label: "45 to 54"),
-                OnboardingOption(id: "55-plus", label: "55 or older"),
+                OnboardingOption(id: "18-24", label: "18 – 24"),
+                OnboardingOption(id: "25-34", label: "25 – 34"),
+                OnboardingOption(id: "35-44", label: "35 – 44"),
+                OnboardingOption(id: "45-54", label: "45 – 54"),
+                OnboardingOption(id: "55-plus", label: "55+"),
             ]))
         ),
         OnboardingStep(
             id: "schedule",
-            kicker: "Your routine shapes your nights",
-            title: "Which sleep schedule is closest to yours?",
-            body: "",
+            title: "Your daily routine plays a big role in sleep quality",
+            body: "Which best describes your typical sleep schedule?",
             kind: .question(OnboardingQuestion(id: "schedule", options: [
-                OnboardingOption(id: "standard", label: "Standard", detail: "Asleep at night, up in the morning", symbol: "moon"),
-                OnboardingOption(id: "shift", label: "Shift work", detail: "Nights, early starts or rotating shifts", symbol: "clock.arrow.2.circlepath"),
-                OnboardingOption(id: "irregular", label: "Irregular", detail: "It changes from day to day", symbol: "shuffle"),
+                OnboardingOption(id: "standard", label: "Standard – I try to sleep at the same time each night"),
+                OnboardingOption(id: "shift", label: "Shift work – it changes with a rotating schedule"),
+                OnboardingOption(id: "irregular", label: "Irregular – it varies day to day"),
             ]))
         ),
         OnboardingStep(
             id: "goal-ruler",
-            title: "How long would you like to sleep?",
-            body: "Most adults need between 7 and 9 hours. You can change this later in your profile.",
+            title: "Set the amount of hours you'd like to spend sleeping.",
+            body: "Most adults need **7 to 9 hours** a night, but the right amount is a little different for each of us.",
             kind: .goalRuler
         ),
         OnboardingStep(
             id: "fact",
-            kicker: "Did you know?",
-            title: "Steady sound covers the noises that wake you",
-            body: "A sudden sound stands out against silence. Under a steady bed of noise the same sound is far less likely to pull you out of sleep.",
+            title: "Did you know?",
+            body: "A sudden sound stands out against silence. Under a **steady bed of noise**, the same sound is far less likely to wake you.",
             kind: .fact
         ),
         OnboardingStep(
             id: "feature-sounds",
-            kicker: "Sleep sounds",
-            title: "Drift off to the sounds you love",
-            body: "Rain, waves, fire, fans and soft tones, each at its own level. Try the slider.",
+            kicker: "Best sleep sounds",
+            title: "Drift off with your favorite sounds and fall asleep faster",
+            body: "",
             kind: .feature(.sounds)
         ),
         OnboardingStep(
             id: "feature-mixes",
             kicker: "Mixes for tonight",
-            title: "Ready-made mixes, or your own",
-            body: "Start from a scene, change any level, and save it for tomorrow.",
+            title: "Start from a ready-made scene, or build your own",
+            body: "",
             kind: .feature(.mixes)
         ),
         OnboardingStep(
             id: "feature-timer",
-            kicker: "Timer and night log",
-            title: "It fades out once you are asleep",
-            body: "Set a timer and the mix lowers slowly, then stops. Each night is kept so you can see your week.",
+            kicker: "Gentle sleep timer",
+            title: "It fades out once you're asleep",
+            body: "",
             kind: .feature(.timer)
         ),
         OnboardingStep(

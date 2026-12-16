@@ -68,14 +68,12 @@ struct OnboardingView: View {
                 .opacity(canGoBack ? 1 : 0)
                 .disabled(!canGoBack)
                 .accessibilityHidden(!canGoBack)
-            ProgressView(value: Double(index), total: Double(steps.count - 1))
-                .tint(Theme.onSky)
-                .opacity(index == 0 ? 0 : 1)
-                .accessibilityHidden(index == 0)
-                .accessibilityLabel("Step \(index + 1) of \(steps.count)")
-            Button("Skip", action: next)
-                .font(Theme.Typeface.callout.weight(.medium))
-                .foregroundStyle(Theme.onSkySecondary)
+            Spacer(minLength: 0)
+            Button(action: next) {
+                Text("Skip").underline()
+            }
+                .font(Theme.Typeface.caption.weight(.medium))
+                .foregroundStyle(Theme.onSky)
                 .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
                 .contentShape(.rect)
                 .buttonStyle(PressStyle())
@@ -124,9 +122,13 @@ struct OnboardingView: View {
                     restoreButton
                 }
             }
-            HStack(spacing: Theme.Spacing.lg) {
-                FooterLink(title: "Privacy") { openURL(AppConfig.privacyURL) }
-                FooterLink(title: "Terms") { openURL(AppConfig.termsURL) }
+            HStack(spacing: Theme.Spacing.sm) {
+                FooterLink(title: "Privacy Policy") { openURL(AppConfig.privacyURL) }
+                Rectangle()
+                    .fill(Theme.onSky.opacity(0.25))
+                    .frame(width: Theme.Stroke.hairline, height: 14)
+                    .accessibilityHidden(true)
+                FooterLink(title: "Terms of Service") { openURL(AppConfig.termsURL) }
             }
         }
         .font(Theme.Typeface.caption)
@@ -139,9 +141,11 @@ struct OnboardingView: View {
     }
 
     private var restoreButton: some View {
-        Button(store.isWorking ? "Restoring…" : "Restore", action: restore)
+        Button(action: restore) {
+            Text(store.isWorking ? "Restoring…" : "Restore").underline()
+        }
             .foregroundStyle(Theme.onSky)
-            .fontWeight(.semibold)
+            .fontWeight(.medium)
             .lineLimit(1)
             .fixedSize()
             .frame(minHeight: Theme.Size.tapTarget)

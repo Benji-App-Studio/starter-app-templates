@@ -31,60 +31,51 @@ struct SaveMixSheet: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
-                    Text("Name your mix")
-                        .font(Theme.Typeface.title)
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Button("Cancel") { dismiss() }
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.secondary)
-                        .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
-                        .contentShape(.rect)
-                        .buttonStyle(PressStyle())
-                }
+            VStack(spacing: Theme.Spacing.lg) {
+                Text("Name your mix")
+                    .font(Theme.Typeface.hero)
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.horizontal, Theme.Size.tapTarget)
 
                 Text("\(SoundLibrary.list(mixer.sounds)). Timer \(NightFormat.timer(mixer.timerMinutes).lowercased()).")
-                    .font(Theme.Typeface.body)
+                    .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.muted)
+                    .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
 
+                // An underlined field, as on the reference: the name is the whole of the sheet.
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                    Text("Name")
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.muted)
-                        .accessibilityHidden(true)
-                    TextField("Name", text: $name, selection: $selection, prompt: Text("Rainy window"))
-                        .font(Theme.Typeface.title)
+                    TextField("Mix name", text: $name, selection: $selection, prompt: Text("Rainy window"))
+                        .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.ink)
                         .focused($isFocused)
                         .submitLabel(.done)
                         .onSubmit(save)
-                        .padding(Theme.Spacing.md)
-                        .frame(minHeight: Theme.Size.primaryButton)
-                        .background(Theme.surfaceRaised, in: .rect(cornerRadius: Theme.Radius.control))
-                        .overlay {
-                            RoundedRectangle(cornerRadius: Theme.Radius.control)
-                                .strokeBorder(issue == nil ? .clear : Theme.accent, lineWidth: Theme.Stroke.hairline)
-                        }
+                        .frame(minHeight: Theme.Size.tapTarget)
                         .accessibilityLabel("Mix name")
                         .accessibilityHint(issue?.message ?? "")
+                    Rectangle()
+                        .fill(issue == nil ? Theme.ink.opacity(isFocused ? 0.7 : 0.3) : Theme.accent)
+                        .frame(height: isFocused || issue != nil ? 2 : 1)
+                        .animation(Motion.quick, value: isFocused)
                     FieldMessage(issue: issue, isAtLimit: name.count >= Self.maxLength)
                 }
+                .padding(.top, Theme.Spacing.sm)
+
+                PrimaryButton(title: "Save", isEnabled: nameIssue == nil, action: save)
+                    .padding(.top, Theme.Spacing.xs)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.section)
+            .padding(.top, Theme.Spacing.xl)
             .padding(.bottom, Theme.Spacing.xl)
         }
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: "Save mix", isEnabled: nameIssue == nil, action: save)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.xs)
-                .padding(.bottom, Theme.Spacing.md)
-                .background(Theme.surface)
+        .overlay(alignment: .topTrailing) {
+            SheetCloseButton { dismiss() }
+                .padding(.top, Theme.Spacing.sm)
+                .padding(.trailing, Theme.Spacing.sm)
         }
         .presentationDetents([.large])
         .presentationCornerRadius(Theme.Radius.sheet)

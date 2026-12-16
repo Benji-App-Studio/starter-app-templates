@@ -15,21 +15,10 @@ struct MixerSheet: View {
             header
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    HStack {
-                        Text("Sounds (\(mixer.sounds.count)/\(SoundLibrary.maxPerMix))")
-                            .font(Theme.Typeface.cardTitle)
-                            .foregroundStyle(Theme.ink)
-                        Spacer()
-                        if mixer.hasSounds {
-                            Button("Clear all", action: mixer.clear)
-                                .font(Theme.Typeface.caption.weight(.semibold))
-                                .foregroundStyle(Theme.ink)
-                                .padding(.horizontal, Theme.Spacing.sm)
-                                .frame(minHeight: Theme.Size.tapTarget)
-                                .background(Theme.veil, in: .capsule)
-                                .buttonStyle(PressStyle())
-                        }
-                    }
+                    Text("Sounds (\(mixer.sounds.count)/\(SoundLibrary.maxPerMix))")
+                        .font(Theme.Typeface.cardTitle)
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
                     ForEach(mixer.sounds, id: \.id) { entry in
                         MixerRow(sound: SoundLibrary.sound(entry.id), level: entry.volume)
                             .id(entry.id)
@@ -46,6 +35,18 @@ struct MixerSheet: View {
                             }
                     }
                     .buttonStyle(PressStyle())
+                    if mixer.hasSounds {
+                        Button("Clear all", action: mixer.clear)
+                            .font(Theme.Typeface.callout.weight(.semibold))
+                            .foregroundStyle(Theme.ink)
+                            .padding(.horizontal, Theme.Spacing.lg)
+                            .frame(minHeight: Theme.Size.tapTarget)
+                            .overlay { Capsule().strokeBorder(Theme.ink.opacity(0.3), lineWidth: Theme.Stroke.hairline) }
+                            .contentShape(.capsule)
+                            .buttonStyle(PressStyle())
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, Theme.Spacing.xs)
+                    }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.md)
@@ -53,7 +54,7 @@ struct MixerSheet: View {
             }
             panel
         }
-        .background(Theme.surface)
+        .background { AppBackdrop() }
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(Theme.Radius.sheet)
         .sheet(isPresented: $showsTimer) {
@@ -101,16 +102,20 @@ struct MixerSheet: View {
             .font(.title.weight(.semibold))
             .contentTransition(.symbolEffect(.replace))
             .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-            .buttonStyle(DiscButtonStyle(diameter: Theme.Size.playButton, fill: Theme.accent, foreground: Theme.onAccent))
+            .buttonStyle(DiscButtonStyle(diameter: Theme.Size.playButton, fill: Theme.onSky, foreground: Theme.discGlyph))
             .disabled(!mixer.hasSounds)
             .opacity(mixer.hasSounds ? 1 : Theme.disabledOpacity)
             MixerControl(title: "Save mix", systemImage: "heart") { showsSave = true }
                 .disabled(!mixer.hasSounds)
                 .opacity(mixer.hasSounds ? 1 : Theme.disabledOpacity)
         }
+        .padding(.horizontal, Theme.Spacing.md)
+        .padding(.vertical, Theme.Spacing.lg)
+        // An inset card like the reference's player panel, so the controls read as one instrument.
+        .background(Theme.panel, in: .rect(cornerRadius: Theme.Radius.sheet))
+        .overlay { RoundedRectangle(cornerRadius: Theme.Radius.sheet).strokeBorder(Theme.onSky.opacity(0.12), lineWidth: Theme.Stroke.hairline) }
         .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.vertical, Theme.Spacing.md)
-        .background(Theme.surfaceRaised)
+        .padding(.bottom, Theme.Spacing.xs)
         .sensoryFeedback(.impact(weight: .medium), trigger: mixer.isPlaying)
     }
 

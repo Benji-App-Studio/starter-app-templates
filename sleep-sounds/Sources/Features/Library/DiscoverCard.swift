@@ -8,22 +8,24 @@ struct DiscoverCard: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            VStack(spacing: Theme.Spacing.sm) {
                 Image(decorative: image)
                     .resizable()
                     .scaledToFit()
-                    .frame(height: 72)
+                    .frame(height: 84)
                     .frame(maxWidth: .infinity)
                     .accessibilityHidden(true)
                 Text(title)
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
             }
             .padding(Theme.Spacing.md)
-            .frame(maxHeight: .infinity, alignment: .top)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+            .frame(maxHeight: .infinity)
+            .frame(minHeight: 156)
+            .background(Theme.surface.opacity(0.7), in: .rect(cornerRadius: Theme.Radius.card))
+            .overlay { RoundedRectangle(cornerRadius: Theme.Radius.card).strokeBorder(Theme.ink.opacity(0.08), lineWidth: Theme.Stroke.hairline) }
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())

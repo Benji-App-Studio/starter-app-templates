@@ -1,31 +1,35 @@
 import SwiftUI
 
-/// The real thing on the "Sleep sounds" page: rain plays through the mixer and the slider sets its level.
+/// The real thing on the "Best sleep sounds" page: the sand tile plays the campfire through the
+/// mixer when tapped, and the slider sets its level.
 struct LiveSoundTile: View {
     @Environment(Mixer.self) private var mixer
     @State private var level = MixSound.defaultVolume
 
-    private let sound = SoundLibrary.sound(.rain)
+    private let sound = SoundLibrary.sound(.campfire)
     private var isPlaying: Bool { mixer.isPlaying && mixer.volume(of: sound.id) != nil }
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
-            SoundIcon(sound: sound, size: Theme.Size.mixerTile)
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text(sound.name)
-                    .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.onSky)
-                Slider(value: $level, in: MixSound.minVolume...1)
-                    .tint(Theme.moon)
-                    .accessibilityLabel("\(sound.name) volume")
+        HStack(spacing: Theme.Spacing.md) {
+            Button(action: toggle) {
+                SoundIcon(sound: sound, size: 64)
+                    .overlay(alignment: .bottomTrailing) {
+                        Image(systemName: isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                            .font(Theme.Typeface.headline)
+                            .foregroundStyle(Theme.onSky, Theme.skyTop)
+                            .contentTransition(.symbolEffect(.replace))
+                            .offset(x: 6, y: 6)
+                            .accessibilityHidden(true)
+                    }
+                    .shadow(color: Theme.moon.opacity(isPlaying ? 0.6 : 0), radius: 14)
             }
-            Button(isPlaying ? "Pause" : "Play", systemImage: isPlaying ? "pause.fill" : "play.fill", action: toggle)
-                .labelStyle(.iconOnly)
-                .font(Theme.Typeface.headline)
-                .buttonStyle(DiscButtonStyle(diameter: Theme.Size.roundButton, fill: Theme.onSky, foreground: Theme.skyTop))
+            .buttonStyle(PressStyle())
+            .accessibilityLabel(isPlaying ? "Pause \(sound.name)" : "Play \(sound.name)")
+            Slider(value: $level, in: MixSound.minVolume...1)
+                .tint(Theme.accent)
+                .accessibilityLabel("\(sound.name) volume")
         }
-        .padding(Theme.Spacing.md)
-        .background(.black.opacity(0.35), in: .rect(cornerRadius: Theme.Radius.card))
+        .animation(Motion.quick, value: isPlaying)
         .onChange(of: level) { _, new in mixer.setVolume(sound.id, to: new) }
     }
 

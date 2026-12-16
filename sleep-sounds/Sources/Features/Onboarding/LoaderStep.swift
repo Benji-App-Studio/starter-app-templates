@@ -1,15 +1,15 @@
 import SwiftUI
 
-/// "Preparing your sleep plan": four facts, a ring that fills, then the paywall.
+/// "Preparing your sleep plan": a laurel, four facts on gold-edged tiles, and a thin gold ring
+/// that fills around the words, then the paywall.
 struct LoaderStep: View {
     let step: OnboardingStep
     let onFinish: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var progress: CGFloat = 0
     /// Set once the ring has finished drawing, so the check never appears before it.
     @State private var isDone = false
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// Two tiles a row; one at the largest sizes, so no label is split mid-word.
     private var columns: [GridItem] {
@@ -17,32 +17,19 @@ struct LoaderStep: View {
     }
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.section) {
+        VStack(spacing: Theme.Spacing.xl) {
+            laurel
+            Text(OnboardingConfig.loaderHeadline)
+                .font(Theme.Typeface.cardTitle)
+                .foregroundStyle(Theme.onSky)
+                .multilineTextAlignment(.center)
             LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
                 ForEach(OnboardingConfig.stats, id: \.label) { StatTile(stat: $0) }
             }
-            ZStack {
-                Circle()
-                    .stroke(Theme.skyStroke, lineWidth: 8)
-                Circle()
-                    .trim(from: 0, to: progress)
-                    .stroke(Theme.moon, style: StrokeStyle(lineWidth: 8, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                Image(systemName: isDone ? "checkmark" : "moon.stars.fill")
-                    .font(Theme.Typeface.hero)
-                    .foregroundStyle(Theme.onSky)
-                    .contentTransition(.symbolEffect(.replace))
-                    .animation(Motion.quick, value: isDone)
-            }
-            .frame(width: 120, height: 120)
-            .accessibilityHidden(true)
-            Text(step.title)
-                .font(Theme.Typeface.hero)
-                .foregroundStyle(Theme.onSky)
-                .multilineTextAlignment(.center)
-                .accessibilityAddTraits(.isHeader)
+            .padding(.horizontal, Theme.Spacing.sm)
+            ring
         }
-        .padding(.top, Theme.Spacing.xl)
+        .padding(.top, Theme.Spacing.md)
         .sensoryFeedback(.success, trigger: isDone) { _, done in done }
         .task {
             withAnimation(Motion.animation(Motion.build, reduceMotion: reduceMotion)) { progress = 1 }
@@ -51,5 +38,57 @@ struct LoaderStep: View {
             try? await Task.sleep(for: .seconds(0.6))
             onFinish()
         }
+    }
+
+    private var laurel: some View {
+        VStack(spacing: Theme.Spacing.xxs) {
+            HStack(spacing: Theme.Spacing.xs) {
+                Image(systemName: "star.fill").font(Theme.Typeface.caption)
+                Image(systemName: "star.fill").font(Theme.Typeface.headline)
+                Image(systemName: "star.fill").font(Theme.Typeface.caption)
+            }
+            HStack(spacing: Theme.Spacing.xs) {
+                Image(systemName: "laurel.leading").font(.largeTitle)
+                Text(OnboardingConfig.loaderBadge)
+                    .font(Theme.Typeface.kicker)
+                    .multilineTextAlignment(.center)
+                    .fixedSize()
+                Image(systemName: "laurel.trailing").font(.largeTitle)
+            }
+        }
+        .foregroundStyle(Theme.moon)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(OnboardingConfig.loaderBadge.replacingOccurrences(of: "\n", with: " "))
+    }
+
+    private var ring: some View {
+        ZStack {
+            Circle()
+                .stroke(Theme.moon.opacity(0.12), lineWidth: 3)
+            Circle()
+                .trim(from: 0, to: progress)
+                .stroke(Theme.moon, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            Group {
+                if isDone {
+                    Image(systemName: "checkmark")
+                        .font(Theme.Typeface.hero)
+                        .transition(.opacity)
+                } else {
+                    Text(step.title)
+                        .font(Theme.Typeface.caption)
+                        .multilineTextAlignment(.center)
+                        .padding(Theme.Spacing.lg)
+                        .transition(.opacity)
+                }
+            }
+            .foregroundStyle(Theme.onSky)
+            .animation(Motion.quick, value: isDone)
+        }
+        .frame(width: 132, height: 132)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(isDone ? "Your plan is ready" : step.title)
     }
 }

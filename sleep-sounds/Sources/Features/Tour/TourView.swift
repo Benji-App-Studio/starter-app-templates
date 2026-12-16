@@ -97,10 +97,12 @@ struct TourView: View {
     private var source: some View {
         let question = OnboardingConfig.source
         return ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+            VStack(spacing: Theme.Spacing.section) {
                 Text("Lastly, how did you hear about us?")
                     .font(Theme.Typeface.hero)
                     .foregroundStyle(Theme.onSky)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, Theme.Spacing.lg)
                     .accessibilityAddTraits(.isHeader)
                 VStack(spacing: Theme.Spacing.xs) {
                     ForEach(question.options) { option in
