@@ -9,7 +9,7 @@ struct EndGoalSheet: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            SheetHeader(title: "Book end date") { dismiss() }
+            SheetHeader(title: "Book end date", symbol: "flag.checkered") { dismiss() }
             Text("Enter the date by which you want to finish this book!")
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.muted)

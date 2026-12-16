@@ -11,7 +11,7 @@ struct ReminderSheet: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            SheetHeader(title: "Daily reminder") { dismiss() }
+            SheetHeader(title: "Daily reminder", symbol: "bell.fill") { dismiss() }
             VStack(spacing: Theme.Spacing.lg) {
                 Text("Set a daily reminder to help you reach your reading goals!")
                     .font(Theme.Typeface.callout)

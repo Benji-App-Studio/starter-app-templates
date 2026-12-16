@@ -13,7 +13,7 @@ struct FinishBookSheet: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            SheetHeader(title: "Finish book") { dismiss() }
+            SheetHeader(title: "Finish book", symbol: "checkmark.seal.fill") { dismiss() }
             ScrollView {
                 VStack(spacing: Theme.Spacing.md) {
                     BookCover(book: book, width: Theme.Size.rowCoverWidth * 1.5)

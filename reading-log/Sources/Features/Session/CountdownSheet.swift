@@ -10,7 +10,7 @@ struct CountdownSheet: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            SheetHeader(title: "Countdown") { dismiss() }
+            SheetHeader(title: "Countdown", symbol: "timer") { dismiss() }
             HStack(spacing: 0) {
                 Picker("Hours", selection: $hours) {
                     ForEach(0..<6, id: \.self) { Text("\($0) hour\($0 == 1 ? "" : "s")").tag($0) }

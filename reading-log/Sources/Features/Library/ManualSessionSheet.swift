@@ -31,7 +31,7 @@ struct ManualSessionSheet: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            SheetHeader(title: "Add reading session") { dismiss() }
+            SheetHeader(title: "Add reading session", symbol: "clock.badge.checkmark") { dismiss() }
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     HStack(alignment: .top, spacing: Theme.Spacing.sm) {

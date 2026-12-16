@@ -15,7 +15,7 @@ struct ShelfSelectSheet: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            SheetHeader(title: "Shelves") { dismiss() }
+            SheetHeader(title: "Shelves", symbol: "square.stack.3d.up.fill") { dismiss() }
             ScrollView {
                 VStack(spacing: 0) {
                     ForEach(filters, id: \.self) { filter in

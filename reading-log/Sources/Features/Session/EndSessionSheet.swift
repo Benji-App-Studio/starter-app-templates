@@ -21,7 +21,7 @@ struct EndSessionSheet: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            SheetHeader(title: "End reading session") { dismiss() }
+            SheetHeader(title: "End reading session", symbol: "book.closed.fill") { dismiss() }
             VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                 Text("Please enter the page you got to.")
                     .font(Theme.Typeface.callout)

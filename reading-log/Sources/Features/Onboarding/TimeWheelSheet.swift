@@ -7,7 +7,7 @@ struct TimeWheelSheet: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {
-            SheetHeader(title: "Reading time") { dismiss() }
+            SheetHeader(title: "Reading time", symbol: "clock.fill") { dismiss() }
             DatePicker("Reading time", selection: $time, displayedComponents: .hourAndMinute)
                 .datePickerStyle(.wheel)
                 .labelsHidden()
