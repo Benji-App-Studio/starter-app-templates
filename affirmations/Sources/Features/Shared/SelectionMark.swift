@@ -3,7 +3,7 @@ import SwiftUI
 /// The mark at the end of an option row or on a tile: an empty ring, or a filled disc with a check.
 struct SelectionMark: View {
     let isSelected: Bool
-    var size: CGFloat = Theme.Size.mark
+    var size: CGFloat = 22
 
     var body: some View {
         ZStack {

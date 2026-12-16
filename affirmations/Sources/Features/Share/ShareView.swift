@@ -53,7 +53,7 @@ struct ShareView: View {
                         .foregroundStyle(Theme.onAction)
                         .frame(maxWidth: .infinity)
                         .frame(height: Theme.Size.primaryButton)
-                        .background(Theme.action, in: .capsule)
+                        .background(Theme.action, in: .rect(cornerRadius: Theme.Radius.button))
                 }
                 .buttonStyle(PressStyle())
             } else {

@@ -21,6 +21,7 @@
 		10D6686F872CFCD3CB59E23B /* ContentPreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84A40330C4F7EC1031A3D1F1 /* ContentPreferencesView.swift */; };
 		1277DCE64D68E53A05641B8E /* FeedSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EB349EE42FFE30DA9F610CB /* FeedSheet.swift */; };
 		14ED914ADB9FDF503F075911 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17F775360C0DA7468C6A6097 /* OnboardingView.swift */; };
+		1531FB53FAFB986FE41B9EE3 /* HeadingAndBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BC1A052DD67BC398AA25D2B /* HeadingAndBody.swift */; };
 		153819473A4E337A275C947B /* FilterChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = C249CFE67217BF26B5FB583B /* FilterChip.swift */; };
 		15FF8ABC79096D59C444746A /* MarigoldApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7569A1A94B08910580C8193B /* MarigoldApp.swift */; };
 		17287CC9D6921CC748F6481A /* AddMutedSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33C8120DC3826BFA6B38F0B7 /* AddMutedSheet.swift */; };
@@ -50,6 +51,7 @@
 		397C448C0CFDFE96CCE22AAE /* WidgetReminderCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C13D4DC84141FF8DD20AEC20 /* WidgetReminderCard.swift */; };
 		3D33DADD62396D5676C87FBA /* ReminderStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E5BB714977D4F5970854A0F /* ReminderStep.swift */; };
 		3E4E2DEA6B0F644C1E21F86B /* TopicListSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD4D0EDC6DE1268521E2E23 /* TopicListSheet.swift */; };
+		404F31643C575B7452181A0A /* FieldStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F5E83299F34CF681B0B251B /* FieldStyle.swift */; };
 		44E40C3C7BC9F7B82F78838E /* ZodiacSign.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB7E22E4176879C483DF1E91 /* ZodiacSign.swift */; };
 		45070BA31997B8FBABF6B237 /* FeedItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A696DDD88D226698D458B4E4 /* FeedItem.swift */; };
 		470C604941B64D3AF02F684C /* ShareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 513CF95FDBA9D16AC8EC13D1 /* ShareView.swift */; };
@@ -218,6 +220,7 @@
 		08B7A9B5C5F3592F26E5DD83 /* PressStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressStyle.swift; sourceTree = "<group>"; };
 		096F5E8C5037E02EFCBD6494 /* SelectionMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionMark.swift; sourceTree = "<group>"; };
 		0988542D58C4E7EF269577A1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		0BC1A052DD67BC398AA25D2B /* HeadingAndBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadingAndBody.swift; sourceTree = "<group>"; };
 		0D73D7ABAC6F77EFCCFF5FBC /* CardBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardBackdrop.swift; sourceTree = "<group>"; };
 		100C601289598EEDC7C08C56 /* GoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsView.swift; sourceTree = "<group>"; };
 		126DA8CA60C7B76E3CE5BEA2 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
@@ -281,6 +284,7 @@
 		6A9C00274CBB32BF6BE40D7D /* MarigoldWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MarigoldWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		6DB1AFD29A7B3B137C8F96B1 /* AffirmationWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationWidget.swift; sourceTree = "<group>"; };
 		6F2ECF411840B538721AEF75 /* WelcomeStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeStep.swift; sourceTree = "<group>"; };
+		6F5E83299F34CF681B0B251B /* FieldStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldStyle.swift; sourceTree = "<group>"; };
 		6FD9D6AB1D69EEF86F8E37DB /* EmptyFeedCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyFeedCard.swift; sourceTree = "<group>"; };
 		729A4510C041DE1DC690C29C /* LockBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockBadge.swift; sourceTree = "<group>"; };
 		74469409F03486DEE3EF33DF /* AffirmationEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationEntry.swift; sourceTree = "<group>"; };
@@ -520,6 +524,7 @@
 			children = (
 				3C110E8DC8E00C22BA1D5A59 /* Backdrop.swift */,
 				CBD202AFEB8F633343CCDD01 /* ColorHex.swift */,
+				6F5E83299F34CF681B0B251B /* FieldStyle.swift */,
 				126DA8CA60C7B76E3CE5BEA2 /* Motion.swift */,
 				B8E98F17326F12A30DDDB71E /* Notice.swift */,
 				08B7A9B5C5F3592F26E5DD83 /* PressStyle.swift */,
@@ -585,6 +590,7 @@
 				034394AF86F26B729DB70B0F /* BenefitsStep.swift */,
 				C6688661972133088BBEEDBC /* ChoiceStep.swift */,
 				B1E5745CCC9908E65ECA808F /* GoalsStep.swift */,
+				0BC1A052DD67BC398AA25D2B /* HeadingAndBody.swift */,
 				4FEBECF643C8731E88205997 /* IconStep.swift */,
 				F87A8DCF582234BD2310DFB7 /* LibraryStep.swift */,
 				DE05FCDC10C42BD078833F87 /* NameStep.swift */,
@@ -977,10 +983,12 @@
 				1277DCE64D68E53A05641B8E /* FeedSheet.swift in Sources */,
 				2629FC4F658AE7C0447FECB8 /* FeedState.swift in Sources */,
 				8FB3D569A2C2700AF12AAC29 /* FeedView.swift in Sources */,
+				404F31643C575B7452181A0A /* FieldStyle.swift in Sources */,
 				153819473A4E337A275C947B /* FilterChip.swift in Sources */,
 				09F239A0E72D40FC89B06817 /* GenderView.swift in Sources */,
 				F3E69339A2DA0BEDA03D5ABD /* GoalsStep.swift in Sources */,
 				87001EC2AB67E699067D91DC /* GoalsView.swift in Sources */,
+				1531FB53FAFB986FE41B9EE3 /* HeadingAndBody.swift in Sources */,
 				206B3B02B9BA2490D0696A70 /* HeartBloom.swift in Sources */,
 				88B16A4E7FBD070F0F30BB39 /* HistoryView.swift in Sources */,
 				1EE10210632657B7B81ABFE0 /* IconStep.swift in Sources */,
@@ -1269,7 +1277,7 @@
 		FABED12BAC93C6343A1D7475 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Dusk AppIcon-Sage AppIcon-Ink AppIcon-Blush AppIcon-Sky";
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Dusk AppIcon-Sage AppIcon-Ink AppIcon-Blush AppIcon-Sky AppIcon-Night AppIcon-Clouds AppIcon-Lake";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -1295,7 +1303,7 @@
 		FCB260ADFF245136FB9DF6D7 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Dusk AppIcon-Sage AppIcon-Ink AppIcon-Blush AppIcon-Sky";
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Dusk AppIcon-Sage AppIcon-Ink AppIcon-Blush AppIcon-Sky AppIcon-Night AppIcon-Clouds AppIcon-Lake";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";

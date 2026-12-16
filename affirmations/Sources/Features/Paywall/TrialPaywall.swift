@@ -67,8 +67,8 @@ struct TrialPaywall: View {
                     .foregroundStyle(Theme.ink)
                     .tint(Theme.success)
                     .padding(.horizontal, Theme.Spacing.md)
-                    .frame(minHeight: Theme.Size.optionRow)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                    .frame(minHeight: Theme.Size.formRow)
+                    .fieldCard()
             }
             PrimaryButton(title: ctaTitle, isLoading: store.isWorking, isEnabled: plan != nil, action: purchase)
             priceLine

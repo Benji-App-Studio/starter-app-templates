@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The one primary action on a screen: a forest capsule (marigold in dark). Same height everywhere.
+/// The one primary action on a screen: a forest rounded rectangle (marigold in dark). Same height everywhere.
 struct PrimaryButton: View {
     let title: String
     var isLoading = false
@@ -25,9 +25,9 @@ struct PrimaryButton: View {
             .frame(maxWidth: .infinity)
             .frame(height: Theme.Size.primaryButton)
             .foregroundStyle(Theme.onAction)
-            .background(Theme.action, in: .capsule)
+            .background(Theme.action, in: .rect(cornerRadius: Theme.Radius.button))
             .opacity(isEnabled ? 1 : 0.35)
-            .contentShape(.capsule)
+            .contentShape(.rect(cornerRadius: Theme.Radius.button))
         }
         .buttonStyle(PressStyle())
         .disabled(!isEnabled || isLoading)

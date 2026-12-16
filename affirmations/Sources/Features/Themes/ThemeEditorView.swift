@@ -122,7 +122,7 @@ struct ThemeEditorView: View {
 private extension View {
     func editorRow() -> some View {
         padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: Theme.Size.optionRow)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+            .frame(minHeight: Theme.Size.formRow)
+            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.button))
     }
 }

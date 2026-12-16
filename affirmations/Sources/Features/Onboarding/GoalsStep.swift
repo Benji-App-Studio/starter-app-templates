@@ -19,12 +19,8 @@ struct GoalsStep: View {
                         .lineLimit(5...8)
                         .focused($isFocused)
                         .padding(Theme.Spacing.md)
-                        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-                        .overlay {
-                            RoundedRectangle(cornerRadius: Theme.Radius.control)
-                                .strokeBorder(isFocused ? Theme.action : Theme.hairline, lineWidth: isFocused ? 1.5 : 1)
-                        }
-                        .animation(Motion.quick, value: isFocused)
+                        .frame(minHeight: 140, alignment: .topLeading)
+                        .fieldCard(isFocused: isFocused)
                     Text("\(goals.count)/\(limit)")
                         .font(Theme.Typeface.caption)
                         .monospacedDigit()
@@ -35,7 +31,7 @@ struct GoalsStep: View {
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.md)
+            .padding(.top, Theme.Spacing.lg)
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
