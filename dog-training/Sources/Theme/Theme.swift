@@ -97,6 +97,9 @@ enum Theme {
         static let chipCheck: CGFloat = 22
         static let progressBar: CGFloat = 8
         static let loaderBar: CGFloat = 6
+        static let levelBar: CGFloat = 14
+        /// The height of a callout's pointer; it is twice as wide.
+        static let pointer: CGFloat = 12
         static let heroArt: CGFloat = 220
         /// The full-bleed course hero and Biscuit on it.
         static let courseHero: CGFloat = 260

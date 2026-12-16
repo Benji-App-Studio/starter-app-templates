@@ -41,6 +41,7 @@ struct PlanView: View {
                                   doneToday: doneToday, dailyGoal: model.dog.dailyGoal)
                         if !model.planTipSeen {
                             PlanTip { model.planTipSeen = true }
+                                .padding(.bottom, -Theme.Spacing.xs)
                                 .transition(.opacity)
                         }
                         PlanPath(nodes: nodes, progress: progress, currentIndex: currentIndex,

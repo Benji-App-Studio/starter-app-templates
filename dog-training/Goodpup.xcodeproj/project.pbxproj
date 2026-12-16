@@ -43,6 +43,7 @@
 		2DCAF4604DA0A88762EF90CF /* GenderStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11AD8925FE3F3FB3E9E31FA6 /* GenderStep.swift */; };
 		2E74906E7B35F3EF43F79F39 /* Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1E0A20C59C03F32441B58D /* Appearance.swift */; };
 		3019F9185BAC1A0F780F3997 /* ProgressCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DF0E1D260CD7FE3C6C25B5D /* ProgressCurve.swift */; };
+		30C92CCAC6A18EA21BDF5115 /* LeaveTrainingCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0591BFF1A2D998A35A3F4C7B /* LeaveTrainingCard.swift */; };
 		31358F50B03122B7E8061CEE /* CareEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78C572D6999B924038A37D8B /* CareEvent.swift */; };
 		336EF2E0569B959FAF66DF8C /* ChipsStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 445DF543D8863FF8AC174C2F /* ChipsStep.swift */; };
 		364BEC03BD45251AC260FD55 /* PaywallStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8ADFEBE78EDFBCE2BA1276C /* PaywallStep.swift */; };
@@ -156,6 +157,7 @@
 		ABB21964009D041CEC70074A /* CourseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F51E8E49D48BCB33CB653BB /* CourseView.swift */; };
 		ACB0D0044D74189DD075D1D2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2ECD65679D027B83C8FF637 /* SettingsView.swift */; };
 		AE2975671C8ECCFCC8F924B9 /* LoaderStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = D09AEB45B3407ED815F77916 /* LoaderStep.swift */; };
+		AE71EF6DBE13C9C2CCC932CE /* CalloutPointer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03CACC4CC26D2A4117CE12F1 /* CalloutPointer.swift */; };
 		B112E21EA28ACF22BD125A79 /* Moment.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4A270EA591FC38D16D4D1E4 /* Moment.swift */; };
 		B162ED05151A2443CF76CD39 /* BadgeLabelStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57F10FA8DC193B631406B49B /* BadgeLabelStyle.swift */; };
 		B21445DEF641FF1F41A24DE3 /* ReducedMotionAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7514B260DD8A8B434CDCCA9D /* ReducedMotionAnimation.swift */; };
@@ -237,7 +239,9 @@
 		011A0F3B191B01DA23411098 /* ExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreView.swift; sourceTree = "<group>"; };
 		022F72544AF13467DB382EAA /* DataReset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataReset.swift; sourceTree = "<group>"; };
 		03603CB1EBC4E8880B49C4A7 /* OptionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionRow.swift; sourceTree = "<group>"; };
+		03CACC4CC26D2A4117CE12F1 /* CalloutPointer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalloutPointer.swift; sourceTree = "<group>"; };
 		04590E6A618E163B77CE6976 /* EventSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventSchedule.swift; sourceTree = "<group>"; };
+		0591BFF1A2D998A35A3F4C7B /* LeaveTrainingCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaveTrainingCard.swift; sourceTree = "<group>"; };
 		0945687728937B289631A78F /* ProBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProBadge.swift; sourceTree = "<group>"; };
 		0A1A7341311E2500903CCB59 /* ReminderEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderEditor.swift; sourceTree = "<group>"; };
 		0A7F86B38674B14F6EF9CD55 /* BoneShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoneShape.swift; sourceTree = "<group>"; };
@@ -548,6 +552,7 @@
 			isa = PBXGroup;
 			children = (
 				3084164F776CDC93100E60A2 /* CommandView.swift */,
+				0591BFF1A2D998A35A3F4C7B /* LeaveTrainingCard.swift */,
 				A375A3FE2568A0B8728E492E /* SessionClock.swift */,
 				6EB792F8F680641A15EE3F13 /* TimerPanel.swift */,
 				A31701F6C5A6A7D15D4D6CE5 /* TrainerStage.swift */,
@@ -689,6 +694,7 @@
 				8C88B3A49E9D88A4CF079F98 /* BoneBackdrop.swift */,
 				0A7F86B38674B14F6EF9CD55 /* BoneShape.swift */,
 				4BEFE9B842FBA2F58F23AA50 /* BreathingEffect.swift */,
+				03CACC4CC26D2A4117CE12F1 /* CalloutPointer.swift */,
 				571E9099009EF837A8F12C17 /* CardBackground.swift */,
 				FFEDCE70D762C5CBBCBF30E4 /* CenteredCardPresenter.swift */,
 				CF029FCA1DC95642385C66FE /* CenteredCardStage.swift */,
@@ -1024,6 +1030,7 @@
 				F37031F7FBCF8C0C4A1DFFF6 /* BreedStep.swift in Sources */,
 				6C14602B2D6EEA8AEA28044C /* CalendarTab.swift in Sources */,
 				0692CE041A0DE3D280C03F17 /* CalendarView.swift in Sources */,
+				AE71EF6DBE13C9C2CCC932CE /* CalloutPointer.swift in Sources */,
 				3BE533FBFA17EC766F8B6178 /* CardBackground.swift in Sources */,
 				31358F50B03122B7E8061CEE /* CareEvent.swift in Sources */,
 				9CF837B241E77B0DAB87D23C /* CareEventKind.swift in Sources */,
@@ -1079,6 +1086,7 @@
 				E583E043AFAB09701E807728 /* HealthCheckEditor.swift in Sources */,
 				F4E798464BAA404764262021 /* HealthConfig.swift in Sources */,
 				AA9D05C0A24C0182B3187B29 /* InterstitialStep.swift in Sources */,
+				30C92CCAC6A18EA21BDF5115 /* LeaveTrainingCard.swift in Sources */,
 				1EA96BDBA74AE0DE736B20EF /* LegalLinks.swift in Sources */,
 				9DD64BE34EC5A769C72A4AEC /* Lesson.swift in Sources */,
 				50B74EB0D19CD13313914E70 /* LessonPage.swift in Sources */,
