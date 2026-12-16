@@ -8,6 +8,10 @@ struct PlanCard: View {
     let isSelected: Bool
     let action: () -> Void
 
+    /// Half the trial badge's height, grown with Dynamic Type, so the card's content clears the
+    /// badge that sits on its top edge.
+    @ScaledMetric(relativeTo: .caption) private var badgeInset: CGFloat = 12
+
     var body: some View {
         Button(action: action) {
             ViewThatFits(in: .horizontal) {
@@ -26,7 +30,8 @@ struct PlanCard: View {
                 }
             }
             .padding(.horizontal, Theme.Spacing.md)
-            .padding(.vertical, Theme.Spacing.md)
+            .padding(.top, plan.trialDays == nil ? Theme.Spacing.md : Theme.Spacing.sm + badgeInset)
+            .padding(.bottom, Theme.Spacing.md)
             .frame(maxWidth: .infinity, minHeight: 76, alignment: .leading)
             .foregroundStyle(isSelected ? Theme.Dusk.onLight : Theme.Dusk.ink)
             .background(isSelected ? Color.white : Theme.Dusk.glass, in: .rect(cornerRadius: Theme.Radius.control))
