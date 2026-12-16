@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// The sheet behind every drink in the carousel: a big cup in the drink's colour that the person
-/// drags to the amount, the amount, and "+ WATER". The small cup on the left goes back to the usual
-/// size; the dots on the right open the keypad.
+/// drags to the amount by its white handle, the amount, and "+ WATER". The pale cup on the left goes
+/// back to the usual size; the dots on the right open the keypad.
 struct AddDrinkSheet: View {
     let beverage: Beverage
     let unit: VolumeUnit
@@ -25,6 +25,7 @@ struct AddDrinkSheet: View {
 
     private var capacity: Int { max(beverage.cup.capacityMl(forSize: beverage.sizeMl), amountMl) }
     private var level: Double { Double(amountMl) / Double(capacity) }
+    private var tint: Color { Color(light: beverage.hex, dark: beverage.hex) }
 
     var body: some View {
         VStack(spacing: Theme.Spacing.lg) {
@@ -40,7 +41,7 @@ struct AddDrinkSheet: View {
 
             HStack(alignment: .firstTextBaseline) {
                 Text(Volume.amount(amountMl, in: unit))
-                    .font(Theme.Typeface.numeralHero)
+                    .font(Theme.Typeface.numeralSheet)
                     .foregroundStyle(Theme.ink)
                     .monospacedDigit()
                     .contentTransition(.numericText(value: Double(amountMl)))
@@ -51,22 +52,23 @@ struct AddDrinkSheet: View {
             HStack {
                 Button(action: useUsualSize) {
                     CupIcon(style: beverage.cup, color: beverage.hex)
-                        .frame(height: 30)
-                        .opacity(0.6)
+                        .frame(height: Theme.Size.usualCup)
+                        .opacity(0.3)
                         .frame(width: Theme.Size.hit, height: Theme.Size.hit)
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityLabel("Usual size, \(Volume.amount(beverage.sizeMl, in: unit))")
-                Spacer()
-                PillButton(title: "+ \(beverage.name.uppercased())", tint: Color(light: beverage.hex, dark: beverage.hex),
-                           foreground: .white, isLoading: adding, action: add)
-                Spacer()
+                Spacer(minLength: Theme.Spacing.xs)
+                PillButton(title: "+ \(beverage.name.uppercased())", tint: tint, foreground: .white, isLoading: adding,
+                           height: Theme.Size.pillButtonLarge - Theme.Spacing.xs, font: Theme.Typeface.buttonLarge,
+                           tracking: 0.6, action: add)
+                Spacer(minLength: Theme.Spacing.xs)
                 Button { showsKeypad = true } label: {
                     Image(systemName: "circle.grid.3x3.fill")
-                        .font(.system(size: 14, weight: .bold))
-                        .foregroundStyle(Theme.accent)
-                        .frame(width: 36, height: 36)
-                        .background(Theme.accentWash, in: .circle)
+                        .font(Theme.Typeface.caption.weight(.heavy))
+                        .foregroundStyle(tint.opacity(0.6))
+                        .frame(width: Theme.Size.closeButton + Theme.Spacing.xs, height: Theme.Size.closeButton + Theme.Spacing.xs)
+                        .background(tint.opacity(0.12), in: .circle)
                         .frame(width: Theme.Size.hit, height: Theme.Size.hit)
                 }
                 .buttonStyle(PressStyle())
@@ -96,11 +98,11 @@ struct AddDrinkSheet: View {
                 CupLevel(style: beverage.cup, color: beverage.hex, level: level)
                     .animation(reduceMotion ? nil : Motion.press, value: level)
                 Image(systemName: "chevron.up.chevron.down")
-                    .font(.system(size: 18, weight: .heavy))
-                    .foregroundStyle(.white)
+                    .font(Theme.Typeface.caption.weight(.heavy))
+                    .foregroundStyle(tint)
                     .frame(width: Theme.Size.levelHandle, height: Theme.Size.levelHandle)
-                    .background(Color(light: beverage.hex, dark: beverage.hex), in: .circle)
-                    .overlay(Circle().strokeBorder(.white.opacity(0.7), lineWidth: 3))
+                    .background(.white, in: .circle)
+                    .shadow(color: .black.opacity(0.14), radius: 6, y: 2)
                     .position(x: geo.size.width / 2, y: handleY(height: height))
                     .animation(reduceMotion ? nil : Motion.press, value: level)
             }

@@ -87,7 +87,7 @@ struct HomeView: View {
             HStack {
                 StreakBadge(days: streak) { path.append(.history) }
                 Spacer()
-                RoundIconButton(systemImage: "slider.horizontal.3", label: "Settings") { path.append(.settings) }
+                RoundIconButton(systemImage: "water.waves", label: "Settings") { path.append(.settings) }
             }
             .padding(.horizontal, Theme.Spacing.md)
 
@@ -126,8 +126,8 @@ struct HomeView: View {
             }
         } else {
             let tips = TipCatalog.today(today)
-            BottomPill(title: "Tips for today", trailing: "", tint: Theme.accentWash) {
-                CountChip(done: tips.filter(rewards.isRead).count, total: tips.count)
+            BottomPill(title: "Today's tips", trailing: "", tint: Theme.lime, ink: Theme.limeInk) {
+                CountChip(done: tips.filter(rewards.isRead).count, total: tips.count, tint: Theme.limeChip)
             } action: {
                 open(tips.first { !rewards.isRead($0) } ?? tips[0])
             }

@@ -28,7 +28,7 @@ enum Theme {
     static let hairline = Color(light: 0xE3E8EF, dark: 0x27344A)
 
     /// The empty character the day's drinks fill.
-    static let silhouette = Color(light: 0xE8ECF1, dark: 0x243044)
+    static let silhouette = Color(light: 0xEEF0F4, dark: 0x243044)
     /// The pill buttons (GET STARTED, DONE, Remind me): navy in light mode, pale in dark mode.
     static let button = Color(light: Palette.inkLight, dark: 0xE9F1FB)
     static let onButton = Color(light: 0xFFFFFF, dark: Palette.inkLight)
@@ -52,6 +52,12 @@ enum Theme {
     /// The round X: a solid grey disc with a white cross.
     static let closeFill = Color(light: 0xD3D7DE, dark: 0x3A4558)
     /// SKIP and other quiet top-corner actions.
+    /// Fresh lime behind today's tips on Home, with its darker ink.
+    static let lime = Color(light: 0xE4F4A6, dark: 0x2F3D14)
+    static let limeInk = Color(light: 0x3E5A0E, dark: 0xD3EE86)
+    static let limeChip = Color(light: 0x557F10, dark: 0x557F10)
+    /// Grey for secondary lines on Home, softer than `secondary`.
+    static let quietInk = Color(light: 0x6F7889, dark: 0x9AA6BA)
     static let quiet = Color(light: 0xAEB5C1, dark: 0x6B7891)
     /// The pink of sale badges and struck-through prices.
     static let sale = Color(light: 0xF0337A, dark: 0xFF5C96)
@@ -140,22 +146,23 @@ enum Theme {
         static let bannerHeight: CGFloat = 72
         static let bubbleTail = CGSize(width: 40, height: 20)
         /// A drink in Home's carousel.
-        static let carouselCup: CGFloat = 46
-        static let carouselItem: CGFloat = 64
-        static let plusBadge: CGFloat = 16
+        static let carouselCup: CGFloat = 50
+        static let carouselItem: CGFloat = 70
+        static let plusBadge: CGFloat = 18
         static let rowCup: CGFloat = 24
         /// The cup on the add-drink sheet.
-        static let sheetCupWidth: CGFloat = 210
-        static let sheetCupHeight: CGFloat = 270
-        static let levelHandle: CGFloat = 52
+        static let sheetCupWidth: CGFloat = 250
+        static let sheetCupHeight: CGFloat = 340
+        static let levelHandle: CGFloat = 44
+        static let usualCup: CGFloat = 40
         static let collectionCell: CGFloat = 96
         static let avatar: CGFloat = 52
         static let featured: CGFloat = 96
         static let challengeArt: CGFloat = 150
         static let tipCardHeight: CGFloat = 340
         static let tipThumb: CGFloat = 170
-        static let bottomPill: CGFloat = 52
-        static let streakBadge: CGFloat = 34
+        static let bottomPill: CGFloat = 60
+        static let streakBadge: CGFloat = 40
         static let loaderRing: CGFloat = 250
         static let loaderFace: CGFloat = 64
         static let loaderBars: CGFloat = 160
@@ -189,6 +196,8 @@ enum Theme {
         static let buttonLarge = Font.system(.title2, design: .rounded, weight: .heavy)
         static let tinyLabel = Font.system(.caption2, design: .rounded, weight: .heavy)
         static let numeralHero = Font.system(.largeTitle, design: .rounded, weight: .bold).scaled(by: 1.25)
+        /// The amount under the add sheet's cup.
+        static let numeralSheet = Font.system(.largeTitle, design: .rounded, weight: .bold)
         static let numeralGiant = Font.system(.largeTitle, design: .rounded, weight: .medium).scaled(by: 1.7)
         static let numeral = Font.system(.title2, design: .rounded, weight: .bold)
         /// The goal on the quiz page, big and white.
