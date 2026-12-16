@@ -13,7 +13,7 @@ struct StoryArt: View {
                 cloud
             case .treats:
                 cloud
-                HStack(spacing: Theme.Spacing.section * 2) {
+                HStack(spacing: Theme.Spacing.section * 3) {
                     treat(Currency.cookies.icon)
                     treat(Currency.pies.icon)
                 }
@@ -39,6 +39,6 @@ struct StoryArt: View {
         Image(decorative: name)
             .resizable()
             .scaledToFit()
-            .frame(width: 64, height: 64)
+            .frame(width: Theme.Size.storyTreat, height: Theme.Size.storyTreat)
     }
 }

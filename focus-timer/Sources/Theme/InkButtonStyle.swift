@@ -25,6 +25,8 @@ struct InkButtonStyle: ButtonStyle {
     var fullWidth = true
     /// A compact button's narrowest width; it grows with its words up to `compactMax`.
     var minWidth: CGFloat = Theme.Size.compactButton
+    /// Pair buttons share a row: smaller type that may wrap to two lines inside an equal width.
+    var paired = false
 
     /// Wider than this, a compact label wraps to a second line instead of stretching.
     static let compactMax: CGFloat = 260
@@ -36,14 +38,14 @@ struct InkButtonStyle: ButtonStyle {
         let pressed = configuration.isPressed
         let shape = RoundedRectangle(cornerRadius: Theme.Radius.button, style: .continuous)
         configuration.label
-            .font(Theme.Typeface.button)
+            .font(paired ? Theme.Typeface.pairButton : Theme.Typeface.button)
             .tracking(Theme.Typeface.tracking)
-            .lineLimit(fullWidth ? 1 : 2)
+            .lineLimit(fullWidth && !paired ? 1 : 2)
             .multilineTextAlignment(.center)
             .minimumScaleFactor(Theme.Typeface.fit)
             .foregroundStyle(kind.text)
-            .padding(.horizontal, Theme.Spacing.lg)
-            .padding(.vertical, fullWidth ? 0 : Theme.Spacing.xs)
+            .padding(.horizontal, paired ? Theme.Spacing.sm : Theme.Spacing.lg)
+            .padding(.vertical, fullWidth && !paired ? 0 : Theme.Spacing.xs)
             .frame(minWidth: fullWidth ? nil : minWidth, maxWidth: fullWidth ? .infinity : Self.compactMax, minHeight: height)
             .fixedSize(horizontal: !fullWidth, vertical: false)
             .background(shape.fill(kind.fill))
@@ -62,6 +64,12 @@ struct InkButtonStyle: ButtonStyle {
 extension ButtonStyle where Self == InkButtonStyle {
     static func ink(_ kind: InkButtonStyle.Kind = .cream, height: CGFloat = Theme.Size.button, fullWidth: Bool = true) -> InkButtonStyle {
         InkButtonStyle(kind: kind, height: height, fullWidth: fullWidth)
+    }
+
+    /// One of two buttons side by side on a card: both take an equal share of the row, so the pair
+    /// always fits the sheet, and a long label wraps rather than pushing out.
+    static func pair(_ kind: InkButtonStyle.Kind = .cream) -> InkButtonStyle {
+        InkButtonStyle(kind: kind, height: Theme.Size.smallButton, fullWidth: true, paired: true)
     }
 
     /// The answer button: centred, sized to its words, at least `minWidth` wide.

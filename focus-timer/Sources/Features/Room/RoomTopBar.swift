@@ -15,7 +15,7 @@ struct RoomTopBar: View {
                 Image(systemName: soundOn ? "speaker.wave.2.fill" : "speaker.slash.fill")
                     .font(.system(size: 22, weight: .bold))
                     .symbolRenderingMode(.palette)
-                    .foregroundStyle(Theme.ink, Theme.coral)
+                    .foregroundStyle(Theme.onSky, Theme.coral)
                     .contentTransition(.symbolEffect(.replace))
                     .frame(width: Theme.Size.hit, height: Theme.Size.hit)
                     .contentShape(Rectangle())

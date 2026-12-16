@@ -12,9 +12,14 @@ struct StoryBeatView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.lg) {
-                ForEach(Array(above.enumerated()), id: \.offset) { _, text in
-                    line(text)
+                // The heading slot is kept on every beat, empty or not, so the pet and its cloud
+                // stand at one height through the whole story and only the words change.
+                VStack(spacing: Theme.Spacing.xs) {
+                    ForEach(Array(above.enumerated()), id: \.offset) { _, text in
+                        line(text)
+                    }
                 }
+                .frame(minHeight: Theme.Size.storyHeading, alignment: .bottom)
                 StoryArt(art: beat.art, pose: beat.pose, skin: skin)
                 VStack(spacing: Theme.Spacing.lg) {
                     ForEach(Array(below.enumerated()), id: \.offset) { _, text in
@@ -30,16 +35,16 @@ struct StoryBeatView: View {
                         .padding(.top, Theme.Spacing.xs)
                 }
                 if beat.asksName {
-                    NameField(text: $nameText, focused: nameFocused)
+                    NameField(text: $nameText, focused: nameFocused, labelTint: Theme.onSky)
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.xl)
+            .padding(.top, Theme.Spacing.xl)
+            .padding(.bottom, Theme.Spacing.lg)
             .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
-        .defaultScrollAnchor(.center)
     }
 
     private var lines: [String] {

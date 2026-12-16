@@ -16,9 +16,9 @@ struct StopConfirmCard: View {
                 .multilineTextAlignment(.center)
             HStack(spacing: Theme.Spacing.md) {
                 Button("KEEP BAKING", action: onKeep)
-                    .buttonStyle(.compact(.cream, height: Theme.Size.smallButton, minWidth: Theme.Size.pairButton))
+                    .buttonStyle(.pair(.cream))
                 Button("STOP BAKING", action: onStop)
-                    .buttonStyle(.compact(.coral, height: Theme.Size.smallButton, minWidth: Theme.Size.pairButton))
+                    .buttonStyle(.pair(.coral))
             }
             .padding(.top, Theme.Spacing.xs)
         }

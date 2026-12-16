@@ -44,13 +44,13 @@ struct EditPetCard: View {
             NameField(text: $name, focused: $nameFocused)
             HStack(spacing: Theme.Spacing.md) {
                 Button("CANCEL", action: onClose)
-                    .buttonStyle(.compact(.coral, height: Theme.Size.smallButton, minWidth: Theme.Size.pairButton))
+                    .buttonStyle(.pair(.coral))
                 if owned {
                     Button("SAVE", action: save)
-                        .buttonStyle(.compact(.cream, height: Theme.Size.smallButton, minWidth: Theme.Size.pairButton))
+                        .buttonStyle(.pair(.cream))
                 } else {
                     Button("SEE IN SHOP", action: onShop)
-                        .buttonStyle(.compact(.honey, height: Theme.Size.smallButton, minWidth: Theme.Size.pairButton))
+                        .buttonStyle(.pair(.honey))
                 }
             }
             .padding(.top, Theme.Spacing.xs)

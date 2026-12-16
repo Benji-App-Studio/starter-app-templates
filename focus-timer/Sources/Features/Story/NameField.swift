@@ -5,6 +5,8 @@ import SwiftUI
 struct NameField: View {
     @Binding var text: String
     var focused: FocusState<Bool>.Binding
+    /// The label's colour: `onSky` in the story, where it sits on the bare sky; ink on a card.
+    var labelTint: Color = Theme.ink
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: Theme.Radius.field, style: .continuous)
@@ -12,7 +14,7 @@ struct NameField: View {
             Text(StoryConfig.nameLabel)
                 .font(Theme.Typeface.label)
                 .tracking(Theme.Typeface.tracking)
-                .foregroundStyle(Theme.ink)
+                .foregroundStyle(labelTint)
                 .accessibilityHidden(true)
             TextField("", text: $text, prompt: Text(StoryConfig.defaultName).foregroundStyle(Theme.inkSoft))
                 .font(Theme.Typeface.label)

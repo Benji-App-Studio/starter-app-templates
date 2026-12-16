@@ -24,17 +24,22 @@ struct PickItemCard: View {
                     ) { selected = item }
                 }
             }
-            HStack(spacing: Theme.Spacing.md) {
-                if room.item(in: slot) != nil {
+            if room.item(in: slot) != nil {
+                HStack(spacing: Theme.Spacing.md) {
                     Button("TAKE IT OUT", action: onClear)
-                        .buttonStyle(.compact(.coral, height: Theme.Size.smallButton, minWidth: Theme.Size.pairButton))
+                        .buttonStyle(.pair(.coral))
+                    confirm.buttonStyle(.pair(.cream))
                 }
-                Button("CONFIRM") { if let selected { onChoose(selected) } }
-                    .buttonStyle(.compact(.cream, height: Theme.Size.smallButton, minWidth: Theme.Size.pairButton))
-                    .disabled(selected == nil || selected == room.item(in: slot))
+            } else {
+                confirm.buttonStyle(.compact(.cream, height: Theme.Size.smallButton))
             }
         }
         .sensoryFeedback(.selection, trigger: selected)
         .onAppear { selected = room.item(in: slot) }
+    }
+
+    private var confirm: some View {
+        Button("CONFIRM") { if let selected { onChoose(selected) } }
+            .disabled(selected == nil || selected == room.item(in: slot))
     }
 }

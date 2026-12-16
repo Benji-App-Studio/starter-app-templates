@@ -148,7 +148,7 @@ struct RoomView: View {
                 HStack(alignment: .bottom) {
                     ArtButton(art: "icon-shop", size: Theme.Size.stackIcon, label: "Shop", action: openShop)
                     Spacer(minLength: Theme.Spacing.xs)
-                    Button("DONE DECORATING") { mode = .home }
+                    Button("DONE\nDECORATING") { mode = .home }
                         .buttonStyle(.compact(minWidth: Theme.Size.pairButton))
                     Spacer(minLength: Theme.Spacing.xs)
                     ArtButton(art: "icon-settings", size: Theme.Size.stackIcon, label: "Settings") { show(.settings) }

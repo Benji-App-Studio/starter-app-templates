@@ -78,7 +78,6 @@ struct SettingsCard: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
-            .accessibilityLabel("Settings")
             CloseButton(action: onClose)
         }
         .manageSubscriptionsSheet(isPresented: $showsManage)

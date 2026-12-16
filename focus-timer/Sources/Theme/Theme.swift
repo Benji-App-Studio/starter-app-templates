@@ -112,6 +112,10 @@ enum Theme {
         static let storyPose: CGFloat = 230
         /// A story line wraps at this width, so each sentence breaks into short spoken phrases.
         static let storyLine: CGFloat = 310
+        /// The slot above the pet that holds the naming beat's heading, kept empty elsewhere.
+        static let storyHeading: CGFloat = 64
+        /// The two treats floating over the pet on the "the longer you focus" beat.
+        static let storyTreat: CGFloat = 96
         /// How far the story's answer button sits above the home indicator.
         static let storyButtonLift: CGFloat = 56
         static let roomPet: CGFloat = 0.27
@@ -142,6 +146,7 @@ enum Theme {
         static let headline = Font.custom(FontName.extraBold, size: 20, relativeTo: .title3)
         static let speech = Font.custom(FontName.extraBold, size: 22, relativeTo: .title3)
         static let button = Font.custom(FontName.extraBold, size: 20, relativeTo: .headline)
+        static let pairButton = Font.custom(FontName.extraBold, size: 15, relativeTo: .subheadline)
         static let body = Font.custom(FontName.semibold, size: 17, relativeTo: .body)
         static let label = Font.custom(FontName.extraBold, size: 15, relativeTo: .subheadline)
         static let caption = Font.custom(FontName.semibold, size: 13, relativeTo: .footnote)
