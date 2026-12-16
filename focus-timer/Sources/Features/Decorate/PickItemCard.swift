@@ -24,12 +24,14 @@ struct PickItemCard: View {
                     ) { selected = item }
                 }
             }
-            Button("CONFIRM") { if let selected { onChoose(selected) } }
-                .buttonStyle(.ink(.cream))
-                .disabled(selected == nil || selected == room.item(in: slot))
-            if room.item(in: slot) != nil {
-                Button("TAKE IT OUT", action: onClear)
-                    .buttonStyle(.ink(.coral, height: Theme.Size.smallButton))
+            HStack(spacing: Theme.Spacing.md) {
+                if room.item(in: slot) != nil {
+                    Button("TAKE IT OUT", action: onClear)
+                        .buttonStyle(.compact(.coral, height: Theme.Size.smallButton, minWidth: Theme.Size.pairButton))
+                }
+                Button("CONFIRM") { if let selected { onChoose(selected) } }
+                    .buttonStyle(.compact(.cream, height: Theme.Size.smallButton, minWidth: Theme.Size.pairButton))
+                    .disabled(selected == nil || selected == room.item(in: slot))
             }
         }
         .sensoryFeedback(.selection, trigger: selected)

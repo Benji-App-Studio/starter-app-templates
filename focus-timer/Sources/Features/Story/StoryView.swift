@@ -26,9 +26,11 @@ struct StoryView: View {
         }
         .safeAreaInset(edge: .bottom) {
             Button(buttonTitle, action: advance)
-                .buttonStyle(.ink())
+                .buttonStyle(.compact())
                 .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.xs)
+                // One fixed spot on every beat, up over the bottom cloud, so the thumb never hunts.
+                .padding(.top, Theme.Spacing.md)
+                .padding(.bottom, Theme.Size.storyButtonLift)
                 .accessibilityHint(index == nil ? "Starts the story" : "")
         }
         .animation(Motion.step, value: index)

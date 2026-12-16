@@ -27,13 +27,13 @@ struct TimerSetupPanel: View {
         return Toggle(isOn: $room.state.strict) {
             Text(room.state.strict ? RoomCopy.strictOn : RoomCopy.strictOff)
                 .font(Theme.Typeface.label)
-                .foregroundStyle(Theme.ink)
+                .tracking(Theme.Typeface.tracking)
+                .foregroundStyle(Theme.onColor)
+                .contentTransition(.opacity)
         }
-        .toggleStyle(.ink)
-        .padding(.horizontal, Theme.Spacing.md)
-        .background(Capsule().fill(Theme.cream))
-        .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: Theme.Stroke.thin))
-        .frame(maxWidth: Theme.Size.timerDevice)
+        .toggleStyle(.ink(leading: true))
+        .fixedSize()
+        .animation(Motion.quick, value: room.state.strict)
         .onChange(of: room.state.strict) { _, on in
             guard on, !model.entitled else { return }
             room.state.strict = false

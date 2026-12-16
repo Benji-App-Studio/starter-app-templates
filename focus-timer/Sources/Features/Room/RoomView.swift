@@ -66,18 +66,27 @@ struct RoomView: View {
     private var scene: some View {
         VStack(spacing: Theme.Spacing.sm) {
             RoomTopBar(onCookies: openShop, onPies: { show(.paywall) })
-                .modifier(Dimmed(on: isFocusing))
-            SpeechBubble(text: bubble)
+                .modifier(Dimmed(on: isDimmed))
+            SpeechBubble(text: bubble, plain: isFocusing)
                 .padding(.horizontal, Theme.Spacing.gutter)
+                .modifier(Dimmed(on: isDimmed && !isFocusing))
             RoomArt(
                 items: RoomSlot.allCases.compactMap(room.item(in:)),
-                pet: (room.skin, pose),
+                pet: isFocusing ? nil : (room.skin, pose),
                 showsMarkers: mode == .decorate && timer.state.session == nil,
                 onMarker: { show(.pickItem($0)) }
             )
             .padding(.horizontal, Theme.Spacing.xs)
             .frame(maxHeight: .infinity)
-            .modifier(Dimmed(on: isFocusing))
+            .modifier(Dimmed(on: isDimmed))
+            .overlay {
+                // While the oven is on the pet steps out of the dimmed room, big and bright.
+                if isFocusing {
+                    PetView(skin: room.skin, pose: pose, size: Theme.Size.focusPet)
+                        .transition(Motion.popTransition(from: Motion.placeFrom, reduceMotion: reduceMotion))
+                        .accessibilityHidden(true)
+                }
+            }
             .overlay(alignment: .bottom) {
                 if case .setup(let phase) = mode, timer.state.session == nil {
                     TimerSetupPanel(phase: phase, onLocked: { show(.proRequired) })
@@ -95,11 +104,11 @@ struct RoomView: View {
         .background {
             ZStack {
                 SkyBackground()
-                if isFocusing {
+                if isDimmed {
                     Theme.focusTint.ignoresSafeArea().transition(.opacity)
                 }
             }
-            .animation(Motion.tint, value: isFocusing)
+            .animation(Motion.tint, value: isDimmed)
         }
     }
 
@@ -136,10 +145,15 @@ struct RoomView: View {
             case .breakPrompt:
                 BreakPromptBar(onYes: { mode = .setup(.rest) }, onNo: { mode = .home })
             case .decorate:
-                Button("DONE DECORATING") { mode = .home }
-                    .buttonStyle(.ink(.cream))
-                    .frame(maxWidth: Theme.Size.cardMaxWidth)
-                    .padding(.horizontal, Theme.Spacing.gutter)
+                HStack(alignment: .bottom) {
+                    ArtButton(art: "icon-shop", size: Theme.Size.stackIcon, label: "Shop", action: openShop)
+                    Spacer(minLength: Theme.Spacing.xs)
+                    Button("DONE DECORATING") { mode = .home }
+                        .buttonStyle(.compact(minWidth: Theme.Size.pairButton))
+                    Spacer(minLength: Theme.Spacing.xs)
+                    ArtButton(art: "icon-settings", size: Theme.Size.stackIcon, label: "Settings") { show(.settings) }
+                }
+                .padding(.horizontal, Theme.Spacing.gutter)
             }
         }
     }
@@ -216,6 +230,14 @@ struct RoomView: View {
     }
 
     private var isFocusing: Bool { timer.state.isFocusing }
+
+    /// The room dims while a session runs and while the focus timer is being set, so the timer
+    /// device and the countdown are all that stand out. A break keeps the room bright.
+    private var isDimmed: Bool {
+        if isFocusing { return true }
+        if case .setup(.focus) = mode, timer.state.session == nil { return true }
+        return false
+    }
 
     private var bubble: String {
         let line: String = switch timer.state {

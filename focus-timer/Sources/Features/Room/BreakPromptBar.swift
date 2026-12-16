@@ -1,18 +1,18 @@
 import SwiftUI
 
-/// After a finished batch: YES opens the break timer, NO goes home.
+/// After a finished batch: YES opens the break timer, NO goes home. Stacked and centred, the
+/// smaller coral NO under the cream YES.
 struct BreakPromptBar: View {
     let onYes: () -> Void
     let onNo: () -> Void
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.md) {
+        VStack(spacing: Theme.Spacing.xs) {
             Button("YES", action: onYes)
-                .buttonStyle(.ink(.cream))
+                .buttonStyle(.compact(.cream, minWidth: Theme.Size.pairButton))
             Button("NO", action: onNo)
-                .buttonStyle(.ink(.coral))
+                .buttonStyle(.compact(.coral, height: Theme.Size.smallButton, minWidth: Theme.Size.pairButton))
         }
-        .frame(maxWidth: Theme.Size.cardMaxWidth)
         .padding(.horizontal, Theme.Spacing.gutter)
     }
 }

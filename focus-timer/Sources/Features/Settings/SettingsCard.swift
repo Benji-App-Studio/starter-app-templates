@@ -3,7 +3,7 @@ import SwiftData
 import SwiftUI
 import UIKit
 
-/// Settings as a cream card over the room: sound, focus (strict focus, alerts), the screen,
+/// Settings as separate cream boards stacked over the dimmed room, the close button under them: sound, focus (strict focus, alerts), the screen,
 /// Pro (status, restore, manage), about (terms, privacy, rate, contact, credits, version), Delete
 /// all data, and in debug builds sample data and Reset app.
 struct SettingsCard: View {
@@ -27,48 +27,59 @@ struct SettingsCard: View {
 
     var body: some View {
         @Bindable var room = room
-        CardShell(title: "SETTINGS", onClose: onClose) {
-            VStack(spacing: Theme.Spacing.md) {
-                SettingsSection(title: "SOUND") {
-                    SettingsSwitch(title: "SOUND EFFECTS", isOn: $room.state.sounds)
-                }
+        VStack(spacing: Theme.Spacing.md) {
+            // No card: each section is its own board floating over the room, like a pinned menu.
+            ScrollView {
+                VStack(spacing: Theme.Spacing.md) {
+                    SettingsSection(title: "SOUND") {
+                        SettingsSwitch(title: "SOUND EFFECTS", isOn: $room.state.sounds)
+                    }
 
-                SettingsSection(title: "FOCUS", note: alertsNote) {
-                    SettingsSwitch(title: "STRICT FOCUS", isOn: $room.state.strict)
-                    SettingsSwitch(title: "DING WHEN THE OVEN'S DONE", isOn: $room.state.alerts)
-                }
+                    SettingsSection(title: "FOCUS", note: alertsNote) {
+                        SettingsSwitch(title: "STRICT FOCUS", isOn: $room.state.strict)
+                        SettingsSwitch(title: "DING WHEN THE OVEN'S DONE", isOn: $room.state.alerts)
+                    }
 
-                SettingsSection(title: "SCREEN", note: "KEEPS THE SCREEN AWAKE WHILE A TIMER RUNS. USES MORE BATTERY.") {
-                    SettingsSwitch(title: "SCREEN ALWAYS ON", isOn: $room.state.screenAlwaysOn)
-                }
+                    SettingsSection(title: "SCREEN", note: "KEEPS THE SCREEN AWAKE WHILE A TIMER RUNS. USES MORE BATTERY.") {
+                        SettingsSwitch(title: "SCREEN ALWAYS ON", isOn: $room.state.screenAlwaysOn)
+                    }
 
-                SettingsSection(title: "PRO") {
-                    SettingsLink(title: "STATUS", value: model.entitled ? "ACTIVE" : "NOT YET")
-                    SettingsLink(title: store.isWorking ? "RESTORING..." : "RESTORE PURCHASES", action: restore)
-                        .disabled(store.isWorking)
-                    SettingsLink(title: "MANAGE SUBSCRIPTION") { showsManage = true }
-                }
+                    SettingsSection(title: "PRO") {
+                        SettingsLink(title: "STATUS", value: model.entitled ? "ACTIVE" : "NOT YET")
+                        SettingsLink(title: store.isWorking ? "RESTORING..." : "RESTORE PURCHASES", action: restore)
+                            .disabled(store.isWorking)
+                        SettingsLink(title: "MANAGE SUBSCRIPTION") { showsManage = true }
+                    }
 
-                SettingsSection(title: "ABOUT") {
-                    SettingsLink(title: "TERMS OF USE", symbol: "arrow.up.right") { openURL(AppConfig.termsURL) }
-                    SettingsLink(title: "PRIVACY POLICY", symbol: "arrow.up.right") { openURL(AppConfig.privacyURL) }
-                    SettingsLink(title: "RATE THE APP") { requestReview() }
-                    SettingsLink(title: "CONTACT US", symbol: "arrow.up.right") { openURL(contactURL) }
-                    SettingsLink(title: "CREDITS", action: onCredits)
-                    SettingsLink(title: "VERSION", value: "\(AppConfig.version) (\(AppConfig.build))")
-                }
+                    SettingsSection(title: "ABOUT") {
+                        SettingsLink(title: "TERMS OF USE", symbol: "arrow.up.right") { openURL(AppConfig.termsURL) }
+                        SettingsLink(title: "PRIVACY POLICY", symbol: "arrow.up.right") { openURL(AppConfig.privacyURL) }
+                        SettingsLink(title: "RATE THE APP") { requestReview() }
+                        SettingsLink(title: "CONTACT US", symbol: "arrow.up.right") { openURL(contactURL) }
+                        SettingsLink(title: "CREDITS", action: onCredits)
+                        SettingsLink(title: "VERSION", value: "\(AppConfig.version) (\(AppConfig.build))")
+                    }
 
-                SettingsSection(title: "DATA") {
-                    SettingsLink(title: "DELETE ALL DATA", tint: Theme.coral) { confirmsDelete = true }
-                }
+                    SettingsSection(title: "DATA") {
+                        SettingsLink(title: "DELETE ALL DATA", tint: Theme.coral) { confirmsDelete = true }
+                    }
 
-                #if DEBUG
-                SettingsSection(title: "DEVELOPMENT") {
-                    SettingsLink(title: "LOAD SAMPLE DATA", action: loadSampleData)
-                    SettingsLink(title: "RESET APP", tint: Theme.coral) { confirmsReset = true }
+                    #if DEBUG
+                    SettingsSection(title: "DEVELOPMENT") {
+                        SettingsLink(title: "LOAD SAMPLE DATA", action: loadSampleData)
+                        SettingsLink(title: "RESET APP", tint: Theme.coral) { confirmsReset = true }
+                    }
+                    #endif
                 }
-                #endif
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.sm)
+                .frame(maxWidth: Theme.Size.cardMaxWidth + Theme.Spacing.gutter * 2)
+                .frame(maxWidth: .infinity)
             }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
+            .accessibilityLabel("Settings")
+            CloseButton(action: onClose)
         }
         .manageSubscriptionsSheet(isPresented: $showsManage)
         .noticeAlert($notice)

@@ -25,9 +25,9 @@ struct ProRequiredCard: View {
                 .foregroundStyle(Theme.inkSoft)
                 .multilineTextAlignment(.center)
             Button("GET PRO", action: onPro)
-                .buttonStyle(.ink(.cream))
+                .buttonStyle(.compact(.cream))
             Button("CLOSE", action: onClose)
-                .buttonStyle(.ink(.coral, height: Theme.Size.smallButton))
+                .buttonStyle(.compact(.coral, height: Theme.Size.smallButton))
         }
     }
 

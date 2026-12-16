@@ -13,20 +13,20 @@ struct PlanTile: View {
             VStack(spacing: Theme.Spacing.xxs) {
                 Text(plan.title)
                     .font(Theme.Typeface.caption)
-                    .foregroundStyle(selected ? Theme.onColor : Theme.inkSoft)
+                    .foregroundStyle(Theme.inkSoft)
                 Text(plan.displayPrice)
                     .font(Theme.Typeface.label)
                     .monospacedDigit()
-                    .foregroundStyle(selected ? Theme.onColor : Theme.ink)
+                    .foregroundStyle(Theme.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(Theme.Typeface.fit)
                 Text(plan.periodLabel)
                     .font(Theme.Typeface.caption)
-                    .foregroundStyle(selected ? Theme.onColor : Theme.inkSoft)
+                    .foregroundStyle(Theme.inkSoft)
                 if plan.id == .yearly, let monthly = plan.displayPricePerMonth {
                     Text("\(monthly)/MO")
                         .font(Theme.Typeface.caption)
-                        .foregroundStyle(selected ? Theme.onColor : Theme.inkSoft)
+                        .foregroundStyle(Theme.inkSoft)
                         .lineLimit(1)
                         .minimumScaleFactor(Theme.Typeface.fit)
                 }
@@ -34,8 +34,18 @@ struct PlanTile: View {
             .padding(.vertical, Theme.Spacing.md)
             .padding(.horizontal, Theme.Spacing.xxs)
             .frame(maxWidth: .infinity, minHeight: Theme.Size.planTile)
-            .background(shape.fill(selected ? Theme.accent : Theme.creamDeep))
-            .overlay(shape.strokeBorder(Theme.ink, lineWidth: selected ? Theme.Stroke.ink : Theme.Stroke.thin))
+            .background(shape.fill(selected ? Theme.paper : Theme.creamDeep))
+            .overlay(shape.strokeBorder(Theme.ink, lineWidth: Theme.Stroke.thin))
+            // The chosen plan wears a thick sage ring outside its outline.
+            .padding(selected ? Theme.Spacing.xxs : 0)
+            .background {
+                if selected {
+                    let ring = RoundedRectangle(cornerRadius: Theme.Radius.tile + Theme.Spacing.xxs, style: .continuous)
+                    ring.fill(Theme.sage)
+                    ring.strokeBorder(Theme.ink, lineWidth: Theme.Stroke.ink)
+                }
+            }
+            .padding(selected ? 0 : Theme.Spacing.xxs)
             .overlay(alignment: .top) {
                 if let saving {
                     Text("SAVE \(saving)%")

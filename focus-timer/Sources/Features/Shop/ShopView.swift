@@ -41,10 +41,20 @@ struct ShopView: View {
                 CurrencyPill(currency: .cookies, amount: room.state.cookies, onPlus: { dismiss() })
                 CurrencyPill(currency: .pies, amount: room.state.pies, onPlus: { showsPaywall = true })
                 Spacer(minLength: 0)
-                CloseButton { dismiss() }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.xs)
+        }
+        .safeAreaInset(edge: .bottom) {
+            // Closing sits under the thumb, centred, the way the room's cards close.
+            CloseButton { dismiss() }
+                .padding(.vertical, Theme.Spacing.xs)
+                .frame(maxWidth: .infinity)
+                .background(alignment: .bottom) {
+                    LinearGradient(colors: [Theme.shopBackground.opacity(0), Theme.shopBackground], startPoint: .top, endPoint: .bottom)
+                        .ignoresSafeArea()
+                        .allowsHitTesting(false)
+                }
         }
         .background(ShopPattern())
         .overlay {

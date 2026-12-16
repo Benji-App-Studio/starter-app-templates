@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// One beat: the first line above the pet, the rest below, an optional note and name field.
+/// One beat: the pet on its cloud with its words under it. On the naming beat the first line is a
+/// heading above the pet ("OH! YOU SPOTTED ME"), then the question, the aside and the field.
 struct StoryBeatView: View {
     let beat: StoryBeat
     let name: String
@@ -11,19 +12,22 @@ struct StoryBeatView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.lg) {
-                if let first = lines.first {
-                    line(first)
+                ForEach(Array(above.enumerated()), id: \.offset) { _, text in
+                    line(text)
                 }
                 StoryArt(art: beat.art, pose: beat.pose, skin: skin)
-                ForEach(Array(lines.dropFirst().enumerated()), id: \.offset) { _, text in
-                    line(text)
+                VStack(spacing: Theme.Spacing.lg) {
+                    ForEach(Array(below.enumerated()), id: \.offset) { _, text in
+                        line(text)
+                    }
                 }
                 if let note = beat.note {
                     Text(note)
-                        .font(Theme.Typeface.caption)
+                        .font(Theme.Typeface.aside)
                         .foregroundStyle(Theme.onSkySecondary)
                         .multilineTextAlignment(.center)
-                        .padding(.horizontal, Theme.Spacing.lg)
+                        .padding(.horizontal, Theme.Spacing.xl)
+                        .padding(.top, Theme.Spacing.xs)
                 }
                 if beat.asksName {
                     NameField(text: $nameText, focused: nameFocused)
@@ -42,11 +46,17 @@ struct StoryBeatView: View {
         beat.lines.map { RoomCopy.fill($0, name: name) }
     }
 
+    private var above: [String] { beat.asksName ? Array(lines.prefix(1)) : [] }
+    private var below: [String] { beat.asksName ? Array(lines.dropFirst()) : lines }
+
     private func line(_ text: String) -> some View {
         Text(text)
             .font(Theme.Typeface.speech)
+            .tracking(Theme.Typeface.tracking)
+            .lineSpacing(Theme.Spacing.xxs)
             .foregroundStyle(Theme.onSky)
             .multilineTextAlignment(.center)
+            .frame(maxWidth: Theme.Size.storyLine)
             .fixedSize(horizontal: false, vertical: true)
     }
 }

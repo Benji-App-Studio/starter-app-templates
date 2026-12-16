@@ -20,10 +20,10 @@ struct RunningBar: View {
                             .contentTransition(.numericText(countsDown: true))
                             .animation(reduceMotion ? nil : Motion.quick, value: left)
                     }
-                    .buttonStyle(.ink(.cream, fullWidth: false))
+                    .buttonStyle(.compact(.coral))
                 } else {
                     Button(session.phase == .focus ? "STOP BAKING" : "END BREAK", action: onStop)
-                        .buttonStyle(.ink(.coral, fullWidth: false))
+                        .buttonStyle(.compact(.coral))
                 }
             }
         }
