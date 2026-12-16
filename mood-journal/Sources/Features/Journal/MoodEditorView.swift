@@ -12,7 +12,7 @@ struct MoodEditorView: View {
     let checkIn: CheckIn?
 
     @State private var date = Date.now
-    @State private var level = 2.0
+    @State private var level = 2
     @State private var note = ""
     @State private var feelings: [String] = []
     @State private var activities: [String] = []
@@ -22,9 +22,10 @@ struct MoodEditorView: View {
     @State private var picksDate = false
     @State private var picksFeelings = false
     @State private var picksActivities = false
+    @State private var editsFeelings = false
 
     var body: some View {
-        let mood = Mood(clamping: Int(level.rounded()))
+        let mood = Mood(clamping: level)
         VStack(spacing: 0) {
             HStack {
                 CircleIconButton(symbol: "xmark", label: "Close") { dismiss() }
@@ -32,60 +33,41 @@ struct MoodEditorView: View {
                 Button { picksDate = true } label: {
                     Label(dateLabel, systemImage: "chevron.down")
                         .labelStyle(TrailingIconLabel())
-                        .font(Theme.Typeface.label)
+                        .font(Theme.Typeface.captionBold)
                         .foregroundStyle(Theme.ink)
                         .padding(.horizontal, Theme.Spacing.md)
-                        .frame(minHeight: Theme.Size.tapTarget - 4)
+                        .frame(minHeight: Theme.Size.tapTarget - 8)
                         .background(Theme.card, in: .capsule)
+                        .shadow(color: Theme.shadow, radius: 6, y: 2)
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityLabel("Date, \(dateLabel)")
-                Spacer()
-                Color.clear.frame(width: Theme.Size.tapTarget, height: 1)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.xs)
             ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    moodPicker(mood)
-                    section("Your note") {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                    block("Your note") {
                         TextField("Add a note...", text: $note, axis: .vertical)
                             .font(Theme.Typeface.body)
-                            .lineLimit(3...8)
-                            .card(padding: Theme.Spacing.md, radius: Theme.Radius.control)
+                            .foregroundStyle(Theme.ink)
+                            .lineLimit(4...10)
                     }
-                    section("Which words can describe your feelings?", add: { picksFeelings = true }) {
-                        if !feelings.isEmpty {
-                            FlowLayout(spacing: Theme.Spacing.xs) {
-                                ForEach(feelings, id: \.self) { word in
-                                    Chip(title: word, isOn: true) { feelings.removeAll { $0 == word } }
-                                }
-                            }
-                        }
-                    }
-                    section("What have you been up to?", add: { picksActivities = true }) {
-                        if !activities.isEmpty {
-                            FlowLayout(spacing: Theme.Spacing.xs) {
-                                ForEach(activities.compactMap(Activity.named), id: \.id) { activity in
-                                    Label(activity.title, systemImage: activity.symbol)
-                                        .font(Theme.Typeface.subheadline)
-                                        .foregroundStyle(Theme.Tint.skyInk)
-                                        .padding(.horizontal, Theme.Spacing.sm)
-                                        .frame(minHeight: Theme.Size.tapTarget - 8)
-                                        .background(Theme.Tint.sky, in: .capsule)
-                                }
-                            }
-                        }
-                    }
-                    photoSection
+                    block("Mood") { moodCard(mood) }
+                    block("Feelings") { feelingsCard }
+                    block("Activities") { activitiesCard }
+                    block("Photo") { photoCard }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.md)
                 .padding(.bottom, Theme.Spacing.lg)
             }
             .scrollDismissesKeyboard(.interactively)
-            PrimaryButton(title: "Save card", action: save)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.md)
+            .safeAreaInset(edge: .bottom) {
+                PrimaryButton(title: "Save card", action: save)
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.bottom, Theme.Spacing.md)
+            }
         }
         .paperBackground()
         .photosPicker(isPresented: $picksPhoto, selection: $photoItem, matching: .images)
@@ -96,11 +78,17 @@ struct MoodEditorView: View {
         .sheet(isPresented: $picksDate) {
             DateSheet(date: $date)
         }
-        .sheet(isPresented: $picksFeelings) {
-            FeelingsSheet(selected: $feelings).toastHost()
+        .fullScreenCover(isPresented: $editsFeelings, onDismiss: { picksFeelings = true }) {
+            NavigationStack { FeelingsEditView() }.toastHost()
         }
-        .sheet(isPresented: $picksActivities) {
-            ActivitiesSheet(selected: $activities)
+        .floatingCard(isPresented: $picksFeelings) {
+            FeelingsCard(selected: $feelings, edit: {
+                picksFeelings = false
+                editsFeelings = true
+            }, close: { picksFeelings = false })
+        }
+        .floatingCard(isPresented: $picksActivities) {
+            ActivitiesCard(selected: $activities) { picksActivities = false }
         }
     }
 
@@ -110,97 +98,137 @@ struct MoodEditorView: View {
         return "\(date.formatted(.dateTime.day().month(.abbreviated))), \(time)"
     }
 
-    private func moodPicker(_ mood: Mood) -> some View {
-        VStack(spacing: Theme.Spacing.sm) {
+    /// A light label over one part of the card, as in the reference app.
+    private func block<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            Text(title)
+                .font(Theme.Typeface.label)
+                .foregroundStyle(Theme.secondary.opacity(0.75))
+                .accessibilityAddTraits(.isHeader)
+            content()
+        }
+    }
+
+    private func moodCard(_ mood: Mood) -> some View {
+        VStack(spacing: Theme.Spacing.xxs) {
             Image(mood.image)
                 .resizable()
                 .scaledToFit()
-                .frame(width: Theme.Size.moodFace, height: Theme.Size.moodFace)
-                .contentTransition(.opacity)
+                .frame(width: Theme.Size.moodFaceSmall, height: Theme.Size.moodFaceSmall)
                 .id(mood)
                 .transition(.opacity.combined(with: .scale(scale: 0.9)))
                 .accessibilityHidden(true)
-            Text(mood.word)
-                .font(Theme.Typeface.title)
-                .foregroundStyle(Theme.ink)
-                .contentTransition(.opacity)
-            Slider(value: $level, in: 0...4, step: 1)
-                .tint(mood.color)
-                .accessibilityLabel("Mood")
-                .accessibilityValue(mood.word)
-            HStack {
+            HStack(alignment: .firstTextBaseline) {
                 Text(MoodConfig.lowEnd)
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
+                Spacer()
+                Text(mood.word)
+                    .font(Theme.Typeface.heading)
+                    .foregroundStyle(mood.color)
+                    .contentTransition(.opacity)
                 Spacer()
                 Text(MoodConfig.highEnd)
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
             }
-            .font(Theme.Typeface.caption)
-            .foregroundStyle(Theme.secondary)
+            .accessibilityHidden(true)
+            StopSlider(value: $level, stops: Mood.allCases.count, tint: mood.color, label: "Mood", valueText: mood.word)
         }
         .frame(maxWidth: .infinity)
-        .card(padding: Theme.Spacing.lg)
+        .card(padding: Theme.Spacing.md)
         .animation(Motion.quick, value: mood)
         .sensoryFeedback(.selection, trigger: mood)
     }
 
-    @ViewBuilder
-    private var photoSection: some View {
-        section("What photo recaptures the atmosphere of the day?") {
-            if let photo, let image = UIImage(data: photo) {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 200)
-                    .clipShape(.rect(cornerRadius: Theme.Radius.control))
-                    .overlay(alignment: .topTrailing) {
-                        CircleIconButton(symbol: "trash", label: "Remove photo", tint: Theme.danger) {
-                            self.photo = nil
-                            photoItem = nil
-                        }
-                        .padding(Theme.Spacing.xs)
-                    }
-            } else {
-                Button { picksPhoto = true } label: {
-                    Label("Add photo", systemImage: "photo.badge.plus")
-                        .font(Theme.Typeface.label)
-                        .foregroundStyle(Theme.accent)
-                        .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButton)
-                        .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.control))
-                }
-                .buttonStyle(PressStyle())
+    private var feelingsCard: some View {
+        row(question: "Which words can describe your feelings?", isEmpty: feelings.isEmpty,
+            add: AddCircleButton(label: "Add feelings") { picksFeelings = true }) {
+            ForEach(feelings, id: \.self) { word in
+                Chip(title: word, isOn: true) { feelings.removeAll { $0 == word } }
+                    .accessibilityHint("Removes this feeling")
             }
         }
     }
 
-    private func section<Content: View>(_ title: String, add: (() -> Void)? = nil,
-                                        @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            HStack {
-                Text(title)
-                    .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
-                Spacer()
-                if let add {
-                    Button(action: add) {
-                        Image(systemName: "plus")
-                            .font(.system(.callout, weight: .bold))
-                            .foregroundStyle(Theme.onAccent)
+    private var activitiesCard: some View {
+        row(question: "What have you been up to?", isEmpty: activities.isEmpty,
+            add: AddCircleButton(label: "Add activities") { picksActivities = true }) {
+            ForEach(activities.compactMap(Activity.named), id: \.id) { activity in
+                VStack(spacing: Theme.Spacing.xxs) {
+                    ActivityBadge(activity: activity, size: Theme.Size.activity)
+                    Text(activity.title)
+                        .font(Theme.Typeface.tiny)
+                        .foregroundStyle(Theme.secondary)
+                        .lineLimit(1)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+
+    /// A white card holding either the question and a "+", or the picked items in one sideways row
+    /// with the "+" floating at its end.
+    private func row<Items: View>(question: String, isEmpty: Bool, add: AddCircleButton,
+                                  @ViewBuilder items: () -> Items) -> some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            if isEmpty {
+                Text(question)
+                    .font(Theme.Typeface.label)
+                    .foregroundStyle(Theme.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                ScrollView(.horizontal) {
+                    HStack(spacing: Theme.Spacing.xs) { items() }
+                        .padding(.vertical, Theme.Spacing.xxs)
+                }
+                .scrollIndicators(.hidden)
+                .scrollClipDisabled()
+            }
+            add
+        }
+        .card(padding: Theme.Spacing.md)
+        .clipShape(.rect(cornerRadius: Theme.Radius.card))
+    }
+
+    @ViewBuilder
+    private var photoCard: some View {
+        if let photo, let image = UIImage(data: photo) {
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFill()
+                .frame(maxWidth: .infinity)
+                .frame(height: Theme.Size.photo)
+                .clipShape(.rect(cornerRadius: Theme.Radius.card))
+                .overlay(alignment: .topTrailing) {
+                    Menu {
+                        Button("Choose another photo", systemImage: "photo") { picksPhoto = true }
+                        Button("Remove photo", systemImage: "trash", role: .destructive) {
+                            self.photo = nil
+                            photoItem = nil
+                        }
+                    } label: {
+                        Image(systemName: "pencil")
+                            .font(.system(.footnote, weight: .bold))
+                            .foregroundStyle(Theme.ink)
                             .frame(width: Theme.Size.smallIcon, height: Theme.Size.smallIcon)
-                            .background(Theme.accent, in: .circle)
+                            .background(Theme.card, in: .circle)
                             .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                     }
-                    .buttonStyle(PressStyle())
-                    .accessibilityLabel("Add to \(title)")
+                    .accessibilityLabel("Change photo")
+                    .padding(Theme.Spacing.xxs)
                 }
-            }
-            content()
+                .accessibilityLabel("Photo of the day")
+        } else {
+            row(question: "What photo recaptures the atmosphere of the day?", isEmpty: true,
+                add: AddCircleButton(label: "Add photo") { picksPhoto = true }) { EmptyView() }
         }
     }
 
     private func load() {
         guard let checkIn else { return }
         date = checkIn.date
-        level = Double(checkIn.mood)
+        level = checkIn.mood
         note = checkIn.note
         feelings = checkIn.feelings
         activities = checkIn.activities
@@ -208,7 +236,7 @@ struct MoodEditorView: View {
     }
 
     private func save() {
-        let mood = Mood(clamping: Int(level.rounded()))
+        let mood = Mood(clamping: level)
         let text = note.trimmingCharacters(in: .whitespacesAndNewlines)
         if let checkIn {
             checkIn.date = date

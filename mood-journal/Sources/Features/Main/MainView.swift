@@ -35,16 +35,17 @@ struct MainView: View {
             PaywallView { model.presentsPaywall = false }
                 .toastHost()
         }
-        .alert(ReminderConfig.trialPromptTitle, isPresented: $asksTrialReminder) {
-            Button("Remind Me") { remindTrial() }
-            Button("No, thanks", role: .cancel) { model.trialReminderAsked = true }
-        } message: {
-            Text(ReminderConfig.trialPromptBody)
+        .dialogCover(isPresented: $asksTrialReminder) { close in
+            RingDialog(symbol: "bell.fill", ring: [Theme.plum, Theme.Tint.roseInk, Theme.Tint.skyInk],
+                       title: ReminderConfig.trialPromptTitle, message: ReminderConfig.trialPromptBody,
+                       primary: "Remind Me", secondary: "No, thanks",
+                       onPrimary: { close(); remindTrial() },
+                       onSecondary: { close(); model.trialReminderAsked = true })
         }
-        .alert(ReminderConfig.trialEnabledTitle, isPresented: $trialReminderSet) {
-            Button("Ok", role: .cancel) {}
-        } message: {
-            Text(ReminderConfig.trialEnabledBody)
+        .dialogCover(isPresented: $trialReminderSet) { close in
+            RingDialog(symbol: "checkmark", ring: [Theme.success, Theme.Tint.sageInk.opacity(0.6)],
+                       title: ReminderConfig.trialEnabledTitle, message: ReminderConfig.trialEnabledBody,
+                       primary: "Ok", onPrimary: close)
         }
         .noticeAlert($notice)
         .task {

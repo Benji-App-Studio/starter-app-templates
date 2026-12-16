@@ -18,23 +18,25 @@ struct HomeView: View {
 
     var body: some View {
         let streak = Streak(days: StreakSource.days(checkIns: checkIns, journals: journals, logs: logs, tests: records))
-        let today = RoutineDay(day: .now, tasks: tasks, logs: logs, checkIns: checkIns, journals: journals, records: records)
         let completed = Set(records.filter(\.isComplete).map(\.testID))
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                     header(streak: streak)
-                    RoutineCard(today: today, activeDays: streak.activeDays, run: run, addTask: { addsTask = true },
-                                openDay: { path.append(.routine($0)) })
-                        .padding(.horizontal, Theme.Spacing.gutter)
+                        .padding(.bottom, -Theme.Spacing.section)
+                    RoutineCard(routine: { RoutineDay(day: $0, tasks: tasks, logs: logs, checkIns: checkIns,
+                                                      journals: journals, records: records) },
+                                run: run, addTask: { addsTask = true }, openDay: { path.append(.routine($0)) })
                     if !model.routineTipSeen {
                         RoutineTip { model.routineTipSeen = true }
                             .padding(.horizontal, Theme.Spacing.gutter)
                             .transition(.opacity)
                     }
-                    TestShelf(title: "Test Results", tests: TestCatalog.tests, completed: completed, open: model.open)
-                    TestShelf(title: "Uplifting Quizzes", tests: TestCatalog.quizzes, completed: completed,
-                              showsSummary: false, open: model.open)
+                    TestShelf(title: "Test Results", symbol: "rosette", color: Theme.Tint.skyInk, style: .tile,
+                              tests: TestCatalog.tests, completed: completed, open: model.open)
+                    TestShelf(title: "Uplifting Quizzes", symbol: "sparkles", color: Theme.Tint.roseInk, style: .quiz,
+                              tests: TestCatalog.quizzes, completed: completed, open: model.open)
+                    BreatheCard { sheet = .breathing(nil) }
                     CheckInCard()
                         .padding(.horizontal, Theme.Spacing.gutter)
                     AffirmationCard()
@@ -62,11 +64,13 @@ struct HomeView: View {
     private func header(streak: Streak) -> some View {
         HStack {
             Button { path.append(.inbox) } label: {
-                Image(systemName: inbox.isEmpty ? "bell" : "bell.badge")
-                    .font(.system(.body, weight: .semibold))
-                    .foregroundStyle(Theme.ink, Theme.accent)
-                    .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                    .background(Theme.card, in: .circle)
+                Image(systemName: inbox.isEmpty ? "bell.fill" : "bell.badge.fill")
+                    .font(.system(.callout, weight: .semibold))
+                    .foregroundStyle(Theme.accent)
+                    .frame(width: Theme.Size.headerPill.width, height: Theme.Size.headerPill.height)
+                    .background(Theme.accent.opacity(0.12), in: .rect(cornerRadius: Theme.Radius.small))
+                    .frame(minHeight: Theme.Size.tapTarget)
+                    .contentShape(.rect)
             }
             .buttonStyle(PressStyle())
             .accessibilityLabel(inbox.isEmpty ? "Notifications" : "Notifications, \(inbox.count) new")
@@ -76,12 +80,16 @@ struct HomeView: View {
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
-            Label("\(streak.current)", systemImage: "flame.fill")
+            HStack(spacing: Theme.Spacing.xxs) {
+                Image(systemName: "flame.fill")
+                    .foregroundStyle(streak.isActive(.now) ? Theme.flame : Theme.secondary.opacity(0.6))
+                Text("\(streak.current)")
+                    .foregroundStyle(Theme.ink)
+            }
                 .font(Theme.Typeface.label)
-                .foregroundStyle(streak.isActive(.now) ? Theme.flame : Theme.secondary)
-                .padding(.horizontal, Theme.Spacing.sm)
-                .frame(minHeight: Theme.Size.tapTarget - 8)
-                .background(Theme.card, in: .capsule)
+                .frame(minWidth: Theme.Size.headerPill.width, minHeight: Theme.Size.headerPill.height)
+                .padding(.horizontal, Theme.Spacing.xxs)
+                .background(Theme.fill, in: .rect(cornerRadius: Theme.Radius.small))
                 .contentTransition(.numericText())
                 .accessibilityLabel("\(streak.current) day streak")
         }

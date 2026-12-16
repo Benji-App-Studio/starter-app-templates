@@ -6,16 +6,17 @@ struct RoutineTip: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-            Image("pip-wave")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 64)
+            Image(systemName: "list.clipboard.fill")
+                .font(.system(size: 30))
+                .foregroundStyle(Theme.flame)
+                .frame(width: Theme.Size.icon)
+                .padding(.top, Theme.Spacing.xxs)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text("Routines Help You Grow")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
-                Text("Your routine plan helps you reconnect with yourself daily. Tap a task to start it.")
+                Text("Get your tailored routine plan to reconnect with yourself daily.")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -29,6 +30,7 @@ struct RoutineTip: View {
             }
             .accessibilityLabel("Close tip")
         }
-        .card(padding: Theme.Spacing.sm, fill: Theme.Tint.sun)
+        .card(padding: Theme.Spacing.sm)
+        .shadow(color: Theme.plum.opacity(0.12), radius: 18, y: 6)
     }
 }

@@ -6,6 +6,8 @@ struct PrimaryButton: View {
     var isLoading = false
     var isEnabled = true
     var color: Color = Theme.accent
+    /// A lighter capsule a little larger all round, as on the onboarding and paywall buttons.
+    var halo = false
     let action: () -> Void
 
     var body: some View {
@@ -27,6 +29,8 @@ struct PrimaryButton: View {
             .foregroundStyle(Theme.onAccent)
             .background(color, in: .capsule)
             .opacity(isEnabled ? 1 : Theme.Opacity.disabled)
+            .padding(halo ? Theme.Spacing.xs - 2 : 0)
+            .background(halo ? color.opacity(0.16) : .clear, in: .capsule)
             .contentShape(.capsule)
         }
         .buttonStyle(PressStyle())

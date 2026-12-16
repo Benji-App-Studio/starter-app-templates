@@ -28,47 +28,40 @@ struct RoutineView: View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    WeekStrip(selected: day, activeDays: active) { day = DayMath.start($0) }
-                    Text(routine.left == 1 ? "1 task left" : "\(routine.left) tasks left")
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.secondary)
+                    WeekStrip(selected: day, activeDays: active, progress: { date in
+                        RoutineDay(day: date, tasks: tasks, logs: logs, checkIns: checkIns, journals: journals,
+                                   records: records).progress
+                    }) { day = DayMath.start($0) }
+                    Label(leftText(routine), systemImage: "scope")
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(Theme.ink)
                         .contentTransition(.numericText())
+                        .padding(.top, Theme.Spacing.xs)
                 }
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets(top: 0, leading: Theme.Spacing.gutter, bottom: 0, trailing: Theme.Spacing.gutter))
             }
             Section {
-                if routine.entries.isEmpty {
-                    Text("Nothing planned for this day.")
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.secondary)
-                        .listRowBackground(Color.clear)
-                }
                 ForEach(routine.entries) { entry in
-                    Button { run(entry) } label: { TaskRow(entry: entry) }
+                    Button { run(entry) } label: { TaskRow(entry: entry, isFuture: day > DayMath.start(.now)) }
                         .buttonStyle(PressStyle())
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
                         .listRowInsets(EdgeInsets(top: Theme.Spacing.xxs, leading: Theme.Spacing.gutter,
                                                   bottom: Theme.Spacing.xxs, trailing: Theme.Spacing.gutter))
+                        .disabled(day > DayMath.start(.now))
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            Button("Delete", systemImage: "trash", role: .destructive) { deleting = entry.task }
+                            Button("Delete", systemImage: "trash.fill", role: .destructive) { deleting = entry.task }
                             Button("Edit", systemImage: "pencil") { editing = entry.task }
-                                .tint(Theme.plum)
-                            Button(entry.skipped ? "Unskip" : "Skip", systemImage: "forward.fill") { skip(entry) }
-                                .tint(Theme.gold)
+                                .tint(Theme.secondary)
+                            Button(entry.skipped ? "Unskip" : "Skip", systemImage: "forward.end.fill") { skip(entry) }
+                                .tint(Theme.secondary.opacity(0.7))
                         }
                 }
             }
             Section {
-                Button { addsTask = true } label: {
-                    Label("Add Task", systemImage: "plus")
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.accent)
-                        .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButton)
-                        .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.control))
-                }
-                .buttonStyle(PressStyle())
+                AddTaskRow { addsTask = true }
+                .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets(top: 0, leading: Theme.Spacing.gutter, bottom: 0, trailing: Theme.Spacing.gutter))
             }
@@ -88,15 +81,10 @@ struct RoutineView: View {
         .sheet(isPresented: $addsTask) {
             AddTaskView().toastHost()
         }
-        .confirmationDialog("Delete this task?", isPresented: deleteBinding, titleVisibility: .visible, presenting: deleting) { task in
-            Button("Delete", role: .destructive) {
-                RoutineLogger.delete(task, in: context)
-                toasts.show("Routine updated")
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: { _ in
-            Text("It'll be removed from your routine, but your past progress stays saved.")
-        }
+        .centeredDialog(isPresented: deleteBinding, title: "Delete this task?",
+                        message: "It'll be removed from your routine, but your past progress stays saved.",
+                        actions: [DialogAction(title: "Cancel", role: .cancel),
+                                  DialogAction(title: "Delete", role: .destructive) { deleteTask() }])
     }
 
     private var title: String {
@@ -104,8 +92,24 @@ struct RoutineView: View {
         return DayMath.isSameDay(day, .now) ? "Today, \(date)" : date
     }
 
+    private func leftText(_ routine: RoutineDay) -> String {
+        let isToday = DayMath.isSameDay(day, .now)
+        if day > DayMath.start(.now) {
+            return routine.entries.count == 1 ? "1 task planned" : "\(routine.entries.count) tasks planned"
+        }
+        if !routine.entries.isEmpty && routine.left == 0 { return isToday ? "All done for today" : "All done" }
+        let suffix = isToday ? " today" : ""
+        return routine.left == 1 ? "1 task left\(suffix)" : "\(routine.left) tasks left\(suffix)"
+    }
+
     private var deleteBinding: Binding<Bool> {
         Binding { deleting != nil } set: { if !$0 { deleting = nil } }
+    }
+
+    private func deleteTask() {
+        guard let deleting else { return }
+        RoutineLogger.delete(deleting, in: context)
+        toasts.show("Routine updated")
     }
 
     private func run(_ entry: RoutineEntry) {

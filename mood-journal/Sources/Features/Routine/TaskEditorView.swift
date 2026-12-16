@@ -121,11 +121,10 @@ struct TaskEditorView: View {
                         .disabled(!canSave)
                 }
             }
-            .confirmationDialog("Delete this task?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                Button("Delete", role: .destructive, action: delete)
-            } message: {
-                Text("It'll be removed from your routine, but your past progress stays saved.")
-            }
+            .centeredDialog(isPresented: $confirmsDelete, title: "Delete this task?",
+                            message: "It'll be removed from your routine, but your past progress stays saved.",
+                            actions: [DialogAction(title: "Cancel", role: .cancel),
+                                      DialogAction(title: "Delete", role: .destructive, action: delete)])
             .onAppear(perform: load)
         }
     }

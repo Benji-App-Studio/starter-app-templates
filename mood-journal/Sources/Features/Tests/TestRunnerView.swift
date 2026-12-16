@@ -35,66 +35,100 @@ struct TestRunnerView: View {
     private var questionPage: some View {
         let question = test.questions[index]
         let answer = record.answers.indices.contains(index) ? record.answers[index] : -1
-        return VStack(spacing: Theme.Spacing.lg) {
+        return VStack(spacing: 0) {
             HStack(spacing: Theme.Spacing.sm) {
-                CircleIconButton(symbol: "flag", label: "Report a problem with this question") { reports = true }
-                ProgressView(value: Double(record.answeredCount), total: Double(test.questions.count))
-                    .tint(Theme.accent)
+                squareButton("flag", label: "Report a problem with this question") { reports = true }
+                ProgressTrack(value: Double(record.answeredCount) / Double(max(test.questions.count, 1)))
                     .animation(Motion.quick, value: record.answeredCount)
-                CircleIconButton(symbol: "xmark", label: "Stop test") { confirmsStop = true }
+                squareButton("xmark", label: "Stop test") { confirmsStop = true }
             }
-            Text("\(index + 1) of \(test.questions.count)")
-                .font(Theme.Typeface.captionBold)
-                .foregroundStyle(Theme.secondary)
-                .monospacedDigit()
-            if index >= test.questions.count * 2 / 3 && index < test.questions.count - 1 && test.questions.count > 5 {
-                Label("You're one step closer, don't stop", systemImage: "sparkles")
-                    .font(Theme.Typeface.captionBold)
-                    .foregroundStyle(Theme.Tint.sunInk)
-                    .padding(.horizontal, Theme.Spacing.md)
-                    .padding(.vertical, Theme.Spacing.xs)
-                    .background(Theme.Tint.sun, in: .capsule)
-                    .transition(.opacity)
-            }
-            Spacer(minLength: 0)
-            VStack(spacing: Theme.Spacing.xl) {
+            VStack(spacing: Theme.Spacing.lg) {
                 Text(question.text)
-                    .font(Theme.Typeface.statement)
+                    .font(.system(.title2, weight: .bold))
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
+                if index >= test.questions.count * 2 / 3 && index < test.questions.count - 1 && test.questions.count > 5 {
+                    Text("You're one step closer — don't stop")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.plum)
+                        .frame(maxWidth: .infinity, minHeight: 26)
+                        .background(Theme.Tint.sky, in: .capsule)
+                        .transition(.opacity)
+                }
                 switch test.style {
-                case .likert: LikertRow(selected: answer, choose: choose)
+                case .likert:
+                    LikertRow(selected: answer, choose: choose)
+                        .padding(.top, Theme.Spacing.section)
                 case .choice: ChoiceList(options: question.options, selected: answer, choose: choose)
                 }
             }
+            .padding(.top, Theme.Spacing.page + Theme.Spacing.xl)
             .id(index)
             .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-            Spacer(minLength: 0)
+            Spacer(minLength: Theme.Spacing.md)
             HStack {
-                CircleIconButton(symbol: "chevron.left", label: "Previous question") { index -= 1 }
-                    .disabled(index == 0)
-                    .opacity(index == 0 ? Theme.Opacity.disabled : 1)
-                Spacer()
-                if answer >= 0 && index + 1 < test.questions.count {
-                    CircleIconButton(symbol: "chevron.right", label: "Next question") { index += 1 }
+                if index > 0 {
+                    Button { index -= 1 } label: {
+                        Image(systemName: "chevron.left")
+                            .font(.system(.title3, weight: .semibold))
+                            .foregroundStyle(Theme.ink)
+                            .frame(width: Theme.Size.backCircle, height: Theme.Size.backCircle)
+                            .background(Theme.card, in: .circle)
+                            .shadow(color: Theme.shadow, radius: 8, y: 3)
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityLabel("Previous question")
+                    .transition(.opacity.combined(with: .scale))
                 }
+                Spacer()
             }
+            .frame(height: Theme.Size.backCircle)
         }
         .padding(Theme.Spacing.gutter)
+        .background { decor }
         .paperBackground()
         .animation(Motion.respecting(reduceMotion, Motion.step), value: index)
         .sensoryFeedback(.selection, trigger: record.answeredCount)
-        .confirmationDialog("Are you sure?", isPresented: $confirmsStop, titleVisibility: .visible) {
-            Button("Yes, stop", role: .destructive) { dismiss() }
-            Button("No", role: .cancel) {}
-        } message: {
-            Text("You want to stop this test? Your answers so far are saved.")
-        }
+        .centeredDialog(isPresented: $confirmsStop, title: "Are you sure?",
+                        message: "You want to stop this test?",
+                        actions: [DialogAction(title: "No", role: .cancel),
+                                  DialogAction(title: "Yes") { dismiss() }])
         .sheet(isPresented: $reports) {
             ReportSheet(test: test, question: question.text)
         }
+    }
+
+    /// Large pale shapes behind the question, as soft as the paper.
+    private var decor: some View {
+        ZStack {
+            Circle()
+                .fill(Theme.Tint.sky.opacity(0.6))
+                .frame(width: 260, height: 260)
+                .offset(x: -150, y: -260)
+            RoundedRectangle(cornerRadius: 60)
+                .fill(Theme.plumTint.opacity(0.6))
+                .frame(width: 240, height: 240)
+                .rotationEffect(.degrees(28))
+                .offset(x: 170, y: 300)
+        }
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
+    }
+
+    private func squareButton(_ symbol: String, label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(.callout, weight: .semibold))
+                .foregroundStyle(Theme.ink)
+                .frame(width: Theme.Size.headerButton, height: Theme.Size.headerButton)
+                .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.small))
+                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel(label)
     }
 
     private func choose(_ option: Int) {

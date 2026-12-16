@@ -19,23 +19,19 @@ struct ProfileStep: View {
                 AvatarView(photo: profile.photo, name: trimmed)
                     .overlay(alignment: .bottomTrailing) {
                         Image(systemName: "plus")
-                            .font(.system(.callout, weight: .bold))
-                            .foregroundStyle(Theme.onAccent)
-                            .frame(width: Theme.Size.smallIcon, height: Theme.Size.smallIcon)
-                            .background(Theme.accent, in: .circle)
+                            .font(.system(.caption, weight: .bold))
+                            .foregroundStyle(Theme.onPlum)
+                            .frame(width: Theme.Size.avatarBadge, height: Theme.Size.avatarBadge)
+                            .background(Theme.plum, in: .circle)
                             .overlay(Circle().stroke(Theme.paper, lineWidth: 3))
                     }
             }
             .buttonStyle(PressStyle())
             .accessibilityLabel(profile.photo == nil ? "Add a photo" : "Change photo")
-            TextField(OnboardingConfig.namePlaceholder, text: $name)
-                .font(Theme.Typeface.body)
+            FilledField(symbol: "person.fill", placeholder: OnboardingConfig.namePlaceholder, text: $name)
                 .textContentType(.givenName)
                 .submitLabel(.done)
                 .focused($nameFocused)
-                .padding(Theme.Spacing.md)
-                .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.control))
-                .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control).stroke(nameFocused ? Theme.accent : Theme.hairline))
                 .onSubmit { if !trimmed.isEmpty { save() } }
         }
         .photosPicker(isPresented: $picksPhoto, selection: $pickedItem, matching: .images)

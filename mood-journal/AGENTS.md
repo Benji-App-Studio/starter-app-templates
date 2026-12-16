@@ -33,6 +33,8 @@ Do not boot simulators from scripts. The owner runs the app.
 - Routine completion is derived in `Data/RoutineDay.swift`: mood, journaling and test tasks count the
   real entries of that day; only breathing and check-off tasks write `RoutineLog` (via `RoutineLogger`).
 - Toasts go through `ToastCenter.show`; apply `.toastHost()` to every sheet root so they show above it.
+- Confirmations use `.centeredDialog` (or `.dialogCover` with `RingDialog` for the trial prompts), not
+  `confirmationDialog` or `.alert`. Pickers that float over a dim use `.floatingCard`.
 - Anything that leaves the app goes to Mail (`MailLink`) or the share sheet, and says so when Mail
   isn't set up. Do not add "sent" messages for things the app cannot send.
 - `DataReset.eraseEverything` must clear every store you add (SwiftData, files, Keychain, defaults,

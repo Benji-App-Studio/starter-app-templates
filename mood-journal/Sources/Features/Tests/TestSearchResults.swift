@@ -9,7 +9,7 @@ struct TestSearchResults: View {
 
     var body: some View {
         let needle = query.trimmingCharacters(in: .whitespaces).lowercased()
-        let results = TestCatalog.all.filter { test in
+        let results = needle.isEmpty ? [] : TestCatalog.all.filter { test in
             ([test.title, test.summary] + test.tags).contains { $0.lowercased().contains(needle) }
         }
         VStack(spacing: Theme.Spacing.sm) {
@@ -29,7 +29,7 @@ struct TestSearchResults: View {
                                 .font(Theme.Typeface.headline)
                                 .foregroundStyle(Theme.ink)
                             HStack(spacing: Theme.Spacing.xxs) {
-                                TagPill(text: "\(test.minutes) min", symbol: "clock")
+                                TagPill(text: "\(test.minutes) min")
                                 TagPill(text: "\(test.questions.count) questions")
                             }
                         }

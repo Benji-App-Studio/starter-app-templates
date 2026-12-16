@@ -13,10 +13,11 @@ struct ProfileView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: Theme.Spacing.lg) {
-                    VStack(spacing: Theme.Spacing.sm) {
+                    VStack(spacing: Theme.Spacing.xs) {
                         AvatarView(photo: profile.photo, name: model.profileName)
                         Text(model.displayName)
-                            .font(Theme.Typeface.title)
+                            .font(Theme.Typeface.heading)
+                            .padding(.top, Theme.Spacing.xxs)
                             .foregroundStyle(Theme.ink)
                         if let age = model.ageRange {
                             Text("Age \(age)")
@@ -24,12 +25,15 @@ struct ProfileView: View {
                                 .foregroundStyle(Theme.secondary)
                         }
                         Button { edits = true } label: {
-                            Text("Edit profile")
-                                .font(Theme.Typeface.label)
-                                .foregroundStyle(Theme.ink)
-                                .padding(.horizontal, Theme.Spacing.lg)
-                                .frame(minHeight: Theme.Size.tapTarget - 4)
-                                .background(Theme.card, in: .capsule)
+                            VStack(spacing: 2) {
+                                Image(systemName: "pencil")
+                                    .font(.system(.subheadline, weight: .semibold))
+                                Text("Edit profile")
+                                    .font(Theme.Typeface.tiny.weight(.medium))
+                            }
+                            .foregroundStyle(Theme.ink)
+                            .frame(width: Theme.Size.editButton.width, height: Theme.Size.editButton.height)
+                            .background(Theme.fill, in: .rect(cornerRadius: Theme.Radius.small + 2))
                         }
                         .buttonStyle(PressStyle())
                     }
@@ -83,9 +87,10 @@ struct ProfileView: View {
             .navigationTitle("Profile")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .primaryAction) {
+                ToolbarItem(placement: .topBarLeading) {
                     NavigationLink { SettingsView() } label: {
-                        Image(systemName: "gearshape")
+                        Image(systemName: "gearshape.fill")
+                            .foregroundStyle(Theme.accent)
                     }
                     .accessibilityLabel("Settings")
                 }

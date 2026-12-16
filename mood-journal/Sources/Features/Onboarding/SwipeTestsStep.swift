@@ -23,8 +23,8 @@ struct SwipeTestsStep: View {
                 ForEach(Array(tests.enumerated()).reversed(), id: \.element.id) { offset, test in
                     if offset >= index && offset <= index + 1 {
                         SwipeCard(test: test)
-                            .scaleEffect(offset == index ? 1 : 0.94)
-                            .offset(y: offset == index ? 0 : Theme.Spacing.md)
+                            .scaleEffect(offset == index ? 1 : 0.92, anchor: .top)
+                            .offset(y: offset == index ? 0 : -Theme.Spacing.xs - 2)
                             .offset(offset == index ? drag : .zero)
                             .rotationEffect(.degrees(offset == index && !reduceMotion ? Double(drag.width / 24) : 0))
                             .overlay(alignment: .top) { if offset == index { stamp } }
@@ -33,15 +33,20 @@ struct SwipeTestsStep: View {
                     }
                 }
             }
+            .frame(maxWidth: Theme.Size.swipeCard)
             .padding(.horizontal, Theme.Spacing.gutter)
-            .frame(maxHeight: .infinity)
-            HStack(spacing: Theme.Spacing.section) {
+            .padding(.top, Theme.Spacing.sm)
+            HStack(spacing: Theme.Spacing.section + Theme.Spacing.xs) {
                 thumb(liked: false)
                 thumb(liked: true)
             }
-            .padding(.bottom, Theme.Spacing.lg)
+            .padding(.top, Theme.Spacing.xs)
+            Spacer(minLength: Theme.Spacing.md)
+            ProgressDots(count: OnboardingConfig.dotCount, current: index)
+                .padding(.bottom, Theme.Spacing.lg)
         }
-        .padding(.top, Theme.Spacing.md)
+        .padding(.top, Theme.Spacing.xl)
+        .background(alignment: .bottom) { CloudFooter() }
         .sensoryFeedback(.selection, trigger: decided)
         .sensoryFeedback(.impact(weight: .light), trigger: pastThreshold) { _, new in new }
     }
@@ -79,8 +84,8 @@ struct SwipeTestsStep: View {
         Button { decide(liked: liked) } label: {
             Image(systemName: liked ? "hand.thumbsup.fill" : "hand.thumbsdown.fill")
                 .font(.system(.title2, weight: .semibold))
-                .foregroundStyle(liked ? Theme.success : Theme.danger)
-                .frame(width: 72, height: 72)
+                .foregroundStyle(liked ? Theme.success : Theme.accent)
+                .frame(width: Theme.Size.thumbButton, height: Theme.Size.thumbButton)
                 .background(Theme.card, in: .circle)
                 .shadow(color: Theme.shadow, radius: 10, y: 4)
         }
