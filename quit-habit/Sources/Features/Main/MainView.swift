@@ -4,6 +4,7 @@ import SwiftUI
 /// The app after onboarding: four tabs around a centre + button. Owns every full-screen flow and
 /// shows queued trophies and goals whenever no flow is up.
 struct MainView: View {
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(Celebrations.self) private var celebrations
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var tab: MainTab = .progress
@@ -34,13 +35,13 @@ struct MainView: View {
         .fullScreenCover(item: $router.sheet, onDismiss: showNextCelebration) { sheet in
             MainSheetView(sheet: sheet)
                 .environment(router)
-                .appColorScheme()
+                .appColorScheme(presenterScheme: colorScheme)
         }
         .background {
             Color.clear
                 .fullScreenCover(item: $celebration, onDismiss: showNextCelebration) { item in
                     CelebrationView(celebration: item, onClose: closeCelebration)
-                        .appColorScheme()
+                        .appColorScheme(presenterScheme: colorScheme)
                 }
         }
         .onChange(of: celebrations.queue) { showNextCelebration() }
