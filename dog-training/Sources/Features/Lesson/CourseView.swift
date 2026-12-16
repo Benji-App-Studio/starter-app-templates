@@ -29,9 +29,9 @@ struct CourseView: View {
             .navigationTitle(course.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
+            // The hero carries the course, so the bar shows no title over it.
+            .toolbar(removing: .title)
             .toolbar {
-                // The hero carries the course, so the bar shows no title over it.
-                ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1) }
                 ToolbarItem(placement: .topBarTrailing) { FavoriteButton(id: course.id) }
             }
             .fullScreenCover(item: $reading) { lesson in

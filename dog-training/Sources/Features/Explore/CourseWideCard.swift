@@ -39,8 +39,8 @@ struct CourseWideCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, Theme.Spacing.md)
             Mascot(pose: course.pose, size: Theme.Size.wideTileArt)
-                // Clears the heart disc in the top corner.
-                .padding(.top, Theme.Spacing.lg)
+                // Starts below the heart disc in the top corner, so it never sits on Biscuit.
+                .padding(.top, Theme.Size.heartDisc + Theme.Spacing.xs)
         }
         .padding(.leading, Theme.Spacing.md)
         .padding(.trailing, Theme.Spacing.xs)

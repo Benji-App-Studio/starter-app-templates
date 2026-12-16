@@ -5,10 +5,10 @@ import SwiftUI
 struct HelpfulPicker: View {
     @Binding var rating: Int?
 
-    private let options: [(value: Int, symbol: String, label: String)] = [
-        (-1, "hand.thumbsdown", "Not really"),
-        (0, "questionmark", "Not sure"),
-        (1, "hand.thumbsup", "Yes"),
+    private let options: [(value: Int, symbol: String, picked: String, label: String)] = [
+        (-1, "hand.thumbsdown", "hand.thumbsdown.fill", "Not really"),
+        (0, "questionmark", "questionmark", "Not sure"),
+        (1, "hand.thumbsup", "hand.thumbsup.fill", "Yes"),
     ]
 
     var body: some View {
@@ -27,7 +27,7 @@ struct HelpfulPicker: View {
                     Button {
                         rating = isPicked ? nil : option.value
                     } label: {
-                        Image(systemName: isPicked ? "\(option.symbol).fill" : option.symbol)
+                        Image(systemName: isPicked ? option.picked : option.symbol)
                             .font(.title2.weight(.semibold))
                             .foregroundStyle(isPicked ? Theme.accent : Theme.ink)
                             .contentTransition(.symbolEffect(.replace))

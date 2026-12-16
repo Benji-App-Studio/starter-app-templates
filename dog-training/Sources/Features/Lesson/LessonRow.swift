@@ -2,7 +2,7 @@ import SwiftUI
 
 /// "1. Why dogs bark · 3 min · Reading", led by a disc that says where the lesson stands: a tick
 /// when done, play on the next one, a lock or a crown otherwise. The next lesson sits on a soft
-/// accent card with faint bones; the others are plain rows on the sheet.
+/// accent card; the others are plain rows on the sheet.
 struct LessonRow: View {
     let number: Int
     let lesson: Lesson
@@ -33,15 +33,7 @@ struct LessonRow: View {
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.sm)
             .frame(minHeight: Theme.Size.lessonRow)
-            .background {
-                if state == .next {
-                    ZStack {
-                        Theme.accentSoft
-                        BoneBackdrop(placement: .top)
-                    }
-                    .clipShape(.rect(cornerRadius: Theme.Radius.row))
-                }
-            }
+            .background(state == .next ? Theme.accentSoft : .clear, in: .rect(cornerRadius: Theme.Radius.row))
             .contentShape(.rect(cornerRadius: Theme.Radius.row))
         }
         .buttonStyle(PressStyle())
