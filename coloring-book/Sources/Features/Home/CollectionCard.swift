@@ -5,6 +5,8 @@ struct CollectionCard: View {
     let category: PageCategory
     let action: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     private let frame: CGFloat = 6
 
     var body: some View {
@@ -29,7 +31,7 @@ struct CollectionCard: View {
                         .font(Theme.Typeface.callout)
                         .foregroundStyle(Theme.secondary)
                         .multilineTextAlignment(.leading)
-                        .lineLimit(3, reservesSpace: true)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 8 : 3, reservesSpace: true)
                 }
                 .padding(Theme.Spacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -42,6 +44,7 @@ struct CollectionCard: View {
                 LinearGradient(colors: category.tint.map { Color(hex: $0) }, startPoint: .topLeading, endPoint: .bottomTrailing),
                 in: .rect(cornerRadius: Theme.Radius.card)
             )
+            .contentShape(.rect(cornerRadius: Theme.Radius.card))
         }
         .buttonStyle(PressStyle())
         .accessibilityElement(children: .combine)

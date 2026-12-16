@@ -5,6 +5,7 @@ import SwiftUI
 /// the onboarding answers, today's free page, quick pages and every collection.
 struct HomeView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Query(sort: \Artwork.updatedAt, order: .reverse) private var works: [Artwork]
     @State private var preview: ColoringPage?
     @State private var book: PageCategory?
@@ -100,6 +101,8 @@ struct HomeView: View {
             Text(AppConfig.name)
                 .font(Theme.Typeface.title)
                 .foregroundStyle(Theme.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             CircleButton(systemImage: "magnifyingglass", label: "Search the library") { sheet = .search }
@@ -108,16 +111,32 @@ struct HomeView: View {
         .padding(.horizontal, Theme.Spacing.gutter)
     }
 
-    private var quickActions: some View {
-        Grid(horizontalSpacing: Theme.Spacing.sm, verticalSpacing: Theme.Spacing.sm) {
-            GridRow {
-                QuickAction(title: "Discover", systemImage: "lightbulb") { sheet = .discover }
-                QuickAction(title: "Categories", systemImage: "safari", showsChevron: true) { sheet = .categories }
-            }
-            GridRow {
-                QuickAction(title: "Import", systemImage: "photo.on.rectangle") { sheet = .importer }
-                QuickAction(title: "Blank Canvas", systemImage: "pencil.tip") {
-                    model.canvasRequest = CanvasRequest(source: .blank)
+    /// Two by two; one column at the accessibility sizes so every label is read in full.
+    @ViewBuilder private var quickActions: some View {
+        let discover = QuickAction(title: "Discover", systemImage: "lightbulb") { sheet = .discover }
+        let categories = QuickAction(title: "Categories", systemImage: "safari", showsChevron: true) { sheet = .categories }
+        let importer = QuickAction(title: "Import", systemImage: "photo.on.rectangle") { sheet = .importer }
+        let blank = QuickAction(title: "Blank Canvas", systemImage: "pencil.tip") {
+            model.canvasRequest = CanvasRequest(source: .blank)
+        }
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(spacing: Theme.Spacing.sm) {
+                    discover
+                    categories
+                    importer
+                    blank
+                }
+            } else {
+                Grid(horizontalSpacing: Theme.Spacing.sm, verticalSpacing: Theme.Spacing.sm) {
+                    GridRow {
+                        discover
+                        categories
+                    }
+                    GridRow {
+                        importer
+                        blank
+                    }
                 }
             }
         }

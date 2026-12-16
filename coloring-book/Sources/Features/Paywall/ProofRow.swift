@@ -38,7 +38,7 @@ struct ProofRow: View {
         Image(decorative: "laurel")
             .resizable()
             .scaledToFit()
-            .frame(width: 44, height: 84)
+            .frame(width: 52, height: 84)
     }
 
     private var counts: some View {

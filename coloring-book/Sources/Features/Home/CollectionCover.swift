@@ -22,6 +22,8 @@ struct CollectionCover: View {
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
             }
+            // The cover fills past its frame before it is clipped; taps stay inside the tile.
+            .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel("\(category.title) collection")

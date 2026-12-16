@@ -14,7 +14,7 @@ struct SelectableCard<Content: View>: View {
                 .padding(4)
                 .overlay {
                     RoundedRectangle(cornerRadius: Theme.Radius.control + 2)
-                        .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? 2.5 : 1.5)
+                        .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? 3 : 1.5)
                 }
         }
         .buttonStyle(PressStyle())
