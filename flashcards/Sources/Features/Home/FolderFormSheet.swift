@@ -12,37 +12,47 @@ struct FolderFormSheet: View {
     private var trimmed: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     var body: some View {
-        NavigationStack {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+            SheetHeader(title: folder == nil ? "New folder" : "Rename folder") { dismiss() }
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    TextField("Folder name", text: $name)
-                        .font(Theme.Typeface.title)
-                        .focused($focused)
-                        .submitLabel(.done)
-                        .onSubmit(save)
-                        .padding(Theme.Spacing.md)
-                        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-                    SectionLabel(text: "Icon")
-                    EmojiPicker(selection: $emoji)
+                    if folder == nil {
+                        Text("Group decks by subject, course or exam.")
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.secondary)
+                    }
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        FieldLabel(text: "Folder name")
+                        TextField("Folder name", text: $name)
+                            .font(Theme.Typeface.body)
+                            .focused($focused)
+                            .submitLabel(.done)
+                            .onSubmit(save)
+                            .padding(.horizontal, Theme.Spacing.md)
+                            .frame(minHeight: 52)
+                            .background(Theme.field, in: .rect(cornerRadius: Theme.Radius.control))
+                    }
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        FieldLabel(text: "Icon")
+                        EmojiPicker(selection: $emoji)
+                    }
                 }
-                .padding(Theme.Spacing.gutter)
             }
-            .background(Theme.background)
-            .navigationTitle(folder == nil ? "New folder" : "Rename folder")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(folder == nil ? "Create" : "Save", action: save).disabled(trimmed.isEmpty)
-                }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollDismissesKeyboard(.interactively)
+            PrimaryButton(title: folder == nil ? "Create folder" : "Save", isEnabled: !trimmed.isEmpty, action: save)
+                .padding(.bottom, Theme.Spacing.xs)
+        }
+        .padding(.horizontal, Theme.Spacing.md)
+        .padding(.top, Theme.Spacing.xs)
+        .background(Theme.surface)
+        .presentationCornerRadius(Theme.Radius.tray)
+        .onAppear {
+            if let folder {
+                name = folder.name
+                emoji = folder.emoji
             }
-            .onAppear {
-                if let folder {
-                    name = folder.name
-                    emoji = folder.emoji
-                }
-                focused = true
-            }
+            focused = true
         }
     }
 

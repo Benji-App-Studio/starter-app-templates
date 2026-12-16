@@ -18,10 +18,10 @@ struct EmojiPicker: View {
                     Text(emoji)
                         .font(.title2)
                         .frame(maxWidth: .infinity, minHeight: 48)
-                        .background(isSelected ? Theme.accentSoft : Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                        .background(isSelected ? Theme.accentSoft : Theme.field, in: .rect(cornerRadius: Theme.Radius.control))
                         .overlay {
                             RoundedRectangle(cornerRadius: Theme.Radius.control)
-                                .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? 2 : 1)
+                                .strokeBorder(Theme.accent, lineWidth: isSelected ? 1.5 : 0)
                         }
                 }
                 .buttonStyle(PressStyle())

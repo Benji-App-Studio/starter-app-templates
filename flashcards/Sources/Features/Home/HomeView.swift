@@ -66,25 +66,22 @@ struct HomeView: View {
                     }
                 }
 
-                Section {
-                    Button {
-                        sheet = .create(nil)
-                    } label: {
-                        VStack(spacing: 2) {
-                            Text("\(Image(systemName: "plus.circle")) Create new deck")
-                                .foregroundStyle(Theme.ink)
-                            Text("\(Text("or add one from the ").foregroundStyle(Theme.secondary))\(Text("\(Image(systemName: "books.vertical")) Library").foregroundStyle(Theme.ink))")
-                        }
-                        .font(Theme.Typeface.callout.weight(.medium))
-                        .frame(maxWidth: .infinity, minHeight: 64)
-                        .contentShape(.rect)
+                if !isEmpty {
+                    Section {
+                        createPrompt(font: Theme.Typeface.callout.weight(.medium))
+                            .frame(minHeight: 64)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Create new deck or add one from the Library")
+                    .listRowBackground(Color.clear)
                 }
-                .listRowBackground(Color.clear)
 
                 Color.clear.frame(height: 72).listRowBackground(Color.clear)
+            }
+            .overlay {
+                // An empty home puts the one thing to do in the middle of the screen.
+                if isEmpty {
+                    createPrompt(font: Theme.Typeface.title)
+                        .padding(.horizontal, Theme.Spacing.section)
+                }
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
@@ -150,6 +147,24 @@ struct HomeView: View {
             .noticeAlert($notice)
             .haptic(.impact(weight: .light), trigger: editMode.isEditing)
         }
+    }
+
+    /// "Create new deck, or add one from the Library", with the key words in ink and the rest quieter.
+    private func createPrompt(font: Font) -> some View {
+        Button {
+            sheet = .create(nil)
+        } label: {
+            VStack(spacing: 2) {
+                Text("\(Text("\(Image(systemName: "plus.circle")) Create new").foregroundStyle(Theme.ink)) \(Text("deck").foregroundStyle(Theme.muted))")
+                Text("\(Text("or add one from the").foregroundStyle(Theme.muted)) \(Text("\(Image(systemName: "books.vertical")) Library").foregroundStyle(Theme.ink))")
+            }
+            .font(font)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Create new deck, or add one from the Library")
     }
 
     private func newDeck(in folder: Folder?) {

@@ -25,15 +25,18 @@ struct AddCardsView: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     side(title: "Front side", text: $front, field: .front, prompt: "Word, question or term")
                     side(title: "Back side", text: $back, field: .back, prompt: "Meaning, answer or definition")
+                    Rectangle().fill(Theme.hairline).frame(height: 1)
                     Toggle(isOn: $reverse) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Reverse cards").font(Theme.Typeface.headline)
-                            Text("Also add a card from back to front").font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Reverse cards").font(Theme.Typeface.body)
+                                Text("Also add a card from back to front").font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "arrow.left.arrow.right").foregroundStyle(Theme.ink)
                         }
                     }
                     .tint(Theme.accent)
-                    .padding(Theme.Spacing.md)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
 
                     if canSave {
                         HStack {
@@ -60,7 +63,7 @@ struct AddCardsView: View {
                 .padding(Theme.Spacing.gutter)
             }
             .scrollDismissesKeyboard(.interactively)
-            .background(Theme.background)
+            .background(Theme.surface)
             .navigationTitle(added == 0 ? "Add cards" : "\(added) added")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -80,16 +83,16 @@ struct AddCardsView: View {
 
     private func side(title: String, text: Binding<String>, field: Field, prompt: String) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            SectionLabel(text: title)
+            FieldLabel(text: title)
             TextField(prompt, text: text, axis: .vertical)
                 .lineLimit(2...6)
                 .font(Theme.Typeface.body)
                 .focused($field, equals: field)
                 .padding(Theme.Spacing.md)
-                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                .background(Theme.field, in: .rect(cornerRadius: Theme.Radius.control))
                 .overlay {
                     RoundedRectangle(cornerRadius: Theme.Radius.control)
-                        .strokeBorder(self.field == field ? Theme.accent : Theme.hairline, lineWidth: self.field == field ? 1.5 : 1)
+                        .strokeBorder(Theme.accent, lineWidth: self.field == field ? 1.5 : 0)
                 }
         }
     }
