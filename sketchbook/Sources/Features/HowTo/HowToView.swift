@@ -13,7 +13,8 @@ struct HowToView: View {
                 Toggle("Show Start Here on Home", isOn: $model.showsStartHere)
                     .tint(Theme.accent)
                 if let onOpenTutorial {
-                    Button("Open Start Here", systemImage: "book.pages", action: onOpenTutorial)
+                    Button("Open Start Here", systemImage: "book.pages.fill", action: onOpenTutorial)
+                        .labelStyle(SettingsIconLabelStyle())
                 }
             } footer: {
                 Text("Start Here is a short journal that shows the basics on its pages.")
@@ -22,8 +23,11 @@ struct HowToView: View {
                 ForEach(HowToConfig.basics) { topic in
                     row(topic) {
                         Image(systemName: topic.symbol)
-                            .font(.system(size: 18, weight: .semibold))
-                            .foregroundStyle(Theme.accent)
+                            // A fixed size: the glyph has to stay inside its disc at every text size.
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(Theme.onAccent)
+                            .frame(width: 32, height: 32)
+                            .background(Theme.accent, in: .circle)
                     }
                 }
             }
