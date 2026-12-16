@@ -1,12 +1,11 @@
 import SwiftUI
 
 /// One of the three tiles after Finish: a coloured frame whose header carries a small icon and the
-/// label, around a dark panel with the number (and its unit on a second line).
+/// label, around a dark panel with the number and its unit on one line ("12 min", "1,240 kg").
 struct FinishStatCard: View {
     let title: String
     let symbol: String
     let value: String
-    var unit: String?
     let tint: Color
 
     var body: some View {
@@ -19,19 +18,12 @@ struct FinishStatCard: View {
                 .minimumScaleFactor(Theme.Fit.label)
                 .padding(.horizontal, Theme.Spacing.xxs)
                 .padding(.vertical, Theme.Spacing.xxs + Theme.Spacing.hair)
-            VStack(spacing: 0) {
-                Text(value)
-                    .font(Theme.Typeface.numeralSmall)
-                    .foregroundStyle(Theme.onHero)
-                    .lineLimit(1)
-                    .minimumScaleFactor(Theme.Fit.number)
-                    .contentTransition(.numericText())
-                if let unit {
-                    Text(unit.capitalized)
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.onHeroMuted)
-                }
-            }
+            Text(value)
+                .font(Theme.Typeface.numeralSmall)
+                .foregroundStyle(Theme.onHero)
+                .lineLimit(1)
+                .minimumScaleFactor(Theme.Fit.number)
+                .contentTransition(.numericText())
             .padding(.horizontal, Theme.Spacing.xs)
             .frame(maxWidth: .infinity, minHeight: Theme.Size.finishStatValue)
             .background(Theme.heroBottom, in: .rect(cornerRadius: Theme.Radius.table - Theme.Spacing.xxs))

@@ -31,6 +31,10 @@ enum Theme {
     static let successRow = success.opacity(Opacity.row)
     /// Coins, stars and the streak's warm side.
     static let gold = Color(light: 0xC98A00, dark: 0xF8C94A)
+    /// The two lowest rank tiers. Stone is a warm sandstone grey, set apart from silver's cool grey and
+    /// light enough to read on the dark hero; bronze is its own copper, not gold.
+    static let stone = Color(light: 0x857A6C, dark: 0x9C9282)
+    static let bronze = Color(light: 0xA9622D, dark: 0xD98C52)
     /// Personal records only: the PR badge, record weights.
     static let record = Color(light: 0xD13438, dark: 0xF0555A)
     static let onRecord = Color(light: 0xFFFFFF, dark: 0x1C120D)

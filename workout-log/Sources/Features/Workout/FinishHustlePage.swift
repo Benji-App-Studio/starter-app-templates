@@ -36,7 +36,7 @@ struct FinishHustlePage: View {
                     FinishStatCard(title: "XP", symbol: "sparkle",
                                    value: "+\(ProgressMath.xp(for: workout))", tint: Theme.carbs)
                     FinishStatCard(title: "Volume", symbol: "scalemass.fill",
-                                   value: Formats.volume(workout.volumeKg, units), unit: units.rawValue,
+                                   value: "\(Formats.volume(workout.volumeKg, units)) \(units.rawValue)",
                                    tint: Theme.protein)
                 }
 

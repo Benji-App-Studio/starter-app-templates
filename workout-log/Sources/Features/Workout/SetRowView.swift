@@ -5,7 +5,7 @@ import SwiftUI
 /// reps, a line under it says what is missing while the reps field takes the keyboard.
 struct SetRowView: View {
     let set: WorkoutSet
-    /// The matching set from the last session: shown in PREVIOUS, faintly in the fields, and used to fill blanks.
+    /// The matching set from the last session: shown in PREV, faintly in the fields, and used to fill blanks.
     let previous: SetValues?
     let units: WeightUnit
     /// True while this set beats the exercise's best from before today.
@@ -64,7 +64,9 @@ struct SetRowView: View {
                     .transition(.opacity)
             }
         }
-        .padding(.horizontal, Theme.Spacing.xs)
+        // Inset to the card gutter so the columns line up with the exercise card above; the
+        // success wash still runs the full width.
+        .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.vertical, Theme.Spacing.xs)
         .background(set.completed ? Theme.successRow : .clear)
         .animation(reduceMotion ? nil : Motion.step, value: set.completed)

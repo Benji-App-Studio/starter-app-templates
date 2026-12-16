@@ -54,6 +54,8 @@ extension Theme.Size {
     /// A line chart's dots.
     static let chartDot: CGFloat = 10
     static let chartFlag: CGFloat = 28
+    /// The row of axis labels under the potential chart.
+    static let chartAxis: CGFloat = 16
     /// The experience option's level bars.
     static let levelBarWidth: CGFloat = 5
     static let levelBarGap: CGFloat = 3
