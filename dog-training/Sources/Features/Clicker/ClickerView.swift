@@ -14,7 +14,7 @@ struct ClickerView: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.xl) {
             HStack {
-                CloseButton { dismiss() }
+                ChromeButton(symbol: "chevron.down", label: "Close") { dismiss() }
                 Spacer()
                 Button { showsTip = true } label: {
                     Image(systemName: "info.circle")

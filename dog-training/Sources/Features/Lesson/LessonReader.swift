@@ -30,7 +30,7 @@ struct LessonReader: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: Theme.Spacing.sm) {
-                CloseButton { dismiss() }
+                ChromeButton(symbol: "chevron.down", label: "Close") { dismiss() }
                 PageProgress(count: pageCount, current: pageIndex)
                 Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
             }

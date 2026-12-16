@@ -1,14 +1,25 @@
 import SwiftUI
 
-/// The articles of one kind as rows with Biscuit, the title, a line and the reading time.
+/// The articles of one kind: the first as a full-colour hero card, the rest as rows with Biscuit,
+/// the title, a line and the reading time.
 struct ArticleList: View {
     let kind: ArticleKind
 
     @Environment(AppModel.self) private var model
 
+    private var articles: [Article] { Library.articles.filter { $0.kind == kind } }
+
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {
-            ForEach(Library.articles.filter { $0.kind == kind }) { article in
+            if let first = articles.first {
+                NavigationLink(value: Route.article(first.id)) {
+                    ArticleHero(article: first, fill: kind == .hygiene ? Theme.sectionSky : Theme.sectionMint,
+                                isLocked: !model.entitled)
+                }
+                .buttonStyle(PressStyle())
+                .padding(.bottom, Theme.Spacing.xs)
+            }
+            ForEach(articles.dropFirst()) { article in
                 NavigationLink(value: Route.article(article.id)) {
                     HStack(spacing: Theme.Spacing.sm) {
                         ArtTile(pose: article.pose, fill: kind == .hygiene ? Theme.sky : Theme.mintSoft)

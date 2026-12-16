@@ -115,6 +115,8 @@ enum Theme {
         static let playDisc: CGFloat = 40
         static let soundArt: CGFloat = 84
         static let soundTile: CGFloat = 168
+        static let heroTile: CGFloat = 220
+        static let heroTileArt: CGFloat = 132
         static let planTile: CGFloat = 132
         static let map: CGFloat = 260
         static let chart: CGFloat = 140

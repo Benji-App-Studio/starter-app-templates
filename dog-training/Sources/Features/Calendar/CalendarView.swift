@@ -45,7 +45,7 @@ struct CalendarView: View {
             .navigationTitle("Calendar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) { CloseButton { dismiss() } }
+                ToolbarItem(placement: .topBarLeading) { ChromeButton(symbol: "chevron.down", label: "Close") { dismiss() } }
             }
             .sheet(isPresented: $picksTemplate) {
                 EventTemplateSheet { kind in

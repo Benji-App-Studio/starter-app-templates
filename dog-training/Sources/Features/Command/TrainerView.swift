@@ -23,7 +23,7 @@ struct TrainerView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                CloseButton(action: close)
+                ChromeButton(symbol: "chevron.down", label: "Close", action: close)
                 Spacer()
                 Text(command.title)
                     .font(Theme.Typeface.headline)
