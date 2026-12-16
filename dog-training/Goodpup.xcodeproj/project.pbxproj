@@ -140,6 +140,7 @@
 		92A48BFA27605FB4AED583C4 /* SectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0881646D35FCD33F062B2C6 /* SectionHeader.swift */; };
 		93448794AC134ED3A903C192 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33ED460019B4457BA11E544D /* SampleData.swift */; };
 		96568CFAA088CFD3EE796DB5 /* PlanTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A0EF967F9DDC85E6215DCA8 /* PlanTile.swift */; };
+		965A8F0250B060514C5B78E7 /* CenteredCardFlag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 244023B1FD8B7AFC7D61E991 /* CenteredCardFlag.swift */; };
 		96DAD9044846A11081341B75 /* EditorHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A667F52E8963DF06904AD965 /* EditorHeader.swift */; };
 		97BF09162FCFFBD0BE9314B9 /* EditDogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C5401680CFFD5FFB85A1FF /* EditDogView.swift */; };
 		98671CDAD96F4D1D424A1F00 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE81BDA0326B5AD87B099002 /* OnboardingView.swift */; };
@@ -286,6 +287,7 @@
 		20496C5F863962CDB4825E1F /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
 		21CB534F1DF921B2E61741D1 /* WalksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalksView.swift; sourceTree = "<group>"; };
 		223D8C7A79E8EE24E27598BF /* CareEventKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareEventKind.swift; sourceTree = "<group>"; };
+		244023B1FD8B7AFC7D61E991 /* CenteredCardFlag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CenteredCardFlag.swift; sourceTree = "<group>"; };
 		246070E5B3D9B021180D833D /* PassportCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassportCard.swift; sourceTree = "<group>"; };
 		299806D6ABC600291965CEB3 /* OnboardingInterstitial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingInterstitial.swift; sourceTree = "<group>"; };
 		2B8E67EB1FD00E1061A1F901 /* MiniPlayerInset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayerInset.swift; sourceTree = "<group>"; };
@@ -722,6 +724,7 @@
 				4BEFE9B842FBA2F58F23AA50 /* BreathingEffect.swift */,
 				03CACC4CC26D2A4117CE12F1 /* CalloutPointer.swift */,
 				571E9099009EF837A8F12C17 /* CardBackground.swift */,
+				244023B1FD8B7AFC7D61E991 /* CenteredCardFlag.swift */,
 				FFEDCE70D762C5CBBCBF30E4 /* CenteredCardPresenter.swift */,
 				CF029FCA1DC95642385C66FE /* CenteredCardStage.swift */,
 				322DA238D9C4A5B0C1CB3C30 /* CheckMark.swift */,
@@ -1070,6 +1073,7 @@
 				CECEC8213294C461573DB1E8 /* CatalogFilter.swift in Sources */,
 				899F9C32DB5718166D1B9EF9 /* CatalogView.swift in Sources */,
 				5E5743210303206CD42D47BE /* CelebrationPage.swift in Sources */,
+				965A8F0250B060514C5B78E7 /* CenteredCardFlag.swift in Sources */,
 				095CF82C91C2691637A3722F /* CenteredCardPresenter.swift in Sources */,
 				A8B469B9D123CD268F7D7A87 /* CenteredCardStage.swift in Sources */,
 				91DF2FEB1E6EBA2E67F52384 /* CheckMark.swift in Sources */,

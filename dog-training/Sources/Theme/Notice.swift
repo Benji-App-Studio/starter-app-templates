@@ -17,20 +17,10 @@ extension View {
 
 private struct NoticeAlert: ViewModifier {
     @Binding var notice: Notice?
-    @State private var isPresented = false
-    /// Kept while the card fades out, after `notice` is cleared.
-    @State private var shown: Notice?
 
     func body(content: Content) -> some View {
-        content
-            .onChange(of: notice) { _, new in
-                if let new { shown = new }
-                isPresented = new != nil
-            }
-            .centeredCard(isPresented: $isPresented) {
-                if let shown {
-                    NoticeCard(notice: shown) { notice = nil }
-                }
-            }
+        content.centeredCard(item: $notice) { shown in
+            NoticeCard(notice: shown) { notice = nil }
+        }
     }
 }

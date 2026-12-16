@@ -50,8 +50,8 @@ struct EditDogView: View {
                     }
                     field("Gender") {
                         HStack(spacing: Theme.Spacing.xs) {
-                            Chip(title: "Boy", symbol: "mustache", isSelected: gender == "boy", fillsWidth: true) { gender = "boy" }
-                            Chip(title: "Girl", symbol: "heart", isSelected: gender == "girl", fillsWidth: true) { gender = "girl" }
+                            Chip(title: "Boy", isSelected: gender == "boy", fillsWidth: true) { gender = "boy" }
+                            Chip(title: "Girl", isSelected: gender == "girl", fillsWidth: true) { gender = "girl" }
                         }
                     }
                     field("Breed") {
@@ -171,6 +171,9 @@ struct EditDogView: View {
         if let date = dog.birthday {
             knowsBirthday = true
             birthday = date
+        } else {
+            // The wheel opens a year back, nearer most dogs' birthdays than today.
+            birthday = Calendar.current.date(byAdding: .year, value: -1, to: .now) ?? .now
         }
     }
 
