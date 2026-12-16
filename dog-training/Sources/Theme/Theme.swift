@@ -107,6 +107,7 @@ enum Theme {
         static let lessonDisc: CGFloat = 44
         static let lessonRow: CGFloat = 76
         static let pledgeArt: CGFloat = 240
+        static let settingsRow: CGFloat = 72
         static let stepArt: CGFloat = 160
         static let smallArt: CGFloat = 96
         static let thumb: CGFloat = 64

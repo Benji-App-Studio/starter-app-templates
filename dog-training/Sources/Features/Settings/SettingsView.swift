@@ -23,109 +23,123 @@ struct SettingsView: View {
 
     var body: some View {
         @Bindable var model = model
-        List {
-            Section {
-                Toggle(isOn: $reminderOn) {
-                    Label("Training reminder", systemImage: "bell")
-                }
-                if reminderOn {
-                    ReminderEditor(reminder: $model.reminder)
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                }
-            } header: {
-                Text("Reminders")
-            } footer: {
-                if permission == .needsSettings {
-                    NotificationsOffNote(onOpenSettings: openSystemSettings)
-                }
-            }
-
-            Section("Preferences") {
-                Picker(selection: $model.usesKilometres) {
-                    Text("Kilometres").tag(true)
-                    Text("Miles").tag(false)
-                } label: {
-                    Label("Distance", systemImage: "ruler")
-                }
-                Picker(selection: $model.appearance) {
-                    ForEach(Appearance.allCases) { Text($0.title).tag($0) }
-                } label: {
-                    Label("Theme", systemImage: "circle.lefthalf.filled")
-                }
-            }
-
-            Section("Subscription") {
-                LabeledContent {
-                    Text(model.entitled ? "PRO" : "Free").foregroundStyle(model.entitled ? Theme.mint : Theme.muted)
-                } label: {
-                    Label("Status", systemImage: "checkmark.seal")
-                }
-                if !model.entitled {
-                    Button { model.presentPaywall() } label: {
-                        Label("Upgrade to PRO", systemImage: "sparkles")
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                SettingsSection(title: "Reminders") {
+                    Toggle(isOn: $reminderOn) {
+                        Label("Training reminder", systemImage: "bell")
+                            .font(Theme.Typeface.headline)
+                            .foregroundStyle(Theme.ink)
+                    }
+                    .tint(Theme.accent)
+                    .settingsCard()
+                    if reminderOn {
+                        ReminderEditor(reminder: $model.reminder)
+                            .transition(.opacity)
+                    }
+                } footer: {
+                    if permission == .needsSettings {
+                        NotificationsOffNote(onOpenSettings: openSystemSettings)
+                            .padding(.horizontal, Theme.Spacing.xs)
                     }
                 }
-                Button { Task { notice = await store.restore() } } label: {
-                    Label(store.isRestoring ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
-                }
-                .disabled(store.isWorking)
-                Button { showsManage = true } label: {
-                    Label("Manage subscription", systemImage: "creditcard")
-                }
-            }
 
-            Section("About") {
-                Button { openURL(AppConfig.termsURL) } label: { Label("Terms of use", systemImage: "doc.text") }
-                Button { openURL(AppConfig.privacyURL) } label: { Label("Privacy policy", systemImage: "hand.raised") }
-                Button { requestReview() } label: { Label("Rate the app", systemImage: "star") }
-                Button { if let url = AppConfig.contactURL { openURL(url) } } label: { Label("Contact us", systemImage: "envelope") }
-                LabeledContent {
-                    Text("\(AppConfig.version) (\(AppConfig.build))").monospacedDigit()
-                } label: {
-                    Label("Version", systemImage: "info.circle")
+                SettingsSection(title: "Preferences") {
+                    NavigationLink {
+                        OptionListView(title: "Distance",
+                                       options: [(true, "Kilometres"), (false, "Miles")],
+                                       selection: $model.usesKilometres,
+                                       note: "Used for walks and their totals.")
+                    } label: {
+                        SettingsRow(title: "Distance", symbol: "ruler",
+                                    value: model.usesKilometres ? "Kilometres" : "Miles")
+                    }
+                    NavigationLink {
+                        OptionListView(title: "Theme",
+                                       options: Appearance.allCases.map { ($0, $0.title) },
+                                       selection: $model.appearance,
+                                       note: "System follows your iPhone's light and dark setting.")
+                    } label: {
+                        SettingsRow(title: "Theme", symbol: "circle.lefthalf.filled", value: model.appearance.title)
+                    }
                 }
-            }
 
-            Section("Data") {
-                Button(role: .destructive) { confirmsDeleteData = true } label: {
-                    Label("Delete all data", systemImage: "trash")
+                SettingsSection(title: "Subscription") {
+                    SettingsRow(title: "Status", symbol: "checkmark.seal",
+                                value: model.entitled ? "PRO" : "Free", showsChevron: false)
+                        .accessibilityElement(children: .combine)
+                    if !model.entitled {
+                        Button { model.presentPaywall() } label: {
+                            SettingsRow(title: "Upgrade to PRO", symbol: "sparkles", tint: Theme.caramel)
+                        }
+                    }
+                    Button { Task { notice = await store.restore() } } label: {
+                        SettingsRow(title: store.isRestoring ? "Restoring…" : "Restore purchases",
+                                    symbol: "arrow.clockwise", showsChevron: false)
+                    }
+                    .disabled(store.isWorking)
+                    Button { showsManage = true } label: {
+                        SettingsRow(title: "Manage subscription", symbol: "creditcard")
+                    }
                 }
-                .labelStyle(.badge(tint: Theme.danger))
-                .confirmationDialog("Delete all data?", isPresented: $confirmsDeleteData, titleVisibility: .visible) {
-                    Button("Delete", role: .destructive, action: deleteData)
-                } message: {
-                    Text("Deletes lesson progress, training sessions, walks, events, health checks and moments, and turns reminders off. This cannot be undone.")
-                }
-            }
 
-            #if DEBUG
-            Section("Development") {
-                Button {
-                    SampleData.load(into: context, model: model)
-                    loads += 1
-                } label: {
-                    Label("Load sample data", systemImage: "chart.bar")
+                SettingsSection(title: "About") {
+                    Button { openURL(AppConfig.termsURL) } label: {
+                        SettingsRow(title: "Terms of use", symbol: "doc.text")
+                    }
+                    Button { openURL(AppConfig.privacyURL) } label: {
+                        SettingsRow(title: "Privacy policy", symbol: "hand.raised")
+                    }
+                    Button { requestReview() } label: {
+                        SettingsRow(title: "Rate the app", symbol: "star")
+                    }
+                    Button { if let url = AppConfig.contactURL { openURL(url) } } label: {
+                        SettingsRow(title: "Contact us", symbol: "envelope")
+                    }
+                    SettingsRow(title: "Version", symbol: "info.circle",
+                                value: "\(AppConfig.version) (\(AppConfig.build))", showsChevron: false)
+                        .monospacedDigit()
+                        .accessibilityElement(children: .combine)
                 }
-                Button(role: .destructive) { confirmsResetApp = true } label: {
-                    Label("Reset app", systemImage: "arrow.counterclockwise")
+
+                SettingsSection(title: "Data") {
+                    Button { confirmsDeleteData = true } label: {
+                        SettingsRow(title: "Delete all data", symbol: "trash", showsChevron: false, isDestructive: true)
+                    }
+                    .confirmationDialog("Delete all data?", isPresented: $confirmsDeleteData, titleVisibility: .visible) {
+                        Button("Delete", role: .destructive, action: deleteData)
+                    } message: {
+                        Text("Deletes lesson progress, training sessions, walks, events, health checks and moments, and turns reminders off. This cannot be undone.")
+                    }
                 }
-                .labelStyle(.badge(tint: Theme.danger))
-                .confirmationDialog("Reset app?", isPresented: $confirmsResetApp, titleVisibility: .visible) {
-                    Button("Reset", role: .destructive, action: resetApp)
-                } message: {
-                    Text("Clears onboarding, the dog's profile and the mock subscription. Records stay.")
+
+                #if DEBUG
+                SettingsSection(title: "Development") {
+                    Button {
+                        SampleData.load(into: context, model: model)
+                        loads += 1
+                    } label: {
+                        SettingsRow(title: "Load sample data", symbol: "chart.bar", showsChevron: false)
+                    }
+                    Button { confirmsResetApp = true } label: {
+                        SettingsRow(title: "Reset app", symbol: "arrow.counterclockwise", showsChevron: false, isDestructive: true)
+                    }
+                    .confirmationDialog("Reset app?", isPresented: $confirmsResetApp, titleVisibility: .visible) {
+                        Button("Reset", role: .destructive, action: resetApp)
+                    } message: {
+                        Text("Clears onboarding, the dog's profile and the mock subscription. Records stay.")
+                    }
                 }
+                #endif
             }
-            #endif
+            .buttonStyle(PressStyle())
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.md)
+            .padding(.bottom, Theme.Spacing.section)
+            .animation(Motion.quick, value: reminderOn)
         }
-        .font(Theme.Typeface.body)
-        .labelStyle(.badge)
-        .listSectionSpacing(Theme.Spacing.lg)
-        .tint(Theme.accent)
-        .foregroundStyle(Theme.ink)
-        .scrollContentBackground(.hidden)
-        .background(Theme.background)
+        .scrollIndicators(.hidden)
+        .boneBackground(.top)
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
         .manageSubscriptionsSheet(isPresented: $showsManage)
