@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// "Your personal cycle plan is ready", the three things it gives, then "More you can get:" with a
-/// card for each feature the app has.
+/// "Your personal cycle plan is ready", the three things it gives, a dotted rule, then "More you
+/// can get:" with a centred pastel card for each feature the app has.
 struct ReadyStep: View {
     let onNext: () -> Void
 
@@ -19,7 +19,7 @@ struct ReadyStep: View {
                 Mascot(pose: .gift, size: Theme.Size.stepArt)
                     .frame(maxWidth: .infinity)
                 Text("Great, your personal cycle plan is ready")
-                    .font(Theme.Typeface.title)
+                    .font(Theme.Typeface.stepTitle)
                     .foregroundStyle(Theme.ink)
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     ForEach(["Period and ovulation predictions", "Daily insights and PMS relief", "Cycle analysis for your health"], id: \.self) { line in
@@ -29,25 +29,29 @@ struct ReadyStep: View {
                             .labelStyle(CheckLabelStyle())
                     }
                 }
-                Divider().overlay(Theme.hairline)
+                Line()
+                    .stroke(Theme.hairline, style: StrokeStyle(lineWidth: Theme.Stroke.selected, lineCap: .round, dash: [2, 6]))
+                    .frame(height: Theme.Stroke.selected)
+                    .padding(.vertical, Theme.Spacing.xs)
                 Text("More you can get:")
-                    .font(Theme.Typeface.headline)
+                    .font(Theme.Typeface.title3)
                     .foregroundStyle(Theme.accent)
                     .frame(maxWidth: .infinity)
                 ForEach(features, id: \.title) { feature in
-                    HStack(spacing: Theme.Spacing.md) {
-                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                            Text(feature.title)
-                                .font(Theme.Typeface.headline)
-                                .foregroundStyle(Theme.ink)
-                            Text(feature.text)
-                                .font(Theme.Typeface.caption)
-                                .foregroundStyle(Theme.muted)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        Spacer(minLength: 0)
-                        Mascot(pose: feature.pose, size: Theme.Size.smallArt)
+                    VStack(spacing: Theme.Spacing.xs) {
+                        Text(feature.title)
+                            .font(Theme.Typeface.title3)
+                            .foregroundStyle(Theme.ink)
+                        Text(feature.text)
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Mascot(pose: feature.pose, size: Theme.Size.cardFeatureArt)
+                            .padding(.top, Theme.Spacing.xs)
                     }
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, Theme.Spacing.xs)
                     .card(fill: feature.tint)
                 }
             }

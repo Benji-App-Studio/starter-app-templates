@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A full-width option row: soft violet when off, solid pink with a white check when on.
+/// A full-width capsule option: soft violet with an empty ring when off, solid pink with a white
+/// check when on.
 struct SelectRow: View {
     let title: String
     let isSelected: Bool
@@ -13,12 +14,13 @@ struct SelectRow: View {
                     .font(Theme.Typeface.body.weight(.medium))
                     .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
                 Spacer(minLength: Theme.Spacing.xs)
-                CheckMark(isOn: isSelected, inverted: true)
+                CheckMark(isOn: isSelected, inverted: isSelected)
             }
-            .padding(.horizontal, Theme.Spacing.lg)
+            .padding(.horizontal, Theme.Spacing.xl)
+            .padding(.vertical, Theme.Spacing.sm)
             .frame(maxWidth: .infinity, minHeight: Theme.Size.optionHeight)
-            .background(isSelected ? Theme.accent : Theme.violetSoft, in: .rect(cornerRadius: Theme.Radius.row))
-            .contentShape(.rect(cornerRadius: Theme.Radius.row))
+            .background(isSelected ? Theme.accent : Theme.violetSoft, in: .rect(cornerRadius: Theme.Size.optionHeight / 2))
+            .contentShape(.rect(cornerRadius: Theme.Size.optionHeight / 2))
         }
         .buttonStyle(PressStyle())
         .animation(Motion.quick, value: isSelected)

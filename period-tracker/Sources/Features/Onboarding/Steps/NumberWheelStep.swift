@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A wheel of day counts with "Not sure" and "Next", as the reference's period and cycle length
+/// A big custom wheel of day counts with "Not sure" and "Next", as the reference's period and cycle length
 /// questions. "Not sure" keeps the default. An optional banner confirms a purchase just made.
 struct NumberWheelStep: View {
     let title: String
@@ -25,11 +25,7 @@ struct NumberWheelStep: View {
                         .background(Theme.success.opacity(0.12), in: .capsule)
                 }
                 StepTitle(title: title, subtitle: subtitle)
-                Picker(title, selection: $selection) {
-                    ForEach(Array(range), id: \.self) { Text("\($0) \(unit)").tag($0) }
-                }
-                .pickerStyle(.wheel)
-                .frame(maxWidth: 240)
+                NumberWheel(label: title, values: Array(range), selection: $selection, unit: unit)
             }
         }
         .sensoryFeedback(.selection, trigger: selection)

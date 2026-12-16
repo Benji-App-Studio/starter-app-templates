@@ -55,6 +55,8 @@ enum Theme {
         static let small: CGFloat = 12
         static let row: CGFloat = 16
         static let card: CGFloat = 24
+        /// The bottom corners of the tinted band on the yes/no questions.
+        static let band: CGFloat = 40
     }
 
     nonisolated enum Stroke {
@@ -72,20 +74,33 @@ enum Theme {
     static let illustrationTypeLimit = DynamicTypeSize.xxxLarge
 
     enum Size {
-        static let primaryButton: CGFloat = 56
+        static let primaryButton: CGFloat = 58
         static let tapTarget: CGFloat = 44
-        static let optionHeight: CGFloat = 60
-        static let goalCard: CGFloat = 84
-        static let roundAnswer: CGFloat = 88
+        static let optionHeight: CGFloat = 58
+        static let goalCard: CGFloat = 100
+        static let goalArt: CGFloat = 84
+        static let roundAnswer: CGFloat = 112
+        /// One row of the onboarding number wheels, and its numeral.
+        static let wheelRow: CGFloat = 64
+        static let wheelNumber: CGFloat = 40
+        /// The illustrated scenes on the yes/no questions.
+        static let sceneArt: CGFloat = 260
+        /// How far a step's tinted band reaches up past its own top, behind the header and the
+        /// status bar, so the colour runs to the top of the screen.
+        static let backdropReach: CGFloat = 400
         static let icon: CGFloat = 24
         static let iconWell: CGFloat = 40
         static let check: CGFloat = 24
         static let progressBar: CGFloat = 6
+        /// The loader's bar, tall enough to carry its percentage inside the fill.
+        static let percentBar: CGFloat = 28
+        static let percentBarMinFill: CGFloat = 56
         static let heroArt: CGFloat = 220
         static let stepArt: CGFloat = 180
         static let buddy: CGFloat = 104
         static let smallArt: CGFloat = 72
         static let cardArt: CGFloat = 64
+        static let cardFeatureArt: CGFloat = 112
         static let carouselCard: CGFloat = 132
         static let articleCard: CGFloat = 156
         static let routineCard: CGFloat = 220
@@ -104,6 +119,8 @@ enum Theme {
         /// Serif headlines, as the reference sets "Welcome" and the countdown.
         static let display = Font.system(.largeTitle, design: .serif, weight: .bold)
         static let title = Font.system(.title2, design: .rounded, weight: .bold)
+        /// The question at the top of every onboarding step.
+        static let stepTitle = Font.system(.title, design: .rounded, weight: .bold)
         static let title3 = Font.system(.title3, design: .rounded, weight: .semibold)
         static let headline = Font.system(.headline, design: .rounded)
         static let body = Font.system(.body, design: .rounded)
@@ -115,6 +132,11 @@ enum Theme {
         /// The countdown number on Today. The size comes from a `@ScaledMetric` in the view.
         static func hero(_ size: CGFloat) -> Font {
             .system(size: size, weight: .bold, design: .serif)
+        }
+
+        /// The numerals on the onboarding wheels. The size comes from a `@ScaledMetric` in the view.
+        static func wheel(_ size: CGFloat) -> Font {
+            .system(size: size, weight: .bold, design: .rounded)
         }
     }
 

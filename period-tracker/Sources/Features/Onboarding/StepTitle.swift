@@ -8,7 +8,7 @@ struct StepTitle: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.xs) {
             Text(title)
-                .font(Theme.Typeface.title)
+                .font(Theme.Typeface.stepTitle)
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
             if let subtitle {
