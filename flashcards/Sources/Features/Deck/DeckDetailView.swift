@@ -36,15 +36,22 @@ struct DeckDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                Button { showsAlgorithm = true } label: {
-                    // One Text, so large type wraps it like a sentence instead of squeezing columns.
-                    Text("\(Text("Learning algorithm:").foregroundStyle(Theme.secondary)) \(Text(deck.algorithm.title).foregroundStyle(Theme.ink).fontWeight(.semibold)) \(Text(Image(systemName: "info.circle")).foregroundStyle(Theme.accent))")
-                        .font(Theme.Typeface.callout)
-                        .multilineTextAlignment(.leading)
-                        .frame(minHeight: Theme.Size.tap)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(deck.name)
+                        .font(Theme.Typeface.display)
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Button { showsAlgorithm = true } label: {
+                        // One Text, so large type wraps it like a sentence instead of squeezing columns.
+                        Text("\(Text("Learning algorithm:").foregroundStyle(Theme.ink)) \(Text(deck.algorithm.title).foregroundStyle(Theme.accent).fontWeight(.medium)) \(Text(Image(systemName: "info.circle")).foregroundStyle(Theme.muted))")
+                            .font(Theme.Typeface.callout)
+                            .multilineTextAlignment(.leading)
+                            .frame(minHeight: Theme.Size.tap)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Learning algorithm: \(deck.algorithm.title)")
+                    .accessibilityHint("Shows the algorithms")
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Learning algorithm: \(deck.algorithm.title)")
 
                 DeckSummaryCard(deck: deck,
                                 onStudy: { start(deck.cardsForToday()) },
@@ -76,11 +83,13 @@ struct DeckDetailView: View {
             .padding(.bottom, 96)
         }
         .background(Theme.background)
-        .navigationTitle(deck.name)
+        .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $query, isPresented: $searching, placement: .navigationBarDrawer, prompt: "Search cards")
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
+                Button("Search cards", systemImage: "magnifyingglass") { searching = true }
+                    .disabled(deck.cards.isEmpty)
                 ShareLink(item: deck.export, preview: SharePreview(deck.name)) {
                     Label("Export", systemImage: "square.and.arrow.up")
                 }
@@ -90,12 +99,12 @@ struct DeckDetailView: View {
         .safeAreaInset(edge: .bottom) {
             Button { showsAdd = true } label: {
                 Label("Add cards", systemImage: "plus")
-                    .font(Theme.Typeface.headline)
+                    .font(Theme.Typeface.callout.weight(.semibold))
                     .foregroundStyle(Theme.onInverse)
-                    .padding(.horizontal, Theme.Spacing.xl)
-                    .frame(minHeight: 52)
+                    .padding(.horizontal, Theme.Spacing.lg)
+                    .frame(minHeight: Theme.Size.tap + 4)
                     .background(Theme.inverse, in: .capsule)
-                    .shadow(color: .black.opacity(0.2), radius: 12, y: 6)
+                    .shadow(color: .black.opacity(0.16), radius: 10, y: 4)
             }
             .buttonStyle(PressStyle())
             .padding(.bottom, Theme.Spacing.xs)
@@ -120,34 +129,11 @@ struct DeckDetailView: View {
 
     private var cardsHeader: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            HStack {
-                Text("Cards in deck (\(deck.cards.count))")
-                    .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
-                    .contentTransition(.numericText())
-                Spacer()
-                Button { searching = true } label: {
-                    Label("Search", systemImage: "magnifyingglass")
-                        .labelStyle(.iconOnly)
-                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                        .contentShape(.rect)
-                }
-                Button { showsSort = true } label: {
-                    Label("Sort", systemImage: "arrow.up.arrow.down")
-                        .labelStyle(.iconOnly)
-                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                        .contentShape(.rect)
-                }
-                Button {
-                    showsFilter = true
-                } label: {
-                    Label("Filter", systemImage: filter.isActive ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
-                        .labelStyle(.iconOnly)
-                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                        .contentShape(.rect)
-                }
-            }
-            .foregroundStyle(Theme.accent)
+            Text("Cards in deck (\(deck.cards.count))")
+                .font(Theme.Typeface.headline)
+                .foregroundStyle(Theme.ink)
+                .contentTransition(.numericText())
+                .accessibilityAddTraits(.isHeader)
             StatusBar(counts: counts)
             HStack(spacing: Theme.Spacing.md) {
                 ForEach(LearningStatus.allCases) { status in
@@ -160,7 +146,30 @@ struct DeckDetailView: View {
             .font(Theme.Typeface.caption)
             .foregroundStyle(Theme.secondary)
             .accessibilityElement(children: .combine)
+            HStack(spacing: Theme.Spacing.xs) {
+                chip(sort.title, symbol: "arrow.up.arrow.down", isActive: false) { showsSort = true }
+                    .accessibilityLabel("Sort: \(sort.title)")
+                Spacer(minLength: 0)
+                chip("Filters", symbol: "line.3.horizontal.decrease", isActive: filter.isActive) { showsFilter = true }
+                    .accessibilityValue(filter.isActive ? "On" : "Off")
+            }
+            .padding(.top, Theme.Spacing.xxs)
         }
+    }
+
+    /// A grey capsule with an icon, for sort and filter. Accent when it is narrowing the list.
+    private func chip(_ title: String, symbol: String, isActive: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: symbol)
+                .font(Theme.Typeface.callout.weight(.medium))
+                .foregroundStyle(isActive ? Theme.onAccent : Theme.ink)
+                .padding(.horizontal, Theme.Spacing.sm)
+                .frame(minHeight: 34)
+                .background(isActive ? Theme.accent : Theme.field, in: .capsule)
+                .frame(minHeight: Theme.Size.tap)
+                .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle())
     }
 
     private func start(_ cards: [Card]) {

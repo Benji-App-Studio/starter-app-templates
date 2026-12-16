@@ -8,8 +8,10 @@ struct FilterSheet: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                SectionLabel(text: "Learning status")
+            VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                Text("Learning status")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.muted)
                 VStack(spacing: Theme.Spacing.xs) {
                     ForEach(LearningStatus.allCases) { status in
                         let isOn = draft.statuses.contains(status)
@@ -28,12 +30,19 @@ struct FilterSheet: View {
                             .padding(.horizontal, Theme.Spacing.md)
                             .frame(minHeight: 52)
                             .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                            .overlay {
+                                RoundedRectangle(cornerRadius: Theme.Radius.control)
+                                    .strokeBorder(isOn ? Theme.accent : Theme.hairline, lineWidth: isOn ? 1.5 : 1)
+                            }
                         }
                         .buttonStyle(PressStyle())
                         .accessibilityAddTraits(isOn ? .isSelected : [])
                     }
                 }
-                SectionLabel(text: "Cards")
+                Text("Cards")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.muted)
+                    .padding(.top, Theme.Spacing.xs)
                 Picker("Cards", selection: $draft.activity) {
                     ForEach(CardFilter.Activity.allCases) { Text($0.rawValue).tag($0) }
                 }
@@ -45,8 +54,8 @@ struct FilterSheet: View {
                 }
             }
             .padding(Theme.Spacing.gutter)
-            .background(Theme.background)
-            .navigationTitle("Filter")
+            .background(Theme.surface)
+            .navigationTitle("Filters")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -58,5 +67,6 @@ struct FilterSheet: View {
             .haptic(.selection, trigger: draft)
         }
         .presentationDetents([.large])
+        .presentationCornerRadius(Theme.Radius.tray)
     }
 }

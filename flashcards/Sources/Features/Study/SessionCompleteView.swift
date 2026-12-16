@@ -21,6 +21,7 @@ struct SessionCompleteView: View {
                 }
             }
             .frame(width: 140, height: 140)
+            .background { SoftGlow(size: 300) }
             .accessibilityHidden(true)
             VStack(spacing: Theme.Spacing.xs) {
                 Text("Nice work.")

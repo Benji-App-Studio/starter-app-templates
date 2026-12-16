@@ -70,13 +70,19 @@ struct HomeView: View {
                     Button {
                         sheet = .create(nil)
                     } label: {
-                        Label("Create new deck or add from Library", systemImage: "plus")
-                            .font(Theme.Typeface.callout.weight(.semibold))
-                            .foregroundStyle(Theme.accent)
-                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tap)
+                        VStack(spacing: 2) {
+                            Text("\(Image(systemName: "plus.circle")) Create new deck")
+                                .foregroundStyle(Theme.ink)
+                            Text("\(Text("or add one from the ").foregroundStyle(Theme.secondary))\(Text("\(Image(systemName: "books.vertical")) Library").foregroundStyle(Theme.ink))")
+                        }
+                        .font(Theme.Typeface.callout.weight(.medium))
+                        .frame(maxWidth: .infinity, minHeight: 64)
+                        .contentShape(.rect)
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Create new deck or add one from the Library")
                 }
-                .listRowBackground(Theme.accentSoft)
+                .listRowBackground(Color.clear)
 
                 Color.clear.frame(height: 72).listRowBackground(Color.clear)
             }
@@ -84,6 +90,7 @@ struct HomeView: View {
             .scrollContentBackground(.hidden)
             .background(Theme.background)
             .navigationTitle("Home")
+            .navigationBarTitleDisplayMode(.inline)
             .environment(\.editMode, $editMode)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -101,13 +108,14 @@ struct HomeView: View {
                 Button { sheet = .create(nil) } label: {
                     Label("Create", systemImage: "plus")
                         .labelStyle(.iconOnly)
-                        .font(.title2.weight(.semibold))
+                        .font(.title2.weight(.medium))
                         .foregroundStyle(Theme.onAccent)
-                        .frame(width: 60, height: 60)
+                        .frame(width: 56, height: 56)
                         .background(Theme.accent, in: .circle)
+                        .overlay { Circle().strokeBorder(.white.opacity(0.25), lineWidth: 1) }
                         .contentShape(.rect)
                 }
-                    .shadow(color: Theme.accent.opacity(0.35), radius: 12, y: 6)
+                    .shadow(color: Theme.accent.opacity(0.3), radius: 10, y: 5)
                     .buttonStyle(PressStyle())
                     .padding(Theme.Spacing.gutter)
             }

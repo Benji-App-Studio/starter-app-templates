@@ -5,28 +5,25 @@ struct SortSheet: View {
     @Binding var sort: CardSort
 
     var body: some View {
-        NavigationStack {
-            List(CardSort.allCases) { option in
-                Button {
-                    sort = option
-                    dismiss()
-                } label: {
-                    HStack {
-                        Text(option.title).foregroundStyle(Theme.ink)
-                        Spacer()
-                        if option == sort {
-                            Image(systemName: "checkmark").fontWeight(.semibold).foregroundStyle(Theme.accent)
+        VStack(spacing: Theme.Spacing.xs) {
+            SheetHeader(title: "Sort cards") { dismiss() }
+                .padding(.bottom, Theme.Spacing.xxs)
+            ScrollView {
+                VStack(spacing: Theme.Spacing.xs) {
+                    ForEach(CardSort.allCases) { option in
+                        SheetRow(title: option.title, isSelected: option == sort) {
+                            sort = option
+                            dismiss()
                         }
                     }
-                    .frame(minHeight: Theme.Size.tap)
                 }
-                .accessibilityAddTraits(option == sort ? .isSelected : [])
             }
-            .scrollContentBackground(.hidden)
-            .background(Theme.background)
-            .navigationTitle("Sort cards")
-            .navigationBarTitleDisplayMode(.inline)
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .presentationDetents([.medium])
+        .padding(.horizontal, Theme.Spacing.md)
+        .padding(.top, Theme.Spacing.xs)
+        .presentationDetents([.height(420), .large])
+        .presentationCornerRadius(Theme.Radius.tray)
+        .presentationBackground(Theme.surface)
     }
 }

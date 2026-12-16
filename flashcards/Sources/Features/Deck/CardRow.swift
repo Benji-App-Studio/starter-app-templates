@@ -19,7 +19,7 @@ struct CardRow: View {
             Button(action: onEdit) {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(card.front)
-                        .font(Theme.Typeface.headline)
+                        .font(Theme.Typeface.callout.weight(.medium))
                         .foregroundStyle(Theme.ink)
                         .lineLimit(2)
                     Text(card.back)
@@ -52,15 +52,16 @@ struct CardRow: View {
             } label: {
                 Image(systemName: "ellipsis")
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(Theme.secondary)
+                    .rotationEffect(.degrees(90))
+                    .foregroundStyle(Theme.muted)
                     .frame(width: Theme.Size.tap, height: Theme.Size.tap)
                     .contentShape(.rect)
             }
             .accessibilityLabel("Card options")
         }
         .padding(.leading, Theme.Spacing.md)
-        .padding(.vertical, Theme.Spacing.xs)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+        .padding(.vertical, Theme.Spacing.sm)
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
         .opacity(card.isFrozen ? 0.6 : 1)
         .haptic(.selection, trigger: card.isFrozen)
     }

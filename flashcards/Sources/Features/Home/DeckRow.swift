@@ -9,7 +9,7 @@ struct DeckRow: View {
             DeckIcon(deck: deck)
             VStack(alignment: .leading, spacing: 2) {
                 Text(deck.name)
-                    .font(Theme.Typeface.headline)
+                    .font(Theme.Typeface.callout.weight(.medium))
                     .foregroundStyle(Theme.ink)
                     .lineLimit(2)
                 Text(deck.subtitle)
@@ -19,7 +19,7 @@ struct DeckRow: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(.vertical, Theme.Spacing.xxs)
+        .padding(.vertical, Theme.Spacing.xs)
         .accessibilityElement(children: .combine)
     }
 }
