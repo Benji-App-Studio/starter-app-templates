@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// EXPENSE / INCOME / TRANSFER at the top of the editor: outlined pills with a coloured icon.
+/// EXPENSE / INCOME / TRANSFER at the top of the editor. Every pill sits on a soft card fill with
+/// its coloured icon; the chosen one gains a ring in the kind's colour.
 struct KindPill: View {
     let kind: EntryKind
     let isSelected: Bool
@@ -16,10 +17,9 @@ struct KindPill: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Theme.Spacing.xxs) {
+            HStack(spacing: Theme.Spacing.xs) {
                 Image(systemName: kind.symbol)
                     .foregroundStyle(color)
-                    .imageScale(.small)
                 Text(kind.title.uppercased())
                     .tracking(Theme.tracking * 0.6)
                     .foregroundStyle(Theme.ink)
@@ -28,9 +28,11 @@ struct KindPill: View {
             }
             .font(Theme.Typeface.caption)
             .padding(.horizontal, Theme.Spacing.sm)
-            .frame(minHeight: 36)
-            .background(isSelected ? color.opacity(0.1) : .clear, in: .capsule)
-            .overlay { Capsule().strokeBorder(isSelected ? color : Theme.rule, lineWidth: isSelected ? Theme.Stroke.selected : 1) }
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.pill)
+            .background(isSelected ? Theme.card : Theme.fill, in: .capsule)
+            .overlay {
+                Capsule().strokeBorder(isSelected ? color : .clear, lineWidth: Theme.Stroke.selected)
+            }
             .contentShape(.capsule)
         }
         .buttonStyle(PressStyle())

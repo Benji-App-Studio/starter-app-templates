@@ -42,7 +42,7 @@ struct CurrencyList: View {
                             }
                             .frame(minHeight: Theme.Size.row)
                             .contentShape(.rect)
-                            DashedRule()
+                            HairlineRule()
                         }
                     }
                     .buttonStyle(PressStyle())

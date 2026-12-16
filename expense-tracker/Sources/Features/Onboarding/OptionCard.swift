@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A rounded rose-tinted card with an icon, a label and a check. The chosen card gets a rose edge.
+/// A soft rose card with an icon, a label and a ring on the right. The chosen card gains a rose edge
+/// and its ring fills with a check.
 struct OptionCard: View {
     let option: OnboardingOption
     let isSelected: Bool
@@ -16,10 +17,10 @@ struct OptionCard: View {
                             .foregroundStyle(Theme.accent)
                     } else {
                         Text(option.icon)
-                            .font(.title3)
+                            .font(.title2)
                     }
                 }
-                .frame(width: 28)
+                .frame(width: 32)
                 .accessibilityHidden(true)
                 Text(option.title)
                     .font(Theme.Typeface.body)
@@ -29,11 +30,12 @@ struct OptionCard: View {
                 CheckCircle(isOn: isSelected)
             }
             .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: 58)
-            .background(Theme.accent.opacity(isSelected ? 0.1 : 0.05), in: .rect(cornerRadius: Theme.Radius.field, style: .continuous))
+            .padding(.vertical, Theme.Spacing.xs)
+            .frame(minHeight: Theme.Size.option)
+            .background(Theme.accent.opacity(isSelected ? 0.1 : 0.06), in: .rect(cornerRadius: Theme.Radius.option, style: .continuous))
             .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.field, style: .continuous)
-                    .strokeBorder(Theme.accent, lineWidth: isSelected ? Theme.Stroke.selected : 0)
+                RoundedRectangle(cornerRadius: Theme.Radius.option, style: .continuous)
+                    .strokeBorder(Theme.accent, lineWidth: isSelected ? Theme.Stroke.selected + 0.5 : 0)
             }
             .contentShape(.rect)
         }

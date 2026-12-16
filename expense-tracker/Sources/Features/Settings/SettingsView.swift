@@ -30,25 +30,25 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     SettingsSection(title: "Budget") {
                         NavigationLink { CategoriesView() } label: {
-                            SettingsRow(symbol: "square.grid.2x2", title: "Categories")
+                            SettingsRow(symbol: "square.grid.2x2", tint: Theme.color(5), title: "Categories")
                         }
                         Button { editsBudget = true } label: {
-                            SettingsRow(symbol: "chart.bar", title: "Budget") {
+                            SettingsRow(symbol: "chart.bar", tint: Theme.accent, title: "Budget") {
                                 HStack(spacing: Theme.Spacing.xxs) {
                                     Text(model.frequency.title)
                                     SettingsChevron()
                                 }
                             }
                         }
-                        SettingsRow(symbol: "arrow.uturn.forward", title: "Carry over") {
+                        SettingsRow(symbol: "arrow.uturn.forward", tint: Theme.color(4), title: "Carry over") {
                             Toggle("Carry over", isOn: $model.carryOver).labelsHidden()
                         }
-                        SettingsRow(symbol: "calendar", title: "Month start day") {
+                        SettingsRow(symbol: "calendar", tint: Theme.color(3), title: "Month start day") {
                             Picker("Month start day", selection: $model.monthStartDay) {
                                 ForEach(1...28, id: \.self) { Text($0, format: .number).tag($0) }
                             }
                         }
-                        SettingsRow(symbol: "calendar.day.timeline.left", title: "First day of week") {
+                        SettingsRow(symbol: "calendar.day.timeline.left", tint: Theme.color(0), title: "First day of week") {
                             Picker("First day of week", selection: $model.firstWeekday) {
                                 ForEach(1...7, id: \.self) { Text(Calendar.current.standaloneWeekdaySymbols[$0 - 1]).tag($0) }
                             }
@@ -57,34 +57,34 @@ struct SettingsView: View {
 
                     SettingsSection(title: "Transactions") {
                         NavigationLink { CurrencyList() } label: {
-                            SettingsRow(symbol: "dollarsign.circle", title: "Currency") {
+                            SettingsRow(symbol: "dollarsign.circle", tint: Theme.color(6), title: "Currency") {
                                 HStack(spacing: Theme.Spacing.xxs) {
                                     Text(model.currency)
                                     SettingsChevron()
                                 }
                             }
                         }
-                        SettingsRow(symbol: "building.columns", title: "Default account") {
+                        SettingsRow(symbol: "building.columns", tint: Theme.positive, title: "Default account") {
                             Picker("Default account", selection: $model.defaultAccountID) {
                                 ForEach(accounts) { Text($0.name).tag(Optional($0.id.uuidString)) }
                             }
                             .onAppear(perform: settleDefaultAccount)
                         }
-                        SettingsRow(symbol: "checkmark.circle", title: "Paid by default") {
+                        SettingsRow(symbol: "checkmark.circle", tint: Theme.color(7), title: "Paid by default") {
                             Toggle("Paid by default", isOn: $model.paidByDefault).labelsHidden()
                         }
-                        SettingsRow(symbol: "textformat.123", title: "Enable decimals") {
+                        SettingsRow(symbol: "textformat.123", tint: Theme.color(5), title: "Enable decimals") {
                             Toggle("Enable decimals", isOn: $model.decimals).labelsHidden()
                         }
                     }
 
                     SettingsSection(title: "App") {
-                        SettingsRow(symbol: "circle.lefthalf.filled", title: "Theme") {
+                        SettingsRow(symbol: "circle.lefthalf.filled", tint: Theme.ink, title: "Theme") {
                             Picker("Theme", selection: $model.appearance) {
                                 ForEach(Appearance.allCases) { Text($0.title).tag($0) }
                             }
                         }
-                        SettingsRow(symbol: "hand.tap", title: "Haptic feedback") {
+                        SettingsRow(symbol: "hand.tap", tint: Theme.color(1), title: "Haptic feedback") {
                             Toggle("Haptic feedback", isOn: $model.haptics).labelsHidden()
                         }
                     }
@@ -93,11 +93,11 @@ struct SettingsView: View {
                         if model.entitled || FreeTier.csvExport {
                             ShareLink(item: CSVFile.make(entries: entries, currency: model.currency),
                                       preview: SharePreview("\(AppConfig.name) transactions.csv")) {
-                                SettingsRow(symbol: "square.and.arrow.up", title: "Export CSV")
+                                SettingsRow(symbol: "square.and.arrow.up", tint: Theme.over, title: "Export CSV")
                             }
                         } else {
                             Button { showsPaywall = true } label: {
-                                SettingsRow(symbol: "square.and.arrow.up", title: "Export CSV") {
+                                SettingsRow(symbol: "square.and.arrow.up", tint: Theme.over, title: "Export CSV") {
                                     Image(systemName: "lock.fill").font(.caption)
                                 }
                             }
@@ -108,42 +108,42 @@ struct SettingsView: View {
                     }
 
                     SettingsSection(title: "Premium") {
-                        SettingsRow(symbol: "heart", title: "Status") {
+                        SettingsRow(symbol: "heart", tint: Theme.accent, title: "Status") {
                             Text(model.entitled ? "Unlocked" : "Free")
                                 .foregroundStyle(model.entitled ? Theme.accent : Theme.secondary)
                         }
                         .accessibilityElement(children: .combine)
                         if !model.entitled {
                             Button { showsPaywall = true } label: {
-                                SettingsRow(symbol: "sparkles", title: "Unlock premium")
+                                SettingsRow(symbol: "sparkles", tint: Theme.color(2), title: "Unlock premium")
                             }
                         }
                         Button(action: restore) {
-                            SettingsRow(symbol: "arrow.clockwise", title: store.isWorking ? "Restoring…" : "Restore purchase") { EmptyView() }
+                            SettingsRow(symbol: "arrow.clockwise", tint: Theme.color(5), title: store.isWorking ? "Restoring…" : "Restore purchase") { EmptyView() }
                         }
                         .disabled(store.isWorking)
                         Button { showsManage = true } label: {
-                            SettingsRow(symbol: "creditcard", title: "Manage purchases")
+                            SettingsRow(symbol: "creditcard", tint: Theme.color(4), title: "Manage purchases")
                         }
                     }
 
                     SettingsSection(title: "Support") {
                         Button(action: openTutorial) {
-                            SettingsRow(symbol: "graduationcap", title: "Tutorial")
+                            SettingsRow(symbol: "graduationcap", tint: Theme.color(6), title: "Tutorial")
                         }
                         Button { Support.contact(openURL: openURL) { notice = $0 } } label: {
-                            SettingsRow(symbol: "envelope", title: "Help & support")
+                            SettingsRow(symbol: "envelope", tint: Theme.color(1), title: "Help & support")
                         }
                         Button { requestReview() } label: {
-                            SettingsRow(symbol: "star", title: "Rate the app")
+                            SettingsRow(symbol: "star", tint: Theme.color(2), title: "Rate the app")
                         }
                         Button { openURL(AppConfig.privacyURL) } label: {
-                            SettingsRow(symbol: "hand.raised", title: "Privacy policy")
+                            SettingsRow(symbol: "hand.raised", tint: Theme.positive, title: "Privacy policy")
                         }
                         Button { openURL(AppConfig.termsURL) } label: {
-                            SettingsRow(symbol: "doc.text", title: "Terms of use")
+                            SettingsRow(symbol: "doc.text", tint: Theme.color(6), title: "Terms of use")
                         }
-                        SettingsRow(symbol: "info.circle", title: "Version") {
+                        SettingsRow(symbol: "info.circle", tint: Theme.secondary, title: "Version") {
                             Text("\(AppConfig.version) (\(AppConfig.build))").monospacedDigit()
                         }
                         .accessibilityElement(children: .combine)
@@ -152,7 +152,7 @@ struct SettingsView: View {
                     #if DEBUG
                     SettingsSection(title: "Development") {
                         Button(action: loadSample) {
-                            SettingsRow(symbol: "tray.and.arrow.down", title: "Load sample data") { EmptyView() }
+                            SettingsRow(symbol: "tray.and.arrow.down", tint: Theme.color(4), title: "Load sample data") { EmptyView() }
                         }
                         Button { confirmsReset = true } label: {
                             SettingsRow(symbol: "arrow.counterclockwise", title: "Reset app", isDestructive: true) { EmptyView() }

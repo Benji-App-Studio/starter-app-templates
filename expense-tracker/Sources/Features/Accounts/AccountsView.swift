@@ -18,7 +18,8 @@ struct AccountsView: View {
             ScrollView {
                 VStack(spacing: Theme.Spacing.md) {
                     VStack(spacing: 0) {
-                        CaptionText("Net worth")
+                        CaptionText("Net worth", highlight: Theme.highlightExpenses)
+                            .padding(.bottom, Theme.Spacing.xxs)
                         Text(model.money(netWorth))
                             .font(Theme.Typeface.numeral)
                             .foregroundStyle(netWorth < 0 ? Theme.over : Theme.ink)

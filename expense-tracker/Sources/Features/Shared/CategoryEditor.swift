@@ -102,13 +102,8 @@ struct CategoryEditor: View {
                 .padding(.bottom, Theme.Spacing.xxl)
             }
             .scrollDismissesKeyboard(.interactively)
-            .sheetBar(category == nil ? "New category" : "Edit category") { dismiss() }
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", action: save)
-                        .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
-                }
-            }
+            .sheetBar(category == nil ? "New category" : "Edit category",
+                      canSave: !name.trimmingCharacters(in: .whitespaces).isEmpty, save: save) { dismiss() }
             .confirmationDialog("Delete \(category?.name ?? "category")?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                 Button("Delete", role: .destructive, action: delete)
             } message: {

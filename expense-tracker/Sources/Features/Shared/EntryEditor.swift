@@ -29,9 +29,11 @@ struct EntryEditor: View {
     @State private var showsPaywall = false
     @State private var confirmsDelete = false
     @State private var loaded = false
+    @State private var picksDate = false
     @FocusState private var amountFocused: Bool
+    @ScaledMetric(relativeTo: .largeTitle) private var amountSize = Theme.Size.entryAmount
 
-    private enum OpenRow { case date, repeating }
+    private enum OpenRow { case account, fromAccount, toAccount, repeating }
 
     private var amount: Double { Money.parse(amountText) ?? 0 }
 
@@ -55,15 +57,15 @@ struct EntryEditor: View {
                     amountInput
                         .padding(.vertical, Theme.Spacing.xl)
 
-                    if kind == .transfer {
-                        accountChoice(title: "From", selection: $account)
-                        accountChoice(title: "To", selection: $toAccount)
-                    } else {
+                    if kind != .transfer {
                         categoryRow
                     }
                     dateRow
-                    if kind != .transfer {
-                        accountChoice(title: "Account", selection: $account)
+                    if kind == .transfer {
+                        accountRow(title: "From account", row: .fromAccount, selection: $account)
+                        accountRow(title: "To account", row: .toAccount, selection: $toAccount)
+                    } else {
+                        accountRow(title: "Account", row: .account, selection: $account)
                     }
                     repeatRow
                     paidRow
@@ -74,24 +76,16 @@ struct EntryEditor: View {
                         .frame(minHeight: Theme.Size.row)
 
                     if entry != nil {
-                        Button("Delete transaction", role: .destructive) { confirmsDelete = true }
-                            .font(Theme.Typeface.body)
-                            .foregroundStyle(Theme.over)
-                            .frame(minHeight: Theme.Size.hit)
-                            .padding(.top, Theme.Spacing.xl)
+                        Button("Delete", role: .destructive) { confirmsDelete = true }
+                            .buttonStyle(.outline)
+                            .padding(.top, Theme.Spacing.xxl)
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.xxl)
             }
             .scrollDismissesKeyboard(.interactively)
-            .sheetBar(entry == nil ? "New transaction" : "Edit transaction") { dismiss() }
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", action: save)
-                        .disabled(!canSave)
-                }
-            }
+            .sheetBar(entry == nil ? "New transaction" : "Edit transaction", canSave: canSave, save: save) { dismiss() }
             .sheet(isPresented: $picksCategory) {
                 CategoryPicker(kind: kind == .income ? .income : .expense) { category = $0 }
             }
@@ -101,7 +95,8 @@ struct EntryEditor: View {
             .sheet(isPresented: $showsPaywall) {
                 PaywallView { showsPaywall = false }
             }
-            .confirmationDialog("Delete this transaction?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+            .alert("Delete this transaction?", isPresented: $confirmsDelete) {
+                Button("Cancel", role: .cancel) {}
                 Button("Delete", role: .destructive, action: delete)
             } message: {
                 Text(entry?.seriesID == nil ? "This can't be undone." : "Only this occurrence is deleted. Earlier ones stay, and the series stops repeating.")
@@ -115,10 +110,10 @@ struct EntryEditor: View {
     private var amountInput: some View {
         HStack(alignment: .firstTextBaseline, spacing: 2) {
             Text(Money.symbol(model.currency))
-                .font(Theme.Typeface.numeralMedium)
+                .font(.system(size: amountSize * 0.7, weight: .light))
                 .foregroundStyle(Theme.secondary)
-            TextField("Amount", text: $amountText, prompt: Text("0").foregroundStyle(Theme.muted))
-                .font(Theme.Typeface.numeral)
+            TextField("Amount", text: $amountText, prompt: Text(model.decimals ? "0.00" : "0").foregroundStyle(Theme.muted))
+                .font(.system(size: amountSize, weight: .regular).monospacedDigit())
                 .foregroundStyle(Theme.ink)
                 .keyboardType(model.decimals ? .decimalPad : .numberPad)
                 .focused($amountFocused)
@@ -144,45 +139,52 @@ struct EntryEditor: View {
         .buttonStyle(PressStyle())
     }
 
+    /// Date opens the system calendar in a floating card over the form, not a sheet.
     private var dateRow: some View {
+        Button {
+            amountFocused = false
+            picksDate = true
+        } label: {
+            FormRow(title: "Date") {
+                RowValue(text: date.formatted(.dateTime.month(.abbreviated).day().year()))
+            }
+        }
+        .buttonStyle(PressStyle())
+        .popover(isPresented: $picksDate, arrowEdge: .top) {
+            DatePicker("Date", selection: $date, displayedComponents: .date)
+                .datePickerStyle(.graphical)
+                .labelsHidden()
+                .tint(Theme.accent)
+                .padding(Theme.Spacing.sm)
+                .frame(width: 320)
+                .presentationCompactAdaptation(.popover)
+        }
+        .onChange(of: date) { picksDate = false }
+    }
+
+    /// An account row shows the chosen account and opens to a row of chips, with New at the end.
+    private func accountRow(title: String, row: OpenRow, selection: Binding<Account?>) -> some View {
         VStack(spacing: 0) {
-            Button { toggle(.date) } label: {
-                FormRow(title: "Date") {
-                    RowValue(text: date.formatted(date: .abbreviated, time: .omitted), isOpen: open == .date)
+            Button { toggle(row) } label: {
+                FormRow(title: title) {
+                    RowValue(text: selection.wrappedValue?.name ?? "Choose", isOpen: open == row,
+                             isPlaceholder: selection.wrappedValue == nil)
                 }
             }
             .buttonStyle(PressStyle())
-            if open == .date {
-                DatePicker("Date", selection: $date, displayedComponents: .date)
-                    .datePickerStyle(.graphical)
-                    .labelsHidden()
-                DashedRule()
-            }
-        }
-    }
-
-    private func accountChoice(title: String, selection: Binding<Account?>) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Text(title)
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.ink)
-                Spacer()
-                Text(selection.wrappedValue?.name ?? "Choose")
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(selection.wrappedValue == nil ? Theme.accent : Theme.secondary)
-            }
-            .frame(minHeight: Theme.Size.row)
-            ChipRow {
-                ForEach(accounts) { option in
-                    Chip(title: option.name, isSelected: selection.wrappedValue?.id == option.id) {
-                        selection.wrappedValue = option
+            if open == row {
+                ChipRow {
+                    ForEach(accounts) { option in
+                        Chip(title: option.name, isSelected: selection.wrappedValue?.id == option.id) {
+                            selection.wrappedValue = option
+                            withAnimation(Motion.quick) { open = nil }
+                        }
                     }
+                    Chip(title: "New", symbol: "plus", isSelected: false, action: newAccount)
                 }
-                Chip(title: "New", symbol: "plus", isSelected: false, action: newAccount)
+                .padding(.vertical, Theme.Spacing.sm)
+                HairlineRule()
             }
-            .padding(.bottom, Theme.Spacing.sm)
-            DashedRule()
         }
     }
 
@@ -201,7 +203,7 @@ struct EntryEditor: View {
                     }
                 }
                 .padding(.vertical, Theme.Spacing.sm)
-                DashedRule()
+                HairlineRule()
             }
         }
     }

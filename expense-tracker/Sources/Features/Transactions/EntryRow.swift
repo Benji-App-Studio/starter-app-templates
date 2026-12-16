@@ -77,7 +77,9 @@ struct EntryRow: View {
     }
 
     private var subtitle: String {
-        if entry.kind == .transfer { return "Transfer" }
+        if entry.kind == .transfer {
+            return "\(entry.account?.name ?? "No account") → \(entry.toAccount?.name ?? "No account")"
+        }
         var parts: [String] = []
         if !entry.note.isEmpty, let category = entry.category?.name { parts.append(category) }
         parts.append(entry.account?.name ?? "No account")

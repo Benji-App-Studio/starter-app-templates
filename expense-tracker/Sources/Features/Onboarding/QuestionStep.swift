@@ -8,7 +8,7 @@ struct QuestionStep: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.sm) {
+            VStack(spacing: Theme.Spacing.sm + 2) {
                 StepTitle(text: question.title)
                 ForEach(question.options) { option in
                     OptionCard(option: option, isSelected: selection.contains(option.title)) {

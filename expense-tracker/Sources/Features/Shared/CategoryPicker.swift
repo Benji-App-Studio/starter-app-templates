@@ -52,7 +52,9 @@ struct CategoryPicker: View {
                 ToolbarItem(placement: .primaryAction) {
                     Button("New", systemImage: "plus") { creates = true }
                         .labelStyle(.titleAndIcon)
+                        .tint(Theme.accent)
                 }
+                .sharedBackgroundVisibility(.hidden)
             }
             .sheet(isPresented: $creates) {
                 CategoryEditor(category: nil, kind: kind) { choose($0) }

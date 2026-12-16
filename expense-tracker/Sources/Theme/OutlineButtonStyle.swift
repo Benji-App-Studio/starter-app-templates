@@ -6,8 +6,8 @@ struct OutlineButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(Theme.Typeface.button)
-            .tracking(Theme.tracking)
+            .font(Theme.Typeface.pillLabel)
+            .tracking(Theme.trackingWide)
             .textCase(.uppercase)
             .foregroundStyle(filled ? Theme.onAccent : Theme.accent)
             .padding(.horizontal, Theme.Spacing.lg)

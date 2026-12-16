@@ -74,13 +74,8 @@ struct AccountEditor: View {
                 .padding(.bottom, Theme.Spacing.xxl)
             }
             .scrollDismissesKeyboard(.interactively)
-            .sheetBar(account == nil ? "New account" : "Edit account") { dismiss() }
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", action: save)
-                        .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
-                }
-            }
+            .sheetBar(account == nil ? "New account" : "Edit account",
+                      canSave: !name.trimmingCharacters(in: .whitespaces).isEmpty, save: save) { dismiss() }
         }
         .onAppear(perform: load)
     }

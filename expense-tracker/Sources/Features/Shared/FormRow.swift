@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A planner form row: label on the left, value on the right, a dashed rule underneath.
+/// A planner form row: label on the left, value on the right, a solid hairline underneath.
 struct FormRow<Value: View>: View {
     let title: String
     @ViewBuilder let value: Value
@@ -17,7 +17,7 @@ struct FormRow<Value: View>: View {
                     .foregroundStyle(Theme.ink)
             }
             .frame(minHeight: Theme.Size.row)
-            DashedRule()
+            HairlineRule()
         }
     }
 }

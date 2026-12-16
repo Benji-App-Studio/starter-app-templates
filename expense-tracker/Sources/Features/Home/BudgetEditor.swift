@@ -34,7 +34,7 @@ struct BudgetEditor: View {
                             }
                         }
                         .padding(.vertical, Theme.Spacing.sm)
-                        DashedRule()
+                        HairlineRule()
                     }
 
                     if budgeted.isEmpty {
@@ -59,7 +59,7 @@ struct BudgetEditor: View {
                         .buttonStyle(.outlineFilled)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, Theme.Spacing.lg)
-                    DashedRule()
+                    HairlineRule()
 
                     Toggle("Show overall budget bar", isOn: $model.showsOverallBar)
                         .frame(minHeight: Theme.Size.row)

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A question that opens to show its answer, ruled with a dashed line.
+/// A question that opens to show its answer, ruled with a hairline.
 struct FAQRow: View {
     let item: TutorialContent.Question
     let isOpen: Bool
@@ -34,7 +34,7 @@ struct FAQRow: View {
                     .padding(.bottom, Theme.Spacing.sm)
                     .transition(.opacity)
             }
-            DashedRule()
+            HairlineRule()
         }
     }
 }
