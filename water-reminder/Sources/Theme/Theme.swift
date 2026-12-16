@@ -175,6 +175,9 @@ enum Theme {
         static let tipCardHeight: CGFloat = 400
         static let challengeCard: CGFloat = 140
         static let challengeCritter: CGFloat = 124
+        static let challengeHeaderCritter: CGFloat = 250
+        /// Room kept clear of the header character for the title block.
+        static let challengeHeaderText: CGFloat = 120
         static let tipThumb: CGFloat = 170
         static let tipStripWidth: CGFloat = 140
         /// Drinks list columns, shared by the header and the rows.

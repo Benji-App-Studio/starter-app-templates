@@ -60,7 +60,7 @@ shows these; real prices come from App Store Connect through RevenueCat).
 5. **Collection sheet**: SHUFFLE, the next character in a soft circle; today's goal unlocks them
    (ADOPT THEM); a five-column grid where tapping any collected one makes it today's (a big check);
    challenge characters show what wins them; locked ones past the fourth need Pro.
-6. **Challenges**: detail page (rule, benefits, I'M IN), "Day one starts now!", ten day dots
+6. **Challenges**: detail page (colour header with TELL FRIENDS, rule, benefits, START NOW), "Day one starts now!", ten day dots
    with today's status, TRY AGAIN after a missed day, GIVE UP, and "You won <character>!" at the end.
    Fizz-Free Fox (no sugary drinks), Cozy Koala (no caffeine), Mocktail Moose (no alcohol), Early
    Rooster (a drink before 10:00).
