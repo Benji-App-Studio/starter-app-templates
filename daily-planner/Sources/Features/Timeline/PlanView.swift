@@ -13,10 +13,13 @@ struct PlanView: View {
     @State private var detail: PlannerTask?
     @State private var lastDay = PlanDay.today
     @State private var forward = true
+    /// The visible height, so the white day sheet always reaches the bottom of the screen.
+    @State private var viewport: CGFloat = 0
 
     var body: some View {
         @Bindable var model = model
         ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                 PlanHeader(day: model.selectedDay, monthOpen: monthOpen) {
                     withAnimation(Motion.step) { monthOpen.toggle() }
@@ -31,7 +34,16 @@ struct PlanView: View {
                 } else {
                     WeekStrip(selection: $model.selectedDay, firstWeekday: model.firstWeekday, tasks: tasks)
                 }
-                Divider().overlay(Theme.hairline)
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.xs)
+            .padding(.bottom, Theme.Spacing.md)
+            // The day sits on a white sheet over the grey header, with a grab handle at the top.
+            VStack(spacing: Theme.Spacing.md) {
+                Capsule()
+                    .fill(Theme.muted.opacity(0.35))
+                    .frame(width: 36, height: 5)
+                    .accessibilityHidden(true)
                 SwiftUI.TimelineView(.everyMinute) { timeline in
                     dayList(now: timeline.date)
                 }
@@ -41,8 +53,19 @@ struct PlanView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.xs)
             .padding(.bottom, Theme.Size.fab + Theme.Size.fabLift)
+            .frame(maxWidth: .infinity, alignment: .top)
+            .frame(minHeight: viewport * 0.78, alignment: .top)
+            .background(Theme.surface, in: UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.sheet,
+                                                                   topTrailingRadius: Theme.Radius.sheet))
+            .shadow(color: .black.opacity(0.05), radius: 10, y: -2)
+            }
         }
         .scrollIndicators(.hidden)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewport = $0 }
+        .background(alignment: .bottom) {
+            // Pulling past the end shows more sheet, not grey.
+            Theme.surface.frame(height: 300).ignoresSafeArea()
+        }
         .background(Theme.background)
         .sensoryFeedback(.selection, trigger: monthOpen)
         .onChange(of: model.selectedDay) { old, new in

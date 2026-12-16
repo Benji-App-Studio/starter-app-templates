@@ -23,8 +23,9 @@ enum Theme {
     static let nightBottom = Color(light: 0x5B66B8, dark: 0x343C83)
     static let nightButton = Color(light: 0x3A438F, dark: 0x5562C4)
     /// The wake-up onboarding step: a sunrise.
-    static let dawnTop = Color(light: 0xFFF7EC, dark: 0x2A2130)
-    static let dawnBottom = Color(light: 0xFFD9B8, dark: 0x5A3B3A)
+    static let dawnPink = Color(light: 0xFCE1E3, dark: 0x3A2733)
+    static let dawnTop = Color(light: 0xFFE7D4, dark: 0x3E2C2C)
+    static let dawnBottom = Color(light: 0xFFF0C8, dark: 0x3B3322)
 
     enum Spacing {
         static let xxs: CGFloat = 4
@@ -42,6 +43,8 @@ enum Theme {
         static let chip: CGFloat = 10
         static let control: CGFloat = 14
         static let card: CGFloat = 20
+        /// The white sheet the day list sits on, and the paywall's bottom bar.
+        static let sheet: CGFloat = 28
     }
 
     enum Size {
@@ -73,6 +76,10 @@ enum Theme {
         static let callout = Font.system(.callout)
         static let subheadline = Font.system(.subheadline)
         static let caption = Font.system(.footnote)
+        /// Editor and settings section labels: "When?", "How long?". Quiet, not bold.
+        static let section = Font.system(.title3, design: .rounded)
+        /// The light half of a two-weight intro title: "Welcome to".
+        static let displayLight = Font.system(.largeTitle, design: .rounded, weight: .light)
         static let micro = Font.system(.caption2, weight: .medium)
     }
 

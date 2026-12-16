@@ -18,9 +18,8 @@ struct DetailAction: View {
                     .minimumScaleFactor(0.8)
             }
             .foregroundStyle(tint)
-            .frame(maxWidth: .infinity, minHeight: 72)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control).strokeBorder(Theme.hairline))
+            .frame(maxWidth: .infinity, minHeight: 76)
+            .background(Theme.sunk, in: .rect(cornerRadius: Theme.Radius.control))
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())

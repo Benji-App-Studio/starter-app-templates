@@ -8,7 +8,7 @@ enum FirstPlan {
                        first: TaskDraft?, alerts: [TaskAlert]) {
         // Running onboarding again (Reset onboarding) moves the existing routines instead of adding copies.
         let existing = (try? context.fetch(FetchDescriptor<PlannerTask>())) ?? []
-        routine(.rise, title: "Rise and Shine", symbol: "alarm.fill", color: .apricot,
+        routine(.rise, title: "Rise and Shine", symbol: "alarm.fill", color: .coral,
                 minute: wake, alerts: alerts, existing: existing, in: context)
         routine(.windDown, title: "Wind Down", symbol: "moon.fill", color: .indigo,
                 minute: bed, alerts: alerts, existing: existing, in: context)

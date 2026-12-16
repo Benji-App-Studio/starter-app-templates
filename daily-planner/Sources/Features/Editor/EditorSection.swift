@@ -1,26 +1,32 @@
 import SwiftUI
 
-/// A labelled block of the task sheet: "When?", "How long?" and so on.
-struct EditorSection<Content: View>: View {
+/// A labelled block of the task sheet: "When?", "How long?" and so on, in quiet grey, with an
+/// optional link on the right ("More…") in the task color.
+struct EditorSection<Content: View, Trailing: View>: View {
     let title: String
-    var trailing: String?
     @ViewBuilder let content: Content
+    @ViewBuilder var trailing: Trailing
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            HStack {
+            HStack(alignment: .firstTextBaseline) {
                 Text(title)
-                    .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
+                    .font(Theme.Typeface.section)
+                    .foregroundStyle(Theme.secondary)
                     .accessibilityAddTraits(.isHeader)
-                Spacer()
-                if let trailing {
-                    Text(trailing)
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.muted)
-                }
+                Spacer(minLength: Theme.Spacing.xs)
+                trailing
+                    .font(Theme.Typeface.callout.weight(.medium))
             }
             content
         }
+    }
+}
+
+extension EditorSection where Trailing == EmptyView {
+    init(title: String, @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.content = content()
+        self.trailing = EmptyView()
     }
 }

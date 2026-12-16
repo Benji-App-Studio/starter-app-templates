@@ -7,7 +7,7 @@ struct SubtaskField: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Image(systemName: "circle")
+            Image(systemName: "square")
                 .foregroundStyle(Theme.muted)
             TextField("Subtask", text: $subtask.title)
                 .font(Theme.Typeface.body)
@@ -22,6 +22,7 @@ struct SubtaskField: View {
             .buttonStyle(PressStyle())
             .accessibilityLabel("Remove subtask")
         }
-        .padding(.leading, Theme.Spacing.sm)
+        .padding(.leading, Theme.Spacing.md)
+        .overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
     }
 }
