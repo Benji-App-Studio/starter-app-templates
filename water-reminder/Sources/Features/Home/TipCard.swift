@@ -21,7 +21,8 @@ struct TipCard: View {
                 .font(large ? Theme.Typeface.title : Theme.Typeface.subheadline.weight(.bold))
                 .foregroundStyle(Color(light: 0x13253F, dark: 0x13253F))
                 .multilineTextAlignment(.leading)
-                .lineLimit(large ? 3 : 3)
+                .lineLimit(large ? 4 : 3)
+                .minimumScaleFactor(Theme.Scale.line)
                 .padding(large ? Theme.Spacing.xl : Theme.Spacing.sm)
         }
         .overlay(alignment: .topTrailing) {

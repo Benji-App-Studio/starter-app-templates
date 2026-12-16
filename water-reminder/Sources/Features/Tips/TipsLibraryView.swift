@@ -10,6 +10,10 @@ struct TipsLibraryView: View {
     @Environment(Rewards.self) private var rewards
     @Environment(\.dismiss) private var dismiss
     @State private var story: Tip?
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Cards grow at accessibility sizes so their titles keep room.
+    private var cardScale: CGFloat { typeSize.isAccessibilitySize ? 1.5 : 1 }
 
     var body: some View {
         ScrollView {
@@ -43,7 +47,7 @@ struct TipsLibraryView: View {
                     ForEach(tips) { tip in
                         Button { open(tip) } label: {
                             TipCard(tip: tip, isRead: rewards.isRead(tip), locked: !available(tip) && !rewards.isRead(tip))
-                                .frame(width: Theme.Size.tipStripWidth, height: Theme.Size.tipThumb)
+                                .frame(width: Theme.Size.tipStripWidth * cardScale, height: Theme.Size.tipThumb * cardScale)
                         }
                         .buttonStyle(PressStyle())
                     }

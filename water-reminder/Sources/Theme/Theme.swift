@@ -183,6 +183,10 @@ enum Theme {
         static let challengeCritter: CGFloat = 124
         static let tipThumb: CGFloat = 170
         static let tipStripWidth: CGFloat = 140
+        /// Drinks list columns, shared by the header and the rows.
+        static let sizeColumn: CGFloat = 64
+        static let hydrationColumn: CGFloat = 60
+        static let switchWidth: CGFloat = 51
         static let bottomPill: CGFloat = 60
         static let streakBadge: CGFloat = 40
         static let loaderRing: CGFloat = 250

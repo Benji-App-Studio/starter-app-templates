@@ -13,6 +13,7 @@ struct BeveragesView: View {
     @State private var showsPaywall = false
 
     @State private var editMode: EditMode = .inactive
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         List {
@@ -54,14 +55,20 @@ struct BeveragesView: View {
                 }
                 .onMove(perform: move)
             } header: {
-                HStack {
+                HStack(spacing: Theme.Spacing.xs) {
                     Text("DRINK")
                     Spacer()
-                    Text("SIZE · HYDRATION")
+                    if !typeSize.isAccessibilitySize {
+                        Text("SIZE").frame(width: Theme.Size.sizeColumn, alignment: .trailing)
+                        Text("HYDRATION").frame(width: Theme.Size.hydrationColumn, alignment: .trailing)
+                        Color.clear.frame(width: Theme.Size.switchWidth, height: 1)
+                    }
                 }
                 .font(Theme.Typeface.tinyLabel)
                 .tracking(0.8)
                 .foregroundStyle(Theme.quietInk)
+                .lineLimit(1)
+                .minimumScaleFactor(Theme.Scale.line)
             }
         }
         .listStyle(.plain)
@@ -85,7 +92,8 @@ struct BeveragesView: View {
 
     private func row(_ beverage: Beverage) -> some View {
         let locked = !model.entitled && !beverage.free
-        return HStack(spacing: Theme.Spacing.sm) {
+        let size = Volume.amount(beverage.sizeMl, in: settings.unit)
+        return HStack(spacing: Theme.Spacing.xs) {
             Button {
                 if locked { showsPaywall = true } else { editing = beverage }
             } label: {
@@ -93,33 +101,46 @@ struct BeveragesView: View {
                     CupIcon(style: beverage.cup, color: beverage.hex)
                         .frame(width: Theme.Size.rowCup + 6, height: Theme.Size.rowCup + 10)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(beverage.name.uppercased())
-                            .font(Theme.Typeface.headline.weight(.heavy))
-                            .tracking(0.6)
-                            .foregroundStyle(Theme.ink)
+                        HStack(spacing: Theme.Spacing.xxs) {
+                            Text(beverage.name.uppercased())
+                                .font(Theme.Typeface.subheadline.weight(.heavy))
+                                .tracking(0.4)
+                                .foregroundStyle(Theme.ink)
+                                .lineLimit(2)
+                                .minimumScaleFactor(Theme.Scale.line)
+                            if locked {
+                                Image(systemName: "lock.fill").font(Theme.Typeface.caption2).foregroundStyle(Theme.muted)
+                            }
+                        }
                         if beverage.caffeineMg > 0 {
                             Text("\(beverage.caffeineMg) mg caffeine")
                                 .font(Theme.Typeface.caption.weight(.semibold))
                                 .foregroundStyle(Theme.quietInk)
                         }
+                        if typeSize.isAccessibilitySize {
+                            Text("\(size) · \(beverage.hydration)% hydration")
+                                .font(Theme.Typeface.callout.weight(.semibold))
+                                .foregroundStyle(Theme.accentInk)
+                        }
                     }
-                    Spacer(minLength: Theme.Spacing.xs)
-                    if locked {
-                        Image(systemName: "lock.fill").font(Theme.Typeface.caption).foregroundStyle(Theme.muted)
+                    Spacer(minLength: 0)
+                    if !typeSize.isAccessibilitySize {
+                        Text(size)
+                            .foregroundStyle(Theme.accentInk)
+                            .frame(width: Theme.Size.sizeColumn, alignment: .trailing)
+                        Text("\(beverage.hydration)%")
+                            .foregroundStyle(Theme.quietInk)
+                            .frame(width: Theme.Size.hydrationColumn, alignment: .trailing)
                     }
-                    Text(Volume.amount(beverage.sizeMl, in: settings.unit))
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.accentInk)
-                        .monospacedDigit()
-                    Text("\(beverage.hydration)%")
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.quietInk)
-                        .monospacedDigit()
                 }
+                .font(Theme.Typeface.headline)
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(Theme.Scale.line)
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("\(beverage.name), \(Volume.amount(beverage.sizeMl, in: settings.unit)), \(beverage.hydration)% hydration")
+            .accessibilityLabel("\(beverage.name), \(size), \(beverage.hydration)% hydration")
             if !editMode.isEditing {
                 Toggle(beverage.name, isOn: Bindable(beverage).enabled)
                     .labelsHidden()
