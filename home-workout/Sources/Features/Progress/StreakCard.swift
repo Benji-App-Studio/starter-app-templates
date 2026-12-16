@@ -7,8 +7,12 @@ struct StreakCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            HStack(alignment: .center, spacing: Theme.Spacing.md) {
+                Image(decorative: "badge-streak")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 64, height: 64)
+                VStack(alignment: .leading, spacing: 0) {
                     Text("\(streak.days)")
                         .font(Theme.Typeface.timer)
                         .foregroundStyle(Theme.accent)

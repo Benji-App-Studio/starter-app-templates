@@ -17,6 +17,8 @@ struct ProgressScreen: View {
                     StreakCard(streak: streak) { showsRule = true }
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
+                } header: {
+                    header("Streak", "Hearts cover the workout days you miss.")
                 }
                 if sessions.isEmpty {
                     Section {
@@ -28,13 +30,17 @@ struct ProgressScreen: View {
                         MonthCalendar(sessions: sessions, workoutDays: model.workoutDays, missed: streak.missedThisMonth)
                             .listRowInsets(EdgeInsets())
                             .listRowBackground(Color.clear)
+                    } header: {
+                        header("Calendar", "Every workout this month, and the days a heart covered.")
                     }
                     Section {
                         Totals(sessions: sessions)
                             .listRowInsets(EdgeInsets())
                             .listRowBackground(Color.clear)
+                    } header: {
+                        header("Stats", "What you have put in, by range.")
                     }
-                    Section("History") {
+                    Section {
                         ForEach(sessions) { session in
                             SessionRow(session: session)
                         }
@@ -42,6 +48,8 @@ struct ProgressScreen: View {
                             for index in offsets { context.delete(sessions[index]) }
                             try? context.save()
                         }
+                    } header: {
+                        header("History", "Swipe a workout to delete it.")
                     }
                 }
             }
@@ -50,5 +58,21 @@ struct ProgressScreen: View {
             .navigationTitle("Progress")
             .sheet(isPresented: $showsRule) { HeartsRuleSheet() }
         }
+    }
+
+    /// A section's title with one quiet line under it.
+    private func header(_ title: String, _ caption: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .font(.title3.weight(.bold))
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+            Text(caption)
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.secondary)
+        }
+        .textCase(nil)
+        .padding(.bottom, Theme.Spacing.xxs)
+        .listRowInsets(EdgeInsets(top: Theme.Spacing.md, leading: 0, bottom: Theme.Spacing.xs, trailing: 0))
     }
 }
