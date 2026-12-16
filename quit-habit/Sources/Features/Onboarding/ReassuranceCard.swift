@@ -5,11 +5,11 @@ struct ReassuranceCard: View {
     let fear: Fear
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.sm) {
+        VStack(spacing: Theme.Spacing.xs) {
             fear.art.image
                 .resizable()
                 .scaledToFit()
-                .frame(width: Theme.Size.tile, height: Theme.Size.tile)
+                .frame(width: Theme.Size.reassuranceArt, height: Theme.Size.reassuranceArt)
                 .accessibilityHidden(true)
             Text(fear.reassurance)
                 .font(Theme.Typeface.callout)
@@ -22,7 +22,7 @@ struct ReassuranceCard: View {
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .card(padding: Theme.Spacing.lg)
+        .card(padding: Theme.Spacing.md)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(fear.title). \(fear.reassurance) \(fear.kicker)")
     }

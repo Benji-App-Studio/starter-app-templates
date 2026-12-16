@@ -139,11 +139,12 @@ enum Theme {
         static let bubbleTail: CGFloat = 10
         static let brandMark: CGFloat = 44
         static let valueTile: CGFloat = 52
+        static let reassuranceArt: CGFloat = 56
         static let planCheck: CGFloat = 26
         static let ringBullet: CGFloat = 16
         static let listRing: CGFloat = 12
         static let listSymbol: CGFloat = 24
-        static let paywallArt: CGFloat = 150
+        static let paywallArt: CGFloat = 104
         /// The short rule under the paywall title.
         static let titleRule: CGFloat = 3
         /// The quiz progress bar at the top edge.

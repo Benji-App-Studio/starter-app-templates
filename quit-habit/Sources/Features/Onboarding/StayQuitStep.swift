@@ -28,7 +28,7 @@ struct StayQuitStep: View {
                     Text("You quit smoking, congratulations! It can be a bumpy road sometimes. With Clearstreak, you put **all the odds on your side**:")
                     ForEach(points, id: \.self) { point in
                         HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
-                            Text("–").foregroundStyle(Theme.accentInk)
+                            Text("–").foregroundStyle(Theme.accentInk).accessibilityHidden(true)
                             Text(point)
                         }
                     }
@@ -42,6 +42,6 @@ struct StayQuitStep: View {
             .padding(.bottom, Theme.Spacing.md)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .footerButton("Continue", fade: .clear, action: onContinue)
+        .footerButton("Continue", action: onContinue)
     }
 }

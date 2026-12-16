@@ -14,13 +14,14 @@ struct PaywallView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.xl) {
+            VStack(spacing: Theme.Spacing.lg) {
                 PaywallHeader()
                 PaywallPlans(selected: $selected)
                 PaywallLinks(onRestore: restore, onTerms: openTerms, onPrivacy: openPrivacy)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.md)
+            .padding(.top, Theme.Spacing.xs)
+            .padding(.bottom, Theme.Spacing.md)
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom, spacing: 0) {

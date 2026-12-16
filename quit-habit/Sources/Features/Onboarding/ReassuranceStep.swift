@@ -7,7 +7,7 @@ struct ReassuranceStep: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.lg) {
+            VStack(spacing: Theme.Spacing.md) {
                 Text("We know that quitting smoking can seem daunting.")
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.accentInk)
@@ -23,6 +23,6 @@ struct ReassuranceStep: View {
             .padding(.bottom, Theme.Spacing.md)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .footerButton("Continue", fade: .clear, action: onContinue)
+        .footerButton("Continue", action: onContinue)
     }
 }

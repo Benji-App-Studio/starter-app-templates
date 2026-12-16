@@ -48,6 +48,7 @@ struct CircleView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .background(Theme.background)
+            .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
             .sensoryFeedback(.success, trigger: posts.count) { old, new in new > old }
             .sheet(isPresented: $composing, onDismiss: celebrateIfPublished) {

@@ -9,16 +9,17 @@ struct OnboardingView: View {
     @State private var flow = OnboardingFlow()
 
     var body: some View {
-        VStack(spacing: 0) {
-            if flow.step.allowsBack {
-                OnboardingTopBar(flow: flow)
+        OnboardingPage(flow: flow, finish: finish)
+            .id(flow.step)
+            .transition(Motion.transition(reduceMotion: reduceMotion))
+            .frame(maxHeight: .infinity)
+            // An inset rather than a row above, so each page's own sky and hills run up behind Back.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if flow.step.allowsBack {
+                    OnboardingTopBar(flow: flow)
+                }
             }
-            OnboardingPage(flow: flow, finish: finish)
-                .id(flow.step)
-                .transition(Motion.transition(reduceMotion: reduceMotion))
-                .frame(maxHeight: .infinity)
-        }
-        .background { SkyBackground() }
+            .background { SkyBackground() }
         .animation(Motion.reduced(Motion.step, reduceMotion: reduceMotion), value: flow.step)
         .sensoryFeedback(.selection, trigger: flow.path.count)
     }

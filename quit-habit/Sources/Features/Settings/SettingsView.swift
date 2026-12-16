@@ -25,6 +25,7 @@ struct SettingsView: View {
             .scrollBounceBehavior(.basedOnSize)
             .scrollEdgeEffectStyle(.hard, for: .top)
             .background(Theme.background)
+            .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
         }
     }

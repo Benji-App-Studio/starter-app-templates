@@ -40,7 +40,7 @@ struct ChatBubble: View {
                     .padding(.horizontal, Theme.Spacing.sm)
                     .padding(.vertical, Theme.Spacing.xxs + 2)
                     .background(speaker.tag, in: .rect(cornerRadius: Theme.Radius.tag))
-                    .offset(x: isTrailing ? Theme.Spacing.xs : -Theme.Spacing.xs, y: -Theme.Spacing.md)
+                    .offset(x: isTrailing ? -Theme.Spacing.md : Theme.Spacing.md, y: -Theme.Spacing.sm - Theme.Spacing.xxs)
                     .accessibilityHidden(true)
             }
         }

@@ -22,8 +22,17 @@ struct QuizPage<Content: View, Dock: View>: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
-        .footerButton("Continue", isEnabled: canContinue, fade: .clear, action: onContinue)
-        .safeAreaInset(edge: .bottom, spacing: 0) { dock }
+        // One inset for the pill and the dock together: two stacked bottom insets count the keyboard
+        // twice and squeeze the page.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 0) {
+                PrimaryButton(title: "Continue", isEnabled: canContinue, isCompact: true, action: onContinue)
+                    .padding(.top, Theme.Spacing.md)
+                    .padding(.bottom, Theme.Spacing.sm)
+                dock
+            }
+            .frame(maxWidth: .infinity)
+        }
     }
 }
 

@@ -10,10 +10,16 @@ struct ChoiceChip: View {
 
     var body: some View {
         Button(action: action) {
+            // The bold width is reserved up front so picking a chip never reflows its neighbours.
             Text(title)
-                .font(isSelected ? Theme.Typeface.optionSelected : Theme.Typeface.option)
-                .multilineTextAlignment(.leading)
-                .foregroundStyle(isSelected ? Theme.accentInk : Theme.ink)
+                .font(Theme.Typeface.optionSelected)
+                .hidden()
+                .overlay {
+                    Text(title)
+                        .font(isSelected ? Theme.Typeface.optionSelected : Theme.Typeface.option)
+                        .foregroundStyle(isSelected ? Theme.accentInk : Theme.ink)
+                }
+                .multilineTextAlignment(.center)
                 .padding(.horizontal, Theme.Spacing.md)
                 .padding(.vertical, Theme.Spacing.xs)
                 .frame(minHeight: Theme.Size.answerRow)

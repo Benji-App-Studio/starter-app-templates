@@ -4,7 +4,7 @@ import SwiftUI
 /// a bold line, and the three benefits with ring bullets.
 struct PaywallHeader: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             Art.paywallHero.image
                 .resizable()
                 .scaledToFit()
@@ -25,7 +25,7 @@ struct PaywallHeader: View {
                 .font(Theme.Typeface.labelStrong)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 ForEach(PaywallConfig.benefits) { benefit in
                     HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
                         Circle()
