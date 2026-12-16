@@ -14,12 +14,13 @@ coach and all art are this template's own. No brand, logo, face or artwork from 
 - **Onboarding** (`Sources/Config/OnboardingConfig.swift`, 22 steps, the paywall is the 23rd):
   welcome; a yes/no; the face with seven area bubbles (any number); goal cards; skin type, make-up
   and lines (one tap moves on); concerns (several, "None of the above" clears the rest); skincare
-  routine; name; age wheel; gender; the page before the camera; the Day 1 photo; a short
+  routine; name; age (a number field); gender; the page before the camera; the Day 1 photo; a short
   celebration; two fact cards; three profiles (Today, Day 7, Day 21); a carousel of three sample
   stories; three full-screen yes/no pictures; and a "Generating" page whose four lines fill in
   turn. A back arrow on every step (it passes over the celebration and the camera, which only
   make sense going forward) and a progress line on the questions.
-- **Paywall** (soft; the X opens the app): sample portraits, "Unlock All Features", three
+- **Paywall** (soft; the X opens the app): sample portraits edge to edge with the page rising
+  over them, "Unlock All Features", three
   benefits, two plans side by side (1 Week, and 3 Months with its per-week price and a computed
   "SAVE %"), "No payment now", "Try It Free" with a "3 days free trial" tag, the renewal line, and
   Restore, Terms and Privacy. After a purchase: "Subscribed Successfully".
@@ -35,7 +36,8 @@ coach and all art are this template's own. No brand, logo, face or artwork from 
 - **Exercise player**: Mira's picture for the move, a 3-2-1 get-ready count, one segment per move,
   the running clock, the name with an info button (steps and benefits), "5 times" or "60 sec" with
   the live rep or seconds, previous, pause/play and next. Back asks "End practising?". At the end:
-  "Amazing Job!" with steps, time, points and an optional "how did it feel?".
+  "Amazing Job!" with steps, time, points and an optional "how did it feel?", then a dark page
+  for each badge the routine earned (the medal, what it was for, the day, Continue and Share).
 - **Today tab**: the month and minutes trained this month, a week strip, the day's progress photo
   in a ring, the day's steps, time and points, and the skin diary for that day.
 - **Skin diary** (a sheet): skin condition, concerns with Mild / Moderate / Severe each, sleep,
@@ -102,6 +104,10 @@ The app works fully offline: no API, server, account, sync or AI service.
 - **Art**: Mira in 19 poses, three recipes, three full-screen scenes, six sample portraits, a
   three-profile strip, two article covers, gua sha tools, a high five, a checklist and the app
   icon: 36 illustrations made with Sume (`google/nano-banana-pro`, cut out with `sume/rmbg-1.0`).
+  Plus 48 small painted icons (`ic-*` and `badge-*`) for quiz answers, diary chips, paywall
+  benefits and the six badge medals, sliced from three Sume sticker sheets. Each option in
+  `OnboardingConfig`, `DiaryConfig` and `BadgesConfig` names its icon; the SF Symbol stays as
+  the fallback when an option has none.
   The prompts and costs are logged in `../../template-references/faceyogi/gen/prompts.md`. Names
   are listed in `Sources/Config/Art.swift`; replace the files in the asset catalog and keep the names.
 - **Motion** (`Sources/Theme/Motion.swift`): one smooth family with no overshoot. Steps rise and
