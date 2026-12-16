@@ -178,7 +178,9 @@ enum Theme {
         static let avatar: CGFloat = 52
         static let featured: CGFloat = 110
         static let challengeArt: CGFloat = 150
-        static let tipCardHeight: CGFloat = 340
+        static let tipCardHeight: CGFloat = 400
+        static let challengeCard: CGFloat = 140
+        static let challengeCritter: CGFloat = 124
         static let tipThumb: CGFloat = 170
         static let bottomPill: CGFloat = 60
         static let streakBadge: CGFloat = 40
