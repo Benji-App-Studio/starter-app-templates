@@ -3,6 +3,7 @@ import SwiftUI
 /// "N cards for today", the three status counts side by side, and the study button.
 struct DeckSummaryCard: View {
     @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .headline) private var dot: CGFloat = 8
     let deck: Deck
     let onStudy: () -> Void
     let onPractice: () -> Void
@@ -32,7 +33,7 @@ struct DeckSummaryCard: View {
                     }
                     VStack(spacing: 2) {
                         HStack(spacing: Theme.Spacing.xxs) {
-                            Circle().fill(status.color).frame(width: 8, height: 8)
+                            Circle().fill(status.color).frame(width: dot, height: dot)
                             Text("\(deck.count(status))")
                                 .font(Theme.Typeface.headline)
                                 .monospacedDigit()

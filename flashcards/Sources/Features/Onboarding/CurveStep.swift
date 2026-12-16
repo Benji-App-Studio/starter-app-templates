@@ -8,7 +8,7 @@ struct CurveStep: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.xl) {
             Spacer(minLength: 0)
-            Text("\(AppConfig.name) times every review, so a card sticks for months after five good answers")
+            Text("\(AppConfig.name) times every review, so cards stick for months")
                 .font(Theme.Typeface.display)
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)

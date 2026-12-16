@@ -2,6 +2,7 @@ import SwiftUI
 
 struct DeckRow: View {
     let deck: Deck
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let today = deck.cardsForToday().count
@@ -11,7 +12,7 @@ struct DeckRow: View {
                 Text(deck.name)
                     .font(Theme.Typeface.callout.weight(.medium))
                     .foregroundStyle(Theme.ink)
-                    .lineLimit(2)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                 Text(deck.subtitle)
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(today > 0 ? Theme.accent : Theme.secondary)

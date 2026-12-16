@@ -70,7 +70,7 @@ struct StudyView: View {
                                               revealed: session.revealed) { speak(card) }
                                 }
                                 .buttonStyle(.plain)
-                                .disabled(session.revealed)
+                                .allowsHitTesting(!session.revealed)
                                 .id(card.id)
                                 .transition(Motion.cardAdvance(reduceMotion: reduceMotion))
                             }

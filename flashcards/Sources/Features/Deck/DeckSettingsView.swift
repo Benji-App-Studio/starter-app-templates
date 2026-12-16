@@ -48,11 +48,15 @@ struct DeckSettingsView: View {
                             Image(systemName: "play.circle")
                         }
                     }
-                    Picker("Front language", selection: $deck.frontLanguage) {
+                    Picker(selection: $deck.frontLanguage) {
                         ForEach(SpeechLanguage.all) { Text($0.name).tag($0.id) }
+                    } label: {
+                        Label("Front language", systemImage: "rectangle.portrait")
                     }
-                    Picker("Back language", selection: $deck.backLanguage) {
+                    Picker(selection: $deck.backLanguage) {
                         ForEach(SpeechLanguage.all) { Text($0.name).tag($0.id) }
+                    } label: {
+                        Label("Back language", systemImage: "rectangle.portrait.on.rectangle.portrait")
                     }
                 } header: {
                     Text("Text-to-speech")

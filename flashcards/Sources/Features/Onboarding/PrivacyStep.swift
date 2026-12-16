@@ -24,10 +24,12 @@ struct PrivacyStep: View {
             ])
             VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                 ForEach(points, id: \.1) { point in
-                    Label {
+                    HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
+                        Image(systemName: point.0)
+                            .foregroundStyle(Theme.accent)
+                            .frame(width: 24)
+                            .accessibilityHidden(true)
                         Text(point.1).foregroundStyle(Theme.ink)
-                    } icon: {
-                        Image(systemName: point.0).foregroundStyle(Theme.accent)
                     }
                     .font(Theme.Typeface.callout)
                 }

@@ -21,13 +21,16 @@ struct MakeCardStep: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, Theme.Spacing.xl)
                 .padding(.top, Theme.Spacing.lg)
-            ScrollView {
-                Group {
-                    if made { preview.transition(.opacity) } else { editor.transition(.opacity) }
+            GeometryReader { proxy in
+                ScrollView {
+                    Group {
+                        if made { preview.transition(.opacity) } else { editor.transition(.opacity) }
+                    }
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.vertical, Theme.Spacing.lg)
+                    // Centered in the open space while it fits; scrolls at the largest text sizes.
+                    .frame(maxWidth: .infinity, minHeight: proxy.size.height)
                 }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.xl)
-                .frame(maxWidth: .infinity)
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollDismissesKeyboard(.interactively)
@@ -47,17 +50,15 @@ struct MakeCardStep: View {
                     .multilineTextAlignment(.center)
                     .focused($focused)
                     .padding(.horizontal, Theme.Spacing.lg)
-                    .frame(minHeight: 52)
+                    .frame(maxWidth: 260, minHeight: 52)
                     .background(Theme.surface, in: .capsule)
-                    .shadow(color: Theme.accent.opacity(0.1), radius: 12, y: 4)
+                    .shadow(color: Theme.accent.opacity(0.12), radius: 14, y: 4)
                 TextField("What it means", text: $back, axis: .vertical)
                     .lineLimit(1...3)
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, Theme.Spacing.lg)
-                    .padding(.vertical, Theme.Spacing.sm)
-                    .background(Theme.field, in: .rect(cornerRadius: Theme.Radius.control))
+                    .frame(maxWidth: 280)
             }
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 extra("Add pronunciation", symbol: "speaker.wave.2", isOn: $pronunciation)

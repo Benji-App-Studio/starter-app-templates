@@ -29,7 +29,7 @@ struct WelcomeStep: View {
             VStack(spacing: Theme.Spacing.xs) {
                 HStack(spacing: Theme.Spacing.lg) {
                     LaurelBadge(title: "Works offline", detail: "everywhere")
-                    LaurelBadge(title: "No account", detail: "ever")
+                    LaurelBadge(title: "No account", detail: "needed")
                 }
                 LaurelBadge(title: "Spaced repetition", detail: "built in")
             }

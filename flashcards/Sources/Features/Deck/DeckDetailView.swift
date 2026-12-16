@@ -107,6 +107,8 @@ struct DeckDetailView: View {
                     .shadow(color: .black.opacity(0.16), radius: 10, y: 4)
             }
             .buttonStyle(PressStyle())
+            // A floating control: past this size it would cover the content it floats over.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .padding(.bottom, Theme.Spacing.xs)
         }
         .sheet(isPresented: $showsAlgorithm) { AlgorithmSheet(deck: deck) }
