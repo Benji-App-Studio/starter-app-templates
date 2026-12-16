@@ -31,6 +31,7 @@ struct ToolGlyph: View {
                 .frame(height: height * 0.64)
         }
         .frame(width: width * bodyWidth)
+        .overlay { roundness }
         .clipShape(.rect(cornerRadii: RectangleCornerRadii(topLeading: 2, bottomLeading: 0, bottomTrailing: 0, topTrailing: 2)))
     }
 
@@ -71,6 +72,20 @@ struct ToolGlyph: View {
                 .foregroundStyle(Color(hex: 0xF4F1EA))
                 .frame(width: width, height: height * 0.28)
         }
+    }
+
+    /// Light on the left, shade on the right, so the barrel reads as round.
+    private var roundness: some View {
+        LinearGradient(
+            stops: [
+                .init(color: .white.opacity(0.22), location: 0),
+                .init(color: .white.opacity(0.06), location: 0.35),
+                .init(color: .clear, location: 0.55),
+                .init(color: .black.opacity(0.28), location: 1),
+            ],
+            startPoint: .leading,
+            endPoint: .trailing
+        )
     }
 
     private var bodyWidth: CGFloat {

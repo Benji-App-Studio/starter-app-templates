@@ -35,9 +35,16 @@ struct CanvasView: View {
                 onDeletePage: { confirmsDeletePage = true }
             )
             pageArea
-            PaletteRow(controller: controller, canCustomize: model.entitled) { showsPaywall = true }
-                .padding(.top, Theme.Spacing.xs)
-            ToolTray(controller: controller, canUse: model.canUse) { _ in showsPaywall = true }
+            VStack(spacing: Theme.Spacing.xs) {
+                PaletteRow(controller: controller, canCustomize: model.entitled) { showsPaywall = true }
+                ToolTray(controller: controller, canUse: model.canUse) { _ in showsPaywall = true }
+            }
+            .padding(.top, Theme.Spacing.sm)
+            .background(Theme.studioDrawer.ignoresSafeArea(edges: .bottom))
+            .overlay(alignment: .top) {
+                Rectangle().fill(.white.opacity(0.06)).frame(height: 1)
+            }
+            .padding(.top, Theme.Spacing.xs)
         }
         .background(Theme.studio.ignoresSafeArea())
         .preferredColorScheme(.dark)

@@ -22,9 +22,11 @@ struct ToolButton: View {
             }
         } label: {
             ToolGlyph(tool: tool, color: Color(hex: controller.color))
-                .frame(width: 30, height: 78)
-                .offset(y: isSelected ? 4 : 26)
-                .opacity(isLocked ? 0.5 : 1)
+                .frame(width: Theme.Size.toolWidth, height: Theme.Size.toolHeight)
+                // The picked tool stands up in full colour; the rest sink and fade towards grey.
+                .offset(y: isSelected ? 6 : 34)
+                .saturation(isSelected ? 1 : 0.35)
+                .opacity(isLocked ? 0.45 : (isSelected ? 1 : 0.8))
                 .overlay(alignment: .bottom) {
                     if isLocked {
                         Image(systemName: "lock.fill")
@@ -35,7 +37,7 @@ struct ToolButton: View {
                             .offset(y: -6)
                     }
                 }
-                .frame(maxWidth: .infinity, minHeight: 76)
+                .frame(maxWidth: .infinity, minHeight: Theme.Size.toolTray)
                 .clipped()
                 .contentShape(.rect)
         }

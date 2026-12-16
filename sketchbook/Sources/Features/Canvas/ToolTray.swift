@@ -13,7 +13,7 @@ struct ToolTray: View {
                 ToolButton(tool: tool, controller: controller, isLocked: !canUse(tool), onLocked: onLocked)
             }
         }
-        .frame(height: 76)
+        .frame(height: Theme.Size.toolTray)
         .padding(.horizontal, Theme.Spacing.xs)
         .sensoryFeedback(.selection, trigger: controller.tool)
     }

@@ -35,9 +35,9 @@ struct PageNoteCard: View {
                         .frame(width: 28)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text(eyebrow.uppercased())
-                            .font(Theme.Typeface.small.weight(.semibold))
-                            .foregroundStyle(Theme.studioSecondary)
+                        Text(eyebrow)
+                            .font(Theme.Typeface.caption.weight(.semibold))
+                            .foregroundStyle(Theme.accent)
                         Text(title)
                             .font(Theme.Typeface.title3)
                             .foregroundStyle(Theme.studioInk)
