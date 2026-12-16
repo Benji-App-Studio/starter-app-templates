@@ -16,6 +16,8 @@ struct Chip: View {
     let isSelected: Bool
     var look: Look = .answer
     var showsCheck = false
+    /// Fills its column (chip grids in the editors) instead of hugging the title.
+    var fillsWidth = false
     let action: () -> Void
 
     var body: some View {
@@ -30,13 +32,15 @@ struct Chip: View {
                 Text(title)
                     .font(Theme.Typeface.callout.weight(.medium))
                     .foregroundStyle(textColor)
+                    .lineLimit(fillsWidth ? 2 : nil)
+                    .multilineTextAlignment(.center)
                 if showsCheck {
                     CheckMark(isOn: isSelected, size: Theme.Size.chipCheck)
                 }
             }
             .padding(.leading, Theme.Spacing.md)
             .padding(.trailing, showsCheck ? Theme.Spacing.xs : Theme.Spacing.md)
-            .frame(minHeight: Theme.Size.tapTarget)
+            .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: Theme.Size.tapTarget)
             .modifier(ChipBackground(look: look, isSelected: isSelected))
             .contentShape(.capsule)
         }

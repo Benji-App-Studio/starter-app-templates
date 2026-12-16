@@ -109,6 +109,9 @@ enum Theme {
         static let pledgeArt: CGFloat = 240
         static let settingsRow: CGFloat = 72
         static let floatingPill: CGFloat = 48
+        /// The wheel picker on a bottom card, and the card's height.
+        static let wheel: CGFloat = 216
+        static let wheelSheet: CGFloat = 400
         /// The day circle in the calendar's week strip.
         static let dayDisc: CGFloat = 38
         static let stepArt: CGFloat = 160
