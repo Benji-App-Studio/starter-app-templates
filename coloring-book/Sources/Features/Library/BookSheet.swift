@@ -17,10 +17,11 @@ struct BookSheet: View {
                 Image(decorative: category.coverName)
                     .resizable()
                     .scaledToFill()
-                    .frame(width: 132, height: 132)
-                    .clipShape(.rect(cornerRadius: Theme.Radius.control))
-                    .overlay { RoundedRectangle(cornerRadius: Theme.Radius.control).strokeBorder(.white, lineWidth: 2) }
-                    .padding(.top, 64)
+                    .frame(width: 120, height: 160)
+                    .clipShape(.rect(cornerRadius: Theme.Radius.chip))
+                    .overlay { RoundedRectangle(cornerRadius: Theme.Radius.chip).strokeBorder(.white, lineWidth: 3) }
+                    .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
+                    .padding(.top, 56)
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(category.title)
                         .font(Theme.Typeface.display)

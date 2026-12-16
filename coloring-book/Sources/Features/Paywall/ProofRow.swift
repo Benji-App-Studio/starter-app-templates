@@ -18,19 +18,27 @@ struct ProofRow: View {
     }
 
     private var laurel: some View {
-        HStack(spacing: Theme.Spacing.xs) {
-            Image(systemName: "laurel.leading")
+        HStack(spacing: Theme.Spacing.xxs) {
+            branch
             VStack(spacing: 0) {
                 Text(PaywallConfig.laurelTop)
                 Text(PaywallConfig.laurelBottom)
             }
             .font(Theme.Typeface.section)
             .foregroundStyle(Theme.ink)
-            Image(systemName: "laurel.trailing")
+            .multilineTextAlignment(.center)
+            .fixedSize()
+            branch.scaleEffect(x: -1)
         }
-        .font(.system(size: 46))
-        .foregroundStyle(Theme.gold)
         .accessibilityElement(children: .combine)
+    }
+
+    /// One painted gold branch; the right one is the same art mirrored.
+    private var branch: some View {
+        Image(decorative: "laurel")
+            .resizable()
+            .scaledToFit()
+            .frame(width: 44, height: 84)
     }
 
     private var counts: some View {
@@ -43,7 +51,7 @@ struct ProofRow: View {
                     Image(systemName: "paintbrush.pointed.fill")
                 }
             }
-            .font(.callout)
+            .font(.body)
             .foregroundStyle(Theme.gold)
             .accessibilityHidden(true)
             Text(PaywallConfig.proofCaption)

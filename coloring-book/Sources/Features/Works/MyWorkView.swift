@@ -142,17 +142,29 @@ struct MyWorkView: View {
         }
     }
 
+    /// One drawn object, one sentence, one action.
     private var empty: some View {
-        ContentUnavailableView {
-            Label(filter == .all ? "Nothing colored yet" : "No finished pieces yet", systemImage: "paintpalette")
-        } description: {
-            Text(filter == .all
-                 ? "Pages you color are saved here on your device."
-                 : "Close a page and choose Mark as finished to see it here.")
-        } actions: {
-            Button("Open the library") { model.tab = .library }
+        VStack(spacing: Theme.Spacing.md) {
+            Image(decorative: "empty-works")
+                .resizable()
+                .scaledToFit()
+                .frame(height: 150)
+            VStack(spacing: Theme.Spacing.xs) {
+                Text(filter == .all ? "Nothing colored yet" : "No finished pieces yet")
+                    .font(Theme.Typeface.section)
+                    .foregroundStyle(Theme.ink)
+                Text(filter == .all
+                     ? "Pages you color are saved here on your device."
+                     : "Close a page and choose Mark as finished to see it here.")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .multilineTextAlignment(.center)
+            PillButton(title: "Open the library", expands: false) { model.tab = .library }
         }
-        .padding(.top, Theme.Spacing.md)
+        .frame(maxWidth: .infinity)
+        .padding(.top, Theme.Spacing.xl)
     }
 
     private func share(_ work: Artwork) {

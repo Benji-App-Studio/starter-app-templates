@@ -57,15 +57,25 @@ struct BrushSheet: View {
         .paywallCover($showsPaywall)
     }
 
+    /// A label, the slider, and the value as a percentage so a change can be read, not guessed.
     private func slider(_ title: String, value: Binding<Double>, range: ClosedRange<Double>) -> some View {
-        HStack(spacing: Theme.Spacing.md) {
+        let percent = Int((value.wrappedValue * 100).rounded())
+        return HStack(spacing: Theme.Spacing.md) {
             Text(title)
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.ink)
-                .frame(minWidth: 120, alignment: .leading)
+                .frame(minWidth: 110, alignment: .leading)
             Slider(value: value, in: range)
                 .tint(Theme.accent)
                 .accessibilityLabel(title)
+                .accessibilityValue("\(percent) percent")
+            Text("\(percent)%")
+                .font(Theme.Typeface.callout)
+                .foregroundStyle(Theme.secondary)
+                .monospacedDigit()
+                .contentTransition(.numericText(value: Double(percent)))
+                .frame(minWidth: 44, alignment: .trailing)
+                .accessibilityHidden(true)
         }
         .padding(.horizontal, Theme.Spacing.md)
         .frame(minHeight: Theme.Size.primaryButton)

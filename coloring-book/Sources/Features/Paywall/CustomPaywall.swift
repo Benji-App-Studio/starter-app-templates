@@ -103,7 +103,7 @@ struct CustomPaywall: View {
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.ink)
                 .contentTransition(.opacity)
-            PillButton(title: ctaTitle, isLoading: store.isWorking && !isRestoring, isEnabled: selectedPlan != nil && !isRestoring, action: purchase)
+            PillButton(title: ctaTitle, isLoading: store.isWorking && !isRestoring, isEnabled: selectedPlan != nil && !isRestoring, expands: false, minWidth: Theme.Size.widePill, action: purchase)
             Text(priceLine)
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)

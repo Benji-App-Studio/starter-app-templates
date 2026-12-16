@@ -10,8 +10,8 @@ struct ImportPill: View {
         Label(title, systemImage: systemImage)
             .font(Theme.Typeface.headline)
             .foregroundStyle(isFilled ? Theme.onAccent : Theme.ink)
-            .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.primaryButton)
+            .padding(.horizontal, Theme.Spacing.xl)
+            .frame(minWidth: Theme.Size.widePill, minHeight: Theme.Size.primaryButton)
             .background(isFilled ? Theme.accent : Theme.well, in: .capsule)
     }
 }
