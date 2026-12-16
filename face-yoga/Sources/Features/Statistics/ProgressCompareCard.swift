@@ -30,6 +30,9 @@ struct ProgressCompareCard: View {
                             .padding(.vertical, Theme.Spacing.xxs)
                             .background(Theme.scrim.opacity(0.55), in: .capsule)
                             .padding(.top, Theme.Spacing.sm)
+                            // A tag on a picture: it stays small so it never covers the faces, like
+                            // the slider's own Day tags.
+                            .dynamicTypeSize(...Theme.illustrationTypeLimit)
                     }
                 Text(first == nil ? "Take a photo to start your own comparison." : "One more photo on another day and your own comparison appears here.")
                     .font(Theme.Typeface.callout)

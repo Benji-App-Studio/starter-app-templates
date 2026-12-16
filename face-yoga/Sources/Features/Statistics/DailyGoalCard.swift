@@ -13,6 +13,7 @@ struct DailyGoalCard: View {
 
     let tasks: [Task]
     @State private var isOpen = true
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var done: Int { tasks.filter(\.isDone).count }
 
@@ -51,10 +52,14 @@ struct DailyGoalCard: View {
                     ForEach(tasks) { task in
                         Button(action: task.action) {
                             HStack(spacing: Theme.Spacing.sm) {
-                                Image(systemName: task.symbol)
-                                    .foregroundStyle(task.tint.ink)
-                                    .frame(width: Theme.Size.icon)
-                                    .accessibilityHidden(true)
+                                // At large text sizes the tinted row says enough: the name gets
+                                // the width so it never breaks inside a word.
+                                if !typeSize.isAccessibilitySize {
+                                    Image(systemName: task.symbol)
+                                        .foregroundStyle(task.tint.ink)
+                                        .frame(width: Theme.Size.icon)
+                                        .accessibilityHidden(true)
+                                }
                                 Text(task.title)
                                     .font(Theme.Typeface.callout)
                                     .foregroundStyle(Theme.ink)
@@ -63,8 +68,10 @@ struct DailyGoalCard: View {
                                 Image(systemName: task.isDone ? "checkmark.seal.fill" : "circle")
                                     .foregroundStyle(task.isDone ? Theme.accent : Theme.muted)
                                     .contentTransition(.symbolEffect(.replace))
+                                    .dynamicTypeSize(...Theme.denseTypeLimit)
                             }
                             .padding(.horizontal, Theme.Spacing.sm)
+                            .padding(.vertical, Theme.Spacing.xs)
                             .frame(minHeight: Theme.Size.tapTarget + Theme.Spacing.xxs)
                             .background(task.tint.color, in: .rect(cornerRadius: Theme.Radius.small))
                             .contentShape(.rect(cornerRadius: Theme.Radius.small))
