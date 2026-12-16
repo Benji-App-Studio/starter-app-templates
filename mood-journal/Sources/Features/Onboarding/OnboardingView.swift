@@ -9,36 +9,16 @@ struct OnboardingView: View {
     @State private var cardIndex = 0
 
     var body: some View {
-        VStack(spacing: 0) {
-            header
-            ZStack {
-                page
-                    .id(step)
-                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-            }
-            .frame(maxHeight: .infinity)
+        ZStack {
+            page
+                .id(step)
+                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                .environment(\.onboardingDot, step.dot)
         }
+        .frame(maxHeight: .infinity)
         .paperBackground()
         .animation(Motion.respecting(reduceMotion, Motion.step), value: step)
         .sensoryFeedback(.selection, trigger: step)
-    }
-
-    private var header: some View {
-        HStack {
-            if step.rawValue > OnboardingStep.age.rawValue {
-                CircleIconButton(symbol: "chevron.left", label: "Back") { back() }
-            } else {
-                Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-            }
-            Spacer()
-            if step == .tests || step.dot != nil {
-                ProgressDots(count: OnboardingConfig.dotCount, current: step.dot ?? cardIndex)
-            }
-            Spacer()
-            Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-        }
-        .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.top, Theme.Spacing.xs)
     }
 
     @ViewBuilder
@@ -58,14 +38,5 @@ struct OnboardingView: View {
     private func next() {
         guard let following = OnboardingStep(rawValue: step.rawValue + 1) else { return }
         step = following
-    }
-
-    private func back() {
-        guard let previous = OnboardingStep(rawValue: step.rawValue - 1) else { return }
-        if previous == .tests {
-            cardIndex = 0
-            model.likedTests = []
-        }
-        step = previous
     }
 }

@@ -1,13 +1,16 @@
 import SwiftData
 import SwiftUI
 
-/// Tests: search, today's featured test, your picks from onboarding, the shelves, and a bar to
-/// continue a test in progress.
+/// Tests: a search pill over today's featured hero, the shelves (Most Popular, Uplifting Quizzes,
+/// your picks, Explore Yourself), and a bar to continue a test in progress. Tapping the pill opens
+/// search: a field with Cancel, then results or the "Find Your Next Test" empty state.
 struct TestsView: View {
     @Environment(AppModel.self) private var model
     @Query(sort: \TestRecord.startedAt, order: .reverse) private var records: [TestRecord]
     @State private var path: [String] = []
     @State private var query = ""
+    @State private var searching = false
+    @FocusState private var searchFocused: Bool
 
     var body: some View {
         let completed = Set(records.filter(\.isComplete).map(\.testID))
@@ -15,31 +18,36 @@ struct TestsView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-                    if query.isEmpty {
-                        FeaturedCard(test: TestCatalog.featured()) { path.append($0.id) }
-                            .padding(.horizontal, Theme.Spacing.gutter)
-                        if !model.likedTests.isEmpty {
-                            TestShelf(title: "Your Picks", tests: TestCatalog.tests(model.likedTests),
-                                      completed: completed, showsCount: false, open: open)
-                        }
-                        TestShelf(title: "Most Popular", tests: TestCatalog.tests(TestCatalog.mostPopular),
-                                  completed: completed, showsCount: false, open: open)
-                        TestShelf(title: "Explore Yourself", tests: TestCatalog.tests(TestCatalog.explore),
-                                  completed: completed, showsCount: false, open: open)
-                        TestShelf(title: "Uplifting Quizzes", tests: TestCatalog.quizzes,
-                                  completed: completed, showsCount: false, open: open)
-                    } else {
+                    if searching {
                         TestSearchResults(query: query, completed: completed, open: open)
                             .padding(.horizontal, Theme.Spacing.gutter)
+                            .padding(.top, Theme.Spacing.md)
+                    } else {
+                        FeaturedCard(test: TestCatalog.featured()) { path.append($0.id) }
+                        TestShelf(title: "Most Popular", symbol: "star.fill", color: Theme.accent,
+                                  tests: TestCatalog.tests(TestCatalog.mostPopular),
+                                  completed: completed, showsCount: false, open: open)
+                        TestShelf(title: "Uplifting Quizzes", symbol: "sparkles", color: Theme.Tint.roseInk,
+                                  tests: TestCatalog.quizzes, completed: completed, showsCount: false, open: open)
+                        if !model.likedTests.isEmpty {
+                            TestShelf(title: "Your Picks", symbol: "heart.fill", color: Theme.Tint.sageInk,
+                                      tests: TestCatalog.tests(model.likedTests),
+                                      completed: completed, showsCount: false, open: open)
+                        }
+                        TestShelf(title: "Explore Yourself", symbol: "safari.fill", color: Theme.plum,
+                                  tests: TestCatalog.tests(TestCatalog.explore),
+                                  completed: completed, showsCount: false, open: open)
                     }
                 }
-                .padding(.vertical, Theme.Spacing.md)
+                .padding(.bottom, Theme.Spacing.md)
             }
+            .scrollDismissesKeyboard(.immediately)
+            .safeAreaInset(edge: .top) { searchBar }
             .paperBackground()
-            .navigationTitle("Tests")
-            .searchable(text: $query, prompt: "Search tests")
+            .toolbarVisibility(.hidden, for: .navigationBar)
+            .animation(Motion.quick, value: searching)
             .safeAreaInset(edge: .bottom) {
-                if let inProgress, let test = TestCatalog.test(inProgress.testID), query.isEmpty {
+                if let inProgress, let test = TestCatalog.test(inProgress.testID), !searching {
                     continueBar(test: test, record: inProgress)
                 }
             }
@@ -61,35 +69,75 @@ struct TestsView: View {
         path = [id]
     }
 
+    /// A pill over the hero; tapped, it becomes a live field with Cancel.
+    private var searchBar: some View {
+        HStack(spacing: Theme.Spacing.xs) {
+            HStack(spacing: Theme.Spacing.xs) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(Theme.secondary)
+                TextField("Search tests", text: $query)
+                    .font(Theme.Typeface.callout)
+                    .focused($searchFocused)
+                    .submitLabel(.search)
+                    .disabled(!searching)
+                if searching && !query.isEmpty {
+                    Button { query = "" } label: {
+                        Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.secondary)
+                    }
+                    .accessibilityLabel("Clear search")
+                }
+            }
+            .padding(.horizontal, Theme.Spacing.sm)
+            .frame(minHeight: Theme.Size.searchField)
+            .background(searching ? AnyShapeStyle(Theme.card) : AnyShapeStyle(.ultraThinMaterial),
+                        in: .rect(cornerRadius: Theme.Radius.small))
+            .contentShape(.rect)
+            .onTapGesture {
+                guard !searching else { return }
+                searching = true
+                Task { searchFocused = true }
+            }
+            .accessibilityAddTraits(searching ? [] : .isButton)
+            if searching {
+                Button("Cancel") {
+                    query = ""
+                    searching = false
+                    searchFocused = false
+                }
+                .font(Theme.Typeface.label)
+                .foregroundStyle(Theme.plum)
+                .frame(minHeight: Theme.Size.tapTarget)
+                .transition(.move(edge: .trailing).combined(with: .opacity))
+            }
+        }
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.vertical, Theme.Spacing.xxs)
+    }
+
     private func continueBar(test: TestDefinition, record: TestRecord) -> some View {
         Button { path.append(test.id) } label: {
             HStack(spacing: Theme.Spacing.sm) {
-                Image(test.cover)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: Theme.Size.icon, height: Theme.Size.icon)
-                    .clipShape(.rect(cornerRadius: Theme.Radius.small / 1.5))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Continue")
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.onPlum.opacity(0.8))
-                    Text(test.title)
+                    Text("Continue \(test.title)")
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.onPlum)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
+                    Text("\(Text("\(record.answeredCount)/\(test.questions.count)").bold()) \(Text("Questions").foregroundStyle(Theme.onPlum.opacity(0.6)))")
+                        .font(Theme.Typeface.subheadline)
+                        .foregroundStyle(Theme.onPlum)
+                        .monospacedDigit()
                 }
                 Spacer()
-                Text("\(record.answeredCount)/\(test.questions.count)")
-                    .font(Theme.Typeface.captionBold)
-                    .foregroundStyle(Theme.onPlum)
-                    .monospacedDigit()
                 Image(systemName: "chevron.right")
+                    .font(.system(.callout, weight: .bold))
                     .foregroundStyle(Theme.onPlum)
             }
-            .padding(Theme.Spacing.sm)
+            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.sm)
+            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control - 2).strokeBorder(Theme.onPlum.opacity(0.25), lineWidth: 1.5))
             .dynamicTypeSize(...Theme.Size.fixedControlType)
-            .background(Theme.plum, in: .rect(cornerRadius: Theme.Radius.control))
+            .background(Theme.plum, in: .rect(cornerRadius: Theme.Radius.control - 2))
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.xs)
         }

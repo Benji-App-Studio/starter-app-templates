@@ -8,27 +8,25 @@ struct TrialReminderStep: View {
 
     var body: some View {
         let date = ReminderStore.trialReminderDate(trialDays: TrialInfo.days(store))
-        OnboardingPage(button: OnboardingConfig.next, action: finish) {
-            Image("pip-rest")
+        let days = OnboardingConfig.reminderDaysBefore
+        OnboardingPage(button: OnboardingConfig.next, centred: true, action: finish) {
+            Image("art-bell")
                 .resizable()
                 .scaledToFit()
-                .frame(height: 180)
-                .overlay(alignment: .topTrailing) {
-                    Image(systemName: "bell.badge.fill")
-                        .font(.system(size: 34))
-                        .foregroundStyle(Theme.gold, Theme.accent)
-                        .padding(Theme.Spacing.sm)
-                        .background(Theme.Tint.sun, in: .circle)
-                }
-                .padding(.top, Theme.Spacing.xl)
+                .frame(height: Theme.Size.spot + 16)
                 .accessibilityHidden(true)
-            OnboardingTitle(title: "We'll send a reminder \(OnboardingConfig.reminderDaysBefore) days before your free trial ends")
-            Label(date.formatted(.dateTime.month(.wide).day()), systemImage: "bell.fill")
-                .font(Theme.Typeface.label)
-                .foregroundStyle(Theme.Tint.sunInk)
+            Text("We'll send a reminder \(Text("\(days) days").foregroundStyle(Theme.accent)) before your free trial ends")
+                .font(Theme.Typeface.title)
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
                 .padding(.horizontal, Theme.Spacing.md)
-                .padding(.vertical, Theme.Spacing.xs)
-                .background(Theme.Tint.sun, in: .capsule)
+                .accessibilityAddTraits(.isHeader)
+            Label(date.formatted(.dateTime.month(.wide).day()), systemImage: "bell")
+                .font(Theme.Typeface.headline)
+                .foregroundStyle(Theme.plum)
+                .padding(.horizontal, Theme.Spacing.sm)
+                .padding(.vertical, Theme.Spacing.xs - 2)
+                .background(Theme.plumTint, in: .rect(cornerRadius: Theme.Radius.small - 4))
         }
     }
 }

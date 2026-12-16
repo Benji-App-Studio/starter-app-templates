@@ -24,13 +24,12 @@ enum OnboardingConfig {
         ("I am a perfectionist", true),
         ("I get irritable when I'm tired", true),
     ]
-    static let valuePill = "Find tests you liked on the Tests page"
     static let valueHeadline = "Take tests to know yourself better"
 
     static let notifyAlert = "\(AppConfig.name) wants to send you notifications"
     static let notifyPointer = "Choose it!"
     static let notifyTitle = "Turn on notifications to stay tuned"
-    static let notifyBody = "You'll get gentle reminders and keep up with your routine."
+    static let notifyBody = "You'll get reminders and uplifting quotes and keep up with all updates"
 
     static let guideTitle = "Free trial guide"
     static let reminderDaysBefore = 2

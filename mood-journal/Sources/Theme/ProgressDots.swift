@@ -1,18 +1,21 @@
 import SwiftUI
 
-/// The onboarding's row of dots. Passed dots take the four prompt colours in turn.
+/// The onboarding's row of equal round dots. Passed dots take the prompt colours in turn; the rest
+/// stay quiet.
 struct ProgressDots: View {
     let count: Int
     let current: Int
 
-    private let colors = [Theme.accent, Theme.gold, Theme.Tint.sageInk, Theme.Tint.skyInk, Theme.plum, Theme.Tint.roseInk]
+    private let colors = [Theme.accent, Theme.gold, Theme.Tint.sageInk, Theme.Tint.skyInk, Theme.plum,
+                          Theme.success, Theme.Tint.roseInk, Theme.flame]
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.xs) {
+        HStack(spacing: Theme.Spacing.xs - 2) {
             ForEach(0..<count, id: \.self) { index in
-                Capsule()
+                Circle()
                     .fill(index <= current ? colors[index % colors.count] : Theme.hairline)
-                    .frame(width: index == current ? Theme.Size.dot * 2.4 : Theme.Size.dot, height: Theme.Size.dot)
+                    .frame(width: Theme.Size.dot, height: Theme.Size.dot)
+                    .scaleEffect(index == current ? 1.15 : 1)
             }
         }
         .animation(Motion.quick, value: current)

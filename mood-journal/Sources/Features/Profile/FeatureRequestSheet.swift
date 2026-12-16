@@ -10,15 +10,17 @@ struct FeatureRequestSheet: View {
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                Image("pip-stars")
+                Image("art-bulb")
                     .resizable()
                     .scaledToFit()
-                    .frame(height: 120)
+                    .frame(height: Theme.Size.spot + 16)
                     .frame(maxWidth: .infinity)
                     .accessibilityHidden(true)
                 Text("We want to make \(AppConfig.name) better for you!")
                     .font(Theme.Typeface.heading)
                     .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
                 TextField("What would you like to see?", text: $text, axis: .vertical)
                     .lineLimit(5...10)
                     .card(padding: Theme.Spacing.md, radius: Theme.Radius.control)

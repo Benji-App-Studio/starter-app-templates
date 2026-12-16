@@ -23,22 +23,28 @@ struct PromptCards: View {
     private func card(title: String, subtitle: String, symbol: String, fill: Color, ink: Color,
                       action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Image(systemName: symbol)
-                    .font(.title2)
-                    .foregroundStyle(ink)
+                    .font(.system(.footnote, weight: .bold))
+                    .foregroundStyle(fill)
+                    .frame(width: Theme.Size.promptIcon, height: Theme.Size.promptIcon)
+                    .background(ink, in: .circle)
                 Spacer(minLength: Theme.Spacing.xs)
                 Text(title)
                     .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 Text(subtitle)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
-                    .lineLimit(2, reservesSpace: true)
+                    .font(Theme.Typeface.tiny)
+                    .foregroundStyle(ink.opacity(0.85))
+                    .lineLimit(1)
             }
-            .frame(width: Theme.Size.carouselCard, height: Theme.Size.carouselCard, alignment: .leading)
-            .padding(Theme.Spacing.md)
-            .background(fill, in: .rect(cornerRadius: Theme.Radius.card))
+            .padding(Theme.Spacing.sm)
+            .frame(width: Theme.Size.promptWidth, alignment: .leading)
+            .frame(minHeight: Theme.Size.promptHeight)
+            .background(fill, in: .rect(cornerRadius: Theme.Radius.control))
+            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control).strokeBorder(ink.opacity(0.35), lineWidth: 1.5))
         }
         .buttonStyle(PressStyle())
         .accessibilityElement(children: .combine)

@@ -9,31 +9,42 @@ struct AgeStep: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.sm) {
+            VStack(spacing: Theme.Spacing.xs) {
                 OnboardingTitle(title: OnboardingConfig.ageTitle)
-                    .padding(.bottom, Theme.Spacing.sm)
+                    .padding(.bottom, Theme.Spacing.md)
                 ForEach(OnboardingConfig.ages, id: \.self) { age in
+                    let isOn = picked == age
                     Button { pick(age) } label: {
-                        HStack {
+                        HStack(spacing: Theme.Spacing.md) {
+                            ZStack {
+                                Circle()
+                                    .strokeBorder(isOn ? Theme.plum : Theme.plum.opacity(0.3), lineWidth: 2.5)
+                                if isOn {
+                                    Circle().fill(Theme.plum).padding(5)
+                                }
+                            }
+                            .frame(width: Theme.Size.radio, height: Theme.Size.radio)
                             Text(age)
                                 .font(Theme.Typeface.headline)
+                                .foregroundStyle(Theme.ink)
                             Spacer()
-                            Image(systemName: picked == age ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(picked == age ? Theme.onPlum : Theme.hairline)
                         }
-                        .foregroundStyle(picked == age ? Theme.onPlum : Theme.ink)
-                        .padding(.horizontal, Theme.Spacing.lg)
-                        .frame(minHeight: Theme.Size.primaryButton)
-                        .background(picked == age ? Theme.plum : Theme.card, in: .rect(cornerRadius: Theme.Radius.control))
+                        .padding(.horizontal, Theme.Spacing.md)
+                        .frame(minHeight: Theme.Size.optionRow)
+                        .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.card))
+                        .shadow(color: Theme.shadow, radius: 8, y: 3)
                         .contentShape(.rect)
                     }
                     .buttonStyle(PressStyle())
-                    .accessibilityAddTraits(picked == age ? .isSelected : [])
+                    .accessibilityAddTraits(isOn ? .isSelected : [])
                 }
             }
+            .frame(maxWidth: Theme.Size.narrowColumn)
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.lg)
+            .padding(.vertical, Theme.Spacing.xl)
+            .frame(maxWidth: .infinity)
         }
+        .background(alignment: .bottom) { CloudFooter() }
         .animation(Motion.quick, value: picked)
         .sensoryFeedback(.selection, trigger: picked)
         .onAppear { picked = model.ageRange }

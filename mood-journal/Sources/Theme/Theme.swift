@@ -24,6 +24,9 @@ enum Theme {
     static let flame = Color(light: 0xE0662F, dark: 0xF2884F)
     static let gold = Color(light: 0xE8A53A, dark: 0xF2BE5E)
     static let shadow = Color.black.opacity(0.06)
+    /// The dark translucent toast and its text.
+    static let toast = Color(light: 0x2B2230, dark: 0x4A4052, lightAlpha: 0.78, darkAlpha: 0.9)
+    static let toastInk = Color.white
 
     /// The four journal prompt colours, used for their cards and icons.
     enum Tint {
@@ -82,18 +85,117 @@ enum Theme {
         static let icon: CGFloat = 40
         static let smallIcon: CGFloat = 32
         static let dot: CGFloat = 7
-        static let dayCircle: CGFloat = 38
+        static let dayCircle: CGFloat = 34
+        /// The week strip's progress ring stroke and the dot above today.
+        static let ringStroke: CGFloat = 3
+        static let todayDot: CGFloat = 6
+        /// Routine rows: their height and the tinted icon tile.
+        static let taskRow: CGFloat = 66
+        static let taskIcon: CGFloat = 34
+        /// The Add Task capsule on Home, and the sun behind "Your Routine".
+        static let pill: CGFloat = 34
+        /// Home's bell and streak buttons.
+        static let headerPill = CGSize(width: 48, height: 34)
+        /// Home's test tiles and quiz cards.
+        static let testTile = CGSize(width: 138, height: 176)
+        static let quizCard: CGFloat = 168
+        static let quizArt: CGFloat = 120
+        /// The wide breathing card on Home.
+        static let breatheCard = CGSize(width: 290, height: 168)
+        /// Tests: the hero art, the search field, shelf cards and the detail art.
+        static let featuredArt: CGFloat = 230
+        static let searchField: CGFloat = 38
+        static let shelfCard = CGSize(width: 150, height: 128)
+        static let detailArt: CGFloat = 220
+        /// The test runner: progress track, back circle and written-answer rows.
+        static let progressTrack: CGFloat = 9
+        static let backCircle: CGFloat = 55
+        static let choiceRow: CGFloat = 64
+        /// The streak screen's flame (first and settled) and Pip peeking over the week.
+        static let streakFlame: CGFloat = 150
+        static let streakFlameSmall: CGFloat = 80
+        static let peekPip: CGFloat = 90
+        /// Profile's stacked "Edit profile" button.
+        static let editButton = CGSize(width: 118, height: 46)
+        /// The task sheet's day chips and its round minus and plus.
+        static let dayChip: CGFloat = 30
+        static let stepCircle: CGFloat = 28
+        /// Stats: the distribution circle, Joy/Down bars and their empty area.
+        static let distributionCircle: CGFloat = 200
+        static let joyDownBar: CGFloat = 20
+        static let joyDownMin: CGFloat = 46
+        static let joyDownList: CGFloat = 160
+        /// The clay sun beside "Add Task" in Home's routine header.
+        static let routineArtInline: CGFloat = 44
         static let carouselCard: CGFloat = 148
         static let avatar: CGFloat = 96
         static let moodFace: CGFloat = 120
-        static let feedFace: CGFloat = 52
+        static let moodFaceSmall: CGFloat = 72
+        static let photo: CGFloat = 210
+        static let dateSheet: CGFloat = 420
+        /// The centred confirm card and its button row.
+        static let dialogWidth: CGFloat = 290
+        static let dialogButton: CGFloat = 56
+        static let toast: CGFloat = 52
+        /// The drawn circle of a header button; its tap area stays `tapTarget`.
+        static let headerButton: CGFloat = 38
+        /// The onboarding's main button stands this far in from each edge.
+        static let onboardingButtonInset: CGFloat = 40
+        /// The soft clouds along the bottom of onboarding and the paywall.
+        static let cloudFooter: CGFloat = 130
+        /// Onboarding option rows (age) and the narrow column they sit in.
+        static let optionRow: CGFloat = 58
+        static let narrowColumn: CGFloat = 300
+        static let radio: CGFloat = 24
+        static let avatarBadge: CGFloat = 26
+        /// The onboarding swipe card, its art, and the thumbs under it.
+        static let swipeCard: CGFloat = 290
+        static let swipeArt: CGFloat = 196
+        static let thumbButton: CGFloat = 60
+        /// A filled capsule text field (name).
+        static let field: CGFloat = 50
+        /// The True and False answers on the onboarding sample quiz.
+        static let answerButton = CGSize(width: 64, height: 46)
+        /// Small illustrations above onboarding titles (calendar, bell).
+        static let spot: CGFloat = 96
+        static let guideCard: CGFloat = 168
+        /// The notification warm-up: room under the mock for "Choose it!", and Pip reaching up.
+        static let pointerArea: CGFloat = 64
+        static let pointerPip: CGFloat = 130
+        static let paywallArt: CGFloat = 230
+        /// The ring around the bell or check on the trial-reminder cards.
+        static let ring: CGFloat = 104
+        static let feedFace: CGFloat = 88
         static let progress: CGFloat = 6
         static let mascot: CGFloat = 200
-        static let likertLarge: CGFloat = 58
-        static let likertSmall: CGFloat = 40
+        static let likertLarge: CGFloat = 66
+        static let likertMid: CGFloat = 56
+        static let likertStroke: CGFloat = 6
+        static let likertSmall: CGFloat = 46
         static let passcodeDot: CGFloat = 16
         static let keypadKey: CGFloat = 76
         static let pixel: CGFloat = 8
+        /// The centred picker card ("How do you feel?"): its height and its inset from the screen edges.
+        static let floatingCardHeight: CGFloat = 460
+        static let floatingCardInset: CGFloat = 40
+        /// The POSITIVE / NEGATIVE switch.
+        static let segment: CGFloat = 30
+        static let segmentWidth: CGFloat = 260
+        /// The round "+" on mood-card blocks.
+        static let addCircle: CGFloat = 46
+        /// The mood slider's track, stop dots and thumb.
+        static let track: CGFloat = 4
+        static let stopDot: CGFloat = 7
+        static let thumb: CGFloat = 20
+        /// Activity circles in the picker, the mood card and the feed.
+        static let activity: CGFloat = 44
+        static let activitySmall: CGFloat = 28
+        /// The landscape journal prompt cards.
+        static let promptWidth: CGFloat = 204
+        static let promptHeight: CGFloat = 104
+        static let promptIcon: CGFloat = 26
+        /// The filled round arrows in the guided journal's bar.
+        static let arrowButton: CGFloat = 32
     }
 
     /// Newsreader gives headings their warmth; everything you tap or read in rows is SF.

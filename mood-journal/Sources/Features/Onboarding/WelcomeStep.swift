@@ -6,17 +6,17 @@ struct WelcomeStep: View {
     let next: () -> Void
 
     var body: some View {
-        OnboardingPage(button: OnboardingConfig.welcomeButton, action: next) {
+        OnboardingPage(button: OnboardingConfig.welcomeButton,
+                       footer: Text("By continuing you agree to our [Privacy Policy](\(AppConfig.privacyURL.absoluteString)) and [Terms of Use](\(AppConfig.termsURL.absoluteString))."),
+                       action: next) {
             Image("welcome-scene")
                 .resizable()
                 .scaledToFit()
-                .clipShape(.rect(cornerRadius: Theme.Radius.sheet))
+                .padding(.horizontal, -Theme.Spacing.gutter)
+                .padding(.top, -Theme.Spacing.lg)
                 .accessibilityHidden(true)
-            OnboardingTitle(title: OnboardingConfig.welcomeTitle, message: OnboardingConfig.welcomeBody)
-            Text("By continuing you agree to our [Privacy Policy](\(AppConfig.privacyURL.absoluteString)) and [Terms of Use](\(AppConfig.termsURL.absoluteString)).")
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.secondary)
-                .multilineTextAlignment(.center)
+            OnboardingTitle(title: OnboardingConfig.welcomeTitle, message: OnboardingConfig.welcomeBody, messageIsInk: true)
+                .padding(.horizontal, Theme.Spacing.md)
         }
     }
 }

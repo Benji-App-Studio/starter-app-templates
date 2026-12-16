@@ -7,48 +7,42 @@ struct JoyDownCard: View {
 
     var body: some View {
         let rows = rows
+        let color = showsJoy ? Theme.Tint.skyInk : Theme.flame
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            SectionHeader(title: "Joy/Down")
+            SectionHeader(title: "Joy/Down", color: color)
             Text("Activities that influenced your mood")
                 .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.secondary)
-            Picker("Joy or down", selection: $showsJoy) {
-                Text("Joy").tag(true)
-                Text("Down").tag(false)
-            }
-            .pickerStyle(.segmented)
+                .foregroundStyle(Theme.ink.opacity(0.8))
+            SegmentToggle(options: [(value: true, title: "Joy"), (value: false, title: "Down")], selection: $showsJoy)
             if rows.isEmpty {
-                Text("No activities added for this period")
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.secondary)
-                    .frame(maxWidth: .infinity, minHeight: 80)
+                VStack(spacing: Theme.Spacing.xs) {
+                    Image(systemName: "cloud.sun.fill")
+                        .symbolRenderingMode(.multicolor)
+                        .font(.title3)
+                    Text("No activities added for this period")
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity, minHeight: Theme.Size.joyDownList)
             }
             ForEach(rows, id: \.activity.id) { row in
-                HStack(spacing: Theme.Spacing.sm) {
-                    Image(systemName: row.activity.symbol)
-                        .foregroundStyle(Theme.Tint.skyInk)
-                        .frame(width: Theme.Size.smallIcon, height: Theme.Size.smallIcon)
-                        .background(Theme.Tint.sky, in: .circle)
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        HStack {
-                            Text(row.activity.title)
-                                .font(Theme.Typeface.subheadline)
-                                .foregroundStyle(Theme.ink)
-                            Spacer()
-                            Text(row.share, format: .percent.precision(.fractionLength(0)))
-                                .font(Theme.Typeface.captionBold)
-                                .foregroundStyle(Theme.secondary)
-                        }
-                        GeometryReader { proxy in
-                            Capsule().fill(Theme.fill)
-                                .overlay(alignment: .leading) {
-                                    Capsule()
-                                        .fill(showsJoy ? Theme.success : Theme.plum)
-                                        .frame(width: proxy.size.width * row.share)
-                                }
-                        }
-                        .frame(height: Theme.Size.progress)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    Label(row.activity.title.lowercased(), systemImage: row.activity.symbol)
+                        .font(Theme.Typeface.subheadline)
+                        .foregroundStyle(Theme.ink)
+                    GeometryReader { proxy in
+                        RoundedRectangle(cornerRadius: Theme.Radius.small / 2)
+                            .fill(LinearGradient(colors: [color, color.opacity(0.45)], startPoint: .leading, endPoint: .trailing))
+                            .frame(width: max(Theme.Size.joyDownMin, proxy.size.width * row.share))
+                            .overlay(alignment: .leading) {
+                                Text(row.share, format: .percent.precision(.fractionLength(0)))
+                                    .font(Theme.Typeface.captionBold)
+                                    .foregroundStyle(Theme.onAccent)
+                                    .padding(.leading, Theme.Spacing.xs)
+                            }
                     }
+                    .frame(height: Theme.Size.joyDownBar)
                 }
                 .accessibilityElement(children: .combine)
             }
