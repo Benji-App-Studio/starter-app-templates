@@ -96,8 +96,8 @@ struct BeverageEditor: View {
                     Picker("Caffeine", selection: $caffeine) {
                         ForEach(Array(Set(BeverageCatalog.caffeineChoices + [caffeine])).sorted(), id: \.self) { Text("\($0) mg").tag($0) }
                     }
-                    Toggle("Sugary", isOn: $sugary)
-                    Toggle("Alcohol", isOn: $alcohol)
+                    Toggle("Sugary", isOn: $sugary).tint(Theme.accent)
+                    Toggle("Alcohol", isOn: $alcohol).tint(Theme.accent)
                 } footer: {
                     Text("Hydration is the share of the drink that counts towards your goal.")
                 }

@@ -64,10 +64,10 @@ struct SettingsView: View {
                         }
                     }
                     SettingsRow(title: "Animations", systemImage: "sparkles", tint: Theme.gold, controlSaysTitle: true) {
-                        Toggle("Animations", isOn: $settings.animations).labelsHidden()
+                        Toggle("Animations", isOn: $settings.animations).labelsHidden().tint(Theme.accent)
                     }
                     SettingsRow(title: "Haptics", systemImage: "iphone.radiowaves.left.and.right", tint: Theme.loaderPink, controlSaysTitle: true) {
-                        Toggle("Haptics", isOn: $settings.haptics).labelsHidden()
+                        Toggle("Haptics", isOn: $settings.haptics).labelsHidden().tint(Theme.accent)
                     }
                 }
 
