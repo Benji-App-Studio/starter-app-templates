@@ -186,15 +186,20 @@ struct HomeView: View {
                 ForEach(Category.allCases) { category in
                     NavigationLink(value: category) {
                         VStack(spacing: Theme.Spacing.xs) {
-                            Image(systemName: category.symbol)
-                                .font(.title3)
-                                .foregroundStyle(Theme.accent)
+                            IconImage(name: category.icon, size: 40)
                             Text(category.title)
                                 .font(Theme.Typeface.label)
                                 .foregroundStyle(Theme.ink)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
                         }
-                        .frame(maxWidth: .infinity, minHeight: 72)
+                        .padding(.vertical, Theme.Spacing.sm)
+                        .frame(maxWidth: .infinity, minHeight: 92)
                         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: Theme.Radius.control)
+                                .strokeBorder(Theme.hairline, lineWidth: 1)
+                        }
                     }
                     .buttonStyle(PressStyle())
                 }

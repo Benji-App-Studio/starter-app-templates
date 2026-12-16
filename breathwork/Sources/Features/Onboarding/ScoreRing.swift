@@ -5,8 +5,8 @@ struct ScoreRing: View {
     let score: Int
     var size: CGFloat = 180
     var lineWidth: CGFloat = 12
-    var track: Color = .white.opacity(0.12)
-    var ink: Color = Theme.Dusk.ink
+    private let track: Color = .white.opacity(0.12)
+    private let ink: Color = Theme.Dusk.ink
 
     /// How much of the circle the gauge covers.
     private static let sweep: CGFloat = 0.75

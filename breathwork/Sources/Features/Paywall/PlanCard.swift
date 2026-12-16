@@ -42,7 +42,8 @@ struct PlanCard: View {
                         .padding(.horizontal, Theme.Spacing.sm)
                         .padding(.vertical, Theme.Spacing.xxs)
                         .background(Theme.breathGradient, in: .capsule)
-                        .offset(x: -Theme.Spacing.md, y: -11)
+                        .alignmentGuide(.top) { $0[VerticalAlignment.center] }
+                        .padding(.trailing, Theme.Spacing.md)
                 }
             }
         }

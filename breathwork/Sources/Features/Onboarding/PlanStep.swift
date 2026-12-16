@@ -28,7 +28,7 @@ struct PlanStep: View {
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Goals: \(goals.isEmpty ? Goal.stress.chip : goals.map(\.chip).joined(separator: ", "))")
             VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                row("lungs", "Start with", "\(exercise.name), \(exercise.patternText)")
+                row("lungs", "Start with", "\(exercise.name): \(exercise.patternText)")
                 if let dayTime { row(dayTime.symbol, "When", dayTime.title) }
                 if let score { row("gauge.with.needle", "Breath Score", "\(score) to start") }
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
