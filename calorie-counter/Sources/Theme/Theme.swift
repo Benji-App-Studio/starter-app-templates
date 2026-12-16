@@ -81,8 +81,7 @@ enum Theme {
         /// The quiz bar's height, and the width of a section that isn't the current one.
         static let progressBar: CGFloat = 3
         static let shortSegment: CGFloat = 24
-        static let mealIcon: CGFloat = 52
-        static let ring: CGFloat = 156
+        static let mealIcon: CGFloat = 40
     }
 
     /// Serif display for headlines and numbers people should feel; rounded sans for everything else.

@@ -10,24 +10,34 @@ struct OfferCard: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { timeline in
             if let remaining = model.offerRemaining(at: timeline.date), !model.offerCardHidden {
+                let offer = store.plan(.offer)
                 Button(action: onOpen) {
-                    HStack(spacing: Theme.Spacing.md) {
-                        Art("offer-gift", height: 56).frame(width: 56)
-                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                            Text("Special Offer")
-                                .font(Theme.Typeface.headline)
-                                .foregroundStyle(Theme.ink)
-                            Text("\(OfferMath.discountPercent(store: store))% off · ends in \(Duration.seconds(Int(remaining)).formatted(.time(pattern: .minuteSecond)))")
-                                .font(Theme.Typeface.callout)
-                                .foregroundStyle(Theme.body)
-                                .monospacedDigit()
+                    VStack(spacing: Theme.Spacing.sm) {
+                        Text("Special Offer")
+                            .font(Theme.Typeface.displaySmall)
+                            .foregroundStyle(Theme.ink)
+                        OfferCountdown(remaining: remaining)
+                        HStack(spacing: Theme.Spacing.xs) {
+                            Text(offer.map { "\($0.displayPricePerMonth) /month" } ?? "$0.00 /month")
+                                .font(Theme.Typeface.bodyBold)
+                            Text(offer.map { "· 12 months for \($0.displayPrice)" } ?? "· 12 months")
+                                .font(Theme.Typeface.footnote)
+                                .opacity(0.75)
                         }
-                        Spacer(minLength: Theme.Spacing.xl)
+                        .foregroundStyle(Theme.onButton)
+                        .padding(.horizontal, Theme.Spacing.md)
+                        .frame(minHeight: Theme.Size.target)
+                        .background(Theme.button, in: .capsule)
+                        .redacted(reason: offer == nil ? .placeholder : [])
                     }
                     .padding(Theme.Spacing.md)
-                    .background(Theme.peach, in: .rect(cornerRadius: Theme.Radius.card))
+                    .frame(maxWidth: .infinity)
+                    .background(Theme.skyTint)
+                    .overlay(alignment: .topLeading) { CornerRibbon(text: "-\(OfferMath.discountPercent(store: store))%") }
+                    .clipShape(.rect(cornerRadius: Theme.Radius.card))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(PressStyle())
+                .accessibilityHint("Opens the offer")
                 .overlay(alignment: .topTrailing) {
                     IconButton(title: "Hide offer", systemImage: "xmark") { model.offerCardHidden = true }
                         .font(.footnote.weight(.bold))

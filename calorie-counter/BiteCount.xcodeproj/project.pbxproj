@@ -140,6 +140,7 @@
 		CA5961396738280A8974340F /* ScienceStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 461E42B3507CC37B74097BF9 /* ScienceStep.swift */; };
 		CAE5EB3D46F58FF1167A8000 /* LockBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9FDC9B03AB3A574F67F4BE4 /* LockBadge.swift */; };
 		CB133587D6B34EE7D3212BC8 /* QuizFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58FA952AEBF457F3F6837D24 /* QuizFeedback.swift */; };
+		CB1D6E366C505C843DD7E280 /* OutlinedCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D883913D1784B6F8D2FBB3 /* OutlinedCard.swift */; };
 		CB36F0621D6ECD5F1704A66B /* RecipeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CEFF92D146FDBD1DE1BCE0D /* RecipeCard.swift */; };
 		CE9111DD1B87F63AFCB544D2 /* QuizSteps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EA7267D207F4735048266F9 /* QuizSteps.swift */; };
 		D052C93455C6AA16C90BC8B1 /* PurchaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E641DD2A24C0D2F31895FD /* PurchaseStore.swift */; };
@@ -289,6 +290,7 @@
 		BB702975973D74AD32B486D6 /* PlanID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanID.swift; sourceTree = "<group>"; };
 		BB984942537820FBE845F5DC /* Confetti.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Confetti.swift; sourceTree = "<group>"; };
 		BEA65BE0B043CD852A4C7208 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		C5D883913D1784B6F8D2FBB3 /* OutlinedCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutlinedCard.swift; sourceTree = "<group>"; };
 		C6D0D1514F89A742B2000415 /* PressStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressStyle.swift; sourceTree = "<group>"; };
 		C7A8276A5B3B8CE50D58A215 /* FastingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingSheet.swift; sourceTree = "<group>"; };
 		C91B4833DC615AC769909E84 /* Breathing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Breathing.swift; sourceTree = "<group>"; };
@@ -380,6 +382,7 @@
 				8F7CF8F89733408E4478D64D /* LoadingBar.swift */,
 				8DC9488D44CFC107A6F5F446 /* Motion.swift */,
 				D7FA3821C4AF15FE79935AE6 /* Notice.swift */,
+				C5D883913D1784B6F8D2FBB3 /* OutlinedCard.swift */,
 				B4D35ABE815F6A7C91C5312B /* PillButtonStyle.swift */,
 				C6D0D1514F89A742B2000415 /* PressStyle.swift */,
 				F8693FA3D009F56FF70557FF /* PrimaryButtonStyle.swift */,
@@ -874,6 +877,7 @@
 				40D07339E3F4D70BD4DEE804 /* OfferView.swift in Sources */,
 				0733E0C0BA0D505F0FDA1D0B /* OnboardingView.swift in Sources */,
 				5760CF8BBBD285A0C4552761 /* OptionCard.swift in Sources */,
+				CB1D6E366C505C843DD7E280 /* OutlinedCard.swift in Sources */,
 				EB7C2D829DCF8BC58EAE7CB5 /* PaceSlider.swift in Sources */,
 				78BE55E84FFC9E7C3F2D67DB /* PageDots.swift in Sources */,
 				02E91E72DA6073ACDB9EFFDF /* PaywallConfig.swift in Sources */,

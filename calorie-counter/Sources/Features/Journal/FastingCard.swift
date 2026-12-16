@@ -38,7 +38,7 @@ struct FastingCard: View {
                     }
                 }
                 .padding(Theme.Spacing.md)
-                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+                .outlinedCard()
             }
             .buttonStyle(.plain)
         }

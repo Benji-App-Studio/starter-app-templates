@@ -31,21 +31,34 @@ struct WaterCard: View {
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
                 Spacer()
-                Text("\(liters(glasses)) / \(liters(goal))")
+                Text(liters(glasses))
                     .monospacedDigit()
                     .contentTransition(.numericText())
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.muted)
-                IconButton(title: "Water settings", systemImage: "gearshape", action: onSettings)
-                    .foregroundStyle(Theme.muted)
+                Menu {
+                    Button("Change water goal", systemImage: "slider.horizontal.3", action: onSettings)
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .font(.body.weight(.bold))
+                        .foregroundStyle(Theme.muted)
+                        .frame(width: Theme.Size.target, height: Theme.Size.target)
+                        .contentShape(.rect)
+                }
+                .accessibilityLabel("Water options")
             }
-            HStack(spacing: 0) {
+            Text("Goal: \(liters(goal))")
+                .font(Theme.Typeface.footnote)
+                .foregroundStyle(Theme.muted)
+                .padding(.top, -Theme.Spacing.sm)
+            FlowLayout(spacing: Theme.Spacing.xxs) {
                 ForEach(0..<goal, id: \.self) { index in
                     Button {
                         set(index + 1 == glasses ? index : index + 1)
                     } label: {
-                        Art(index < glasses ? "glass-full" : "glass-empty", height: 40)
-                            .frame(maxWidth: .infinity, minHeight: Theme.Size.target)
+                        Art(index < glasses ? "glass-full" : "glass-empty", height: 36)
+                            .frame(width: 32, height: Theme.Size.target)
+                            .contentShape(.rect)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Glass \(index + 1)")
@@ -54,18 +67,25 @@ struct WaterCard: View {
             }
             if glasses >= goal {
                 HStack(spacing: Theme.Spacing.sm) {
-                    Art("spot-trophy", height: 44)
-                    Text("Bravo! You reached today's water goal.")
-                        .font(Theme.Typeface.callout.weight(.semibold))
-                        .foregroundStyle(Theme.ink)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Bravo!")
+                            .font(Theme.Typeface.bodyBold)
+                            .foregroundStyle(Theme.ink)
+                        Text("You reached today's goal. Drink more if you're thirsty or active.")
+                            .font(Theme.Typeface.footnote)
+                            .foregroundStyle(Theme.body)
+                    }
+                    Spacer(minLength: 0)
+                    Art("spot-trophy", height: 56)
                 }
                 .padding(Theme.Spacing.sm)
+                .transition(.opacity)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Theme.skyTint, in: .rect(cornerRadius: Theme.Radius.tile))
             }
         }
         .padding(Theme.Spacing.md)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+        .outlinedCard()
         .sensoryFeedback(.increase, trigger: glasses)
     }
 
