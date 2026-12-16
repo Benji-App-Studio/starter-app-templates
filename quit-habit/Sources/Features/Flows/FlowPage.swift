@@ -41,9 +41,15 @@ struct FlowPage<Content: View>: View {
                         .padding(.top, Theme.Spacing.md)
                         .padding(.bottom, Theme.Spacing.sm)
                         .frame(maxWidth: .infinity)
+                        // A solid backing so nothing shows through the pill (a disabled pill is
+                        // translucent), with a short fade above it so content doesn't stop at a hard edge.
+                        .background {
+                            Theme.background.ignoresSafeArea()
+                        }
                         .background(alignment: .top) {
-                            LinearGradient(colors: [Theme.background.opacity(0), Theme.background], startPoint: .top, endPoint: .center)
-                                .ignoresSafeArea()
+                            LinearGradient(colors: [Theme.background.opacity(0), Theme.background], startPoint: .top, endPoint: .bottom)
+                                .frame(height: Theme.Spacing.xl)
+                                .offset(y: -Theme.Spacing.xl)
                                 .allowsHitTesting(false)
                         }
                 }
