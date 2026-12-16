@@ -20,6 +20,11 @@ struct SurveySheet: View {
     var body: some View {
         VStack(spacing: 0) {
             SheetHeader(title: made == nil ? "Suggestion" : nil) { dismiss() }
+            SurveyProgress(step: step, count: SurveyConfig.questions.count)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.sm)
+                .opacity(made == nil ? 1 : 0)
+                .accessibilityHidden(made != nil)
             ZStack {
                 if let question {
                     questionView(question)
@@ -45,9 +50,6 @@ struct SurveySheet: View {
     private func questionView(_ question: SurveyQuestion) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Text("Question \(step + 1) of \(SurveyConfig.questions.count)")
-                    .font(Theme.Typeface.caption.weight(.semibold))
-                    .foregroundStyle(Theme.secondary)
                 Text(question.title)
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)

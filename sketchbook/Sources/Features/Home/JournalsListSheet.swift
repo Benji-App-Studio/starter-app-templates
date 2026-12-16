@@ -49,6 +49,6 @@ struct JournalsListSheet: View {
         var parts = [journal.pages.count == 1 ? "1 page" : "\(journal.pages.count) pages"]
         if journal.isPrivate { parts.append("Private") }
         if journal.kind == .workbook { parts.append("Workbook") }
-        return parts.joined(separator: " · ")
+        return parts.joined(separator: ", ")
     }
 }

@@ -41,6 +41,8 @@ enum PaywallConfig {
     static let style: PaywallStyle = .custom
     static let headline = "Get the full \(AppConfig.name) studio"
     static let subheadline = "Every tool, every workbook, as many journals as you can fill."
+    /// The heading over the benefits, which sit under the plans.
+    static let benefitsTitle = "What Pro adds"
     static let benefits: [Benefit] = [
         Benefit(symbol: "books.vertical", text: "Unlimited journals"),
         Benefit(symbol: "paintbrush.pointed", text: "Watercolour, crayon and the cut tool"),

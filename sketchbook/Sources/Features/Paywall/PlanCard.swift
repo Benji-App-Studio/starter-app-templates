@@ -10,7 +10,7 @@ struct PlanCard: View {
 
     private var priceLine: String {
         if usesTrial, let days = plan.trialDays {
-            return "Free for \(days) days, then \(plan.displayPrice)/\(plan.period)"
+            return "First \(days) days free"
         }
         return plan.id == .yearly ? "\(plan.displayPricePerWeek) a week, billed yearly" : "Billed weekly"
     }

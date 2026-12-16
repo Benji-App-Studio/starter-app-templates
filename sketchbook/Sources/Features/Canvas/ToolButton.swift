@@ -9,6 +9,10 @@ struct ToolButton: View {
     @State private var showsSizes = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    /// How far a tool sits below the top of the tray: picked, and not picked.
+    private static let raised: CGFloat = 6
+    private static let sunk: CGFloat = 34
+
     private var isSelected: Bool { controller.tool == tool }
 
     var body: some View {
@@ -22,20 +26,23 @@ struct ToolButton: View {
             }
         } label: {
             ToolGlyph(tool: tool, color: Color(hex: controller.color))
-                .frame(width: 30, height: 78)
-                .offset(y: isSelected ? 4 : 26)
-                .opacity(isLocked ? 0.5 : 1)
-                .overlay(alignment: .bottom) {
+                .frame(width: Theme.Size.toolWidth, height: Theme.Size.toolHeight)
+                // The picked tool stands up in full colour; the rest sink and fade towards grey.
+                .offset(y: isSelected ? Self.raised : Self.sunk)
+                .saturation(isSelected ? 1 : 0.35)
+                .opacity(isLocked ? 0.45 : (isSelected ? 1 : 0.8))
+                .frame(maxWidth: .infinity, minHeight: Theme.Size.toolTray)
+                // The tray runs under the home indicator, so the lock sits near the top of the sunk tool, clear of it.
+                .overlay(alignment: .top) {
                     if isLocked {
                         Image(systemName: "lock.fill")
                             .font(.system(size: 10, weight: .bold))
                             .foregroundStyle(Theme.studioInk)
                             .padding(5)
                             .background(Theme.studioRaised, in: .circle)
-                            .offset(y: -6)
+                            .offset(y: Self.sunk + 4)
                     }
                 }
-                .frame(maxWidth: .infinity, minHeight: 76)
                 .clipped()
                 .contentShape(.rect)
         }

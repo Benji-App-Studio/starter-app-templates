@@ -33,6 +33,8 @@ struct PaletteRow: View {
             .scrollIndicators(.hidden)
             .scrollTargetBehavior(.paging)
             .scrollPosition(id: $paletteID)
+            .padding(.horizontal, Theme.Spacing.xxs)
+            .background(Theme.studioWell, in: .capsule)
             iconButton("trash", label: "Delete palette") { confirmsDelete = true }
                 .disabled(current?.isBuiltIn ?? true)
                 .opacity(current?.isBuiltIn ?? true ? 0.35 : 1)
@@ -65,7 +67,7 @@ struct PaletteRow: View {
                     .overlay { Circle().strokeBorder(Color.white.opacity(0.18)) }
                     .padding(3)
                     .overlay {
-                        Circle().strokeBorder(Theme.accent, lineWidth: isSelected ? 2.5 : 0)
+                        Circle().strokeBorder(Theme.studioInk, lineWidth: isSelected ? 2.5 : 0)
                     }
                     .aspectRatio(1, contentMode: .fit)
                     .frame(maxWidth: Theme.Size.swatch + 6)

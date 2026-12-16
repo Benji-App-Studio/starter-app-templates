@@ -1,29 +1,42 @@
 import SwiftUI
 
-/// "Due today $0.00 · 7 days free" above the plans while the trial applies.
+/// One quiet line under the trial switch: "Due today $0.00" and how many days are free.
 struct DueTodayRow: View {
     let days: Int
     let currencyCode: String
 
     var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Due today")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
-                Text(Decimal.zero.formatted(.currency(code: currencyCode)))
-                    .font(Theme.Typeface.headline)
-                    .monospacedDigit()
-                    .foregroundStyle(Theme.ink)
+        ViewThatFits(in: .horizontal) {
+            HStack {
+                dueToday
+                Spacer(minLength: Theme.Spacing.sm)
+                free
             }
-            Spacer()
-            Label("\(days) days free", systemImage: "gift")
-                .font(Theme.Typeface.callout.weight(.semibold))
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                dueToday
+                free
+            }
+        }
+        .font(Theme.Typeface.subheadline)
+        .padding(.horizontal, Theme.Spacing.xxs)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var dueToday: some View {
+        HStack(spacing: Theme.Spacing.xxs) {
+            Text("Due today")
+                .foregroundStyle(Theme.secondary)
+            Text(Decimal.zero.formatted(.currency(code: currencyCode)))
+                .fontWeight(.semibold)
+                .monospacedDigit()
                 .foregroundStyle(Theme.ink)
         }
-        .padding(.horizontal, Theme.Spacing.md)
-        .padding(.vertical, Theme.Spacing.sm)
-        .background(Theme.accent.opacity(0.16), in: .rect(cornerRadius: Theme.Radius.control))
-        .accessibilityElement(children: .combine)
+    }
+
+    private var free: some View {
+        Label("\(days) days free", systemImage: "gift")
+            .fontWeight(.semibold)
+            .foregroundStyle(Theme.ink)
     }
 }

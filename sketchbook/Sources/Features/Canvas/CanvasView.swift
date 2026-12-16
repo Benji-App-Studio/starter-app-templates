@@ -35,9 +35,18 @@ struct CanvasView: View {
                 onDeletePage: { confirmsDeletePage = true }
             )
             pageArea
-            PaletteRow(controller: controller, canCustomize: model.entitled) { showsPaywall = true }
-                .padding(.top, Theme.Spacing.xs)
-            ToolTray(controller: controller, canUse: model.canUse) { _ in showsPaywall = true }
+            VStack(spacing: Theme.Spacing.xs) {
+                PaletteRow(controller: controller, canCustomize: model.entitled) { showsPaywall = true }
+                ToolTray(controller: controller, canUse: model.canUse) { _ in showsPaywall = true }
+            }
+            .padding(.top, Theme.Spacing.sm)
+            .background(Theme.studioDrawer)
+            .overlay(alignment: .top) {
+                Rectangle().fill(.white.opacity(0.06)).frame(height: 1)
+            }
+            // The tools run off the bottom edge like a tray of real pens.
+            .ignoresSafeArea(edges: .bottom)
+            .padding(.top, Theme.Spacing.xs)
         }
         .background(Theme.studio.ignoresSafeArea())
         .preferredColorScheme(.dark)

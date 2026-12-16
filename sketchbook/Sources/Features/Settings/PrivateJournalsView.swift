@@ -17,19 +17,30 @@ struct PrivateJournalsView: View {
 
     var body: some View {
         Form {
+            if !hasCode {
+                Section {
+                    PrivateJournalsIntro()
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
+                }
+            }
             Section {
                 if locked {
-                    Button("Enter your code to manage", systemImage: "lock") { showsUnlock = true }
+                    Button("Enter your code to manage", systemImage: "lock.fill") { showsUnlock = true }
                 } else if hasCode {
-                    Button("Change code", systemImage: "key") { showsCreate = true }
-                    Button("Turn off private journals", systemImage: "lock.open", role: .destructive) { confirmsRemove = true }
+                    Button("Change code", systemImage: "key.fill") { showsCreate = true }
+                    Button("Turn off private journals", systemImage: "lock.open.fill", role: .destructive) { confirmsRemove = true }
+                        .labelStyle(SettingsIconLabelStyle(fill: Theme.danger.opacity(0.14), glyph: Theme.danger))
+                        .foregroundStyle(Theme.danger)
                 } else {
-                    Button("Set a code", systemImage: "lock") {
+                    Button("Set a code", systemImage: "lock.fill") {
                         if model.entitled { showsCreate = true } else { showsPaywall = true }
                     }
                 }
             } footer: {
-                Text("Private journals show a frosted cover on Home and open with your code. The code is kept in this phone's Keychain.")
+                Text(hasCode
+                    ? "Private journals show a frosted cover on Home and open with your code. The code is kept in this phone's Keychain."
+                    : "The code is kept in this phone's Keychain and cannot be recovered, only reset.")
             }
             if hasCode && !locked {
                 Section("Journals") {
@@ -41,6 +52,7 @@ struct PrivateJournalsView: View {
             }
         }
         .tint(Theme.accent)
+        .labelStyle(SettingsIconLabelStyle())
         .scrollContentBackground(.hidden)
         .background(Theme.background)
         .navigationTitle("Private journals")
