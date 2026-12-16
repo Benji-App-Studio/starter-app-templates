@@ -56,6 +56,8 @@ struct PlanRow: View {
                 .padding(.horizontal, Theme.Spacing.xs + 2)
                 .padding(.vertical, 3)
                 .background(isFilled ? Theme.onAccent : Theme.accent, in: .capsule)
+                // It rides the card's edge; at accessibility sizes it would grow down over the name.
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .offset(x: Theme.Spacing.md, y: -11)
         }
     }
@@ -65,16 +67,18 @@ struct PlanRow: View {
             Text(plan.title)
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(ink)
-            HStack(spacing: 4) {
-                if let compareAt {
-                    Text(compareAt).strikethrough()
-                }
-                Text(plan.trialDays.map { "\($0) days free, then \(plan.displayPrice)" } ?? "\(plan.displayPrice) a \(plan.period)")
-            }
-            .font(Theme.Typeface.caption)
-            .foregroundStyle(secondary)
+            // One text run, so at large sizes it wraps between words instead of inside a price.
+            billing
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(secondary)
         }
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var billing: Text {
+        let terms = plan.trialDays.map { "\($0) days free, then \(plan.displayPrice)" } ?? "\(plan.displayPrice) a \(plan.period)"
+        guard let compareAt else { return Text(terms) }
+        return Text("\(Text(compareAt).strikethrough()) \(terms)")
     }
 
     private func price(alignment: HorizontalAlignment) -> some View {

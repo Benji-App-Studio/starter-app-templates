@@ -84,7 +84,7 @@ struct Totals: View {
                 Text(label)
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
-                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
         }

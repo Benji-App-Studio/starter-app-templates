@@ -138,6 +138,7 @@ struct WorkoutDetailView: View {
 
 /// One, two or three rounds with how long each takes. More than one round is part of Pro.
 private struct RoundsSheet: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Binding var rounds: Int
     let moves: Int
     @Environment(AppModel.self) private var model
@@ -155,13 +156,20 @@ private struct RoundsSheet: View {
                         ForEach(1...3, id: \.self) { count in
                             Button { pick(count) } label: {
                                 HStack {
-                                    Text(["One round", "Two rounds", "Three rounds"][count - 1])
-                                        .font(Theme.Typeface.body)
-                                        .foregroundStyle(Theme.ink)
-                                    Spacer()
-                                    Text("\(model.timing.minutes(moves: moves, rounds: count)) min")
-                                        .font(Theme.Typeface.body.monospacedDigit())
-                                        .foregroundStyle(Theme.secondary)
+                                    // Side by side normally; the minutes go under the name at accessibility sizes.
+                                    let layout = typeSize.isAccessibilitySize
+                                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                                        : AnyLayout(HStackLayout())
+                                    layout {
+                                        Text(["One round", "Two rounds", "Three rounds"][count - 1])
+                                            .font(Theme.Typeface.body)
+                                            .foregroundStyle(Theme.ink)
+                                        if !typeSize.isAccessibilitySize { Spacer() }
+                                        Text("\(model.timing.minutes(moves: moves, rounds: count)) min")
+                                            .font(Theme.Typeface.body.monospacedDigit())
+                                            .foregroundStyle(Theme.secondary)
+                                    }
+                                    if typeSize.isAccessibilitySize { Spacer() }
                                     Group {
                                         if count > 1 && !model.entitled {
                                             Image(systemName: "lock.fill").foregroundStyle(Theme.muted)

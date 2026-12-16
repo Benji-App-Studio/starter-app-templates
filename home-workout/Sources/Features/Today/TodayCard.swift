@@ -35,28 +35,41 @@ struct TodayCard: View {
             VStack(spacing: Theme.Spacing.xxs) {
                 ForEach(moves) { move in
                     Button { info = move } label: {
-                        HStack(spacing: Theme.Spacing.md) {
-                            if !typeSize.isAccessibilitySize {
+                        if typeSize.isAccessibilitySize {
+                            // The name takes the full width; the length goes under it.
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(move.exercise.title)
+                                    .font(Theme.Typeface.body)
+                                    .foregroundStyle(Theme.ink)
+                                    .multilineTextAlignment(.leading)
+                                Text(move.swapReason == nil ? "\(model.timing.work)s" : "\(model.timing.work)s, swapped")
+                                    .font(Theme.Typeface.callout.monospacedDigit())
+                                    .foregroundStyle(Theme.secondary)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget, alignment: .leading)
+                            .contentShape(.rect)
+                        } else {
+                            HStack(spacing: Theme.Spacing.md) {
                                 PartnerArt(partner: model.partner, pose: move.exercise.rawValue, stage: false)
                                     .frame(width: 52, height: 52)
+                                Text(move.exercise.title)
+                                    .font(Theme.Typeface.body)
+                                    .foregroundStyle(Theme.ink)
+                                    .multilineTextAlignment(.leading)
+                                Spacer(minLength: Theme.Spacing.xs)
+                                if move.swapReason != nil {
+                                    Image(systemName: "arrow.triangle.swap")
+                                        .font(Theme.Typeface.caption)
+                                        .foregroundStyle(Theme.muted)
+                                        .accessibilityLabel("Swapped")
+                                }
+                                Text("\(model.timing.work)s")
+                                    .font(Theme.Typeface.callout.monospacedDigit())
+                                    .foregroundStyle(Theme.secondary)
                             }
-                            Text(move.exercise.title)
-                                .font(Theme.Typeface.body)
-                                .foregroundStyle(Theme.ink)
-                                .multilineTextAlignment(.leading)
-                            Spacer(minLength: Theme.Spacing.xs)
-                            if move.swapReason != nil {
-                                Image(systemName: "arrow.triangle.swap")
-                                    .font(Theme.Typeface.caption)
-                                    .foregroundStyle(Theme.muted)
-                                    .accessibilityLabel("Swapped")
-                            }
-                            Text("\(model.timing.work)s")
-                                .font(Theme.Typeface.callout.monospacedDigit())
-                                .foregroundStyle(Theme.secondary)
+                            .frame(minHeight: Theme.Size.tapTarget)
+                            .contentShape(.rect)
                         }
-                        .frame(minHeight: Theme.Size.tapTarget)
-                        .contentShape(.rect)
                     }
                     .buttonStyle(PressStyle())
                     .accessibilityHint("Shows how to do it")
