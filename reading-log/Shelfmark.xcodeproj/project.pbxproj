@@ -45,6 +45,7 @@
 		222F8CCFCBCB596FE36F0B95 /* InfographicSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20DDE882238A13D3F13C00B /* InfographicSheet.swift */; };
 		22F6E589AB0C6FD42DFA0F41 /* LibrarySearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8F1D47F39B2DEA679DBD57E /* LibrarySearchView.swift */; };
 		2301F81352A99E8BE7207419 /* Mascot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2A2059E359AEEFACB137A11 /* Mascot.swift */; };
+		23CFF3927C43D51929063B84 /* InfographicStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F54D5025470C9E8116D84F15 /* InfographicStyle.swift */; };
 		253A99FEBE497AFD10A578F9 /* StreakCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FE9E3804A152ED9B2C120E1 /* StreakCard.swift */; };
 		268EC3926D6D8B2D72B7BE0A /* FAQConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA637C8373F6A8A86B79338E /* FAQConfig.swift */; };
 		26EB68AF6740D974B539D5F1 /* BookCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E6F7DF7CE1D523417C5716C /* BookCover.swift */; };
@@ -478,6 +479,7 @@
 		F2A2059E359AEEFACB137A11 /* Mascot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mascot.swift; sourceTree = "<group>"; };
 		F3A8D0ABD369374D09478EF3 /* PageDots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageDots.swift; sourceTree = "<group>"; };
 		F4981D1F0A5BE8FE494CE2C4 /* BookFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookFormat.swift; sourceTree = "<group>"; };
+		F54D5025470C9E8116D84F15 /* InfographicStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfographicStyle.swift; sourceTree = "<group>"; };
 		F58E430EC78816B50BC8EA8E /* RemindersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemindersView.swift; sourceTree = "<group>"; };
 		F619CC996528DB6D67F4F4D4 /* GoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsView.swift; sourceTree = "<group>"; };
 		F796249333B0C83E0CEE00F9 /* SessionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSheet.swift; sourceTree = "<group>"; };
@@ -648,6 +650,7 @@
 				E67D58ACBE31E697F0970CD6 /* EndGoalSheet.swift */,
 				6759BEEAA223CF890250FBD2 /* InfographicCard.swift */,
 				B20DDE882238A13D3F13C00B /* InfographicSheet.swift */,
+				F54D5025470C9E8116D84F15 /* InfographicStyle.swift */,
 				7B245950BABB825D1AEB44D3 /* StatTile.swift */,
 			);
 			path = BookDetail;
@@ -1137,6 +1140,7 @@
 				1D9A9E12DFF908FADDEF0730 /* IconButton.swift in Sources */,
 				152808694E0FF86B2D9E4D06 /* InfographicCard.swift in Sources */,
 				222F8CCFCBCB596FE36F0B95 /* InfographicSheet.swift in Sources */,
+				23CFF3927C43D51929063B84 /* InfographicStyle.swift in Sources */,
 				A714A65BD2244856C9AF6854 /* InviteStep.swift in Sources */,
 				A39B174DC61F3D4C90980113 /* Keyboard.swift in Sources */,
 				EFF20400FFCCAD652C7190CF /* LeafLabel.swift in Sources */,
