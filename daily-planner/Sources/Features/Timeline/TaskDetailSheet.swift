@@ -64,7 +64,7 @@ struct TaskDetailSheet: View {
                         .foregroundStyle(Theme.secondary)
                         .textSelection(.enabled)
                 }
-                HStack(spacing: Theme.Spacing.sm) {
+                actionsLayout {
                     DetailAction(title: "Delete", symbol: "trash", tint: Theme.danger) { confirmsDelete = true }
                     DetailAction(title: "Duplicate", symbol: "plus.square.on.square", tint: model.tint) {
                         dismiss()
@@ -109,6 +109,12 @@ struct TaskDetailSheet: View {
             }
         }
         .sensoryFeedback(.warning, trigger: confirmsDelete) { _, new in new }
+    }
+
+    /// Three tiles in a row, or stacked rows at accessibility text sizes.
+    private var actionsLayout: AnyLayout {
+        typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: Theme.Spacing.xs))
+                                     : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
     }
 
     private var when: String {
