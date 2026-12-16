@@ -15,10 +15,10 @@ struct ChoiceStep: View {
     @State private var changes = 0
 
     var body: some View {
-        StepScaffold(title: title, subtitle: subtitle) {
-            VStack(spacing: Theme.Spacing.sm) {
+        StepScaffold(title: title, subtitle: subtitle ?? (allowsMany ? "Pick all that apply" : nil), placement: .bottom) {
+            VStack(spacing: Theme.Spacing.optionGap) {
                 ForEach(options) { option in
-                    OptionRow(option: option, isSelected: selection.contains(option.id), isSquare: allowsMany) {
+                    OptionRow(option: option, isSelected: selection.contains(option.id), allowsMany: allowsMany) {
                         toggle(option)
                     }
                 }

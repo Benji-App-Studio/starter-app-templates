@@ -1,37 +1,44 @@
 import SwiftUI
 
-/// One answer: an optional symbol, the title and subtitle, and a check. Selected rows take the
-/// accent wash and border.
+/// One answer: a small picture, the title, an optional subtitle or tally, and, on multi-choice
+/// questions, a dot that turns into a check. Selected rows take the accent wash and border.
+/// Single-choice rows carry no mark: the wash and border say it.
 struct OptionRow: View {
     let option: OnboardingOption
     let isSelected: Bool
-    var isSquare = false
+    var allowsMany = false
     let action: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
-                if let symbol = option.symbol, !typeSize.isAccessibilitySize {
-                    Image(systemName: symbol)
-                        .font(.body.weight(.medium))
-                        .foregroundStyle(isSelected ? Theme.accent : Theme.ink)
-                        .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
-                        .background(isSelected ? Theme.surface : Theme.well, in: .circle)
-                }
+                if !typeSize.isAccessibilitySize { art }
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(option.title)
-                        .font(Theme.Typeface.headline)
+                        .font(Theme.Typeface.option)
                         .foregroundStyle(Theme.ink)
                     if let subtitle = option.subtitle {
                         Text(subtitle)
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.muted)
                     }
+                    if let tally = option.tally {
+                        HStack(spacing: Theme.Spacing.xxs) {
+                            ForEach(0..<tally.count, id: \.self) { _ in
+                                Image("icon-\(tally.icon)")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: Theme.Size.tallyArt, height: Theme.Size.tallyArt)
+                            }
+                        }
+                        .padding(.top, Theme.Spacing.xxs)
+                        .accessibilityHidden(true)
+                    }
                 }
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                CheckMark(isOn: isSelected, isSquare: isSquare)
+                if allowsMany { MultiMark(isOn: isSelected) }
             }
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.sm)
@@ -46,5 +53,17 @@ struct OptionRow: View {
         }
         .buttonStyle(PressStyle())
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    @ViewBuilder private var art: some View {
+        if let bars = option.bars {
+            LevelBars(level: bars)
+        } else if let icon = option.icon {
+            Image("icon-\(icon)")
+                .resizable()
+                .scaledToFit()
+                .frame(width: Theme.Size.optionArt, height: Theme.Size.optionArt)
+                .accessibilityHidden(true)
+        }
     }
 }
