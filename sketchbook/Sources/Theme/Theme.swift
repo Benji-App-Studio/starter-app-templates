@@ -77,7 +77,7 @@ enum Theme {
         /// Width of a journal on the Home shelf. Height follows the 3:4 page.
         static let coverWidth: CGFloat = 228
         /// Height of the book stack at the top of the paywall.
-        static let paywallHero: CGFloat = 150
+        static let paywallHero: CGFloat = 128
         /// The filled disc behind a settings row symbol.
         static let settingsIcon: CGFloat = 30
         /// The large disc at the top of an explainer, like Private journals.

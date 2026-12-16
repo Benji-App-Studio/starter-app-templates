@@ -22,7 +22,7 @@ struct CustomPaywall: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.lg) {
+            VStack(spacing: Theme.Spacing.md) {
                 Image("paywall-books")
                     .resizable()
                     .scaledToFit()

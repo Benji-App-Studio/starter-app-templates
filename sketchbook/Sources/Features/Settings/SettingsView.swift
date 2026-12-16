@@ -35,6 +35,8 @@ struct SettingsView: View {
                             if !model.entitled { ProBadge() }
                         } label: {
                             Label("Private journals", systemImage: "lock.fill")
+                                // LabeledContent and Picker set their own label style; this keeps the disc.
+                                .labelStyle(SettingsIconLabelStyle())
                         }
                     }
                     NavigationLink { RemindersView() } label: {
@@ -42,6 +44,7 @@ struct SettingsView: View {
                             Text(model.remindersOn ? "On" : "Off")
                         } label: {
                             Label("Daily prompt reminder", systemImage: "bell.fill")
+                                .labelStyle(SettingsIconLabelStyle())
                         }
                     }
                     NavigationLink { HowToView() } label: {
@@ -54,6 +57,7 @@ struct SettingsView: View {
                         ForEach(Appearance.allCases) { Text($0.title).tag($0) }
                     } label: {
                         Label("Theme", systemImage: "circle.lefthalf.filled")
+                            .labelStyle(SettingsIconLabelStyle())
                     }
                 }
 
@@ -62,6 +66,7 @@ struct SettingsView: View {
                         Text(model.entitled ? "Pro" : "Free")
                     } label: {
                         Label("Status", systemImage: "checkmark.seal.fill")
+                            .labelStyle(SettingsIconLabelStyle())
                     }
                     if !model.entitled {
                         Button("See Pro plans", systemImage: "sparkles") { showsPaywall = true }
@@ -84,6 +89,7 @@ struct SettingsView: View {
                         Text("\(AppConfig.version) (\(AppConfig.build))")
                     } label: {
                         Label("Version", systemImage: "info")
+                            .labelStyle(SettingsIconLabelStyle())
                     }
                 }
 

@@ -40,10 +40,12 @@ struct CanvasView: View {
                 ToolTray(controller: controller, canUse: model.canUse) { _ in showsPaywall = true }
             }
             .padding(.top, Theme.Spacing.sm)
-            .background(Theme.studioDrawer.ignoresSafeArea(edges: .bottom))
+            .background(Theme.studioDrawer)
             .overlay(alignment: .top) {
                 Rectangle().fill(.white.opacity(0.06)).frame(height: 1)
             }
+            // The tools run off the bottom edge like a tray of real pens.
+            .ignoresSafeArea(edges: .bottom)
             .padding(.top, Theme.Spacing.xs)
         }
         .background(Theme.studio.ignoresSafeArea())

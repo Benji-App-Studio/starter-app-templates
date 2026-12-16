@@ -141,6 +141,8 @@ struct HomeView: View {
                 .frame(height: proxy.size.height)
             }
             .scrollIndicators(.hidden)
+            // The covers' shadows fall outside the shelf; let them show instead of cutting them off.
+            .scrollClipDisabled()
             .scrollTargetBehavior(.viewAligned)
             .scrollPosition(id: $focused, anchor: .center)
             .contentMargins(.horizontal, side, for: .scrollContent)
@@ -156,7 +158,7 @@ struct HomeView: View {
                 .lineLimit(2)
                 .multilineTextAlignment(.center)
                 .contentTransition(.opacity)
-            // Side by side when they fit, one under the other at large text sizes.
+            // Side by side when they fit, one under the other when they don't.
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: Theme.Spacing.md) { captionLabels }
                 VStack(spacing: Theme.Spacing.xxs) { captionLabels }
@@ -183,6 +185,8 @@ struct HomeView: View {
             return [("book.pages", "\(WorkbookConfig.workbooks.count) short drawing courses")]
         }
         let pages = journal.pages.count == 1 ? "1 page" : "\(journal.pages.count) pages"
+        // At accessibility sizes the screen has no room for a second line, so the page count stands alone.
+        if dynamicTypeSize.isAccessibilitySize { return [("scribble", pages)] }
         let edited = journal.updatedAt.formatted(.relative(presentation: .named))
         return [("scribble", pages), ("clock", "Edited \(edited)")]
     }
