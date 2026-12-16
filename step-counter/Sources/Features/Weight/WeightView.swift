@@ -152,6 +152,10 @@ struct WeightView: View {
             ValueStepper(value: Formats.weight(goal, units: profile.units), unit: profile.units.weightSymbol,
                          canDecrease: goal > 35, canIncrease: goal < 250,
                          decrease: { stepGoal(-1) }, increase: { stepGoal(1) })
+            Text("Pick a goal you can keep. About 7,700 kcal makes a kilogram, so walking off 500 kcal a day more than you eat takes roughly two weeks per kilogram.")
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .card()
         .sensoryFeedback(.selection, trigger: profile.weightGoalKg)
