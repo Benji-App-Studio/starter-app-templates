@@ -26,7 +26,7 @@ struct CustomPaywall: View {
                 Image("paywall-books")
                     .resizable()
                     .scaledToFit()
-                    .frame(maxHeight: 190)
+                    .frame(maxHeight: Theme.Size.paywallHero)
                     .accessibilityHidden(true)
                 VStack(spacing: Theme.Spacing.xs) {
                     Text(PaywallConfig.headline)
@@ -39,7 +39,6 @@ struct CustomPaywall: View {
                         .foregroundStyle(Theme.secondary)
                         .multilineTextAlignment(.center)
                 }
-                benefits
                 if store.offersTrialChoice {
                     FreeAccessRow(isOn: $freeAccess, trialDays: selectedPlan?.trialDays)
                 }
@@ -49,6 +48,7 @@ struct CustomPaywall: View {
                     .foregroundStyle(Theme.ink)
                     .underline()
                     .frame(minHeight: Theme.Size.tap)
+                benefits
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.xs)
@@ -99,20 +99,31 @@ struct CustomPaywall: View {
         .padding(.top, Theme.Spacing.xs)
     }
 
+    /// What Pro adds, under the plans so the plans and the button share the first screen.
     private var benefits: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+            Text(PaywallConfig.benefitsTitle)
+                .font(Theme.Typeface.title3)
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
             ForEach(PaywallConfig.benefits) { benefit in
                 Label {
-                    Text(benefit.text).foregroundStyle(Theme.ink)
+                    Text(benefit.text)
+                        .foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                 } icon: {
                     Image(systemName: benefit.symbol)
+                        .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(Theme.ink)
-                        .frame(width: 26)
+                        .frame(width: 32, height: 32)
+                        .background(Theme.raised, in: .circle)
                 }
                 .font(Theme.Typeface.callout)
             }
         }
+        .padding(Theme.Spacing.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
     }
 
     @ViewBuilder

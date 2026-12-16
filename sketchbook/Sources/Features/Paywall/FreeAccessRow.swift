@@ -8,7 +8,7 @@ struct FreeAccessRow: View {
     var body: some View {
         Toggle(isOn: $isOn) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(isOn ? "Free access enabled!" : "Not sure yet? Enable free access")
+                Text(isOn ? "Free access is on" : "Not sure yet? Turn on free access")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
                     .contentTransition(.opacity)

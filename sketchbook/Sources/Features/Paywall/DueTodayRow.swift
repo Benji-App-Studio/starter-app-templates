@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Due today $0.00 · 7 days free" above the plans while the trial applies.
+/// "Due today $0.00" and "7 days free" above the plans while the trial applies.
 struct DueTodayRow: View {
     let days: Int
     let currencyCode: String
