@@ -34,7 +34,7 @@ struct StatsView: View {
                         }
                     }
                     .padding(.horizontal, Theme.Spacing.gutter)
-                    .padding(.bottom, Theme.Size.moodButton + Theme.Spacing.xxl)
+                    .padding(.bottom, Theme.Spacing.xxl)
                 }
                 .scrollIndicators(.hidden)
             }
@@ -103,8 +103,8 @@ struct StatsView: View {
             }
             .card()
             LazyVGrid(columns: [GridItem(.flexible(), spacing: Theme.Spacing.sm), GridItem(.flexible())], spacing: Theme.Spacing.sm) {
-                StatTile(title: "Best streak", value: "\(best)d", image: "flame")
-                StatTile(title: "Perfect days", value: "\(StreakMath.perfectDays(records, today: .now))", image: "sparkle")
+                StatTile(title: "Best streak", value: "\(best)", unit: best == 1 ? "day" : "days", image: "flame", color: .peach)
+                StatTile(title: "Perfect days", value: "\(StreakMath.perfectDays(records, today: .now))", unit: "days", image: "sparkle", color: .sky)
             }
             MonthCalendar(color: .rose) { date in
                 let summary = StreakMath.daySummary(records, on: date)

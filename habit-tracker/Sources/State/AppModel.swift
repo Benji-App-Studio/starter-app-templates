@@ -35,6 +35,8 @@ final class AppModel {
     /// Bumped when a mood is saved. The picker closes in the same moment, so RootView plays its
     /// success haptic. Not persisted.
     var moodsLogged = 0
+    /// True while a habit page is pushed over Home; the tab bar steps aside, as in the original.
+    var pageOpen = false
     /// Screens whose chart has already filled in this launch. Not persisted, not observed.
     @ObservationIgnored var filledIn: Set<FillInScreen> = []
 

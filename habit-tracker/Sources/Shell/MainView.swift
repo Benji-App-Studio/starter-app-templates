@@ -2,14 +2,14 @@ import SwiftData
 import SwiftUI
 import UIKit
 
-/// The app after onboarding: one tab at a time, the icon-only tab bar, and the floating mood
-/// smiley. Tapping Home while it is selected adds a habit, as its pink + shows.
+/// The app after onboarding: one tab at a time and the icon-only tab bar, which steps aside while a
+/// habit page is open. Tapping Home while it is selected adds a habit, as its pink + shows.
 struct MainView: View {
     @Environment(AppModel.self) private var model
     @Query(filter: #Predicate<Habit> { !$0.isArchived }) private var active: [Habit]
     @State private var tab: AppTab = .home
     @State private var addingHabit = false
-    @State private var loggingMood = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// The tab bar and smiley step aside while typing, as a system tab bar does.
     @State private var keyboardUp = false
 
@@ -25,17 +25,12 @@ struct MainView: View {
                 }
             }
             .frame(maxHeight: .infinity)
-            if !keyboardUp {
+            if !keyboardUp && !(tab == .home && model.pageOpen) {
                 TabBar(selection: tab, select: select)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
-        .overlay(alignment: .bottomTrailing) {
-            if !keyboardUp {
-                MoodButton { loggingMood = true }
-                    .padding(.trailing, Theme.Spacing.gutter)
-                    .padding(.bottom, Theme.Size.tabBar + Theme.Spacing.md)
-            }
-        }
+        .animation(Motion.unlessReduced(Motion.step, reduceMotion), value: model.pageOpen)
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
             keyboardUp = true
         }
@@ -44,9 +39,6 @@ struct MainView: View {
         }
         .fullScreenCover(isPresented: $addingHabit) {
             NewHabitView()
-        }
-        .sheet(isPresented: $loggingMood) {
-            MoodPickerSheet()
         }
         .sensoryFeedback(.selection, trigger: tab)
     }

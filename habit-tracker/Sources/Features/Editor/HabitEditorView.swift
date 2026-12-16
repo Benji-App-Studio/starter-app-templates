@@ -52,12 +52,18 @@ struct HabitEditorView: View {
             .padding(.vertical, Theme.Spacing.md)
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(Theme.background)
+        // Toggles, steppers and the date picker take the habit's color, as the page it opens will.
+        .tint(draft.color.solid)
+        .background {
+            LinearGradient(colors: [draft.color.tint, Theme.background], startPoint: .top, endPoint: .center)
+                .ignoresSafeArea()
+        }
         .animation(Motion.unlessReduced(Motion.quick, reduceMotion), value: draft.goal)
         .animation(Motion.quick, value: draft.color)
         .sensoryFeedback(.selection, trigger: draft.color)
         .sensoryFeedback(.selection, trigger: draft.icon)
         .sensoryFeedback(.selection, trigger: kind)
+        .sensoryFeedback(.selection, trigger: draft.time)
         .sensoryFeedback(trigger: draft.goal) { old, new in new > old ? .increase : .decrease }
         .navigationTitle(habit == nil ? "New Habit" : "Edit Habit")
         .navigationBarTitleDisplayMode(.inline)
@@ -69,7 +75,7 @@ struct HabitEditorView: View {
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            PrimaryButton(title: "Save", isEnabled: draft.isValid, action: save)
+            PrimaryButton(title: "Save", isEnabled: draft.isValid, color: draft.color.solid, action: save)
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.sm)
                 .background(Theme.background)
@@ -109,7 +115,7 @@ struct HabitEditorView: View {
 
     private var colors: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            Text("Color").font(Theme.Typeface.label).foregroundStyle(Theme.secondary)
+            Text("Color").font(Theme.Typeface.bodyStrong).foregroundStyle(Theme.ink)
             HStack(spacing: 0) {
                 ForEach(HabitColor.allCases) { color in
                     Button { draft.color = color } label: {
@@ -141,16 +147,24 @@ struct HabitEditorView: View {
             }
             .pickerStyle(.segmented)
             .onChange(of: kind) { _, new in setKind(new) }
-            Stepper(value: $draft.goal, in: (draft.kind == .build ? 1 : 0)...100_000) {
-                HStack {
-                    Text(draft.kind.goalLabel).font(Theme.Typeface.body).foregroundStyle(Theme.ink)
-                    Spacer()
-                    Text(draft.goal, format: .number).font(Theme.Typeface.bodyStrong).monospacedDigit()
-                        .contentTransition(.numericText(value: Double(draft.goal)))
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                Stepper(value: $draft.goal, in: (draft.kind == .build ? 1 : 0)...100_000) {
+                    HStack {
+                        Text(draft.kind.goalLabel).font(Theme.Typeface.bodyStrong).foregroundStyle(Theme.ink)
+                        Spacer()
+                        Text(draft.goal, format: .number).font(Theme.Typeface.bodyStrong).monospacedDigit()
+                            .foregroundStyle(draft.color.solid)
+                            .contentTransition(.numericText(value: Double(draft.goal)))
+                    }
                 }
+                Text(goalHint)
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.streak)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .contentTransition(.numericText(value: Double(draft.goal)))
             }
             HStack {
-                Text("Unit").font(Theme.Typeface.body).foregroundStyle(Theme.ink)
+                Text("Unit").font(Theme.Typeface.bodyStrong).foregroundStyle(Theme.ink)
                 TextField("times, glasses, min", text: $draft.unit)
                     .multilineTextAlignment(.trailing)
                     .font(Theme.Typeface.body)
@@ -162,7 +176,7 @@ struct HabitEditorView: View {
 
     private var schedule: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            Text("Repeat").font(Theme.Typeface.label).foregroundStyle(Theme.secondary)
+            Text("Repeat").font(Theme.Typeface.bodyStrong).foregroundStyle(Theme.ink)
             HStack(spacing: Theme.Spacing.xxs) {
                 ForEach(Weekdays.weekOrder, id: \.self) { day in
                     let on = draft.days.contains(day)
@@ -171,9 +185,9 @@ struct HabitEditorView: View {
                     } label: {
                         Text(Weekdays.letter(day))
                             .font(Theme.Typeface.captionStrong)
-                            .foregroundStyle(on ? Theme.onAccent : Theme.ink)
+                            .foregroundStyle(on ? Theme.onAccent : draft.color.solid.opacity(0.7))
                             .frame(width: Theme.Size.dayCircle + Theme.Spacing.xxs, height: Theme.Size.dayCircle + Theme.Spacing.xxs)
-                            .background(on ? Theme.accent : Theme.sunken, in: .circle)
+                            .background(on ? draft.color.solid : draft.color.tint, in: .circle)
                             .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
                             .contentShape(.rect)
                     }
@@ -186,11 +200,27 @@ struct HabitEditorView: View {
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(draft.days.isEmpty ? Theme.danger : Theme.secondary)
             Divider()
-            Text("Time of day").font(Theme.Typeface.label).foregroundStyle(Theme.secondary)
-            Picker("Time of day", selection: $draft.time) {
-                ForEach(TimeOfDay.allCases) { Text($0.title).tag($0) }
+            Text("Time of day").font(Theme.Typeface.bodyStrong).foregroundStyle(Theme.ink)
+            HStack(spacing: Theme.Spacing.xs) {
+                ForEach(TimeOfDay.allCases) { time in
+                    let on = draft.time == time
+                    Button { draft.time = time } label: {
+                        Text(time.title)
+                            .font(Theme.Typeface.captionStrong)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                            .foregroundStyle(on ? Theme.onAccent : draft.color.solid.opacity(0.7))
+                            .padding(.horizontal, Theme.Spacing.xs)
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget - Theme.Spacing.sm)
+                            .background(on ? draft.color.solid : draft.color.tint, in: .capsule)
+                            .frame(minHeight: Theme.Size.tapTarget)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityAddTraits(on ? .isSelected : [])
+                }
             }
-            .pickerStyle(.segmented)
+            .animation(Motion.quick, value: draft.time)
         }
         .card()
     }
@@ -208,9 +238,17 @@ struct HabitEditorView: View {
             Divider()
             Toggle("Race my past self in Group", isOn: $draft.inGroup)
         }
-        .font(Theme.Typeface.body)
-        .tint(Theme.accent)
+        .font(Theme.Typeface.bodyStrong)
+        .foregroundStyle(Theme.ink)
         .card()
+    }
+
+    /// The orange line under the goal, spelling out what counts as done.
+    private var goalHint: String {
+        let unit = draft.unit.trimmingCharacters(in: .whitespaces)
+        let amount = unit.isEmpty ? "\(draft.goal)" : "\(draft.goal) \(unit)"
+        let days = draft.days.count == 7 ? "each day" : "on each chosen day"
+        return draft.kind == .build ? "*Complete \(amount) \(days)" : "*Don't exceed \(amount) \(days)"
     }
 
     private func setKind(_ new: HabitKind) {

@@ -46,6 +46,12 @@ enum Theme {
         static let control: CGFloat = 16
         static let small: CGFloat = 12
         static let chip: CGFloat = 8
+        /// Panels rising from the bottom edge, like the welcome's title panel.
+        static let sheet: CGFloat = 32
+        /// The phone outline on onboarding feature steps.
+        static let phone: CGFloat = 36
+        /// Home habit cards and preset rows: a little tighter than content cards.
+        static let row: CGFloat = 16
     }
 
     enum Size {
@@ -55,14 +61,20 @@ enum Theme {
         static let habitIcon: CGFloat = 36
         static let habitIconLarge: CGFloat = 56
         static let cardButton: CGFloat = 40
-        static let cardMinHeight: CGFloat = 72
+        static let cardMinHeight: CGFloat = 64
+        /// The white + or check at the end of a Home card.
+        static let cardTrailing: CGFloat = 30
+        /// How far the + sits below centre, so the streak badge above it never touches it.
+        static let cardTrailingDrop: CGFloat = 7
         /// The day circles in the Home week strip.
         static let dayCircle: CGFloat = 32
+        /// The ring around each Home week-strip day and its progress arc.
+        static let dayRing: CGFloat = 2.5
         static let moodButton: CGFloat = 60
         static let moodFace: CGFloat = 44
         static let moodFaceLarge: CGFloat = 96
         static let moodFaceSmall: CGFloat = 28
-        static let gauge: CGFloat = 248
+        static let gauge: CGFloat = 260
         static let gaugeStroke: CGFloat = 20
         static let ringStroke: CGFloat = 10
         static let flame: CGFloat = 18
@@ -72,6 +84,8 @@ enum Theme {
         static let weekGridCell: CGFloat = 24
         static let illustration: CGFloat = 220
         static let illustrationSmall: CGFloat = 160
+        /// The yes-step characters, which fill the middle of the screen.
+        static let illustrationLarge: CGFloat = 300
         static let avatar: CGFloat = 64
         static let swatch: CGFloat = 32
         static let tabIcon: CGFloat = 22
@@ -81,10 +95,33 @@ enum Theme {
         static let checkBadge: CGFloat = 24
         static let planCardWidth: CGFloat = 168
         static let planCardHeight: CGFloat = 176
-        static let graphHeight: CGFloat = 220
+        static let graphHeight: CGFloat = 320
+        /// The milestone rings on the onboarding habit curve.
+        static let graphDot: CGFloat = 16
         static let chartHeight: CGFloat = 140
         static let donut: CGFloat = 132
         static let laurel: CGFloat = 28
+        /// Keeps the three welcome laurels the same width apart.
+        static let laurelText: CGFloat = 170
+        /// The Add keypad sheet on the habit page.
+        static let keypadSheet: CGFloat = 400
+        static let keypadDisplay: CGFloat = 76
+        static let keypadKey: CGFloat = 52
+        static let keypadSide: CGFloat = 80
+        /// The solid Add pill on the habit page.
+        static let addPill: CGFloat = 132
+        /// The round category icons on New Habit.
+        static let categoryIcon: CGFloat = 48
+        /// The square the mood faces ring around in the mood picker.
+        static let moodRing: CGFloat = 320
+        /// Space above the mood ring, so it sits in the upper middle as in the reference.
+        static let moodRingTop: CGFloat = 96
+        /// The phone outline around onboarding feature mockups.
+        static let phoneMock: CGFloat = 280
+        static let phoneIsland: CGFloat = 72
+        /// The day rings in the onboarding Home mockup.
+        static let mockDay: CGFloat = 24
+        static let mockRing: CGFloat = 56
     }
 
     enum Opacity {
@@ -106,6 +143,8 @@ enum Theme {
         /// The big value on the habit page gauge and the Report numbers.
         static let numeral = Font.custom(bold, size: 48, relativeTo: .largeTitle)
         static let numeralSmall = Font.custom(bold, size: 28, relativeTo: .title2)
+        /// Digits on the Add keypad.
+        static let keypad = Font.system(.title2, design: .rounded, weight: .medium)
         /// Onboarding, paywall and empty-state titles.
         static let title = Font.custom(bold, size: 28, relativeTo: .title)
         /// Screen titles in the navigation row ("Today", "Group").
@@ -114,6 +153,8 @@ enum Theme {
         static let heading = Font.custom(semibold, size: 18, relativeTo: .headline)
         static let body = Font.system(.body, design: .rounded)
         static let bodyStrong = Font.system(.body, design: .rounded, weight: .semibold)
+        /// Habit names on Home cards and preset rows.
+        static let bodyMedium = Font.system(.body, design: .rounded, weight: .medium)
         static let label = Font.system(.subheadline, design: .rounded, weight: .semibold)
         static let callout = Font.system(.subheadline, design: .rounded)
         static let button = Font.system(.headline, design: .rounded)

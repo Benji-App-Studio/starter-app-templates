@@ -38,7 +38,7 @@ struct ReportView: View {
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.top, Theme.Spacing.md)
-                .padding(.bottom, Theme.Size.moodButton + Theme.Spacing.xxl)
+                .padding(.bottom, Theme.Spacing.xxl)
             }
             .scrollIndicators(.hidden)
         }

@@ -15,6 +15,7 @@ struct HomeView: View {
     @State private var showsHidden = false
     @State private var path: [UUID] = []
     @State private var showsMoods = false
+    @State private var loggingMood = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -24,6 +25,12 @@ struct HomeView: View {
                 content
             }
             .background(Theme.background)
+            // The smiley lives on the Home root only; a pushed habit page covers it.
+            .overlay(alignment: .bottomTrailing) {
+                MoodButton { loggingMood = true }
+                    .padding(.trailing, Theme.Spacing.gutter)
+                    .padding(.bottom, Theme.Spacing.md)
+            }
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: UUID.self) { id in
                 if let habit = habits.first(where: { $0.id == id }) {
@@ -31,7 +38,9 @@ struct HomeView: View {
                 }
             }
             .sheet(isPresented: $showsMoods) { NavigationStack { MoodsView(closable: true) } }
+            .sheet(isPresented: $loggingMood) { MoodPickerSheet() }
             .onChange(of: model.dataGeneration) { path = [] }
+            .onChange(of: path.isEmpty) { _, isRoot in model.pageOpen = !isRoot }
             .sheet(isPresented: showsCoach) {
                 CoachMarkSheet { model.coachDone = true }
             }
@@ -57,10 +66,10 @@ struct HomeView: View {
                     Image(systemName: "chevron.down").font(Theme.Typeface.micro).accessibilityHidden(true)
                 }
                 .font(Theme.Typeface.label)
-                .foregroundStyle(Theme.accent)
-                .padding(.horizontal, Theme.Spacing.sm)
-                .frame(minHeight: Theme.Size.tapTarget - Theme.Spacing.xs)
-                .background(Theme.accentTint, in: .capsule)
+                .foregroundStyle(Theme.onAccent)
+                .padding(.horizontal, Theme.Spacing.md)
+                .frame(minHeight: Theme.Size.tapTarget - Theme.Spacing.sm)
+                .background(Theme.accent, in: .capsule)
                 .frame(minHeight: Theme.Size.tapTarget)
                 .contentShape(.rect)
             }
@@ -95,7 +104,7 @@ struct HomeView: View {
             HomeEmptyState(title: "Nothing for now", message: "No habits for this time period.", showsTip: false)
         } else {
             ScrollView {
-                LazyVStack(spacing: Theme.Spacing.sm) {
+                LazyVStack(spacing: Theme.Spacing.sm + Theme.Spacing.xxs / 2) {
                     ForEach(due) { card($0) }
                     if !hidden.isEmpty {
                         hiddenHeader
@@ -133,18 +142,24 @@ struct HomeView: View {
         Button {
             withAnimation(Motion.unlessReduced(Motion.step, reduceMotion)) { showsHidden.toggle() }
         } label: {
-            HStack {
-                Text("Hidden habits · \(hidden.count)")
-                Spacer()
-                Image(systemName: "chevron.down")
-                    .rotationEffect(.degrees(showsHidden ? 180 : 0))
+            HStack(spacing: Theme.Spacing.sm) {
+                Rectangle().fill(Theme.hairline).frame(height: Theme.Line.hairline)
+                HStack(spacing: Theme.Spacing.xxs) {
+                    Text("Hidden habits · \(hidden.count)")
+                    Image(systemName: "chevron.down")
+                        .font(Theme.Typeface.micro)
+                        .rotationEffect(.degrees(showsHidden ? 180 : 0))
+                }
+                .fixedSize()
+                Rectangle().fill(Theme.hairline).frame(height: Theme.Line.hairline)
             }
-            .font(Theme.Typeface.label)
-            .foregroundStyle(Theme.secondary)
+            .font(Theme.Typeface.caption)
+            .foregroundStyle(Theme.muted)
             .frame(minHeight: Theme.Size.tapTarget)
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
         .padding(.top, Theme.Spacing.xs)
+        .accessibilityLabel(showsHidden ? "Hide hidden habits" : "Show \(hidden.count) hidden habits")
     }
 }

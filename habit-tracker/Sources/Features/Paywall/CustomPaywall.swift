@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Hero on a pink wash with the close X, three proof lines, the plan cards side by side, the Pro
+/// Headline and hero on a pink wash with the close X, three laurel claims, the plan cards, the Pro
 /// features, and restore and legal links; the trial button stays pinned at the bottom.
 struct CustomPaywall: View {
     let onClose: () -> Void
@@ -78,38 +78,47 @@ struct CustomPaywall: View {
     }
 
     private var hero: some View {
-        VStack(spacing: Theme.Spacing.sm) {
+        VStack(spacing: Theme.Spacing.md) {
+            VStack(spacing: Theme.Spacing.xxs) {
+                Text(PaywallConfig.headline)
+                    .font(Theme.Typeface.title)
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                Text(PaywallConfig.subheadline)
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             Image("art-paywall")
                 .resizable()
                 .scaledToFit()
-                .frame(height: Theme.Size.illustrationSmall)
+                .frame(height: Theme.Size.illustration)
                 .accessibilityHidden(true)
-            Text(PaywallConfig.headline)
-                .font(Theme.Typeface.title)
-                .foregroundStyle(Theme.ink)
-                .multilineTextAlignment(.center)
-                .accessibilityAddTraits(.isHeader)
-            Text(PaywallConfig.subheadline)
-                .font(Theme.Typeface.callout)
-                .foregroundStyle(Theme.secondary)
-                .multilineTextAlignment(.center)
         }
     }
 
+    /// Three short claims, each between small gold laurels, in equal columns.
     private var proof: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: Theme.Spacing.md) { proofItems }
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) { proofItems }
-        }
-    }
-
-    private var proofItems: some View {
-        ForEach(PaywallConfig.proof, id: \.self) { line in
-            Label(line, systemImage: "checkmark.circle.fill")
-                .font(Theme.Typeface.captionStrong)
-                .foregroundStyle(Theme.secondary)
-                .labelStyle(.titleAndIcon)
-                .lineLimit(1)
+        HStack(alignment: .center, spacing: Theme.Spacing.xs) {
+            ForEach(PaywallConfig.proof, id: \.self) { line in
+                HStack(spacing: 2) {
+                    Image(systemName: "laurel.leading")
+                    Text(line)
+                        .font(Theme.Typeface.micro)
+                        .foregroundStyle(Theme.secondary)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                        .frame(maxWidth: .infinity)
+                    Image(systemName: "laurel.trailing")
+                }
+                .font(.system(size: Theme.Size.laurel, weight: .light))
+                .foregroundStyle(Theme.gold)
+                .frame(maxWidth: .infinity)
+                .accessibilityElement(children: .combine)
+            }
         }
     }
 
@@ -144,10 +153,17 @@ struct CustomPaywall: View {
             PrimaryButton(title: trial ? PaywallConfig.trialCTA : PaywallConfig.cta, isLoading: store.isWorking, isEnabled: !store.plans.isEmpty) {
                 Task { error = await store.purchase(selected) }
             }
-            Text(trial ? PaywallConfig.trialNote : PaywallConfig.footnote)
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.secondary)
-                .multilineTextAlignment(.center)
+            HStack(spacing: Theme.Spacing.xxs) {
+                if trial {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(Theme.success)
+                        .accessibilityHidden(true)
+                }
+                Text(trial ? PaywallConfig.trialNote : PaywallConfig.footnote)
+                    .foregroundStyle(Theme.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            .font(Theme.Typeface.caption)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.vertical, Theme.Spacing.sm)

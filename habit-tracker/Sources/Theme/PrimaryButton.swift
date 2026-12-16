@@ -5,6 +5,8 @@ struct PrimaryButton: View {
     let title: String
     var isLoading = false
     var isEnabled = true
+    /// The pill's color; the editor passes the habit's color so Save matches what is being made.
+    var color: Color = Theme.accent
     let action: () -> Void
 
     var body: some View {
@@ -25,7 +27,7 @@ struct PrimaryButton: View {
             .frame(maxWidth: .infinity)
             .frame(height: Theme.Size.primaryButton)
             .foregroundStyle(isEnabled ? Theme.onAccent : Theme.muted)
-            .background(isEnabled ? Theme.accent : Theme.track, in: .capsule)
+            .background(isEnabled ? color : Theme.track, in: .capsule)
         }
         .buttonStyle(PressStyle())
         .disabled(!isEnabled || isLoading)

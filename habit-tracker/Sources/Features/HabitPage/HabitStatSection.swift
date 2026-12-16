@@ -14,10 +14,10 @@ struct HabitStatSection: View {
             }
             .card()
             LazyVGrid(columns: [GridItem(.flexible(), spacing: Theme.Spacing.sm), GridItem(.flexible())], spacing: Theme.Spacing.sm) {
-                StatTile(title: "Current streak", value: "\(stats.currentStreak)d", image: "flame")
-                StatTile(title: "Best streak", value: "\(stats.bestStreak)d", image: "sparkle")
-                StatTile(title: "Last 30 days", value: stats.rate30.formatted(.percent.precision(.fractionLength(0))), symbol: "chart.line.uptrend.xyaxis")
-                StatTile(title: "Total done", value: "\(stats.total)", symbol: "checkmark.seal.fill")
+                StatTile(title: "Current streak", value: "\(stats.currentStreak)", unit: stats.currentStreak == 1 ? "day" : "days", image: "flame", color: .peach)
+                StatTile(title: "Best streak", value: "\(stats.bestStreak)", unit: stats.bestStreak == 1 ? "day" : "days", image: "sparkle", color: .butter)
+                StatTile(title: "Last 30 days", value: "\(Int((stats.rate30 * 100).rounded()))", unit: "%", symbol: "chart.line.uptrend.xyaxis", color: .sky)
+                StatTile(title: "Total done", value: "\(stats.total)", unit: stats.total == 1 ? "time" : "times", symbol: "checkmark.seal.fill", color: .mint)
             }
             VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                 Text("This year")
