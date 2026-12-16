@@ -8,7 +8,7 @@ struct BadgeIcon: View {
     var size: CGFloat = Theme.Size.badge
 
     var body: some View {
-        Image("badge-\(achievement.id)")
+        Image(decorative: "badge-\(achievement.id)")
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)

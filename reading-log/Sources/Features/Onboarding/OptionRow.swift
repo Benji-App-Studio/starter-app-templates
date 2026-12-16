@@ -1,15 +1,20 @@
 import SwiftUI
 
 /// One answer card. A plain option centres its title; one with a subtitle reads left to right.
-/// Chosen cards take the accent border and a check on the top corner, as in the reference.
+/// Chosen cards take the accent border and a check inside the card on the right. The text keeps
+/// clear of that check: a centred title is inset by the same amount on both sides so it stays centred.
 struct OptionRow: View {
     let option: OnboardingOption
     let isSelected: Bool
     let action: () -> Void
 
+    /// Room for the check and its gap, so the text never runs under it.
+    private var checkInset: CGFloat { Theme.Spacing.md + Theme.Spacing.lg + Theme.Spacing.xs }
+    private var isCentred: Bool { option.subtitle == nil }
+
     var body: some View {
         Button(action: action) {
-            VStack(alignment: option.subtitle == nil ? .center : .leading, spacing: Theme.Spacing.xxs) {
+            VStack(alignment: isCentred ? .center : .leading, spacing: Theme.Spacing.xxs) {
                 Text(option.title)
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
@@ -19,9 +24,10 @@ struct OptionRow: View {
                         .foregroundStyle(Theme.muted)
                 }
             }
-            .multilineTextAlignment(option.subtitle == nil ? .center : .leading)
-            .frame(maxWidth: .infinity, alignment: option.subtitle == nil ? .center : .leading)
-            .padding(.horizontal, Theme.Spacing.md)
+            .multilineTextAlignment(isCentred ? .center : .leading)
+            .frame(maxWidth: .infinity, alignment: isCentred ? .center : .leading)
+            .padding(.leading, isCentred ? checkInset : Theme.Spacing.md)
+            .padding(.trailing, checkInset)
             .padding(.vertical, Theme.Spacing.sm)
             .frame(minHeight: Theme.Size.optionHeight)
             .background(isSelected ? Theme.accentSoft : Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
@@ -30,9 +36,9 @@ struct OptionRow: View {
                     .strokeBorder(isSelected ? Theme.accent : Theme.hairline,
                                   lineWidth: isSelected ? Theme.Stroke.selected : Theme.Stroke.hairline)
             }
-            .overlay(alignment: .topTrailing) {
+            .overlay(alignment: .trailing) {
                 CheckBadge(isOn: isSelected)
-                    .offset(x: Theme.Spacing.xs, y: -Theme.Spacing.xs)
+                    .padding(.trailing, Theme.Spacing.md)
             }
             .contentShape(.rect(cornerRadius: Theme.Radius.row))
             .animation(Motion.quick, value: isSelected)

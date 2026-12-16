@@ -17,8 +17,8 @@ nonisolated enum Artwork: String, CaseIterable, Sendable {
 
 extension Image {
     /// The illustration's image. Labelled `art:` so it never clashes with the asset symbols Xcode
-    /// generates. Callers size it and hide it from VoiceOver.
+    /// generates. It is decorative, so VoiceOver never reads the file name; callers size it.
     init(art artwork: Artwork) {
-        self.init(artwork.rawValue)
+        self.init(decorative: artwork.rawValue)
     }
 }

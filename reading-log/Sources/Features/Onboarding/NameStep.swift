@@ -10,7 +10,11 @@ struct NameStep: View {
     var body: some View {
         @Bindable var model = model
         StepScaffold {
-            Mascot(pose: .clipboard, size: Theme.Size.stepArt, breathes: true)
+            // The art folds away while the keyboard is up, so the field stays clear of Continue.
+            if !isTyping {
+                Mascot(pose: .clipboard, size: Theme.Size.stepArt, breathes: true)
+                    .transition(.opacity)
+            }
             Text(step.text)
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
@@ -41,6 +45,7 @@ struct NameStep: View {
         } footer: {
             PrimaryButton(title: "Continue", isEnabled: !trimmed.isEmpty, action: finish)
         }
+        .animation(Motion.quick, value: isTyping)
     }
 
     private var trimmed: String { model.name.trimmingCharacters(in: .whitespaces) }
