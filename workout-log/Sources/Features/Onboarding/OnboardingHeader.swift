@@ -17,7 +17,7 @@ struct OnboardingHeader: View {
             }
             .buttonStyle(PressStyle())
             .accessibilityLabel("Back")
-            FillBar(value: progress, tint: Theme.accent, height: Theme.Size.progressBar)
+            FillBar(value: progress, tint: Theme.accent, height: Theme.Size.questBar, glossy: true)
                 .opacity(showsProgress ? 1 : 0)
         }
         .padding(.leading, Theme.Spacing.xs)

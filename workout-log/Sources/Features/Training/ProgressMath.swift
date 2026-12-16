@@ -8,6 +8,14 @@ enum ProgressMath {
         return 50 + 10 * workout.completedSets.count + 25 * workout.recordCount
     }
 
+    /// Where a workout's XP came from, for the breakdown after Finish. Sums to `xp(for:)`.
+    static func xpParts(for workout: Workout) -> [(label: String, xp: Int)] {
+        guard workout.finishedAt != nil else { return [] }
+        var parts = [("Workout", 50), ("Sets", 10 * workout.completedSets.count)]
+        if workout.recordCount > 0 { parts.append(("Records", 25 * workout.recordCount)) }
+        return parts
+    }
+
     static func totalXP(_ workouts: [Workout], bonus: Int) -> Int {
         workouts.reduce(bonus) { $0 + xp(for: $1) }
     }

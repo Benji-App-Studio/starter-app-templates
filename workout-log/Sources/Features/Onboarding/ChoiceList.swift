@@ -10,7 +10,7 @@ struct ChoiceList: View {
 
     var body: some View {
         let selected = OnboardingAnswers.list(model.answer(question.id))
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
             ForEach(question.options) { option in
                 OptionCard(
                     title: option.label,

@@ -16,15 +16,18 @@ struct PaceStep: View {
             VStack(spacing: Theme.Spacing.xl) {
                 card(profile, change: change)
                 VStack(spacing: Theme.Spacing.sm) {
-                    HStack {
-                        ForEach(weeks, id: \.self) { week in
-                            Text("\(week)")
+                    // Thumb-wide marks pushed apart by spacers sit right over the slider's stops.
+                    HStack(spacing: 0) {
+                        ForEach(weeks.indices, id: \.self) { index in
+                            if index > 0 { Spacer(minLength: 0) }
+                            Text("\(weeks[index])")
                                 .font(Theme.Typeface.numeralMedium)
-                                .foregroundStyle(week == flow.paceWeeks ? Theme.accent : Theme.blockQuiet)
-                                .frame(maxWidth: .infinity)
+                                .foregroundStyle(weeks[index] == flow.paceWeeks ? Theme.accent : Theme.blockQuiet)
+                                .fixedSize()
+                                .frame(width: Theme.Size.paceMark)
                         }
                     }
-                    .padding(.leading, Theme.Size.planLabel)
+                    .padding(.leading, Theme.Size.planLabel + Theme.Spacing.sm)
                     HStack(spacing: Theme.Spacing.sm) {
                         Text(OnboardingConfig.paceWeeksLabel)
                             .font(Theme.Typeface.heading)

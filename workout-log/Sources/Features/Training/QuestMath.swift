@@ -9,7 +9,7 @@ enum QuestMath {
         return [
             Quest(id: key + "-workout", period: .daily, title: "Log a workout", symbol: "dumbbell.fill",
                   progress: today.count, target: 1, coins: 20, xp: 30),
-            Quest(id: key + "-sets", period: .daily, title: "Complete 15 sets", symbol: "checkmark.circle.fill",
+            Quest(id: key + "-sets", period: .daily, title: "Complete 15 sets", symbol: "square.stack.3d.up.fill",
                   progress: today.reduce(0) { $0 + $1.completedSets.count }, target: 15, coins: 15, xp: 20),
             Quest(id: key + "-meals", period: .daily, title: "Log 3 meals", symbol: "fork.knife",
                   progress: mealsToday.count, target: 3, coins: 10, xp: 15)

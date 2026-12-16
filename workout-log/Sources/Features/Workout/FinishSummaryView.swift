@@ -1,9 +1,9 @@
 import SwiftData
 import SwiftUI
 
-/// The moment after Finish: Kip cheering on the violet backdrop, three cards for duration, XP and
-/// volume, then the records the session set, any ranks it raised and today's quests. Continue closes
-/// the workout. One success haptic when it appears.
+/// The chain after Finish, one moment per page: the celebration with the session's numbers, the
+/// rank reveal (only when something ranked up), the streak, then XP and level. The pinned button
+/// moves through them; the last one closes the workout. One success haptic on each new page.
 struct FinishSummaryView: View {
     let workout: Workout
     let onContinue: () -> Void
@@ -14,96 +14,73 @@ struct FinishSummaryView: View {
     @Query private var meals: [Meal]
     @Query private var customExercises: [CustomExercise]
     @Query private var weighIns: [BodyWeightEntry]
-    @State private var appeared = false
+    @State private var page = FinishPage.hustle
 
     var body: some View {
         let index = ExerciseIndex(custom: customExercises)
-        let records = workout.orderedSets.filter(\.isPR)
         let rankUps = RankUp.changes(
             after: workout,
             finished: finished,
             index: index,
             bodyweightKg: Bodyweight.current(weighIns, profile: model.profile)
         )
-        let quests = QuestMath.daily(workouts: finished, meals: meals)
+        let pages = FinishPage.allCases.filter { $0 != .ranks || !rankUps.isEmpty }
 
         ZStack {
-            HeroBackdrop()
-            ScrollView {
-                VStack(spacing: Theme.Spacing.lg) {
-                    VStack(spacing: Theme.Spacing.xxs) {
-                        Text("Well lifted!")
-                            .font(Theme.Typeface.display)
-                            .foregroundStyle(Theme.onHero)
-                            .accessibilityAddTraits(.isHeader)
-                        Text("\(workout.name) · \(Formats.relativeDate(workout.startedAt))")
-                            .font(Theme.Typeface.label)
-                            .foregroundStyle(Theme.onHeroMuted)
-                            .lineLimit(1)
-                    }
-                    .multilineTextAlignment(.center)
-                    .padding(.top, Theme.Spacing.lg)
-
-                    Mascot(pose: .cheer, size: Theme.Size.mascotLarge, breathes: true)
-
-                    HStack(spacing: Theme.Spacing.xs) {
-                        FinishStatCard(title: "Duration", value: Formats.duration(workout.duration), tint: Theme.select)
-                        FinishStatCard(title: "XP", value: "+\(ProgressMath.xp(for: workout))", tint: Theme.gold)
-                        FinishStatCard(title: "Volume", value: "\(Formats.volume(workout.volumeKg, model.units)) \(model.units.rawValue)", tint: Theme.accent)
-                    }
-
-                    Group {
-                        if !records.isEmpty {
-                            RecordsPanel(sets: records, index: index, units: model.units)
-                        }
-                        if !rankUps.isEmpty {
-                            card(title: rankUps.count == 1 ? "Rank up" : "\(rankUps.count) rank ups", symbol: "chevron.up.2", tint: Theme.success) {
-                                ForEach(rankUps) { change in
-                                    TableDivider()
-                                    RankUpRow(change: change)
-                                }
-                            }
-                        }
-                        if !quests.isEmpty {
-                            card(title: "Today's quests", symbol: "flag.checkered", tint: Theme.gold) {
-                                ForEach(quests) { quest in
-                                    TableDivider()
-                                    QuestProgressRow(quest: quest)
-                                }
-                            }
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+            HeroBackdrop(showsRays: page == .hustle)
+            Group {
+                switch page {
+                case .hustle:
+                    FinishHustlePage(workout: workout, index: index, units: model.units)
+                case .ranks:
+                    FinishRankPage(changes: rankUps)
+                case .streak:
+                    FinishStreakPage(workouts: finished)
+                case .progress:
+                    FinishProgressPage(
+                        workout: workout,
+                        totalXP: ProgressMath.totalXP(finished, bonus: model.bonusXP),
+                        quests: QuestMath.daily(workouts: finished, meals: meals)
+                    )
                 }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.lg)
-                .opacity(appeared ? 1 : 0)
-                .offset(y: appeared || reduceMotion ? 0 : Motion.rise)
             }
-            .scrollIndicators(.hidden)
+            .id(page)
+            .transition(Motion.stepTransition(reduceMotion: reduceMotion))
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            PrimaryButton(title: "Continue", action: onContinue)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.sm)
-                .padding(.bottom, Theme.Spacing.xs)
+            HStack(spacing: Theme.Spacing.sm) {
+                if page == .hustle {
+                    ShareLink(item: shareText) {
+                        Image(systemName: "square.and.arrow.up")
+                            .font(Theme.Icon.bar)
+                            .frame(width: Theme.Size.primaryButton - Theme.Size.buttonLip,
+                                   height: Theme.Size.primaryButton - Theme.Size.buttonLip)
+                            .foregroundStyle(Theme.ink)
+                    }
+                    .buttonStyle(RaisedButtonStyle(face: Theme.surface, lip: Theme.hairline))
+                    .accessibilityLabel("Share workout")
+                }
+                PrimaryButton(title: page.buttonTitle) { advance(in: pages) }
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.sm)
+            .padding(.bottom, Theme.Spacing.xs)
         }
         .toolbar(.hidden, for: .navigationBar)
-        .onAppear {
-            withAnimation(reduceMotion ? Motion.quick : Motion.screen) { appeared = true }
-        }
-        .sensoryFeedback(.success, trigger: appeared) { _, new in new }
+        .sensoryFeedback(.success, trigger: page)
     }
 
-    private func card(title: String, symbol: String, tint: Color, @ViewBuilder rows: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Label(title, systemImage: symbol)
-                .font(Theme.Typeface.label)
-                .foregroundStyle(tint)
-                .padding(.horizontal, Theme.Spacing.md)
-                .frame(minHeight: Theme.Size.tapTarget, alignment: .leading)
-            rows()
+    private func advance(in pages: [FinishPage]) {
+        guard let at = pages.firstIndex(of: page), at + 1 < pages.count else {
+            onContinue()
+            return
         }
-        .cardBackground()
+        withAnimation(reduceMotion ? Motion.quick : Motion.screen) { page = pages[at + 1] }
+    }
+
+    private var shareText: String {
+        let volume = Formats.volume(workout.volumeKg, model.units)
+        return "\(workout.name): \(Formats.duration(workout.duration)), \(volume) \(model.units.rawValue) lifted, "
+            + "\(workout.completedSets.count) sets. Logged with \(AppConfig.name)."
     }
 }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The mascot's speech bubble: an outlined rounded box with a small tail toward the mascot.
+/// The mascot's speech bubble: an outlined, unfilled rounded box with a small tail toward the mascot.
 struct SpeechBubble: View {
     let text: String
     /// The tail sits on the leading edge (mascot on the left) or the bottom (mascot below).
@@ -13,20 +13,20 @@ struct SpeechBubble: View {
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, Theme.Spacing.md)
-            .padding(.vertical, Theme.Spacing.sm)
+            .padding(.vertical, Theme.Spacing.md)
             .frame(maxWidth: .infinity)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+            .background(Theme.background, in: .rect(cornerRadius: Theme.Radius.hero))
             .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.card)
-                    .strokeBorder(Theme.hairline, lineWidth: Theme.Line.hairline * 1.5)
+                RoundedRectangle(cornerRadius: Theme.Radius.hero)
+                    .strokeBorder(Theme.hairline, lineWidth: Theme.Size.selectBorder)
             }
             .overlay(alignment: tail == .leading ? .leading : .bottom) {
                 BubbleTail()
-                    .fill(Theme.surface)
-                    .stroke(Theme.hairline, lineWidth: Theme.Line.hairline * 1.5)
+                    .fill(Theme.background)
+                    .stroke(Theme.hairline, lineWidth: Theme.Size.selectBorder)
                     .frame(width: Theme.Spacing.sm, height: Theme.Spacing.md)
                     .rotationEffect(tail == .leading ? .zero : .degrees(-90))
-                    .offset(x: tail == .leading ? -Theme.Spacing.sm + 1 : 0,
+                    .offset(x: tail == .leading ? -Theme.Spacing.sm + Theme.Size.selectBorder : 0,
                             y: tail == .leading ? 0 : Theme.Spacing.md - 2)
                     .accessibilityHidden(true)
             }

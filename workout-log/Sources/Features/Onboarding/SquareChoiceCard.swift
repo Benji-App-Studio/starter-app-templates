@@ -30,12 +30,7 @@ struct SquareChoiceCard: View {
             }
             .padding(Theme.Spacing.md)
             .frame(maxWidth: .infinity, minHeight: Theme.Size.squareCard)
-            .background(isSelected ? Theme.selectTint : Theme.surface, in: .rect(cornerRadius: Theme.Radius.hero))
-            .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.hero)
-                    .strokeBorder(isSelected ? Theme.select : Theme.hairline,
-                                  lineWidth: isSelected ? Theme.Size.selectBorder : Theme.Line.hairline)
-            }
+            .tileBackground(isSelected: isSelected, radius: Theme.Radius.hero)
             .contentShape(.rect(cornerRadius: Theme.Radius.hero))
             .animation(Motion.quick, value: isSelected)
         }

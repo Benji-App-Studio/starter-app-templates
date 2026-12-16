@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Placements: how many more exercises to rank before the overall rank shows, one slot per exercise.
+/// Placements: how many more exercises to rank before the overall rank shows, one slot per exercise, inside a
+/// border that runs through every tier colour.
 struct PlacementsCard: View {
     let ranked: Int
     let onRank: () -> Void
@@ -38,7 +39,11 @@ struct PlacementsCard: View {
         .cardBackground(radius: Theme.Radius.hero)
         .overlay {
             RoundedRectangle(cornerRadius: Theme.Radius.hero)
-                .strokeBorder(Theme.select, lineWidth: Theme.Size.selectBorder)
+                .strokeBorder(
+                    AngularGradient(colors: [Theme.accent, Theme.gold, Theme.select, Theme.carbs, Theme.heroLilac, Theme.accent],
+                                    center: .center),
+                    lineWidth: Theme.Size.selectBorder
+                )
         }
     }
 }

@@ -27,8 +27,14 @@ enum Theme {
     /// A checked set's row and completed quests.
     static let success = Color(light: 0x2E9E58, dark: 0x45C871)
     static let successTint = success.opacity(Opacity.tint)
+    /// A checked set: the whole row goes a deep green, strong enough to read at a glance mid-set.
+    static let successRow = success.opacity(Opacity.row)
     /// Coins, stars and the streak's warm side.
     static let gold = Color(light: 0xC98A00, dark: 0xF8C94A)
+    /// The two lowest rank tiers. Stone is a warm sandstone grey, set apart from silver's cool grey and
+    /// light enough to read on the dark hero; bronze is its own copper, not gold.
+    static let stone = Color(light: 0x857A6C, dark: 0x9C9282)
+    static let bronze = Color(light: 0xA9622D, dark: 0xD98C52)
     /// Personal records only: the PR badge, record weights.
     static let record = Color(light: 0xD13438, dark: 0xF0555A)
     static let onRecord = Color(light: 0xFFFFFF, dark: 0x1C120D)
@@ -52,6 +58,8 @@ enum Theme {
     static let heroTop = Color(light: 0x3B2A6B, dark: 0x3B2A6B)
     static let heroBottom = Color(light: 0x14121B, dark: 0x14121B)
     /// Text on the hero backdrop, which is dark in both modes.
+    /// Lilac on the violet backdrop: the duration tile and Pro touches.
+    static let heroLilac = Color(light: 0x9A7CF0, dark: 0xA990F5)
     static let onHero = Color(light: 0xFFFFFF, dark: 0xFFFFFF)
     static let onHeroMuted = Color(light: 0xC9C2DC, dark: 0xC9C2DC)
 
@@ -74,8 +82,8 @@ enum Theme {
         static let table: CGFloat = 12
         /// Cards and option rows.
         static let card: CGFloat = 16
-        /// Raised buttons.
-        static let button: CGFloat = 14
+        /// Raised buttons and option rows.
+        static let button: CGFloat = 12
         /// Big hero cards (quest, plan, paywall plan).
         static let hero: CGFloat = 22
         /// Badges and the check inside a cell.
@@ -86,7 +94,8 @@ enum Theme {
 
     enum Size {
         /// Height of the primary button. Never changes between screens.
-        static let primaryButton: CGFloat = 56
+        /// A 47 pt face on a 5 pt lip, as measured on the reference.
+        static let primaryButton: CGFloat = 52
         /// The fixed row under the primary button (paywall links; empty on onboarding).
         static let linksRow: CGFloat = 44
         static let tapTarget: CGFloat = 44
@@ -107,11 +116,15 @@ enum Theme {
         static let progressCell: CGFloat = 24
         static let drainBar: CGFloat = 8
         /// The darker lip under a raised button; pressing sinks the face by this much.
-        static let buttonLip: CGFloat = 4
-        /// Onboarding progress bar height.
+        static let buttonLip: CGFloat = 5
+        /// A progress bar inside a card.
         static let progressBar: CGFloat = 8
+        /// The onboarding chapter bar: a fat capsule with a glossy stripe.
+        static let questBar: CGFloat = 16
+        /// The heavier bottom edge that makes an option row read as a raised tile.
+        static let tileLip: CGFloat = 3
         /// Mascot beside a speech bubble on question pages.
-        static let mascotSmall: CGFloat = 72
+        static let mascotSmall: CGFloat = 80
         /// Mascot alone on an info page.
         static let mascotLarge: CGFloat = 220
         /// A rank crest in a row, and as the hero of a card.
@@ -176,6 +189,10 @@ enum Theme {
         static let done: Double = 0.6
         /// A colour at low strength under a selected row or a checked set.
         static let tint: Double = 0.18
+        /// The light stripe across a glossy bar or button face.
+        static let gloss: Double = 0.35
+        /// A filled state row, stronger than a tint.
+        static let row: Double = 0.34
     }
 
     /// How far a one-line number or label may shrink before it would wrap or clip.
@@ -249,7 +266,7 @@ enum Theme {
         /// Chart axis labels.
         static let axis = Font.system(.caption2, design: .rounded, weight: .medium)
         /// The mascot's speech bubble.
-        static let bubble = Font.system(.callout, design: .rounded, weight: .semibold)
+        static let bubble = Font.system(.body, design: .rounded, weight: .medium)
         /// Huge splash words ("WELCOME TO PRO").
         static let splash = Font.system(size: 44, weight: .black, design: .rounded)
     }

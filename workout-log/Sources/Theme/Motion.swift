@@ -48,6 +48,12 @@ enum Motion {
 
     /// How far new content rises while it fades in.
     static let rise: CGFloat = 12
+    /// A crest or flame arriving: a springy pop that settles once.
+    static let reveal = Animation.spring(response: 0.55, dampingFraction: 0.62)
+    /// Seconds for confetti to drift down to rest.
+    static let confettiFall: Double = 1.6
+    /// The pause before a level bar fills on the progression page, so the gain is seen.
+    static let xpFillDelay = Duration.milliseconds(450)
     /// The keyboard's Next waits this long after scrolling, so a row the lazy table had not built yet
     /// exists before it takes focus.
     static let focusHandoff = Duration.milliseconds(60)

@@ -7,4 +7,6 @@ extension Theme.Size {
     static let exerciseIconLarge: CGFloat = 72
     /// The muscle glyph's size as a share of its exercise icon disc.
     static let exerciseGlyphShare: CGFloat = 0.45
+    /// Breathing room around kit art inside the badge, as a share of its size.
+    static let exerciseArtInset: CGFloat = 0.14
 }

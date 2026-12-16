@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// "Is this your equipment?": grouped multi-select with round checks, ticked from the location.
+/// "Is this your equipment?": grouped multi-select with a 3D thumbnail per item and round checks,
+/// ticked from the location.
 /// An empty selection is fine (bodyweight training), so Next stays on.
 struct EquipmentStep: View {
     @Environment(AppModel.self) private var model
@@ -10,9 +11,9 @@ struct EquipmentStep: View {
         QuestionPage(bubble: OnboardingConfig.equipmentBubble) {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                 ForEach(OnboardingConfig.equipment) { group in
-                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                         Text(group.title)
-                            .font(Theme.Typeface.title)
+                            .font(Theme.Typeface.heading)
                             .foregroundStyle(Theme.ink)
                             .accessibilityAddTraits(.isHeader)
                         ForEach(group.options) { option in
@@ -20,10 +21,11 @@ struct EquipmentStep: View {
                             LeadingOptionCard(title: option.label, isSelected: isOn, showsCheck: true) {
                                 model.setAnswer(OnboardingAnswers.toggling(option.id, in: selected), for: ProfileKey.equipment)
                             } leading: {
-                                Image(systemName: option.symbol ?? "dumbbell.fill")
-                                    .font(Theme.Icon.row.weight(.semibold))
-                                    .foregroundStyle(isOn ? Theme.select : Theme.muted)
-                                    .frame(width: Theme.Size.headerAvatar, height: Theme.Size.headerAvatar)
+                                Image("eq-\(option.id)")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .padding(Theme.Spacing.xxs)
+                                    .frame(width: Theme.Size.equipmentThumb, height: Theme.Size.equipmentThumb)
                                     .background(Theme.raised, in: .rect(cornerRadius: Theme.Radius.table))
                             }
                         }
