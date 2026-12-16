@@ -22,6 +22,14 @@ struct ChallengeFinishedView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(maxHeight: 320)
+                .overlay(alignment: .bottomTrailing) {
+                    Image("trophy")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: Theme.Size.trophy)
+                        .offset(x: Theme.Spacing.sm)
+                        .accessibilityHidden(true)
+                }
             Text("Ten days of goals met and the rule kept. They are in your collection now.")
                 .font(Theme.Typeface.callout)
                 .multilineTextAlignment(.center)

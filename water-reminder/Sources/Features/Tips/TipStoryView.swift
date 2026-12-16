@@ -72,15 +72,17 @@ struct TipStoryView: View {
     private var done: some View {
         VStack(spacing: Theme.Spacing.lg) {
             Text("Tip learned!")
-                .font(Theme.Typeface.title)
+                .font(Theme.Typeface.display)
                 .foregroundStyle(ink)
             TipCard(tip: tip, isRead: true)
                 .frame(width: 230, height: 300)
                 .overlay(alignment: .bottomTrailing) {
-                    Image(systemName: "trophy.fill")
-                        .font(.system(size: 44))
-                        .foregroundStyle(Color(light: 0xF5B82E, dark: 0xF5B82E))
-                        .offset(x: 18, y: 14)
+                    Image("trophy")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: Theme.Size.trophy)
+                        .offset(x: Theme.Spacing.section, y: Theme.Spacing.lg)
+                        .accessibilityHidden(true)
                 }
             Spacer()
             PillButton(title: "DONE", tint: ink, foreground: .white) { dismiss() }

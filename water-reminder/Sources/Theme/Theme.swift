@@ -135,6 +135,7 @@ enum Theme {
         static let settingsCard: CGFloat = 150
         static let settingsArt: CGFloat = 140
         static let proBadge: CGFloat = 52
+        static let trophy: CGFloat = 96
         static let iconButton: CGFloat = 40
         /// The character on Home and in onboarding.
         static let heroCharacter: CGFloat = 340
