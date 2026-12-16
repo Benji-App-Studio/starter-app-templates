@@ -29,6 +29,7 @@ struct YesNoStep: View {
                     answers
                 }
             }
+            .clipped()
             .background(alignment: .top) {
                 backdrop
                     .frame(height: Theme.Size.backdropReach)

@@ -1,9 +1,12 @@
 import SwiftUI
 
+/// One goal answer: its title and a small Posy. At accessibility text sizes Posy steps aside so
+/// the title has the full width and words don't break mid-word.
 struct GoalCard: View {
     let goal: Goal
     let isSelected: Bool
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Button(action: action) {
@@ -13,7 +16,9 @@ struct GoalCard: View {
                     .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: Theme.Spacing.xs)
-                Mascot(pose: goal.pose, size: Theme.Size.goalArt)
+                if !typeSize.isAccessibilitySize {
+                    Mascot(pose: goal.pose, size: Theme.Size.goalArt)
+                }
             }
             .padding(.leading, Theme.Spacing.xl)
             .padding(.trailing, Theme.Spacing.sm)

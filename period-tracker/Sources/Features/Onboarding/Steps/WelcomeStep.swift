@@ -35,7 +35,9 @@ struct WelcomeStep: View {
         .safeAreaInset(edge: .bottom) {
             PrimaryButton(title: "Let's start", subtitle: "I'm new here", action: onStart)
                 .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.sm)
                 .padding(.bottom, Theme.Spacing.md)
+                .background(Theme.background)
         }
     }
 }
