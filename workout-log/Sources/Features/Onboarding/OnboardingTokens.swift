@@ -28,6 +28,8 @@ extension Theme.Size {
     static let tourArt: CGFloat = 340
     static let phoneWidth: CGFloat = 220
     static let phoneHeight: CGFloat = 360
+    /// The 3D thumbnail on an equipment row.
+    static let equipmentThumb: CGFloat = 44
     /// A small body map beside a muscle option.
     static let muscleIcon: CGFloat = 40
     /// The figure on the plan's workout card.

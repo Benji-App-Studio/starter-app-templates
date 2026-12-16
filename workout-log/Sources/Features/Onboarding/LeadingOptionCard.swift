@@ -36,15 +36,10 @@ struct LeadingOptionCard<Leading: View>: View {
                 }
             }
             .padding(.horizontal, Theme.Spacing.md)
-            .padding(.vertical, Theme.Spacing.sm)
-            .frame(maxWidth: .infinity, minHeight: Theme.Size.optionRow)
-            .background(isSelected ? Theme.selectTint : Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
-            .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.card)
-                    .strokeBorder(isSelected ? Theme.select : Theme.hairline,
-                                  lineWidth: isSelected ? Theme.Size.selectBorder : Theme.Line.hairline)
-            }
-            .contentShape(.rect(cornerRadius: Theme.Radius.card))
+            .padding(.vertical, Theme.Spacing.xs)
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.optionRow - Theme.Size.tileLip)
+            .tileBackground(isSelected: isSelected)
+            .contentShape(.rect(cornerRadius: Theme.Radius.button))
             .animation(Motion.quick, value: isSelected)
         }
         .buttonStyle(CardPressStyle())

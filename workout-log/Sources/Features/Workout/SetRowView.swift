@@ -66,7 +66,7 @@ struct SetRowView: View {
         }
         .padding(.horizontal, Theme.Spacing.xs)
         .padding(.vertical, Theme.Spacing.xs)
-        .background(set.completed ? Theme.successTint : .clear)
+        .background(set.completed ? Theme.successRow : .clear)
         .animation(reduceMotion ? nil : Motion.step, value: set.completed)
         .animation(reduceMotion ? nil : Motion.step, value: needsReps)
     }

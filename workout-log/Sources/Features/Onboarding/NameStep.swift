@@ -27,9 +27,9 @@ struct NameStep: View {
                 }
                 .padding(.horizontal, Theme.Spacing.md)
                 .frame(minHeight: Theme.Size.optionRow)
-                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.button))
                 .overlay {
-                    RoundedRectangle(cornerRadius: Theme.Radius.card)
+                    RoundedRectangle(cornerRadius: Theme.Radius.button)
                         .strokeBorder(focused ? Theme.select : Theme.hairline,
                                       lineWidth: focused ? Theme.Size.selectBorder : Theme.Line.hairline)
                 }

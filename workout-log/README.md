@@ -52,7 +52,9 @@ Sources: [45] apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350 ·
   (the plan's sessions as a path of nodes). The live logger is a full-screen cover: header clock,
   sets done and volume, notes, one table per exercise with steppers and scrub, set check with a rank
   hint, a rest timer sheet with a ring (−15 / +15 / Skip), and Finish with a summary of what is saved.
-  The finish summary shows duration, XP, volume, rank-ups and today's quests on rays.
+  Finishing opens a short chain: Good hustle (confetti, duration / XP / volume tiles, records, share),
+  a rank reveal when an exercise ranked up, the streak, then Your progression (level bar, XP
+  breakdown, today's quests).
 - **Home**: header (avatar, level and XP bar, streak, coins, reminders bell), Getting started (the
   welcome quest with a claim and a reminders card), the custom workout the plan puts next, and the
   Recovery Zone body map (fresh, recovering, sore) with a "ready to train" line.

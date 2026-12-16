@@ -25,8 +25,8 @@ struct TrackerPane: View {
                         .transition(.opacity)
                 }
                 HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-                    TrackerActionCard(title: "New routine", detail: "Save the exercises you repeat", systemImage: "plus.circle.fill", action: onNew)
-                    TrackerActionCard(title: "Empty workout", detail: "Pick exercises as you go", systemImage: "bolt.fill") { onStart(nil) }
+                    TrackerActionCard(title: "New routine", detail: "Save the exercises you repeat", art: "icon-clipboard", action: onNew)
+                    TrackerActionCard(title: "Empty workout", detail: "Pick exercises as you go", art: "icon-stopwatch") { onStart(nil) }
                 }
                 .fixedSize(horizontal: false, vertical: true)
 

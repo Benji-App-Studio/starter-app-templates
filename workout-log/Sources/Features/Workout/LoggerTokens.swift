@@ -9,4 +9,10 @@ extension Theme.Size {
     static let restRingStroke: CGFloat = 10
     /// A stat card's value box on the finish summary.
     static let finishStatValue: CGFloat = 56
+    /// The crest on the rank reveal after Finish.
+    static let rankHero: CGFloat = 170
+    /// The flame beside the streak count after Finish.
+    static let streakFlame: CGFloat = 76
+    /// Kip on the progression page.
+    static let progressMascot: CGFloat = 150
 }
