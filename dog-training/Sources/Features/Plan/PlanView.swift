@@ -81,7 +81,7 @@ struct PlanView: View {
         }
         if index > currentIndex {
             lockedTaps += 1
-            notice = Notice(title: "Not yet", message: "Finish \(nodes[currentIndex].title) first. The plan opens one step at a time.")
+            notice = Notice(title: "Not yet", message: "Finish \(nodes[currentIndex].title) first. The plan opens one step at a time.", pose: .stay)
             return
         }
         switch node {

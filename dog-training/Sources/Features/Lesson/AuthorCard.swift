@@ -14,7 +14,9 @@ struct AuthorCard: View {
                     .foregroundStyle(Theme.muted)
             }
         }
-        .card()
+        .padding(Theme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.row))
         .accessibilityElement(children: .combine)
     }
 }

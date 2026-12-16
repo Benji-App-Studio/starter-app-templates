@@ -98,6 +98,11 @@ enum Theme {
         static let progressBar: CGFloat = 8
         static let loaderBar: CGFloat = 6
         static let heroArt: CGFloat = 220
+        /// The full-bleed course hero and Biscuit on it.
+        static let courseHero: CGFloat = 260
+        static let courseHeroArt: CGFloat = 200
+        static let lessonDisc: CGFloat = 44
+        static let lessonRow: CGFloat = 76
         static let stepArt: CGFloat = 160
         static let smallArt: CGFloat = 96
         static let thumb: CGFloat = 64
@@ -123,6 +128,9 @@ enum Theme {
         static let map: CGFloat = 260
         static let chart: CGFloat = 140
         static let dayCell: CGFloat = 44
+        /// The centred card that replaces alerts and small sheets.
+        static let centeredCard: CGFloat = 320
+        static let cardArt: CGFloat = 110
     }
 
     /// SF Rounded throughout, so the app ships no font files. Every style scales with Dynamic Type.
@@ -151,6 +159,9 @@ enum Theme {
         /// The clicker's inner button pressing in.
         static let clickerScale: CGFloat = 0.94
     }
+
+    /// The dimmed screen behind a centred card. Black in both modes, so it reads as a dim, not a tint.
+    static let scrimOpacity: Double = 0.4
 
     /// Disabled controls keep their shape and drop to this opacity.
     static let disabledOpacity: Double = 0.4

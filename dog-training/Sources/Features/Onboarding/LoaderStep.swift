@@ -30,13 +30,16 @@ struct LoaderStep: View {
             .scrollIndicators(.hidden)
         }
         .sensoryFeedback(.success, trigger: finished)
-        .sheet(isPresented: $asksRole) {
+        .centeredCard(isPresented: $asksRole) {
             RoleSheet { role in
                 model.setAnswer(role, for: DogProfile.Key.role)
-                roleAnswered = true
-                asksRole = false
+                Task {
+                    // Lets the picked row show its check before the card closes.
+                    try? await Task.sleep(for: .seconds(0.35))
+                    roleAnswered = true
+                    asksRole = false
+                }
             }
-            .interactiveDismissDisabled()
         }
         .task { await run() }
     }
