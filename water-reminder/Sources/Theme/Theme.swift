@@ -93,6 +93,9 @@ enum Theme {
         /// Answer rows in sheets.
         static let option: CGFloat = 18
         static let plan: CGFloat = 20
+        static let settingsRow: CGFloat = 22
+        static let rowIcon: CGFloat = 10
+        static let settingsCard: CGFloat = 30
         static let card: CGFloat = 24
         static let sheet: CGFloat = 32
         /// The reminders scene and other big illustrated cards.
@@ -127,6 +130,11 @@ enum Theme {
         static let closeButton: CGFloat = 36
         static let hit: CGFloat = 44
         static let row: CGFloat = 56
+        static let settingsRow: CGFloat = 60
+        static let rowIcon: CGFloat = 34
+        static let settingsCard: CGFloat = 150
+        static let settingsArt: CGFloat = 140
+        static let proBadge: CGFloat = 52
         static let iconButton: CGFloat = 40
         /// The character on Home and in onboarding.
         static let heroCharacter: CGFloat = 340

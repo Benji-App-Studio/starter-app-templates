@@ -2,7 +2,7 @@ import StoreKit
 import SwiftData
 import SwiftUI
 
-/// Settings, pushed from Home's top-right button: the Pro card, reminders, goal and drinks, display,
+/// Settings, pushed from Home's top-right button: the Pro pass, the reminders and goal cards, drinks, display,
 /// and the rows every template keeps: Restore, Manage subscription, Terms, Privacy, Rate, Contact,
 /// Version; Delete all data; and in debug builds Load sample data and Reset app.
 struct SettingsView: View {
@@ -30,81 +30,78 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                 SubscriptionCard(isPro: model.entitled) { showsPaywall = true }
 
-                SettingsSection {
+                VStack(spacing: Theme.Spacing.sm) {
                     NavigationLink(value: SettingsRoute.reminders) {
-                        SettingsRow(title: "Reminders", systemImage: "bell",
-                                    subtitle: settings.remindersEnabled ? "\(settings.schedule.windowText), every \(settings.schedule.intervalText)" : "Off") { Chevron() }
+                        RemindersCard(isOn: settings.remindersEnabled, window: settings.schedule.windowText,
+                                      interval: settings.schedule.intervalText)
                     }
                     NavigationLink(value: SettingsRoute.goal) {
-                        SettingsRow(title: "Daily goal", systemImage: "target",
-                                    subtitle: settings.customGoalMl == nil ? "Calculated for you" : "Custom") {
-                            Text(Volume.amount(goalMl, in: settings.unit))
-                                .font(Theme.Typeface.body.weight(.semibold))
-                                .foregroundStyle(Theme.accentInk)
-                            Chevron()
-                        }
+                        GoalCard(amount: Volume.amount(goalMl, in: settings.unit), isCustom: settings.customGoalMl != nil)
                     }
-                    NavigationLink(value: SettingsRoute.beverages) {
-                        SettingsRow(title: "Drinks", systemImage: "cup.and.saucer", subtitle: "Choose, order and create drinks") { Chevron() }
+                    SettingsSection {
+                        NavigationLink(value: SettingsRoute.beverages) {
+                            SettingsRow(title: "Drinks", systemImage: "cup.and.saucer.fill", subtitle: "Choose, order and create drinks",
+                                        tint: Theme.mint) { Chevron() }
+                        }
                     }
                 }
                 .buttonStyle(PressStyle())
 
-                SettingsSection(title: "Display") {
-                    SettingsRow(title: "Units", systemImage: "ruler", controlSaysTitle: true) {
+                SettingsSection {
+                    SettingsRow(title: "Units", systemImage: "ruler", tint: Theme.accent, controlSaysTitle: true) {
                         Picker("Units", selection: $settings.unit) {
                             ForEach(VolumeUnit.allCases) { Text($0.symbol).tag($0) }
                         }
                     }
-                    SettingsRow(title: "Weight", systemImage: "scalemass", controlSaysTitle: true) {
+                    SettingsRow(title: "Weight", systemImage: "scalemass", tint: Theme.loaderDeep, controlSaysTitle: true) {
                         Picker("Weight", selection: $settings.weightUnit) {
                             ForEach(WeightUnit.allCases) { Text($0.rawValue).tag($0) }
                         }
                     }
-                    SettingsRow(title: "Theme", systemImage: "circle.lefthalf.filled", controlSaysTitle: true) {
+                    SettingsRow(title: "Theme", systemImage: "circle.lefthalf.filled", tint: Theme.ink, controlSaysTitle: true) {
                         Picker("Theme", selection: $model.appearance) {
                             ForEach(Appearance.allCases) { Text($0.title).tag($0) }
                         }
                     }
-                    SettingsRow(title: "Animations", systemImage: "sparkles", controlSaysTitle: true) {
+                    SettingsRow(title: "Animations", systemImage: "sparkles", tint: Theme.gold, controlSaysTitle: true) {
                         Toggle("Animations", isOn: $settings.animations).labelsHidden()
                     }
-                    SettingsRow(title: "Haptics", systemImage: "iphone.radiowaves.left.and.right", controlSaysTitle: true) {
+                    SettingsRow(title: "Haptics", systemImage: "iphone.radiowaves.left.and.right", tint: Theme.loaderPink, controlSaysTitle: true) {
                         Toggle("Haptics", isOn: $settings.haptics).labelsHidden()
                     }
                 }
 
-                SettingsSection(title: "Subscription") {
-                    SettingsRow(title: "Status", systemImage: "checkmark.seal") {
+                SettingsSection {
+                    SettingsRow(title: "Status", systemImage: "checkmark.seal.fill", tint: Theme.mint) {
                         Text(model.entitled ? "Pro" : "Free")
                             .font(Theme.Typeface.body)
                             .foregroundStyle(Theme.secondary)
                     }
                     .accessibilityElement(children: .combine)
                     Button { Task { notice = await store.restore() } } label: {
-                        SettingsRow(title: store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
+                        SettingsRow(title: store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise", tint: Theme.accent)
                     }
                     .disabled(store.isWorking)
                     Button { showsManage = true } label: {
-                        SettingsRow(title: "Manage subscription", systemImage: "creditcard")
+                        SettingsRow(title: "Manage subscription", systemImage: "creditcard.fill", tint: Theme.loaderDeep)
                     }
                 }
                 .buttonStyle(PressStyle())
 
-                SettingsSection(title: "Help") {
+                SettingsSection {
                     Button { openURL(contactURL) } label: {
-                        SettingsRow(title: "Contact us", systemImage: "envelope") { OutboundMark() }
+                        SettingsRow(title: "Contact us", systemImage: "envelope.fill", tint: Theme.accent) { OutboundMark() }
                     }
                     Button { requestReview() } label: {
-                        SettingsRow(title: "Rate the app", systemImage: "star")
+                        SettingsRow(title: "Rate the app", systemImage: "star.fill", tint: Theme.gold)
                     }
                     Button { openURL(AppConfig.termsURL) } label: {
-                        SettingsRow(title: "Terms of use", systemImage: "doc.text") { OutboundMark() }
+                        SettingsRow(title: "Terms of use", systemImage: "doc.text.fill", tint: Theme.secondary) { OutboundMark() }
                     }
                     Button { openURL(AppConfig.privacyURL) } label: {
-                        SettingsRow(title: "Privacy policy", systemImage: "hand.raised") { OutboundMark() }
+                        SettingsRow(title: "Privacy policy", systemImage: "hand.raised.fill", tint: Theme.secondary) { OutboundMark() }
                     }
-                    SettingsRow(title: "Version", systemImage: "info.circle") {
+                    SettingsRow(title: "Version", systemImage: "info.circle.fill", tint: Theme.secondary) {
                         Text("\(AppConfig.version) (\(AppConfig.build))")
                             .font(Theme.Typeface.body)
                             .monospacedDigit()
@@ -114,7 +111,7 @@ struct SettingsView: View {
                 }
                 .buttonStyle(PressStyle())
 
-                SettingsSection(title: "Data") {
+                SettingsSection {
                     Button { confirmsDelete = true } label: {
                         SettingsRow(title: "Delete all data", systemImage: "trash",
                                     subtitle: "Drinks, characters and challenges", isDestructive: true)
@@ -152,7 +149,7 @@ struct SettingsView: View {
         .tint(Theme.accentInk)
         .background(Theme.background)
         .navigationTitle("Settings")
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
         .navigationDestination(for: SettingsRoute.self) { route in
             switch route {

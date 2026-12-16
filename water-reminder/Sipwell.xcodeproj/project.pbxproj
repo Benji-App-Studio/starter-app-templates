@@ -83,6 +83,7 @@
 		7A43B8E8DC66009672B1DD66 /* ChallengeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0623F1AED409390510129D5 /* ChallengeCard.swift */; };
 		7CA8F82EE8016ABB9C2C747A /* HydrationSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7965D7801474E83B842542 /* HydrationSettings.swift */; };
 		7D5405EF45829CF1D67179F2 /* UnitsStepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36C7AFAE2307A901E365357D /* UnitsStepView.swift */; };
+		7E1768631E2D9B31EFBEB925 /* RemindersCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7CEB8EEFA95EF793B8B93CF /* RemindersCard.swift */; };
 		7E1E61610825524AAA20D568 /* CritterAvatarButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFE98DB5DF7428E0ACB67575 /* CritterAvatarButton.swift */; };
 		7EE8FE37FADA721A0247ADE5 /* SettingsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 576BFB479C8366871121417A /* SettingsRow.swift */; };
 		7F9700210C171052C78F06DC /* ChallengeProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6CC2BB90978E7F34A066B70 /* ChallengeProgressView.swift */; };
@@ -158,6 +159,7 @@
 		EE752817729AC87C41DA3CCE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1F47877D87B1E62682005CD7 /* Assets.xcassets */; };
 		EEA9D7D3FB7A53C03DE4F70B /* ReminderSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4CCC62B583942D9937EA379 /* ReminderSchedule.swift */; };
 		EEB0AA913A6C481B604DA124 /* WeightUnit.swift in Sources */ = {isa = PBXBuildFile; fileRef = C729C8A76C0B1674AF617F81 /* WeightUnit.swift */; };
+		F058F6210C0D91D79F99283C /* GoalCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F116D45B4A534EC333ACB17D /* GoalCard.swift */; };
 		F07BBC5A40F0A05CB1F59AFC /* TipCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55F7EF3C9643A8F53DFC68DE /* TipCatalog.swift */; };
 		F091F23FA3074AFF3FD3B995 /* CarouselCup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715BA2CDF29694B84982C6FE /* CarouselCup.swift */; };
 		F2A615A28CF66CDE3CCDB415 /* Sex.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0205050072C7AC30706B7AE /* Sex.swift */; };
@@ -288,6 +290,7 @@
 		C42652D67FDA67475816E28C /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		C4485B85F9619396CCC7F32A /* ChallengeBenefit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeBenefit.swift; sourceTree = "<group>"; };
 		C729C8A76C0B1674AF617F81 /* WeightUnit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeightUnit.swift; sourceTree = "<group>"; };
+		C7CEB8EEFA95EF793B8B93CF /* RemindersCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemindersCard.swift; sourceTree = "<group>"; };
 		C8E191DE5E01B276D085F986 /* StreakBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakBadge.swift; sourceTree = "<group>"; };
 		C98FBAA26238E557F249B62D /* StoryProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryProgress.swift; sourceTree = "<group>"; };
 		C9F36AE4279FA6BD60A31477 /* DayCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayCell.swift; sourceTree = "<group>"; };
@@ -316,6 +319,7 @@
 		EE6726CCD414EF8EA2182100 /* DotRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DotRing.swift; sourceTree = "<group>"; };
 		EF8884E207CC260001774F9A /* QuizSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizSheet.swift; sourceTree = "<group>"; };
 		F0623F1AED409390510129D5 /* ChallengeCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeCard.swift; sourceTree = "<group>"; };
+		F116D45B4A534EC333ACB17D /* GoalCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalCard.swift; sourceTree = "<group>"; };
 		F24571B1E0B0C0B4C05BE32F /* ChallengeHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeHeader.swift; sourceTree = "<group>"; };
 		F2B392E908E4445E1D8F813D /* CritterFill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CritterFill.swift; sourceTree = "<group>"; };
 		F3F73830BDE41F90C3FC9E4B /* HexColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HexColor.swift; sourceTree = "<group>"; };
@@ -635,9 +639,11 @@
 				86CAAB8429D4F7406B2E1B9A /* BeverageEditor.swift */,
 				83F92373B7C786057013D2C8 /* BeveragesView.swift */,
 				24B9187BEBAED41F6E02CBBC /* Chevron.swift */,
+				F116D45B4A534EC333ACB17D /* GoalCard.swift */,
 				AEAB04BFA37AF28C2F71025D /* GoalSettingsView.swift */,
 				64C8D8A0EB3DAB48B9790B92 /* NotificationPreview.swift */,
 				B3261B90B77707D911A83BF1 /* OutboundMark.swift */,
+				C7CEB8EEFA95EF793B8B93CF /* RemindersCard.swift */,
 				5A9173FE009694CCE4E0CF8F /* RemindersView.swift */,
 				49913BCB7BB6CA40381D7E8C /* SettingsRoute.swift */,
 				576BFB479C8366871121417A /* SettingsRow.swift */,
@@ -841,6 +847,7 @@
 				164273E2FD1B29BB2F58CEFC /* FirstSipStepView.swift in Sources */,
 				C1F3C4014F4E9B7CB1CFF74E /* FirstSipTitle.swift in Sources */,
 				8DF7DE1D3393151DADA6844E /* GoalAnswers.swift in Sources */,
+				F058F6210C0D91D79F99283C /* GoalCard.swift in Sources */,
 				2CDFBB9B23DC50C2E33BFB57 /* GoalMath.swift in Sources */,
 				4ABB4DDC2F09259F84A2F3F2 /* GoalQuizView.swift in Sources */,
 				2AADEE8EBE7B57FBCFBC7330 /* GoalSettingsView.swift in Sources */,
@@ -893,6 +900,7 @@
 				EEA9D7D3FB7A53C03DE4F70B /* ReminderSchedule.swift in Sources */,
 				CBC24D01D9804EA38A87AAB1 /* ReminderState.swift in Sources */,
 				6468E7A9B8E897F42BB0F3A4 /* Reminders.swift in Sources */,
+				7E1768631E2D9B31EFBEB925 /* RemindersCard.swift in Sources */,
 				A5A6FAF8B2CCF223AC02CF3B /* RemindersStepView.swift in Sources */,
 				84D85B3EA332C41861BDBC27 /* RemindersView.swift in Sources */,
 				B0655D3225C32B13D0C52077 /* RevenueCatPurchaseService.swift in Sources */,
