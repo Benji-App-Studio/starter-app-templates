@@ -15,6 +15,16 @@ struct AwardDetailSheet: View {
                         .scaleEffect(shown || reduceMotion || !status.isEarned ? 1 : 0.9)
                         .opacity(shown || !status.isEarned ? 1 : 0)
                         .padding(.top, Theme.Spacing.md)
+                    if status.history.count > 1 {
+                        Text("\(status.history.count)×")
+                            .font(Theme.Typeface.micro)
+                            .monospacedDigit()
+                            .foregroundStyle(Theme.ink)
+                            .padding(.horizontal, Theme.Spacing.sm)
+                            .padding(.vertical, Theme.Spacing.xxs)
+                            .background(Theme.raised, in: .capsule)
+                            .accessibilityLabel("Earned \(status.history.count) times")
+                    }
                     Text(status.award.title)
                         .font(Theme.Typeface.title)
                         .foregroundStyle(Theme.ink)
@@ -36,17 +46,43 @@ struct AwardDetailSheet: View {
                         .card()
                     }
                     if status.history.count > 1 {
-                        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                            Text("Earned \(status.history.count) times")
+                        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                            Text("History")
                                 .font(Theme.Typeface.headline)
                                 .foregroundStyle(Theme.ink)
-                            ForEach(status.history.prefix(12), id: \.self) { day in
-                                Text(day.formatted(date: .abbreviated, time: .omitted))
-                                    .font(Theme.Typeface.callout)
+                            ForEach(months, id: \.month) { group in
+                                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                                    HStack {
+                                        Text(group.month.formatted(.dateTime.month(.wide).year()))
+                                        Spacer()
+                                        Text(group.days.count == 1 ? "1 time" : "\(group.days.count) times")
+                                    }
+                                    .font(Theme.Typeface.caption)
                                     .foregroundStyle(Theme.secondary)
+                                    VStack(spacing: 0) {
+                                        ForEach(group.days, id: \.self) { day in
+                                            HStack(spacing: Theme.Spacing.sm) {
+                                                Image(systemName: "checkmark.seal.fill")
+                                                    .foregroundStyle(status.award.tier.color)
+                                                    .accessibilityHidden(true)
+                                                Text(day.formatted(date: .abbreviated, time: .omitted))
+                                                    .font(Theme.Typeface.body)
+                                                    .foregroundStyle(Theme.ink)
+                                                Spacer()
+                                            }
+                                            .frame(minHeight: Theme.Size.tap)
+                                            if day != group.days.last {
+                                                Divider().overlay(Theme.hairline)
+                                            }
+                                        }
+                                    }
+                                    .padding(.horizontal, Theme.Spacing.md)
+                                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                                }
                             }
                         }
-                        .card()
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, Theme.Spacing.sm)
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
@@ -64,5 +100,13 @@ struct AwardDetailSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
+    }
+
+    /// The last twelve times, newest first, grouped by month.
+    private var months: [(month: Date, days: [Date])] {
+        let calendar = Calendar.current
+        let recent = Array(status.history.sorted(by: >).prefix(12))
+        let grouped = Dictionary(grouping: recent) { calendar.dateInterval(of: .month, for: $0)?.start ?? $0 }
+        return grouped.keys.sorted(by: >).map { ($0, grouped[$0] ?? []) }
     }
 }
