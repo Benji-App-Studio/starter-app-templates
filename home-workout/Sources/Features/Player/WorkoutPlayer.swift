@@ -87,6 +87,27 @@ final class WorkoutPlayer {
         advance(completed: false)
     }
 
+    /// Starts the current phase again from its full length, as the restart arrow on the player does.
+    func restartPhase() {
+        guard let phase, !isFinished else { return }
+        secondsLeft = phase.seconds
+        phaseEnd = .now.addingTimeInterval(TimeInterval(phase.seconds))
+        if isPaused { pausedRemaining = TimeInterval(phase.seconds) }
+        announce()
+    }
+
+    /// The move after the one on screen. During a rest the screen shows the coming move, so this
+    /// is the one after that. Nil on the last move.
+    var upNext: Move? {
+        guard let phase else { return nil }
+        var start = index + 1
+        if phase.kind != .work, let coming = phases[index...].firstIndex(where: { $0.kind == .work }) {
+            start = coming + 1
+        }
+        guard start < phases.count else { return nil }
+        return phases[start...].first { $0.kind == .work }?.move
+    }
+
     /// Stops the clock and the voice. Called when the player closes for any reason.
     func stop() {
         loop?.cancel()
