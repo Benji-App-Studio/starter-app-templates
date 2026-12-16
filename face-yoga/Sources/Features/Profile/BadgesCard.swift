@@ -20,12 +20,8 @@ struct BadgesCard: View {
                 ForEach(BadgesConfig.all) { badge in
                     let isEarned = earned.contains(badge.id)
                     VStack(spacing: Theme.Spacing.xs) {
-                        Image(systemName: badge.symbol)
-                            .font(.title)
-                            .foregroundStyle(isEarned ? badge.tint.ink : Theme.muted.opacity(0.6))
+                        BadgeMedal(badge: badge, isEarned: isEarned)
                             .frame(width: Theme.Size.badge, height: Theme.Size.badge)
-                            .background(isEarned ? badge.tint.color : Theme.well, in: .circle)
-                            .overlay { Circle().strokeBorder(isEarned ? badge.tint.ink.opacity(0.5) : Theme.hairline, lineWidth: 2) }
                             .scaleEffect(isEarned ? 1 : 0.94)
                         Text(badge.title)
                             .font(Theme.Typeface.caption.weight(.medium))

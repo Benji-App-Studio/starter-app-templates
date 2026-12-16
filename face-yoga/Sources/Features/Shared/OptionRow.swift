@@ -22,8 +22,8 @@ struct OptionRow: View {
                         .frame(width: leadingSize, height: leadingSize)
                         .clipShape(.circle)
                         .accessibilityHidden(true)
-                } else if let symbol = option.symbol {
-                    IconWell(symbol: symbol, tint: option.tint, size: leadingSize)
+                } else if option.symbol != nil || option.icon != nil {
+                    IconWell(symbol: option.symbol ?? "circle", art: option.icon, tint: option.tint, size: leadingSize)
                 }
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(option.title)

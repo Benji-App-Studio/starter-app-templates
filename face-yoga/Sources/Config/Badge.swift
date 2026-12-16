@@ -6,5 +6,7 @@ struct Badge: Identifiable, Hashable, Sendable {
     let title: String
     let detail: String
     let symbol: String
+    /// The painted medal; the symbol is the fallback.
+    var medal: String?
     let tint: Tint
 }

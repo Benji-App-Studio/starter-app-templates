@@ -9,7 +9,7 @@ struct DiaryChip: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: Theme.Spacing.xxs) {
-                IconWell(symbol: option.symbol, tint: option.tint, size: 52)
+                IconWell(symbol: option.symbol, art: option.icon, tint: option.tint, size: 52)
                     .overlay { Circle().strokeBorder(isSelected ? Theme.accent : .clear, lineWidth: Theme.Stroke.selected) }
                     .overlay(alignment: .topTrailing) {
                         Image(systemName: "checkmark.circle.fill")

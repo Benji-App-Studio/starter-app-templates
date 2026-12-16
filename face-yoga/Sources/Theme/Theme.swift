@@ -73,6 +73,8 @@ enum Theme {
         static let optionHeight: CGFloat = 64
         static let icon: CGFloat = 24
         static let iconWell: CGFloat = 40
+        /// The margin inside an icon well around a painted icon, as a share of the well.
+        static let iconInset: CGFloat = 0.14
         static let check: CGFloat = 24
         static let progressBar: CGFloat = 6
         static let heroArt: CGFloat = 280

@@ -18,6 +18,7 @@
 		10FE192F702A37E78DFF1257 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4055A15ABF8A05F8EF9FC308 /* SupportView.swift */; };
 		11E77255E3722761960339B9 /* RecipeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C10C9EC17E33975D7978A16 /* RecipeCard.swift */; };
 		1266F39423463BE0216FD592 /* SelfieStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28AACAFE2045025772940B0D /* SelfieStore.swift */; };
+		126AA534B459AC3BD9ED0D63 /* BadgeMedal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16928A27326AB32D3BB3874D /* BadgeMedal.swift */; };
 		136609795835BF67E0119089 /* FocusAreasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CD41BBF169B2735D37C47D4 /* FocusAreasView.swift */; };
 		1713E966826BB42B92A139B3 /* WorkoutDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A126CB219561628BF9E4C69 /* WorkoutDetailView.swift */; };
 		193F2C30B013E9FFE0D517D9 /* OnboardingStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB829E826062F311B54D4971 /* OnboardingStep.swift */; };
@@ -217,6 +218,7 @@
 		15A749929B74A3B35D395F95 /* StoryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryCard.swift; sourceTree = "<group>"; };
 		15A92999827054E88D558E76 /* ProgressCompareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressCompareCard.swift; sourceTree = "<group>"; };
 		1677852D34FAEA172434EEE7 /* Plan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Plan.swift; sourceTree = "<group>"; };
+		16928A27326AB32D3BB3874D /* BadgeMedal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeMedal.swift; sourceTree = "<group>"; };
 		1782ABA46E761751BE871EBB /* CourseDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseDetailView.swift; sourceTree = "<group>"; };
 		17B1BB277A7032864EC24849 /* FaceMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceMap.swift; sourceTree = "<group>"; };
 		1848C6ABF060420B9884DDA6 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
@@ -429,6 +431,7 @@
 		1AA66211336129253A51B83F /* Profile */ = {
 			isa = PBXGroup;
 			children = (
+				16928A27326AB32D3BB3874D /* BadgeMedal.swift */,
 				9DDE3296C0CBF1AF6D303A67 /* BadgesCard.swift */,
 				966D74106DD2D135C8F28B7D /* EditProfileView.swift */,
 				5CD41BBF169B2735D37C47D4 /* FocusAreasView.swift */,
@@ -911,6 +914,7 @@
 				FCC1D037DA2CE68845F97193 /* ArticleView.swift in Sources */,
 				ED8B58F27B38CD53199F9C02 /* ArticlesConfig.swift in Sources */,
 				E1F59171F3D09FC1641F81F4 /* Badge.swift in Sources */,
+				126AA534B459AC3BD9ED0D63 /* BadgeMedal.swift in Sources */,
 				BAB4A728811B077A9E929C31 /* BadgesCard.swift in Sources */,
 				696A35575DB15D0291E38737 /* BadgesConfig.swift in Sources */,
 				E19BE61CF3CA38271DEC7655 /* BeforeAfterPair.swift in Sources */,
