@@ -16,6 +16,8 @@ struct PaywallFooter: View {
             QuietButton(title: PaywallConfig.freeVersion, action: onFree)
                 .disabled(store.isWorking)
         }
+        // Pinned, so it stops growing at the largest standard size and leaves the plans room to scroll.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.sm)
         .background(Theme.background)
