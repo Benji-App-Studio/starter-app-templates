@@ -37,9 +37,9 @@ struct CravingFlow: View {
             }
         case .context:
             FlowPage(title: "What is the context?", accent: Theme.mint, buttonTint: Theme.mint, buttonForeground: Theme.onMint, onLeading: back, canContinue: situation != nil, onContinue: { go(.strategy) }) {
-                VStack(spacing: Theme.Spacing.sm) {
+                LazyVStack(spacing: 0) {
                     ForEach(CravingContext.allCases) { item in
-                        AnswerRow(title: item.title, symbol: item.symbol, isSelected: situation == item) { situation = item }
+                        ListChoiceRow(title: item.title, symbol: item.symbol, tint: Theme.mintInk, isSelected: situation == item) { situation = item }
                     }
                 }
                 .sensoryFeedback(.selection, trigger: situation)

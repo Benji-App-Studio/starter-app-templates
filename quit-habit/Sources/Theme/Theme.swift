@@ -39,6 +39,8 @@ enum Theme {
     /// Mint: success, money.
     static let mint = Color(light: 0x1E9E74, dark: 0x4FD6A6)
     static let mintWash = mint.opacity(0.14)
+    /// Mint as small text on the page: deepened in light mode for 4.5:1.
+    static let mintInk = Color(light: 0x13744F, dark: 0x4FD6A6)
     static let onMint = Color(light: 0x062A1D, dark: 0x062A1D)
     static let lilac = Color(light: 0x7B5CD6, dark: 0xB59CFF)
     static let lilacWash = lilac.opacity(0.14)
@@ -139,6 +141,8 @@ enum Theme {
         static let valueTile: CGFloat = 52
         static let planCheck: CGFloat = 26
         static let ringBullet: CGFloat = 16
+        static let listRing: CGFloat = 12
+        static let listSymbol: CGFloat = 24
         static let paywallArt: CGFloat = 150
         /// The short rule under the paywall title.
         static let titleRule: CGFloat = 3

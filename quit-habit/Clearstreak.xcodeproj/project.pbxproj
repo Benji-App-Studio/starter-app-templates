@@ -26,6 +26,7 @@
 		0C6264A0698FD252295985D8 /* CreatePostSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEFDF956B125A5C4FFA6FCE8 /* CreatePostSheet.swift */; };
 		0C929583A68B83E6A51A45CE /* TrophyUnlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FE04132F53A50E02AB678F6 /* TrophyUnlock.swift */; };
 		0CEAE3D35FE2BF73E7058694 /* SubstituteTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20941F8A465AD4A369D435CC /* SubstituteTile.swift */; };
+		0DA1C47BB717371766D1942D /* ListChoiceRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBEBDD6C2171BDA7000B96F /* ListChoiceRow.swift */; };
 		0E4469021D5CFC7BA4B83AEA /* SmokeFreeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9241F482D537C13384B1230F /* SmokeFreeCard.swift */; };
 		1118F0E459E2B6F0819769A0 /* FieldMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BD125FF885EAF2DC6C8E19A /* FieldMessage.swift */; };
 		1386FE8E05978D914E9FDF79 /* Tally.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF4FA6F1D720DF10CA07C5AE /* Tally.swift */; };
@@ -516,6 +517,7 @@
 		ED7759934E3330F1DAB36729 /* EmotionRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmotionRing.swift; sourceTree = "<group>"; };
 		EE4C9C2522AA8FAD8EB5047F /* ChallengeStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeStep.swift; sourceTree = "<group>"; };
 		EEA447CB651F67597C705D4A /* AccessoryTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryTile.swift; sourceTree = "<group>"; };
+		EEBEBDD6C2171BDA7000B96F /* ListChoiceRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListChoiceRow.swift; sourceTree = "<group>"; };
 		F118512AF26431F538A80C79 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
 		F15A3B43F8316019DFF2FC76 /* MetricTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricTile.swift; sourceTree = "<group>"; };
 		F186E6B98BDD1CBFE010925A /* CommunityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityService.swift; sourceTree = "<group>"; };
@@ -629,6 +631,7 @@
 				4248F965553DBC7EED52601B /* FooterButton.swift */,
 				2DD10896E01270F12936EC10 /* HexColor.swift */,
 				A57E0A57E04157C742C763C5 /* IconButton.swift */,
+				EEBEBDD6C2171BDA7000B96F /* ListChoiceRow.swift */,
 				FD767073909BFED89E5D1B3E /* LockBadge.swift */,
 				46B11E09D275566943FAE249 /* MascotBubble.swift */,
 				A793F74DD8055E5DFEB82168 /* Masthead.swift */,
@@ -1299,6 +1302,7 @@
 				B973D02158AD8A7AAC5BA7B2 /* LastChallenge.swift in Sources */,
 				B3C0A1CDAD9F1F040B0DBE39 /* LessonRow.swift in Sources */,
 				C7E0D2D7F0EF237C712503E6 /* LevelBadge.swift in Sources */,
+				0DA1C47BB717371766D1942D /* ListChoiceRow.swift in Sources */,
 				02B292D2DA6E72EC6DF8D4FC /* LoaderStep.swift in Sources */,
 				5E2747A74EC4FA3C9062EA8A /* LocalCommunityService.swift in Sources */,
 				5F6505C46A311840A2ECE60A /* LockBadge.swift in Sources */,
