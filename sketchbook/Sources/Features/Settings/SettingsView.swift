@@ -34,29 +34,35 @@ struct SettingsView: View {
                         LabeledContent {
                             if !model.entitled { ProBadge() }
                         } label: {
-                            Label("Private journals", systemImage: "lock.rectangle.stack")
+                            Label("Private journals", systemImage: "lock.fill")
                         }
                     }
                     NavigationLink { RemindersView() } label: {
                         LabeledContent {
                             Text(model.remindersOn ? "On" : "Off")
                         } label: {
-                            Label("Daily prompt reminder", systemImage: "bell")
+                            Label("Daily prompt reminder", systemImage: "bell.fill")
                         }
                     }
                     NavigationLink { HowToView() } label: {
-                        Label("How to use", systemImage: "questionmark.circle")
+                        Label("How to use", systemImage: "questionmark")
                     }
                 }
 
                 Section("Appearance") {
-                    Picker("Theme", selection: $model.appearance) {
+                    Picker(selection: $model.appearance) {
                         ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                    } label: {
+                        Label("Theme", systemImage: "circle.lefthalf.filled")
                     }
                 }
 
                 Section("Subscription") {
-                    LabeledContent("Status", value: model.entitled ? "Pro" : "Free")
+                    LabeledContent {
+                        Text(model.entitled ? "Pro" : "Free")
+                    } label: {
+                        Label("Status", systemImage: "checkmark.seal.fill")
+                    }
                     if !model.entitled {
                         Button("See Pro plans", systemImage: "sparkles") { showsPaywall = true }
                     }
@@ -66,19 +72,25 @@ struct SettingsView: View {
                         Label(store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
                     }
                     .disabled(store.isWorking)
-                    Button("Manage subscription", systemImage: "creditcard") { showsManage = true }
+                    Button("Manage subscription", systemImage: "creditcard.fill") { showsManage = true }
                 }
 
                 Section("About") {
-                    Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
-                    Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
-                    Button("Rate the app", systemImage: "star") { requestReview() }
-                    Button("Contact us", systemImage: "envelope") { openURL(contactURL) }
-                    LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
+                    Button("Terms of use", systemImage: "doc.text.fill") { openURL(AppConfig.termsURL) }
+                    Button("Privacy policy", systemImage: "hand.raised.fill") { openURL(AppConfig.privacyURL) }
+                    Button("Rate the app", systemImage: "star.fill") { requestReview() }
+                    Button("Contact us", systemImage: "envelope.fill") { openURL(contactURL) }
+                    LabeledContent {
+                        Text("\(AppConfig.version) (\(AppConfig.build))")
+                    } label: {
+                        Label("Version", systemImage: "info")
+                    }
                 }
 
                 Section {
                     Button("Delete my data", systemImage: "trash", role: .destructive) { confirmsDelete = true }
+                        .labelStyle(SettingsIconLabelStyle(fill: Theme.danger.opacity(0.14), glyph: Theme.danger))
+                        .foregroundStyle(Theme.danger)
                 } footer: {
                     Text("Journals, pages and photos are stored only on this phone. Nothing is uploaded.")
                 }
@@ -92,9 +104,11 @@ struct SettingsView: View {
                     Button("Reset app", systemImage: "arrow.counterclockwise", role: .destructive) {
                         confirmsReset = true
                     }
+                    .labelStyle(SettingsIconLabelStyle(fill: Theme.danger.opacity(0.14), glyph: Theme.danger))
                 }
                 #endif
             }
+            .labelStyle(SettingsIconLabelStyle())
             .foregroundStyle(Theme.ink)
             .scrollContentBackground(.hidden)
             .background(Theme.background)
