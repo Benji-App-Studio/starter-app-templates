@@ -39,6 +39,7 @@
 		411C1B1970C876F224E29504 /* Reminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B636BBAC79B443C93F099D60 /* Reminder.swift */; };
 		41AA9523D0D10C336E6A26AB /* DataWipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = A31AE78CC7FAE6B956463A6A /* DataWipe.swift */; };
 		4479C0DA7A0E3F7919FB40F3 /* BreathFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4510829070B3624E257E7CF4 /* BreathFrame.swift */; };
+		44D39CDCFEF2CB5D84359268 /* OrbArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C0E0E36BC5266D88FEBCBB2 /* OrbArt.swift */; };
 		455179171E1F133758810E71 /* SessionAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82BE508F09CF558F53A9764E /* SessionAudio.swift */; };
 		467CE31C247AC299192F135E /* MindfulMinutes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F7959000DF46711594AEC03 /* MindfulMinutes.swift */; };
 		46AC646F52B8926F4ABF85F6 /* PaywallStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A46CF489B6A1296FB12A2933 /* PaywallStyle.swift */; };
@@ -174,6 +175,7 @@
 		3ACC2C8C798E3184138A148A /* OnboardingStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingStep.swift; sourceTree = "<group>"; };
 		3B32B39D88C3D32F3F509E0A /* PlayerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerModel.swift; sourceTree = "<group>"; };
 		3B5FC22B64DA59DA52C1EF27 /* PressStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressStyle.swift; sourceTree = "<group>"; };
+		3C0E0E36BC5266D88FEBCBB2 /* OrbArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrbArt.swift; sourceTree = "<group>"; };
 		3E1589FE5BA09E9699A3DC49 /* SessionPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionPlan.swift; sourceTree = "<group>"; };
 		3F7959000DF46711594AEC03 /* MindfulMinutes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MindfulMinutes.swift; sourceTree = "<group>"; };
 		44DA895E1924FF4B9CB83F95 /* cue-inhale.m4a */ = {isa = PBXFileReference; path = "cue-inhale.m4a"; sourceTree = "<group>"; };
@@ -467,6 +469,7 @@
 				271603EDD78AC8EBB4999DD6 /* FlowLayout.swift */,
 				B6A330C13E5315ABD64A7E2B /* HoldButton.swift */,
 				7F3DDDB72D67002C2C1CCDB6 /* IconImage.swift */,
+				3C0E0E36BC5266D88FEBCBB2 /* OrbArt.swift */,
 				A1581644B4DB3565809ECD20 /* RayBurst.swift */,
 			);
 			path = Shared;
@@ -729,6 +732,7 @@
 				F3104748552B9C060910A087 /* NotifyStep.swift in Sources */,
 				9D72E3B731EAB0F85C6A63FD /* OnboardingStep.swift in Sources */,
 				AAD3DCE1B7CD0101C7E39471 /* OnboardingView.swift in Sources */,
+				44D39CDCFEF2CB5D84359268 /* OrbArt.swift in Sources */,
 				DA43B47D99CFAAB9065ED167 /* PageBackground.swift in Sources */,
 				884589BB4AAB1EFA090D5303 /* PatternBadge.swift in Sources */,
 				F860CF9FCF0E03306C94EC9A /* PaywallConfig.swift in Sources */,

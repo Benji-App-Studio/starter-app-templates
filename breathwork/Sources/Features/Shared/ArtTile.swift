@@ -14,7 +14,7 @@ struct ArtTile: View {
     var body: some View {
         Button(action: action) {
             ZStack(alignment: .bottomLeading) {
-                Image(category.art)
+                Image(decorative: category.art)
                     .resizable()
                     .scaledToFill()
                     .frame(height: height)

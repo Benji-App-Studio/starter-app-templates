@@ -9,7 +9,7 @@ struct ExerciseRow: View {
         HStack(spacing: 0) {
             Button(action: action) {
                 HStack(spacing: Theme.Spacing.sm) {
-                    Image(exercise.category.art)
+                    Image(decorative: exercise.category.art)
                         .resizable()
                         .scaledToFill()
                         .frame(width: 56, height: 56)

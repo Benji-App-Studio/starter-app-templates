@@ -30,11 +30,11 @@ final class SessionAudio {
 
     func phaseStarted(_ kind: PhaseKind, tone: Tone, voice: Bool) {
         switch tone {
-        case .glide:
+        case .chime:
             switch kind {
-            case .inhale: play("cue-inhale")
-            case .exhale: play("cue-exhale")
-            case .hold, .rest: play("cue-hold", volume: 0.5)
+            case .inhale: play("cue-inhale", volume: 0.5)
+            case .exhale: play("cue-exhale", volume: 0.5)
+            case .hold, .rest: play("cue-hold", volume: 0.3)
             }
         case .bell:
             play("cue-hold", volume: kind == .inhale || kind == .exhale ? 0.8 : 0.45)

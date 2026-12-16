@@ -6,7 +6,7 @@ struct IconImage: View {
     var size: CGFloat = Theme.Size.icon
 
     var body: some View {
-        Image(name)
+        Image(decorative: name)
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)

@@ -16,7 +16,7 @@ struct BreathTestPanel: View {
         VStack(spacing: Theme.Spacing.xl) {
             switch stage {
             case .intro:
-                IconImage(name: "icon-lungs", size: 112)
+                IconImage(name: "icon-lungs", size: 88)
                 StepText(emphasis: "A quick breath test",
                          detail: "It times one slow breath out. Sit comfortably. It takes about half a minute.")
                 if let onSkip {

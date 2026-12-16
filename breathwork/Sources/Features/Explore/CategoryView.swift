@@ -9,7 +9,7 @@ struct CategoryView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                Image(category.art)
+                Image(decorative: category.art)
                     .resizable()
                     .scaledToFill()
                     .frame(height: 200)

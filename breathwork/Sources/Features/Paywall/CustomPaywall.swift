@@ -27,17 +27,13 @@ struct CustomPaywall: View {
         ZStack {
             DuskBackground()
             ScrollView {
-                VStack(spacing: Theme.Spacing.lg) {
+                VStack(spacing: Theme.Spacing.md) {
                     ZStack {
                         RayBurst(color: Theme.Dusk.peach)
-                        Image("art-orb")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 150, height: 150)
-                            .blendMode(.screen)
+                        OrbArt(size: 116)
                     }
-                    .frame(width: 180, height: 180)
-                    .padding(.bottom, -Theme.Spacing.md)
+                    .frame(width: 136, height: 136)
+                    .padding(.bottom, -Theme.Spacing.sm)
                     .accessibilityHidden(true)
                     VStack(spacing: Theme.Spacing.sm) {
                         VStack(spacing: 0) {
@@ -80,10 +76,10 @@ struct CustomPaywall: View {
     }
 
     private var benefits: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             ForEach(PaywallConfig.benefits) { benefit in
                 HStack(spacing: Theme.Spacing.sm) {
-                    IconImage(name: benefit.icon, size: 36)
+                    IconImage(name: benefit.icon, size: 32)
                     Text(benefit.text)
                         .font(Theme.Typeface.callout.weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
@@ -121,7 +117,7 @@ struct CustomPaywall: View {
     }
 
     @ViewBuilder private var plans: some View {
-        let layout = VStackLayout(spacing: Theme.Spacing.lg)
+        let layout = VStackLayout(spacing: Theme.Spacing.md)
         Group {
             if store.plans.isEmpty && store.plansFailed && !store.isLoadingPlans {
                 PlansUnavailable { Task { await store.loadPlans() } }

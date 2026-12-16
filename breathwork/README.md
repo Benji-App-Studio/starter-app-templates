@@ -16,7 +16,7 @@ small glass icons cut out with no background, and the app icon).
 
 - **Exercises** are data in `Sources/Catalog/` (12 exercises, 4 routines). Nothing is streamed.
 - **Audio cues** ship in the app. They are synthesized by `scripts/make-audio.py` (Python standard library
-  plus `afconvert`): inhale and exhale glides, a hold chime, a finish bell, a tick and two soft soundscape
+  plus `afconvert`): soft inhale and exhale chimes, a hold chime, a finish bell, a tick and two soft soundscape
   loops. The spoken cue ("Breathe in", "Hold", "Breathe out") uses the on-device `AVSpeechSynthesizer`.
 - **Reminders** are local notifications, one per reminder, repeating on the weekdays you pick.
 - **Apple Health** is optional and off by default. Turning it on in Profile asks for permission then, and

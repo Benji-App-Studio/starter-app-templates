@@ -13,7 +13,7 @@ struct NotifyStep: View {
             StepText(lead: "We will help you", emphasis: "stay consistent",
                      detail: "One gentle reminder at the time you picked. Change or turn it off any time.")
             HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-                Image("art-orb")
+                Image(decorative: "art-orb")
                     .resizable()
                     .scaledToFill()
                     .frame(width: 40, height: 40)
