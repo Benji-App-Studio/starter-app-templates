@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 struct HomeView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
     @Environment(\.modelContext) private var context
@@ -66,24 +67,35 @@ struct HomeView: View {
                     }
                 }
 
-                Section {
-                    Button {
-                        sheet = .create(nil)
-                    } label: {
-                        Label("Create new deck or add from Library", systemImage: "plus")
-                            .font(Theme.Typeface.callout.weight(.semibold))
-                            .foregroundStyle(Theme.accent)
-                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tap)
+                if !isEmpty {
+                    Section {
+                        createPrompt(font: Theme.Typeface.callout.weight(.medium))
+                            .frame(minHeight: 64)
                     }
+                    .listRowBackground(Color.clear)
+                } else if typeSize.isAccessibilitySize {
+                    // At large text sizes the banner reaches the middle of the screen, so the prompt follows it in the list.
+                    Section {
+                        createPrompt(font: Theme.Typeface.title)
+                            .padding(.vertical, Theme.Spacing.md)
+                    }
+                    .listRowBackground(Color.clear)
                 }
-                .listRowBackground(Theme.accentSoft)
 
                 Color.clear.frame(height: 72).listRowBackground(Color.clear)
+            }
+            .overlay {
+                // An empty home puts the one thing to do in the middle of the screen.
+                if isEmpty && !typeSize.isAccessibilitySize {
+                    createPrompt(font: Theme.Typeface.title)
+                        .padding(.horizontal, Theme.Spacing.section)
+                }
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
             .background(Theme.background)
             .navigationTitle("Home")
+            .navigationBarTitleDisplayMode(.inline)
             .environment(\.editMode, $editMode)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -101,13 +113,14 @@ struct HomeView: View {
                 Button { sheet = .create(nil) } label: {
                     Label("Create", systemImage: "plus")
                         .labelStyle(.iconOnly)
-                        .font(.title2.weight(.semibold))
+                        .font(.title2.weight(.medium))
                         .foregroundStyle(Theme.onAccent)
-                        .frame(width: 60, height: 60)
+                        .frame(width: 56, height: 56)
                         .background(Theme.accent, in: .circle)
+                        .overlay { Circle().strokeBorder(.white.opacity(0.25), lineWidth: 1) }
                         .contentShape(.rect)
                 }
-                    .shadow(color: Theme.accent.opacity(0.35), radius: 12, y: 6)
+                    .shadow(color: Theme.accent.opacity(0.3), radius: 10, y: 5)
                     .buttonStyle(PressStyle())
                     .padding(Theme.Spacing.gutter)
             }
@@ -142,6 +155,24 @@ struct HomeView: View {
             .noticeAlert($notice)
             .haptic(.impact(weight: .light), trigger: editMode.isEditing)
         }
+    }
+
+    /// "Create new deck, or add one from the Library", with the key words in ink and the rest quieter.
+    private func createPrompt(font: Font) -> some View {
+        Button {
+            sheet = .create(nil)
+        } label: {
+            VStack(spacing: 2) {
+                Text("\(Text("\(Image(systemName: "plus.circle")) Create new").foregroundStyle(Theme.ink)) \(Text("deck").foregroundStyle(Theme.muted))")
+                Text("\(Text("or add one from the").foregroundStyle(Theme.muted)) \(Text("\(Image(systemName: "books.vertical")) Library").foregroundStyle(Theme.ink))")
+            }
+            .font(font)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Create new deck, or add one from the Library")
     }
 
     private func newDeck(in folder: Folder?) {

@@ -29,6 +29,8 @@ struct LibraryDeckTile: View {
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
                 .lineLimit(2, reservesSpace: true)
+                // Long single words ("essentials") shrink a little at the largest text sizes instead of truncating.
+                .minimumScaleFactor(0.7)
                 .multilineTextAlignment(.leading)
             Text("\(deck.cards.count) cards")
                 .font(Theme.Typeface.caption)

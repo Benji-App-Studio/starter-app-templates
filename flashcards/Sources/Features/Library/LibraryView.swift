@@ -9,6 +9,8 @@ struct LibraryView: View {
     @State private var preview: StarterDeck?
     @State private var toast: ToastMessage?
     @State private var lastAdded: Deck?
+    /// Carousel tiles widen with large text so deck titles wrap between words, not inside them.
+    @ScaledMetric(relativeTo: .headline) private var tileWidth: CGFloat = 160
 
     private var addedIDs: Set<String> { Set(decks.compactMap(\.libraryID)) }
 
@@ -96,25 +98,40 @@ struct LibraryView: View {
 
     private func carousel(_ section: LibraryCategory) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            HStack {
-                Text(section.rawValue).font(Theme.Typeface.title).foregroundStyle(Theme.ink)
-                Spacer()
-                Button { category = section } label: {
-                    Text("See all")
-                        .font(Theme.Typeface.callout.weight(.semibold))
-                        .foregroundStyle(Theme.accent)
-                        .frame(minHeight: Theme.Size.tap)
-                        .contentShape(.rect)
+            // "See all" moves under the title when both don't fit on one line at large text sizes.
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    sectionTitle(section)
+                    Spacer()
+                    seeAll(section)
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    sectionTitle(section)
+                    seeAll(section)
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             ScrollView(.horizontal) {
                 HStack(spacing: Theme.Spacing.sm) {
-                    ForEach(StarterDecks.all.filter { $0.category == section }) { tile($0).frame(width: 160) }
+                    ForEach(StarterDecks.all.filter { $0.category == section }) { tile($0).frame(width: min(tileWidth, 260)) }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
             }
             .scrollIndicators(.hidden)
+        }
+    }
+
+    private func sectionTitle(_ section: LibraryCategory) -> some View {
+        Text(section.rawValue).font(Theme.Typeface.title).foregroundStyle(Theme.ink)
+    }
+
+    private func seeAll(_ section: LibraryCategory) -> some View {
+        Button { category = section } label: {
+            Text("See all")
+                .font(Theme.Typeface.callout.weight(.semibold))
+                .foregroundStyle(Theme.accent)
+                .frame(minHeight: Theme.Size.tap)
+                .contentShape(.rect)
         }
     }
 

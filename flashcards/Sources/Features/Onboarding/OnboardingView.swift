@@ -34,14 +34,14 @@ struct OnboardingView: View {
         case .splash: SplashStep(next: next)
         case .welcome: WelcomeStep(next: next)
         case .goal:
-            ChoiceStep(id: "goal", title: "What brings you here?", message: "We'll suggest decks that fit.",
+            ChoiceStep(id: "goal", title: "What's your goal?",
                        options: OnboardingConfig.goals, next: next)
         case .languages: LanguagesStep(next: next)
         case .level:
-            ChoiceStep(id: "level", title: "What's your level?", message: "So the first cards aren't too easy or too hard.",
+            ChoiceStep(id: "level", title: "What's your level?",
                        options: OnboardingConfig.levels, next: next)
         case .focus:
-            ChoiceStep(id: "focus", title: "What do you want to focus on?", message: "You can mix both any time.",
+            ChoiceStep(id: "focus", title: "What's your focus?",
                        options: OnboardingConfig.focus, next: next)
         case .help: HelpStep(next: next)
         case .makeCard: MakeCardStep(next: next)

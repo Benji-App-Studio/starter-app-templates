@@ -7,43 +7,23 @@ struct NotifyStep: View {
     @State private var asking = false
 
     var body: some View {
-        OnboardingPage(title: "A nudge when cards are due",
-                       message: "One reminder a day at a time you choose. Change or turn it off in Settings.") {
-            EmptyView()
-        } content: {
-            VStack(spacing: Theme.Spacing.md) {
-                HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-                    Image("art-bell")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 40, height: 40)
-                    VStack(alignment: .leading, spacing: 2) {
-                        HStack {
-                            Text(AppConfig.name.uppercased()).font(Theme.Typeface.micro).foregroundStyle(Theme.secondary)
-                            Spacer()
-                            Text("now").font(Theme.Typeface.micro).foregroundStyle(Theme.muted)
-                        }
-                        Text("Cards are waiting").font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
-                        Text("A few minutes now keeps them fresh for weeks.").font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
-                    }
-                }
-                .padding(Theme.Spacing.md)
-                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
-                .shadow(color: .black.opacity(0.08), radius: 16, y: 6)
-                .accessibilityElement(children: .combine)
-
-                HStack {
-                    Spacer()
-                    Text("👆").font(.system(size: 44)).accessibilityHidden(true)
-                    Spacer()
-                }
-                Text("Tap Allow on the next screen.")
+        VStack(spacing: Theme.Spacing.md) {
+            CenteredScroll(spacing: Theme.Spacing.lg) {
+                Text("Stay on track with a daily reminder")
+                    .font(Theme.Typeface.display)
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                Text("💡 One nudge a day, at a time you choose, only when cards are due.")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
-                    .frame(maxWidth: .infinity)
+                    .multilineTextAlignment(.center)
+                NotificationMock()
+                Text("You can change the time or turn it off in Settings.")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .multilineTextAlignment(.center)
             }
-        } footer: {
-            VStack(spacing: Theme.Spacing.xs) {
+            VStack(spacing: Theme.Spacing.xxs) {
                 PrimaryButton(title: "Continue", isLoading: asking, action: ask)
                 Button { next() } label: {
                     Text("Not now")
@@ -53,7 +33,9 @@ struct NotifyStep: View {
                         .contentShape(.rect)
                 }
             }
+            .padding(.horizontal, Theme.Spacing.gutter)
         }
+        .padding(.bottom, Theme.Spacing.xs)
     }
 
     private func ask() {

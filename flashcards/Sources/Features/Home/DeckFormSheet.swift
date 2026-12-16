@@ -15,37 +15,47 @@ struct DeckFormSheet: View {
     private var trimmed: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     var body: some View {
-        NavigationStack {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+            SheetHeader(title: deck == nil ? "New deck" : "Rename deck") { dismiss() }
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    TextField("Deck name", text: $name)
-                        .font(Theme.Typeface.title)
-                        .focused($focused)
-                        .submitLabel(.done)
-                        .onSubmit(save)
-                        .padding(Theme.Spacing.md)
-                        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-                    SectionLabel(text: "Icon")
-                    EmojiPicker(selection: $emoji)
+                    if deck == nil {
+                        Text("\(Text("Create your own deck.").foregroundStyle(Theme.ink)) Cards you write yourself are the ones you remember best.")
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.secondary)
+                    }
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        FieldLabel(text: "Deck name")
+                        TextField("Deck name", text: $name)
+                            .font(Theme.Typeface.body)
+                            .focused($focused)
+                            .submitLabel(.done)
+                            .onSubmit(save)
+                            .padding(.horizontal, Theme.Spacing.md)
+                            .frame(minHeight: 52)
+                            .background(Theme.field, in: .rect(cornerRadius: Theme.Radius.control))
+                    }
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        FieldLabel(text: "Icon")
+                        EmojiPicker(selection: $emoji)
+                    }
                 }
-                .padding(Theme.Spacing.gutter)
             }
-            .background(Theme.background)
-            .navigationTitle(deck == nil ? "New deck" : "Rename deck")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(deck == nil ? "Create" : "Save", action: save).disabled(trimmed.isEmpty)
-                }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollDismissesKeyboard(.interactively)
+            PrimaryButton(title: deck == nil ? "Create deck" : "Save", isEnabled: !trimmed.isEmpty, action: save)
+                .padding(.bottom, Theme.Spacing.xs)
+        }
+        .padding(.horizontal, Theme.Spacing.md)
+        .padding(.top, Theme.Spacing.xs)
+        .background(Theme.surface)
+        .presentationCornerRadius(Theme.Radius.tray)
+        .onAppear {
+            if let deck {
+                name = deck.name
+                emoji = deck.emoji
             }
-            .onAppear {
-                if let deck {
-                    name = deck.name
-                    emoji = deck.emoji
-                }
-                focused = true
-            }
+            focused = true
         }
     }
 

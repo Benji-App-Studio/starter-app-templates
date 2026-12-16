@@ -6,21 +6,23 @@ struct CurveStep: View {
     private let gaps = Scheduler.perfectRun(.general, reviews: 5)
 
     var body: some View {
-        OnboardingPage(title: "Five reviews, months of memory",
-                       message: "Each time you get a card right, it waits longer before coming back.") {
-            EmptyView()
-        } content: {
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+        VStack(spacing: Theme.Spacing.md) {
+            CenteredScroll(spacing: Theme.Spacing.xl) {
+                Spacer(minLength: 0)
+                Text("\(AppConfig.name) times every review, so cards stick for months")
+                    .font(Theme.Typeface.display)
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
                 RepetitionHops(labels: gaps.map { Scheduler.shortLabel($0 * 86_400) })
-                    .frame(height: 150)
-                    .padding(Theme.Spacing.md)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
-                Text("Gaps from the General preset after each \"Got it\": \(gaps.map { Scheduler.shortLabel($0 * 86_400) }.formatted()).")
+                    .frame(height: 140)
+                Text("Gaps after each \"Got it\" in the General preset.")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
+                Spacer(minLength: 0)
             }
-        } footer: {
             PrimaryButton(title: "Continue", action: next)
+                .padding(.horizontal, Theme.Spacing.gutter)
         }
+        .padding(.bottom, Theme.Spacing.md)
     }
 }

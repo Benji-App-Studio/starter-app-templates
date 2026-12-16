@@ -20,33 +20,38 @@ struct AlgorithmList: View {
                         onPick()
                     }
                 } label: {
-                    HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-                        Image(systemName: algorithm.symbol)
-                            .font(.body.weight(.semibold))
-                            .foregroundStyle(Theme.accent)
-                            .frame(width: 36, height: 36)
-                            .background(Theme.accentSoft, in: .rect(cornerRadius: 10))
-                        VStack(alignment: .leading, spacing: 2) {
-                            HStack(spacing: Theme.Spacing.xs) {
-                                Text(algorithm.title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
-                                if locked { ProBadge() }
-                            }
-                            Text(algorithm.summary)
-                                .font(Theme.Typeface.caption)
-                                .foregroundStyle(Theme.secondary)
+                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                        HStack(alignment: .center, spacing: Theme.Spacing.sm) {
+                            Image(systemName: algorithm.symbol)
+                                .font(.title3.weight(.semibold))
+                                .foregroundStyle(Theme.accent)
+                                .frame(width: 40, height: 40)
+                                .background(Theme.accentSoft, in: .rect(cornerRadius: 12))
+                                .accessibilityHidden(true)
+                            Text(algorithm.title)
+                                .font(Theme.Typeface.title)
+                                .foregroundStyle(Theme.ink)
                                 .multilineTextAlignment(.leading)
+                            if locked { ProBadge() }
+                            Spacer(minLength: 0)
+                            Image(systemName: isSelected ? "checkmark.square.fill" : "square")
+                                .font(.title3)
+                                .foregroundStyle(isSelected ? Theme.accent : Theme.hairline)
+                                .contentTransition(.symbolEffect(.replace))
+                                .accessibilityHidden(true)
                         }
-                        Spacer(minLength: 0)
-                        Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                            .font(.title3)
-                            .foregroundStyle(isSelected ? Theme.accent : Theme.muted)
-                            .contentTransition(.symbolEffect(.replace))
+                        Text(algorithm.summary)
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.secondary)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(Theme.Spacing.md)
-                    .background(isSelected ? Theme.accentSoft : Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(isSelected ? Theme.field : Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
                     .overlay {
-                        RoundedRectangle(cornerRadius: Theme.Radius.control)
-                            .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? 2 : 1)
+                        RoundedRectangle(cornerRadius: Theme.Radius.card)
+                            .strokeBorder(isSelected ? Theme.accent.opacity(0.6) : Theme.hairline, lineWidth: isSelected ? 1.5 : 1)
                     }
                 }
                 .buttonStyle(PressStyle())

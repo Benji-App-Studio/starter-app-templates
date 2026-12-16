@@ -8,6 +8,8 @@ struct CustomPaywall: View {
     let onClose: () -> Void
     @State private var selected = PaywallConfig.defaultPlan
     @State private var notice: Notice?
+    /// The benefit icon column grows with the text so the titles keep one edge.
+    @ScaledMetric(relativeTo: .title3) private var benefitIcon: CGFloat = 28
 
     private var selectedPlan: Plan? { store.plans.first { $0.id == selected } }
 
@@ -28,37 +30,44 @@ struct CustomPaywall: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.md) {
-                VStack(spacing: Theme.Spacing.xs) {
+                HStack(spacing: Theme.Spacing.xs) {
                     Image("art-mark")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 72, height: 72)
+                        .frame(width: 44, height: 44)
                         .accessibilityHidden(true)
-                    Text("\(AppConfig.name) \(PaywallConfig.headline)")
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
+                    Text("\(Text(AppConfig.name).foregroundStyle(Theme.ink)) \(Text(PaywallConfig.headline).foregroundStyle(Theme.accent).italic())")
+                        .font(.system(.title, design: .rounded, weight: .bold))
                         .multilineTextAlignment(.center)
                 }
+                .padding(.top, Theme.Spacing.xs)
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
 
-                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     ForEach(PaywallConfig.benefits) { benefit in
-                        HStack(spacing: Theme.Spacing.sm) {
+                        HStack(alignment: .top, spacing: Theme.Spacing.sm) {
                             Image(systemName: benefit.symbol)
-                                .font(.subheadline.weight(.semibold))
+                                .font(.title3)
                                 .foregroundStyle(Theme.accent)
-                                .frame(width: 32, height: 32)
-                                .background(Theme.accentSoft, in: .rect(cornerRadius: 8))
+                                .frame(width: benefitIcon)
                                 .accessibilityHidden(true)
-                            Text(benefit.title)
-                                .font(Theme.Typeface.headline)
-                                .foregroundStyle(Theme.ink)
-                                .accessibilityHint(benefit.detail)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(benefit.title)
+                                    .font(Theme.Typeface.callout.weight(.semibold))
+                                    .foregroundStyle(Theme.ink)
+                                Text(benefit.detail)
+                                    .font(Theme.Typeface.caption)
+                                    .foregroundStyle(Theme.secondary)
+                            }
                         }
+                        .accessibilityElement(children: .combine)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, Theme.Spacing.xs)
 
-                VStack(spacing: Theme.Spacing.sm) {
+                VStack(spacing: Theme.Spacing.xxs) {
                     if store.plans.isEmpty && store.plansFailed && !store.isLoadingPlans {
                         PlansUnavailable { Task { await store.loadPlans() } }
                     } else if store.plans.isEmpty {
@@ -84,7 +93,7 @@ struct CustomPaywall: View {
             .padding(.bottom, Theme.Spacing.xl)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .background(Theme.background)
+        .background(Theme.surface)
         .safeAreaInset(edge: .top) {
             HStack {
                 Button { onClose() } label: {
@@ -105,11 +114,11 @@ struct CustomPaywall: View {
                 }
                     .disabled(store.isWorking)
             }
-            .padding(.horizontal, Theme.Spacing.sm)
-            .background(Theme.background)
+            .padding(.horizontal, Theme.Spacing.xs)
+            .background(Theme.surface)
         }
         .safeAreaInset(edge: .bottom) {
-            VStack(spacing: Theme.Spacing.sm) {
+            VStack(spacing: Theme.Spacing.xxs) {
                 PrimaryButton(title: ctaTitle, isLoading: store.isWorking, isEnabled: selectedPlan != nil) {
                     Task {
                         if let message = await store.purchase(selected) {
@@ -117,28 +126,41 @@ struct CustomPaywall: View {
                         }
                     }
                 }
-                HStack(spacing: Theme.Spacing.md) {
-                    Text(PaywallConfig.footnote)
-                        .foregroundStyle(Theme.muted)
-                    Button { openURL(AppConfig.termsURL) } label: {
-                        Text("Terms")
-                            .frame(minHeight: Theme.Size.tap)
-                            .contentShape(.rect)
-                    }
-                    Button { openURL(AppConfig.privacyURL) } label: {
-                        Text("Privacy")
-                            .frame(minHeight: Theme.Size.tap)
-                            .contentShape(.rect)
-                    }
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Theme.Spacing.md) { footnote; legalLinks }
+                    VStack(spacing: 0) { footnote; legalLinks }
                 }
+                .multilineTextAlignment(.center)
                 .font(Theme.Typeface.caption.weight(.medium))
                 .foregroundStyle(Theme.secondary)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.sm)
-            .background(Theme.background)
+            .background(Theme.surface)
+            // Pinned over the benefits and plans: past this size it would cover most of the screen.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         }
         .noticeAlert($notice)
         .sensoryFeedback(trigger: selected) { _, _ in model.hapticsOn ? .selection : nil }
+    }
+
+    private var footnote: some View {
+        Text(PaywallConfig.footnote)
+            .foregroundStyle(Theme.muted)
+    }
+
+    private var legalLinks: some View {
+        HStack(spacing: Theme.Spacing.md) {
+            Button { openURL(AppConfig.termsURL) } label: {
+                Text("Terms")
+                    .frame(minHeight: Theme.Size.tap)
+                    .contentShape(.rect)
+            }
+            Button { openURL(AppConfig.privacyURL) } label: {
+                Text("Privacy")
+                    .frame(minHeight: Theme.Size.tap)
+                    .contentShape(.rect)
+            }
+        }
     }
 }

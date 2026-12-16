@@ -56,44 +56,60 @@ struct StudyView: View {
     }
 
     private var studying: some View {
-        VStack(spacing: Theme.Spacing.md) {
+        VStack(spacing: 0) {
             topBar
-            ProgressView(value: session.progress)
-                .tint(Theme.success)
-                .animation(Motion.fill, value: session.progress)
-                .accessibilityLabel("Progress")
+                .padding(.horizontal, Theme.Spacing.xs)
+            progressLine
             if let card = session.current {
-                ScrollView {
-                    VStack(spacing: Theme.Spacing.md) {
-                        ZStack {
-                            Button { reveal() } label: {
-                                StudyCard(card: card, appearance: CardAppearance(deck: deck),
-                                          revealed: session.revealed) { speak(card) }
+                GeometryReader { proxy in
+                    ScrollView {
+                        VStack(spacing: Theme.Spacing.sm) {
+                            ZStack {
+                                Button { reveal() } label: {
+                                    StudyCard(card: card, appearance: CardAppearance(deck: deck),
+                                              revealed: session.revealed) { speak(card) }
+                                }
+                                .buttonStyle(.plain)
+                                .id(card.id)
+                                .transition(Motion.cardAdvance(reduceMotion: reduceMotion))
                             }
-                            .buttonStyle(.plain)
-                            .disabled(session.revealed)
-                            .id(card.id)
-                            .transition(Motion.cardAdvance(reduceMotion: reduceMotion))
+                            .frame(minHeight: typing ? 240 : proxy.size.height - Theme.Spacing.md)
+                            .accessibilityHint(session.revealed ? "" : "Shows the answer")
+                            if typing {
+                                TypeAnswerField(text: $typed, answer: card.back, revealed: session.revealed, onCheck: reveal)
+                            }
                         }
-                        .accessibilityHint(session.revealed ? "" : "Shows the answer")
-                        if typing {
-                            TypeAnswerField(text: $typed, answer: card.back, revealed: session.revealed, onCheck: reveal)
-                        }
+                        .padding(.vertical, Theme.Spacing.xs)
                     }
-                    .padding(.vertical, Theme.Spacing.xs)
+                    .scrollBounceBehavior(.basedOnSize)
+                    .scrollDismissesKeyboard(.interactively)
                 }
-                .scrollBounceBehavior(.basedOnSize)
-                .scrollDismissesKeyboard(.interactively)
+                .padding(.horizontal, Theme.Spacing.sm)
                 .animation(Motion.step, value: session.revealed)
                 .animation(Motion.flip, value: session.current?.id)
                 bottomBar
+                    .padding(.horizontal, Theme.Spacing.sm)
             }
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.bottom, Theme.Spacing.xs)
         .task(id: session.current?.id) {
             if deck.autoplay, let card = session.current { speaker.speak(card.front, language: deck.frontLanguage) }
         }
+    }
+
+    /// Edge to edge under the top bar, green as cards are learned.
+    private var progressLine: some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .leading) {
+                Rectangle().fill(Theme.success.opacity(0.18))
+                Rectangle().fill(Theme.success).frame(width: proxy.size.width * session.progress)
+            }
+        }
+        .frame(height: 3)
+        .animation(Motion.fill, value: session.progress)
+        .accessibilityElement()
+        .accessibilityLabel("Progress")
+        .accessibilityValue(Text(session.progress, format: .percent.precision(.fractionLength(0))))
     }
 
     private var topBar: some View {
@@ -101,26 +117,30 @@ struct StudyView: View {
             Button { endEarly() } label: {
                 Label("End session", systemImage: "xmark")
                     .labelStyle(.iconOnly)
-                    .font(.body.weight(.semibold))
+                    .font(.body.weight(.medium))
                     .frame(width: Theme.Size.tap, height: Theme.Size.tap)
                     .contentShape(.rect)
             }
             Spacer()
-            Text("\(session.learned.count)/\(session.total)")
-                .font(Theme.Typeface.headline)
+            Text("\(Text("\(session.learned.count)").foregroundStyle(Theme.ink))\(Text("/\(session.total)").foregroundStyle(Theme.muted))")
+                .font(Theme.Typeface.callout.weight(.medium))
                 .monospacedDigit()
                 .contentTransition(.numericText())
+                .padding(.horizontal, Theme.Spacing.sm)
+                .padding(.vertical, Theme.Spacing.xxs)
+                .background(Theme.field, in: .capsule)
                 .accessibilityLabel("\(session.learned.count) of \(session.total) cards done")
             Spacer()
             Menu {
                 if let card = session.current {
                     Button("Edit card", systemImage: "pencil") { editing = card }
-                    Button("Move card", systemImage: "arrow.right.doc.on.clipboard") { moving = card }
-                    Button("Freeze card", systemImage: "snowflake") { freeze(card) }
+                    Button("Move card", systemImage: "arrowshape.turn.up.right") { moving = card }
+                    Button("Freeze card", systemImage: "pause") { freeze(card) }
                 }
             } label: {
                 Image(systemName: "ellipsis")
                     .font(.body.weight(.semibold))
+                    .rotationEffect(.degrees(90))
                     .frame(width: Theme.Size.tap, height: Theme.Size.tap)
                     .contentShape(.rect)
             }
@@ -147,18 +167,14 @@ struct StudyView: View {
                             .frame(width: Theme.Size.tap, height: Theme.Size.tap)
                             .contentShape(.rect)
                     }
-                    Spacer()
                     Button { reveal() } label: {
-                        Text("Show answer")
+                        Text("Tap to show answer")
                             .font(Theme.Typeface.headline)
-                            .foregroundStyle(Theme.onAccent)
-                            .padding(.horizontal, Theme.Spacing.xl)
-                            .frame(minHeight: Theme.Size.primaryButton)
-                            .background(Theme.accent, in: .capsule)
+                            .foregroundStyle(Theme.ink)
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tap)
                             .contentShape(.rect)
                     }
-                        .buttonStyle(PressStyle())
-                    Spacer()
+                    .buttonStyle(PressStyle())
                     Button { session.undo(in: context) } label: {
                         Label("Undo", systemImage: "arrow.uturn.backward")
                             .labelStyle(.iconOnly)
@@ -168,7 +184,8 @@ struct StudyView: View {
                         .disabled(!session.canUndo)
                 }
                 .font(.title3)
-                .foregroundStyle(Theme.accent)
+                .foregroundStyle(Theme.secondary)
+                .padding(.horizontal, Theme.Spacing.xs)
                 .transition(.opacity)
             }
         }

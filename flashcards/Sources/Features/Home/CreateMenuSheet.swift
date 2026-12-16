@@ -7,44 +7,33 @@ struct CreateMenuSheet: View {
     let onNewDeck: () -> Void
     let onNewFolder: () -> Void
     let onImport: () -> Void
+    /// Fits the header and rows at the default size and grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .body) private var rowsHeight: CGFloat = 66
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            Text("Create")
-                .font(Theme.Typeface.title)
-                .foregroundStyle(Theme.ink)
-                .padding(.bottom, Theme.Spacing.xs)
-            row("New deck", detail: "Start a set of cards", symbol: "rectangle.stack.badge.plus", action: onNewDeck)
-            if showsFolder {
-                row("New folder", detail: "Group decks by subject", symbol: "folder.badge.plus", action: onNewFolder)
+        VStack(spacing: Theme.Spacing.xs) {
+            SheetHeader(title: "Create") { dismiss() }
+                .padding(.bottom, Theme.Spacing.xxs)
+            ScrollView {
+                VStack(spacing: Theme.Spacing.xs) {
+                    SheetRow(title: "New deck", detail: "Start a set of cards", symbol: "rectangle.stack.badge.plus") { pick(onNewDeck) }
+                    if showsFolder {
+                        SheetRow(title: "New folder", detail: "Group decks by subject", symbol: "folder.badge.plus") { pick(onNewFolder) }
+                    }
+                    SheetRow(title: "Import cards", detail: "From a CSV file: front, back", symbol: "square.and.arrow.down") { pick(onImport) }
+                }
             }
-            row("Import cards", detail: "From a CSV file: front, back", symbol: "square.and.arrow.down", action: onImport)
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .padding(Theme.Spacing.gutter)
-        .presentationDetents([.height(showsFolder ? 330 : 260), .medium])
-        .presentationBackground(Theme.background)
+        .padding(.horizontal, Theme.Spacing.md)
+        .padding(.top, Theme.Spacing.xs)
+        .presentationDetents([.height(100 + rowsHeight * (showsFolder ? 3 : 2)), .large])
+        .presentationCornerRadius(Theme.Radius.tray)
+        .presentationBackground(Theme.surface)
     }
 
-    private func row(_ title: String, detail: String, symbol: String, action: @escaping () -> Void) -> some View {
-        Button {
-            dismiss()
-            action()
-        } label: {
-            HStack(spacing: Theme.Spacing.sm) {
-                Image(systemName: symbol)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
-                    .frame(width: 40, height: 40)
-                    .background(Theme.accentSoft, in: .rect(cornerRadius: 10))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
-                    Text(detail).font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
-                }
-                Spacer()
-            }
-            .padding(Theme.Spacing.sm)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-        }
-        .buttonStyle(PressStyle())
+    private func pick(_ action: () -> Void) {
+        dismiss()
+        action()
     }
 }

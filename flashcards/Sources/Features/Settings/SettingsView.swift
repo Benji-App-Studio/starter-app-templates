@@ -28,16 +28,37 @@ struct SettingsView: View {
                 }
 
                 Section("General") {
-                    Picker("Appearance", selection: $model.appearance) {
+                    Picker(selection: $model.appearance) {
                         ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                    } label: {
+                        Label("Appearance", systemImage: "circle.lefthalf.filled")
                     }
-                    Toggle("Haptic feedback", isOn: $model.hapticsOn)
-                    Toggle("Study reminders", isOn: $model.remindersOn)
+                    Toggle(isOn: $model.hapticsOn) {
+                        Label("Haptic feedback", systemImage: "iphone.radiowaves.left.and.right")
+                    }
+                    Toggle(isOn: $model.remindersOn) {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Study reminders")
+                                Text("One nudge a day when cards are due")
+                                    .font(Theme.Typeface.caption)
+                                    .foregroundStyle(Theme.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "bell")
+                        }
+                    }
                     if model.remindersOn {
-                        DatePicker("Reminder time", selection: $model.reminderTime, displayedComponents: .hourAndMinute)
+                        DatePicker(selection: $model.reminderTime, displayedComponents: .hourAndMinute) {
+                            Label("Reminder time", systemImage: "clock")
+                        }
                     }
                     Button { showsGoal = true } label: {
-                        LabeledContent("Daily goal", value: "\(model.dailyGoal) cards")
+                        LabeledContent {
+                            Text("\(model.dailyGoal) cards")
+                        } label: {
+                            Label("Daily goal", systemImage: "target")
+                        }
                     }
                 }
 
@@ -97,6 +118,7 @@ struct SettingsView: View {
             .scrollContentBackground(.hidden)
             .background(Theme.background)
             .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
             .manageSubscriptionsSheet(isPresented: $showsManage)
             .sheet(isPresented: $showsGoal) { DailyGoalSheet() }
             .noticeAlert($notice)

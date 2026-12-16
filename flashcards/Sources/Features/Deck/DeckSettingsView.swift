@@ -27,24 +27,36 @@ struct DeckSettingsView: View {
                             .background(Theme.background)
                             .navigationTitle("Learning algorithm")
                     } label: {
-                        LabeledContent("Algorithm", value: deck.algorithm.title)
+                        LabeledContent {
+                            Text(deck.algorithm.title).foregroundStyle(Theme.accent)
+                        } label: {
+                            Label("Algorithm", systemImage: "brain.head.profile")
+                        }
                     }
-                    Toggle("Shuffle cards", isOn: $deck.shuffle)
+                    Toggle(isOn: $deck.shuffle) { Label("Shuffle cards", systemImage: "shuffle") }
                 }
 
                 Section {
-                    Toggle("Speak whole card", isOn: $deck.speakWholeCard)
+                    Toggle(isOn: $deck.speakWholeCard) { Label("Speak whole card", systemImage: "speaker.wave.2") }
                     Toggle(isOn: $deck.autoplay) {
-                        HStack(spacing: Theme.Spacing.xs) {
-                            Text("Autoplay")
-                            if !model.entitled { ProBadge() }
+                        Label {
+                            HStack(spacing: Theme.Spacing.xs) {
+                                Text("Autoplay")
+                                if !model.entitled { ProBadge() }
+                            }
+                        } icon: {
+                            Image(systemName: "play.circle")
                         }
                     }
-                    Picker("Front language", selection: $deck.frontLanguage) {
+                    Picker(selection: $deck.frontLanguage) {
                         ForEach(SpeechLanguage.all) { Text($0.name).tag($0.id) }
+                    } label: {
+                        Label("Front language", systemImage: "rectangle.portrait")
                     }
-                    Picker("Back language", selection: $deck.backLanguage) {
+                    Picker(selection: $deck.backLanguage) {
                         ForEach(SpeechLanguage.all) { Text($0.name).tag($0.id) }
+                    } label: {
+                        Label("Back language", systemImage: "rectangle.portrait.on.rectangle.portrait")
                     }
                 } header: {
                     Text("Text-to-speech")
@@ -87,6 +99,7 @@ struct DeckSettingsView: View {
                     Button("Delete deck", systemImage: "trash", role: .destructive) { confirmsDelete = true }
                 }
             }
+            .tint(Theme.accent)
             .scrollContentBackground(.hidden)
             .background(Theme.background)
             .navigationTitle("Deck settings")
@@ -162,6 +175,7 @@ struct DeckSettingsView: View {
                             .frame(height: 44)
                             .overlay {
                                 Text("Aa").font(.headline).foregroundStyle(style.ink)
+                                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                             }
                             .overlay {
                                 RoundedRectangle(cornerRadius: 10)

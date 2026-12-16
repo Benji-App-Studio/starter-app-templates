@@ -8,7 +8,7 @@ struct FolderRow: View {
             DeckIcon(emoji: folder.emoji, art: nil)
             VStack(alignment: .leading, spacing: 2) {
                 Text(folder.name)
-                    .font(Theme.Typeface.headline)
+                    .font(Theme.Typeface.callout.weight(.medium))
                     .foregroundStyle(Theme.ink)
                 Text(folder.subtitle)
                     .font(Theme.Typeface.caption)
@@ -16,7 +16,7 @@ struct FolderRow: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(.vertical, Theme.Spacing.xxs)
+        .padding(.vertical, Theme.Spacing.xs)
         .accessibilityElement(children: .combine)
     }
 }

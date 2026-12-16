@@ -23,9 +23,9 @@ struct ToastView: View {
             }
         }
         .foregroundStyle(Theme.onInverse)
-        .padding(.horizontal, Theme.Spacing.md)
+        .padding(.horizontal, Theme.Spacing.lg)
         .frame(minHeight: 52)
-        .background(Theme.inverse, in: .rect(cornerRadius: Theme.Radius.control))
+        .background(Theme.inverse, in: .capsule)
         .shadow(color: .black.opacity(0.18), radius: 16, y: 6)
         .padding(.horizontal, Theme.Spacing.gutter)
         .accessibilityElement(children: .combine)

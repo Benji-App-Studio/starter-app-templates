@@ -8,35 +8,28 @@ struct StatStep: View {
     private var noun: String { model.answer("goal") == "languages" ? "words" : "terms" }
 
     var body: some View {
-        OnboardingPage(title: "Small steps add up",
-                       message: "Twenty new cards a day is about ten minutes. Here's where that pace gets you.") {
-            EmptyView()
-        } content: {
-            VStack(spacing: Theme.Spacing.sm) {
-                row(period: "1 week", count: 140)
-                row(period: "1 month", count: 600)
-                row(period: "3 months", count: 1_800)
+        VStack(spacing: Theme.Spacing.md) {
+            CenteredScroll(alignment: .leading, spacing: Theme.Spacing.lg) {
+                Spacer(minLength: 0)
+                Image("art-badge")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 64, height: 64)
+                    .accessibilityHidden(true)
+                StatementText(parts: [
+                    ("Twenty cards a day adds up to ", false),
+                    ("1,800 new \(noun)", true),
+                    (" in three months", false),
+                ])
+                Text("About ten minutes a day. Reviews keep each one from fading.")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                Spacer(minLength: 0)
             }
-            Text("New \(noun) met at 20 a day. Reviews keep them from fading.")
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.muted)
-        } footer: {
             PrimaryButton(title: "Continue", action: next)
+                .padding(.horizontal, Theme.Spacing.gutter)
         }
-    }
-
-    private func row(period: String, count: Int) -> some View {
-        HStack {
-            Text(period).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
-            Spacer()
-            Text("\(count.formatted()) \(noun)")
-                .font(Theme.Typeface.title)
-                .foregroundStyle(Theme.accent)
-                .monospacedDigit()
-        }
-        .padding(.horizontal, Theme.Spacing.md)
-        .frame(minHeight: 64)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-        .accessibilityElement(children: .combine)
+        .padding(.bottom, Theme.Spacing.md)
+        .background { SoftGlow(size: 380).offset(y: -40) }
     }
 }
