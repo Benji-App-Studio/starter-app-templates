@@ -13,6 +13,16 @@ enum WorkoutGoalKind: String, CaseIterable, Identifiable {
         }
     }
 
+    var symbol: String {
+        switch self {
+        case .open: "infinity"
+        case .steps: "shoeprints.fill"
+        case .calories: "flame"
+        case .minutes: "clock"
+        case .distance: "arrow.right"
+        }
+    }
+
     var defaultValue: Double {
         switch self {
         case .open: 0

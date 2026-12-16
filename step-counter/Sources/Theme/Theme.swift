@@ -38,6 +38,12 @@ enum Theme {
         static let locked = Color(light: 0xD9D5CE, dark: 0x2C3040)
     }
 
+    /// The fixed paper and ink of the appearance swatches; they show a mode, so they never follow it.
+    enum Swatch {
+        static let paper = Color(light: 0xF6F4F0, dark: 0xF6F4F0)
+        static let ink = Color(light: 0x0E1018, dark: 0x0E1018)
+    }
+
     enum Spacing {
         static let xxs: CGFloat = 4
         static let xs: CGFloat = 8
@@ -93,6 +99,11 @@ enum Theme {
         /// Tall choice rows in onboarding, and body-field rows.
         static let choiceRow: CGFloat = 60
         static let fieldRow: CGFloat = 52
+        /// An inline wheel picker under a body or date row.
+        static let wheel: CGFloat = 180
+        /// One half of a kg | lb unit pill.
+        static let unitPill: CGFloat = 34
+        static let unitPillHeight: CGFloat = 26
         static let banner: CGFloat = 36
         static let avatarLarge: CGFloat = 112
         /// Mascot sizes beyond hero and small.
@@ -116,6 +127,16 @@ enum Theme {
         static let liveMap: CGFloat = 220
         static let paywallHero: CGFloat = 300
         static let planCard: CGFloat = 110
+        /// The suggested-goal row in onboarding.
+        static let goalRow: CGFloat = 76
+        /// The line sample in a chart legend.
+        static let legendKey: CGFloat = 16
+        /// The System / Light / Dark circles in Settings.
+        static let appearanceSwatch: CGFloat = 40
+        /// Where the "Tap Allow" hint sits from the screen center: under the Allow button of a system alert.
+        static let allowHintOffset = CGSize(width: 72, height: 268)
+        /// The check badge on the corner of a selected plan.
+        static let planBadge: CGFloat = 26
         static let weightSparkline = CGSize(width: 120, height: 44)
         /// The symbol on a challenge's hexagon.
         static let challengeGlyph: CGFloat = 36
@@ -134,6 +155,8 @@ enum Theme {
         static let hero = Font.system(size: 56, weight: .bold, design: .rounded)
         static let display = Font.system(.largeTitle, design: .rounded, weight: .bold)
         static let title = Font.system(.title2, design: .rounded, weight: .bold)
+        /// The paywall headline: big, but one line on a phone at the default size.
+        static let paywallTitle = Font.system(.title, design: .rounded, weight: .bold)
         static let title3 = Font.system(.title3, design: .rounded, weight: .semibold)
         static let headline = Font.system(.headline, design: .rounded)
         static let body = Font.system(.body)

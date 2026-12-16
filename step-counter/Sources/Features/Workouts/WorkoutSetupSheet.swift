@@ -8,7 +8,7 @@ struct WorkoutSetupSheet: View {
     let start: (WorkoutPlan) -> Void
     @State private var kind = WorkoutKind.walk
     @State private var goal = WorkoutGoalKind.open
-    @State private var value = WorkoutGoalKind.open.defaultValue
+    @State private var values = Dictionary(uniqueKeysWithValues: WorkoutGoalKind.allCases.map { ($0, $0.defaultValue) })
 
     var body: some View {
         NavigationStack {
@@ -23,20 +23,25 @@ struct WorkoutSetupSheet: View {
                         }
                     }
                     SectionHeader(title: "Goal")
-                    Picker("Goal", selection: $goal) {
-                        ForEach(WorkoutGoalKind.allCases) { Text($0.title).tag($0) }
+                    ChoiceRow(title: "Open goal", symbol: WorkoutGoalKind.open.symbol, isSelected: goal == .open) {
+                        goal = .open
                     }
-                    .pickerStyle(.segmented)
-                    if goal != .open {
-                        ValueStepper(value: formatted, unit: unit,
-                                     canDecrease: value > goal.range.lowerBound, canIncrease: value < goal.range.upperBound,
-                                     decrease: { change(-goal.increment) }, increase: { change(goal.increment) })
-                            .card()
-                            .transition(.opacity)
-                    } else {
-                        Text("No target. Walk as long as you like and stop when you're done.")
-                            .font(Theme.Typeface.callout)
-                            .foregroundStyle(Theme.secondary)
+                    Text("Or set a goal and watch its bar fill while you go.")
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    VStack(spacing: Theme.Spacing.xs) {
+                        ForEach(WorkoutGoalKind.allCases.filter { $0 != .open }) { option in
+                            let current = values[option] ?? option.defaultValue
+                            WorkoutGoalRow(symbol: option.symbol, title: option.title,
+                                           value: formatted(current, for: option),
+                                           isSelected: goal == option,
+                                           canDecrease: current > option.range.lowerBound,
+                                           canIncrease: current < option.range.upperBound,
+                                           select: { goal = option },
+                                           decrease: { change(option, by: -option.increment) },
+                                           increase: { change(option, by: option.increment) })
+                        }
                     }
                     if kind.tracksRoute {
                         Label("Your route is drawn with GPS while the workout runs.", systemImage: "location")
@@ -50,7 +55,7 @@ struct WorkoutSetupSheet: View {
             .background(Theme.background)
             .safeAreaInset(edge: .bottom) {
                 PrimaryButton(title: "Start") {
-                    start(WorkoutPlan(kind: kind, goal: goal, goalValue: value))
+                    start(WorkoutPlan(kind: kind, goal: goal, goalValue: values[goal] ?? goal.defaultValue))
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.xs)
@@ -63,30 +68,28 @@ struct WorkoutSetupSheet: View {
                     Button("Cancel") { dismiss() }
                 }
             }
-            .onChange(of: goal) { value = goal.defaultValue }
             .sensoryFeedback(.selection, trigger: kind)
             .sensoryFeedback(.selection, trigger: goal)
-            .sensoryFeedback(.selection, trigger: value)
+            .sensoryFeedback(.selection, trigger: values)
         }
     }
 
-    private var formatted: String {
-        goal == .distance ? value.formatted(.number.precision(.fractionLength(1))) : Int(value).formatted()
-    }
-
-    private var unit: String {
-        switch goal {
+    private func formatted(_ value: Double, for kind: WorkoutGoalKind) -> String {
+        switch kind {
         case .open: ""
-        case .steps: "steps"
-        case .calories: "kcal"
-        case .minutes: "minutes"
-        case .distance: profile.units.distanceSymbol
+        case .steps: "\(Int(value).formatted()) steps"
+        case .calories: "\(Int(value).formatted()) kcal"
+        case .minutes: "\(Int(value)) min"
+        case .distance: "\(value.formatted(.number.precision(.fractionLength(1)))) \(profile.units.distanceSymbol)"
         }
     }
 
-    private func change(_ delta: Double) {
+    /// A press on − or + also picks that goal.
+    private func change(_ kind: WorkoutGoalKind, by delta: Double) {
+        let current = values[kind] ?? kind.defaultValue
         withAnimation(Motion.quick) {
-            value = min(goal.range.upperBound, max(goal.range.lowerBound, value + delta))
+            values[kind] = min(kind.range.upperBound, max(kind.range.lowerBound, current + delta))
+            goal = kind
         }
     }
 }

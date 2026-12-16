@@ -21,40 +21,63 @@ struct StepGoalStep: View {
                     choice = .suggested
                     profile.stepGoal = suggested
                 } label: {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Label("Suggested for you", systemImage: "sparkles")
-                            .font(Theme.Typeface.micro)
-                            .foregroundStyle(Theme.accent)
-                        Text(suggested.formatted())
-                            .font(Theme.Typeface.display)
+                    HStack(spacing: Theme.Spacing.sm) {
+                        Text("\(suggested.formatted()) steps")
+                            .font(Theme.Typeface.title3)
                             .monospacedDigit()
                             .foregroundStyle(Theme.ink)
-                        Text("steps a day")
-                            .font(Theme.Typeface.callout)
-                            .foregroundStyle(Theme.secondary)
+                        Spacer(minLength: Theme.Spacing.xs)
+                        Label("Suggested", systemImage: "sparkles")
+                            .font(Theme.Typeface.micro)
+                            .foregroundStyle(Theme.mint)
+                            .padding(.horizontal, Theme.Spacing.xs)
+                            .padding(.vertical, Theme.Spacing.xxs)
+                            .background(Theme.mintSoft, in: .capsule)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(Theme.Spacing.lg)
+                    .padding(.horizontal, Theme.Spacing.lg)
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.goalRow)
                     .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
                     .overlay(selectionBorder(choice == .suggested))
+                    .contentShape(.rect)
                 }
                 .buttonStyle(PressStyle())
+                .accessibilityLabel("Suggested goal, \(suggested.formatted()) steps a day")
                 .accessibilityAddTraits(choice == .suggested ? .isSelected : [])
 
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                    Label("Custom goal", systemImage: "slider.horizontal.3")
-                        .font(Theme.Typeface.micro)
-                        .foregroundStyle(choice == .custom ? Theme.accent : Theme.secondary)
-                    ValueStepper(value: customGoal.formatted(), unit: "steps a day",
-                                 canDecrease: customGoal > range.lowerBound, canIncrease: customGoal < range.upperBound,
-                                 decrease: { setCustom(customGoal - stepSize) },
-                                 increase: { setCustom(customGoal + stepSize) })
+                    Button {
+                        choice = .custom
+                    } label: {
+                        HStack {
+                            Text("Custom goal")
+                                .font(Theme.Typeface.title3)
+                                .foregroundStyle(Theme.ink)
+                            Spacer(minLength: Theme.Spacing.xs)
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(choice == .custom ? Theme.accent : Theme.muted)
+                                .rotationEffect(.degrees(choice == .custom ? 90 : 0))
+                        }
+                        .frame(minHeight: Theme.Size.tap)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(choice == .custom ? .isSelected : [])
+                    if choice == .custom {
+                        ValueStepper(value: customGoal.formatted(), unit: "steps a day",
+                                     canDecrease: customGoal > range.lowerBound, canIncrease: customGoal < range.upperBound,
+                                     decrease: { setCustom(customGoal - stepSize) },
+                                     increase: { setCustom(customGoal + stepSize) })
+                            .padding(Theme.Spacing.md)
+                            .background(Theme.raised, in: .rect(cornerRadius: Theme.Radius.control))
+                            .transition(.opacity.combined(with: .move(edge: .top)))
+                    }
                 }
-                .padding(Theme.Spacing.lg)
+                .padding(.horizontal, Theme.Spacing.lg)
+                .padding(.vertical, Theme.Spacing.sm)
                 .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
                 .overlay(selectionBorder(choice == .custom))
-                .contentShape(.rect)
-                .onTapGesture { choice = .custom }
+                .clipShape(.rect(cornerRadius: Theme.Radius.card))
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.md)

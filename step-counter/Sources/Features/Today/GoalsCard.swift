@@ -3,6 +3,7 @@ import SwiftUI
 /// Progress on every goal that is turned on.
 struct GoalsCard: View {
     @Environment(Profile.self) private var profile
+    @Environment(\.dynamicTypeSize) private var typeSize
     let today: DayActivity?
     let edit: () -> Void
 
@@ -37,11 +38,15 @@ struct GoalsCard: View {
 
     private func row(_ metric: MetricKind, value: Double, goal: Double) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            HStack {
+            // At accessibility sizes the numbers go under the name, so neither breaks mid-word.
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+                : AnyLayout(HStackLayout())
+            layout {
                 Label(metric.title, systemImage: metric.symbol)
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.ink)
-                Spacer()
+                if !typeSize.isAccessibilitySize { Spacer() }
                 Text("\(metric.format(value)) / \(metric.format(goal)) \(metric.unit(profile))")
                     .font(Theme.Typeface.caption)
                     .monospacedDigit()

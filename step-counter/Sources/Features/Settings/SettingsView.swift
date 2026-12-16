@@ -37,18 +37,35 @@ struct SettingsView: View {
                                                   bottom: Theme.Spacing.xs, trailing: Theme.Spacing.md))
                 }
 
+                Section {
+                    Picker("Units", selection: $profile.units) {
+                        ForEach(UnitSystem.allCases) { Text($0.title).tag($0) }
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                } header: {
+                    Text("Units")
+                } footer: {
+                    Text(profile.units == .metric ? "Kilometers, kilograms and centimeters." : "Miles, pounds, feet and inches.")
+                }
+
                 Section("Body") {
-                    BodyFields()
+                    BodyFields(isCard: false)
                 }
 
                 Section("Goals") {
                     Button { showsGoals = true } label: {
                         LabeledContent("Daily goals", value: "\(profile.stepGoal.formatted()) steps")
                     }
+                }
+
+                Section("Week starts on") {
                     Picker("Week starts on", selection: $profile.weekStartsMonday) {
                         Text("Monday").tag(true)
                         Text("Sunday").tag(false)
                     }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
                 }
 
                 Section {
@@ -68,9 +85,7 @@ struct SettingsView: View {
                 }
 
                 Section("Appearance") {
-                    Picker("Theme", selection: $model.appearance) {
-                        ForEach(Appearance.allCases) { Text($0.title).tag($0) }
-                    }
+                    AppearancePicker(selection: $model.appearance)
                 }
 
                 Section("Subscription") {
