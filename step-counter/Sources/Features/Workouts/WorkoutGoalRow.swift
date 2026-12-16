@@ -38,8 +38,8 @@ struct WorkoutGoalRow: View {
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
-            round("minus", label: "Less", enabled: canDecrease, action: decrease)
-            round("plus", label: "More", enabled: canIncrease, action: increase)
+            round("minus", label: "Lower", enabled: canDecrease, action: decrease)
+            round("plus", label: "Raise", enabled: canIncrease, action: increase)
         }
         .padding(.horizontal, Theme.Spacing.md)
         .frame(minHeight: Theme.Size.choiceRow + Theme.Spacing.md)
@@ -62,6 +62,6 @@ struct WorkoutGoalRow: View {
         }
         .buttonStyle(PressStyle())
         .disabled(!enabled)
-        .accessibilityLabel("\(label) \(title.lowercased())")
+        .accessibilityLabel("\(label) the \(title.lowercased()) goal")
     }
 }

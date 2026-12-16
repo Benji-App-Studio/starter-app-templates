@@ -13,6 +13,8 @@ struct LogWeightSheet: View {
     @State private var date = Date.now
     @State private var open: Field?
     @State private var saved = false
+    /// Opening the calendar or the wheel lifts the sheet to full height so the picker is never cut off.
+    @State private var detent: PresentationDetent = .medium
 
     private enum Field { case date, time }
 
@@ -75,8 +77,9 @@ struct LogWeightSheet: View {
             .sensoryFeedback(.selection, trigger: kilograms)
             .sensoryFeedback(.selection, trigger: open)
             .sensoryFeedback(.success, trigger: saved)
+            .onChange(of: open) { if open != nil { detent = .large } }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.medium, .large], selection: $detent)
     }
 
     /// Title on the left, the value in a capsule on the right that turns accent while its picker is open.

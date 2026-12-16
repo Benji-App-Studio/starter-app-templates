@@ -17,12 +17,12 @@ struct AwardDetailSheet: View {
                         .padding(.top, Theme.Spacing.md)
                     if status.history.count > 1 {
                         Text("\(status.history.count)×")
-                            .font(Theme.Typeface.micro)
+                            .font(Theme.Typeface.headline)
                             .monospacedDigit()
-                            .foregroundStyle(Theme.ink)
-                            .padding(.horizontal, Theme.Spacing.sm)
+                            .foregroundStyle(Theme.onAccent)
+                            .padding(.horizontal, Theme.Spacing.md)
                             .padding(.vertical, Theme.Spacing.xxs)
-                            .background(Theme.raised, in: .capsule)
+                            .background(status.award.tier.color, in: .capsule)
                             .accessibilityLabel("Earned \(status.history.count) times")
                     }
                     Text(status.award.title)
@@ -33,7 +33,8 @@ struct AwardDetailSheet: View {
                         .foregroundStyle(Theme.secondary)
                         .multilineTextAlignment(.center)
                     if let earned = status.earnedOn {
-                        Label("Earned \(earned.formatted(date: .long, time: .omitted))", systemImage: "checkmark.seal.fill")
+                        Label("\(status.history.count > 1 ? "First earned" : "Earned") \(earned.formatted(date: .long, time: .omitted))",
+                              systemImage: "checkmark.seal.fill")
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.mint)
                     } else {
@@ -65,7 +66,7 @@ struct AwardDetailSheet: View {
                                                 Image(systemName: "checkmark.seal.fill")
                                                     .foregroundStyle(status.award.tier.color)
                                                     .accessibilityHidden(true)
-                                                Text(day.formatted(date: .abbreviated, time: .omitted))
+                                                Text(day.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
                                                     .font(Theme.Typeface.body)
                                                     .foregroundStyle(Theme.ink)
                                                 Spacer()
