@@ -78,18 +78,24 @@ struct CustomPaywall: View {
         .padding(.horizontal, Theme.Spacing.gutter)
     }
 
+    /// Each benefit takes the color of the metric it belongs to, like the rest of the app.
+    private let benefitTints = [Theme.Metric.steps, Theme.Metric.calories, Theme.Metric.distance,
+                                Theme.Metric.floors, Theme.Metric.weight, Theme.Metric.minutes]
+
     private var benefits: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             Text(PaywallConfig.benefitsTitle.uppercased())
                 .font(Theme.Typeface.micro)
                 .foregroundStyle(Theme.muted)
-            ForEach(PaywallConfig.benefits) { benefit in
+            ForEach(Array(PaywallConfig.benefits.enumerated()), id: \.element.id) { index, benefit in
+                let tint = benefitTints[index % benefitTints.count]
                 HStack(spacing: Theme.Spacing.sm) {
                     Image(systemName: benefit.symbol)
                         .font(.callout.weight(.semibold))
-                        .foregroundStyle(Theme.accent)
+                        .foregroundStyle(tint)
                         .frame(width: Theme.Size.iconTile, height: Theme.Size.iconTile)
-                        .background(Theme.accentSoft, in: .rect(cornerRadius: Theme.Radius.chip))
+                        .background(tint.opacity(0.14), in: .rect(cornerRadius: Theme.Radius.chip))
+                        .accessibilityHidden(true)
                     Text(benefit.text)
                         .font(Theme.Typeface.callout)
                         .foregroundStyle(Theme.ink)

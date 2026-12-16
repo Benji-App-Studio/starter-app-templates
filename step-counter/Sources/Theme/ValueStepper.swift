@@ -4,6 +4,8 @@ import SwiftUI
 struct ValueStepper: View {
     let value: String
     let unit: String
+    /// A small line above the value, like "BMI 24.3".
+    var caption: String?
     let canDecrease: Bool
     let canIncrease: Bool
     let decrease: () -> Void
@@ -13,6 +15,13 @@ struct ValueStepper: View {
         HStack(spacing: Theme.Spacing.md) {
             button("minus", label: "Decrease", enabled: canDecrease, action: decrease)
             VStack(spacing: Theme.Spacing.xxs) {
+                if let caption {
+                    Text(caption)
+                        .font(Theme.Typeface.micro)
+                        .foregroundStyle(Theme.secondary)
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
+                }
                 Text(value)
                     .font(Theme.Typeface.display)
                     .monospacedDigit()

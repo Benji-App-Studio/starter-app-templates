@@ -19,6 +19,8 @@ enum Motion {
     /// Pip breathes in and out while a screen waits for you.
     static let breathe = Animation.smooth(duration: 2.4).repeatForever(autoreverses: true)
     static let breatheScale: CGFloat = 1.025
+    /// The "Tap Allow" arrow nudges up toward the system alert.
+    static let nudge = Animation.smooth(duration: 0.7).repeatForever(autoreverses: true)
     /// A pressed card or option settles to this scale.
     static let pressScale: CGFloat = 0.97
     /// How far new content rises while it fades in.

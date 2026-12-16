@@ -26,6 +26,13 @@ struct OnboardingView: View {
             .frame(maxHeight: .infinity, alignment: .top)
         }
         .background(Theme.background)
+        .overlay {
+            if isWorking && (step == .motion || step == .reminders) {
+                AllowHint()
+                    .offset(y: Theme.Size.allowHintOffset)
+                    .transition(.opacity)
+            }
+        }
         .safeAreaInset(edge: .bottom) { dock }
         .animation(Motion.gated(Motion.step, reduceMotion: reduceMotion), value: step)
         .sensoryFeedback(.impact(weight: .light), trigger: step)

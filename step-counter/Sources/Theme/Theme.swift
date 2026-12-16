@@ -121,6 +121,12 @@ enum Theme {
         static let liveMap: CGFloat = 220
         static let paywallHero: CGFloat = 300
         static let planCard: CGFloat = 110
+        /// The suggested-goal row in onboarding.
+        static let goalRow: CGFloat = 76
+        /// How far below the screen center the "Tap Allow" hint sits, just under a system alert.
+        static let allowHintOffset: CGFloat = 150
+        /// The check badge on the corner of a selected plan.
+        static let planBadge: CGFloat = 26
         static let weightSparkline = CGSize(width: 120, height: 44)
         /// The symbol on a challenge's hexagon.
         static let challengeGlyph: CGFloat = 36

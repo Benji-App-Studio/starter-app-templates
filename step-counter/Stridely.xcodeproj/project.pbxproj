@@ -53,6 +53,7 @@
 		5C57E2A63F21CC421F18CD1E /* UnitSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41A2C4A782D297797A45996A /* UnitSystem.swift */; };
 		5D3F4E95F2AE96C0E3A575CC /* WeightEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AC97CD8C30FA1B31364FF5A /* WeightEntry.swift */; };
 		6110C4C78461E9E7CC76C1E8 /* GoalsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C22125B077F6024665E81C /* GoalsCard.swift */; };
+		611E438375BFBB1158D59C94 /* AllowHint.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD1DB921895839145F20FAAE /* AllowHint.swift */; };
 		61648A7DC0CABD3167C99AA2 /* DashboardPaywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1251C5361AF66DCB053AB8B2 /* DashboardPaywall.swift */; };
 		618FB83AADE7F29971F21DB0 /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA4182C54380F8214F07AE1 /* PrimaryButton.swift */; };
 		65C6EFCCCA605D250F865D03 /* Confetti.swift in Sources */ = {isa = PBXBuildFile; fileRef = 494B5C4F534DEB2740A75031 /* Confetti.swift */; };
@@ -274,6 +275,7 @@
 		CC0FE823F3BDE412E65D318B /* AwardDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardDetailSheet.swift; sourceTree = "<group>"; };
 		CC148BB779CA55DD58F06551 /* AverageDayCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AverageDayCard.swift; sourceTree = "<group>"; };
 		CCA7F3C84B0F0E8FAFD584E3 /* AwardCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwardCatalog.swift; sourceTree = "<group>"; };
+		CD1DB921895839145F20FAAE /* AllowHint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllowHint.swift; sourceTree = "<group>"; };
 		D057EF379D6EDEA15301E2E5 /* WorkoutPhase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPhase.swift; sourceTree = "<group>"; };
 		D1D61AD4D594C2CADF84821F /* GoalStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalStep.swift; sourceTree = "<group>"; };
 		D4ADA01C282F0741AF03F6C6 /* CardBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardBackground.swift; sourceTree = "<group>"; };
@@ -341,6 +343,7 @@
 		0669F64DA9613FE486CE2D44 /* Onboarding */ = {
 			isa = PBXGroup;
 			children = (
+				CD1DB921895839145F20FAAE /* AllowHint.swift */,
 				6ECCE897BE9E897F6E9E3CDE /* BodyStep.swift */,
 				8D25B5791A9FDC280EDDADA4 /* DoneStep.swift */,
 				3F47E2D105C2CD67F63158B4 /* GoalChoice.swift */,
@@ -721,6 +724,7 @@
 				924C7076C180E429F5F87946 /* ActivitySync.swift in Sources */,
 				693919E9F434DCCFDF9991B4 /* ActivityTotals.swift in Sources */,
 				3076E9C4F8A9EA69E0B340CD /* AllTimeCard.swift in Sources */,
+				611E438375BFBB1158D59C94 /* AllowHint.swift in Sources */,
 				033FCEFE43E75DB436C24067 /* AppConfig.swift in Sources */,
 				2064E3562D2C0E03B2D18AD6 /* AppModel.swift in Sources */,
 				8556FC0972A285EF1A09DEC6 /* AppTab.swift in Sources */,
