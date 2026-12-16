@@ -58,7 +58,10 @@ struct MakeCardStep: View {
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
                     .multilineTextAlignment(.center)
-                    .frame(maxWidth: 280)
+                    .padding(.horizontal, Theme.Spacing.lg)
+                    .padding(.vertical, Theme.Spacing.sm)
+                    .frame(maxWidth: 300)
+                    .background(Theme.field, in: .rect(cornerRadius: Theme.Radius.control))
             }
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 extra("Add pronunciation", symbol: "speaker.wave.2", isOn: $pronunciation)

@@ -7,21 +7,27 @@ struct CreateMenuSheet: View {
     let onNewDeck: () -> Void
     let onNewFolder: () -> Void
     let onImport: () -> Void
+    /// Fits the header and rows at the default size and grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .body) private var rowsHeight: CGFloat = 66
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xs) {
             SheetHeader(title: "Create") { dismiss() }
                 .padding(.bottom, Theme.Spacing.xxs)
-            SheetRow(title: "New deck", detail: "Start a set of cards", symbol: "rectangle.stack.badge.plus") { pick(onNewDeck) }
-            if showsFolder {
-                SheetRow(title: "New folder", detail: "Group decks by subject", symbol: "folder.badge.plus") { pick(onNewFolder) }
+            ScrollView {
+                VStack(spacing: Theme.Spacing.xs) {
+                    SheetRow(title: "New deck", detail: "Start a set of cards", symbol: "rectangle.stack.badge.plus") { pick(onNewDeck) }
+                    if showsFolder {
+                        SheetRow(title: "New folder", detail: "Group decks by subject", symbol: "folder.badge.plus") { pick(onNewFolder) }
+                    }
+                    SheetRow(title: "Import cards", detail: "From a CSV file: front, back", symbol: "square.and.arrow.down") { pick(onImport) }
+                }
             }
-            SheetRow(title: "Import cards", detail: "From a CSV file: front, back", symbol: "square.and.arrow.down") { pick(onImport) }
-            Spacer(minLength: 0)
+            .scrollBounceBehavior(.basedOnSize)
         }
         .padding(.horizontal, Theme.Spacing.md)
         .padding(.top, Theme.Spacing.xs)
-        .presentationDetents([.height(showsFolder ? 300 : 236), .medium])
+        .presentationDetents([.height(100 + rowsHeight * (showsFolder ? 3 : 2)), .large])
         .presentationCornerRadius(Theme.Radius.tray)
         .presentationBackground(Theme.surface)
     }
