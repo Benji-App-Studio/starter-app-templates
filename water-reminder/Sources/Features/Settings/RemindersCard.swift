@@ -42,7 +42,7 @@ struct RemindersCard: View {
                 Image("reminders-clock")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: Theme.Size.settingsArt)
+                    .frame(maxWidth: Theme.Size.settingsArt, maxHeight: Theme.Size.settingsArtHeight)
                     .offset(x: Theme.Spacing.md, y: Theme.Spacing.sm)
                     .accessibilityHidden(true)
             }

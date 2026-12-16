@@ -14,6 +14,7 @@ struct HighlightTicker: View {
             Image(highlight.art)
                 .resizable()
                 .scaledToFit()
+                .frame(maxWidth: Theme.Size.paywallHeroWidth, maxHeight: Theme.Size.paywallHero)
                 .frame(height: Theme.Size.paywallHero)
                 .id(highlight.art)
                 .transition(animates ? .scale(scale: 0.9).combined(with: .opacity) : .opacity)

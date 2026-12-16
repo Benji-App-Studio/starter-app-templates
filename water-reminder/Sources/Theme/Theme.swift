@@ -54,6 +54,8 @@ enum Theme {
     /// SKIP and other quiet top-corner actions.
     /// Fresh lime behind today's tips on Home, with its darker ink.
     static let lime = Color(light: 0xE4F4A6, dark: 0x2F3D14)
+    /// A switch that is on, navy in light mode and the bright accent in dark mode.
+    static let toggleOn = Color(light: Palette.inkLight, dark: 0x3E8EF0)
     static let limeInk = Color(light: 0x3E5A0E, dark: 0xD3EE86)
     static let limeChip = Color(light: 0x557F10, dark: 0x557F10)
     /// Grey for secondary lines on Home, softer than `secondary`.
@@ -134,6 +136,9 @@ enum Theme {
         static let rowIcon: CGFloat = 34
         static let settingsCard: CGFloat = 150
         static let settingsArt: CGFloat = 140
+        /// Leaves the card's top row clear above the art.
+        static let settingsArtHeight: CGFloat = 88
+        static let paywallHeroWidth: CGFloat = 260
         static let proBadge: CGFloat = 52
         static let trophy: CGFloat = 96
         static let iconButton: CGFloat = 40

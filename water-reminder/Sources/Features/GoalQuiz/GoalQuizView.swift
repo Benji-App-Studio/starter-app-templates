@@ -38,19 +38,26 @@ struct GoalQuizView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: Theme.Size.quizCharacter)
-                .offset(x: Theme.Spacing.md, y: Theme.Size.quizCharacter * 0.9)
+                .offset(x: Theme.Spacing.md, y: Theme.Size.pillButtonSmall + Theme.Spacing.lg)
                 .accessibilityHidden(true)
-            VStack(spacing: Theme.Spacing.section) {
-                Spacer(minLength: Theme.Size.quizCharacter)
-                goalBadge
-                if showsSummary {
-                    summary.transition(Motion.stepTransition(reduceMotion: reduceMotion))
+            // Pip floats in the band above the content; the page scrolls once large text outgrows it.
+            GeometryReader { proxy in
+                ScrollView {
+                    VStack(spacing: Theme.Spacing.section) {
+                        Spacer(minLength: Theme.Size.quizCharacter)
+                        goalBadge
+                        if showsSummary {
+                            summary.transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                        }
+                        actions
+                        Spacer(minLength: Theme.Spacing.md)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: proxy.size.height)
+                    .padding(.horizontal, Theme.Spacing.gutter)
                 }
-                actions
-                Spacer(minLength: Theme.Spacing.md)
+                .scrollBounceBehavior(.basedOnSize)
+                .scrollIndicators(.hidden)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.horizontal, Theme.Spacing.gutter)
             .animation(Motion.step, value: showsSummary)
             if showsSummary {
                 PillButton(title: "DONE", height: Theme.Size.pillButtonSmall, font: Theme.Typeface.label, action: save)

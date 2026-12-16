@@ -132,7 +132,7 @@ struct CustomPaywall: View {
                 .foregroundStyle(Theme.ink)
                 .contentTransition(.opacity)
         }
-        .tint(Theme.button)
+        .tint(Theme.toggleOn)
         .padding(.leading, Theme.Spacing.lg)
         .padding(.trailing, Theme.Spacing.md)
         .frame(minHeight: Theme.Size.row + Theme.Spacing.xs)

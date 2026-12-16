@@ -64,6 +64,7 @@ struct QuizSheet: View {
                 .padding(.top, Theme.Spacing.xs)
         }
         .background(Theme.background)
+        .accessibilityElement(children: .contain)
         .accessibilityLabel(step.title)
         .presentationDetents(dynamicTypeSize.isAccessibilitySize ? [.large] : [.height(detentHeight), .large])
         .presentationCornerRadius(Theme.Radius.sheet)
@@ -108,6 +109,8 @@ struct QuizSheet: View {
                     }
                 }
                 .frame(width: Theme.Size.wheelColumn)
+                .clipped()
+                .contentShape(.rect)
                 Picker("Unit", selection: $weightUnit) {
                     ForEach(WeightUnit.allCases) { unit in
                         Text(unit.rawValue)
@@ -117,6 +120,8 @@ struct QuizSheet: View {
                     }
                 }
                 .frame(width: Theme.Size.wheelColumn)
+                .clipped()
+                .contentShape(.rect)
             }
             .pickerStyle(.wheel)
             .frame(height: 190)
