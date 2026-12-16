@@ -93,6 +93,11 @@ enum Theme {
         /// Tall choice rows in onboarding, and body-field rows.
         static let choiceRow: CGFloat = 60
         static let fieldRow: CGFloat = 52
+        /// An inline wheel picker under a body or date row.
+        static let wheel: CGFloat = 180
+        /// One half of a kg | lb unit pill.
+        static let unitPill: CGFloat = 34
+        static let unitPillHeight: CGFloat = 26
         static let banner: CGFloat = 36
         static let avatarLarge: CGFloat = 112
         /// Mascot sizes beyond hero and small.

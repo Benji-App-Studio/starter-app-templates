@@ -1,72 +1,148 @@
 import SwiftUI
 
-/// Sex, year of birth, weight and height, in the profile's units. Used by onboarding and Settings.
+/// Sex, year of birth, weight and height. Sex opens a menu; the others open an inline wheel under
+/// their row, one at a time. Weight and height carry a unit pill that switches the unit system.
+/// Used by onboarding (as a card) and Settings (inside a form row).
 struct BodyFields: View {
     @Environment(Profile.self) private var profile
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var isCard = true
+    @State private var open: BodyField?
 
     private var thisYear: Int { Calendar.current.component(.year, from: .now) }
 
     var body: some View {
-        @Bindable var profile = profile
         VStack(spacing: 0) {
-            row("Units") {
-                Picker("Units", selection: $profile.units) {
-                    ForEach(UnitSystem.allCases) { Text($0.title).tag($0) }
-                }
-            }
-            Divider().overlay(Theme.hairline)
-            row("Sex") {
-                Picker("Sex", selection: $profile.sex) {
-                    ForEach(Sex.allCases) { Text($0.title).tag($0) }
-                }
-            }
-            Divider().overlay(Theme.hairline)
-            row("Year of birth") {
-                Picker("Year of birth", selection: $profile.birthYear) {
-                    ForEach((thisYear - 100...thisYear - 10).reversed(), id: \.self) { Text(String($0)).tag($0) }
-                }
-            }
-            Divider().overlay(Theme.hairline)
-            row("Weight") {
-                Picker("Weight", selection: $profile.weightInUnits) {
-                    ForEach(weightOptions, id: \.self) { Text("\($0) \(profile.units.weightSymbol)").tag($0) }
-                }
-            }
-            Divider().overlay(Theme.hairline)
-            row("Height") {
-                Picker("Height", selection: $profile.heightInUnits) {
-                    ForEach(heightOptions, id: \.self) { Text(heightLabel($0)).tag($0) }
-                }
-            }
+            sexRow
+            divider
+            yearSection
+            divider
+            weightSection
+            divider
+            heightSection
         }
-        .padding(.horizontal, Theme.Spacing.md)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
-    }
-
-    private func row<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
-        HStack {
-            Text(title)
-                .font(Theme.Typeface.body)
-                .foregroundStyle(Theme.ink)
-            Spacer(minLength: Theme.Spacing.sm)
-            content()
-                .pickerStyle(.menu)
-                .tint(Theme.accent)
-                .labelsHidden()
+        .padding(.horizontal, isCard ? Theme.Spacing.md : 0)
+        .background {
+            if isCard { RoundedRectangle(cornerRadius: Theme.Radius.card).fill(Theme.surface) }
         }
-        .frame(minHeight: Theme.Size.fieldRow)
+        .clipShape(.rect(cornerRadius: isCard ? Theme.Radius.card : 0))
+        .sensoryFeedback(.selection, trigger: open)
+        .sensoryFeedback(.selection, trigger: profile.weightTenths)
+        .sensoryFeedback(.selection, trigger: profile.birthYear)
+        .sensoryFeedback(.selection, trigger: profile.heightInUnits)
     }
 
-    private var weightOptions: [Int] {
-        profile.units == .metric ? Array(30...250) : Array(66...550)
+    @ViewBuilder private var yearSection: some View {
+        @Bindable var profile = profile
+        BodyFieldRow(symbol: "birthday.cake", title: "Year of birth", value: String(profile.birthYear),
+                     isOpen: open == .birthYear, toggle: { toggle(.birthYear) }) { EmptyView() }
+        if open == .birthYear {
+            Picker("Year of birth", selection: $profile.birthYear) {
+                ForEach(years, id: \.self) { Text(String($0)).tag($0) }
+            }
+            .wheel()
+        }
     }
 
-    /// Centimeters, or whole inches in imperial.
-    private var heightOptions: [Int] {
-        profile.units == .metric ? Array(120...220) : Array(48...86)
+    @ViewBuilder private var weightSection: some View {
+        @Bindable var profile = profile
+        BodyFieldRow(symbol: "scalemass", title: "Weight", value: weightLabel, isOpen: open == .weight,
+                     toggle: { toggle(.weight) }) {
+            UnitPill(metric: "kg", imperial: "lb", units: $profile.units)
+        }
+        if open == .weight {
+            HStack(spacing: 0) {
+                Picker("Weight", selection: $profile.weightWhole) {
+                    ForEach(Array(profile.weightWholeRange), id: \.self) { Text(String($0)).tag($0) }
+                }
+                Text(".")
+                    .font(Theme.Typeface.title3)
+                    .foregroundStyle(Theme.secondary)
+                    .accessibilityHidden(true)
+                Picker("Tenths", selection: $profile.weightDecimal) {
+                    ForEach(0..<10, id: \.self) { Text(decimalLabel($0)).tag($0) }
+                }
+            }
+            .wheel()
+        }
+    }
+
+    @ViewBuilder private var heightSection: some View {
+        @Bindable var profile = profile
+        BodyFieldRow(symbol: "ruler", title: "Height", value: heightLabel(profile.heightInUnits),
+                     isOpen: open == .height, toggle: { toggle(.height) }) {
+            UnitPill(metric: "cm", imperial: "ft", units: $profile.units)
+        }
+        if open == .height {
+            Picker("Height", selection: $profile.heightInUnits) {
+                ForEach(Array(profile.heightRange), id: \.self) { Text(heightLabel($0)).tag($0) }
+            }
+            .wheel()
+        }
+    }
+
+    private var years: [Int] { Array((thisYear - 100...thisYear - 10).reversed()) }
+
+    private func decimalLabel(_ tenth: Int) -> String { "\(tenth) \(profile.units.weightSymbol)" }
+
+    private var sexRow: some View {
+        @Bindable var profile = profile
+        return Menu {
+            Picker("Sex", selection: $profile.sex) {
+                ForEach(Sex.allCases) { Text($0.title).tag($0) }
+            }
+        } label: {
+            HStack(spacing: Theme.Spacing.sm) {
+                Image(systemName: "figure.stand")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.accent)
+                    .frame(width: Theme.Size.glyphColumn)
+                Text("Sex")
+                    .font(Theme.Typeface.body)
+                    .foregroundStyle(Theme.ink)
+                Spacer(minLength: Theme.Spacing.sm)
+                Text(profile.sex.title)
+                    .font(Theme.Typeface.body)
+                    .foregroundStyle(Theme.secondary)
+                    .lineLimit(1)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.muted)
+            }
+            .frame(minHeight: Theme.Size.fieldRow)
+            .contentShape(.rect)
+        }
+        .accessibilityLabel("Sex, \(profile.sex.title)")
+    }
+
+    private var divider: some View {
+        Divider()
+            .overlay(Theme.hairline)
+            .padding(.leading, Theme.Size.glyphColumn + Theme.Spacing.sm)
+    }
+
+    private var weightLabel: String {
+        "\(Formats.weight(profile.weightKg, units: profile.units)) \(profile.units.weightSymbol)"
     }
 
     private func heightLabel(_ value: Int) -> String {
-        profile.units == .metric ? "\(value) cm" : "\(value / 12)′ \(value % 12)″"
+        profile.units == .metric ? "\(value) cm" : "\(value / 12) ft \(value % 12) in"
+    }
+
+    private func toggle(_ field: BodyField) {
+        withAnimation(Motion.gated(Motion.step, reduceMotion: reduceMotion)) {
+            open = open == field ? nil : field
+        }
+    }
+}
+
+private extension View {
+    /// An inline wheel under its row, at the height of a system wheel.
+    func wheel() -> some View {
+        pickerStyle(.wheel)
+            .labelsHidden()
+            .frame(height: Theme.Size.wheel)
+            .frame(maxWidth: .infinity)
+            .transition(.opacity)
     }
 }

@@ -66,6 +66,35 @@ final class Profile {
         set { weightKg = units == .metric ? Double(newValue) : Double(newValue) / 2.204_62 }
     }
 
+    /// Weight in tenths of a kilogram or pound, so the two-wheel picker can set 72.4 kg exactly.
+    var weightTenths: Int {
+        get {
+            let tenths = Int(((units == .metric ? weightKg : weightKg * 2.204_62) * 10).rounded())
+            return min(weightTenthsRange.upperBound, max(weightTenthsRange.lowerBound, tenths))
+        }
+        set { weightKg = units == .metric ? Double(newValue) / 10 : Double(newValue) / 10 / 2.204_62 }
+    }
+
+    /// The whole-number wheel of the weight picker.
+    var weightWhole: Int {
+        get { weightTenths / 10 }
+        set { weightTenths = newValue * 10 + weightDecimal }
+    }
+
+    /// The tenths wheel of the weight picker.
+    var weightDecimal: Int {
+        get { weightTenths % 10 }
+        set { weightTenths = weightWhole * 10 + newValue }
+    }
+
+    var weightWholeRange: ClosedRange<Int> { units == .metric ? 30...250 : 66...550 }
+
+    private var weightTenthsRange: ClosedRange<Int> {
+        weightWholeRange.lowerBound * 10...weightWholeRange.upperBound * 10 + 9
+    }
+
+    var heightRange: ClosedRange<Int> { units == .metric ? 120...220 : 48...86 }
+
     /// Centimeters, or whole inches in imperial, for pickers.
     var heightInUnits: Int {
         get { units == .metric ? Int(heightCm.rounded()) : Int((heightCm / 2.54).rounded()) }

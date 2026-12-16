@@ -38,7 +38,10 @@ struct SettingsView: View {
                 }
 
                 Section("Body") {
-                    BodyFields()
+                    Picker("Units", selection: $profile.units) {
+                        ForEach(UnitSystem.allCases) { Text($0.title).tag($0) }
+                    }
+                    BodyFields(isCard: false)
                 }
 
                 Section("Goals") {
