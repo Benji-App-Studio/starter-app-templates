@@ -21,10 +21,10 @@ struct WellbeingView: View {
                         }
                     }
                     .transition(.opacity)
+                    .animation(Motion.quick, value: tab)
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.section)
-                .animation(Motion.quick, value: tab)
             }
             .scrollIndicators(.hidden)
             .statusBarScrim()

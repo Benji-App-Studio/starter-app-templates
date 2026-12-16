@@ -8,23 +8,35 @@ struct PillButton: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Theme.Spacing.xs) {
-                Image(systemName: symbol)
-                    .foregroundStyle(Theme.accent)
+            // Drops to the symbol alone when the row is tight, so the dog's name beside it is never cut.
+            ViewThatFits(in: .horizontal) {
+                pill(showsTitle: true)
+                pill(showsTitle: false)
+            }
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel(title)
+    }
+
+    private func pill(showsTitle: Bool) -> some View {
+        HStack(spacing: Theme.Spacing.xs) {
+            Image(systemName: symbol)
+                .foregroundStyle(Theme.accent)
+            if showsTitle {
                 Text(title)
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
+                    .fixedSize()
             }
-            .font(Theme.Typeface.callout.weight(.semibold))
-            .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: Theme.Size.tapTarget)
-            .background {
-                Capsule()
-                    .fill(Theme.surface)
-                    .shadow(color: Theme.shadow, radius: 6, y: 2)
-            }
-            .contentShape(.capsule)
         }
-        .buttonStyle(PressStyle())
+        .font(Theme.Typeface.callout.weight(.semibold))
+        .padding(.horizontal, Theme.Spacing.md)
+        .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
+        .background {
+            Capsule()
+                .fill(Theme.surface)
+                .shadow(color: Theme.shadow, radius: 6, y: 2)
+        }
+        .contentShape(.capsule)
     }
 }
