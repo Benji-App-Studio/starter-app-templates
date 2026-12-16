@@ -275,9 +275,9 @@ struct CaloriesStep: View {
     private func load() {
         metric = model.usesMetric
         sex = model.sex
-        if let kg = model.weightKg {
-            weight = Int((metric ? kg : kg / 0.453_592).rounded())
-        }
+        // Start the wheels on a typical adult, in the units shown, until there is a real value.
+        let kg = model.weightKg ?? 65
+        weight = Int((metric ? kg : kg / 0.453_592).rounded())
         if let cm = model.heightCm {
             heightCm = Int(cm.rounded())
             let inches = Int((cm / 2.54).rounded())

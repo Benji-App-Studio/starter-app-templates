@@ -32,6 +32,12 @@ struct ClassTipsSheet: View {
                         .font(Theme.Typeface.body)
                     }
                 }
+            }
+            .padding(Theme.Spacing.gutter)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: Theme.Spacing.xs) {
                 Button { hideNextTime.toggle() } label: {
                     HStack(spacing: Theme.Spacing.sm) {
                         CheckMark(isOn: hideNextTime, isSquare: true)
@@ -45,14 +51,10 @@ struct ClassTipsSheet: View {
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(hideNextTime ? .isSelected : [])
                 .sensoryFeedback(.selection, trigger: hideNextTime)
-            }
-            .padding(Theme.Spacing.gutter)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: "Start") {
-                if hideNextTime { model.showsClassTips = false }
-                onStart()
+                PrimaryButton(title: "Start") {
+                    if hideNextTime { model.showsClassTips = false }
+                    onStart()
+                }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.sm)

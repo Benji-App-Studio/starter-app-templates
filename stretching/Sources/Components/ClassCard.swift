@@ -19,7 +19,7 @@ struct ClassCard: View {
                         .lineLimit(2, reservesSpace: true)
                         .multilineTextAlignment(.leading)
                     HStack(spacing: Theme.Spacing.xs) {
-                        Text("\(item.minutes) min")
+                        Text("\(item.minutes(at: model.level)) min")
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.secondary)
                         Bolts(level: item.difficulty)

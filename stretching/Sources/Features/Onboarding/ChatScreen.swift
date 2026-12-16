@@ -44,7 +44,6 @@ struct ChatScreen: View {
                                 messages(step.question)
                                 answers(for: step, live: true)
                             }
-                            .id(questionID)
                             .transition(Motion.stepTransition(reduceMotion: reduceMotion))
                         } else {
                             TypingDots()
@@ -58,6 +57,7 @@ struct ChatScreen: View {
                 .onChange(of: revealed) { _, _ in scrollToEnd(proxy) }
                 .onChange(of: step) { _, _ in scrollToEnd(proxy) }
                 .defaultScrollAnchor(.bottom, for: .initialOffset)
+                .defaultScrollAnchor(.bottom, for: .sizeChanges)
             }
         }
         .animation(Motion.step, value: revealed)
@@ -69,7 +69,6 @@ struct ChatScreen: View {
     // MARK: Pieces
 
     private let bottomID = "chat-bottom"
-    private let questionID = "chat-question"
 
     /// Back and a hairline of progress. The chat itself shows how far along you are.
     private var header: some View {
@@ -187,7 +186,7 @@ struct ChatScreen: View {
     @ViewBuilder
     private func options(_ options: [(String, String)], selected: String?, live: Bool,
                          onPick: @escaping (String) -> Void) -> some View {
-        hint("Select one")
+        if options.count > 1 { hint("Select one") }
         ForEach(options, id: \.0) { option in
             OptionBox(title: option.1, isSelected: selected == option.0, isLocked: !live) {
                 guard picked == nil else { return }
@@ -210,7 +209,7 @@ struct ChatScreen: View {
         revealed = true
     }
 
-    /// Leaves the chosen pill filled long enough to see, then moves on.
+    /// Leaves the chosen answer outlined long enough to see, then moves on.
     private func advance() {
         Task {
             try? await Task.sleep(for: .milliseconds(260))
@@ -227,20 +226,17 @@ struct ChatScreen: View {
         if let next = step.next { model.chatStep = next }
     }
 
-    /// Once the new question is laid out, brings it to the top so its answers fit below it; while
-    /// Noa is typing, follows the typing dots at the bottom.
+    /// Follows the newest message: the typing dots, then the question and every one of its answers.
     private func scrollToEnd(_ proxy: ScrollViewProxy) {
-        let target = revealed ? questionID : bottomID
-        let anchor: UnitPoint = revealed ? .top : .bottom
         Task {
-            try? await Task.sleep(for: .milliseconds(60))
+            try? await Task.sleep(for: .milliseconds(120))
             withAnimation(Motion.animation(Motion.step, reduceMotion: reduceMotion)) {
-                proxy.scrollTo(target, anchor: anchor)
+                proxy.scrollTo(bottomID, anchor: .bottom)
             }
         }
     }
 
-    /// Your answer to a past step, as your chat bubble shows it.
+    /// Your answer to a past step, in words, for VoiceOver and the birth date box.
     private func answerText(_ past: ChatStep) -> String {
         switch past {
         case .intro: "Let's go"

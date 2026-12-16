@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The program's days as numbered circles, eight to a row: filled when done, plum when next, a thin
-/// outline otherwise. Each opens its class.
+/// The program's days as numbered circles, as many to a row as fit at full tap size: filled when
+/// done, plum when next, a thin outline otherwise. Each opens its class.
 struct DayGrid: View {
     let program: StretchProgram
     let completed: Set<Int>
@@ -10,7 +10,7 @@ struct DayGrid: View {
     private var next: Int? { program.days.first { !completed.contains($0.number) }?.number }
 
     var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: 8),
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: Theme.Size.tapTarget), spacing: Theme.Spacing.xs)],
                   spacing: Theme.Spacing.xs) {
             ForEach(program.days, id: \.number) { day in
                 let done = completed.contains(day.number)
@@ -21,8 +21,7 @@ struct DayGrid: View {
                         .minimumScaleFactor(0.7)
                         .lineLimit(1)
                         .foregroundStyle(done ? Theme.onAccent : day.number == next ? Theme.accent : Theme.secondary)
-                        .frame(maxWidth: Theme.Size.dayCircle, maxHeight: Theme.Size.dayCircle)
-                        .aspectRatio(1, contentMode: .fit)
+                        .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                         .background(done ? Theme.accent : Theme.surface, in: .circle)
                         .overlay {
                             Circle().strokeBorder(done ? .clear : day.number == next ? Theme.accent : Theme.outline,

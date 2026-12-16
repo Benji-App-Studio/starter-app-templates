@@ -95,7 +95,7 @@ struct HelpMeChooseSheet: View {
                 }
                 .buttonStyle(PressStyle())
             } else if let item = pickedClass {
-                ChatBubble(text: "\(item.title) fits: \(item.minutes) minutes for your \(item.focus.title.lowercased()).")
+                ChatBubble(text: "\(item.title) fits: \(item.minutes(at: model.level)) minutes for your \(item.focus.title.lowercased()).")
                 ClassRow(item: item)
                     .card(padding: Theme.Spacing.sm)
                 Text("Tap the class to see its poses and start.")

@@ -23,10 +23,12 @@ struct StretchClass: Identifiable, Hashable, Sendable {
     }
 
     /// Rounded minutes at the intermediate level, as the catalog lists it.
-    var minutes: Int { max(1, Int((Double(seconds(for: .intermediate)) / 60).rounded())) }
+    var minutes: Int { minutes(at: .intermediate) }
 
-    /// One point per minute, the same rule the Activity tab explains.
-    var points: Int { minutes }
+    /// Rounded minutes at the person's own level, the length every class card and page shows.
+    func minutes(at level: Level) -> Int {
+        max(1, Int((Double(seconds(for: level)) / 60).rounded()))
+    }
 
     var poses: [Pose] { steps.compactMap { Catalog.pose($0.poseID) } }
 

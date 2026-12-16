@@ -49,7 +49,7 @@ struct WelcomeStep: View {
 
     /// Noa in her room, edge to edge, melting into the page under it.
     private var hero: some View {
-        Image("noa-welcome")
+        Image(decorative: "noa-welcome")
             .resizable()
             .scaledToFill()
             .frame(maxWidth: .infinity)

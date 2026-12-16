@@ -34,7 +34,7 @@ struct ClassRow: View {
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
                         meta {
-                            Text("\(item.minutes) min")
+                            Text("\(item.minutes(at: model.level)) min")
                                 .font(Theme.Typeface.caption.weight(.medium))
                                 .foregroundStyle(Theme.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
