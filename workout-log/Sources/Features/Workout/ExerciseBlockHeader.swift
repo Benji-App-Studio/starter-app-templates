@@ -31,7 +31,7 @@ struct ExerciseBlockHeader: View {
                 ExerciseDetailView(exerciseID: info.id, initialSegment: rank == nil ? .about : .rank)
             } label: {
                 HStack(spacing: Theme.Spacing.sm) {
-                    ExerciseIcon(muscle: info.muscle)
+                    ExerciseIcon(muscle: info.muscle, name: info.name)
                     VStack(alignment: .leading, spacing: Theme.Spacing.hair) {
                         Text(info.name)
                             .font(Theme.Typeface.heading)
