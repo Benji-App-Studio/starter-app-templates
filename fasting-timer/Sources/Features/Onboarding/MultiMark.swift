@@ -16,6 +16,7 @@ struct MultiMark: View {
                     Image(systemName: "checkmark")
                         .font(.system(size: Theme.Size.check / 2.2, weight: .bold))
                         .foregroundStyle(Theme.onAccent)
+                        .accessibilityHidden(true)
                 }
                 .scaleEffect(isOn ? 1 : 0.4)
                 .opacity(isOn ? 1 : 0)

@@ -16,6 +16,7 @@ struct PlanColumn: View {
                     .foregroundStyle(plan.badge == nil ? .clear : (isSelected ? Theme.accent : Theme.apricotInk))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
+                    .accessibilityHidden(plan.badge == nil)
                 Text(plan.title)
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
@@ -39,6 +40,7 @@ struct PlanColumn: View {
                 Text(savings.map { "\($0)% off" } ?? " ")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(savings == nil ? .clear : Theme.success)
+                    .accessibilityHidden(savings == nil)
                 Spacer(minLength: Theme.Spacing.xxs)
                 Radio(isOn: isSelected)
             }

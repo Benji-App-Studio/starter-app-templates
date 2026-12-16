@@ -28,7 +28,7 @@ struct HeightStep: View {
                     }
                 }
                 .pickerStyle(.wheel)
-                .frame(height: Theme.Size.wheel)
+                .frame(height: Theme.Size.pickerWheel)
             }
         } footer: {
             PrimaryButton(title: "Continue", action: onNext)

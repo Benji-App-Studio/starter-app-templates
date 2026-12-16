@@ -26,7 +26,7 @@ struct OptionRow: View {
                     if let tally = option.tally {
                         HStack(spacing: Theme.Spacing.xxs) {
                             ForEach(0..<tally.count, id: \.self) { _ in
-                                Image("icon-\(tally.icon)")
+                                Image(decorative: "icon-\(tally.icon)")
                                     .resizable()
                                     .scaledToFit()
                                     .frame(width: Theme.Size.tallyArt, height: Theme.Size.tallyArt)
@@ -59,7 +59,7 @@ struct OptionRow: View {
         if let bars = option.bars {
             LevelBars(level: bars.level, count: bars.count)
         } else if let icon = option.icon {
-            Image("icon-\(icon)")
+            Image(decorative: "icon-\(icon)")
                 .resizable()
                 .scaledToFit()
                 .frame(width: Theme.Size.optionArt, height: Theme.Size.optionArt)

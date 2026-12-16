@@ -25,7 +25,7 @@ struct StatementStep: View {
     }
 
     var body: some View {
-        StepScaffold(title: title, placement: style == .quote ? .top : .center) {
+        StepScaffold(title: title, placement: .center) {
             switch style {
             case .quote: quoteCard
             case .wish: Mascot(pose: pose, size: Theme.Size.sceneArt)
@@ -61,7 +61,7 @@ struct StatementStep: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity)
             }
-            Mascot(pose: pose, size: Theme.Size.stepArt)
+            Mascot(pose: pose, size: Theme.Size.quoteArt)
                 .padding(.top, Theme.Spacing.xs)
         }
         .padding(Theme.Spacing.lg)

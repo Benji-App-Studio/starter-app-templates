@@ -89,6 +89,10 @@ enum Theme {
         static let stepArt: CGFloat = 160
         /// The big scene on the "Do you want …?" steps.
         static let sceneArt: CGFloat = 280
+        /// The native wheels on the height and weight steps, tall enough for five whole rows.
+        static let pickerWheel: CGFloat = 216
+        /// Pip inside a statement quote card.
+        static let quoteArt: CGFloat = 200
         /// Today's tracker rings.
         static let trackerRing: CGFloat = 60
         static let trackerStroke: CGFloat = 5
