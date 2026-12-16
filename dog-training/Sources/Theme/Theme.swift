@@ -39,6 +39,10 @@ enum Theme {
     static let sectionMint = Color(light: 0x22735A, dark: 0x174D3C)
     static let sectionSky = Color(light: 0x2C63A6, dark: 0x1D3F6B)
     static let sun = Color(light: 0xFFD27A, dark: 0xFFD27A)
+    /// White in both modes: buttons and discs that sit on a saturated fill, where `surface` would
+    /// turn dark in dark mode. `onPaper` is the ink on them.
+    static let paper = Color(light: 0xFFFFFF, dark: 0xFFF8F0)
+    static let onPaper = Color(light: 0x2A211A, dark: 0x2A211A)
     static let onSun = Color(light: 0x3A2306, dark: 0x3A2306)
 
     /// The faint bones scattered on the page behind the quieter screens.
@@ -107,7 +111,7 @@ enum Theme {
         static let genderGlyph: CGFloat = 52
         static let factDisc: CGFloat = 60
         static let heartDisc: CGFloat = 32
-        static let tileArt: CGFloat = 104
+        static let tileArt: CGFloat = 96
         static let playDisc: CGFloat = 40
         static let soundArt: CGFloat = 84
         static let soundTile: CGFloat = 168

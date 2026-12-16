@@ -1,18 +1,13 @@
 import SwiftUI
 
-/// A list label with its symbol in a small soft disc, for the Settings rows. The disc scales with
-/// the text so it never crowds the title at larger sizes.
+/// A list label with its symbol in a small soft disc, for the Settings rows. Destructive rows pass
+/// `Theme.danger` so the disc keeps the row's meaning.
 struct BadgeLabelStyle: LabelStyle {
-    @ScaledMetric(relativeTo: .body) private var disc: CGFloat = 32
+    var tint: Color = Theme.accent
 
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: Theme.Spacing.sm) {
-            configuration.icon
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.accent)
-                .frame(width: disc, height: disc)
-                .background(Theme.accentSoft, in: .circle)
-                .accessibilityHidden(true)
+            BadgeIcon(tint: tint) { configuration.icon }
             configuration.title
         }
     }
@@ -20,4 +15,5 @@ struct BadgeLabelStyle: LabelStyle {
 
 extension LabelStyle where Self == BadgeLabelStyle {
     static var badge: BadgeLabelStyle { BadgeLabelStyle() }
+    static func badge(tint: Color) -> BadgeLabelStyle { BadgeLabelStyle(tint: tint) }
 }

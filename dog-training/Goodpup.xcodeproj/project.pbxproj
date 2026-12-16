@@ -50,6 +50,7 @@
 		3BE533FBFA17EC766F8B6178 /* CardBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 571E9099009EF837A8F12C17 /* CardBackground.swift */; };
 		3DCF03E4C4739E8721D2A778 /* TrainingProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFCC1065E132ED1C91883588 /* TrainingProgress.swift */; };
 		3E75B039A94E539EF8E4A81D /* ChromeButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00016F5BEDCD1239A5A8E1C5 /* ChromeButton.swift */; };
+		3EFEF0A504BDB38FBF5259F9 /* BadgeIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = F779CF3891E50C6F465C191A /* BadgeIcon.swift */; };
 		3F9EE07DB02C06CC725B438A /* StepScaffold.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68946E38462778D7F84B1619 /* StepScaffold.swift */; };
 		41376AE28F2A58A4B81BE09A /* TrainingSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 800B76B42B7B840621E77F91 /* TrainingSummary.swift */; };
 		427C520349F08AAC44448394 /* NameStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 656CBB6106D12D06620F627C /* NameStep.swift */; };
@@ -437,6 +438,7 @@
 		F4C951E293DDC6C7C0376C01 /* Color+Appearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Appearance.swift"; sourceTree = "<group>"; };
 		F68863B8B50A6DCF63298DDF /* CatalogFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogFilter.swift; sourceTree = "<group>"; };
 		F6D470C4483BC2B81B0AC005 /* Command.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Command.swift; sourceTree = "<group>"; };
+		F779CF3891E50C6F465C191A /* BadgeIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeIcon.swift; sourceTree = "<group>"; };
 		F7E6C817AF33CA16F8DF4A9C /* WellbeingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellbeingView.swift; sourceTree = "<group>"; };
 		F8ADFEBE78EDFBCE2BA1276C /* PaywallStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallStep.swift; sourceTree = "<group>"; };
 		FC093B7F83012B0C84F054A5 /* LessonRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonRow.swift; sourceTree = "<group>"; };
@@ -674,6 +676,7 @@
 		6217906C6BE1DC0BA1187C9F /* Theme */ = {
 			isa = PBXGroup;
 			children = (
+				F779CF3891E50C6F465C191A /* BadgeIcon.swift */,
 				57F10FA8DC193B631406B49B /* BadgeLabelStyle.swift */,
 				8C88B3A49E9D88A4CF079F98 /* BoneBackdrop.swift */,
 				0A7F86B38674B14F6EF9CD55 /* BoneShape.swift */,
@@ -998,6 +1001,7 @@
 				C689170297E8C00F0F79A1EF /* ArticleView.swift in Sources */,
 				2A75C1D05CD1ADC84D8DBE5A /* AuthorCard.swift in Sources */,
 				C5B68191B554CB0A209D1E2D /* AvatarFile.swift in Sources */,
+				3EFEF0A504BDB38FBF5259F9 /* BadgeIcon.swift in Sources */,
 				B162ED05151A2443CF76CD39 /* BadgeLabelStyle.swift in Sources */,
 				0A27403E3D0ABC43E48CA3E1 /* BeforeAfterArt.swift in Sources */,
 				C62B21E708AD628B964BB49F /* Benefit.swift in Sources */,

@@ -12,7 +12,8 @@ struct CommandCard: View {
             Mascot(pose: command.pose, size: Theme.Size.tileArt)
                 .frame(maxWidth: .infinity)
                 .frame(height: Theme.Size.tileArt)
-                .padding(.top, Theme.Spacing.sm)
+                // Starts below the heart and crown discs, so the corners never sit on Biscuit.
+                .padding(.top, Theme.Size.heartDisc + Theme.Spacing.xs)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(command.title)
                     .font(Theme.Typeface.headline)
@@ -21,7 +22,7 @@ struct CommandCard: View {
                     .minimumScaleFactor(0.85)
                 Label(isMastered ? "Mastered" : command.levelTitle, systemImage: isMastered ? "checkmark.seal.fill" : "chart.bar.fill")
                     .font(Theme.Typeface.small.weight(.semibold))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(.white)
             }
             .padding(.horizontal, Theme.Spacing.sm)
             .padding(.bottom, Theme.Spacing.sm)
@@ -29,7 +30,7 @@ struct CommandCard: View {
         }
         .frame(width: width)
         .frame(maxWidth: width == nil ? .infinity : nil)
-        .background(TilePalette.color(for: command.id), in: .rect(cornerRadius: Theme.Radius.row))
+        .background(TilePalette.color(at: Library.commands.firstIndex { $0.id == command.id } ?? 0), in: .rect(cornerRadius: Theme.Radius.row))
         .overlay(alignment: .topTrailing) {
             FavoriteButton(id: command.id, onTile: true)
                 .padding(Theme.Spacing.xxs)

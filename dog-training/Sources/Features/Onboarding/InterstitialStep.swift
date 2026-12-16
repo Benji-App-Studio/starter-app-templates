@@ -29,7 +29,7 @@ struct InterstitialStep: View {
             .statusBarScrim(fill)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            PrimaryButton(title: "Continue", fill: Theme.surface, ink: Theme.ink, showsChevron: true, action: onNext)
+            PrimaryButton(title: "Continue", fill: Theme.paper, ink: Theme.onPaper, showsChevron: true, action: onNext)
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.top, Theme.Spacing.sm)
                 .padding(.bottom, Theme.Spacing.xs)
@@ -43,7 +43,7 @@ struct InterstitialStep: View {
             Spacer(minLength: Theme.Spacing.md)
             visual
             VStack(spacing: Theme.Spacing.sm) {
-                Text(highlightedTitle)
+                highlightedTitle
                     .font(Theme.Typeface.title)
                     .foregroundStyle(.white)
                     .accessibilityAddTraits(.isHeader)
@@ -60,12 +60,10 @@ struct InterstitialStep: View {
     }
 
     /// The title with the dog's name in the warm yellow, as the reference highlights it.
-    private var highlightedTitle: AttributedString {
-        var text = AttributedString(title)
-        if !dog.name.isEmpty, let range = text.range(of: dog.name) {
-            text[range].foregroundColor = Theme.sun
-        }
-        return text
+    private var highlightedTitle: Text {
+        guard !dog.name.isEmpty, let range = title.range(of: dog.name) else { return Text(title) }
+        let name = Text(dog.name).foregroundStyle(Theme.sun)
+        return Text("\(String(title[..<range.lowerBound]))\(name)\(String(title[range.upperBound...]))")
     }
 
     private var message: String {

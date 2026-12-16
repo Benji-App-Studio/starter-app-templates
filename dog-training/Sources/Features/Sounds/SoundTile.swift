@@ -23,10 +23,10 @@ struct SoundTile: View {
                 HStack(alignment: .bottom, spacing: 0) {
                     Image(systemName: isLocked ? "crown.fill" : (isPlaying ? "pause.fill" : "play.fill"))
                         .font(.body.weight(.bold))
-                        .foregroundStyle(isLocked ? Theme.onSun : Theme.ink)
+                        .foregroundStyle(isLocked ? Theme.onSun : Theme.onPaper)
                         .contentTransition(.symbolEffect(.replace))
                         .frame(width: Theme.Size.playDisc, height: Theme.Size.playDisc)
-                        .background(isLocked ? Theme.sun : Theme.surface, in: .circle)
+                        .background(isLocked ? Theme.sun : Theme.paper, in: .circle)
                     Spacer(minLength: 0)
                     Mascot(pose: sound.pose, size: Theme.Size.soundArt)
                         .offset(x: Theme.Spacing.xs, y: Theme.Spacing.xs)
@@ -34,7 +34,7 @@ struct SoundTile: View {
             }
             .padding(Theme.Spacing.md)
             .frame(maxWidth: .infinity, minHeight: Theme.Size.soundTile, alignment: .topLeading)
-            .background(TilePalette.color(for: sound.id), in: .rect(cornerRadius: Theme.Radius.row))
+            .background(TilePalette.color(at: (SoothingSound.allCases.firstIndex(of: sound) ?? 0) + 3), in: .rect(cornerRadius: Theme.Radius.row))
             .overlay(alignment: .topTrailing) {
                 if isPlaying {
                     Image(systemName: "waveform")

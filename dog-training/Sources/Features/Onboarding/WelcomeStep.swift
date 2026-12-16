@@ -42,6 +42,7 @@ struct WelcomeStep: View {
                 PrimaryButton(title: "Get started", showsChevron: true, action: onNext)
                 PrimaryButton(title: store.isRestoring ? "Restoring…" : "I have a subscription",
                               fill: Theme.surface, ink: Theme.ink, action: restore)
+                    .overlay { Capsule().strokeBorder(Theme.outline).allowsHitTesting(false) }
                     .disabled(store.isWorking)
                     .padding(.top, Theme.Spacing.xs)
                 LegalLinks()

@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The colours of the content tiles on Explore and Wellbeing: each course, command, article and
-/// sound gets one, picked from its id so it never changes between launches. All take white text at
+/// sound gets one, picked by its place in the library so it never changes between launches and neighbours differ. All take white text at
 /// 4.5:1 or better, and keep that in dark mode.
 enum TilePalette {
     static let colors: [Color] = [
@@ -15,9 +15,9 @@ enum TilePalette {
         Color(light: 0x8C5A1E, dark: 0x6B4417), // toffee
     ]
 
-    /// A stable colour for an id: the same id always gets the same colour.
-    static func color(for id: String) -> Color {
-        let sum = id.unicodeScalars.reduce(0) { $0 &+ Int($1.value) }
-        return colors[sum % colors.count]
+    /// The colour for an item's place in its library list. Neighbours on a rail or in a grid are
+    /// next to each other in the list, so they never share a colour.
+    static func color(at index: Int) -> Color {
+        colors[index % colors.count]
     }
 }

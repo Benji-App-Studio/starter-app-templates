@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// "Creating a program": four lines fill one after another with a running percentage. After the
-/// second line it pauses to ask the dog's role, as the reference does, then finishes and ends
-/// onboarding. With Reduce Motion the lines step to full without sliding.
+/// "Creating a program": four thin bars fill one after another, each counting its own percentage up
+/// and showing a tick when done, with Biscuit in a card below. After the second line it pauses to
+/// ask the dog's role, as the reference does, then finishes and ends onboarding. With Reduce Motion
+/// each line steps straight to full.
 struct LoaderStep: View {
     let title: String
     let dog: DogProfile
@@ -72,13 +73,19 @@ struct LoaderStep: View {
 
     private func run() async {
         for index in progress.indices {
-            let pause = Motion.loaderLine / Double(Self.steps)
-            for step in 1...Self.steps {
-                withAnimation(reduceMotion ? nil : .linear(duration: pause)) {
-                    progress[index] = Double(step) / Double(Self.steps)
+            if reduceMotion {
+                progress[index] = 1
+                try? await Task.sleep(for: .seconds(0.6))
+            } else {
+                // Counts up in small steps so each line's percentage reads like the reference.
+                let pause = Motion.loaderLine / Double(Self.steps)
+                for step in 1...Self.steps {
+                    withAnimation(.smooth(duration: pause)) {
+                        progress[index] = Double(step) / Double(Self.steps)
+                    }
+                    try? await Task.sleep(for: .seconds(pause))
+                    if Task.isCancelled { return }
                 }
-                try? await Task.sleep(for: .seconds(pause))
-                if Task.isCancelled { return }
             }
             done.insert(index)
             if index == OnboardingConfig.roleQuestionAfter {

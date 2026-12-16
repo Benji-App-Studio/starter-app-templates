@@ -10,18 +10,19 @@ struct CourseCard: View {
     var width: CGFloat? = Theme.Size.tile
 
     private var isComplete: Bool { done == course.lessons.count }
-    private var fill: Color { TilePalette.color(for: course.id) }
+    private var fill: Color { TilePalette.color(at: Library.courses.firstIndex { $0.id == course.id } ?? 0) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Mascot(pose: course.pose, size: Theme.Size.tileArt)
                 .frame(maxWidth: .infinity)
                 .frame(height: Theme.Size.tileArt)
-                .padding(.top, Theme.Spacing.sm)
+                // Starts below the heart and crown discs, so the corners never sit on Biscuit.
+                .padding(.top, Theme.Size.heartDisc + Theme.Spacing.xs)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(isComplete ? "Completed" : course.lessons.count == 1 ? "1 lesson" : "\(course.lessons.count) lessons")
                     .font(Theme.Typeface.small.weight(.semibold))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(.white)
                 Text(course.title)
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(.white)
