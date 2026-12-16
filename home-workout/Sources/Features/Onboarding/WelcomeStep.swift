@@ -1,30 +1,39 @@
 import SwiftUI
 
-/// Step 1: four short pages. The reference's community page is replaced by Rally's streak hearts.
+/// Step 1: four short pages you can swipe through; the button skips ahead from any of them.
+/// The reference's community page is replaced by Rally's streak hearts.
 struct WelcomeStep: View {
     @Binding var page: Int
     @Environment(\.dynamicTypeSize) private var typeSize
 
     struct Page {
-        let partner: Partner
-        let pose: String
+        /// An asset name: a partner pose (`juno-jumping-jacks`) or a badge (`badge-hearts`).
+        let art: String
         let title: String
         let body: String
+        var isBadge: Bool { art.hasPrefix("badge-") }
     }
 
     static let pages: [Page] = [
-        Page(partner: .juno, pose: "jumping-jacks", title: "Seven minutes, no gear",
-             body: "Short circuits of bodyweight moves you can do in a living room. Fast work, short rests."),
-        Page(partner: .remy, pose: "squat", title: "A plan built around you",
-             body: "Your goal, level and any aches shape every workout. Moves that strain you get swapped."),
-        Page(partner: .juno, pose: "cheer", title: "Keep your streak with hearts",
-             body: "Three hearts a month cover the days life gets in the way. Your streak survives a missed day."),
-        Page(partner: .remy, pose: "ready", title: "A partner who talks you through it",
-             body: "Juno or Remy shows each move and counts you down out loud, so you can keep your eyes off the screen."),
+        Page(art: Partner.juno.art("jumping-jacks"), title: "Seven minutes, no gear",
+             body: "Short circuits of bodyweight moves you can do in a living room."),
+        Page(art: Partner.remy.art("squat"), title: "A plan built around you",
+             body: "Your goal, level and any aches shape every workout."),
+        Page(art: "badge-hearts", title: "Hearts keep your streak",
+             body: "Three hearts a month cover the days life gets in the way."),
+        Page(art: Partner.juno.art("ready"), title: "A partner in your ear",
+             body: "Juno or Remy shows each move and counts you down out loud."),
     ]
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
+            Text("Welcome to \(AppConfig.name)")
+                .font(Theme.Typeface.question)
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
+                .padding(.top, Theme.Spacing.lg)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .accessibilityAddTraits(.isHeader)
             TabView(selection: $page) {
                 ForEach(Self.pages.indices, id: \.self) { index in
                     pageView(Self.pages[index]).tag(index)
@@ -37,42 +46,40 @@ struct WelcomeStep: View {
     }
 
     private func pageView(_ page: Page) -> some View {
-        ScrollView {
-            VStack(spacing: Theme.Spacing.xl) {
-                PartnerArt(partner: page.partner, pose: page.pose)
-                    .frame(maxHeight: typeSize.isAccessibilitySize ? 160 : 300)
-                    .overlay(alignment: .bottom) {
-                        if page.pose == "cheer" {
-                            HeartsView(hearts: 3, size: 28)
-                                .padding(.horizontal, Theme.Spacing.md)
-                                .padding(.vertical, Theme.Spacing.xs)
-                                .background(Theme.surface, in: .capsule)
-                        }
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: Theme.Spacing.lg) {
+                    Spacer(minLength: 0)
+                    Image(decorative: page.art)
+                        .resizable()
+                        .scaledToFit()
+                        .padding(page.isBadge ? Theme.Spacing.section : 0)
+                        .frame(maxHeight: typeSize.isAccessibilitySize ? 150 : 340)
+                    VStack(spacing: Theme.Spacing.xs) {
+                        Text(page.title)
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(Theme.ink)
+                        Text(page.body)
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.secondary)
                     }
-                VStack(spacing: Theme.Spacing.xs) {
-                    Text(page.title)
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(page.body)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
                 }
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .frame(minHeight: proxy.size.height)
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.md)
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .scrollBounceBehavior(.basedOnSize)
     }
 
     private var dots: some View {
         HStack(spacing: Theme.Spacing.xs) {
             ForEach(Self.pages.indices, id: \.self) { index in
-                Capsule()
-                    .fill(index == page ? Theme.accent : Theme.muted.opacity(0.4))
-                    .frame(width: index == page ? 22 : 8, height: 8)
+                Circle()
+                    .fill(index == page ? Theme.accent : Theme.muted.opacity(0.35))
+                    .frame(width: 7, height: 7)
             }
         }
         .animation(Motion.quick, value: page)

@@ -6,40 +6,41 @@ struct LevelStep: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var sliderValue: Double = 1
+    @ScaledMetric(relativeTo: .callout) private var checkWidth: CGFloat = 24
 
     var body: some View {
-        StepScroll {
-            StepTitle(title: "How fit are you right now?", subtitle: "Be honest. Rally sets your work and rest times from this.")
-            PartnerArt(partner: model.partner, pose: model.level.pose)
-                .artHeight(220)
-                .frame(maxWidth: .infinity)
-                .id(model.level)
-                .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96)))
+        StepScroll(title: "How fit are you right now?") {
             VStack(spacing: Theme.Spacing.sm) {
+                PartnerArt(partner: model.partner, pose: model.level.pose, stage: false)
+                    .artHeight(200)
+                    .frame(maxWidth: .infinity)
+                    .id(model.level)
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96)))
                 Text(model.level.title)
-                    .font(Theme.Typeface.title)
-                    .foregroundStyle(Theme.accent)
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.secondary)
                     .contentTransition(.opacity)
-                Slider(value: $sliderValue, in: 0...2, step: 1) {
-                    Text("Fitness level")
-                } minimumValueLabel: {
-                    Image(systemName: "tortoise").foregroundStyle(Theme.muted).accessibilityHidden(true)
-                } maximumValueLabel: {
-                    Image(systemName: "hare").foregroundStyle(Theme.muted).accessibilityHidden(true)
-                }
-                .accessibilityValue(model.level.title)
             }
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            Slider(value: $sliderValue, in: 0...2, step: 1) {
+                Text("Fitness level")
+            }
+            .accessibilityValue(model.level.title)
+            VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                 ForEach(model.level.points + [timingNote], id: \.self) { point in
-                    Label {
-                        Text(point).foregroundStyle(Theme.ink)
-                    } icon: {
-                        Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.accent)
+                    HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundStyle(Theme.done)
+                            .frame(width: checkWidth)
+                            .accessibilityHidden(true)
+                        Text(point)
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     .font(Theme.Typeface.callout)
                 }
             }
-            .card()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(minHeight: 120, alignment: .top)
         }
         .onAppear { sliderValue = Double(model.level.rawValue) }
         .onChange(of: sliderValue) { _, value in

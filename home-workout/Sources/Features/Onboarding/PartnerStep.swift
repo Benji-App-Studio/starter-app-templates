@@ -1,56 +1,74 @@
 import SwiftUI
 
-/// Step 3: who shows the moves and talks you through them.
+/// Step 3: who shows the moves and talks you through them. A swipeable stage: the chosen partner
+/// stands large in the middle and the other one waits, smaller and faded, at the side.
 struct PartnerStep: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown: Partner?
 
     var body: some View {
-        StepScroll {
-            StepTitle(title: "Pick your workout partner", subtitle: "They demonstrate every move and coach you out loud.")
-            let layout = typeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(spacing: Theme.Spacing.sm))
-                : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Spacing.sm))
-            layout {
+        StepScroll(title: "Who do you want to train with?") {
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: 0) {
+                    ForEach(Partner.allCases) { partner in
+                        Button { select(partner) } label: {
+                            PartnerArt(partner: partner, pose: "ready", stage: false)
+                                .frame(height: typeSize.isAccessibilitySize ? 200 : 340)
+                        }
+                        .buttonStyle(.plain)
+                        .containerRelativeFrame(.horizontal) { width, _ in width * 0.66 }
+                        .scrollTransition(.interactive) { view, phase in
+                            view
+                                .scaleEffect(phase.isIdentity ? 1 : 0.62, anchor: .bottom)
+                                .opacity(phase.isIdentity ? 1 : 0.35)
+                        }
+                        .accessibilityLabel(partner.name)
+                        .accessibilityAddTraits(model.partner == partner ? [.isButton, .isSelected] : .isButton)
+                    }
+                }
+                .scrollTargetLayout()
+            }
+            .scrollTargetBehavior(.viewAligned)
+            .scrollPosition(id: $shown, anchor: .center)
+            .contentMargins(.horizontal, 60, for: .scrollContent)
+            .scrollIndicators(.hidden)
+            .padding(.horizontal, -Theme.Spacing.gutter)
+
+            VStack(spacing: Theme.Spacing.xs) {
+                Text(model.partner.name)
+                    .font(Theme.Typeface.question)
+                    .foregroundStyle(Theme.ink)
+                    .contentTransition(.opacity)
+                Text(model.partner.intro)
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: 44, alignment: .top)
+                    .contentTransition(.opacity)
+            }
+            .animation(Motion.quick, value: model.partner)
+
+            HStack(spacing: Theme.Spacing.xs) {
                 ForEach(Partner.allCases) { partner in
-                    card(partner)
+                    Circle()
+                        .fill(partner == model.partner ? Theme.accent : Theme.muted.opacity(0.35))
+                        .frame(width: 7, height: 7)
                 }
             }
-            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityHidden(true)
+        }
+        .onAppear { shown = model.partner }
+        .onChange(of: shown) { _, partner in
+            if let partner, partner != model.partner { model.partner = partner }
         }
         .sensoryFeedback(.selection, trigger: model.partner)
     }
 
-    private func card(_ partner: Partner) -> some View {
-        let isOn = model.partner == partner
-        return Button { model.partner = partner } label: {
-            VStack(spacing: Theme.Spacing.sm) {
-                PartnerArt(partner: partner, pose: "ready")
-                    .frame(height: 200)
-                HStack {
-                    Text(partner.name)
-                        .font(Theme.Typeface.title)
-                        .foregroundStyle(Theme.ink)
-                    Spacer(minLength: 0)
-                    CheckMark(isOn: isOn)
-                }
-                Text(partner.intro)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(Theme.Spacing.md)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .background(isOn ? Theme.accentSoft : Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
-            .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.card)
-                    .strokeBorder(isOn ? Theme.accent : Theme.hairline, lineWidth: isOn ? Theme.Stroke.selected : 1)
-            }
-            .animation(Motion.quick, value: isOn)
-        }
-        .buttonStyle(PressStyle())
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
+    private func select(_ partner: Partner) {
+        withAnimation(Motion.animation(Motion.step, reduceMotion: reduceMotion)) { shown = partner }
+        model.partner = partner
     }
 }

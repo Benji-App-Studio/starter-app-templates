@@ -1,23 +1,24 @@
 import SwiftUI
 
-/// The question and its one-line explanation at the top of a step.
+/// The question at the top of a step, centred, with an optional short line under it.
 struct StepTitle: View {
     let title: String
     var subtitle: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+        VStack(spacing: Theme.Spacing.xs) {
             Text(title)
-                .font(Theme.Typeface.display)
+                .font(Theme.Typeface.question)
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
             if let subtitle {
                 Text(subtitle)
-                    .font(Theme.Typeface.body)
+                    .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
         .fixedSize(horizontal: false, vertical: true)
     }
 }

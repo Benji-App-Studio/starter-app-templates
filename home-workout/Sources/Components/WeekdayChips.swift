@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// Seven day chips, Monday first where the calendar says so. Used for workout days.
+/// Seven capsule chips, Monday first where the calendar says so, wrapping four and three on a
+/// phone. Chosen days fill with the accent; the rest sit on a pale wash. At least one stays on.
 struct WeekdayChips: View {
     @Binding var days: Set<Int>
-    @Environment(\.dynamicTypeSize) private var typeSize
+    var chipWidth: CGFloat = 78
 
     private var ordered: [Int] {
         let first = Calendar.current.firstWeekday
@@ -11,10 +12,7 @@ struct WeekdayChips: View {
     }
 
     var body: some View {
-        let columns = typeSize.isAccessibilitySize
-            ? [GridItem(.adaptive(minimum: 120), spacing: Theme.Spacing.xs)]
-            : Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: 7)
-        LazyVGrid(columns: columns, spacing: Theme.Spacing.xs) {
+        FlowLayout(spacing: Theme.Spacing.sm, rowSpacing: Theme.Spacing.sm) {
             ForEach(ordered, id: \.self) { weekday in
                 chip(weekday)
             }
@@ -24,7 +22,6 @@ struct WeekdayChips: View {
 
     private func chip(_ weekday: Int) -> some View {
         let isOn = days.contains(weekday)
-        let symbols = typeSize.isAccessibilitySize ? Calendar.current.weekdaySymbols : Calendar.current.veryShortWeekdaySymbols
         return Button {
             if isOn {
                 if days.count > 1 { days.remove(weekday) }
@@ -32,15 +29,13 @@ struct WeekdayChips: View {
                 days.insert(weekday)
             }
         } label: {
-            Text(symbols[weekday - 1])
+            Text(Calendar.current.shortWeekdaySymbols[weekday - 1])
                 .font(Theme.Typeface.headline)
-                .foregroundStyle(isOn ? Theme.onAccent : Theme.ink)
-                .frame(maxWidth: .infinity, minHeight: 48)
-                .background(isOn ? Theme.accent : Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-                .overlay {
-                    RoundedRectangle(cornerRadius: Theme.Radius.control)
-                        .strokeBorder(isOn ? Color.clear : Theme.hairline)
-                }
+                .foregroundStyle(isOn ? Theme.onAccent : Theme.accent)
+                .padding(.horizontal, Theme.Spacing.md)
+                .frame(minWidth: chipWidth, minHeight: 50)
+                .background(isOn ? Theme.accent : Theme.accentSoft, in: .capsule)
+                .contentShape(.capsule)
                 .animation(Motion.quick, value: isOn)
         }
         .buttonStyle(PressStyle())
