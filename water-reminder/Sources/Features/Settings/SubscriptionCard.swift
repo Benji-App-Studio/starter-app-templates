@@ -1,43 +1,45 @@
 import SwiftUI
 
-/// The top of Settings: Pro's offer with the character, or a thank-you once subscribed.
+/// The top of Settings: the Pro pass with what it unlocks. Before subscribing it offers the free
+/// trial and opens the paywall; after, it says thank you.
 struct SubscriptionCard: View {
     let isPro: Bool
     let action: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.md) {
+                if !typeSize.isAccessibilitySize {
+                    Image(decorative: "pro-badge")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: Theme.Size.proBadge, height: Theme.Size.proBadge * 1.3)
+                        .accessibilityHidden(true)
+                }
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    Text(isPro ? "Pro is on. Thank you!" : "Get \(AppConfig.name) Pro")
-                        .font(Theme.Typeface.title3)
-                        .foregroundStyle(.white)
-                    Text(isPro ? "Every drink, character, challenge and tip is yours." : "All drinks, characters, challenges and tips.")
-                        .font(Theme.Typeface.subheadline)
-                        .foregroundStyle(.white.opacity(0.9))
+                    Text(isPro ? "\(AppConfig.name) Pro" : "Get \(AppConfig.name) Pro")
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(Theme.ink)
+                    Text(isPro ? "Every drink, friend, challenge and tip" : "Try it free, then decide")
+                        .font(Theme.Typeface.callout.weight(.semibold))
+                        .foregroundStyle(Theme.accentInk)
                         .fixedSize(horizontal: false, vertical: true)
-                    if !isPro {
-                        Text("TRY IT FREE")
-                            .font(Theme.Typeface.tinyLabel)
-                            .foregroundStyle(Theme.accentInk)
-                            .padding(.horizontal, Theme.Spacing.sm)
-                            .padding(.vertical, Theme.Spacing.xs)
-                            .background(.white, in: .capsule)
-                            .padding(.top, Theme.Spacing.xs)
+                    if isPro {
+                        Text("Thank you for helping us grow")
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.secondary)
                     }
                 }
                 Spacer(minLength: 0)
-                Image("pip-jump")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 96, height: 110)
-                    .accessibilityHidden(true)
+                if !isPro { Chevron() }
             }
-            .padding(Theme.Spacing.md)
-            .background(Theme.accent.gradient, in: .rect(cornerRadius: Theme.Radius.card))
-            .contentShape(.rect(cornerRadius: Theme.Radius.card))
+            .padding(.vertical, Theme.Spacing.xs)
+            .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
         .disabled(isPro)
+        .accessibilityElement(children: .combine)
     }
 }

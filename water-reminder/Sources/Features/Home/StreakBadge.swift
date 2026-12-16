@@ -7,19 +7,15 @@ struct StreakBadge: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Theme.Spacing.xs) {
+            HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
                 Text(days.formatted())
-                    .font(Theme.Typeface.caption2)
+                    .font(Theme.Typeface.title3.weight(.heavy))
                     .monospacedDigit()
-                    .foregroundStyle(days > 0 ? Theme.coral : Theme.accent)
-                    .frame(minWidth: 22, minHeight: 22)
-                    .background(.white, in: .circle)
                 Text(days == 1 ? "day" : "days")
-                    .font(Theme.Typeface.caption2)
-                    .foregroundStyle(.white)
+                    .font(Theme.Typeface.headline)
             }
-            .padding(.leading, 6)
-            .padding(.trailing, Theme.Spacing.sm)
+            .foregroundStyle(.white)
+            .padding(.horizontal, Theme.Spacing.md)
             .frame(height: Theme.Size.streakBadge)
             .background(days > 0 ? Theme.coral : Theme.accent, in: .capsule)
             .frame(minHeight: Theme.Size.hit)

@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// One answer on the quiz summary; tapping it asks that question again.
+/// One answer on the quiz page's summary: a translucent capsule with the answer on the left and its
+/// line icon on the right. Tapping it asks that question again.
 struct SummaryCard: View {
     let label: String
     let value: String
@@ -9,30 +10,22 @@ struct SummaryCard: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Image(systemName: symbol)
-                    .font(Theme.Typeface.title3)
-                    .foregroundStyle(Theme.accent)
-                Spacer(minLength: 0)
-                Text(label)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
+            HStack(spacing: Theme.Spacing.sm) {
                 Text(value)
-                    .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
-                    .lineLimit(2)
+                    .font(Theme.Typeface.title3)
+                    .foregroundStyle(Theme.onQuiz)
+                    .lineLimit(1)
                     .minimumScaleFactor(Theme.Scale.line)
+                Spacer(minLength: Theme.Spacing.xs)
+                Image(systemName: symbol)
+                    .font(Theme.Typeface.title2.weight(.regular))
+                    .foregroundStyle(Theme.onQuiz)
             }
-            .padding(Theme.Spacing.md)
-            .frame(maxWidth: .infinity, minHeight: 116, alignment: .leading)
-            .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.control))
-            .overlay(alignment: .topTrailing) {
-                Image(systemName: "pencil")
-                    .font(Theme.Typeface.caption.weight(.bold))
-                    .foregroundStyle(Theme.muted)
-                    .padding(Theme.Spacing.sm)
-            }
-            .contentShape(.rect(cornerRadius: Theme.Radius.control))
+            .padding(.leading, Theme.Spacing.section - Theme.Spacing.xxs)
+            .padding(.trailing, Theme.Spacing.xl)
+            .frame(maxWidth: Theme.Size.summaryRowWidth, minHeight: Theme.Size.summaryRow)
+            .background(Theme.quizRow, in: .capsule)
+            .contentShape(.capsule)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel("\(label): \(value)")

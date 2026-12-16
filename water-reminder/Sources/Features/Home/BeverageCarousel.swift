@@ -10,7 +10,7 @@ struct BeverageCarousel: View {
 
     var body: some View {
         ScrollView(.horizontal) {
-            HStack(alignment: .top, spacing: Theme.Spacing.sm) {
+            HStack(alignment: .top, spacing: Theme.Spacing.xs) {
                 CritterAvatarButton(critter: critter, action: onCritter)
                 ForEach(beverages) { beverage in
                     CarouselCup(beverage: beverage, locked: !isPro && !beverage.free) {

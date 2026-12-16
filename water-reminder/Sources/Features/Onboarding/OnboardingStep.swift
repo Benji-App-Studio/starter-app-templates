@@ -4,6 +4,7 @@ import Foundation
 enum OnboardingStep: Int, CaseIterable {
     case intro, units, firstSip, reminders, goal, loader
 
-    var previous: OnboardingStep? { OnboardingStep(rawValue: rawValue - 1) }
     var next: OnboardingStep? { OnboardingStep(rawValue: rawValue + 1) }
+    /// Steps with SKIP in the top corner.
+    var skippable: Bool { self == .units || self == .firstSip || self == .reminders }
 }

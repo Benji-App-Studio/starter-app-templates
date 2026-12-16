@@ -9,8 +9,9 @@ struct ChallengeCard: View {
         let tint = Color(light: challenge.color, dark: challenge.color)
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text("TEN DAYS")
+                Text("10-DAY CHALLENGE")
                     .font(Theme.Typeface.tinyLabel)
+                    .tracking(0.8)
                     .foregroundStyle(.white.opacity(0.8))
                 Text(challenge.title)
                     .font(Theme.Typeface.title2)
@@ -28,15 +29,15 @@ struct ChallengeCard: View {
                 }
             }
             Spacer(minLength: Theme.Spacing.xs)
-            Image(challenge.critter.imageName)
+            Image(decorative: challenge.critter.imageName)
                 .resizable()
                 .scaledToFit()
-                .frame(height: 110)
-                .offset(y: 18)
+                .frame(height: Theme.Size.challengeCritter)
+                .offset(y: Theme.Spacing.md)
         }
         .padding(.leading, Theme.Spacing.lg)
         .padding(.trailing, Theme.Spacing.sm)
-        .frame(height: 124)
+        .frame(minHeight: Theme.Size.challengeCard)
         .background(tint, in: .rect(cornerRadius: Theme.Radius.card))
         .clipShape(.rect(cornerRadius: Theme.Radius.card))
         .accessibilityElement(children: .combine)

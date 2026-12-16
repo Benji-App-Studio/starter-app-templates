@@ -10,7 +10,7 @@ struct CritterFill: View {
     var ripples = true
 
     var body: some View {
-        Image(critter.imageName)
+        Image(decorative: critter.imageName)
             .resizable()
             .renderingMode(.template)
             .scaledToFit()
@@ -18,12 +18,12 @@ struct CritterFill: View {
             .overlay {
                 BandStack(bands: bands, goalMl: goalMl, ripples: ripples && !isComplete)
                     .mask {
-                        Image(critter.imageName).resizable().scaledToFit()
+                        Image(decorative: critter.imageName).resizable().scaledToFit()
                     }
                     .animation(Motion.fill, value: bands)
             }
             .overlay {
-                Image(critter.imageName)
+                Image(decorative: critter.imageName)
                     .resizable()
                     .scaledToFit()
                     .opacity(isComplete ? 1 : 0)

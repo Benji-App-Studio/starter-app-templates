@@ -1,15 +1,15 @@
 import Foundation
 
-/// One page of the first screen's carousel.
+/// One page of the first screen's carousel: a small icon, a short heading and a character.
 struct IntroPage: Identifiable {
     let id: Int
+    let icon: String
     let image: String
     let title: String
-    let text: String
 
     static let all = [
-        IntroPage(id: 0, image: "char-pip", title: "Log every drink", text: "Log water and 20 other drinks in a tap. Each one counts by how much it hydrates."),
-        IntroPage(id: 1, image: "char-penguin", title: "Fill up your friend", text: "Every sip fills today's character. Reach your goal and they come to life."),
-        IntroPage(id: 2, image: "pip-jump", title: "Make it stick", text: "Smart reminders, streaks, challenges and a new character for every goal met."),
+        IntroPage(id: 0, icon: "intro-glass", image: "char-pip", title: "Log every drink"),
+        IntroPage(id: 1, icon: "intro-juice", image: "char-penguin", title: "Fill up your friend"),
+        IntroPage(id: 2, icon: "intro-cheers", image: "pip-jump", title: "Make it a habit"),
     ]
 }

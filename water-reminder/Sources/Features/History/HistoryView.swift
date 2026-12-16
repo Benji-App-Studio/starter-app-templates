@@ -145,22 +145,19 @@ struct HistoryView: View {
                     .foregroundStyle(Theme.secondary)
                     .padding(.vertical, Theme.Spacing.md)
             } else {
-                VStack(spacing: 0) {
+                VStack(spacing: Theme.Spacing.xs) {
                     ForEach(list) { drink in
                         Button { editing = drink } label: {
                             DrinkRow(drink: drink, unit: settings.unit)
+                                .padding(.horizontal, Theme.Spacing.md)
                                 .padding(.vertical, Theme.Spacing.sm)
-                                .contentShape(.rect)
+                                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.settingsRow))
+                                .contentShape(.rect(cornerRadius: Theme.Radius.settingsRow))
                         }
                         .buttonStyle(PressStyle())
                         .accessibilityHint("Change or delete")
-                        if drink.id != list.last?.id {
-                            Rectangle().fill(Theme.hairline).frame(height: Theme.Stroke.hairline)
-                        }
                     }
                 }
-                .padding(.horizontal, Theme.Spacing.md)
-                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
             }
         }
     }

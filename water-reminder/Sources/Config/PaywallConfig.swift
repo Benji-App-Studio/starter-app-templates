@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 /// Paywall copy and plans. Prices here are only for the mock purchase; real prices come from the store.
 ///
@@ -10,14 +10,14 @@ enum PaywallConfig {
     /// `.custom` shows the built-in paywall even with a RevenueCat key; `.revenueCat` shows the one
     /// designed in the RevenueCat dashboard when a key is set.
     static let style: PaywallStyle = .custom
-    static let headline = "Unlock every sip!"
-    /// The lines that take turns above the headline.
+    static let headline = "Make every sip count"
+    /// The lines that take turns above the headline, each with its own art and colour.
     static let highlights = [
-        "Track 20 drinks, not just water",
-        "Collect all 20 characters",
-        "Take on 4 ten-day challenges",
-        "Read every hydration tip",
-        "Create and edit your own drinks",
+        PaywallHighlight(text: "Track 20 drinks, not just water", art: "paywall-drinks", tint: Theme.accentInk),
+        PaywallHighlight(text: "Collect all 20 characters", art: "paywall-friends", tint: Theme.coral),
+        PaywallHighlight(text: "Take on 4 ten-day challenges", art: "trophy", tint: Theme.mint),
+        PaywallHighlight(text: "Read every hydration tip", art: "paywall-tips", tint: Theme.gold),
+        PaywallHighlight(text: "Create and edit your own drinks", art: "paywall-create", tint: Theme.loaderPink),
     ]
     /// The yearly card shows its price struck through at this much higher, with a badge.
     static let yearlySavingPercent = 40

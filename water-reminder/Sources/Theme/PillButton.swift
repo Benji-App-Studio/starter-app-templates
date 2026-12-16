@@ -10,6 +10,9 @@ struct PillButton: View {
     var isLoading = false
     var isEnabled = true
     var expands = false
+    var height: CGFloat = Theme.Size.pillButton
+    var font: Font = Theme.Typeface.button
+    var tracking: CGFloat = 0.4
     let action: () -> Void
 
     var body: some View {
@@ -21,7 +24,8 @@ struct PillButton: View {
                     if let systemImage { Image(systemName: systemImage) }
                 }
                 .labelStyle(PillLabelStyle(showsIcon: systemImage != nil))
-                .font(Theme.Typeface.label)
+                .font(font)
+                .tracking(tracking)
                 .lineLimit(2)
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(Theme.Scale.line)
@@ -29,9 +33,9 @@ struct PillButton: View {
                 if isLoading { ProgressView().tint(foreground) }
             }
             .padding(.horizontal, Theme.Spacing.xl)
-            .frame(minWidth: 160, maxWidth: expands ? .infinity : nil)
+            .frame(minWidth: 120, maxWidth: expands ? .infinity : nil)
             .padding(.vertical, Theme.Spacing.xs)
-            .frame(minHeight: Theme.Size.pillButton)
+            .frame(minHeight: height)
             .foregroundStyle(foreground)
             .background(tint, in: .capsule)
             .opacity(isEnabled ? 1 : Theme.Opacity.disabled)

@@ -12,7 +12,7 @@ struct ShareCard: View {
             Text("\(Date.now.formatted(.dateTime.weekday(.wide))), well watered!")
                 .font(Theme.Typeface.display)
                 .foregroundStyle(Theme.ink)
-            Image(critter.imageName)
+            Image(decorative: critter.imageName)
                 .resizable()
                 .scaledToFit()
                 .frame(height: 260)

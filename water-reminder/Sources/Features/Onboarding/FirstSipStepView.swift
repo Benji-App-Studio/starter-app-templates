@@ -16,6 +16,7 @@ struct FirstSipStepView: View {
     @Query(filter: #Predicate<Beverage> { $0.enabled && $0.free }, sort: \Beverage.order) private var beverages: [Beverage]
     @State private var adding: Beverage?
     @State private var sipped = false
+    @State private var breathes = false
 
     private var goalMl: Int { settings.goalMl(answers: model.answers) }
     private var intake: DayIntake {
@@ -24,35 +25,26 @@ struct FirstSipStepView: View {
     }
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.md) {
-            VStack(spacing: Theme.Spacing.xs) {
-                Text(sipped ? "Nice, keep it up!" : "Log your first drink")
-                    .font(Theme.Typeface.display)
-                    .foregroundStyle(Theme.ink)
-                    .minimumScaleFactor(Theme.Scale.hero)
-                    .contentTransition(.opacity)
-                Text(sipped ? "Every drink fills your friend a little more." : "Tap a drink below to log it.")
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.secondary)
-                    .minimumScaleFactor(Theme.Scale.hero)
-                    .contentTransition(.opacity)
+        FirstSipStage(critter: rewards.activeCritter, bands: intake.bands, goalMl: goalMl,
+                      isComplete: intake.isComplete, ripples: settings.animations && !reduceMotion) {
+            ZStack {
+                if sipped {
+                    Text(Volume.amount(intake.totalMl, in: settings.unit))
+                        .font(Theme.Typeface.numeralHero)
+                        .foregroundStyle(Theme.accent)
+                        .contentTransition(.numericText(value: Double(intake.totalMl)))
+                        .transition(.opacity.combined(with: .scale(scale: 0.9)))
+                } else {
+                    FirstSipTitle()
+                        .transition(.opacity)
+                }
             }
-            .multilineTextAlignment(.center)
-            .padding(.top, Theme.Spacing.lg)
             .animation(Motion.step, value: sipped)
-            Text(Volume.amount(intake.totalMl, in: settings.unit))
-                .font(Theme.Typeface.numeralHero)
-                .foregroundStyle(Theme.accent)
-                .contentTransition(.numericText(value: Double(intake.totalMl)))
-                .animation(Motion.fill, value: intake.totalMl)
-            CritterFill(critter: rewards.activeCritter, bands: intake.bands, goalMl: goalMl,
-                        isComplete: intake.isComplete, ripples: settings.animations && !reduceMotion)
-                .frame(maxWidth: Theme.Size.onboardingCharacter, maxHeight: .infinity)
-                .padding(.horizontal, Theme.Spacing.section)
-            BeverageCarousel(critter: rewards.activeCritter, beverages: beverages, isPro: false,
-                             onCritter: {}, onBeverage: { adding = $0 })
-            TextAction(title: sipped ? "CONTINUE" : "SKIP", action: onNext)
-                .padding(.bottom, Theme.Spacing.xs)
+            .animation(Motion.fill, value: intake.totalMl)
+        } bottom: {
+            if let water = beverages.first {
+                firstCup(water)
+            }
         }
         .onAppear { BeverageLibrary.seedIfNeeded(context: context) }
         .sheet(item: $adding) { beverage in
@@ -68,5 +60,25 @@ struct FirstSipStepView: View {
             .presentationDetents([.large])
             .presentationCornerRadius(Theme.Radius.sheet)
         }
+    }
+
+    /// The one drink to tap, with a soft halo breathing behind it until it has been logged.
+    private func firstCup(_ water: Beverage) -> some View {
+        CarouselCup(beverage: water, locked: false) { adding = water }
+            .background(alignment: .top) {
+                Circle()
+                    .fill(Theme.coral.opacity(0.35))
+                    .frame(width: Theme.Size.firstSipHalo, height: Theme.Size.firstSipHalo)
+                    .scaleEffect(breathes ? 1.12 : 0.94)
+                    .offset(y: -Theme.Spacing.lg)
+                    .opacity(sipped ? 0 : 1)
+                    .accessibilityHidden(true)
+            }
+            .scaleEffect(1.2)
+            .onAppear {
+                guard settings.animations, !reduceMotion else { return }
+                withAnimation(Motion.halo) { breathes = true }
+            }
+            .animation(Motion.quick, value: sipped)
     }
 }

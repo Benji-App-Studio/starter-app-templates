@@ -17,7 +17,7 @@ struct HomeView: View {
     @Query(sort: \DayGoal.day) private var dayGoals: [DayGoal]
     @Query(filter: #Predicate<Beverage> { $0.enabled }, sort: \Beverage.order) private var beverages: [Beverage]
 
-    @State private var path: [HomeRoute] = []
+    @State private var path = NavigationPath()
     @State private var sheet: HomeSheet?
     /// A sheet waiting for the open one (usually the add sheet) to close.
     @State private var queued: HomeSheet?
@@ -85,9 +85,9 @@ struct HomeView: View {
     private var top: some View {
         VStack(spacing: Theme.Spacing.xs) {
             HStack {
-                StreakBadge(days: streak) { path.append(.history) }
+                StreakBadge(days: streak) { path.append(HomeRoute.history) }
                 Spacer()
-                RoundIconButton(systemImage: "slider.horizontal.3", label: "Settings") { path.append(.settings) }
+                RoundIconButton(systemImage: "water.waves", label: "Settings") { path.append(HomeRoute.settings) }
             }
             .padding(.horizontal, Theme.Spacing.md)
 
@@ -120,14 +120,14 @@ struct HomeView: View {
     @ViewBuilder private var bottomPill: some View {
         if let challenge = rewards.activeChallenge {
             BottomPill(title: challenge.title, trailing: challengePillText, tint: Color(light: challenge.color, dark: challenge.color).opacity(0.18)) {
-                Image(challenge.critter.imageName).resizable().scaledToFit().frame(width: 30, height: 30)
+                Image(decorative: challenge.critter.imageName).resizable().scaledToFit().frame(width: 30, height: 30)
             } action: {
                 sheet = .challengeProgress
             }
         } else {
             let tips = TipCatalog.today(today)
-            BottomPill(title: "Tips for today", trailing: "", tint: Theme.accentWash) {
-                CountChip(done: tips.filter(rewards.isRead).count, total: tips.count)
+            BottomPill(title: "Today's tips", trailing: "", tint: Theme.lime, ink: Theme.limeInk) {
+                CountChip(done: tips.filter(rewards.isRead).count, total: tips.count, tint: Theme.limeChip)
             } action: {
                 open(tips.first { !rewards.isRead($0) } ?? tips[0])
             }
