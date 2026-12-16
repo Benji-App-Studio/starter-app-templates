@@ -1,40 +1,46 @@
 import SwiftUI
 
-/// "I promise I will": five lines that check in one after another under the heart illustration.
+/// "I promise I will": a sparkle title, five lines that seal one after another, and the heart
+/// illustration resting at the bottom above the button.
 struct PromiseStep: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = 0
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.Spacing.lg) {
-                Image("art-promise")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: Theme.Size.illustrationSmall, height: Theme.Size.illustrationSmall)
+        VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+            HStack(spacing: Theme.Spacing.xs) {
+                Image("sparkle").resizable().scaledToFit()
+                    .frame(width: Theme.Size.checkBadge, height: Theme.Size.checkBadge)
                     .accessibilityHidden(true)
-                StepText(title: OnboardingConfig.promiseTitle)
-                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    ForEach(OnboardingConfig.promises.indices, id: \.self) { index in
-                        HStack(spacing: Theme.Spacing.sm) {
-                            Image(systemName: index < shown ? "checkmark.circle.fill" : "circle")
-                                .font(.system(size: Theme.Size.checkBadge))
-                                .foregroundStyle(index < shown ? Theme.accent : Theme.track)
-                                .accessibilityHidden(true)
-                            Text(OnboardingConfig.promises[index])
-                                .font(Theme.Typeface.bodyStrong)
-                                .foregroundStyle(Theme.ink)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                Text(OnboardingConfig.promiseTitle)
+                    .font(Theme.Typeface.title)
+                    .foregroundStyle(Theme.ink)
+                    .accessibilityAddTraits(.isHeader)
+            }
+            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                ForEach(OnboardingConfig.promises.indices, id: \.self) { index in
+                    HStack(spacing: Theme.Spacing.sm) {
+                        Image(systemName: index < shown ? "checkmark.seal.fill" : "seal")
+                            .font(.system(size: Theme.Size.checkBadge + Theme.Spacing.xxs))
+                            .foregroundStyle(index < shown ? Theme.success : Theme.track)
+                            .contentTransition(.symbolEffect(.replace))
+                            .accessibilityHidden(true)
+                        Text(OnboardingConfig.promises[index])
+                            .font(Theme.Typeface.heading)
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                .card()
-                .padding(.horizontal, Theme.Spacing.gutter)
             }
-            .padding(.top, Theme.Spacing.lg)
-            .padding(.bottom, Theme.Spacing.md)
+            Spacer(minLength: 0)
+            Image("art-promise")
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: .infinity, maxHeight: Theme.Size.illustration)
+                .accessibilityHidden(true)
         }
-        .scrollBounceBehavior(.basedOnSize)
+        .padding(.horizontal, Theme.Spacing.xl)
+        .padding(.top, Theme.Spacing.lg)
         .task {
             if reduceMotion {
                 shown = OnboardingConfig.promises.count

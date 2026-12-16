@@ -50,6 +50,8 @@ struct HabitCard: View {
                             .overlay(Capsule().stroke(habit.color.solid.opacity(0.35), lineWidth: Theme.Line.hairline))
                             .contentTransition(.numericText())
                     }
+                    // Long names stop short of the streak badge in the top corner.
+                    .padding(.trailing, streak > 0 ? Theme.Spacing.lg : 0)
                     Spacer(minLength: 0)
                 }
                 .contentShape(.rect)
@@ -138,6 +140,7 @@ struct HabitCard: View {
                 .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
+        .offset(y: streak > 0 ? Theme.Size.cardTrailingDrop : 0)
         .accessibilityLabel(showsPlus ? "Add one to \(habit.name)" : (isMet ? "Mark \(habit.name) not done" : "Mark \(habit.name) done"))
     }
 }

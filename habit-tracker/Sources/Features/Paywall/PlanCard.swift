@@ -16,9 +16,22 @@ struct PlanCard: View {
     var body: some View {
         Button(action: select) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Text(plan.title)
-                    .font(Theme.Typeface.heading)
-                    .foregroundStyle(Theme.ink)
+                HStack(spacing: Theme.Spacing.xxs) {
+                    Text(plan.title)
+                        .font(Theme.Typeface.heading)
+                        .foregroundStyle(Theme.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    if plan.id == .yearly {
+                        Text("Popular")
+                            .font(Theme.Typeface.micro)
+                            .foregroundStyle(Theme.onAccent)
+                            .padding(.horizontal, Theme.Spacing.xs - 2)
+                            .padding(.vertical, 2)
+                            .background(Theme.gold, in: .capsule)
+                            .fixedSize()
+                    }
+                }
                 if let days = plan.trialDays {
                     Text("\(days)-day free trial")
                         .font(Theme.Typeface.captionStrong)
@@ -33,7 +46,7 @@ struct PlanCard: View {
                 }
                 Text(plan.displayPrice)
                     .font(Theme.Typeface.numeralSmall)
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(Theme.accent)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 Text(plan.id == .weekly ? "per week" : "\(plan.displayPricePerWeek) / week")
@@ -46,17 +59,6 @@ struct PlanCard: View {
             .frame(maxWidth: .infinity, minHeight: Theme.Size.planCardHeight, alignment: .leading)
             .background(isSelected ? Theme.accentTint : Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
             .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card).stroke(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? Theme.Line.selection : Theme.Line.hairline))
-            .overlay(alignment: .topTrailing) {
-                if plan.id == .yearly {
-                    Text("Popular")
-                        .font(Theme.Typeface.micro)
-                        .foregroundStyle(Theme.onAccent)
-                        .padding(.horizontal, Theme.Spacing.xs)
-                        .padding(.vertical, Theme.Spacing.xxs)
-                        .background(Theme.accent, in: .capsule)
-                        .padding(Theme.Spacing.xs)
-                }
-            }
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())

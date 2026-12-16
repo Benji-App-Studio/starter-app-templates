@@ -30,13 +30,30 @@ struct MoodPickerSheet: View {
                 .animation(Motion.step, value: mood)
             }
             .background(Theme.background)
+            .navigationTitle(mood == nil ? "" : Date.now.formatted(.dateTime.month(.twoDigits).day(.twoDigits)))
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Close", systemImage: "xmark") { dismiss() }
+                if mood != nil {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Close", systemImage: "xmark") { dismiss() }
+                    }
                 }
             }
+            .toolbarVisibility(mood == nil ? .hidden : .visible, for: .navigationBar)
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if let mood {
+                if mood == nil {
+                    // On the faces, close is a quiet circled X under the ring.
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark")
+                            .font(Theme.Typeface.bodyStrong)
+                            .foregroundStyle(Theme.ink)
+                            .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                            .overlay(Circle().stroke(Theme.ink.opacity(0.6), lineWidth: Theme.Line.hairline * 1.5))
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityLabel("Close")
+                    .padding(.bottom, Theme.Spacing.xl)
+                } else if let mood {
                     PrimaryButton(title: "Save") {
                         HabitActions.saveMood(mood, feelings: Array(feelings), impacts: Array(impacts), note: note, in: context)
                         model.moodsLogged += 1
@@ -61,7 +78,7 @@ struct MoodPickerSheet: View {
                 .font(Theme.Typeface.heading)
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
-                .frame(width: radius * 1.3)
+                .frame(width: radius * 1.1)
                 .background(alignment: .bottom) { brush(Theme.accent).offset(y: Theme.Spacing.xxs) }
             ForEach(Array(moods.enumerated()), id: \.element) { index, item in
                 let angle = Angle.degrees(Double(index) / Double(moods.count) * 360 - 90)
@@ -81,7 +98,7 @@ struct MoodPickerSheet: View {
         }
         .frame(width: Theme.Size.moodRing, height: Theme.Size.moodRing)
         .frame(maxWidth: .infinity)
-        .padding(.top, Theme.Spacing.xl)
+        .padding(.top, Theme.Size.moodRingTop)
     }
 
     /// A soft painted stroke laid under a word, tilted a touch like a highlighter.
@@ -97,7 +114,7 @@ struct MoodPickerSheet: View {
     private func reasons(_ mood: Mood) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
             VStack(spacing: Theme.Spacing.xs) {
-                Text(Date.now.formatted(date: .abbreviated, time: .shortened))
+                Text(Date.now.formatted(date: .omitted, time: .shortened))
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
                 Button { self.mood = nil } label: {

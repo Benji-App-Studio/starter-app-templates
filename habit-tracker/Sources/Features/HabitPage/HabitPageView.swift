@@ -2,7 +2,8 @@ import SwiftData
 import SwiftUI
 
 /// One habit up close: a page washed in the habit's color with the big ring (faint −/+ inside it),
-/// reset · Add · check underneath, then Memo and Stat. Add opens the tinted keypad.
+/// reset · Add · check underneath; Memo and Stat sit along the bottom and open sheets. Add opens
+/// the tinted keypad.
 struct HabitPageView: View {
     @Bindable var habit: Habit
     let day: Date
@@ -10,7 +11,8 @@ struct HabitPageView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    @State private var tab: HabitPageTab = .stat
+    /// The Memo or Stat sheet, opened from the two buttons at the bottom.
+    @State private var sheet: HabitPageTab?
     @State private var editing = false
     @State private var adding = false
     @State private var confirmingDelete = false
@@ -21,34 +23,18 @@ struct HabitPageView: View {
     private var value: Int { habit.value(on: day) }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.Spacing.xl) {
-                GaugeRing(habit: habit, value: value) {
-                    HabitActions.step(habit, by: $0, on: day, in: context)
-                }
-                .padding(.top, Theme.Spacing.lg)
-
-                actions
-
-                Picker("Section", selection: $tab) {
-                    ForEach(HabitPageTab.allCases) { Text($0.title).tag($0) }
-                }
-                .pickerStyle(.segmented)
-
-                Group {
-                    switch tab {
-                    case .memo: MemoSection(habit: habit, day: day)
-                    case .stat: HabitStatSection(habit: habit)
-                    }
-                }
-                .transition(.opacity)
-                .animation(Motion.quick, value: tab)
+        VStack(spacing: Theme.Spacing.xxl) {
+            Spacer(minLength: 0)
+            GaugeRing(habit: habit, value: value) {
+                HabitActions.step(habit, by: $0, on: day, in: context)
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.xxl)
+            actions
+            Spacer(minLength: 0)
+            Spacer(minLength: 0)
         }
-        .scrollIndicators(.hidden)
-        .scrollDismissesKeyboard(.interactively)
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .safeAreaInset(edge: .bottom, spacing: 0) { pageTabs }
         .background {
             LinearGradient(colors: [habit.color.fill, Theme.background], startPoint: .top, endPoint: .center)
                 .ignoresSafeArea()
@@ -69,6 +55,31 @@ struct HabitPageView: View {
         .sheet(isPresented: $editing) {
             NavigationStack { HabitEditorView(habit: habit) }
         }
+        .sheet(item: $sheet) { tab in
+            NavigationStack {
+                ScrollView {
+                    Group {
+                        switch tab {
+                        case .memo: MemoSection(habit: habit, day: day)
+                        case .stat: HabitStatSection(habit: habit)
+                        }
+                    }
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.bottom, Theme.Spacing.xl)
+                }
+                .scrollDismissesKeyboard(.interactively)
+                .background(Theme.background)
+                .navigationTitle(tab == .memo ? "Memos" : habit.name)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Close", systemImage: "xmark") { sheet = nil }
+                    }
+                }
+            }
+            .presentationDetents(tab == .memo ? [.medium, .large] : [.large])
+            .presentationDragIndicator(.visible)
+        }
         .sheet(isPresented: $adding) {
             AmountKeypad(habit: habit) { HabitActions.step(habit, by: $0, on: day, in: context) }
         }
@@ -78,7 +89,7 @@ struct HabitPageView: View {
             if new.value > old.value { return .increase }
             return new.value < old.value ? .decrease : nil
         }
-        .sensoryFeedback(.selection, trigger: tab)
+        .sensoryFeedback(.selection, trigger: sheet)
         .sensoryFeedback(.warning, trigger: confirmingDelete) { _, showing in showing }
         .confirmationDialog("Delete \(habit.name)?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete habit", role: .destructive) {
@@ -134,6 +145,33 @@ struct HabitPageView: View {
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(label)
+    }
+
+    /// Memo and Stat as two quiet icon buttons along the bottom edge, each opening its sheet.
+    private var pageTabs: some View {
+        HStack(spacing: 0) {
+            ForEach(HabitPageTab.allCases) { tab in
+                Button { sheet = tab } label: {
+                    VStack(spacing: Theme.Spacing.xxs) {
+                        Image(systemName: tab == .memo ? "note.text" : "chart.bar.fill")
+                            .font(.system(size: Theme.Size.tabIcon))
+                            .foregroundStyle(habit.color.solid)
+                            .frame(width: Theme.Size.tapTarget, height: Theme.Size.cardButton)
+                            .background(habit.color.tint, in: .rect(cornerRadius: Theme.Radius.small))
+                        Text(tab.title)
+                            .font(Theme.Typeface.micro)
+                            .foregroundStyle(Theme.secondary)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityLabel(tab.title)
+                .accessibilityHint(tab == .memo ? "Opens your memos" : "Opens this habit's stats")
+            }
+        }
+        .padding(.horizontal, Theme.Spacing.xxl)
+        .padding(.vertical, Theme.Spacing.xs)
     }
 
     private var menu: some View {

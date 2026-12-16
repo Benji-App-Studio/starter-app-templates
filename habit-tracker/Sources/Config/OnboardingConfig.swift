@@ -6,6 +6,12 @@ enum OnboardingConfig {
     static let welcomeTitle = "Build habits that stick"
     static let welcomeMessage = "Small daily steps, a gentle streak, and a clear view of how far you have come."
     static let welcomeCTA = "Start Now"
+    /// The laurel lines on the welcome. Keep them true: no user counts or ratings you cannot show.
+    static let welcomeBadges: [(title: String, line: String)] = [
+        ("One dot a day", "Small steps that add up"),
+        ("No guilt streaks", "Skip a day, keep your run"),
+        ("Yours alone", "Habits stay on your phone"),
+    ]
 
     static let graphTitle = "Habits get easier with time"
     static let graphMessage = "Most people feel resistance first. Keep going and it starts to run on its own."

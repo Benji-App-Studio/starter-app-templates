@@ -46,6 +46,10 @@ enum Theme {
         static let control: CGFloat = 16
         static let small: CGFloat = 12
         static let chip: CGFloat = 8
+        /// Panels rising from the bottom edge, like the welcome's title panel.
+        static let sheet: CGFloat = 32
+        /// The phone outline on onboarding feature steps.
+        static let phone: CGFloat = 36
         /// Home habit cards and preset rows: a little tighter than content cards.
         static let row: CGFloat = 16
     }
@@ -57,9 +61,11 @@ enum Theme {
         static let habitIcon: CGFloat = 36
         static let habitIconLarge: CGFloat = 56
         static let cardButton: CGFloat = 40
-        static let cardMinHeight: CGFloat = 60
+        static let cardMinHeight: CGFloat = 64
         /// The white + or check at the end of a Home card.
-        static let cardTrailing: CGFloat = 32
+        static let cardTrailing: CGFloat = 30
+        /// How far the + sits below centre, so the streak badge above it never touches it.
+        static let cardTrailingDrop: CGFloat = 7
         /// The day circles in the Home week strip.
         static let dayCircle: CGFloat = 32
         /// The ring around each Home week-strip day and its progress arc.
@@ -78,6 +84,8 @@ enum Theme {
         static let weekGridCell: CGFloat = 24
         static let illustration: CGFloat = 220
         static let illustrationSmall: CGFloat = 160
+        /// The yes-step characters, which fill the middle of the screen.
+        static let illustrationLarge: CGFloat = 300
         static let avatar: CGFloat = 64
         static let swatch: CGFloat = 32
         static let tabIcon: CGFloat = 22
@@ -87,10 +95,14 @@ enum Theme {
         static let checkBadge: CGFloat = 24
         static let planCardWidth: CGFloat = 168
         static let planCardHeight: CGFloat = 176
-        static let graphHeight: CGFloat = 220
+        static let graphHeight: CGFloat = 260
+        /// The milestone rings on the onboarding habit curve.
+        static let graphDot: CGFloat = 16
         static let chartHeight: CGFloat = 140
         static let donut: CGFloat = 132
         static let laurel: CGFloat = 28
+        /// Keeps the three welcome laurels the same width apart.
+        static let laurelText: CGFloat = 170
         /// The Add keypad sheet on the habit page.
         static let keypadSheet: CGFloat = 400
         static let keypadDisplay: CGFloat = 76
@@ -102,6 +114,11 @@ enum Theme {
         static let categoryIcon: CGFloat = 48
         /// The square the mood faces ring around in the mood picker.
         static let moodRing: CGFloat = 320
+        /// Space above the mood ring, so it sits in the upper middle as in the reference.
+        static let moodRingTop: CGFloat = 96
+        /// The phone outline around onboarding feature mockups.
+        static let phoneMock: CGFloat = 280
+        static let phoneIsland: CGFloat = 72
     }
 
     enum Opacity {

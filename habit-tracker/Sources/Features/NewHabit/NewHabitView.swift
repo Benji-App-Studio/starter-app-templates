@@ -82,7 +82,7 @@ struct NewHabitView: View {
                             .font(.system(size: Theme.Size.categoryIcon * 0.42, weight: .semibold))
                             .foregroundStyle(on ? Theme.onAccent : Theme.accent)
                             .frame(width: Theme.Size.categoryIcon, height: Theme.Size.categoryIcon)
-                            .background(on ? Theme.accent : Theme.accentTint, in: .circle)
+                            .background(on ? Theme.accent : .clear, in: .circle)
                             .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
                             .contentShape(.rect)
                     }

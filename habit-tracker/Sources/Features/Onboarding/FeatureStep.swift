@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A feature step: a small live mockup that changes every couple of seconds, then title and line.
+/// A feature step: the title and line on top, then a live mockup in a soft phone outline that fades
+/// into the wash. The mockup moves every couple of seconds (still with Reduce Motion).
 struct FeatureStep: View {
     let slide: FeatureSlide
 
@@ -8,22 +9,13 @@ struct FeatureStep: View {
     @State private var tick = 0
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.Spacing.xl) {
-                mockup
-                    .padding(Theme.Spacing.md)
-                    .frame(maxWidth: .infinity)
-                    .frame(minHeight: Theme.Size.illustration + Theme.Spacing.xxl)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
-                    .shadow(color: Theme.shadow, radius: 12, y: 4)
-                    .padding(.horizontal, Theme.Spacing.xl)
-                    .accessibilityHidden(true)
-                StepText(title: slide.title, message: slide.message)
-            }
-            .padding(.top, Theme.Spacing.xl)
-            .padding(.bottom, Theme.Spacing.md)
+        VStack(spacing: Theme.Spacing.xl) {
+            StepText(title: slide.title, message: slide.message)
+            phone
+                .frame(maxHeight: .infinity, alignment: .top)
+                .accessibilityHidden(true)
         }
-        .scrollBounceBehavior(.basedOnSize)
+        .padding(.top, Theme.Spacing.md)
         .task {
             guard !reduceMotion else { return }
             while !Task.isCancelled {
@@ -31,6 +23,32 @@ struct FeatureStep: View {
                 withAnimation(Motion.fill) { tick += 1 }
             }
         }
+    }
+
+    /// The mockup inside a soft phone outline that fades into the wash, so it reads as a glimpse.
+    private var phone: some View {
+        VStack(spacing: Theme.Spacing.md) {
+            HStack {
+                Text("9:41").font(Theme.Typeface.micro).foregroundStyle(Theme.ink)
+                Spacer()
+                Capsule().fill(Theme.ink).frame(width: Theme.Size.phoneIsland, height: Theme.Spacing.lg)
+                Spacer()
+                Image(systemName: "battery.75percent").font(Theme.Typeface.micro).foregroundStyle(Theme.ink)
+            }
+            .padding(.horizontal, Theme.Spacing.xs)
+            mockup
+            Spacer(minLength: 0)
+        }
+        .padding(Theme.Spacing.md)
+        .frame(maxWidth: Theme.Size.phoneMock, maxHeight: .infinity)
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.phone))
+        .padding(Theme.Spacing.xs)
+        .background(Theme.surface.opacity(0.6), in: .rect(cornerRadius: Theme.Radius.phone + Theme.Spacing.xs))
+        .shadow(color: Theme.shadow, radius: 16, y: 6)
+        .mask {
+            LinearGradient(stops: [.init(color: .black, location: 0.7), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom)
+        }
+        .padding(.horizontal, Theme.Spacing.xxl)
     }
 
     @ViewBuilder
@@ -46,25 +64,37 @@ struct FeatureStep: View {
     private var record: some View {
         let rows: [(String, String, HabitColor, Int)] = [
             ("Drink water", "habit-water", .sky, 8), ("Read", "habit-book", .butter, 20), ("Walk", "habit-footprints", .mint, 6),
+            ("Meditate", "habit-lotus", .lavender, 10),
         ]
-        return VStack(spacing: Theme.Spacing.sm) {
+        return VStack(spacing: Theme.Spacing.xs) {
             ForEach(rows.indices, id: \.self) { index in
                 let row = rows[index]
                 let value = min(row.3, (tick + index * 2) % (row.3 + 1))
-                let met = value >= row.3
-                HStack(spacing: Theme.Spacing.sm) {
-                    HabitIconTile(icon: row.1, color: row.2, size: Theme.Size.moodFaceSmall)
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text(row.0).font(Theme.Typeface.label).foregroundStyle(Theme.ink)
+                let share = Double(value) / Double(row.3)
+                HStack(spacing: Theme.Spacing.xs) {
+                    HabitIconTile(icon: row.1, color: row.2, size: Theme.Size.moodFaceSmall - Theme.Spacing.xxs)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(row.0).font(Theme.Typeface.captionStrong).foregroundStyle(Theme.ink)
                         Text("\(value)/\(row.3)").font(Theme.Typeface.micro).monospacedDigit().foregroundStyle(Theme.secondary)
                     }
                     Spacer()
-                    Image(systemName: met ? "checkmark.circle.fill" : "plus.circle.fill")
-                        .font(.system(size: Theme.Size.checkBadge))
-                        .foregroundStyle(met ? row.2.solid : Theme.surface)
+                    Image(systemName: share >= 1 ? "checkmark" : "plus")
+                        .font(Theme.Typeface.micro)
+                        .foregroundStyle(share >= 1 ? Theme.onAccent : row.2.solid)
+                        .frame(width: Theme.Size.checkBadge, height: Theme.Size.checkBadge)
+                        .background(share >= 1 ? row.2.solid : Theme.surface, in: .circle)
                 }
-                .padding(Theme.Spacing.sm)
-                .background(met ? row.2.fill : row.2.tint, in: .rect(cornerRadius: Theme.Radius.control))
+                .padding(.horizontal, Theme.Spacing.xs)
+                .padding(.vertical, Theme.Spacing.xs)
+                .background {
+                    GeometryReader { proxy in
+                        ZStack(alignment: .leading) {
+                            row.2.tint
+                            row.2.fill.frame(width: proxy.size.width * share)
+                        }
+                    }
+                }
+                .clipShape(.rect(cornerRadius: Theme.Radius.small))
             }
         }
     }
