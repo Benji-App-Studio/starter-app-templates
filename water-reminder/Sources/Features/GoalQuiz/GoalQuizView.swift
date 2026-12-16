@@ -34,7 +34,7 @@ struct GoalQuizView: View {
             .clipShape(WaveEdge())
             .ignoresSafeArea(edges: .bottom)
             .padding(.top, Theme.Spacing.xxs)
-            Image("pip-fly")
+            Image(decorative: "pip-fly")
                 .resizable()
                 .scaledToFit()
                 .frame(width: Theme.Size.quizCharacter)

@@ -22,7 +22,7 @@ struct PlanLoaderView: View {
             ZStack {
                 DotRing(moving: settings.animations && !reduceMotion)
                     .frame(width: Theme.Size.loaderRing, height: Theme.Size.loaderRing)
-                Image("pip-face")
+                Image(decorative: "pip-face")
                     .resizable()
                     .scaledToFit()
                     .frame(width: Theme.Size.loaderFace)
@@ -64,7 +64,9 @@ struct PlanLoaderView: View {
                     .font(Theme.Typeface.subheadline.weight(.bold))
                     .monospacedDigit()
                     .foregroundStyle(color)
-                    .frame(width: Theme.Size.loaderPercent, alignment: .leading)
+                    .lineLimit(1)
+                    .fixedSize()
+                    .frame(minWidth: Theme.Size.loaderPercent, alignment: .leading)
             }
         }
         .accessibilityElement(children: .combine)

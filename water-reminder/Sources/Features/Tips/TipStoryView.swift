@@ -52,7 +52,7 @@ struct TipStoryView: View {
                 .id(index)
                 .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             Spacer(minLength: 0)
-            Image(tip.art)
+            Image(decorative: tip.art)
                 .resizable()
                 .scaledToFit()
                 .clipShape(.rect(cornerRadius: Theme.Radius.card))
@@ -76,8 +76,13 @@ struct TipStoryView: View {
                 .foregroundStyle(ink)
             TipCard(tip: tip, isRead: true)
                 .frame(width: Theme.Size.tipDoneWidth, height: Theme.Size.tipDoneHeight)
+                .overlay {
+                    RoundedRectangle(cornerRadius: Theme.Radius.card)
+                        .strokeBorder(.white, lineWidth: Theme.Stroke.plan * 2)
+                }
+                .shadow(color: ink.opacity(0.18), radius: Theme.Spacing.md, y: Theme.Spacing.xs)
                 .overlay(alignment: .bottomTrailing) {
-                    Image("trophy")
+                    Image(decorative: "trophy")
                         .resizable()
                         .scaledToFit()
                         .frame(width: Theme.Size.trophy)

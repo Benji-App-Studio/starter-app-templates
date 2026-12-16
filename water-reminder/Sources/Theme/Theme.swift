@@ -151,7 +151,7 @@ enum Theme {
         static let stepHeader: CGFloat = 48
         /// The drink under the character on the first-sip screen.
         static let firstSipSlot: CGFloat = 116
-        static let firstSipHalo: CGFloat = 78
+        static let firstSipHalo: CGFloat = 68
         static let introIcon: CGFloat = 60
         static let quizRow: CGFloat = 56
         static let wheelColumn: CGFloat = 96
@@ -177,7 +177,7 @@ enum Theme {
         static let challengeCritter: CGFloat = 124
         static let challengeHeaderCritter: CGFloat = 250
         /// Room kept clear of the header character for the title block.
-        static let challengeHeaderText: CGFloat = 120
+        static let challengeHeaderText: CGFloat = 150
         static let tipThumb: CGFloat = 170
         static let tipStripWidth: CGFloat = 140
         static let tipDoneWidth: CGFloat = 230
@@ -191,9 +191,9 @@ enum Theme {
         static let streakBadge: CGFloat = 40
         static let loaderRing: CGFloat = 250
         static let loaderFace: CGFloat = 64
-        static let loaderBars: CGFloat = 160
+        static let loaderBars: CGFloat = 230
         static let loaderBarHeight: CGFloat = 9
-        static let loaderPercent: CGFloat = 44
+        static let loaderPercent: CGFloat = 52
         static let dayCell: CGFloat = 40
         static let swatch: CGFloat = 36
         static let paywallHero: CGFloat = 150

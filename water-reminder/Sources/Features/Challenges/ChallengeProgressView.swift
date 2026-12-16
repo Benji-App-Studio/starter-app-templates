@@ -23,7 +23,7 @@ struct ChallengeProgressView: View {
                 Spacer()
                 CloseButton { dismiss() }
             }
-            Image(challenge.critter.imageName).resizable().scaledToFit().frame(height: 150)
+            Image(decorative: challenge.critter.imageName).resizable().scaledToFit().frame(height: 150)
             Text(challenge.title).font(Theme.Typeface.title).foregroundStyle(Theme.ink)
             Text(headline).font(Theme.Typeface.callout).foregroundStyle(Theme.secondary).multilineTextAlignment(.center)
             HStack(spacing: Theme.Spacing.xs) {

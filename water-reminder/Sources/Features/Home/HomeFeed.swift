@@ -58,7 +58,7 @@ struct HomeFeed: View {
                         Text("SEE ALL").font(Theme.Typeface.tinyLabel).foregroundStyle(Theme.accentInk)
                     }
                     Spacer()
-                    Image("tip-jar").resizable().scaledToFill().frame(width: 72, height: 72).clipShape(.circle)
+                    Image(decorative: "tip-jar").resizable().scaledToFill().frame(width: 72, height: 72).clipShape(.circle)
                 }
                 .padding(Theme.Spacing.md)
                 .background(Theme.accentWash, in: .rect(cornerRadius: Theme.Radius.card))

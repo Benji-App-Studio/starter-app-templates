@@ -29,7 +29,7 @@ struct ChallengeCard: View {
                 }
             }
             Spacer(minLength: Theme.Spacing.xs)
-            Image(challenge.critter.imageName)
+            Image(decorative: challenge.critter.imageName)
                 .resizable()
                 .scaledToFit()
                 .frame(height: Theme.Size.challengeCritter)

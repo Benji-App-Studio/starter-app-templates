@@ -8,7 +8,7 @@ struct CelebrateChip: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.xs) {
-                Image(critter.imageName).resizable().scaledToFit().frame(width: 30, height: 30)
+                Image(decorative: critter.imageName).resizable().scaledToFit().frame(width: 30, height: 30)
                 Text("SHARE\nMY WIN")
                     .font(Theme.Typeface.tinyLabel)
                     .multilineTextAlignment(.leading)

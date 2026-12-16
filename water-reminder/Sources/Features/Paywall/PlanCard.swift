@@ -19,7 +19,7 @@ struct PlanCard<Extra: View>: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(title)
                         .font(Theme.Typeface.title2)
-                        .foregroundStyle(Theme.accentInk.opacity(isSelected ? 1 : 0.4))
+                        .foregroundStyle(isSelected ? Theme.accentInk : Theme.ink)
                         .padding(.trailing, badge == nil ? 0 : Theme.Spacing.section * 2.5)
                     HStack(spacing: Theme.Spacing.xs) {
                         if let compareAt {

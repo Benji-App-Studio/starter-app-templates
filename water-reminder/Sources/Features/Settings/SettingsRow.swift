@@ -21,6 +21,7 @@ struct SettingsRow<Trailing: View>: View {
             Image(systemName: systemImage)
                 .font(Theme.Typeface.callout.weight(.semibold))
                 .foregroundStyle(iconTint)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .frame(width: Theme.Size.rowIcon, height: Theme.Size.rowIcon)
                 .background(iconTint.opacity(0.14), in: .rect(cornerRadius: Theme.Radius.rowIcon))
                 .accessibilityHidden(true)

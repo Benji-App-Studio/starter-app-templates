@@ -12,7 +12,7 @@ struct RatingAskView: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
             Spacer(minLength: Theme.Spacing.lg)
-            Image(critter.imageName)
+            Image(decorative: critter.imageName)
                 .resizable()
                 .scaledToFit()
                 .frame(maxWidth: Theme.Size.ratingCharacter, maxHeight: Theme.Size.ratingCharacter)

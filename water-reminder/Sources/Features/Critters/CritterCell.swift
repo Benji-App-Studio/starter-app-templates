@@ -15,9 +15,9 @@ struct CritterCell: View {
                     .fill(Theme.accentWash.opacity(0.6))
                 Group {
                     if collected {
-                        Image(critter.imageName).resizable().scaledToFit()
+                        Image(decorative: critter.imageName).resizable().scaledToFit()
                     } else {
-                        Image(critter.imageName).resizable().renderingMode(.template).scaledToFit()
+                        Image(decorative: critter.imageName).resizable().renderingMode(.template).scaledToFit()
                             .foregroundStyle(Theme.silhouette)
                     }
                 }

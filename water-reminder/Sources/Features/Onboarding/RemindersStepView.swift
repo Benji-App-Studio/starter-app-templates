@@ -55,7 +55,7 @@ struct RemindersStepView: View {
     private var scene: some View {
         Color.clear
             .overlay {
-                Image("reminders-scene")
+                Image(decorative: "reminders-scene")
                     .resizable()
                     .scaledToFill()
             }

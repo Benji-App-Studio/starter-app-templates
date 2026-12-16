@@ -59,7 +59,7 @@ struct CollectionSheet: View {
             let ready = rewards.canCollect(today: today, goalMet: goalMet)
             VStack(spacing: Theme.Spacing.md) {
                 HStack(spacing: Theme.Spacing.md) {
-                    Image(next.imageName)
+                    Image(decorative: next.imageName)
                         .resizable().renderingMode(ready ? .original : .template).scaledToFit()
                         .foregroundStyle(Theme.silhouette)
                         .padding(Theme.Spacing.sm)

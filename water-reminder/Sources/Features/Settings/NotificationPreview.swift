@@ -33,7 +33,7 @@ struct NotificationPreview: View {
     }
 
     private var icon: some View {
-        Image("pip-face")
+        Image(decorative: "pip-face")
             .resizable()
             .scaledToFit()
             .padding(4)

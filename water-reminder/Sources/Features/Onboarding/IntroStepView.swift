@@ -45,7 +45,7 @@ struct IntroStepView: View {
     private func pageView(_ item: IntroPage) -> some View {
         VStack(spacing: Theme.Spacing.xl) {
             VStack(spacing: Theme.Spacing.xs) {
-                Image(item.icon)
+                Image(decorative: item.icon)
                     .resizable()
                     .scaledToFit()
                     .frame(width: Theme.Size.introIcon, height: Theme.Size.introIcon)
@@ -58,7 +58,7 @@ struct IntroStepView: View {
                     .minimumScaleFactor(Theme.Scale.hero)
             }
             .padding(.top, Theme.Spacing.section)
-            Image(item.image)
+            Image(decorative: item.image)
                 .resizable()
                 .scaledToFit()
                 .frame(maxWidth: Theme.Size.onboardingCharacter, maxHeight: .infinity)

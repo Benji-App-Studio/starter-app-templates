@@ -101,17 +101,12 @@ struct BeveragesView: View {
                     CupIcon(style: beverage.cup, color: beverage.hex)
                         .frame(width: Theme.Size.rowCup + 6, height: Theme.Size.rowCup + 10)
                     VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: Theme.Spacing.xxs) {
-                            Text(beverage.name.uppercased())
-                                .font(Theme.Typeface.subheadline.weight(.heavy))
-                                .tracking(0.4)
-                                .foregroundStyle(Theme.ink)
-                                .lineLimit(2)
-                                .minimumScaleFactor(Theme.Scale.line)
-                            if locked {
-                                Image(systemName: "lock.fill").font(Theme.Typeface.caption2).foregroundStyle(Theme.muted)
-                            }
-                        }
+                        Text("\(beverage.name.uppercased())\(locked ? " " : "")\(locked ? Text(Image(systemName: "lock.fill")).font(Theme.Typeface.caption2).foregroundStyle(Theme.muted) : Text(""))")
+                            .font(Theme.Typeface.subheadline.weight(.heavy))
+                            .tracking(0.4)
+                            .foregroundStyle(Theme.ink)
+                            .lineLimit(2)
+                            .minimumScaleFactor(Theme.Scale.line)
                         if beverage.caffeineMg > 0 {
                             Text("\(beverage.caffeineMg) mg caffeine")
                                 .font(Theme.Typeface.caption.weight(.semibold))
@@ -121,6 +116,7 @@ struct BeveragesView: View {
                             Text("\(size) · \(beverage.hydration)% hydration")
                                 .font(Theme.Typeface.callout.weight(.semibold))
                                 .foregroundStyle(Theme.accentInk)
+                                .lineLimit(3)
                         }
                     }
                     Spacer(minLength: 0)

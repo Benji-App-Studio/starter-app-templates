@@ -11,7 +11,7 @@ struct ChallengeHeader: View {
         let tint = Color(light: challenge.color, dark: challenge.color)
         ZStack(alignment: .bottomTrailing) {
             tint
-            Image(challenge.critter.imageName)
+            Image(decorative: challenge.critter.imageName)
                 .resizable()
                 .scaledToFit()
                 .frame(height: Theme.Size.challengeHeaderCritter)

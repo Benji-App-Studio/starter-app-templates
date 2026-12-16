@@ -11,11 +11,14 @@ struct RemindersCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            HStack(alignment: .firstTextBaseline) {
+            let titleRow = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+                : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+            titleRow {
                 Text("Reminders")
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.accentInk)
-                Spacer(minLength: Theme.Spacing.xs)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: Theme.Spacing.xs) }
                 HStack(spacing: Theme.Spacing.xxs) {
                     Text(isOn ? "On" : "Off")
                     Chevron(color: isOn ? Theme.accentInk : Theme.secondary)
@@ -39,7 +42,7 @@ struct RemindersCard: View {
         .frame(maxWidth: .infinity, minHeight: Theme.Size.settingsCard, alignment: .topLeading)
         .background(alignment: .bottomTrailing) {
             if !typeSize.isAccessibilitySize {
-                Image("reminders-clock")
+                Image(decorative: "reminders-clock")
                     .resizable()
                     .scaledToFit()
                     .frame(maxWidth: Theme.Size.settingsArt, maxHeight: Theme.Size.settingsArtHeight)

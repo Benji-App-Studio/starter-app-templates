@@ -9,14 +9,19 @@ struct SectionTitle: View {
     var font: Font = Theme.Typeface.title2
     var action: (() -> Void)?
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
-        HStack(spacing: Theme.Spacing.xs) {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.xs))
+        layout {
             if let done, let total { CountChip(done: done, total: total, tint: color == Theme.ink ? Theme.accent : color) }
             Text(title)
                 .font(font)
                 .foregroundStyle(color)
                 .accessibilityAddTraits(.isHeader)
-            Spacer()
+            if !typeSize.isAccessibilitySize { Spacer() }
             if let action { TextAction(title: "SEE ALL", color: Theme.accentInk, action: action) }
         }
     }

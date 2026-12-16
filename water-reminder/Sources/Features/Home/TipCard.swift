@@ -11,7 +11,7 @@ struct TipCard: View {
         ZStack(alignment: .bottomLeading) {
             Color.clear
                 .overlay {
-                    Image(tip.art)
+                    Image(decorative: tip.art)
                         .resizable()
                         .scaledToFill()
                 }

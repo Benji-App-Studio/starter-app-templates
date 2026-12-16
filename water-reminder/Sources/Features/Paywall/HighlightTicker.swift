@@ -11,7 +11,7 @@ struct HighlightTicker: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {
-            Image(highlight.art)
+            Image(decorative: highlight.art)
                 .resizable()
                 .scaledToFit()
                 .frame(maxWidth: Theme.Size.paywallHeroWidth, maxHeight: Theme.Size.paywallHero)

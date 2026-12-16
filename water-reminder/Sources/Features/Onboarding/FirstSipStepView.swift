@@ -70,7 +70,7 @@ struct FirstSipStepView: View {
                     .fill(Theme.coral.opacity(0.35))
                     .frame(width: Theme.Size.firstSipHalo, height: Theme.Size.firstSipHalo)
                     .scaleEffect(breathes ? 1.12 : 0.94)
-                    .offset(y: -Theme.Spacing.md)
+                    .offset(y: -Theme.Spacing.lg)
                     .opacity(sipped ? 0 : 1)
                     .accessibilityHidden(true)
             }

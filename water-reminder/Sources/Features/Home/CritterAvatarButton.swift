@@ -9,7 +9,7 @@ struct CritterAvatarButton: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: Theme.Spacing.xxs) {
-                Image(critter.imageName)
+                Image(decorative: critter.imageName)
                     .resizable()
                     .scaledToFit()
                     .padding(Theme.Spacing.xxs)

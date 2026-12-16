@@ -6,6 +6,8 @@ struct GoalCard: View {
     let amount: String
     let isCustom: Bool
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
@@ -22,12 +24,12 @@ struct GoalCard: View {
                     .foregroundStyle(.white.opacity(0.75))
             }
             Spacer(minLength: 0)
-            Chevron(color: .white.opacity(0.75))
+            if !typeSize.isAccessibilitySize { Chevron(color: .white.opacity(0.75)) }
         }
         .padding(Theme.Spacing.lg)
         .frame(maxWidth: .infinity, minHeight: Theme.Size.settingsCard, alignment: .leading)
         .background(alignment: .topTrailing) {
-            Image("pip-fly")
+            Image(decorative: "pip-fly")
                 .resizable()
                 .scaledToFit()
                 .frame(width: Theme.Size.settingsArt)

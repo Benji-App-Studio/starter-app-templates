@@ -6,14 +6,18 @@ struct SubscriptionCard: View {
     let isPro: Bool
     let action: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.md) {
-                Image("pro-badge")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: Theme.Size.proBadge, height: Theme.Size.proBadge * 1.3)
-                    .accessibilityHidden(true)
+                if !typeSize.isAccessibilitySize {
+                    Image(decorative: "pro-badge")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: Theme.Size.proBadge, height: Theme.Size.proBadge * 1.3)
+                        .accessibilityHidden(true)
+                }
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(isPro ? "\(AppConfig.name) Pro" : "Get \(AppConfig.name) Pro")
                         .font(Theme.Typeface.headline)
