@@ -18,18 +18,19 @@ workbooks are cheap to make, and the app needs no backend.
 
 | App | Paywall as recorded |
 |---|---|
-| Paper: Sketch, Draw & Create | Soft. "Free access enabled" switch, 7 days free then $9.99 a week or $99.99 a year, X to close |
+| Paper: Sketch, Draw & Create | Soft. A free-access switch, 7 days free then $9.99 a week or $99.99 a year, X to close |
 
 Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, not conversion data).
 
 ## Features
 
-- The reference's onboarding, slide for slide: three full-bleed illustrations with a serif headline,
-  a lead line and four dots, then a closing slide (saved on your phone, share as image or PDF,
+- The reference's onboarding, slide for slide: three full-bleed illustrations with a bold serif
+  headline that carries on in a regular serif lead, and four dots, then a closing slide (saved on your phone, share as image or PDF,
   prompts and lessons built in) in place of its account sign-up
-- A soft paywall: "Already purchased?", the hero, what Pro unlocks, a "Free access enabled" switch
-  with "Due today $0.00", Weekly ("Most popular") and Yearly cards, "Try for free", Other plans
-  (Pro and Free side by side), Terms, Privacy, Restore and an X. Turning the switch off buys the
+- A soft paywall: "Already purchased?", the hero, a "Free access is on" switch with
+  "Due today $0.00", Weekly ("Most popular") and Yearly cards, "Try for free", Other plans
+  (Pro and Free side by side), what Pro adds in a card under the plans, Terms, Privacy, Restore
+  and an X. The plans and the button share the first screen. Turning the switch off buys the
   plans without a trial. After a purchase or restore: "You're all set"
 - No tab bar. Home is a desk with a snapping shelf of journals; everything else opens from it
 - Journals of pages: name, cover image, band colour and page ruling (plain, grid, dots, lined). Free
@@ -45,7 +46,7 @@ Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, 
 - Start Here, a journal that teaches the basics on its own pages, and How to Use
 - A daily drawing prompt on Home (31, picked by the day of the year) that opens as a new page
 - Six workbooks of five exercises each; two are free, Pro unlocks the rest. Getting one adds a journal
-- A two-question survey that picks your first journal's cover, title and ruling
+- A two-question survey that picks your first journal's cover, title and ruling, with a two-part progress bar under its header
 - Private journals behind a four-digit code (Pro): frosted covers on Home until unlocked. Sharing,
   customising, deleting or making one public asks for the code first (then opens the journal), and so
   does the Private journals screen in Settings. Search leaves them out until unlocked; the journals list shows them locked and asks for the code.
@@ -59,16 +60,18 @@ Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, 
   and the Continue button never move.
 - **Paywall**: as listed above, over a warm gradient with a painted stack of sketchbooks.
 - **Home**: library, how to use, the app name, search and settings along the top; the shelf of
-  journals in the middle with the centred one's title and page count; "…", share PDF, trash and
+  journals in the middle with the centred one's title, page count and last edit; "…", share PDF, trash and
   "+" under it; then the survey card, or today's prompt once the survey is done.
 - **Journal**: a grid of page thumbnails with "New page". Long-press a page to import an image,
   duplicate, move it to another journal, change its ruling or delete it. Customize is top right.
 - **Canvas**: dark studio around the paper. Close, undo, redo, the page badge (turn or jump), share
   and the page menu (add photo, move photos, ruling, fit page, new page, delete page) at the top; a
-  folding card for the prompt, exercise or lesson; the palette row and the tool tray at the bottom.
+  folding card for the prompt, exercise or lesson; a drawer at the bottom with the swatches in a
+  dark well and the tool tray, where the picked tool stands up in colour and the rest sink and grey.
 - **Workbooks**: a grid of covers; a sheet with the exercises and Get / Unlock with Pro / Open.
 - **Settings**: Profile, Canvas settings, Private journals, Daily prompt reminder, How to use, Theme,
-  Subscription, About, Delete my data and the development rows.
+  Subscription, About, Delete my data and the development rows, each with a filled marigold icon.
+  Private journals opens on a lock and a short explainer until a code exists.
 
 ## Design decisions
 
