@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Right after START NOW: "Today's your 1st day!".
+/// Right after START NOW: "Day one starts now!", the challenge card, TELL FRIENDS and DONE.
 struct ChallengeStartedView: View {
     let challenge: Challenge
 
@@ -25,7 +25,17 @@ struct ChallengeStartedView: View {
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Color(light: challenge.color, dark: challenge.color))
             Spacer()
-            PillButton(title: "DONE") { dismiss() }
+            ShareLink(item: "\(challenge.title), a 10-day challenge. I just started it on \(AppConfig.name)!") {
+                Label("TELL FRIENDS", systemImage: "gift.fill")
+                    .font(Theme.Typeface.buttonLarge)
+                    .tracking(0.6)
+                    .foregroundStyle(Theme.onButton)
+                    .padding(.horizontal, Theme.Spacing.xl)
+                    .frame(minWidth: Theme.Size.pillWidth + Theme.Spacing.section, minHeight: Theme.Size.pillButtonLarge)
+                    .background(Theme.button, in: .capsule)
+            }
+            .buttonStyle(PressStyle())
+            TextAction(title: "DONE") { dismiss() }
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.bottom, Theme.Spacing.md)
