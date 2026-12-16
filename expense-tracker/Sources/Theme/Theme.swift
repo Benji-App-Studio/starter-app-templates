@@ -69,7 +69,7 @@ enum Theme {
         static let field: CGFloat = 12
         static let card: CGFloat = 20
         /// Onboarding answer cards.
-        static let option: CGFloat = 22
+        static let option: CGFloat = 16
     }
 
     enum Stroke {
@@ -82,12 +82,12 @@ enum Theme {
 
     enum Size {
         static let hit: CGFloat = 44
-        static let button: CGFloat = 58
+        static let button: CGFloat = 60
         static let row: CGFloat = 56
         /// Onboarding answer cards.
         static let option: CGFloat = 60
         /// Chips and kind pills.
-        static let pill: CGFloat = 40
+        static let pill: CGFloat = 38
         /// The amount typed in the transaction editor, before Dynamic Type scaling.
         static let entryAmount: CGFloat = 48
         static let disc: CGFloat = 32

@@ -1,7 +1,7 @@
 # Tallyo — budget planner on watercolour paper (native SwiftUI)
 
 Tallyo is a budget planner that feels like a paper notebook. Headings are in handwritten script,
-amounts in an italic serif, and soft watercolour washes sit on textured paper. Each budget period
+big figures in an italic serif, and soft watercolour washes sit on textured paper. Each budget period
 (day, week, fortnight, month or year) shows four things:
 
 - what came in and what went out;
@@ -87,7 +87,7 @@ pitch the reference app uses.
 | Screen | What is on it |
 |---|---|
 | Welcome | Sprig art, "Welcome to" in script, the app name, a one-line promise, Get started |
-| Question steps | Progress, a serif-italic question, option cards (an SF Symbol or emoji and a label); the selected card fills with the accent wash; Continue |
+| Question steps | Progress, a serif-italic question, option cards (an SF Symbol or emoji and a label); the selected card gains a rose edge and a filled check; Continue |
 | Budget tour | A sample budget: categories with spent / limit lines, explained in one sentence |
 | Goals tour | Sample goal cards with tick bars and centred percentages |
 | Reviews | Placeholder review cards drifting up behind a fade, Continue |
@@ -102,7 +102,7 @@ pitch the reference app uses.
 | Accounts | Net worth, account cards with goal bars, Transfer balance, Create new account |
 | Account editor | Name, group and type, opening balance, goal or debt amount, delete |
 | Tutorial | Support card, guide tiles, FAQ rows that expand |
-| Settings | The sections above, in dashed wells on paper |
+| Settings | The sections above: a coloured symbol per row, native menus and switches, solid hairlines |
 
 ## Design decisions
 
@@ -205,7 +205,7 @@ Sources/
   State/                    AppModel (routing, answers, every setting), Appearance
   Purchases/                PurchaseService protocol, mock, RevenueCat, PurchaseStore
   Theme/                    Theme tokens, PaperBackground, ScriptTitle, NavTitle, CaptionText,
-                            DashedLine and DashedRule, dashed and paper cards, buttons, chips,
+                            DashedLine, DashedRule and HairlineRule, dashed and paper cards, buttons, chips,
                             CategoryDisc, DayBadge, TickBar, HatchedDonut, PeriodNavigator,
                             AddButton, CheckCircle, FlowLayout, Motion
   Features/

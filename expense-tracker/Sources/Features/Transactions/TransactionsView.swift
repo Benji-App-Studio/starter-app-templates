@@ -50,7 +50,8 @@ struct TransactionsView: View {
                     }
                     ForEach(Array(days.enumerated()), id: \.element.key) { index, group in
                         if index == 0 || !Calendar.current.isDate(group.key, equalTo: days[index - 1].key, toGranularity: .month) {
-                            CaptionText(group.key.formatted(.dateTime.month(.wide).year()), color: Theme.ink)
+                            NavTitle(monthTitle(group.key))
+                                .frame(maxWidth: .infinity)
                                 .padding(.top, index == 0 ? 0 : Theme.Spacing.xs)
                         }
                         DayGroup(day: group.key, entries: group.value) { sheet = .edit($0) }
@@ -115,6 +116,13 @@ struct TransactionsView: View {
             .foregroundStyle(Theme.ink)
             .frame(width: Theme.Size.hit, height: Theme.Size.hit)
             .buttonStyle(PressStyle())
+    }
+
+    /// "AUGUST" for this year, "AUGUST 2025" for any other.
+    private func monthTitle(_ day: Date) -> String {
+        Calendar.current.isDate(day, equalTo: .now, toGranularity: .year)
+            ? day.formatted(.dateTime.month(.wide))
+            : day.formatted(.dateTime.month(.wide).year())
     }
 
     private func emptyText(hasAny: Bool) -> String {

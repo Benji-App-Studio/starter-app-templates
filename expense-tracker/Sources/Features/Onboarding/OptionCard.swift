@@ -27,7 +27,7 @@ struct OptionCard: View {
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: Theme.Spacing.xs)
-                CheckCircle(isOn: isSelected)
+                CheckCircle(isOn: isSelected, faintWhenOff: true)
             }
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.xs)

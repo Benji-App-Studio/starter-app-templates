@@ -5,11 +5,13 @@ import SwiftUI
 struct CheckCircle: View {
     let isOn: Bool
     var color: Color = Theme.accent
+    /// Answer cards show a faint check even when off, like a box waiting to be ticked.
+    var faintWhenOff = false
 
     var body: some View {
-        Image(systemName: isOn ? "checkmark.circle" : "circle")
+        Image(systemName: isOn || faintWhenOff ? "checkmark.circle" : "circle")
             .font(.system(size: 22, weight: isOn ? .regular : .light))
-            .foregroundStyle(isOn ? color : color.opacity(0.35))
+            .foregroundStyle(isOn ? color : color.opacity(faintWhenOff ? 0.22 : 0.35))
             .contentTransition(.symbolEffect(.replace))
             .accessibilityHidden(true)
     }

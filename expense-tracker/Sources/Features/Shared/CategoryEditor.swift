@@ -37,12 +37,13 @@ struct CategoryEditor: View {
                     .animation(Motion.quick, value: colorIndex)
                     .accessibilityHidden(true)
 
-                    TextField("Category name", text: $name)
+                    TextField("Enter a name", text: $name)
                         .font(Theme.Typeface.title3)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, Theme.Spacing.sm)
-                        .frame(minHeight: Theme.Size.button)
+                        .frame(maxWidth: 240, minHeight: 48)
                         .background(Theme.fill, in: .rect(cornerRadius: Theme.Radius.field, style: .continuous))
+                        .frame(maxWidth: .infinity)
 
                     if category == nil {
                         Picker("Type", selection: $chosenKind) {
@@ -77,15 +78,17 @@ struct CategoryEditor: View {
 
                     CaptionText("Icon")
                     SearchField(prompt: "Search icons", text: $iconQuery)
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: 6), spacing: Theme.Spacing.xs) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 6), spacing: Theme.Spacing.sm) {
                         ForEach(CategorySymbols.search(iconQuery), id: \.self) { option in
                             Button { symbol = option } label: {
                                 Image(systemName: option)
-                                    .font(.system(size: 20))
-                                    .foregroundStyle(symbol == option ? Theme.color(colorIndex) : Theme.ink)
-                                    .frame(maxWidth: .infinity, minHeight: Theme.Size.hit)
-                                    .background(symbol == option ? Theme.color(colorIndex).opacity(0.15) : Theme.fill,
-                                                in: .rect(cornerRadius: Theme.Radius.field, style: .continuous))
+                                    .font(.system(size: 22))
+                                    .foregroundStyle(symbol == option ? Theme.color(colorIndex) : Theme.ink.opacity(0.75))
+                                    .frame(width: Theme.Size.hit, height: Theme.Size.hit)
+                                    .background {
+                                        if symbol == option { Circle().fill(Theme.color(colorIndex).opacity(0.16)) }
+                                    }
+                                    .frame(maxWidth: .infinity)
                             }
                             .buttonStyle(PressStyle())
                             .accessibilityLabel(option.replacingOccurrences(of: ".", with: " "))

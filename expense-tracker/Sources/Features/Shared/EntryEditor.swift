@@ -211,7 +211,7 @@ struct EntryEditor: View {
     private var paidRow: some View {
         Button { paid.toggle() } label: {
             FormRow(title: "Paid") {
-                CheckCircle(isOn: paid, color: Theme.positive)
+                CheckCircle(isOn: paid, color: Theme.ink.opacity(0.7))
             }
         }
         .buttonStyle(PressStyle())

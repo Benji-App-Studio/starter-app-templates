@@ -15,7 +15,7 @@ struct TutorialView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                        Text("Questions or feedback?")
+                        Label("Questions or feedback?", systemImage: "questionmark.circle")
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.ink)
                         Text("We read every message and usually reply within a day.")
@@ -23,6 +23,8 @@ struct TutorialView: View {
                             .foregroundStyle(Theme.secondary)
                         Button("Contact support") { Support.contact(openURL: openURL) { notice = $0 } }
                             .buttonStyle(.outlineFilled)
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, Theme.Spacing.xxs)
                     }
                     .paperCard()
 

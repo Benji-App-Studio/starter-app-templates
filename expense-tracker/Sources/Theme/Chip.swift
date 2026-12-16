@@ -23,9 +23,6 @@ struct Chip: View {
             .padding(.horizontal, Theme.Spacing.md)
             .frame(minHeight: Theme.Size.pill)
             .background(isSelected ? Theme.accentWash : Theme.fill, in: .capsule)
-            .overlay {
-                Capsule().strokeBorder(Theme.accent.opacity(isSelected ? 0.5 : 0), lineWidth: Theme.Stroke.hairline)
-            }
             .contentShape(.capsule)
         }
         .buttonStyle(PressStyle())

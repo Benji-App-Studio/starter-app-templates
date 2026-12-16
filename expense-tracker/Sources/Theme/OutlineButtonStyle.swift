@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The outlined rose capsule: EDIT BUDGET, TRANSFER BALANCE, ADD CATEGORY.
+/// The rose-edged capsule with an ink label: EDIT BUDGET, TRANSFER BALANCE, DELETE. Filled, it is
+/// the small solid rose pill: ADD CATEGORY.
 struct OutlineButtonStyle: ButtonStyle {
     var filled = false
 
@@ -9,7 +10,7 @@ struct OutlineButtonStyle: ButtonStyle {
             .font(Theme.Typeface.pillLabel)
             .tracking(Theme.trackingWide)
             .textCase(.uppercase)
-            .foregroundStyle(filled ? Theme.onAccent : Theme.accent)
+            .foregroundStyle(filled ? Theme.onAccent : Theme.ink)
             .padding(.horizontal, Theme.Spacing.lg)
             .frame(minHeight: Theme.Size.hit)
             .background(filled ? Theme.accent : .clear, in: .capsule)

@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The period as a month grid: weekday initials, then each day with a dot when it has spending.
+/// The period as a month grid under the month in script: weekday initials, then each day with a
+/// green dot when it has spending. Today sits on a rose wash.
 /// Tapping a day narrows the list to it; tapping it again shows the whole period.
 struct CalendarGrid: View {
     @Environment(AppModel.self) private var model
@@ -17,6 +18,8 @@ struct CalendarGrid: View {
         let columns = Array(repeating: GridItem(.flexible(), spacing: 0), count: 7)
 
         VStack(spacing: Theme.Spacing.xs) {
+            ScriptTitle(period.start.formatted(.dateTime.month(.wide)))
+                .frame(maxWidth: .infinity)
             LazyVGrid(columns: columns, spacing: 0) {
                 ForEach(0..<7, id: \.self) { index in
                     Text(calendar.veryShortStandaloneWeekdaySymbols[(index + calendar.firstWeekday - 1) % 7])
@@ -31,7 +34,7 @@ struct CalendarGrid: View {
                 }
             }
         }
-        .dashedCard(padding: Theme.Spacing.sm)
+        .padding(.bottom, Theme.Spacing.xs)
     }
 
     private func cell(_ day: Date, spent: Double, calendar: Calendar) -> some View {
@@ -49,11 +52,12 @@ struct CalendarGrid: View {
                         if isSelected {
                             Circle().fill(Theme.accent)
                         } else if isToday {
-                            Circle().strokeBorder(Theme.accent, lineWidth: Theme.Stroke.selected)
+                            Circle().fill(Theme.accentWash)
+                                .overlay { Circle().strokeBorder(Theme.accent.opacity(0.6), lineWidth: Theme.Stroke.hairline) }
                         }
                     }
                 Circle()
-                    .fill(spent > 0 ? Theme.accent : .clear)
+                    .fill(spent > 0 ? Theme.positive : .clear)
                     .frame(width: 4, height: 4)
             }
             .frame(maxWidth: .infinity, minHeight: Theme.Size.hit + 4)

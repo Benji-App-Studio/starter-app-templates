@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// "‹ AUGUST 2026 ›": steps through budget periods. Tapping the title returns to the current one.
+/// "‹ AUGUST 2026 ✓ ›": steps through budget periods. The rose check marks the current period;
+/// when it is missing, tapping the title returns to the current one.
 struct PeriodNavigator: View {
     let title: String
     let isCurrent: Bool
@@ -16,16 +17,18 @@ struct PeriodNavigator: View {
                 HStack(spacing: Theme.Spacing.xxs) {
                     NavTitle(title)
                         .contentTransition(.numericText())
-                    if !isCurrent {
-                        Circle()
-                            .fill(Theme.accent)
-                            .frame(width: 6, height: 6)
-                            .accessibilityHidden(true)
+                    if isCurrent {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Theme.onAccent, Theme.accent)
+                            .transition(.scale(scale: 0.6).combined(with: .opacity))
+                            .accessibilityLabel("Current period")
                     }
                 }
                 .frame(minHeight: Theme.Size.hit)
             }
             .accessibilityHint(isCurrent ? "" : "Returns to the current period")
+            .animation(Motion.quick, value: isCurrent)
             Button("Next period", systemImage: "chevron.right") { step(1) }
                 .labelStyle(.iconOnly)
                 .frame(width: Theme.Size.hit, height: Theme.Size.hit)

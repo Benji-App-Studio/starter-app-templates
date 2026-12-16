@@ -58,7 +58,7 @@ struct EntryRow: View {
                 entry.paid.toggle()
                 try? context.save()
             } label: {
-                CheckCircle(isOn: entry.paid, color: Theme.positive)
+                CheckCircle(isOn: entry.paid, color: Theme.ink.opacity(0.7))
                     .frame(width: 32, height: Theme.Size.hit)
             }
             .buttonStyle(PressStyle())
