@@ -9,29 +9,25 @@ struct NotifyStep: View {
 
     var body: some View {
         OnboardingPage(button: OnboardingConfig.continue, isEnabled: !isAsking, action: ask) {
-            ZStack(alignment: .bottomLeading) {
-                VStack(spacing: Theme.Spacing.xs) {
-                    alertMock
-                    // The pointer sits under Allow: the right half of the mock.
-                    HStack {
-                        Spacer()
-                        VStack(spacing: 2) {
+            VStack(spacing: Theme.Spacing.xs) {
+                alertMock
+                // Pip under Don't Allow; the pointer under Allow.
+                HStack(alignment: .top) {
+                    Image("pip-point")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: Theme.Size.pointerPip)
+                        .frame(maxWidth: .infinity)
+                    VStack(spacing: 2) {
                             Image(systemName: "chevron.up")
                                 .font(.system(.callout, weight: .bold))
                             Text(OnboardingConfig.notifyPointer)
                                 .font(Theme.Typeface.headline)
                         }
-                        .foregroundStyle(Theme.plum)
-                        .frame(maxWidth: .infinity)
-                    }
-                    .padding(.horizontal, Theme.Spacing.lg)
-                    .frame(height: Theme.Size.pointerArea, alignment: .top)
+                    .foregroundStyle(Theme.plum)
+                    .frame(maxWidth: .infinity)
                 }
-                Image("pip-point")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: Theme.Size.pointerPip)
-                    .offset(x: -Theme.Spacing.xs, y: Theme.Spacing.xs)
+                .padding(.horizontal, Theme.Spacing.lg)
             }
             .padding(.top, Theme.Spacing.xl)
             .accessibilityHidden(true)

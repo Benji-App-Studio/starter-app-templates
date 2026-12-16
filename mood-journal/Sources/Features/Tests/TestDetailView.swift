@@ -143,7 +143,7 @@ struct TestDetailView: View {
                 if let inProgress, inProgress.answeredCount > 0 {
                     Button { running = inProgress } label: {
                         HStack(spacing: Theme.Spacing.xxs) {
-                            Text("Continue to question \(inProgress.answeredCount)/\(test.questions.count)")
+                            Text("Continue to question \(inProgress.resumeIndex + 1)/\(test.questions.count)")
                                 .monospacedDigit()
                             Image(systemName: "chevron.right")
                                 .font(.system(.caption, weight: .bold))

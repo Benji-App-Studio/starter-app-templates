@@ -70,6 +70,7 @@ struct MainView: View {
     private func checkTrialQuestion() {
         guard model.entitled, !model.trialReminderAsked, !model.presentsPaywall, TrialInfo.days(store) > 0 else { return }
         asksTrialReminder = true
+        model.trialReminderAsked = true
     }
 
     private func remindTrial() {
@@ -83,6 +84,7 @@ struct MainView: View {
             }
             context.insert(InboxItem(title: "Trial reminder set",
                                      body: "We'll remind you on \(date.formatted(.dateTime.month(.wide).day())).", symbol: "bell.fill"))
+            try? await Task.sleep(for: .milliseconds(450))
             trialReminderSet = true
         }
     }

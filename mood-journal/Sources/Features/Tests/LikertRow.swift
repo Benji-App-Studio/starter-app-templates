@@ -11,7 +11,7 @@ struct LikertRow: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {
-            HStack(spacing: Theme.Spacing.sm) {
+            HStack(spacing: 0) {
                 ForEach(0..<5, id: \.self) { option in
                     let isOn = selected == option
                     Button { choose(option) } label: {

@@ -107,7 +107,7 @@ journaling, a routine with a streak, and tests) and sells it the same way: one w
   `sume/rmbg-1.0`, shipped @2x and @3x: Pip in eight poses and five mood faces from one character
   sheet, twelve test covers, the welcome scene and the app icon. 28 images and 9 cut-outs, $3.82.
   A curation pass added six clay spot pieces (calendar, bell, lightbulb, breathing orb, sun and
-  clouds, flame) as cut-outs, $0.90.
+  clouds, flame) as single-scale 600 px cut-outs, $0.90.
   The prompt log is kept with the references.
 - **Tests** (`Config/Tests/`): one engine for all twelve. A test is data: questions (Likert or
   written options), a scoring rule (bands of the total, the most-chosen category, or four letter

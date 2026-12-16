@@ -53,16 +53,6 @@ struct TrialGuideStep: View {
             RoundedRectangle(cornerRadius: Theme.Radius.control)
                 .strokeBorder(isCurrent ? Theme.plum : tint.opacity(0.3), lineWidth: isCurrent ? 2 : 1.5)
         )
-        .overlay(alignment: .bottomTrailing) {
-            if isCurrent {
-                Image("mood4")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: Theme.Size.smallIcon + 8)
-                    .offset(x: -Theme.Spacing.xxs, y: -Theme.Spacing.xxs)
-                    .accessibilityHidden(true)
-            }
-        }
         .accessibilityElement(children: .combine)
     }
 

@@ -146,6 +146,6 @@ struct StreakView: View {
         .padding(.horizontal, Theme.Spacing.xs)
         .background(Theme.fill, in: .rect(cornerRadius: Theme.Radius.card))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("This week: \(streak.activeDays.count) active days")
+        .accessibilityLabel("Today's streak week: \(streak.isActive(.now) ? "today done" : "today not done yet")")
     }
 }

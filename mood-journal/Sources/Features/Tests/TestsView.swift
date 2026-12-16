@@ -96,7 +96,7 @@ struct TestsView: View {
             .onTapGesture {
                 guard !searching else { return }
                 searching = true
-                searchFocused = true
+                Task { searchFocused = true }
             }
             .accessibilityAddTraits(searching ? [] : .isButton)
             if searching {
