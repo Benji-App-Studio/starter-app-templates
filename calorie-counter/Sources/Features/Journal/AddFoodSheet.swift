@@ -43,10 +43,14 @@ struct AddFoodSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            chips
-            content
+            VStack(spacing: 0) {
+                chips
+                content
+            }
+            .background(Theme.paper, in: UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.card,
+                                                                topTrailingRadius: Theme.Radius.card))
         }
-        .background(Theme.paper)
+        .background(Theme.mint.ignoresSafeArea())
         .overlay(alignment: .bottom) {
             if let lastAdded {
                 Label("\(lastAdded) added", systemImage: "checkmark.circle.fill")
@@ -126,8 +130,7 @@ struct AddFoodSheet: View {
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.lg)
-        .padding(.bottom, Theme.Spacing.sm)
-        .background(Theme.mint)
+        .padding(.bottom, Theme.Spacing.md)
         .animation(Motion.quick, value: added > 0)
     }
 
@@ -157,8 +160,7 @@ struct AddFoodSheet: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.bottom, Theme.Spacing.sm)
-        .background(Theme.mint)
+        .padding(.top, Theme.Spacing.md)
     }
 
     /// A full-width capsule field, so search reads as the main thing to do.
@@ -181,7 +183,7 @@ struct AddFoodSheet: View {
         .padding(.leading, Theme.Spacing.md)
         .padding(.trailing, Theme.Spacing.xxs)
         .frame(minHeight: Theme.Size.target)
-        .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.8), lineWidth: 2))
+        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.field).strokeBorder(Theme.ink.opacity(0.6), lineWidth: 1.5))
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.vertical, Theme.Spacing.sm)
     }

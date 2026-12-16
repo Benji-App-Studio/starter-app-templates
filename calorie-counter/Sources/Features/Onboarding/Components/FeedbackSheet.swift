@@ -10,9 +10,7 @@ struct FeedbackSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            Image(systemName: feedback.systemImage)
-                .font(.system(.largeTitle, design: .rounded).weight(.medium))
-                .foregroundStyle(section.color)
+            Art(feedback.art, height: 62)
                 .frame(width: Theme.Size.feedbackBadge, height: Theme.Size.feedbackBadge)
                 .background(Theme.surface, in: .circle)
                 .overlay(Circle().strokeBorder(section.color, lineWidth: 4))
@@ -28,10 +26,11 @@ struct FeedbackSheet: View {
                 .padding(.bottom, Theme.Spacing.lg)
                 .accessibilityHidden(true)
             Text(feedback.title)
-                .font(Theme.Typeface.displaySmall)
+                .font(Theme.Typeface.lead.weight(.semibold))
                 .foregroundStyle(Theme.ink)
             Text(feedback.body(answers))
-                .font(Theme.Typeface.lead)
+                .font(Theme.Typeface.body)
+                .lineSpacing(6)
                 .foregroundStyle(Theme.body)
                 .fixedSize(horizontal: false, vertical: true)
             Button("Next", action: onNext)

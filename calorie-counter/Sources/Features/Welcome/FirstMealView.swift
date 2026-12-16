@@ -17,10 +17,11 @@ struct FirstMealView: View {
                 VStack(spacing: Theme.Spacing.sm) {
                     ForEach([Meal.breakfast, .lunch, .dinner]) { meal in
                         row(meal)
-                            .overlay(alignment: .topTrailing) {
+                            // Behind the row, so the card's edge hides Berry's lower half.
+                            .background(alignment: .topTrailing) {
                                 if meal == .breakfast {
-                                    Art("berry-cheer", height: 64)
-                                        .offset(x: -Theme.Spacing.md, y: -52)
+                                    Art("berry-cheer", height: 80)
+                                        .offset(x: -Theme.Spacing.md, y: -44)
                                         .breathing()
                                         .accessibilityHidden(true)
                                 }

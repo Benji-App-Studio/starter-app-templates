@@ -21,7 +21,14 @@ struct MeasureField: View {
                 .foregroundStyle(Theme.ink)
                 .focused(focus)
                 .accessibilityLabel(label)
-            if let unit {
+            if let unit, isAnswered {
+                // A finished field reads as plain text, "152 cm"; the capsule is for the one being typed.
+                Text(unit)
+                    .font(Theme.Typeface.field)
+                    .foregroundStyle(Theme.ink)
+                    .accessibilityHidden(true)
+                Spacer(minLength: 0)
+            } else if let unit {
                 if let onUnit {
                     Button(action: onUnit) { capsule(unit) }
                         .buttonStyle(PressStyle())

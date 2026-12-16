@@ -10,11 +10,7 @@ struct ProfileView: View {
             VStack(spacing: Theme.Spacing.md) {
                 ProfileHeader { showsSettings = true }
                     .background(Theme.mint)
-                Picker("Section", selection: $section) {
-                    ForEach(ProfileSection.allCases) { Text($0.rawValue).tag($0) }
-                }
-                .pickerStyle(.segmented)
-                .padding(.horizontal, Theme.Spacing.gutter)
+                ProfileTabs(selection: $section)
                 Group {
                     switch section {
                     case .weight: WeightSection()

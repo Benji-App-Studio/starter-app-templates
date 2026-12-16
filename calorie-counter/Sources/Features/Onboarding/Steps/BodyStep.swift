@@ -60,8 +60,11 @@ struct BodyStep: View {
 
     /// A question and its field, close together; the groups themselves sit further apart.
     private func group(_ title: String, @ViewBuilder field: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            QuizHeading(title: title)
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            Text(title)
+                .font(Theme.Typeface.lead)
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
             field()
         }
     }

@@ -15,7 +15,7 @@ struct NameStep: View {
                 .foregroundStyle(Theme.ink)
                 .frame(maxWidth: .infinity)
             Text("Let's get to know each other 😊\nWhat is your name?")
-                .font(Theme.Typeface.question)
+                .font(Theme.Typeface.lead)
                 .foregroundStyle(Theme.body)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
@@ -38,7 +38,7 @@ struct NameStep: View {
                     .foregroundStyle(Theme.muted)
                     .accessibilityHidden(true)
                 TextField("First name", text: $name, prompt: Text(""))
-                    .font(Theme.Typeface.lead)
+                    .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.ink)
                     .textContentType(.givenName)
                     .textInputAutocapitalization(.words)
@@ -59,8 +59,8 @@ struct NameStep: View {
         .padding(.leading, Theme.Spacing.md)
         .padding(.trailing, Theme.Spacing.xxs)
         .padding(.vertical, Theme.Spacing.xs)
-        .frame(minHeight: Theme.Size.option)
-        .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.card))
+        .frame(minHeight: 54)
+        .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.field))
         .animation(Motion.quick, value: name.isEmpty)
     }
 

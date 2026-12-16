@@ -34,17 +34,21 @@ struct JournalDay: View {
     var body: some View {
         let burned = activities.reduce(0) { $0 + $1.calories }
         LazyVStack(spacing: 0, pinnedViews: .sectionHeaders) {
-            VStack(spacing: Theme.Spacing.xs) {
-                Label("\(streak)", systemImage: "flame.fill")
-                    .font(Theme.Typeface.callout.weight(.bold))
-                    .foregroundStyle(Theme.ink)
-                    .padding(.horizontal, Theme.Spacing.sm)
-                    .frame(minHeight: 28)
-                    .background(Theme.surface, in: .capsule)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-                    .accessibilityLabel("\(streak) day streak")
-                CalorieSummary(totals: Totals(logs), burned: burned, target: model.dailyTarget, macroGoals: model.macroTargets)
-            }
+            CalorieSummary(totals: Totals(logs), burned: burned, target: model.dailyTarget, macroGoals: model.macroTargets)
+                .overlay(alignment: .topTrailing) {
+                    HStack(spacing: Theme.Spacing.xxs) {
+                        Image(systemName: "flame.fill").foregroundStyle(Theme.fat)
+                        Text("\(streak)")
+                    }
+                        .font(Theme.Typeface.callout.weight(.bold))
+                        .foregroundStyle(Theme.ink)
+                        .padding(.horizontal, Theme.Spacing.sm)
+                        .frame(minHeight: 28)
+                        .background(Theme.surface, in: .capsule)
+                        .overlay(Capsule().strokeBorder(Theme.fat.opacity(0.6), lineWidth: 1.5))
+                        .accessibilityLabel("\(streak) day streak")
+                }
+                .padding(.top, Theme.Spacing.xs)
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.lg)
             .background(tint)

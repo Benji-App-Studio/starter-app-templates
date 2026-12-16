@@ -11,7 +11,7 @@ struct QuizHeading: View {
             if let lead {
                 Text(lead)
                     .font(serifLead ? Theme.Typeface.display : Theme.Typeface.question)
-                    .foregroundStyle(serifLead ? Theme.ink : Theme.body)
+                    .foregroundStyle(Theme.ink)
             }
             Text(title)
                 .font(Theme.Typeface.question)

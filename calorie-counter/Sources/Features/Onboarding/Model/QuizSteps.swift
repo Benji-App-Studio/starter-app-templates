@@ -75,7 +75,7 @@ enum QuizSteps {
             title: { _ in "How much time do you want to spend on \(app) each day?" },
             options: { _ in [QuizOption("5", "0-5 min"), QuizOption("10", "5-10 min"), QuizOption("15", "10-15 min")] }
         )), feedback: QuizFeedback(
-            systemImage: "clock.badge.checkmark",
+            art: "feedback-clock",
             title: "Your plan has been updated!",
             body: { "\(app) adapts to you: your plan won't take more than \($0["minutes"] ?? "5") minutes a day." }
         )),
@@ -138,7 +138,7 @@ enum QuizSteps {
             title: { _ in "In a typical day, are you mostly active or seated?" },
             options: { _ in [QuizOption("active", "Active"), QuizOption("seated", "Seated")] }
         )), feedback: QuizFeedback(
-            systemImage: "flame",
+            art: "feedback-target",
             title: "Your nutrition goal has been updated!",
             body: { _ in "We take your daily activity into account in your plan." }
         )),
@@ -160,7 +160,7 @@ enum QuizSteps {
             title: { _ in "Would you like tips to find a buddy working towards a similar goal?" },
             options: { _ in QuizOption.yesNo }
         )), feedback: QuizFeedback(
-            systemImage: "person.2",
+            art: "feedback-chat",
             title: "Added to your plan!",
             body: { _ in "We'll share simple ways to team up with a friend. Goals feel lighter shared :)" },
             when: { $0["buddy"] == "yes" }
@@ -276,7 +276,7 @@ enum QuizSteps {
             art: "spot-workout",
             options: { _ in QuizOption.yesNo }
         )), feedback: QuizFeedback(
-            systemImage: "dumbbell",
+            art: "feedback-workout",
             title: "Added to your plan!",
             body: { _ in "You'll get short workouts matched to your goal and level, to feel the benefits sooner." },
             when: { $0["workoutPlan"] == "yes" }

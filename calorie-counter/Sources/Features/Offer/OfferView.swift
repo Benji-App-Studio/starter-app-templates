@@ -20,7 +20,7 @@ struct OfferView: View {
                         .padding(.top, Theme.Spacing.xl)
                     VStack(spacing: Theme.Spacing.xs) {
                         Text("Congratulations!")
-                            .font(Theme.Typeface.hero)
+                            .font(Theme.Typeface.display)
                             .foregroundStyle(Theme.ink)
                             .accessibilityAddTraits(.isHeader)
                         Text(remaining == nil

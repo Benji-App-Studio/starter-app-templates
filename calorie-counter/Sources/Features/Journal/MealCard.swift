@@ -46,7 +46,6 @@ struct MealCard: View {
                         .font(Theme.Typeface.callout)
                         .lineLimit(2)
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.target - Theme.Spacing.xs, alignment: .leading)
-                        .padding(.leading, Theme.Size.mealIcon + Theme.Spacing.sm)
                         .contentShape(.rect)
                 }
                 .buttonStyle(PressStyle())
