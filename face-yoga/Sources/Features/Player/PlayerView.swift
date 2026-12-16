@@ -17,6 +17,9 @@ struct PlayerView: View {
     /// True when opening the steps or the end dialog paused a running move, so closing resumes it.
     @State private var resumesOnReturn = false
     @State private var saved: WorkoutSession?
+    /// Badges this routine earned, each shown on its own page after the summary.
+    @State private var badgeQueue: [Badge] = []
+    @State private var shownBadge: Badge?
 
     init(workout: Workout) {
         self.workout = workout
@@ -25,14 +28,19 @@ struct PlayerView: View {
 
     var body: some View {
         ZStack {
-            if let saved {
-                WorkoutCompleteView(session: saved) { dismiss() }
+            if let badge = shownBadge {
+                BadgeEarnedView(badge: badge) { nextBadge() }
+                    .id(badge.id)
+                    .transition(.opacity)
+            } else if let saved {
+                WorkoutCompleteView(session: saved) { nextBadge() }
                     .transition(.opacity)
             } else {
                 playing
             }
         }
         .animation(Motion.screen, value: saved == nil)
+        .animation(Motion.screen, value: shownBadge?.id)
         .background(Theme.background.ignoresSafeArea())
         .task(id: saved == nil) {
             guard saved == nil else { return }
@@ -217,10 +225,28 @@ struct PlayerView: View {
 
     private func finish() {
         guard saved == nil else { return }
+        let before = earnedBadges()
         let session = WorkoutSession(workoutID: workout.id, title: workout.title, exerciseCount: player.exercises.count,
                                      seconds: max(player.total, 1), areas: workout.areas)
         context.insert(session)
         Journal.award(.workout, in: context)
+        let gained = earnedBadges().subtracting(before)
+        badgeQueue = BadgesConfig.all.filter { gained.contains($0.id) }
         saved = session
+    }
+
+    /// After the summary, each new badge gets its own page; then the player closes.
+    private func nextBadge() {
+        if badgeQueue.isEmpty {
+            dismiss()
+        } else {
+            shownBadge = badgeQueue.removeFirst()
+        }
+    }
+
+    private func earnedBadges() -> Set<String> {
+        let sessions = (try? context.fetch(FetchDescriptor<WorkoutSession>())) ?? []
+        let hasPhoto = ((try? context.fetch(FetchDescriptor<DiaryEntry>())) ?? []).contains { $0.selfieFile != nil }
+        return BadgeProgress.earned(sessions: sessions, hasPhoto: hasPhoto)
     }
 }

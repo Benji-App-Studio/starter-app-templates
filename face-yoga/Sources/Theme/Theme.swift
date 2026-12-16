@@ -33,6 +33,8 @@ enum Theme {
     static let scrim = Color(light: 0x1B1210, dark: 0x000000)
     /// The camera screen and the letterbox behind full-screen art are black in both appearances.
     static let camera = Color(light: 0x000000, dark: 0x000000)
+    /// The dark page behind a badge just earned, in both appearances.
+    static let stage = Color(light: 0x241915, dark: 0x140E0C)
     /// Dark text on a white control over art.
     static let inkOnArt = Color(light: 0x1B1210, dark: 0x1B1210)
 
@@ -96,6 +98,7 @@ enum Theme {
         static let shutter: CGFloat = 76
         static let chart: CGFloat = 160
         static let badge: CGFloat = 72
+        static let medal: CGFloat = 200
         static let avatar: CGFloat = 64
         static let nutritionRing: CGFloat = 72
     }
