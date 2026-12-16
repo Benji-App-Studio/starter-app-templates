@@ -7,6 +7,8 @@ struct PlanRow: View {
     let config: PlanConfig
     let isSelected: Bool
     let action: () -> Void
+    /// The check grows a little with the text, capped so it always fits inside the row's margin.
+    @ScaledMetric(relativeTo: .body) private var scaledCheck = Theme.Size.planCheck
 
     var body: some View {
         Button(action: action) {
@@ -27,12 +29,12 @@ struct PlanRow: View {
                     Circle()
                         .fill(isSelected ? Theme.accent : Theme.sunken)
                     Image(systemName: "checkmark")
-                        .font(.footnote.weight(.bold))
+                        .font(.system(size: check * 0.5, weight: .bold))
                         .foregroundStyle(Theme.onAccent)
                         .opacity(isSelected ? 1 : 0)
                         .scaleEffect(isSelected ? 1 : 0.5)
                 }
-                .frame(width: Theme.Size.planCheck, height: Theme.Size.planCheck)
+                .frame(width: check, height: check)
                 .animation(Motion.quick, value: isSelected)
                 .accessibilityHidden(true)
             }
@@ -45,6 +47,8 @@ struct PlanRow: View {
         .accessibilityLabel("\(plan.displayPrice), \(billing)\(noteText.map { ", \($0)" } ?? "")")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
+
+    private var check: CGFloat { min(scaledCheck, Theme.Size.planCheck * 1.4) }
 
     private var billing: String {
         switch config.period {

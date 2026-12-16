@@ -23,6 +23,15 @@ enum OnboardingStep: Hashable, CaseIterable {
         isQuiz || self == .reassurance || self == .stayQuit || self == .circle
     }
 
+    /// Pages drawn over the daytime hills art. The art doesn't change with the appearance, so these
+    /// pages (and the Back bar above them) always use the light scheme to keep text readable on it.
+    var isIllustratedScene: Bool {
+        switch self {
+        case .welcome, .chatIntro, .chatProgram, .chatSteps, .chatDuo, .yearValue, .loader: true
+        default: false
+        }
+    }
+
     /// Pages with no Back: the first page, the automatic loader and everything after the plan is made.
     var allowsBack: Bool {
         switch self {

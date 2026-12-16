@@ -16,6 +16,10 @@ struct ChatBubble: View {
                 Text(title)
                     .font(isAnnouncement ? Theme.Typeface.title : Theme.Typeface.heading)
                     .foregroundStyle(Theme.ink)
+                    // An announcement is one or two words: it shrinks to stay whole instead of
+                    // breaking mid-word at the largest text sizes.
+                    .lineLimit(isAnnouncement ? 1 : nil)
+                    .minimumScaleFactor(isAnnouncement ? Theme.Scale.hero : 1)
             }
             Text(LocalizedStringKey(line.text))
                 .font(Theme.Typeface.chat)
@@ -40,6 +44,9 @@ struct ChatBubble: View {
                     .padding(.horizontal, Theme.Spacing.sm)
                     .padding(.vertical, Theme.Spacing.xxs + 2)
                     .background(speaker.tag, in: .rect(cornerRadius: Theme.Radius.tag))
+                    // The tag hangs over the bubble's top edge at a fixed offset; capped so at the
+                    // largest text sizes it never grows down over the first line.
+                    .dynamicTypeSize(...DynamicTypeSize.xLarge)
                     .offset(x: isTrailing ? -Theme.Spacing.md : Theme.Spacing.md, y: -Theme.Spacing.sm - Theme.Spacing.xxs)
                     .accessibilityHidden(true)
             }

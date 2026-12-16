@@ -13,13 +13,17 @@ struct OnboardingView: View {
             .id(flow.step)
             .transition(Motion.transition(reduceMotion: reduceMotion))
             .frame(maxHeight: .infinity)
-            // An inset rather than a row above, so each page's own sky and hills run up behind Back.
-            .safeAreaInset(edge: .top, spacing: 0) {
+            // A bar rather than a row above, so each page's own sky and hills run up behind Back, and
+            // content that scrolls up under Back gets the system soft edge instead of showing through.
+            .safeAreaBar(edge: .top, spacing: 0) {
                 if flow.step.allowsBack {
                     OnboardingTopBar(flow: flow)
                 }
             }
             .background { SkyBackground() }
+            .transformEnvironment(\.colorScheme) { scheme in
+                if flow.step.isIllustratedScene { scheme = .light }
+            }
         .animation(Motion.reduced(Motion.step, reduceMotion: reduceMotion), value: flow.step)
         .sensoryFeedback(.selection, trigger: flow.path.count)
     }

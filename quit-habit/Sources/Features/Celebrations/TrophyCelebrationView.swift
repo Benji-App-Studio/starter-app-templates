@@ -20,25 +20,13 @@ struct TrophyCelebrationView: View {
                 .foregroundStyle(Theme.onCelebration)
                 .accessibilityLabel("Share")
             }
-            Spacer(minLength: 0)
-            TrophyBadge(art: trophy.art, size: Theme.Size.trophyLarge)
-                .scaleEffect(shown || reduceMotion ? 1 : 0.85)
-                .opacity(shown ? 1 : 0)
-            VStack(spacing: Theme.Spacing.sm) {
-                Text(trophy.title)
-                    .font(Theme.Typeface.display)
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-                Text("You won this trophy by \(trophy.reason)")
-                    .font(Theme.Typeface.body)
-                    .multilineTextAlignment(.center)
-                    .opacity(0.85)
-                Text(date.formatted(date: .long, time: .omitted))
-                    .font(Theme.Typeface.small)
-                    .opacity(0.7)
+            // The badge and words fit as they are, or scroll between Share and Close at the largest
+            // text sizes instead of being cut off.
+            ViewThatFits(in: .vertical) {
+                story
+                ScrollView { story }
+                    .scrollBounceBehavior(.basedOnSize)
             }
-            .foregroundStyle(Theme.onCelebration)
-            Spacer(minLength: 0)
             Button("Close", action: onClose)
                 .font(Theme.Typeface.flowButton)
                 .foregroundStyle(Theme.onCelebration)
@@ -52,6 +40,31 @@ struct TrophyCelebrationView: View {
         .background { CelebrationBackground() }
         .sensoryFeedback(.success, trigger: shown)
         .onAppear(perform: reveal)
+    }
+
+    private var story: some View {
+        VStack(spacing: Theme.Spacing.xl) {
+            Spacer(minLength: 0)
+            TrophyBadge(art: trophy.art, size: Theme.Size.trophyLarge)
+                .scaleEffect(shown || reduceMotion ? 1 : 0.85)
+                .opacity(shown ? 1 : 0)
+            VStack(spacing: Theme.Spacing.sm) {
+                Text(trophy.title)
+                    .font(Theme.Typeface.display)
+                    .accessibilityAddTraits(.isHeader)
+                Text("You won this trophy by \(trophy.reason)")
+                    .font(Theme.Typeface.body)
+                    .opacity(0.85)
+                Text(date.formatted(date: .long, time: .omitted))
+                    .font(Theme.Typeface.small)
+                    .opacity(0.7)
+            }
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .foregroundStyle(Theme.onCelebration)
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private func reveal() {

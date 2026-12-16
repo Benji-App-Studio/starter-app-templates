@@ -22,6 +22,9 @@ struct WheelDock<Wheel: View>: View {
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .frame(minHeight: Theme.Size.tapTarget)
+            // Like the system keyboard's toolbar, the dock stops growing at the largest standard
+            // size, so at accessibility sizes it never wraps and crowds the page above it.
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             Divider()
             wheel
                 .frame(maxWidth: .infinity)

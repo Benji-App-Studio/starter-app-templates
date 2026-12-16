@@ -22,9 +22,14 @@ struct QuizPage<Content: View, Dock: View>: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
+        // A docked wheel is not a keyboard, so nothing scrolls the answer into view for it: when the
+        // question runs long (large text), a page with a dock opens at the bottom, on its answer.
+        // Short pages still sit at the top.
+        .defaultScrollAnchor(.top, for: .alignment)
+        .defaultScrollAnchor(Dock.self == EmptyView.self ? .top : .bottom, for: .initialOffset)
         // One inset for the pill and the dock together: two stacked bottom insets count the keyboard
-        // twice and squeeze the page.
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+        // twice and squeeze the page. A bar, so long answer lists soften under the pill and the dock.
+        .safeAreaBar(edge: .bottom, spacing: 0) {
             VStack(spacing: 0) {
                 PrimaryButton(title: "Continue", isEnabled: canContinue, isCompact: true, action: onContinue)
                     .padding(.top, Theme.Spacing.md)
@@ -32,6 +37,9 @@ struct QuizPage<Content: View, Dock: View>: View {
                 dock
             }
             .frame(maxWidth: .infinity)
+            // Pinned controls stop growing at the largest standard size, like the paywall footer, so
+            // at accessibility sizes the question and answer keep most of the screen.
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
     }
 }
