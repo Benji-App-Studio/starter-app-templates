@@ -5,6 +5,8 @@ struct ClassTipsSheet: View {
     let onStart: () -> Void
     @Environment(AppModel.self) private var model
     @State private var hideNextTime = false
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .body) private var iconWidth = 28.0
 
     private let tips: [(String, String)] = [
         ("wind", "Breathe slowly. Stretch to a gentle pull, never to pain."),
@@ -27,7 +29,10 @@ struct ClassTipsSheet: View {
                         Label {
                             Text(tip.1).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
                         } icon: {
-                            Image(systemName: tip.0).foregroundStyle(Theme.accent).accessibilityHidden(true)
+                            Image(systemName: tip.0)
+                                .foregroundStyle(Theme.accent)
+                                .frame(width: iconWidth)
+                                .accessibilityHidden(true)
                         }
                         .font(Theme.Typeface.body)
                     }
@@ -61,6 +66,8 @@ struct ClassTipsSheet: View {
             .background(Theme.background)
         }
         .background(Theme.background)
-        .presentationDetents([.large])
+        // Tall enough for the tips at default sizes; full height once the text grows.
+        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.fraction(0.62), .large])
+        .presentationDragIndicator(.visible)
     }
 }
