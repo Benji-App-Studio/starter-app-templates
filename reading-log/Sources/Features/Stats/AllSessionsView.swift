@@ -34,8 +34,8 @@ struct AllSessionsView: View {
         .background(Theme.background.ignoresSafeArea())
         .overlay {
             if sessions.isEmpty {
-                ContentUnavailableView("No sessions yet", systemImage: "timer",
-                                       description: Text("Start a reading session from a book in My Books."))
+                QuillEmptyState(pose: .reading, title: "No sessions yet",
+                                text: "Start a reading session from a book in My Books.")
             }
         }
         .navigationTitle("Reading sessions")

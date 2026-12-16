@@ -48,14 +48,9 @@ struct CharactersView: View {
         .background(Theme.background.ignoresSafeArea())
         .overlay {
             if cast.isEmpty {
-                ContentUnavailableView {
-                    Label("No characters yet", systemImage: "person.2")
-                } description: {
-                    Text("It looks like you haven't added any characters. You can add one by tapping the + button!")
-                } actions: {
-                    Button("Add character") { showsAdd = true }
-                        .buttonStyle(.borderedProminent)
-                }
+                QuillEmptyState(pose: .reading, title: "No characters yet",
+                                text: "It looks like you haven't added any characters. You can add one with the + button!",
+                                action: "Add character") { showsAdd = true }
             }
         }
         .navigationTitle("Characters")

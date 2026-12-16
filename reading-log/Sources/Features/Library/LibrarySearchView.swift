@@ -32,8 +32,7 @@ struct LibrarySearchView: View {
         }
         .overlay {
             if books.isEmpty {
-                ContentUnavailableView("No books yet", systemImage: "books.vertical",
-                                       description: Text("Books you add appear here."))
+                QuillEmptyState(title: "No books yet", text: "Books you add appear here.")
             } else if results.isEmpty {
                 ContentUnavailableView.search(text: query)
             }

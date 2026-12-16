@@ -50,14 +50,9 @@ struct NotesView: View {
         .background(Theme.background.ignoresSafeArea())
         .overlay {
             if notes.isEmpty {
-                ContentUnavailableView {
-                    Label("No \(kind.plural.lowercased()) yet", systemImage: kind.symbol)
-                } description: {
-                    Text("It looks like you haven't added any. You can add one by tapping the + button!")
-                } actions: {
-                    Button("Add \(kind.title.lowercased())") { showsAdd = true }
-                        .buttonStyle(.borderedProminent)
-                }
+                QuillEmptyState(pose: .clipboard, title: "No \(kind.plural.lowercased()) yet",
+                                text: "It looks like you haven't added any. You can add one with the + button!",
+                                action: "Add \(kind.title.lowercased())") { showsAdd = true }
             }
         }
         .navigationTitle(kind.plural)
