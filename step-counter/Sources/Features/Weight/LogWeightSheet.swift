@@ -8,6 +8,7 @@ struct LogWeightSheet: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Query(sort: \WeightEntry.date, order: .reverse) private var entries: [WeightEntry]
     @State private var kilograms: Double?
     @State private var date = Date.now
@@ -90,11 +91,15 @@ struct LogWeightSheet: View {
                 open = isOpen ? nil : field
             }
         } label: {
-            HStack {
+            // At accessibility sizes the value drops under its title instead of wrapping beside it.
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xs))
+                : AnyLayout(HStackLayout())
+            layout {
                 Text(title)
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.ink)
-                Spacer(minLength: Theme.Spacing.sm)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: Theme.Spacing.sm) }
                 Text(value)
                     .font(Theme.Typeface.body)
                     .monospacedDigit()
@@ -103,7 +108,8 @@ struct LogWeightSheet: View {
                     .padding(.vertical, Theme.Spacing.xs)
                     .background(isOpen ? Theme.accentSoft : Theme.raised, in: .rect(cornerRadius: Theme.Radius.chip))
             }
-            .frame(minHeight: Theme.Size.fieldRow)
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.fieldRow, alignment: .leading)
+            .padding(.vertical, typeSize.isAccessibilitySize ? Theme.Spacing.sm : 0)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)

@@ -30,6 +30,8 @@ struct InsightsChart: View {
         .font(Theme.Typeface.micro)
         .foregroundStyle(Theme.secondary)
         .monospacedDigit()
+        .lineLimit(1)
+        .dynamicTypeSize(...Theme.TypeCap.chart)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
     }

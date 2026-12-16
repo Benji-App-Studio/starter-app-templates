@@ -6,6 +6,7 @@ import SwiftUI
 struct BodyFields: View {
     @Environment(Profile.self) private var profile
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     var isCard = true
     @State private var open: BodyField?
 
@@ -92,25 +93,47 @@ struct BodyFields: View {
                 ForEach(Sex.allCases) { Text($0.title).tag($0) }
             }
         } label: {
-            HStack(spacing: Theme.Spacing.sm) {
-                Image(systemName: "figure.stand")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
-                    .frame(width: Theme.Size.glyphColumn)
-                Text("Sex")
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.ink)
-                Spacer(minLength: Theme.Spacing.sm)
-                Text(profile.sex.title)
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.secondary)
-                    .lineLimit(1)
-                Image(systemName: "chevron.up.chevron.down")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.muted)
+            if typeSize.isAccessibilitySize {
+                // Same as the other rows at accessibility sizes: no icon, the value under the title.
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    HStack(spacing: Theme.Spacing.xs) {
+                        Text("Sex")
+                            .font(Theme.Typeface.body)
+                            .foregroundStyle(Theme.ink)
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Theme.muted)
+                    }
+                    Text(profile.sex.title)
+                        .font(Theme.Typeface.body)
+                        .foregroundStyle(Theme.secondary)
+                        .multilineTextAlignment(.leading)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, Theme.Spacing.sm)
+                .contentShape(.rect)
+            } else {
+                HStack(spacing: Theme.Spacing.sm) {
+                    Image(systemName: "figure.stand")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Theme.accent)
+                        .frame(width: Theme.Size.glyphColumn)
+                    Text("Sex")
+                        .font(Theme.Typeface.body)
+                        .foregroundStyle(Theme.ink)
+                    Spacer(minLength: Theme.Spacing.sm)
+                    Text(profile.sex.title)
+                        .font(Theme.Typeface.body)
+                        .foregroundStyle(Theme.secondary)
+                        .lineLimit(1)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Theme.muted)
+                }
+                .frame(minHeight: Theme.Size.fieldRow)
+                .contentShape(.rect)
             }
-            .frame(minHeight: Theme.Size.fieldRow)
-            .contentShape(.rect)
         }
         .accessibilityLabel("Sex, \(profile.sex.title)")
     }
@@ -118,7 +141,7 @@ struct BodyFields: View {
     private var divider: some View {
         Divider()
             .overlay(Theme.hairline)
-            .padding(.leading, Theme.Size.glyphColumn + Theme.Spacing.sm)
+            .padding(.leading, typeSize.isAccessibilitySize ? 0 : Theme.Size.glyphColumn + Theme.Spacing.sm)
     }
 
     private var weightLabel: String {
