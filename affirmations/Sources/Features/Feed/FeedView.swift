@@ -29,6 +29,8 @@ struct FeedView: View {
     @State private var showsCoach = false
     @State private var themeBeforeSheet = ""
     @State private var setUps = 0
+    @State private var showsThemeBanner = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var lead: Int { showsWelcome ? 1 : 0 }
     private var pageCount: Int { lead + (items.isEmpty ? 1 : min(items.count * 40, 4000)) }
@@ -48,6 +50,26 @@ struct FeedView: View {
             pages
             HeartBloom(trigger: blooms)
             chrome
+            if showsThemeBanner {
+                VStack {
+                    ThemeChangedBanner(
+                        onShare: {
+                            showsThemeBanner = false
+                            if let item = item(at: currentPage) { share(item, at: currentPage) }
+                        },
+                        onClose: { showsThemeBanner = false }
+                    )
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.top, Theme.Spacing.xs)
+                    Spacer()
+                }
+                .transition(Motion.bannerTransition(reduceMotion: reduceMotion))
+                .task {
+                    try? await Task.sleep(for: .seconds(5))
+                    showsThemeBanner = false
+                }
+            }
+
             if showsCoach {
                 CoachOverlay(onClose: closeCoach) {
                     if let item = item(at: currentPage) { favorite(item) } else { closeCoach() }
@@ -59,6 +81,7 @@ struct FeedView: View {
         .ignoresSafeArea(.keyboard)
         .toast($toast)
         .animation(Motion.quick, value: showsCoach)
+        .animation(Motion.banner, value: showsThemeBanner)
         .sheet(item: $sheet, onDismiss: sheetClosed) { sheet in
             switch sheet {
             case .categories: CategoriesView()
@@ -301,7 +324,7 @@ struct FeedView: View {
 
     private func sheetClosed() {
         if !themeBeforeSheet.isEmpty && themeBeforeSheet != settings.state.themeChoice {
-            toast = Toast(symbol: "paintbrush", message: "Theme changed")
+            showsThemeBanner = !items.isEmpty
         }
         themeBeforeSheet = ""
         Task {
