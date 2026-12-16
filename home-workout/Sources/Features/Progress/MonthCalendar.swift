@@ -10,23 +10,30 @@ struct MonthCalendar: View {
         let calendar = Calendar.current
         let done = Set(sessions.map { calendar.startOfDay(for: $0.startedAt) })
         let missedDays = Set(missed)
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             Text(Date.now.formatted(.dateTime.month(.wide).year()))
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xxs), count: 7), spacing: Theme.Spacing.xs) {
-                ForEach(Array(weekdayHeaders.enumerated()), id: \.offset) { _, symbol in
-                    Text(symbol)
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.muted)
-                        .accessibilityHidden(true)
+            Grid(horizontalSpacing: Theme.Spacing.xxs, verticalSpacing: Theme.Spacing.xs) {
+                GridRow {
+                    ForEach(Array(weekdayHeaders.enumerated()), id: \.offset) { _, symbol in
+                        Text(symbol)
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.muted)
+                            .frame(maxWidth: .infinity)
+                            .accessibilityHidden(true)
+                    }
                 }
-                ForEach(Array(cells.enumerated()), id: \.offset) { _, day in
-                    if let day {
-                        cell(day, isDone: done.contains(day), isMissed: missedDays.contains(day),
-                             isWorkoutDay: workoutDays.contains(calendar.component(.weekday, from: day)))
-                    } else {
-                        Color.clear.frame(height: 36)
+                ForEach(Array(weeks.enumerated()), id: \.offset) { _, week in
+                    GridRow {
+                        ForEach(Array(week.enumerated()), id: \.offset) { _, day in
+                            if let day {
+                                cell(day, isDone: done.contains(day), isMissed: missedDays.contains(day),
+                                     isWorkoutDay: workoutDays.contains(calendar.component(.weekday, from: day)))
+                            } else {
+                                Color.clear.frame(maxWidth: .infinity, minHeight: 36)
+                            }
+                        }
                     }
                 }
             }
@@ -46,6 +53,13 @@ struct MonthCalendar: View {
         let symbols = Calendar.current.veryShortWeekdaySymbols
         let first = Calendar.current.firstWeekday - 1
         return Array(symbols[first...] + symbols[..<first])
+    }
+
+    /// The month cut into rows of seven, the last row padded with blanks.
+    private var weeks: [[Date?]] {
+        var all = cells
+        while all.count % 7 != 0 { all.append(nil) }
+        return stride(from: 0, to: all.count, by: 7).map { Array(all[$0..<$0 + 7]) }
     }
 
     /// Leading blanks for the first week, then each day of the month.

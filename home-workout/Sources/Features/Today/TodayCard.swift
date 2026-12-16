@@ -6,6 +6,7 @@ struct TodayCard: View {
     let trainer: Trainer
     @Environment(AppModel.self) private var model
     @State private var info: Move?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let workout = trainer.todaysWorkout
@@ -13,29 +14,7 @@ struct TodayCard: View {
         let rounds = model.startingRounds
         let swaps = moves.filter { $0.swapReason != nil }.count
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            HStack(alignment: .center, spacing: Theme.Spacing.md) {
-                Image(systemName: workout.symbol)
-                    .font(.system(size: 30, weight: .semibold))
-                    .foregroundStyle(Theme.accent)
-                    .frame(width: 56, height: 56)
-                    .background(Theme.accentSoft, in: .circle)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(workout.title)
-                        .font(Theme.Typeface.title)
-                        .foregroundStyle(Theme.ink)
-                    Text(status)
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(trainer.doneToday ? Theme.done : Theme.secondary)
-                }
-                Spacer(minLength: 0)
-                if trainer.doneToday {
-                    Image(systemName: "checkmark.circle.fill")
-                        .font(.title2)
-                        .foregroundStyle(Theme.done)
-                        .accessibilityHidden(true)
-                }
-            }
+            header(workout)
             Text("\(workout.summary). \(moves.count) moves, about \(model.timing.minutes(moves: moves.count, rounds: rounds)) minutes\(rounds > 1 ? " over \(rounds) rounds" : "").")
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.ink)
@@ -102,6 +81,37 @@ struct TodayCard: View {
         }
         .sheet(item: $info) { move in
             MoveInfoSheet(move: move, partner: model.partner)
+        }
+    }
+
+    /// Icon, name and status. Side by side normally; stacked at the largest text sizes so the
+    /// name never breaks mid-word.
+    @ViewBuilder
+    private func header(_ workout: Workout) -> some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: Theme.Spacing.md))
+        layout {
+            Image(systemName: workout.symbol)
+                .font(.system(size: 30, weight: .semibold))
+                .foregroundStyle(Theme.accent)
+                .frame(width: 56, height: 56)
+                .background(Theme.accentSoft, in: .circle)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(workout.title)
+                    .font(Theme.Typeface.title)
+                    .foregroundStyle(Theme.ink)
+                HStack(spacing: Theme.Spacing.xxs) {
+                    if trainer.doneToday {
+                        Image(systemName: "checkmark.circle.fill").accessibilityHidden(true)
+                    }
+                    Text(status)
+                }
+                .font(Theme.Typeface.callout)
+                .foregroundStyle(trainer.doneToday ? Theme.done : Theme.secondary)
+            }
+            if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
         }
     }
 

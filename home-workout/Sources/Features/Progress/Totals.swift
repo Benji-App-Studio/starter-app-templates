@@ -34,18 +34,34 @@ struct Totals: View {
         let minutes = Int((Double(seconds) / 60).rounded())
         let calories = picked.reduce(0) { $0 + $1.calories }
         let activeDays = Set(picked.map { Calendar.current.startOfDay(for: $0.startedAt) }).count
-        let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm),
-                            count: typeSize.isAccessibilitySize ? 1 : 2)
         VStack(spacing: Theme.Spacing.md) {
             Picker("Range", selection: $range) {
                 ForEach(StatsRange.allCases) { Text($0.rawValue).tag($0) }
             }
             .pickerStyle(.segmented)
-            LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
-                tile("badge-medal", "\(picked.count)", picked.count == 1 ? "Workout" : "Workouts")
-                tile("badge-stopwatch", "\(minutes)", "Active minutes")
-                tile("badge-calendar", "\(activeDays)", activeDays == 1 ? "Active day" : "Active days")
-                tile("badge-streak", "\(calories)", "Calories, about")
+            let tiles = [
+                ("badge-medal", "\(picked.count)", picked.count == 1 ? "Workout" : "Workouts"),
+                ("badge-stopwatch", "\(minutes)", "Minutes"),
+                ("badge-calendar", "\(activeDays)", activeDays == 1 ? "Active day" : "Active days"),
+                ("badge-streak", "\(calories)", "Calories, about"),
+            ]
+            Group {
+                if typeSize.isAccessibilitySize {
+                    VStack(spacing: Theme.Spacing.sm) {
+                        ForEach(tiles, id: \.0) { tile($0.0, $0.1, $0.2) }
+                    }
+                } else {
+                    Grid(horizontalSpacing: Theme.Spacing.sm, verticalSpacing: Theme.Spacing.sm) {
+                        GridRow {
+                            tile(tiles[0].0, tiles[0].1, tiles[0].2)
+                            tile(tiles[1].0, tiles[1].1, tiles[1].2)
+                        }
+                        GridRow {
+                            tile(tiles[2].0, tiles[2].1, tiles[2].2)
+                            tile(tiles[3].0, tiles[3].1, tiles[3].2)
+                        }
+                    }
+                }
             }
             .animation(Motion.value, value: range)
         }
@@ -73,6 +89,7 @@ struct Totals: View {
             Spacer(minLength: 0)
         }
         .padding(Theme.Spacing.md)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
         .overlay {
             RoundedRectangle(cornerRadius: Theme.Radius.card).strokeBorder(Theme.hairline)

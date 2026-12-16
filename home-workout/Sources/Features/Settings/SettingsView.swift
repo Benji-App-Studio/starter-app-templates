@@ -24,8 +24,12 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section("Workout") {
-                    TextField("Your name", text: $model.name)
-                        .textContentType(.givenName)
+                    LabeledContent("Name") {
+                        TextField("Name", text: $model.name, prompt: Text("Your name"))
+                            .textContentType(.givenName)
+                            .multilineTextAlignment(.trailing)
+                            .submitLabel(.done)
+                    }
                     Picker("Partner", selection: $model.partner) {
                         ForEach(Partner.allCases) { Text($0.name).tag($0) }
                     }
