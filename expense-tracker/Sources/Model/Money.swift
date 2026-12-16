@@ -9,9 +9,12 @@ enum Money {
         return value.formatted(style)
     }
 
+    /// The symbol exactly as `format` prints it in the current locale ("$", not "US$"), so the editor's
+    /// amount reads the same as every total in the app.
     static func symbol(_ code: String) -> String {
-        let locale = Locale(identifier: Locale.identifier(fromComponents: [NSLocale.Key.currencyCode.rawValue: code]))
-        return locale.currencySymbol ?? code
+        let sample = 0.0.formatted(FloatingPointFormatStyle<Double>.Currency(code: code).precision(.fractionLength(0)))
+        let symbol = sample.filter { !$0.isNumber && !$0.isWhitespace && $0 != "-" }
+        return symbol.isEmpty ? code : symbol
     }
 
     static func name(_ code: String) -> String {

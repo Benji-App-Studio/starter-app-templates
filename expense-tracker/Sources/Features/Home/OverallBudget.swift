@@ -10,12 +10,12 @@ struct OverallBudget: View {
             TickBar(fraction: budget.isOver ? 1 : 1 - budget.fraction, isOver: budget.isOver)
             Group {
                 if budget.isOver {
-                    Text("\(Text(model.money(-budget.left)).foregroundStyle(Theme.over)) over \(Text(model.money(budget.available)))")
+                    Text("\(Text(model.money(-budget.left)).foregroundStyle(Theme.over)) over \(Text(model.money(budget.available)).fontWeight(.bold))")
                 } else {
-                    Text("\(Text(model.money(budget.left)).foregroundStyle(Theme.positive)) left out of \(Text(model.money(budget.available)))")
+                    Text("\(Text(model.money(budget.left)).foregroundStyle(Theme.positive)) left out of \(Text(model.money(budget.available)).fontWeight(.bold))")
                 }
             }
-            .font(Theme.Typeface.callout.weight(.medium).monospacedDigit())
+            .font(Theme.Typeface.callout.monospacedDigit())
             .foregroundStyle(Theme.ink)
             .multilineTextAlignment(.center)
             if budget.carried != 0 {

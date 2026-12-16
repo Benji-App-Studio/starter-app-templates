@@ -24,9 +24,6 @@ struct HomeView: View {
         let hasLimits = categories.contains { $0.kind == .expense && $0.limit != nil }
 
         VStack(spacing: 0) {
-            HomeHeader(period: period, isCurrent: offset == 0, step: { offset += $0 }, reset: { offset = 0 }) {
-                showsSettings = true
-            }
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     if !model.entitled {
@@ -57,6 +54,12 @@ struct HomeView: View {
                 .padding(.bottom, Theme.Size.fab + Theme.Spacing.xxl)
             }
             .scrollIndicators(.hidden)
+            // The bar rides on the scroll view so content fades softly beneath it, never cut mid-glyph.
+            .safeAreaBar(edge: .top) {
+                HomeHeader(period: period, isCurrent: offset == 0, step: { offset += $0 }, reset: { offset = 0 }) {
+                    showsSettings = true
+                }
+            }
         }
         .paperBackground()
         .overlay(alignment: .bottomTrailing) {

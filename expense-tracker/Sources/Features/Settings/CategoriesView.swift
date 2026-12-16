@@ -27,7 +27,7 @@ struct CategoriesView: View {
                                 Spacer()
                                 SettingsChevron()
                             }
-                            .frame(minHeight: Theme.Size.hit)
+                            .frame(minHeight: Theme.Size.row)
                             .contentShape(.rect)
                         }
                         .buttonStyle(PressStyle())

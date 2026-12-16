@@ -42,6 +42,7 @@
 		3487681F4ECCA37B2318CBF4 /* EntrySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B62E4FDBF702BD8B5B6F884C /* EntrySheet.swift */; };
 		36E74BB4CA86F2A51E63C8FB /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47EB1B76C8FB3BF62D3CA5F /* RootView.swift */; };
 		40645B0D92CA21FCFF3FFDE6 /* BudgetEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44E0609BDBBC4FEC8E160F90 /* BudgetEditor.swift */; };
+		41A5E10BBDD453CE2BC47153 /* HairlineRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A6E67A89942AD62C95E416 /* HairlineRule.swift */; };
 		458485A1E3CDD92CBCDCA5BC /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17004E8239ECE6FE958618A1 /* MainView.swift */; };
 		47F79A4A97E74D7DD6C291F5 /* StepContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1217366B0F21763F67DA41FE /* StepContent.swift */; };
 		48DBA107EFC762EA468EDD94 /* BudgetFrequency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36C5197E217C2C15CF03B26D /* BudgetFrequency.swift */; };
@@ -192,6 +193,7 @@
 		42DA9B3CF20C0526066551D7 /* CSVFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVFile.swift; sourceTree = "<group>"; };
 		44E0609BDBBC4FEC8E160F90 /* BudgetEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetEditor.swift; sourceTree = "<group>"; };
 		469D94FA89A1623518DF3801 /* Entry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entry.swift; sourceTree = "<group>"; };
+		47A6E67A89942AD62C95E416 /* HairlineRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HairlineRule.swift; sourceTree = "<group>"; };
 		47C6BE207E480FCA240744C2 /* OnboardingStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingStep.swift; sourceTree = "<group>"; };
 		48032AE11459E4A9BAEB0AD8 /* SettingsChevron.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsChevron.swift; sourceTree = "<group>"; };
 		48DE7246455C38DF371916C5 /* AccountCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountCard.swift; sourceTree = "<group>"; };
@@ -571,6 +573,7 @@
 				20E5122A11A95BB83A9F23CA /* DayBadge.swift */,
 				10854476556C4018FDAE3E61 /* DonutSlice.swift */,
 				B0D37D284D600BDA7DB4B243 /* FlowLayout.swift */,
+				47A6E67A89942AD62C95E416 /* HairlineRule.swift */,
 				778C01A81E62250CEB2D1E0F /* HatchedDonut.swift */,
 				0733C35C7D30DFD7C5DCCB18 /* Motion.swift */,
 				9F3991346AEDC1FFE1ACAB32 /* NavTitle.swift */,
@@ -758,6 +761,7 @@
 				A2310A1E2495A2A8F9112469 /* GoalsTourStep.swift in Sources */,
 				2E83122F45D1D385F8ED712A /* GuideSheet.swift in Sources */,
 				03FEEDB3D6E8C2C6A0BB5B68 /* GuideTile.swift in Sources */,
+				41A5E10BBDD453CE2BC47153 /* HairlineRule.swift in Sources */,
 				817FA37774E3BA5D81296F51 /* HatchedDonut.swift in Sources */,
 				9A3FB23884820FED89D1443C /* HomeHeader.swift in Sources */,
 				1CDF391218A6C6EB7933BA3A /* HomeView.swift in Sources */,

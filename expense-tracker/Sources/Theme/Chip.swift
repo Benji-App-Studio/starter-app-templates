@@ -18,10 +18,10 @@ struct Chip: View {
                 Text(title)
                     .lineLimit(1)
             }
-            .font(Theme.Typeface.callout)
-            .foregroundStyle(isSelected ? Theme.accent : Theme.ink)
+            .font(Theme.Typeface.body)
+            .foregroundStyle(Theme.ink)
             .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: Theme.Size.hit - 4)
+            .frame(minHeight: Theme.Size.pill)
             .background(isSelected ? Theme.accentWash : Theme.fill, in: .capsule)
             .contentShape(.capsule)
         }

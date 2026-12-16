@@ -24,7 +24,8 @@ struct OnboardingView: View {
                 .buttonStyle(.solid)
                 .disabled(!canContinue)
                 .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.xs)
+                .padding(.top, Theme.Spacing.xs)
+                .padding(.bottom, Theme.Spacing.sm)
         }
         .paperBackground()
         .animation(Motion.step, value: index)

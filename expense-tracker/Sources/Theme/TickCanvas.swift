@@ -12,7 +12,7 @@ struct TickCanvas: View, Animatable {
     }
 
     var body: some View {
-        let track = Theme.track
+        let track = fill.opacity(0.28)
         let shown = fraction
         Canvas { context, size in
             let step = Theme.Stroke.tick + Theme.Stroke.tickGap
