@@ -9,6 +9,8 @@ struct SettingsRowLayout<Trailing: View>: View {
     var subtitle: String?
     var isDestructive = false
     var showsDivider = true
+    /// A lone chevron or arrow stays beside the title even at accessibility sizes.
+    var keepsTrailingInline = false
     @ViewBuilder let trailing: Trailing
     /// Grows with Dynamic Type (capped) so the symbol stays inside its well at the largest sizes.
     @ScaledMetric(relativeTo: .callout) private var scaledWell = Theme.Size.settingsWell
@@ -17,14 +19,16 @@ struct SettingsRowLayout<Trailing: View>: View {
     private var well: CGFloat { min(scaledWell, Theme.Size.settingsWell * 1.4) }
 
     /// At accessibility sizes the value or control moves under the title so neither breaks mid-word.
+    private var stacks: Bool { typeSize.isAccessibilitySize && !keepsTrailingInline }
+
     private var textLayout: AnyLayout {
-        typeSize.isAccessibilitySize
+        stacks
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xs))
             : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
     }
 
     var body: some View {
-        HStack(alignment: typeSize.isAccessibilitySize ? .top : .center, spacing: Theme.Spacing.sm) {
+        HStack(alignment: stacks ? .top : .center, spacing: Theme.Spacing.sm) {
             Image(systemName: symbol)
                 .font(.callout)
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
@@ -63,7 +67,7 @@ struct SettingsRowLayout<Trailing: View>: View {
 
 extension SettingsRowLayout where Trailing == EmptyView {
     init(symbol: String, title: String, subtitle: String? = nil, isDestructive: Bool = false, showsDivider: Bool = true) {
-        self.init(symbol: symbol, title: title, subtitle: subtitle, isDestructive: isDestructive, showsDivider: showsDivider) {
+        self.init(symbol: symbol, title: title, subtitle: subtitle, isDestructive: isDestructive, showsDivider: showsDivider, keepsTrailingInline: true) {
             EmptyView()
         }
     }
