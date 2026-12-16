@@ -9,7 +9,7 @@ struct InviteCodeView: View {
     @State private var showsEntry = false
 
     var body: some View {
-        StepScaffold(title: "Got an invite code?", subtitle: "A friend's code unlocks a special price on your plan.", centered: true) {
+        StepScaffold(title: "Got an invite code?", subtitle: "A friend's code unlocks a special price on your plan.", centered: true, placement: .center) {
             Mascot(pose: .gift, size: Theme.Size.heroArt)
         } footer: {
             PrimaryButton(title: "Enter code") { showsEntry = true }

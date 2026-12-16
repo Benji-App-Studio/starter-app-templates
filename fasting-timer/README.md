@@ -68,10 +68,12 @@ and the Month and All weight ranges. Any locked tap plays a warning haptic and c
 - **Type**: Sora SemiBold for titles and numbers, SF Rounded for headlines and SF for body text, all
   scaled with Dynamic Type.
 - **Surfaces**: rounded white cards on a soft grey page, capsule buttons, a floating tab bar.
-- **Art**: Pip the otter in ten poses and four food plates, generated with Sume
-  (`google/nano-banana-pro`, cut out with `sume/rmbg-1.0`). The prompts and costs are logged in
-  `../../template-references/fastic/gen/prompts.md`. Assets: `pip-*`, `plate-*` and the app icon in
-  `Sources/Resources/Assets.xcassets`.
+- **Art**: Pip the otter in seventeen poses (ten general, seven statement scenes), four food
+  plates and 93 small answer pictograms, generated with Sume (`google/nano-banana-pro`, cut out with
+  `sume/rmbg-1.0` or, for the icon sheets, ImageMagick). The prompts and costs are logged in
+  `../../template-references/fastic/gen/prompts.md`. Assets: `pip-*`, `plate-*`, `icon-*` and the
+  app icon in `Sources/Resources/Assets.xcassets`. Each answer names its picture in
+  `OnboardingConfig` (`icon:`, `bars:` or `tally:`).
 - **Motion** (`Sources/Theme/Motion.swift`): one smooth family with no overshoot. Screens slide on
   the step transition, values count up, the gauge and rings fill once, and the wheel spins for 3.2 s.
   Reduce Motion turns every movement into a fade or a jump. Haptics: selection on choices, success on

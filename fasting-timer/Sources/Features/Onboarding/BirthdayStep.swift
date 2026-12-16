@@ -17,12 +17,11 @@ struct BirthdayStep: View {
     }
 
     var body: some View {
-        StepScaffold(title: title, subtitle: subtitle) {
+        StepScaffold(title: title, subtitle: subtitle, placement: .center) {
             DatePicker("Birthday", selection: $date, in: range, displayedComponents: .date)
                 .datePickerStyle(.wheel)
                 .labelsHidden()
                 .frame(maxWidth: .infinity)
-                .card()
         } footer: {
             PrimaryButton(title: "Continue", action: onNext)
         }

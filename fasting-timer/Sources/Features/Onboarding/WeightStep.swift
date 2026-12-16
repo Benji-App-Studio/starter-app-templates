@@ -18,9 +18,10 @@ struct WeightStep: View {
     private var range: ClosedRange<Int> { metric ? 35...250 : 77...550 }
 
     var body: some View {
-        StepScaffold(title: title) {
-            VStack(spacing: Theme.Spacing.lg) {
-                UnitToggle(metricTitle: "kg", imperialTitle: "lb")
+        StepScaffold(title: title, placement: .bottom) {
+            UnitToggle(metricTitle: "kg", imperialTitle: "lb")
+        } content: {
+            VStack(spacing: 0) {
                 HStack(spacing: 0) {
                     Picker("Whole", selection: $whole) {
                         ForEach(range, id: \.self) { Text("\($0)").tag($0) }
@@ -34,11 +35,13 @@ struct WeightStep: View {
                         .padding(.trailing, Theme.Spacing.md)
                 }
                 .pickerStyle(.wheel)
-                .frame(height: Theme.Size.wheel)
-                .card(padding: Theme.Spacing.xs)
+                .frame(height: Theme.Size.pickerWheel)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(isTarget ? "Goal weight" : "Current weight")
 
+                // Shares the free space with the gap under the title, so the wheel sits mid-screen
+                // and the card rests just above Continue.
+                Spacer(minLength: Theme.Spacing.xl)
                 if isTarget { goalCard } else { bmiCard }
             }
         } footer: {

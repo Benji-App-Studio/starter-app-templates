@@ -12,7 +12,7 @@ struct PlanReadyView: View {
     private var weeks: Int { BodyMath.weeksToGoal(from: profile.startWeightKg, to: profile.targetKg) }
 
     var body: some View {
-        StepScaffold(title: "\(profile.name), your personal plan is ready!", centered: true) {
+        StepScaffold(title: "\(profile.name), your personal plan is ready!", centered: true, placement: .center) {
             VStack(spacing: Theme.Spacing.md) {
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     check("A \(preferences.plan.id) fasting plan from \(FastFormat.time(FastCalendar.time(hour: preferences.startHour, minute: preferences.startMinute)))")
