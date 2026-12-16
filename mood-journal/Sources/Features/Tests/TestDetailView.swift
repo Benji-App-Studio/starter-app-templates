@@ -109,11 +109,19 @@ struct TestDetailView: View {
             .padding(Theme.Spacing.gutter)
         }
         .paperBackground()
-        .safeAreaInset(edge: .bottom) {
-            startButton(inProgress: inProgress, hasResult: lastResult != nil)
-                .padding(.horizontal, Theme.Size.onboardingButtonInset)
-                .padding(.bottom, Theme.Spacing.xs)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            // The page fades into paper behind the button, so rows never show through it.
+            VStack(spacing: 0) {
+                LinearGradient(colors: [Theme.paper.opacity(0), Theme.paper], startPoint: .top, endPoint: .bottom)
+                    .frame(height: Theme.Spacing.lg)
+                    .allowsHitTesting(false)
+                startButton(inProgress: inProgress, hasResult: lastResult != nil)
+                    .padding(.horizontal, Theme.Size.onboardingButtonInset)
+                    .padding(.bottom, Theme.Spacing.xs)
+                    .background(Theme.paper)
+            }
         }
+        .toolbarVisibility(.hidden, for: .tabBar)
         .navigationTitle(test.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

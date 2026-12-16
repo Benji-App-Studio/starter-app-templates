@@ -25,6 +25,8 @@ struct TrialGuideStep: View {
                     card(symbol: "star.fill", title: "Day \(days)", tint: Theme.flame, isCurrent: false,
                          body: "Cancel in advance to avoid payment.")
                 }
+                // Equal heights, as tall as the longest card and no taller.
+                .fixedSize(horizontal: false, vertical: true)
                 rail
             }
         }
@@ -44,10 +46,9 @@ struct TrialGuideStep: View {
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.ink.opacity(0.85))
                 .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
         }
         .padding(Theme.Spacing.sm)
-        .frame(maxWidth: .infinity, minHeight: Theme.Size.guideCard, alignment: .topLeading)
+        .frame(maxWidth: .infinity, minHeight: Theme.Size.guideCard, maxHeight: .infinity, alignment: .topLeading)
         .background(isCurrent ? Theme.plumTint : Theme.card, in: .rect(cornerRadius: Theme.Radius.control))
         .overlay(
             RoundedRectangle(cornerRadius: Theme.Radius.control)

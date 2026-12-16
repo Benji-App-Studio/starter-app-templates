@@ -12,6 +12,7 @@ struct TaskRow: View {
         HStack(spacing: Theme.Spacing.sm) {
             Image(systemName: entry.task.symbol)
                 .font(.system(.callout, weight: .semibold))
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                 .foregroundStyle(quiet ? Theme.secondary : tint.ink)
                 .frame(width: Theme.Size.taskIcon, height: Theme.Size.taskIcon)
                 .background(quiet ? Theme.fill : tint.fill, in: .rect(cornerRadius: Theme.Radius.small - 3))
@@ -23,7 +24,7 @@ struct TaskRow: View {
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(quiet ? Theme.secondary : Theme.ink)
                     .strikethrough(entry.isDone, color: Theme.secondary)
-                    .lineLimit(2)
+                    .lineLimit(4)
             }
             Spacer(minLength: Theme.Spacing.xs)
             trailing
@@ -40,6 +41,7 @@ struct TaskRow: View {
         if entry.isDone {
             Image(systemName: "checkmark")
                 .font(.system(.footnote, weight: .bold))
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                 .foregroundStyle(Theme.secondary)
                 .frame(width: Theme.Size.smallIcon, height: Theme.Size.smallIcon)
                 .background(Theme.hairline, in: .rect(cornerRadius: Theme.Radius.small - 4))

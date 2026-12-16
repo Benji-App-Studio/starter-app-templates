@@ -132,6 +132,7 @@ struct SettingsView: View {
         .scrollContentBackground(.hidden)
         .paperBackground()
         .navigationTitle("Settings")
+        .toolbarVisibility(.hidden, for: .tabBar)
         .navigationBarTitleDisplayMode(.inline)
         .task { await reminders.refreshAccess() }
         .onChange(of: scenePhase) { _, phase in

@@ -3,6 +3,7 @@ import SwiftUI
 /// "Your Routine" on Home: a soft band with the week, the chosen day's first three tasks, Add Task
 /// and See All. Picking another day changes the band in place; future days show their plan greyed.
 struct RoutineCard: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let routine: (Date) -> RoutineDay
     let run: (RoutineEntry) -> Void
     let addTask: () -> Void
@@ -16,7 +17,10 @@ struct RoutineCard: View {
         let isFuture = selected > DayMath.start(.now)
         let isToday = DayMath.isSameDay(selected, .now)
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            HStack(alignment: .center) {
+            let headerLayout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xs))
+                : AnyLayout(HStackLayout(alignment: .center))
+            headerLayout {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Your Routine")
                         .font(Theme.Typeface.heading)
@@ -27,7 +31,14 @@ struct RoutineCard: View {
                         .foregroundStyle(Theme.ink.opacity(0.8))
                         .contentTransition(.numericText())
                 }
-                Spacer(minLength: Theme.Spacing.xs)
+                if !typeSize.isAccessibilitySize {
+                    Spacer(minLength: Theme.Spacing.xs)
+                    Image("art-sunrise")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: Theme.Size.routineArtInline)
+                        .accessibilityHidden(true)
+                }
                 Button(action: addTask) {
                     Label("Add Task", systemImage: "plus.circle.fill")
                         .font(Theme.Typeface.label)
@@ -74,13 +85,6 @@ struct RoutineCard: View {
             ZStack(alignment: .topTrailing) {
                 LinearGradient(colors: [Theme.Tint.sun.opacity(0.55), Theme.plumTint.opacity(0.35)],
                                startPoint: .top, endPoint: .bottom)
-                Image("art-sunrise")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: Theme.Size.routineArt)
-                    .opacity(0.9)
-                    .offset(x: -Theme.Spacing.section * 2, y: -Theme.Spacing.md)
-                    .accessibilityHidden(true)
             }
             .clipped()
         }

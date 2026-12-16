@@ -42,7 +42,6 @@ struct TestsView: View {
                 .padding(.bottom, Theme.Spacing.md)
             }
             .scrollDismissesKeyboard(.immediately)
-            .ignoresSafeArea(edges: searching ? [] : .top)
             .safeAreaInset(edge: .top) { searchBar }
             .paperBackground()
             .toolbarVisibility(.hidden, for: .navigationBar)

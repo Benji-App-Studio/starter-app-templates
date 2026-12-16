@@ -66,6 +66,7 @@ struct HomeView: View {
             Button { path.append(.inbox) } label: {
                 Image(systemName: inbox.isEmpty ? "bell.fill" : "bell.badge.fill")
                     .font(.system(.callout, weight: .semibold))
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                     .foregroundStyle(Theme.accent)
                     .frame(width: Theme.Size.headerPill.width, height: Theme.Size.headerPill.height)
                     .background(Theme.accent.opacity(0.12), in: .rect(cornerRadius: Theme.Radius.small))
@@ -87,6 +88,7 @@ struct HomeView: View {
                     .foregroundStyle(Theme.ink)
             }
                 .font(Theme.Typeface.label)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .frame(minWidth: Theme.Size.headerPill.width, minHeight: Theme.Size.headerPill.height)
                 .padding(.horizontal, Theme.Spacing.xxs)
                 .background(Theme.fill, in: .rect(cornerRadius: Theme.Radius.small))

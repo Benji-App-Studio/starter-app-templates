@@ -22,6 +22,8 @@ struct FeaturedCard: View {
             VStack(spacing: Theme.Spacing.xs + 2) {
                 Text("FEATURED TODAY")
                     .font(Theme.Typeface.tiny)
+                    .lineLimit(1)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     .kerning(0.6)
                     .foregroundStyle(Theme.Tint.skyInk)
                     .padding(.horizontal, Theme.Spacing.xs + 2)

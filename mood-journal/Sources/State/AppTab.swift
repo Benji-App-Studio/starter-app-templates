@@ -16,8 +16,8 @@ enum AppTab: Hashable, CaseIterable {
 
     var symbol: String {
         switch self {
-        case .home: "rectangle.topthird.inset.filled"
-        case .journal: "rectangle.stack.fill"
+        case .home: "house.fill"
+        case .journal: "book.closed.fill"
         case .tests: "square.grid.2x2.fill"
         case .growth: "leaf.fill"
         case .profile: "person.crop.square.fill"

@@ -20,6 +20,9 @@ struct TagPill: View {
             Text(text)
         }
         .font(Theme.Typeface.tiny)
+        // Chips stay one line; past the first accessibility size they stop growing.
+        .lineLimit(1)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .foregroundStyle(tint?.ink ?? Theme.secondary)
         .padding(.horizontal, Theme.Spacing.xs)
         .padding(.vertical, Theme.Spacing.xxs)

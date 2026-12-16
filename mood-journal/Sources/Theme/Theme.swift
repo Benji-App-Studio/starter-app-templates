@@ -94,7 +94,6 @@ enum Theme {
         static let taskIcon: CGFloat = 34
         /// The Add Task capsule on Home, and the sun behind "Your Routine".
         static let pill: CGFloat = 34
-        static let routineArt: CGFloat = 92
         /// Home's bell and streak buttons.
         static let headerPill = CGSize(width: 48, height: 34)
         /// Home's test tiles and quiz cards.
@@ -113,8 +112,8 @@ enum Theme {
         static let backCircle: CGFloat = 55
         static let choiceRow: CGFloat = 64
         /// The streak screen's flame (first and settled) and Pip peeking over the week.
-        static let streakFlame: CGFloat = 200
-        static let streakFlameSmall: CGFloat = 120
+        static let streakFlame: CGFloat = 150
+        static let streakFlameSmall: CGFloat = 80
         static let peekPip: CGFloat = 90
         /// Profile's stacked "Edit profile" button.
         static let editButton = CGSize(width: 118, height: 46)
@@ -126,6 +125,8 @@ enum Theme {
         static let joyDownBar: CGFloat = 20
         static let joyDownMin: CGFloat = 46
         static let joyDownList: CGFloat = 160
+        /// The clay sun beside "Add Task" in Home's routine header.
+        static let routineArtInline: CGFloat = 44
         static let carouselCard: CGFloat = 148
         static let avatar: CGFloat = 96
         static let moodFace: CGFloat = 120
