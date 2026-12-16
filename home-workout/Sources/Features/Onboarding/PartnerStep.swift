@@ -15,14 +15,16 @@ struct PartnerStep: View {
                     ForEach(Partner.allCases, id: \.self) { partner in
                         Button { select(partner) } label: {
                             PartnerArt(partner: partner, pose: "ready", stage: false)
-                                .frame(height: typeSize.isAccessibilitySize ? 200 : 340)
+                                .frame(height: typeSize.isAccessibilitySize ? 200 : 360)
                         }
                         .buttonStyle(.plain)
                         .containerRelativeFrame(.horizontal)
                         .scrollTransition(.interactive) { view, phase in
                             view
-                                .scaleEffect(phase.isIdentity ? 1 : 0.62, anchor: .bottom)
-                                .opacity(phase.isIdentity ? 1 : 0.35)
+                                .scaleEffect(phase.isIdentity ? 1 : 0.7, anchor: .bottom)
+                                .opacity(phase.isIdentity ? 1 : 0.45)
+                                // Pull the waiting partner in toward the middle so more of them peeks in.
+                                .offset(x: phase.value * -56)
                         }
                         .accessibilityLabel(partner.name)
                         .accessibilityAddTraits(model.partner == partner ? [.isButton, .isSelected] : .isButton)
@@ -32,7 +34,7 @@ struct PartnerStep: View {
             }
             .scrollTargetBehavior(.viewAligned)
             .scrollPosition(id: $shown, anchor: .center)
-            .contentMargins(.horizontal, 84, for: .scrollContent)
+            .contentMargins(.horizontal, 64, for: .scrollContent)
             .scrollIndicators(.hidden)
             .padding(.horizontal, -Theme.Spacing.gutter)
 

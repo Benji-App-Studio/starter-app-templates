@@ -41,7 +41,7 @@ struct Totals: View {
             .pickerStyle(.segmented)
             let tiles = [
                 ("badge-medal", "\(picked.count)", picked.count == 1 ? "Workout" : "Workouts"),
-                ("badge-stopwatch", "\(minutes)", "Minutes"),
+                ("badge-stopwatch", "\(minutes)", minutes == 1 ? "Minute" : "Minutes"),
                 ("badge-calendar", "\(activeDays)", activeDays == 1 ? "Active day" : "Active days"),
                 ("badge-streak", "\(calories)", "Calories, about"),
             ]

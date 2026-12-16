@@ -48,7 +48,7 @@ private struct CustomPaywall: View {
             ScrollView {
                 VStack(spacing: 0) {
                     hero(topInset: proxy.safeAreaInsets.top)
-                    VStack(spacing: Theme.Spacing.lg + 2) {
+                    VStack(spacing: Theme.Spacing.md + 2) {
                         plans
                         Button("See all plans") { showsAllPlans = true }
                             .font(Theme.Typeface.callout.weight(.semibold))
@@ -60,7 +60,7 @@ private struct CustomPaywall: View {
                         }
                     }
                     .padding(.horizontal, Theme.Spacing.gutter)
-                    .padding(.top, Theme.Spacing.lg)
+                    .padding(.top, Theme.Spacing.md + 2)
                     .padding(.bottom, Theme.Spacing.lg)
                     .animation(Motion.step, value: store.plans.isEmpty)
                 }
@@ -88,7 +88,7 @@ private struct CustomPaywall: View {
             if !typeSize.isAccessibilitySize {
                 PartnerArt(partner: model.partner, pose: "cheer", stage: false)
                     .padding(Theme.Spacing.xs)
-                    .frame(width: 88, height: 88)
+                    .frame(width: 76, height: 76)
                     .background(Theme.surface, in: .circle)
             }
             VStack(spacing: Theme.Spacing.xs) {
@@ -119,8 +119,8 @@ private struct CustomPaywall: View {
             .padding(.top, Theme.Spacing.xxs)
         }
         .padding(.horizontal, Theme.Spacing.gutter + Theme.Spacing.xxs)
-        .padding(.top, topInset + Theme.Spacing.lg)
-        .padding(.bottom, Theme.Spacing.section + Theme.Spacing.xs)
+        .padding(.top, topInset + Theme.Spacing.xs)
+        .padding(.bottom, Theme.Spacing.section)
         .frame(maxWidth: .infinity)
         // Reaches above the top so a pull-down shows more red, not a gap.
         .background(ArcShape(depth: 22).fill(Theme.accent).padding(.top, -600))

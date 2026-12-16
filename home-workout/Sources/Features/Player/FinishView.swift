@@ -73,15 +73,15 @@ struct FinishView: View {
     private var stats: some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: 0) {
-                stat("\(session.minutes)", "Minutes")
+                stat("\(session.minutes)", session.minutes == 1 ? "Minute" : "Minutes")
                 Rectangle().fill(Theme.hairline).frame(width: 1, height: 44)
-                stat("\(session.movesDone)", "Moves")
+                stat("\(session.movesDone)", session.movesDone == 1 ? "Move" : "Moves")
                 Rectangle().fill(Theme.hairline).frame(width: 1, height: 44)
                 stat("\(session.calories)", "Calories, about")
             }
             VStack(spacing: Theme.Spacing.md) {
-                stat("\(session.minutes)", "Minutes")
-                stat("\(session.movesDone)", "Moves")
+                stat("\(session.minutes)", session.minutes == 1 ? "Minute" : "Minutes")
+                stat("\(session.movesDone)", session.movesDone == 1 ? "Move" : "Moves")
                 stat("\(session.calories)", "Calories, about")
             }
         }

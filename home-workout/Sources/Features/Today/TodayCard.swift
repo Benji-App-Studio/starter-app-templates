@@ -36,8 +36,10 @@ struct TodayCard: View {
                 ForEach(moves) { move in
                     Button { info = move } label: {
                         HStack(spacing: Theme.Spacing.md) {
-                            PartnerArt(partner: model.partner, pose: move.exercise.rawValue, stage: false)
-                                .frame(width: 52, height: 52)
+                            if !typeSize.isAccessibilitySize {
+                                PartnerArt(partner: model.partner, pose: move.exercise.rawValue, stage: false)
+                                    .frame(width: 52, height: 52)
+                            }
                             Text(move.exercise.title)
                                 .font(Theme.Typeface.body)
                                 .foregroundStyle(Theme.ink)

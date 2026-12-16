@@ -5,12 +5,16 @@ struct MoveRow: View {
     let move: Move
     let partner: Partner
     let timing: WorkoutTiming
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HStack(spacing: Theme.Spacing.md) {
-            PartnerArt(partner: partner, pose: move.exercise.rawValue, stage: false)
-                .frame(width: 56, height: 56)
-                .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.control))
+            // At the largest sizes the name needs the whole width; the pose stays in the info sheet.
+            if !typeSize.isAccessibilitySize {
+                PartnerArt(partner: partner, pose: move.exercise.rawValue, stage: false)
+                    .frame(width: 56, height: 56)
+                    .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.control))
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(move.exercise.title)
                     .font(Theme.Typeface.headline)
