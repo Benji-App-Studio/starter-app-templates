@@ -43,6 +43,10 @@ struct SettingsView: View {
                         SettingsRow(symbol: "arrow.uturn.forward", tint: Theme.color(4), title: "Carry over") {
                             Toggle("Carry over", isOn: $model.carryOver).labelsHidden()
                         }
+                        Label("Moves what is left (or overspent) in one period into the next.", systemImage: "info.circle")
+                            .font(Theme.Typeface.footnote)
+                            .foregroundStyle(Theme.secondary)
+                            .padding(.vertical, Theme.Spacing.xs)
                         SettingsRow(symbol: "calendar", tint: Theme.color(3), title: "Month start day") {
                             Picker("Month start day", selection: $model.monthStartDay) {
                                 ForEach(1...28, id: \.self) { Text($0, format: .number).tag($0) }

@@ -87,16 +87,17 @@ struct TransactionsView: View {
                     if !showsCalendar { selectedDay = nil }
                 }
             } else {
-                Color.clear.frame(width: Theme.Size.hit, height: Theme.Size.hit)
+                Color.clear.frame(width: Theme.Size.barButton, height: Theme.Size.hit)
             }
-            Color.clear.frame(width: Theme.Size.hit, height: Theme.Size.hit)
+            // Balances the two buttons on the right so the period stays centred.
+            Color.clear.frame(width: Theme.Size.barButton, height: Theme.Size.hit)
             Spacer(minLength: 0)
             PeriodNavigator(title: period.title, isCurrent: offset == 0, step: { offset += $0 }, reset: { offset = 0 })
             Spacer(minLength: 0)
             iconButton("Filter", symbol: "line.3.horizontal.decrease") { showsFilter = true }
                 .overlay(alignment: .topTrailing) {
                     if filter.isActive {
-                        Circle().fill(Theme.accent).frame(width: 8, height: 8).padding(10)
+                        Circle().fill(Theme.accent).frame(width: 7, height: 7).padding(8)
                             .accessibilityHidden(true)
                     }
                 }
@@ -114,7 +115,8 @@ struct TransactionsView: View {
             .labelStyle(.iconOnly)
             .font(.system(size: 18))
             .foregroundStyle(Theme.ink)
-            .frame(width: Theme.Size.hit, height: Theme.Size.hit)
+            .frame(width: Theme.Size.barButton, height: Theme.Size.hit)
+            .contentShape(.rect)
             .buttonStyle(PressStyle())
     }
 

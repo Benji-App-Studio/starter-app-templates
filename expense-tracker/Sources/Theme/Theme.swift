@@ -82,6 +82,8 @@ enum Theme {
 
     enum Size {
         static let hit: CGFloat = 44
+        /// Chevrons beside a period title and icons in crowded top bars: full height, narrower.
+        static let barButton: CGFloat = 36
         static let button: CGFloat = 60
         static let row: CGFloat = 56
         /// Onboarding answer cards.
@@ -139,7 +141,7 @@ enum Theme {
     /// Letter spacing for uppercase captions and pill labels.
     static let tracking: CGFloat = 1.6
     /// Wider letter spacing for navigation titles and outlined pill buttons.
-    static let trackingWide: CGFloat = 2.4
+    static let trackingWide: CGFloat = 2
     /// Light letter spacing for the full-width button.
     static let trackingButton: CGFloat = 1
 }
