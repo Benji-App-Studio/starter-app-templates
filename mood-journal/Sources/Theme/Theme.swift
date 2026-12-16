@@ -121,6 +121,11 @@ enum Theme {
         /// The task sheet's day chips and its round minus and plus.
         static let dayChip: CGFloat = 30
         static let stepCircle: CGFloat = 28
+        /// Stats: the distribution circle, Joy/Down bars and their empty area.
+        static let distributionCircle: CGFloat = 200
+        static let joyDownBar: CGFloat = 20
+        static let joyDownMin: CGFloat = 46
+        static let joyDownList: CGFloat = 160
         static let carouselCard: CGFloat = 148
         static let avatar: CGFloat = 96
         static let moodFace: CGFloat = 120
