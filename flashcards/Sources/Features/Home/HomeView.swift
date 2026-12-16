@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 struct HomeView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
     @Environment(\.modelContext) private var context
@@ -72,13 +73,20 @@ struct HomeView: View {
                             .frame(minHeight: 64)
                     }
                     .listRowBackground(Color.clear)
+                } else if typeSize.isAccessibilitySize {
+                    // At large text sizes the banner reaches the middle of the screen, so the prompt follows it in the list.
+                    Section {
+                        createPrompt(font: Theme.Typeface.title)
+                            .padding(.vertical, Theme.Spacing.md)
+                    }
+                    .listRowBackground(Color.clear)
                 }
 
                 Color.clear.frame(height: 72).listRowBackground(Color.clear)
             }
             .overlay {
                 // An empty home puts the one thing to do in the middle of the screen.
-                if isEmpty {
+                if isEmpty && !typeSize.isAccessibilitySize {
                     createPrompt(font: Theme.Typeface.title)
                         .padding(.horizontal, Theme.Spacing.section)
                 }
