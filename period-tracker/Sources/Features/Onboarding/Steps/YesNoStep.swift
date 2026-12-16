@@ -3,7 +3,8 @@ import SwiftUI
 /// A quiz question with two big round answers and an optional "I'm not sure" link. The question
 /// and a Posy scene sit on a tinted band that runs up behind the header to the top of the screen.
 /// Tapping an answer moves on straight away; the previous answer shows selected on Back.
-/// At the largest text sizes, where the band can't hold the question, the step scrolls instead.
+/// At the largest text sizes, where the band can't hold the question, the step scrolls below the
+/// header instead.
 struct YesNoStep: View {
     let title: String
     var subtitle: String?
@@ -20,13 +21,19 @@ struct YesNoStep: View {
                     .frame(maxHeight: .infinity)
                 answers
             }
+            // The scroll view clips at the header, so scrolled text never runs under Back, the
+            // progress bar or Skip. A fixed strip of the band colour fills behind the header.
             ScrollView {
                 VStack(spacing: 0) {
                     band(artSize: Theme.Size.stepArt)
                     answers
                 }
             }
-            .scrollClipDisabled()
+            .background(alignment: .top) {
+                backdrop
+                    .frame(height: Theme.Size.backdropReach)
+                    .offset(y: -Theme.Size.backdropReach)
+            }
         }
     }
 
