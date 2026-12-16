@@ -29,7 +29,7 @@ struct OnboardingView: View {
         .overlay {
             if isWorking && (step == .motion || step == .reminders) {
                 AllowHint()
-                    .offset(y: Theme.Size.allowHintOffset)
+                    .offset(Theme.Size.allowHintOffset)
                     .transition(.opacity)
             }
         }

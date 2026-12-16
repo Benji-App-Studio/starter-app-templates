@@ -129,10 +129,12 @@ enum Theme {
         static let planCard: CGFloat = 110
         /// The suggested-goal row in onboarding.
         static let goalRow: CGFloat = 76
+        /// The line sample in a chart legend.
+        static let legendKey: CGFloat = 16
         /// The System / Light / Dark circles in Settings.
         static let appearanceSwatch: CGFloat = 40
-        /// How far below the screen center the "Tap Allow" hint sits, just under a system alert.
-        static let allowHintOffset: CGFloat = 150
+        /// Where the "Tap Allow" hint sits from the screen center: under the Allow button of a system alert.
+        static let allowHintOffset = CGSize(width: 72, height: 268)
         /// The check badge on the corner of a selected plan.
         static let planBadge: CGFloat = 26
         static let weightSparkline = CGSize(width: 120, height: 44)
@@ -153,6 +155,8 @@ enum Theme {
         static let hero = Font.system(size: 56, weight: .bold, design: .rounded)
         static let display = Font.system(.largeTitle, design: .rounded, weight: .bold)
         static let title = Font.system(.title2, design: .rounded, weight: .bold)
+        /// The paywall headline: big, but one line on a phone at the default size.
+        static let paywallTitle = Font.system(.title, design: .rounded, weight: .bold)
         static let title3 = Font.system(.title3, design: .rounded, weight: .semibold)
         static let headline = Font.system(.headline, design: .rounded)
         static let body = Font.system(.body)

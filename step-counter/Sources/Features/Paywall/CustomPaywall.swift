@@ -63,19 +63,21 @@ struct CustomPaywall: View {
                         .frame(height: Theme.Size.planCard)
                 }
                 .accessibilityHidden(true)
-            Text(PaywallConfig.headline)
-                .font(Theme.Typeface.display)
-                .foregroundStyle(Theme.ink)
-                .multilineTextAlignment(.center)
-                .accessibilityAddTraits(.isHeader)
-            Text(priceLine)
-                .font(Theme.Typeface.callout)
-                .foregroundStyle(Theme.secondary)
-                .monospacedDigit()
-                .contentTransition(.numericText())
-                .animation(Motion.quick, value: selected)
+            Group {
+                Text(PaywallConfig.headline)
+                    .font(Theme.Typeface.paywallTitle)
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                Text(priceLine)
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                    .animation(Motion.quick, value: selected)
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
     }
 
     /// Each benefit takes the color of the metric it belongs to, like the rest of the app.
