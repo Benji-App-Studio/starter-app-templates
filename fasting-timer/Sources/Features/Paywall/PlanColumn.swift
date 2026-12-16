@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// One plan as a column, three across: the badge, the length, the weekly price, the saving and a
-/// radio at the foot. Used at default text sizes; larger sizes fall back to `PlanCard` rows.
+/// One plan as a column, three across: the badge, the length, the weekly price, the billed total,
+/// the saving and a radio at the foot. Used at default text sizes; larger sizes fall back to `PlanCard` rows.
 struct PlanColumn: View {
     let plan: Plan
     let savings: Int?
@@ -31,6 +31,11 @@ struct PlanColumn: View {
                 .foregroundStyle(Theme.ink)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
+                Text(plan.displayPrice)
+                    .font(Theme.Typeface.fine)
+                    .foregroundStyle(Theme.muted)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 Text(savings.map { "\($0)% off" } ?? " ")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(savings == nil ? .clear : Theme.success)

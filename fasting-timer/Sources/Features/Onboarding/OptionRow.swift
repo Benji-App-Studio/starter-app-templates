@@ -57,7 +57,7 @@ struct OptionRow: View {
 
     @ViewBuilder private var art: some View {
         if let bars = option.bars {
-            LevelBars(level: bars)
+            LevelBars(level: bars.level, count: bars.count)
         } else if let icon = option.icon {
             Image("icon-\(icon)")
                 .resizable()

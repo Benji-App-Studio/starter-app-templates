@@ -126,6 +126,8 @@ enum Theme {
         static let body = Font.system(.body)
         static let callout = Font.system(.callout)
         static let caption = Font.system(.footnote)
+        /// Small print inside tight shapes (the billed total under a plan column's weekly price).
+        static let fine = Font.system(.caption)
         static let badge = Font.system(.caption, design: .rounded).weight(.bold)
         /// The tiny uppercase line on top of a plan column.
         static let microBadge = Font.system(.caption2, design: .rounded).weight(.heavy)
