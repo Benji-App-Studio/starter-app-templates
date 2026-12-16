@@ -1,8 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// Settings › Drinks: every drink with a switch for Home's carousel, drag to reorder, tap to edit,
-/// and Create drink at the bottom (Pro).
+/// Settings › Drinks: CREATE A DRINK (Pro) on top, then every drink in capitals with its size and
+/// hydration and a switch for Home's carousel. CHANGE ORDER turns on dragging; tap a drink to edit.
 struct BeveragesView: View {
     @Environment(AppModel.self) private var model
     @Environment(HydrationSettings.self) private var settings
@@ -12,31 +12,65 @@ struct BeveragesView: View {
     @State private var creates = false
     @State private var showsPaywall = false
 
+    @State private var editMode: EditMode = .inactive
+
     var body: some View {
         List {
             Section {
-                ForEach(beverages) { beverage in
-                    row(beverage)
+                VStack(spacing: Theme.Spacing.md) {
+                    PillButton(title: "CREATE A DRINK", systemImage: model.entitled ? "plus" : "lock.fill",
+                               tint: Theme.accent, foreground: .white, expands: true) {
+                        if model.entitled { creates = true } else { showsPaywall = true }
+                    }
+                    Text("Switch on the drinks you want on Home, or tap a drink to change its cup and size.")
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
+                        .multilineTextAlignment(.center)
+                    Button {
+                        withAnimation(Motion.quick) { editMode = editMode.isEditing ? .inactive : .active }
+                    } label: {
+                        Label(editMode.isEditing ? "DONE ORDERING" : "CHANGE ORDER",
+                              systemImage: editMode.isEditing ? "checkmark" : "arrow.up.arrow.down")
+                            .font(Theme.Typeface.label)
+                            .tracking(0.6)
+                            .foregroundStyle(Theme.accentInk)
+                            .padding(.horizontal, Theme.Spacing.md)
+                            .frame(minHeight: Theme.Size.closeButton)
+                            .background(Theme.accentWash, in: .capsule)
+                            .frame(minHeight: Theme.Size.hit)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(PressStyle())
                 }
-                .onMove(perform: move)
-            } footer: {
-                Text("Switched-on drinks appear on Home in this order. Drag to reorder.")
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, Theme.Spacing.sm)
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
             }
             Section {
-                Button {
-                    if model.entitled { creates = true } else { showsPaywall = true }
-                } label: {
-                    Label("Create drink", systemImage: model.entitled ? "plus.circle.fill" : "lock.fill")
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.accentInk)
+                ForEach(beverages) { beverage in
+                    row(beverage)
+                        .listRowBackground(Color.clear)
                 }
+                .onMove(perform: move)
+            } header: {
+                HStack {
+                    Text("DRINK")
+                    Spacer()
+                    Text("SIZE · HYDRATION")
+                }
+                .font(Theme.Typeface.tinyLabel)
+                .tracking(0.8)
+                .foregroundStyle(Theme.quietInk)
             }
         }
+        .listStyle(.plain)
+        .environment(\.editMode, $editMode)
         .scrollContentBackground(.hidden)
         .background(Theme.background)
         .navigationTitle("Drinks")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { EditButton() }
+        .tint(Theme.accent)
         .sheet(item: $editing) { beverage in
             BeverageEditor(beverage: beverage, order: beverages.count)
         }
@@ -59,23 +93,40 @@ struct BeveragesView: View {
                     CupIcon(style: beverage.cup, color: beverage.hex)
                         .frame(width: Theme.Size.rowCup + 6, height: Theme.Size.rowCup + 10)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(beverage.name).font(Theme.Typeface.body).foregroundStyle(Theme.ink)
-                        Text("\(Volume.amount(beverage.sizeMl, in: settings.unit)) · \(beverage.hydration)% hydration")
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.secondary)
+                        Text(beverage.name.uppercased())
+                            .font(Theme.Typeface.headline.weight(.heavy))
+                            .tracking(0.6)
+                            .foregroundStyle(Theme.ink)
+                        if beverage.caffeineMg > 0 {
+                            Text("\(beverage.caffeineMg) mg caffeine")
+                                .font(Theme.Typeface.caption.weight(.semibold))
+                                .foregroundStyle(Theme.quietInk)
+                        }
                     }
-                    Spacer()
+                    Spacer(minLength: Theme.Spacing.xs)
                     if locked {
                         Image(systemName: "lock.fill").font(Theme.Typeface.caption).foregroundStyle(Theme.muted)
                     }
+                    Text(Volume.amount(beverage.sizeMl, in: settings.unit))
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(Theme.accentInk)
+                        .monospacedDigit()
+                    Text("\(beverage.hydration)%")
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(Theme.quietInk)
+                        .monospacedDigit()
                 }
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
-            Toggle(beverage.name, isOn: Bindable(beverage).enabled)
-                .labelsHidden()
-                .disabled(locked)
+            .accessibilityLabel("\(beverage.name), \(Volume.amount(beverage.sizeMl, in: settings.unit)), \(beverage.hydration)% hydration")
+            if !editMode.isEditing {
+                Toggle(beverage.name, isOn: Bindable(beverage).enabled)
+                    .labelsHidden()
+                    .disabled(locked)
+            }
         }
+        .padding(.vertical, Theme.Spacing.xxs)
     }
 
     private func move(from source: IndexSet, to destination: Int) {

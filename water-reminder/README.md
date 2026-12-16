@@ -71,7 +71,7 @@ shows these; real prices come from App Store Connect through RevenueCat).
 10. **Settings**: the Pro pass; a reminders card and a goal card at the top, then each row on its own
     card. Reminders (on/off, smart, From / Until, every 30 min to 4 h, days of the
     week, with permission handling); Daily goal (the quiz's summary, recalculate or custom); Drinks
-    (switch each on or off for Home, drag to reorder, edit size, cup, colour, hydration, caffeine,
+    (CREATE A DRINK on top, switch each on or off for Home, CHANGE ORDER to drag, edit size, cup, colour, hydration, caffeine,
     sugar, alcohol, Create drink with Pro); units, weight units, theme, animations, haptics;
     subscription status, Restore, Manage; Contact, Rate, Terms, Privacy, Version; Delete all data; and
     in debug builds Load sample data and Reset app.
