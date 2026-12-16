@@ -1,26 +1,53 @@
 import SwiftUI
 
-/// A pill that can be selected: command and breed pickers, list filters.
+/// A pill that can be selected. Two looks:
+/// - `answer` (quiz, health check, breeds, captions): an outline on the page; selected lifts onto a
+///   white pill with a soft shadow. `showsCheck` adds a ring that fills with a tick, for
+///   "mark all that apply" pickers.
+/// - `filter` (list filters, the sleep timer): white pills; the selected one turns solid ink.
 struct Chip: View {
+    enum Look {
+        case answer
+        case filter
+    }
+
     let title: String
+    var symbol: String?
     let isSelected: Bool
+    var look: Look = .answer
+    var showsCheck = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Text(title)
-                .font(Theme.Typeface.callout.weight(.semibold))
-                .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
-                .padding(.horizontal, Theme.Spacing.md)
-                .frame(minHeight: Theme.Size.tapTarget)
-                .background(isSelected ? Theme.accent : Theme.surface, in: .capsule)
-                .overlay {
-                    Capsule().strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: Theme.Stroke.hairline)
+            HStack(spacing: Theme.Spacing.xs) {
+                if let symbol {
+                    Image(systemName: symbol)
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(look == .filter && isSelected ? Theme.background : Theme.accent)
+                        .accessibilityHidden(true)
                 }
-                .contentShape(.capsule)
-                .animation(Motion.quick, value: isSelected)
+                Text(title)
+                    .font(Theme.Typeface.callout.weight(.medium))
+                    .foregroundStyle(textColor)
+                if showsCheck {
+                    CheckMark(isOn: isSelected, size: Theme.Size.chipCheck)
+                }
+            }
+            .padding(.leading, Theme.Spacing.md)
+            .padding(.trailing, showsCheck ? Theme.Spacing.xs : Theme.Spacing.md)
+            .frame(minHeight: Theme.Size.tapTarget)
+            .modifier(ChipBackground(look: look, isSelected: isSelected))
+            .contentShape(.capsule)
         }
         .buttonStyle(PressStyle())
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private var textColor: Color {
+        switch look {
+        case .answer: Theme.ink
+        case .filter: isSelected ? Theme.background : Theme.ink
+        }
     }
 }

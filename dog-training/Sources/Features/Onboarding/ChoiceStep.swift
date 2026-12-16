@@ -29,7 +29,7 @@ struct ChoiceStep: View {
                 }
             }
         } footer: {
-            PrimaryButton(title: "Continue", isEnabled: !selection.isEmpty, action: onNext)
+            PrimaryButton(title: "Continue", isEnabled: !selection.isEmpty, showsChevron: true, action: onNext)
             if allowsMany {
                 LinkButton(title: "None of the above", action: chooseNone)
             }

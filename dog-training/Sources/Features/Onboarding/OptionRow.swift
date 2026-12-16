@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// One answer: an optional symbol, the title and subtitle, and a check. Selected rows take the
-/// accent wash and border.
+/// One answer: an optional symbol, the title and subtitle, and a check. Unselected rows are an
+/// outline on the page; the selected row lifts onto a white card with a soft shadow and a filled check.
 struct OptionRow: View {
     let option: OnboardingOption
     let isSelected: Bool
@@ -36,11 +36,7 @@ struct OptionRow: View {
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.sm)
             .frame(minHeight: Theme.Size.optionHeight)
-            .background(isSelected ? Theme.accentSoft : Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
-            .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.row)
-                    .strokeBorder(isSelected ? Theme.accent : .clear, lineWidth: Theme.Stroke.selected)
-            }
+            .selectableSurface(isSelected: isSelected, cornerRadius: Theme.Radius.row)
             .contentShape(.rect(cornerRadius: Theme.Radius.row))
             .animation(Motion.quick, value: isSelected)
         }

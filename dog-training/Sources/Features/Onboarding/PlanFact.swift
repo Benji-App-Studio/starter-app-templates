@@ -1,23 +1,26 @@
 import SwiftUI
 
-/// A round badge with a number and a word, on the "almost ready" page.
+/// One fact on the "almost ready" page: a yellow disc with a number, and what it counts.
 struct PlanFact: View {
     let value: String
     let label: String
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.xxs) {
+        HStack(spacing: Theme.Spacing.md) {
             Text(value)
                 .font(Theme.Typeface.stat.monospacedDigit())
-                .foregroundStyle(Theme.onCaramel)
+                .foregroundStyle(Theme.onSun)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .frame(width: Theme.Size.factDisc, height: Theme.Size.factDisc)
+                .background(Theme.sun, in: .circle)
             Text(label)
-                .font(Theme.Typeface.small)
-                .foregroundStyle(Theme.onCaramel)
-                .multilineTextAlignment(.center)
+                .font(Theme.Typeface.callout)
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(Theme.Spacing.sm)
-        .frame(maxWidth: .infinity, minHeight: Theme.Size.smallArt)
-        .background(Theme.caramel, in: .rect(cornerRadius: Theme.Radius.card))
         .dynamicTypeSize(...Theme.illustrationTypeLimit)
         .accessibilityElement(children: .combine)
     }

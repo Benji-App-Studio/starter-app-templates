@@ -8,6 +8,8 @@ struct PrimaryButton: View {
     var isEnabled = true
     var fill: Color = Theme.accent
     var ink: Color = Theme.onAccent
+    /// A chevron at the trailing edge for "go forward" actions (onboarding's Continue).
+    var showsChevron = false
     let action: () -> Void
 
     var body: some View {
@@ -22,8 +24,16 @@ struct PrimaryButton: View {
                     ProgressView().tint(ink)
                 }
             }
-            .padding(.horizontal, Theme.Spacing.xl)
+            .padding(.horizontal, Theme.Spacing.section + Theme.Spacing.xs)
             .frame(maxWidth: .infinity)
+            .overlay(alignment: .trailing) {
+                if showsChevron && !isLoading {
+                    Image(systemName: "chevron.right")
+                        .font(.body.weight(.semibold))
+                        .padding(.trailing, Theme.Spacing.lg)
+                        .accessibilityHidden(true)
+                }
+            }
             .frame(height: Theme.Size.primaryButton)
             .foregroundStyle(isEnabled ? ink : Theme.muted)
             .background(isEnabled ? fill : Theme.track, in: .capsule)

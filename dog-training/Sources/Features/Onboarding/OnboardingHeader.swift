@@ -9,19 +9,11 @@ struct OnboardingHeader: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Button(action: onBack) {
-                Image(systemName: "chevron.left")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Theme.ink)
-                    .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(PressStyle())
-            .accessibilityLabel("Back")
+            ChromeButton(symbol: "chevron.left", label: "Back", action: onBack)
 
             VStack(spacing: Theme.Spacing.xs) {
                 Text("\(section.title) \(position.index)/\(position.count)")
-                    .font(Theme.Typeface.badge)
+                    .font(Theme.Typeface.caption.weight(.semibold))
                     .foregroundStyle(section.color)
                     .contentTransition(.numericText())
                 HStack(spacing: Theme.Spacing.xxs) {

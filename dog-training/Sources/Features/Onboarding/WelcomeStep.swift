@@ -17,6 +17,7 @@ struct WelcomeStep: View {
             .scrollBounceBehavior(.basedOnSize)
             .statusBarScrim()
         }
+        .background { BoneBackdrop() }
         .noticeAlert($notice)
     }
 
@@ -38,9 +39,11 @@ struct WelcomeStep: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             Spacer(minLength: Theme.Spacing.xl)
             VStack(spacing: Theme.Spacing.xs) {
-                PrimaryButton(title: "Get started", action: onNext)
-                LinkButton(title: store.isRestoring ? "Restoring…" : "Have a subscription? Restore", color: Theme.accent, action: restore)
+                PrimaryButton(title: "Get started", showsChevron: true, action: onNext)
+                PrimaryButton(title: store.isRestoring ? "Restoring…" : "I have a subscription",
+                              fill: Theme.surface, ink: Theme.ink, action: restore)
                     .disabled(store.isWorking)
+                    .padding(.top, Theme.Spacing.xs)
                 LegalLinks()
             }
             .padding(.horizontal, Theme.Spacing.gutter)

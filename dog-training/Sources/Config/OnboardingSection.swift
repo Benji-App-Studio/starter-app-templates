@@ -15,9 +15,9 @@ enum OnboardingSection: String, CaseIterable, Sendable {
 
     var color: Color {
         switch self {
-        case .personality: Theme.caramel
-        case .commands: Theme.mint
-        case .goals: Theme.skyInk
+        case .personality: Theme.sectionCaramel
+        case .commands: Theme.sectionMint
+        case .goals: Theme.sectionSky
         }
     }
 }

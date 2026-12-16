@@ -15,27 +15,19 @@ struct NameStep: View {
 
     var body: some View {
         StepScaffold(title: title, subtitle: subtitle) {
-            HStack(spacing: Theme.Spacing.xs) {
-                TextField("Dog's name", text: $name)
-                    .font(Theme.Typeface.title2)
-                    .textInputAutocapitalization(.words)
-                    .submitLabel(.continue)
-                    .focused($focused)
-                    .onSubmit { if !trimmed.isEmpty { onNext() } }
+            UnderlineField(placeholder: "Dog's name", text: $name, isFocused: focused) {
                 Text("\(name.count)/\(Self.limit)")
                     .font(Theme.Typeface.caption.monospacedDigit())
                     .foregroundStyle(Theme.muted)
                     .dynamicTypeSize(...Theme.denseTypeLimit)
+                    .accessibilityLabel("\(name.count) of \(Self.limit) characters")
             }
-            .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: Theme.Size.optionHeight)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
-            .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.row)
-                    .strokeBorder(focused ? Theme.accent : Theme.hairline, lineWidth: Theme.Stroke.selected)
-            }
+            .textInputAutocapitalization(.words)
+            .submitLabel(.continue)
+            .focused($focused)
+            .onSubmit { if !trimmed.isEmpty { onNext() } }
         } footer: {
-            PrimaryButton(title: "Continue", isEnabled: !trimmed.isEmpty, action: onNext)
+            PrimaryButton(title: "Continue", isEnabled: !trimmed.isEmpty, showsChevron: true, action: onNext)
         }
         .onAppear {
             name = model.answer(DogProfile.Key.name) ?? ""
