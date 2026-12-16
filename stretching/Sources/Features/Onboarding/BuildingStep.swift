@@ -15,65 +15,69 @@ struct BuildingStep: View {
     ]
 
     private var isDone: Bool { progress >= 1 }
+    private let ringWidth: CGFloat = 14
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.xl) {
-                Text(isDone ? "Your program is ready" : "Building your program")
-                    .font(Theme.Typeface.title)
-                    .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.center)
-                    .contentTransition(.opacity)
-                    .accessibilityAddTraits(.isHeader)
-
+            VStack(spacing: Theme.Spacing.section) {
                 ZStack {
-                    Circle().stroke(Theme.well, lineWidth: 12)
+                    Circle().stroke(Theme.well, lineWidth: ringWidth)
                     Circle()
                         .trim(from: 0, to: progress)
-                        .stroke(Theme.accent, style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                        .stroke(Theme.accent, style: StrokeStyle(lineWidth: ringWidth, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                     Text("\(Int(progress * 100))%")
-                        .font(Theme.Typeface.timer)
+                        .font(.system(size: 44, weight: .bold, design: .rounded))
                         .monospacedDigit()
                         .foregroundStyle(Theme.ink)
                         .contentTransition(.numericText())
-                        .dynamicTypeSize(...Theme.denseTypeLimit)
                 }
-                .frame(width: 180, height: 180)
+                .frame(width: 196, height: 196)
+                .padding(.top, Theme.Spacing.xl)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Building, \(Int(progress * 100)) percent")
+                .accessibilityLabel(isDone ? "Your program is ready" : "Building your program, \(Int(progress * 100)) percent")
+                .accessibilityAddTraits(.isHeader)
 
-                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                // The lines light up one by one as the ring passes each quarter.
+                VStack(spacing: Theme.Spacing.md) {
                     ForEach(Array(checks.enumerated()), id: \.offset) { index, line in
                         let done = progress >= Double(index + 1) / Double(checks.count)
-                        Label {
-                            Text(line).foregroundStyle(done ? Theme.ink : Theme.muted)
-                        } icon: {
-                            Image(systemName: done ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(done ? Theme.done : Theme.muted)
-                                .contentTransition(.symbolEffect(.replace))
+                        HStack(spacing: Theme.Spacing.xs) {
+                            Image(systemName: "checkmark")
+                                .font(.footnote.weight(.bold))
+                                .foregroundStyle(Theme.done)
+                                .opacity(done ? 1 : 0)
+                                .accessibilityHidden(true)
+                            Text(line)
+                                .foregroundStyle(done ? Theme.ink : Theme.muted)
                         }
                         .font(Theme.Typeface.body)
+                        .multilineTextAlignment(.center)
+                        .animation(Motion.quick, value: done)
                     }
                 }
-                .card()
 
                 if isDone, let program = model.recommendedProgram {
-                    VStack(spacing: Theme.Spacing.xs) {
+                    VStack(spacing: Theme.Spacing.xxs) {
                         Text("Recommended for you")
                             .font(Theme.Typeface.caption.weight(.semibold))
                             .foregroundStyle(Theme.secondary)
                         Text(program.title)
-                            .font(Theme.Typeface.section)
+                            .font(Theme.Typeface.title)
                             .foregroundStyle(Theme.ink)
                         Text("\(program.dayCount) days · \(model.level.title) level")
                             .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.secondary)
                     }
                     .multilineTextAlignment(.center)
+                    .padding(.vertical, Theme.Spacing.md)
+                    .padding(.horizontal, Theme.Spacing.lg)
+                    .frame(maxWidth: .infinity)
+                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
                     .transition(Motion.stepTransition(reduceMotion: reduceMotion))
                 }
             }
+            .frame(maxWidth: .infinity)
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.xl)
         }

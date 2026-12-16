@@ -20,10 +20,7 @@ struct ActivityView: View {
                 StatusCard(points: all.points)
 
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                    Picker("Range", selection: $range) {
-                        ForEach(ActivityRange.allCases) { Text($0.title).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
+                    RangeBoxes(range: $range)
                     StatGrid(stats: ranged, streak: all.currentStreak, showsCalories: model.tracksCalories)
                     WeekStrip(sessions: sessions)
                 }

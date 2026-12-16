@@ -6,6 +6,7 @@ struct DayCard: View {
     let item: StretchClass
     let isDone: Bool
     let isNext: Bool
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
@@ -35,7 +36,7 @@ struct DayCard: View {
                 .lineLimit(2, reservesSpace: true)
                 .multilineTextAlignment(.leading)
             HStack(spacing: Theme.Spacing.xs) {
-                Text("\(item.minutes) min").font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
+                Text("\(item.minutes(at: model.level)) min").font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
                 Bolts(level: item.difficulty)
             }
         }
@@ -48,6 +49,6 @@ struct DayCard: View {
                 .strokeBorder(isNext ? Theme.accent : .clear, lineWidth: Theme.Stroke.selected)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Day \(day), \(item.title), \(item.minutes) minutes\(isDone ? ", done" : "")\(isNext ? ", next" : "")")
+        .accessibilityLabel("Day \(day), \(item.title), \(item.minutes(at: model.level)) minutes\(isDone ? ", done" : "")\(isNext ? ", next" : "")")
     }
 }

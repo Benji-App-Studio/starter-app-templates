@@ -55,7 +55,7 @@ struct ProgramDetailView: View {
                                     if typeSize.isAccessibilitySize {
                                         // Stacked so the day, title and length never break mid-word.
                                         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                                            Text("Day \(day.number) · \(item.minutes) min")
+                                            Text("Day \(day.number) · \(item.minutes(at: model.level)) min")
                                                 .font(Theme.Typeface.caption)
                                                 .foregroundStyle(Theme.accent)
                                             Text(item.title)
@@ -75,7 +75,7 @@ struct ProgramDetailView: View {
                                                 .font(Theme.Typeface.headline)
                                                 .foregroundStyle(Theme.ink)
                                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                            Text("\(item.minutes) min")
+                                            Text("\(item.minutes(at: model.level)) min")
                                                 .font(Theme.Typeface.caption)
                                                 .foregroundStyle(Theme.secondary)
                                             Image(systemName: "chevron.right")

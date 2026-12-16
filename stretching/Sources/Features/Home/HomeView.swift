@@ -63,7 +63,7 @@ struct HomeView: View {
                 .font(Theme.Typeface.title)
                 .foregroundStyle(Theme.ink)
             if let goal = model.goal {
-                Text("Your goal: \(goal.title.lowercased())")
+                Text("Working toward: \(goal.title.lowercased())")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
             }

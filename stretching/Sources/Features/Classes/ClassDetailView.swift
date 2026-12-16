@@ -121,9 +121,7 @@ struct ClassDetailView: View {
         .noticeAlert($healthNotice)
     }
 
-    private var minutes: Int {
-        max(1, Int((Double(item.steps.reduce(0) { $0 + model.level.hold($1.seconds) }) / 60).rounded()))
-    }
+    private var minutes: Int { item.minutes(at: model.level) }
 
     @ViewBuilder private var stats: some View {
         stat("\(minutes) min", "clock")

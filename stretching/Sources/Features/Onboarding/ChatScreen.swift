@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Steps 2 to 13: Noa asks, you answer with a pill, and the conversation stays on screen. Every
-/// answer is saved as it is given, so Back and a relaunch both pick up where you were.
+/// Steps 2 to 13: Noa asks, you tap an answer, and the whole conversation stays on screen with
+/// your answers outlined. Every answer is saved as it is given, so Back and a relaunch both pick up
+/// where you were.
 struct ChatScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -30,20 +31,19 @@ struct ChatScreen: View {
             header
             ScrollViewReader { proxy in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                         ForEach(pastSteps, id: \.self) { past in
-                            coachLines(past.question)
-                            ChatBubble(text: answerText(past), fromCoach: false)
-                                .padding(.vertical, Theme.Spacing.xxs)
-                            coachLines(past.reply)
+                            messages(past.question)
+                            answers(for: past, live: false)
+                                .accessibilityElement(children: .ignore)
+                                .accessibilityLabel("You answered: \(answerText(past))")
+                            messages(past.reply)
                         }
                         if revealed {
-                            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                                coachLines(step.question)
-                                answers
-                                    .padding(.top, Theme.Spacing.xs)
+                            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                                messages(step.question)
+                                answers(for: step, live: true)
                             }
-                            .id(questionID)
                             .transition(Motion.stepTransition(reduceMotion: reduceMotion))
                         } else {
                             TypingDots()
@@ -54,21 +54,10 @@ struct ChatScreen: View {
                     .padding(.horizontal, Theme.Spacing.gutter)
                     .padding(.vertical, Theme.Spacing.md)
                 }
-                .scrollDismissesKeyboard(.interactively)
                 .onChange(of: revealed) { _, _ in scrollToEnd(proxy) }
                 .onChange(of: step) { _, _ in scrollToEnd(proxy) }
                 .defaultScrollAnchor(.bottom, for: .initialOffset)
-            }
-        }
-        .safeAreaInset(edge: .bottom) {
-            if revealed && (step == .birthDate || step == .preferences) {
-                PrimaryButton(title: "Continue", isEnabled: step != .preferences || !draftPreferences.isEmpty) {
-                    confirmDraft()
-                }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.xs)
-                .background(Theme.background)
-                .transition(.opacity)
+                .defaultScrollAnchor(.bottom, for: .sizeChanges)
             }
         }
         .animation(Motion.step, value: revealed)
@@ -80,10 +69,10 @@ struct ChatScreen: View {
     // MARK: Pieces
 
     private let bottomID = "chat-bottom"
-    private let questionID = "chat-question"
 
+    /// Back and a hairline of progress. The chat itself shows how far along you are.
     private var header: some View {
-        HStack(spacing: Theme.Spacing.sm) {
+        HStack(spacing: Theme.Spacing.xs) {
             Button {
                 if let previous = step.previous { model.chatStep = previous }
             } label: {
@@ -95,104 +84,116 @@ struct ChatScreen: View {
             }
             .buttonStyle(PressStyle())
             .accessibilityLabel("Back")
-            ProgressBar(value: Double(step.number) / Double(ChatStep.allCases.count))
+            ProgressBar(value: Double(step.number) / Double(ChatStep.allCases.count), height: 4)
                 .accessibilityLabel("Step \(step.number) of \(ChatStep.allCases.count)")
-            Text("\(step.number)/\(ChatStep.allCases.count)")
-                .font(Theme.Typeface.caption.weight(.semibold))
-                .monospacedDigit()
-                .foregroundStyle(Theme.secondary)
-                .dynamicTypeSize(...Theme.denseTypeLimit)
-                .accessibilityHidden(true)
+                .padding(.trailing, Theme.Spacing.gutter)
         }
-        .padding(.horizontal, Theme.Spacing.sm)
+        .padding(.leading, Theme.Spacing.xs)
         .padding(.top, Theme.Spacing.xxs)
     }
 
     @ViewBuilder
-    private func coachLines(_ lines: [String]) -> some View {
-        ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
-            ChatBubble(text: line, showsAvatar: index == lines.count - 1)
+    private func messages(_ lines: [CoachMessage]) -> some View {
+        ForEach(Array(lines.enumerated()), id: \.offset) { _, message in
+            switch message {
+            case .text(let text): ChatBubble(text: text)
+            case .fact(let title, let text): ChatBubble(text: text, title: title)
+            case .art(let art): ChatArt(art: art)
+            }
         }
     }
 
+    /// The answers to one step. The current step's can be tapped; a past step keeps all of its
+    /// answers on screen with yours outlined, so the chat reads as a record of what you chose.
     @ViewBuilder
-    private var answers: some View {
-        switch step {
-        case .intro:
-            pills([("go", "Sounds good")], selected: picked) { _ in advance() }
-        case .goal:
-            choices(MainGoal.self, selected: model.goal) { model.goal = $0 }
-        case .startFocus:
-            choices(StartFocus.self, selected: model.startFocus) { model.startFocus = $0 }
-        case .familiarity:
-            choices(Familiarity.self, selected: model.familiarity) { model.familiarity = $0 }
-        case .flexibility:
-            choices(Flexibility.self, selected: model.flexibility) { model.flexibility = $0 }
-        case .routine:
-            choices(DailyRoutine.self, selected: model.routine) { model.routine = $0 }
-        case .exercise:
-            choices(ExerciseFrequency.self, selected: model.exercise) { model.exercise = $0 }
-        case .birthDate:
-            DatePicker("Birth date", selection: $draftDate, in: birthRange, displayedComponents: .date)
-                .datePickerStyle(.wheel)
-                .labelsHidden()
-                .frame(maxWidth: .infinity)
-                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
-        case .preferences:
-            VStack(alignment: .trailing, spacing: Theme.Spacing.xs) {
-                selectLabel(multi: true)
-                FlowLayout(alignment: .trailing) {
-                    ForEach(FitnessPreference.allCases) { option in
-                        ChoicePill(title: option.title, isSelected: draftPreferences.contains(option), isMulti: true) {
-                            if draftPreferences.contains(option) {
-                                draftPreferences.remove(option)
-                            } else {
-                                draftPreferences.insert(option)
-                            }
+    private func answers(for step: ChatStep, live: Bool) -> some View {
+        VStack(alignment: .trailing, spacing: Theme.Spacing.xs) {
+            switch step {
+            case .intro:
+                options([("go", "Let's go")], selected: live ? picked : "go", live: live) { _ in advance() }
+            case .goal:
+                choices(MainGoal.self, current: model.goal, live: live) { model.goal = $0 }
+            case .startFocus:
+                choices(StartFocus.self, current: model.startFocus, live: live) { model.startFocus = $0 }
+            case .familiarity:
+                choices(Familiarity.self, current: model.familiarity, live: live) { model.familiarity = $0 }
+            case .flexibility:
+                choices(Flexibility.self, current: model.flexibility, live: live) { model.flexibility = $0 }
+            case .routine:
+                choices(DailyRoutine.self, current: model.routine, live: live) { model.routine = $0 }
+            case .exercise:
+                choices(ExerciseFrequency.self, current: model.exercise, live: live) { model.exercise = $0 }
+            case .birthDate:
+                hint("Choose")
+                if live {
+                    DatePicker("Birth date", selection: $draftDate, in: birthRange, displayedComponents: .date)
+                        .datePickerStyle(.wheel)
+                        .labelsHidden()
+                        .frame(maxWidth: .infinity)
+                    CompactButton(title: "Continue") { confirmDraft() }
+                } else {
+                    OptionBox(title: answerText(step), isSelected: true, isLocked: true) {}
+                }
+            case .preferences:
+                hint("Select all that apply")
+                ForEach(FitnessPreference.allCases) { option in
+                    let isOn = live ? draftPreferences.contains(option) : model.preferences.contains(option)
+                    OptionBox(title: option.title, isSelected: isOn, isMulti: true, isLocked: !live) {
+                        if draftPreferences.contains(option) {
+                            draftPreferences.remove(option)
+                        } else {
+                            draftPreferences.insert(option)
                         }
                     }
                 }
+                if live {
+                    CompactButton(title: "Continue", isEnabled: !draftPreferences.isEmpty) { confirmDraft() }
+                        .padding(.top, Theme.Spacing.xs)
+                }
+            case .sleep:
+                choices(SleepHours.self, current: model.sleep, live: live) { model.sleep = $0 }
+            case .water:
+                choices(WaterIntake.self, current: model.water, live: live) { model.water = $0 }
+            case .sex:
+                choices(Sex.self, current: model.sex, live: live) { model.sex = $0 }
+            case .welcome, .building, .trial:
+                EmptyView()
             }
-            .frame(maxWidth: .infinity, alignment: .trailing)
-        case .sleep:
-            choices(SleepHours.self, selected: model.sleep) { model.sleep = $0 }
-        case .water:
-            choices(WaterIntake.self, selected: model.water) { model.water = $0 }
-        case .sex:
-            choices(Sex.self, selected: model.sex) { model.sex = $0 }
-        case .welcome, .building, .trial:
-            EmptyView()
         }
+        .frame(maxWidth: .infinity, alignment: .trailing)
+        .padding(.top, Theme.Spacing.md)
+        .padding(.bottom, Theme.Spacing.sm)
     }
 
-    private func selectLabel(multi: Bool) -> some View {
-        Text(multi ? "Select all that apply" : "Select one")
+    private func hint(_ text: String) -> some View {
+        Text(text)
             .font(Theme.Typeface.caption)
-            .foregroundStyle(Theme.muted)
+            .foregroundStyle(Theme.secondary)
+            .padding(.bottom, Theme.Spacing.xxs)
     }
 
-    private func choices<Choice: ChatChoice>(_ type: Choice.Type, selected: Choice?,
+    private func choices<Choice: ChatChoice>(_ type: Choice.Type, current: Choice?, live: Bool,
                                              set: @escaping (Choice) -> Void) -> some View {
         let options = Choice.allCases.map { ($0.rawValue, $0.title) }
-        return pills(options, selected: picked ?? selected?.rawValue) { raw in
+        let selected = live ? (picked ?? current?.rawValue) : current?.rawValue
+        return self.options(options, selected: selected, live: live) { raw in
             guard let choice = Choice(rawValue: raw) else { return }
             set(choice)
             advance()
         }
     }
 
-    private func pills(_ options: [(String, String)], selected: String?, onPick: @escaping (String) -> Void) -> some View {
-        VStack(alignment: .trailing, spacing: Theme.Spacing.xs) {
-            selectLabel(multi: false)
-            ForEach(options, id: \.0) { option in
-                ChoicePill(title: option.1, isSelected: selected == option.0) {
-                    guard picked == nil else { return }
-                    picked = option.0
-                    onPick(option.0)
-                }
+    @ViewBuilder
+    private func options(_ options: [(String, String)], selected: String?, live: Bool,
+                         onPick: @escaping (String) -> Void) -> some View {
+        if options.count > 1 { hint("Select one") }
+        ForEach(options, id: \.0) { option in
+            OptionBox(title: option.1, isSelected: selected == option.0, isLocked: !live) {
+                guard picked == nil else { return }
+                picked = option.0
+                onPick(option.0)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .trailing)
     }
 
     // MARK: Behaviour
@@ -208,7 +209,7 @@ struct ChatScreen: View {
         revealed = true
     }
 
-    /// Leaves the chosen pill filled long enough to see, then moves on.
+    /// Leaves the chosen answer outlined long enough to see, then moves on.
     private func advance() {
         Task {
             try? await Task.sleep(for: .milliseconds(260))
@@ -225,23 +226,20 @@ struct ChatScreen: View {
         if let next = step.next { model.chatStep = next }
     }
 
-    /// Once the new question is laid out, brings it to the top so its answers fit below it; while
-    /// Noa is typing, follows the typing dots at the bottom.
+    /// Follows the newest message: the typing dots, then the question and every one of its answers.
     private func scrollToEnd(_ proxy: ScrollViewProxy) {
-        let target = revealed ? questionID : bottomID
-        let anchor: UnitPoint = revealed ? .top : .bottom
         Task {
-            try? await Task.sleep(for: .milliseconds(60))
+            try? await Task.sleep(for: .milliseconds(120))
             withAnimation(Motion.animation(Motion.step, reduceMotion: reduceMotion)) {
-                proxy.scrollTo(target, anchor: anchor)
+                proxy.scrollTo(bottomID, anchor: .bottom)
             }
         }
     }
 
-    /// Your answer to a past step, as your chat bubble shows it.
+    /// Your answer to a past step, in words, for VoiceOver and the birth date box.
     private func answerText(_ past: ChatStep) -> String {
         switch past {
-        case .intro: "Sounds good"
+        case .intro: "Let's go"
         case .goal: model.goal?.title ?? "Skipped"
         case .startFocus: model.startFocus?.title ?? "Skipped"
         case .familiarity: model.familiarity?.title ?? "Skipped"

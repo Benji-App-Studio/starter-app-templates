@@ -20,7 +20,7 @@ struct DailyStretchCard: View {
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.secondary)
                         HStack(spacing: Theme.Spacing.xs) {
-                            Text("\(item.minutes) min · \(item.points) points")
+                            Text("\(item.minutes(at: model.level)) min · \(item.minutes(at: model.level)) points")
                                 .font(Theme.Typeface.caption.weight(.semibold))
                                 .foregroundStyle(Theme.secondary)
                             Bolts(level: item.difficulty)

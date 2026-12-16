@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Step 1: Noa waves hello. The reference's "Log in" link is gone, since Lithe has no accounts.
+/// Step 1: Noa in her room, edge to edge, then the promise and Start training. The reference's "Log in" link is gone, since Lithe has no accounts.
 struct WelcomeStep: View {
     let onStart: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -26,8 +26,7 @@ struct WelcomeStep: View {
     private var content: some View {
         VStack(spacing: Theme.Spacing.lg) {
             if !typeSize.isAccessibilitySize {
-                PoseArt(art: "noa-wave", radius: Theme.Radius.card * 2, padding: Theme.Spacing.lg)
-                    .frame(maxHeight: 380)
+                hero
             }
             VStack(spacing: Theme.Spacing.xs) {
                 Text("Stretch a little,\nfeel a lot better")
@@ -41,9 +40,27 @@ struct WelcomeStep: View {
                     .multilineTextAlignment(.center)
             }
             .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, typeSize.isAccessibilitySize ? 0 : -Theme.Spacing.section)
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.top, Theme.Spacing.lg)
+        .padding(.top, typeSize.isAccessibilitySize ? Theme.Spacing.lg : 0)
+    }
+
+    /// Noa in her room, edge to edge, melting into the page under it.
+    private var hero: some View {
+        Image(decorative: "noa-welcome")
+            .resizable()
+            .scaledToFill()
+            .frame(maxWidth: .infinity)
+            .frame(minHeight: 280, maxHeight: 520)
+            .clipped()
+            .overlay(alignment: .bottom) {
+                LinearGradient(colors: [Theme.background.opacity(0), Theme.background],
+                               startPoint: .top, endPoint: .bottom)
+                    .frame(height: 120)
+            }
+            .ignoresSafeArea(edges: .top)
+            .accessibilityHidden(true)
     }
 }
