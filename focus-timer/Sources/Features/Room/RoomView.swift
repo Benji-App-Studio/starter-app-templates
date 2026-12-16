@@ -67,11 +67,12 @@ struct RoomView: View {
         VStack(spacing: Theme.Spacing.sm) {
             RoomTopBar(onCookies: openShop, onPies: { show(.paywall) })
                 .modifier(Dimmed(on: isDimmed))
+                .opacity(settingsUp ? 0 : 1)
             SpeechBubble(text: bubble, plain: isFocusing)
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .modifier(Dimmed(on: isDimmed && !isFocusing))
                 // A toast takes the bubble's place for its moment; the two never stack.
-                .opacity(toast == nil ? 1 : 0)
+                .opacity(toast == nil && !settingsUp ? 1 : 0)
                 .animation(Motion.card, value: toast)
                 .accessibilityHidden(toast != nil)
             RoomArt(
@@ -99,6 +100,7 @@ struct RoomView: View {
             }
             .animation(Motion.step, value: room.state.placed)
             bottom
+                .opacity(settingsUp ? 0 : 1)
                 .transition(Motion.stepTransition(reduceMotion: reduceMotion))
                 .frame(minHeight: Theme.Size.bottomArea, alignment: .bottom)
                 .padding(.bottom, Theme.Spacing.xs)
@@ -235,6 +237,12 @@ struct RoomView: View {
     }
 
     private var isFocusing: Bool { timer.state.isFocusing }
+
+    /// Settings has no card of its own, so the room's pills, bubble and bottom bar step out of
+    /// the way while its boards are up and nothing shows through above or below them.
+    private var settingsUp: Bool {
+        if case .settings = card { true } else { false }
+    }
 
     /// The room dims while a session runs and while the focus timer is being set, so the timer
     /// device and the countdown are all that stand out. A break keeps the room bright.

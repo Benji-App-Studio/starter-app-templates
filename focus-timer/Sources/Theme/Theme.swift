@@ -150,8 +150,8 @@ enum Theme {
         static let body = Font.custom(FontName.semibold, size: 17, relativeTo: .body)
         static let label = Font.custom(FontName.extraBold, size: 15, relativeTo: .subheadline)
         static let caption = Font.custom(FontName.semibold, size: 13, relativeTo: .footnote)
-        /// The small aside under a story line, slanted like a whisper.
-        static let aside = Font.custom(FontName.semibold, size: 12, relativeTo: .footnote).italic()
+        /// The small aside under a story line, in brackets like a whisper.
+        static let aside = Font.custom(FontName.semibold, size: 12, relativeTo: .footnote)
         static let pill = Font.custom(FontName.extraBold, size: 18, relativeTo: .headline)
         static let display = Font.custom(FontName.extraBold, size: 44, relativeTo: .largeTitle)
         /// How far one-line labels may shrink before the largest text sizes clip them.

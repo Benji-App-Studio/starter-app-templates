@@ -45,6 +45,14 @@ struct StoryBeatView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
+        // With the keyboard up the beat scrolls; the pet fades out under the top edge instead
+        // of running under the status bar and the Dynamic Island.
+        .mask {
+            VStack(spacing: 0) {
+                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: Theme.Spacing.xl)
+                Color.black
+            }
+        }
     }
 
     private var lines: [String] {
