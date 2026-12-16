@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The card above the path: the level with its progress bar, and today's goal as a count.
+/// The card above the path: "Level n" centred over a thick caramel bar, and today's goal as a
+/// pill under it ("1/2 today", a seal once it is reached).
 struct LevelCard: View {
     let level: Int
     let levelProgress: Double
@@ -10,36 +11,34 @@ struct LevelCard: View {
     private var goalReached: Bool { doneToday >= dailyGoal }
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.md) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Text("Level \(level)")
-                    .font(Theme.Typeface.badge)
-                    .foregroundStyle(Theme.onCaramel)
-                    .padding(.horizontal, Theme.Spacing.sm)
-                    .padding(.vertical, Theme.Spacing.xxs)
-                    .background(Theme.caramel, in: .capsule)
-                    .contentTransition(.numericText(value: Double(level)))
-                ProgressBar(value: levelProgress, fill: Theme.caramel)
-            }
-            VStack(spacing: Theme.Spacing.xxs) {
+        VStack(spacing: Theme.Spacing.sm) {
+            Text("Level \(level)")
+                .font(Theme.Typeface.title2)
+                .foregroundStyle(Theme.ink)
+                .contentTransition(.numericText(value: Double(level)))
+                .accessibilityAddTraits(.isHeader)
+            ProgressBar(value: levelProgress, fill: Theme.caramel, height: Theme.Size.levelBar)
+                .accessibilityLabel("Level progress")
+            Label {
+                Text("\(min(doneToday, dailyGoal))/\(dailyGoal) today")
+                    .monospacedDigit()
+                    .contentTransition(.numericText(value: Double(doneToday)))
+            } icon: {
                 Image(systemName: goalReached ? "checkmark.seal.fill" : "target")
-                    .font(.title2)
                     .foregroundStyle(goalReached ? Theme.mint : Theme.accent)
                     .contentTransition(.symbolEffect(.replace))
-                Text("\(min(doneToday, dailyGoal))/\(dailyGoal)")
-                    .font(Theme.Typeface.headline.monospacedDigit())
-                    .foregroundStyle(Theme.ink)
-                    .contentTransition(.numericText(value: Double(doneToday)))
-                Text("today")
-                    .font(Theme.Typeface.small)
-                    .foregroundStyle(Theme.muted)
             }
-            .frame(minWidth: Theme.Size.thumb)
+            .font(Theme.Typeface.callout.weight(.semibold))
+            .foregroundStyle(Theme.ink)
+            .padding(.horizontal, Theme.Spacing.sm)
+            .padding(.vertical, Theme.Spacing.xxs + 2)
+            .background(goalReached ? Theme.mintSoft : Theme.well, in: .capsule)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Today's goal")
             .accessibilityValue("\(min(doneToday, dailyGoal)) of \(dailyGoal) steps")
         }
-        .card()
+        .frame(maxWidth: .infinity)
+        .card(padding: Theme.Spacing.lg)
         .motion(Motion.value, value: doneToday)
         .dynamicTypeSize(...Theme.denseTypeLimit)
     }

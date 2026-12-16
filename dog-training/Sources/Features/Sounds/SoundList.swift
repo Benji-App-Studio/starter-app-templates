@@ -1,10 +1,16 @@
 import SwiftUI
 
-/// The Sounds section: a short note, then each sound with play and pause, and a sleep timer.
+/// The Sounds section: a short note, then the sounds as a two-column grid of colour tiles, and a
+/// sleep timer while one plays.
 struct SoundList: View {
     @Environment(AppModel.self) private var model
     @Environment(SoundPlayer.self) private var player
     @State private var changes = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: typeSize.isAccessibilitySize ? 1 : 2)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
@@ -15,10 +21,12 @@ struct SoundList: View {
                     .foregroundStyle(Theme.muted)
             }
             .card()
-            ForEach(SoothingSound.allCases) { sound in
-                SoundRow(sound: sound, isCurrent: player.current == sound, isPlaying: player.current == sound && player.isPlaying,
-                         isLocked: !sound.isFree && !model.entitled) {
-                    tap(sound)
+            LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
+                ForEach(SoothingSound.allCases) { sound in
+                    SoundTile(sound: sound, isPlaying: player.current == sound && player.isPlaying,
+                              isLocked: !sound.isFree && !model.entitled) {
+                        tap(sound)
+                    }
                 }
             }
             if player.current != nil {

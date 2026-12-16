@@ -45,68 +45,87 @@ struct EventEditor: View {
 
     private var trimmedTitle: String { title.trimmingCharacters(in: .whitespaces) }
 
+    private let chipColumns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: 3)
+
     var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    TextField("Event name", text: $title)
-                        .font(Theme.Typeface.headline)
-                    Picker("Type", selection: $isRegular) {
-                        Text("One-time").tag(false)
-                        Text("Regular").tag(true)
+        VStack(spacing: 0) {
+            EditorHeader(title: event == nil ? kind.title : "Edit event", canSave: !trimmedTitle.isEmpty,
+                         onClose: { dismiss() }, onSave: save)
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        TextField("Event name", text: $title)
+                            .font(Theme.Typeface.title)
+                            .foregroundStyle(Theme.ink)
+                            .submitLabel(.done)
+                        TextField("Add a note: clinic, dose, anything to remember", text: $note, axis: .vertical)
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.muted)
+                            .lineLimit(1...5)
                     }
-                    .pickerStyle(.segmented)
-                }
-                Section {
-                    DatePicker(isRegular ? "Starts" : "Date", selection: $date)
+                    EditorSection(title: "Event type") {
+                        HStack(spacing: Theme.Spacing.xs) {
+                            Chip(title: "One-time", isSelected: !isRegular, look: .filter, fillsWidth: true) { isRegular = false }
+                            Chip(title: "Regular", isSelected: isRegular, look: .filter, fillsWidth: true) { isRegular = true }
+                        }
+                    }
+                    EditorSection(title: isRegular ? "Starts" : "Date and time") {
+                        HStack(spacing: Theme.Spacing.xs) {
+                            DatePicker("Date", selection: $date, displayedComponents: .date)
+                            DatePicker("Time", selection: $date, displayedComponents: .hourAndMinute)
+                        }
+                        .labelsHidden()
+                    }
                     if isRegular {
-                        Picker("Repeat", selection: $repeats) {
-                            ForEach(EventRepeat.allCases.filter { $0 != .none }) { Text($0.title).tag($0) }
+                        EditorSection(title: "Repeat") {
+                            LazyVGrid(columns: chipColumns, spacing: Theme.Spacing.xs) {
+                                ForEach(EventRepeat.allCases.filter { $0 != .none }) { rule in
+                                    Chip(title: rule.title, isSelected: repeats == rule, look: .filter, fillsWidth: true) { repeats = rule }
+                                }
+                            }
+                        }
+                        .transition(.opacity)
+                    }
+                    EditorSection(title: "Notification before the event") {
+                        LazyVGrid(columns: chipColumns, spacing: Theme.Spacing.xs) {
+                            ForEach(Self.notifyOptions, id: \.self) { option in
+                                Chip(title: notifyTitle(option), isSelected: notify == option, look: .filter, fillsWidth: true) { notify = option }
+                            }
                         }
                     }
-                    Picker("Notification", selection: $notify) {
-                        ForEach(Self.notifyOptions, id: \.self) { option in
-                            Text(notifyTitle(option)).tag(option)
-                        }
-                    }
-                }
-                Section("Note") {
-                    TextField("Clinic, dose, anything to remember", text: $note, axis: .vertical)
-                        .lineLimit(2...5)
-                }
-                if event != nil {
-                    Section {
+                    if event != nil {
                         Button("Delete event", role: .destructive) { confirmsDelete = true }
+                            .font(Theme.Typeface.headline)
+                            .foregroundStyle(Theme.danger)
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
                     }
                 }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.md)
+                .padding(.bottom, Theme.Spacing.section)
             }
-            .scrollContentBackground(.hidden)
-            .background(Theme.background)
-            .navigationTitle(event == nil ? kind.title : "Edit event")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", action: save).disabled(trimmedTitle.isEmpty)
-                }
-            }
-            .confirmationDialog("Delete this event?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                Button("Delete", role: .destructive, action: delete)
-            } message: {
-                Text("Its reminders stop too.")
-            }
+            .scrollIndicators(.hidden)
+            .scrollDismissesKeyboard(.interactively)
         }
+        .background(Theme.background.ignoresSafeArea())
         .tint(Theme.accent)
         .animation(Motion.quick, value: isRegular)
+        .sensoryFeedback(.selection, trigger: repeats)
+        .sensoryFeedback(.selection, trigger: notify)
+        .confirmationDialog("Delete this event?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive, action: delete)
+        } message: {
+            Text("Its reminders stop too.")
+        }
     }
 
     private func notifyTitle(_ minutes: Int?) -> String {
         switch minutes {
         case nil: "None"
         case 0: "At the time"
-        case 15: "15 minutes before"
-        case 60: "1 hour before"
-        default: "1 day before"
+        case 15: "15 min"
+        case 60: "1 hour"
+        default: "1 day"
         }
     }
 

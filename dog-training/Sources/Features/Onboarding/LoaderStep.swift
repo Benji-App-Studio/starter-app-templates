@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// "Creating a program": four lines fill one after another with a running percentage. After the
-/// second line it pauses to ask the dog's role, as the reference does, then finishes and ends
-/// onboarding. With Reduce Motion the lines step to full without sliding.
+/// "Creating a program": four thin bars fill one after another, each counting its own percentage up
+/// and showing a tick when done, with Biscuit in a card below. After the second line it pauses to
+/// ask the dog's role, as the reference does, then finishes and ends onboarding. With Reduce Motion
+/// each line steps straight to full.
 struct LoaderStep: View {
     let title: String
     let dog: DogProfile
@@ -16,9 +17,8 @@ struct LoaderStep: View {
     @State private var roleAnswered = false
     @State private var finished = 0
 
-    private var total: Int {
-        Int(progress.reduce(0, +) / Double(progress.count) * 100)
-    }
+    /// How many visible steps each line counts up in.
+    private static let steps = 25
 
     var body: some View {
         GeometryReader { proxy in
@@ -30,42 +30,48 @@ struct LoaderStep: View {
             .scrollIndicators(.hidden)
         }
         .sensoryFeedback(.success, trigger: finished)
-        .sheet(isPresented: $asksRole) {
+        .centeredCard(isPresented: $asksRole) {
             RoleSheet { role in
                 model.setAnswer(role, for: DogProfile.Key.role)
-                roleAnswered = true
-                asksRole = false
+                Task {
+                    // Lets the picked row show its check before the card closes.
+                    try? await Task.sleep(for: .seconds(0.35))
+                    roleAnswered = true
+                    asksRole = false
+                }
             }
-            .interactiveDismissDisabled()
         }
         .task { await run() }
     }
 
     private var content: some View {
-        VStack(spacing: Theme.Spacing.xl) {
-            Spacer(minLength: Theme.Spacing.md)
-            Mascot(pose: .phone, size: Theme.Size.stepArt)
+        VStack(spacing: Theme.Spacing.section) {
             Text(title)
                 .font(Theme.Typeface.title)
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, Theme.Spacing.gutter)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Text("\(total)%")
-                .font(Theme.Typeface.timer.monospacedDigit())
-                .foregroundStyle(Theme.accent)
-                .contentTransition(.numericText(value: Double(total)))
-                .dynamicTypeSize(...Theme.denseTypeLimit)
-            VStack(spacing: Theme.Spacing.md) {
+                .padding(.top, Theme.Spacing.xl)
+            VStack(spacing: Theme.Spacing.lg) {
                 ForEach(OnboardingConfig.loaderLines.indices, id: \.self) { index in
                     LoaderLine(title: OnboardingText.fill(OnboardingConfig.loaderLines[index], dog: dog),
                                progress: progress[index], isDone: done.contains(index))
                 }
             }
+            Spacer(minLength: Theme.Spacing.md)
+            VStack(spacing: Theme.Spacing.sm) {
+                Mascot(pose: .phone, size: Theme.Size.stepArt)
+                Text("Biscuit is putting \(dog.name)'s lessons in order")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.muted)
+                    .multilineTextAlignment(.center)
+            }
             .card(padding: Theme.Spacing.lg)
-            .padding(.horizontal, Theme.Spacing.gutter)
+            .frame(maxWidth: .infinity)
             Spacer(minLength: Theme.Spacing.md)
         }
+        .padding(.horizontal, Theme.Spacing.gutter)
     }
 
     private func run() async {
@@ -74,8 +80,15 @@ struct LoaderStep: View {
                 progress[index] = 1
                 try? await Task.sleep(for: .seconds(0.6))
             } else {
-                withAnimation(.smooth(duration: Motion.loaderLine)) { progress[index] = 1 }
-                try? await Task.sleep(for: .seconds(Motion.loaderLine))
+                // Counts up in small steps so each line's percentage reads like the reference.
+                let pause = Motion.loaderLine / Double(Self.steps)
+                for step in 1...Self.steps {
+                    withAnimation(.smooth(duration: pause)) {
+                        progress[index] = Double(step) / Double(Self.steps)
+                    }
+                    try? await Task.sleep(for: .seconds(pause))
+                    if Task.isCancelled { return }
+                }
             }
             done.insert(index)
             if index == OnboardingConfig.roleQuestionAfter {

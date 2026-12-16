@@ -12,10 +12,7 @@ struct WellbeingView: View {
                     TabHeader {
                         PillButton(title: "Calendar", symbol: "calendar") { showsCalendar = true }
                     }
-                    Picker("Section", selection: $tab) {
-                        ForEach(WellbeingTab.allCases) { Text($0.title).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
+                    PillSegments(options: WellbeingTab.allCases, selection: $tab) { $0.title }
                     Group {
                         switch tab {
                         case .hygiene: ArticleList(kind: .hygiene)
@@ -24,10 +21,10 @@ struct WellbeingView: View {
                         }
                     }
                     .transition(.opacity)
+                    .animation(Motion.quick, value: tab)
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.section)
-                .animation(Motion.quick, value: tab)
             }
             .scrollIndicators(.hidden)
             .statusBarScrim()
@@ -35,7 +32,6 @@ struct WellbeingView: View {
             .toolbarVisibility(.hidden, for: .navigationBar)
             .appDestinations()
         }
-        .sensoryFeedback(.selection, trigger: tab)
         .fullScreenCover(isPresented: $showsCalendar) { CalendarView() }
     }
 }

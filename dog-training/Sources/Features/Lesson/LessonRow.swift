@@ -1,6 +1,8 @@
 import SwiftUI
 
-/// "1. Why dogs bark · 3 min · Reading", with a tick, a lock or an arrow.
+/// "1. Why dogs bark · 3 min · Reading", led by a disc that says where the lesson stands: a tick
+/// when done, play on the next one, a lock or a crown otherwise. The next lesson sits on a soft
+/// accent card; the others are plain rows on the sheet.
 struct LessonRow: View {
     let number: Int
     let lesson: Lesson
@@ -9,27 +11,29 @@ struct LessonRow: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Theme.Spacing.sm) {
-                Text("\(number)")
-                    .font(Theme.Typeface.headline.monospacedDigit())
-                    .foregroundStyle(state == .done ? Theme.onMint : Theme.ink)
-                    .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
-                    .background(state == .done ? Theme.mint : Theme.well, in: .circle)
+            HStack(spacing: Theme.Spacing.md) {
+                Image(systemName: symbol)
+                    .font(.system(size: 17, weight: .bold))
+                    .foregroundStyle(symbolInk)
+                    .frame(width: Theme.Size.lessonDisc, height: Theme.Size.lessonDisc)
+                    .background(discFill, in: .circle)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    Text(lesson.title)
+                    Text("\(number). \(lesson.title)")
                         .font(Theme.Typeface.headline)
-                        .foregroundStyle(state == .locked || state == .pro ? Theme.muted : Theme.ink)
+                        .foregroundStyle(isOpen ? Theme.ink : Theme.muted)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text("\(lesson.minutes) min · \(lesson.checklist == nil ? "Reading" : "Checklist")")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
                 }
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: symbol)
-                    .foregroundStyle(state == .next ? Theme.accent : Theme.muted)
             }
-            .padding(Theme.Spacing.md)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
+            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.sm)
+            .frame(minHeight: Theme.Size.lessonRow)
+            .background(state == .next ? Theme.accentSoft : .clear, in: .rect(cornerRadius: Theme.Radius.row))
             .contentShape(.rect(cornerRadius: Theme.Radius.row))
         }
         .buttonStyle(PressStyle())
@@ -37,12 +41,32 @@ struct LessonRow: View {
         .accessibilityValue(value)
     }
 
+    private var isOpen: Bool { state == .done || state == .next }
+
     private var symbol: String {
         switch state {
-        case .done: "checkmark.circle.fill"
-        case .next: "chevron.right"
+        case .done: "checkmark"
+        case .next: "play.fill"
         case .locked: "lock.fill"
         case .pro: "crown.fill"
+        }
+    }
+
+    private var discFill: Color {
+        switch state {
+        case .done: Theme.mint
+        case .next: Theme.accent
+        case .locked: Theme.well
+        case .pro: Theme.sun
+        }
+    }
+
+    private var symbolInk: Color {
+        switch state {
+        case .done: Theme.onMint
+        case .next: Theme.onAccent
+        case .locked: Theme.muted
+        case .pro: Theme.onSun
         }
     }
 

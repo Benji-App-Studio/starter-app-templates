@@ -18,10 +18,7 @@ struct ProfileView: View {
             ScrollView {
                 VStack(spacing: Theme.Spacing.lg) {
                     header
-                    Picker("Section", selection: $segment) {
-                        ForEach(ProfileSegment.allCases) { Text($0.title).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
+                    PillSegments(options: ProfileSegment.allCases, selection: $segment) { $0.title }
                     Group {
                         switch segment {
                         case .info: ProfileInfo(onEdit: { editing = true })
@@ -53,7 +50,6 @@ struct ProfileView: View {
         }
         .tint(Theme.accent)
         .sheet(isPresented: $editing) { EditDogView() }
-        .sensoryFeedback(.selection, trigger: segment)
         .onChange(of: photo) { _, item in
             guard let item else { return }
             Task {

@@ -10,9 +10,9 @@ struct InterstitialStep: View {
 
     static func fill(for page: OnboardingInterstitial) -> Color {
         switch page {
-        case .goodCompany: Theme.caramelSoft
-        case .progress: Theme.mintSoft
-        case .almostReady: Theme.sky
+        case .goodCompany: Theme.sectionCaramel
+        case .progress: Theme.sectionMint
+        case .almostReady: Theme.sectionSky
         }
     }
 
@@ -29,7 +29,7 @@ struct InterstitialStep: View {
             .statusBarScrim(fill)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            PrimaryButton(title: "Continue", action: onNext)
+            PrimaryButton(title: "Continue", fill: Theme.paper, ink: Theme.onPaper, showsChevron: true, action: onNext)
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.top, Theme.Spacing.sm)
                 .padding(.bottom, Theme.Spacing.xs)
@@ -43,19 +43,27 @@ struct InterstitialStep: View {
             Spacer(minLength: Theme.Spacing.md)
             visual
             VStack(spacing: Theme.Spacing.sm) {
-                Text(title)
+                highlightedTitle
                     .font(Theme.Typeface.title)
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(.white)
                     .accessibilityAddTraits(.isHeader)
                 Text(message)
                     .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.ink.opacity(0.8))
+                    .foregroundStyle(.white.opacity(0.92))
             }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, Theme.Spacing.gutter)
+            facts
             Spacer(minLength: Theme.Spacing.md)
         }
+    }
+
+    /// The title with the dog's name in the warm yellow, as the reference highlights it.
+    private var highlightedTitle: Text {
+        guard !dog.name.isEmpty, let range = title.range(of: dog.name) else { return Text(title) }
+        let name = Text(dog.name).foregroundStyle(Theme.sun)
+        return Text("\(String(title[..<range.lowerBound]))\(name)\(String(title[range.upperBound...]))")
     }
 
     private var message: String {
@@ -65,7 +73,7 @@ struct InterstitialStep: View {
         case .progress:
             "Short sessions add up. Each plan step takes a few minutes, and commands \(dog.name) already knows are marked as mastered."
         case .almostReady:
-            "Here's what goes into it. You can change any answer later in \(dog.name)'s profile."
+            "You can change any answer later in \(dog.name)'s profile."
         }
     }
 
@@ -77,15 +85,22 @@ struct InterstitialStep: View {
             ProgressCurve(known: dog.knownCommands.count, total: Library.commands.count)
                 .padding(.horizontal, Theme.Spacing.gutter)
         case .almostReady:
-            VStack(spacing: Theme.Spacing.lg) {
-                Mascot(pose: .reading, size: Theme.Size.stepArt)
-                HStack(spacing: Theme.Spacing.sm) {
-                    PlanFact(value: "\(dog.issues.count)", label: dog.issues.count == 1 ? "goal" : "goals")
-                    PlanFact(value: "\(dog.knownCommands.count)", label: "known")
-                    PlanFact(value: "\(dog.dailyGoal)", label: "steps a day")
-                }
-                .padding(.horizontal, Theme.Spacing.gutter)
+            Mascot(pose: .reading, size: Theme.Size.heroArt)
+        }
+    }
+
+    /// The facts under the title on the "almost ready" page.
+    @ViewBuilder private var facts: some View {
+        if page == .almostReady {
+            VStack(spacing: Theme.Spacing.sm) {
+                PlanFact(value: "\(dog.issues.count)",
+                         label: dog.issues.count == 1 ? "behaviour goal in the plan" : "behaviour goals in the plan")
+                PlanFact(value: "\(dog.knownCommands.count)",
+                         label: dog.knownCommands.count == 1 ? "command \(dog.name) already knows" : "commands \(dog.name) already knows")
+                PlanFact(value: "\(dog.dailyGoal)",
+                         label: dog.dailyGoal == 1 ? "plan step a day, a few minutes each" : "plan steps a day, a few minutes each")
             }
+            .padding(.horizontal, Theme.Spacing.gutter)
         }
     }
 }

@@ -23,7 +23,7 @@ struct TrainerView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                CloseButton(action: close)
+                ChromeButton(symbol: "chevron.down", label: "Close", action: close)
                 Spacer()
                 Text(command.title)
                     .font(Theme.Typeface.headline)
@@ -45,12 +45,22 @@ struct TrainerView: View {
         .sensoryFeedback(.selection, trigger: turns)
         .sensoryFeedback(.impact(weight: .light), trigger: attempts)
         .sensoryFeedback(.success, trigger: clock.isFinished)
-        .confirmationDialog("Stop training?", isPresented: $confirmsLeave, titleVisibility: .visible) {
-            Button("Finish and save") { finish() }
-            Button("Leave without saving", role: .destructive) { dismiss() }
-            Button("Keep training", role: .cancel) {}
-        } message: {
-            Text("Short sessions count too. Finish to save the time and tries so far.")
+        .centeredCard(isPresented: $confirmsLeave) {
+            LeaveTrainingCard(
+                onKeep: { confirmsLeave = false },
+                onFinish: {
+                    confirmsLeave = false
+                    finish()
+                },
+                onLeave: {
+                    confirmsLeave = false
+                    // Lets the card fade before the whole cover goes.
+                    Task {
+                        try? await Task.sleep(for: .seconds(0.25))
+                        dismiss()
+                    }
+                }
+            )
         }
         .onChange(of: clock.isFinished) { _, done in if done { finish() } }
     }

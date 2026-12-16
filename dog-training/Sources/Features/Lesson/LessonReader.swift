@@ -2,8 +2,8 @@ import SwiftData
 import SwiftUI
 
 /// A lesson full screen: pages that slide sideways with a progress row on top, a checklist when the
-/// lesson has one, "Was it helpful?", then "Congratulations!". Finishing the last lesson of a
-/// course adds a stamp to the training passport.
+/// lesson has one, "Was it helpful?" at the end of the last page, then "Congratulations!".
+/// Finishing the last lesson of a course adds a stamp to the training passport.
 struct LessonReader: View {
     let course: Course
     let lesson: Lesson
@@ -16,6 +16,8 @@ struct LessonReader: View {
     @State private var forward = true
     @State private var turns = 0
     @State private var celebrations = 0
+    /// The "Was it helpful?" answer on the last page; nil until one is picked.
+    @State private var rating: Int?
 
     private var pageCount: Int { lesson.pages.count + (lesson.checklist == nil ? 0 : 1) }
 
@@ -30,7 +32,7 @@ struct LessonReader: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: Theme.Spacing.sm) {
-                CloseButton { dismiss() }
+                ChromeButton(symbol: "chevron.down", label: "Close") { dismiss() }
                 PageProgress(count: pageCount, current: pageIndex)
                 Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
             }
@@ -52,15 +54,19 @@ struct LessonReader: View {
     @ViewBuilder private var content: some View {
         switch stage {
         case .page(let index):
-            PageView(page: lesson.pages[index], fill: course.kind.fill)
-                .safeAreaInset(edge: .bottom) { pageButtons(index: index) }
-        case .checklist:
-            ChecklistPage(lesson: lesson)
-                .safeAreaInset(edge: .bottom) {
-                    bottomBar { PrimaryButton(title: "Complete") { go(.rating) } }
+            PageView(page: lesson.pages[index], fill: course.kind.fill) {
+                if index == lesson.pages.count - 1 && lesson.checklist == nil {
+                    HelpfulPicker(rating: $rating)
                 }
-        case .rating:
-            RatingPage { rating in complete(rating: rating) }
+            }
+            .safeAreaInset(edge: .bottom) { pageButtons(index: index) }
+        case .checklist:
+            ChecklistPage(lesson: lesson) {
+                HelpfulPicker(rating: $rating)
+            }
+            .safeAreaInset(edge: .bottom) {
+                bottomBar { PrimaryButton(title: "Complete") { complete() } }
+            }
         case .lessonDone:
             CelebrationPage(pose: .celebrate, title: "Congratulations!",
                             message: "You've completed the lesson. Another step closer to your fluffy friend.",
@@ -95,7 +101,7 @@ struct LessonReader: View {
                 }
                 let last = index == lesson.pages.count - 1
                 PrimaryButton(title: last && lesson.checklist == nil ? "Complete" : "Next") {
-                    if !last { go(.page(index + 1)) } else if lesson.checklist != nil { go(.checklist) } else { go(.rating) }
+                    if !last { go(.page(index + 1)) } else if lesson.checklist != nil { go(.checklist) } else { complete() }
                 }
             }
         }
@@ -122,7 +128,7 @@ struct LessonReader: View {
         stage = .page(index - 1)
     }
 
-    private func complete(rating: Int?) {
+    private func complete() {
         if let existing = records.first(where: { $0.lessonID == lesson.id }) {
             existing.rating = rating ?? existing.rating
         } else {

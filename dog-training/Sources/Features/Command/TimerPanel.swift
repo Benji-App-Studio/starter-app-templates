@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The timer stage: a ring counting down from 3:00, the tally of tries, and Pause/Resume and Finish.
+/// The timer stage: a ring counting down from 3:00, the tally of tries, then Pause while it runs,
+/// or Resume over Finish while it is paused, and an outlined way back to the instructions.
 struct TimerPanel: View {
     let clock: SessionClock
     let successes: Int
@@ -23,8 +24,9 @@ struct TimerPanel: View {
                             .rotationEffect(.degrees(-90))
                             .motion(Motion.tick, value: remaining)
                         VStack(spacing: Theme.Spacing.xxs) {
-                            Text("Time left")
-                                .font(Theme.Typeface.small)
+                            Text("TIME LEFT")
+                                .font(Theme.Typeface.badge)
+                                .tracking(1.2)
                                 .foregroundStyle(Theme.muted)
                             Text(Duration.seconds(remaining.rounded(.up)).formatted(.time(pattern: .minuteSecond)))
                                 .font(Theme.Typeface.timer.monospacedDigit())
@@ -50,14 +52,29 @@ struct TimerPanel: View {
                         tallyButton("Got it!", symbol: "hand.tap.fill", fill: Theme.mint, ink: Theme.onMint, action: onGotIt)
                     }
                 }
-                HStack(spacing: Theme.Spacing.sm) {
-                    PrimaryButton(title: clock.isRunning ? "Pause" : "Resume", fill: Theme.surface, ink: Theme.ink) {
-                        if clock.isRunning { clock.pause() } else { clock.start() }
+                VStack(spacing: Theme.Spacing.sm) {
+                    if clock.isRunning {
+                        PrimaryButton(title: "Pause", fill: Theme.surface, ink: Theme.ink) { clock.pause() }
+                            .transition(.opacity)
+                    } else {
+                        PrimaryButton(title: "Resume") { clock.start() }
+                            .transition(.opacity)
+                        PrimaryButton(title: "Finish", fill: Theme.surface, ink: Theme.ink, action: onFinish)
+                            .transition(.opacity)
                     }
-                    PrimaryButton(title: "Finish", action: onFinish)
                 }
                 .dynamicTypeSize(...Theme.denseTypeLimit)
-                LinkButton(title: "Back to instructions", action: onInstructions)
+                Button(action: onInstructions) {
+                    Label("Back to instructions", systemImage: "list.bullet")
+                        .font(Theme.Typeface.callout.weight(.semibold))
+                        .foregroundStyle(Theme.ink)
+                        .padding(.horizontal, Theme.Spacing.md)
+                        .frame(minHeight: Theme.Size.segment)
+                        .overlay { Capsule().strokeBorder(Theme.outline, lineWidth: Theme.Stroke.hairline) }
+                        .frame(minHeight: Theme.Size.tapTarget)
+                        .contentShape(.capsule)
+                }
+                .buttonStyle(PressStyle())
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.lg)

@@ -31,7 +31,7 @@ struct EventRow: View {
             }
         }
         .padding(Theme.Spacing.sm)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
+        .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.row))
         .contentShape(.rect(cornerRadius: Theme.Radius.row))
         .accessibilityElement(children: .combine)
     }

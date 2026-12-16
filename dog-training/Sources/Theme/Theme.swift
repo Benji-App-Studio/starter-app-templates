@@ -33,6 +33,24 @@ enum Theme {
     static let hairline = Color(light: 0xE7DCCD, dark: 0x3A322B)
     /// The peach fill behind section openers in onboarding.
     static let hero = Color(light: 0xFCE3D3, dark: 0x3B2418)
+    /// The full-colour pages that close each onboarding section (white text on all three, 4.5:1 or
+    /// better), and the warm yellow that highlights the dog's name and the facts on them.
+    static let sectionCaramel = Color(light: 0xA65A1E, dark: 0x6B3A14)
+    static let sectionMint = Color(light: 0x22735A, dark: 0x174D3C)
+    static let sectionSky = Color(light: 0x2C63A6, dark: 0x1D3F6B)
+    static let sun = Color(light: 0xFFD27A, dark: 0xFFD27A)
+    /// White in both modes: buttons and discs that sit on a saturated fill, where `surface` would
+    /// turn dark in dark mode. `onPaper` is the ink on them.
+    static let paper = Color(light: 0xFFFFFF, dark: 0xFFF8F0)
+    static let onPaper = Color(light: 0x2A211A, dark: 0x2A211A)
+    static let onSun = Color(light: 0x3A2306, dark: 0x3A2306)
+
+    /// The faint bones scattered on the page behind the quieter screens.
+    static let bone = Color(light: 0xF2E6D6, dark: 0x221B16)
+    /// The one soft shadow: under selected answers, the segment pill and floating cards.
+    static let shadow = Color(light: 0x5A3A1E, dark: 0x000000).opacity(0.10)
+    /// Outlines of unselected answers, chips and tiles (stronger than the hairline).
+    static let outline = Color(light: 0xD9CBB9, dark: 0x4A4038)
 
     nonisolated enum Spacing {
         static let xxs: CGFloat = 4
@@ -68,12 +86,34 @@ enum Theme {
     enum Size {
         static let primaryButton: CGFloat = 56
         static let tapTarget: CGFloat = 44
-        static let optionHeight: CGFloat = 60
+        /// The round header buttons (back, close, collapse).
+        static let chrome: CGFloat = 36
+        /// The pill segmented control.
+        static let segment: CGFloat = 40
+        static let optionHeight: CGFloat = 64
         static let icon: CGFloat = 24
         static let iconWell: CGFloat = 40
-        static let check: CGFloat = 24
+        static let check: CGFloat = 28
+        static let chipCheck: CGFloat = 22
         static let progressBar: CGFloat = 8
+        static let loaderBar: CGFloat = 6
+        static let levelBar: CGFloat = 14
+        /// The height of a callout's pointer; it is twice as wide.
+        static let pointer: CGFloat = 12
         static let heroArt: CGFloat = 220
+        /// The full-bleed course hero and Biscuit on it.
+        static let courseHero: CGFloat = 260
+        static let courseHeroArt: CGFloat = 200
+        static let lessonDisc: CGFloat = 44
+        static let lessonRow: CGFloat = 76
+        static let pledgeArt: CGFloat = 240
+        static let settingsRow: CGFloat = 72
+        static let floatingPill: CGFloat = 48
+        /// The wheel picker on a bottom card, and the card's height.
+        static let wheel: CGFloat = 216
+        static let wheelSheet: CGFloat = 400
+        /// The day circle in the calendar's week strip.
+        static let dayDisc: CGFloat = 38
         static let stepArt: CGFloat = 160
         static let smallArt: CGFloat = 96
         static let thumb: CGFloat = 64
@@ -82,12 +122,30 @@ enum Theme {
         static let pathNode: CGFloat = 92
         static let timerRing: CGFloat = 240
         static let clicker: CGFloat = 220
-        static let tile: CGFloat = 148
-        static let genderTile: CGFloat = 150
+        static let tile: CGFloat = 160
+        static let genderTile: CGFloat = 164
+        static let genderGlyph: CGFloat = 52
+        static let factDisc: CGFloat = 60
+        static let heartDisc: CGFloat = 32
+        static let tileArt: CGFloat = 96
+        static let playDisc: CGFloat = 40
+        static let soundArt: CGFloat = 84
+        static let soundTile: CGFloat = 168
+        static let heroTile: CGFloat = 220
+        static let heroTileArt: CGFloat = 132
+        /// The full-width Troubleshooting tile, Biscuit on it, and its progress bar.
+        static let wideTile: CGFloat = 140
+        static let wideTileArt: CGFloat = 108
+        static let wideTileBar: CGFloat = 60
+        static let dot: CGFloat = 8
+        static let dotActive: CGFloat = 10
         static let planTile: CGFloat = 132
         static let map: CGFloat = 260
         static let chart: CGFloat = 140
         static let dayCell: CGFloat = 44
+        /// The centred card that replaces alerts and small sheets.
+        static let centeredCard: CGFloat = 320
+        static let cardArt: CGFloat = 110
     }
 
     /// SF Rounded throughout, so the app ships no font files. Every style scales with Dynamic Type.
@@ -102,6 +160,9 @@ enum Theme {
         static let caption = Font.system(.footnote)
         static let small = Font.system(.caption)
         static let badge = Font.system(.caption, design: .rounded).weight(.bold)
+        static let segment = Font.system(.subheadline, design: .rounded).weight(.semibold)
+        /// Typed answers in onboarding (name, breed): large, on a single rule.
+        static let field = Font.system(.title, design: .rounded).weight(.semibold)
         static let stat = Font.system(.title2, design: .rounded).weight(.bold)
         static let timer = Font.system(.largeTitle, design: .rounded).weight(.heavy)
     }
@@ -113,6 +174,9 @@ enum Theme {
         /// The clicker's inner button pressing in.
         static let clickerScale: CGFloat = 0.94
     }
+
+    /// The dimmed screen behind a centred card. Black in both modes, so it reads as a dim, not a tint.
+    static let scrimOpacity: Double = 0.4
 
     /// Disabled controls keep their shape and drop to this opacity.
     static let disabledOpacity: Double = 0.4

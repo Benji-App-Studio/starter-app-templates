@@ -16,6 +16,7 @@ struct TabHeader<Trailing: View>: View {
                         .font(Theme.Typeface.title3)
                         .foregroundStyle(Theme.ink)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                     Image(systemName: "chevron.down")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(Theme.muted)

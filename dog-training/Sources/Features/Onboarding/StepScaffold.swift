@@ -1,17 +1,17 @@
 import SwiftUI
 
-/// The layout every question shares: title and subtitle, scrolling content, and a fixed action
-/// area above the home indicator.
+/// The layout every question shares: a centred title and subtitle, scrolling content 32 pt below,
+/// and a fixed action area above the home indicator.
 struct StepScaffold<Content: View, Footer: View>: View {
     let title: String
     var subtitle: String?
-    var centered = false
+    var centered = true
     @ViewBuilder let content: Content
     @ViewBuilder let footer: Footer
 
     var body: some View {
         ScrollView {
-            VStack(alignment: centered ? .center : .leading, spacing: Theme.Spacing.xl) {
+            VStack(alignment: centered ? .center : .leading, spacing: Theme.Spacing.section) {
                 VStack(alignment: centered ? .center : .leading, spacing: Theme.Spacing.xs) {
                     Text(title)
                         .font(Theme.Typeface.title)

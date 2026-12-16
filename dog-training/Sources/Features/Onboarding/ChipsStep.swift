@@ -17,11 +17,11 @@ struct ChipsStep: View {
         StepScaffold(title: title, subtitle: subtitle) {
             FlowLayout(spacing: Theme.Spacing.xs) {
                 ForEach(options) { option in
-                    Chip(title: option.title, isSelected: selection.contains(option.id)) { toggle(option.id) }
+                    Chip(title: option.title, isSelected: selection.contains(option.id), showsCheck: true) { toggle(option.id) }
                 }
             }
         } footer: {
-            PrimaryButton(title: "Continue", isEnabled: !selection.isEmpty, action: onNext)
+            PrimaryButton(title: "Continue", isEnabled: !selection.isEmpty, showsChevron: true, action: onNext)
             LinkButton(title: "None of the above", action: chooseNone)
         }
         .onAppear { selection = model.choices(id).subtracting(["none"]) }

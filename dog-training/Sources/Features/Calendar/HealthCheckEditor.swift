@@ -47,7 +47,7 @@ struct HealthCheckEditor: View {
                 TextField("Anything unusual today?", text: $note, axis: .vertical)
                     .lineLimit(2...5)
                     .padding(Theme.Spacing.md)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
+                    .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.row))
                     .onChange(of: note) { save() }
             }
             Label(HealthConfig.disclaimer, systemImage: "info.circle")

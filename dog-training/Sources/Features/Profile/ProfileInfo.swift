@@ -41,24 +41,29 @@ struct ProfileInfo: View {
                     detail("Age", model.dog.ageText)
                     detail("From a shelter", model.dog.fromShelter ? "Yes" : "No", last: true)
                 }
-                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
             }
         }
     }
 
+    /// One detail as the reference shows it: a small caps label over the value, on a hairline.
     private func detail(_ label: String, _ value: String, last: Bool = false) -> some View {
-        VStack(spacing: 0) {
-            LabeledContent {
-                Text(value).foregroundStyle(Theme.ink)
-            } label: {
-                Text(label).foregroundStyle(Theme.muted)
-            }
-            .font(Theme.Typeface.body)
-            .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: Theme.Size.optionHeight - Theme.Spacing.xs)
-            if !last {
-                Divider().overlay(Theme.hairline).padding(.leading, Theme.Spacing.md)
-            }
+        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            Text(label)
+                .font(Theme.Typeface.small.weight(.semibold))
+                .textCase(.uppercase)
+                .foregroundStyle(Theme.muted)
+            Text(value)
+                .font(Theme.Typeface.title3)
+                .foregroundStyle(Theme.ink)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.bottom, Theme.Spacing.sm)
+                .overlay(alignment: .bottom) {
+                    if !last {
+                        Rectangle().fill(Theme.outline).frame(height: 1)
+                    }
+                }
         }
+        .padding(.top, Theme.Spacing.sm)
+        .accessibilityElement(children: .combine)
     }
 }

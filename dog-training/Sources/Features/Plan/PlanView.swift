@@ -41,6 +41,7 @@ struct PlanView: View {
                                   doneToday: doneToday, dailyGoal: model.dog.dailyGoal)
                         if !model.planTipSeen {
                             PlanTip { model.planTipSeen = true }
+                                .padding(.bottom, -Theme.Spacing.xs)
                                 .transition(.opacity)
                         }
                         PlanPath(nodes: nodes, progress: progress, currentIndex: currentIndex,
@@ -81,7 +82,7 @@ struct PlanView: View {
         }
         if index > currentIndex {
             lockedTaps += 1
-            notice = Notice(title: "Not yet", message: "Finish \(nodes[currentIndex].title) first. The plan opens one step at a time.")
+            notice = Notice(title: "Not yet", message: "Finish \(nodes[currentIndex].title) first. The plan opens one step at a time.", pose: .stay)
             return
         }
         switch node {
