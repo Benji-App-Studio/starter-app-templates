@@ -22,7 +22,12 @@ struct ReminderEditor: View {
 
     var body: some View {
         Form {
-            DatePicker("Time", selection: $time, displayedComponents: .hourAndMinute)
+            Section {
+                DatePicker("Time", selection: $time, displayedComponents: .hourAndMinute)
+                    .datePickerStyle(.wheel)
+                    .labelsHidden()
+                    .frame(maxWidth: .infinity)
+            }
             Section("Days") {
                 HStack(spacing: 6) {
                     ForEach(1...7, id: \.self) { day in
