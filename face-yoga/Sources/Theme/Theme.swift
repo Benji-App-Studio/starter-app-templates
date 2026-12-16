@@ -81,6 +81,7 @@ enum Theme {
         static let stepArt: CGFloat = 200
         static let smallArt: CGFloat = 96
         static let thumb: CGFloat = 56
+        static let benefitIcon: CGFloat = 48
         static let areaBubble: CGFloat = 72
         static let areaFace: CGFloat = 190
         static let targetCircle: CGFloat = 76
