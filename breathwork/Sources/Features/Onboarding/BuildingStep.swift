@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Step 13: a short build moment that lists the real plan as it is put together.
+/// Step 13: a short build moment, the bloom drawing in while it lists the real plan as it is put together.
 struct BuildingStep: View {
     let lines: [String]
     let onDone: () -> Void
@@ -10,7 +10,13 @@ struct BuildingStep: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xl) {
-            StepText(emphasis: "Building your plan")
+            BreathBloom(size: 132, petals: 7, lineWidth: 1.2) {
+                Image(systemName: "sparkle")
+                    .font(.title2)
+                    .foregroundStyle(Theme.Dusk.peach)
+            }
+            .accessibilityHidden(true)
+            StepText(lead: "Just a moment", emphasis: "building your plan")
             VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                 ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
                     HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
@@ -25,7 +31,11 @@ struct BuildingStep: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(Theme.Spacing.md)
-            .background(Theme.Dusk.card, in: .rect(cornerRadius: Theme.Radius.card))
+            .background(Theme.Dusk.glass, in: .rect(cornerRadius: Theme.Radius.card))
+            .overlay {
+                RoundedRectangle(cornerRadius: Theme.Radius.card)
+                    .strokeBorder(Theme.Dusk.cardStroke, lineWidth: 1)
+            }
         }
         .task {
             for index in lines.indices {
