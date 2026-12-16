@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The logo reveal: Posy and the wordmark fade up, hold, then the welcome screen follows.
+/// The logo reveal: Posy and the wordmark fade up, hold and fade out, then the welcome screen
+/// fades in on a clear screen.
 struct SplashStep: View {
     let onDone: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -19,6 +20,9 @@ struct SplashStep: View {
         .task {
             withAnimation(Motion.screen) { shown = true }
             try? await Task.sleep(for: Motion.splashHold)
+            // Fade the logo out first so it never sits over the welcome screen as that fades in.
+            withAnimation(Motion.screen) { shown = false }
+            try? await Task.sleep(for: Motion.splashFade)
             onDone()
         }
         .accessibilityElement(children: .combine)

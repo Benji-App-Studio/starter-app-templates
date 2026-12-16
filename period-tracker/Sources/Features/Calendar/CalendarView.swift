@@ -35,7 +35,7 @@ struct CalendarView: View {
                             CalendarLegend(showsFertility: model.showsFertilityLine)
                         }
                         .card()
-                        .gesture(swipe)
+                        .simultaneousGesture(swipe)
                         AdaptiveRow {
                             SoftButton(title: "Edit period", symbol: "drop.fill") {
                                 showsEditPeriod = true

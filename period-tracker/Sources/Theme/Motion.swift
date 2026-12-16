@@ -17,6 +17,8 @@ enum Motion {
     static let loaderStage: Duration = .seconds(1.3)
     /// How long the splash holds before the welcome screen.
     static let splashHold: Duration = .seconds(1.4)
+    /// How long the splash takes to fade out, so it is gone before the welcome screen fades in.
+    static let splashFade: Duration = .seconds(0.35)
     /// How far new content rises while it fades in.
     static let rise: CGFloat = 12
 
