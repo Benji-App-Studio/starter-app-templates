@@ -20,9 +20,10 @@ struct StreakStep: View {
 
     var body: some View {
         WrapUpScaffold(title: "Reading streak") {
-            Image(systemName: "flame.fill")
-                .font(.system(size: Theme.Size.smallArt))
-                .foregroundStyle(Theme.gold)
+            Image(art: .streak)
+                .resizable()
+                .scaledToFit()
+                .frame(width: Theme.Size.badgeArt, height: Theme.Size.badgeArt)
                 .scaleEffect(shown || reduceMotion ? 1 : 0.7, anchor: .bottom)
                 .opacity(shown ? 1 : 0)
                 .accessibilityHidden(true)

@@ -1,12 +1,16 @@
 import SwiftUI
 
-/// "Share infographic": a book's reading numbers as a card, with a share button.
+/// "Share infographic": a book's reading numbers as a card, in three looks the reader swipes
+/// between, with a share button that sends the one showing.
 struct InfographicSheet: View {
     let book: Book
     @Environment(\.dismiss) private var dismiss
     @Environment(\.palette) private var palette
     @Environment(\.displayScale) private var displayScale
     @State private var rendered: Image?
+    @State private var page: InfographicStyle? = .paper
+
+    private var style: InfographicStyle { page ?? .paper }
 
     private var stats: ReadingStats { ReadingStats(sessions: book.liveSessions) }
 
@@ -26,7 +30,7 @@ struct InfographicSheet: View {
         }
     }
 
-    private var card: InfographicCard {
+    private func card(_ style: InfographicStyle) -> InfographicCard {
         InfographicCard(
             title: book.title, author: book.author, cover: coverImage,
             isFinished: book.status == .finished, rating: book.status == .finished ? book.rating : 0, dates: dates,
@@ -37,7 +41,8 @@ struct InfographicSheet: View {
                 ("\(stats.mostPagesInDay)", "Most pages / day"),
                 ("\(stats.mostMinutesInDay)", "Most minutes / day"),
             ],
-            accent: Theme.accent.color(in: palette)
+            accent: Theme.accent.color(in: palette),
+            style: style
         )
     }
 
@@ -45,12 +50,37 @@ struct InfographicSheet: View {
         VStack(spacing: 0) {
             SheetHeader(title: "Share infographic") { dismiss() }
             ScrollView {
-                card
-                    .shadow(color: .black.opacity(0.12), radius: 18, y: 8)
-                    .padding(.vertical, Theme.Spacing.lg)
-                    .frame(maxWidth: .infinity)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Infographic for \(book.title)")
+                VStack(spacing: Theme.Spacing.sm) {
+                    ScrollView(.horizontal) {
+                        LazyHStack(alignment: .top, spacing: 0) {
+                            ForEach(InfographicStyle.allCases) { style in
+                                card(style)
+                                    .shadow(color: .black.opacity(0.12), radius: 18, y: 8)
+                                    .padding(.top, Theme.Spacing.lg)
+                                    .padding(.bottom, Theme.Spacing.section)
+                                    .containerRelativeFrame(.horizontal)
+                                    .id(style)
+                                    .accessibilityElement(children: .ignore)
+                                    .accessibilityLabel("Infographic for \(book.title), \(style.title) style")
+                            }
+                        }
+                        .scrollTargetLayout()
+                    }
+                    .scrollTargetBehavior(.paging)
+                    .scrollPosition(id: $page)
+                    .scrollIndicators(.hidden)
+
+                    PageDots(count: InfographicStyle.allCases.count,
+                             index: InfographicStyle.allCases.firstIndex(of: style) ?? 0,
+                             noun: "Style")
+                    Text(style.title)
+                        .font(Theme.Typeface.label)
+                        .foregroundStyle(Theme.muted)
+                        .contentTransition(.opacity)
+                        .animation(Motion.quick, value: style)
+                        .accessibilityHidden(true)
+                }
+                .padding(.bottom, Theme.Spacing.lg)
             }
             .scrollBounceBehavior(.basedOnSize)
         }
@@ -75,8 +105,9 @@ struct InfographicSheet: View {
         .background(Theme.background.ignoresSafeArea())
         .presentationDragIndicator(.visible)
         .dynamicTypeSize(...Theme.typeLimit)
-        .task {
-            let renderer = ImageRenderer(content: card)
+        .sensoryFeedback(.selection, trigger: page)
+        .task(id: style) {
+            let renderer = ImageRenderer(content: card(style))
             renderer.scale = displayScale
             if let image = renderer.uiImage { rendered = Image(uiImage: image) }
         }

@@ -18,7 +18,15 @@ struct StepperStep: View {
 
     var body: some View {
         StepScaffold {
-            Mascot(pose: .clipboard, size: Theme.Size.stepArt)
+            // The art folds away while the number pad is up, so the box stays clear of Continue.
+            if !isTyping {
+                Image(art: .quillShelf)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: Theme.Size.heroArt)
+                    .accessibilityHidden(true)
+                    .transition(.opacity)
+            }
             Text(step.text)
                 .font(Theme.Typeface.title2)
                 .foregroundStyle(Theme.ink)
@@ -63,6 +71,7 @@ struct StepperStep: View {
                 onNext()
             }
         }
+        .animation(Motion.quick, value: isTyping)
         .onAppear { text = String(value) }
         .onChange(of: text) { _, new in typed(new) }
         .onChange(of: isTyping) { _, typing in

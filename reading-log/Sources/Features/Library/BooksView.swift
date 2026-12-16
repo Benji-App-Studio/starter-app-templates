@@ -43,13 +43,13 @@ struct BooksView: View {
 
     @ViewBuilder private var content: some View {
         if books.isEmpty {
-            LibraryEmptyState(
+            QuillEmptyState(
                 title: "Your shelves are empty",
                 text: "Add the book you're reading, then start a session when you sit down with it.",
                 action: "Add a book"
             ) { router.addBook(count: books.count, model: model) }
         } else if shown.isEmpty {
-            LibraryEmptyState(
+            QuillEmptyState(
                 title: "Nothing on this shelf",
                 text: "No book matches \(model.library.shelf.title) with the current options.",
                 action: "Show all books"

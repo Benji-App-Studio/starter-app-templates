@@ -25,7 +25,7 @@ struct EditGoalSheet: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            SheetHeader(title: "Edit \(kind.title.lowercased())") { dismiss() }
+            SheetHeader(title: "Edit \(kind.title.lowercased())", symbol: "target") { dismiss() }
             VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                 Text(prompt)
                     .font(Theme.Typeface.callout)

@@ -16,8 +16,8 @@ struct ShelfBooksView: View {
         }
         .overlay {
             if shown.isEmpty {
-                ContentUnavailableView("No books on this shelf", systemImage: "books.vertical",
-                                       description: Text("Books show up here when their status or shelves match."))
+                QuillEmptyState(title: "No books on this shelf",
+                                text: "Books show up here when their status or shelves match.")
             }
         }
         .background(Theme.background.ignoresSafeArea())

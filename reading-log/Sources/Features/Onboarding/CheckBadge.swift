@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The small filled check that sits on the corner of a chosen card. It scales in when chosen and
+/// The small filled check that sits inside a chosen card, on its right. It fades in when chosen and
 /// is gone otherwise.
 struct CheckBadge: View {
     let isOn: Bool
@@ -10,7 +10,6 @@ struct CheckBadge: View {
             if isOn {
                 Circle()
                     .fill(Theme.accent)
-                    .overlay { Circle().strokeBorder(Theme.background, lineWidth: Theme.Stroke.selected) }
                     .overlay {
                         Image(systemName: "checkmark")
                             .font(.caption2.weight(.bold))

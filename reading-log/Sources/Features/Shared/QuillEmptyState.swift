@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// Quill asleep on a book, a line on what to do, and the one button that does it.
-struct LibraryEmptyState: View {
+/// An empty list: Quill (asleep on a book unless told otherwise), a line on what to do, and the one
+/// button that does it, as the reference shows its mascot on every empty page.
+struct QuillEmptyState: View {
+    var pose: MascotPose = .sleep
     let title: String
     let text: String
     var action: String?
@@ -10,7 +12,7 @@ struct LibraryEmptyState: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.md) {
-                Mascot(pose: .sleep, size: Theme.Size.stepArt, breathes: true)
+                Mascot(pose: pose, size: Theme.Size.stepArt, breathes: true)
                 Text(title)
                     .font(Theme.Typeface.title2)
                     .foregroundStyle(Theme.ink)

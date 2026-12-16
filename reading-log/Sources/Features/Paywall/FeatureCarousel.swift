@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The paywall's feature slides: a symbol in a speech bubble next to Quill, a title and a line.
+/// The paywall's feature slides (see `FeatureSlide`), with page dots under them.
 /// It moves on by itself every few seconds until the reader swipes it; Reduce Motion keeps it
 /// still. It is a horizontal scroll view, so a vertical swipe that starts on it scrolls the page.
 struct FeatureCarousel: View {
@@ -15,32 +15,10 @@ struct FeatureCarousel: View {
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: 0) {
                     ForEach(Array(slides.enumerated()), id: \.offset) { position, slide in
-                        VStack(spacing: Theme.Spacing.sm) {
-                            HStack(alignment: .bottom, spacing: Theme.Spacing.xs) {
-                                QuillAvatar()
-                                Image(systemName: slide.symbol)
-                                    .font(.system(size: 34))
-                                    .foregroundStyle(Theme.accent)
-                                    .frame(width: Theme.Size.badge + Theme.Spacing.xl, height: Theme.Size.badge)
-                                    .background(Theme.surface, in: UnevenRoundedRectangle(
-                                        topLeadingRadius: Theme.Radius.card, bottomLeadingRadius: Theme.Radius.small,
-                                        bottomTrailingRadius: Theme.Radius.card, topTrailingRadius: Theme.Radius.card
-                                    ))
-                            }
-                            Text(slide.title.uppercased())
-                                .font(Theme.Typeface.headline)
-                                .kerning(0.8)
-                                .foregroundStyle(Theme.ink)
-                            Text(slide.text)
-                                .font(Theme.Typeface.callout)
-                                .foregroundStyle(Theme.muted)
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .padding(.horizontal, Theme.Spacing.gutter)
-                        .containerRelativeFrame(.horizontal)
-                        .id(position)
-                        .accessibilityElement(children: .combine)
+                        FeatureSlide(slide: slide)
+                            .frame(maxHeight: .infinity, alignment: .top)
+                            .containerRelativeFrame(.horizontal)
+                            .id(position)
                     }
                 }
                 .scrollTargetLayout()
@@ -48,7 +26,7 @@ struct FeatureCarousel: View {
             .scrollTargetBehavior(.paging)
             .scrollPosition(id: $index)
             .scrollIndicators(.hidden)
-            .frame(height: Theme.Size.chart)
+            .frame(height: Theme.Size.featureSlide)
             .onScrollPhaseChange { _, phase in
                 if phase == .interacting { touched = true }
             }

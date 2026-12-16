@@ -12,7 +12,7 @@ struct Mascot: View {
     private var isBreathing: Bool { breathes && !reduceMotion }
 
     var body: some View {
-        Image(pose.assetName)
+        Image(decorative: pose.assetName)
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)

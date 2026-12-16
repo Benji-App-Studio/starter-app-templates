@@ -1,0 +1,7 @@
+{
+  "images" : [
+    { "filename" : "badge-wordsmith@2x.png", "idiom" : "universal", "scale" : "2x" },
+    { "filename" : "badge-wordsmith@3x.png", "idiom" : "universal", "scale" : "3x" }
+  ],
+  "info" : { "author" : "xcode", "version" : 1 }
+}

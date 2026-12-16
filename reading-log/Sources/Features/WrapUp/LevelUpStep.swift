@@ -17,12 +17,19 @@ struct LevelUpStep: View {
                 .foregroundStyle(Theme.onAccent)
                 .accessibilityAddTraits(.isHeader)
             ZStack {
-                Image(systemName: "star.fill")
-                    .font(.system(size: Theme.Size.stepArt))
-                    .foregroundStyle(Theme.gold)
+                Circle()
+                    .fill(Theme.onAccent.opacity(0.14))
+                    .frame(width: Theme.Size.ring, height: Theme.Size.ring)
+                Image(art: .star)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: Theme.Size.stepArt, height: Theme.Size.stepArt)
                 Text("\(level)")
                     .font(Theme.Typeface.bigNumber)
+                    .monospacedDigit()
                     .foregroundStyle(Theme.onGold)
+                    // The star's body sits a little under the picture's centre (measured on the
+                    // art: about 54% down, below the ribbon).
                     .offset(y: Theme.Spacing.xs)
             }
             .scaleEffect(shown || reduceMotion ? 1 : 0.6)

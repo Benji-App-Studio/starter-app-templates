@@ -9,7 +9,7 @@ struct DateRangeSheet: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            SheetHeader(title: "Select date range") { dismiss() }
+            SheetHeader(title: "Select date range", symbol: "calendar") { dismiss() }
             VStack(spacing: Theme.Spacing.xs) {
                 DatePicker("From", selection: $start, in: ...end, displayedComponents: .date)
                 DatePicker("To", selection: $end, in: start...Date.now, displayedComponents: .date)

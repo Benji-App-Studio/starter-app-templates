@@ -248,11 +248,25 @@ struct BookDetailView: View {
         .accessibilityLabel("\(count) \(title)")
     }
 
-    private var summaryCard: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            Text("Generate a PDF summary of all the data you added for this book.")
+    /// A card's spot illustration beside its one-line explanation.
+    private func artLine(_ art: Artwork, _ text: String) -> some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            Image(art: art)
+                .resizable()
+                .scaledToFit()
+                .frame(width: Theme.Size.cardArt, height: Theme.Size.cardArt)
+                .accessibilityHidden(true)
+            Text(text)
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var summaryCard: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            artLine(.featureSummary, "Generate a PDF summary of all the data you added for this book.")
             if let summaryURL {
                 ShareLink(item: summaryURL) {
                     Label("Share summary", systemImage: "square.and.arrow.up")
@@ -290,9 +304,7 @@ struct BookDetailView: View {
 
     private var shareCard: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            Text("This infographic shows your reading stats for this book.")
-                .font(Theme.Typeface.callout)
-                .foregroundStyle(Theme.ink)
+            artLine(.featureStats, "This infographic shows your reading stats for this book, in three looks to share.")
             Button {
                 showsInfographic = true
             } label: {
