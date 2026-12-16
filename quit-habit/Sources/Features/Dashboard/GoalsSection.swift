@@ -3,9 +3,13 @@ import SwiftUI
 /// "My goals": the next goal, then the nine categories.
 struct GoalsSection: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     let snapshot: ProgressSnapshot
     let hasQuit: Bool
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: 3)
+    /// Three across like the reference; one per row at accessibility sizes so names are never cut.
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: typeSize.isAccessibilitySize ? 1 : 3)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
