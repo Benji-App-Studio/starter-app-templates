@@ -30,7 +30,7 @@ Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, 
 - A soft paywall: "Already purchased?", the hero, a "Free access is on" switch with
   "Due today $0.00", Weekly ("Most popular") and Yearly cards, "Try for free", Other plans
   (Pro and Free side by side), what Pro adds in a card under the plans, Terms, Privacy, Restore
-  and an X. The plans and the button share the first screen. Turning the switch off buys the
+  and an X. At the default text size the plans and the button share the first screen. Turning the switch off buys the
   plans without a trial. After a purchase or restore: "You're all set"
 - No tab bar. Home is a desk with a snapping shelf of journals; everything else opens from it
 - Journals of pages: name, cover image, band colour and page ruling (plain, grid, dots, lined). Free
@@ -92,7 +92,8 @@ Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, 
 - **Type**: New York (serif) bold for titles and the onboarding headlines, SF Pro for everything
   else, monospaced digits for counts. Everything scales with Dynamic Type up to `Theme.typeLimit`
   (accessibility1), set on the root and on every sheet and cover so the shelf, the tool tray and the
-  keypad keep their shape; at accessibility sizes the Home card stacks and New journal shows its icon.
+  keypad keep their shape; at accessibility sizes the Home card stacks, New journal shows its icon and
+  the Home caption drops the last-edit line.
   System alerts ignore that cap, so their messages use short words that never hyphenate at the
   largest size; the closing onboarding slide drops its covers and survey rows wrap.
 - **Art** (`Resources/Assets.xcassets`): made on Sume with `google/nano-banana-2.1` in one
