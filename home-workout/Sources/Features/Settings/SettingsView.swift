@@ -23,7 +23,7 @@ struct SettingsView: View {
         @Bindable var model = model
         NavigationStack {
             Form {
-                Section("Workout") {
+                Section {
                     LabeledContent("Name") {
                         TextField("Name", text: $model.name, prompt: Text("Your name"))
                             .textContentType(.givenName)
@@ -42,6 +42,13 @@ struct SettingsView: View {
                         LabeledContent("Work around", value: model.limitations.isEmpty ? "Nothing" : model.limitations.map(\.title).sorted().joined(separator: ", "))
                     }
                     Toggle("Spoken cues", isOn: $model.voiceCues)
+                    Toggle("Start moves on their own", isOn: $model.autoContinue)
+                } header: {
+                    Text("Workout")
+                } footer: {
+                    Text(model.autoContinue
+                         ? "Rests roll straight into the next move with a 3, 2, 1."
+                         : "Rally waits for you to tap Start before each move, then counts you in.")
                 }
 
                 Section {

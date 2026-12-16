@@ -2,7 +2,8 @@ import Foundation
 
 /// How long each part of a workout lasts.
 struct WorkoutTiming: Hashable {
-    var getReady: Int = 10
+    /// The count-in before the first move; later moves count in from 3.
+    var getReady: Int = 5
     var work: Int
     var rest: Int
     /// Between rounds.

@@ -47,16 +47,21 @@ logo, trainer, face or artwork from the reference is used.
   moves were swapped, Start workout (or Go again), every move with the partner's pose (a tap opens
   its form tip), and a link to the rounds and workout details. Plan progress with Pro, or an upsell
   card on the free tier.
-- **Player** (full screen, `Sources/Features/Player`): the whole screen turns red for work and blue
-  for get ready and rest. Up top the X and the round; then "3 of 12" (or Get ready, Rest), the move
-  name, the partner on a white disc ringed by the phase's progress, a large countdown, and restart,
-  play/pause and skip (a skipped move is not counted). A panel at the bottom shows what is next and
-  an info button for the form tip and swap reason. The X asks before ending. Spoken cues: "get ready,
-  first up", the move name and its form tip, "halfway", the last three seconds, "rest, next", the
-  round change and the finish, in Juno's or Remy's pitch; they can be turned off in Settings. The idle
-  timer stays off and the player pauses when the app leaves the screen. The finish screen shows
-  "Workout complete", a medal, minutes, moves and estimated calories, and the streak with hearts,
-  with confetti.
+- **Player** (full screen, `Sources/Features/Player`): it goes at your pace. It opens holding on
+  the first move (blue, "First up", the name and its form tip) and nothing counts until you tap
+  Start. Start counts you in (5, 4, 3, 2, 1 for the first move, 3, 2, 1 after that) and the screen
+  turns red while the move runs. After each move a rest counts down (Start ends it early), then the
+  player waits on the next move ("Ready? 2 of 12") until you tap Start again. Pause, or a tap on the
+  partner, stops the clock and the voice; Resume counts a move back in from 3. Restart and skip (a
+  skipped move is not counted) sit either side of the main button, which always says what it will
+  do: Start, Resume or Pause. A panel at the bottom shows what is next and an info button for the
+  form tip and swap reason. The X asks before ending. Spoken cues are short: the first move and its
+  tip on opening, the count-in and "go", "halfway" on long moves, the last three seconds, "rest,
+  next" (with the tip in the first round), the round change and the finish, in Juno's or Remy's
+  pitch. Cues can be turned off in Settings, and "Start moves on their own" there brings back a
+  continuous interval timer where rests roll into the next move. The idle timer stays off and the
+  player pauses when the app leaves the screen. The finish screen shows "Workout complete", a medal,
+  minutes moving, moves and estimated calories, and the streak with hearts, with confetti.
 - **Plans**: three four-week plans (Burn, Strength, Everyday Fit), yours first, and all six workouts.
   A workout opens its detail: Start (or Unlock), Partner, Rounds and Voice tiles (Rounds opens a
   sheet of one to three rounds with minutes, two and three locked on the free tier), and the move
@@ -65,7 +70,7 @@ logo, trainer, face or artwork from the reference is used.
   streak and hearts; an info button explains the rule), this month's calendar (done, workout day,
   missed), stats for All time, 30 days or 7 days as four badge tiles (workouts, minutes, active days,
   calories), and the history with swipe to delete. An empty state when there is nothing yet.
-- **Settings**: name, partner, level, limitations and spoken cues; workout days, reminders and
+- **Settings**: name, partner, level, limitations, spoken cues and "Start moves on their own"; workout days, reminders and
   reminder time; Apple Health; theme; subscription (status, See Rally Pro, Restore, Manage); Terms,
   Privacy, Rate, Contact and Version; delete workout history. In debug builds, Development has
   "Quick timers (5 s moves)", "Load sample data" and "Reset app".
@@ -187,7 +192,11 @@ scripts/rebrand.sh             fills in Config/App.xcconfig from the command lin
 ## Checks and notes
 
 - `scripts/check.sh` type-checks the app with zero warnings (RevenueCat files are compiled by Xcode).
-- A full `xcodebuild` for the simulator succeeds; the app was walked end to end on an iPhone
-  simulator in light, dark and the largest Dynamic Type.
+- A full `xcodebuild` for the simulator succeeds. On an iPhone simulator the app was walked through
+  in light mode at the default text size, and every main screen was checked in dark mode at the
+  largest Dynamic Type size. The reworked player was checked in light mode at the default size with
+  quick timers: it holds before the first move, counts in, pauses and resumes, rests, holds again
+  before the next move, skips, and finishes. Not re-checked after the last fixes: the Progress totals
+  tiles at the largest size, light mode at the largest size, and the player in dark mode.
 - Not verifiable on the simulator: hearing the spoken cues on a phone, saving to Apple Health on a
   device, and haptics. They are wired with the system APIs and need a device check before shipping.

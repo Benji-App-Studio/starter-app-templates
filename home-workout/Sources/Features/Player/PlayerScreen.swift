@@ -1,8 +1,10 @@
 import SwiftUI
 
-/// What the player shows while a workout runs, on a full-bleed field: red while you work, blue
-/// while you rest. The count and the move sit on top, the partner stands in a white disc ringed
-/// by the phase's progress, the seconds count down under it, and the next move waits at the bottom.
+/// What the player shows while a workout runs, on a full-bleed field: red while a move is on, blue
+/// while you rest or the player waits for you. The count and the move sit on top, the partner
+/// stands in a white disc ringed by the phase's progress (tap it to pause), the seconds count down
+/// under it, and the next move waits at the bottom. The main button says what it will do: Start,
+/// Resume or Pause.
 struct PlayerScreen: View {
     let player: WorkoutPlayer
     let onEnd: () -> Void
@@ -25,10 +27,10 @@ struct PlayerScreen: View {
                 nextUp(phase)
             }
             .background(field(phase).ignoresSafeArea())
-            .animation(Motion.screen, value: phase.kind == .work)
-            .animation(Motion.quick, value: player.isPaused)
+            .animation(Motion.screen, value: isMoving(phase))
+            .animation(Motion.quick, value: player.status)
             .sensoryFeedback(.impact(weight: .medium), trigger: player.index)
-            .sensoryFeedback(.selection, trigger: player.isPaused)
+            .sensoryFeedback(.selection, trigger: player.status)
             .confirmationDialog("End this workout?", isPresented: $confirmsEnd, titleVisibility: .visible) {
                 if player.movesDone > 0 {
                     Button("End and save \(player.movesDone) moves") { onEnd() }
@@ -44,8 +46,13 @@ struct PlayerScreen: View {
         }
     }
 
+    /// A move is on once it starts counting in, and stays on while paused.
+    private func isMoving(_ phase: WorkoutPhase) -> Bool {
+        phase.kind == .work && player.status != .holding
+    }
+
     private func field(_ phase: WorkoutPhase) -> Color {
-        phase.kind == .work ? Theme.accent : Theme.restField
+        isMoving(phase) ? Theme.accent : Theme.restField
     }
 
     private func topBar(_ phase: WorkoutPhase) -> some View {
@@ -92,6 +99,14 @@ struct PlayerScreen: View {
                     .font(Theme.Typeface.caption.weight(.medium))
                     .foregroundStyle(Theme.onAccentSecondary)
             }
+            // While it waits for you, the form tip is on screen to read before you begin.
+            if player.status == .holding, phase.kind == .work {
+                Text(phase.move.exercise.tip)
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.onAccentSecondary)
+                    .lineLimit(3)
+                    .padding(.top, Theme.Spacing.xxs)
+            }
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, Theme.Spacing.gutter)
@@ -107,7 +122,30 @@ struct PlayerScreen: View {
     /// is left, so it shrinks on small phones and at large text sizes instead of pushing anything off.
     private func stage(_ phase: WorkoutPhase) -> some View {
         let isWork = phase.kind == .work
-        return ZStack {
+        return Button(action: stageTapped) {
+            disc(phase, isWork: isWork)
+        }
+        .buttonStyle(.plain)
+        .aspectRatio(1, contentMode: .fit)
+        .frame(maxWidth: 380, maxHeight: .infinity)
+        .padding(.horizontal, Theme.Spacing.lg)
+        .animation(Motion.step, value: phase.move.exercise)
+        .accessibilityHidden(true)
+    }
+
+    /// Tapping the partner pauses and resumes a move, or starts one that is waiting.
+    private func stageTapped() {
+        switch player.status {
+        case .running, .countingIn:
+            if player.phase?.kind == .work || player.autoContinue { player.pause() }
+        case .paused: player.resume()
+        case .holding: player.startMove()
+        case .finished: break
+        }
+    }
+
+    private func disc(_ phase: WorkoutPhase, isWork: Bool) -> some View {
+        ZStack {
             Circle().stroke(.white.opacity(0.25), lineWidth: 10)
             Circle()
                 .trim(from: 0, to: player.phaseProgress)
@@ -122,55 +160,114 @@ struct PlayerScreen: View {
                 .opacity(isWork ? 1 : 0.6)
                 .id(phase.move.exercise)
                 .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+            if player.isPaused {
+                Image(systemName: "pause.fill")
+                    .font(.system(size: 34, weight: .bold))
+                    .foregroundStyle(Theme.onAccent)
+                    .frame(width: 76, height: 76)
+                    .background(Theme.ink.opacity(0.55), in: .circle)
+                    .transition(.opacity)
+            }
         }
-        .aspectRatio(1, contentMode: .fit)
-        .frame(maxWidth: 380, maxHeight: .infinity)
-        .padding(.horizontal, Theme.Spacing.lg)
-        .animation(Motion.step, value: phase.move.exercise)
-        .accessibilityHidden(true)
+        .contentShape(.circle)
+    }
+
+    /// The count-in while it runs, otherwise the seconds left in the phase.
+    private var shownSeconds: Int {
+        player.status == .countingIn ? player.countIn : player.secondsLeft
     }
 
     private var countdown: some View {
-        Text("\(player.secondsLeft)")
+        Text("\(shownSeconds)")
             .font(Theme.Typeface.timer)
             .monospacedDigit()
             .foregroundStyle(Theme.onAccent)
             .contentTransition(.numericText(countsDown: true))
-            .animation(Motion.tick, value: player.secondsLeft)
+            .animation(Motion.tick, value: shownSeconds)
+            .opacity(player.isPaused || player.status == .holding ? 0.55 : 1)
             .dynamicTypeSize(...Theme.denseTypeLimit)
-            .accessibilityLabel(player.isPaused ? "Paused, \(secondsLabel)" : secondsLabel)
+            .accessibilityLabel(countdownLabel)
             .accessibilityAddTraits(.updatesFrequently)
-            // A light tap on each of the last three seconds, so the change is felt without looking.
-            .sensoryFeedback(.impact(weight: .light, intensity: 0.6), trigger: player.secondsLeft) { _, new in
-                !player.isPaused && (1...3).contains(new)
+            // A light tap on each of the last three seconds and on the count-in, so the change is
+            // felt without looking.
+            .sensoryFeedback(.impact(weight: .light, intensity: 0.6), trigger: shownSeconds) { _, new in
+                (player.status == .running || player.status == .countingIn) && (1...3).contains(new)
             }
     }
 
-    private var secondsLabel: String {
-        player.secondsLeft == 1 ? "1 second left" : "\(player.secondsLeft) seconds left"
+    private var countdownLabel: String {
+        let seconds = player.secondsLeft == 1 ? "1 second" : "\(player.secondsLeft) seconds"
+        switch player.status {
+        case .countingIn: return "Starting in \(player.countIn)"
+        case .holding: return "\(seconds), waiting for you to start"
+        case .paused: return "Paused, \(seconds) left"
+        default: return "\(seconds) left"
+        }
+    }
+
+    /// What the main button does right now.
+    private enum MainAction { case start, resume, pause }
+
+    private var mainAction: MainAction {
+        guard let phase = player.phase else { return .pause }
+        switch player.status {
+        case .holding: return .start
+        case .paused: return .resume
+        case .running where phase.kind != .work && !player.autoContinue: return .start
+        default: return .pause
+        }
     }
 
     private var controls: some View {
         HStack {
             roundButton("arrow.counterclockwise", label: "Start this part again", action: player.restartPhase)
+                .disabled(player.status == .holding && player.phase?.kind == .work)
+                .opacity(player.status == .holding && player.phase?.kind == .work ? 0.4 : 1)
             Spacer()
-            Button {
-                player.isPaused ? player.resume() : player.pause()
-            } label: {
-                Image(systemName: player.isPaused ? "play.fill" : "pause.fill")
-                    .font(.system(size: 28, weight: .bold))
-                    .foregroundStyle(field(player.phase ?? player.phases[0]))
-                    .contentTransition(.symbolEffect(.replace))
-                    .frame(width: 76, height: 76)
-                    .background(.white, in: .circle)
-            }
-            .buttonStyle(PressStyle())
-            .accessibilityLabel(player.isPaused ? "Resume" : "Pause")
+            mainButton
             Spacer()
             roundButton("forward.end.fill", label: "Skip", action: player.skip)
                 .accessibilityHint("Moves to the next part of the workout")
         }
         .padding(.horizontal, Theme.Spacing.section + Theme.Spacing.xs)
+    }
+
+    @ViewBuilder private var mainButton: some View {
+        let tint = field(player.phase ?? player.phases[0])
+        switch mainAction {
+        case .pause:
+            Button {
+                player.pause()
+            } label: {
+                Image(systemName: "pause.fill")
+                    .font(.system(size: 28, weight: .bold))
+                    .foregroundStyle(tint)
+                    .frame(width: 76, height: 76)
+                    .background(.white, in: .circle)
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityLabel("Pause")
+        case .start, .resume:
+            let isStart = mainAction == .start
+            Button {
+                if isStart { player.startMove() } else { player.resume() }
+            } label: {
+                Label(isStart ? "Start" : "Resume", systemImage: "play.fill")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(tint)
+                    .padding(.horizontal, Theme.Spacing.xl)
+                    .frame(height: 64)
+                    .background(.white, in: .capsule)
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityLabel(isStart ? "Start \(startTitle)" : "Resume")
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        }
+    }
+
+    /// The move the Start button begins: the one on screen, or the one a rest leads to.
+    private var startTitle: String {
+        player.phase?.move.exercise.title ?? "the next move"
     }
 
     private func roundButton(_ symbol: String, label: String, action: @escaping () -> Void) -> some View {
@@ -235,9 +332,14 @@ struct PlayerScreen: View {
     }
 
     private func eyebrow(_ phase: WorkoutPhase) -> String {
-        if player.isPaused { return "Paused" }
+        switch player.status {
+        case .paused: return "Paused"
+        case .countingIn: return "Get ready"
+        case .holding where phase.kind == .work:
+            return player.movesDone == 0 && player.isFirstMove ? "First up" : "Ready? \(player.workNumber) of \(player.totalWorkPhases)"
+        default: break
+        }
         switch phase.kind {
-        case .getReady: return "Get ready"
         case .work: return "\(player.workNumber) of \(player.totalWorkPhases)"
         case .rest: return "Rest. Up next"
         case .roundRest: return "Round break. Up next"
