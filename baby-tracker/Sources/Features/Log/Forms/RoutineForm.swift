@@ -1,12 +1,12 @@
 import SwiftUI
 
-/// A routine for the baby or the parent: what it was, when, and notes.
+/// A routine for the baby or the parent: what it was and when.
 struct RoutineForm<Value: Choice>: View {
     @Bindable var draft: LogDraft
     let options: [Value]
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
+        FormGroup {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: Theme.Spacing.md) {
                 ForEach(options) { option in
                     ChoiceCircle(title: option.title, icon: option.icon, usesSymbol: option.usesSymbol,
@@ -15,8 +15,9 @@ struct RoutineForm<Value: Choice>: View {
                     }
                 }
             }
+            .ledgerSection(vertical: Theme.Spacing.lg)
             .sensoryFeedback(.selection, trigger: draft.subtype)
-            FormGroup { DateRow(label: "Time", date: $draft.start) }
+            LogDateRow(label: "Time", date: $draft.start)
         }
     }
 }

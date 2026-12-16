@@ -5,10 +5,10 @@ enum FoodTexture: String, Choice {
     var title: String { self == .puree ? "Purée" : rawValue.capitalized }
     var icon: String {
         switch self {
-        case .raw: "leaf"
-        case .puree: "drop"
-        case .steamed: "cloud"
-        case .boiled: "flame"
+        case .raw: "texture-raw"
+        case .puree: "texture-puree"
+        case .steamed: "texture-steamed"
+        case .boiled: "texture-boiled"
         }
     }
 }

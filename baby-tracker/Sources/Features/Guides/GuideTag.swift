@@ -1,21 +1,23 @@
 import SwiftUI
 
+/// The category as a small tinted label, with the reading time beside it when there is room.
 struct GuideTag: View {
     let category: GuideCategory
-    let minutes: Int
+    var minutes: Int?
 
     var body: some View {
         HStack(spacing: Theme.Spacing.xs) {
-            Text(category.title.uppercased())
-                .font(Theme.Typeface.micro.weight(.bold))
-                .kerning(0.6)
-                .foregroundStyle(Theme.accent)
-                .padding(.horizontal, Theme.Spacing.xs)
-                .padding(.vertical, 2)
-                .background(Theme.accent.opacity(0.12), in: .capsule)
-            Text("\(minutes) min read")
-                .font(Theme.Typeface.micro)
-                .foregroundStyle(Theme.muted)
+            Text(category.title)
+                .font(Theme.Typeface.caption.weight(.medium))
+                .foregroundStyle(Theme.ink)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 3)
+                .background(category.tint, in: .rect(cornerRadius: 4))
+            if let minutes {
+                Text("\(minutes) min read")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.muted)
+            }
         }
     }
 }

@@ -1,18 +1,22 @@
 import SwiftUI
 
+/// Two answers that also move on: the filled one for a baby who is here, the outlined one for a baby on the way.
 struct ArrivalStep: View {
     let draft: OnboardingDraft
     let next: () -> Void
 
     var body: some View {
-        QuestionLayout(title: "Is your baby here yet?",
-                       subtitle: "We'll ask for a birthdate or a due date to match.",
-                       isEnabled: draft.isBorn != nil, action: next) {
-            AnswerCard(title: "Baby is here", detail: "Start logging feeds, sleep and diapers today.",
-                       icon: "icon-baby", isOn: draft.isBorn == true) { draft.setArrival(true) }
-            AnswerCard(title: "On the way", detail: "Get set up now and start when they arrive.",
-                       icon: "icon-firsts", isOn: draft.isBorn == false) { draft.setArrival(false) }
+        QuestionLayout(title: "Let's get started. Is your baby here yet?") {
+            VStack(spacing: Theme.Spacing.md) {
+                PrimaryButton(title: "My baby is here") { answer(true) }
+                SecondaryButton(title: "We're expecting") { answer(false) }
+            }
         }
         .sensoryFeedback(.selection, trigger: draft.isBorn)
+    }
+
+    private func answer(_ born: Bool) {
+        draft.setArrival(born)
+        next()
     }
 }

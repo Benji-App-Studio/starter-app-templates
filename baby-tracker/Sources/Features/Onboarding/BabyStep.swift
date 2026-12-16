@@ -7,28 +7,44 @@ struct BabyStep: View {
 
     var body: some View {
         QuestionLayout(title: "Tell us about your baby",
-                       subtitle: draft.isBorn == false ? "Add a name you love, even if it's a nickname for now." : nil,
-                       isEnabled: draft.babiesValid, action: next) {
-            ForEach(draft.babies) { baby in
-                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    if draft.babies.count > 1 {
-                        HStack {
-                            SectionLabel(text: baby.trimmedName.isEmpty ? "Baby" : baby.trimmedName)
-                            Button("Remove", systemImage: "minus.circle", role: .destructive) {
-                                draft.babies.removeAll { $0.id == baby.id }
+                       subtitle: draft.isBorn == false
+                           ? "A nickname is fine for now. You can always update this later."
+                           : "You can always update this later.") {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                ForEach(draft.babies) { baby in
+                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                        if draft.babies.count > 1 {
+                            HStack {
+                                Text(baby.trimmedName.isEmpty ? "Baby" : baby.trimmedName)
+                                    .font(Theme.Typeface.cardTitle)
+                                    .foregroundStyle(Theme.ink)
+                                    .accessibilityAddTraits(.isHeader)
+                                Spacer()
+                                Button("Remove", systemImage: "minus.circle", role: .destructive) {
+                                    draft.babies.removeAll { $0.id == baby.id }
+                                }
+                                .labelStyle(.iconOnly)
+                                .font(.title3)
+                                .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
                             }
-                            .labelStyle(.iconOnly)
-                            .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
                         }
+                        BabyFormFields(form: $draft.babies[id: baby.id, fallback: baby], showsArrival: false)
                     }
-                    BabyFormFields(form: $draft.babies[id: baby.id, fallback: baby], showsArrival: false)
+                    .transition(Motion.rowTransition(reduceMotion: reduceMotion))
                 }
-                .transition(Motion.rowTransition(reduceMotion: reduceMotion))
             }
-            Button("Add Another Baby", systemImage: "plus.circle") { draft.addBaby() }
-                .font(Theme.Typeface.headline)
-                .foregroundStyle(Theme.accent)
-                .frame(minHeight: Theme.Size.minTap)
+            Button { draft.addBaby() } label: {
+                Text("More than one? \(Text("Add Another Baby").fontWeight(.medium).foregroundStyle(Theme.accent))")
+                    .foregroundStyle(Theme.ink)
+                    .font(Theme.Typeface.callout)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.minTap)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Add another baby")
+            .padding(.top, Theme.Spacing.xl)
+            NextButton(isEnabled: draft.babiesValid, action: next)
         }
         .animation(Motion.card, value: draft.babies.count)
         .sensoryFeedback(.impact(weight: .light), trigger: draft.babies.count)

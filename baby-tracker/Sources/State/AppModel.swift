@@ -5,6 +5,8 @@ import SwiftUI
 /// Logged data never goes here; it lives in SwiftData.
 @Observable
 final class AppModel {
+    /// The selected tab, so any screen can send people to another one (History's "Start tracking").
+    var tab: AppTab = .activity
     enum Stage: Hashable {
         case onboarding, app
     }

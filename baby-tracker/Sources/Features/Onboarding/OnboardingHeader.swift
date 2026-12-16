@@ -1,31 +1,30 @@
 import SwiftUI
 
-/// Back chevron and a thin progress bar across the top of each question.
+extension EnvironmentValues {
+    /// Set by `OnboardingView` on question steps; `QuestionLayout` shows a back chevron when present.
+    @Entry var onboardingBack: (() -> Void)? = nil
+}
+
+/// The opaque strip across the top of an onboarding screen: it runs up under the status bar so content
+/// scrolling beneath never shows through, and holds the thin back chevron on question steps.
 struct OnboardingHeader: View {
-    let progress: Double
-    let back: () -> Void
+    var back: (() -> Void)?
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
-            Button("Back", systemImage: "chevron.left", action: back)
-                .labelStyle(.iconOnly)
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(Theme.ink)
-                .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
-            GeometryReader { proxy in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.raised)
-                    Capsule().fill(Theme.accent).frame(width: proxy.size.width * progress)
-                }
+        HStack {
+            if let back {
+                Button("Back", systemImage: "chevron.left", action: back)
+                    .labelStyle(.iconOnly)
+                    .font(.title2.weight(.regular))
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
+                    .contentShape(.rect)
             }
-            .frame(height: 6)
-            .animation(Motion.fill, value: progress)
-            .accessibilityElement()
-            .accessibilityLabel("Progress")
-            .accessibilityValue(Text(progress, format: .percent.precision(.fractionLength(0))))
-            Color.clear.frame(width: Theme.Size.minTap, height: 1)
+            Spacer(minLength: 0)
         }
+        .frame(minHeight: back == nil ? Theme.Spacing.xs : Theme.Size.minTap)
         .padding(.horizontal, Theme.Spacing.xs)
-        .padding(.top, Theme.Spacing.xs)
+        .frame(maxWidth: .infinity)
+        .background(Theme.background.ignoresSafeArea(edges: .top))
     }
 }

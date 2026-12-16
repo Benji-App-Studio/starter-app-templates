@@ -12,10 +12,10 @@ enum FoodAmount: String, Choice {
     }
     var icon: String {
         switch self {
-        case .all: "circle.fill"
-        case .some: "circle.lefthalf.filled"
-        case .little: "circle.bottomhalf.filled"
-        case .none: "circle"
+        case .all: "amount-all"
+        case .some: "amount-some"
+        case .little: "amount-little"
+        case .none: "amount-none"
         }
     }
 }

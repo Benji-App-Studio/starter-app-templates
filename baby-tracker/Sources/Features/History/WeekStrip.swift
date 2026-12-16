@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Seven days with arrows to move by a week. The chosen day is a filled teal circle; days with entries get a dot.
+/// Seven day columns under the month, edge to edge. The chosen day is a filled teal column, today is
+/// outlined, and days with entries get a dot. Swipe or use the arrows to move by a week.
 struct WeekStrip: View {
     @Binding var selection: Date
     let marked: Set<Date>
@@ -13,61 +14,77 @@ struct WeekStrip: View {
 
     var body: some View {
         let week = Self.week(containing: selection)
-        VStack(spacing: Theme.Spacing.sm) {
-            HStack {
+        let isLatestWeek = week.last.map { $0 >= Calendar.current.startOfDay(for: .now) } ?? true
+        VStack(spacing: 0) {
+            HStack(spacing: 0) {
+                Text(selection.formatted(.dateTime.month(.wide).year()))
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
+                    .contentTransition(.opacity)
+                Spacer()
                 Button("Previous week", systemImage: "chevron.left") { shift(-7) }
                     .labelStyle(.iconOnly)
                     .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
-                Spacer()
-                Text(selection.formatted(.dateTime.month(.wide).year()))
-                    .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
-                Spacer()
                 Button("Next week", systemImage: "chevron.right") { shift(7) }
                     .labelStyle(.iconOnly)
                     .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
-                    .disabled(week.last.map { $0 >= Calendar.current.startOfDay(for: .now) } ?? true)
+                    .disabled(isLatestWeek)
             }
+            .font(.footnote.weight(.semibold))
             .foregroundStyle(Theme.ink)
+            .padding(.leading, Theme.Spacing.gutter)
+            .padding(.trailing, Theme.Spacing.xs)
+
             HStack(spacing: 0) {
+                Color.clear.frame(width: WeekGrid.labelWidth)
                 ForEach(week, id: \.self) { day in
-                    let isOn = Calendar.current.isDate(day, inSameDayAs: selection)
-                    let isFuture = day > .now
-                    Button {
-                        selection = day
-                    } label: {
-                        VStack(spacing: Theme.Spacing.xxs) {
-                            Text(day.formatted(.dateTime.weekday(.narrow)))
-                                .font(Theme.Typeface.micro)
-                                .foregroundStyle(Theme.secondary)
-                            Text(day.formatted(.dateTime.day()))
-                                .font(Theme.Typeface.headline.monospacedDigit())
-                                .foregroundStyle(isOn ? Theme.onAccent : Theme.ink)
-                                .frame(width: 38, height: 38)
-                                .background(isOn ? Theme.accent : .clear, in: .circle)
-                                .overlay {
-                                    if Calendar.current.isDateInToday(day) && !isOn {
-                                        Circle().strokeBorder(Theme.accent, lineWidth: 1.5)
-                                    }
-                                }
-                            Circle()
-                                .fill(marked.contains(day) ? Theme.apricot : .clear)
-                                .frame(width: 5, height: 5)
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 70)
-                        .contentShape(.rect)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(isFuture)
-                    .opacity(isFuture ? 0.35 : 1)
-                    .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
-                    .accessibilityAddTraits(isOn ? .isSelected : [])
+                    dayButton(day)
                 }
             }
             .animation(Motion.quick, value: selection)
+            .gesture(
+                DragGesture(minimumDistance: 30).onEnded { value in
+                    if value.translation.width > 60 { shift(-7) }
+                    if value.translation.width < -60, !isLatestWeek { shift(7) }
+                }
+            )
         }
-        .padding(.vertical, Theme.Spacing.xs)
-        .cardSurface()
+        .background(Theme.surface)
+        .overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
+    }
+
+    private func dayButton(_ day: Date) -> some View {
+        let calendar = Calendar.current
+        let isOn = calendar.isDate(day, inSameDayAs: selection)
+        let isToday = calendar.isDateInToday(day)
+        let isFuture = day > .now
+        return Button {
+            selection = day
+        } label: {
+            VStack(spacing: Theme.Spacing.xs) {
+                Text(day.formatted(.dateTime.weekday(.short)))
+                    .font(Theme.Typeface.micro.weight(.semibold))
+                Text(day.formatted(.dateTime.day()))
+                    .font(Theme.Typeface.headline.weight(.regular).monospacedDigit())
+                Circle()
+                    .fill(marked.contains(day) ? (isOn ? Theme.onAccent : Theme.apricot) : .clear)
+                    .frame(width: 5, height: 5)
+            }
+            .foregroundStyle(isOn ? Theme.onAccent : Theme.ink)
+            .frame(maxWidth: .infinity, minHeight: 72)
+            .background(isOn ? Theme.accent : .clear)
+            .overlay {
+                if isToday && !isOn {
+                    Rectangle().strokeBorder(Theme.accent, lineWidth: 1.5)
+                }
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .disabled(isFuture)
+        .opacity(isFuture ? 0.35 : 1)
+        .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
+        .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 
     private func shift(_ days: Int) {

@@ -8,19 +8,29 @@ struct NotificationsStep: View {
     @State private var isAsking = false
 
     var body: some View {
-        QuestionLayout(title: "Forgot a timer was running?",
-                       subtitle: "We'll nudge you when a feed or sleep timer has been going a while, and for the reminders you set. Notifications are created on this iPhone.",
-                       buttonTitle: "Turn On Notifications", isEnabled: !isAsking, action: ask) {
+        QuestionLayout(title: "Forgot a timer was running? Turn on notifications and we'll remind you.") {
+            VStack(spacing: Theme.Spacing.md) {
+                PrimaryButton(title: "Enable Notifications", isLoading: isAsking, action: ask)
+                Button("Not Now", action: next)
+                    .font(Theme.Typeface.callout.weight(.medium))
+                    .foregroundStyle(Theme.ink)
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.minTap)
+                    .contentShape(.rect)
+                    .disabled(isAsking)
+            }
             VStack(spacing: Theme.Spacing.sm) {
                 NotificationPreview(title: "Breastfeeding timer is still running",
                                     detail: "\(babyName.isEmpty ? "Your baby" : babyName)'s feed started 45 minutes ago. Tap to stop or adjust it.")
                 NotificationPreview(title: "Next feed around 2:30 PM",
                                     detail: "It's been about 3 hours since the last bottle.")
+                Text("Notifications are created on this iPhone.")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
+                    .frame(maxWidth: .infinity)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, Theme.Spacing.xs)
             }
-            Button("Not Now", action: next)
-                .font(Theme.Typeface.headline)
-                .foregroundStyle(Theme.secondary)
-                .frame(maxWidth: .infinity, minHeight: Theme.Size.minTap)
+            .padding(.top, Theme.Spacing.section)
         }
     }
 

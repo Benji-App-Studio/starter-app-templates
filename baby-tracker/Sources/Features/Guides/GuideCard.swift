@@ -1,34 +1,38 @@
 import SwiftUI
 
-/// An article card: illustration, category tag, title, summary and reading time.
+/// An article in the list: a big rounded illustration, the serif title, a three-line excerpt and its tag.
 struct GuideCard: View {
     let guide: Guide
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Image(guide.art)
-                .resizable()
-                .scaledToFill()
-                .frame(height: 170)
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            Color.clear
+                .frame(height: 220)
                 .frame(maxWidth: .infinity)
-                .clipped()
-                .contentShape(.rect)
+                .overlay {
+                    Image(guide.art)
+                        .resizable()
+                        .scaledToFill()
+                }
+                .clipShape(.rect(cornerRadius: 10))
+                .contentShape(.rect(cornerRadius: 10))
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                GuideTag(category: guide.category, minutes: guide.minutes)
-                Text(guide.title)
-                    .font(Theme.Typeface.cardTitle)
-                    .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.leading)
-                Text(guide.summary)
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.secondary)
-                    .multilineTextAlignment(.leading)
-            }
-            .padding(Theme.Spacing.md)
+                .padding(.bottom, Theme.Spacing.xxs)
+            Text(guide.title)
+                .font(Theme.Typeface.title)
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.leading)
+            Text(guide.excerpt)
+                .font(Theme.Typeface.callout)
+                .foregroundStyle(Theme.ink.opacity(0.8))
+                .lineSpacing(3)
+                .lineLimit(3)
+                .multilineTextAlignment(.leading)
+            GuideTag(category: guide.category, minutes: guide.minutes)
+                .padding(.top, Theme.Spacing.xxs)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .cardSurface()
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
     }
 }

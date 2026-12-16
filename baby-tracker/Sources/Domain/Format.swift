@@ -2,13 +2,13 @@ import Foundation
 
 /// Every duration, time and amount string in the app comes from here, so they read the same everywhere.
 enum Format {
-    /// "9m 23s", "1h 4m", "45s".
+    /// "9m 23s", "1h 4m", "45s". Under a minute it always shows seconds, so a 3-second nap reads "3s", not "0m".
     static func duration(_ seconds: TimeInterval, showSeconds: Bool = true) -> String {
         let total = max(0, Int(seconds))
         let h = total / 3600, m = (total % 3600) / 60, s = total % 60
         if h > 0 { return m > 0 ? "\(h)h \(m)m" : "\(h)h" }
         if m > 0 { return showSeconds && s > 0 ? "\(m)m \(s)s" : "\(m)m" }
-        return showSeconds ? "\(s)s" : "0m"
+        return showSeconds || s > 0 ? "\(s)s" : "0m"
     }
 
     /// "09:23" or "1:04:09" for running timers.

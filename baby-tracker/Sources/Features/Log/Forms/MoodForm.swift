@@ -1,25 +1,31 @@
 import SwiftUI
 
-/// How the parent feels: eight faces and how strongly.
+/// How the parent feels: time, eight faces and, if they like, how strongly.
 struct MoodForm: View {
     @Bindable var draft: LogDraft
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: Theme.Spacing.md) {
-                ForEach(Mood.allCases) { mood in
-                    ChoiceCircle(title: mood.title, icon: mood.icon, usesSymbol: false, isOn: draft.subtype == mood.rawValue, size: 62) {
-                        draft.subtype = draft.subtype == mood.rawValue ? nil : mood.rawValue
-                    }
-                }
+        FormGroup {
+            LogDateRow(label: "Time", date: $draft.start)
+            VStack(spacing: Theme.Spacing.md) {
+                faces(Array(Mood.allCases.prefix(5)))
+                faces(Array(Mood.allCases.dropFirst(5)))
             }
+            .ledgerSection(vertical: Theme.Spacing.lg)
             .sensoryFeedback(.selection, trigger: draft.subtype)
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                SectionLabel(text: "Intensity")
-                SegmentedPicker(options: Intensity.allCases.map { ($0.rawValue, $0.title) }, selection: $draft.intensity[default: Intensity.mild.rawValue])
-            }
-            FormGroup { DateRow(label: "Time", date: $draft.start) }
+            IntensityChoice(selection: $draft.intensity)
+                .ledgerSection(vertical: Theme.Spacing.lg)
         }
-        .onAppear { if draft.intensity == nil { draft.intensity = Intensity.mild.rawValue } }
+    }
+
+    private func faces(_ moods: [Mood]) -> some View {
+        HStack(alignment: .top, spacing: 0) {
+            ForEach(moods) { mood in
+                ChoiceCircle(title: mood.title, icon: mood.icon, usesSymbol: false, isOn: draft.subtype == mood.rawValue, size: 54) {
+                    draft.subtype = draft.subtype == mood.rawValue ? nil : mood.rawValue
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
     }
 }

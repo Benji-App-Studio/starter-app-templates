@@ -7,6 +7,7 @@ struct TemperatureRow: View {
     private var usesFahrenheit: Bool { Locale.current.measurementSystem == .us }
 
     var body: some View {
-        NumberRow(label: "Temperature", unit: usesFahrenheit ? "°F" : "°C", value: $celsius[converting: usesFahrenheit])
+        InlineNumberRow(label: "Temperature", unit: usesFahrenheit ? "°F" : "°C",
+                        value: $celsius[converting: usesFahrenheit], fractionDigits: 1)
     }
 }

@@ -1,14 +1,17 @@
 import SwiftData
 import SwiftUI
 
-/// Recurring and one-time reminders for the selected baby, each with an on/off switch.
+/// The selected baby's reminders, each with an on/off switch, then the two ways to add one:
+/// recurring (feed, nap, pump, custom) and one-time.
 struct RemindersView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.modelContext) private var context
+    @Environment(\.openURL) private var openURL
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(sort: \Baby.createdAt) private var babies: [Baby]
     @Query(sort: \Reminder.createdAt) private var reminders: [Reminder]
     @State private var editing: ReminderRoute?
     @State private var choosesType = false
+    @State private var chosen: ReminderRoute?
     @State private var permission: Bool?
 
     private var profileID: UUID {
@@ -19,44 +22,57 @@ struct RemindersView: View {
         babies.first { $0.id == profileID }?.name ?? "your baby"
     }
 
+    /// Recurring first, then one-time, each in the order they were made.
+    private var listed: [Reminder] {
+        let mine = reminders.filter { $0.profileID == profileID }
+        return mine.filter(\.isRecurring) + mine.filter { !$0.isRecurring }
+    }
+
     var body: some View {
-        List {
-            if permission == false {
-                Section {
-                    Label("Notifications are off for Nestling. Turn them on in Settings so reminders can reach you.", systemImage: "bell.slash")
-                        .font(Theme.Typeface.callout)
-                    Button("Open Settings") {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+        ScrollView {
+            VStack(spacing: 0) {
+                if permission == false {
+                    notificationsOff
+                        .padding(.top, Theme.Spacing.md)
+                        .padding(.bottom, Theme.Spacing.lg)
+                }
+                if !listed.isEmpty {
+                    FormGroup {
+                        ForEach(listed) { reminder in
+                            ReminderRow(reminder: reminder, babyName: babyName) { editing = .edit(reminder) }
+                                .transition(Motion.rowTransition(reduceMotion: reduceMotion))
+                        }
                     }
+                    Text("Add a new reminder")
+                        .font(Theme.Typeface.rowLabel)
+                        .foregroundStyle(Theme.ink)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, Theme.Spacing.xl)
+                        .padding(.bottom, Theme.Spacing.md)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                FormGroup {
+                    ReminderAddRow(title: "Recurring reminder", symbol: "icon-recurring") { choosesType = true }
+                    ReminderAddRow(title: "One-time reminder", symbol: "icon-hourglass") { editing = .new(.custom, recurring: false) }
                 }
             }
-            Section {
-                ForEach(reminders.filter { $0.isRecurring && $0.profileID == profileID }) { reminder in
-                    ReminderRow(reminder: reminder, babyName: babyName) { editing = .edit(reminder) }
-                }
-                .onDelete { delete($0, recurring: true) }
-                Button("Add", systemImage: "plus") { choosesType = true }
-            } header: {
-                Text("Recurring Reminder")
-            }
-            Section {
-                ForEach(reminders.filter { !$0.isRecurring && $0.profileID == profileID }) { reminder in
-                    ReminderRow(reminder: reminder, babyName: babyName) { editing = .edit(reminder) }
-                }
-                .onDelete { delete($0, recurring: false) }
-                Button("Add", systemImage: "plus") { editing = .new(.custom, recurring: false) }
-            } header: {
-                Text("One-time Reminder")
-            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.bottom, Theme.Spacing.section)
+            .environment(\.formBleeds, true)
+            .animation(Motion.card, value: listed.map(\.id))
         }
-        .scrollContentBackground(.hidden)
         .background(Theme.background)
         .navigationTitle("Reminders")
-        .confirmationDialog("New recurring reminder", isPresented: $choosesType, titleVisibility: .visible) {
-            ForEach(ReminderType.allCases) { type in
-                Button(type.title) { editing = .new(type, recurring: true) }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.visible, for: .navigationBar)
+        .sheet(isPresented: $choosesType, onDismiss: {
+            // The editor opens once the type sheet has gone, so the two presentations never overlap.
+            if let chosen {
+                editing = chosen
+                self.chosen = nil
             }
-            Button("Cancel", role: .cancel) {}
+        }) {
+            ReminderTypeSheet { chosen = .new($0, recurring: true) }
         }
         .sheet(item: $editing) { route in
             ReminderEditor(route: route, profileID: profileID, babyName: babyName)
@@ -67,10 +83,25 @@ struct RemindersView: View {
         }
     }
 
-    private func delete(_ offsets: IndexSet, recurring: Bool) {
-        let list = reminders.filter { $0.isRecurring == recurring && $0.profileID == profileID }
-        for index in offsets { context.delete(list[index]) }
-        try? context.save()
-        Task { await ReminderScheduler.reschedule(context: context) }
+    private var notificationsOff: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            Label {
+                Text("Notifications are off for \(AppConfig.name). Turn them on in Settings so reminders can reach you.")
+            } icon: {
+                Image(systemName: "bell.slash")
+            }
+            .font(Theme.Typeface.callout)
+            .foregroundStyle(Theme.ink)
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            }
+            .font(Theme.Typeface.callout.weight(.medium))
+            .foregroundStyle(Theme.accent)
+            .frame(minHeight: Theme.Size.minTap)
+        }
+        .padding(.horizontal, Theme.Spacing.md)
+        .padding(.top, Theme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.field))
     }
 }

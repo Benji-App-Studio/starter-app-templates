@@ -1,46 +1,37 @@
 import SwiftUI
 
-/// The parent's meal: which meal, when, and what was eaten.
+/// The parent's meal: which meal, when, and what was eaten (typed in on a pushed list).
 struct NutritionForm: View {
     @Bindable var draft: LogDraft
-    @State private var newFood = ""
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var picking = false
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            ChoiceRow<Meal>(selection: $draft.subtype, size: 58)
-            FormGroup {
-                DateRow(label: "Time", date: $draft.start)
-                FormRow(label: "Food") {
-                    TextField("Rice, salad…", text: $newFood)
-                        .multilineTextAlignment(.trailing)
-                        .submitLabel(.done)
-                        .onSubmit(add)
-                    Button("Add", action: add)
-                        .font(.headline)
-                        .disabled(newFood.trimmingCharacters(in: .whitespaces).isEmpty)
+        FormGroup {
+            ChoiceRow<Meal>(selection: $draft.subtype, size: 52)
+                .ledgerSection(vertical: Theme.Spacing.lg)
+            LogDateRow(label: "Start Time", date: $draft.start)
+            ValueRow(label: "Food", value: draft.foods.isEmpty ? nil : "Edit") { picking = true }
+            ForEach(draft.foods) { food in
+                RemovableRow(title: food.name) {
+                    draft.foods.removeAll { $0.name == food.name }
                 }
-            }
-            if !draft.foods.isEmpty {
-                FlowLayout {
-                    ForEach(draft.foods) { food in
-                        Chip(title: food.name, isOn: true) {
-                            withAnimation(Motion.quick) { draft.foods.removeAll { $0.name == food.name } }
-                        }
-                        .accessibilityHint("Removes it")
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
         }
         .animation(Motion.card, value: draft.foods)
+        .navigationDestination(isPresented: $picking) {
+            PickList(title: draft.kind.title, tint: draft.kind.tint, addPrompt: "Add Food", section: "Foods",
+                     items: [], selection: foodNames)
+        }
     }
 
-    private func add() {
-        let name = newFood.trimmingCharacters(in: .whitespaces)
-        guard !name.isEmpty, !draft.foods.contains(where: { $0.name == name }) else { return }
-        draft.foods.append(FoodLog(name: name, category: "Food"))
-        newFood = ""
+    private var foodNames: Binding<[String]> {
+        Binding {
+            draft.foods.map(\.name)
+        } set: { names in
+            draft.foods.removeAll { !names.contains($0.name) }
+            for name in names where !draft.foods.contains(where: { $0.name == name }) {
+                draft.foods.append(FoodLog(name: name, category: "Food"))
+            }
+        }
     }
 }

@@ -1,15 +1,18 @@
 import SwiftData
 import SwiftUI
 
-/// The dashboard: trial banner, profile switcher, one card per tracked activity, and Edit Activities.
+/// The dashboard: the trial strip pinned on top, the profile header, one card per tracked activity,
+/// and Edit Activities.
 struct ActivityView: View {
+    /// Switches the app to History, for entries older than a card lists.
+    var openHistory: (() -> Void)?
     @Environment(AppModel.self) private var model
     @Query(sort: \Baby.createdAt) private var babies: [Baby]
     @Query(sort: \LogEntry.start, order: .reverse) private var entries: [LogEntry]
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var route: LogRoute?
-    @State private var choosing: CardKind?
     @State private var editsActivities = false
+    @State private var showsSummary = false
     @State private var showsPlans = false
     @State private var addsChild = false
     @State private var path: [ActivityDestination] = []
@@ -20,12 +23,17 @@ struct ActivityView: View {
 
     private var cards: [CardKind] { model.visibleCards(parent: profile.isParent) }
 
+    private var profileName: String {
+        switch profile {
+        case .baby(let baby): baby.name
+        case .parent: model.parentName
+        }
+    }
+
     var body: some View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(spacing: Theme.Spacing.md) {
-                    TrialBanner { path.append(.trial) }
-                        .animation(Motion.card, value: model.trialStartedAt)
                     if hasNoProfile {
                         noProfile
                     } else {
@@ -38,6 +46,9 @@ struct ActivityView: View {
                 .animation(Motion.step, value: profile.id)
             }
             .background(Theme.background)
+            // The trial strip stays pinned while cards scroll, and the oat (or apricot) fill runs up behind
+            // the status bar so nothing scrolls visibly under the Dynamic Island.
+            .safeAreaInset(edge: .top, spacing: 0) { topBar }
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: ActivityDestination.self) { destination in
                 switch destination {
@@ -53,18 +64,27 @@ struct ActivityView: View {
             LogSheet(draft: route.draft)
         }
         .sheet(isPresented: $editsActivities) {
-            EditActivitiesSheet(parent: profile.isParent)
+            EditActivitiesSheet(parent: profile.isParent, profileName: profileName)
         }
+        .sheet(isPresented: $showsSummary) { SummarySheet(profileID: profile.id) }
         .sheet(isPresented: $showsPlans) { PlansView() }
         .sheet(isPresented: $addsChild) { ChildEditor(baby: nil) }
-        .confirmationDialog(choosing?.title ?? "", isPresented: choosingBinding, titleVisibility: .visible) {
-            ForEach(chooserKinds) { kind in
-                Button(kind.title) { route = .new(kind, profile.id) }
-            }
-            Button("Cancel", role: .cancel) {}
-        }
         .sensoryFeedback(.selection, trigger: profile.id)
     }
+
+    private var topBar: some View {
+        VStack(spacing: 0) {
+            TrialBanner { path.append(.trial) }
+            Theme.background.frame(height: 1)
+        }
+        .frame(maxWidth: .infinity)
+        .background(showsTrialStrip ? Theme.apricotSoft : Theme.background, ignoresSafeAreaEdges: .top)
+        .animation(Motion.card, value: model.trialStartedAt)
+        .animation(Motion.card, value: model.entitled)
+    }
+
+    /// Matches TrialBanner's own rule, so the fill behind the status bar is the strip's apricot when it shows.
+    private var showsTrialStrip: Bool { !model.entitled && model.trialStartedAt != nil }
 
     /// Every child was removed and postpartum tracking is off, so there is nobody to log for.
     private var hasNoProfile: Bool { babies.isEmpty && !model.tracksPostpartum }
@@ -82,15 +102,18 @@ struct ActivityView: View {
     @ViewBuilder
     private var dashboard: some View {
         ProfileHeader(profile: profile, babies: babies, addChild: { addsChild = true },
+                      summary: { showsSummary = true },
                       reminders: { path.append(.reminders) }, editActivities: { editsActivities = true })
         ForEach(cards) { card in
             ActivityCard(
                 card: card,
                 entries: entries(for: card),
                 locked: model.isReadOnly,
-                add: { add(card) },
+                choices: choices(for: card),
+                add: { add(card, kind: $0) },
                 open: { route = .edit($0) },
-                push: { path.append($0) }
+                push: { path.append($0) },
+                openHistory: openHistory
             )
             .transition(Motion.stepTransition(reduceMotion: reduceMotion))
         }
@@ -101,25 +124,21 @@ struct ActivityView: View {
         Button {
             editsActivities = true
         } label: {
-            Label("Edit Activities", systemImage: "slider.horizontal.3")
-                .font(Theme.Typeface.callout.weight(.semibold))
+            Text("Edit Activities")
+                .font(Theme.Typeface.callout.weight(.medium))
                 .foregroundStyle(Theme.ink)
                 .padding(.horizontal, Theme.Spacing.lg)
                 .frame(minHeight: Theme.Size.minTap)
                 .background(Theme.surface, in: .capsule)
-                .overlay { Capsule().strokeBorder(Theme.hairline) }
+                .overlay { Capsule().strokeBorder(Theme.ink.opacity(0.75), lineWidth: 1) }
         }
         .buttonStyle(PressStyle())
         .padding(.top, Theme.Spacing.xs)
     }
 
-    private var choosingBinding: Binding<Bool> {
-        $choosing.isPresent
-    }
-
-    private var chooserKinds: [LogKind] {
-        guard let choosing else { return [] }
-        return choosing.activities.filter { model.isOn($0) && $0 != .milestones }.map(\.kind)
+    /// The kinds a card's "+" can start. Growth's "+" adds a measurement; Milestones has its own screen.
+    private func choices(for card: CardKind) -> [LogKind] {
+        card.activities.filter { model.isOn($0) && $0 != .milestones }.map(\.kind)
     }
 
     private func entries(for card: CardKind) -> [LogEntry] {
@@ -128,16 +147,15 @@ struct ActivityView: View {
         return entries.filter { $0.profileID == id && kinds.contains($0.kind) }
     }
 
-    private func add(_ card: CardKind) {
+    private func add(_ card: CardKind, kind: LogKind?) {
         guard model.canLog else {
             showsPlans = true
             return
         }
-        let kinds = card.activities.filter { model.isOn($0) && $0 != .milestones }.map(\.kind)
-        if kinds.count > 1 {
-            choosing = card
-        } else if let kind = kinds.first {
+        if let kind {
             route = .new(kind, profile.id)
+        } else if let only = choices(for: card).first {
+            route = .new(only, profile.id)
         } else if card == .growth {
             path.append(.milestones)
         }

@@ -42,13 +42,12 @@ struct CustomPlans: View {
                     Text(PaywallConfig.subheadline)
                         .font(Theme.Typeface.body)
                         .foregroundStyle(Theme.secondary)
+                        .lineSpacing(3)
                 }
 
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     ForEach(PaywallConfig.benefits) { benefit in
-                        Label {
-                            Text(benefit.text).foregroundStyle(Theme.ink)
-                        } icon: {
+                        IconLine(text: benefit.text) {
                             Image(systemName: benefit.symbol).foregroundStyle(Theme.accent)
                         }
                         .font(Theme.Typeface.body)

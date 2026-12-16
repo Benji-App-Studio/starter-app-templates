@@ -6,11 +6,6 @@ enum OnboardingStep: Int, CaseIterable, Comparable {
 
     static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
 
-    /// Steps that show the progress bar and a back button.
+    /// Steps that show a back chevron.
     var isQuestion: Bool { self != .welcome && self != .letter }
-
-    /// 0...1 progress through the question steps.
-    var progress: Double {
-        Double(rawValue) / Double(Self.notifications.rawValue)
-    }
 }

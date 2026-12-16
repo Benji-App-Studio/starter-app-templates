@@ -1,5 +1,7 @@
 import SwiftUI
 
+/// The small outlined buttons at the right of the profile header (Summary, More). A 44pt tap area around
+/// a 44x28 outlined rounded rectangle.
 struct HeaderIconButton: View {
     let symbol: String
     let label: String
@@ -7,12 +9,7 @@ struct HeaderIconButton: View {
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: symbol)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Theme.ink)
-                .frame(width: 40, height: 40)
-                .background(Theme.surface, in: .circle)
-                .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
+            HeaderIconLabel(symbol: symbol)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(label)

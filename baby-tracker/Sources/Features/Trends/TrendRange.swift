@@ -5,6 +5,10 @@ enum TrendRange: Int, CaseIterable, Identifiable {
 
     var id: Int { rawValue }
     var title: String { "\(rawValue)d" }
+    var longTitle: String { self == .day ? "1 day" : "\(rawValue) days" }
+
+    /// "the previous 14 days", "the previous day".
+    var previousPhrase: String { self == .day ? "the previous day" : "the previous \(rawValue) days" }
 
     /// The days in this range ending today, oldest first.
     func days(endingAt end: Date = .now, offset: Int = 0) -> [Date] {

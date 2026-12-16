@@ -7,14 +7,23 @@ struct PrimaryButton: View {
     var isEnabled = true
     var fill: Color = Theme.accent
     var foreground: Color = Theme.onAccent
+    /// A trailing chevron, for buttons that open another screen.
+    var showsChevron = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             ZStack {
-                Text(title)
-                    .font(.headline)
-                    .opacity(isLoading ? 0 : 1)
+                HStack(spacing: Theme.Spacing.xs) {
+                    Text(title)
+                    if showsChevron {
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.semibold))
+                            .accessibilityHidden(true)
+                    }
+                }
+                .font(.body.weight(.medium))
+                .opacity(isLoading ? 0 : 1)
                 if isLoading {
                     ProgressView().tint(foreground)
                 }
