@@ -11,7 +11,13 @@ struct TimeWheel: View {
     var symbol: String?
     /// Text color for rows outside the pill.
     var idle: Color = Theme.muted
+    /// Text on the pill: white by default, ink on the white night pill.
+    var selectedText: Color = Theme.onAccent
     var rows = 5
+    /// Up and down arrows above and below, as on the onboarding steps; each moves a quarter hour.
+    var showsArrows = false
+    /// The pill and rows are this wide, centered; the reference keeps the wheel narrow.
+    var width: CGFloat = 240
 
     @State private var position: Int?
 
@@ -19,10 +25,35 @@ struct TimeWheel: View {
     private var height: CGFloat { Theme.Size.wheelRow * CGFloat(rows) }
 
     var body: some View {
+        VStack(spacing: Theme.Spacing.xxs) {
+            if showsArrows { arrow("arrow.up", by: -15) }
+            wheel
+            if showsArrows { arrow("arrow.down", by: 15) }
+        }
+    }
+
+    private func arrow(_ symbol: String, by step: Int) -> some View {
+        Button {
+            withAnimation(Motion.step) {
+                minute = min(max(minute + step, range.lowerBound), range.upperBound)
+            }
+        } label: {
+            Image(systemName: symbol)
+                .font(.body.weight(.medium))
+                .foregroundStyle(idle)
+                .frame(width: Theme.Size.target, height: Theme.Size.target)
+                .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityHidden(true)
+    }
+
+    private var wheel: some View {
         ZStack {
-            Capsule()
+            RoundedRectangle(cornerRadius: Theme.Radius.chip)
                 .fill(color)
-                .frame(height: Theme.Size.wheelRow)
+                .frame(width: width, height: Theme.Size.wheelRow + 4)
+                .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
                 .animation(Motion.quick, value: color)
             ScrollView(.vertical) {
                 LazyVStack(spacing: 0) {
@@ -43,7 +74,9 @@ struct TimeWheel: View {
                                startPoint: .top, endPoint: .bottom)
             )
         }
+        .frame(maxWidth: width + 40)
         .frame(height: height)
+        .frame(maxWidth: .infinity)
         .dynamicTypeSize(...Theme.denseTypeLimit)
         .onAppear { position = snapped(minute) }
         .onChange(of: position) { _, new in
@@ -74,8 +107,8 @@ struct TimeWheel: View {
                                           : TimeText.clock(value))
                 .monospacedDigit()
         }
-        .font(selected ? Theme.Typeface.headline : Theme.Typeface.body)
-        .foregroundStyle(selected ? Theme.onAccent : idle)
+        .font(selected ? Theme.Typeface.title3.weight(.semibold) : Theme.Typeface.body)
+        .foregroundStyle(selected ? selectedText : idle)
         .frame(maxWidth: .infinity)
         .frame(height: Theme.Size.wheelRow)
         .contentShape(.rect)

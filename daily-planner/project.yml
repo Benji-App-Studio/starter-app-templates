@@ -36,7 +36,8 @@ targets:
         AccentLight: $(ACCENT_LIGHT)
         AccentDark: $(ACCENT_DARK)
         ITSAppUsesNonExemptEncryption: false
-        UILaunchScreen: {}
+        UILaunchScreen:
+          UIColorName: LaunchBackground
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:

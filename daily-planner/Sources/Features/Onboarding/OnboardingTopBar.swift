@@ -13,8 +13,8 @@ struct OnboardingTopBar: View {
         HStack(spacing: Theme.Spacing.sm) {
             if showsBack {
                 Button(action: onBack) {
-                    Image(systemName: "chevron.left")
-                        .font(.body.weight(.semibold))
+                    Image(systemName: "arrow.left")
+                        .font(.body.weight(.medium))
                         .frame(width: Theme.Size.target, height: Theme.Size.target)
                         .contentShape(.rect)
                 }
@@ -24,7 +24,7 @@ struct OnboardingTopBar: View {
             }
             GeometryReader { proxy in
                 Capsule()
-                    .fill(foreground.opacity(0.2))
+                    .fill(Theme.sunk)
                     .overlay(alignment: .leading) {
                         Capsule()
                             .fill(.tint)
@@ -39,7 +39,7 @@ struct OnboardingTopBar: View {
             if showsSkip {
                 Button(action: onSkip) {
                     Text("Skip")
-                        .font(Theme.Typeface.subheadline.weight(.semibold))
+                        .font(Theme.Typeface.subheadline)
                         .frame(minWidth: Theme.Size.target, minHeight: Theme.Size.target)
                         .contentShape(.rect)
                 }

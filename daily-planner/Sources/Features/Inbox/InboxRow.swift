@@ -15,14 +15,14 @@ struct InboxRow: View {
                         .scaleEffect(0.8)
                         .frame(width: 38, height: 38)
                     VStack(alignment: .leading, spacing: 2) {
+                        Text(subtitle)
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.secondary)
                         Text(task.title)
-                            .font(Theme.Typeface.headline)
+                            .font(Theme.Typeface.body.weight(.medium))
                             .foregroundStyle(done ? Theme.muted : Theme.ink)
                             .strikethrough(done, color: Theme.muted)
                             .multilineTextAlignment(.leading)
-                        Text(subtitle)
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.muted)
                     }
                     Spacer(minLength: 0)
                 }

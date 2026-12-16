@@ -13,16 +13,20 @@ struct GapRow: View {
             DashedConnector()
                 .frame(height: minutes >= 30 ? 64 : 36)
             if minutes >= 30 {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    Text("A window: \(DurationText.gap(minutes)) of potential.")
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.muted)
-                        .contentTransition(.numericText())
-                        .animation(Motion.quick, value: minutes)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    Label {
+                        Text("A window: \(Text(DurationText.gap(minutes)).fontWeight(.semibold).foregroundStyle(.tint)) of potential.")
+                    } icon: {
+                        Image(systemName: "clock")
+                    }
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
+                    .contentTransition(.numericText())
+                    .animation(Motion.quick, value: minutes)
                     AddTaskPill(action: onAdd)
                 }
             } else {
-                Text("A well-spent interval.")
+                Label("A well-spent interval.", systemImage: "cup.and.saucer")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
             }

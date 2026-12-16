@@ -6,15 +6,16 @@ struct TaskSuggestion: Identifiable, Hashable {
     let title: String
     let symbol: String
     let duration: Int
+    var color: TaskColor = .coral
 
     static let common: [TaskSuggestion] = [
-        TaskSuggestion(title: "Answer Emails", symbol: "envelope.fill", duration: 15),
-        TaskSuggestion(title: "Clean Up", symbol: "sparkles", duration: 30),
-        TaskSuggestion(title: "Eat Lunch", symbol: "fork.knife", duration: 30),
-        TaskSuggestion(title: "Go for a walk", symbol: "figure.walk", duration: 60),
-        TaskSuggestion(title: "Read a Book", symbol: "book.fill", duration: 30),
-        TaskSuggestion(title: "Go Shopping", symbol: "cart.fill", duration: 60),
-        TaskSuggestion(title: "Workout", symbol: "dumbbell.fill", duration: 45),
-        TaskSuggestion(title: "Call a Friend", symbol: "phone.fill", duration: 15),
+        TaskSuggestion(title: "Answer Emails", symbol: "envelope.fill", duration: 15, color: .coral),
+        TaskSuggestion(title: "Clean Up", symbol: "sparkles", duration: 30, color: .plum),
+        TaskSuggestion(title: "Eat Lunch", symbol: "fork.knife", duration: 30, color: .apricot),
+        TaskSuggestion(title: "Go for a walk", symbol: "figure.walk", duration: 60, color: .sage),
+        TaskSuggestion(title: "Read a Book", symbol: "book.fill", duration: 30, color: .indigo),
+        TaskSuggestion(title: "Go Shopping", symbol: "cart.fill", duration: 60, color: .butter),
+        TaskSuggestion(title: "Workout", symbol: "dumbbell.fill", duration: 45, color: .teal),
+        TaskSuggestion(title: "Call a Friend", symbol: "phone.fill", duration: 15, color: .coral),
     ]
 }

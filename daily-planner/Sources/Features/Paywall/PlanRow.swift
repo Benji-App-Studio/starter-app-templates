@@ -21,15 +21,11 @@ struct PlanRow: View {
     var body: some View {
         Button(action: action) {
             rowLayout {
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.title2)
-                    .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(Theme.muted))
-                    .contentTransition(.symbolEffect(.replace))
                 VStack(alignment: .leading, spacing: 2) {
                     titleLayout {
                         Text(plan.title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
                         if let days = plan.trialDays {
-                            Text("\(days)-DAY FREE TRIAL")
+                            Text(days > 0 ? "FREE TRIAL" : "")
                                 .font(Theme.Typeface.micro.weight(.bold))
                                 .foregroundStyle(Theme.onAccent)
                                 .padding(.horizontal, 6)
@@ -37,18 +33,21 @@ struct PlanRow: View {
                                 .background(.tint, in: .capsule)
                         }
                     }
-                    if let monthly = plan.displayPricePerMonth, plan.id == .yearly {
-                        Text("\(monthly) a month").font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
-                    } else if plan.id == .lifetime {
-                        Text("Pay once, keep it").font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
-                    } else {
-                        Text("Cancel anytime").font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
+                    Group {
+                        if let days = plan.trialDays, plan.id == .yearly {
+                            Text("Try \(days) days for free")
+                        } else if plan.id == .lifetime {
+                            Text("Buy once, keep it forever. No subscription.")
+                        } else {
+                            Text("Most flexible. Cancel anytime.")
+                        }
                     }
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
                 }
                 if !stacked { Spacer() }
                 VStack(alignment: stacked ? .leading : .trailing, spacing: 0) {
-                    Text(plan.displayPrice).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
-                    Text(plan.periodLabel.lowercased()).font(Theme.Typeface.micro).foregroundStyle(Theme.muted)
+                    Text("\(Text(plan.displayPrice).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)) \(Text(plan.period.isEmpty ? "once" : "/ " + plan.period.lowercased()).font(Theme.Typeface.caption).foregroundStyle(Theme.secondary))")
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -56,7 +55,7 @@ struct PlanRow: View {
             .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.Radius.control)
-                    .strokeBorder(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(Theme.hairline), lineWidth: isSelected ? 2 : 1)
+                    .strokeBorder(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(Theme.hairline), lineWidth: isSelected ? 2.5 : 1)
             }
             .contentShape(.rect)
             .animation(Motion.quick, value: isSelected)

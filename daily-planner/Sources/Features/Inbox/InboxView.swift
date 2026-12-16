@@ -20,19 +20,21 @@ struct InboxView: View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                    HighlightTitle(before: "Your ", highlight: "Inbox")
-                    Text("Catch to-dos here. Give them a time when you're ready.")
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.secondary)
+                    Text("Inbox")
+                        .font(Theme.Typeface.display)
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
                     QuickAddField(onAdd: add)
                 }
-                .listRowInsets(EdgeInsets(top: Theme.Spacing.xs, leading: Theme.Spacing.gutter,
-                                          bottom: Theme.Spacing.md, trailing: Theme.Spacing.gutter))
+                // The list margin is 16pt; 4 more puts the title and field on the 20pt gutter the Timeline
+                // uses.
+                .listRowInsets(EdgeInsets(top: Theme.Spacing.xs, leading: Theme.Spacing.xxs,
+                                          bottom: Theme.Spacing.md, trailing: Theme.Spacing.xxs))
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
             }
             if tasks.isEmpty {
-                EmptyInbox()
+                EmptyInbox { model.editor = .new(day: nil, start: nil) }
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
             } else {

@@ -8,9 +8,13 @@ enum FirstPlan {
                        first: TaskDraft?, alerts: [TaskAlert]) {
         // Running onboarding again (Reset onboarding) moves the existing routines instead of adding copies.
         let existing = (try? context.fetch(FetchDescriptor<PlannerTask>())) ?? []
-        routine(.rise, title: "Rise and Shine", symbol: "alarm.fill", color: .apricot,
-                minute: wake, alerts: alerts, existing: existing, in: context)
-        routine(.windDown, title: "Wind Down", symbol: "moon.fill", color: .indigo,
+        let rise = routine(.rise, title: "Rise and Shine", symbol: "alarm.fill", color: .coral,
+                           minute: wake, alerts: alerts, existing: existing, in: context)
+        // Planning today after waking up: the summary shows Rise and Shine as done, so it is.
+        if PlanDay.start(day) == PlanDay.today && wake <= PlanDay.minuteOfDay(.now) {
+            rise.setDone(true, on: PlanDay.today)
+        }
+        _ = routine(.windDown, title: "Wind Down", symbol: "moon.fill", color: .indigo,
                 minute: bed, alerts: alerts, existing: existing, in: context)
 
         if !existing.contains(where: { $0.title == "Get started with Dayline" }) {
@@ -34,10 +38,11 @@ enum FirstPlan {
     }
 
     private static func routine(_ anchor: TaskAnchor, title: String, symbol: String, color: TaskColor,
-                                minute: Int, alerts: [TaskAlert], existing: [PlannerTask], in context: ModelContext) {
+                                minute: Int, alerts: [TaskAlert], existing: [PlannerTask],
+                                in context: ModelContext) -> PlannerTask {
         if let task = existing.first(where: { $0.anchor == anchor }) {
             task.startMinute = minute
-            return
+            return task
         }
         let task = PlannerTask(title: title, symbol: symbol, color: color,
                                day: PlanDay.today, startMinute: minute, duration: 0)
@@ -45,5 +50,6 @@ enum FirstPlan {
         task.anchor = anchor
         task.alerts = alerts
         context.insert(task)
+        return task
     }
 }

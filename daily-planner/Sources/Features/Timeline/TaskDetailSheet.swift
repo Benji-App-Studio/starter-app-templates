@@ -12,23 +12,31 @@ struct TaskDetailSheet: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @State private var confirmsDelete = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let done = task.isDone(on: day)
         let color = task.color.color
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                HStack(alignment: .center, spacing: Theme.Spacing.md) {
-                    TaskIcon(symbol: task.symbol, color: color, isDone: done)
+                HStack(alignment: .top, spacing: Theme.Spacing.sm) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text(when)
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.secondary)
+                        HStack(spacing: Theme.Spacing.xs) {
+                            Image(systemName: task.symbol)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(color)
+                                .accessibilityHidden(true)
+                            Text(when)
+                                .font(Theme.Typeface.subheadline)
+                                .foregroundStyle(Theme.secondary)
+                        }
                         Text(task.title)
                             .font(Theme.Typeface.title2)
                             .foregroundStyle(Theme.ink)
                             .strikethrough(done, color: Theme.muted)
                     }
+                    Spacer(minLength: 0)
+                    SheetCloseButton { dismiss() }
                 }
                 if task.repeatRule != .once {
                     Label("Repeats \(task.repeatRule.title.lowercased())", systemImage: "repeat")
@@ -56,9 +64,9 @@ struct TaskDetailSheet: View {
                         .foregroundStyle(Theme.secondary)
                         .textSelection(.enabled)
                 }
-                HStack(spacing: Theme.Spacing.sm) {
+                actionsLayout {
                     DetailAction(title: "Delete", symbol: "trash", tint: Theme.danger) { confirmsDelete = true }
-                    DetailAction(title: "Duplicate", symbol: "plus.square.on.square", tint: Theme.ink) {
+                    DetailAction(title: "Duplicate", symbol: "plus.square.on.square", tint: model.tint) {
                         dismiss()
                         model.editor = .duplicate(task)
                     }
@@ -67,18 +75,27 @@ struct TaskDetailSheet: View {
                         TaskActions.toggleDone(task, on: day, context: context)
                     }
                 }
-                PrimaryButton(title: "Edit Task", fill: color) {
+                Button {
                     dismiss()
                     model.editor = .edit(task)
+                } label: {
+                    Label("Edit Task", systemImage: "pencil")
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(model.tint)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .background(Theme.sunk, in: .rect(cornerRadius: Theme.Radius.control))
+                        .contentShape(.rect)
                 }
+                .buttonStyle(PressStyle())
             }
             .padding(Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.sm)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .background(Theme.background)
-        .presentationDetents([.medium, .large])
-        .presentationDragIndicator(.visible)
+        // A bare task gets a card that fits it; a checklist or notes get room to grow.
+        .presentationDetents(task.subtasks.isEmpty && task.notes.isEmpty && !typeSize.isAccessibilitySize
+                             ? [.height(320), .large] : [.medium, .large])
+        .presentationCornerRadius(Theme.Radius.sheet)
         .sensoryFeedback(.success, trigger: done) { _, new in new }
         .confirmationDialog("Are you sure you want to delete this task?", isPresented: $confirmsDelete,
                             titleVisibility: .visible) {
@@ -92,6 +109,12 @@ struct TaskDetailSheet: View {
             }
         }
         .sensoryFeedback(.warning, trigger: confirmsDelete) { _, new in new }
+    }
+
+    /// Three tiles in a row, or stacked rows at accessibility text sizes.
+    private var actionsLayout: AnyLayout {
+        typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: Theme.Spacing.xs))
+                                     : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
     }
 
     private var when: String {

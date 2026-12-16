@@ -25,7 +25,8 @@ lifetime plans; mock prices are $4.99 / $14.99 / $49.99. Set the real prices in 
   with three sticky notes, "Let's plan your first day", wake time and bedtime wheels (night sky, times
   past midnight marked ⁺¹), your first task (suggestions guess an icon), its time, duration and colour
   (with "Set as default" for the app colour), and a summary. A notification pre-prompt asks before
-  the system one. The answers become your first plan: a daily Rise and Shine, a daily Wind Down,
+  the system one. The answers become your first plan: a daily Rise and Shine (already ticked
+  off when you plan today after waking), a daily Wind Down,
   a "Get started with Dayline" checklist and your task.
 - **Paywall** (soft): feature table (Free vs Pro), a three-step trial timeline, yearly with a 3-day
   trial by default, "All plans" sheet with monthly and lifetime. The X opens the app on the free plan.
