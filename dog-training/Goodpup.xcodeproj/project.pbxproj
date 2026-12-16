@@ -132,6 +132,7 @@
 		8DEE3429796F72FE9586CB0C /* CourseWideCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 987ED98E00484E780FF176AF /* CourseWideCard.swift */; };
 		8E49865260E1F8C5CF8D347B /* FavoriteAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F867D0EA08EBAACB0BD5F8D /* FavoriteAction.swift */; };
 		8F7CB7798A5F5069577CBDAF /* NotificationPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF684BD9E11D9DC90BBCDBFC /* NotificationPermission.swift */; };
+		8FDA8F2EF7528ACA86DE8169 /* EditDogField.swift in Sources */ = {isa = PBXBuildFile; fileRef = D610CF5F255FA4898D8728E9 /* EditDogField.swift */; };
 		9047AA3BAFD038FF392DE0CD /* MiniPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0D4116349B597E76CB91E6A /* MiniPlayer.swift */; };
 		908884954FE47279929D34A3 /* OnboardingStepKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006A617F3B24A89FB3A073C9 /* OnboardingStepKind.swift */; };
 		91DF2FEB1E6EBA2E67F52384 /* CheckMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322DA238D9C4A5B0C1CB3C30 /* CheckMark.swift */; };
@@ -437,6 +438,7 @@
 		D0D4116349B597E76CB91E6A /* MiniPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayer.swift; sourceTree = "<group>"; };
 		D13DA5A08EC5196C8E14245F /* RailHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RailHeader.swift; sourceTree = "<group>"; };
 		D5466B042A082AAE9C0BE6B2 /* MomentTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MomentTile.swift; sourceTree = "<group>"; };
+		D610CF5F255FA4898D8728E9 /* EditDogField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditDogField.swift; sourceTree = "<group>"; };
 		D8150D0F50DB2D2391A18872 /* CommandCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandCard.swift; sourceTree = "<group>"; };
 		D86FDB9F676EDAE284086BD8 /* RevenueCatPurchaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevenueCatPurchaseService.swift; sourceTree = "<group>"; };
 		D897E5C3355E6D9C57FD7E8F /* LessonRowState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonRowState.swift; sourceTree = "<group>"; };
@@ -830,6 +832,7 @@
 		B56906902350400E9C3B51AB /* Profile */ = {
 			isa = PBXGroup;
 			children = (
+				D610CF5F255FA4898D8728E9 /* EditDogField.swift */,
 				A5C5401680CFFD5FFB85A1FF /* EditDogView.swift */,
 				DBC9CF11CEF9D59D1A82AD6B /* MomentCaption.swift */,
 				A75F0AFCECFAD9DD34B00C16 /* MomentComposer.swift */,
@@ -1099,6 +1102,7 @@
 				57B781058E0BE58B14574D19 /* DataReset.swift in Sources */,
 				67E336EB4A69A9ACB312B2FB /* DogAvatar.swift in Sources */,
 				B25AC136AA86FCB26808950D /* DogProfile.swift in Sources */,
+				8FDA8F2EF7528ACA86DE8169 /* EditDogField.swift in Sources */,
 				97BF09162FCFFBD0BE9314B9 /* EditDogView.swift in Sources */,
 				96DAD9044846A11081341B75 /* EditorHeader.swift in Sources */,
 				D5D9E168E2E9951A01A9DC80 /* EditorSection.swift in Sources */,
