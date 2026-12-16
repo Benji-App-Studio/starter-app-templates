@@ -71,9 +71,7 @@ struct SettingsView: View {
                 }
 
                 Section("Appearance") {
-                    Picker("Theme", selection: $model.appearance) {
-                        ForEach(Appearance.allCases) { Text($0.title).tag($0) }
-                    }
+                    AppearancePicker(selection: $model.appearance)
                 }
 
                 Section("Subscription") {

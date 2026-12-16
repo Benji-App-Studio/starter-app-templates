@@ -38,6 +38,12 @@ enum Theme {
         static let locked = Color(light: 0xD9D5CE, dark: 0x2C3040)
     }
 
+    /// The fixed paper and ink of the appearance swatches; they show a mode, so they never follow it.
+    enum Swatch {
+        static let paper = Color(light: 0xF6F4F0, dark: 0xF6F4F0)
+        static let ink = Color(light: 0x0E1018, dark: 0x0E1018)
+    }
+
     enum Spacing {
         static let xxs: CGFloat = 4
         static let xs: CGFloat = 8
@@ -123,6 +129,8 @@ enum Theme {
         static let planCard: CGFloat = 110
         /// The suggested-goal row in onboarding.
         static let goalRow: CGFloat = 76
+        /// The System / Light / Dark circles in Settings.
+        static let appearanceSwatch: CGFloat = 40
         /// How far below the screen center the "Tap Allow" hint sits, just under a system alert.
         static let allowHintOffset: CGFloat = 150
         /// The check badge on the corner of a selected plan.

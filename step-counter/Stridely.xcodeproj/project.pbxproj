@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		02E465602199576078D6A4F2 /* AppearancePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 047D8EE9B215443DB1A83B9B /* AppearancePicker.swift */; };
 		033FCEFE43E75DB436C24067 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3E05C6708FA049D748248BE /* AppConfig.swift */; };
 		049C37242D5249B6C99270BE /* PurchaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D2B71916C34A5A4D17AD3AF /* PurchaseStore.swift */; };
 		0674CE15235635854E3E3DC1 /* AvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591CDE67C5B639409102A8CE /* AvatarView.swift */; };
@@ -161,6 +162,7 @@
 		01122FDE4E01D7AD0EE5BAB1 /* WorkoutLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLauncher.swift; sourceTree = "<group>"; };
 		02911E6110B2F64775ED2806 /* ActivitySource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivitySource.swift; sourceTree = "<group>"; };
 		02C06BDE916BC36AE1895C7A /* ComparisonCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComparisonCard.swift; sourceTree = "<group>"; };
+		047D8EE9B215443DB1A83B9B /* AppearancePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearancePicker.swift; sourceTree = "<group>"; };
 		0626925E0F67C5D8D2E22675 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
 		0860E31D22E11B72C170BC22 /* WorkoutPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPlan.swift; sourceTree = "<group>"; };
 		08B77BDBAC4E318C51277E65 /* Formats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formats.swift; sourceTree = "<group>"; };
@@ -617,6 +619,7 @@
 		F717FE4201E5F6A6C4CE1AD3 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				047D8EE9B215443DB1A83B9B /* AppearancePicker.swift */,
 				56EC96F28BE1630B12842D4E /* GoalsSheet.swift */,
 				DB510A5D8D841ED120D155DF /* SettingsView.swift */,
 			);
@@ -732,6 +735,7 @@
 				2064E3562D2C0E03B2D18AD6 /* AppModel.swift in Sources */,
 				8556FC0972A285EF1A09DEC6 /* AppTab.swift in Sources */,
 				4DDAB2DC652390D884DD63F7 /* Appearance.swift in Sources */,
+				02E465602199576078D6A4F2 /* AppearancePicker.swift in Sources */,
 				FCE0372428772D935F7B6A0D /* AvatarTint.swift in Sources */,
 				0674CE15235635854E3E3DC1 /* AvatarView.swift in Sources */,
 				37B2E942010D22F5FDD21F08 /* AverageDayCard.swift in Sources */,
