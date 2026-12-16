@@ -5,20 +5,16 @@ struct ChoiceStep: View {
     @Environment(AppModel.self) private var model
     let id: String
     let title: String
-    let message: String
+    var message: String?
     let options: [OnboardingOption]
     let next: () -> Void
     @State private var advancing = false
 
     var body: some View {
-        OnboardingPage(title: title, message: message) {
-            EmptyView()
-        } content: {
-            VStack(spacing: Theme.Spacing.sm) {
-                ForEach(options) { option in
-                    OptionRow(option: option, isSelected: model.answer(id) == option.id) {
-                        pick(option.id)
-                    }
+        QuestionStepLayout(title: title, message: message) {
+            ForEach(options) { option in
+                OptionRow(option: option, isSelected: model.answer(id) == option.id) {
+                    pick(option.id)
                 }
             }
         }

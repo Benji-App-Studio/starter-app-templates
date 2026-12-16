@@ -11,7 +11,7 @@ struct StarterDeckStep: View {
     private var options: [StarterDeck] { StarterDecks.all.filter { !$0.isPro } }
 
     var body: some View {
-        OnboardingPage(title: "Start with a ready-made deck", message: "Free decks we wrote. Add as many as you like.") {
+        OnboardingPage(title: "Start with a ready-made deck", message: "Free decks written for you. Add as many as you like.") {
             EmptyView()
         } content: {
             VStack(spacing: Theme.Spacing.sm) {
@@ -21,25 +21,26 @@ struct StarterDeckStep: View {
                         if isOn { picked.remove(deck.id) } else { picked.insert(deck.id) }
                     } label: {
                         HStack(spacing: Theme.Spacing.sm) {
-                            DeckIcon(emoji: deck.emoji, art: deck.art, size: 52)
+                            DeckIcon(emoji: deck.emoji, art: deck.art, size: 48)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(deck.title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
+                                Text(deck.title).font(Theme.Typeface.body.weight(.medium)).foregroundStyle(Theme.ink)
                                 Text("\(deck.cards.count) cards · \(deck.cards[0].front) → \(deck.cards[0].back)")
                                     .font(Theme.Typeface.caption)
                                     .foregroundStyle(Theme.secondary)
                                     .lineLimit(1)
                             }
                             Spacer(minLength: 0)
-                            Image(systemName: isOn ? "checkmark.square.fill" : "square")
-                                .font(.title2)
+                            Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
+                                .font(.title3)
                                 .foregroundStyle(isOn ? Theme.accent : Theme.muted)
                                 .contentTransition(.symbolEffect(.replace))
                         }
-                        .padding(Theme.Spacing.sm)
-                        .background(isOn ? Theme.accentSoft : Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                        .padding(.horizontal, Theme.Spacing.sm)
+                        .padding(.vertical, Theme.Spacing.xs)
+                        .background(isOn ? Theme.accentSoft : Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
                         .overlay {
-                            RoundedRectangle(cornerRadius: Theme.Radius.control)
-                                .strokeBorder(isOn ? Theme.accent : Theme.hairline, lineWidth: isOn ? 2 : 1)
+                            RoundedRectangle(cornerRadius: Theme.Radius.row)
+                                .strokeBorder(Theme.accent, lineWidth: isOn ? 1.5 : 0)
                         }
                     }
                     .buttonStyle(PressStyle())

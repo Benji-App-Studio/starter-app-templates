@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// The mark on the accent color for a moment, like the launch of a native app.
 struct SplashStep: View {
     let next: () -> Void
 
@@ -8,13 +9,14 @@ struct SplashStep: View {
             Image("art-mark")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 140, height: 140)
+                .frame(width: 128, height: 128)
                 .accessibilityHidden(true)
             Text(AppConfig.name)
-                .font(Theme.Typeface.display)
-                .foregroundStyle(Theme.ink)
+                .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                .foregroundStyle(.white)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.accent.ignoresSafeArea())
         .contentShape(.rect)
         .onTapGesture(perform: next)
         .task {

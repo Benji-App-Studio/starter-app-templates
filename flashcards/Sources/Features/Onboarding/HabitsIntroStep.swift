@@ -4,18 +4,23 @@ struct HabitsIntroStep: View {
     let next: () -> Void
 
     var body: some View {
-        OnboardingPage(title: "A few quick questions about your memory habits",
-                       message: "Three yes-or-no questions. There are no wrong answers.") {
+        VStack(spacing: Theme.Spacing.md) {
+            Spacer(minLength: 0)
             Image("art-cap")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 140, height: 140)
-                .frame(maxWidth: .infinity)
+                .frame(width: 96, height: 96)
+                .background { SoftGlow(size: 220) }
                 .accessibilityHidden(true)
-        } content: {
-            EmptyView()
-        } footer: {
-            PrimaryButton(title: "Let's go", action: next)
+            Text("A few quick questions about your memory habits")
+                .font(Theme.Typeface.display)
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, Theme.Spacing.md)
+            Spacer(minLength: 0)
+            PrimaryButton(title: "Continue", action: next)
         }
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.bottom, Theme.Spacing.md)
     }
 }

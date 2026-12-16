@@ -9,6 +9,8 @@ enum Theme {
     static let background = Color(light: 0xF6F5FB, dark: 0x111017)
     static let surface = Color(light: 0xFFFFFF, dark: 0x1C1B24)
     static let raised = Color(light: 0xF0EEF8, dark: 0x262531)
+    /// Option rows, text fields and chips: a soft grey fill that sits on white trays and cards.
+    static let field = Color(light: 0xF2F1F6, dark: 0x25242F)
     static let ink = Color(light: 0x17161F, dark: 0xEEEDF5)
     static let secondary = Color(light: 0x5E5C6B, dark: 0xA9A7B8)
     static let muted = Color(light: 0x8D8B99, dark: 0x77758A)
@@ -36,22 +38,31 @@ enum Theme {
     }
 
     enum Radius {
-        static let control: CGFloat = 12
+        static let control: CGFloat = 14
+        /// Option rows and plan rows.
+        static let row: CGFloat = 18
         static let card: CGFloat = 20
-        static let flashcard: CGFloat = 28
+        static let flashcard: CGFloat = 24
+        /// The top corners of bottom trays and sheets.
+        static let tray: CGFloat = 28
     }
 
     enum Size {
         /// Height of the primary button. Never changes between screens.
-        static let primaryButton: CGFloat = 54
+        static let primaryButton: CGFloat = 52
         static let tap: CGFloat = 44
-        static let rowIcon: CGFloat = 44
+        static let rowIcon: CGFloat = 40
+        /// Option rows in onboarding and sheets.
+        static let optionRow: CGFloat = 64
         static let flashcardHeight: CGFloat = 400
     }
 
     enum Typeface {
-        static let display = Font.system(.largeTitle, design: .rounded, weight: .bold)
-        static let title = Font.system(.title2, design: .rounded, weight: .bold)
+        /// Questions and screen headlines: calm and centered, never shouting.
+        static let display = Font.system(.title2, weight: .semibold)
+        static let title = Font.system(.title3, weight: .semibold)
+        /// Big claims on the stat screens, where the number is the point.
+        static let statement = Font.system(.largeTitle, design: .rounded, weight: .bold)
         static let headline = Font.system(.headline)
         static let body = Font.system(.body)
         static let callout = Font.system(.callout)

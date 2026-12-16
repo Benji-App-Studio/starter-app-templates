@@ -1,39 +1,37 @@
 import SwiftUI
 
+/// A grey row with an icon tile, a label and a chevron. Tapping it answers the question.
 struct OptionRow: View {
     let option: OnboardingOption
     let isSelected: Bool
+    /// Trailing symbol when not selected; nil for a row that only shows a fact.
+    var accessory: String? = "chevron.right"
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Theme.Spacing.sm) {
-                if let emoji = option.emoji {
-                    Text(emoji).font(.title2).frame(width: 32).accessibilityHidden(true)
-                } else if let symbol = option.symbol {
-                    Image(systemName: symbol)
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(isSelected ? Theme.accent : Theme.secondary)
-                        .frame(width: 32)
-                        .accessibilityHidden(true)
-                }
+            HStack(spacing: Theme.Spacing.md) {
+                OptionTile(option: option)
                 Text(option.label)
-                    .font(Theme.Typeface.headline)
+                    .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(isSelected ? Theme.accent : Theme.muted)
-                    .font(.title3)
-                    .contentTransition(.symbolEffect(.replace))
-                    .accessibilityHidden(true)
+                if let symbol = isSelected ? "checkmark" : accessory {
+                    Image(systemName: symbol)
+                        .font(.subheadline.weight(isSelected ? .bold : .regular))
+                        .foregroundStyle(isSelected ? Theme.accent : Theme.muted)
+                        .contentTransition(.symbolEffect(.replace))
+                        .accessibilityHidden(true)
+                }
             }
             .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: 60)
-            .background(isSelected ? Theme.accentSoft : Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+            .frame(minHeight: Theme.Size.optionRow)
+            .background(isSelected ? Theme.accentSoft : Theme.field, in: .rect(cornerRadius: Theme.Radius.row))
             .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.control)
-                    .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? 2 : 1)
+                RoundedRectangle(cornerRadius: Theme.Radius.row)
+                    .strokeBorder(Theme.accent, lineWidth: isSelected ? 1.5 : 0)
             }
+            .contentShape(.rect(cornerRadius: Theme.Radius.row))
         }
         .buttonStyle(PressStyle())
         .animation(Motion.quick, value: isSelected)

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Shared layout for an onboarding step: a visual, a title, a line of body, then the step's content,
-/// with the footer pinned at the bottom.
+/// Shared layout for an onboarding step that is not a question: the title on top, the visual in the
+/// open space below it, then the step's content and a footer pinned at the bottom.
 struct OnboardingPage<Visual: View, Content: View, Footer: View>: View {
     let title: String
     var message: String?
@@ -12,25 +12,28 @@ struct OnboardingPage<Visual: View, Content: View, Footer: View>: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    visual
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                VStack(spacing: Theme.Spacing.lg) {
+                    VStack(spacing: Theme.Spacing.xs) {
                         Text(title)
                             .font(Theme.Typeface.display)
                             .foregroundStyle(Theme.ink)
-                            .fixedSize(horizontal: false, vertical: true)
                         if let message {
                             Text(message)
-                                .font(Theme.Typeface.body)
+                                .font(Theme.Typeface.callout)
                                 .foregroundStyle(Theme.secondary)
-                                .fixedSize(horizontal: false, vertical: true)
                         }
                     }
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, Theme.Spacing.xs)
+                    visual
+                        .frame(maxWidth: .infinity)
                     content
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.md)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, Theme.Spacing.lg)
+                .padding(.bottom, Theme.Spacing.md)
+                .frame(maxWidth: .infinity)
             }
             .scrollBounceBehavior(.basedOnSize)
             footer
