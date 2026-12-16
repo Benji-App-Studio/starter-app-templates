@@ -6,12 +6,29 @@ struct RailHeader: View {
     let route: Route
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(title)
-                .font(Theme.Typeface.title2)
-                .foregroundStyle(Theme.ink)
-                .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: Theme.Spacing.xs)
+        // At large text sizes "View all" drops under the title so the title never breaks mid-word.
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline) {
+                heading.fixedSize()
+                Spacer(minLength: Theme.Spacing.xs)
+                viewAll
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                heading
+                viewAll
+            }
+        }
+    }
+
+    private var heading: some View {
+        Text(title)
+            .font(Theme.Typeface.title2)
+            .foregroundStyle(Theme.ink)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var viewAll: some View {
+        Group {
             NavigationLink(value: route) {
                 Text("View all")
                     .font(Theme.Typeface.caption.weight(.semibold))

@@ -54,6 +54,8 @@ struct CourseCard: View {
             }
         }
         .contentShape(.rect(cornerRadius: Theme.Radius.row))
+        // Fixed-width tiles: text stops growing at the largest non-accessibility size so titles fit.
+        .dynamicTypeSize(...Theme.illustrationTypeLimit)
         .favoriteAction(id: course.id, label: course.title, value: accessibilityValue)
     }
 

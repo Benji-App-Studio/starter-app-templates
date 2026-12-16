@@ -48,6 +48,8 @@ struct SoundTile: View {
             .clipShape(.rect(cornerRadius: Theme.Radius.row))
             .contentShape(.rect(cornerRadius: Theme.Radius.row))
         }
+        // Fixed-width tiles: text stops growing at the largest non-accessibility size so titles fit.
+        .dynamicTypeSize(...Theme.illustrationTypeLimit)
         .buttonStyle(PressStyle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(sound.title), \(sound.subtitle)")
