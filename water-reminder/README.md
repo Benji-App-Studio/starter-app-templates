@@ -53,16 +53,19 @@ shows these; real prices come from App Store Connect through RevenueCat).
    with "Hydrated · 52% of today's goal" (tap for what is left); the character filling with stacked drink
    colours and a gentle ripple; the drink carousel with the active character first (opens the
    collection); a lime pill for today's tips, or the running challenge. At the goal: full colour, confetti,
-   and a SHARE MY WIN chip. Scroll down for today's tip, the four challenges and the tips library.
+   and a SHARE MY WIN chip. Scroll down for today's tip on its stack of peeking cards, the four challenges and the tips
+   library.
 4. **Add drink sheet**: the drink's own cup, drawn large; drag the white handle, tap the pale cup for
    the usual size, or open a keypad for an exact amount; "+ WATER" in the drink's colour.
 5. **Collection sheet**: SHUFFLE, the next character in a soft circle; today's goal unlocks them
-   (ADOPT THEM); a five-column grid where tapping any collected one makes it today's (a big check); challenge characters show what wins them; locked ones past the fourth need Pro.
+   (ADOPT THEM); a five-column grid where tapping any collected one makes it today's (a big check);
+   challenge characters show what wins them; locked ones past the fourth need Pro.
 6. **Challenges**: detail page (rule, benefits, I'M IN), "Day one starts now!", ten day dots
    with today's status, TRY AGAIN after a missed day, GIVE UP, and "You won <character>!" at the end.
    Fizz-Free Fox (no sugary drinks), Cozy Koala (no caffeine), Mocktail Moose (no alcohol), Early
    Rooster (a drink before 10:00).
-7. **Tips**: stories with progress bars (tap to go on), three free each day; the library by category.
+7. **Tips**: stories with progress bars (tap to go on), three free each day; the library by category, each a row of cards that
+   scrolls sideways under a big coloured heading.
 8. **Share my win**: a share card (the character, "Thursday, well watered!", the amount, drink count)
    through the share sheet. After the first character is collected, a one-time rating ask on the
    accent page with the new friend standing big and HIGH FIVE!
