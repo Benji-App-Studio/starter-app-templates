@@ -47,7 +47,7 @@ struct LibraryView: View {
                     }
                 }
                 .scrollIndicators(.hidden)
-                .scrollClipDisabled()
+                .fullBleedRow()
 
                 switch tab {
                 case .favorites: favoritesList
@@ -71,7 +71,7 @@ struct LibraryView: View {
             .sensoryFeedback(.selection, trigger: tab)
             .sensoryFeedback(.warning, trigger: savedMixes.count) { old, new in new < old }
         }
-        .background(Theme.background)
+        .background { AppBackdrop() }
         .noticeAlert($notice)
     }
 

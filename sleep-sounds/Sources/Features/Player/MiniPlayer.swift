@@ -10,15 +10,19 @@ struct MiniPlayer: View {
         HStack(spacing: Theme.Spacing.sm) {
             Button(action: open) {
                 HStack(spacing: Theme.Spacing.sm) {
+                    Image(systemName: "chevron.up")
+                        .font(Theme.Typeface.caption.weight(.bold))
+                        .foregroundStyle(Theme.onSky)
+                        .accessibilityHidden(true)
                     cover
                     VStack(alignment: .leading, spacing: 0) {
                         Text(mixer.hasSounds ? mixer.title : "Nothing playing")
                             .font(Theme.Typeface.callout.weight(.semibold))
-                            .foregroundStyle(Theme.ink)
+                            .foregroundStyle(Theme.onSky)
                             .lineLimit(1)
                         Text(subtitle)
                             .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.muted)
+                            .foregroundStyle(Theme.onSky.opacity(0.75))
                             .monospacedDigit()
                             .lineLimit(1)
                     }
@@ -34,7 +38,7 @@ struct MiniPlayer: View {
                 }
                 .labelStyle(.iconOnly)
                 .font(Theme.Typeface.headline)
-                .foregroundStyle(Theme.ink)
+                .foregroundStyle(Theme.onSky)
                 .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                 .contentShape(.rect)
                 .buttonStyle(PressStyle())
@@ -42,6 +46,9 @@ struct MiniPlayer: View {
             }
         }
         .padding(.horizontal, Theme.Spacing.sm)
+        .frame(maxHeight: .infinity)
+        // The periwinkle wash marks what is playing on every tab.
+        .background(Theme.wash)
         // The system bar above the tabs has a fixed height, so the text stops growing at xLarge
         // and the large content viewer shows it bigger on a long press.
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
@@ -55,7 +62,7 @@ struct MiniPlayer: View {
         } else {
             Image(systemName: "waveform")
                 .font(Theme.Typeface.callout)
-                .foregroundStyle(Theme.muted)
+                .foregroundStyle(Theme.onSky)
                 .frame(width: Theme.Size.miniCover, height: Theme.Size.miniCover)
                 .background(Theme.veil, in: .rect(cornerRadius: Theme.Size.miniCover * 0.25))
                 .accessibilityHidden(true)

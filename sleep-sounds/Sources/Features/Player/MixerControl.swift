@@ -13,16 +13,19 @@ struct MixerControl: View {
             VStack(spacing: Theme.Spacing.xxs) {
                 Image(systemName: systemImage)
                     .font(Theme.Typeface.headline)
+                    .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                    .background(Theme.onSky.opacity(0.12), in: .circle)
+                    .overlay { Circle().strokeBorder(Theme.onSky.opacity(0.18), lineWidth: Theme.Stroke.hairline) }
                 Text(title)
                     .font(Theme.Typeface.caption.weight(.medium))
                 Text(value ?? " ")
                     .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
+                    .foregroundStyle(Theme.onSky.opacity(0.7))
                     .monospacedDigit()
                     .opacity(value == nil ? 0 : 1)
                     .accessibilityHidden(value == nil)
             }
-            .foregroundStyle(Theme.ink)
+            .foregroundStyle(Theme.onSky)
             // Wraps rather than truncating at the largest text sizes.
             .lineLimit(2)
             .multilineTextAlignment(.center)

@@ -48,7 +48,7 @@ category. Nightmix uses the category's soft paywall: a 7-day trial on the yearly
 
 ## Screens
 
-- **Onboarding**: the sky, back and a progress bar on top, Skip on questions; info pages move on with
+- **Onboarding**: the sky, with back and an underlined Skip on top (no progress bar); info pages move on with
   a round white arrow, single answers move on when tapped, multi answers and the ruler with Continue.
   Welcome has Restore and Privacy / Terms under the arrow.
 - **Paywall**: page one, a moon badge, "Try 7 days free", three radio plan cards, "Cancel anytime
@@ -85,8 +85,10 @@ category. Nightmix uses the category's soft paywall: a 7-day trial on the yearly
   styles scale with Dynamic Type; grids drop to two columns at accessibility sizes.
 - **Art** (`Resources/Assets.xcassets`): made on Sume with `google/nano-banana-pro`, cut out with
   Sume's background remover, shipped @2x and @3x: Dozy (a lilac dormouse in a teal nightcap) in five
-  poses from one character sheet, 27 sound icons in one painted style, three night skies and two
-  scene covers. 37 images and 32 cut-outs, about $5.45. The prompt log is kept with the references.
+  poses from one character sheet plus Dozy reading by lamplight, 27 sound icons in one painted style,
+  three night skies, three scene covers (meadow, rainy window, campfire) and four sleep-quality faces
+  cut from one sheet. 40 images and 33 cut-outs, about $5.86. The prompt log is kept with the
+  references.
 - **Sounds**: all 27 loops are synthesized by `scripts/make-sounds.sh` with ffmpeg (24 s, mono AAC,
   3 s crossfade), so there is nothing to license. Ten are free: rain, rain on the roof, stream, ocean, wind,
   white, pink and brown noise, fan and the low drone.

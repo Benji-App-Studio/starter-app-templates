@@ -8,16 +8,17 @@ struct QuestionStep: View {
     let onSelect: (String) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+        VStack(spacing: Theme.Spacing.section) {
             StepHeader(step: step)
             VStack(spacing: Theme.Spacing.xs) {
                 ForEach(question.options) { option in
-                    AnswerCard(option: option, isSelected: selected.contains(option.id), showsCheck: question.allowsMany) {
+                    AnswerCard(option: option, isSelected: selected.contains(option.id)) {
                         onSelect(option.id)
                     }
                 }
             }
         }
+        .padding(.top, Theme.Spacing.lg)
         .sensoryFeedback(.selection, trigger: selected)
     }
 }

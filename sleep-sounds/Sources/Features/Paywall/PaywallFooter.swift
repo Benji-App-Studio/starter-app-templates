@@ -19,7 +19,7 @@ struct PaywallFooter: View {
             if let footnote {
                 Text(footnote)
                     .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.onSkySecondary)
+                    .foregroundStyle(Theme.onSky.opacity(0.6))
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, Theme.Spacing.sm)
@@ -41,8 +41,8 @@ struct PaywallFooter: View {
     }
 
     @ViewBuilder private var links: some View {
-        FooterLink(title: isRestoring ? "Restoring…" : "Restore purchases", action: onRestore)
-        FooterLink(title: "Terms", action: onTerms)
-        FooterLink(title: "Privacy", action: onPrivacy)
+        FooterLink(title: "Terms of Service", action: onTerms)
+        FooterLink(title: isRestoring ? "Restoring…" : "Restore", action: onRestore)
+        FooterLink(title: "Privacy Policy", action: onPrivacy)
     }
 }

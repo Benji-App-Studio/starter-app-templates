@@ -57,4 +57,10 @@ extension NightFormat {
         let rest = minutes % 60
         return rest == 0 ? "\(minutes / 60)h" : "\(minutes / 60)h \(rest)m"
     }
+
+    /// The ruler's bubble: "8h30", "7h", "9h15".
+    static func goalCompact(_ minutes: Int) -> String {
+        let rest = minutes % 60
+        return rest == 0 ? "\(minutes / 60)h" : "\(minutes / 60)h\(String(format: "%02d", rest))"
+    }
 }

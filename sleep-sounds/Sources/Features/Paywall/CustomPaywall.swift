@@ -58,34 +58,34 @@ struct CustomPaywall: View {
 
     private var plansPage: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.xl) {
-                Image(systemName: "moon.stars.fill")
-                    .font(.system(size: 44))
-                    .foregroundStyle(Theme.moon)
-                    .frame(width: 88, height: 88)
-                    .background(Theme.skyCard, in: .circle)
+            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                Image(systemName: "moon.zzz")
+                    .font(Theme.Typeface.paywallIcon)
+                    .foregroundStyle(Theme.onSky)
+                    .frame(maxWidth: .infinity)
                     .accessibilityHidden(true)
-                VStack(spacing: Theme.Spacing.xs) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     Text(trialHeadline)
-                        .font(Theme.Typeface.hero)
+                        .font(Theme.Typeface.display)
                         .foregroundStyle(Theme.onSky)
                         .accessibilityAddTraits(.isHeader)
                     Text(PaywallConfig.planSubheadline)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.onSkySecondary)
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.onSky.opacity(0.85))
                 }
-                .multilineTextAlignment(.center)
+                .padding(.top, Theme.Spacing.lg)
                 plans
-                Label(selectedPlan?.trialDays == nil ? PaywallConfig.reassurance : PaywallConfig.trialReassurance, systemImage: "checkmark")
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.onSkySecondary)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.xl)
         }
         .safeAreaInset(edge: .top, spacing: 0) { topBar(showsBack: false) }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            footer(title: PaywallConfig.cta, footnote: nil, isPurchasing: false) { showsBenefits = true }
+            footer(
+                title: PaywallConfig.cta,
+                footnote: selectedPlan?.trialDays == nil ? PaywallConfig.reassurance : PaywallConfig.trialReassurance,
+                isPurchasing: false
+            ) { showsBenefits = true }
         }
     }
 
@@ -118,12 +118,12 @@ struct CustomPaywall: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                 // Room for the moon above the headline.
-                Color.clear.frame(height: 200)
+                Color.clear.frame(height: 220)
                 Text(trialHeadline)
-                    .font(Theme.Typeface.hero)
+                    .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.onSky)
                     .accessibilityAddTraits(.isHeader)
-                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                     ForEach(PaywallConfig.benefits) { BenefitRow(benefit: $0) }
                 }
                 if let days = selectedPlan?.trialDays {
