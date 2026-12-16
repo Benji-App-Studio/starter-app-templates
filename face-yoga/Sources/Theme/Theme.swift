@@ -98,6 +98,8 @@ enum Theme {
         static let areaFace: CGFloat = 190
         static let targetCircle: CGFloat = 76
         static let dayChip: CGFloat = 40
+        /// One day in the Today tab's week strip.
+        static let weekDay: CGFloat = 70
         static let programCard: CGFloat = 420
         /// The height of the pose at the top of a programme card.
         static let programArt: CGFloat = 250
