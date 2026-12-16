@@ -1,8 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// One habit up close: a tinted page with the big ring and −/+ steppers, a row with reset, Add and
-/// the check, then Memo and Stat underneath.
+/// One habit up close: a page washed in the habit's color with the big ring (faint −/+ inside it),
+/// reset · Add · check underneath, then Memo and Stat. Add opens the tinted keypad.
 struct HabitPageView: View {
     @Bindable var habit: Habit
     let day: Date
@@ -13,7 +13,6 @@ struct HabitPageView: View {
     @State private var tab: HabitPageTab = .stat
     @State private var editing = false
     @State private var adding = false
-    @State private var amount = ""
     @State private var confirmingDelete = false
     /// Delete and archive wait until the page has gone, so it never draws a habit that is gone.
     @State private var deleteOnLeave = false
@@ -24,17 +23,10 @@ struct HabitPageView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.xl) {
-                HStack(spacing: Theme.Spacing.md) {
-                    CircleIconButton(symbol: "minus", label: "One less") {
-                        HabitActions.step(habit, by: -1, on: day, in: context)
-                    }
-                    .disabled(value == 0)
-                    GaugeRing(habit: habit, value: value)
-                    CircleIconButton(symbol: "plus", label: "One more") {
-                        HabitActions.step(habit, by: 1, on: day, in: context)
-                    }
+                GaugeRing(habit: habit, value: value) {
+                    HabitActions.step(habit, by: $0, on: day, in: context)
                 }
-                .padding(.top, Theme.Spacing.md)
+                .padding(.top, Theme.Spacing.lg)
 
                 actions
 
@@ -53,7 +45,7 @@ struct HabitPageView: View {
                 .animation(Motion.quick, value: tab)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Size.moodButton + Theme.Spacing.xxl)
+            .padding(.bottom, Theme.Spacing.xxl)
         }
         .scrollIndicators(.hidden)
         .scrollDismissesKeyboard(.interactively)
@@ -77,15 +69,8 @@ struct HabitPageView: View {
         .sheet(isPresented: $editing) {
             NavigationStack { HabitEditorView(habit: habit) }
         }
-        .alert("Add amount", isPresented: $adding) {
-            TextField("Amount", text: $amount).keyboardType(.numberPad)
-            Button("Add") {
-                HabitActions.step(habit, by: Int(amount) ?? 0, on: day, in: context)
-                amount = ""
-            }
-            Button("Cancel", role: .cancel) { amount = "" }
-        } message: {
-            Text(habit.unit.isEmpty ? "How many to add?" : "How many \(habit.unit) to add?")
+        .sheet(isPresented: $adding) {
+            AmountKeypad(habit: habit) { HabitActions.step(habit, by: $0, on: day, in: context) }
         }
         // The one stepper read: more is increase, less is decrease, reaching the goal is success.
         .sensoryFeedback(trigger: PageLog(value: value, met: habit.isMet(on: day))) { old, new in
@@ -112,23 +97,43 @@ struct HabitPageView: View {
         }
     }
 
+    /// Reset and check as soft circles in the habit's tint either side of a solid Add pill.
     private var actions: some View {
-        HStack(spacing: Theme.Spacing.md) {
-            CircleIconButton(symbol: "arrow.counterclockwise", label: "Reset today") {
+        let met = habit.isMet(on: day)
+        return HStack(spacing: Theme.Spacing.xl) {
+            tintedCircle(symbol: "arrow.counterclockwise", label: "Reset today", filled: false) {
                 HabitActions.setValue(0, for: habit, on: day, in: context)
             }
+            .disabled(value == 0 && !habit.isSkipped(on: day))
             Button { adding = true } label: {
                 Text("Add")
                     .font(Theme.Typeface.button)
-                    .foregroundStyle(Theme.ink)
-                    .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget + Theme.Spacing.xxs)
-                    .background(Theme.surface, in: .capsule)
+                    .foregroundStyle(Theme.onAccent)
+                    .frame(width: Theme.Size.addPill, height: Theme.Size.tapTarget)
+                    .background(habit.color.solid, in: .capsule)
+                    .shadow(color: habit.color.solid.opacity(0.3), radius: 8, y: 4)
             }
             .buttonStyle(PressStyle())
-            CircleIconButton(symbol: "checkmark", label: habit.isMet(on: day) ? "Mark not done" : "Mark done", filled: habit.isMet(on: day)) {
+            .accessibilityHint("Opens a keypad to add an amount")
+            tintedCircle(symbol: "checkmark", label: met ? "Mark not done" : "Mark done", filled: met) {
                 HabitActions.toggleDone(habit, on: day, in: context)
             }
         }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func tintedCircle(symbol: String, label: String, filled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: Theme.Size.tapTarget * 0.38, weight: .bold))
+                .foregroundStyle(filled ? Theme.onAccent : habit.color.solid)
+                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                .background(filled ? habit.color.solid : habit.color.tint, in: .circle)
+                .overlay(Circle().stroke(habit.color.solid.opacity(filled ? 0 : 0.2), lineWidth: Theme.Line.hairline))
+                .contentTransition(.symbolEffect(.replace))
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel(label)
     }
 
     private var menu: some View {

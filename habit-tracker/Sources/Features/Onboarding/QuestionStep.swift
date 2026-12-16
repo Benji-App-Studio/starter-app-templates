@@ -33,20 +33,28 @@ struct QuestionStep: View {
             }
         } label: {
             HStack(spacing: Theme.Spacing.sm) {
+                if let glyph = question.glyph(for: option) {
+                    Text(glyph)
+                        .font(Theme.Typeface.heading)
+                        .frame(width: Theme.Size.checkBadge + Theme.Spacing.xxs)
+                        .accessibilityHidden(true)
+                }
                 Text(option)
-                    .font(Theme.Typeface.bodyStrong)
+                    .font(Theme.Typeface.bodyMedium)
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
-                Image(systemName: on ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: Theme.Size.checkBadge))
-                    .foregroundStyle(on ? Theme.accent : Theme.muted.opacity(0.6))
+                Image(systemName: on ? "checkmark.seal.fill" : "circle")
+                    .font(.system(size: Theme.Size.checkBadge, weight: on ? .regular : .light))
+                    .foregroundStyle(on ? Theme.success : Theme.muted.opacity(0.6))
+                    .contentTransition(.symbolEffect(.replace))
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: Theme.Size.primaryButton)
-            .background(on ? Theme.accentTint : Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control).stroke(on ? Theme.accent : Theme.hairline, lineWidth: on ? Theme.Line.selection : Theme.Line.hairline))
+            .frame(minHeight: Theme.Size.primaryButton + Theme.Spacing.xs)
+            .background(on ? Theme.accentTint : Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card).stroke(on ? Theme.accent : .clear, lineWidth: Theme.Line.selection))
+            .shadow(color: on ? .clear : Theme.shadow.opacity(0.5), radius: 6, y: 2)
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())

@@ -30,20 +30,25 @@ enum OnboardingConfig {
         .question(OnboardingQuestion(
             id: "struggles", title: "Which of these often happens to you?",
             options: ["No clear goals", "I put things off", "I often feel stressed", "Hard to stick to plans", "Hard to finish on time"],
+            glyphs: ["🧭", "🐌", "😮‍💨", "🧩", "⏳"],
             multiple: true)),
         .question(OnboardingQuestion(
             id: "procrastinate", title: "Do you often procrastinate?",
-            options: ["Never", "Rarely", "Sometimes", "Often"])),
+            options: ["Never", "Rarely", "Sometimes", "Often"],
+            glyphs: ["😎", "🙂", "😅", "🫠"])),
         .question(OnboardingQuestion(
             id: "act", title: "When do you act after setting a goal?",
-            options: ["Right away", "Later, in 1 to 3 days", "When the time feels right", "When reminded", "At the last minute"])),
+            options: ["Right away", "Later, in 1 to 3 days", "When the time feels right", "When reminded", "At the last minute"],
+            glyphs: ["🚀", "📆", "🌤️", "🔔", "🏃"])),
         .question(OnboardingQuestion(
             id: "why", title: "If you do not act right away, why?",
             options: ["Not prepared enough", "Afraid it will not work", "No clear first step", "Nobody checks in on me", "Low motivation"],
+            glyphs: ["🎒", "😬", "👣", "👀", "🔋"],
             multiple: true)),
         .question(OnboardingQuestion(
             id: "drive", title: "What drives you to build good habits?",
             options: ["Reach my goals", "Feel better", "Improve my health", "Become who I want to be"],
+            glyphs: ["🎯", "😊", "🌿", "🌱"],
             multiple: true)),
         .graph,
         .confirm("Want to plan your day better?", image: "dot-think"),

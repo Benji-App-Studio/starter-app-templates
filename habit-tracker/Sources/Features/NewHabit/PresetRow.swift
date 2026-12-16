@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One preset on the New Habit screen: its pastel row with icon, name, goal and a +.
+/// One preset on the New Habit screen: a white row with the pastel icon, name, goal and a tinted +.
 struct PresetRow: View {
     let preset: HabitPreset
 
@@ -11,10 +11,10 @@ struct PresetRow: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            HabitIconTile(icon: preset.icon, color: preset.color)
+            HabitIconTile(icon: preset.icon, color: preset.color, onSurface: true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(preset.name)
-                    .font(Theme.Typeface.bodyStrong)
+                    .font(Theme.Typeface.bodyMedium)
                     .foregroundStyle(Theme.ink)
                 Text(goalText)
                     .font(Theme.Typeface.caption)
@@ -23,13 +23,15 @@ struct PresetRow: View {
             Spacer(minLength: 0)
             Image(systemName: "plus")
                 .font(Theme.Typeface.bodyStrong)
-                .foregroundStyle(Theme.ink)
-                .frame(width: Theme.Size.cardButton, height: Theme.Size.cardButton)
-                .background(Theme.surface.opacity(0.8), in: .circle)
+                .foregroundStyle(preset.color.solid)
+                .frame(width: Theme.Size.cardTrailing, height: Theme.Size.cardTrailing)
+                .background(preset.color.tint, in: .circle)
         }
-        .padding(Theme.Spacing.sm)
-        .frame(minHeight: Theme.Size.cardMinHeight)
-        .background(preset.color.tint, in: .rect(cornerRadius: Theme.Radius.card))
+        .padding(.leading, Theme.Spacing.sm)
+        .padding(.trailing, Theme.Spacing.md)
+        .padding(.vertical, Theme.Spacing.xs)
+        .frame(minHeight: Theme.Size.cardMinHeight + Theme.Spacing.xxs)
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
         .accessibilityElement(children: .combine)
         .accessibilityHint("Opens the editor")
     }

@@ -27,7 +27,7 @@ struct GroupView: View {
                     }
                     .padding(.horizontal, Theme.Spacing.gutter)
                     .padding(.top, Theme.Spacing.xs)
-                    .padding(.bottom, Theme.Size.moodButton + Theme.Spacing.xxl)
+                    .padding(.bottom, Theme.Spacing.xxl)
                 }
                 .scrollIndicators(.hidden)
             }
