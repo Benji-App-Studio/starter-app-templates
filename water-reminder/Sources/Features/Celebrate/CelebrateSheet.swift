@@ -20,7 +20,7 @@ struct CelebrateSheet: View {
             card
                 .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
             Text(critter.line)
-                .font(Theme.Typeface.callout)
+                .font(Theme.Typeface.title3.weight(.regular))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Theme.secondary)
             Spacer()
@@ -28,14 +28,15 @@ struct CelebrateSheet: View {
                 ShareLink(item: image, preview: SharePreview("My day with \(AppConfig.name)", image: image)) {
                     Label("SHARE MY DAY", systemImage: "square.and.arrow.up")
                         .labelStyle(PillLabelStyle(showsIcon: true))
-                        .font(Theme.Typeface.label)
+                        .font(Theme.Typeface.buttonLarge)
                         .foregroundStyle(Theme.onButton)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: Theme.Size.pillButton)
+                        .padding(.horizontal, Theme.Spacing.xl)
+                        .frame(minWidth: Theme.Size.pillWidth + Theme.Spacing.section, minHeight: Theme.Size.pillButtonLarge)
                         .background(Theme.button, in: .capsule)
                 }
                 .buttonStyle(PressStyle())
             }
+            TextAction(title: "DONE") { dismiss() }
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.vertical, Theme.Spacing.md)
