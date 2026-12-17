@@ -15,7 +15,7 @@ struct PaywallFlowView: View {
 
     var body: some View {
         ZStack {
-            Theme.background.ignoresSafeArea()
+            PageBackground()
             switch page {
             case 0:
                 PaywallIntroPage(onContinue: { page = 1 }, onClose: close)

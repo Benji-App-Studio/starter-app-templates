@@ -22,7 +22,7 @@ struct TestRunView: View {
 
     var body: some View {
         ZStack {
-            Theme.background.ignoresSafeArea()
+            PageBackground()
             switch stage {
             case .questions:
                 questions
@@ -69,10 +69,13 @@ struct TestRunView: View {
                     Text("Question \(index + 1) of \(test.questions.count)")
                         .font(Theme.Typeface.badge)
                         .foregroundStyle(test.category.color)
+                    // Decorative glyph in a fixed tile: it stops growing at the default size so
+                    // wide symbols such as "Abc" still fit.
                     Image(systemName: question.symbol)
                         .font(.title.weight(.semibold))
                         .foregroundStyle(test.category.color)
                         .frame(width: Theme.Size.thumb, height: Theme.Size.thumb)
+                        .dynamicTypeSize(...DynamicTypeSize.large)
                         .background(test.category.soft, in: .rect(cornerRadius: Theme.Radius.row))
                         .accessibilityHidden(true)
                     Text(question.text)

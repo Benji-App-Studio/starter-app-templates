@@ -1,8 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// One game: art, what it trains, the stage ladder for your best, how to play, recent scores and
-/// Play (or Unlock when it's a Pro game).
+/// One game: art, best score against the next target, the stage ladder, how to play, the skills
+/// it boosts, recent scores and Play (or Unlock when it's a Pro game).
 struct GameDetailView: View {
     let game: GameKind
 
@@ -11,6 +11,7 @@ struct GameDetailView: View {
     @State private var isPlaying = false
     @AppStorage("howto.seen") private var seenHowTo = ""
     @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .caption) private var emblemSize: CGFloat = 18
 
     /// Art beside the text normally; above it at accessibility sizes so the tagline keeps whole words.
     private var heroLayout: AnyLayout {
@@ -19,7 +20,8 @@ struct GameDetailView: View {
             : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
     }
 
-    /// Score and stage side by side; stacked at accessibility sizes so the stage name stays whole.
+    /// Score columns (and stage names) side by side; stacked at accessibility sizes so every number
+    /// and name stays whole.
     private var stageLayout: AnyLayout {
         typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xs))
@@ -41,7 +43,7 @@ struct GameDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                 hero
-                stageCard
+                scoreCard
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     SectionHeader(title: "How to play")
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
@@ -51,6 +53,7 @@ struct GameDetailView: View {
                                     .font(Theme.Typeface.badge)
                                     .foregroundStyle(.white)
                                     .frame(width: Theme.Size.icon, height: Theme.Size.icon)
+                                    .dynamicTypeSize(...Theme.denseTypeLimit)
                                     .background(game.category.tile, in: .circle)
                                 Text(line)
                                     .font(Theme.Typeface.callout)
@@ -62,8 +65,13 @@ struct GameDetailView: View {
                     .card()
                 }
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    SectionHeader(title: "Trains")
-                    FlowChips(items: game.skills, color: game.category.color)
+                    SectionHeader(title: "Skills you boost")
+                    VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                        ForEach(game.boosts, id: \.title) { boost in
+                            boostRow(boost)
+                        }
+                    }
+                    .card()
                 }
                 if !results.isEmpty {
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
@@ -82,7 +90,7 @@ struct GameDetailView: View {
             }
             .padding(Theme.Spacing.gutter)
         }
-        .background(Theme.background)
+        .pageBackground()
         .navigationTitle(game.title)
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -101,7 +109,7 @@ struct GameDetailView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.sm)
             .dynamicTypeSize(...Theme.denseTypeLimit)
-            .background(Theme.background)
+            .bottomBarBackground()
         }
         .fullScreenCover(isPresented: $isPlaying) {
             GamePlayView(game: game, best: best, showHowTo: !seenHowTo.contains(game.rawValue),
@@ -112,13 +120,20 @@ struct GameDetailView: View {
 
     private var hero: some View {
         heroLayout {
-            GameArt(game: game, size: Theme.Size.smallArt + Theme.Spacing.md)
+            GameArt(game: game, size: Theme.Size.smallArt + Theme.Spacing.xl)
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Label(game.category.title, systemImage: game.category.symbol)
-                    .font(Theme.Typeface.badge)
-                    .foregroundStyle(game.category.color)
+                Label {
+                    Text(game.category.title)
+                } icon: {
+                    Image(decorative: game.category.emblem)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: emblemSize, height: emblemSize)
+                }
+                .font(Theme.Typeface.badge)
+                .foregroundStyle(game.category.color)
                 Text(game.title)
-                    .font(Theme.Typeface.title)
+                    .font(Theme.Typeface.hero)
                     .foregroundStyle(Theme.ink)
                 Text(game.tagline)
                     .font(Theme.Typeface.callout)
@@ -132,49 +147,101 @@ struct GameDetailView: View {
     }
 
     private var rulesLine: String {
-        if let lives = game.lives { return "\(lives) hearts · \(FlashGridGame.lastLevel) levels" }
+        if let lives = game.lives { return "\(lives) hearts, \(FlashGridGame.lastLevel) levels" }
         return "\(game.seconds ?? 0) seconds"
     }
 
-    private var stageCard: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+    /// The next stage's threshold, the score to beat next.
+    private var nextStage: ScoreStage? { ScoreStage(rawValue: stage.rawValue + 1) }
+
+    /// Best score, the trophy and the next target side by side, as in the reference; then the
+    /// stage ladder under "Your progress".
+    private var scoreCard: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
             stageLayout {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    Text("Best score")
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.muted)
-                    Text(best, format: .number)
-                        .font(Theme.Typeface.stat)
-                        .monospacedDigit()
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityIdentifier("detail-best")
-                }
+                scoreColumn(title: "Best score", value: best.formatted(), color: Theme.ink, alignment: .leading)
+                    .accessibilityIdentifier("detail-best")
                 if !typeSize.isAccessibilitySize {
-                    Spacer()
+                    Spacer(minLength: Theme.Spacing.xs)
+                    Image(decorative: "trophy")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: Theme.Size.thumb, height: Theme.Size.thumb)
+                    Spacer(minLength: Theme.Spacing.xs)
                 }
-                Label(stage.title, systemImage: "shield.fill")
+                scoreColumn(title: "Next target", value: nextStage.map { $0.threshold(for: game).formatted() } ?? "Top",
+                            color: Theme.gold, alignment: typeSize.isAccessibilitySize ? .leading : .trailing)
+            }
+            Divider().overlay(Theme.hairline)
+            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                Text("Your progress")
                     .font(Theme.Typeface.headline)
-                    .foregroundStyle(stage.color)
-            }
-            HStack(spacing: Theme.Spacing.xxs) {
-                ForEach(ScoreStage.allCases, id: \.self) { item in
-                    Capsule()
-                        .fill(item <= stage ? item.color : Theme.track)
-                        .frame(height: Theme.Size.progressBar)
+                    .foregroundStyle(Theme.ink)
+                    .accessibilityAddTraits(.isHeader)
+                HStack(spacing: Theme.Spacing.xxs) {
+                    ForEach(ScoreStage.allCases, id: \.self) { item in
+                        Capsule()
+                            .fill(item <= stage ? item.color : Theme.track)
+                            .frame(height: Theme.Size.progressBar)
+                    }
                 }
-            }
-            .accessibilityHidden(true)
-            if let next = ScoreStage(rawValue: stage.rawValue + 1) {
-                Text("\(next.threshold(for: game).formatted()) to reach \(next.title)")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
-            } else {
-                Text("Top stage reached")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
+                .accessibilityHidden(true)
+                stageLayout {
+                    Label(stage.title, systemImage: "shield.fill")
+                        .font(Theme.Typeface.callout.weight(.semibold))
+                        .foregroundStyle(stage.color)
+                    if !typeSize.isAccessibilitySize {
+                        Spacer(minLength: Theme.Spacing.xs)
+                    }
+                    if let nextStage {
+                        Text("\(nextStage.title) at \(nextStage.threshold(for: game).formatted())")
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.muted)
+                    } else {
+                        Text("Top stage reached")
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.muted)
+                    }
+                }
             }
         }
-        .card()
+        .card(padding: Theme.Spacing.lg)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func scoreColumn(title: String, value: String, color: Color, alignment: HorizontalAlignment) -> some View {
+        VStack(alignment: alignment, spacing: Theme.Spacing.xxs) {
+            Text(title)
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.muted)
+            Text(value)
+                .font(Theme.Typeface.stat)
+                .monospacedDigit()
+                .foregroundStyle(color)
+        }
+    }
+
+    /// One "Skills you boost" row: a symbol on the skill's soft colour, the name and what it is for.
+    private func boostRow(_ boost: SkillBoost) -> some View {
+        HStack(alignment: .top, spacing: Theme.Spacing.md) {
+            Image(systemName: boost.symbol)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(game.category.color)
+                .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                .dynamicTypeSize(...Theme.denseTypeLimit)
+                .background(game.category.soft, in: .rect(cornerRadius: Theme.Radius.small))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                Text(boost.title)
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.ink)
+                Text(boost.detail)
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
         .accessibilityElement(children: .combine)
     }
 }

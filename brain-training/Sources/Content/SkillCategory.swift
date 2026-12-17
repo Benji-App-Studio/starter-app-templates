@@ -29,6 +29,9 @@ enum SkillCategory: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// The clay emblem for this skill, in its own colour.
+    var emblem: String { "skill-\(rawValue)" }
+
     var color: Color {
         switch self {
         case .memory: Color(light: 0x6E55F0, dark: 0x8F7BFF)

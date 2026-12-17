@@ -23,6 +23,7 @@ struct HowToCard: View {
                             .font(Theme.Typeface.badge)
                             .foregroundStyle(.white)
                             .frame(width: Theme.Size.icon, height: Theme.Size.icon)
+                            .dynamicTypeSize(...Theme.denseTypeLimit)
                             .background(game.category.tile, in: .circle)
                         Text(step)
                             .font(Theme.Typeface.callout)

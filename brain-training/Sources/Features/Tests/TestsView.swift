@@ -19,7 +19,7 @@ struct TestsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text("Self-checks")
+                        Text("\(Text("Self").foregroundStyle(Theme.accent))-checks")
                             .font(Theme.Typeface.display)
                             .foregroundStyle(Theme.ink)
                             .accessibilityAddTraits(.isHeader)
@@ -42,7 +42,7 @@ struct TestsView: View {
                 }
                 .padding(Theme.Spacing.gutter)
             }
-            .background(Theme.background)
+            .pageBackground()
             .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: String.self) { id in
@@ -68,10 +68,11 @@ struct TestsView: View {
                         .padding(.horizontal, Theme.Spacing.xs)
                         .padding(.vertical, Theme.Spacing.xxs)
                         .background(Theme.accent, in: .capsule)
+                        .dynamicTypeSize(...Theme.denseTypeLimit)
                     Text(test.title)
                         .font(Theme.Typeface.title2)
                         .foregroundStyle(Theme.ink)
-                    Text("\(test.questions.count) questions · \(test.minutes) min")
+                    Text("\(test.questions.count) questions, \(test.minutes) min")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
                 }

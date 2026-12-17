@@ -70,7 +70,7 @@ struct BrainView: View {
                 }
                 .padding(Theme.Spacing.gutter)
             }
-            .background(Theme.background)
+            .pageBackground()
             .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: String.self) { _ in
@@ -85,7 +85,7 @@ struct BrainView: View {
 
     private var header: some View {
         HStack {
-            Text("Your brain")
+            Text("Your \(Text("brain").foregroundStyle(Theme.accent))")
                 .font(Theme.Typeface.display)
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)

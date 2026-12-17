@@ -1,61 +1,77 @@
 import SwiftUI
 
-/// Step one: Pip waves, the app says what it is, and three true facts sit between laurels.
+/// Step one: Pip waves under a warm glow, three true facts stand between laurels, and the welcome
+/// line carries the app's name in the accent.
 struct WelcomeStep: View {
     let onStart: () -> Void
+    @ScaledMetric(relativeTo: .title) private var laurelSize: CGFloat = 34
     @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .title3) private var iconRowHeight: CGFloat = 30
-
-    /// Three columns at normal sizes; one fact per line at accessibility sizes so nothing runs off the edge.
-    private var factsLayout: AnyLayout {
-        typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(spacing: Theme.Spacing.md))
-            : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Spacing.xs))
-    }
 
     var body: some View {
         FillingScroll {
             content
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            PrimaryButton(title: "Let's start", action: onStart)
+                .accessibilityIdentifier("onboarding-start")
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.sm)
+                .dynamicTypeSize(...Theme.denseTypeLimit)
+                .bottomBarBackground()
         }
     }
 
     private var content: some View {
         VStack(spacing: Theme.Spacing.xl) {
             Spacer(minLength: 0)
-            Mascot(pose: .wave, size: Theme.Size.heroArt)
+            Mascot(pose: .wave, size: typeSize.isAccessibilitySize ? Theme.Size.compactArt : Theme.Size.heroArt)
+                .background {
+                    Circle()
+                        .fill(Theme.accent.opacity(0.18))
+                        .blur(radius: 40)
+                        .scaleEffect(1.1)
+                }
                 .modifier(BreathingEffect())
-            Text(OnboardingConfig.welcomeTitle)
-                .font(Theme.Typeface.title)
-                .foregroundStyle(Theme.ink)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-            factsLayout {
-                ForEach(OnboardingConfig.welcomeFacts, id: \.text) { fact in
-                    VStack(spacing: Theme.Spacing.xs) {
-                        HStack(spacing: 2) {
-                            Image(systemName: "laurel.leading")
-                            Image(systemName: fact.symbol)
-                                .font(.title3)
-                            Image(systemName: "laurel.trailing")
-                        }
-                        .foregroundStyle(Theme.gold)
-                        .frame(height: iconRowHeight)
-                        Text(fact.text)
-                            .font(Theme.Typeface.small.weight(.semibold))
-                            .foregroundStyle(Theme.ink)
-                            .multilineTextAlignment(.center)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .accessibilityElement(children: .combine)
+            VStack(spacing: Theme.Spacing.md) {
+                ForEach(OnboardingConfig.welcomeFacts) { fact in
+                    factRow(fact)
                 }
             }
             Spacer(minLength: 0)
-            PrimaryButton(title: "Get started", action: onStart)
-                .accessibilityIdentifier("onboarding-start")
-                .dynamicTypeSize(...Theme.denseTypeLimit)
+            AccentHeadline(lead: OnboardingConfig.welcomeLead, accent: OnboardingConfig.welcomeAccent,
+                           tail: OnboardingConfig.welcomeTail)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.bottom, Theme.Spacing.sm)
+        .padding(.bottom, Theme.Spacing.lg)
+    }
+
+    /// A laurel either side of a big value and its label, like an award. At accessibility sizes the
+    /// laurels step aside so the words keep the full width.
+    private func factRow(_ fact: WelcomeFact) -> some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            if !typeSize.isAccessibilitySize {
+                Image(systemName: "laurel.leading")
+                    .font(.system(size: laurelSize, weight: .semibold))
+                    .accessibilityHidden(true)
+            }
+            VStack(spacing: 0) {
+                Text(fact.value)
+                    .font(Theme.Typeface.title2.weight(.heavy))
+                    .foregroundStyle(Theme.ink)
+                Text(fact.label)
+                    .font(Theme.Typeface.callout.weight(.semibold))
+                    .foregroundStyle(Theme.muted)
+            }
+            .multilineTextAlignment(.center)
+            .frame(minWidth: 120)
+            if !typeSize.isAccessibilitySize {
+                Image(systemName: "laurel.trailing")
+                    .font(.system(size: laurelSize, weight: .semibold))
+                    .accessibilityHidden(true)
+            }
+        }
+        .foregroundStyle(Theme.gold)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(fact.value) \(fact.label)")
     }
 }

@@ -16,7 +16,7 @@ struct StepScaffold<Content: View, Footer: View>: View {
             VStack(alignment: centered ? .center : .leading, spacing: Theme.Spacing.xl) {
                 VStack(alignment: centered ? .center : .leading, spacing: Theme.Spacing.xs) {
                     Text(title)
-                        .font(Theme.Typeface.title)
+                        .font(Theme.Typeface.hero)
                         .foregroundStyle(Theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
@@ -45,7 +45,7 @@ struct StepScaffold<Content: View, Footer: View>: View {
                     .padding(.top, Theme.Spacing.sm)
                     .padding(.bottom, Theme.Spacing.xs)
                     .dynamicTypeSize(...Theme.denseTypeLimit)
-                    .background(Theme.background)
+                    .bottomBarBackground()
             }
         }
     }

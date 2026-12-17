@@ -17,10 +17,8 @@ struct PaywallReminderPage: View {
                 }
                 Mascot(pose: .bell, size: Theme.Size.stepArt)
                 VStack(spacing: Theme.Spacing.xs) {
-                    Text(PaywallConfig.reminderTitle)
-                        .font(Theme.Typeface.title)
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
+                    AccentHeadline(lead: PaywallConfig.reminderLead, accent: PaywallConfig.reminderAccent,
+                                   tail: PaywallConfig.reminderTail)
                     Text(PaywallConfig.reminderSubtitle)
                         .font(Theme.Typeface.body)
                         .foregroundStyle(Theme.muted)
@@ -45,7 +43,7 @@ struct PaywallReminderPage: View {
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.sm)
                 .dynamicTypeSize(...Theme.denseTypeLimit)
-                .background(Theme.background)
+                .bottomBarBackground()
         }
     }
 
@@ -56,6 +54,7 @@ struct PaywallReminderPage: View {
                     .font(.callout.weight(.bold))
                     .foregroundStyle(Theme.onAccent)
                     .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                    .dynamicTypeSize(...Theme.denseTypeLimit)
                     .background(Theme.accent, in: .circle)
                 if !isLast {
                     Rectangle()

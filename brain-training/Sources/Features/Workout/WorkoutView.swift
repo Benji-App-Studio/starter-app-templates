@@ -36,17 +36,19 @@ struct WorkoutView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text("Daily workout")
+                        Text("\(Text("Daily").foregroundStyle(Theme.accent)) workout")
                             .font(Theme.Typeface.display)
                             .foregroundStyle(Theme.ink)
                             .accessibilityAddTraits(.isHeader)
-                        Text("\(games.count) games · about \(games.count * 2) minutes")
+                        Text("\(games.count) games, about \(games.count * 2) minutes")
                             .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.muted)
                     }
                     streakCard
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                         SectionHeader(title: isComplete ? "Done for today" : "Today's games")
+                        WorkoutPath(total: games.count, done: games.filter { doneToday.contains($0.rawValue) }.count)
+                            .padding(.vertical, Theme.Spacing.xs)
                         VStack(spacing: Theme.Spacing.xs) {
                             ForEach(Array(games.enumerated()), id: \.element) { index, game in
                                 WorkoutRow(game: game, number: index + 1, isDone: doneToday.contains(game.rawValue),
@@ -67,7 +69,7 @@ struct WorkoutView: View {
                 }
                 .padding(Theme.Spacing.gutter)
             }
-            .background(Theme.background)
+            .pageBackground()
             .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -79,7 +81,7 @@ struct WorkoutView: View {
                     .padding(.horizontal, Theme.Spacing.gutter)
                     .padding(.vertical, Theme.Spacing.sm)
                     .dynamicTypeSize(...Theme.denseTypeLimit)
-                    .background(Theme.background)
+                    .bottomBarBackground()
                 }
             }
             .fullScreenCover(item: $session) { launch in

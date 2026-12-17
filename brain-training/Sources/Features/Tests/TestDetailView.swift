@@ -5,23 +5,32 @@ struct TestDetailView: View {
     let test: SelfTest
 
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var isRunning = false
+
+    /// Icon beside the title, or above it at accessibility sizes so the title keeps whole words.
+    private var headerLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.md))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                HStack(spacing: Theme.Spacing.md) {
+                headerLayout {
                     Image(systemName: test.symbol)
                         .font(.largeTitle.weight(.semibold))
                         .foregroundStyle(.white)
                         .frame(width: Theme.Size.smallArt, height: Theme.Size.smallArt)
+                        .dynamicTypeSize(...Theme.denseTypeLimit)
                         .background(test.category.tileGradient, in: .rect(cornerRadius: Theme.Radius.card))
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                         Text(test.title)
                             .font(Theme.Typeface.title)
                             .foregroundStyle(Theme.ink)
-                        Text("\(test.questions.count) questions · \(test.minutes) min")
+                        Text("\(test.questions.count) questions, \(test.minutes) min")
                             .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.muted)
                     }
@@ -53,7 +62,7 @@ struct TestDetailView: View {
             }
             .padding(Theme.Spacing.gutter)
         }
-        .background(Theme.background)
+        .pageBackground()
         .navigationTitle(test.title)
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -69,7 +78,7 @@ struct TestDetailView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.sm)
             .dynamicTypeSize(...Theme.denseTypeLimit)
-            .background(Theme.background)
+            .bottomBarBackground()
         }
         .fullScreenCover(isPresented: $isRunning) {
             TestRunView(test: test) { isRunning = false }

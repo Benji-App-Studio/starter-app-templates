@@ -55,9 +55,9 @@ struct SettingsView: View {
                 }
                 .accessibilityIdentifier("settings-theme")
                 Picker(selection: $dailyGoal) {
-                    Text("5 min · 3 games").tag("5")
-                    Text("10 min · 4 games").tag("10")
-                    Text("20 min · 5 games").tag("20")
+                    Text("5 min, 3 games").tag("5")
+                    Text("10 min, 4 games").tag("10")
+                    Text("20 min, 5 games").tag("20")
                 } label: {
                     Label("Daily goal", systemImage: "target")
                 }

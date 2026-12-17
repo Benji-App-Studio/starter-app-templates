@@ -7,11 +7,12 @@ struct QuestionStep: View {
     let onNext: () -> Void
 
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var wheel = "25-34"
     @State private var advancing = false
 
     var body: some View {
-        StepScaffold(title: step.title, subtitle: step.subtitle, hasFooter: step.kind != .single) {
+        StepScaffold(title: step.title, subtitle: subtitle, centered: true, hasFooter: step.kind != .single) {
             switch step.kind {
             case .single, .multi:
                 VStack(spacing: Theme.Spacing.xs) {
@@ -22,15 +23,21 @@ struct QuestionStep: View {
                     }
                 }
             case .wheel:
-                Picker(step.title, selection: $wheel) {
-                    ForEach(step.options) { option in
-                        Text(option.title).tag(option.id)
+                VStack(spacing: Theme.Spacing.lg) {
+                    // At accessibility sizes the title takes the room Pip had, so the wheel stays clear of the button.
+                    if !typeSize.isAccessibilitySize {
+                        Mascot(pose: .think, size: Theme.Size.stepArt)
+                            .padding(.top, Theme.Spacing.lg)
                     }
+                    Picker(step.title, selection: $wheel) {
+                        ForEach(step.options) { option in
+                            Text(option.title).tag(option.id)
+                        }
+                    }
+                    .pickerStyle(.wheel)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityIdentifier("age-wheel")
                 }
-                .pickerStyle(.wheel)
-                .frame(maxWidth: .infinity)
-                .card()
-                .accessibilityIdentifier("age-wheel")
             }
         } footer: {
             if step.kind != .single {
@@ -44,6 +51,16 @@ struct QuestionStep: View {
         .onAppear {
             if step.kind == .wheel, let saved = model.answer(step.id) { wheel = saved }
             advancing = false
+        }
+    }
+
+    /// The step's own line, or the reference's "pick one / pick all" hint.
+    private var subtitle: String? {
+        if let own = step.subtitle { return own }
+        switch step.kind {
+        case .single: return OnboardingConfig.singleHint
+        case .multi: return OnboardingConfig.multiHint
+        case .wheel: return OnboardingConfig.wheelHint
         }
     }
 

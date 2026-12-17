@@ -56,7 +56,7 @@ struct GamesView: View {
                 }
                 .padding(.vertical, Theme.Spacing.md)
             }
-            .background(Theme.background)
+            .pageBackground()
             .statusBarScrim()
             .navigationDestination(for: GameKind.self) { game in
                 GameDetailView(game: game)
@@ -71,7 +71,7 @@ struct GamesView: View {
                 Text(greeting)
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.muted)
-                Text("Ready to train?")
+                Text("Ready to \(Text("train").foregroundStyle(Theme.accent))?")
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)

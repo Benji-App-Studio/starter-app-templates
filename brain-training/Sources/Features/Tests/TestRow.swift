@@ -41,6 +41,7 @@ struct TestRow: View {
             .font(.title3.weight(.semibold))
             .foregroundStyle(.white)
             .frame(width: Theme.Size.thumb, height: Theme.Size.thumb)
+            .dynamicTypeSize(...Theme.denseTypeLimit)
             .background(test.category.tileGradient, in: .rect(cornerRadius: Theme.Radius.row))
             .accessibilityHidden(true)
     }
@@ -69,8 +70,8 @@ struct TestRow: View {
 
     private var caption: String {
         if let lastResult {
-            return "Last: \(lastResult.score) of \(lastResult.maxScore) · \(lastResult.takenAt.formatted(.relative(presentation: .named)))"
+            return "Last: \(lastResult.score) of \(lastResult.maxScore), \(lastResult.takenAt.formatted(.relative(presentation: .named)))"
         }
-        return "\(test.questions.count) questions · \(test.minutes) min"
+        return "\(test.questions.count) questions, \(test.minutes) min"
     }
 }
