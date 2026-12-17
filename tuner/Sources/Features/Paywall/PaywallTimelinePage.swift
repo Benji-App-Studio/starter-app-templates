@@ -43,6 +43,7 @@ struct PaywallTimelinePage: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .ignoresSafeArea(.container, edges: .top)
+        .topScrim()
         .overlay(alignment: .topLeading) {
             CloseButton(action: onClose)
                 .background(Theme.background.opacity(0.6), in: .circle)

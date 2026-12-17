@@ -100,6 +100,8 @@ enum Theme {
         static let heroShare: CGFloat = 0.56
         /// The side boxes of the metronome display (time signature, TAP).
         static let panelSide: CGFloat = 76
+        /// How far the scroll fade reaches from the top edge: the status bar plus the back button row.
+        static let topScrim: CGFloat = 124
     }
 
     /// SF Pro with SF Rounded for big numbers and note letters. Every style scales with Dynamic Type.

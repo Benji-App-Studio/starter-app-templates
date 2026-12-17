@@ -92,6 +92,7 @@
 		9F7E494D5F685993BD41CD73 /* SlideArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12840EFFBDCB935CDC296E55 /* SlideArt.swift */; };
 		A32ADF878A705B06A6AA8EB9 /* OfferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26222F0A6B9BF9F8DFF8E2D4 /* OfferView.swift */; };
 		A6F2025A6B7F803C725A9FB7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22CB753F9C412F13F1A374EE /* SettingsView.swift */; };
+		AADAB576BA3B64FF3DDF220C /* TopScrim.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38687DE17634D7EA719ABF8E /* TopScrim.swift */; };
 		AB2D0FDE46E5B3E64F7C60F0 /* SecondaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = C364B26CB6D2B3F007939F29 /* SecondaryButton.swift */; };
 		ADE6FE707003C2A270B0E4DE /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD4CE959EA2B27394CEEE487 /* Theme.swift */; };
 		B07CD0BE3AFBA6D0B3CCA53E /* PaywallConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9922DBE3216AD8EFE69D21D0 /* PaywallConfig.swift */; };
@@ -169,6 +170,7 @@
 		3182427C6EE48E26563DA5CA /* InstrumentPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstrumentPickerSheet.swift; sourceTree = "<group>"; };
 		333B697EECABB9675F5B422B /* PageDots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageDots.swift; sourceTree = "<group>"; };
 		33FE00AD64210224ED2B9223 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
+		38687DE17634D7EA719ABF8E /* TopScrim.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopScrim.swift; sourceTree = "<group>"; };
 		39C59BBCFBDEA9445A36EBD7 /* PaywallLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallLinks.swift; sourceTree = "<group>"; };
 		3A64A7E9EE3DF5C51590E026 /* InstrumentLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstrumentLibrary.swift; sourceTree = "<group>"; };
 		3BCEC4C9660D0DF10EA138F5 /* TunerDial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerDial.swift; sourceTree = "<group>"; };
@@ -328,6 +330,7 @@
 				C364B26CB6D2B3F007939F29 /* SecondaryButton.swift */,
 				277A5A0FBD8A1F51B026952D /* SectionHeader.swift */,
 				FD4CE959EA2B27394CEEE487 /* Theme.swift */,
+				38687DE17634D7EA719ABF8E /* TopScrim.swift */,
 				CB95254BFC130A304A44FD65 /* TrailingIconLabelStyle.swift */,
 			);
 			path = Theme;
@@ -763,6 +766,7 @@
 				6E840B74188B0BD0FDE5128B /* ToolCard.swift in Sources */,
 				0F3598CCD8BBA1D764BF0E2A /* ToolRoute.swift in Sources */,
 				BA094535B6E1AF75FA4BF1EB /* ToolsView.swift in Sources */,
+				AADAB576BA3B64FF3DDF220C /* TopScrim.swift in Sources */,
 				66425B09DBBA1A9EDD9F8812 /* TrailingIconLabelStyle.swift in Sources */,
 				064E9EE3828F380AA76DAB00 /* TrialFooter.swift in Sources */,
 				2C0065260D9D6C78BD2D7801 /* TunerDial.swift in Sources */,

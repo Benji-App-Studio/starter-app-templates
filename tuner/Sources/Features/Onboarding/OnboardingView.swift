@@ -77,6 +77,7 @@ struct OnboardingView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .ignoresSafeArea(.container, edges: .top)
+        .topScrim()
     }
 
     private func slideView(_ slide: OnboardingSlide) -> some View {

@@ -54,6 +54,7 @@ struct CourseDetailView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .ignoresSafeArea(.container, edges: .top)
+        .topScrim()
         .background(Theme.background)
         .toolbarBackground(.hidden, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)

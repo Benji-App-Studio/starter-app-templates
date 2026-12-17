@@ -23,8 +23,10 @@ struct LessonCompleteView: View {
                 ZStack {
                     Circle()
                         .stroke(Theme.track, lineWidth: Theme.Stroke.ring)
+                    // The ring celebrates the finished run, so it always closes; the stars and the
+                    // Perfect tile carry how much the tuner actually heard.
                     Circle()
-                        .trim(from: 0, to: drawn ? CGFloat(perfectRate) / 100 : 0)
+                        .trim(from: 0, to: drawn ? 1 : 0)
                         .stroke(Theme.success, style: StrokeStyle(lineWidth: Theme.Stroke.ring, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                         .neonGlow(Theme.success)
@@ -85,7 +87,17 @@ struct LessonCompleteView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.sm)
             .dynamicTypeSize(...Theme.denseTypeLimit)
-            .background(Theme.background)
+            .background {
+                // Fades the sunburst out above the buttons instead of cutting it off.
+                VStack(spacing: 0) {
+                    LinearGradient(colors: [Theme.background.opacity(0), Theme.background],
+                                   startPoint: .top, endPoint: .bottom)
+                        .frame(height: Theme.Spacing.section)
+                    Theme.background
+                }
+                .padding(.top, -Theme.Spacing.section)
+                .ignoresSafeArea()
+            }
         }
         .onAppear {
             withAnimation(Motion.animation(Motion.draw, reduceMotion: reduceMotion)) { drawn = true }
