@@ -15,17 +15,19 @@ struct WorkoutCompleteView: View {
         ScrollView {
             VStack(spacing: Theme.Spacing.xl) {
                 Mascot(pose: .trophy, size: Theme.Size.heroArt)
+                    .background {
+                        Circle()
+                            .fill(Theme.gold.opacity(0.2))
+                            .blur(radius: 44)
+                    }
                 VStack(spacing: Theme.Spacing.xs) {
-                    Text("Workout complete!")
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
-                        .multilineTextAlignment(.center)
-                        .accessibilityAddTraits(.isHeader)
+                    AccentHeadline(lead: "Workout ", accent: "complete", tail: "!", font: Theme.Typeface.display)
                     Label("\(facts.streak()) day streak", systemImage: "flame.fill")
                         .font(Theme.Typeface.title3)
                         .foregroundStyle(Theme.gold)
                         .accessibilityIdentifier("workout-streak")
                 }
+                WorkoutPath(total: games.count, done: games.count)
                 VStack(spacing: 0) {
                     ForEach(games) { game in
                         HStack(spacing: Theme.Spacing.sm) {

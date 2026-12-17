@@ -85,7 +85,7 @@ struct BrainView: View {
 
     private var header: some View {
         HStack {
-            Text("Your brain")
+            Text("Your \(Text("brain").foregroundStyle(Theme.accent))")
                 .font(Theme.Typeface.display)
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)

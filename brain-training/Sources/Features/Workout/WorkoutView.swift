@@ -36,7 +36,7 @@ struct WorkoutView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text("Daily workout")
+                        Text("\(Text("Daily").foregroundStyle(Theme.accent)) workout")
                             .font(Theme.Typeface.display)
                             .foregroundStyle(Theme.ink)
                             .accessibilityAddTraits(.isHeader)
@@ -47,6 +47,8 @@ struct WorkoutView: View {
                     streakCard
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                         SectionHeader(title: isComplete ? "Done for today" : "Today's games")
+                        WorkoutPath(total: games.count, done: games.filter { doneToday.contains($0.rawValue) }.count)
+                            .padding(.vertical, Theme.Spacing.xs)
                         VStack(spacing: Theme.Spacing.xs) {
                             ForEach(Array(games.enumerated()), id: \.element) { index, game in
                                 WorkoutRow(game: game, number: index + 1, isDone: doneToday.contains(game.rawValue),

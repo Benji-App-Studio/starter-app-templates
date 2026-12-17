@@ -21,6 +21,7 @@
 		0EE8417EB0A1634DFD7E9472 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05B35F4EB78B5D84896F9A77 /* OnboardingView.swift */; };
 		0EE9DCFFB184428DE35486F9 /* WeekStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CE9C87F8F391C1814835BD /* WeekStrip.swift */; };
 		0F92017577A93641BD5BFB53 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF7594CF6E671D70DDD2CA33 /* SettingsView.swift */; };
+		11A2A7FF3B2AD31FC0428A7F /* WorkoutPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD62803B428EBA9B5166708E /* WorkoutPath.swift */; };
 		122EA4A07B472C0E39306A25 /* PauseMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6134BC8752052DC5D2FC0E2D /* PauseMenu.swift */; };
 		127B165569402C6479B3B322 /* PointsPop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 953A7A0369BA3C3964B465A3 /* PointsPop.swift */; };
 		174C8FA96DC0A4AA10DCD63C /* TestResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F68AB3C4D43C8B91E3E924C /* TestResult.swift */; };
@@ -287,6 +288,7 @@
 		C735ABB1B1922EC9A8D8FB29 /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
 		C8D10F1E34E4E68BE4810342 /* EndCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndCard.swift; sourceTree = "<group>"; };
 		CC1114BC6DB71BCF81FDA75A /* NumberSequence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberSequence.swift; sourceTree = "<group>"; };
+		CD62803B428EBA9B5166708E /* WorkoutPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPath.swift; sourceTree = "<group>"; };
 		CDCAAC732426E698353121AA /* SelfTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelfTest.swift; sourceTree = "<group>"; };
 		CEA9AE1748CC55FBC96637C7 /* AnalysingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysingView.swift; sourceTree = "<group>"; };
 		CF22C940C04FC111E70808B4 /* ShakeEffect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShakeEffect.swift; sourceTree = "<group>"; };
@@ -397,6 +399,7 @@
 				F2CE9C87F8F391C1814835BD /* WeekStrip.swift */,
 				989FBB45A277315F52B7263D /* WorkoutCompleteView.swift */,
 				0F23E687C3F227FEBC05E5CA /* WorkoutLaunch.swift */,
+				CD62803B428EBA9B5166708E /* WorkoutPath.swift */,
 				E80A9D331627F8D09D9B638F /* WorkoutRow.swift */,
 				2D299239EE958F5F2CA96006 /* WorkoutSessionView.swift */,
 				EE8F95532B732ADAA590FA40 /* WorkoutView.swift */,
@@ -944,6 +947,7 @@
 				5B6FB5036D20F10FEB49EB35 /* WorkoutCompleteView.swift in Sources */,
 				BB9A0D90CE7A53E37BD74569 /* WorkoutDay.swift in Sources */,
 				D728262FF0185B658AB007C5 /* WorkoutLaunch.swift in Sources */,
+				11A2A7FF3B2AD31FC0428A7F /* WorkoutPath.swift in Sources */,
 				C15E0672A8B9FD359FB7EF8A /* WorkoutPlan.swift in Sources */,
 				B7601D85631A5D760795A79D /* WorkoutRow.swift in Sources */,
 				81A64E7AB7FBB4DBFF81E712 /* WorkoutSessionView.swift in Sources */,

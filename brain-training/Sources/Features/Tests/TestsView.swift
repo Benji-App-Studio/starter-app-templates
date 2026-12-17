@@ -19,7 +19,7 @@ struct TestsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text("Self-checks")
+                        Text("\(Text("Self").foregroundStyle(Theme.accent))-checks")
                             .font(Theme.Typeface.display)
                             .foregroundStyle(Theme.ink)
                             .accessibilityAddTraits(.isHeader)
