@@ -120,13 +120,17 @@ private struct MixesEmptyCard: View {
                 .foregroundStyle(Theme.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if !entitled {
-                Button("See Pro", action: unlock)
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .foregroundStyle(Theme.onAccent)
-                    .padding(.horizontal, Theme.Spacing.md)
-                    .frame(minHeight: 40)
-                    .background(Theme.accent, in: .capsule)
-                    .frame(minHeight: Theme.Size.tap)
+                Button(action: unlock) {
+                    Text("See Pro")
+                        .font(Theme.Typeface.callout.weight(.semibold))
+                        .foregroundStyle(Theme.onAccent)
+                        .padding(.horizontal, Theme.Spacing.md)
+                        .frame(minHeight: 40)
+                        .background(Theme.accent, in: .capsule)
+                        .frame(minHeight: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(PressStyle())
             }
         }
         .padding(Theme.Spacing.md)
@@ -175,6 +179,7 @@ struct MixCard: View {
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.ink)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                     Text(line)
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
@@ -185,6 +190,7 @@ struct MixCard: View {
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .accessibilityElement(children: .combine)
         .accessibilityValue(isLocked ? "Pro" : "")
         .accessibilityHint("Pick a photo to use this look")

@@ -62,6 +62,7 @@ struct EditorView: View {
             .animation(Motion.step, value: focus)
         }
         .background(Theme.Darkroom.background)
+        .ignoresSafeArea(.keyboard)
         .overlay {
             if namingMix {
                 ZStack {
@@ -108,13 +109,7 @@ struct EditorView: View {
 
     private var topBar: some View {
         HStack {
-            Button("Close", systemImage: "xmark") { dismiss() }
-                .labelStyle(.iconOnly)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Theme.Darkroom.ink)
-                .frame(width: 36, height: 36)
-                .background(Theme.Darkroom.control, in: .circle)
-                .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+            GlyphButton(title: "Close", symbol: "xmark", disc: Theme.Darkroom.control) { dismiss() }
             Spacer()
             Button(action: startMix) {
                 Label {
@@ -195,14 +190,11 @@ struct EditorView: View {
         let film = editor.recipe.preset
         let isOriginal = film.id == FilmCatalog.original.id
         return HStack {
-            Button("No film", systemImage: "circle.slash") {
+            GlyphButton(title: "No film", symbol: "circle.slash", font: .title3, tint: Theme.Darkroom.paper) {
                 editor.recipe.presetID = FilmCatalog.original.id
             }
-            .labelStyle(.iconOnly)
-            .font(.title3)
             .opacity(isOriginal ? 0.4 : 1)
             .disabled(isOriginal)
-            .frame(width: Theme.Size.tap, height: Theme.Size.tap)
             Spacer()
             Text(film.name)
                 .font(.system(.title2, design: .serif, weight: .regular))
@@ -211,16 +203,13 @@ struct EditorView: View {
                 .contentTransition(.opacity)
                 .animation(Motion.quick, value: film.id)
             Spacer()
-            Button(model.isFavorite(film.id) ? "Remove from loved films" : "Love this film",
-                   systemImage: model.isFavorite(film.id) ? "heart.fill" : "heart") {
+            GlyphButton(title: model.isFavorite(film.id) ? "Remove from loved films" : "Love this film",
+                        symbol: model.isFavorite(film.id) ? "heart.fill" : "heart",
+                        font: .title3, tint: Theme.Darkroom.paper) {
                 model.toggleFavorite(film.id)
             }
-            .labelStyle(.iconOnly)
-            .font(.title3)
-            .contentTransition(.symbolEffect(.replace))
             .opacity(isOriginal ? 0 : 1)
             .disabled(isOriginal)
-            .frame(width: Theme.Size.tap, height: Theme.Size.tap)
         }
         .foregroundStyle(Theme.Darkroom.paper)
         .shadow(color: .black.opacity(0.6), radius: 6)
@@ -263,21 +252,22 @@ struct EditorView: View {
                 .padding(.horizontal, Theme.Spacing.md)
                 .padding(.top, Theme.Spacing.sm)
             HStack {
-                Button("Cancel", systemImage: "xmark") { close(keep: false) }
-                    .labelStyle(.iconOnly)
-                    .frame(width: 52, height: 52)
+                GlyphButton(title: "Cancel", symbol: "xmark", font: .title3.weight(.semibold)) { close(keep: false) }
                 Spacer()
-                Button("Reset") { editor.recipe[keyPath: focus.keyPath] = focus == .strength ? 1 : (focus == .lightAmount ? 0.6 : 0) }
-                    .font(Theme.Typeface.callout.weight(.medium))
-                    .foregroundStyle(Theme.Darkroom.secondary)
-                    .frame(minHeight: Theme.Size.tap)
+                Button {
+                    editor.recipe[keyPath: focus.keyPath] = focus.resetValue
+                } label: {
+                    Text("Reset")
+                        .font(Theme.Typeface.callout.weight(.medium))
+                        .foregroundStyle(Theme.Darkroom.secondary)
+                        .padding(.horizontal, Theme.Spacing.md)
+                        .frame(minHeight: Theme.Size.tap)
+                        .contentShape(.rect)
+                }
                 Spacer()
-                Button("Done", systemImage: "checkmark") { close(keep: true) }
-                    .labelStyle(.iconOnly)
-                    .frame(width: 52, height: 52)
+                GlyphButton(title: "Done", symbol: "checkmark", font: .title3.weight(.semibold)) { close(keep: true) }
             }
-            .font(.title3.weight(.semibold))
-            .foregroundStyle(Theme.Darkroom.ink)
+            .frame(minHeight: 52)
             .padding(.horizontal, Theme.Spacing.xs)
             .background(Theme.Darkroom.panel)
         }

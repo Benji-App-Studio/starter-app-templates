@@ -22,6 +22,7 @@ struct TrialTimeline: View {
             ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                 HStack(alignment: .top, spacing: Theme.Spacing.md) {
                     Image(systemName: row.symbol)
+                        .accessibilityHidden(true)
                         .font(.callout.weight(.semibold))
                         // The capsule is a fixed 40 pt wide, so the glyph stops growing with the text.
                         .dynamicTypeSize(...DynamicTypeSize.xxLarge)

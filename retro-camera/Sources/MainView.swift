@@ -31,7 +31,7 @@ struct MainView: View {
                 .environment(studio)
         }
         .fullScreenCover(item: $studio.collage) { start in
-            CollageEditorView(layout: start.layout, paper: start.paper)
+            CollageEditorView(layout: start.layout, paper: start.paper, filmID: start.filmID)
         }
         .sheet(isPresented: $studio.paywallShown) {
             PaywallView { studio.paywallShown = false }

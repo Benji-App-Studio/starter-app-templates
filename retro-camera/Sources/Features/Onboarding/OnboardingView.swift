@@ -60,15 +60,20 @@ struct OnboardingView: View {
 
     private var header: some View {
         HStack {
-            Button("Back", systemImage: "chevron.left", action: back)
-                .labelStyle(.iconOnly)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Theme.Darkroom.paper)
-                .frame(width: 36, height: 36)
-                .background(.black.opacity(0.3), in: .circle)
-                .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                .opacity(step == .simple ? 0 : 1)
-                .disabled(step == .simple)
+            Button(action: back) {
+                Image(systemName: "chevron.left")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.Darkroom.paper)
+                    .frame(width: 36, height: 36)
+                    .background(.black.opacity(0.3), in: .circle)
+                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                    .contentShape(.circle)
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityLabel("Back")
+            .opacity(step == .simple ? 0 : 1)
+            .disabled(step == .simple)
+            .accessibilityHidden(step == .simple)
             Spacer()
         }
         .padding(.horizontal, Theme.Spacing.xs)

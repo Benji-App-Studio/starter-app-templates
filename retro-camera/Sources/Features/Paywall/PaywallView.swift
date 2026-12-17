@@ -93,14 +93,7 @@ private struct TrialPaywall: View {
     private var topBar: some View {
         HStack {
             if step == .plans {
-                Button("Close", systemImage: "xmark", action: onClose)
-                    .labelStyle(.iconOnly)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 36, height: 36)
-                    .background(.ultraThinMaterial, in: .circle)
-                    .environment(\.colorScheme, .dark)
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                GlyphButton(title: "Close", symbol: "xmark", tint: .white, disc: .black.opacity(0.35), action: onClose)
                     .transition(.opacity)
             }
             Spacer()
@@ -188,11 +181,16 @@ private struct TrialPaywall: View {
             // Same height on every step, so the button above never moves.
             Group {
                 if step == .reminder {
-                    Button("Not now") {
+                    Button {
                         model.wantsTrialReminder = false
                         step = .timeline
+                    } label: {
+                        Text("Not now")
+                            .foregroundStyle(Theme.secondary)
+                            .padding(.horizontal, Theme.Spacing.lg)
+                            .frame(minHeight: Theme.Size.tap)
+                            .contentShape(.rect)
                     }
-                    .foregroundStyle(Theme.secondary)
                 } else {
                     Text(PaywallConfig.footnote)
                         .foregroundStyle(Theme.muted)
@@ -220,14 +218,19 @@ private struct TrialPaywall: View {
 
     @ViewBuilder
     private var links: some View {
-        Group {
-            Button("Terms of Use") { openURL(AppConfig.termsURL) }
-            Button("Restore") { Task { notice = await store.restore() } }
-            Button("Privacy") { openURL(AppConfig.privacyURL) }
+        legalLink("Terms of Use") { openURL(AppConfig.termsURL) }
+        legalLink("Restore") { Task { notice = await store.restore() } }
+        legalLink("Privacy") { openURL(AppConfig.privacyURL) }
+    }
+
+    private func legalLink(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .underline()
+                .lineLimit(1)
+                .frame(minHeight: Theme.Size.tap)
+                .contentShape(.rect)
         }
-        .underline()
-        .lineLimit(1)
-        .frame(minHeight: Theme.Size.tap)
     }
 
     private var ctaTitle: String {
@@ -327,10 +330,6 @@ struct CloseButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button("Close", systemImage: "xmark", action: action)
-            .labelStyle(.iconOnly)
-            .font(.body.weight(.semibold))
-            .foregroundStyle(Theme.secondary)
-            .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+        GlyphButton(title: "Close", symbol: "xmark", tint: Theme.secondary, action: action)
     }
 }

@@ -45,19 +45,27 @@ struct CollageView: View {
             }
             .background(Theme.background)
             .toolbarVisibility(.hidden, for: .navigationBar)
-            .task { await loadImages() }
+            .task {
+                // Each shelf renders on its own, so the first shelf is not held up by the others.
+                await withTaskGroup(of: Void.self) { group in
+                    for shelf in CollageShelf.all {
+                        group.addTask { await load(shelf) }
+                    }
+                }
+            }
         }
     }
 
     private func sheet(_ layout: CollageLayout, shelf: CollageShelf) -> some View {
         let width: CGFloat = 156
         return Button {
-            studio.collage = CollageStart(layout: layout, paper: shelf.paper)
+            studio.collage = CollageStart(layout: layout, paper: shelf.paper, filmID: shelf.filmID)
         } label: {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 CollageCanvas(layout: layout, images: images[shelf.id] ?? [:], paper: shelf.paper,
                               caption: shelf.caption, size: CGSize(width: width, height: width / CollageLayout.aspect))
                     .clipShape(.rect(cornerRadius: Theme.Radius.print))
+                    .overlay(RoundedRectangle(cornerRadius: Theme.Radius.print).strokeBorder(Theme.hairline))
                     .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(layout.title)
@@ -77,16 +85,15 @@ struct CollageView: View {
         .accessibilityLabel("\(layout.title), \(shelf.title). \(layout.line)")
     }
 
-    private func loadImages() async {
-        for shelf in CollageShelf.all where images[shelf.id] == nil {
-            var set: [Int: UIImage] = [:]
-            for (index, name) in shelf.scenes.enumerated() {
-                guard let source = SampleLibrary.source(name),
-                      let image = await FilmEngine.shared.render(source, recipe: EditRecipe(presetID: shelf.filmID), maxPixel: 420)
-                else { continue }
-                set[index] = UIImage(cgImage: image.cgImage)
-            }
-            images[shelf.id] = set
+    private func load(_ shelf: CollageShelf) async {
+        guard images[shelf.id] == nil else { return }
+        var set: [Int: UIImage] = [:]
+        for (index, name) in shelf.scenes.enumerated() {
+            guard let source = SampleLibrary.source(name),
+                  let image = await FilmEngine.shared.render(source, recipe: EditRecipe(presetID: shelf.filmID), maxPixel: 420)
+            else { continue }
+            set[index] = UIImage(cgImage: image.cgImage)
         }
+        images[shelf.id] = set
     }
 }

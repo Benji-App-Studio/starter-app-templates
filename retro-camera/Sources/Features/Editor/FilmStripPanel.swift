@@ -18,13 +18,16 @@ struct FilmStripPanel: View {
                 ScrollView(.horizontal) {
                     HStack(spacing: Theme.Spacing.lg) {
                         ForEach(FilmShelf.allCases) { item in
-                            Button(item.title) {
+                            Button {
                                 shelf = item
-                                withAnimation(Motion.step) { proxy.scrollTo(item.id, anchor: .leading) }
+                                withAnimation(Motion.step) { proxy.scrollTo(item.filmIDs[0], anchor: .leading) }
+                            } label: {
+                                Text(item.title)
+                                    .font(Theme.Typeface.callout.weight(.semibold))
+                                    .foregroundStyle(item == (shelf ?? currentShelf) ? Theme.Darkroom.ink : Theme.Darkroom.secondary.opacity(0.7))
+                                    .frame(minHeight: Theme.Size.tap)
+                                    .contentShape(.rect)
                             }
-                            .font(Theme.Typeface.callout.weight(.semibold))
-                            .foregroundStyle(item == (shelf ?? currentShelf) ? Theme.Darkroom.ink : Theme.Darkroom.secondary.opacity(0.7))
-                            .frame(minHeight: 32)
                             .accessibilityAddTraits(item == (shelf ?? currentShelf) ? .isSelected : [])
                         }
                     }
@@ -59,7 +62,6 @@ struct FilmStripPanel: View {
                                 }
                                 .id(preset.id)
                             }
-                            .id(item.id)
                         }
                     }
                     .padding(.horizontal, Theme.Spacing.md)

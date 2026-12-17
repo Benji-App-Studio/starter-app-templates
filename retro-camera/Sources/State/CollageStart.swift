@@ -4,5 +4,6 @@ import Foundation
 struct CollageStart: Identifiable, Hashable {
     let layout: CollageLayout
     var paper = CollagePaper.cream
-    var id: String { "\(layout.rawValue)-\(paper.rawValue)" }
+    var filmID = "honey200"
+    var id: String { "\(layout.rawValue)-\(paper.rawValue)-\(filmID)" }
 }

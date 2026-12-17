@@ -150,23 +150,21 @@ private struct FilmCard: View {
             .accessibilityValue(isLocked ? "Pro" : "")
             .accessibilityHint(film.note)
             .overlay(alignment: .topTrailing) {
-                Button(isLoved ? "Remove \(film.name) from loved" : "Love \(film.name)",
-                       systemImage: isLoved ? "heart.fill" : "heart", action: onLove)
-                    .labelStyle(.iconOnly)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(isLoved ? Theme.accent : Theme.Darkroom.paper)
-                    .contentTransition(.symbolEffect(.replace))
-                    .frame(width: 34, height: 34)
-                    .background(.black.opacity(0.3), in: .circle)
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                GlyphButton(title: isLoved ? "Remove \(film.name) from loved" : "Love \(film.name)",
+                            symbol: isLoved ? "heart.fill" : "heart",
+                            font: .system(size: 16, weight: .semibold),
+                            tint: isLoved ? Theme.accent : Theme.Darkroom.paper,
+                            disc: .black.opacity(0.3), discSize: 34, action: onLove)
                     .padding(2)
             }
 
             Text(film.note)
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)
-                .lineLimit(2, reservesSpace: true)
+                .lineLimit(3, reservesSpace: false)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(width: width, alignment: .leading)
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }

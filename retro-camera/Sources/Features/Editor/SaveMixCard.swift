@@ -18,11 +18,7 @@ struct SaveMixCard: View {
                     .font(.system(.title3, design: .serif, weight: .bold).italic())
                     .foregroundStyle(Theme.ink)
                     .frame(maxWidth: .infinity)
-                Button("Cancel", systemImage: "xmark", action: onCancel)
-                    .labelStyle(.iconOnly)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Theme.ink)
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                GlyphButton(title: "Cancel", symbol: "xmark", tint: Theme.ink, action: onCancel)
             }
             if let preview {
                 Image(decorative: preview.cgImage, scale: 1)
@@ -47,18 +43,24 @@ struct SaveMixCard: View {
                     .overlay(RoundedRectangle(cornerRadius: Theme.Radius.chip).strokeBorder(Theme.hairline))
             }
             HStack(spacing: Theme.Spacing.sm) {
-                Button("Cancel", action: onCancel)
-                    .font(.headline)
-                    .foregroundStyle(Theme.ink)
-                    .frame(maxWidth: .infinity, minHeight: 48)
-                    .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.3)))
-                    .buttonStyle(PressStyle())
-                Button("Save mix", action: save)
-                    .font(.headline)
-                    .foregroundStyle(Theme.onAccent)
-                    .frame(maxWidth: .infinity, minHeight: 48)
-                    .background(Theme.accent, in: .capsule)
-                    .buttonStyle(PressStyle())
+                Button(action: onCancel) {
+                    Text("Cancel")
+                        .font(.headline)
+                        .foregroundStyle(Theme.ink)
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                        .overlay(Capsule().strokeBorder(Theme.ink.opacity(0.3)))
+                        .contentShape(.capsule)
+                }
+                .buttonStyle(PressStyle())
+                Button(action: save) {
+                    Text("Save mix")
+                        .font(.headline)
+                        .foregroundStyle(Theme.onAccent)
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                        .background(Theme.accent, in: .capsule)
+                        .contentShape(.capsule)
+                }
+                .buttonStyle(PressStyle())
             }
             .padding(.top, Theme.Spacing.xxs)
         }

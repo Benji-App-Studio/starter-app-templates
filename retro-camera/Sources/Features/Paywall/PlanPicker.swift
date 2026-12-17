@@ -82,7 +82,7 @@ struct PlanPicker: View {
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
         }
-        .tint(Theme.ink)
+        .tint(Theme.accent)
         .padding(.horizontal, Theme.Spacing.md)
         .frame(minHeight: 56)
         .overlay(Rectangle().strokeBorder(Theme.ink.opacity(0.85), lineWidth: 1))
@@ -95,7 +95,7 @@ struct PlanPicker: View {
     }
 
     private func fine(_ plan: Plan) -> String {
-        if plan.id == .yearly { return "\(plan.displayPricePerWeek) a week, billed yearly. Cancel anytime." }
-        return "Renews automatically. Cancel anytime."
+        if plan.id == .yearly { return "\(plan.displayPricePerWeek) a week, billed yearly." }
+        return "Renews automatically."
     }
 }

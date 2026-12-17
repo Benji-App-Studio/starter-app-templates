@@ -59,10 +59,10 @@ struct RollView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .safeAreaInset(edge: .top, spacing: 0) {
-                Masthead(title: isSelecting ? selectionTitle : (lovedOnly ? "Favourites" : "Your roll")) {
+                Masthead(title: isSelecting ? selectionTitle : (lovedOnly ? "Loved prints" : "Your roll")) {
                     RoundIconButton(title: "Settings", symbol: "line.3.horizontal") { showsSettings = true }
                 } trailing: {
-                    RoundIconButton(title: "Favourites", symbol: lovedOnly ? "heart.fill" : "heart", isOn: lovedOnly) {
+                    RoundIconButton(title: "Loved prints", symbol: lovedOnly ? "heart.fill" : "heart", isOn: lovedOnly) {
                         lovedOnly.toggle()
                     }
                 }
@@ -124,29 +124,35 @@ struct RollView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             if !isSelecting {
                 PhotosPicker(selection: $pickerItem, matching: .images) {
-                    Label("Edit a photo", systemImage: "plus")
-                        .font(Theme.Typeface.callout.weight(.semibold))
+                    Image(systemName: "plus")
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.ink)
-                        .padding(.horizontal, Theme.Spacing.sm)
-                        .frame(minHeight: 36)
-                        .background(Theme.surface, in: .capsule)
-                        .frame(minHeight: Theme.Size.tap)
+                        .frame(width: 36, height: 36)
+                        .background(Theme.surface, in: .circle)
+                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                        .contentShape(.circle)
                 }
                 .buttonStyle(PressStyle())
+                .accessibilityLabel("Edit a photo")
             }
-            Button(isSelecting ? "Done" : "Select") {
+            Button {
                 isSelecting.toggle()
                 selection = []
+            } label: {
+                Text(isSelecting ? "Done" : "Select")
+                    .font(Theme.Typeface.callout.weight(.semibold))
+                    .lineLimit(1)
+                    .foregroundStyle(isSelecting ? Theme.background : Theme.ink)
+                    .padding(.horizontal, Theme.Spacing.md)
+                    .frame(minHeight: 36)
+                    .background(isSelecting ? Theme.ink : Theme.surface, in: .capsule)
+                    .frame(minHeight: Theme.Size.tap)
+                    .contentShape(.rect)
             }
-            .font(Theme.Typeface.callout.weight(.semibold))
-            .foregroundStyle(isSelecting ? Theme.background : Theme.ink)
-            .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: 36)
-            .background(isSelecting ? Theme.ink : Theme.surface, in: .capsule)
-            .frame(minHeight: Theme.Size.tap)
+            .buttonStyle(PressStyle())
         }
         .padding(.horizontal, Theme.Spacing.gutter)
-        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 
     private var deleteTitle: String {

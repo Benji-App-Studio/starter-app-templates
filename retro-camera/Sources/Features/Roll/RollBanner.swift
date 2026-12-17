@@ -12,7 +12,7 @@ struct RollBanner: View {
         VStack(spacing: Theme.Spacing.xs) {
             ScrollView(.horizontal) {
                 LazyHStack(spacing: Theme.Spacing.sm) {
-                    card(title: "Make a collage", line: "Six templates, ready in a minute.", action: openCollage) {
+                    card(title: "Make a collage", line: "Five templates, ready in a minute.", action: openCollage) {
                         ZStack {
                             SnapPrint(scene: "scene-picnic", recipe: EditRecipe(presetID: "milkglass", crop: .square), width: 74)
                                 .rotationEffect(.degrees(-10))
@@ -82,13 +82,14 @@ struct RollBanner: View {
                 art()
                     .frame(width: 120, height: 110)
                     .dynamicTypeSize(.large)
+                    .accessibilityHidden(true)
             }
             .padding(.leading, Theme.Spacing.lg)
             .padding(.trailing, Theme.Spacing.sm)
             .padding(.vertical, Theme.Spacing.md)
             .frame(minHeight: 140)
             .background(Theme.Darkroom.background, in: .rect(cornerRadius: Theme.Radius.sheet))
-            .containerRelativeFrame(.horizontal) { width, _ in width - Theme.Spacing.gutter * 2 }
+            .containerRelativeFrame(.horizontal)
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())

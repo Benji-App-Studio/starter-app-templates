@@ -22,7 +22,8 @@ struct OnboardingBackdrop: View {
                         .opacity(showsAfter ? 1 : 0)
                 }
                 if step == .tryFrame {
-                    Theme.Darkroom.paper.opacity(showsAfter ? 1 : 0)
+                    // Once tried, the print sits alone on the darkroom table.
+                    Theme.Darkroom.background.opacity(showsAfter ? 0.82 : 0)
                 }
                 if step == .cameras {
                     // The viewfinder card is the subject; the street stays behind it, dimmed.
@@ -32,9 +33,9 @@ struct OnboardingBackdrop: View {
             // Keeps the white title and line readable on any photo.
             LinearGradient(
                 stops: [
-                    .init(color: .clear, location: 0.35),
-                    .init(color: .black.opacity(0.55), location: 0.62),
-                    .init(color: .black.opacity(0.88), location: 1),
+                    .init(color: .clear, location: 0.32),
+                    .init(color: .black.opacity(0.62), location: 0.6),
+                    .init(color: .black.opacity(0.92), location: 1),
                 ],
                 startPoint: .top, endPoint: .bottom
             )
@@ -51,6 +52,13 @@ struct OnboardingArt: View {
     let isPeeking: Bool
 
     var body: some View {
+        // Pictures only: the title and line under them say what each step shows.
+        Group { art }
+            .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private var art: some View {
         switch step {
         case .films:
             FittedArt(size: CGSize(width: 340, height: 430)) { FilmSpread() }
@@ -74,23 +82,25 @@ struct OnboardingArt: View {
     }
 }
 
-/// Five prints of our scenes, each in a different film, dropped on the darkroom table.
+/// Four prints of our scenes, each in a different film, dropped on the darkroom table.
 private struct FilmSpread: View {
     var body: some View {
         ZStack {
-            snap("scene-coast", "honey200", angle: -9, x: -82, y: -112)
-            snap("scene-bike", "tidewater400", angle: 7, x: 84, y: -98)
-            snap("scene-rooftop", "ash400", angle: 6, x: -78, y: 100)
-            snap("scene-window", "faded98", angle: -7, x: 82, y: 112)
-            snap("scene-party", "pocketflash", angle: -2, x: 0, y: 0, width: 164)
-            Sticker(kind: .star, width: 54, angle: 12)
-                .offset(x: 128, y: -180)
+            // Four prints in a loose two by two, far enough apart that no caption is covered.
+            snap("scene-coast", "honey200", angle: -6, x: -80, y: -98)
+            snap("scene-bike", "tidewater400", angle: 5, x: 80, y: -90)
+            snap("scene-party", "pocketflash", angle: 4, x: -80, y: 100)
+            snap("scene-window", "faded98", angle: -5, x: 80, y: 108)
+            Sticker(kind: .star, width: 50, angle: 12)
+                .offset(x: 140, y: -186)
+            Sticker(kind: .tapeCream, width: 70, angle: -28)
+                .offset(x: -132, y: 6)
         }
     }
 
     private func snap(_ scene: String, _ film: String, angle: Double, x: CGFloat, y: CGFloat, width: CGFloat = 148) -> some View {
         SnapPrint(scene: scene, recipe: EditRecipe(presetID: film, crop: .square),
-                  caption: FilmCatalog.preset(film).name, width: width)
+                  caption: FilmCatalog.preset(film).name, width: width - 8)
             .rotationEffect(.degrees(angle))
             .offset(x: x, y: y)
     }
@@ -102,6 +112,7 @@ private struct ViewfinderCard: View {
         VStack(spacing: 14) {
             HStack {
                 Image(systemName: "bolt.fill")
+                    .accessibilityHidden(true)
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(Theme.Darkroom.accent)
                 Spacer()
@@ -129,7 +140,7 @@ private struct ViewfinderCard: View {
                 }
                 .frame(width: 64, height: 64)
                 Spacer()
-                Image("camera-pocket")
+                Image(decorative: "camera-pocket")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 52, height: 44)

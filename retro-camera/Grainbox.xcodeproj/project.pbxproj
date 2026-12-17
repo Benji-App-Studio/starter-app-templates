@@ -38,6 +38,7 @@
 		463650E7A6B50C1D4A20D024 /* CollageLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 405ACDDFCD5CF3F0AA2718BE /* CollageLayout.swift */; };
 		470249FC2A04BEB9804596BE /* LightPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1283510A3FD9AD53E3ED48FF /* LightPanel.swift */; };
 		48C6BB4C4E31AC0046FA0B9B /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8F8F08CF51845E8D66296A3 /* Motion.swift */; };
+		4F50542D5D253C90676ECEFF /* GlyphButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1514B960AB7881290762D8 /* GlyphButton.swift */; };
 		53D75633BCB4B41DC581E471 /* PlansUnavailable.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB2DEB6666A0B19335C4F7E5 /* PlansUnavailable.swift */; };
 		558F6AE4D151B84C46EAB0AE /* RollActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B51A9B2143788F455BA1C687 /* RollActions.swift */; };
 		55BFB80F283CD3AF79255F01 /* CameraBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32B9ACE3DFA6D2D986634AFE /* CameraBody.swift */; };
@@ -237,6 +238,7 @@
 		E854BD90C048F583CB5DBEFC /* SnapPrint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapPrint.swift; sourceTree = "<group>"; };
 		E86D9E5768BF784720E18C95 /* CollageCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollageCanvas.swift; sourceTree = "<group>"; };
 		E871597E634543D7F98FF71B /* EditRecipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditRecipe.swift; sourceTree = "<group>"; };
+		EE1514B960AB7881290762D8 /* GlyphButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlyphButton.swift; sourceTree = "<group>"; };
 		F34817A9070F11A4A72EE0FD /* OptionChipsPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionChipsPanel.swift; sourceTree = "<group>"; };
 		FBBD5644E268AD0639AB7B0A /* PurchaseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseStore.swift; sourceTree = "<group>"; };
 		FC58603DC2F5E5C34C93E177 /* LastPrintButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LastPrintButton.swift; sourceTree = "<group>"; };
@@ -269,6 +271,7 @@
 			isa = PBXGroup;
 			children = (
 				0BD6D85246A4319DAEC91FAA /* FittedArt.swift */,
+				EE1514B960AB7881290762D8 /* GlyphButton.swift */,
 				8A0D2F1D1DBD22EFE4B494FC /* Masthead.swift */,
 				53B8C0FA62A6F2A461E73440 /* ProBadge.swift */,
 				4B12AC739E7C88BCAA1860C6 /* RenderedPhoto.swift */,
@@ -681,6 +684,7 @@
 				B30DEC198E0C9EE28317FB30 /* FilmTint.swift in Sources */,
 				8DBE0F4E3A1098C6DDE4C9D7 /* FilmsView.swift in Sources */,
 				3771BEF6D0ACA3FC295CA532 /* FittedArt.swift in Sources */,
+				4F50542D5D253C90676ECEFF /* GlyphButton.swift in Sources */,
 				AD1468A9472C4005C683F23C /* GrainboxApp.swift in Sources */,
 				9D9B8390288E6C1EA09275ED /* ImageFiles.swift in Sources */,
 				7C228B7369A526641C6BA492 /* LastPrintButton.swift in Sources */,

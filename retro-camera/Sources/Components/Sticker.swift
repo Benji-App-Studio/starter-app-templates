@@ -15,7 +15,7 @@ struct Sticker: View {
     var angle: Double = 0
 
     var body: some View {
-        Image(kind.rawValue)
+        Image(decorative: kind.rawValue)
             .resizable()
             .scaledToFit()
             .frame(width: width)

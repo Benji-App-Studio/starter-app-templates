@@ -21,6 +21,15 @@ enum EditorFocus: Equatable {
         }
     }
 
+    /// Where Reset puts the value: full strength, the recipe's default light amount, or zero.
+    var resetValue: Double {
+        switch self {
+        case .strength: 1
+        case .lightAmount: EditRecipe.original.lightAmount
+        case .adjust: 0
+        }
+    }
+
     var keyPath: WritableKeyPath<EditRecipe, Double> {
         switch self {
         case .strength: return \EditRecipe.intensity

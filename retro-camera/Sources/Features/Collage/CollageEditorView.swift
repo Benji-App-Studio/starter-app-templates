@@ -15,7 +15,7 @@ struct CollageEditorView: View {
 
     @State private var sources: [Int: SourceImage] = [:]
     @State private var images: [Int: UIImage] = [:]
-    @State private var filmID = "honey200"
+    @State private var filmID: String
     @State private var paper: CollagePaper
     @State private var caption = ""
     @State private var activeSlot: Int?
@@ -26,9 +26,10 @@ struct CollageEditorView: View {
     @State private var notice: Notice?
     @State private var savedCount = 0
 
-    init(layout: CollageLayout, paper: CollagePaper = .cream) {
+    init(layout: CollageLayout, paper: CollagePaper = .cream, filmID: String = "honey200") {
         self.layout = layout
         _paper = State(initialValue: paper)
+        _filmID = State(initialValue: filmID)
     }
 
     private var isComplete: Bool { images.count == layout.slotCount }
@@ -93,11 +94,7 @@ struct CollageEditorView: View {
 
     private var topBar: some View {
         HStack {
-            Button("Close", systemImage: "xmark") { dismiss() }
-                .labelStyle(.iconOnly)
-                .font(.title3)
-                .foregroundStyle(Theme.Darkroom.ink)
-                .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+            GlyphButton(title: "Close", symbol: "xmark", font: .title3) { dismiss() }
             Spacer()
             Text(layout.title)
                 .font(Theme.Typeface.headline)
