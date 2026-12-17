@@ -16,7 +16,7 @@ struct StreakCard: View {
                 .saturation(streak > 0 ? 1 : 0.3)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text("\(streak)-day streak")
+                Text(streak > 0 ? "\(streak)-day streak" : "No streak yet")
                     .font(Theme.Typeface.title2)
                     .foregroundStyle(Theme.onStage)
                     .contentTransition(.numericText())
