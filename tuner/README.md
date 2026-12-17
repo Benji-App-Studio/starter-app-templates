@@ -119,14 +119,17 @@ fades and stops the loops. Haptics are tied to state. The motion and haptic inve
 
 ## Assets
 
-15 images, all made with Sume (`google/nano-banana-3`, $0.04 each, $0.60 in total):
+24 images, all made with Sume (`google/nano-banana-3`, $0.04 each), $1.14 in total:
 - the app icon
 - the onboarding hero (an acoustic guitar by a rainy window)
 - six course covers
 - seven headstocks (guitar 6, 7 and 12, bass 4 and 5, ukulele, violin)
+- nine glossy 3D icons, cut out with Sume background removal ($0.02 each): microphone (onboarding),
+  bell (trial reminder), flame (streak), trophy (lesson result), metronome, chord grid and eye
+  (Tools), crown (Settings), pick (the tuner's first-run card)
 
-Each is a generic, unbranded instrument. The dial, diagrams, staff and other slide art are drawn in
-SwiftUI. Stored in `Sources/Resources/Assets.xcassets` (about 6.8 MB).
+Each is generic and unbranded. The dial, diagrams, staff and other slide art are drawn in SwiftUI.
+Stored in `Sources/Resources/Assets.xcassets` (about 7.9 MB).
 
 ## Folder map
 

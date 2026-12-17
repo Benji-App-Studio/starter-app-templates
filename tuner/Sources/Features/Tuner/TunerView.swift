@@ -126,10 +126,11 @@ struct TunerView: View {
 
     private var introCard: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Image(systemName: "waveform")
-                .font(Theme.Typeface.title3)
-                .foregroundStyle(Theme.accent)
-                .symbolEffect(.variableColor.iterative, isActive: !reduceMotion)
+            Image("ArtPick")
+                .resizable()
+                .scaledToFit()
+                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                .accessibilityHidden(true)
             Text("Start tuning by playing a string")
                 .font(Theme.Typeface.callout.weight(.semibold))
                 .foregroundStyle(Theme.ink)
