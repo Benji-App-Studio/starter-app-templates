@@ -21,6 +21,14 @@ enum Theme {
     static let rest = Color(light: 0x2D6CDF, dark: 0x6F9BF0)
     /// A finished day on the calendar and the week strip.
     static let done = Color(light: 0x1F9D6B, dark: 0x4CC99A)
+    /// The player's field during rests. The same in both appearances so white text keeps its contrast.
+    static let restField = Color(light: 0x2D6CDF, dark: 0x2D6CDF)
+    /// Secondary text on an accent or rest field (the player, headers, the paywall hero).
+    static let onAccentSecondary = Color.white.opacity(0.82)
+    /// A warm yellow for the move count on the player's red and blue fields. Large text only.
+    static let highlight = Color(light: 0xFFE38A, dark: 0xFFE38A)
+    /// Grouped rows sit on this in both appearances (toggles, lists inside a step).
+    static let grouped = Color(light: 0xFFFFFF, dark: 0x1A1E36)
 
     /// Above this the dense rows (week strip, calendar, header) stop growing; text elsewhere keeps going.
     static let denseTypeLimit = DynamicTypeSize.accessibility1
@@ -39,18 +47,20 @@ enum Theme {
 
     enum Radius {
         static let control: CGFloat = 12
+        /// Grouped rows: toggles, lists inside a step.
+        static let group: CGFloat = 14
         static let card: CGFloat = 20
+        /// The big surfaces: the goal card, today's workout, the plan cards on the paywall.
+        static let hero: CGFloat = 26
     }
 
     enum Size {
         /// Height of the primary button. Never changes between screens.
-        static let primaryButton: CGFloat = 54
+        static let primaryButton: CGFloat = 52
         static let tapTarget: CGFloat = 44
         static let iconWell: CGFloat = 40
         static let optionHeight: CGFloat = 64
         static let progressBar: CGFloat = 6
-        static let timerRing: CGFloat = 220
-        static let ringStroke: CGFloat = 12
         static let heart: CGFloat = 22
     }
 
@@ -59,7 +69,9 @@ enum Theme {
     }
 
     enum Typeface {
-        static let display = Font.system(.largeTitle, design: .default, weight: .semibold)
+        static let display = Font.system(.largeTitle, design: .default, weight: .bold)
+        /// The question on an onboarding step: short, centred, one or two lines.
+        static let question = Font.system(.title2, design: .default, weight: .bold)
         static let title = Font.system(.title2, design: .default, weight: .semibold)
         static let headline = Font.system(.headline)
         static let body = Font.system(.body)

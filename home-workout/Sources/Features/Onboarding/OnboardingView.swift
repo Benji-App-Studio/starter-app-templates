@@ -19,8 +19,11 @@ struct OnboardingView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            OnboardingHeader(position: step.rawValue, canGoBack: step != steps.first && step != .building) {
-                go(by: -1)
+            if step != .welcome {
+                OnboardingHeader(position: step.rawValue, canGoBack: step != steps.first && step != .building) {
+                    go(by: -1)
+                }
+                .transition(.opacity)
             }
             ZStack {
                 content
@@ -57,13 +60,8 @@ struct OnboardingView: View {
         VStack(spacing: Theme.Spacing.xs) {
             switch step {
             case .welcome:
-                PrimaryButton(title: welcomePage < WelcomeStep.pages.count - 1 ? "Next" : "Get started") {
-                    if welcomePage < WelcomeStep.pages.count - 1 {
-                        welcomePage += 1
-                    } else {
-                        go(by: 1)
-                    }
-                }
+                PrimaryButton(title: "Get started") { go(by: 1) }
+                finePrint
             case .notifications:
                 PrimaryButton(title: "Turn on reminders", isLoading: isWorking) { enableReminders() }
                 SecondaryButton(title: "Not now") {
@@ -97,6 +95,19 @@ struct OnboardingView: View {
         .padding(.top, Theme.Spacing.sm)
         .padding(.bottom, Theme.Spacing.xs)
         .background(Theme.background)
+    }
+
+    /// Under the first button, as the reference has it: the terms the person accepts by going on.
+    private var finePrint: some View {
+        let terms = AppConfig.termsURL.absoluteString
+        let privacy = AppConfig.privacyURL.absoluteString
+        return Text(LocalizedStringKey("Going on means you agree to the [Terms](\(terms)) and the [Privacy Policy](\(privacy))"))
+            .font(Theme.Typeface.caption)
+            .foregroundStyle(Theme.secondary)
+            .tint(Theme.ink)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, Theme.Spacing.xxs)
     }
 
     private func go(by delta: Int) {

@@ -39,3 +39,13 @@ enum Limitation: String, CaseIterable, Identifiable {
         }
     }
 }
+
+extension Set where Element == Limitation {
+    /// Lets a switch bind to one limitation: `$model.limitations[contains: .wrists]`.
+    subscript(contains limitation: Limitation) -> Bool {
+        get { contains(limitation) }
+        set {
+            if newValue { insert(limitation) } else { remove(limitation) }
+        }
+    }
+}

@@ -8,9 +8,10 @@ struct NotificationsStep: View {
     var body: some View {
         StepScroll {
             PartnerArt(partner: model.partner, pose: "cheer")
-                .artHeight(240)
+                .artHeight(260)
                 .frame(maxWidth: .infinity)
-            StepTitle(title: "Stay on track", subtitle: "A short nudge makes the habit easier to keep. Turn reminders on and \(model.partner.name) will nudge you at \(ReminderClock.label(model.reminderMinutes)) on your workout days.")
+            StepTitle(title: "Want a nudge at \(ReminderClock.label(model.reminderMinutes))?",
+                      subtitle: "A short reminder on your workout days makes the habit easier to keep. \(model.partner.name) never sends anything else.")
         }
     }
 }

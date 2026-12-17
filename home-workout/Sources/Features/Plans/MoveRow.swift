@@ -5,12 +5,17 @@ struct MoveRow: View {
     let move: Move
     let partner: Partner
     let timing: WorkoutTiming
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HStack(spacing: Theme.Spacing.md) {
-            PartnerArt(partner: partner, pose: move.exercise.rawValue)
-                .frame(width: 64, height: 64)
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            // At the largest sizes the name needs the whole width; the pose stays in the info sheet.
+            if !typeSize.isAccessibilitySize {
+                PartnerArt(partner: partner, pose: move.exercise.rawValue, stage: false)
+                    .frame(width: 56, height: 56)
+                    .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.control))
+            }
+            VStack(alignment: .leading, spacing: 2) {
                 Text(move.exercise.title)
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
@@ -23,6 +28,12 @@ struct MoveRow: View {
                         .foregroundStyle(Theme.accent)
                 }
             }
+            .multilineTextAlignment(.leading)
+            Spacer(minLength: Theme.Spacing.xs)
+            Image(systemName: "info.circle")
+                .font(.title3)
+                .foregroundStyle(Theme.muted)
+                .accessibilityHidden(true)
         }
         .accessibilityElement(children: .combine)
     }

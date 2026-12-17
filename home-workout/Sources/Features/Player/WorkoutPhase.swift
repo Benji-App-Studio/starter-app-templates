@@ -1,9 +1,8 @@
 import Foundation
 
-/// One timed stretch of a workout.
+/// One timed stretch of a workout: a move, or the rest before the next one.
 struct WorkoutPhase: Equatable {
     enum Kind: Equatable {
-        case getReady
         case work
         case rest
         case roundRest
@@ -15,11 +14,12 @@ struct WorkoutPhase: Equatable {
     let round: Int
     let seconds: Int
 
-    /// Builds the whole sequence: get ready, then work and rest for each move, with a longer rest
-    /// between rounds and no rest after the last move.
+    /// Builds the whole sequence: work and rest for each move, with a longer rest between rounds
+    /// and no rest after the last move. The count-in before a move is not a phase: the player runs
+    /// it when you tap Start.
     static func sequence(moves: [Move], rounds: Int, timing: WorkoutTiming) -> [WorkoutPhase] {
         guard let first = moves.first else { return [] }
-        var phases = [WorkoutPhase(kind: .getReady, move: first, round: 1, seconds: timing.getReady)]
+        var phases: [WorkoutPhase] = []
         for round in 1...max(1, rounds) {
             for (index, move) in moves.enumerated() {
                 phases.append(WorkoutPhase(kind: .work, move: move, round: round, seconds: timing.work))

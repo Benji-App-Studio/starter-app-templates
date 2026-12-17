@@ -48,10 +48,10 @@ struct PlayerView: View {
         let coach = Coach()
         coach.isEnabled = model.voiceCues
         coach.pitch = launch.partner.voicePitch
-        let player = WorkoutPlayer(launch: launch, coach: coach)
+        let player = WorkoutPlayer(launch: launch, coach: coach, autoContinue: model.autoContinue)
         self.player = player
         UIApplication.shared.isIdleTimerDisabled = true
-        player.start()
+        player.open()
     }
 
     /// Ends early. Keeps the session when at least one move was finished.

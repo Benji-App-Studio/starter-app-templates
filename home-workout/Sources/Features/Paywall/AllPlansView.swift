@@ -1,60 +1,80 @@
 import SwiftUI
 
-/// Step 10: every plan side by side with what it costs over a year, opened from "See all plans".
+/// Step 10: every plan as a card, the chosen one filled, opened from "See all plans".
 struct AllPlansView: View {
     @Binding var selected: PlanID
     let savingsPercent: Int?
+    let compareAt: String?
     let onBuy: () -> Void
     @Environment(PurchaseStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
+    private var selectedPlan: Plan? { store.plans.first { $0.id == selected } }
+
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                    Text("Every plan includes all of Rally Pro. Only the billing changes.")
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.secondary)
+                VStack(alignment: .leading, spacing: Theme.Spacing.lg + 2) {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        Text("Choose how you pay for Pro")
+                            .font(Theme.Typeface.display)
+                            .foregroundStyle(Theme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Every plan includes all of Rally Pro. Only the billing changes.")
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.secondary)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.bottom, Theme.Spacing.xs)
                     ForEach(store.plans) { plan in
-                        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                            PlanRow(plan: plan, savingsPercent: plan.id == .yearly ? savingsPercent : nil,
-                                    isSelected: plan.id == selected) { selected = plan.id }
-                            Text(detail(plan))
-                                .font(Theme.Typeface.caption)
-                                .foregroundStyle(Theme.secondary)
-                                .padding(.horizontal, Theme.Spacing.xs)
-                        }
+                        PlanRow(plan: plan, savingsPercent: plan.id == .yearly ? savingsPercent : nil,
+                                compareAt: plan.id == .yearly ? compareAt : nil,
+                                isSelected: plan.id == selected, filled: true) { selected = plan.id }
                     }
                 }
-                .padding(Theme.Spacing.gutter)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.xs)
             }
             .background(Theme.background)
-            .navigationTitle("All plans")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Close", systemImage: "xmark") { dismiss() }
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                PrimaryButton(title: "Continue with \(store.plans.first { $0.id == selected }?.title ?? "this plan")",
-                              isLoading: store.isWorking) {
-                    dismiss()
-                    onBuy()
+                VStack(spacing: Theme.Spacing.xs) {
+                    PrimaryButton(title: ctaTitle, isLoading: store.isWorking, isEnabled: selectedPlan != nil) {
+                        dismiss()
+                        onBuy()
+                    }
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    if let selectedPlan {
+                        Text(terms(selectedPlan))
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.secondary)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .contentTransition(.opacity)
+                    }
                 }
-                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.sm)
                 .background(Theme.background)
+                .animation(Motion.quick, value: selected)
             }
             .sensoryFeedback(.selection, trigger: selected)
         }
     }
 
-    private func detail(_ plan: Plan) -> String {
-        let yearly = plan.id == .yearly ? plan.price : plan.price * 52
-        let total = yearly.formatted(.currency(code: plan.currencyCode))
-        let trial = plan.trialDays.map { "Starts with \($0) free days. " } ?? ""
-        return "\(trial)About \(total) over a year."
+    private var ctaTitle: String {
+        if let days = selectedPlan?.trialDays { return "Start my \(days)-day free trial" }
+        return "Continue with \(selectedPlan?.title ?? "this plan")"
+    }
+
+    private func terms(_ plan: Plan) -> String {
+        if let days = plan.trialDays {
+            return "Free for \(days) days, then \(plan.displayPrice) a \(plan.period). Cancel any time."
+        }
+        return "\(plan.displayPrice) a \(plan.period). Cancel any time."
     }
 }

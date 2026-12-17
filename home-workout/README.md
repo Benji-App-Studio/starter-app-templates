@@ -16,48 +16,67 @@ logo, trainer, face or artwork from the reference is used.
   now explains streak hearts.
 - **Account, sign-up and email verification**: dropped. The sign-up and profile steps became one
   local "What should Juno call you?" step (it names your partner).
-- **Bundle activation** after purchase: replaced by the "You're all set" plan summary.
+- **Bundle activation** after purchase: replaced by the "Your plan is ready" summary.
 - **Sync across devices and the web**: dropped. History lives in SwiftData on the phone.
 - **Trainer videos and voice recordings**: replaced by bundled still art for each move and spoken
   cues from `AVSpeechSynthesizer`, on device.
 
 ## Features
 
-- **Onboarding** (14 steps, `Sources/Features/Onboarding`): a four-page welcome; goal (lose weight,
-  get strong, get fit); partner (Juno or Remy); fitness level on a slider, with the partner changing
-  pose and the work, rest and rounds shown; limitations (wrist pain, no jumping, knee pain) with
-  "None of these" clearing the rest and a live count of swapped moves; workout days; reminder time;
-  a notification warm-up before the system prompt. Then the paywall (step 9) and All plans (10),
-  name (11), "Building your plan" listing your own answers (12), an optional Apple Health switch
-  (13) and "You're all set" (14). Back on every step after the first and one progress bar.
-- **Soft paywall** (`Sources/Features/Paywall`): partner art, "Your Burn Plan is ready", yearly
-  (7-day trial, per-week price, "Save N%" computed against weekly) and weekly rows, a "Free trial
-  enabled" switch that flips between them, "See all plans", then four benefits. The CTA is pinned
-  with Restore, Terms and Privacy; at accessibility sizes only the button stays pinned and the fine
-  print moves to the end of the scroll. The X continues free. Every lock in the app opens it as a sheet.
-- **Today**: "Hi Sam" with the streak and this month's hearts; today's workout with the partner, the
-  move count, minutes and rounds, and how many moves were swapped for your limitations; Start
-  workout or, once done, Go again; the week strip (done, workout day, rest day); plan progress with
-  Pro or an upsell card on the free tier.
-- **Player** (full screen): a get-ready phase, then work and rest phases with a countdown ring, the
-  partner's art for the move, the form cue and the swap reason. Pause, Resume and Skip (a skipped
-  move is not counted). The X asks before ending. Spoken cues: "get ready, first up", the move name
-  and its form tip, "halfway", the last three seconds, "rest, next", the round change and the
-  finish, in Juno's or Remy's pitch. Spoken cues can be turned off in Settings. The idle timer stays off
-  and the player pauses when the app leaves the screen. The finish screen shows minutes, moves,
-  estimated calories, the streak and hearts, with confetti.
-- **Plans**: three four-week plans (Burn, Strength, Everyday Fit), yours first with progress, and all
-  six workouts. A workout opens its detail: partner picker, rounds (1 to 3), the move list with
-  swaps named, and Start.
-- **Progress**: streak card with best streak and hearts (an info button explains the rule), this
-  month's calendar (done, workout day, missed), totals (workouts, active minutes, calories) and the
-  history with swipe to delete. An empty state when there is nothing yet.
-- **Settings**: name, partner, level, limitations and spoken cues; workout days, reminders and
+- **Onboarding** (14 steps, `Sources/Features/Onboarding`): a four-page welcome ("Welcome to Rally",
+  one Get started button and the terms line under it); goal as one red card of three rows (lose
+  weight, get strong, get fit); partner as a swipeable carousel (Juno or Remy, the other peeking at
+  the edge); fitness level on a slider, with the partner changing pose and three check lines for
+  what the level means; limitations as three native switches (wrist pain, no jumping, knee pain)
+  with a live count of swapped moves; workout days as weekday chips in a 4 + 3 layout; reminder time
+  on a native wheel; a notification warm-up before the system prompt. Then the paywall (step 9) and
+  All plans (10), name (11), "Building your plan" with a ring filling around the calendar badge
+  while your own answers tick off (12), an optional Apple Health switch (13) and "Your plan is
+  ready, Sam" with a summary card (goal, workouts, days a week) and your next four workout days
+  (14). A back chevron and a short centred progress bar on every step after the welcome.
+- **Soft paywall** (`Sources/Features/Paywall`): a red arc hero with the partner cheering, "Your
+  Everyday Fit is ready" (the plan your goal picked) and four benefits; yearly (7-day trial,
+  per-week price, the weekly price for a year struck through, a "Save N%" tag on the card edge) and
+  weekly cards with a radio; "See all plans" opens a sheet of filled plan cards. A "Not sure yet? Try
+  it free" switch flips between the plans. The switch, the CTA and Restore, Terms and Privacy stay
+  pinned; at accessibility sizes only the button stays pinned. The X continues free. Every lock in
+  the app opens it as a sheet.
+- **Today**: a red header with "Today", the streak and this month's hearts, the plan and week, and a
+  week strip (today in a white capsule, dots on workout days, checks on done days). Today's workout
+  card overlaps the header: icon, name and status, the summary with minutes and rounds, how many
+  moves were swapped, Start workout (or Go again), every move with the partner's pose (a tap opens
+  its form tip), and a link to the rounds and workout details. Plan progress with Pro, or an upsell
+  card on the free tier.
+- **Player** (full screen, `Sources/Features/Player`): it opens holding on the first move (blue,
+  "First up", the name and its form tip) and nothing counts until you tap Start. Start counts you in
+  (5 seconds before the first move, "3, 2, 1, go" spoken) and the screen turns red while the move
+  runs. By default it then runs as a continuous interval timer: each rest counts down and rolls into
+  the next move with a spoken 3, 2, 1. Turning off "Start moves on their own" in Settings makes it
+  wait instead: after each rest it holds on the next move ("Ready? 2 of 12") until you tap Start,
+  and Start can end a rest early. Pause, or a tap on the partner, stops the clock and the voice;
+  Resume counts a move back in from 3. Restart and skip (a
+  skipped move is not counted) sit either side of the main button, which always says what it will
+  do: Start, Resume or Pause. A panel at the bottom shows what is next and an info button for the
+  form tip and swap reason. The X asks before ending. Spoken cues are few and short: the first move
+  on opening, "3, 2, 1, go" on the count-in, the last three seconds of a move, "rest, next" with
+  the coming move, the round change and the finish, in Juno's or Remy's pitch. Nothing is said
+  while the player waits for you. Cues can be turned off in Settings. The idle timer stays off and the
+  player pauses when the app leaves the screen. The finish screen shows "Workout complete", a medal,
+  minutes moving, moves and estimated calories, and the streak with hearts, with confetti.
+- **Plans**: three four-week plans (Burn, Strength, Everyday Fit), yours first, and all six workouts.
+  A workout opens its detail: Start (or Unlock), Partner, Rounds and Voice tiles (Rounds opens a
+  sheet of one to three rounds with minutes, two and three locked on the free tier), and the move
+  list with swaps named and an info button per move.
+- **Progress**: titled sections with a line under each. Streak (a flame badge, the streak, best
+  streak and hearts; an info button explains the rule), this month's calendar (done, workout day,
+  missed), stats for All time, 30 days or 7 days as four badge tiles (workouts, minutes, active days,
+  calories), and the history with swipe to delete. An empty state when there is nothing yet.
+- **Settings**: name, partner, level, limitations, spoken cues and "Start moves on their own" (on by default); workout days, reminders and
   reminder time; Apple Health; theme; subscription (status, See Rally Pro, Restore, Manage); Terms,
   Privacy, Rate, Contact and Version; delete workout history. In debug builds, Development has
   "Quick timers (5 s moves)", "Load sample data" and "Reset app".
-- Light and dark, Dynamic Type (cards, plan rows and badges stack at accessibility sizes, art
-  shrinks or hides), VoiceOver labels and Reduce Motion fallbacks.
+- Light and dark, Dynamic Type (cards, rows, the Today header and history stack at accessibility
+  sizes, art shrinks or hides), VoiceOver labels and Reduce Motion fallbacks.
 
 ### Free and Pro
 
@@ -94,11 +113,14 @@ Progress · How hearts work · Settings · Limitations settings
   done green `#1F9D6B`.
 - **Type**: SF throughout; large-title semibold for questions and workout names; SF Rounded bold for
   the countdown, streak and stats, with monospaced digits.
-- **Surfaces**: white 20 pt cards with a hairline edge, option rows that take the red wash, a red
-  border and a filled check when picked, the art on a soft round stage, one pinned red button.
-- **Art**: Juno and Remy in 24 poses each (22 moves plus ready and cheer) and the app icon, made with
-  Sume (`google/nano-banana-pro`) and cut out locally to transparent PNGs. Rings, bars, hearts, the
-  calendar and confetti are drawn in SwiftUI.
+- **Surfaces**: white 20 pt cards with a hairline edge; grouped rows (white, 14 pt, inset
+  hairlines) for switches and lists, as in the system Settings; red capsule buttons; choices shown
+  by filled red, never by a border alone; the art on a soft round stage. Native controls where the
+  reference uses them: switches, a slider, a wheel time picker, a segmented range picker.
+- **Art**: Juno and Remy in 24 poses each (22 moves plus ready and cheer), five badges (calendar,
+  hearts, medal, stopwatch, streak flame) and the app icon, made with Sume (`google/nano-banana-pro`)
+  and cut out locally to transparent PNGs. Rings, bars, hearts, the arc, the calendar and confetti
+  are drawn in SwiftUI.
 - **Motion** (`Sources/Theme/Motion.swift`): one `.smooth` family with no overshoot. Steps rise and
   fade, digits roll, the ring fills through each phase and the move art crossfades. Reduce Motion
   turns movement into fades and skips the confetti. Haptics: selection on choices, a light tap on
@@ -160,9 +182,10 @@ Sources/
   Services/                    Coach (speech), HealthWriter, Reminders, NotificationPermission
   Purchases/                   PurchaseService, mock, RevenueCat, PurchaseStore
   Theme/                       colours, spacing, type, motion, buttons, alerts
-  Components/                  option rows, check marks, partner art, hearts, chips, cards, bars
+  Components/                  grouped rows, flow layout, arc and medallion, partner art, hearts,
+                               weekday chips, cards, bars
   Features/                    Onboarding, Paywall, Today, Plans, Player, Progress, Settings
-  Resources/                   Assets (Juno and Remy poses, icon), Info.plist
+  Resources/                   Assets (Juno and Remy poses, badges, icon), Info.plist
 scripts/check.sh               type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh             fills in Config/App.xcconfig from the command line
 ```
@@ -170,7 +193,15 @@ scripts/rebrand.sh             fills in Config/App.xcconfig from the command lin
 ## Checks and notes
 
 - `scripts/check.sh` type-checks the app with zero warnings (RevenueCat files are compiled by Xcode).
-- A full `xcodebuild` for the simulator succeeds; the app was walked end to end on an iPhone
-  simulator in light, dark and the largest Dynamic Type.
+- A full `xcodebuild` for the simulator succeeds. On an iPhone simulator the app was walked through
+  in light mode at the default text size. In dark mode at the largest Dynamic Type size, these were
+  checked: the paywall, the name, building, Health and summary steps, Today, Plans, workout detail
+  and the rounds sheet, Settings, the player (holding, get ready, rest), the finish screen and
+  Progress (calendar, stats tiles, history). The onboarding question steps were not re-checked at the
+  largest size after the rework, and light mode at the largest size was not checked.
+- The player was checked with quick timers: it holds before the first move, counts in, pauses (by
+  the button and by tapping the partner) and resumes, rests, holds again before the next move,
+  skips, and finishes counting only completed moves. With "Start moves on their own" on, the rest
+  rolls straight into the next move. The voice itself was not listened to.
 - Not verifiable on the simulator: hearing the spoken cues on a phone, saving to Apple Health on a
   device, and haptics. They are wired with the system APIs and need a device check before shipping.

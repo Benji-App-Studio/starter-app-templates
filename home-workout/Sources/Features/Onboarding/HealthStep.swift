@@ -8,21 +8,22 @@ struct HealthStep: View {
     @State private var health = HealthWriter()
 
     var body: some View {
-        StepScroll {
-            Image(systemName: "heart.text.square.fill")
-                .font(.system(size: 72))
+        StepScroll(title: "Save workouts to Apple Health?",
+                   caption: "Each finished workout is added with its length and an estimate of active energy. Rally reads nothing from Health.") {
+            Image(systemName: "heart.fill")
+                .font(.system(size: 56, weight: .semibold))
                 .foregroundStyle(Theme.accent)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, Theme.Spacing.lg)
+                .frame(width: 128, height: 128)
+                .background(Theme.accentSoft, in: .circle)
                 .accessibilityHidden(true)
-            StepTitle(title: "Save workouts to Apple Health?", subtitle: "Each finished workout is added to Health with its length and an estimate of active energy. Rally reads nothing from Health. You can change this in Settings.")
             if HealthWriter.isAvailable {
-                Toggle(isOn: $isOn) {
-                    Text("Save to Apple Health")
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.ink)
+                GroupedRows {
+                    Toggle(isOn: $isOn) {
+                        Text("Save to Apple Health")
+                            .font(Theme.Typeface.body)
+                            .foregroundStyle(Theme.ink)
+                    }
                 }
-                .card()
             } else {
                 Text("Apple Health is not available on this device.")
                     .font(Theme.Typeface.callout)

@@ -1,49 +1,60 @@
 import SwiftUI
 
-/// Step 12: a short "building your plan" moment that lists what the answers changed, line by line,
-/// then moves on by itself.
+/// Step 12: a short "building your plan" moment. A ring fills around the calendar badge while the
+/// lines below tick off what the answers changed, then the step moves on by itself.
 struct BuildingStep: View {
     let onDone: () -> Void
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var done = 0
-    @ScaledMetric(relativeTo: .title3) private var iconWidth: CGFloat = 32
+    @State private var fill: CGFloat = 0
+    @ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 26
 
-    private var lines: [(symbol: String, text: String)] {
+    private var lines: [String] {
         [
-            ("figure.strengthtraining.functional", "Matching moves to \(model.level.title.lowercased()) level"),
-            ("arrow.triangle.swap", model.limitations.isEmpty ? "Checking every move for impact" : "Swapping moves for \(model.limitations.map(\.reason).sorted().joined(separator: " and "))"),
-            ("calendar", "Setting \(model.workoutDays.count) workout days a week"),
-            ("list.bullet.rectangle", "Building your \(model.goal.plan.title)"),
+            "Matching moves to \(model.level.title.lowercased()) level",
+            model.limitations.isEmpty ? "Checking every move for impact" : "Swapping moves for \(model.limitations.map(\.reason).sorted().joined(separator: " and "))",
+            "Setting \(model.workoutDays.count) workout days a week",
+            "Building your \(model.goal.plan.title)",
         ]
     }
 
     var body: some View {
-        StepScroll {
-            PartnerArt(partner: model.partner, pose: "ready")
-                .artHeight(220)
-                .frame(maxWidth: .infinity)
-            StepTitle(title: "Building your plan")
+        StepScroll(title: "Building your plan") {
+            ZStack {
+                Circle().stroke(Theme.accentSoft, lineWidth: 10)
+                Circle()
+                    .trim(from: 0, to: fill)
+                    .stroke(Theme.accent, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                Image(decorative: "badge-calendar")
+                    .resizable()
+                    .scaledToFit()
+                    .padding(44)
+            }
+            .frame(width: 200, height: 200)
+            .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                 ForEach(lines.indices, id: \.self) { index in
                     let isDone = index < done
-                    HStack(spacing: Theme.Spacing.sm) {
-                        Image(systemName: isDone ? "checkmark.circle.fill" : lines[index].symbol)
-                            .font(.title3)
-                            .foregroundStyle(isDone ? Theme.accent : Theme.muted)
+                    HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
+                        Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(isDone ? Theme.done : Theme.muted.opacity(0.5))
                             .frame(width: iconWidth)
                             .contentTransition(.symbolEffect(.replace))
-                        Text(lines[index].text)
-                            .font(Theme.Typeface.body)
+                        Text(lines[index])
                             .foregroundStyle(isDone ? Theme.ink : Theme.muted)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
+                    .font(Theme.Typeface.callout)
                 }
             }
-            .card()
+            .frame(maxWidth: .infinity, alignment: .leading)
             .animation(Motion.quick, value: done)
         }
         .sensoryFeedback(.impact(weight: .light), trigger: done)
         .task {
+            withAnimation(reduceMotion ? nil : .linear(duration: Motion.building)) { fill = 1 }
             let pause = Motion.building / Double(lines.count + 1)
             for index in lines.indices {
                 try? await Task.sleep(for: .seconds(pause))
