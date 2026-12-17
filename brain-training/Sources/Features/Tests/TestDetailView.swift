@@ -5,16 +5,25 @@ struct TestDetailView: View {
     let test: SelfTest
 
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var isRunning = false
+
+    /// Icon beside the title, or above it at accessibility sizes so the title keeps whole words.
+    private var headerLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.md))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                HStack(spacing: Theme.Spacing.md) {
+                headerLayout {
                     Image(systemName: test.symbol)
                         .font(.largeTitle.weight(.semibold))
                         .foregroundStyle(.white)
                         .frame(width: Theme.Size.smallArt, height: Theme.Size.smallArt)
+                        .dynamicTypeSize(...Theme.denseTypeLimit)
                         .background(test.category.tileGradient, in: .rect(cornerRadius: Theme.Radius.card))
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {

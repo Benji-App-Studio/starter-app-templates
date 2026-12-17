@@ -41,6 +41,7 @@ struct TestRow: View {
             .font(.title3.weight(.semibold))
             .foregroundStyle(.white)
             .frame(width: Theme.Size.thumb, height: Theme.Size.thumb)
+            .dynamicTypeSize(...Theme.denseTypeLimit)
             .background(test.category.tileGradient, in: .rect(cornerRadius: Theme.Radius.row))
             .accessibilityHidden(true)
     }

@@ -128,9 +128,9 @@ struct OfferView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             PaywallLinks(notice: $notice)
+                .dynamicTypeSize(...Theme.denseTypeLimit)
         }
         .frame(maxWidth: .infinity)
-        .dynamicTypeSize(...Theme.denseTypeLimit)
     }
 
     /// "Secured with the App Store": the reassurance card under the plans, as in the reference.

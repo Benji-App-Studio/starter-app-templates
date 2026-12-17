@@ -68,6 +68,7 @@ struct TestsView: View {
                         .padding(.horizontal, Theme.Spacing.xs)
                         .padding(.vertical, Theme.Spacing.xxs)
                         .background(Theme.accent, in: .capsule)
+                        .dynamicTypeSize(...Theme.denseTypeLimit)
                     Text(test.title)
                         .font(Theme.Typeface.title2)
                         .foregroundStyle(Theme.ink)

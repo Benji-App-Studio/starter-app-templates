@@ -7,6 +7,7 @@ struct QuestionStep: View {
     let onNext: () -> Void
 
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var wheel = "25-34"
     @State private var advancing = false
 
@@ -23,8 +24,11 @@ struct QuestionStep: View {
                 }
             case .wheel:
                 VStack(spacing: Theme.Spacing.lg) {
-                    Mascot(pose: .think, size: Theme.Size.stepArt)
-                        .padding(.top, Theme.Spacing.lg)
+                    // At accessibility sizes the title takes the room Pip had, so the wheel stays clear of the button.
+                    if !typeSize.isAccessibilitySize {
+                        Mascot(pose: .think, size: Theme.Size.stepArt)
+                            .padding(.top, Theme.Spacing.lg)
+                    }
                     Picker(step.title, selection: $wheel) {
                         ForEach(step.options) { option in
                             Text(option.title).tag(option.id)
