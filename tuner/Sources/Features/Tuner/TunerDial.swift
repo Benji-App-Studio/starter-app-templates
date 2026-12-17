@@ -32,6 +32,7 @@ struct TunerDial: View {
                 let radius = min(size.width / 2 / sin(sweep * .pi / 180) * 0.95, size.height * 1.2)
                 let pivot = CGPoint(x: size.width / 2, y: radius + Theme.Spacing.lg)
                 ZStack {
+                    pointer(pivot: pivot, radius: radius)
                     ticks(pivot: pivot, radius: radius)
                     tickLabels(pivot: pivot, radius: radius - 30)
                     needle(pivot: pivot, radius: radius)
@@ -66,6 +67,15 @@ struct TunerDial: View {
                 context.stroke(path, with: .color(tickColor), style: StrokeStyle(lineWidth: major ? Theme.Stroke.dial : Theme.Stroke.hairline + 1, lineCap: .round))
             }
         }
+    }
+
+    /// A small triangle above the centre tick: where the needle should rest.
+    private func pointer(pivot: CGPoint, radius: CGFloat) -> some View {
+        Image(systemName: "arrowtriangle.down.fill")
+            .font(.system(size: compact ? 8 : 12, weight: .bold))
+            .foregroundStyle(isInTune ? Theme.success : Theme.ink)
+            .shadow(color: isInTune ? Theme.success.opacity(0.8) : .clear, radius: Theme.glowRadius / 2)
+            .position(x: pivot.x, y: pivot.y - radius - (compact ? 8 : 12))
     }
 
     private func tickLabels(pivot: CGPoint, radius: CGFloat) -> some View {

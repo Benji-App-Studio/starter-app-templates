@@ -16,6 +16,7 @@ enum OnboardingConfig {
     ]
     static let instrumentTitle = "What instrument are you tuning?"
     static let instrumentSubtitle = "You can change it any time on the tuner."
-    static let microphoneTitle = "Allow access to microphone"
+    static let microphoneTitle = "Allow access"
+    static let microphoneHighlight = "to microphone"
     static let microphoneSubtitle = "We need to listen to your instrument to help you tune it and play. Sound never leaves your phone."
 }

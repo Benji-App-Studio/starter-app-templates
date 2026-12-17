@@ -32,18 +32,20 @@ struct OfferView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                // The photo runs under the status bar and fades into the page, the title on its
+                // lower edge, like the reference.
                 Image("Hero")
                     .resizable()
                     .scaledToFill()
-                    .frame(height: Theme.Size.courseArt)
+                    .frame(height: Theme.Size.courseArt * 1.5)
                     .frame(maxWidth: .infinity)
-                    .clipShape(.rect(cornerRadius: Theme.Radius.card))
-                    .overlay(alignment: .topLeading) {
-                        CloseButton(action: onClose)
-                            .background(Theme.background.opacity(0.6), in: .circle)
-                            .padding(Theme.Spacing.xs)
-                            .accessibilityIdentifier("paywall-close")
+                    .clipped()
+                    .overlay {
+                        LinearGradient(colors: [Theme.background.opacity(0.35), .clear, Theme.background],
+                                       startPoint: .top, endPoint: .bottom)
                     }
+                    .padding(.horizontal, -Theme.Spacing.gutter)
+                    .padding(.bottom, -Theme.Spacing.section * 2)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     Text(PaywallConfig.offerTitle)
@@ -83,10 +85,17 @@ struct OfferView: View {
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.xs)
             .padding(.bottom, Theme.Spacing.lg)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .ignoresSafeArea(.container, edges: .top)
+        .topScrim()
+        .overlay(alignment: .topLeading) {
+            CloseButton(action: onClose)
+                .background(Theme.background.opacity(0.6), in: .circle)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .accessibilityIdentifier("paywall-close")
+        }
         .background(Theme.background)
         .safeAreaInset(edge: .bottom, spacing: 0) { footer }
         .noticeAlert($notice)

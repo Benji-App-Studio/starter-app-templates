@@ -15,11 +15,14 @@ struct OnboardingView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            topBar
             ZStack {
                 Group {
                     if page < slides.count {
-                        slideView(slides[page])
+                        if slides[page].id == .tune {
+                            heroSlide(slides[page])
+                        } else {
+                            slideView(slides[page])
+                        }
                     } else if page == instrumentPage {
                         instrumentView
                     } else {
@@ -30,6 +33,7 @@ struct OnboardingView: View {
                 .transition(Motion.pageTransition(reduceMotion: reduceMotion))
             }
             .frame(maxHeight: .infinity, alignment: .top)
+            .safeAreaInset(edge: .top, spacing: 0) { topBar }
             footer
         }
         .background(Theme.background.ignoresSafeArea())
@@ -61,24 +65,45 @@ struct OnboardingView: View {
         .padding(.horizontal, Theme.Spacing.xs)
     }
 
+    /// The first slide: the photo runs to the top edge and ends in a soft arc, the title below.
+    private func heroSlide(_ slide: OnboardingSlide) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                SlideArt(art: slide.id)
+                    .containerRelativeFrame(.vertical) { height, _ in height * Theme.Size.heroShare }
+                slideTitle(slide.title, slide.highlight, subtitle: slide.subtitle)
+                    .padding(.horizontal, Theme.Spacing.gutter)
+            }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .ignoresSafeArea(.container, edges: .top)
+        .topScrim()
+    }
+
     private func slideView(_ slide: OnboardingSlide) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                 SlideArt(art: slide.id)
-                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    Text("\(Text(slide.title).foregroundStyle(Theme.ink))\n\(Text(slide.highlight).foregroundStyle(Theme.accent))")
-                        .font(Theme.Typeface.display)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(slide.subtitle)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.muted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+                slideTitle(slide.title, slide.highlight, subtitle: slide.subtitle)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
         }
         .scrollBounceBehavior(.basedOnSize)
+    }
+
+    /// The reference's two-tone title: a white line, then the accent line, then one muted line.
+    private func slideTitle(_ title: String, _ highlight: String, subtitle: String) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            Text("\(Text(title).foregroundStyle(Theme.ink))\n\(Text(highlight).foregroundStyle(Theme.accent))")
+                .font(Theme.Typeface.display)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Text(subtitle)
+                .font(Theme.Typeface.body)
+                .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var instrumentView: some View {
@@ -112,29 +137,13 @@ struct OnboardingView: View {
 
     private var microphoneView: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.xl) {
-                Image(systemName: "mic.fill")
-                    .font(.system(size: Theme.Size.badge * 0.5, weight: .semibold))
-                    .foregroundStyle(Theme.onAccent)
-                    .frame(width: Theme.Size.badge * 1.4, height: Theme.Size.badge * 1.4)
-                    .background(Theme.accent, in: .circle)
-                    .neonGlow(Theme.accent, radius: Theme.glowRadius * 2)
-                    .symbolEffect(.pulse, isActive: !reduceMotion)
-                    .padding(.top, Theme.Spacing.section)
-                    .accessibilityHidden(true)
-                VStack(spacing: Theme.Spacing.sm) {
-                    Text(OnboardingConfig.microphoneTitle)
-                        .font(Theme.Typeface.title)
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(OnboardingConfig.microphoneSubtitle)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.muted)
-                }
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: Theme.Spacing.section) {
+                ArtBadge(image: "ArtMic")
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, Theme.Spacing.xl)
+                slideTitle(OnboardingConfig.microphoneTitle, OnboardingConfig.microphoneHighlight,
+                           subtitle: OnboardingConfig.microphoneSubtitle)
             }
-            .frame(maxWidth: .infinity)
             .padding(.horizontal, Theme.Spacing.gutter)
         }
         .scrollBounceBehavior(.basedOnSize)

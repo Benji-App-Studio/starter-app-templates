@@ -20,12 +20,10 @@
 		0F8A3462B777DA5F6EBB3433 /* ChordDiagram.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED52FDAE7977F778CB6ED6FA /* ChordDiagram.swift */; };
 		122E7B6826F82D67DE6695DD /* LessonScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FFD25EADEDC16FE581FD990 /* LessonScore.swift */; };
 		17763AB64E29E38D3D0AA36C /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E8F614A0F8FBB511491F827 /* AppConfig.swift */; };
-		195BFF19BFD69A3BD7C44D9F /* CourseHeroCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E4469346E1920D55FFB1A22 /* CourseHeroCard.swift */; };
 		197C831DFF8DD80ADEAEB4EF /* PurchaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6282BA74C1D5311F2C78FC4 /* PurchaseService.swift */; };
 		1A34374275AC922A9904BC3A /* OnboardingSlide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E43B3F3F058DA18B6BC0DC /* OnboardingSlide.swift */; };
 		1A678F81917F22CE18F013C9 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C032D71039001E423EF41DDD /* RootView.swift */; };
 		1E0DF39665F26A54F3616036 /* PrimaryPressStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8586B768A6208695EAF0C3D7 /* PrimaryPressStyle.swift */; };
-		201D43F0ED8889BB0D57D8DF /* CourseRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FB1632538789CA6B250A864 /* CourseRow.swift */; };
 		24050146C0ECB6630BD6683A /* ChordGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60B812D3CF3917AC7462FA0 /* ChordGameView.swift */; };
 		269641B91A30931EF86F5617 /* TunerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 831946584BDC962D84491691 /* TunerEngine.swift */; };
 		27CE7AE45DD22CBEADDBB4DC /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D2F41B36F053081BB028C2 /* SampleData.swift */; };
@@ -61,6 +59,7 @@
 		6344CDD7E707C4178DA5E308 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15CF9ACC1AAE92468459ED53 /* OnboardingView.swift */; };
 		63D401F4592198081C8D74F2 /* MetronomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A47A93A3A5ECACCC6CE3A6AD /* MetronomeView.swift */; };
 		646D1BE245E2E1FBB38201A7 /* CourseDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C14F6AEB82228AB6EC2BBB /* CourseDetailView.swift */; };
+		66425B09DBBA1A9EDD9F8812 /* TrailingIconLabelStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB95254BFC130A304A44FD65 /* TrailingIconLabelStyle.swift */; };
 		6658906240503E0A21EA73B6 /* PressStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B453E868942E36B46CB71988 /* PressStyle.swift */; };
 		66A74885F4D58D0A685D5AA6 /* Course.swift in Sources */ = {isa = PBXBuildFile; fileRef = A067806E4B5D3CBFE4DDCA02 /* Course.swift */; };
 		6759BEA687D581F75F2D3C33 /* Plan.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0DC696B34F4D611118E8E97 /* Plan.swift */; };
@@ -93,13 +92,16 @@
 		9F7E494D5F685993BD41CD73 /* SlideArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12840EFFBDCB935CDC296E55 /* SlideArt.swift */; };
 		A32ADF878A705B06A6AA8EB9 /* OfferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26222F0A6B9BF9F8DFF8E2D4 /* OfferView.swift */; };
 		A6F2025A6B7F803C725A9FB7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22CB753F9C412F13F1A374EE /* SettingsView.swift */; };
+		AADAB576BA3B64FF3DDF220C /* TopScrim.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38687DE17634D7EA719ABF8E /* TopScrim.swift */; };
 		AB2D0FDE46E5B3E64F7C60F0 /* SecondaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = C364B26CB6D2B3F007939F29 /* SecondaryButton.swift */; };
 		ADE6FE707003C2A270B0E4DE /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD4CE959EA2B27394CEEE487 /* Theme.swift */; };
 		B07CD0BE3AFBA6D0B3CCA53E /* PaywallConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9922DBE3216AD8EFE69D21D0 /* PaywallConfig.swift */; };
+		B0EABB6FF460ACEA0AEE4BA8 /* ArcBottom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B67D113277ED3875E76C27C /* ArcBottom.swift */; };
 		B1C166EC079615ACF8D58CA1 /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74E351C27EF7B6E71AA74D13 /* Reminders.swift */; };
 		B25D3E9686C6A9A0E95FF51B /* ChordQuality.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC97B0F351E0F43EAEDE30E7 /* ChordQuality.swift */; };
 		B3E282360E98D3DD4DAAC04E /* PaywallIntroPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 044BB7E2344F29C8E55AAD5B /* PaywallIntroPage.swift */; };
 		BA094535B6E1AF75FA4BF1EB /* ToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1079978494B58C99503EA49 /* ToolsView.swift */; };
+		BA122C1C2A50F103AF19417B /* ArtBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72821CC662C42C940572A15 /* ArtBadge.swift */; };
 		BA4F82A47A71DE9AC93681FA /* NotificationPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCBB8605CF611E179ED94CE4 /* NotificationPresenter.swift */; };
 		BBD2ECC574CD71D93EBA2759 /* MicrophoneError.swift in Sources */ = {isa = PBXBuildFile; fileRef = C064ADDE9FC904B60360FECF /* MicrophoneError.swift */; };
 		BC6594A37CCAFD63E6A55D61 /* NotificationsConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0586858B4047CD5C73E2E369 /* NotificationsConfig.swift */; };
@@ -110,6 +112,7 @@
 		CEBDEB732100E6286F5F51F1 /* Progress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A8AC7DA8EAD83474FA0C9B9 /* Progress.swift */; };
 		D13DF2D68E5EE8DD72376F6D /* StreakGoal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 883D084B5DE804A446610425 /* StreakGoal.swift */; };
 		D6673CDD2D295277C8327809 /* MicrophoneInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98ADA50EE8EEE4F61327DC5C /* MicrophoneInput.swift */; };
+		DB0FE0E255D425349DDE2E80 /* CourseCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB5ED56C2A6421458BD81A02 /* CourseCard.swift */; };
 		E278AB13765B71BA1A4F8B33 /* Notice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8351419AC3C75E3AC60DB5AF /* Notice.swift */; };
 		E3D2BA8C91244F1FC492132D /* InstrumentTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DEAE79DF901780077EE1F84 /* InstrumentTile.swift */; };
 		E91028890BF87B5A9C8E1E95 /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33FE00AD64210224ED2B9223 /* Motion.swift */; };
@@ -139,6 +142,7 @@
 		07FF5AE410701194D14BDB24 /* Comparable+Clamped.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Comparable+Clamped.swift"; sourceTree = "<group>"; };
 		08E43B3F3F058DA18B6BC0DC /* OnboardingSlide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingSlide.swift; sourceTree = "<group>"; };
 		0B2A764EEEE61686F8CFE253 /* ChordGameSetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChordGameSetsView.swift; sourceTree = "<group>"; };
+		0B67D113277ED3875E76C27C /* ArcBottom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArcBottom.swift; sourceTree = "<group>"; };
 		0EF61D51237FF633E9C9CF83 /* ChordLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChordLibrary.swift; sourceTree = "<group>"; };
 		11BE3F88DDAA16EB5CEAB764 /* TestToneSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestToneSource.swift; sourceTree = "<group>"; };
 		12840EFFBDCB935CDC296E55 /* SlideArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlideArt.swift; sourceTree = "<group>"; };
@@ -162,11 +166,11 @@
 		2B58FDFB23A2DF3127D4210B /* ReducedMotionAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReducedMotionAnimation.swift; sourceTree = "<group>"; };
 		2D16272D63BA1A09345B9278 /* GameResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameResult.swift; sourceTree = "<group>"; };
 		2D25984EE783D4406910BEAE /* HeadstockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadstockView.swift; sourceTree = "<group>"; };
-		2E4469346E1920D55FFB1A22 /* CourseHeroCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseHeroCard.swift; sourceTree = "<group>"; };
 		30ABA5CF436E69EF68329A14 /* LessonLaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonLaunch.swift; sourceTree = "<group>"; };
 		3182427C6EE48E26563DA5CA /* InstrumentPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstrumentPickerSheet.swift; sourceTree = "<group>"; };
 		333B697EECABB9675F5B422B /* PageDots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageDots.swift; sourceTree = "<group>"; };
 		33FE00AD64210224ED2B9223 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
+		38687DE17634D7EA719ABF8E /* TopScrim.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopScrim.swift; sourceTree = "<group>"; };
 		39C59BBCFBDEA9445A36EBD7 /* PaywallLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallLinks.swift; sourceTree = "<group>"; };
 		3A64A7E9EE3DF5C51590E026 /* InstrumentLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstrumentLibrary.swift; sourceTree = "<group>"; };
 		3BCEC4C9660D0DF10EA138F5 /* TunerDial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerDial.swift; sourceTree = "<group>"; };
@@ -193,7 +197,6 @@
 		6FFD25EADEDC16FE581FD990 /* LessonScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonScore.swift; sourceTree = "<group>"; };
 		73F4030FCBC488283BD50A2E /* StreakFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakFlowView.swift; sourceTree = "<group>"; };
 		74E351C27EF7B6E71AA74D13 /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
-		7FB1632538789CA6B250A864 /* CourseRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseRow.swift; sourceTree = "<group>"; };
 		7FBE8B1FB6EDA22E458ACF05 /* LessonCompletion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonCompletion.swift; sourceTree = "<group>"; };
 		7FFD76F697B72BCAA3EA7FD7 /* ChordShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChordShape.swift; sourceTree = "<group>"; };
 		803D2EF8911B7A01921D7889 /* DataReset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataReset.swift; sourceTree = "<group>"; };
@@ -235,9 +238,11 @@
 		C8547F8280575E6EDBAF9207 /* Lesson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lesson.swift; sourceTree = "<group>"; };
 		C97B2401CADE344AFA221584 /* CourseLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseLibrary.swift; sourceTree = "<group>"; };
 		CA06F53C00461215F83C08B3 /* LessonCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonCompleteView.swift; sourceTree = "<group>"; };
+		CB95254BFC130A304A44FD65 /* TrailingIconLabelStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailingIconLabelStyle.swift; sourceTree = "<group>"; };
 		CC616889BDB444F825738420 /* SeededGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeededGenerator.swift; sourceTree = "<group>"; };
 		CF494D2D9447255C8D30B737 /* WeekStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekStrip.swift; sourceTree = "<group>"; };
 		CF9C588E51768E4B70130681 /* PitchMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchMath.swift; sourceTree = "<group>"; };
+		DB5ED56C2A6421458BD81A02 /* CourseCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseCard.swift; sourceTree = "<group>"; };
 		DCF6776CD7B5507380688541 /* OnboardingConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingConfig.swift; sourceTree = "<group>"; };
 		DFB25790860A01F8264B9D06 /* PlanRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanRow.swift; sourceTree = "<group>"; };
 		E1079978494B58C99503EA49 /* ToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsView.swift; sourceTree = "<group>"; };
@@ -247,6 +252,7 @@
 		F0DC696B34F4D611118E8E97 /* Plan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Plan.swift; sourceTree = "<group>"; };
 		F21907DCCBB93ADC30101FFD /* Chapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chapter.swift; sourceTree = "<group>"; };
 		F294468243BDB50EE093CAEA /* ChordQuiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChordQuiz.swift; sourceTree = "<group>"; };
+		F72821CC662C42C940572A15 /* ArtBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtBadge.swift; sourceTree = "<group>"; };
 		F86AE082043962CBF2FC916A /* TunerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerView.swift; sourceTree = "<group>"; };
 		FA63363ECFBF7F578BF06AA3 /* Benefit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Benefit.swift; sourceTree = "<group>"; };
 		FAFD5B4D10294C7EEAB6C5A1 /* LessonRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonRow.swift; sourceTree = "<group>"; };
@@ -310,6 +316,7 @@
 		51BBF4028F5A7CFEF76053F4 /* Theme */ = {
 			isa = PBXGroup;
 			children = (
+				0B67D113277ED3875E76C27C /* ArcBottom.swift */,
 				19560F1B773CBD38E2833A75 /* CardBackground.swift */,
 				4E9668B173F36FF8CC1654CD /* CheckMark.swift */,
 				AB23FD0D1A7E8CD181E91F6F /* FlowLayout.swift */,
@@ -323,6 +330,8 @@
 				C364B26CB6D2B3F007939F29 /* SecondaryButton.swift */,
 				277A5A0FBD8A1F51B026952D /* SectionHeader.swift */,
 				FD4CE959EA2B27394CEEE487 /* Theme.swift */,
+				38687DE17634D7EA719ABF8E /* TopScrim.swift */,
+				CB95254BFC130A304A44FD65 /* TrailingIconLabelStyle.swift */,
 			);
 			path = Theme;
 			sourceTree = "<group>";
@@ -392,6 +401,7 @@
 		753A16C3158287DD5570106F /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				F72821CC662C42C940572A15 /* ArtBadge.swift */,
 				ED52FDAE7977F778CB6ED6FA /* ChordDiagram.swift */,
 				E3C0D73DAF839B150CF4C4AB /* ProBadge.swift */,
 				A98DF829BF419AB5EFC0DCDE /* StarsRow.swift */,
@@ -402,10 +412,9 @@
 		7DEE8E7A58A5AA07C973F2CA /* Learn */ = {
 			isa = PBXGroup;
 			children = (
+				DB5ED56C2A6421458BD81A02 /* CourseCard.swift */,
 				C2C14F6AEB82228AB6EC2BBB /* CourseDetailView.swift */,
-				2E4469346E1920D55FFB1A22 /* CourseHeroCard.swift */,
 				50091590BBBF0B91495D2890 /* CourseProgress.swift */,
-				7FB1632538789CA6B250A864 /* CourseRow.swift */,
 				B1F61E4FDBEC99A28D7CD3A0 /* LearnView.swift */,
 				CA06F53C00461215F83C08B3 /* LessonCompleteView.swift */,
 				30ABA5CF436E69EF68329A14 /* LessonLaunch.swift */,
@@ -648,6 +657,8 @@
 				17763AB64E29E38D3D0AA36C /* AppConfig.swift in Sources */,
 				C3842B4CDFAA28979CF879CD /* AppModel.swift in Sources */,
 				71854AD4177096930E846D70 /* AppTab.swift in Sources */,
+				B0EABB6FF460ACEA0AEE4BA8 /* ArcBottom.swift in Sources */,
+				BA122C1C2A50F103AF19417B /* ArtBadge.swift in Sources */,
 				2DD354BEF715A54C92FB3ACF /* AudioSessionSetup.swift in Sources */,
 				90FFAED435602FD1F786CED1 /* Benefit.swift in Sources */,
 				844F0CDAF69D8AD3552B5706 /* CardBackground.swift in Sources */,
@@ -667,11 +678,10 @@
 				62801AD2645968F6CEF11D80 /* CloseButton.swift in Sources */,
 				0AEEF86A715AA996F0648B4B /* Comparable+Clamped.swift in Sources */,
 				66A74885F4D58D0A685D5AA6 /* Course.swift in Sources */,
+				DB0FE0E255D425349DDE2E80 /* CourseCard.swift in Sources */,
 				646D1BE245E2E1FBB38201A7 /* CourseDetailView.swift in Sources */,
-				195BFF19BFD69A3BD7C44D9F /* CourseHeroCard.swift in Sources */,
 				57FAB41558C128939213C6F2 /* CourseLibrary.swift in Sources */,
 				909A49E2143D3CFF145BA448 /* CourseProgress.swift in Sources */,
-				201D43F0ED8889BB0D57D8DF /* CourseRow.swift in Sources */,
 				90408AA464470263FD95A253 /* DailyReminder.swift in Sources */,
 				934EB0A58A120871F83821A3 /* DataReset.swift in Sources */,
 				7D80EAE767C3E13CF2B3B489 /* FlowLayout.swift in Sources */,
@@ -756,6 +766,8 @@
 				6E840B74188B0BD0FDE5128B /* ToolCard.swift in Sources */,
 				0F3598CCD8BBA1D764BF0E2A /* ToolRoute.swift in Sources */,
 				BA094535B6E1AF75FA4BF1EB /* ToolsView.swift in Sources */,
+				AADAB576BA3B64FF3DDF220C /* TopScrim.swift in Sources */,
+				66425B09DBBA1A9EDD9F8812 /* TrailingIconLabelStyle.swift in Sources */,
 				064E9EE3828F380AA76DAB00 /* TrialFooter.swift in Sources */,
 				2C0065260D9D6C78BD2D7801 /* TunerDial.swift in Sources */,
 				269641B91A30931EF86F5617 /* TunerEngine.swift in Sources */,

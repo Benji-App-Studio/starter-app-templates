@@ -34,26 +34,53 @@ struct LearnView: View {
                             .foregroundStyle(Theme.ink)
                             .accessibilityAddTraits(.isHeader)
                         Spacer()
-                        Label("\(streak)", systemImage: "flame.fill")
-                            .font(Theme.Typeface.headline.monospacedDigit())
-                            .foregroundStyle(streak > 0 ? Theme.ember : Theme.muted)
-                            .padding(.horizontal, Theme.Spacing.md)
-                            .frame(minHeight: Theme.Size.tapTarget - Theme.Spacing.xs)
-                            .background(streak > 0 ? Theme.emberDeep : Theme.well, in: .capsule)
-                            .accessibilityLabel("\(streak) day streak")
-                            .accessibilityIdentifier("learn-streak")
+                        HStack(spacing: Theme.Spacing.xxs) {
+                            Image("ArtFlame")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: Theme.Spacing.lg, height: Theme.Spacing.lg)
+                                .saturation(streak > 0 ? 1 : 0)
+                                .opacity(streak > 0 ? 1 : 0.6)
+                            Text("\(streak)")
+                                .font(Theme.Typeface.headline.monospacedDigit())
+                                .foregroundStyle(streak > 0 ? Theme.ember : Theme.muted)
+                                .contentTransition(.numericText(value: Double(streak)))
+                        }
+                        .padding(.horizontal, Theme.Spacing.sm)
+                        .frame(minHeight: Theme.Size.tapTarget - Theme.Spacing.xs)
+                        .background(streak > 0 ? Theme.emberDeep : Theme.well, in: .capsule)
+                        .overlay(Capsule().stroke(streak > 0 ? Theme.ember.opacity(0.4) : Theme.hairline, lineWidth: Theme.Stroke.hairline))
+                        .dynamicTypeSize(...Theme.denseTypeLimit)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("\(streak) day streak")
+                        .accessibilityIdentifier("learn-streak")
                     }
                     .padding(.top, Theme.Spacing.xs)
-                    CourseHeroCard(progress: CourseProgress(course: current, stars: stars),
-                                   onOpen: { path.append(current.id) },
-                                   onStart: { start(current, stars: stars) })
+                    VStack(spacing: Theme.Spacing.md) {
+                        let currentProgress = CourseProgress(course: current, stars: stars)
+                        CourseCard(progress: currentProgress, isCurrent: true) { path.append(current.id) }
+                        Button { start(current, stars: stars) } label: {
+                            Label(currentProgress.isStarted ? (currentProgress.isFinished ? "Play again" : "Resume course") : "Start course",
+                                  systemImage: "play.fill")
+                                .font(Theme.Typeface.headline)
+                                .foregroundStyle(Theme.onAccent)
+                                .padding(.horizontal, Theme.Spacing.xl)
+                                .frame(minHeight: Theme.Size.primaryButton - Theme.Spacing.xs)
+                                .background(Theme.accent, in: .capsule)
+                                .neonGlow(Theme.accent, radius: Theme.glowRadius / 2)
+                        }
+                        .buttonStyle(PrimaryPressStyle())
+                        .dynamicTypeSize(...Theme.denseTypeLimit)
+                .accessibilityIdentifier("learn-start")
+                    }
                     Text("Next steps")
-                        .font(Theme.Typeface.title3)
+                        .font(Theme.Typeface.title2)
                         .foregroundStyle(Theme.ink)
+                        .padding(.top, Theme.Spacing.xs)
                         .accessibilityAddTraits(.isHeader)
-                    VStack(spacing: Theme.Spacing.sm) {
+                    VStack(spacing: Theme.Spacing.md) {
                         ForEach(CourseLibrary.all.filter { $0.id != current.id }) { course in
-                            CourseRow(progress: CourseProgress(course: course, stars: stars), isLocked: !model.canOpen(course)) {
+                            CourseCard(progress: CourseProgress(course: course, stars: stars), isLocked: !model.canOpen(course)) {
                                 if model.canOpen(course) { path.append(course.id) } else { model.presentPaywall() }
                             }
                         }
@@ -67,7 +94,9 @@ struct LearnView: View {
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Int.self) { id in
                 if let course = CourseLibrary.course(id: id) {
-                    CourseDetailView(course: course) { launch = $0 }
+                    CourseDetailView(course: course, onPlay: { launch = $0 }, onNextCourse: { next in
+                        if model.canOpen(next) { path.append(next.id) } else { model.presentPaywall() }
+                    })
                 }
             }
         }

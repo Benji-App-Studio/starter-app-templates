@@ -7,8 +7,6 @@ struct PaywallReminderPage: View {
     let onContinue: () -> Void
     let onClose: () -> Void
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.xl) {
@@ -23,21 +21,19 @@ struct PaywallReminderPage: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
-                Image(systemName: "bell.fill")
-                    .font(.system(size: Theme.Size.badge, weight: .semibold))
-                    .foregroundStyle(Theme.ink)
-                    .symbolEffect(.wiggle, options: .repeat(.periodic(delay: 2)), isActive: !reduceMotion)
+                ArtBadge(image: "ArtBell", glow: Theme.warning)
                     .overlay(alignment: .topTrailing) {
                         Text("1")
-                            .font(Theme.Typeface.headline)
+                            .font(Theme.Typeface.title3.weight(.heavy))
                             .foregroundStyle(Theme.ink)
-                            .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                            .frame(width: Theme.Size.iconWell * 1.2, height: Theme.Size.iconWell * 1.2)
                             .background(Theme.danger, in: .circle)
-                            .offset(x: Theme.Spacing.xs, y: -Theme.Spacing.xs)
+                            .overlay(Circle().stroke(Theme.background, lineWidth: Theme.Stroke.dial))
+                            .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                            .accessibilityHidden(true)
+                            .offset(x: -Theme.Spacing.lg, y: Theme.Spacing.lg)
                     }
-                    .padding(.vertical, Theme.Spacing.section)
-                    .neonGlow(Theme.accent, radius: Theme.glowRadius * 2)
-                    .accessibilityHidden(true)
+                    .padding(.vertical, Theme.Spacing.md)
                 Text(PaywallConfig.reminderSubtitle)
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.muted)

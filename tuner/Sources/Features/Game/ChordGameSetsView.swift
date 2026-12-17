@@ -6,6 +6,14 @@ struct ChordGameSetsView: View {
     let onOpen: (Int) -> Void
 
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Number, words and stars side by side; stacked at accessibility sizes so the words keep the width.
+    private var rowLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+    }
     @Query private var results: [GameResult]
 
     var body: some View {
@@ -23,10 +31,18 @@ struct ChordGameSetsView: View {
                     Button {
                         if isOpen { onOpen(set.id) } else { model.presentPaywall() }
                     } label: {
-                        HStack(spacing: Theme.Spacing.md) {
-                            ChordDiagram(shape: ChordLibrary.chord(named: set.chords[0]), leftHanded: model.leftHanded, showsFingers: false)
-                                .frame(width: Theme.Size.thumb)
+                        rowLayout {
+                            Text("\(set.id)")
+                                .font(Theme.Typeface.title2.monospacedDigit())
+                                .foregroundStyle(Theme.ink)
+                                .frame(width: Theme.Size.levelIcon + Theme.Spacing.xs, height: Theme.Size.levelIcon + Theme.Spacing.xs)
+                                .background(
+                                    LinearGradient(colors: [Theme.violet, Theme.violet.opacity(0.6)], startPoint: .top, endPoint: .bottom),
+                                    in: .circle
+                                )
+                                .neonGlow(Theme.violet, radius: Theme.glowRadius / 2, isOn: isOpen)
                                 .opacity(isOpen ? 1 : 0.5)
+                                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                                 Text(set.title)
@@ -38,9 +54,9 @@ struct ChordGameSetsView: View {
                                     .foregroundStyle(Theme.muted)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
-                            Spacer(minLength: Theme.Spacing.xs)
+                            if !typeSize.isAccessibilitySize { Spacer(minLength: Theme.Spacing.xs) }
                             // The badge sits over the stars so it never squeezes the title or chords.
-                            VStack(alignment: .trailing, spacing: Theme.Spacing.xs) {
+                            VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: Theme.Spacing.xs) {
                                 if !isOpen { ProBadge() }
                                 Label("\(earned)/\(GameLevel.all.count * 3)", systemImage: "star.fill")
                                     .font(Theme.Typeface.caption.weight(.bold).monospacedDigit())
@@ -48,8 +64,17 @@ struct ChordGameSetsView: View {
                             }
                             .fixedSize()
                         }
-                        .padding(Theme.Spacing.md)
-                        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
+                        .padding(Theme.Spacing.sm)
+                        .padding(.trailing, Theme.Spacing.xs)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(
+                            LinearGradient(colors: [Theme.violetDeep, Theme.surface], startPoint: .leading, endPoint: .trailing),
+                            in: .rect(cornerRadius: Theme.Radius.card + Theme.Spacing.xs)
+                        )
+                        .overlay {
+                            RoundedRectangle(cornerRadius: Theme.Radius.card + Theme.Spacing.xs)
+                                .stroke(Theme.violet.opacity(0.35), lineWidth: Theme.Stroke.hairline)
+                        }
                         .contentShape(.rect)
                     }
                     .buttonStyle(PressStyle())

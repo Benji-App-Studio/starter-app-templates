@@ -7,9 +7,15 @@ struct TrialFooter: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xs) {
-            Label(PaywallConfig.noPaymentNow, systemImage: "checkmark")
-                .font(Theme.Typeface.callout.weight(.semibold))
-                .foregroundStyle(Theme.success)
+            Label {
+                Text(PaywallConfig.noPaymentNow)
+                    .foregroundStyle(Theme.ink)
+            } icon: {
+                Image(systemName: "checkmark.circle")
+                    .foregroundStyle(Theme.success)
+            }
+            .font(Theme.Typeface.headline)
+            .padding(.bottom, Theme.Spacing.xs)
             PrimaryButton(title: "Continue", action: onContinue)
                 .accessibilityIdentifier("paywall-continue")
             Text(trialLine)

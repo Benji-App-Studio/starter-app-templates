@@ -40,9 +40,6 @@ struct TunerView: View {
                     }
                     HeadstockView(instrument: model.instrument, tuning: model.tuning, activeString: engine.activeString,
                                   tunedStrings: engine.tunedStrings, leftHanded: model.leftHanded, onTap: tapString)
-                    #if DEBUG
-                    testToneChip
-                    #endif
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.xl)
@@ -81,52 +78,59 @@ struct TunerView: View {
         return layout {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(AppConfig.name)
-                    .font(Theme.Typeface.title)
+                    .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
                 Button { showsPicker = true } label: {
-                    HStack(spacing: Theme.Spacing.xxs) {
-                        Text("\(model.instrument.name) · \(model.tuning.name)")
+                    VStack(alignment: .leading, spacing: 0) {
+                        HStack(spacing: Theme.Spacing.xxs) {
+                            Text(model.instrument.name)
+                                .font(Theme.Typeface.callout.weight(.semibold))
+                                .foregroundStyle(Theme.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Image(systemName: "chevron.right")
+                                .font(Theme.Typeface.small.weight(.bold))
+                                .foregroundStyle(Theme.muted)
+                        }
+                        Text(model.tuning.name)
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.accent)
                             .fixedSize(horizontal: false, vertical: true)
-                        Image(systemName: "chevron.right")
-                            .font(Theme.Typeface.small.weight(.bold))
                     }
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
-                    .frame(minHeight: Theme.Size.tapTarget)
+                    .frame(minHeight: Theme.Size.tapTarget, alignment: .leading)
+                    .contentShape(.rect)
                 }
                 .buttonStyle(PressStyle())
+                .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("tuner-picker")
                 .accessibilityHint("Changes the instrument and tuning")
             }
             if !typeSize.isAccessibilitySize { Spacer(minLength: Theme.Spacing.xs) }
-            Button { model.autoMode.toggle() } label: {
+            #if DEBUG
+            testToneButton
+            #endif
+            // A real switch, like the reference: AUTO picks the string from the pitch heard.
+            Toggle(isOn: $model.autoMode) {
                 Text("AUTO")
                     .font(Theme.Typeface.overline)
-                    .foregroundStyle(model.autoMode ? Theme.onAccent : Theme.muted)
-                    .padding(.horizontal, Theme.Spacing.md)
-                    .frame(minHeight: Theme.Size.tapTarget - Theme.Spacing.xs)
-                    .background(model.autoMode ? Theme.accent : Theme.well, in: .capsule)
-                    .overlay(Capsule().stroke(model.autoMode ? .clear : Theme.hairline, lineWidth: Theme.Stroke.hairline))
-                    .neonGlow(Theme.accent, isOn: model.autoMode)
-                    .frame(minHeight: Theme.Size.tapTarget)
+                    .foregroundStyle(model.autoMode ? Theme.accent : Theme.muted)
             }
-            .buttonStyle(PressStyle())
+            .fixedSize()
+            .tint(Theme.accent)
             .accessibilityLabel("Auto string detection")
-            .accessibilityValue(model.autoMode ? "On" : "Off")
             .accessibilityIdentifier("tuner-auto")
             .sensoryFeedback(.selection, trigger: model.autoMode)
-            .animation(Motion.animation(Motion.quick, reduceMotion: reduceMotion), value: model.autoMode)
         }
         .padding(.top, Theme.Spacing.xs)
     }
 
     private var introCard: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Image(systemName: "waveform")
-                .font(Theme.Typeface.title3)
-                .foregroundStyle(Theme.accent)
-                .symbolEffect(.variableColor.iterative, isActive: !reduceMotion)
+            Image("ArtPick")
+                .resizable()
+                .scaledToFit()
+                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                .accessibilityHidden(true)
             Text("Start tuning by playing a string")
                 .font(Theme.Typeface.callout.weight(.semibold))
                 .foregroundStyle(Theme.ink)
@@ -188,16 +192,20 @@ struct TunerView: View {
     }
 
     #if DEBUG
-    private var testToneChip: some View {
-        Toggle(isOn: $testTone) {
-            Label("Test tone: tap a string to pluck it", systemImage: "waveform.path")
-                .font(Theme.Typeface.caption.weight(.semibold))
-                .foregroundStyle(Theme.muted)
+    /// Debug only: a small waveform button by AUTO. When on, tapping a string plays a slightly
+    /// detuned test tone into the tuner, so the needle can be checked without an instrument.
+    private var testToneButton: some View {
+        Button { testTone.toggle() } label: {
+            Image(systemName: "waveform.path")
+                .font(Theme.Typeface.callout.weight(.semibold))
+                .foregroundStyle(testTone ? Theme.onAccent : Theme.muted)
+                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                .background(testTone ? Theme.accent : Theme.surface, in: .circle)
         }
-        .tint(Theme.accent)
-        .padding(.horizontal, Theme.Spacing.md)
-        .frame(minHeight: Theme.Size.tapTarget)
-        .background(Theme.surface, in: .capsule)
+        .buttonStyle(PressStyle())
+        .accessibilityLabel("Test tone")
+        .accessibilityValue(testTone ? "On" : "Off")
+        .accessibilityHint("When on, tapping a string plays a detuned tone into the tuner")
         .accessibilityIdentifier("tuner-test-tone")
     }
     #endif
