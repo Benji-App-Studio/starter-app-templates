@@ -140,9 +140,21 @@ struct SpecialOfferView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.lg)
+        .background(Theme.stage.opacity(0.82), in: .rect(cornerRadius: Theme.Radius.row))
         .overlay {
             RoundedRectangle(cornerRadius: Theme.Radius.row)
-                .strokeBorder(Theme.ink.opacity(0.6), lineWidth: Theme.Stroke.hairline)
+                .strokeBorder(Theme.accent, lineWidth: Theme.Stroke.selected)
+        }
+        .overlay(alignment: .topLeading) {
+            Text("Save \(OfferConfig.percentOff)%")
+                .font(Theme.Typeface.badge)
+                .foregroundStyle(Theme.onAccent)
+                .padding(.horizontal, Theme.Spacing.xs)
+                .padding(.vertical, Theme.Spacing.xxs / 2)
+                .background(Theme.accent, in: .capsule)
+                .offset(x: Theme.Spacing.md, y: -Theme.Spacing.xs - 2)
+                .dynamicTypeSize(...Theme.illustrationTypeLimit)
+                .accessibilityHidden(true)
         }
         .accessibilityElement(children: .combine)
     }
