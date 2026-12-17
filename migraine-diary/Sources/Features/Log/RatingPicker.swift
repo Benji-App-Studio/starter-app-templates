@@ -2,16 +2,20 @@ import SwiftUI
 
 /// Didn't help / Somewhat / Helped for one thing tried. Tapping the picked one clears it.
 struct RatingPicker: View {
-    let name: String
-    let symbol: String
+    let item: ItemRef
     let rating: ReliefRating
     let pick: (ReliefRating) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            Label(name, systemImage: symbol)
-                .font(Theme.Typeface.headline)
-                .foregroundStyle(Theme.ink)
+            HStack(spacing: Theme.Spacing.sm) {
+                ItemArt(uid: item.uid, symbol: item.symbol, size: Theme.Size.miniArt, tint: Theme.accent)
+                    .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                    .background(Theme.plate, in: .circle)
+                Text(item.name)
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.ink)
+            }
             ChipRow { chips }
         }
         .card(padding: Theme.Spacing.sm)

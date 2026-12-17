@@ -28,6 +28,9 @@ enum Theme {
     static let surface = Color(light: 0xFFFFFF, dark: 0x172826)
     /// Fields, chips, icon wells and the inside of cards.
     static let well = Color(light: 0xEEE7DD, dark: 0x203533)
+    /// The round plate behind an item's illustration on the log grids, and its picked state.
+    static let plate = Color(light: 0xEFE8DD, dark: 0x25403C)
+    static let plateSelected = Color(light: 0xD3ECE3, dark: 0x2B5A52)
     static let ink = Color(light: 0x13201F, dark: 0xEEF3F0)
     static let muted = Color(light: 0x53605D, dark: 0xA2B4AF)
     static let faint = Color(light: 0x7F8A87, dark: 0x6E817D)
@@ -112,6 +115,7 @@ enum Theme {
     }
 
     enum Radius {
+        static let tiny: CGFloat = 3
         static let small: CGFloat = 10
         static let row: CGFloat = 14
         static let card: CGFloat = 22
@@ -121,6 +125,8 @@ enum Theme {
         static let hairline: CGFloat = 1
         static let selected: CGFloat = 2
         static let head: CGFloat = 2.5
+        /// The ring round a picked item plate.
+        static let ring: CGFloat = 3
     }
 
     /// The largest text size for chrome drawn inside a fixed shape (day cells, the tab bar, grid
@@ -136,15 +142,19 @@ enum Theme {
         static let tapTarget: CGFloat = 44
         static let icon: CGFloat = 24
         static let iconWell: CGFloat = 40
-        static let progressBar: CGFloat = 6
+        static let progressBar: CGFloat = 5
         static let heroArt: CGFloat = 240
         static let stepArt: CGFloat = 200
         static let smallArt: CGFloat = 112
+        /// The character on the paywall banner.
+        static let paywallArt: CGFloat = 124
         static let cover: CGFloat = 150
         static let dayCell: CGFloat = 40
         static let chart: CGFloat = 170
         static let tile: CGFloat = 96
         static let tileIcon: CGFloat = 26
+        /// The illustration on an onboarding choice tile.
+        static let tileArt: CGFloat = 72
         static let logButton: CGFloat = 64
         static let tabBar: CGFloat = 64
         static let painRow: CGFloat = 46
@@ -152,6 +162,25 @@ enum Theme {
         static let head: CGFloat = 300
         static let thumb: CGFloat = 64
         static let dot: CGFloat = 8
+        /// The round plate of an item on the log grids, and how much of it the picture fills.
+        static let itemPlate: CGFloat = 78
+        static let itemArtScale: CGFloat = 0.58
+        /// The tick or dose badge on a picked plate.
+        static let itemBadge: CGFloat = 24
+        /// Small item pictures in a row, on the summary and record cards.
+        static let miniArt: CGFloat = 30
+        /// One step of the pain scale.
+        static let painStep: CGFloat = 42
+        /// The coloured number column of the pain scale.
+        static let painNumberColumn: CGFloat = 54
+        /// The ten-step pain bar and the face beside it on the record summary.
+        static let painBar: CGFloat = 14
+        static let summaryFace: CGFloat = 64
+        /// The attack-free banner on Home and its resting figure.
+        static let calmCard: CGFloat = 176
+        static let calmArt: CGFloat = 150
+        /// How many item pictures a summary row shows before "+n".
+        static let miniArtLimit = 6
     }
 
     /// SF Rounded for headlines and numbers, so the app ships no font files and reads soft.

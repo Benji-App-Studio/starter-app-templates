@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "item-rel-air.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

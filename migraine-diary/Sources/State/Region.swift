@@ -15,6 +15,16 @@ enum Region: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// The small illustration on its onboarding tile.
+    var art: String {
+        switch self {
+        case .northAmerica: "art-region-northamerica"
+        case .europe: "art-region-europe"
+        case .japan: "art-region-japan"
+        case .other: "art-region-world"
+        }
+    }
+
     var symbol: String {
         switch self {
         case .northAmerica: "globe.americas"

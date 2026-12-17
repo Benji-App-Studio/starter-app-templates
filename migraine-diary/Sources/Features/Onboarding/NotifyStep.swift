@@ -11,9 +11,9 @@ struct NotifyStep: View {
             StepHeader(title: "A nudge when it matters",
                        subtitle: "Hushday can ask how a medication worked a couple of hours after you take it, and remind you to close a record that is still open.")
             VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                bullet("pills", "How did it work? Two hours after a dose")
-                bullet("clock.arrow.circlepath", "Still going? Every few hours while a record is open")
-                bullet("iphone", "Made on this iPhone. Change them anytime in Profile")
+                BulletRow(symbol: "pills", text: "How did it work? Two hours after a dose")
+                BulletRow(symbol: "clock.arrow.circlepath", text: "Still going? Every few hours while a record is open")
+                BulletRow(symbol: "iphone", text: "Made on this iPhone. Change them anytime in Profile")
             }
             .card()
         } footer: {
@@ -23,18 +23,6 @@ struct NotifyStep: View {
                 .foregroundStyle(Theme.muted)
                 .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
                 .buttonStyle(PressStyle())
-        }
-    }
-
-    private func bullet(_ symbol: String, _ text: String) -> some View {
-        Label {
-            Text(text)
-                .font(Theme.Typeface.callout)
-                .foregroundStyle(Theme.ink)
-                .fixedSize(horizontal: false, vertical: true)
-        } icon: {
-            Image(systemName: symbol)
-                .foregroundStyle(Theme.accent)
         }
     }
 

@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Everything recorded, one card per step. Tap a card to change it. Below: duplicate, delete and
+/// Everything recorded: the time and pain on one card at the top, then a card per step with the
+/// pictures of what was picked. Tap a card to change it. Below: duplicate, delete and
 /// the screens to track.
 struct LogSummaryView: View {
     let draft: LogDraft
@@ -30,8 +31,10 @@ struct LogSummaryView: View {
                     }
                 }
                 .padding(.bottom, Theme.Spacing.xs)
-                ForEach(model.visibleSteps) { step in
-                    SummaryRow(step: step, value: value(for: step), tint: tint(for: step)) {
+                SummaryHero(start: draft.start, end: draft.end, pain: draft.pain,
+                            onEditTime: { onEdit(.time) }, onEditPain: { onEdit(.pain) })
+                ForEach(model.visibleSteps.filter { $0 != .time && $0 != .pain }) { step in
+                    SummaryRow(step: step, value: value(for: step), items: items(for: step)) {
                         onEdit(step)
                     }
                 }
@@ -68,9 +71,15 @@ struct LogSummaryView: View {
         .buttonStyle(PressStyle())
     }
 
-    private func tint(for step: LogStep) -> Color? {
-        guard step == .pain, let pain = draft.pain else { return nil }
-        return Theme.pain(pain)
+    /// The picked items of a grid step, for their pictures.
+    private func items(for step: LogStep) -> [ItemRef] {
+        switch step {
+        case .symptoms: draft.symptoms
+        case .triggers: draft.triggers
+        case .medication: draft.medications.map(\.item)
+        case .reliefs: draft.reliefs.map(\.item)
+        default: []
+        }
     }
 
     private func value(for step: LogStep) -> String {

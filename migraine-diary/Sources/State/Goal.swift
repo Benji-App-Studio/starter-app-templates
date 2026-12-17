@@ -16,6 +16,16 @@ enum Goal: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// The small illustration on its onboarding tile.
+    var art: String {
+        switch self {
+        case .triggers: "art-goal-triggers"
+        case .reliefs: "art-goal-helps"
+        case .understand: "art-goal-understand"
+        case .doctor: "art-goal-doctor"
+        }
+    }
+
     var symbol: String {
         switch self {
         case .triggers: "sparkle.magnifyingglass"

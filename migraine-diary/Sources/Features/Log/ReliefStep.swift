@@ -14,12 +14,12 @@ struct ReliefStep: View {
                     .foregroundStyle(Theme.ink)
                     .padding(.top, Theme.Spacing.xs)
                 ForEach(draft.medications) { med in
-                    RatingPicker(name: med.item.name, symbol: med.item.symbol, rating: med.rating) {
+                    RatingPicker(item: med.item, rating: med.rating) {
                         draft.rate(medication: med.item.uid, $0)
                     }
                 }
                 ForEach(draft.reliefs) { relief in
-                    RatingPicker(name: relief.item.name, symbol: relief.item.symbol, rating: relief.rating) {
+                    RatingPicker(item: relief.item, rating: relief.rating) {
                         draft.rate(relief: relief.item.uid, $0)
                     }
                 }

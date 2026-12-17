@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// When it started and whether it has ended, with quick picks and a full picker for "Other".
+/// When it started and whether it has ended: a card for each end with quick picks, and the
+/// system date picker for "Other".
 /// A short toast says how long it lasted once both ends are set.
 struct TimeStep: View {
     @Bindable var draft: LogDraft
@@ -15,46 +16,43 @@ struct TimeStep: View {
     private static let suggestedLength: TimeInterval = 3600
 
     var body: some View {
-        StepPage(question: "When did it start?") {
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                ChipRow {
-                    ChoiceChip(title: "Just now", isSelected: startChoice == .now) { pickStart(.now) }
-                    ChoiceChip(title: "1 hour ago", isSelected: startChoice == .hourAgo) { pickStart(.hourAgo) }
-                    ChoiceChip(title: "Other", isSelected: startChoice == .other) { pickStart(.other) }
-                }
+        StepPage(question: "When did it happen?", hint: "Pick a quick time, or set your own.") {
+            timeCard(title: "Start", art: "spot-clock") {
                 if startChoice == .other {
                     DatePicker("Started", selection: $draft.start, in: ...Date.now)
                         .datePickerStyle(.compact)
-                        .font(Theme.Typeface.callout)
-                        .card()
+                        .labelsHidden()
                         .transition(.opacity)
                 } else {
-                    timeLine("Started", draft.start)
+                    timeValue(draft.start)
                 }
+            } chips: {
+                ChoiceChip(title: "Just now", isSelected: startChoice == .now) { pickStart(.now) }
+                ChoiceChip(title: "1 hour ago", isSelected: startChoice == .hourAgo) { pickStart(.hourAgo) }
+                ChoiceChip(title: "Other", isSelected: startChoice == .other) { pickStart(.other) }
             }
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                Text("Has it ended?")
-                    .font(Theme.Typeface.title3)
-                    .foregroundStyle(Theme.ink)
-                ChipRow {
-                    ChoiceChip(title: "Still going", isSelected: endChoice == .ongoing) { pickEnd(.ongoing) }
-                    ChoiceChip(title: "Just now", isSelected: endChoice == .now) { pickEnd(.now) }
-                    ChoiceChip(title: "Other", isSelected: endChoice == .other) { pickEnd(.other) }
-                }
+            timeCard(title: "End", art: "item-rel-sleep") {
                 if endChoice == .other {
                     DatePicker("Ended", selection: $otherEnd, in: draft.start...max(draft.start, Date.now))
                         .datePickerStyle(.compact)
-                        .font(Theme.Typeface.callout)
-                        .card()
+                        .labelsHidden()
                         .transition(.opacity)
                 } else if let end = draft.end {
-                    timeLine("Ended", end)
+                    timeValue(end)
+                } else {
+                    Text("Still going")
+                        .font(Theme.Typeface.title3)
+                        .foregroundStyle(Theme.warm)
                 }
-                if !draft.endIsValid {
-                    Label("The end needs to come after the start.", systemImage: "exclamationmark.circle")
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.negative)
-                }
+            } chips: {
+                ChoiceChip(title: "Still going", isSelected: endChoice == .ongoing) { pickEnd(.ongoing) }
+                ChoiceChip(title: "Just now", isSelected: endChoice == .now) { pickEnd(.now) }
+                ChoiceChip(title: "Other", isSelected: endChoice == .other) { pickEnd(.other) }
+            }
+            if !draft.endIsValid {
+                Label("The end needs to come after the start.", systemImage: "exclamationmark.circle")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.negative)
             }
         }
         .overlay(alignment: .bottom) {
@@ -88,26 +86,40 @@ struct TimeStep: View {
         }
     }
 
-    /// Label and time on one line, or stacked when large text would break the time apart.
-    private func timeLine(_ label: String, _ date: Date) -> some View {
-        let title = Text(label).foregroundStyle(Theme.muted)
-        let value = Text(date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()))
+    /// One end of the attack on its own card: a small picture, the label and the time, then the
+    /// quick picks underneath.
+    private func timeCard<Value: View, Chips: View>(title: String, art: String,
+                                                     @ViewBuilder value: () -> Value,
+                                                     @ViewBuilder chips: () -> Chips) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+            HStack(alignment: .center, spacing: Theme.Spacing.sm) {
+                Image(decorative: art)
+                    .resizable()
+                    .scaledToFit()
+                    .padding(Theme.Spacing.xs)
+                    .frame(width: Theme.Size.iconWell + Theme.Spacing.xs, height: Theme.Size.iconWell + Theme.Spacing.xs)
+                    .background(Theme.plate, in: .circle)
+                VStack(alignment: .leading, spacing: Theme.Spacing.hair) {
+                    Text(title)
+                        .font(Theme.Typeface.caption.weight(.semibold))
+                        .foregroundStyle(Theme.muted)
+                    value()
+                }
+                Spacer(minLength: 0)
+            }
+            ChipRow { chips() }
+        }
+        .card()
+        .accessibilityElement(children: .contain)
+    }
+
+    /// The day and time, kept whole; it wraps instead of breaking "PM" away at large text.
+    private func timeValue(_ date: Date) -> some View {
+        Text(date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()))
+            .font(Theme.Typeface.title3)
             .foregroundStyle(Theme.ink)
             .monospacedDigit()
-        return ViewThatFits(in: .horizontal) {
-            HStack {
-                title
-                Spacer()
-                value.lineLimit(1)
-            }
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                title
-                value
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .font(Theme.Typeface.callout)
-        .card()
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     /// An existing record opens on "Other" so its own times show.

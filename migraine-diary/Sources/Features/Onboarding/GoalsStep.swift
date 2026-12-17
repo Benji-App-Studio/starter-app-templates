@@ -14,7 +14,7 @@ struct GoalsStep: View {
             LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
                 ForEach(Goal.allCases) { goal in
                     let picked = goals.contains(goal)
-                    ChoiceTile(title: goal.title, symbol: goal.symbol, isSelected: picked,
+                    ChoiceTile(title: goal.title, art: goal.art, isSelected: picked,
                                isDimmed: full && !picked) {
                         toggle(goal)
                     }

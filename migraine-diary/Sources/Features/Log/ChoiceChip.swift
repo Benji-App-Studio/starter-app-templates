@@ -21,7 +21,7 @@ struct ChoiceChip: View {
             .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
             .padding(.horizontal, Theme.Spacing.md)
             .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
-            .background(isSelected ? Theme.accent : Theme.surface, in: .capsule)
+            .background(isSelected ? Theme.accent : Theme.well, in: .capsule)
             .overlay {
                 Capsule().strokeBorder(isSelected ? Color.clear : Theme.hairline, lineWidth: Theme.Stroke.hairline)
             }
