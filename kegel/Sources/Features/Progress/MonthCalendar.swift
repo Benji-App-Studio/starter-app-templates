@@ -6,6 +6,11 @@ struct MonthCalendar: View {
 
     private let calendar = Calendar.current
 
+    private var monthLabel: String {
+        let count = activeDays.filter { calendar.isDate($0, equalTo: .now, toGranularity: .month) }.count
+        return count == 1 ? "Trained on 1 day this month" : "Trained on \(count) days this month"
+    }
+
     private var cells: [Date?] {
         let today = calendar.startOfDay(for: .now)
         guard let month = calendar.dateInterval(of: .month, for: today),
@@ -43,7 +48,7 @@ struct MonthCalendar: View {
                 }
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Trained on \(activeDays.filter { calendar.isDate($0, equalTo: .now, toGranularity: .month) }.count) days this month")
+            .accessibilityLabel(monthLabel)
         }
         .dynamicTypeSize(...Theme.denseTypeLimit)
         .card(padding: Theme.Spacing.lg)

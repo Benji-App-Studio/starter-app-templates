@@ -89,6 +89,18 @@ enum Theme {
         static let ring: CGFloat = 132
         static let dayCell: CGFloat = 40
         static let chart: CGFloat = 150
+        /// How far a pinned bar's colour fades over the content it sits on.
+        static let fade: CGFloat = 28
+        /// Art thumbnails on plan rows, set tiles and article rows.
+        static let planThumb: CGFloat = 60
+        /// The small floating cut-out objects (bell, medal, flame).
+        static let object: CGFloat = 132
+        /// One tile of the player's set strip.
+        static let setTile: CGFloat = 56
+        /// The featured article cover on Learn.
+        static let feature: CGFloat = 210
+        /// A cover in the two-column article grid.
+        static let gridCover: CGFloat = 120
         static let answerTile: CGFloat = 132
         static let ageArt: CGFloat = 172
         static let bodyArt: CGFloat = 190

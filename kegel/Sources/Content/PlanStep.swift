@@ -39,6 +39,23 @@ enum PlanStep: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// The bronze art on the plan row.
+    var art: String {
+        switch self {
+        case .guide: "artPelvis"
+        case .muscleTest: "artStopwatch"
+        case .quiz: "artBook"
+        case .sessions: "artKegel"
+        case .core: "artFitness"
+        case .breathing: "artBreath"
+        }
+    }
+
+    /// Cut-out objects sit inside the plinth instead of filling it.
+    var artIsCutout: Bool {
+        self == .muscleTest || self == .quiz
+    }
+
     /// Free accounts get the guide, the checks and the first session of the day.
     var isPremium: Bool {
         self == .core || self == .breathing

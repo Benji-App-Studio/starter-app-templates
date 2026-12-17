@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A question answered by picture: three age busts in a row or four body types in a grid.
+/// A question answered by picture: three age busts in a row, or the body types as rows with a
+/// figure beside each label.
 struct ArtGridStep: View {
     let question: OnboardingQuestion
     let selection: Set<String>
@@ -20,10 +21,18 @@ struct ArtGridStep: View {
     var body: some View {
         StepScaffold {
             StepHeader(title: question.title, subtitle: question.subtitle)
-            LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
-                ForEach(question.options) { option in
-                    ArtChoiceCard(option: option, isSelected: selection.contains(option.id),
-                                  artHeight: artHeight) { onPick(option) }
+            if question.options.count == 3 {
+                LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
+                    ForEach(question.options) { option in
+                        ArtChoiceCard(option: option, isSelected: selection.contains(option.id),
+                                      artHeight: artHeight) { onPick(option) }
+                    }
+                }
+            } else {
+                VStack(spacing: Theme.Spacing.sm) {
+                    ForEach(question.options) { option in
+                        ArtChoiceRow(option: option, isSelected: selection.contains(option.id)) { onPick(option) }
+                    }
                 }
             }
         }

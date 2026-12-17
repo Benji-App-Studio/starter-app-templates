@@ -3,12 +3,14 @@ import Foundation
 /// Every word and answer of the onboarding quiz. Answers are stored by question id in `AppModel`.
 enum OnboardingConfig {
     static let goal = OnboardingQuestion(
-        id: "goal", title: "Start by choosing your goal",
+        id: "goal", title: "What do you want to train for?",
+        subtitle: "Pick as many as you like.",
         options: [
             OnboardingOption(id: "intense", label: "More intense orgasms", symbol: "bolt.fill"),
             OnboardingOption(id: "last", label: "Last longer during sex", symbol: "timer"),
             OnboardingOption(id: "firm", label: "Firmer erections", symbol: "chart.line.uptrend.xyaxis"),
-        ]
+        ],
+        allowsMultiple: true
     )
 
     static let age = OnboardingQuestion(

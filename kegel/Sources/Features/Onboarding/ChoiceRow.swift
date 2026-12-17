@@ -1,11 +1,13 @@
 import SwiftUI
 
-/// One answer in a list. Selected turns into a solid ember slab, like the reference; multi-select
-/// rows also show a check.
+/// One answer in a list. Selected turns into a solid ember slab, like the reference, with a check on
+/// multi-select rows and a radio on single-choice ones.
 struct ChoiceRow: View {
     let option: OnboardingOption
     let isSelected: Bool
     var showsCheck = false
+    /// Single-choice rows show a radio instead of a check.
+    var isRadio = false
     let action: () -> Void
 
     var body: some View {
@@ -25,7 +27,7 @@ struct ChoiceRow: View {
                     .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if showsCheck {
-                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    Image(systemName: isSelected ? (isRadio ? "largecircle.fill.circle" : "checkmark.circle.fill") : "circle")
                         .font(Theme.Typeface.title3)
                         .foregroundStyle(isSelected ? Theme.onAccent : Theme.faint)
                         .contentTransition(.symbolEffect(.replace))

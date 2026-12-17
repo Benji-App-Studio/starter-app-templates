@@ -19,6 +19,8 @@ enum Motion {
     /// The idle breath of the emblem on the welcome page, one way; it reverses.
     static let breath = Animation.smooth(duration: 2.6)
     static let breathScale: CGFloat = 1.03
+    /// How far, in degrees, the reminder bell swings either side while it rings.
+    static let bellSwing: Double = 6
     /// How long a picked single-choice answer stays lit before the quiz moves on.
     static let answerHold: Duration = .milliseconds(320)
     /// Each line of the plan loader filling, in seconds.

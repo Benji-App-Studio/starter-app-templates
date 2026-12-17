@@ -9,15 +9,22 @@ struct ReadyStep: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var drawn = false
 
-    private var goalText: String {
-        OnboardingConfig.goal.options.first { $0.id == model.answer("goal") }?.label.lowercased()
-            ?? "a stronger pelvic floor"
+    private var goalLabels: [String] {
+        let picked = Set((model.answer("goal") ?? "").split(separator: ",").map(String.init))
+        return OnboardingConfig.goal.options.filter { picked.contains($0.id) }.map { $0.label.lowercased() }
+    }
+
+    private var goalLine: String {
+        let labels = goalLabels
+        guard !labels.isEmpty else { return "Built around your goal: a stronger pelvic floor." }
+        let noun = labels.count == 1 ? "goal" : "goals"
+        return "Built around your \(noun): \(labels.formatted(.list(type: .and)))."
     }
 
     var body: some View {
         StepScaffold(buttonTitle: "Continue", onButton: onContinue) {
             StepHeader(title: "Your personal Kegel plan is ready!",
-                       subtitle: "Built around your goal: \(goalText).", alignment: .center)
+                       subtitle: goalLine, alignment: .center)
             HStack(spacing: 0) {
                 column(art: "artBefore", title: "Before", filled: 1, tint: Theme.negative, label: "Low")
                 Image(systemName: "chevron.right")

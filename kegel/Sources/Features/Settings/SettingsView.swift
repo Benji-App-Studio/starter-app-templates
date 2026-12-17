@@ -43,6 +43,15 @@ struct SettingsView: View {
                 }
 
                 Section("Preferences") {
+                    NavigationLink {
+                        ExerciseSettingsView()
+                    } label: {
+                        LabeledContent {
+                            Text("\(model.restSeconds) s rest")
+                        } label: {
+                            Label("Exercise settings", systemImage: "slider.horizontal.3")
+                        }
+                    }
                     Picker(selection: $model.appearance) {
                         ForEach(Appearance.allCases) { Text($0.title).tag($0) }
                     } label: {
@@ -168,6 +177,7 @@ struct SettingsView: View {
 
     private func deleteData() {
         DataReset.deleteAll(in: context)
+        model.savedArticles = []
         model.reminder.isOn = false
         reminderOn = false
         Reminders.cancelAll()

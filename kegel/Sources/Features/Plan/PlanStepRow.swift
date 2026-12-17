@@ -52,15 +52,11 @@ struct PlanStepRow<Accessory: View>: View {
                     Label(detail, systemImage: "clock")
                         .font(Theme.Typeface.small)
                         .foregroundStyle(Theme.faint)
+                        .padding(.top, Theme.Spacing.xxs)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            Image(systemName: step.symbol)
-                .font(Theme.Typeface.title3)
-                .foregroundStyle(isLocked ? Theme.faint : Theme.accent)
-                .frame(width: Theme.Size.iconWell + Theme.Spacing.xs, height: Theme.Size.iconWell + Theme.Spacing.xs)
-                .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.small))
-                .accessibilityHidden(true)
+            PlanThumb(step: step, isLocked: isLocked, isDone: isDone)
         }
         .card()
         .contentShape(.rect(cornerRadius: Theme.Radius.card))

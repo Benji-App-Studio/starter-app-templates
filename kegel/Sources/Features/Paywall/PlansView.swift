@@ -27,19 +27,20 @@ struct PlansView: View {
                 LegalLinks(onRestore: restore)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Size.tapTarget)
             .padding(.bottom, Theme.Spacing.xl)
         }
         .background(Theme.background.ignoresSafeArea())
-        .overlay(alignment: .topTrailing) { closeButton }
-        .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: "Continue", isLoading: store.isWorking, isEnabled: store.plan(selected) != nil,
-                          action: purchase)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.sm)
-                .padding(.bottom, Theme.Spacing.xs)
-                .background(Theme.background)
-                .dynamicTypeSize(...Theme.denseTypeLimit)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            TopBar {
+                Spacer()
+                closeButton
+            }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            BottomBar {
+                PrimaryButton(title: "Continue", isLoading: store.isWorking, isEnabled: store.plan(selected) != nil,
+                              action: purchase)
+            }
         }
         .noticeAlert($notice)
         .sensoryFeedback(.selection, trigger: selected)
@@ -110,7 +111,6 @@ struct PlansView: View {
                 .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
-        .padding(.trailing, Theme.Spacing.sm)
         .opacity(showsClose ? 1 : 0)
         .disabled(!showsClose)
         .accessibilityLabel("Close")

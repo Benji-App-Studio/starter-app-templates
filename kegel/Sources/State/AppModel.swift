@@ -20,6 +20,12 @@ final class AppModel {
     var reminder: KegelReminder { didSet { reminder.save(to: defaults) } }
     /// When the special offer clock started. It runs for `OfferConfig.duration` and then hides.
     var offerStarted: Date? { didSet { defaults.set(offerStarted, forKey: Keys.offerStarted) } }
+    /// Seconds of rest between sets in every routine, one of `restChoices`.
+    var restSeconds: Int { didSet { defaults.set(restSeconds, forKey: Keys.restSeconds) } }
+    /// Whether the player taps on each squeeze and release.
+    var haptics: Bool { didSet { defaults.set(haptics, forKey: Keys.haptics) } }
+    /// Article ids bookmarked on the Learn tab.
+    var savedArticles: Set<String> { didSet { defaults.set(Array(savedArticles).sorted(), forKey: Keys.savedArticles) } }
     /// The upgrade sheet shown over the app (locked plan steps, Settings, the offer badge).
     var presentedPaywall: PaywallEntry?
 
@@ -39,6 +45,17 @@ final class AppModel {
         appearance = Appearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .dark
         reminder = KegelReminder(defaults: defaults)
         offerStarted = defaults.object(forKey: Keys.offerStarted) as? Date
+        restSeconds = defaults.object(forKey: Keys.restSeconds) as? Int ?? Self.defaultRest
+        haptics = defaults.object(forKey: Keys.haptics) as? Bool ?? true
+        savedArticles = Set(defaults.stringArray(forKey: Keys.savedArticles) ?? [])
+    }
+
+    /// The rest lengths Exercise settings offers, in seconds.
+    static let restChoices = [5, 10, 15, 20, 25]
+    static let defaultRest = 10
+
+    func toggleSaved(_ articleID: String) {
+        if savedArticles.contains(articleID) { savedArticles.remove(articleID) } else { savedArticles.insert(articleID) }
     }
 
     func answer(_ questionID: String) -> String? {
@@ -72,6 +89,9 @@ final class AppModel {
         paywallDismissed = false
         offerStarted = nil
         reminder = KegelReminder()
+        restSeconds = Self.defaultRest
+        haptics = true
+        savedArticles = []
         onboardingDone = false
     }
 
@@ -82,5 +102,8 @@ final class AppModel {
         static let paywallDismissed = "app.paywallDismissed"
         static let appearance = "app.appearance"
         static let offerStarted = "app.offerStarted"
+        static let restSeconds = "app.restSeconds"
+        static let haptics = "app.haptics"
+        static let savedArticles = "app.savedArticles"
     }
 }

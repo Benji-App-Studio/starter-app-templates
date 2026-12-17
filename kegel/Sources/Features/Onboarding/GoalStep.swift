@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Step 1: the emblem, then the goal. Nothing is chosen for you; Get started lights up once a goal
-/// is picked.
+/// Step 1: the emblem, then the goals. Nothing is chosen for you; any number can be picked, and Get
+/// started lights up once one is.
 struct GoalStep: View {
     let question: OnboardingQuestion
     let selection: Set<String>
@@ -31,10 +31,10 @@ struct GoalStep: View {
                     .multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity)
-            StepHeader(title: question.title)
+            StepHeader(title: question.title, subtitle: question.subtitle)
             VStack(spacing: Theme.Spacing.sm) {
                 ForEach(question.options) { option in
-                    ChoiceRow(option: option, isSelected: selection.contains(option.id)) { onPick(option) }
+                    ChoiceRow(option: option, isSelected: selection.contains(option.id), showsCheck: true) { onPick(option) }
                 }
             }
         }

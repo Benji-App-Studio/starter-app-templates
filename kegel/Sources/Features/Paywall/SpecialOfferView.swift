@@ -35,12 +35,25 @@ struct SpecialOfferView: View {
                     if typeSize.isAccessibilitySize { fineprint }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Size.tapTarget + Theme.Spacing.md)
+                .padding(.top, Theme.Spacing.md)
                 .frame(maxWidth: .infinity)
             }
-            .scrollBounceBehavior(.basedOnSize)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                // A pinned strip for the X; the page darkens under it so text never runs beneath.
+                HStack {
+                    Spacer()
+                    closeButton
+                }
+                .frame(height: Theme.Size.tapTarget)
+                .background {
+                    LinearGradient(colors: [Theme.stage, Theme.stage.opacity(0)], startPoint: UnitPoint(x: 0.5, y: 0.6),
+                                   endPoint: .bottom)
+                        .padding(.bottom, -Theme.Size.fade)
+                        .ignoresSafeArea(edges: .top)
+                        .allowsHitTesting(false)
+                }
+            }
         }
-        .overlay(alignment: .topTrailing) { closeButton }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: Theme.Spacing.xs) {
                 TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -140,9 +153,21 @@ struct SpecialOfferView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.lg)
+        .background(Theme.stage.opacity(0.82), in: .rect(cornerRadius: Theme.Radius.row))
         .overlay {
             RoundedRectangle(cornerRadius: Theme.Radius.row)
-                .strokeBorder(Theme.ink.opacity(0.6), lineWidth: Theme.Stroke.hairline)
+                .strokeBorder(Theme.accent, lineWidth: Theme.Stroke.selected)
+        }
+        .overlay(alignment: .topLeading) {
+            Text("Save \(OfferConfig.percentOff)%")
+                .font(Theme.Typeface.badge)
+                .foregroundStyle(Theme.onAccent)
+                .padding(.horizontal, Theme.Spacing.xs)
+                .padding(.vertical, Theme.Spacing.xxs / 2)
+                .background(Theme.accent, in: .capsule)
+                .offset(x: Theme.Spacing.md, y: -Theme.Spacing.xs - 2)
+                .dynamicTypeSize(...Theme.illustrationTypeLimit)
+                .accessibilityHidden(true)
         }
         .accessibilityElement(children: .combine)
     }

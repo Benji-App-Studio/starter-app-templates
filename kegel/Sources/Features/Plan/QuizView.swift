@@ -1,14 +1,15 @@
 import SwiftData
 import SwiftUI
 
-/// The knowledge check: one question at a time. Picking an answer shows right or wrong with a short
-/// explanation; the last page shows the score.
+/// The knowledge check: one question at a time. Pick an answer, then Check: a green or red panel
+/// says whether it was right and why. The last page shows the score.
 struct QuizView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var index = 0
-    @State private var picked: Int?
+    @State private var chosen: Int?
+    @State private var checked = false
     @State private var score = 0
 
     private let questions = QuizLibrary.questions
@@ -25,60 +26,110 @@ struct QuizView: View {
         }
         .background(Theme.background)
         .animation(Motion.screen, value: index)
-        .sensoryFeedback(trigger: picked) { _, new in
-            guard let new, !isFinished else { return nil }
-            return new == questions[index].correct ? .success : .error
+        .sensoryFeedback(.selection, trigger: chosen)
+        .sensoryFeedback(trigger: checked) { _, new in
+            guard new, !isFinished, let chosen else { return nil }
+            return chosen == questions[index].correct ? .success : .error
         }
     }
 
     private func question(_ item: QuizQuestion) -> some View {
-        StepScaffold(buttonTitle: index == questions.count - 1 ? "See result" : "Next",
-                     isEnabled: picked != nil, onButton: next) {
-            Text("Question \(index + 1) of \(questions.count)")
-                .font(Theme.Typeface.caption.weight(.semibold))
-                .foregroundStyle(Theme.accent)
+        StepScaffold(buttonTitle: checked ? (index == questions.count - 1 ? "See result" : "Next") : "Check",
+                     isEnabled: chosen != nil, onButton: checked ? next : check) {
+            progress
             StepHeader(title: item.prompt)
             VStack(spacing: Theme.Spacing.sm) {
                 ForEach(Array(item.options.enumerated()), id: \.offset) { offset, label in
                     answerRow(label: label, offset: offset, correct: item.correct)
                 }
             }
-            if picked != nil {
-                InfoNote(text: item.explanation, symbol: picked == item.correct ? "checkmark.circle" : "lightbulb")
-                    .transition(.opacity)
+            if checked, let chosen {
+                verdict(item, isRight: chosen == item.correct)
+                    .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
         }
-        .motion(Motion.quick, value: picked)
+        .motion(Motion.quick, value: checked)
+        .motion(Motion.quick, value: chosen)
+    }
+
+    private var progress: some View {
+        HStack(spacing: Theme.Spacing.xxs) {
+            ForEach(questions.indices, id: \.self) { item in
+                Capsule()
+                    .fill(item <= index ? Theme.accent : Theme.track)
+                    .frame(height: Theme.Spacing.xxs)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Question \(index + 1) of \(questions.count)")
+    }
+
+    private func verdict(_ item: QuizQuestion, isRight: Bool) -> some View {
+        let tint = isRight ? Theme.positive : Theme.negative
+        return VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            Label(isRight ? "Correct" : "Not quite", systemImage: isRight ? "checkmark.circle.fill" : "xmark.circle.fill")
+                .font(Theme.Typeface.headline)
+                .foregroundStyle(tint)
+            if !isRight {
+                Text("The answer is: \(item.options[item.correct])")
+                    .font(Theme.Typeface.callout.weight(.semibold))
+                    .foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Text(item.explanation)
+                .font(Theme.Typeface.callout)
+                .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Theme.Spacing.md)
+        .background(tint.opacity(0.12), in: .rect(cornerRadius: Theme.Radius.row))
+        .overlay { RoundedRectangle(cornerRadius: Theme.Radius.row).stroke(tint.opacity(0.4), lineWidth: Theme.Stroke.hairline) }
+        .accessibilityElement(children: .combine)
     }
 
     private func answerRow(label: String, offset: Int, correct: Int) -> some View {
-        let revealed = picked != nil
-        let tint: Color = offset == correct ? Theme.positive : Theme.negative
-        let lit = revealed && (offset == correct || offset == picked)
-        return Button { if picked == nil { pick(offset, correct: correct) } } label: {
-            HStack {
+        let isChosen = chosen == offset
+        let tint: Color? = checked ? (offset == correct ? Theme.positive : (isChosen ? Theme.negative : nil)) : nil
+        let filled = tint != nil || (isChosen && !checked)
+        return Button { if !checked { chosen = offset } } label: {
+            HStack(spacing: Theme.Spacing.sm) {
                 Text(label)
                     .font(Theme.Typeface.headline)
-                    .foregroundStyle(lit ? Theme.onAccent : Theme.ink)
+                    .foregroundStyle(filled ? Theme.onAccent : Theme.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                if lit {
-                    Image(systemName: offset == correct ? "checkmark.circle.fill" : "xmark.circle.fill")
-                        .foregroundStyle(Theme.onAccent)
-                        .accessibilityHidden(true)
-                }
+                    .fixedSize(horizontal: false, vertical: true)
+                Image(systemName: checked ? (offset == correct ? "checkmark.circle.fill" : (isChosen ? "xmark.circle.fill" : "circle"))
+                                          : (isChosen ? "largecircle.fill.circle" : "circle"))
+                    .font(Theme.Typeface.title3)
+                    .foregroundStyle(filled ? Theme.onAccent : Theme.faint)
+                    .contentTransition(.symbolEffect(.replace))
+                    .accessibilityHidden(true)
             }
             .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.sm)
             .frame(minHeight: Theme.Size.optionHeight)
-            .background(lit ? tint : Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
+            .background(tint ?? (isChosen ? Theme.accent : Theme.surface), in: .rect(cornerRadius: Theme.Radius.row))
             .contentShape(.rect(cornerRadius: Theme.Radius.row))
         }
         .buttonStyle(PressStyle())
-        .accessibilityValue(lit ? (offset == correct ? "Correct" : "Wrong") : "")
+        .disabled(checked && !isChosen && offset != correct)
+        .accessibilityAddTraits(isChosen ? .isSelected : [])
+        .accessibilityValue(checked ? (offset == correct ? "Correct answer" : (isChosen ? "Wrong" : "")) : "")
     }
 
     private var result: some View {
         StepScaffold(buttonTitle: "Done", onButton: { dismiss() }) {
-            ArtPlate(name: "artAfter", height: Theme.Size.stepArt)
+            Theme.stage
+                .frame(height: Theme.Size.stepArt)
+                .overlay {
+                    Image(decorative: score == questions.count ? "artMedal" : "artBook")
+                        .resizable()
+                        .scaledToFit()
+                        .padding(Theme.Spacing.lg)
+                }
+                .clipShape(.rect(cornerRadius: Theme.Radius.card))
+                .accessibilityHidden(true)
             StepHeader(title: "\(score) of \(questions.count) correct",
                        subtitle: score == questions.count
                            ? "Perfect. You know exactly what to do."
@@ -87,13 +138,15 @@ struct QuizView: View {
         .onAppear { StepMarker.mark(.quiz, in: context) }
     }
 
-    private func pick(_ offset: Int, correct: Int) {
-        picked = offset
-        if offset == correct { score += 1 }
+    private func check() {
+        guard let chosen else { return }
+        if chosen == questions[index].correct { score += 1 }
+        checked = true
     }
 
     private func next() {
-        picked = nil
+        chosen = nil
+        checked = false
         index += 1
     }
 }

@@ -1,7 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// Streak, totals, the last week, this month and every session so far.
+/// Streak, totals, the last week, this month and every session so far. Always laid out, with zeros
+/// before the first session, so the page shows what it will track.
 struct ProgressTab: View {
     @Binding var selectedTab: AppTab
     @Query(sort: \SessionRecord.date, order: .reverse) private var sessions: [SessionRecord]
@@ -12,15 +13,11 @@ struct ProgressTab: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                    if sessions.isEmpty {
-                        EmptyState(art: "artStanding", title: "No sessions yet",
-                                   message: "Finish your first Kegel session and your streak, minutes and calendar start here.",
-                                   actionTitle: "Go to today's plan") { selectedTab = .plan }
-                            .padding(.top, Theme.Spacing.xl)
-                    } else {
-                        tiles
-                        WeeklyChart(days: stats.lastWeek)
-                        MonthCalendar(activeDays: stats.activeDays)
+                    StreakCard(streak: stats.streak, hasSessions: !sessions.isEmpty) { selectedTab = .plan }
+                    tiles
+                    WeeklyChart(days: stats.lastWeek)
+                    MonthCalendar(activeDays: stats.activeDays)
+                    if !sessions.isEmpty {
                         history
                     }
                 }
@@ -35,7 +32,7 @@ struct ProgressTab: View {
     private var tiles: some View {
         let columns = [GridItem(.flexible(), spacing: Theme.Spacing.sm), GridItem(.flexible(), spacing: Theme.Spacing.sm)]
         return LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
-            StatTile(value: "\(stats.streak)", label: stats.streak == 1 ? "Day streak" : "Days streak", symbol: "flame.fill")
+            StatTile(value: "\(stats.kegelDays.count)", label: stats.kegelDays.count == 1 ? "Training day" : "Training days", symbol: "calendar", tint: Theme.accent)
             StatTile(value: "\(stats.level)", label: "Level of \(Program.maxLevel)", symbol: "chart.bar.fill", tint: Theme.gold)
             StatTile(value: "\(sessions.count)", label: "Sessions", symbol: "checkmark.seal.fill", tint: Theme.positive)
             StatTile(value: "\(stats.totalMinutes)", label: "Minutes trained", symbol: "clock.fill", tint: Theme.steel)
