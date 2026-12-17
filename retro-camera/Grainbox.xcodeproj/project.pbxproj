@@ -16,6 +16,7 @@
 		0A2563869448AE890E9605C2 /* CameraAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A23A99CDF07D90A542FFDB3 /* CameraAccess.swift */; };
 		0B7751095C99BE87ED97BA72 /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72A2198BCA93C8BF2C2B1E40 /* CameraPreview.swift */; };
 		0D3A78BA9DA131659F0E34A6 /* Notice.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28F5493EA94A781066E7379 /* Notice.swift */; };
+		0E50FFB09EDF1D12BDEC0A78 /* CollageStart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 173D8C457C07A8F817200BA6 /* CollageStart.swift */; };
 		14F49D0E65B00F0056C04976 /* TrialReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 906396365C9D37F5F8961584 /* TrialReminder.swift */; };
 		173A8FE3BEE3C76722DF7377 /* MixesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EC5827B350B6FB18F6CE3F7 /* MixesView.swift */; };
 		1A5810D3EACC2AC3C587434A /* SnapPrint.swift in Sources */ = {isa = PBXBuildFile; fileRef = E854BD90C048F583CB5DBEFC /* SnapPrint.swift */; };
@@ -101,6 +102,7 @@
 		CAEF5C785D296905D1FDEAAC /* RollFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30F86AB03730ED028277D24 /* RollFiles.swift */; };
 		CBD56CE70B393F68195887F9 /* ToneCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668532C9E1849FDF263420B9 /* ToneCurve.swift */; };
 		D02431230DD7D69ECC636B38 /* RollBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92FDF4DE9D9D43D14C7435FA /* RollBanner.swift */; };
+		D1D6AFF8F149FA2754E47F1D /* CollageShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = A85E97E44EF621D9E22376D9 /* CollageShelf.swift */; };
 		D52009F0DC7D05E117C4D948 /* Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 044BFE0512E775C221AF0C6A /* Appearance.swift */; };
 		D729E1DA4012BFB881245C3F /* MixCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4F567FC0277E7EC195DB421 /* MixCatalog.swift */; };
 		D9872EC94C991AB81676554D /* MixPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D73F3F298ADF6AD5CF38BA42 /* MixPanel.swift */; };
@@ -111,6 +113,7 @@
 		E576B5F7C0A256F1CF9FD833 /* PlanPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B8428CF87F687298AB04404 /* PlanPicker.swift */; };
 		E6B4C9FBFBBF3C1C7C895382 /* FilmCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5988F9666E1789BAAC206AD2 /* FilmCatalog.swift */; };
 		E7D71B443D1F787ABD21B2C6 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C81CD95FEA914ECE8859D4F /* PaywallView.swift */; };
+		E86045220BA871A35F6FF779 /* SceneShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9D98231A72765C5D3B1C8F7 /* SceneShelf.swift */; };
 		EC3121F86EA328EC3B593D8F /* EditorRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7F4B9897E64ED6579FD6AB /* EditorRequest.swift */; };
 		ED2BE25AE6C631E50070BF97 /* SelectionDock.swift in Sources */ = {isa = PBXBuildFile; fileRef = C76AF59EE679C7F3966397BC /* SelectionDock.swift */; };
 		F3427D101A2E2D598B31F258 /* RollItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3424A41056020F792C3FB3D2 /* RollItem.swift */; };
@@ -131,6 +134,7 @@
 		0D56B61FF8C8665414F31518 /* EditRecipe+Variants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditRecipe+Variants.swift"; sourceTree = "<group>"; };
 		0EC5827B350B6FB18F6CE3F7 /* MixesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MixesView.swift; sourceTree = "<group>"; };
 		1283510A3FD9AD53E3ED48FF /* LightPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LightPanel.swift; sourceTree = "<group>"; };
+		173D8C457C07A8F817200BA6 /* CollageStart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollageStart.swift; sourceTree = "<group>"; };
 		178A42462013350D8AF1C866 /* AppTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTab.swift; sourceTree = "<group>"; };
 		1826BE98F14AC2FF641CB741 /* BodyPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyPicker.swift; sourceTree = "<group>"; };
 		1B32BD3B344BB481E007AD42 /* ToastBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastBanner.swift; sourceTree = "<group>"; };
@@ -203,6 +207,7 @@
 		A4F28E9F54C8A16CF0E1718E /* AdjustPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdjustPanel.swift; sourceTree = "<group>"; };
 		A5BB67F069EF178E40908443 /* FilmLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmLook.swift; sourceTree = "<group>"; };
 		A80BD3A36EEB6132D29CEF4C /* SaveMixCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveMixCard.swift; sourceTree = "<group>"; };
+		A85E97E44EF621D9E22376D9 /* CollageShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollageShelf.swift; sourceTree = "<group>"; };
 		A9152A55EE5BC76F259D6735 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AB2DEB6666A0B19335C4F7E5 /* PlansUnavailable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansUnavailable.swift; sourceTree = "<group>"; };
 		ACE9BF6A68D3CB9708583603 /* GrainboxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrainboxApp.swift; sourceTree = "<group>"; };
@@ -210,6 +215,7 @@
 		B57D065291EACAD481F764BF /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		B8BB5C5FD8B0C62F73E366E0 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
 		B8F8F08CF51845E8D66296A3 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
+		B9D98231A72765C5D3B1C8F7 /* SceneShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneShelf.swift; sourceTree = "<group>"; };
 		C28F5493EA94A781066E7379 /* Notice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notice.swift; sourceTree = "<group>"; };
 		C3F425986AA1F1DBDD5AE98C /* RollItem+Display.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RollItem+Display.swift"; sourceTree = "<group>"; };
 		C4F567FC0277E7EC195DB421 /* MixCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MixCatalog.swift; sourceTree = "<group>"; };
@@ -351,6 +357,7 @@
 			isa = PBXGroup;
 			children = (
 				48359E60E0EF1C3732D2BB75 /* AppConfig.swift */,
+				A85E97E44EF621D9E22376D9 /* CollageShelf.swift */,
 				7AC0CD159D22219DB333A7C5 /* FilmShelf.swift */,
 				C4F567FC0277E7EC195DB421 /* MixCatalog.swift */,
 				D248ECE1411A258D6B4E6A3D /* OnboardingConfig.swift */,
@@ -365,6 +372,7 @@
 				044BFE0512E775C221AF0C6A /* Appearance.swift */,
 				93CA9E0B4787C554A9AFD967 /* AppModel.swift */,
 				178A42462013350D8AF1C866 /* AppTab.swift */,
+				173D8C457C07A8F817200BA6 /* CollageStart.swift */,
 				3B7F4B9897E64ED6579FD6AB /* EditorRequest.swift */,
 				28F1A78AED4E2380D0E30678 /* StudioModel.swift */,
 			);
@@ -406,6 +414,7 @@
 				81A29C8B10157EDA6256D3D1 /* PhotoLibrarySaver.swift */,
 				9987CCC983CE009872BF92E9 /* PickedPhoto.swift */,
 				7A48AE7C9E48F23708666CA2 /* SampleLibrary.swift */,
+				B9D98231A72765C5D3B1C8F7 /* SceneShelf.swift */,
 				906396365C9D37F5F8961584 /* TrialReminder.swift */,
 			);
 			path = Library;
@@ -647,6 +656,8 @@
 				B9F401DC9F7CD2057C517D79 /* CollageEditorView.swift in Sources */,
 				463650E7A6B50C1D4A20D024 /* CollageLayout.swift in Sources */,
 				6253B47BD91923C0BD0D881A /* CollagePaper.swift in Sources */,
+				D1D6AFF8F149FA2754E47F1D /* CollageShelf.swift in Sources */,
+				0E50FFB09EDF1D12BDEC0A78 /* CollageStart.swift in Sources */,
 				B5C583343E5F34B2241038E1 /* CollageView.swift in Sources */,
 				36612A809966CA57D0361698 /* ColorCube.swift in Sources */,
 				3F79E3C1B27C7534B35669FA /* CropRatio.swift in Sources */,
@@ -720,6 +731,7 @@
 				AB4D4573725464F97237ACBF /* SampleLibrary.swift in Sources */,
 				27CA2166A697BD3A0FAA5FD1 /* SaveMixCard.swift in Sources */,
 				61C1D492B5FC7C553626A240 /* ScenePhoto.swift in Sources */,
+				E86045220BA871A35F6FF779 /* SceneShelf.swift in Sources */,
 				7FF6B95C5D92B02C8A3FCDDA /* SectionHeader.swift in Sources */,
 				9307081BC592D1986F7EBD59 /* SeededRandom.swift in Sources */,
 				ED2BE25AE6C631E50070BF97 /* SelectionDock.swift in Sources */,

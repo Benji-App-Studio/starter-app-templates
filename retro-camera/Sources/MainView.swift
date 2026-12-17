@@ -30,8 +30,8 @@ struct MainView: View {
                 .environment(model)
                 .environment(studio)
         }
-        .fullScreenCover(item: $studio.collage) { layout in
-            CollageEditorView(layout: layout)
+        .fullScreenCover(item: $studio.collage) { start in
+            CollageEditorView(layout: start.layout, paper: start.paper)
         }
         .sheet(isPresented: $studio.paywallShown) {
             PaywallView { studio.paywallShown = false }

@@ -2,7 +2,8 @@ import PhotosUI
 import SwiftData
 import SwiftUI
 
-/// Saved looks. Pick one, then pick a photo, and the editor opens with the look applied.
+/// Saved looks: the lab's picks in a row of tall cards, then yours in a grid. Pick one, then a
+/// photo, and the editor opens with the look applied.
 struct MixesView: View {
     @Environment(AppModel.self) private var model
     @Environment(StudioModel.self) private var studio
@@ -14,40 +15,66 @@ struct MixesView: View {
     @State private var pickerItem: PhotosPickerItem?
     @State private var notice: Notice?
 
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: 3)
+
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                        SectionHeader(title: "Your mixes", subtitle: "Save a look from the editor's Mix tool.")
+                        SectionHeader(title: "From the lab", subtitle: "Looks that ship with \(AppConfig.name).")
+                            .padding(.horizontal, Theme.Spacing.gutter)
+                        ScrollView(.horizontal) {
+                            HStack(alignment: .top, spacing: Theme.Spacing.sm) {
+                                ForEach(MixCatalog.all) { mix in
+                                    MixCard(name: mix.name, line: mix.line, scene: mix.sample, recipe: mix.recipe,
+                                            isPick: true, isLocked: mix.recipe.needsPro && !model.entitled, width: 156) {
+                                        use(mix.recipe)
+                                    }
+                                }
+                            }
+                            .padding(.horizontal, Theme.Spacing.gutter)
+                            .padding(.vertical, Theme.Spacing.xxs)
+                        }
+                        .scrollIndicators(.hidden)
+                    }
+
+                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                        SectionHeader(title: "Your mixes", subtitle: "Save a look from the editor with Save mix.")
                         if mine.isEmpty {
                             MixesEmptyCard(entitled: model.entitled) { studio.paywallShown = true }
                         } else {
-                            ForEach(mine) { mix in
-                                MixRow(name: mix.name, line: line(mix.recipe), sample: SampleLibrary.name(for: mix.name.unicodeScalars.reduce(0) { $0 + Int($1.value) }),
-                                       recipe: mix.recipe, isLocked: false) { use(mix.recipe) }
+                            LazyVGrid(columns: columns, alignment: .leading, spacing: Theme.Spacing.md) {
+                                ForEach(Array(mine.enumerated()), id: \.element.id) { index, mix in
+                                    MixCard(name: mix.name, line: line(mix.recipe), scene: SceneShelf.name(for: index),
+                                            recipe: mix.recipe, isPick: false, isLocked: false, width: nil) {
+                                        use(mix.recipe)
+                                    }
                                     .contextMenu {
                                         Button("Delete mix", systemImage: "trash", role: .destructive) {
                                             context.delete(mix)
                                             try? context.save()
                                         }
                                     }
+                                }
                             }
                         }
                     }
-                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                        SectionHeader(title: "From the lab", subtitle: "Looks that ship with \(AppConfig.name).")
-                        ForEach(MixCatalog.all) { mix in
-                            MixRow(name: mix.name, line: mix.line, sample: mix.sample, recipe: mix.recipe,
-                                   isLocked: mix.recipe.needsPro && !model.entitled) { use(mix.recipe) }
-                        }
-                    }
+                    .padding(.horizontal, Theme.Spacing.gutter)
                 }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.md)
+                .padding(.top, Theme.Spacing.xs)
+                .padding(.bottom, Theme.Spacing.section)
+            }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                Masthead(title: "Mixes") {
+                    Color.clear.frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                } trailing: {
+                    Color.clear.frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                }
+                .background(Theme.background)
             }
             .background(Theme.background)
-            .navigationTitle("Mixes")
+            .toolbarVisibility(.hidden, for: .navigationBar)
             .photosPicker(isPresented: $pickerShown, selection: $pickerItem, matching: .images)
             .onChange(of: pickerItem) { _, item in open(item) }
             .noticeAlert($notice)
@@ -87,13 +114,18 @@ private struct MixesEmptyCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             Text(entitled
-                 ? "Nothing saved yet. In the editor, open Mix and tap Save as mix."
-                 : "Saving your own mixes comes with Pro. Lab mixes without a lock are free to use on any photo.")
+                 ? "Nothing saved yet. In the editor, tap Save mix at the top."
+                 : "Saving your own mixes comes with Pro. Lab mixes without a lock are free on any photo.")
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             if !entitled {
                 Button("See Pro", action: unlock)
                     .font(Theme.Typeface.callout.weight(.semibold))
+                    .foregroundStyle(Theme.onAccent)
+                    .padding(.horizontal, Theme.Spacing.md)
+                    .frame(minHeight: 40)
+                    .background(Theme.accent, in: .capsule)
                     .frame(minHeight: Theme.Size.tap)
             }
         }
@@ -103,48 +135,66 @@ private struct MixesEmptyCard: View {
     }
 }
 
-/// A look shown on one of our sample photos, with what goes into it.
-struct MixRow: View {
+/// A look on one of our photos, in a tall card: a "Lab pick" tag on the lab's own, the name and
+/// what goes into it underneath.
+struct MixCard: View {
     let name: String
     let line: String
-    let sample: String
+    let scene: String
     let recipe: EditRecipe
+    let isPick: Bool
     let isLocked: Bool
+    /// Fixed width in a row; nil fills a grid column.
+    let width: CGFloat?
     let action: () -> Void
-
-    @State private var source: SourceImage?
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Theme.Spacing.md) {
-                RenderedPhoto(source: source, recipe: recipe, maxPixel: 360)
-                    .frame(width: 88, height: 88)
-                    .clipShape(.rect(cornerRadius: Theme.Radius.print))
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    HStack(spacing: Theme.Spacing.xs) {
-                        Text(name)
-                            .font(Theme.Typeface.headline)
-                            .foregroundStyle(Theme.ink)
-                        if isLocked { ProBadge() }
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                Color.clear
+                    .aspectRatio(0.78, contentMode: .fit)
+                    .overlay { ScenePhoto(name: scene, recipe: cardRecipe, maxPixel: 500) }
+                    .clipShape(.rect(cornerRadius: Theme.Radius.cell))
+                    .overlay(alignment: .topLeading) {
+                        if isPick {
+                            Text("Lab pick")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(Theme.onAccent)
+                                .padding(.horizontal, Theme.Spacing.xs)
+                                .padding(.vertical, 4)
+                                .background(Theme.accent, in: .capsule)
+                                .padding(Theme.Spacing.xs)
+                                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                        }
                     }
+                    .overlay(alignment: .topTrailing) {
+                        if isLocked { ProBadge().padding(Theme.Spacing.xs) }
+                    }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name)
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(Theme.ink)
+                        .lineLimit(1)
                     Text(line)
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
-                        .lineLimit(2)
+                        .lineLimit(2, reservesSpace: true)
                 }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.muted)
             }
-            .padding(Theme.Spacing.sm)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+            .frame(width: width)
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
         .accessibilityElement(children: .combine)
+        .accessibilityValue(isLocked ? "Pro" : "")
         .accessibilityHint("Pick a photo to use this look")
-        .task { source = SampleLibrary.source(sample) }
+    }
+
+    /// The card shows the look without a crop, so every card keeps the same shape.
+    private var cardRecipe: EditRecipe {
+        var card = recipe
+        card.crop = .original
+        card.frame = .none
+        return card
     }
 }

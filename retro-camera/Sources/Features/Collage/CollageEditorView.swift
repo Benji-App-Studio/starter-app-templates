@@ -16,7 +16,7 @@ struct CollageEditorView: View {
     @State private var sources: [Int: SourceImage] = [:]
     @State private var images: [Int: UIImage] = [:]
     @State private var filmID = "honey200"
-    @State private var paper = CollagePaper.cream
+    @State private var paper: CollagePaper
     @State private var caption = ""
     @State private var activeSlot: Int?
     @State private var pickerShown = false
@@ -25,6 +25,11 @@ struct CollageEditorView: View {
     @State private var showsPaywall = false
     @State private var notice: Notice?
     @State private var savedCount = 0
+
+    init(layout: CollageLayout, paper: CollagePaper = .cream) {
+        self.layout = layout
+        _paper = State(initialValue: paper)
+    }
 
     private var isComplete: Bool { images.count == layout.slotCount }
     private var film: FilmPreset { FilmCatalog.preset(filmID) }
