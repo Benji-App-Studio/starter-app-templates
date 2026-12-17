@@ -16,7 +16,7 @@ struct StreakCard: View {
                 .saturation(streak > 0 ? 1 : 0.3)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text(streak == 1 ? "1 day streak" : "\(streak) days streak")
+                Text("\(streak)-day streak")
                     .font(Theme.Typeface.title2)
                     .foregroundStyle(Theme.onStage)
                     .contentTransition(.numericText())
@@ -35,7 +35,19 @@ struct StreakCard: View {
             Spacer(minLength: 0)
         }
         .padding(Theme.Spacing.md)
-        .background(Theme.stage, in: .rect(cornerRadius: Theme.Radius.card))
+        .background {
+            RoundedRectangle(cornerRadius: Theme.Radius.card)
+                .fill(Theme.stage)
+                .overlay(alignment: .leading) {
+                    RadialGradient(colors: [Theme.accent.opacity(streak > 0 ? 0.28 : 0.1), .clear],
+                                   center: .leading, startRadius: 0, endRadius: Theme.Size.feature)
+                }
+                .clipShape(.rect(cornerRadius: Theme.Radius.card))
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.Radius.card)
+                .strokeBorder(Theme.onStage.opacity(0.12), lineWidth: Theme.Stroke.hairline)
+        }
         .accessibilityElement(children: .combine)
     }
 }

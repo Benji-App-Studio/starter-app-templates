@@ -107,8 +107,10 @@ struct LearnTab: View {
                 }
                 chip("Saved", symbol: "bookmark.fill", isOn: filter == .saved) { filter = .saved }
             }
+            .padding(.horizontal, Theme.Spacing.gutter)
         }
         .scrollIndicators(.hidden)
+        .padding(.horizontal, -Theme.Spacing.gutter)
     }
 
     private func chip(_ title: String, symbol: String? = nil, isOn: Bool, action: @escaping () -> Void) -> some View {
