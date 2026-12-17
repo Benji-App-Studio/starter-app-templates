@@ -35,12 +35,25 @@ struct SpecialOfferView: View {
                     if typeSize.isAccessibilitySize { fineprint }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Size.tapTarget + Theme.Spacing.md)
+                .padding(.top, Theme.Spacing.md)
                 .frame(maxWidth: .infinity)
             }
-            .scrollBounceBehavior(.basedOnSize)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                // A pinned strip for the X; the page darkens under it so text never runs beneath.
+                HStack {
+                    Spacer()
+                    closeButton
+                }
+                .frame(height: Theme.Size.tapTarget)
+                .background {
+                    LinearGradient(colors: [Theme.stage, Theme.stage.opacity(0)], startPoint: UnitPoint(x: 0.5, y: 0.6),
+                                   endPoint: .bottom)
+                        .padding(.bottom, -Theme.Size.fade)
+                        .ignoresSafeArea(edges: .top)
+                        .allowsHitTesting(false)
+                }
+            }
         }
-        .overlay(alignment: .topTrailing) { closeButton }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: Theme.Spacing.xs) {
                 TimelineView(.periodic(from: .now, by: 1)) { context in

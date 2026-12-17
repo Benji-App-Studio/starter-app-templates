@@ -129,6 +129,7 @@
 		E4B37E7CB7A03B562754056A /* TickRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9A83A46AB0C634105BEDC8D /* TickRing.swift */; };
 		E509A70EE78C1C5B187C13FC /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9BDDFA702F8EBF4FEEFE0E9 /* Reminders.swift */; };
 		E70D1297B7D719E2F0495D00 /* LegalLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = A769CD3A17F24EBD4B8497E2 /* LegalLinks.swift */; };
+		E8DCD836D83ADB7431CBC83D /* ArtChoiceRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EDF9E94A719801A7DF04E2C /* ArtChoiceRow.swift */; };
 		E9C483B794D5908320C0656D /* DashboardPaywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44A548610F120E95C2905D47 /* DashboardPaywall.swift */; };
 		EA18E40BBB1660B90C5BF91D /* ChoiceRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35EC3EEFD28108D1E9A27542 /* ChoiceRow.swift */; };
 		EAAE60622471FFC37C516B04 /* ArticleSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE86FBF4A37C2212AE773E2A /* ArticleSection.swift */; };
@@ -183,6 +184,7 @@
 		3B8FAF7DA70B0C4C1792C03E /* LessonPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonPage.swift; sourceTree = "<group>"; };
 		3BA46EC8CEDF3BBAB0900041 /* HistoryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryRow.swift; sourceTree = "<group>"; };
 		3E0F5785CC29B5765C575DD2 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
+		3EDF9E94A719801A7DF04E2C /* ArtChoiceRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtChoiceRow.swift; sourceTree = "<group>"; };
 		40859E3085774BBB2345FD44 /* NotificationPermission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPermission.swift; sourceTree = "<group>"; };
 		40903702FC4CB7A31B521A1D /* WeeklyChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyChart.swift; sourceTree = "<group>"; };
 		4096DD17638D671F0B4D191B /* StepMarker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepMarker.swift; sourceTree = "<group>"; };
@@ -545,6 +547,7 @@
 			isa = PBXGroup;
 			children = (
 				EE6785EF87DB530B63C72C40 /* ArtChoiceCard.swift */,
+				3EDF9E94A719801A7DF04E2C /* ArtChoiceRow.swift */,
 				BF5681F02F33490B9DCF444D /* ArtGridStep.swift */,
 				DFFE68622C04AAB47A7D7222 /* BuildingStep.swift */,
 				35EC3EEFD28108D1E9A27542 /* ChoiceRow.swift */,
@@ -685,6 +688,7 @@
 				8A0212F60B55B517EF8C6976 /* AppTab.swift in Sources */,
 				A0AC50B8847E857BDB2A4889 /* Appearance.swift in Sources */,
 				12B2FE05BFDA67B090D046C2 /* ArtChoiceCard.swift in Sources */,
+				E8DCD836D83ADB7431CBC83D /* ArtChoiceRow.swift in Sources */,
 				E21E8732939952A4FD10B815 /* ArtGridStep.swift in Sources */,
 				F05A8AC357B4CDFD62E7EBDD /* ArtPlate.swift in Sources */,
 				5D10A383BDEEFA658F4224D5 /* Article.swift in Sources */,

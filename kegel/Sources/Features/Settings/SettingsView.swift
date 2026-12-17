@@ -177,6 +177,7 @@ struct SettingsView: View {
 
     private func deleteData() {
         DataReset.deleteAll(in: context)
+        model.savedArticles = []
         model.reminder.isOn = false
         reminderOn = false
         Reminders.cancelAll()

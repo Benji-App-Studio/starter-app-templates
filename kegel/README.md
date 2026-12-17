@@ -12,42 +12,49 @@ All health copy is general and modest, and the app says plainly that it is not m
 
 ## Screens
 
-- **Onboarding, 15 steps, in the reference's order**: goal (emblem and three goals) · age (three busts) ·
-  body type (four figures) · a value page (what the plan is) · "Heard of Kegels?" (No/Yes tiles and a note) ·
-  erection trouble · daily reminder warm-up (sample notification, time, then the real iOS prompt; "Not now"
-  skips it) · finishing sooner · sleep · habits (multi-select) · stress · bladder and digestion
+- **Onboarding, 15 steps, in the reference's order**: goals (emblem and three goals, pick any number; no
+  progress bar on this first page) · age (three busts) · body type (four rows with a figure and a radio) ·
+  a value page (three bronze busts of different ages) · "Heard of Kegels?" (No/Yes tiles and a note) ·
+  erection trouble · daily reminder warm-up (a swinging bronze bell, sample notification, time and days,
+  then the real iOS prompt; "Maybe later" under the button skips it) · finishing sooner · sleep · habits (multi-select) · stress · bladder and digestion
   (multi-select) · four short lessons · "Building your plan" (ring, percent and four ticking lines) ·
   "Your plan is ready" (before/after strength bars and an honest note). Single-answer steps move on by
   themselves after the pick is shown; back works on every question.
 - **Paywall (soft, no trial)**: two plans priced per day (1 Month, 6 Months "Most popular"), a 12-week
-  journey chart (labelled illustrative), what's in the plan (Kegel, Core, Breathing with art), Free vs
-  Premium table, why it works, Terms / Privacy / Restore and a sticky Continue. The X appears after
-  1.5 s.
+  journey chart through Activate, Strengthen and Maintain with Today and Week 12 tags (labelled
+  illustrative), what's in the plan (Kegel, Core, Breathing with art), Free vs
+  Premium table, why it works, Terms / Privacy / Restore and a sticky Continue. The X sits in a pinned top bar (the page fades under
+  it) and appears after 1.5 s.
 - **Special offer**: closing the paywall opens it: "Limited Time Offer!", 60% off, a 15-minute min:sec
   countdown, Yearly Premium with the struck regular price, Continue, "Annual billing. Cancel anytime.",
   Terms / Privacy / Restore. The clock starts once and runs across launches; while it runs, the Plan tab
-  shows a gold countdown badge that reopens it.
-- **Plan tab**: the week strip (today in an ember pill, dots on trained days), the level ring
-  (level 1–6, hold time, days to the next level) and today's plan as a timeline:
+  shows a gold countdown banner in the page that reopens it.
+- **Plan tab**: the week strip (today in an ember pill, dots on trained days), the offer banner while it
+  runs, the level ring (level 1–6, hold time, days to the next level) and today's plan as a timeline of
+  cards, each with its bronze art (a tick or a padlock on the corner):
   1. How are Kegels done? (three-page guide)
   2. Find the right muscle (a four-point self check)
-  3. Knowledge check (four questions with explanations)
-  4. Kegel sessions 1, 2 and 3 (the third optional)
+  3. Knowledge check (pick, Check, then a green or red panel with the reason)
+  4. Kegel sessions 1, 2 and 3 (the third optional). Each opens **Before you start**: a 1-2-3 session
+     picker, the sets in the session with a rhythm glyph and length, three pointers (position, breathing,
+     the right muscle) and Start training.
   5. 5 core exercises
   6. Diaphragmatic breathing
 
   Free: steps 1–3 and session 1 every day. Premium: sessions 2–3, core, breathing and every article.
   Locked steps open the upgrade sheet.
 - **Player** (full screen, always dark): phase name and seconds inside a pulse that closes to 62% for a
-  squeeze and opens for a release, a ring per phase, the set and rep ("Long holds · 3 of 8"), a cue line,
-  "Up next", pause and skip, time left and an overall bar. Haptics: firm on squeeze, light on release.
+  squeeze and opens for a release, a ring of 60 ticks that lights through each phase, the set and rep
+  ("Long holds · 3 of 8"), a cue line, a strip of set tiles that follows the session, vibration toggle,
+  pause and skip, time left and an overall bar. Haptics: firm on squeeze, light on release.
   The screen stays awake; leaving the app pauses it; closing mid-session asks first. The end screen saves
-  the session and shows time, reps and level.
-- **Learn**: eight bundled articles in three categories (the first three free) and six common questions.
-- **Progress**: streak, level, sessions and minutes; the last 7 days (Swift Charts); this month's calendar;
-  history. Empty state with a button to today's plan.
+  the session and shows a bronze medal, time, reps and level.
+- **Learn**: a featured article card, the rest in a two-column grid (one column at accessibility sizes),
+  category chips and a Saved shelf (bookmarks stay on the phone), then six common questions.
+- **Progress**: a streak card with the bronze flame, training days, level, sessions and minutes; the last
+  7 days (Swift Charts); this month's calendar; history. Laid out with zeros before the first session.
 - **Settings**: daily reminder (time and weekdays, with a note and a link when notifications are off in iOS),
-  theme, subscription status, upgrade, restore, manage, Terms, Privacy, Rate, Contact, Version, Delete all
+  Exercise settings (rest between sets 5–25 s with Save, vibrations on or off), theme, subscription status, upgrade, restore, manage, Terms, Privacy, Rate, Contact, Version, Delete all
   data; in debug builds Load sample data and Reset app.
 
 ## How the program works
@@ -93,10 +100,11 @@ inventory is in `Theme/Motion.swift` and the notes alongside this template.
 
 ## Assets
 
-25 images, all made with Sume (`google/nano-banana-2.1`, 1K): a bronze-statue character sheet used as the
+31 images, all made with Sume (`google/nano-banana-2.1`, 1K): a bronze-statue character sheet used as the
 reference for every other image, the app icon, the goal emblem, three age busts, four body types, the
 value and lesson pictures, before/after, the offer background, the Kegel/Core/Breathing tiles and four
-article covers. Total cost $1.00. Stored as JPEG in `Sources/Resources/Assets.xcassets/Art/` (about 2.4 MB).
+article covers ($1.00); then a curated pass added three busts of different ages and five small objects
+with the background cut out (stopwatch, book, bell, medal, flame) for $0.34. Total $1.34. Stored as JPEG in `Sources/Resources/Assets.xcassets/Art/` (about 2.4 MB).
 
 ## Folder map
 

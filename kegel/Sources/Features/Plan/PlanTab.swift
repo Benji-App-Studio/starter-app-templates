@@ -13,6 +13,8 @@ struct PlanTab: View {
     @State private var preparing: SessionSlot?
     /// Set by Start training; played once the sheet has gone.
     @State private var pending: Routine?
+    /// Set by the sheet's Premium button; the upgrade opens once the sheet has gone.
+    @State private var upgradesAfterSheet = false
 
     private var stats: ProgressStats { ProgressStats(sessions: sessions) }
 
@@ -48,8 +50,8 @@ struct PlanTab: View {
                                     preparing = nil
                                 },
                                 onUpgrade: {
+                                    upgradesAfterSheet = true
                                     preparing = nil
-                                    model.showUpgrade()
                                 })
             }
             .sheet(item: $lesson) { step in
@@ -169,6 +171,10 @@ struct PlanTab: View {
     }
 
     private func playPending() {
+        if upgradesAfterSheet {
+            upgradesAfterSheet = false
+            return model.showUpgrade()
+        }
         guard let pending else { return }
         self.pending = nil
         playing = pending
