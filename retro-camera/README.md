@@ -174,19 +174,18 @@ scripts/film-sheet.sh       renders every film, overlay and frame on the samples
 
 ## Checks and notes
 
-- `scripts/check.sh` passes with 0 warnings.
-- A full `xcodebuild` for a generic iOS Simulator destination succeeds with 0 warnings, RevenueCat included.
+- `scripts/check.sh` passes, and a clean `xcodebuild` for a generic iOS Simulator destination succeeds with no Swift warnings, RevenueCat included. The only build output that is not an error is the usual App Intents metadata note.
 - The Sources contain no `bounce`, `foregroundColor`, `AnyView`, `DispatchQueue`, computed bindings, `.cornerRadius(`, `UIScreen.main`, TODO or `print(`.
-- **Not verified: live camera capture.** The simulator has no camera. The capture path (AVFoundation session, flash, front-camera mirroring, develop on shot) is written and type-checked but was not run. Test it on an iPhone before shipping. Every non-camera state, including picking a photo and developing it through the shutter, was checked on the simulator.
+- **Not verified: live camera capture.** The simulator has no camera. The capture path (AVFoundation session, flash, front-camera mirroring, develop on shot) is written and type-checked but was not run. Test it on an iPhone before shipping.
 - The trial reminder and the RevenueCat purchase flow were checked with the mock purchase only.
-- Checked on the simulator, in light and dark:
-  - onboarding and the paywall chain, at the default and the largest text size;
-  - every tab, empty and with sample data;
-  - the camera states (no camera, not asked, denied, and a forced "allowed" that falls back to no camera);
-  - picking a photo and developing it with all 13 films, and the editor tools;
-  - building and saving a collage;
-  - Save to Photos, including the first permission prompt;
-  - the roll after a relaunch;
-  - Delete my data: the roll, mixes and image files are gone and the Photos library keeps its copies.
+- Checked on the simulator, after the rework:
+  - the seven onboarding steps, including Try and touch and hold, at the default and the largest text size;
+  - the paywall chain: offer, reminder ("Not now" included), timeline, plans with the trial switch on and off, and the mock purchase into Pro, at the largest text size;
+  - the roll empty and with sample data; the banner; Select with Copy look and Paste look; print detail;
+  - the editor: film shelves, tapping the chosen film again for its strength, the ruler with ✕, Reset and ✓, the Adjust panel, and Save mix with the keyboard up (the editor behind it keeps its size);
+  - Mixes, Films and Collage shelves; a Night out collage opens on ink paper with Pocket Flash;
+  - Films at the largest text size;
+  - Delete my data: prints and mixes go to 0 and the Photos library keeps its copies.
+- Every icon-only control has a VoiceOver label and a 44 pt tap area that covers its whole drawn shape (`GlyphButton`). The pictures in onboarding and the roll banner are hidden from VoiceOver; the text beside them says what they show.
 - Photos runs the save block on its own queue. `PhotoLibrarySaver` builds that block in a `nonisolated` function. A block written inline in main-actor code inherits main-actor isolation, and Swift 6 traps when Photos runs it off the main thread.
 - Known: after switching the theme from Dark to System inside Settings, the Settings sheet keeps the old look until it is closed. This is how SwiftUI handles `preferredColorScheme(nil)` on a sheet that is already open; the rest of the app updates at once.

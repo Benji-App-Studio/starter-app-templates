@@ -22,6 +22,7 @@ struct SnapPrint: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
                 .padding(.horizontal, inset)
+                .accessibilityHidden(caption == nil)
                 .frame(maxWidth: .infinity)
                 .frame(height: (width * 0.22).rounded())
         }

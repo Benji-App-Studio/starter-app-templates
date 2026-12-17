@@ -65,7 +65,7 @@ struct FilmsView: View {
             SectionHeader(title: title)
                 .padding(.horizontal, Theme.Spacing.gutter)
             ScrollView(.horizontal) {
-                HStack(spacing: Theme.Spacing.sm) {
+                HStack(alignment: .top, spacing: Theme.Spacing.sm) {
                     ForEach(films) { film in
                         FilmCard(
                             film: film,
@@ -128,8 +128,8 @@ private struct FilmCard: View {
                             Text(film.name)
                                 .font(.system(.title3, design: .serif, weight: .semibold).italic())
                                 .foregroundStyle(Theme.Darkroom.paper)
-                                .lineLimit(2)
-                                .minimumScaleFactor(0.8)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.6)
                             Text("Try film")
                                 .font(Theme.Typeface.caption.weight(.semibold))
                                 .foregroundStyle(Theme.Darkroom.paperInk)
