@@ -1,11 +1,13 @@
 import SwiftUI
 
 /// The layout every onboarding step shares: scrolling content with the gutter, and an optional
-/// pinned primary button that never covers the content.
+/// pinned primary button (with an optional quiet second choice) that never covers the content.
 struct StepScaffold<Content: View>: View {
     var buttonTitle: String?
     var isEnabled = true
     var onButton: () -> Void = {}
+    var secondaryTitle: String?
+    var onSecondary: () -> Void = {}
     @ViewBuilder let content: () -> Content
 
     var body: some View {
@@ -20,12 +22,12 @@ struct StepScaffold<Content: View>: View {
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom) {
             if let buttonTitle {
-                PrimaryButton(title: buttonTitle, isEnabled: isEnabled, action: onButton)
-                    .padding(.horizontal, Theme.Spacing.gutter)
-                    .padding(.top, Theme.Spacing.sm)
-                    .padding(.bottom, Theme.Spacing.xs)
-                    .background(Theme.background)
-                    .dynamicTypeSize(...Theme.denseTypeLimit)
+                BottomBar {
+                    PrimaryButton(title: buttonTitle, isEnabled: isEnabled, action: onButton)
+                    if let secondaryTitle {
+                        SecondaryButton(title: secondaryTitle, action: onSecondary)
+                    }
+                }
             }
         }
     }

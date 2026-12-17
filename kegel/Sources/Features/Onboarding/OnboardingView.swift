@@ -38,6 +38,8 @@ struct OnboardingView: View {
             .accessibilityHidden(!step.showsBack)
             OnboardingProgress(step: step)
                 .padding(.trailing, Theme.Spacing.gutter)
+                .opacity(step == .goal ? 0 : 1)
+                .accessibilityHidden(step == .goal)
         }
         .padding(.leading, Theme.Spacing.xs)
         .frame(height: Theme.Size.tapTarget)

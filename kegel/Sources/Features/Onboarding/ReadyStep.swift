@@ -10,8 +10,10 @@ struct ReadyStep: View {
     @State private var drawn = false
 
     private var goalText: String {
-        OnboardingConfig.goal.options.first { $0.id == model.answer("goal") }?.label.lowercased()
-            ?? "a stronger pelvic floor"
+        let picked = Set((model.answer("goal") ?? "").split(separator: ",").map(String.init))
+        let labels = OnboardingConfig.goal.options.filter { picked.contains($0.id) }.map { $0.label.lowercased() }
+        guard !labels.isEmpty else { return "a stronger pelvic floor" }
+        return labels.formatted(.list(type: .and))
     }
 
     var body: some View {

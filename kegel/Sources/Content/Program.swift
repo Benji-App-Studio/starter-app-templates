@@ -17,7 +17,7 @@ enum Program {
         2 + level
     }
 
-    static func kegelSession(level: Int, slot: Int) -> Routine {
+    static func kegelSession(level: Int, slot: Int, rest: Int = 10) -> Routine {
         let hold = holdSeconds(level: level)
         var builder = PhaseBuilder()
         builder.ready("Sit or lie down, relax your belly and thighs.")
@@ -25,19 +25,19 @@ enum Program {
         case 1:
             builder.reps(name: "Quick flicks", count: 10, squeeze: 1, relax: 1,
                          cue: "Lift fast, let go fully.")
-            builder.rest(seconds: 5)
+            builder.rest(seconds: rest)
             builder.reps(name: "Long holds", count: 6 + level / 2, squeeze: hold, relax: hold,
                          cue: "Lift and hold. Keep breathing.")
         case 2:
             builder.reps(name: "Long holds", count: 8, squeeze: hold, relax: hold,
                          cue: "Lift and hold. Keep breathing.")
-            builder.rest(seconds: 5)
+            builder.rest(seconds: rest)
             builder.reps(name: "Quick flicks", count: 12, squeeze: 1, relax: 1,
                          cue: "Lift fast, let go fully.")
         default:
             builder.reps(name: "Endurance holds", count: 5, squeeze: hold + 3, relax: hold + 2,
                          cue: "Hold gently. Ease off if you shake.")
-            builder.rest(seconds: 5)
+            builder.rest(seconds: rest)
             builder.reps(name: "Quick flicks", count: 15, squeeze: 1, relax: 1,
                          cue: "Lift fast, let go fully.")
         }
@@ -46,7 +46,7 @@ enum Program {
                        phases: builder.phases)
     }
 
-    static func coreRoutine(level: Int) -> Routine {
+    static func coreRoutine(level: Int, rest: Int = 15) -> Routine {
         let work = min(50, 25 + level * 5)
         var builder = PhaseBuilder()
         builder.ready("Clear a little floor space.")
@@ -59,7 +59,7 @@ enum Program {
         ]
         for (index, move) in moves.enumerated() {
             builder.work(name: move.0, seconds: work, cue: move.1, symbol: move.2)
-            if index < moves.count - 1 { builder.rest(seconds: 15) }
+            if index < moves.count - 1 { builder.rest(seconds: rest) }
         }
         return Routine(kind: .fitness, slot: 0, level: level, title: "5 core exercises", phases: builder.phases)
     }
