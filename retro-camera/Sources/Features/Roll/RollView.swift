@@ -190,7 +190,8 @@ struct RollView: View {
                 thumb.overlay(alignment: .topTrailing) {
                     if item.isFavorite {
                         Image(systemName: "heart.fill")
-                            .font(.caption)
+                            // A badge on a fixed-size cell, so it stays small at every text size.
+                            .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(.white)
                             .shadow(radius: 2)
                             .padding(Theme.Spacing.xs)

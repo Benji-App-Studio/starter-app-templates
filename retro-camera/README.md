@@ -180,12 +180,12 @@ scripts/film-sheet.sh       renders every film, overlay and frame on the samples
 - The trial reminder and the RevenueCat purchase flow were checked with the mock purchase only.
 - Checked on the simulator, after the rework:
   - the seven onboarding steps, including Try and touch and hold, at the default and the largest text size;
-  - the paywall chain: offer, reminder ("Not now" included), timeline, plans with the trial switch on and off, and the mock purchase into Pro, at the largest text size;
-  - the roll empty and with sample data; the banner; Select with Copy look and Paste look; print detail;
-  - the editor: film shelves, tapping the chosen film again for its strength, the ruler with ✕, Reset and ✓, the Adjust panel, and Save mix with the keyboard up (the editor behind it keeps its size);
-  - Mixes, Films and Collage shelves; a Night out collage opens on ink paper with Pocket Flash;
-  - Films at the largest text size;
-  - Delete my data: prints and mixes go to 0 and the Photos library keeps its copies.
-- Every icon-only control has a VoiceOver label and a 44 pt tap area that covers its whole drawn shape (`GlyphButton`). The pictures in onboarding and the roll banner are hidden from VoiceOver; the text beside them says what they show.
+  - the paywall chain: offer, reminder ("Not now" included), timeline, and plans with the trial switch on and off, then the mock purchase into Pro. At the largest text size the plans step was scrolled to the end: price, trial switch and links;
+  - the roll empty and with sample data; the banner; Select with Copy look and Paste look; print detail. The grid bar and print detail were also checked at the largest text size;
+  - the editor at the default and the largest text size: film shelves (a shelf name scrolls to its first film), tapping the chosen film again for its strength, the ruler with ✕, Reset and ✓, the Adjust panel, and Save mix with the keyboard up (the editor behind it keeps its size);
+  - Mixes, Films and Collage shelves, with Mixes and Films also at the largest text size; a Night out collage opens on ink paper with Pocket Flash;
+  - Delete my data: prints and mixes go to 0. The delete code never touches the Photos library; a saved copy surviving it was checked in the first build, not again after the rework.
+- At the largest text size, the plans step's floating Close button passes over the text as it scrolls, as a navigation bar would.
+- Every icon-only control has a VoiceOver label and a 44 pt tap area that covers its whole drawn shape (`GlyphButton`). The pictures in onboarding and the roll banner are marked hidden from VoiceOver in code, because the text beside them says what they show. This was not checked with VoiceOver running.
 - Photos runs the save block on its own queue. `PhotoLibrarySaver` builds that block in a `nonisolated` function. A block written inline in main-actor code inherits main-actor isolation, and Swift 6 traps when Photos runs it off the main thread.
 - Known: after switching the theme from Dark to System inside Settings, the Settings sheet keeps the old look until it is closed. This is how SwiftUI handles `preferredColorScheme(nil)` on a sheet that is already open; the rest of the app updates at once.
