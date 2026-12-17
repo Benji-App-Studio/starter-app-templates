@@ -27,13 +27,18 @@ The flow, screens and soft paywall follow "ism: Retro Camera & Vintage", with Gr
   - Light: leak, flare, dust and scratches.
   - Borders: instant, white border and film strip.
   - Six crops.
-- **Editor.** Tools: Films (a strip of your photo in every film), Adjust, Light, Frame, Crop and Mix. Hold the photo to compare it with the original.
-- **Roll.** A grid of every print and collage, with filters for All, Photos, Collages and Loved.
-  - Select mode: save several to Photos or delete them.
+- **Editor.** Tools: Films, Adjust, Light, Frame, Crop and Mix. Hold the photo to compare it with the original.
+  - Films sit on five shelves (Warm, Cool, Flash and night, Faded, Black and white) as tall thumbs of your photo. Tap the chosen film again to set its strength.
+  - Every value (strength, the ten adjustments, the light amount) is set on one ruler that replaces the tool row, with ✕ to undo and ✓ to keep.
+  - The film's name sits over the photo with "No film" on the left and a heart on the right.
+  - Save mix (Pro) opens a card with the photo and a name field.
+- **Roll.** Every print and collage in three columns of tall cells, newest first.
+  - Two banner cards at the top lead to Collage and Films. The heart in the masthead shows only loved prints.
+  - Select mode puts a dock above the tab bar: Edit (one photo), Copy look, Paste look (onto any number of photos, keeping each one's crop), Save to Photos and Delete.
   - Print detail: edit again, love, share, save to Photos or delete.
-- **Collage.** Five templates (Pair, Trio, Four up, Photo booth, Feature). Pick one film for every photo, one of six paper colours and a caption. The collage renders at 1600 × 2000 into the roll.
-- **Mixes.** Five lab mixes and your own saved looks. Pick one, pick a photo, and the editor opens with it applied.
-- **Films.** All 12 films shown on our sample photos, with a heart to keep favourites and "try" on any photo.
+- **Collage.** Five templates on three shelves (Everyday, Night out, Postcards), each shelf with its own paper, film and caption on our photos. A template opens on that shelf's paper. Pick one film for every photo, one of six paper colours and a caption. The collage renders at 1600 × 2000 into the roll.
+- **Mixes.** Six lab mixes in a row of tall "Lab pick" cards, then your own in a grid. Pick one, pick a photo, and the editor opens with it applied.
+- **Films.** All 12 films on the same five shelves, each a tall card on one of our photos with its name, "Try film" and a heart. The masthead heart shows only loved films.
 - **Settings.**
   - Theme, Pro status, Restore, Manage subscription.
   - Delete my data: prints, collages, originals, mixes, loved films and the reminder. It never touches Photos.
@@ -42,16 +47,15 @@ The flow, screens and soft paywall follow "ism: Retro Camera & Vintage", with Gr
 
 ## Screens
 
-- **Onboarding**: a back chevron and seven progress dashes on top, the art, a serif title and one line of text. The button stays in the same place on every step. On try steps it reads "Try Honey 200", "Try the instant border" or "Try Pocket Flash", then "Continue".
+- **Onboarding**: full-bleed photos under a dark scrim, always dark. A back chevron on top; prints, a camera and a collage board in the middle; a serif title, one line and the button at the foot, then the progress dashes. The button stays in the same place on every step. On try steps it is an outlined "Try Honey 200", "Try the instant border" or "Try Pocket Flash" until tried, then "Continue". Touch and hold the photo to see it before the film.
 - **Paywall chain**:
-  - Offer: a before and after, then "No payment due now".
-  - Reminder: a bell, "Remind me" (which asks for notifications) or "Not now".
-  - Timeline: Today, the reminder day and the last day, taken from the plan's trial length.
-  - Plans: a before and after, three benefits, plan rows, the free-trial switch, Restore, Terms and Privacy.
+  - Offer: a phone showing the camera, "No payment due now", then "Try it free".
+  - Reminder: a bell with a badge, "Remind me" (which asks for notifications) or "Not now".
+  - Timeline: a before and after split across the top, then Today, the reminder day and the last day on one dark rail, taken from the plan's trial length.
+  - Plans: a split before and after with an X, the price in serif, a free-trial switch (or a plan picker when no plan has a trial), the button, Terms, Restore and Privacy.
 - **Camera**: always the darkroom. Flash, film name and flip on top; the viewfinder; the row of four cameras; then the last print, the shutter and the photo picker.
-- **Editor**: Close, the film name and Save on top; the photo; one tool panel; the tool row.
-- **Roll**: a large title and a menu button (Settings). Select and import are on the top right, the filter is a segmented control, and the grid has 2 pt gaps.
-- **Collage, Mixes, Films**: large titles on the paper background, with cards drawn from our own sample photos.
+- **Editor**: a round ✕, an outlined Save mix and a round save button on top; the photo with the film's name over its foot; the panel; the tool row, where the open tool is white and a tomato dot marks each tool in use.
+- **Roll, Collage, Mixes, Films**: a centred serif italic title between round buttons instead of a navigation bar title, then shelves or a grid of tall 12 pt cards on our own photos.
 
 ## Design decisions
 
@@ -64,9 +68,10 @@ The flow, screens and soft paywall follow "ism: Retro Camera & Vintage", with Gr
   - Gold `#B7862A` for the Pro lock.
   - The camera, editor and collage maker are always the darkroom (`Theme.Darkroom`), whatever the appearance, so photos are judged on near-black.
 - **Type**: New York (the system serif) for titles, like a photo lab's envelope, and SF for everything else. All text uses Dynamic Type styles.
-- **Art**: made on Sume, never with OpenAI image models. 11 Sume calls in total cost $0.76; the prompt log is kept with the references, outside the repo.
+- **Art**: made on Sume, never with OpenAI image models. 19 Sume calls in total cost $1.27; the prompt log is kept with the references, outside the repo.
   - Four camera bodies in one consistent style: one `google/nano-banana-pro` sheet, cut out with Sume's background remover and split locally.
-  - Eight sample photos (`google/nano-banana-2.1`).
+  - Eight sample photos (`google/nano-banana-2.1`) and six tall scenes (`scene-*`, 9:16) for the full-bleed onboarding, the paywall, film cards and banners.
+  - Five scrapbook stickers (two tapes, a star, a stamp and a ticket) from one `google/nano-banana-pro` sheet, cut out the same way.
   - The app icon (`google/nano-banana-pro`), drawn from our own sheet.
   - No real camera brand, model or logo appears anywhere. The cameras are generic archetypes, and the films have invented names.
 - **Films are code, not files.** Each look is numbers in `Film/FilmCatalog.swift`, so a buyer can tune or add films in one place. `scripts/film-sheet.sh` renders every film, overlay and frame onto the sample photos on the Mac, to check a change before running the app.
@@ -151,13 +156,13 @@ Sources/
   GrainboxApp.swift         entry, SwiftData container (RollItem, Mix), environment
   RootView.swift            onboarding → paywall chain → app, crossfaded
   MainView.swift            tabs; editor, collage and paywall covers; the toast
-  Config/                   AppConfig, OnboardingConfig, PaywallConfig, MixCatalog
+  Config/                   AppConfig, OnboardingConfig, PaywallConfig, MixCatalog, FilmShelf, CollageShelf
   State/                    AppModel (persisted prefs), StudioModel (what is presented), tabs
   Film/                     the engine: catalog, colour cube, tone curves, recipe, FilmEngine actor
   Camera/                   AVFoundation capture actor, preview, access states, camera bodies
   Data/                     RollItem, Mix, RollFiles, Darkroom (develop and file), eraser, sample data
   Library/                  Photos saver (add-only), picker, sample photos, trial reminder, file loads
-  Components/               RenderedPhoto, StoredImage, Pro badge, toast, section header
+  Components/               RenderedPhoto, ScenePhoto, SnapPrint, Sticker, Masthead, round buttons, Pro badge, toast
   Features/                 Onboarding, Paywall, Camera, Editor, Roll, Collage, Mixes, Films, Settings
   Purchases/                PurchaseService protocol, mock, RevenueCat, PurchaseStore
   Theme/                    colours, spacing, type, motion, primary button, alerts
