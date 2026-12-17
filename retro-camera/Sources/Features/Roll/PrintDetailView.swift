@@ -48,6 +48,7 @@ struct PrintDetailView: View {
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.md)
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
         .background(Theme.Darkroom.background)
         .navigationBarTitleDisplayMode(.inline)

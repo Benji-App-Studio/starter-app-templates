@@ -1,19 +1,20 @@
 import SwiftUI
 
-/// The plans step: a before and after, what Pro adds, the plans and a free-trial switch that picks
-/// the plan with the trial.
+/// The plans step's price block, like the reference: the price of the chosen plan, centred, and one
+/// bordered row with a native switch. On means the weekly plan with its free trial; off means the
+/// yearly plan. Without a trial plan the two plans are a segmented picker.
 struct PlanPicker: View {
     @Binding var selected: PlanID
     let trialDays: Int
 
     @Environment(PurchaseStore.self) private var store
 
-    /// The switch mirrors the selection: on means the plan with the trial.
-    @State private var trialOn = true
+    private var plan: Plan? { store.plans.first { $0.id == selected } }
+    private var trialPlan: Plan? { store.plans.first { $0.trialDays != nil } }
+    private var otherPlan: Plan? { store.plans.first { $0.trialDays == nil } }
 
-    private func hasTrial(_ id: PlanID) -> Bool {
-        store.plans.first { $0.id == id }?.trialDays != nil
-    }
+    /// Mirrors the selection: on means the plan with the trial.
+    @State private var trialOn = true
 
     private var savingsPercent: Int? {
         guard let weekly = store.plans.first(where: { $0.id == .weekly }),
@@ -25,157 +26,76 @@ struct PlanPicker: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-            BeforeAfter(sample: "sample-rooftop", before: EditRecipe(presetID: "original", crop: .sixteenNine),
-                        after: EditRecipe(presetID: "nightbus800", light: .flare, crop: .sixteenNine), showsAfter: true)
-                .frame(height: 200)
-                .frame(maxWidth: .infinity)
-
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Text(PaywallConfig.headline)
-                    .font(Theme.Typeface.display)
-                    .foregroundStyle(Theme.ink)
-                    .accessibilityAddTraits(.isHeader)
-                Text(PaywallConfig.subheadline)
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.secondary)
-            }
-
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                ForEach(PaywallConfig.benefits) { benefit in
-                    Label {
-                        Text(benefit.text).foregroundStyle(Theme.ink)
-                    } icon: {
-                        Image(systemName: benefit.symbol).foregroundStyle(Theme.accent)
+        VStack(spacing: Theme.Spacing.lg) {
+            if store.plans.isEmpty && store.plansFailed && !store.isLoadingPlans {
+                PlansUnavailable { Task { await store.loadPlans() } }
+            } else if let plan {
+                priceBlock(plan)
+                if trialPlan != nil && otherPlan != nil {
+                    trialRow
+                } else if trialPlan == nil && store.plans.count > 1 {
+                    Picker("Plan", selection: $selected) {
+                        ForEach(store.plans) { Text($0.title).tag($0.id) }
                     }
-                    .font(Theme.Typeface.body)
+                    .pickerStyle(.segmented)
                 }
-            }
-
-            VStack(spacing: Theme.Spacing.sm) {
-                if store.plans.isEmpty && store.plansFailed && !store.isLoadingPlans {
-                    PlansUnavailable { Task { await store.loadPlans() } }
-                } else if store.plans.isEmpty {
-                    ForEach(PaywallConfig.plans, id: \.id) { config in
-                        PlanRow(plan: .placeholder(for: config), savingsPercent: nil, isSelected: config.id == selected) {}
-                            .redacted(reason: .placeholder)
-                            .disabled(true)
-                    }
+            } else {
+                priceBlock(.placeholder(for: PaywallConfig.plans[0]))
+                    .redacted(reason: .placeholder)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("Loading plans")
-                } else {
-                    ForEach(store.plans) { plan in
-                        PlanRow(plan: plan, savingsPercent: plan.id == .yearly ? savingsPercent : nil,
-                                isSelected: plan.id == selected) { selected = plan.id }
-                    }
-                    if store.plans.contains(where: { $0.trialDays != nil }) {
-                        Toggle(isOn: $trialOn) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Free trial").font(Theme.Typeface.headline)
-                                Text("\(trialDays) days free, then billed weekly")
-                                    .font(Theme.Typeface.caption)
-                                    .foregroundStyle(Theme.secondary)
-                            }
-                        }
-                        .tint(Theme.accent)
-                        .foregroundStyle(Theme.ink)
-                        .padding(.horizontal, Theme.Spacing.md)
-                        .padding(.vertical, Theme.Spacing.sm)
-                        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-                    }
-                }
             }
-            .animation(Motion.step, value: store.plans.isEmpty)
         }
-        .onAppear { trialOn = hasTrial(selected) }
-        .onChange(of: selected) { _, id in trialOn = hasTrial(id) }
-        .onChange(of: store.plans) { trialOn = hasTrial(selected) }
+        .animation(Motion.step, value: selected)
+        .animation(Motion.step, value: store.plans.isEmpty)
+        .onAppear { trialOn = plan?.trialDays != nil }
+        .onChange(of: selected) { trialOn = plan?.trialDays != nil }
+        .onChange(of: store.plans) { trialOn = plan?.trialDays != nil }
         .onChange(of: trialOn) { _, on in
-            guard hasTrial(selected) != on,
-                  let plan = store.plans.first(where: { ($0.trialDays != nil) == on }) else { return }
-            selected = plan.id
+            guard (plan?.trialDays != nil) != on, let next = on ? trialPlan : otherPlan else { return }
+            selected = next.id
         }
     }
-}
 
-struct PlanRow: View {
-    let plan: Plan
-    let savingsPercent: Int?
-    let isSelected: Bool
-    let action: () -> Void
-
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    var body: some View {
-        Button(action: action) {
-            Group {
-                if typeSize.isAccessibilitySize {
-                    // Stacked, so each line gets the full width at the largest text sizes.
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        HStack(spacing: Theme.Spacing.xs) {
-                            mark
-                            Text(plan.title).font(Theme.Typeface.headline)
-                        }
-                        if let savingsPercent { savings(savingsPercent) }
-                        subtitleText
-                        price
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                } else {
-                    HStack(spacing: Theme.Spacing.sm) {
-                        mark
-                        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                            HStack(spacing: Theme.Spacing.xs) {
-                                Text(plan.title).font(Theme.Typeface.headline)
-                                if let savingsPercent { savings(savingsPercent) }
-                            }
-                            subtitleText
-                        }
-                        Spacer(minLength: Theme.Spacing.sm)
-                        price
-                    }
-                }
-            }
-            .foregroundStyle(Theme.ink)
-            .padding(Theme.Spacing.md)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-            .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.control)
-                    .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? 1.5 : 1)
-            }
+    private func priceBlock(_ plan: Plan) -> some View {
+        VStack(spacing: Theme.Spacing.xxs) {
+            Text(lead(plan))
+                .font(Theme.Typeface.callout)
+                .foregroundStyle(Theme.secondary)
+            Text("\(plan.displayPrice) a \(plan.period)")
+                .font(.system(.title2, design: .serif, weight: .bold))
+                .foregroundStyle(Theme.ink)
+                .monospacedDigit()
+                .contentTransition(.numericText())
+            Text(fine(plan))
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.muted)
         }
-        .buttonStyle(PressStyle())
-        .animation(Motion.quick, value: isSelected)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
     }
 
-    private var mark: some View {
-        Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-            .font(.title3)
-            .foregroundStyle(isSelected ? Theme.accent : Theme.muted)
-            .contentTransition(.symbolEffect(.replace))
+    private var trialRow: some View {
+        Toggle(isOn: $trialOn) {
+            Text("\(trialDays)-day free trial")
+                .font(Theme.Typeface.headline)
+                .foregroundStyle(Theme.ink)
+        }
+        .tint(Theme.accent)
+        .padding(.horizontal, Theme.Spacing.md)
+        .frame(minHeight: 56)
+        .overlay(Rectangle().strokeBorder(Theme.ink.opacity(0.85), lineWidth: 1))
     }
 
-    private func savings(_ percent: Int) -> some View {
-        Text("Save \(percent)%")
-            .font(Theme.Typeface.caption.weight(.semibold))
-            .foregroundStyle(Theme.accent)
+    private func lead(_ plan: Plan) -> String {
+        if let days = plan.trialDays { return "\(days) days free, then" }
+        if plan.id == .yearly, let savingsPercent { return "Save \(savingsPercent)% against weekly" }
+        return "Billed every \(plan.period)"
     }
 
-    private var subtitleText: some View {
-        Text(subtitle)
-            .font(Theme.Typeface.caption)
-            .foregroundStyle(Theme.secondary)
-    }
-
-    private var price: some View {
-        Text("\(plan.displayPrice) / \(plan.period)")
-            .font(Theme.Typeface.callout.weight(.semibold))
-            .monospacedDigit()
-    }
-
-    private var subtitle: String {
-        if let days = plan.trialDays { return "\(days) days free, then billed weekly" }
-        return plan.id == .yearly ? "\(plan.displayPricePerWeek) a week, billed yearly" : "Billed weekly"
+    private func fine(_ plan: Plan) -> String {
+        if plan.id == .yearly { return "\(plan.displayPricePerWeek) a week, billed yearly." }
+        return "Renews automatically."
     }
 }

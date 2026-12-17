@@ -14,6 +14,8 @@ final class EditorModel {
     private(set) var original: RenderedImage?
     /// The photo in every film, small, for the film strip.
     private(set) var filmThumbs: [String: RenderedImage] = [:]
+    /// The photo small and square, for thumbs of mixes.
+    private(set) var thumbSource: SourceImage?
 
     private var renderTask: Task<Void, Never>?
     static let previewPixels: CGFloat = 1400
@@ -31,6 +33,7 @@ final class EditorModel {
             return
         }
         let thumbSource = SourceImage(ciImage: CIImage(cgImage: small.cgImage))
+        self.thumbSource = thumbSource
         for preset in FilmCatalog.withOriginal {
             filmThumbs[preset.id] = await engine.render(thumbSource, recipe: EditRecipe(presetID: preset.id), maxPixel: 200)
         }

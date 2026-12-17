@@ -7,7 +7,7 @@ import SwiftUI
 final class StudioModel {
     var tab: AppTab = .roll
     var editor: EditorRequest?
-    var collage: CollageLayout?
+    var collage: CollageStart?
     var paywallShown = false
     /// A short confirmation shown at the top of the shell ("Saved to your roll").
     var toast: String?
@@ -20,3 +20,4 @@ final class StudioModel {
         toast = text
     }
 }
+

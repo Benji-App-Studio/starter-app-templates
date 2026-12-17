@@ -1,111 +1,82 @@
 import SwiftData
 import SwiftUI
 
-/// Apply a saved look in one tap, or keep the current one as a mix. Saving mixes is Pro.
+/// Saved looks as thumbs of this photo: yours first, then the lab's. One tap applies a mix.
 struct MixPanel: View {
     @Binding var recipe: EditRecipe
+    let thumbSource: SourceImage?
     let entitled: Bool
-    let showPaywall: () -> Void
+    let onSave: () -> Void
 
-    @Environment(\.modelContext) private var context
     @Query(sort: \Mix.createdAt, order: .reverse) private var mine: [Mix]
-    @State private var naming = false
-    @State private var name = ""
-    @State private var savedCount = 0
 
     var body: some View {
         ScrollView(.horizontal) {
-            HStack(spacing: Theme.Spacing.xs) {
-                Button(action: startSave) {
+            HStack(alignment: .top, spacing: Theme.Spacing.sm) {
+                Button(action: onSave) {
                     VStack(spacing: Theme.Spacing.xxs) {
                         Image(systemName: entitled ? "plus" : "lock.fill")
                             .font(.title3)
-                            .frame(width: 88, height: 60)
-                            .background(Theme.Darkroom.control, in: .rect(cornerRadius: Theme.Radius.control))
-                        Text("Save as mix").font(Theme.Typeface.label)
+                            .foregroundStyle(Theme.Darkroom.ink)
+                            .frame(width: 64, height: 80)
+                            .background(Theme.Darkroom.control, in: .rect(cornerRadius: 8))
+                        Text("New mix")
+                            .font(Theme.Typeface.label)
+                            .foregroundStyle(Theme.Darkroom.secondary)
                     }
-                    .foregroundStyle(Theme.Darkroom.ink)
                 }
                 .buttonStyle(PressStyle())
-                .accessibilityLabel(entitled ? "Save as mix" : "Save as mix, needs Pro")
+                .accessibilityLabel(entitled ? "Save as a new mix" : "Save as a new mix, needs Pro")
 
                 ForEach(mine) { mix in
-                    chip(name: mix.name, recipe: mix.recipe)
+                    thumb(name: mix.name, look: mix.recipe)
+                }
+                if !mine.isEmpty {
+                    Capsule()
+                        .fill(Theme.Darkroom.secondary.opacity(0.5))
+                        .frame(width: 1.5, height: 44)
+                        .padding(.top, 18)
                 }
                 ForEach(MixCatalog.all) { mix in
-                    chip(name: mix.name, recipe: mix.recipe)
+                    thumb(name: mix.name, look: mix.recipe)
                 }
             }
             .padding(.horizontal, Theme.Spacing.md)
-            .padding(.top, Theme.Spacing.sm)
+            .padding(.top, Theme.Spacing.md)
         }
         .scrollIndicators(.hidden)
-        .alert("Name this mix", isPresented: $naming) {
-            TextField("Summer roll", text: $name)
-            Button("Cancel", role: .cancel) {}
-            Button("Save", action: save)
-        } message: {
-            Text("It keeps the film, adjustments, light, frame and crop.")
-        }
-        .sensoryFeedback(.success, trigger: savedCount)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 
-    private func chip(name: String, recipe mixRecipe: EditRecipe) -> some View {
-        let isOn = recipe == mixRecipe
-        return Button { recipe = mixRecipe } label: {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(mixRecipe.preset.name)
-                        .font(Theme.Typeface.label)
-                        .foregroundStyle(Theme.Darkroom.ink)
-                    Text(detail(mixRecipe))
-                        .font(.caption2)
-                        .foregroundStyle(Theme.Darkroom.secondary)
-                }
-                .lineLimit(1)
-                .padding(Theme.Spacing.xs)
-                .frame(width: 120, height: 60, alignment: .topLeading)
-                .background(Theme.Darkroom.panel, in: .rect(cornerRadius: Theme.Radius.control))
-                .overlay(
-                    RoundedRectangle(cornerRadius: Theme.Radius.control)
-                        .stroke(isOn ? Theme.Darkroom.accent : Theme.Darkroom.control, lineWidth: isOn ? 1.5 : 1)
-                )
-                .overlay(alignment: .topTrailing) {
-                    if mixRecipe.needsPro && !entitled { ProBadge().offset(x: 4, y: -4) }
-                }
+    private func thumb(name: String, look: EditRecipe) -> some View {
+        let isOn = recipe == look
+        return Button { recipe = look } label: {
+            VStack(spacing: Theme.Spacing.xxs) {
+                RenderedPhoto(source: thumbSource, recipe: lookForThumb(look), maxPixel: 200)
+                    .frame(width: 64, height: 80)
+                    .clipShape(.rect(cornerRadius: 8))
+                    .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(isOn ? Theme.Darkroom.paper : .clear, lineWidth: 2))
+                    .overlay(alignment: .topTrailing) {
+                        if look.needsPro && !entitled { ProBadge().scaleEffect(0.8).padding(2) }
+                    }
                 Text(name)
                     .font(Theme.Typeface.label)
                     .foregroundStyle(isOn ? Theme.Darkroom.ink : Theme.Darkroom.secondary)
                     .lineLimit(1)
-                    .frame(width: 120, alignment: .leading)
+                    .frame(width: 72)
             }
+            .animation(Motion.quick, value: isOn)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(name)
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 
-    private func detail(_ recipe: EditRecipe) -> String {
-        [recipe.light == .none ? nil : recipe.light.title,
-         recipe.frame == .none ? nil : recipe.frame.title,
-         recipe.crop == .original ? nil : recipe.crop.title]
-            .compactMap { $0 }
-            .joined(separator: " · ")
-    }
-
-    private func startSave() {
-        guard entitled else {
-            showPaywall()
-            return
-        }
-        name = ""
-        naming = true
-    }
-
-    private func save() {
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        context.insert(Mix(name: trimmed.isEmpty ? recipe.preset.name : trimmed, recipe: recipe))
-        try? context.save()
-        savedCount += 1
+    /// The thumb shows the film and light; borders and crops do not read at this size.
+    private func lookForThumb(_ look: EditRecipe) -> EditRecipe {
+        var thumb = look
+        thumb.frame = .none
+        thumb.crop = .original
+        return thumb
     }
 }

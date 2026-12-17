@@ -35,7 +35,7 @@ enum PaywallConfig {
     /// Without a key the custom paywall is always used.
     static let style: PaywallStyle = .custom
     static let headline = "Develop everything"
-    static let subheadline = "Every film, light and border, on every photo."
+    static let subheadline = "Every film, light leak, border and mix, and your own saved looks."
     static let benefits: [Benefit] = [
         Benefit(symbol: "film.stack", text: "All 12 films and the four cameras"),
         Benefit(symbol: "sun.haze", text: "Light leaks, flare, dust and scratches"),
@@ -50,8 +50,8 @@ enum PaywallConfig {
     static let footnote = "Cancel anytime in Settings. Payment is charged to your Apple ID."
 
     /// The first step of the paywall chain after onboarding.
-    static let offerTitle = "Try the whole darkroom"
+    static let offerTitle = "Try the whole darkroom, free"
     static let offerBody = "Every film and tool, free for the trial. Nothing to pay today."
-    static let reminderTitle = "We will remind you before the trial ends"
-    static let reminderBody = "One notification, the day before you would be charged. Cancel any time before then."
+    static let reminderTitle = "Set a reminder before your free trial ends"
+    static let reminderBody = "One notification the day before you would be charged. Cancel any time before then."
 }

@@ -1,45 +1,51 @@
 import PhotosUI
 import SwiftUI
 
-/// One drawn object, one sentence, one action (plus importing, which every photo app needs).
+/// A card with one line, a sticker, and the two ways to fill the roll.
 struct RollEmptyState: View {
     @Binding var pickerItem: PhotosPickerItem?
     let openCamera: () -> Void
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.Spacing.lg) {
-                Image("camera-pocket")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(maxWidth: 220)
-                    .accessibilityHidden(true)
-                VStack(spacing: Theme.Spacing.xs) {
-                    Text("Your roll is empty")
-                        .font(Theme.Typeface.title)
-                        .foregroundStyle(Theme.ink)
-                    Text("Shoot something, or bring in a photo and give it a film.")
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.secondary)
-                        .multilineTextAlignment(.center)
-                }
-                VStack(spacing: Theme.Spacing.sm) {
-                    PrimaryButton(title: "Open the camera", action: openCamera)
-                    PhotosPicker(selection: $pickerItem, matching: .images) {
-                        Text("Edit a photo")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: Theme.Size.primaryButton)
-                            .foregroundStyle(Theme.ink)
-                            .background(Theme.raised, in: .rect(cornerRadius: Theme.Radius.control))
-                    }
-                    .buttonStyle(PressStyle())
-                }
+        VStack(spacing: Theme.Spacing.xl) {
+            VStack(spacing: Theme.Spacing.xs) {
+                Text("Nothing developed yet")
+                    .font(.system(.title2, design: .serif, weight: .bold).italic())
+                    .foregroundStyle(Theme.ink)
+                Text("Shoot a frame, or bring in a photo and give it a film. Your prints land here.")
+                    .font(Theme.Typeface.body)
+                    .foregroundStyle(Theme.ink.opacity(0.75))
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.section)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, Theme.Spacing.lg)
+            .padding(.vertical, Theme.Spacing.xl)
             .frame(maxWidth: .infinity)
+            .background(Theme.accent.opacity(0.14), in: .rect(cornerRadius: Theme.Radius.sheet))
+            .overlay(alignment: .topTrailing) {
+                Sticker(kind: .star, width: 46, angle: 14)
+                    .offset(x: 6, y: -16)
+            }
+            .overlay(alignment: .topLeading) {
+                Sticker(kind: .tapeCream, width: 70, angle: -24)
+                    .offset(x: -10, y: -12)
+            }
+
+            VStack(spacing: Theme.Spacing.sm) {
+                PrimaryButton(title: "Open the camera", action: openCamera)
+                PhotosPicker(selection: $pickerItem, matching: .images) {
+                    Text("Edit a photo")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .frame(minHeight: Theme.Size.primaryButton)
+                        .foregroundStyle(Theme.ink)
+                        .background(Theme.surface, in: .capsule)
+                        .overlay(Capsule().strokeBorder(Theme.hairline))
+                }
+                .buttonStyle(PressStyle())
+            }
         }
-        .scrollBounceBehavior(.basedOnSize)
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.md)
     }
 }
