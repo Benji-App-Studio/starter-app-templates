@@ -16,7 +16,7 @@ enum EditorTool: String, CaseIterable, Identifiable {
 
     var symbol: String {
         switch self {
-        case .films: "film"
+        case .films: "camera.filters"
         case .adjust: "slider.horizontal.3"
         case .light: "sun.haze"
         case .frame: "photo.artframe"

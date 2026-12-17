@@ -7,13 +7,17 @@ struct OptionChipsPanel<Option: Hashable & Identifiable>: View {
     let title: (Option) -> String
     let symbol: (Option) -> String?
     let isLocked: (Option) -> Bool
+    /// Called when the chosen option is tapped again (the light tool opens its amount).
+    var onReselect: ((Option) -> Void)?
 
     var body: some View {
         ScrollView(.horizontal) {
             HStack(spacing: Theme.Spacing.xs) {
                 ForEach(options) { option in
                     let isOn = option == selection
-                    Button { selection = option } label: {
+                    Button {
+                        if option == selection { onReselect?(option) } else { selection = option }
+                    } label: {
                         VStack(spacing: Theme.Spacing.xxs) {
                             Group {
                                 if let name = symbol(option) {
@@ -23,11 +27,10 @@ struct OptionChipsPanel<Option: Hashable & Identifiable>: View {
                                 }
                             }
                             .frame(width: 60, height: 52)
-                            .background(isOn ? Theme.Darkroom.control : Theme.Darkroom.panel,
-                                        in: .rect(cornerRadius: Theme.Radius.control))
+                            .background(Theme.Darkroom.control, in: .rect(cornerRadius: Theme.Radius.control))
                             .overlay(
                                 RoundedRectangle(cornerRadius: Theme.Radius.control)
-                                    .stroke(isOn ? Theme.Darkroom.accent : .clear, lineWidth: 1.5)
+                                    .strokeBorder(isOn ? Theme.Darkroom.paper : .clear, lineWidth: 2)
                             )
                             .overlay(alignment: .topTrailing) {
                                 if isLocked(option) { ProBadge().offset(x: 4, y: -4) }
@@ -46,9 +49,10 @@ struct OptionChipsPanel<Option: Hashable & Identifiable>: View {
                 }
             }
             .padding(.horizontal, Theme.Spacing.md)
-            .padding(.top, Theme.Spacing.sm)
+            .padding(.top, Theme.Spacing.md)
         }
         .scrollIndicators(.hidden)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .sensoryFeedback(.selection, trigger: selection)
     }
 }

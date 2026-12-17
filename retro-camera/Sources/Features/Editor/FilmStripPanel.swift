@@ -1,48 +1,80 @@
 import SwiftUI
 
-/// The films as a strip of small prints of this photo, plus an intensity slider for the chosen one.
+/// The films on shelves: a row of shelf names, then this photo in every film as tall thumbs with a
+/// thin rule between shelves. Tap a thumb to use it; tap it again to set its strength.
 struct FilmStripPanel: View {
     @Binding var recipe: EditRecipe
     let thumbs: [String: RenderedImage]
     let entitled: Bool
+    let onStrength: () -> Void
+
+    @State private var shelf: FilmShelf?
+
+    private var currentShelf: FilmShelf? { FilmShelf.shelf(of: recipe.presetID) }
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.sm) {
-            ScrollViewReader { proxy in
+        ScrollViewReader { proxy in
+            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                 ScrollView(.horizontal) {
-                    HStack(spacing: Theme.Spacing.xs) {
-                        ForEach(FilmCatalog.withOriginal) { preset in
-                            FilmThumb(
-                                preset: preset,
-                                image: thumbs[preset.id],
-                                isSelected: recipe.presetID == preset.id,
-                                isLocked: preset.isPro && !entitled
-                            ) {
-                                recipe.presetID = preset.id
-                                recipe.intensity = 1
+                    HStack(spacing: Theme.Spacing.lg) {
+                        ForEach(FilmShelf.allCases) { item in
+                            Button(item.title) {
+                                shelf = item
+                                withAnimation(Motion.step) { proxy.scrollTo(item.id, anchor: .leading) }
                             }
-                            .id(preset.id)
+                            .font(Theme.Typeface.callout.weight(.semibold))
+                            .foregroundStyle(item == (shelf ?? currentShelf) ? Theme.Darkroom.ink : Theme.Darkroom.secondary.opacity(0.7))
+                            .frame(minHeight: 32)
+                            .accessibilityAddTraits(item == (shelf ?? currentShelf) ? .isSelected : [])
                         }
                     }
                     .padding(.horizontal, Theme.Spacing.md)
                 }
                 .scrollIndicators(.hidden)
-                .onAppear { proxy.scrollTo(recipe.presetID, anchor: .center) }
-            }
-            if recipe.presetID != FilmCatalog.original.id {
-                DarkroomSlider(title: "Strength", value: $recipe.intensity, range: 0...1)
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+
+                ScrollView(.horizontal) {
+                    HStack(spacing: Theme.Spacing.xs) {
+                        ForEach(FilmShelf.allCases) { item in
+                            if item != FilmShelf.allCases.first {
+                                Capsule()
+                                    .fill(Theme.Darkroom.secondary.opacity(0.5))
+                                    .frame(width: 1.5, height: 36)
+                                    .padding(.horizontal, Theme.Spacing.xs)
+                            }
+                            ForEach(item.films) { preset in
+                                FilmThumb(
+                                    preset: preset,
+                                    image: thumbs[preset.id],
+                                    isSelected: recipe.presetID == preset.id,
+                                    isLocked: preset.isPro && !entitled
+                                ) {
+                                    if recipe.presetID == preset.id {
+                                        onStrength()
+                                    } else {
+                                        recipe.presetID = preset.id
+                                        recipe.intensity = 1
+                                        shelf = nil
+                                    }
+                                }
+                                .id(preset.id)
+                            }
+                            .id(item.id)
+                        }
+                    }
                     .padding(.horizontal, Theme.Spacing.md)
-            } else {
-                Text(FilmCatalog.original.note)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.Darkroom.secondary)
-                    .frame(height: Theme.Size.tap)
+                    .padding(.vertical, 2)
+                }
+                .scrollIndicators(.hidden)
             }
+            .onAppear { proxy.scrollTo(recipe.presetID, anchor: .center) }
         }
-        .padding(.top, Theme.Spacing.sm)
+        .padding(.top, Theme.Spacing.xs)
     }
 }
 
+/// This photo in one film: a tall thumb, a white edge when chosen, and the strength mark when
+/// tapping again opens the ruler.
 struct FilmThumb: View {
     let preset: FilmPreset
     let image: RenderedImage?
@@ -52,30 +84,29 @@ struct FilmThumb: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: Theme.Spacing.xxs) {
-                ZStack {
-                    Theme.Darkroom.control
-                    if let image {
-                        Image(decorative: image.cgImage, scale: 1)
-                            .resizable()
-                            .scaledToFill()
-                            .transition(.opacity)
-                    }
+            ZStack {
+                Theme.Darkroom.control
+                if let image {
+                    Image(decorative: image.cgImage, scale: 1)
+                        .resizable()
+                        .scaledToFill()
+                        .transition(.opacity)
                 }
-                .frame(width: Theme.Size.filmThumb, height: Theme.Size.filmThumb)
-                .clipShape(.rect(cornerRadius: Theme.Radius.chip))
-                .overlay(
-                    RoundedRectangle(cornerRadius: Theme.Radius.chip)
-                        .stroke(isSelected ? Theme.Darkroom.accent : .clear, lineWidth: 2)
-                )
-                .overlay(alignment: .topTrailing) {
-                    if isLocked { ProBadge().padding(Theme.Spacing.xxs) }
+                if isSelected {
+                    Color.black.opacity(0.35)
+                    Image(systemName: "slider.horizontal.3")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(Theme.Darkroom.paper)
                 }
-                Text(preset.name)
-                    .font(Theme.Typeface.label)
-                    .foregroundStyle(isSelected ? Theme.Darkroom.ink : Theme.Darkroom.secondary)
-                    .lineLimit(1)
-                    .frame(width: Theme.Size.filmThumb + 8)
+            }
+            .frame(width: 50, height: 64)
+            .clipShape(.rect(cornerRadius: 6))
+            .overlay(
+                RoundedRectangle(cornerRadius: 6)
+                    .strokeBorder(isSelected ? Theme.Darkroom.paper : .clear, lineWidth: 2)
+            )
+            .overlay(alignment: .topTrailing) {
+                if isLocked { ProBadge().scaleEffect(0.8).padding(2) }
             }
             .animation(Motion.quick, value: isSelected)
             .animation(Motion.step, value: image == nil)
@@ -83,6 +114,7 @@ struct FilmThumb: View {
         .buttonStyle(PressStyle())
         .accessibilityLabel(preset.name)
         .accessibilityValue(isLocked ? "Pro" : "")
+        .accessibilityHint(isSelected ? "Tap to set the strength" : "")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

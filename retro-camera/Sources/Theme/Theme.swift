@@ -25,6 +25,10 @@ nonisolated enum Theme {
         static let ink = Color(red: 0.95, green: 0.93, blue: 0.90)
         static let secondary = Color(red: 0.66, green: 0.63, blue: 0.60)
         static let accent = Color(red: 1.0, green: 0.48, blue: 0.32)
+        /// Print paper: the white of a print's border and of text set over photos.
+        static let paper = Color(red: 0.98, green: 0.96, blue: 0.92)
+        /// Ink for captions written on print paper.
+        static let paperInk = Color(red: 0.17, green: 0.15, blue: 0.13)
     }
 
     enum Spacing {
@@ -45,6 +49,10 @@ nonisolated enum Theme {
         static let card: CGFloat = 20
         /// Prints are nearly square-cornered, like paper.
         static let print: CGFloat = 4
+        /// Tall cells in the roll, mixes and templates.
+        static let cell: CGFloat = 12
+        /// Sheets of art: banners, the empty-state card, the viewfinder card.
+        static let sheet: CGFloat = 24
     }
 
     enum Size {
@@ -58,6 +66,10 @@ nonisolated enum Theme {
     enum Typeface {
         /// New York for titles: the voice of a photo lab's handwritten envelope.
         static let display = Font.system(.largeTitle, design: .serif, weight: .semibold)
+        /// Centred titles set over photos (onboarding) and the paywall's hero lines.
+        static let hero = Font.system(.title, design: .serif, weight: .bold)
+        /// The centred tab mastheads ("Your roll"), like the name written on a lab envelope.
+        static let masthead = Font.system(.title2, design: .serif, weight: .bold).italic()
         static let title = Font.system(.title2, design: .serif, weight: .semibold)
         static let sectionTitle = Font.system(.title3, design: .serif, weight: .semibold)
         static let headline = Font.system(.headline)

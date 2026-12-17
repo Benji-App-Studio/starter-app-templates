@@ -1,57 +1,47 @@
 import SwiftUI
 
-/// Pick one adjustment from the row of chips, then set it with the slider. A dot marks the ones in use.
+/// Every adjustment as a round button with its name; a dot marks the ones in use. Tapping one
+/// opens the ruler for it.
 struct AdjustPanel: View {
-    @Binding var adjust: Adjustments
-    @State private var kind = AdjustKind.exposure
+    let adjust: Adjustments
+    let onPick: (AdjustKind) -> Void
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.xs) {
-            ScrollView(.horizontal) {
-                HStack(spacing: Theme.Spacing.xs) {
-                    ForEach(AdjustKind.allCases) { item in
-                        Button { kind = item } label: {
-                            VStack(spacing: Theme.Spacing.xxs) {
-                                Image(systemName: item.symbol)
-                                    .font(.body)
-                                    .frame(width: Theme.Size.tap, height: 36)
-                                    .background(
-                                        item == kind ? Theme.Darkroom.control : .clear,
-                                        in: .rect(cornerRadius: Theme.Radius.chip)
-                                    )
-                                Text(item.title)
-                                    .font(Theme.Typeface.label)
-                                    .lineLimit(1)
-                            }
-                            .foregroundStyle(item == kind ? Theme.Darkroom.ink : Theme.Darkroom.secondary)
-                            .frame(minWidth: 60)
-                            .overlay(alignment: .topTrailing) {
-                                if adjust[keyPath: item.keyPath] != 0 {
-                                    Circle().fill(Theme.Darkroom.accent).frame(width: 6, height: 6)
+        ScrollView(.horizontal) {
+            HStack(alignment: .top, spacing: Theme.Spacing.md) {
+                ForEach(AdjustKind.allCases) { item in
+                    let inUse = adjust[keyPath: item.keyPath] != 0
+                    Button { onPick(item) } label: {
+                        VStack(spacing: Theme.Spacing.xs) {
+                            Image(systemName: item.symbol)
+                                .font(.system(size: 19, weight: .medium))
+                                .foregroundStyle(Theme.Darkroom.ink)
+                                .frame(width: 52, height: 52)
+                                .background(Theme.Darkroom.control, in: .circle)
+                                .overlay(alignment: .topTrailing) {
+                                    if inUse {
+                                        Circle()
+                                            .fill(Theme.Darkroom.accent)
+                                            .frame(width: 8, height: 8)
+                                            .offset(x: -2, y: 2)
+                                    }
                                 }
-                            }
+                            Text(item.title)
+                                .font(Theme.Typeface.label)
+                                .foregroundStyle(inUse ? Theme.Darkroom.ink : Theme.Darkroom.secondary)
+                                .lineLimit(1)
+                                .fixedSize()
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(item == kind ? .isSelected : [])
+                        .frame(minWidth: 64)
                     }
+                    .buttonStyle(PressStyle())
+                    .accessibilityValue(inUse ? "Changed" : "")
                 }
-                .padding(.horizontal, Theme.Spacing.md)
-            }
-            .scrollIndicators(.hidden)
-            .sensoryFeedback(.selection, trigger: kind)
-
-            HStack(spacing: Theme.Spacing.xs) {
-                DarkroomSlider(title: kind.title, value: $adjust[dynamicMember: kind.keyPath], range: kind.range)
-                Button("Reset", systemImage: "arrow.uturn.backward") {
-                    adjust[keyPath: kind.keyPath] = 0
-                }
-                .labelStyle(.iconOnly)
-                .foregroundStyle(Theme.Darkroom.secondary)
-                .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                .disabled(adjust[keyPath: kind.keyPath] == 0)
             }
             .padding(.horizontal, Theme.Spacing.md)
+            .padding(.top, Theme.Spacing.md)
         }
-        .padding(.top, Theme.Spacing.sm)
+        .scrollIndicators(.hidden)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 }
