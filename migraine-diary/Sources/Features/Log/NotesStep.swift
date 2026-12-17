@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Anything else worth remembering, in the person's own words.
+/// Anything else worth remembering, in the person's own words. The small notebook picture steps
+/// aside while the keyboard is up so the field keeps its room.
 struct NotesStep: View {
     @Bindable var draft: LogDraft
     /// Owned by the log flow, which hides its footer while the keyboard is up.
@@ -8,6 +9,14 @@ struct NotesStep: View {
 
     var body: some View {
         StepPage(question: "Anything else to note?", hint: "What you were doing, how you slept, how you feel now.") {
+            if !focused.wrappedValue {
+                Image(decorative: "spot-notes")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: Theme.Size.tileArt, height: Theme.Size.tileArt)
+                    .frame(maxWidth: .infinity)
+                    .transition(.opacity)
+            }
             TextField("Write a note", text: $draft.notes, axis: .vertical)
                 .lineLimit(6...14)
                 .font(Theme.Typeface.body)

@@ -8,7 +8,7 @@ struct ItemGrid: View {
     var onMedication: (ItemRef) -> Void = { _ in }
 
     @Query private var items: [DiaryItem]
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: 3)
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs, alignment: .top), count: 3)
 
     init(kind: ItemKind, draft: LogDraft, onMedication: @escaping (ItemRef) -> Void = { _ in }) {
         self.kind = kind
@@ -20,13 +20,13 @@ struct ItemGrid: View {
 
     var body: some View {
         let picked = draft.selectedUIDs(kind)
-        LazyVGrid(columns: columns, spacing: Theme.Spacing.xs) {
-            ItemTile(name: kind.exclusiveTitle, symbol: kind.exclusiveSymbol,
+        LazyVGrid(columns: columns, spacing: Theme.Spacing.md) {
+            ItemTile(name: kind.exclusiveTitle, art: kind.exclusiveArt, symbol: kind.exclusiveSymbol,
                      isSelected: draft.answeredNone.contains(kind)) {
                 draft.toggleNone(kind)
             }
             ForEach(items) { item in
-                ItemTile(name: item.name, symbol: item.symbol, isSelected: picked.contains(item.uid),
+                ItemTile(name: item.name, art: ItemCatalog.art(for: item.uid), symbol: item.symbol, isSelected: picked.contains(item.uid),
                          badge: badge(for: item)) {
                     tap(item)
                 }

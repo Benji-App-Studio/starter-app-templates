@@ -13,6 +13,17 @@ enum ItemCatalog {
         }
     }
 
+    /// The illustration for a built-in item, or nil for one the person added (it keeps its symbol).
+    static func art(for uid: String) -> String? {
+        artUIDs.contains(uid) ? "item-" + uid.replacingOccurrences(of: ".", with: "-") : nil
+    }
+
+    private static let artUIDs: Set<String> = {
+        var all = symptoms + triggers + reliefs
+        for region in Region.allCases { all += medications(region: region) }
+        return Set(all.map(\.uid))
+    }()
+
     static let symptoms: [CatalogEntry] = [
         CatalogEntry(uid: "sym.light", name: "Light bothers me", symbol: "sun.max"),
         CatalogEntry(uid: "sym.sound", name: "Sound bothers me", symbol: "speaker.wave.3"),

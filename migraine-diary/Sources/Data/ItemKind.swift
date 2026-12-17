@@ -46,6 +46,16 @@ enum ItemKind: String, CaseIterable, Codable, Identifiable, Sendable {
         }
     }
 
+    /// The illustration on the "None" tile.
+    var exclusiveArt: String {
+        switch self {
+        case .symptom: "item-none-symptom"
+        case .trigger: "item-none-trigger"
+        case .medication: "item-none-medication"
+        case .relief: "item-none-relief"
+        }
+    }
+
     var exclusiveSymbol: String {
         switch self {
         case .symptom: "circle.slash"

@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "item-sym-yawn.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

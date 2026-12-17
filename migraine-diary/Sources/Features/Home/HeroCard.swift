@@ -9,6 +9,7 @@ struct HeroCard: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @State private var ended = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var ongoing: Attack? { attacks.first { $0.isOngoing } }
 
@@ -83,30 +84,56 @@ struct HeroCard: View {
         .card(padding: Theme.Spacing.lg)
     }
 
+    /// A wide banner: the time since the last attack in large type, with the resting figure on the
+    /// right. At the largest text sizes the figure moves under the words so neither is squeezed.
     private func calmCard(_ last: Attack) -> some View {
-        HStack(alignment: .center, spacing: Theme.Spacing.md) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Text("Attack-free for")
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.muted)
-                TimelineView(.periodic(from: .now, by: 60)) { context in
-                    Text(DurationText.short(context.date.timeIntervalSince(last.end ?? last.start)))
-                        .font(Theme.Typeface.title)
-                        .foregroundStyle(Theme.ink)
-                        .contentTransition(.numericText())
+        Group {
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                    calmText(last)
+                    calmArt.frame(maxWidth: .infinity)
                 }
-                Text("Last one \(last.start.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
+                .padding([.top, .horizontal], Theme.Spacing.lg)
+            } else {
+                HStack(alignment: .bottom, spacing: 0) {
+                    calmText(last)
+                        .padding([.leading, .vertical], Theme.Spacing.lg)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    calmArt
+                }
             }
-            Spacer(minLength: 0)
-            Image(decorative: "pose-calm")
-                .resizable()
-                .scaledToFit()
-                .frame(width: Theme.Size.smallArt, height: Theme.Size.smallArt)
         }
-        .card(padding: Theme.Spacing.lg)
+        .frame(maxWidth: .infinity, minHeight: Theme.Size.calmCard, alignment: .leading)
+        .background(Theme.stage, in: .rect(cornerRadius: Theme.Radius.card))
         .accessibilityElement(children: .combine)
+    }
+
+    private func calmText(_ last: Attack) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            Text("Attack-free for")
+                .font(Theme.Typeface.callout.weight(.medium))
+                .foregroundStyle(Theme.muted)
+            TimelineView(.periodic(from: .now, by: 60)) { context in
+                Text(DurationText.short(context.date.timeIntervalSince(last.end ?? last.start)))
+                    .font(Theme.Typeface.display)
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
+                    .contentTransition(.numericText())
+            }
+            Text("Since \((last.end ?? last.start).formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))")
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.muted)
+                .padding(.top, Theme.Spacing.xxs)
+        }
+    }
+
+    private var calmArt: some View {
+        Image(decorative: "pose-calm")
+            .resizable()
+            .scaledToFit()
+            .frame(width: Theme.Size.calmArt, height: Theme.Size.calmArt)
+            .padding(.trailing, Theme.Spacing.xs)
     }
 
     private var firstCard: some View {

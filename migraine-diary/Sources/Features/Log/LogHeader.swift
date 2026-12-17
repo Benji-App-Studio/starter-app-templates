@@ -1,14 +1,12 @@
 import SwiftUI
 
-/// Close, the step title with "n/N", a menu, and the progress bar under them.
+/// Close, the step title with "n/N", a menu, and one short bar per step under them.
 struct LogHeader<MenuContent: View>: View {
     let title: String
     let position: Int
     let total: Int
     let onClose: () -> Void
     @ViewBuilder let menu: MenuContent
-
-    private var fraction: CGFloat { CGFloat(position) / CGFloat(max(total, 1)) }
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xs) {
@@ -47,17 +45,16 @@ struct LogHeader<MenuContent: View>: View {
                 }
                 .accessibilityLabel("More")
             }
-            Capsule()
-                .fill(Theme.track)
-                .frame(height: Theme.Size.progressBar)
-                .overlay(alignment: .leading) {
-                    GeometryReader { proxy in
-                        Capsule().fill(Theme.accent).frame(width: proxy.size.width * fraction)
-                    }
+            HStack(spacing: Theme.Spacing.xxs) {
+                ForEach(1...max(total, 1), id: \.self) { index in
+                    Capsule()
+                        .fill(index <= position ? Theme.accent : Theme.track)
+                        .frame(height: Theme.Size.progressBar)
                 }
-                .motion(Motion.value, value: fraction)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .accessibilityHidden(true)
+            }
+            .motion(Motion.value, value: position)
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .accessibilityHidden(true)
         }
         .padding(.horizontal, Theme.Spacing.xs)
         .padding(.bottom, Theme.Spacing.xs)

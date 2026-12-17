@@ -15,7 +15,7 @@ struct RegionStep: View {
                        subtitle: "So medicine names in your lists match what is on the box.")
             LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
                 ForEach(Region.allCases) { option in
-                    ChoiceTile(title: option.title, symbol: option.symbol, isSelected: region == option) {
+                    ChoiceTile(title: option.title, art: option.art, isSelected: region == option) {
                         region = option
                     }
                 }

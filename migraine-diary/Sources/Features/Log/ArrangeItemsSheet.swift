@@ -22,9 +22,9 @@ struct ArrangeItemsSheet: View {
                 Section {
                     ForEach(items) { item in
                         HStack(spacing: Theme.Spacing.sm) {
-                            Image(systemName: item.symbol)
-                                .foregroundStyle(item.hidden ? Theme.faint : Theme.accent)
-                                .frame(width: Theme.Size.icon)
+                            ItemArt(uid: item.uid, symbol: item.symbol, size: Theme.Size.miniArt,
+                                    tint: item.hidden ? Theme.faint : Theme.accent)
+                                .opacity(item.hidden ? Theme.disabledOpacity : 1)
                             Text(item.name)
                                 .foregroundStyle(item.hidden ? Theme.faint : Theme.ink)
                             Spacer()

@@ -1,13 +1,14 @@
 import SwiftUI
 
-/// The soft paywall: the character with a sun, a turning list of what Plus adds, three plans priced
-/// per month and the legal lines. The X fades in top left after a moment and always lets you in.
+/// The soft paywall: a short banner with the character and a sun, three plans priced per month,
+/// a turning list of what Plus adds and the legal lines. The X fades in top left after a moment and always lets you in.
 struct PlansView: View {
     let onClose: () -> Void
 
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var selected: PlanID = PaywallConfig.defaultPlan
     @State private var notice: Notice?
     @State private var showsClose = false
@@ -23,10 +24,10 @@ struct PlansView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                 hero
-                FeatureCarousel(features: PaywallConfig.features)
                 plans
+                FeatureCarousel(features: PaywallConfig.features)
                 Text(PaywallConfig.footnote)
                     .font(Theme.Typeface.small)
                     .foregroundStyle(Theme.faint)
@@ -57,16 +58,48 @@ struct PlansView: View {
         }
     }
 
+    /// The character and the badge share a short banner so all three plans sit above the button;
+    /// at accessibility sizes the art drops away and the words take the width.
     private var hero: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            ArtPlate(name: "pose-sun", height: Theme.Size.stepArt, plate: Theme.warmSoft)
-            Text("Hushday Plus")
-                .font(Theme.Typeface.badge)
-                .foregroundStyle(Theme.onWarm)
-                .padding(.horizontal, Theme.Spacing.sm)
-                .padding(.vertical, Theme.Spacing.xxs)
-                .background(Theme.warm, in: .capsule)
-            StepHeader(title: PaywallConfig.headline, subtitle: PaywallConfig.subheadline)
+            if !typeSize.isAccessibilitySize {
+                HStack(alignment: .bottom, spacing: Theme.Spacing.md) {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                        Text("Hushday Plus")
+                            .font(Theme.Typeface.badge)
+                            .foregroundStyle(Theme.onWarm)
+                            .padding(.horizontal, Theme.Spacing.sm)
+                            .padding(.vertical, Theme.Spacing.xxs)
+                            .background(Theme.warm, in: .capsule)
+                        Text(PaywallConfig.headline)
+                            .font(Theme.Typeface.title2)
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(.vertical, Theme.Spacing.md)
+                    .padding(.leading, Theme.Spacing.md)
+                    Spacer(minLength: 0)
+                    Image(decorative: "pose-sun")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: Theme.Size.paywallArt, height: Theme.Size.paywallArt)
+                        .padding(.trailing, Theme.Spacing.xs)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.stage, in: .rect(cornerRadius: Theme.Radius.card))
+                Text(PaywallConfig.subheadline)
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("Hushday Plus")
+                    .font(Theme.Typeface.badge)
+                    .foregroundStyle(Theme.onWarm)
+                    .padding(.horizontal, Theme.Spacing.sm)
+                    .padding(.vertical, Theme.Spacing.xxs)
+                    .background(Theme.warm, in: .capsule)
+                StepHeader(title: PaywallConfig.headline, subtitle: PaywallConfig.subheadline)
+            }
         }
     }
 
