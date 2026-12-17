@@ -6,6 +6,14 @@ struct ChordGameSetsView: View {
     let onOpen: (Int) -> Void
 
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Number, words and stars side by side; stacked at accessibility sizes so the words keep the width.
+    private var rowLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+    }
     @Query private var results: [GameResult]
 
     var body: some View {
@@ -23,7 +31,7 @@ struct ChordGameSetsView: View {
                     Button {
                         if isOpen { onOpen(set.id) } else { model.presentPaywall() }
                     } label: {
-                        HStack(spacing: Theme.Spacing.md) {
+                        rowLayout {
                             Text("\(set.id)")
                                 .font(Theme.Typeface.title2.monospacedDigit())
                                 .foregroundStyle(Theme.ink)
@@ -46,9 +54,9 @@ struct ChordGameSetsView: View {
                                     .foregroundStyle(Theme.muted)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
-                            Spacer(minLength: Theme.Spacing.xs)
+                            if !typeSize.isAccessibilitySize { Spacer(minLength: Theme.Spacing.xs) }
                             // The badge sits over the stars so it never squeezes the title or chords.
-                            VStack(alignment: .trailing, spacing: Theme.Spacing.xs) {
+                            VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: Theme.Spacing.xs) {
                                 if !isOpen { ProBadge() }
                                 Label("\(earned)/\(GameLevel.all.count * 3)", systemImage: "star.fill")
                                     .font(Theme.Typeface.caption.weight(.bold).monospacedDigit())
@@ -58,6 +66,7 @@ struct ChordGameSetsView: View {
                         }
                         .padding(Theme.Spacing.sm)
                         .padding(.trailing, Theme.Spacing.xs)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                         .background(
                             LinearGradient(colors: [Theme.violetDeep, Theme.surface], startPoint: .leading, endPoint: .trailing),
                             in: .rect(cornerRadius: Theme.Radius.card + Theme.Spacing.xs)

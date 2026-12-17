@@ -50,6 +50,7 @@ struct LearnView: View {
                         .frame(minHeight: Theme.Size.tapTarget - Theme.Spacing.xs)
                         .background(streak > 0 ? Theme.emberDeep : Theme.well, in: .capsule)
                         .overlay(Capsule().stroke(streak > 0 ? Theme.ember.opacity(0.4) : Theme.hairline, lineWidth: Theme.Stroke.hairline))
+                        .dynamicTypeSize(...Theme.denseTypeLimit)
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel("\(streak) day streak")
                         .accessibilityIdentifier("learn-streak")
@@ -69,7 +70,8 @@ struct LearnView: View {
                                 .neonGlow(Theme.accent, radius: Theme.glowRadius / 2)
                         }
                         .buttonStyle(PrimaryPressStyle())
-                        .accessibilityIdentifier("learn-start")
+                        .dynamicTypeSize(...Theme.denseTypeLimit)
+                .accessibilityIdentifier("learn-start")
                     }
                     Text("Next steps")
                         .font(Theme.Typeface.title2)

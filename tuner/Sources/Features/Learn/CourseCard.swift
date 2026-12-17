@@ -9,9 +9,15 @@ struct CourseCard: View {
     var isLocked = false
     let action: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
+        // At accessibility sizes the pill drops under the words so the title keeps the full width.
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .bottom, spacing: Theme.Spacing.sm))
         Button(action: action) {
-            HStack(alignment: .bottom, spacing: Theme.Spacing.sm) {
+            layout {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Overline(text: "Course \(progress.course.id)", color: Theme.ember)
                     Text(progress.course.title)
@@ -23,7 +29,7 @@ struct CourseCard: View {
                         .foregroundStyle(Theme.ink.opacity(0.72))
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer(minLength: Theme.Spacing.xs)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: Theme.Spacing.xs) }
                 if isLocked {
                     ProBadge()
                 } else {
@@ -51,6 +57,7 @@ struct CourseCard: View {
                             .init(color: Theme.background.opacity(0.95), location: 1),
                         ], startPoint: .top, endPoint: .bottom)
                     }
+                    .accessibilityHidden(true)
             }
             .clipShape(.rect(cornerRadius: Theme.Radius.card))
             .overlay {

@@ -11,18 +11,20 @@ struct PaywallTimelinePage: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                // Full bleed under the status bar, fading into the page with the title on it.
                 Image("Course6")
                     .resizable()
                     .scaledToFill()
-                    .frame(height: Theme.Size.courseArt)
+                    .frame(height: Theme.Size.courseArt * 1.6)
                     .frame(maxWidth: .infinity)
-                    .clipShape(.rect(cornerRadius: Theme.Radius.card))
-                    .overlay(alignment: .topLeading) {
-                        CloseButton(action: onClose)
-                            .background(Theme.background.opacity(0.6), in: .circle)
-                            .padding(Theme.Spacing.xs)
-                            .accessibilityIdentifier("paywall-close")
+                    .clipped()
+                    .overlay {
+                        LinearGradient(colors: [Theme.background.opacity(0.35), .clear, Theme.background],
+                                       startPoint: .top, endPoint: .bottom)
                     }
+                    .padding(.horizontal, -Theme.Spacing.gutter)
+                    .padding(.bottom, -Theme.Spacing.section * 2.5)
+                    .accessibilityHidden(true)
                 Text(PaywallConfig.timelineTitle)
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)
@@ -38,9 +40,15 @@ struct PaywallTimelinePage: View {
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.xs)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .ignoresSafeArea(.container, edges: .top)
+        .overlay(alignment: .topLeading) {
+            CloseButton(action: onClose)
+                .background(Theme.background.opacity(0.6), in: .circle)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .accessibilityIdentifier("paywall-close")
+        }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             TrialFooter(trialLine: trialLine, onContinue: onContinue)
         }

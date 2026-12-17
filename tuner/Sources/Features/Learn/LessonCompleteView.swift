@@ -12,6 +12,7 @@ struct LessonCompleteView: View {
     let onRetry: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var drawn = false
 
     private var perfectRate: Int { playSteps == 0 ? 100 : Int((Double(heard) / Double(playSteps) * 100).rounded()) }
@@ -49,7 +50,11 @@ struct LessonCompleteView: View {
                     StarsRow(earned: drawn ? stars : 0, size: Theme.Typeface.title)
                         .accessibilityIdentifier("lesson-stars")
                 }
-                HStack(spacing: Theme.Spacing.sm) {
+                // Side by side normally; stacked at accessibility sizes so the numbers stay whole.
+                let statsLayout = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(spacing: Theme.Spacing.sm))
+                    : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+                statsLayout {
                     stat("100%", "Success rate", symbol: "checkmark.circle", color: Theme.success)
                     stat("\(perfectRate)%", "Perfect rate", symbol: "scope", color: Theme.gold)
                     stat("\(maxStreak)", "Max streak", symbol: "flame.fill", color: Theme.ember)

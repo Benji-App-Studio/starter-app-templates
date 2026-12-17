@@ -30,6 +30,7 @@ struct PaywallReminderPage: View {
                             .background(Theme.danger, in: .circle)
                             .overlay(Circle().stroke(Theme.background, lineWidth: Theme.Stroke.dial))
                             .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                            .accessibilityHidden(true)
                             .offset(x: -Theme.Spacing.lg, y: Theme.Spacing.lg)
                     }
                     .padding(.vertical, Theme.Spacing.md)

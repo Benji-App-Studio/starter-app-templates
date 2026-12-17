@@ -9,11 +9,17 @@ struct LessonRow: View {
     let isNext: Bool
     let action: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     private var isDone: Bool { stars != nil }
 
     var body: some View {
+        // At accessibility sizes the icon, words and stars stack so the title keeps the full width.
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
         Button(action: action) {
-            HStack(spacing: Theme.Spacing.md) {
+            layout {
                 ZStack {
                     RoundedRectangle(cornerRadius: Theme.Radius.small)
                         .fill(isDone ? Theme.successSoft : Theme.well)
@@ -33,9 +39,10 @@ struct LessonRow: View {
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer(minLength: Theme.Spacing.xs)
-                VStack(alignment: .trailing, spacing: Theme.Spacing.xs) {
+                if !typeSize.isAccessibilitySize { Spacer(minLength: Theme.Spacing.xs) }
+                VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: Theme.Spacing.xs) {
                     StarsRow(earned: stars ?? 0, size: Theme.Typeface.small)
+                        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                     if isNext {
                         Image(systemName: "arrow.right")
                             .font(Theme.Typeface.caption.weight(.heavy))
@@ -47,7 +54,7 @@ struct LessonRow: View {
                 }
             }
             .padding(Theme.Spacing.sm)
-            .frame(minHeight: Theme.Size.tapTarget)
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget, alignment: .leading)
             .background(isNext ? Theme.accentSoft : Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.Radius.row)

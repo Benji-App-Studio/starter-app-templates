@@ -79,7 +79,7 @@ enum Theme {
         static let progressBar: CGFloat = 6
         static let stringButton: CGFloat = 48
         static let dialHeight: CGFloat = 190
-        static let headstockHeight: CGFloat = 330
+        static let headstockHeight: CGFloat = 300
         static let slideArt: CGFloat = 330
         static let instrumentTile: CGFloat = 150
         static let chordDiagram: CGFloat = 220

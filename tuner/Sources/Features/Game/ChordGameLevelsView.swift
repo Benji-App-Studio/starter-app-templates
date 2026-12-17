@@ -9,6 +9,15 @@ struct ChordGameLevelsView: View {
     @Query private var results: [GameResult]
     @State private var launch: GameLaunch?
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Icon, words and stars side by side; stacked at accessibility sizes so the words keep the width.
+    private var rowLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+    }
+
     var body: some View {
         let stars = Progress.levelStars(results)
         ScrollView {
@@ -41,12 +50,13 @@ struct ChordGameLevelsView: View {
         let isLearn = level.kind == .learn
         let color = isLearn ? Theme.violet : Theme.ember
         return Button { launch = GameLaunch(set: set, level: level) } label: {
-            HStack(spacing: Theme.Spacing.md) {
+            rowLayout {
                 Image(systemName: isOpen ? (isLearn ? "graduationcap.fill" : "stopwatch.fill") : "lock.fill")
                     .font(Theme.Typeface.title3)
                     .foregroundStyle(isOpen ? Theme.ink : Theme.muted)
                     .frame(width: Theme.Size.levelIcon + Theme.Spacing.xs, height: Theme.Size.levelIcon + Theme.Spacing.xs)
                     .background(isOpen ? color : Theme.well, in: .circle)
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(level.title)
                         .font(Theme.Typeface.headline)
@@ -55,10 +65,12 @@ struct ChordGameLevelsView: View {
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
                 }
-                Spacer(minLength: Theme.Spacing.xs)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: Theme.Spacing.xs) }
                 StarsRow(earned: earned ?? 0, size: Theme.Typeface.callout)
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             }
             .padding(Theme.Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 LinearGradient(colors: [(isOpen ? color : Theme.well).opacity(0.25), Theme.surface], startPoint: .leading, endPoint: .trailing),
                 in: .rect(cornerRadius: Theme.Radius.card + Theme.Spacing.xs)

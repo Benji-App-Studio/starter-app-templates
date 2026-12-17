@@ -96,6 +96,7 @@ struct CourseDetailView: View {
                         .neonGlow(Theme.accent, radius: Theme.glowRadius / 2)
                 }
                 .buttonStyle(PrimaryPressStyle())
+                .dynamicTypeSize(...Theme.denseTypeLimit)
                 .accessibilityIdentifier("course-resume")
             }
         }
@@ -161,7 +162,8 @@ struct CourseDetailView: View {
                     .contentShape(.capsule)
             }
             .buttonStyle(PrimaryPressStyle())
-            .accessibilityIdentifier("course-next")
+            .dynamicTypeSize(...Theme.denseTypeLimit)
+                .accessibilityIdentifier("course-next")
         }
         .frame(maxWidth: .infinity)
         .padding(.horizontal, Theme.Spacing.gutter)

@@ -92,7 +92,7 @@ struct OfferView: View {
         .overlay(alignment: .topLeading) {
             CloseButton(action: onClose)
                 .background(Theme.background.opacity(0.6), in: .circle)
-                .padding(.horizontal, Theme.Spacing.sm)
+                .padding(.horizontal, Theme.Spacing.gutter)
                 .accessibilityIdentifier("paywall-close")
         }
         .background(Theme.background)
