@@ -3,12 +3,12 @@ import Observation
 
 /// Runs a workout at the pace of the person doing it.
 ///
-/// Nothing moves until they say so: the player opens holding on the first move, and by default it
-/// holds again when each rest ends. Tapping Start counts them in ("3, 2, 1, go") so they can get into
-/// position, and only then does the move's clock run. The voice says little: the first move, the
-/// count-in, the last three seconds of a move, and what comes next when a rest starts. Pausing stops the clock and the voice, and
-/// resuming a move counts them in again. With `autoContinue` on, rests roll into the next move with
-/// a spoken 3, 2, 1, as a classic interval timer does.
+/// Nothing starts until they say so: the player opens holding on the first move, and tapping Start
+/// counts them in ("3, 2, 1, go") so they can get into position. With `autoContinue` on (the
+/// default) it then runs as a classic interval timer, each rest rolling into the next move with a
+/// spoken 3, 2, 1; with it off, the player holds again when each rest ends. Pausing stops the clock
+/// and the voice, and resuming a move counts them in again. The voice says little: the first move,
+/// the count-in, the last three seconds of a move, and what comes next when a rest starts.
 ///
 /// Every clock is an end date, so the countdown stays right however often the view redraws.
 @Observable

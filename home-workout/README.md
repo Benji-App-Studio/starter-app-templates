@@ -47,19 +47,20 @@ logo, trainer, face or artwork from the reference is used.
   moves were swapped, Start workout (or Go again), every move with the partner's pose (a tap opens
   its form tip), and a link to the rounds and workout details. Plan progress with Pro, or an upsell
   card on the free tier.
-- **Player** (full screen, `Sources/Features/Player`): it goes at your pace. It opens holding on
-  the first move (blue, "First up", the name and its form tip) and nothing counts until you tap
-  Start. Start counts you in (5, 4, 3, 2, 1 for the first move, 3, 2, 1 after that) and the screen
-  turns red while the move runs. After each move a rest counts down (Start ends it early), then the
-  player waits on the next move ("Ready? 2 of 12") until you tap Start again. Pause, or a tap on the
-  partner, stops the clock and the voice; Resume counts a move back in from 3. Restart and skip (a
+- **Player** (full screen, `Sources/Features/Player`): it opens holding on the first move (blue,
+  "First up", the name and its form tip) and nothing counts until you tap Start. Start counts you in
+  (5 seconds before the first move, "3, 2, 1, go" spoken) and the screen turns red while the move
+  runs. By default it then runs as a continuous interval timer: each rest counts down and rolls into
+  the next move with a spoken 3, 2, 1. Turning off "Start moves on their own" in Settings makes it
+  wait instead: after each rest it holds on the next move ("Ready? 2 of 12") until you tap Start,
+  and Start can end a rest early. Pause, or a tap on the partner, stops the clock and the voice;
+  Resume counts a move back in from 3. Restart and skip (a
   skipped move is not counted) sit either side of the main button, which always says what it will
   do: Start, Resume or Pause. A panel at the bottom shows what is next and an info button for the
   form tip and swap reason. The X asks before ending. Spoken cues are few and short: the first move
   on opening, "3, 2, 1, go" on the count-in, the last three seconds of a move, "rest, next" with
   the coming move, the round change and the finish, in Juno's or Remy's pitch. Nothing is said
-  while the player waits for you. Cues can be turned off in Settings, and "Start moves on their own" there brings back a
-  continuous interval timer where rests roll into the next move. The idle timer stays off and the
+  while the player waits for you. Cues can be turned off in Settings. The idle timer stays off and the
   player pauses when the app leaves the screen. The finish screen shows "Workout complete", a medal,
   minutes moving, moves and estimated calories, and the streak with hearts, with confetti.
 - **Plans**: three four-week plans (Burn, Strength, Everyday Fit), yours first, and all six workouts.
@@ -70,7 +71,7 @@ logo, trainer, face or artwork from the reference is used.
   streak and hearts; an info button explains the rule), this month's calendar (done, workout day,
   missed), stats for All time, 30 days or 7 days as four badge tiles (workouts, minutes, active days,
   calories), and the history with swipe to delete. An empty state when there is nothing yet.
-- **Settings**: name, partner, level, limitations, spoken cues and "Start moves on their own"; workout days, reminders and
+- **Settings**: name, partner, level, limitations, spoken cues and "Start moves on their own" (on by default); workout days, reminders and
   reminder time; Apple Health; theme; subscription (status, See Rally Pro, Restore, Manage); Terms,
   Privacy, Rate, Contact and Version; delete workout history. In debug builds, Development has
   "Quick timers (5 s moves)", "Load sample data" and "Reset app".

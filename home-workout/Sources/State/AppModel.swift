@@ -44,7 +44,7 @@ final class AppModel {
     var reminderOn: Bool { didSet { defaults.set(reminderOn, forKey: Keys.reminderOn) } }
     var reminderMinutes: Int { didSet { defaults.set(reminderMinutes, forKey: Keys.reminderMinutes) } }
     var voiceCues: Bool { didSet { defaults.set(voiceCues, forKey: Keys.voiceCues) } }
-    /// Off: the player waits for Start before each move. On: rests roll into the next move.
+    /// On (the default): rests roll into the next move. Off: the player waits for Start before each move.
     var autoContinue: Bool { didSet { defaults.set(autoContinue, forKey: Keys.autoContinue) } }
     var healthOn: Bool { didSet { defaults.set(healthOn, forKey: Keys.healthOn) } }
     var planStart: Date { didSet { defaults.set(planStart, forKey: Keys.planStart) } }
@@ -76,7 +76,7 @@ final class AppModel {
         reminderOn = defaults.bool(forKey: Keys.reminderOn)
         reminderMinutes = defaults.object(forKey: Keys.reminderMinutes) as? Int ?? 18 * 60
         voiceCues = defaults.object(forKey: Keys.voiceCues) as? Bool ?? true
-        autoContinue = defaults.bool(forKey: Keys.autoContinue)
+        autoContinue = defaults.object(forKey: Keys.autoContinue) as? Bool ?? true
         healthOn = defaults.bool(forKey: Keys.healthOn)
         planStart = defaults.object(forKey: Keys.planStart) as? Date ?? Calendar.current.startOfDay(for: .now)
         appearance = Appearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
@@ -118,7 +118,7 @@ final class AppModel {
         reminderOn = false
         reminderMinutes = 18 * 60
         voiceCues = true
-        autoContinue = false
+        autoContinue = true
         healthOn = false
         planStart = Calendar.current.startOfDay(for: .now)
         entitled = false
