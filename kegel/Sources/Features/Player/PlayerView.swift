@@ -4,6 +4,7 @@ import UIKit
 /// The full-screen exercise player. Always dark, like a gym at night. The pulse closes for each
 /// squeeze and opens for each release, with a firm tap on squeeze and a soft one on release.
 struct PlayerView: View {
+    @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -28,7 +29,7 @@ struct PlayerView: View {
         .background(Theme.stage.ignoresSafeArea())
         .environment(\.colorScheme, .dark)
         .sensoryFeedback(trigger: engine.index) { _, _ in
-            guard let kind = engine.phase?.kind else { return nil }
+            guard model.haptics, let kind = engine.phase?.kind else { return nil }
             switch kind {
             case .squeeze, .work, .exhale: return .impact(weight: .heavy, intensity: 0.9)
             case .relax, .inhale: return .impact(weight: .light, intensity: 0.6)
@@ -78,7 +79,7 @@ struct PlayerView: View {
                 .animation(Motion.quick, value: phase.setName)
             }
             Spacer(minLength: 0)
-            upNext
+            SetStrip(sets: engine.routine.sets, index: engine.index)
             controls
         }
         .padding(.horizontal, Theme.Spacing.gutter)
@@ -117,45 +118,41 @@ struct PlayerView: View {
         .dynamicTypeSize(...Theme.denseTypeLimit)
     }
 
-    /// Always takes its line, so the controls never jump when it appears.
-    private var upNext: some View {
-        let next = engine.nextPhase
-        let shows = next.map { $0.setName != engine.phase?.setName || engine.phase?.kind == .ready } ?? false
-        return Label("Up next: \(next?.setName ?? "")", systemImage: "forward")
-            .font(Theme.Typeface.caption)
-            .foregroundStyle(Theme.faint)
-            .opacity(shows ? 1 : 0)
-            .accessibilityHidden(!shows)
-            .animation(Motion.quick, value: shows)
-    }
-
     private var controls: some View {
-        HStack(spacing: Theme.Spacing.xl) {
+        HStack(spacing: 0) {
+            sideButton(model.haptics ? "iphone.radiowaves.left.and.right" : "iphone.slash",
+                       label: model.haptics ? "Vibration on" : "Vibration off") {
+                model.haptics.toggle()
+            }
             Spacer()
             Button(action: engine.togglePause) {
                 Image(systemName: engine.isPaused ? "play.fill" : "pause.fill")
                     .font(Theme.Typeface.title2)
                     .foregroundStyle(Theme.onAccent)
-                    .frame(width: Theme.Size.ring * 0.8, height: Theme.Size.ring * 0.8)
+                    .frame(width: Theme.Size.ring * 0.62, height: Theme.Size.ring * 0.62)
                     .background(Theme.accent, in: .circle)
                     .contentTransition(.symbolEffect(.replace))
             }
             .buttonStyle(PressStyle())
             .accessibilityLabel(engine.isPaused ? "Resume" : "Pause")
-            Button(action: engine.skip) {
-                Image(systemName: "forward.end.fill")
-                    .font(Theme.Typeface.title3)
-                    .foregroundStyle(Theme.ink)
-                    .frame(width: Theme.Size.tapTarget + Theme.Spacing.xs, height: Theme.Size.tapTarget + Theme.Spacing.xs)
-                    .background(Theme.well, in: .circle)
-            }
-            .buttonStyle(PressStyle())
-            .accessibilityLabel("Skip")
             Spacer()
+            sideButton("forward.end.fill", label: "Skip", action: engine.skip)
         }
-        .overlay(alignment: .leading) {
-            Color.clear.frame(width: Theme.Size.tapTarget + Theme.Spacing.xs)
+        .padding(.horizontal, Theme.Spacing.lg)
+        .sensoryFeedback(.selection, trigger: model.haptics)
+    }
+
+    private func sideButton(_ symbol: String, label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(Theme.Typeface.title3)
+                .foregroundStyle(Theme.ink)
+                .frame(width: Theme.Size.tapTarget + Theme.Spacing.xs, height: Theme.Size.tapTarget + Theme.Spacing.xs)
+                .background(Theme.well, in: .circle)
+                .contentTransition(.symbolEffect(.replace))
         }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel(label)
     }
 
     private func setLine(_ phase: Phase) -> String {

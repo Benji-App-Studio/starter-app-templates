@@ -19,7 +19,6 @@ struct StepScaffold<Content: View>: View {
             .padding(.top, Theme.Spacing.md)
             .padding(.bottom, Theme.Spacing.xl)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom) {
             if let buttonTitle {
                 BottomBar {

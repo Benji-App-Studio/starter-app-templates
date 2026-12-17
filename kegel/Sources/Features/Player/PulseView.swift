@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The squeeze-and-relax guide: a glowing ember that closes in while you squeeze and opens as you
-/// let go, with a ring that runs round once per phase and the seconds left in the middle.
+/// let go, inside a ring of ticks that lights once round per phase, with the seconds left in the middle.
 struct PulseView: View {
     let phase: Phase
     let remaining: Int
@@ -27,13 +27,8 @@ struct PulseView: View {
 
     var body: some View {
         ZStack {
-            Circle()
-                .stroke(Theme.track, lineWidth: Theme.Stroke.ring)
-            TimelineView(.animation(minimumInterval: reduceMotion ? 1 : nil, paused: isPaused)) { context in
-                Circle()
-                    .trim(from: 0, to: progress(context.date))
-                    .stroke(tint, style: StrokeStyle(lineWidth: Theme.Stroke.ring, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
+            TimelineView(.animation(minimumInterval: reduceMotion ? 1 : 1.0 / 20, paused: isPaused)) { context in
+                TickRing(progress: progress(context.date), tint: tint)
             }
             Circle()
                 .fill(RadialGradient(colors: [tint.opacity(0.95), tint.opacity(0.35)],

@@ -39,5 +39,10 @@ struct ArticleView: View {
         }
         .background(Theme.background)
         .toolbarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                BookmarkButton(articleID: article.id)
+            }
+        }
     }
 }
