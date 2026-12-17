@@ -34,8 +34,8 @@ struct OfferView: View {
                         .accessibilityIdentifier("paywall-close")
                 }
                 HStack(alignment: .center, spacing: Theme.Spacing.md) {
-                    Text(PaywallConfig.offerTitle)
-                        .font(Theme.Typeface.title)
+                    Text("\(PaywallConfig.offerLead)\(Text(PaywallConfig.offerAccent).foregroundStyle(Theme.accent))\(PaywallConfig.offerTail)")
+                        .font(Theme.Typeface.hero)
                         .foregroundStyle(Theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
@@ -54,7 +54,7 @@ struct OfferView: View {
                         }
                     }
                 }
-                VStack(spacing: Theme.Spacing.sm) {
+                VStack(spacing: Theme.Spacing.lg) {
                     ForEach(visiblePlans) { plan in
                         PlanRow(plan: plan, isSelected: selected == plan.id, savings: savings(for: plan)) {
                             selected = plan.id
@@ -72,12 +72,13 @@ struct OfferView: View {
                     }
                 }
                 .motion(Motion.quick, value: showsAllPlans)
+                security
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.xl)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .background(Theme.background)
+        .pageBackground()
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: Theme.Spacing.xs) {
                 if let selectedPlan {
@@ -100,7 +101,7 @@ struct OfferView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.sm)
             .dynamicTypeSize(...Theme.denseTypeLimit)
-            .background(Theme.background)
+            .bottomBarBackground()
         }
         .noticeAlert($notice)
         .alert("You're all set", isPresented: $showsSuccess) {
@@ -108,6 +109,22 @@ struct OfferView: View {
         } message: {
             Text("Every game and self-check is unlocked. Enjoy Brightwit Pro.")
         }
+    }
+
+    /// "Secured with the App Store": the reassurance card under the plans, as in the reference.
+    private var security: some View {
+        Label {
+            Text(PaywallConfig.security)
+                .font(Theme.Typeface.caption.weight(.semibold))
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "checkmark.shield.fill")
+                .foregroundStyle(Theme.success)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(Theme.Spacing.md)
+        .background(Theme.surface.opacity(0.6), in: .rect(cornerRadius: Theme.Radius.row))
     }
 
     /// Yearly against paying weekly for a year, rounded down, so the claim is never larger than

@@ -22,7 +22,7 @@ struct TestRunView: View {
 
     var body: some View {
         ZStack {
-            Theme.background.ignoresSafeArea()
+            PageBackground()
             switch stage {
             case .questions:
                 questions

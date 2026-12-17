@@ -18,7 +18,7 @@ struct TestHistoryRow: View {
                 Text(result.test?.title ?? "Self-check")
                     .font(Theme.Typeface.callout.weight(.semibold))
                     .foregroundStyle(Theme.ink)
-                Text("\(result.test?.band(for: result.score).title ?? "") · \(result.takenAt.formatted(.relative(presentation: .named)))")
+                Text("\(result.test?.band(for: result.score).title ?? ""), \(result.takenAt.formatted(.relative(presentation: .named)))")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
             }

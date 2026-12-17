@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// One plan on the offer page: a check, the name and billing line, a badge, and the price.
+/// One plan on the offer page: a check, the name and billing line, the price, and a badge sitting
+/// on the card's top edge.
 struct PlanRow: View {
     let plan: Plan
     let isSelected: Bool
@@ -15,30 +16,15 @@ struct PlanRow: View {
             : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
     }
 
-    private var titleLayout: AnyLayout {
-        typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
-            : AnyLayout(HStackLayout(spacing: Theme.Spacing.xs))
-    }
 
     var body: some View {
         Button(action: action) {
             rowLayout {
                 CheckMark(isOn: isSelected)
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    titleLayout {
-                        Text(plan.title)
-                            .font(Theme.Typeface.headline)
-                            .foregroundStyle(Theme.ink)
-                        if let badge = plan.badge {
-                            Text(badge)
-                                .font(Theme.Typeface.badge)
-                                .foregroundStyle(plan.hasTrial ? Theme.onAccent : Theme.onGold)
-                                .padding(.horizontal, Theme.Spacing.xs)
-                                .padding(.vertical, 2)
-                                .background(plan.hasTrial ? Theme.accent : Theme.gold, in: .capsule)
-                        }
-                    }
+                    Text(plan.title)
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(Theme.ink)
                     Text(plan.billingLine)
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
@@ -68,6 +54,18 @@ struct PlanRow: View {
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.Radius.row)
                     .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: Theme.Stroke.selected)
+            }
+            .overlay(alignment: .topTrailing) {
+                if let badge = plan.badge {
+                    Text(badge)
+                        .font(Theme.Typeface.badge)
+                        .foregroundStyle(plan.hasTrial ? Theme.onAccent : Theme.onGold)
+                        .padding(.horizontal, Theme.Spacing.sm)
+                        .padding(.vertical, Theme.Spacing.xxs)
+                        .background(plan.hasTrial ? Theme.accent : Theme.gold, in: .capsule)
+                        .alignmentGuide(.top) { $0[VerticalAlignment.center] }
+                        .padding(.trailing, Theme.Spacing.md)
+                }
             }
             .contentShape(.rect(cornerRadius: Theme.Radius.row))
             .motion(Motion.quick, value: isSelected)

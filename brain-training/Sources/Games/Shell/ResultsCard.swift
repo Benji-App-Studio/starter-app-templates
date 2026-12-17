@@ -44,9 +44,10 @@ struct ResultsCard: View {
             .card(padding: Theme.Spacing.lg)
             HStack(spacing: Theme.Spacing.sm) {
                 stat("Correct", value: runner.correct.formatted(), color: Theme.success)
-                stat("Accuracy", value: runner.accuracy.formatted(.percent.precision(.fractionLength(0))), color: Theme.ink)
+                accuracyRing
                 stat("Incorrect", value: runner.incorrect.formatted(), color: Theme.danger)
             }
+            .fixedSize(horizontal: false, vertical: true)
             RatingFaces(rating: $rating)
             VStack(spacing: Theme.Spacing.xs) {
                 PrimaryButton(title: doneTitle, action: onDone)
@@ -64,6 +65,36 @@ struct ResultsCard: View {
         return step.isLast ? "Finish workout" : "Next game (\(step.index + 2) of \(step.total))"
     }
 
+    /// Accuracy drawn as a small ring between the correct and incorrect counts.
+    private var accuracyRing: some View {
+        VStack(spacing: Theme.Spacing.xxs) {
+            ZStack {
+                Circle()
+                    .stroke(Theme.track, lineWidth: Theme.Stroke.gauge / 2)
+                Circle()
+                    .trim(from: 0, to: runner.accuracy)
+                    .stroke(Theme.success, style: StrokeStyle(lineWidth: Theme.Stroke.gauge / 2, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                Text(runner.accuracy.formatted(.percent.precision(.fractionLength(0))))
+                    .font(Theme.Typeface.badge)
+                    .monospacedDigit()
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(Theme.Spacing.xxs)
+            }
+            .frame(width: Theme.Size.thumb, height: Theme.Size.thumb)
+            .dynamicTypeSize(...Theme.denseTypeLimit)
+            Text("Accuracy")
+                .font(Theme.Typeface.small)
+                .foregroundStyle(Theme.muted)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.vertical, Theme.Spacing.sm)
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
+        .accessibilityElement(children: .combine)
+    }
+
     private func stat(_ title: String, value: String, color: Color) -> some View {
         VStack(spacing: Theme.Spacing.xxs) {
             Text(value)
@@ -76,7 +107,7 @@ struct ResultsCard: View {
                 .font(Theme.Typeface.small)
                 .foregroundStyle(Theme.muted)
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.vertical, Theme.Spacing.md)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
         .accessibilityElement(children: .combine)

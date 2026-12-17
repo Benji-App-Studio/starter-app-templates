@@ -12,12 +12,18 @@ enum OnboardingConfig {
     static let dailyGoalID = "dailyGoal"
     static let discoveryID = "discovery"
 
-    static let welcomeTitle = "Welcome to Brightwit, your brain training app"
-    static let welcomeFacts: [Benefit] = [
-        Benefit(symbol: "gamecontroller.fill", text: "6 brain games"),
-        Benefit(symbol: "list.clipboard.fill", text: "4 self-checks"),
-        Benefit(symbol: "figure.run", text: "Daily workouts"),
+    /// "Welcome to Brightwit, your brain training app", with the name in the accent.
+    static let welcomeLead = "Welcome to "
+    static let welcomeAccent = "Brightwit"
+    static let welcomeTail = ", your brain training app"
+    static let welcomeFacts: [WelcomeFact] = [
+        WelcomeFact(value: "6", label: "brain games"),
+        WelcomeFact(value: "4", label: "self-checks"),
+        WelcomeFact(value: "3 to 5", label: "games a day"),
     ]
+    /// Under the title of every single-choice and multi-choice question.
+    static let singleHint = "Pick one"
+    static let multiHint = "Pick all that apply"
 
     static let steps: [OnboardingStep] = [
         OnboardingStep(id: goalID, kind: .single, title: "What is your main goal?", options: [
@@ -27,7 +33,7 @@ enum OnboardingConfig {
             OnboardingOption(id: "other", title: "Something else", symbol: "ellipsis"),
         ]),
         OnboardingStep(id: uncoverID, kind: .multi, title: "What would you like to uncover about yourself?",
-                       subtitle: "Pick any. We'll suggest a self-check.", options: [
+                       subtitle: "Pick all that apply. We'll suggest a self-check.", options: [
             OnboardingOption(id: "reasoning", title: "How I reason", symbol: "brain.head.profile"),
             OnboardingOption(id: "focus", title: "How steady my focus is", symbol: "scope"),
             OnboardingOption(id: "memory", title: "How my memory holds up", symbol: "square.stack.3d.up"),
@@ -54,9 +60,9 @@ enum OnboardingConfig {
         ]),
         OnboardingStep(id: dailyGoalID, kind: .single, title: "Set your daily goal",
                        subtitle: "You can change it any time.", options: [
-            OnboardingOption(id: "5", title: "5 min a day", subtitle: "Regular · 3 games", symbol: "tortoise.fill"),
-            OnboardingOption(id: "10", title: "10 min a day", subtitle: "Focused · 4 games", symbol: "hare.fill"),
-            OnboardingOption(id: "20", title: "20 min a day", subtitle: "Intensive · 5 games", symbol: "flame.fill"),
+            OnboardingOption(id: "5", title: "5 min a day", subtitle: "Regular, 3 games", symbol: "tortoise.fill"),
+            OnboardingOption(id: "10", title: "10 min a day", subtitle: "Focused, 4 games", symbol: "hare.fill"),
+            OnboardingOption(id: "20", title: "20 min a day", subtitle: "Intensive, 5 games", symbol: "flame.fill"),
         ]),
         OnboardingStep(id: discoveryID, kind: .single, title: "How did you discover Brightwit?", options: [
             OnboardingOption(id: "social", title: "Facebook or Instagram", symbol: nil),

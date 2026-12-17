@@ -70,7 +70,7 @@ struct BrainView: View {
                 }
                 .padding(Theme.Spacing.gutter)
             }
-            .background(Theme.background)
+            .pageBackground()
             .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: String.self) { _ in

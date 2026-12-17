@@ -4,11 +4,18 @@ import Foundation
 /// page, then the offer with a weekly free trial and other plans one tap away. Soft: the X opens
 /// the app.
 enum PaywallConfig {
-    static let introTitle = "Want to unlock your brain's full potential?"
-    static let introHighlight = "Try Pro for free!"
-    static let reminderTitle = "We'll remind you 1 day before your free trial ends"
+    /// "Want to unlock your brain's full potential? Try Pro for free!", the middle in the accent.
+    static let introLead = "Want to unlock your "
+    static let introAccent = "brain's full potential"
+    static let introTail = "? Try Pro for free!"
+    /// "We'll remind you 1 day before your free trial ends", the middle in the accent.
+    static let reminderLead = "We'll "
+    static let reminderAccent = "remind you 1 day"
+    static let reminderTail = " before your free trial ends"
     static let reminderSubtitle = "No surprises. Cancel any time in your App Store settings."
-    static let offerTitle = "Unlock every game and self-check"
+    static let offerLead = "Unlock "
+    static let offerAccent = "every game"
+    static let offerTail = " and self-check"
     static let benefits: [Benefit] = [
         Benefit(symbol: "gamecontroller.fill", text: "All six games, every level"),
         Benefit(symbol: "list.clipboard.fill", text: "Every self-check and report"),

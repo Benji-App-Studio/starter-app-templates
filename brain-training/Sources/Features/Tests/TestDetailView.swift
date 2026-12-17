@@ -21,7 +21,7 @@ struct TestDetailView: View {
                         Text(test.title)
                             .font(Theme.Typeface.title)
                             .foregroundStyle(Theme.ink)
-                        Text("\(test.questions.count) questions · \(test.minutes) min")
+                        Text("\(test.questions.count) questions, \(test.minutes) min")
                             .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.muted)
                     }
@@ -53,7 +53,7 @@ struct TestDetailView: View {
             }
             .padding(Theme.Spacing.gutter)
         }
-        .background(Theme.background)
+        .pageBackground()
         .navigationTitle(test.title)
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -69,7 +69,7 @@ struct TestDetailView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.sm)
             .dynamicTypeSize(...Theme.denseTypeLimit)
-            .background(Theme.background)
+            .bottomBarBackground()
         }
         .fullScreenCover(isPresented: $isRunning) {
             TestRunView(test: test) { isRunning = false }

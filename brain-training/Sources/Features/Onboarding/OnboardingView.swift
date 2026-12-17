@@ -11,7 +11,7 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            Theme.background.ignoresSafeArea()
+            PageBackground()
             if index == 0 {
                 WelcomeStep { index = 1 }
                     .transition(Motion.stepTransition(reduceMotion: reduceMotion))

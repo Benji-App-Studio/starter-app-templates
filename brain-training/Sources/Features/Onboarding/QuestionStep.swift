@@ -11,7 +11,7 @@ struct QuestionStep: View {
     @State private var advancing = false
 
     var body: some View {
-        StepScaffold(title: step.title, subtitle: step.subtitle, hasFooter: step.kind != .single) {
+        StepScaffold(title: step.title, subtitle: subtitle, centered: true, hasFooter: step.kind != .single) {
             switch step.kind {
             case .single, .multi:
                 VStack(spacing: Theme.Spacing.xs) {
@@ -29,7 +29,7 @@ struct QuestionStep: View {
                 }
                 .pickerStyle(.wheel)
                 .frame(maxWidth: .infinity)
-                .card()
+                .padding(.top, Theme.Spacing.section)
                 .accessibilityIdentifier("age-wheel")
             }
         } footer: {
@@ -44,6 +44,16 @@ struct QuestionStep: View {
         .onAppear {
             if step.kind == .wheel, let saved = model.answer(step.id) { wheel = saved }
             advancing = false
+        }
+    }
+
+    /// The step's own line, or the reference's "pick one / pick all" hint.
+    private var subtitle: String? {
+        if let own = step.subtitle { return own }
+        switch step.kind {
+        case .single: return OnboardingConfig.singleHint
+        case .multi: return OnboardingConfig.multiHint
+        case .wheel: return nil
         }
     }
 

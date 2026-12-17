@@ -69,8 +69,8 @@ struct TestRow: View {
 
     private var caption: String {
         if let lastResult {
-            return "Last: \(lastResult.score) of \(lastResult.maxScore) · \(lastResult.takenAt.formatted(.relative(presentation: .named)))"
+            return "Last: \(lastResult.score) of \(lastResult.maxScore), \(lastResult.takenAt.formatted(.relative(presentation: .named)))"
         }
-        return "\(test.questions.count) questions · \(test.minutes) min"
+        return "\(test.questions.count) questions, \(test.minutes) min"
     }
 }

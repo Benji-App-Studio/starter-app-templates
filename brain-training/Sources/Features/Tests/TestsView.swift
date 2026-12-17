@@ -42,7 +42,7 @@ struct TestsView: View {
                 }
                 .padding(Theme.Spacing.gutter)
             }
-            .background(Theme.background)
+            .pageBackground()
             .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: String.self) { id in
@@ -71,7 +71,7 @@ struct TestsView: View {
                     Text(test.title)
                         .font(Theme.Typeface.title2)
                         .foregroundStyle(Theme.ink)
-                    Text("\(test.questions.count) questions · \(test.minutes) min")
+                    Text("\(test.questions.count) questions, \(test.minutes) min")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
                 }

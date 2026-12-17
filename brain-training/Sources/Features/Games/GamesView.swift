@@ -56,7 +56,7 @@ struct GamesView: View {
                 }
                 .padding(.vertical, Theme.Spacing.md)
             }
-            .background(Theme.background)
+            .pageBackground()
             .statusBarScrim()
             .navigationDestination(for: GameKind.self) { game in
                 GameDetailView(game: game)

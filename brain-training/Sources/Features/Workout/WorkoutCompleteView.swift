@@ -46,13 +46,13 @@ struct WorkoutCompleteView: View {
             }
             .padding(Theme.Spacing.gutter)
         }
-        .background(Theme.background)
+        .pageBackground()
         .safeAreaInset(edge: .bottom, spacing: 0) {
             PrimaryButton(title: "Done", action: onDone)
                 .accessibilityIdentifier("workout-done")
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.sm)
-                .background(Theme.background)
+                .bottomBarBackground()
         }
         .overlay { ConfettiView() }
         .overlay(alignment: .top) { AchievementToastHost() }

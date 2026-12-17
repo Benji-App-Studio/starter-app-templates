@@ -27,6 +27,10 @@ enum Theme {
     static let onTile = Color(light: 0x1E1B2E, dark: 0x1E1B2E)
 
     static let background = Color(light: 0xFFF7EC, dark: 0x12142B)
+    /// The warm haze at the top of every page, behind the stars.
+    static let glow = Color(light: 0xFFE3C7, dark: 0x2A2552)
+    /// The darker under-layer of the chunky primary button, so it reads like a toy key.
+    static let accentDeep = Color(light: 0xD9561A, dark: 0xC9622E)
     static let surface = Color(light: 0xFFFFFF, dark: 0x1D2042)
     /// Fields, chips, the inside of cards.
     static let well = Color(light: 0xF6EDE0, dark: 0x272B55)
@@ -74,6 +78,8 @@ enum Theme {
 
     enum Size {
         static let primaryButton: CGFloat = 56
+        /// How far the primary button's under-layer shows below it; a press closes the gap.
+        static let buttonDepth: CGFloat = 4
         static let tapTarget: CGFloat = 44
         static let optionHeight: CGFloat = 60
         static let icon: CGFloat = 24
@@ -99,6 +105,10 @@ enum Theme {
     /// SF Rounded throughout, so the app ships no font files. Every style scales with Dynamic Type.
     enum Typeface {
         static let display = Font.system(.largeTitle, design: .rounded).weight(.heavy)
+        /// Onboarding, paywall and end-of-round headlines, with one phrase in the accent.
+        static let hero = Font.system(.title, design: .rounded).weight(.heavy)
+        /// The label on the chunky primary button.
+        static let button = Font.system(.headline, design: .rounded).weight(.heavy)
         static let title = Font.system(.title, design: .rounded).weight(.bold)
         static let title2 = Font.system(.title2, design: .rounded).weight(.bold)
         static let title3 = Font.system(.title3, design: .rounded).weight(.semibold)

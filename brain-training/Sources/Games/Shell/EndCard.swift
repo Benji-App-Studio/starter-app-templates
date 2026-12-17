@@ -9,11 +9,13 @@ struct EndCard: View {
 
     @State private var drawn = false
 
-    private var title: String {
+    /// Why the round ended, with the key word in the accent, as in "Target **reached**!".
+    private var title: (lead: String, accent: String, tail: String) {
+        if runner.reachedTarget { return ("Target ", "reached", "!") }
         if runner.game.lives != nil {
-            return runner.lives == 0 ? "Out of hearts" : "Every level cleared!"
+            return runner.lives == 0 ? ("Out of ", "hearts", "") : ("Every level ", "cleared", "!")
         }
-        return "Time's up!"
+        return ("Time's ", "up", "!")
     }
 
     private var fraction: Double {
@@ -23,10 +25,7 @@ struct EndCard: View {
     var body: some View {
         ZStack {
             VStack(spacing: Theme.Spacing.lg) {
-                Text(title)
-                    .font(Theme.Typeface.title)
-                    .foregroundStyle(Theme.ink)
-                    .accessibilityAddTraits(.isHeader)
+                AccentHeadline(lead: title.lead, accent: title.accent, tail: title.tail)
                 Mascot(pose: runner.reachedTarget || isNewBest ? .cheer : .think, size: Theme.Size.smallArt)
                 ZStack {
                     Circle()
@@ -56,10 +55,6 @@ struct EndCard: View {
                         .padding(.horizontal, Theme.Spacing.md)
                         .padding(.vertical, Theme.Spacing.xs)
                         .background(Theme.gold, in: .capsule)
-                } else if runner.reachedTarget {
-                    Label("Target reached", systemImage: "checkmark.seal.fill")
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.success)
                 }
                 PrimaryButton(title: "See results", action: onContinue)
                     .accessibilityIdentifier("end-continue")

@@ -20,18 +20,14 @@ struct PaywallIntroPage: View {
             }
             Spacer(minLength: 0)
             Mascot(pose: .trophy, size: Theme.Size.heroArt)
+                .background {
+                    Circle()
+                        .fill(Theme.gold.opacity(0.2))
+                        .blur(radius: 44)
+                }
                 .modifier(BreathingEffect())
-            VStack(spacing: Theme.Spacing.sm) {
-                Text(PaywallConfig.introTitle)
-                    .font(Theme.Typeface.title)
-                    .foregroundStyle(Theme.ink)
-                    .accessibilityAddTraits(.isHeader)
-                Text(PaywallConfig.introHighlight)
-                    .font(Theme.Typeface.title)
-                    .foregroundStyle(Theme.accent)
-            }
-            .multilineTextAlignment(.center)
-            .fixedSize(horizontal: false, vertical: true)
+            AccentHeadline(lead: PaywallConfig.introLead, accent: PaywallConfig.introAccent,
+                           tail: PaywallConfig.introTail)
             Spacer(minLength: 0)
             PrimaryButton(title: "Continue", action: onContinue)
                 .accessibilityIdentifier("paywall-continue")

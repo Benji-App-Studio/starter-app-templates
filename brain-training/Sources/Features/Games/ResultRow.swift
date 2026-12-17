@@ -31,7 +31,7 @@ struct ResultRow: View {
 
     private var detail: String {
         let accuracy = result.accuracy.formatted(.percent.precision(.fractionLength(0)))
-        let prefix = showsGame ? result.playedAt.formatted(.relative(presentation: .named)) + " · " : ""
-        return prefix + "\(result.correct) right · \(accuracy) · level \(result.level)"
+        let prefix = showsGame ? result.playedAt.formatted(.relative(presentation: .named)) + ", " : ""
+        return prefix + "\(result.correct) right, \(accuracy), level \(result.level)"
     }
 }

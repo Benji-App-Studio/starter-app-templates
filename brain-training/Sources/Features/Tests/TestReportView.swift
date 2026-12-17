@@ -85,7 +85,7 @@ struct TestReportView: View {
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.sm)
                 .dynamicTypeSize(...Theme.denseTypeLimit)
-                .background(Theme.background)
+                .bottomBarBackground()
         }
         .onAppear { drawn = true }
         .motion(Motion.draw, value: drawn)

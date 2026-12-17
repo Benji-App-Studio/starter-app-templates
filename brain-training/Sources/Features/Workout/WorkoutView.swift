@@ -40,7 +40,7 @@ struct WorkoutView: View {
                             .font(Theme.Typeface.display)
                             .foregroundStyle(Theme.ink)
                             .accessibilityAddTraits(.isHeader)
-                        Text("\(games.count) games · about \(games.count * 2) minutes")
+                        Text("\(games.count) games, about \(games.count * 2) minutes")
                             .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.muted)
                     }
@@ -67,7 +67,7 @@ struct WorkoutView: View {
                 }
                 .padding(Theme.Spacing.gutter)
             }
-            .background(Theme.background)
+            .pageBackground()
             .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -79,7 +79,7 @@ struct WorkoutView: View {
                     .padding(.horizontal, Theme.Spacing.gutter)
                     .padding(.vertical, Theme.Spacing.sm)
                     .dynamicTypeSize(...Theme.denseTypeLimit)
-                    .background(Theme.background)
+                    .bottomBarBackground()
                 }
             }
             .fullScreenCover(item: $session) { launch in
