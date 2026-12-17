@@ -14,7 +14,7 @@ struct QuestionStep: View {
             VStack(spacing: Theme.Spacing.sm) {
                 ForEach(question.options) { option in
                     ChoiceRow(option: option, isSelected: selection.contains(option.id),
-                              showsCheck: question.allowsMultiple) { onPick(option) }
+                              showsCheck: true, isRadio: !question.allowsMultiple) { onPick(option) }
                 }
             }
             if let note = question.note {
