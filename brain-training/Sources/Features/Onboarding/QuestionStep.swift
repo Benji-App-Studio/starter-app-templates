@@ -22,15 +22,18 @@ struct QuestionStep: View {
                     }
                 }
             case .wheel:
-                Picker(step.title, selection: $wheel) {
-                    ForEach(step.options) { option in
-                        Text(option.title).tag(option.id)
+                VStack(spacing: Theme.Spacing.lg) {
+                    Mascot(pose: .think, size: Theme.Size.stepArt)
+                        .padding(.top, Theme.Spacing.lg)
+                    Picker(step.title, selection: $wheel) {
+                        ForEach(step.options) { option in
+                            Text(option.title).tag(option.id)
+                        }
                     }
+                    .pickerStyle(.wheel)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityIdentifier("age-wheel")
                 }
-                .pickerStyle(.wheel)
-                .frame(maxWidth: .infinity)
-                .padding(.top, Theme.Spacing.section)
-                .accessibilityIdentifier("age-wheel")
             }
         } footer: {
             if step.kind != .single {
@@ -53,7 +56,7 @@ struct QuestionStep: View {
         switch step.kind {
         case .single: return OnboardingConfig.singleHint
         case .multi: return OnboardingConfig.multiHint
-        case .wheel: return nil
+        case .wheel: return OnboardingConfig.wheelHint
         }
     }
 

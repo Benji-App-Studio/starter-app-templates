@@ -4,10 +4,19 @@ import SwiftUI
 struct PaywallIntroPage: View {
     let onContinue: () -> Void
     let onClose: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         FillingScroll {
             content
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            PrimaryButton(title: "Continue", action: onContinue)
+                .accessibilityIdentifier("paywall-continue")
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.sm)
+                .dynamicTypeSize(...Theme.denseTypeLimit)
+                .bottomBarBackground()
         }
     }
 
@@ -19,7 +28,7 @@ struct PaywallIntroPage: View {
                     .accessibilityIdentifier("paywall-close")
             }
             Spacer(minLength: 0)
-            Mascot(pose: .trophy, size: Theme.Size.heroArt)
+            Mascot(pose: .trophy, size: typeSize.isAccessibilitySize ? Theme.Size.compactArt : Theme.Size.heroArt)
                 .background {
                     Circle()
                         .fill(Theme.gold.opacity(0.2))
@@ -29,11 +38,8 @@ struct PaywallIntroPage: View {
             AccentHeadline(lead: PaywallConfig.introLead, accent: PaywallConfig.introAccent,
                            tail: PaywallConfig.introTail)
             Spacer(minLength: 0)
-            PrimaryButton(title: "Continue", action: onContinue)
-                .accessibilityIdentifier("paywall-continue")
-                .dynamicTypeSize(...Theme.denseTypeLimit)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.bottom, Theme.Spacing.sm)
+        .padding(.bottom, Theme.Spacing.lg)
     }
 }

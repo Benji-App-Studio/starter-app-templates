@@ -16,6 +16,7 @@ struct OptionRow: View {
                         .font(.body.weight(.semibold))
                         .foregroundStyle(isSelected ? Theme.onAccent : Theme.accent)
                         .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                        .dynamicTypeSize(...Theme.denseTypeLimit)
                         .background(isSelected ? Theme.onAccent.opacity(0.12) : Theme.accentSoft,
                                     in: .rect(cornerRadius: Theme.Radius.small))
                 }

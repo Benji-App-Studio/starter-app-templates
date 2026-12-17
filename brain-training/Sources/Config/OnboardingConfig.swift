@@ -24,6 +24,7 @@ enum OnboardingConfig {
     /// Under the title of every single-choice and multi-choice question.
     static let singleHint = "Pick one"
     static let multiHint = "Pick all that apply"
+    static let wheelHint = "Scroll to your range"
 
     static let steps: [OnboardingStep] = [
         OnboardingStep(id: goalID, kind: .single, title: "What is your main goal?", options: [

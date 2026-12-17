@@ -4,6 +4,8 @@ import SwiftUI
 struct TargetCard: View {
     let target: Int
     let onStart: () -> Void
+    /// The trophy grows with the score beside it.
+    @ScaledMetric(relativeTo: .largeTitle) private var trophySize: CGFloat = 48
 
     var body: some View {
         VStack(spacing: Theme.Spacing.lg) {
@@ -16,7 +18,7 @@ struct TargetCard: View {
                     Image(decorative: "trophy")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: Theme.Size.iconWell + Theme.Spacing.xs, height: Theme.Size.iconWell + Theme.Spacing.xs)
+                        .frame(width: trophySize, height: trophySize)
                     Text(target, format: .number)
                         .font(Theme.Typeface.score)
                         .monospacedDigit()

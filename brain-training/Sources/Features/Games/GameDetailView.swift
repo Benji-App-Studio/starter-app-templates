@@ -53,6 +53,7 @@ struct GameDetailView: View {
                                     .font(Theme.Typeface.badge)
                                     .foregroundStyle(.white)
                                     .frame(width: Theme.Size.icon, height: Theme.Size.icon)
+                                    .dynamicTypeSize(...Theme.denseTypeLimit)
                                     .background(game.category.tile, in: .circle)
                                 Text(line)
                                     .font(Theme.Typeface.callout)
@@ -227,6 +228,7 @@ struct GameDetailView: View {
                 .font(.body.weight(.semibold))
                 .foregroundStyle(game.category.color)
                 .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                .dynamicTypeSize(...Theme.denseTypeLimit)
                 .background(game.category.soft, in: .rect(cornerRadius: Theme.Radius.small))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {

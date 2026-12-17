@@ -14,6 +14,8 @@ struct OfferView: View {
     @State private var showsAllPlans = false
     @State private var notice: Notice?
     @State private var showsSuccess = false
+    @ScaledMetric(relativeTo: .callout) private var iconWidth: CGFloat = 26
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var plans: [Plan] {
         store.plans.isEmpty ? PaywallConfig.plans.map(Plan.placeholder(for:)) : store.plans
@@ -35,12 +37,15 @@ struct OfferView: View {
                 }
                 HStack(alignment: .center, spacing: Theme.Spacing.md) {
                     Text("\(PaywallConfig.offerLead)\(Text(PaywallConfig.offerAccent).foregroundStyle(Theme.accent))\(PaywallConfig.offerTail)")
-                        .font(Theme.Typeface.hero)
+                        .font(Theme.Typeface.title.weight(.heavy))
                         .foregroundStyle(Theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
                     Spacer(minLength: 0)
-                    Mascot(pose: .trophy, size: Theme.Size.smallArt)
+                    // At accessibility sizes the headline needs the whole width.
+                    if !typeSize.isAccessibilitySize {
+                        Mascot(pose: .trophy, size: Theme.Size.smallArt)
+                    }
                 }
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     ForEach(PaywallConfig.benefits, id: \.text) { benefit in
@@ -51,6 +56,7 @@ struct OfferView: View {
                         } icon: {
                             Image(systemName: benefit.symbol)
                                 .foregroundStyle(Theme.accent)
+                                .frame(width: iconWidth)
                         }
                     }
                 }
@@ -73,6 +79,9 @@ struct OfferView: View {
                 }
                 .motion(Motion.quick, value: showsAllPlans)
                 security
+                if typeSize.isAccessibilitySize {
+                    legal
+                }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.xl)
@@ -92,11 +101,9 @@ struct OfferView: View {
                     purchase()
                 }
                 .accessibilityIdentifier("paywall-purchase")
-                Text(PaywallConfig.footnote)
-                    .font(Theme.Typeface.small)
-                    .foregroundStyle(Theme.muted)
-                    .multilineTextAlignment(.center)
-                PaywallLinks(notice: $notice)
+                if !typeSize.isAccessibilitySize {
+                    legal
+                }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.sm)
@@ -109,6 +116,21 @@ struct OfferView: View {
         } message: {
             Text("Every game and self-check is unlocked. Enjoy Brightwit Pro.")
         }
+    }
+
+    /// The renewal footnote and Restore, Terms and Privacy. Pinned under the button normally; at
+    /// accessibility sizes it moves into the scroll so the pinned bar stays short.
+    private var legal: some View {
+        VStack(spacing: Theme.Spacing.xs) {
+            Text(PaywallConfig.footnote)
+                .font(Theme.Typeface.small)
+                .foregroundStyle(Theme.muted)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            PaywallLinks(notice: $notice)
+        }
+        .frame(maxWidth: .infinity)
+        .dynamicTypeSize(...Theme.denseTypeLimit)
     }
 
     /// "Secured with the App Store": the reassurance card under the plans, as in the reference.

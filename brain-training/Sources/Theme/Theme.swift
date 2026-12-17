@@ -88,6 +88,8 @@ enum Theme {
         static let progressBar: CGFloat = 8
         static let heroArt: CGFloat = 220
         static let stepArt: CGFloat = 180
+        /// Hero art at accessibility text sizes, so the words get the room.
+        static let compactArt: CGFloat = 120
         static let smallArt: CGFloat = 96
         static let tileArt: CGFloat = 88
         static let thumb: CGFloat = 56

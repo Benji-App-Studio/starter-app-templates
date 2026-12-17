@@ -11,12 +11,20 @@ struct WelcomeStep: View {
         FillingScroll {
             content
         }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            PrimaryButton(title: "Let's start", action: onStart)
+                .accessibilityIdentifier("onboarding-start")
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.sm)
+                .dynamicTypeSize(...Theme.denseTypeLimit)
+                .bottomBarBackground()
+        }
     }
 
     private var content: some View {
         VStack(spacing: Theme.Spacing.xl) {
             Spacer(minLength: 0)
-            Mascot(pose: .wave, size: Theme.Size.stepArt)
+            Mascot(pose: .wave, size: typeSize.isAccessibilitySize ? Theme.Size.compactArt : Theme.Size.heroArt)
                 .background {
                     Circle()
                         .fill(Theme.accent.opacity(0.18))
@@ -32,12 +40,9 @@ struct WelcomeStep: View {
             Spacer(minLength: 0)
             AccentHeadline(lead: OnboardingConfig.welcomeLead, accent: OnboardingConfig.welcomeAccent,
                            tail: OnboardingConfig.welcomeTail)
-            PrimaryButton(title: "Let's start", action: onStart)
-                .accessibilityIdentifier("onboarding-start")
-                .dynamicTypeSize(...Theme.denseTypeLimit)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.bottom, Theme.Spacing.sm)
+        .padding(.bottom, Theme.Spacing.lg)
     }
 
     /// A laurel either side of a big value and its label, like an award. At accessibility sizes the
@@ -47,6 +52,7 @@ struct WelcomeStep: View {
             if !typeSize.isAccessibilitySize {
                 Image(systemName: "laurel.leading")
                     .font(.system(size: laurelSize, weight: .semibold))
+                    .accessibilityHidden(true)
             }
             VStack(spacing: 0) {
                 Text(fact.value)
@@ -61,6 +67,7 @@ struct WelcomeStep: View {
             if !typeSize.isAccessibilitySize {
                 Image(systemName: "laurel.trailing")
                     .font(.system(size: laurelSize, weight: .semibold))
+                    .accessibilityHidden(true)
             }
         }
         .foregroundStyle(Theme.gold)

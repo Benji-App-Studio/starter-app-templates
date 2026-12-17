@@ -63,6 +63,7 @@ struct PlanRow: View {
                         .padding(.horizontal, Theme.Spacing.sm)
                         .padding(.vertical, Theme.Spacing.xxs)
                         .background(plan.hasTrial ? Theme.accent : Theme.gold, in: .capsule)
+                        .dynamicTypeSize(...Theme.denseTypeLimit)
                         .alignmentGuide(.top) { $0[VerticalAlignment.center] }
                         .padding(.trailing, Theme.Spacing.md)
                 }

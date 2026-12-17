@@ -18,6 +18,7 @@ struct PrimaryButton: View {
                     .font(Theme.Typeface.button)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
+                    .dynamicTypeSize(...Theme.denseTypeLimit)
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {
                     ProgressView().tint(ink)

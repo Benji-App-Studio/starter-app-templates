@@ -11,6 +11,7 @@ struct TestHistoryRow: View {
                     .font(.callout.weight(.semibold))
                     .foregroundStyle(.white)
                     .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                    .dynamicTypeSize(...Theme.denseTypeLimit)
                     .background(test.category.tileGradient, in: .rect(cornerRadius: Theme.Radius.small))
                     .accessibilityHidden(true)
             }

@@ -10,7 +10,16 @@ struct ResultsCard: View {
     let onPlayAgain: () -> Void
     let onDone: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     private var stage: ScoreStage { ScoreStage.stage(for: runner.score, in: runner.game) }
+
+    /// Three columns side by side, stacked at accessibility sizes so no word breaks.
+    private var statsLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+    }
 
     var body: some View {
         VStack(spacing: Theme.Spacing.lg) {
@@ -42,7 +51,7 @@ struct ResultsCard: View {
                     .foregroundStyle(Theme.muted)
             }
             .card(padding: Theme.Spacing.lg)
-            HStack(spacing: Theme.Spacing.sm) {
+            statsLayout {
                 stat("Correct", value: runner.correct.formatted(), color: Theme.success)
                 accuracyRing
                 stat("Incorrect", value: runner.incorrect.formatted(), color: Theme.danger)

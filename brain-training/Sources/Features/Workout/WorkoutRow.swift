@@ -18,6 +18,7 @@ struct WorkoutRow: View {
                 }
             }
             .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+            .dynamicTypeSize(...Theme.denseTypeLimit)
             GameArt(game: game, size: Theme.Size.thumb)
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(game.title)

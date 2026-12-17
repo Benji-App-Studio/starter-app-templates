@@ -10,6 +10,7 @@ struct AchievementToastView: View {
                 .font(.headline.weight(.bold))
                 .foregroundStyle(.white)
                 .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                .dynamicTypeSize(...Theme.denseTypeLimit)
                 .background(achievement.color, in: .circle)
             VStack(alignment: .leading, spacing: 0) {
                 Text("Achievement unlocked")

@@ -54,6 +54,7 @@ struct PaywallReminderPage: View {
                     .font(.callout.weight(.bold))
                     .foregroundStyle(Theme.onAccent)
                     .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                    .dynamicTypeSize(...Theme.denseTypeLimit)
                     .background(Theme.accent, in: .circle)
                 if !isLast {
                     Rectangle()
