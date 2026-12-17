@@ -34,7 +34,7 @@ struct GoalStep: View {
             StepHeader(title: question.title, subtitle: question.subtitle)
             VStack(spacing: Theme.Spacing.sm) {
                 ForEach(question.options) { option in
-                    ChoiceRow(option: option, isSelected: selection.contains(option.id)) { onPick(option) }
+                    ChoiceRow(option: option, isSelected: selection.contains(option.id), showsCheck: true) { onPick(option) }
                 }
             }
         }
