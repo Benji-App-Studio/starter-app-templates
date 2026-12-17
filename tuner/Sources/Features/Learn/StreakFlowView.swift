@@ -72,9 +72,10 @@ struct StreakFlowView: View {
 
     private var flame: some View {
         VStack(spacing: Theme.Spacing.xl) {
-            Image(systemName: "flame.fill")
-                .font(.system(size: Theme.Size.badge * 1.1))
-                .foregroundStyle(LinearGradient(colors: [Theme.gold, Theme.ember], startPoint: .top, endPoint: .bottom))
+            Image("ArtFlame")
+                .resizable()
+                .scaledToFit()
+                .frame(width: Theme.Size.badge * 1.5, height: Theme.Size.badge * 1.5)
                 .scaleEffect(lit ? 1 : 0.6)
                 .opacity(lit ? 1 : 0.3)
                 .neonGlow(Theme.ember, radius: Theme.glowRadius * 2, isOn: lit)
@@ -82,7 +83,7 @@ struct StreakFlowView: View {
             VStack(spacing: Theme.Spacing.xs) {
                 Text("\(streak)")
                     .font(Theme.Typeface.bigNumber)
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(LinearGradient(colors: [Theme.gold, Theme.ember], startPoint: .top, endPoint: .bottom))
                     .contentTransition(.numericText())
                 Text(streak == 1 ? "day streak" : "days streak")
                     .font(Theme.Typeface.title3)

@@ -19,7 +19,7 @@ struct ToolsView: View {
                         .accessibilityAddTraits(.isHeader)
                         .padding(.top, Theme.Spacing.xs)
                     ToolCard(kind: "Tool", title: "Metronome", detail: "Tempo, time signature, subdivisions and tap tempo.",
-                             symbol: "metronome.fill", color: Theme.accent, isLarge: true) { path.append(.metronome) }
+                             art: "ArtMetronome", color: Theme.accent, isLarge: true) { path.append(.metronome) }
                         .accessibilityIdentifier("tools-metronome")
                     // Side by side like the reference; stacked at accessibility text sizes so the
                     // words in each card are never broken.
@@ -28,10 +28,10 @@ struct ToolsView: View {
                         : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Spacing.md))
                     pair {
                         ToolCard(kind: "Tool", title: "Chords list", detail: "84 chords to see and hear.",
-                                 symbol: "square.grid.3x3.fill", color: Theme.violet, isLarge: false) { path.append(.chords) }
+                                 art: "ArtChords", color: Theme.violet, isLarge: false) { path.append(.chords) }
                             .accessibilityIdentifier("tools-chords")
                         ToolCard(kind: "Game", title: "Visual training", detail: stars > 0 ? "\(stars) stars earned" : "Memorize chord shapes.",
-                                 symbol: "eye.fill", color: Theme.ember, isLarge: false) { path.append(.gameSets) }
+                                 art: "ArtEye", color: Theme.ember, isLarge: false) { path.append(.gameSets) }
                             .accessibilityIdentifier("tools-game")
                     }
                     .fixedSize(horizontal: false, vertical: true)

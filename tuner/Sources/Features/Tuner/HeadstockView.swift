@@ -30,6 +30,13 @@ struct HeadstockView: View {
                 .scaledToFit()
                 .scaleEffect(x: leftHanded ? -1 : 1, y: 1)
                 .frame(height: Theme.Size.headstockHeight)
+                .background {
+                    // A soft stage light behind the wood.
+                    Ellipse()
+                        .fill(RadialGradient(colors: [Theme.accent.opacity(0.16), .clear], center: .center,
+                                             startRadius: 0, endRadius: Theme.Size.headstockHeight * 0.5))
+                        .frame(width: Theme.Size.headstockHeight * 0.9, height: Theme.Size.headstockHeight)
+                }
                 .accessibilityHidden(true)
                 .id(instrument.id)
                 .transition(.opacity)

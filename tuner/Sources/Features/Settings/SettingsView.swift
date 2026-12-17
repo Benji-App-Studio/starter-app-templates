@@ -28,6 +28,13 @@ struct SettingsView: View {
         @Bindable var model = model
         NavigationStack {
             List {
+                if !model.entitled {
+                    Section {
+                        proBanner
+                    }
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                }
                 Section {
                     if typeSize.isAccessibilitySize {
                         // Beside the stepper there is no room for the words at these sizes.
@@ -105,12 +112,6 @@ struct SettingsView: View {
                     } label: {
                         Label("Status", systemImage: "checkmark.seal")
                     }
-                    if !model.entitled {
-                        Button { model.presentPaywall() } label: {
-                            Label("Upgrade to Pro", systemImage: "sparkles")
-                        }
-                        .accessibilityIdentifier("settings-upgrade")
-                    }
                     Button { Task { notice = await store.restore() } } label: {
                         Label(store.isRestoring ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
                     }
@@ -187,6 +188,41 @@ struct SettingsView: View {
         .onChange(of: model.reminder) { _, reminder in
             Task { await Reminders.applyDaily(reminder) }
         }
+    }
+
+    /// The way into the plans for free users: the crown, what Pro adds and a chevron.
+    private var proBanner: some View {
+        Button { model.presentPaywall() } label: {
+            HStack(spacing: Theme.Spacing.md) {
+                Image("ArtCrown")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: Theme.Size.thumb, height: Theme.Size.thumb)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Unlock \(AppConfig.name) Pro")
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(Theme.ink)
+                    Text("Every tuning, all six courses and every chord game.")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: Theme.Spacing.xs)
+                Image(systemName: "chevron.right")
+                    .font(Theme.Typeface.caption.weight(.bold))
+                    .foregroundStyle(Theme.gold)
+            }
+            .padding(Theme.Spacing.md)
+            .background(
+                LinearGradient(colors: [Theme.gold.opacity(0.22), Theme.surface], startPoint: .leading, endPoint: .trailing),
+                in: .rect(cornerRadius: Theme.Radius.card)
+            )
+            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card).stroke(Theme.gold.opacity(0.45), lineWidth: Theme.Stroke.hairline))
+            .contentShape(.rect(cornerRadius: Theme.Radius.card))
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityIdentifier("settings-upgrade")
     }
 
     private var microphoneText: String {

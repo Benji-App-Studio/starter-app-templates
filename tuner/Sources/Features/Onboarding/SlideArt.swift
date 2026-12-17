@@ -1,23 +1,31 @@
 import SwiftUI
 
-/// The picture above each feature slide. Slide one is the generated hero; the others are drawn
+/// The picture above each feature slide. Slide one is the generated hero, full bleed; the others are drawn
 /// from the app's own parts (the dial, the headstocks, a course card, chord boxes).
 struct SlideArt: View {
     let art: OnboardingSlide.Art
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var breathing = false
+    @State private var drifting = false
 
     var body: some View {
-        content
-            .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.slideArt)
-            .scaleEffect(breathing ? Motion.breathScale : 1)
-            .onAppear {
-                guard !reduceMotion else { return }
-                withAnimation(Motion.breath.repeatForever(autoreverses: true)) { breathing = true }
+        Group {
+            if art == .tune {
+                hero
+            } else {
+                content
+                    .frame(maxWidth: .infinity)
+                    .frame(height: Theme.Size.slideArt)
+                    .scaleEffect(breathing ? Motion.breathScale : 1)
             }
-            .accessibilityHidden(true)
+        }
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(Motion.breath.repeatForever(autoreverses: true)) { breathing = true }
+            withAnimation(Motion.kenBurns.repeatForever(autoreverses: true)) { drifting = true }
+        }
+        .accessibilityHidden(true)
     }
 
     @ViewBuilder
@@ -30,12 +38,21 @@ struct SlideArt: View {
         }
     }
 
+    /// Full bleed: the photo drifts in very slowly inside an arc-bottomed frame and fades into the
+    /// page, with the in-tune pill resting on the curve.
     private var hero: some View {
-        Image("Hero")
-            .resizable()
-            .scaledToFill()
-            .frame(height: Theme.Size.slideArt)
-            .clipShape(.rect(cornerRadius: Theme.Radius.card))
+        Color.clear
+            .overlay {
+                Image("Hero")
+                    .resizable()
+                    .scaledToFill()
+                    .scaleEffect(drifting ? Motion.kenBurnsScale : 1)
+            }
+            .overlay {
+                LinearGradient(colors: [.clear, .clear, Theme.background.opacity(0.55)],
+                               startPoint: .top, endPoint: .bottom)
+            }
+            .clipShape(ArcBottom())
             .overlay(alignment: .bottom) {
                 Label("E · In tune", systemImage: "checkmark.circle.fill")
                     .font(Theme.Typeface.headline)
@@ -44,7 +61,8 @@ struct SlideArt: View {
                     .padding(.vertical, Theme.Spacing.xs)
                     .background(Theme.success, in: .capsule)
                     .neonGlow(Theme.success)
-                    .padding(.bottom, Theme.Spacing.lg)
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                    .padding(.bottom, Theme.Spacing.section * 1.6)
             }
     }
 

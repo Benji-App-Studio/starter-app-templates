@@ -24,9 +24,17 @@ struct ChordGameSetsView: View {
                         if isOpen { onOpen(set.id) } else { model.presentPaywall() }
                     } label: {
                         HStack(spacing: Theme.Spacing.md) {
-                            ChordDiagram(shape: ChordLibrary.chord(named: set.chords[0]), leftHanded: model.leftHanded, showsFingers: false)
-                                .frame(width: Theme.Size.thumb)
+                            Text("\(set.id)")
+                                .font(Theme.Typeface.title2.monospacedDigit())
+                                .foregroundStyle(Theme.ink)
+                                .frame(width: Theme.Size.levelIcon + Theme.Spacing.xs, height: Theme.Size.levelIcon + Theme.Spacing.xs)
+                                .background(
+                                    LinearGradient(colors: [Theme.violet, Theme.violet.opacity(0.6)], startPoint: .top, endPoint: .bottom),
+                                    in: .circle
+                                )
+                                .neonGlow(Theme.violet, radius: Theme.glowRadius / 2, isOn: isOpen)
                                 .opacity(isOpen ? 1 : 0.5)
+                                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                                 Text(set.title)
@@ -48,8 +56,16 @@ struct ChordGameSetsView: View {
                             }
                             .fixedSize()
                         }
-                        .padding(Theme.Spacing.md)
-                        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
+                        .padding(Theme.Spacing.sm)
+                        .padding(.trailing, Theme.Spacing.xs)
+                        .background(
+                            LinearGradient(colors: [Theme.violetDeep, Theme.surface], startPoint: .leading, endPoint: .trailing),
+                            in: .rect(cornerRadius: Theme.Radius.card + Theme.Spacing.xs)
+                        )
+                        .overlay {
+                            RoundedRectangle(cornerRadius: Theme.Radius.card + Theme.Spacing.xs)
+                                .stroke(Theme.violet.opacity(0.35), lineWidth: Theme.Stroke.hairline)
+                        }
                         .contentShape(.rect)
                     }
                     .buttonStyle(PressStyle())

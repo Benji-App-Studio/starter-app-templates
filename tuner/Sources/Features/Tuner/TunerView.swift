@@ -81,42 +81,45 @@ struct TunerView: View {
         return layout {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(AppConfig.name)
-                    .font(Theme.Typeface.title)
+                    .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
                 Button { showsPicker = true } label: {
-                    HStack(spacing: Theme.Spacing.xxs) {
-                        Text("\(model.instrument.name) · \(model.tuning.name)")
+                    VStack(alignment: .leading, spacing: 0) {
+                        HStack(spacing: Theme.Spacing.xxs) {
+                            Text(model.instrument.name)
+                                .font(Theme.Typeface.callout.weight(.semibold))
+                                .foregroundStyle(Theme.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Image(systemName: "chevron.right")
+                                .font(Theme.Typeface.small.weight(.bold))
+                                .foregroundStyle(Theme.muted)
+                        }
+                        Text(model.tuning.name)
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.accent)
                             .fixedSize(horizontal: false, vertical: true)
-                        Image(systemName: "chevron.right")
-                            .font(Theme.Typeface.small.weight(.bold))
                     }
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
-                    .frame(minHeight: Theme.Size.tapTarget)
+                    .frame(minHeight: Theme.Size.tapTarget, alignment: .leading)
+                    .contentShape(.rect)
                 }
                 .buttonStyle(PressStyle())
+                .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("tuner-picker")
                 .accessibilityHint("Changes the instrument and tuning")
             }
             if !typeSize.isAccessibilitySize { Spacer(minLength: Theme.Spacing.xs) }
-            Button { model.autoMode.toggle() } label: {
+            // A real switch, like the reference: AUTO picks the string from the pitch heard.
+            Toggle(isOn: $model.autoMode) {
                 Text("AUTO")
                     .font(Theme.Typeface.overline)
-                    .foregroundStyle(model.autoMode ? Theme.onAccent : Theme.muted)
-                    .padding(.horizontal, Theme.Spacing.md)
-                    .frame(minHeight: Theme.Size.tapTarget - Theme.Spacing.xs)
-                    .background(model.autoMode ? Theme.accent : Theme.well, in: .capsule)
-                    .overlay(Capsule().stroke(model.autoMode ? .clear : Theme.hairline, lineWidth: Theme.Stroke.hairline))
-                    .neonGlow(Theme.accent, isOn: model.autoMode)
-                    .frame(minHeight: Theme.Size.tapTarget)
+                    .foregroundStyle(model.autoMode ? Theme.accent : Theme.muted)
             }
-            .buttonStyle(PressStyle())
+            .fixedSize()
+            .tint(Theme.accent)
             .accessibilityLabel("Auto string detection")
-            .accessibilityValue(model.autoMode ? "On" : "Off")
             .accessibilityIdentifier("tuner-auto")
             .sensoryFeedback(.selection, trigger: model.autoMode)
-            .animation(Motion.animation(Motion.quick, reduceMotion: reduceMotion), value: model.autoMode)
         }
         .padding(.top, Theme.Spacing.xs)
     }

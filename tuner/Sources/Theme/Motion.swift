@@ -22,6 +22,9 @@ enum Motion {
     /// The idle glow on the onboarding art, one way; it reverses, so a full cycle is twice this.
     static let breath = Animation.smooth(duration: 2.6)
     static let breathScale: CGFloat = 1.02
+    /// The very slow push-in on full-bleed photos (the welcome slide, the plans hero), one way.
+    static let kenBurns = Animation.smooth(duration: 14)
+    static let kenBurnsScale: CGFloat = 1.06
     /// The slow turn of the rays behind a game level's intro, one ray-width per cycle so the loop
     /// is seamless. Linear on purpose: it is ambient, not a response.
     static let drift = Animation.linear(duration: 30)

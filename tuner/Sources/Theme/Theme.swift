@@ -79,7 +79,7 @@ enum Theme {
         static let progressBar: CGFloat = 6
         static let stringButton: CGFloat = 48
         static let dialHeight: CGFloat = 190
-        static let headstockHeight: CGFloat = 300
+        static let headstockHeight: CGFloat = 330
         static let slideArt: CGFloat = 330
         static let instrumentTile: CGFloat = 150
         static let chordDiagram: CGFloat = 220
@@ -92,6 +92,14 @@ enum Theme {
         static let levelIcon: CGFloat = 44
         static let badge: CGFloat = 96
         static let thumb: CGFloat = 56
+        /// The disc behind a glossy illustration (microphone, bell, trophy).
+        static let artBadge: CGFloat = 200
+        /// A course photo card on Learn.
+        static let courseCard: CGFloat = 240
+        /// The full-bleed photo at the top of the first slide, as a share of the screen height.
+        static let heroShare: CGFloat = 0.56
+        /// The side boxes of the metronome display (time signature, TAP).
+        static let panelSide: CGFloat = 76
     }
 
     /// SF Pro with SF Rounded for big numbers and note letters. Every style scales with Dynamic Type.

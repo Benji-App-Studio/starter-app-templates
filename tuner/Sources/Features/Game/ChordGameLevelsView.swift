@@ -61,9 +61,9 @@ struct ChordGameLevelsView: View {
             .padding(Theme.Spacing.md)
             .background(
                 LinearGradient(colors: [(isOpen ? color : Theme.well).opacity(0.25), Theme.surface], startPoint: .leading, endPoint: .trailing),
-                in: .rect(cornerRadius: Theme.Radius.row)
+                in: .rect(cornerRadius: Theme.Radius.card + Theme.Spacing.xs)
             )
-            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.row).stroke(isOpen ? color.opacity(0.5) : Theme.hairline, lineWidth: Theme.Stroke.hairline))
+            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card + Theme.Spacing.xs).stroke(isOpen ? color.opacity(0.5) : Theme.hairline, lineWidth: Theme.Stroke.hairline))
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
