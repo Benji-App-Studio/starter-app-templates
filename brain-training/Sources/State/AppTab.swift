@@ -1,6 +1,6 @@
 import Foundation
 
-/// The four tabs, as in the reference: Games, Workout (its daily marathon), Tests and Brain.
+/// The four tabs: Games, Workout, Tests and Brain.
 enum AppTab: Hashable {
     case games, workout, tests, brain
 }

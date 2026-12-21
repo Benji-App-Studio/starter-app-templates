@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 /// The Exercise tab: the seven-day personal programme on top, then everything else the app
-/// offers, as in the reference: target areas, courses, gua sha, popular programmes, skincare,
+/// offers: target areas, courses, gua sha, popular programmes, skincare,
 /// activities, recipes and tips. A banner above the tab bar opens "What Is Face Yoga?".
 struct ExerciseView: View {
     @Environment(AppModel.self) private var model
@@ -19,8 +19,8 @@ struct ExerciseView: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                     ProgramSection(title: "\(model.profile.possessive)\nPersonal Program", days: days, doneIDs: doneIDs,
                                    isLocked: isLocked, onOpen: open)
-                    // The reference floats this over the list, where it covers section titles; here
-                    // it sits in the flow under the programme so nothing is ever hidden.
+                    // In the flow under the programme, not floating over the list, so nothing is
+                    // ever hidden.
                     IntroBanner { path.append(ArticlesConfig.intro) }
                         .padding(.horizontal, Theme.Spacing.gutter)
                     section("Target Area Exercise") {

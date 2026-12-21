@@ -1,5 +1,4 @@
-/// The 14 onboarding steps, in the reference's order. Step 6 replaces the reference's tracking
-/// prompt with a local check-in; the reference's account step (after its paywall) is gone.
+/// The 14 onboarding steps, in order. Step 6 is a local check-in. There is no account step.
 enum OnboardingStep: Int, CaseIterable {
     case welcome, essential, shallow, fewMinutes, unwind, checkIn, goals, chart,
          breathTest, score, dayTime, notifications, building, plan

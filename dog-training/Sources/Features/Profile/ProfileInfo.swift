@@ -45,7 +45,7 @@ struct ProfileInfo: View {
         }
     }
 
-    /// One detail as the reference shows it: a small caps label over the value, on a hairline.
+    /// One detail: a small caps label over the value, on a hairline.
     private func detail(_ label: String, _ value: String, last: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
             Text(label)

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Two laurel badges with plain facts about the app, where the reference shows awards.
+/// Two laurel badges with plain facts about the app.
 struct ProofRow: View {
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {

@@ -50,7 +50,7 @@ enum PaywallConfig {
     ]
     static let defaultPlan: PlanID = .yearly
     static let footnote = "Renews automatically until you cancel in your App Store settings. Cancel anytime."
-    /// The trial timeline shown before the plans, in the order the reference shows it.
+    /// The trial timeline shown before the plans, in order.
     static let timeline: [TrialMilestone] = [
         TrialMilestone(symbol: "lock.open.fill", title: "Today", detail: "Every class and program opens. Start your first class."),
         TrialMilestone(symbol: "bell.fill", title: "Day 5", detail: "See how it feels. You can cancel in your App Store settings at any time."),

@@ -4,29 +4,20 @@ A native iPhone sketchbook: a shelf of journals with painted covers, pages you d
 PencilKit (pencil, fountain pen, marker, felt pen, watercolour, crayon, eraser and a cut tool), your
 own colour palettes, photos placed under the ink, a daily drawing prompt and short workbooks, all
 exported as images or PDFs. For anyone who keeps a sketchbook, journals by hand or thinks with a pen.
-Everything runs on the device: no account, no server, no AI service. Its flow, screens and paywall
-follow Paper: Sketch, Draw & Create, an established drawing app, with its own name, art, copy and
-colours. SwiftUI, iOS 26, Swift 6.
+Everything runs on the device: no account, no server, no AI service. SwiftUI, iOS 26, Swift 6.
 
 ## Why this niche
 
-Sketching and hand journaling is an old, steady category: the reference has been on the store since
-2012, holds a 4.6 rating and still earns an estimated $152K a month from about 92K downloads [1]. The
-drawing engine is the system's own (PencilKit), so a new entrant wins on a lane (bullet journals,
-urban sketching, kids, a craft, one illustrator's workbooks) and on feel. Covers, prompts and
-workbooks are cheap to make, and the app needs no backend.
-
-| App | Paywall as recorded |
-|---|---|
-| Paper: Sketch, Draw & Create | Soft. A free-access switch, 7 days free then $9.99 a week or $99.99 a year, X to close |
-
-Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, not conversion data).
+Sketching and hand journaling is an old, steady category. The drawing engine is the system's own
+(PencilKit), so a new entrant wins on a lane (bullet journals, urban sketching, kids, a craft, one
+illustrator's workbooks) and on feel. Covers, prompts and workbooks are cheap to make, and the app
+needs no backend.
 
 ## Features
 
-- The reference's onboarding, slide for slide: three full-bleed illustrations with a bold serif
-  headline that carries on in a regular serif lead, and four dots, then a closing slide (saved on your phone, share as image or PDF,
-  prompts and lessons built in) in place of its account sign-up
+- A four-slide onboarding with four dots: three full-bleed illustrations with a bold serif headline
+  that carries on in a regular serif lead, then a closing slide (saved on your phone, share as image
+  or PDF, prompts and lessons built in)
 - A soft paywall: "Already purchased?", the hero, a "Free access is on" switch with
   "Due today $0.00", Weekly ("Most popular") and Yearly cards, "Try for free", Other plans
   (Pro and Free side by side), what Pro adds in a card under the plans, Terms, Privacy, Restore
@@ -75,16 +66,9 @@ Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, 
 
 ## Design decisions
 
-- **Reference**: Paper: Sketch, Draw & Create (ScreensDesign recording, Dec 2026, 122 screens). The
-  slide onboarding, the paywall and its Other plans sheet, the desk Home with its shelf and button
-  row, Customize Journal, the journal page actions, the canvas chrome and tool tray, the sizes
-  popover, the tutorial journal, the store as workbooks, How to Use and the Settings rows follow
-  it. Nothing of its brand, art or copy is used; references stay outside the repo.
-- **Dropped for the no-server rule**: account sign-up and log-in and the partner app it promotes,
-  AI handwriting transcription, the stock-photo search, iCloud journal sync and the diagnostic
-  report. The store's paid credits became free bundled workbooks. Also left out: the Lite plan,
-  Face ID for private journals (the code is enough on its own), text notes, the fill roller, the
-  diagram tool and the rewind dial.
+- **No server**: there are no accounts, no iCloud journal sync, no AI handwriting transcription and no
+  stock-photo search. Workbooks are free and bundled with the app. Private journals use the code only (no Face
+  ID), and there are no text notes.
 - **Palette** (`Theme/Theme.swift`): a moss-green desk `#3F6B5A` (dark `#1C2622`), warm paper
   `#F7F4EE` for the page in both themes, a near-black studio `#161518` around the canvas, ink
   `#1C1A17`, and one accent, marigold `#E8A030`. The covers are the bright thing on the desk, the
@@ -96,10 +80,9 @@ Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, 
   the Home caption drops the last-edit line.
   System alerts ignore that cap, so their messages use short words that never hyphenate at the
   largest size; the closing onboarding slide drops its covers and survey rows wrap.
-- **Art** (`Resources/Assets.xcassets`): made on Sume with `google/nano-banana-2.1` in one
-  paper-cut gouache collage style: eight journal covers, six workbook covers, three onboarding
-  illustrations, the paywall's stack of sketchbooks (background removed) and the app icon. 19
-  generations and one background removal, $0.78. The prompt log is kept with the references.
+- **Art** (`Resources/Assets.xcassets`): made for this template in one paper-cut gouache collage
+  style: eight journal covers, six workbook covers, three onboarding illustrations, the paywall's
+  stack of sketchbooks and the app icon.
 - **Canvas** (`Features/Canvas`): `QuireCanvasView` is a `PKCanvasView` with its own undo manager
   and a fixed 768×1024 page, so a drawing keeps its place at any zoom and exports at a known size.
   The paper colour, ruling and photos are a layer under the ink that scales with the zoom. Drawings

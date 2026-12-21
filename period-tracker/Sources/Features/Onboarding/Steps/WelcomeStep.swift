@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// "Welcome": Posy over two dotted waves, a serif headline, what the app does, and one button. The reference's
-/// "Sign in" is left out because there are no accounts.
+/// "Welcome": Posy over two dotted waves, a serif headline, what the app does, and one button.
+/// There is no "Sign in" because there are no accounts.
 struct WelcomeStep: View {
     let onStart: () -> Void
 

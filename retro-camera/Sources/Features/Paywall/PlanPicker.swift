@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The plans step's price block, like the reference: the price of the chosen plan, centred, and one
+/// The plans step's price block: the price of the chosen plan, centred, and one
 /// bordered row with a native switch. On means the weekly plan with its free trial; off means the
 /// yearly plan. Without a trial plan the two plans are a segmented picker.
 struct PlanPicker: View {

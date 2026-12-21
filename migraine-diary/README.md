@@ -6,14 +6,13 @@ charts drawn from your own entries, and make a PDF report for your doctor on the
 nudge you to finish open records and ask how a medication went. Native iOS only (SwiftUI, iOS 26,
 Swift 6, SwiftData). Everything works offline: no server, no account, nothing uploaded.
 
-It replicates the flow, layouts and paywall type of the App Store app "Migraine Buddy" under its own name,
-copy, colours and art. None of the reference app's name, logo, characters or pictures are used.
+The name, copy, colours and art were made for this template.
 Hushday is a personal diary, not a diagnosis: it never suggests a treatment or a dose, the charts are
 plain counts of what was logged, and the app, the report and Discover all say so.
 
 ## Screens
 
-- **Onboarding, 5 steps, in the reference's order**: welcome (art and "Get started"; no sign-up) ·
+- **Onboarding, 5 steps**: welcome (art and "Get started"; no sign-up) ·
   notifications warm-up (what the reminders do, then the real iOS prompt; "Not now" skips it) · region
   (North America, Europe, Japan, Other; it only changes medication names, such as acetaminophen or
   paracetamol) with Terms, Privacy and age consents · goals (pick up to two) · "Your diary stays on this
@@ -56,15 +55,15 @@ plain counts of what was logged, and the app, the report and Discover all say so
   after each dose ("How did it work?"); "Still going?" every four hours, three times, while a record is
   open. Tapping one opens that record.
 
-## Dropped or changed for the no-API rule
+## Works offline
 
-- **Weather and barometric pressure feed**: dropped. "Weather change" stays as a trigger you log yourself.
-- **Community chats and the "what others said" percentages**: dropped.
-- **Account, sign-up, login and sync**: dropped; the welcome screen just starts.
-- **Research data sharing** (onboarding step 5): replaced by a privacy page.
-- **Any AI features** (assistant, predictions): dropped. Reports only count what you logged.
-- **Sleep and health-event tabs in Records, HealthKit**: left out; this template keeps to attacks.
-- **Report by web link or the app's email**: replaced by a PDF made on the phone and the share sheet.
+- **No weather or barometric pressure feed**: "Weather change" is a trigger you log yourself.
+- **No community chats** or figures about what other people said.
+- **No account, sign-up, login or sync**: the welcome screen just starts.
+- **No research data sharing**: the last onboarding step is a privacy page.
+- **No AI features** (assistant, predictions): Reports only count what you logged.
+- **No sleep or health-event tabs, no HealthKit**: this template keeps to attacks.
+- **Doctor report**: a PDF made on the phone and sent with the share sheet, not a web link.
 - **Articles and programs**: written for this template and bundled; nothing is fetched.
 
 ## Set up in five minutes
@@ -100,10 +99,9 @@ stops the carousel. The PDF is always light.
 
 ## Assets
 
-20 images made with Sume (`google/nano-banana-pro`, 2K): one character sheet used as the reference for
-every other picture, the app icon, two spot illustrations, six poses, six article covers and four program
-pictures, plus background removal (`sume/rmbg-1.0`) on eight of them. Total about $2.76. Stored as
-trimmed PNG at @2x/@3x in `Sources/Resources/Assets.xcassets` (about 11 MB).
+20 images, all art made for this template: one character sheet that keeps every other picture
+consistent, the app icon, two spot illustrations, six poses, six article covers and four program
+pictures. Stored as trimmed PNG at @2x/@3x in `Sources/Resources/Assets.xcassets` (about 11 MB).
 
 ## Folder map
 

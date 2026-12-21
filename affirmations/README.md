@@ -5,13 +5,10 @@ your own lines, collections, practice sessions, reminders, alternate app icons a
 library ships inside the app: no account, no server, no network. Native iOS only (SwiftUI, iOS 26,
 Swift 6, SwiftData, RevenueCat with a built-in mock purchase).
 
-The flow is modelled on "I am - Daily Affirmations" (onboarding order, trial-timeline paywall, feed
-layout, sheets). The name, look, words and every picture are our own.
-
 ## Features
 
-- **Onboarding, 24 steps** in the reference order: welcome, 15 questions (single answers move on by
-  themselves, multi answers have Continue, Skip where the reference has it), a benefits page, the
+- **Onboarding, 24 steps**: welcome, 15 questions (single answers move on by
+  themselves, multi answers have Continue, some can be skipped), a benefits page, the
   reminder schedule with the system notification prompt, an app-icon picker, a theme picker and a
   library page. Every answer changes something you can see (see "What the answers do").
 - **Soft paywall**: one yearly plan explained as a four-step trial timeline, a "remind me before the
@@ -79,37 +76,34 @@ layout, sheets). The name, look, words and every picture are our own.
 Free accounts draw General from the eight free topics. The weights are in
 `Features/Feed/FeedBuilder.swift`.
 
-## Reference flow and ours
+## Onboarding flow
 
-| Reference step | Ours |
+| Step | What it shows |
 |---|---|
-| 1 Tracking (ATT) prompt | Dropped: the app tracks nothing, so there is nothing to ask |
-| 2 Welcome with a user count and review quotes | Welcome with the real library size and lines from the library |
-| 3–10 Heard about us, name, age, gender, zodiac, religious, relationship, familiarity | Same order, same answer types |
-| 11 Benefits | Same |
-| 12 Time a day | Same |
-| 13–14 Reminder schedule, system notification prompt | Same |
-| 15 App icon | Same (six icons) |
-| 16 Theme | Same (six free themes) |
-| 17 Cross-sell of the publisher's app bundle | "Your library is ready": the topics that ship in the app, with a browsable list |
-| 18–24 Mood, reasons, improve, practices, accepting, goals, achieve | Same order, same answer types |
-| 25 Free-trial paywall | Same structure: timeline, reminder switch, one button, price line, late close button |
-| After: Lock Screen widget, Home Screen widget, trial started | Same three, in the same order |
+| 1 | Welcome with the real library size and lines from the library |
+| 2–9 | How you found the app, name, age, gender, star sign, religious, love life, familiarity |
+| 10 | Benefits |
+| 11 | Time a day |
+| 12–13 | Reminder schedule, then the system notification prompt |
+| 14 | App icon (six icons) |
+| 15 | Theme (six free themes) |
+| 16 | "Your library is ready": the topics that ship in the app, with a browsable list |
+| 17–23 | Mood, reasons, what to work on, practices, accepting, goals, achieving |
+| 24 | Paywall: trial timeline, reminder switch, one button, price line, late close button |
+| After | Lock Screen widget, Home Screen widget, trial started |
 
-That is 24 steps counted the way the reference counts its 25 (22 screens, the system notification
-prompt, the paywall). A back button is shown on every step after the first; the reference shows it on
-one step only.
+That is 22 screens, the system notification prompt and the paywall. Every step after the first has a
+back button.
 
 ## Left out, and why
 
-Everything here works offline, so the networked parts of the reference are gone or local:
+Everything here works offline, so nothing that needs a server is included:
 
-- **Tracking prompt**: no tracking, no prompt.
-- **App bundle cross-sell and "More by" list**: replaced by the library page; nothing is sold there.
+- **Tracking prompt**: the app tracks nothing, so there is nothing to ask.
 - **Sign in, backup and restore, delete account**: no accounts. Data stays on the phone and
   "Delete all data" clears it.
-- **AI "emotional coach" topic**: left out (no AI service).
-- **Posting straight to social apps**: one system Share button replaces the row of brand buttons.
+- **AI chat or coach**: left out (no AI service).
+- **Posting straight to social apps**: the system Share button covers it.
 - **Feedback form, feature voting, social links, language picker**: Contact us opens Mail; the rest
   are left out.
 - **Animated video themes and theme sound**: themes are stills and gradients.
@@ -121,10 +115,9 @@ Everything here works offline, so the networked parts of the reference are gone 
 
 ## Art
 
-All pictures were generated with Sume and are ours: 12 theme backgrounds (Seedream 5.5), 29 topic
-tiles, six illustrations and the icon blossom (Nano Banana 2.1), cutouts with Sume's background
-removal. The six app icons are the blossom composed on six backgrounds. Trial timeline, widget
-diagrams, mood glyphs, rings and the notification sample are drawn in SwiftUI.
+All pictures were made for this template: 12 theme backgrounds, 29 topic tiles, six illustrations
+and the icon blossom. The six app icons are the blossom composed on six backgrounds. Trial timeline,
+widget diagrams, mood glyphs, rings and the notification sample are drawn in SwiftUI.
 
 ## Folder map
 

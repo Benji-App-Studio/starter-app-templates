@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The small x in a soft circle at the top right of a sheet, as on the reference's sheets.
+/// The small x in a soft circle at the top right of a sheet.
 struct SheetCloseButton: View {
     let action: () -> Void
 

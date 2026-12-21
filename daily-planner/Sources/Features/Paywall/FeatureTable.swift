@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Free vs Pro, one row per feature, laid out like the reference: no card, grey row text over
+/// Free vs Pro, one row per feature: no card, grey row text over
 /// hairlines, a sunk Free column, outlined ticks in the app color and quiet crosses.
 struct FeatureTable: View {
     private let column: CGFloat = 52

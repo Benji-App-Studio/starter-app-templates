@@ -45,7 +45,7 @@ struct SaveMixSheet: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
 
-                // An underlined field, as on the reference: the name is the whole of the sheet.
+                // An underlined field: the name is the whole of the sheet.
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     TextField("Mix name", text: $name, selection: $selection, prompt: Text("Rainy window"))
                         .font(Theme.Typeface.headline)

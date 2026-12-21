@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// The Tools tab, like the reference: a big Metronome card, then the chord list and the chord
+/// The Tools tab: a big Metronome card, then the chord list and the chord
 /// memory game side by side.
 struct ToolsView: View {
     @Query private var results: [GameResult]
@@ -21,7 +21,7 @@ struct ToolsView: View {
                     ToolCard(kind: "Tool", title: "Metronome", detail: "Tempo, time signature, subdivisions and tap tempo.",
                              art: "ArtMetronome", color: Theme.accent, isLarge: true) { path.append(.metronome) }
                         .accessibilityIdentifier("tools-metronome")
-                    // Side by side like the reference; stacked at accessibility text sizes so the
+                    // Side by side; stacked at accessibility text sizes so the
                     // words in each card are never broken.
                     let pair = typeSize.isAccessibilitySize
                         ? AnyLayout(VStackLayout(spacing: Theme.Spacing.md))

@@ -1,7 +1,7 @@
 import Foundation
 
 /// The onboarding flow, in order. Sixteen steps plus the paywall and the one-time offer, which
-/// sit after the plan exactly where the reference puts them. Edit the words here; keep the ids,
+/// sit after the plan. Edit the words here; keep the ids,
 /// because the plan page and the app read the answers by id.
 nonisolated enum OnboardingConfig {
     static let defaultYearlyBooks = 10

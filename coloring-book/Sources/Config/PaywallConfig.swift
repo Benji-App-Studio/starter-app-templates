@@ -37,7 +37,7 @@ enum PaywallStyle {
     case custom
 }
 
-/// The paywall follows the reference: "design your trial", two trial choices, one button.
+/// The paywall: "design your trial", two trial choices, one button.
 /// It is soft: the X closes it and the free pages and brushes stay usable.
 enum PaywallConfig {
     /// Without a key the custom paywall is always used.

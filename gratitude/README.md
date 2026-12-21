@@ -6,8 +6,7 @@ notifications. Everything ships inside the app and stays on the phone: no accoun
 network. Native iOS only (SwiftUI, iOS 26, Swift 6, SwiftData, RevenueCat with a built-in mock
 purchase).
 
-The flow is modelled on "Gratitude: Self-Care Journal" (onboarding order, soft trial paywall, four
-tabs, the profile sheet behind the avatar). The name, look, words and every picture are our own.
+The name, look, words and every picture were made for this template.
 
 ## Features
 
@@ -86,44 +85,44 @@ challenge (`isFree`).
 | Grateful for (focuses) | Steers the daily prompt and the "Show All" list; edited in My goals |
 | Reminder switches and times | Become the journal reminders; edited in Profile › Reminders |
 
-## Reference flow and ours
+## Onboarding flow
 
-| Reference | Ours |
+| Step | What it does |
 |---|---|
-| Launch quote | Same, with our own line |
-| 1 Welcome: Get Started / Existing User | Same; "I already have a subscription" restores purchases (no accounts) |
-| 2 Privacy promises, with a tracking line | The promises only; the app tracks nothing, so there is no tracking prompt |
-| 3 Name | Same, with Skip |
-| 4 New to journaling | Same, single choice that moves on by itself |
-| 5 Why keep a journal (5) | Same, multi-select |
-| 6 Grateful for what (6, with icons) | Same, with our own icons |
-| 7 Benefits (3) | Same |
-| 8 Daily reminders (after waking, before sleeping), system prompt | Same |
-| 9 You're all set (4 points) | Same, with the real bundled counts |
-| Trial paywall with timeline, "View all plans" | Same structure, soft, with a real monthly plan |
-| "Your free trial has started" with confetti | Same |
+| Launch quote | A short line before the first step; not counted |
+| 1 Welcome | Get Started, or "I already have a subscription", which restores purchases (no accounts) |
+| 2 Privacy promises | Short promises; the app tracks nothing, so there is no tracking prompt |
+| 3 Name | A name field, with Skip |
+| 4 New to journaling | A single choice that moves on by itself |
+| 5 Why keep a journal | Five answers, multi-select |
+| 6 Grateful for what | Six answers with icons, multi-select |
+| 7 Benefits | Three benefits |
+| 8 Daily reminders | One after waking and one before sleeping, then the system prompt |
+| 9 You're all set | Four points, with the real bundled counts |
+| Trial paywall | Soft, with a timeline and "View all plans" (yearly and monthly) |
+| Trial welcome | "Your 7-day free trial has started" with confetti |
 
-## Left out, and why
+## Design decisions
 
-Everything works offline, so the networked parts of the reference are gone or local:
+Everything works offline:
 
-- **Stock photo library for vision boards**: you use your own photos; six bundled sample photos fill
-  the board when you load sample data.
-- **Existing User sign-in, backup and sync**: no accounts. "I already have a subscription" restores
-  purchases; data stays on the phone and "Delete all data" clears it.
-- **Ambient music in the player**: left out. Read-aloud uses the on-device voice, and your own
-  recordings play when a card has one.
-- **Courses, podcast, newsletter, blog, invite a friend**: left out.
-- **Widgets and import/export**: left out.
-- **Testimonials and user counts**: not used; the ready step shows what actually ships.
-- **Tracking prompt**: no tracking, no prompt.
+- **Vision board photos** are your own; there is no stock photo library. Six bundled sample photos
+  fill the board when you load sample data.
+- **No accounts, backup or sync**: "I already have a subscription" restores purchases; data stays on
+  the phone and "Delete all data" clears it.
+- **Sound in the player**: read-aloud uses the on-device voice, and your own recordings play when a
+  card has one. There is no background music.
+- **The ready step** shows what actually ships; there are no testimonials or user counts.
+- **No tracking**, so no tracking prompt.
+- **Not included**: courses, a podcast, a newsletter, a blog, invite a friend, widgets and
+  import/export.
 
 ## Art
 
-49 pictures generated with Sume (google/nano-banana-pro), all ours: the mascot Pip (drawn from one
-character sheet so it stays the same), onboarding and empty-state scenes, 15 icons, six deck covers,
-six challenge pictures, four Daily Zen landscapes, six sample photos without faces, and the app icon.
-The trial timeline, confetti, calendar and progress bars are drawn in SwiftUI.
+49 pictures, all made for this template: the mascot Pip (drawn from one character sheet so it stays
+the same), onboarding and empty-state scenes, 15 icons, six deck covers, six challenge pictures, four
+Daily Zen landscapes, six sample photos without faces, and the app icon. The trial timeline,
+confetti, calendar and progress bars are drawn in SwiftUI.
 
 ## Folder map
 

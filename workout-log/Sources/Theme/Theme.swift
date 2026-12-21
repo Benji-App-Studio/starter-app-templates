@@ -94,7 +94,7 @@ enum Theme {
 
     enum Size {
         /// Height of the primary button. Never changes between screens.
-        /// A 47 pt face on a 5 pt lip, as measured on the reference.
+        /// A 47 pt face on a 5 pt lip.
         static let primaryButton: CGFloat = 52
         /// The fixed row under the primary button (paywall links; empty on onboarding).
         static let linksRow: CGFloat = 44

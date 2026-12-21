@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Five stars over a review that changes every few seconds, as the reference rotates them.
+/// Five stars over a review that changes every few seconds.
 struct ReviewCarousel: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var index = 0

@@ -41,7 +41,7 @@ enum PaywallConfig {
         Benefit(symbol: "sun.haze", text: "Light leaks, flare, dust and scratches"),
         Benefit(symbol: "photo.artframe", text: "Film strip border and saved mixes"),
     ]
-    /// The weekly plan carries the free trial, like the reference; the yearly plan has none.
+    /// The weekly plan carries the free trial; the yearly plan has none.
     static let plans: [PlanConfig] = [
         PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 6.99, trialDays: 3),
         PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 39.99),

@@ -45,7 +45,7 @@ Do not boot simulators from scripts. The owner runs the app.
 
 ## Rules
 
-- The paywall is soft, as in the reference: the plans page has an X that opens the app on the free plan.
+- The paywall is soft: the plans page has an X that opens the app on the free plan.
 - No networked features: no accounts, sync, chat, feeds or AI services. Lessons are text and art.
 - Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
   no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file.

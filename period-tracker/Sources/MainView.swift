@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// The app: Today, Calendar, the centre +, Self Care and Mine, as in the reference. Choosing + opens
+/// The app: Today, Calendar, the centre +, Self Care and Mine. Choosing + opens
 /// the day editor for today and keeps the tab you were on. Settings, the paywall and the day editor
 /// come up as sheets. Reminders are rebuilt whenever period days or reminder settings change.
 struct MainView: View {

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "When did you **wake up**?": a title whose key words take the live tint, like the reference.
+/// "When did you **wake up**?": a title whose key words take the live tint.
 struct HighlightTitle: View {
     let before: String
     let highlight: String

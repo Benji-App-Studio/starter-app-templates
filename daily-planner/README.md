@@ -7,16 +7,13 @@ them onto a day. Lumi, a small sun-coloured creature, keeps you company in onboa
 Everything is stored on the phone with SwiftData; there is no account, no server and no AI.
 iOS 26, Swift 6, light and dark.
 
-The structure follows a top visual daily-planner app screen by screen (11-step onboarding, soft
-paywall, Timeline · Inbox · Settings, the task sheet). The name, palette, copy and art are Dayline's
-own: all art is original Sume illustration.
+It opens with an 11-step onboarding and a soft paywall, then three tabs: Timeline · Inbox · Settings.
+The art was made for this template.
 
 ## Why this niche
 
-People plan their day every morning, so a planner is opened daily and kept for years. The reference app
-leads the "cute planner" search set with a 4.8 rating, about 350k downloads and $319k revenue
-(ScreensDesign estimate), on a soft paywall with a free trial and a lifetime offer. The whole product
-is local: a timeline, an inbox, reminders. The template keeps the monthly, yearly (3-day trial) and
+People plan their day every morning, so a planner is opened daily and kept for years. The whole product
+is local: a timeline, an inbox, reminders. The template has monthly, yearly (3-day trial) and
 lifetime plans; mock prices are $4.99 / $14.99 / $49.99. Set the real prices in App Store Connect.
 
 ## Features
@@ -47,8 +44,8 @@ lifetime plans; mock prices are $4.99 / $14.99 / $49.99. Set the real prices in 
 
 ## Left out (no API)
 
-The reference app's AI planner, cloud sync, Reminders and calendar import, third-party integrations
-and web help centre are not in Dayline. Everything above works offline.
+Dayline has no AI planner, cloud sync, Reminders or calendar import, third-party integrations or web
+help centre. Everything above works offline.
 
 ## Set up in five minutes
 

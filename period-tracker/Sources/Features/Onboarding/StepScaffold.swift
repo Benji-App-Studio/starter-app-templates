@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A step's scrolling content with its buttons pinned at the bottom: a primary pill, and an
-/// optional secondary pill beside it ("Not sure"), as in the reference.
+/// optional secondary pill beside it ("Not sure").
 struct StepScaffold<Content: View>: View {
     var primaryTitle: String?
     var primaryEnabled = true

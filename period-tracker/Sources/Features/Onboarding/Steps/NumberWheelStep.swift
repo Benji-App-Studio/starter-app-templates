@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A big custom wheel of day counts with "Not sure" and "Next", as the reference's period and cycle length
+/// A big custom wheel of day counts with "Not sure" and "Next", for the period and cycle length
 /// questions. "Not sure" keeps the default. An optional banner confirms a purchase just made.
 struct NumberWheelStep: View {
     let title: String

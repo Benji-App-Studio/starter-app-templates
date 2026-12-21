@@ -62,5 +62,5 @@ Do not boot simulators from scripts. The owner runs the app.
   no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file.
 - Motion uses the curves in `Theme/Motion.swift` (smooth, no overshoot) and respects Reduce Motion. The only
   loops are Kip's slow breath and the slow light rays, both off under Reduce Motion.
-- The paywall is soft: its plan page has an X (sets `paywallClosed`), as in the reference app.
+- The paywall is soft: its plan page has an X (sets `paywallClosed`).
 - No TODO comments, placeholder text or unused code in finished work.

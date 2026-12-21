@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The library's own top bar, in the reference's order: add, shelves, the wordmark, options,
+/// The library's own top bar, in order: add, shelves, the wordmark, options,
 /// search and Get Pro. Under it, the shelf being shown; tapping it changes the shelf.
 struct LibraryTopBar: View {
     let bookCount: Int

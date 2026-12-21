@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The top of My Work: an initial in a circle, the name (tap to change), and three counts.
-/// The reference shows followers here; this app has no accounts, so the counts are your own.
+/// The app has no accounts, so the counts are your own works.
 struct ProfileHeader: View {
     let works: Int
     let finished: Int

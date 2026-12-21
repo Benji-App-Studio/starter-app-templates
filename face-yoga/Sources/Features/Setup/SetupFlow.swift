@@ -1,8 +1,7 @@
 import SwiftUI
 
-/// The two pages after the paywall, as in the reference: the notification page, then a page that
-/// stands where the reference asks for tracking. This app tracks nothing, so that page says where
-/// the data lives instead and shows no system prompt.
+/// The two pages after the paywall: the notification page, then a privacy page. This app tracks
+/// nothing, so that page says where the data lives and shows no system prompt.
 struct SetupFlow: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

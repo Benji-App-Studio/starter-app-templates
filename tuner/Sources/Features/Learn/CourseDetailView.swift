@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// A course, laid out like the reference: the cover runs under the status bar and fades into the
+/// A course: the cover runs under the status bar and fades into the
 /// page with the course name centred on it, three progress pills and Resume; then every chapter
 /// with its lessons as cards, and a way into the next course at the end.
 struct CourseDetailView: View {

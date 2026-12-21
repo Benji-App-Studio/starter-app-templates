@@ -16,7 +16,7 @@ struct TimeWheel: View {
     var rows = 5
     /// Up and down arrows above and below, as on the onboarding steps; each moves a quarter hour.
     var showsArrows = false
-    /// The pill and rows are this wide, centered; the reference keeps the wheel narrow.
+    /// The pill and rows are this wide, centered, which keeps the wheel narrow.
     var width: CGFloat = 240
 
     @State private var position: Int?

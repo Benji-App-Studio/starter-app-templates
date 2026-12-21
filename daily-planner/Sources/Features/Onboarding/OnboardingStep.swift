@@ -1,6 +1,6 @@
 import Foundation
 
-/// The eleven onboarding steps, in the reference's order.
+/// The eleven onboarding steps, in order.
 enum OnboardingStep: Int, CaseIterable {
     case welcome, timeline, helps, start, wake, bed, task, time, duration, color, summary
 

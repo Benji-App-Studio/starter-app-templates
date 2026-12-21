@@ -7,24 +7,21 @@ self-checks give a short report, and the Brain tab turns your scores into a skil
 twelve achievements. Pip, an orange fox cub, cheers you on throughout. Everything is stored on the phone with
 SwiftData and works offline; there is no account and no backend. iOS 26, Swift 6, light and dark.
 
-The structure follows a top brain-training app screen by screen (an eight-step onboarding, a soft
-paywall with a free trial, four tabs: Games, Workout, Tests, Brain). The name, colours, copy,
-games and art are Brightwit's own: all art is original Sume illustration (Pip in nine poses and six
-game tiles).
+It opens with an eight-step onboarding and a soft paywall with a free trial, then four tabs: Games,
+Workout, Tests, Brain. The art was made for this template (Pip in nine poses and six game tiles).
 
 ## Why this niche
 
 Brain games are an evergreen subscription category: short daily sessions, a streak to protect and a
-score to beat, with no content treadmill because the games generate their own rounds. The reference
-app ranks among the top brain-training games with a soft paywall, a weekly plan with a free trial and
-a yearly plan. Its product is games plus local progress, so it needs no server.
+score to beat, with no content treadmill because the games generate their own rounds. The
+product is games plus local progress, so it needs no server.
 
 The template ships two mock plans (`Sources/Config/PaywallConfig.swift`): Weekly at $7.99 with a
 3-day free trial, and Yearly at $39.99. Set the real prices in App Store Connect.
 
 ## Features
 
-- **Onboarding** (8 steps, the reference's order): welcome with Pip and three facts; main goal;
+- **Onboarding** (8 steps): welcome with Pip and three facts; main goal;
   what you'd like to uncover about yourself (multi-select, picks a recommended self-check); areas to
   improve (multi-select over the six skills, puts those games first); gender; age (wheel); daily
   goal (5, 10 or 20 minutes, which sets the workout length to 3, 4 or 5 games); how you found
@@ -63,11 +60,11 @@ The template ships two mock plans (`Sources/Config/PaywallConfig.swift`): Weekly
   (System / Light / Dark), daily goal, subscription (status, restore, manage), Terms, Privacy,
   Contact, Version, delete all data, and in debug builds Load sample data and Reset app.
 
-### Dropped for the offline rule
+### Not included
 
-Game Center (sign-in, leaderboards and its achievements; Brightwit's achievements are local), the
-tracking prompt and ads, web sign-in, "you're one of 98% of players" peer percentages, social links,
-the language switcher, and game music and sounds (feedback is haptic and visual).
+Game Center (sign-in, leaderboards and its achievements; Brightwit's achievements are local), a
+tracking prompt or ads, web sign-in, comparisons with other players, social links, a language
+switcher, and game music and sounds (feedback is haptic and visual).
 
 ## Screens
 

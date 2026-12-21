@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Actions for the selected prints, in one tomato capsule above the tab bar: each icon sits over
-/// its label, like the reference's dock.
+/// its label.
 struct SelectionDock: View {
     let count: Int
     let canEdit: Bool

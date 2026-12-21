@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Today, the reminder day and the last day. The markers sit in one ink capsule that runs down the
-/// left, like the reference. Days come from the plan's trial.
+/// left. Days come from the plan's trial.
 struct TrialTimeline: View {
     let trialDays: Int
     let price: String

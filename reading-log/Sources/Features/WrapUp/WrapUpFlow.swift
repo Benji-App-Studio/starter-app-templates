@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// What follows a saved session, as the reference does it: the summary with confetti, a card to
+/// What follows a saved session: the summary with confetti, a card to
 /// share, any badge that was just earned, a level-up, the daily goal, the streak and, the first
 /// time, picking a streak to aim for. With the detailed flow off in Settings it is the summary only.
 struct WrapUpFlow: View {

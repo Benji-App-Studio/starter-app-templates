@@ -12,23 +12,13 @@ big figures in an italic serif, and soft watercolour washes sit on textured pape
 Accounts track net worth, with goal bars for savings and debts. Everything stays on the phone:
 there is no bank connection, no account and no backend.
 
-The template copies the flow, screens and motion of **Fleur – Budget Planner**. The brand, logo,
-copy and art are not copied. Every image is our own, generated on Sume (prompt log kept outside
-the repo).
+The art was made for this template.
 
 ## Why this niche
 
-Budgeting is a permanent App Store search term, and the leaders charge $99–109 a year. A
-manual planner that runs fully on the phone undercuts them and is cheap to run and quick to get
-approved. The template sells a one-time lifetime unlock instead of a subscription; that is the
-pitch the reference app uses.
-
-| App | Monthly | Yearly | Source |
-|---|---|---|---|
-| Copilot | $18 | $109 | [App Store](https://apps.apple.com/us/app/copilot-track-budget-money/id1447330651) |
-| YNAB | $14.99 | $109 | [App Store](https://apps.apple.com/us/app/ynab/id1010865877) |
-| Monarch | $14.99 | $99.99 | [Kiplinger](https://www.kiplinger.com/personal-finance/how-to-save-money/best-budgeting-apps) |
-| Buddy | $9.99 | $49.99 | [Penny Hoarder](https://www.thepennyhoarder.com/budgeting/best-budgeting-apps/) |
+Budgeting is a permanent App Store search term, and well-known budgeting apps charge about $99–109 a
+year. A manual planner that runs fully on the phone undercuts them and is cheap to run and quick to
+get approved. The template sells a one-time lifetime unlock instead of a subscription.
 
 ## Features
 

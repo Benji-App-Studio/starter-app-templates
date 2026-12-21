@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One day of the programme, as in the reference: Mira's pose fills the card on its wash, and the
+/// One day of the programme: Mira's pose fills the card on its wash, and the
 /// day, the routine's name, its areas and Start sit on a soft fade at the bottom.
 struct ProgramCard: View {
     let workout: Workout

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Paywall copy and plans, following the reference's four pages: try it free, a reminder before the
+/// Paywall copy and plans, on four pages: try it free, a reminder before the
 /// trial ends, how the trial works, then choose a plan. Soft: the X opens the app.
 enum PaywallConfig {
     static let introTitle = "We want you to try \(AppConfig.name) for free."

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Paywall copy and plans, as in the reference: two plans side by side, each with a free trial,
+/// Paywall copy and plans: two plans side by side, each with a free trial,
 /// the longer one with its per-week price and a computed saving.
 enum PaywallConfig {
     static let headline = "Unlock All Features"

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Eight steps, in the reference's order: welcome, main goal, what to uncover, areas to improve,
+/// Eight steps, in order: welcome, main goal, what to uncover, areas to improve,
 /// gender, age, daily goal, how you found the app. Finishing opens the paywall pages.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model

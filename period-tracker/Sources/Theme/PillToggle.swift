@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A small two- or three-way switch: a lavender capsule with the chosen option on a white pill,
-/// as the reference's Month / Year switch. The pill slides between options.
+/// as in the calendar's Month / Year switch. The pill slides between options.
 struct PillToggle<Option: Hashable>: View {
     let options: [Option]
     @Binding var selection: Option

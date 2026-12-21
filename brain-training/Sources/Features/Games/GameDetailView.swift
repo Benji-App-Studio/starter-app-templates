@@ -154,7 +154,7 @@ struct GameDetailView: View {
     /// The next stage's threshold, the score to beat next.
     private var nextStage: ScoreStage? { ScoreStage(rawValue: stage.rawValue + 1) }
 
-    /// Best score, the trophy and the next target side by side, as in the reference; then the
+    /// Best score, the trophy and the next target side by side; then the
     /// stage ladder under "Your progress".
     private var scoreCard: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.lg) {

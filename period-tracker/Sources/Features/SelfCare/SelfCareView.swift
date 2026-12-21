@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Self Care, as the reference: topic tabs, guided routines (the first is free, the rest open with
+/// Self Care: topic tabs, guided routines (the first is free, the rest open with
 /// Pro) and short reads in sections. A read opens full screen; a routine opens its detail.
 struct SelfCareView: View {
     @Environment(AppModel.self) private var model

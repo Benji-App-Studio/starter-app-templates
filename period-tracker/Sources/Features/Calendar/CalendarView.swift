@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Calendar, as the reference: Month and Year, logged and predicted periods, the fertile window and
+/// Calendar: Month and Year, logged and predicted periods, the fertile window and
 /// ovulation, today and the chosen day. Below the month sit "Edit period" and "Add note", then a
 /// summary of the chosen day that opens the day editor.
 struct CalendarView: View {

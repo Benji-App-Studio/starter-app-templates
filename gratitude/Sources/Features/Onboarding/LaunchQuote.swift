@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A quiet quote before the welcome step, as in the reference. Leaves on its own, or on a tap.
+/// A quiet quote before the welcome step. Leaves on its own, or on a tap.
 struct LaunchQuote: View {
     let finish: () -> Void
     @State private var isShown = false

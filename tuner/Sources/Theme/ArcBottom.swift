@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A rectangle whose bottom edge bows downward in a soft arc, like the reference's welcome photo.
+/// A rectangle whose bottom edge bows downward in a soft arc.
 /// `depth` is how far the middle of the bottom edge sits below its corners.
 nonisolated struct ArcBottom: Shape {
     var depth: CGFloat = Theme.Spacing.section * 1.5

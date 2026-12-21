@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The only place colors, spacing, radii, sizes and type are defined. Light is designed first, as in
-/// the reference: a blush-white page, white cards, one rose pink for actions, periods and selection,
+/// The only place colors, spacing, radii, sizes and type are defined. Light is designed first:
+/// a blush-white page, white cards, one rose pink for actions, periods and selection,
 /// a soft violet for secondary actions, and a deep indigo for the big countdown. Dark keeps the roles
 /// on a plum-black page.
 enum Theme {
@@ -29,7 +29,7 @@ enum Theme {
     static let track = Color(light: 0xF0E3E8, dark: 0x352A37)
     static let hairline = Color(light: 0xEADDE2, dark: 0x3A2E3C)
 
-    /// Cycle phases, as in the reference's phase legend: period red-pink, follicular grey,
+    /// Cycle phases, as in the phase legend: period red-pink, follicular grey,
     /// fertile orange, luteal teal. Ovulation is the deepest orange.
     enum Phase {
         static let period = Theme.accent
@@ -123,7 +123,7 @@ enum Theme {
     }
 
     enum Typeface {
-        /// Serif headlines, as the reference sets "Welcome" and the countdown.
+        /// Serif headlines, such as "Welcome" and the countdown.
         static let display = Font.system(.largeTitle, design: .serif, weight: .bold)
         static let title = Font.system(.title2, design: .rounded, weight: .bold)
         /// The question at the top of every onboarding step.

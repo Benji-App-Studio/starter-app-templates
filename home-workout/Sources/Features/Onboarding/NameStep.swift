@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Step 11: a local profile. Rally has no account, so this replaces the reference's sign-up,
-/// email check and profile screens with one name field that stays on the phone.
+/// Step 11: a local profile. Rally has no account, so there is no sign-up or email check,
+/// only one name field that stays on the phone.
 struct NameStep: View {
     let onSubmit: () -> Void
     @Environment(AppModel.self) private var model

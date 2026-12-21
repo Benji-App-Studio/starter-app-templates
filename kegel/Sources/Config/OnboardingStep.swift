@@ -1,7 +1,6 @@
 import Foundation
 
-/// The fifteen onboarding steps, in the reference app's order. Questions the reference asks on
-/// separate pages that we leave out are listed in the README.
+/// The fifteen onboarding steps, in order.
 enum OnboardingStep: Int, CaseIterable, Sendable {
     case goal, age, body, proof, heard, erection, reminder, finish, sleep, habits, stress, bladder,
          learn, building, ready

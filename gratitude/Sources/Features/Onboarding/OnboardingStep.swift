@@ -1,6 +1,6 @@
 import Foundation
 
-/// The reference's nine steps, in order. The launch quote comes before them and is not counted.
+/// The nine onboarding steps, in order. The launch quote comes before them and is not counted.
 enum OnboardingStep: Int, CaseIterable {
     case welcome, privacy, name, newcomer, reasons, focus, benefits, reminders, ready
 

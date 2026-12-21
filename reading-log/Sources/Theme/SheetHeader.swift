@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The title row of every sheet: a serif title on the left and a close button on the right. Short
-/// dialog-like sheets also show a round symbol before the title, as the reference's cards do.
+/// dialog-like sheets also show a round symbol before the title.
 struct SheetHeader: View {
     let title: String
     var symbol: String?

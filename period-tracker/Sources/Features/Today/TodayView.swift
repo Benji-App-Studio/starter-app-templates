@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Today, as the reference lays it out: settings, date and bell over a themed backdrop; the
+/// Today: settings, date and bell over a themed backdrop; the
 /// fertility line; the big countdown with "Period starts"/"Period ends" and Posy; a carousel with
 /// the cycle-day ring and reads for this phase; "How are you feeling today?"; and where you are in
 /// your cycle.

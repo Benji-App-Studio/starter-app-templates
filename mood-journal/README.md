@@ -4,32 +4,21 @@ A native iPhone self-discovery journal: track how each day feels, write through 
 worry with guided prompts, keep a small daily routine, and take reflective tests and quizzes about
 personality, love, attachment, focus and more. For people who want to understand themselves a little
 better, a few minutes at a time. Everything stays on the device, with a local profile and no account.
-Its flow, screens and paywall follow Breeze: Self-Discovery Journey, with its own art (Pip, a peach
-seed with a sprout), copy and colours. SwiftUI, iOS 26, Swift 6.
+The art (Pip, a peach seed with a sprout), copy and colours were made for this template. SwiftUI,
+iOS 26, Swift 6.
 
-## Why this niche
+## What it sells
 
-Mood journals alone earn little: Daylio makes under $10K a month on nine million installs
-[[62]](https://appgoblin.info/apps/1194023242). Apps that pair a journal with self-discovery tests and a
-routine earn far more: Breeze sells a weekly plan with a free trial and is one of the category's
-steady earners, and Finch, the gamified self-care journal, makes about $1M a month
-[[58]](https://adapty.io/paywall-library/finch/). Daymood takes Breeze's mix (mood cards, guided
-journaling, a routine with a streak, and tests) and sells it the same way: one weekly plan with a
-7-day trial behind a soft paywall.
-
-| App | Weekly | Monthly | Yearly | Source |
-|---|---|---|---|---|
-| Breeze | $8.49 after a 7-day trial | — | — | ScreensDesign recording, Dec 2026 |
-| Finch (Finch Plus) | — | $5.99–9.99 | $39.99–69.99 | [16](https://apps.apple.com/us/app/finch-self-care-pet/id1528595748) |
-| Daylio | — | $4.99 | $35.99 | [59](https://apps.apple.com/us/app/daylio-journal-mood-tracker/id1194023242) |
+Daymood pairs a mood journal with guided journaling, a routine with a streak, and self-discovery
+tests. It sells them as one weekly plan with a 7-day trial behind a soft paywall.
 
 ## Features
 
-- Breeze's onboarding, step for step, with the account screens folded into a local profile: Create
-  your space, Create profile (photo and name), Select your age (one tap moves on), four test cards to
-  swipe or thumb up and down, a sample test card ("What is your personality type?"), a notification
-  warm-up with Pip pointing at Allow, the free trial guide, and "We'll send a reminder 2 days before
-  your free trial ends" with the real date
+- Onboarding with a local profile instead of an account: Create your space, Create profile (photo and
+  name), Select your age (one tap moves on), four test cards to swipe or thumb up and down, a
+  sample test card ("What is your personality type?"), a notification warm-up with Pip pointing at
+  Allow, the free trial guide, and "We'll send a reminder 2 days before your free trial ends" with
+  the real date
 - A soft trial paywall: Skip and Restore, two Pips, "Try 7 days, then $6.99/week", "No commitment.
   Cancel anytime.", "Secured with the App Store", and "{Name}, Accept Free Trial". Price, period and
   trial come from the store product. Skip opens the app; locked tests bring the paywall back as a sheet
@@ -94,21 +83,16 @@ journaling, a routine with a streak, and tests) and sells it the same way: one w
 
 ## Design decisions
 
-- **Reference**: Breeze: Self-Discovery Journey (ScreensDesign recording, Dec 2026). The onboarding
-  order and copy, the paywall, the five tabs, the routine, streak, journal, stats and test screens
-  follow it. Nothing of its brand, mascot, art or test content is used; references stay outside the repo.
 - **Palette** (`Theme/Theme.swift`): warm paper `#FBF6F1` with white cards, ink `#2B2230`, coral accent
   `#D9604A` for main actions, plum `#6B4E9B` for selection (chips, answers, the tab bar), and four
   category tints: sun (mood), rose (gratitude), sky (anxiety), sage (worry). Dark: `#17131A` paper,
   `#241E28` cards, coral `#F08A72`, plum `#BBA5E6`. Five mood colours from clay red to green.
 - **Type**: Newsreader (bundled, OFL) for titles, statements and quotes; SF for everything else. All
   styles scale with Dynamic Type; the keypad and week strip cap at the largest non-accessibility size.
-- **Art** (`Resources/Assets.xcassets`): made on Sume with `google/nano-banana-pro`, cut out with
-  `sume/rmbg-1.0`, shipped @2x and @3x: Pip in eight poses and five mood faces from one character
-  sheet, twelve test covers, the welcome scene and the app icon. 28 images and 9 cut-outs, $3.82.
-  A curation pass added six clay spot pieces (calendar, bell, lightbulb, breathing orb, sun and
-  clouds, flame) as single-scale 600 px cut-outs, $0.90.
-  The prompt log is kept with the references.
+- **Art** (`Resources/Assets.xcassets`): made for this template and shipped @2x and @3x: Pip in eight
+  poses and five mood faces from one character sheet, twelve test covers, the welcome scene and the
+  app icon. Six clay spot pieces (calendar, bell, lightbulb, breathing orb, sun and clouds, flame) are
+  single-scale 600 px cut-outs.
 - **Tests** (`Config/Tests/`): one engine for all twelve. A test is data: questions (Likert or
   written options), a scoring rule (bands of the total, the most-chosen category, or four letter
   pairs for the personality type) and outcomes. Results are worded as reflections.
@@ -201,11 +185,8 @@ scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
   clears every one of them and returns to onboarding; the subscription is not touched.
 - Free without a subscription: everything except tests and quizzes, of which Personality Type and
   Which Season Are You? stay free.
-- Not taken from Breeze: account sign-in (Apple, Google, Facebook, email), the tracking prompt,
-  sponsored therapy and specialist cards (replaced by the overwhelm check-in), the relaxing games
-  (Flower Chain, Calming Water ASMR; the popular picks offer breathing and simple check-offs
-  instead), the one-time "Personal guide" offer, and social follow links. Breeze has 43 tests;
-  Daymood ships twelve.
+- Not included: account sign-in (Apple, Google, Facebook, email), a tracking prompt, sponsored
+  therapy or specialist cards, relaxing games, a one-time offer and social follow links.
 - Simulator QA (iPhone, iOS 26, fresh install): the whole onboarding (profile toast, age
   auto-advance, swiping the test cards and tapping the thumbs, the system notification prompt, the
   trial guide and the reminder date) went through to the paywall. Then Skip, then Home and its routine:

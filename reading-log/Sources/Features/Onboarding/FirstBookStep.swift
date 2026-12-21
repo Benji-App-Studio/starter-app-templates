@@ -1,9 +1,9 @@
 import SwiftData
 import SwiftUI
 
-/// "What are you reading?" The reference shows a grid from a book database here; this app has no
-/// database, so the first book is added by hand: cover photo, title, author, pages and whether it
-/// is being read now. Once added, the step shows the book instead of the form.
+/// "What are you reading?" This app has no book database, so the first book is added by
+/// hand: cover photo, title, author, pages and whether it is being read now.
+/// Once added, the step shows the book instead of the form.
 struct FirstBookStep: View {
     let step: OnboardingStep
     @Binding var added: Book?

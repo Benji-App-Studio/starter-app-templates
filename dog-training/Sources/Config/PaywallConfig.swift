@@ -1,6 +1,6 @@
 import Foundation
 
-/// Paywall copy and plans, as in the reference: four plans in a two-by-two grid, a per-day price on
+/// Paywall copy and plans: four plans in a two-by-two grid, a per-day price on
 /// each, and a free trial on the weekly plan. The paywall is soft; its X opens the app.
 enum PaywallConfig {
     /// `{name}` is the dog's name from onboarding.

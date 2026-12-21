@@ -6,23 +6,18 @@ walk log, care calendar and calming sounds cover the rest of the day. Biscuit, a
 bandana, appears on every screen. Everything is stored on the phone with SwiftData and works offline;
 there is no account and no backend. iOS 26, Swift 6, light and dark.
 
-The structure follows a top dog-training app screen by screen (onboarding quiz, soft paywall with a
-free trial, four tabs, dog profile). The colours, copy, lessons and art are Goodpup's own: all art is
-original Sume illustration (Biscuit in 33 poses).
+It opens with an onboarding quiz and a soft paywall with a free trial, then four tabs and a dog
+profile. The art was made for this template (Biscuit in 33 poses).
 
 ## Why this niche
 
 New dog owners pay to get through the first months (potty training, nipping, leash pulling), and the
-problems come back with every new dog. The reference app is about #2 in dog training with roughly
-$487K revenue and 160K downloads, a 4.6 rating and an 18-step quiz before a soft paywall. Its
-product is content plus a clicker and simple logs, so it needs no server.
+problems come back with every new dog. The product is content plus a clicker and simple logs, so it
+needs no server.
 
-| App | Price (US App Store, recorded Sep 2025) | Notes | Source |
-|---|---|---|---|
-| Woofz | $9.99/week with a 3-day trial, $29.99 / 3 months, $39.99 / 6 months, $59.99/year | Soft paywall, four plans in a grid, per-day price on each | ScreensDesign replay |
-
-The template keeps those four plans as mock prices (`Sources/Config/PaywallConfig.swift`) with the
-3-day trial on the weekly plan; set the real prices in App Store Connect.
+The template has four mock plans (`Sources/Config/PaywallConfig.swift`): $9.99 a week with a 3-day
+trial, $29.99 for 3 months, $39.99 for 6 months and $59.99 a year. Set the real prices in App Store
+Connect.
 
 ## Features
 
@@ -54,11 +49,11 @@ The template keeps those four plans as mock prices (`Sources/Config/PaywallConfi
   (System / Light / Dark), subscription (status, restore, manage), Terms, Privacy, Contact, Version,
   delete all data, and in debug builds Load sample data and Reset app.
 
-### Dropped for the offline rule
+### Not included
 
-The reference's chat assistant (its fourth tab is now Walks), account and log in, family sharing and
-invite codes, video coaching and trainer videos, the language picker, the aromatherapy store links and
-the one-time program purchase. Lessons are written text with Biscuit art instead of video.
+A chat assistant, accounts and log in, family sharing and invite codes, video coaching and trainer
+videos, a language picker, store links and one-time program purchases. Lessons are written text with
+Biscuit art instead of video.
 
 ## Screens
 
@@ -169,5 +164,4 @@ xcodegen generate                # after editing project.yml or adding files
 - Distances are stored in metres and walk times in seconds; units convert on display.
 - A walk keeps fixes better than 50 m accuracy and ignores steps under 3 m, so standing still adds no
   distance.
-- Art: Sume `google/nano-banana-pro` (a character sheet, then 33 poses from it) and `sume/rmbg-1.0`
-  cutouts, about $5.08 in all. The prompt log is kept outside the repo with the reference notes.
+- Art made for this template: Biscuit in 33 poses, as cutouts.

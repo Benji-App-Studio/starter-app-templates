@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One of our tall scene photos (Sume), developed with a recipe and filling whatever frame it is
+/// One of our tall scene photos, developed with a recipe and filling whatever frame it is
 /// given. Used full-bleed in onboarding and inside the viewfinder and banner art.
 struct ScenePhoto: View {
     let name: String

@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Step 1: four short pages you can swipe through; the button skips ahead from any of them.
-/// The reference's community page is replaced by Rally's streak hearts.
+/// One of them explains Rally's streak hearts.
 struct WelcomeStep: View {
     @Binding var page: Int
     @Environment(\.dynamicTypeSize) private var typeSize

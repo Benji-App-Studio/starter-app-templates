@@ -1,6 +1,6 @@
 import UIKit
 
-/// Our own sample photos (Sume), bundled as data assets. Used by onboarding, the paywall's
+/// Our own sample photos, bundled as data assets. Used by onboarding, the paywall's
 /// before and after, the Films tab and the debug sample data.
 enum SampleLibrary {
     static let names = ["sample-car", "sample-tram", "sample-window", "sample-seaside",

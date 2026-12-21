@@ -5,7 +5,7 @@ struct HeroContent {
     let kicker: String
     let headline: String
     let detail: String?
-    /// Pink headline during a period, a late period and pregnancy, as the reference.
+    /// Pink headline during a period, a late period and pregnancy.
     let isAccent: Bool
     let buttonTitle: String
 }

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Paywall copy and plans, shaped like the reference: a Free vs Pro table, a yearly plan with a
+/// Paywall copy and plans: a Free vs Pro table, a yearly plan with a
 /// three-day trial up front, and an All Plans sheet with monthly, yearly and lifetime.
 enum PaywallConfig {
     static let style: PaywallStyle = .custom

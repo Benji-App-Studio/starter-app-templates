@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Rays behind the level intro, like the reference's burst. Turns slowly unless Reduce Motion is on.
+/// Rays behind the level intro. Turns slowly unless Reduce Motion is on.
 struct Sunburst: View {
     let color: Color
 

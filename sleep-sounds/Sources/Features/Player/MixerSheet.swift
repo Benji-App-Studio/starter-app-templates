@@ -111,7 +111,7 @@ struct MixerSheet: View {
         }
         .padding(.horizontal, Theme.Spacing.md)
         .padding(.vertical, Theme.Spacing.lg)
-        // An inset card like the reference's player panel, so the controls read as one instrument.
+        // An inset card, so the controls read as one instrument.
         .background(Theme.panel, in: .rect(cornerRadius: Theme.Radius.sheet))
         .overlay { RoundedRectangle(cornerRadius: Theme.Radius.sheet).strokeBorder(Theme.onSky.opacity(0.12), lineWidth: Theme.Stroke.hairline) }
         .padding(.horizontal, Theme.Spacing.gutter)

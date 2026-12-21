@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Picks the one screen the app shows: onboarding (which holds the soft paywall, as in the
-/// reference, before the cycle questions), then the app. Screens never navigate to each other;
+/// Picks the one screen the app shows: onboarding (which holds the soft paywall,
+/// before the cycle questions), then the app. Screens never navigate to each other;
 /// they change `AppModel` and this view follows.
 struct RootView: View {
     @Environment(AppModel.self) private var model

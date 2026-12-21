@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The three intro pages before the questions, laid out like the reference: page dots and Skip
+/// The three intro pages before the questions: page dots and Skip
 /// along the top, a big two-weight title, art that runs off the edges, and a round arrow in the
 /// bottom corner. The first and last pages are full color; the middle one is a pale wash.
 struct IntroPage: View {

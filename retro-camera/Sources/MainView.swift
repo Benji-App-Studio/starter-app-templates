@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The app: Roll, Collage, Camera, Mixes and Films, in the reference's order with the camera in the
+/// The app: Roll, Collage, Camera, Mixes and Films, with the camera in the
 /// middle. The editor, collage maker and paywall cover the tabs when asked for in `StudioModel`.
 struct MainView: View {
     @Environment(StudioModel.self) private var studio

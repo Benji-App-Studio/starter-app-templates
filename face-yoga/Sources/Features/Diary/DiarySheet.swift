@@ -40,7 +40,7 @@ struct DiarySheet: View {
     private static let noteID = "note"
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    /// As in the reference: short lists sit on four columns, longer ones on five, both
+    /// Short lists sit on four columns, longer ones on five, both
     /// left-aligned so every section lines up. Large text falls back to wider wrapping cells.
     private func columns(for count: Int) -> [GridItem] {
         if typeSize.isAccessibilitySize {

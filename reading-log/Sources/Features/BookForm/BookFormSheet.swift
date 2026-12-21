@@ -1,8 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// Add a book by hand, or edit one. The reference also offers an online search and an ISBN scan
-/// here; this app has no book database, so the form is the whole screen.
+/// Add a book by hand, or edit one. This app has no book database, so there is no online search or
+/// ISBN scan and the form is the whole screen.
 struct BookFormSheet: View {
     /// The book being edited; nil adds a new one.
     var book: Book?

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Every onboarding step in order, as in the reference (positions 3–70). Edit copy and options
+/// Every onboarding step in order. Edit copy and options
 /// here. `{name}`, `{loss}`, `{target}` and `{percent}` are filled in from earlier answers.
 /// Ids read elsewhere: name, gender, birthday, heightCm, weightKg, targetKg, units, activity, level,
 /// experience (first fasting plan), water (water goal), meals (meal slots), eatStart/eatEnd (fast start).

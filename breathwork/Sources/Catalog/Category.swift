@@ -1,4 +1,4 @@
-/// How an exercise is meant to make you feel. Each has its own Sume art.
+/// How an exercise is meant to make you feel. Each has its own art.
 enum Category: String, CaseIterable, Identifiable, Sendable {
     case calm, sleep, energize, focus, relief, balance
 

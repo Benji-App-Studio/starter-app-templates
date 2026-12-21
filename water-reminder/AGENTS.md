@@ -47,5 +47,5 @@ Do not boot simulators from scripts. The owner runs the app.
 - Never show the system notification prompt cold: only the reminders onboarding step, the
   Reminders switch in Settings and the paywall's "Remind me before the trial ends" check in the
   yearly card (asks after a trial starts) ask.
-- Characters and art are our own (Sume generations). Never add another app's mascot, logo or art.
+- Characters and art are our own. Never add another app's mascot, logo or art.
 - No TODO comments, placeholder text or unused code in finished work.

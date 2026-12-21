@@ -57,7 +57,7 @@ struct MetronomeView: View {
         .onDisappear { engine.stop() }
     }
 
-    /// The reference's display: time signature over subdivision on the left, the tempo lit in the
+    /// The metronome's display: time signature over subdivision on the left, the tempo lit in the
     /// middle with its Italian name, TAP on the right, all in one dark bezel.
     private var panel: some View {
         @Bindable var engine = engine

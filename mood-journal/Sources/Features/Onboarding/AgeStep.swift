@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Select your age": one tap picks and moves on, as in the reference app.
+/// "Select your age": one tap picks and moves on.
 struct AgeStep: View {
     @Environment(AppModel.self) private var model
     @State private var picked: String?

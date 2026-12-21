@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A quiet filled capsule text field with a leading symbol, as on the reference app's account forms.
+/// A quiet filled capsule text field with a leading symbol.
 struct FilledField: View {
     let symbol: String
     let placeholder: String

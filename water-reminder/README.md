@@ -9,20 +9,11 @@ phone: no account, no backend.
 
 ## Why this niche
 
-Water trackers convert on charm. Waterllama sits near the top of Health & Fitness with 165K ratings
-and makes about $100K/month (Adapty) on a character-collecting loop; WaterMinder makes about
-$35K/month (ScreensDesign). This template follows the screen-by-screen structure of the category
-leader: onboarding that logs a real first sip and builds the goal from a short quiz, a soft paywall
-with a lifetime plan and a yearly trial, and a single home screen with the character at its centre.
-All characters, art, names and copy are our own.
+Water trackers convert on charm: here, a character to fill and a collection to grow. The
+onboarding logs a real first sip and builds the goal from a short quiz, a soft paywall offers a
+lifetime plan and a yearly trial, and a single home screen keeps the character at its centre.
 
-| App | Price | Source |
-|---|---|---|
-| Waterllama | $0.99–3.99/mo, $8.99–24.99 lifetime; ~$100K/mo | [App Store](https://apps.apple.com/us/app/water-tracker-waterllama/id1454778585), [Adapty](https://adapty.io/paywall-library/water-tracker-waterllama/) |
-| WaterMinder | $2.99/mo, $14.99–29.99/yr, 7-day trial | [App Store](https://apps.apple.com/us/app/water-tracker-by-waterminder/id653031147) |
-| Plant Nanny | $7.99/mo, $69.99/yr | [App Store](https://apps.apple.com/us/app/plant-nanny-cute-water-tracker/id1424178757) |
-
-Price pattern used here: Lifetime $24.99, yearly $9.99 with a 7-day free trial (the mock paywall
+Prices used here: lifetime $24.99, yearly $9.99 with a 7-day free trial (the mock paywall
 shows these; real prices come from App Store Connect through RevenueCat).
 
 ## Screens
@@ -101,9 +92,8 @@ shows these; real prices come from App Store Connect through RevenueCat).
 
 ## Art
 
-All artwork was generated for this template with Sume (nano-banana-pro, cut out with rmbg-1.0): 20
-characters and 20 scenes, poses and spot illustrations, 6.2 MB in the asset catalog. Prompts are logged outside the repo
-with the reference material.
+All artwork was made for this template: 20 characters and 20 scenes, poses and spot illustrations,
+6.2 MB in the asset catalog.
 
 ## Set up in five minutes
 

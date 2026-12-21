@@ -109,7 +109,7 @@ struct TunerView: View {
             #if DEBUG
             testToneButton
             #endif
-            // A real switch, like the reference: AUTO picks the string from the pitch heard.
+            // A real switch: AUTO picks the string from the pitch heard.
             Toggle(isOn: $model.autoMode) {
                 Text("AUTO")
                     .font(Theme.Typeface.overline)

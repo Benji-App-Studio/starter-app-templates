@@ -1,6 +1,6 @@
 import Foundation
 
-/// The fifteen onboarding steps, in the reference's order: a welcome screen, Noa's chat with eleven
+/// The fifteen onboarding steps, in order: a welcome screen, Noa's chat with eleven
 /// questions, the program being built and the trial timeline.
 enum ChatStep: Int, CaseIterable, Comparable {
     case welcome, intro, goal, startFocus, familiarity, flexibility, routine, exercise, birthDate,

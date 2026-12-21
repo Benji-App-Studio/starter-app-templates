@@ -2,9 +2,9 @@ import StoreKit
 import SwiftData
 import SwiftUI
 
-/// The app: five tabs in the reference's order. Where the reference has an AI assistant, this app
-/// has Quill's page, built from the reader's own numbers. The library's sheets, the session timer
-/// and the paywall are presented from here, so they work the same from every screen.
+/// The app: five tabs. One is Quill's page, built from the reader's own numbers. The
+/// library's sheets, the session timer and the paywall are presented from here, so they
+/// work the same from every screen.
 struct MainView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
@@ -57,7 +57,7 @@ struct MainView: View {
             if entitled { model.presentedPaywall = nil }
         }
         .task {
-            // Right after the first-run flow, as the reference does: the system decides whether
+            // Right after the first-run flow: the system decides whether
             // the prompt shows, and it never shows twice from here.
             guard !model.reviewAsked else { return }
             model.reviewAsked = true

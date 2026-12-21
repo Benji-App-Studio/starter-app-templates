@@ -114,7 +114,7 @@ enum Theme {
         static let categoryIcon: CGFloat = 48
         /// The square the mood faces ring around in the mood picker.
         static let moodRing: CGFloat = 320
-        /// Space above the mood ring, so it sits in the upper middle as in the reference.
+        /// Space above the mood ring, so it sits in the upper middle.
         static let moodRingTop: CGFloat = 96
         /// The phone outline around onboarding feature mockups.
         static let phoneMock: CGFloat = 280

@@ -45,7 +45,7 @@ struct CatalogView: View {
                 if courses.isEmpty {
                     EmptyState(pose: .sleepy, title: "Nothing here yet", message: emptyMessage)
                 } else if kind == .troubleshooting {
-                    // Problems read as a list: one wide tile each, as in the reference.
+                    // Problems read as a list: one wide tile each.
                     LazyVStack(spacing: Theme.Spacing.sm) {
                         ForEach(courses) { course in
                             NavigationLink(value: Route.course(course.id)) {

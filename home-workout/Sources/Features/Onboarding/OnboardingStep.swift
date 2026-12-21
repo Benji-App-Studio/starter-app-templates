@@ -1,6 +1,6 @@
 import Foundation
 
-/// The onboarding screens in the reference order. The paywall (steps 9 and 10) sits between the
+/// The onboarding screens in order. The paywall (steps 9 and 10) sits between the
 /// two parts and is shown by `RootView`.
 enum OnboardingStep: Int, CaseIterable, Identifiable {
     case welcome = 1, goal, partner, level, limitations, days, reminder, notifications

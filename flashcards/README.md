@@ -3,8 +3,7 @@
 A flashcards app that schedules every card with SM-2 spaced repetition, entirely on the phone. People
 write their own cards (or import a CSV), add ready-made decks from a bundled library we wrote, and study
 with "Not quite / Got it" grading. No account, no server, no AI, no sync. Native iOS only (SwiftUI,
-iOS 26, Swift 6, SwiftData), built screen by screen on the flow of a top flashcards app, in our own look
-and art.
+iOS 26, Swift 6, SwiftData), with its own look and art.
 
 ## Features
 
@@ -75,7 +74,7 @@ scripts/test-scheduler.sh   build and run the SM-2 checks on the Mac
 
 - `scripts/check.sh` type-checks the app with 0 warnings; `scripts/test-scheduler.sh` runs 17 scheduler
   checks against fixed dates (intervals, lapses, ease floor, caps, labels).
-- Art is original Sume clay illustration (Nano Banana Pro plus background removal): icon, mark, welcome,
-  help, rainbow, suitcase, nine UI objects and nine deck covers.
+- Clay-style art made for this template: icon, mark, welcome, help, rainbow, suitcase, nine UI objects
+  and nine deck covers.
 - Motion uses one curve family with no bounce (`Theme/Motion.swift`); flips and slides crossfade under
   Reduce Motion. Haptics follow the in-app Haptic feedback switch.

@@ -4,7 +4,7 @@ import SwiftUI
 struct OnboardingTitle: View {
     let title: String
     var message: String?
-    /// The reference app sets some page bodies in ink rather than grey.
+    /// Some page bodies are set in ink rather than grey.
     var messageIsInk = false
 
     var body: some View {

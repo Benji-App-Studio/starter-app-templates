@@ -1,6 +1,6 @@
 import Foundation
 
-/// The eight onboarding steps, in the reference's order, with our own wording. Answers drive the
+/// The eight onboarding steps, in order. Answers drive the
 /// app: areas order the library and workout, the daily goal sets the workout length, and the
 /// "uncover" answer picks the recommended self-check.
 enum OnboardingConfig {

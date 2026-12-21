@@ -1,6 +1,6 @@
 import Foundation
 
-/// The seven onboarding steps, in the reference's order: four that show what the app does, then
+/// The seven onboarding steps, in order: four that show what the app does, then
 /// three where the person tries a film, a border and the throwaway look on one of our photos.
 /// Edit the copy here; the art for each step lives in `OnboardingArt`.
 enum OnboardingStep: Int, CaseIterable, Identifiable {

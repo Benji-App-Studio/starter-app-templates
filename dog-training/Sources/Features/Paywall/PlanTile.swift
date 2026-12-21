@@ -2,7 +2,7 @@ import SwiftUI
 
 /// One plan in the two-by-two grid: a badge, the length, the price or the trial, and the price per
 /// day. A check sits in the top corner. Unselected tiles are outlined; the chosen one is white with
-/// a 3 pt accent border, as in the reference.
+/// a 3 pt accent border.
 struct PlanTile: View {
     let plan: Plan
     let isSelected: Bool

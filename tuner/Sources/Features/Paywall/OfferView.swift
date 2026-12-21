@@ -33,7 +33,7 @@ struct OfferView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                 // The photo runs under the status bar and fades into the page, the title on its
-                // lower edge, like the reference.
+                // lower edge.
                 Image("Hero")
                     .resizable()
                     .scaledToFill()

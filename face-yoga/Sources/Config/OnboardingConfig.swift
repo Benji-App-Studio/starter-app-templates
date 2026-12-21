@@ -1,7 +1,7 @@
 import Foundation
 
-/// The onboarding quiz: 22 steps, then the paywall as the 23rd, in the order of the reference
-/// flow. Edit the words freely; keep the ids, because `Profile` reads the answers by id.
+/// The onboarding quiz: 22 steps, then the paywall as the 23rd.
+/// Edit the words freely; keep the ids, because `Profile` reads the answers by id.
 enum OnboardingConfig {
     static let steps: [OnboardingStep] = [
         OnboardingStep(id: "welcome", title: "Welcome to \(AppConfig.name)", subtitle: "A calmer, brighter face in a few minutes a day", kind: .welcome),

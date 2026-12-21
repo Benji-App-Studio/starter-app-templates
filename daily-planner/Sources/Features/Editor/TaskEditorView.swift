@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 /// New Task / Edit Task / Duplicate Task: what, when, how long, color, how often, alerts and
-/// details, with the save button in the task's color. The layout follows the reference sheet:
+/// details, with the save button in the task's color. The layout uses
 /// grey section labels, segmented tracks, and soft tinted rows instead of boxed cards.
 struct TaskEditorView: View {
     let target: EditorTarget
@@ -105,7 +105,7 @@ struct TaskEditorView: View {
     }
 
     /// "New Task" on the left with "Task" in the task color, the close X on the right, and a
-    /// hairline under it, like the reference's sheet header.
+    /// hairline under it.
     private var header: some View {
         HStack {
             HighlightTitle(before: titleWord, highlight: "Task", font: Theme.Typeface.title)
@@ -287,7 +287,7 @@ struct TaskEditorView: View {
         .sensoryFeedback(.selection, trigger: draft.alerts)
     }
 
-    /// "Add Subtask" is a bar in the task color on top of the notes field, like the reference.
+    /// "Add Subtask" is a bar in the task color on top of the notes field.
     private func detailsSection(color: Color) -> some View {
         EditorSection(title: "Any details?") {
             VStack(spacing: 0) {

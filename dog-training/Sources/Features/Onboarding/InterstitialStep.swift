@@ -59,7 +59,7 @@ struct InterstitialStep: View {
         }
     }
 
-    /// The title with the dog's name in the warm yellow, as the reference highlights it.
+    /// The title with the dog's name in the warm yellow.
     private var highlightedTitle: Text {
         guard !dog.name.isEmpty, let range = title.range(of: dog.name) else { return Text(title) }
         let name = Text(dog.name).foregroundStyle(Theme.sun)

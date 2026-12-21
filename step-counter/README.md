@@ -8,9 +8,8 @@ goals, streaks, big days and lifetime steps, and personal challenges give you a 
 Pip, a small orange pebble in a mint sweatband, guides you through onboarding. iOS 26, Swift 6, SwiftData,
 light and dark.
 
-The flow follows a top pedometer app screen by screen (onboarding, hard paywall, four tabs). The name,
-palette, styling and every picture are Stridely's own: the art is original Sume illustration (Pip in five
-poses, a sunrise trail hero, the app icon).
+The app opens with onboarding, then a hard paywall, then four tabs. The art was made for this template:
+Pip in five poses, a sunrise trail hero and the app icon.
 
 ## Fully offline
 
@@ -26,10 +25,9 @@ Steps come from the phone itself, never from a server:
 There is no account, no sign-in and no backend. RevenueCat is the only network call (the subscription), and
 it falls back to a built-in mock purchase when no key is set.
 
-**Left out because they need a server or a third-party API:** sign-in and cloud backup, the newsletter,
-friends, the leaderboard, groups and chat, community challenges, and heart-rate or sleep import from other
-services. Also left out: the calorie diary, Bio Age, the second "Ultra" tier and the app's tint colours,
-because they are separate products. Challenges stay, but as personal ones that run on the phone.
+**Not included, because they need a server or a third-party API:** sign-in and cloud backup, friends,
+leaderboards, groups and chat, community challenges, and heart-rate or sleep import from other services.
+There is no calorie diary either. Challenges are personal and run on the phone.
 
 ## Features
 

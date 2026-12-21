@@ -3,26 +3,17 @@
 A native iPhone coloring book for adults: 32 pages of line art in eight collections, tap an area to
 fill it, paint with eight brushes, build your own palettes, bring in a photo to color, and keep
 everything you make in My Work. For anyone who colors to wind down. Everything runs on the device:
-no account, no server, no AI service. Its flow, screens and paywall follow Pigment, an established
-coloring app, with its own name, art, copy and colors. SwiftUI, iOS 26, Swift 6.
+no account, no server, no AI service. SwiftUI, iOS 26, Swift 6.
 
 ## Why this niche
 
-Coloring is a quiet, long-lived category: Pigment has been on the store since 2015, holds a 4.6
-rating and still earns an estimated $336K a month from about 250K downloads [1]. The product is the
-art, so a new entrant wins on a lane (kids' pages, a faith or a fandom, a culture's patterns, a
-single illustrator's style) and on feel. Line art is cheap to commission or generate, and the app
-needs no backend.
-
-| App | Paywall as recorded |
-|---|---|
-| Pigment | Soft. "Design your trial": 7 days free or 30 days for $3.99, then $4.99 a week |
-
-Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, not conversion data).
+Coloring is a quiet, long-lived category. The product is the art, so a new app wins on a lane (kids'
+pages, a faith or a fandom, a culture's patterns, a single illustrator's style) and on feel. Line art
+is cheap to commission or generate, and the app needs no backend.
 
 ## Features
 
-- Pigment's onboarding, step for step: welcome, three multi-select questions (artwork, palettes,
+- A five-step onboarding: welcome, three multi-select questions (artwork, palettes,
   brushes) with a three-bar progress row, then a short "preparing" page. The answers change the app:
   the collections you pick lead Home, your first palette sits under the canvas, your brushes head
   the brush list
@@ -79,32 +70,24 @@ Sources: [1] ScreensDesign estimates, Dec 2026 (revenue as a commercial signal, 
 
 ## Design decisions
 
-- **Reference**: Pigment (ScreensDesign recording, Dec 2026, 120 screens). The step order and
-  question types, the paywall's structure, the tab bar, Home's sections, the library chips, the page
-  sheet, the canvas chrome and its sheets, the import steps and the finish screen follow it.
-  Nothing of its brand, art or copy is used; references stay outside the repo.
-- **Dropped for the no-server rule**: the Gallery tab and everything social (accounts, publishing,
-  likes, comments, follows, hashtags, blocking), iCloud syncing, the tracking prompt, the video
-  tutorials and the artist books. Where the reference published to the Gallery, the finish screen
-  marks a piece as finished. My Work's follower counts became counts of your own works. "Take a
-  Picture" was left out; Photos and Files cover import. The daily page is picked on the device from
-  the bundled library. Pinch zooms but does not rotate the page.
+- **No server**: there are no accounts, gallery, publishing, likes, comments or follows, no iCloud
+  syncing, no tracking prompt and no video tutorials. The finish screen marks a piece as finished,
+  and My Work counts your own works. Import uses Photos and Files; there is no camera option. The
+  daily page is picked on the device from the bundled library. Pinch zooms but does not rotate the
+  page.
 - **Palette** (`Theme/Theme.swift`): warm paper `#FAF6EF`, white cards, ink `#1F1A17`, one accent,
   persimmon `#E4572E` (dark: `#15130F`, `#211E19`, `#F1ECE4`, `#FF7F57`). The page itself is always
   white so colors read the same in both themes. The art is the only bright thing on a screen.
 - **Type**: SF Pro Rounded for titles and labels, SF Pro for body text, monospaced digits for
   prices and counts. Everything scales with Dynamic Type; grids drop to one column and the paywall's
   button joins the scrolling page at accessibility sizes.
-- **Art** (`Resources/Pages`, `Resources/Assets.xcassets`): made on Sume. 32 line-art pages and the
-  app icon with `google/nano-banana-2.1` (one page with `bytedance-seed/seedream-5.5`), and eight
-  painted covers made by coloring the first page of each collection with the same model. 54 images
-  including rejected takes, about $3.04. The prompt log is kept with the references.
-- **Pages that fill cleanly**: every raw page goes through `process_pages.py` (kept with the
-  references): scaled to 1536 px, levels set so no pixel sits near the fill threshold, narrow necks
-  between areas sealed, pockets of background behind a small gap closed off, specks removed. The
-  check then runs on the PNG that ships, at three thresholds. All 32 pages pass: no wall opens and
-  no part of a subject is joined to the background. Pages are plain bundle files, not asset catalog
-  entries, so the engine reads exactly the pixels that were checked.
+- **Art** (`Resources/Pages`, `Resources/Assets.xcassets`): made for this template. 32 line-art
+  pages, eight painted covers (the first page of each collection, colored in) and the app icon.
+- **Pages that fill cleanly**: every page is 1536 px, with levels set so no pixel sits near the fill
+  threshold, narrow necks between areas sealed, pockets of background behind a small gap closed off
+  and specks removed. The PNGs that ship were checked at three thresholds. All 32 pages pass: no
+  wall opens and no part of a subject is joined to the background. Pages are plain bundle files, not
+  asset catalog entries, so the engine reads exactly the pixels that were checked.
 - **Engine** (`Features/Canvas`): a page is a grey ink layer over a 1536 px paint layer. Fill is a
   scanline flood on the ink layer that then reaches two pixels under the lines, so no pale rim
   shows. A stroke is painted into its own layer and lands at the brush's opacity. Undo keeps only

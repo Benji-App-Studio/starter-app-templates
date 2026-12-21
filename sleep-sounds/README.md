@@ -3,34 +3,22 @@
 A native iPhone sleep-sounds app: mix rain, noise and low tones at your own levels, set a timer that
 fades the room to silence, save the mixes that work, and keep a simple log of your nights. For anyone
 who falls asleep to sound: light sleepers, people in loud flats, parents, shift workers. Everything
-runs on the device, with 27 bundled loops and no account. Its flow, screens and paywall follow
-BetterSleep, the category's second-largest earner, with its own art, copy and colours. SwiftUI, iOS 26, Swift 6.
+runs on the device, with 27 bundled loops and no account. SwiftUI, iOS 26, Swift 6.
 
 ## Why this niche
 
-Sleep sounds are the richest wellness category after calorie counting: Calm takes about $940K a
-week [2] and BetterSleep about $500K a month [3], with the white-noise category averaging $301K a
-month per app [4]. Two apps take most of it, so a new entrant wins on a lane (baby sleep, focus
-noise, tinnitus, a particular culture or language) with a tight mixer at $39.99 a year, the low end
-of the category's yearly range.
+Sleep sounds are one of the biggest wellness categories, and a few large apps take most of it. A new
+entrant wins on a lane (baby sleep, focus noise, tinnitus, a particular culture or language) with a
+tight mixer at $39.99 a year. Apps in this category usually charge $9.99–14.99 a month or
+$39.99–69.99 a year.
 
-| App | Price (US App Store, Nov 27 2026) | Paywall |
-|---|---|---|
-| Calm | $14.99–16.99/mo, $69.99–79.99/yr; $69.99 sleep-only tier | Soft, 7-day trial after the quiz |
-| BetterSleep | $11.99–99.99 IAPs, Individual/Duo/Family | "Start your free trial tonight", library behind a 7-day trial, 6–8 sounds free |
-| Hatch Sleep | #25 Top Free Health & Fitness | Hardware companion |
-| Category pattern | $9.99–14.99/mo, $39.99–69.99/yr | Soft, 7-day trial after a quiz |
-
-Sources: [1] research/NICHES.md §7 in the templates repo, [2] Sensor Tower Q4 2025 Health &
-Fitness revenue, [3] Adapty paywall library (BetterSleep, Oct 2026), [4] ScreensDesign white-noise
-category. Nightmix uses the category's soft paywall: a 7-day trial on the yearly plan, an X to close,
-10 sounds free, and the paywall again whenever a locked sound or mix is tapped.
+Nightmix uses a soft paywall: a 7-day trial on the yearly plan, an X to close, 10 sounds free, and the
+paywall again whenever a locked sound or mix is tapped.
 
 ## Features
 
-- BetterSleep's onboarding, step for step, on a night sky with Dozy the dormouse: welcome, social
-  proof, "you today / you in a week", sleep satisfaction (tap to answer), a reinforcement curve, what
-  to help with (multi-select with art), hours, sex, age, schedule, a sleep-goal ruler, a fact card,
+- An onboarding on a night sky with Dozy the dormouse: welcome, social proof, "you today /
+  you in a week", sleep satisfaction (tap to answer), a reinforcement curve, what to help with (multi-select with art), hours, sex, age, schedule, a sleep-goal ruler, a fact card,
   three feature pages (a live sound with a working slider, mixes, timer and week) and a loader
 - A soft two-page paywall: plans as radio cards (yearly with a 7-day trial and "Best value",
   monthly, weekly, prices per month from the store), then what is included, the trial timeline and
@@ -72,9 +60,6 @@ category. Nightmix uses the category's soft paywall: a 7-day trial on the yearly
 
 ## Design decisions
 
-- **Reference**: BetterSleep (ScreensDesign recording, Dec 2026). Flow, question types, the paywall's
-  two pages, the tab bar with Sleep in the centre and the mini player follow it. Nothing of its
-  brand, art, mascot or copy is used; references stay outside the repo.
 - **Palette** (`Theme/Theme.swift`): the night pages are a fixed sky, `#0D0B2B` into `#3B2675`, white
   text, cards at 7 % white with a 16 % edge, and the moon `#F2C46B` for kickers, checks and badges.
   The tabs follow the person's theme (dark by default): night `#0B0A1A`, surface `#16142B`, ink
@@ -83,12 +68,10 @@ category. Nightmix uses the category's soft paywall: a 7-day trial on the yearly
 - **Type**: SF Pro Rounded bold for the night pages and big titles (`Typeface.hero`, `greeting`),
   rounded semibold for card titles, regular body, monospaced digits for times and prices. All text
   styles scale with Dynamic Type; grids drop to two columns at accessibility sizes.
-- **Art** (`Resources/Assets.xcassets`): made on Sume with `google/nano-banana-pro`, cut out with
-  Sume's background remover, shipped @2x and @3x: Dozy (a lilac dormouse in a teal nightcap) in five
-  poses from one character sheet plus Dozy reading by lamplight, 27 sound icons in one painted style,
-  three night skies, three scene covers (meadow, rainy window, campfire) and four sleep-quality faces
-  cut from one sheet. 40 images and 33 cut-outs, about $5.86. The prompt log is kept with the
-  references.
+- **Art** (`Resources/Assets.xcassets`): made for this template, shipped @2x and @3x: Dozy (a lilac
+  dormouse in a teal nightcap) in five poses plus Dozy reading by lamplight, 27 sound icons in one
+  painted style, three night skies, three scene covers (meadow, rainy window, campfire) and four
+  sleep-quality faces.
 - **Sounds**: all 27 loops are synthesized by `scripts/make-sounds.sh` with ffmpeg (24 s, mono AAC,
   3 s crossfade), so there is nothing to license. Ten are free: rain, rain on the roof, stream, ocean, wind,
   white, pink and brown noise, fan and the low drone.
@@ -194,11 +177,9 @@ scripts/make-sounds.sh       regenerate the 27 loops with ffmpeg
   ends with the screen off still logs it. Calls and other apps hold the mix and carry the same night on.
 - The current mix (sounds, levels, title, timer) is kept in UserDefaults, so the app reopens on it
   after a relaunch. Profile → Reset app forgets it and the next run seeds the plan from the answers.
-- Not taken from BetterSleep: notification and tracking prompts, email capture, meditations, stories,
-  music, the sleep recorder and alarms (Nightmix has none of these features). Home has no search bar,
-  there are no Music or Meditations tabs, and the centre tab is the system tab bar's, not a raised
-  circle. A mix holds up to 10 sounds (BetterSleep allows more). Load sample data replaces saved
-  mixes and nights.
+- Not included: notification and tracking prompts, email capture, meditations, stories, music, a sleep
+  recorder, alarms and search. A mix holds up to 10 sounds. Load sample data replaces saved mixes and
+  nights.
 - Art gaps: "Cabin by the fire" uses the aurora sky as its cover and "Deep rest" shares the hills
   image with paywall page two; both want their own scene. At the largest text size the Library's
   Favorites / Recently played chips run past the right edge (they scroll sideways), and the system

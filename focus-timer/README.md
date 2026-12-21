@@ -6,8 +6,7 @@ minute becomes cookies. Spend the cookies on furniture for Pip's room: a round w
 a mushroom lamp. Pick the phone up halfway and the batch burns. For students, writers and anyone who
 works better with someone cheering them on.
 
-The flow, story beats, layouts and motion follow Focus Friend, by Hank Green, a companion focus app.
-The character, art, copy, palette and type are our own.
+The character, art, copy and palette were made for this template.
 
 ## Features
 
@@ -55,7 +54,7 @@ Stack: SwiftUI, iOS 26, Swift 6 (MainActor by default), SwiftData, UserNotificat
 - **Motion** (`Sources/Theme/Motion.swift`). Zero-bounce springs and `.smooth`, 0.28 to 0.5 s. Cards
   drop in 28 pt and fade, story beats rise 10 pt, Pip's line types on, Pip breathes slowly. Under
   Reduce Motion nothing loops, nothing types, and cards only fade.
-- **Art.** 48 images made on Sume with Nano Banana 2.1 from one character sheet: Pip in 13 poses and
+- **Art.** 48 images made for this template from one character sheet: Pip in 13 poses and
   4 looks, the room, 19 furniture pieces, 5 icons, the toaster, the board, a cloud and the app icon.
   Transparent PNGs at @2x and @3x in the asset catalog.
 
@@ -155,8 +154,8 @@ scripts/rebrand.sh              fills in Config/App.xcconfig from the command li
     in code.
   - Not run in the simulator, checked in code only: the Pro pie payout (needs a 10-minute
     batch), and pressed states and motion smoothness (stills can't show them).
-- The recipe-board polish pass was toured again on the same simulator, against the reference
-  frames: the story (naming with the keyboard up, the treats and room beats), focus setup, a
+- After a design polish pass the app was toured again on the same simulator: the
+  story (naming with the keyboard up, the treats and room beats), focus setup, a
   running batch, STOP BAKING, OH NO IT BURNT, settings scrolled to the bottom, sample data,
   decorate, picking a piece and the purchase card, the shop scrolled, the paywall and EDIT PIPBUN
   in light; the welcome, the treats beat, the room, settings, the shop and the paywall in dark.

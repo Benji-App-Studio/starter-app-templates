@@ -1,6 +1,6 @@
 import Foundation
 
-/// Every onboarding page, in the reference order. `OnboardingFlow` decides which ones a person sees.
+/// Every onboarding page, in order. `OnboardingFlow` decides which ones a person sees.
 enum OnboardingStep: Hashable, CaseIterable {
     case welcome, chatIntro, chatProgram, chatSteps, chatDuo
     case name, identity, birthYear, reason, fears, reassurance

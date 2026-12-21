@@ -4,9 +4,8 @@ A native iPhone baby tracker: feeds (breast with a two-side timer, bottle, solid
 sleep, diapers, routines, firsts, growth, milestones, medical and vaccines, plus an optional profile
 for the parent's own postpartum recovery (hydration, nutrition, health, mood, journal, routines and
 sleep). History by day and week, Trends, reminders, and short guides. Everything stays on the device:
-no account, no sync, no server. Its flow, screens and soft trial follow Nara Baby & Pregnancy Tracker,
-with its own name, art (a hand-drawn nest and ink-and-pastel icons), copy and colours. SwiftUI,
-iOS 26, Swift 6.
+no account, no sync, no server. The art is a hand-drawn nest and ink-and-pastel icons, made for this
+template. SwiftUI, iOS 26, Swift 6.
 
 ## Features
 
@@ -37,9 +36,9 @@ iOS 26, Swift 6.
 
 ## Left out on purpose
 
-Nara has accounts, joining a family, inviting caregivers, cloud sync, an Apple Watch app, Siri, Live
-Activities, WHO percentile curves and a founder photo. Nestling is offline and has none of these; the
-growth chart plots only the baby's own measurements.
+Nestling is offline, so it has no accounts, family sharing, caregiver invites or cloud sync. It also
+has no Apple Watch app, Siri, Live Activities or WHO percentile curves; the growth chart plots only
+the baby's own measurements.
 
 ## Set up
 

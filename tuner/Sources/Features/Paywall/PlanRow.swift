@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// One plan on "Choose your plan": a check, the name with its badge and trial, and the price per
-/// week on the right, as in the reference.
+/// week on the right.
 struct PlanRow: View {
     let plan: Plan
     let isSelected: Bool

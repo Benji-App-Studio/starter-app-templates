@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// An empty list: Quill (asleep on a book unless told otherwise), a line on what to do, and the one
-/// button that does it, as the reference shows its mascot on every empty page.
+/// button that does it.
 struct QuillEmptyState: View {
     var pose: MascotPose = .sleep
     let title: String

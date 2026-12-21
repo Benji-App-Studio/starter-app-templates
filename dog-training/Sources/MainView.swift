@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// The app: four tabs as in the reference, with Walks in place of the chat assistant. The dog's
+/// The app: four tabs, My plan, Explore, Wellbeing and Walks. The dog's
 /// profile opens from the avatar on every tab; a paywall opened from inside the app is a sheet.
 /// The sound player's mini bar sits above the tab bar on every tab while a sound plays.
 struct MainView: View {

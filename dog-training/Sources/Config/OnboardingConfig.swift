@@ -1,6 +1,6 @@
 import Foundation
 
-/// The quiz in the reference's order: five personality questions, two pages of known commands,
+/// The quiz in order: five personality questions, two pages of known commands,
 /// two training goals, a coloured page after each section, then the loader (which asks the dog's
 /// role half way). `{name}` is the dog's name; `{app}` the app's. Keep the step ids: the plan and
 /// the profile read them through `DogProfile`.

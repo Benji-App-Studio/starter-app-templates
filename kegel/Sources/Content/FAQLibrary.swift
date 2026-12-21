@@ -1,6 +1,6 @@
 import Foundation
 
-/// Short answers to the questions men ask most. Replaces the reference app's live "Ask" chat.
+/// Short answers to the questions men ask most, bundled with the app.
 enum FAQLibrary {
     static let all: [FAQItem] = [
         FAQItem(question: "How long until I notice anything?",

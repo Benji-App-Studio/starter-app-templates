@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Every daily reminder, grouped like the reference (journal, affirmations, vision board, Daily Zen).
+/// Every daily reminder, grouped by part of the app (journal, affirmations, vision board, Daily Zen).
 /// Changes reschedule at once; when notifications are off it says how to turn them on.
 struct RemindersView: View {
     @Environment(AppModel.self) private var model

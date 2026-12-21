@@ -98,7 +98,7 @@ struct MoodEditorView: View {
         return "\(date.formatted(.dateTime.day().month(.abbreviated))), \(time)"
     }
 
-    /// A light label over one part of the card, as in the reference app.
+    /// A light label over one part of the card.
     private func block<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
             Text(title)

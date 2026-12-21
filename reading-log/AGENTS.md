@@ -1,9 +1,8 @@
 # Notes for AI coding agents
 
-Native SwiftUI app (Shelfmark, a reading tracker modelled on the flow of a top book-tracking app):
-iOS 26, Swift 6 with MainActor default isolation, SwiftData, Swift Charts, PhotosUI,
-UserNotifications, StoreKit via RevenueCat. No server, no account, no AI. Read `README.md`, then
-`../DESIGN-SWIFT.md` if this app lives in the templates repo.
+Native SwiftUI app (Shelfmark, a reading tracker): iOS 26, Swift 6 with MainActor default isolation,
+SwiftData, Swift Charts, PhotosUI, UserNotifications, StoreKit via RevenueCat. No server, no account,
+no AI. Read `README.md`, then `../DESIGN-SWIFT.md` if this app lives in the templates repo.
 
 ## Commands
 

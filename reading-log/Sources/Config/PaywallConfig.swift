@@ -23,7 +23,7 @@ nonisolated enum PaywallConfig {
                      text: "Make as many of your own shelves as you like."),
     ]
 
-    /// Neutral facts about the app, shown where the reference shows awards. All of them are true
+    /// Neutral facts about the app, shown as two laurel badges. All of them are true
     /// of this template as shipped; change them only to other facts.
     static let badges: [(symbol: String, text: String)] = [
         (symbol: "wifi.slash", text: "Works offline"),

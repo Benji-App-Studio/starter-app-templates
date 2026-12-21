@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A test or quiz in a carousel. Three looks, as in the reference app: `.tile` (Home's Test
+/// A test or quiz in a carousel. Three looks: `.tile` (Home's Test
 /// Results: art on a soft grey tile, title centred under it), `.quiz` (a bordered card with a
 /// "Test • n questions" caption, title and a three-line summary) and `.standard` (the Tests tab:
 /// art, title, summary and time and length pills). Marks finished and locked tests.

@@ -1,6 +1,6 @@
 import Foundation
 
-/// The five tabs, in the reference app's order.
+/// The five tabs, in order.
 enum AppTab: Hashable, CaseIterable {
     case home, journal, tests, growth, profile
 

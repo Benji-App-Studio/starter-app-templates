@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Centred page dots across the top of a reader: the current page a larger accent dot, the rest
-/// small outline-coloured dots, as the reference shows them.
+/// small outline-coloured dots.
 struct PageProgress: View {
     let count: Int
     let current: Int

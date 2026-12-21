@@ -97,7 +97,7 @@ struct OnboardingView: View {
         .background(Theme.background)
     }
 
-    /// Under the first button, as the reference has it: the terms the person accepts by going on.
+    /// Under the first button: the terms the person accepts by going on.
     private var finePrint: some View {
         let terms = AppConfig.termsURL.absoluteString
         let privacy = AppConfig.privacyURL.absoluteString

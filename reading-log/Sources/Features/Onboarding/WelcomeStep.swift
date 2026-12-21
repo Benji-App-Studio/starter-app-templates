@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The opening page: the headline, three plain facts where the reference shows press logos, and
+/// The opening page: the headline, three plain facts about the app, and
 /// Quill waving beside a stack of books on a little island.
 struct WelcomeStep: View {
     let onNext: () -> Void

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The soft paywall, laid out as the reference: a close X, five stars and a rotating review, two
+/// The soft paywall: a close X, five stars and a rotating review, two
 /// proof points, the illustration, "7-DAY FREE TRIAL", the price line and one button with
 /// "No payment now" under it. In onboarding it sits before the cycle questions; in the app it opens
 /// as a sheet from a locked routine or the report export. With a RevenueCat key and

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Back arrow, progress bar and Skip/Later, as on every reference question screen.
+/// Back arrow, progress bar and Skip/Later, on every question screen.
 struct OnboardingHeader: View {
     let progress: Double
     let canGoBack: Bool

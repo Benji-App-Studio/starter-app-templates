@@ -42,7 +42,7 @@ enum CycleConfig {
         Option(id: "lowdrive", title: "Low sex drive"),
     ]
 
-    /// The full symptom list, grouped as in the reference's "Add symptom" screen.
+    /// The full symptom list, in the groups the "Add symptom" picker shows.
     static let symptomGroups: [SymptomGroup] = [
         SymptomGroup(title: "Head", symptoms: [
             Symptom(id: "headache", title: "Headache", symbol: "brain.head.profile"),

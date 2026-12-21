@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A headstock tile in "What instrument are you tuning?". The picked one gets a cyan border and a
-/// check, like the reference's green one.
+/// check.
 struct InstrumentTile: View {
     let instrument: Instrument
     let isSelected: Bool

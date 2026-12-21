@@ -6,7 +6,7 @@ struct GoalsSection: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     let snapshot: ProgressSnapshot
     let hasQuit: Bool
-    /// Three across like the reference; one per row at accessibility sizes so names are never cut.
+    /// Three across; one per row at accessibility sizes so names are never cut.
     private var columns: [GridItem] {
         Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: typeSize.isAccessibilitySize ? 1 : 3)
     }

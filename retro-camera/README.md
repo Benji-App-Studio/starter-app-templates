@@ -2,11 +2,11 @@
 
 Grainbox is a native iPhone retro camera and photo lab. You pick one of four film cameras and shoot; the film develops the moment you take the photo. You can also bring in any photo and give it one of 12 hand-tuned films, light leaks, dust, a print border and a crop. Your looks save as mixes, and photos go into collages with a paper colour and a caption. Prints stay in the app's own roll until you save them to Photos. Everything runs on the phone: there is no account, no server and no AI service.
 
-The flow, screens and soft paywall follow "ism: Retro Camera & Vintage", with Grainbox's own name, art, films, copy and colours. Built with SwiftUI, iOS 26 and Swift 6.
+Built with SwiftUI, iOS 26 and Swift 6.
 
 ## Features
 
-- **Seven-step onboarding** in the reference's order.
+- **Seven-step onboarding.**
   - Four pages show what the app does.
   - Three "try it" steps run a real film, border and throwaway look on one of our photos, then show the result.
 - **A soft paywall chain** after onboarding: the offer, a trial reminder, how the trial works, then the plans.
@@ -59,20 +59,17 @@ The flow, screens and soft paywall follow "ism: Retro Camera & Vintage", with Gr
 
 ## Design decisions
 
-- **Reference**: "ism: Retro Camera & Vintage", from the ScreensDesign recording (79 screens).
-  - Followed from it: the onboarding count and order, the three "try" steps, the four-part soft paywall with the trial timeline and switch, the tab order with the camera in the centre, the editor's tool row, mixes, collage templates and select mode.
-  - Not used: its brand, art, camera names or copy. References stay outside the repo.
 - **Palette** (`Theme/Theme.swift`):
   - Paper and darkroom. Light mode is print paper `#F4F1EB` with white cards and ink `#1B1916`. Dark mode is `#121110` with `#1C1A18` cards.
   - One tomato accent, `#D9482B` (dark `#FF7A52`), used for selection and primary actions only.
   - Gold `#B7862A` for the Pro lock.
   - The camera, editor and collage maker are always the darkroom (`Theme.Darkroom`), whatever the appearance, so photos are judged on near-black.
 - **Type**: New York (the system serif) for titles, like a photo lab's envelope, and SF for everything else. All text uses Dynamic Type styles.
-- **Art**: made on Sume, never with OpenAI image models. 19 Sume calls in total cost $1.27; the prompt log is kept with the references, outside the repo.
-  - Four camera bodies in one consistent style: one `google/nano-banana-pro` sheet, cut out with Sume's background remover and split locally.
-  - Eight sample photos (`google/nano-banana-2.1`) and six tall scenes (`scene-*`, 9:16) for the full-bleed onboarding, the paywall, film cards and banners.
-  - Five scrapbook stickers (two tapes, a star, a stamp and a ticket) from one `google/nano-banana-pro` sheet, cut out the same way.
-  - The app icon (`google/nano-banana-pro`), drawn from our own sheet.
+- **Art**: made for this template.
+  - Four camera bodies in one consistent style.
+  - Eight sample photos and six tall scenes (`scene-*`, 9:16) for the full-bleed onboarding, the paywall, film cards and banners.
+  - Five scrapbook stickers (two tapes, a star, a stamp and a ticket).
+  - The app icon.
   - No real camera brand, model or logo appears anywhere. The cameras are generic archetypes, and the films have invented names.
 - **Films are code, not files.** Each look is numbers in `Film/FilmCatalog.swift`, so a buyer can tune or add films in one place. `scripts/film-sheet.sh` renders every film, overlay and frame onto the sample photos on the Mac, to check a change before running the app.
 - **Free and Pro.**
@@ -89,14 +86,14 @@ The flow, screens and soft paywall follow "ism: Retro Camera & Vintage", with Gr
   - Under Reduce Motion, steps crossfade, the blink is skipped and prints appear at once.
   - Haptics: selection, the shutter, saves and the trial step.
 
-### Dropped from the reference
+### Not included
 
-The template has no API and needs nothing online, so these were dropped:
+The template has no API and needs nothing online, so it has:
 
-- **AI Edits** (server image generation) and **Remove background**. The Films tab takes the AI Edits tab's place.
-- **Video**: import, trim and filtered clips.
-- **Promo codes**, the Instagram link and the tracking prompt.
-- **Custom collage fonts.** Captions use the system serif.
+- No AI image editing or background removal.
+- No video. It works with photos only.
+- No promo codes and no tracking prompt.
+- No custom collage fonts. Captions use the system serif.
 
 ## Run it
 

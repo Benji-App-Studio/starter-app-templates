@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The reading time on the system wheel, in a short sheet with Done, as the reference does it.
+/// The reading time on the system wheel, in a short sheet with Done.
 struct TimeWheelSheet: View {
     @Binding var time: Date
     @Environment(\.dismiss) private var dismiss

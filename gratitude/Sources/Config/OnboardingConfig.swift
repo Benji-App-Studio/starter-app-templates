@@ -1,6 +1,6 @@
 import Foundation
 
-/// The copy for the nine onboarding steps, in the reference's order. Edit the words here.
+/// The copy for the nine onboarding steps, in order. Edit the words here.
 enum OnboardingConfig {
     static let launchQuote = ZenQuote(text: "Gratitude turns what we have into enough.", author: "Thankly")
 

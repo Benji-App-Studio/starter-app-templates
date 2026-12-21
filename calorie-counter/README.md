@@ -1,24 +1,14 @@
 # BiteCount
 
-A native SwiftUI calorie counter built on the funnel of today's top food-logging apps: a long,
-friendly quiz that builds a plan, a soft paywall, a spin-the-wheel discount with a 10-minute
-countdown, then a Journal with meals, water, fasting, activities and a seed that grows with your
-streak. The mascot is **Berry**, a strawberry. Every illustration was generated for BiteCount.
-Everything is stored on the device.
+A native SwiftUI calorie counter with a full quiz funnel: a long, friendly quiz that builds a plan,
+a soft paywall, a spin-the-wheel discount with a 10-minute countdown, then a Journal with meals,
+water, fasting, activities and a seed that grows with your streak. The mascot is **Berry**, a
+strawberry. Every illustration was made for BiteCount. Everything is stored on the device.
 
 ## Why this niche
 
-Food logging is the biggest money in consumer health. Cal AI reached about $40M in annual revenue
-on photo logging and was bought by MyFitnessPal, the category leader. The apps that convert best
-sell the plan before the app: a long personalised quiz, a sales page and a discount when the person
-says no. This template is a working copy of that funnel, with our own design and art.
-
-| App | Price (US App Store, Nov 27 2026) | Note | Source |
-|---|---|---|---|
-| Cal AI | $9.99–29.99 IAPs, 3-day trial to yearly | #10 Top Free Health & Fitness | [apps.apple.com](https://apps.apple.com/us/app/cal-ai-calorie-tracker/id6480417616) |
-| MyFitnessPal | $19.99/mo, $79.99/yr | #20 Top Free | [apps.apple.com](https://apps.apple.com/us/app/myfitnesspal-calorie-counter/id341232718) |
-| Lose It! | $39.99/yr, $59.99 lifetime | #91 Top Free | [apps.apple.com](https://apps.apple.com/us/app/id297368629) |
-| Yazio | $11.90/mo, $23.90–47.90 per 12 months | No trial | [apps.apple.com](https://apps.apple.com/us/app/yazio-ai-calorie-tracker/id946099227) |
+Food logging is a large category in consumer health. This template sells the plan before the
+app: a long personalised quiz, a sales page and a discount when the person says no.
 
 Benchmarks: Health & Fitness median $9.99/mo and about $39.94/yr ([RevenueCat 2026](https://www.revenuecat.com/state-of-subscription-apps-2026/)).
 The mock plans: yearly $83.99, family $119.99 a year, monthly $14.99, and the wheel's yearly offer at
@@ -170,5 +160,4 @@ xcodegen generate          # after adding or removing files
   between 1,200 and 4,000. Macros are 25 / 45 / 30 protein / carbs / fat, fibre 14 g per 1,000 kcal.
 - The prediction screens estimate a date from the chosen pace and say results vary; no promise is made.
 - Not included on purpose: App Tracking Transparency, third-party sign-in, barcode scanning, photo
-  recognition and Apple Health sync. The reference app's Barcode and Photo chips are left out
-  rather than shown as stubs.
+  recognition and Apple Health sync. They are left out rather than shown as stubs.

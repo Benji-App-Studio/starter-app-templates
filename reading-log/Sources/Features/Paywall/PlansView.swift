@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The soft paywall, in the reference's order: headline with a close button, the feature
+/// The soft paywall, in order: headline with a close button, the feature
 /// carousel, a proof row, notes, the Free / PRO table, then three plans, the price in words, Buy
 /// and the legal links pinned at the bottom.
 struct PlansView: View {

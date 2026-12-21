@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Step 6: a local check-in (in place of the reference's tracking prompt).
+/// Step 6: a local check-in on how you feel right now.
 struct CheckInStep: View {
     @Binding var feeling: Feeling?
 

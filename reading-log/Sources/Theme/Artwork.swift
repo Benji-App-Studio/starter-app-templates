@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Spot illustrations from Sume, in the same gouache style as Quill (see the README). Each one is
+/// Spot illustrations in the same gouache style as Quill. Each one is
 /// a transparent PNG, so it sits on paper, on a card or on the dark looks alike.
 nonisolated enum Artwork: String, CaseIterable, Sendable {
     case featureBooks = "art-feature-books"

@@ -15,7 +15,7 @@ struct DurationChips: View {
                      accessibilityTitle: { DurationText.long($0) })
     }
 
-    /// The reference writes the unit only on the chosen cell: "1  15m  30  45  1h  1.5h".
+    /// The unit is written only on the chosen cell: "1  15m  30  45  1h  1.5h".
     private func label(_ minutes: Int, selected: Bool) -> String {
         if minutes >= 60 { return DurationText.short(minutes) }
         return selected ? "\(minutes)m" : "\(minutes)"

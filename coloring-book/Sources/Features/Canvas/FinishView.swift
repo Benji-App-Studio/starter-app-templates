@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 
 /// Shown when the canvas is closed: the picture, a way to mark it finished, and Print, Save, Share.
-/// The reference publishes to a community gallery here; this app keeps everything on the device.
+/// Nothing is published: the app keeps everything on the device.
 struct FinishView: View {
     let preview: CGImage?
     let exportURL: URL?

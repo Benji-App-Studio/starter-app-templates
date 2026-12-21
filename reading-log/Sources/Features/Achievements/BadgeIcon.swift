@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A badge: its illustrated medallion (from Sume, named `badge-<id>`), in full colour when earned
+/// A badge: its illustrated medallion (named `badge-<id>`), in full colour when earned
 /// and faded to grey while locked.
 struct BadgeIcon: View {
     let achievement: Achievement

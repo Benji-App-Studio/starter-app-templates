@@ -1,8 +1,7 @@
 import Foundation
 
-/// The onboarding, in the reference's order: 22 steps, with the soft paywall before the cycle
-/// questions. Sign-in, the partner question and the partner preview are left out (no accounts and no
-/// server in this app).
+/// The onboarding, in order: 22 steps, with the soft paywall before the cycle questions. There is no
+/// sign-in step (no accounts and no server in this app).
 enum OnboardingStep: Int, CaseIterable, Hashable {
     case splash, welcome, goal, birthYear, regular, unexpected, notifications, cramps, painRelief, pms,
          birthControl, weCanHelp, building, ready, theme, buddy, display, paywall,

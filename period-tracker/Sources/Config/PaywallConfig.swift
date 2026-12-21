@@ -25,8 +25,8 @@ enum PaywallStyle {
     case custom
 }
 
-/// The paywall follows the reference: one offer with a free trial, a close X (soft), reviews and
-/// two proof points at the top, and "No payment now" under the button.
+/// The paywall: one offer with a free trial, a close X (soft), reviews and two proof points at the
+/// top, and "No payment now" under the button.
 enum PaywallConfig {
     /// Without a key the custom paywall is always used.
     static let style: PaywallStyle = .custom

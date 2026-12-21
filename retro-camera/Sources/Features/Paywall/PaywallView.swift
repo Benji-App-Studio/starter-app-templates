@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The soft paywall. After onboarding it runs the reference's four steps (offer, trial reminder,
+/// The soft paywall. After onboarding it runs four steps (offer, trial reminder,
 /// how the trial works, plans); from a locked film or tool it opens straight on the plans.
 /// Either way it can be closed. With a RevenueCat key and `PaywallConfig.style == .revenueCat`,
 /// the dashboard paywall is shown instead.

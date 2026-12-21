@@ -17,7 +17,7 @@ struct StepHeader: View {
                 .foregroundStyle(Theme.onSky)
                 .accessibilityAddTraits(.isHeader)
             if !step.body.isEmpty {
-                // Config copy may mark words in **bold**, as the reference does for its key figures.
+                // Config copy may mark words in **bold**, for key figures.
                 Text(LocalizedStringKey(step.body))
                     .font(Theme.Typeface.lede)
                     .foregroundStyle(Theme.onSkySecondary)

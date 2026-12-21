@@ -5,9 +5,7 @@ paywall with a free trial, then four tabs (Exercise, Today, Statistics, Me). Mir
 coach, shows every move. Routines, the skin diary and progress photos stay on the phone in
 SwiftData and the app's own folder; there is no account and no network. iOS 26, Swift 6, SwiftUI.
 
-The flow, the order of every step and the screen structure follow an established face-yoga app on
-the App Store (FaceYogi, studied from its ScreensDesign replay). The name, colours, type, copy,
-coach and all art are this template's own. No brand, logo, face or artwork from the reference is used.
+The name, colours, copy, coach and all art were made for this template.
 
 ## Features
 
@@ -72,24 +70,24 @@ and recipes. The two free days are fixed by id the first time the week is shown
 more. Every entry point asks `AppModel.isLocked(_:)`; a locked tap plays a warning haptic and
 calls `AppModel.presentPaywall()`, and `MainView` shows the plans as a sheet.
 
-## What differs from the reference, and why
+## Design decisions
 
 The app works fully offline: no API, server, account, sync or AI service.
 
-- **Log in, promo code, invitation code, linked e-mail account, invite-a-friend**: dropped (they
-  need a server). The profile is a nickname and a bundled avatar.
-- **Face scan and "insights about your face condition"**: the reference analyses a selfie. Here
-  the same two steps take an optional Day 1 progress photo. Nothing is analysed and no claim is made.
-- **Tracking warm-up and the App Tracking Transparency prompt**: this app tracks nothing, so that
-  page keeps its place and layout but says the data stays on the phone, with no system prompt.
-- **Exercise videos and the 720p/1080p switch**: replaced by illustrated frames with timers.
-- **Named experts and their courses**: replaced by courses from our own coach.
-- **University citations, user counts and real testimonials**: replaced by neutral facts and
-  sample quotes marked "Sample" in `ShowcaseConfig`. Replace them with your own permitted quotes.
-- **"12 Weeks" plan**: the App Store has no 12-week period, so the second plan is 3 Months
-  (`$rc_three_month`), shown with its per-week price like the reference.
-- **Process video from photos, home-screen widget, article like counts, activities feed**: dropped.
+- **Profile**: a nickname and a bundled avatar, kept on the phone. There is no log-in, promo code or
+  invite, because those need a server.
+- **Day 1 photo**: an optional progress photo during the quiz. Nothing is analysed and no claim is made.
+- **Privacy page**: the app tracks nothing, so the second set-up page says the data stays on the
+  phone and shows no system prompt.
+- **Exercises**: illustrated frames with timers, not videos.
+- **Courses**: from Mira, the app's own coach.
+- **Facts and quotes**: neutral facts, and sample quotes marked "Sample" in `ShowcaseConfig`.
+  Replace them with your own permitted quotes.
+- **The longer plan is 3 Months** (`$rc_three_month`), because the App Store has no 12-week period.
+  It is shown with its per-week price.
 - **Recipes and tips** load from the bundle, so there is no "failed to load" state.
+- **Not included**: a home-screen widget, video made from photos, article like counts and an
+  activities feed.
 
 ## Design
 
@@ -103,13 +101,11 @@ The app works fully offline: no API, server, account, sync or AI service.
   the system tab bar.
 - **Art**: Mira in 19 poses, three recipes, three full-screen scenes, six sample portraits, a
   three-profile strip, two article covers, gua sha tools, a high five, a checklist and the app
-  icon: 36 illustrations made with Sume (`google/nano-banana-pro`, cut out with `sume/rmbg-1.0`).
-  Plus 48 small painted icons (`ic-*` and `badge-*`) for quiz answers, diary chips, paywall
-  benefits and the six badge medals, sliced from three Sume sticker sheets. Each option in
-  `OnboardingConfig`, `DiaryConfig` and `BadgesConfig` names its icon; the SF Symbol stays as
-  the fallback when an option has none.
-  The prompts and costs are logged in `../../template-references/faceyogi/gen/prompts.md`. Names
-  are listed in `Sources/Config/Art.swift`; replace the files in the asset catalog and keep the names.
+  icon: 36 illustrations. Plus 48 small painted icons (`ic-*` and `badge-*`) for quiz answers,
+  diary chips, paywall benefits and the six badge medals. All of it is art made for this template.
+  Each option in `OnboardingConfig`, `DiaryConfig` and `BadgesConfig` names its icon; the SF Symbol
+  stays as the fallback when an option has none. Names are listed in `Sources/Config/Art.swift`;
+  replace the files in the asset catalog and keep the names.
 - **Motion** (`Sources/Theme/Motion.swift`): one smooth family with no overshoot. Steps rise and
   fade, answers light up before the quiz moves on, Mira breathes in time with each repetition,
   numbers roll, the chart and the rings draw once, and there is one confetti burst for a finished

@@ -1,7 +1,7 @@
 import Foundation
 
-/// Onboarding's pages, in order. Mirrors the reference flow with the account screens folded into a
-/// local profile (no sign-in, nothing leaves the device).
+/// Onboarding's pages, in order. There are no account screens, only a local profile (no sign-in,
+/// nothing leaves the device).
 enum OnboardingStep: Int, CaseIterable {
     case welcome, profile, age, tests, value, notify, guide, reminder
 

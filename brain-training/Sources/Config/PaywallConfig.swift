@@ -1,6 +1,6 @@
 import Foundation
 
-/// Paywall copy and plans, following the reference: a "try Pro for free" page, a trial-reminder
+/// Paywall copy and plans: a "try Pro for free" page, a trial-reminder
 /// page, then the offer with a weekly free trial and other plans one tap away. Soft: the X opens
 /// the app.
 enum PaywallConfig {

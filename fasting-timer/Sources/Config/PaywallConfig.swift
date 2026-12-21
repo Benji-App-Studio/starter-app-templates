@@ -1,6 +1,6 @@
 import Foundation
 
-/// Paywall copy and plans, as in the reference: three plans with a per-week price and a computed
+/// Paywall copy and plans: three plans with a per-week price and a computed
 /// "% off" against the monthly plan, an exit wheel, and a one-time 12-month offer.
 enum PaywallConfig {
     /// `{target}` and `{date}` come from onboarding.

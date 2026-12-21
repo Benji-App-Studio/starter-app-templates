@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The plans page, as in the reference: Before and After pictures, "Choose your plan" over a
+/// The plans page: Before and After pictures, "Choose your plan" over a
 /// two-by-two grid with a per-day price, what's included, then Continue with Restore, Terms and
 /// Privacy under it. The X closes it (soft paywall). A purchase ends on "You're all set".
 struct PlansView: View {

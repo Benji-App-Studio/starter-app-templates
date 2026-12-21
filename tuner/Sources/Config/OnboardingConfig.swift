@@ -1,8 +1,7 @@
 import Foundation
 
-/// Onboarding copy, in the reference's order: four feature slides, the instrument question, then
-/// microphone access. The reference's fourth slide sold AI chord detection; this one offers the
-/// offline chord library instead.
+/// Onboarding copy, in order: four feature slides, the instrument question, then microphone access.
+/// The fourth slide offers the offline chord library.
 enum OnboardingConfig {
     static let slides: [OnboardingSlide] = [
         OnboardingSlide(id: .tune, title: "Tune your guitar", highlight: "anywhere, anytime",

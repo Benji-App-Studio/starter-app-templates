@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Replaces the reference's sign-up: no account, everything stays on this iPhone.
+/// "Keep your progress on this iPhone": no account, everything stays on this iPhone.
 struct KeepProgressStep: View {
     let name: String
     let onContinue: () -> Void

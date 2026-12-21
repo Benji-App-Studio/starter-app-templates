@@ -51,7 +51,8 @@ xcodegen generate                # after editing project.yml or adding/removing/
   - Dashed rules and cards for lists of money: Home lines, transactions and accounts. Forms and
     Settings use the solid `HairlineRule`.
   - One raspberry accent. Settings symbols each take their own palette colour.
-  - Art is template-rendered watercolour assets tinted in code, plus our own Sume-generated images. Never use competitor art or branding.
+  - Art is template-rendered watercolour assets tinted in code, plus images made for this template.
+    Never use another app's art or branding.
 - **Modern SwiftUI only:**
   - Use `foregroundStyle`, `NavigationStack`, `Tab` and `@Observable`.
   - Do not use `AnyView`, `DispatchQueue`, `Binding(get:set:)`, `.cornerRadius(` or `UIScreen.main`.

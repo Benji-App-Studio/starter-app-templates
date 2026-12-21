@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The reference app's single-plan trial paywall: Skip and Restore on top, the two Pips, "Try N days
+/// The single-plan trial paywall: Skip and Restore on top, the two Pips, "Try N days
 /// then $X/week", the reassurance lines and a personal button. Every number comes from the plan.
 struct TrialPaywall: View {
     @Environment(AppModel.self) private var model

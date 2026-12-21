@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The four tabs of the reference. Profile & Settings, the paywall and a new entry are sheets over them.
+/// The four tabs. Profile & Settings, the paywall and a new entry are sheets over them.
 struct MainView: View {
     @Environment(Router.self) private var router
 

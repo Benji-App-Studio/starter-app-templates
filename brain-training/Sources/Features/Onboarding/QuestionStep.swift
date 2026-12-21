@@ -54,7 +54,7 @@ struct QuestionStep: View {
         }
     }
 
-    /// The step's own line, or the reference's "pick one / pick all" hint.
+    /// The step's own line, or the shared "pick one / pick all" hint.
     private var subtitle: String? {
         if let own = step.subtitle { return own }
         switch step.kind {

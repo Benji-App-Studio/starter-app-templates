@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A lesson in a chapter as its own card, like the reference: a square icon, "Lesson n" and the
+/// A lesson in a chapter as its own card: a square icon, "Lesson n" and the
 /// title, its best stars at the top right. Done lessons tint green; the next one to play gets a
 /// cyan border and an arrow.
 struct LessonRow: View {

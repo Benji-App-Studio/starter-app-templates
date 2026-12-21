@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// "Get a better deal": the person spins twice. The first spin always lands on 10%, the second on the
-/// gift, which unlocks the yearly plan at the offer price. No close button, as in the reference.
+/// gift, which unlocks the yearly plan at the offer price. No close button.
 struct WheelView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// "Create your space": the welcome scene and the start button. Stands in for the reference app's
-/// account screen; the profile stays on this device.
+/// "Create your space": the welcome scene and the start button. There is no account
+/// screen; the profile stays on this device.
 struct WelcomeStep: View {
     let next: () -> Void
 

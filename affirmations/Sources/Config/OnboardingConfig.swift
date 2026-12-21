@@ -1,8 +1,7 @@
 import Foundation
 
 /// The onboarding flow, in order. A non-coder edits the words here; the screens read this list.
-/// The system notification prompt (after "reminders") and the paywall follow the same order as the
-/// flow this template is modelled on, 24 steps in all.
+/// With the system notification prompt (after "reminders") and the paywall it makes 24 steps in all.
 enum OnboardingConfig {
     static let welcomeTagline = "Change the way you talk to yourself, one line at a time"
     /// Lines from the library that fade through on the welcome page.

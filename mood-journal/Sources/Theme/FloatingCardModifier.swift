@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A centred card over a dimmed screen, as the reference app uses for "How do you feel?" and
+/// A centred card over a dimmed screen, used for "How do you feel?" and
 /// "What have you been up to?". Tapping the dim closes it.
 struct FloatingCardModifier<Card: View>: ViewModifier {
     @Binding var isPresented: Bool

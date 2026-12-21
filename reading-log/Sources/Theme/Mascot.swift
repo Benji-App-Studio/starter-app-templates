@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Quill, the app's hedgehog, in one of its poses. Art comes from Sume (see the README). With
+/// Quill, the app's hedgehog, in one of its poses. The art was made for this template. With
 /// `breathes` on, Quill slowly grows and settles while idle; Reduce Motion keeps it still.
 struct Mascot: View {
     let pose: MascotPose

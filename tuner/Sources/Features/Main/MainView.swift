@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The app: Tuner, Learn, Tools and Settings, in the reference's order without its AI chords tab.
+/// The app: Tuner, Learn, Tools and Settings.
 /// Locked content anywhere opens the plans as a sheet.
 struct MainView: View {
     @Environment(AppModel.self) private var model

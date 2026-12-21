@@ -1,6 +1,6 @@
 import Foundation
 
-/// The few ways time is written in the app, matching the original template word for word.
+/// The few ways time is written in the app.
 enum NightFormat {
     /// "45 min", "1 h 30 min", or "Off" for the timer setting.
     static func timer(_ minutes: Int?) -> String {

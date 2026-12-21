@@ -61,5 +61,5 @@ Do not boot simulators from scripts. The owner runs the app.
 - The live counter is one VoiceOver element whose value changes at most once a minute.
 - Notifications are the only permission, asked after the app's own pre-prompt (daily check-in).
 - Copy stays about time, money and effort. No health or medical claims, no user counts.
-- All art is our own (Sume). Never add another app's brand, mascot, screenshots or art.
+- All art is our own. Never add another app's brand, mascot, screenshots or art.
 - No TODO comments, placeholder text or unused code in finished work.

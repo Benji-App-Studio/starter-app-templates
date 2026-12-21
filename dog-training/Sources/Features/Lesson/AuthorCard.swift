@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Written by the Goodpup team", in place of the reference's named trainer.
+/// The "Written by the Goodpup team" card.
 struct AuthorCard: View {
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {

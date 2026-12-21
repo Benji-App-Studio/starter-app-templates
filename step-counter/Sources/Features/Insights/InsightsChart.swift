@@ -17,7 +17,7 @@ struct InsightsChart: View {
         }
     }
 
-    /// Lines are named under the chart, the way the reference does it, so no label ever sits on a bar.
+    /// Lines are named under the chart, so no label ever sits on a bar.
     private var legend: some View {
         HStack(spacing: Theme.Spacing.lg) {
             if let goal {

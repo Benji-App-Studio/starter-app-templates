@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A fixed tile like the reference; at accessibility sizes the card takes most of the screen
+/// A fixed tile; at accessibility sizes the card takes most of the screen
 /// width and grows with its title instead of cutting it.
 struct ArticleCardSizing: ViewModifier {
     let isAccessibilitySize: Bool

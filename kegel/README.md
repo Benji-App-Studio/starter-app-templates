@@ -6,13 +6,12 @@ squeeze and opens for each release (with a tap on every change), bundled article
 reminders. Native iOS only (SwiftUI, iOS 26, Swift 6, SwiftData). Everything works offline: no server,
 no account, nothing uploaded.
 
-It replicates the flow, layouts and paywall of the App Store app "Kegel Men: Men's Health" under its own
-name, copy, colours and art. None of the reference app's name, logo, characters or pictures are used.
-All health copy is general and modest, and the app says plainly that it is not medical advice.
+The name, copy, colours and art were made for this template. All health copy is general and modest, and
+the app says plainly that it is not medical advice.
 
 ## Screens
 
-- **Onboarding, 15 steps, in the reference's order**: goals (emblem and three goals, pick any number; no
+- **Onboarding, 15 steps**: goals (emblem and three goals, pick any number; no
   progress bar on this first page) · age (three busts) · body type (four rows with a figure and a radio) ·
   a value page (three bronze busts of different ages) · "Heard of Kegels?" (No/Yes tiles and a note) ·
   erection trouble · daily reminder warm-up (a swinging bronze bell, sample notification, time and days,
@@ -64,15 +63,14 @@ every 5 days that had at least one Kegel session, up to 6. Long holds last 2 + l
 Session 1 is quick flicks then long holds, session 2 the reverse, session 3 endurance holds. Core is five
 floor moves with 15 s rests; breathing is eight slow belly breaths with a longer exhale.
 
-## Dropped or changed for the no-API rule
+## Works offline
 
-- **Community** (the reference's feed of posts): dropped. It needs a server and accounts.
-- **Ask** (live chat with an assistant): replaced by six bundled questions and answers in Learn.
-- **Blog**: kept as eight articles bundled with the app, written for this template; nothing is fetched.
-- **Profile, sign-in and sync**: dropped; Settings takes the Profile tab's place.
-- **Tracking prompt (ATT) and analytics**: dropped. The reference's reminder step stays, as a local notification.
-- **Reviews, user counts, press and expert quotes, the money-back badge**: dropped (we have none to show).
-- **Videos**: replaced by the animated pulse player and SF Symbols for the core moves.
+- **No community feed or live chat**: both need a server. Learn has six bundled questions and answers.
+- **Articles**: eight, written for this template and bundled with the app; nothing is fetched.
+- **No profile, sign-in or sync**: Settings is the fourth tab.
+- **No tracking prompt (ATT) or analytics.** The reminder step in the quiz sets a local notification.
+- **No reviews, user counts, press or expert quotes, or money-back badge**: we have none to show.
+- **No videos**: the animated pulse player and SF Symbols show the core moves.
 
 ## Set up in five minutes
 
@@ -96,15 +94,15 @@ A forge at night: the app starts dark (Settings › Theme offers Light and Syste
 digits for timers and numbers; all Dynamic Type, with dense rows capped where they would break. Art sits on
 a fixed dark plinth so the bronze reads the same in light and dark. One motion family (`.smooth`, no
 overshoot, 150–350 ms); Reduce Motion turns movement into fades and stops loops. The motion and haptic
-inventory is in `Theme/Motion.swift` and the notes alongside this template.
+inventory is in `Theme/Motion.swift`.
 
 ## Assets
 
-31 images, all made with Sume (`google/nano-banana-2.1`, 1K): a bronze-statue character sheet used as the
-reference for every other image, the app icon, the goal emblem, three age busts, four body types, the
-value and lesson pictures, before/after, the offer background, the Kegel/Core/Breathing tiles and four
-article covers ($1.00); then a curated pass added three busts of different ages and five small objects
-with the background cut out (stopwatch, book, bell, medal, flame) for $0.34. Total $1.34. Stored as JPEG in `Sources/Resources/Assets.xcassets/Art/` (about 2.4 MB).
+31 images, all art made for this template: a bronze-statue character sheet that keeps every other image
+consistent, the app icon, the goal emblem, three age busts, four body types, the value and lesson
+pictures, before/after, the offer background, the Kegel/Core/Breathing tiles, four article covers, three
+busts of different ages and five small objects with the background cut out (stopwatch, book, bell, medal,
+flame). Stored as JPEG in `Sources/Resources/Assets.xcassets/Art/` (about 2.4 MB).
 
 ## Folder map
 

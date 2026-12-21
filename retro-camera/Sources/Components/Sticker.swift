@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A scrapbook sticker cut out of paper (Sume): tape, a star, a stamp, a ticket.
+/// A scrapbook sticker cut out of paper: tape, a star, a stamp, a ticket.
 struct Sticker: View {
     enum Kind: String {
         case tapeCream = "sticker-tape-cream"

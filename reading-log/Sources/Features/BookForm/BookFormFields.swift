@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// The fields of the book form, in the reference's order: cover and format, title, author, pages,
+/// The fields of the book form, in order: cover and format, title, author, pages,
 /// shelves, genre, progress unit, then the two status boxes with what each one needs.
 struct BookFormFields: View {
     @Binding var draft: BookDraft

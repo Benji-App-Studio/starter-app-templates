@@ -34,7 +34,7 @@ struct RoutineDay {
                 }
                 return RoutineEntry(task: task, done: min(counted, task.timesPerDay), skipped: log?.skipped ?? false)
             }
-            // Pending first (newest on top), then skipped, then done, as the reference app orders them.
+            // Pending first (newest on top), then skipped, then done.
             .sorted { a, b in
                 let rank = { (e: RoutineEntry) in e.isDone ? 2 : e.skipped ? 1 : 0 }
                 return rank(a) != rank(b) ? rank(a) < rank(b) : a.task.createdAt > b.task.createdAt

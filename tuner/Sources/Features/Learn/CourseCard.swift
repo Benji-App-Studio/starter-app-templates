@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A course as a photo card, like the reference: the cover fills the card, a dark fade carries
+/// A course as a photo card: the cover fills the card, a dark fade carries
 /// COURSE n, the title and one line, and a pill shows lessons done. The course to do now gets a
 /// glowing border; locked courses dim their photo and show PRO.
 struct CourseCard: View {

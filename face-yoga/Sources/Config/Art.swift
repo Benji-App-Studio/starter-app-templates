@@ -1,6 +1,6 @@
 import Foundation
 
-/// Names of the bundled illustrations (all made with Sume, see the README). Replace the files in
+/// Names of the bundled illustrations (all made for this template, see the README). Replace the files in
 /// `Resources/Assets.xcassets` and keep the names.
 enum Art {
     static let miraFront = "mira-front"

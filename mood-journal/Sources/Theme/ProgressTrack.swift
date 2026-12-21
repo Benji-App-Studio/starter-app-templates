@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// A thick white capsule track with an accent fill that always shows a small nub, as on the
-/// reference app's test runner.
+/// A thick white capsule track with an accent fill that always shows a small nub, used in
+/// the test runner.
 struct ProgressTrack: View {
     let value: Double
     var tint: Color = Theme.accent

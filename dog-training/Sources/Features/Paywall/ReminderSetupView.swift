@@ -1,8 +1,7 @@
 import SwiftUI
 
 /// "Stay on track!": a time and the days for a daily training reminder. "Get reminders" asks iOS
-/// for permission (the first time) and schedules them; "Skip" moves on without asking. Takes the
-/// place of the reference's account wall and invite code, which need a server.
+/// for permission (the first time) and schedules them; "Skip" moves on without asking.
 struct ReminderSetupView: View {
     let onDone: () -> Void
 

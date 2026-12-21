@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The four phases of the reference's legend, plus ovulation day itself.
+/// The four phases of the cycle legend, plus ovulation day itself.
 enum CyclePhase: String, Sendable {
     case period, follicular, fertile, ovulation, luteal
 

@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Step 1: Noa in her room, edge to edge, then the promise and Start training. The reference's "Log in" link is gone, since Lithe has no accounts.
+/// Step 1: Noa in her room, edge to edge, then the promise and Start training.
+/// There is no "Log in" link, since Lithe has no accounts.
 struct WelcomeStep: View {
     let onStart: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The reference app's confirm card: a white rounded card centred over a dim, a title and a
+/// The app's confirm card: a white rounded card centred over a dim, a title and a
 /// message with room around them, and the buttons side by side under a hairline. Used for every
 /// "Are you sure?".
 struct CenteredDialog: View {

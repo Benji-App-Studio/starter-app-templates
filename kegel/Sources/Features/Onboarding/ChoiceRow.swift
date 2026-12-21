@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One answer in a list. Selected turns into a solid ember slab, like the reference, with a check on
+/// One answer in a list. Selected turns into a solid ember slab, with a check on
 /// multi-select rows and a radio on single-choice ones.
 struct ChoiceRow: View {
     let option: OnboardingOption

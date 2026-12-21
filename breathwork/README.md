@@ -7,10 +7,9 @@ want one, and haptics on every phase. Explore is the whole library by feeling. P
 breaths, minutes, a month calendar and your Breath Score, which comes from a one-breath "lung test" you
 take in onboarding and can retake any time. iOS 26, Swift 6, SwiftData, light and dark.
 
-The flow follows a top breathing app screen by screen (14-step onboarding with a breath-hold test, a hard
-paywall with a free trial, four tabs). The name, the dusk-gradient palette, the copy and every picture are
-Ebbly's own: the art is original Sume illustration (six category paintings, the orb, an unwind scene, twelve
-small glass icons cut out with no background, and the app icon).
+It opens with a 14-step onboarding that includes a breath-hold test, then a hard paywall with a free trial,
+then four tabs. The palette is a dusk gradient. The art was made for this template: six category paintings,
+the orb, an unwind scene, twelve small glass icons cut out with no background, and the app icon.
 
 ## Fully offline
 
@@ -26,13 +25,10 @@ small glass icons cut out with no background, and the app icon).
 There is no account, no sign-in and no backend. RevenueCat is the only network call (the subscription), and
 it falls back to a built-in mock purchase when no key is set.
 
-**Left out because they need a server, an account or a third-party service:** the account step (sign up
-with Apple, Google or email, which the reference shows right after the paywall) is removed outright and
-nothing replaces it. Also left out: instructor-led classes (replaced by four local routines built from the
-exercises), named coach voices (replaced by the on-device spoken cue), sharing a session, a profile photo,
-the App Tracking Transparency prompt (replaced by a local "How do you feel right now?" check-in at the same
-step), live subscriber counts, testimonials and press logos on the paywall (replaced by plain facts about
-what is inside).
+**Left out because they need a server, an account or a third-party service:** sign up and sign in,
+instructor-led classes (four local routines built from the exercises instead), coach voices (the
+on-device spoken cue instead), sharing a session, a profile photo and a tracking prompt. The paywall shows
+plain facts about what is inside, with no subscriber counts, testimonials or press logos.
 
 ## Features
 

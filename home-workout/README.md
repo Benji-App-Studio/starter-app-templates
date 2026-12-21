@@ -6,20 +6,15 @@ builds a four-week plan, a soft paywall offers a free trial, then four tabs: Tod
 and Settings. Streak hearts forgive a missed day. Finished workouts can be saved to Apple Health.
 Everything stays on the phone in SwiftData; there is no account. iOS 26, Swift 6, SwiftUI only.
 
-The flow, the order of the steps and the screen structure follow Seven: 7 Minute Workout on the App
-Store. The name, colours, type, copy, characters and all art are this template's own. No brand,
-logo, trainer, face or artwork from the reference is used.
+The name, colours, copy, characters and all art were made for this template.
 
-### Dropped or made local (no API, no server, no account)
+### Works offline (no API, no server, no account)
 
-- **Community** (friends, clubs, challenges, leaderboards): dropped. The welcome page that sold it
-  now explains streak hearts.
-- **Account, sign-up and email verification**: dropped. The sign-up and profile steps became one
-  local "What should Juno call you?" step (it names your partner).
-- **Bundle activation** after purchase: replaced by the "Your plan is ready" summary.
-- **Sync across devices and the web**: dropped. History lives in SwiftData on the phone.
-- **Trainer videos and voice recordings**: replaced by bundled still art for each move and spoken
-  cues from `AVSpeechSynthesizer`, on device.
+- **No account or community**: one local "What should Juno call you?" step (it names your partner)
+  takes the place of a sign-up, and there are no friends, clubs, challenges or leaderboards.
+- **No sync** across devices or the web: history lives in SwiftData on the phone.
+- **No videos or voice recordings**: each move has bundled still art, and spoken cues come from
+  `AVSpeechSynthesizer`, on device.
 
 ## Features
 
@@ -115,12 +110,11 @@ Progress · How hearts work · Settings · Limitations settings
   the countdown, streak and stats, with monospaced digits.
 - **Surfaces**: white 20 pt cards with a hairline edge; grouped rows (white, 14 pt, inset
   hairlines) for switches and lists, as in the system Settings; red capsule buttons; choices shown
-  by filled red, never by a border alone; the art on a soft round stage. Native controls where the
-  reference uses them: switches, a slider, a wheel time picker, a segmented range picker.
+  by filled red, never by a border alone; the art on a soft round stage. Native controls: switches,
+  a slider, a wheel time picker, a segmented range picker.
 - **Art**: Juno and Remy in 24 poses each (22 moves plus ready and cheer), five badges (calendar,
-  hearts, medal, stopwatch, streak flame) and the app icon, made with Sume (`google/nano-banana-pro`)
-  and cut out locally to transparent PNGs. Rings, bars, hearts, the arc, the calendar and confetti
-  are drawn in SwiftUI.
+  hearts, medal, stopwatch, streak flame) and the app icon: art made for this template, stored as
+  transparent PNGs. Rings, bars, hearts, the arc, the calendar and confetti are drawn in SwiftUI.
 - **Motion** (`Sources/Theme/Motion.swift`): one `.smooth` family with no overshoot. Steps rise and
   fade, digits roll, the ring fills through each phase and the move art crossfades. Reduce Motion
   turns movement into fades and skips the confetti. Haptics: selection on choices, a light tap on

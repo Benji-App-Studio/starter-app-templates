@@ -1,14 +1,14 @@
 # Benji's App Starter · app templates
 
-Ten ready-made iPhone apps in niches that already make money, plus the base they are built on. Each one
-is a native SwiftUI app (iOS 26, Swift 6): onboarding that personalizes the app, a hard paywall wired
-for RevenueCat, and the core feature, with on-device storage (SwiftData) and no backend. Pick one,
-rebrand it with your AI coding tool, put in your RevenueCat key and ship it.
+Thirty ready-made iPhone apps in niches that already make money, plus the base they are built on. Each
+one is a native SwiftUI app (iOS 26, Swift 6): onboarding that personalizes the app, a paywall wired for
+RevenueCat, and the core feature, with on-device storage (SwiftData) and no backend. Pick one, make it
+yours with your AI coding tool, put in your RevenueCat key and ship it.
 
 For members of Benji's App Starter. See [LICENSE.md](LICENSE.md) before you use the code.
 
 Every app is designed on its own: its own typeface, palette, surfaces, navigation, onboarding, paywall
-and motion, so the ten do not read as one template recoloured. `DESIGN-SWIFT.md` explains each direction.
+and motion, so the thirty do not read as one template recoloured. `DESIGN-SWIFT.md` explains each direction.
 
 | App | Niche | What makes it feel good |
 |---|---|---|
@@ -30,18 +30,18 @@ and motion, so the ten do not read as one template recoloured. `DESIGN-SWIFT.md`
 | [Recallo](flashcards) | Flashcards | Your own cards and nine starter decks we wrote, scheduled with on-device SM-2 spaced repetition: study with Not quite / Got it, type-the-answer, speech, streaks, CSV import and export, fully offline |
 | [Marigold](affirmations) | Daily affirmations | A full-screen feed of themed cards; topics weighted by a 24-step quiz; themes, alternate icons, reminders and a widget, all offline |
 | [Supple](face-yoga) | Face yoga and skin diary | Mira, a gouache coach, breathes with every rep; pick areas on a face; progress photos stay on the phone |
-| [Shelfmark](reading-log) | Reading log / book tracker | Replica of Bookly: warm paper and a hedgehog mascot; books added by hand with a cover photo, a full-screen session timer with a wrap-up, goals, streak, Swift Charts stats, leaves that buy colour looks; soft paywall plus a one-time offer |
+| [Shelfmark](reading-log) | Reading log / book tracker | Warm paper and a hedgehog mascot; books added by hand with a cover photo, a full-screen session timer with a wrap-up, goals, streak, Swift Charts stats, leaves that buy colour looks; soft paywall plus a one-time offer |
 | [Inkbloom](coloring-book) | Coloring book | Tap an area and the paint stops at the lines; eight brushes painted in Core Graphics; 32 checked pages, photo import, everything saved on the phone |
-| [Holdfast](kegel) | Kegel / pelvic floor trainer for men | Replica of Kegel Men: a dark forge with bronze-statue art; a 15-step quiz with before/after; daily plan timeline; a full-screen player whose ember pulse closes for every squeeze, with haptics; bundled articles and FAQ; soft paywall (no trial) plus a 60%-off countdown offer |
+| [Holdfast](kegel) | Kegel / pelvic floor trainer for men | A dark forge with bronze-statue art; a 15-step quiz with before/after; daily plan timeline; a full-screen player whose ember pulse closes for every squeeze, with haptics; bundled articles and FAQ; soft paywall (no trial) plus a 60%-off countdown offer |
 | [Rally](home-workout) | Seven-minute workouts | Bodyweight circuits with a drawn partner (Juno or Remy) who demonstrates and calls out every move; a plan from a 14-step onboarding, streak hearts, optional Apple Health saving, all offline |
 | [Grainbox](retro-camera) | Retro film camera and photo lab | Four drawn cameras develop each shot with a hand-tuned film; 12 films, light leaks and print borders from a Core Image colour-cube engine; collages and mixes; prints stay on the phone |
-| [Brightwit](brain-training) | Brain-training mini-games | Replica of Clever: Brain Training Games: six one-minute games (memory, speed, attention, maths, words, logic) with Pip the fox, daily workouts and streaks, self-checks, skill radar and achievements, all offline |
+| [Brightwit](brain-training) | Brain-training mini-games | Six one-minute games (memory, speed, attention, maths, words, logic) with Pip the fox, daily workouts and streaks, self-checks, skill radar and achievements, all offline |
 | [Ebbly](breathwork) | Breathing exercises | Goal-based breaths with an animated orb, cues and haptics; a breath-hold lung test, streaks and a hard trial paywall, all offline |
-| [Tonic](tuner) | Guitar, bass, ukulele and violin tuner with lessons and chord tools | Replica of Tuner Pro: a dark neon stage with Sume instrument art; a 4-slide onboarding with an instrument grid and mic prompt; a live needle tuner with on-device pitch detection, 7 instruments and 26 tunings, and in-tune haptics; six guitar courses that listen as you play; metronome, an 84-chord library and a chord memory game; soft paywall with a 3-day trial timeline |
-| [Hushday](migraine-diary) | Migraine and headache diary | Replica of Migraine Buddy: a dusk-teal diary with a flat-illustrated character; a quick-step attack log with a pain face and a tappable drawn head; records calendar coloured by pain; Swift Charts reports; a doctor PDF made on the phone; local medication follow-ups; soft paywall with a 7-day trial |
+| [Tonic](tuner) | Guitar, bass, ukulele and violin tuner with lessons and chord tools | A dark neon stage with painted instruments; a 4-slide onboarding with an instrument grid and mic prompt; a live needle tuner with on-device pitch detection, 7 instruments and 26 tunings, and in-tune haptics; six guitar courses that listen as you play; metronome, an 84-chord library and a chord memory game; soft paywall with a 3-day trial timeline |
+| [Hushday](migraine-diary) | Migraine and headache diary | A dusk-teal diary with a flat-illustrated character; a quick-step attack log with a pain face and a tappable drawn head; records calendar coloured by pain; Swift Charts reports; a doctor PDF made on the phone; local medication follow-ups; soft paywall with a 7-day trial |
 | [Quire](sketchbook) | Sketchbook | A shelf of journals with painted covers; a PencilKit page with eight tools, palettes, photos under the ink and edge-swipe page turns; daily prompts, workbooks, image and PDF export, all on the phone |
-| [Thankly](gratitude) | Gratitude journal | Replica of Gratitude: Self-Care Journal: pastel-paper journal with daily prompts, photos and streaks; affirmation decks and your own folders with a player and on-device voice recording; Daily Zen quotes and notes; vision boards of your own photos with a slow reel; date-unlocked challenges; local reminders; 9-step onboarding and a soft paywall with a trial timeline |
-| [Lithe](stretching) | Stretching and mobility | Replica of STRETCHIT: a drawn coach (Noa) hosts a 15-step chat that sets your level and program; a class library with filters, day-by-day programs and a 30-day splits challenge; a full-screen player where Noa breathes in each pose with a hold timer, spoken cues and haptics; progress photos and milestones on the phone; optional Apple Health saving; soft paywall with a free trial and trial timeline |
+| [Thankly](gratitude) | Gratitude journal | A pastel-paper journal with daily prompts, photos and streaks; affirmation decks and your own folders with a player and on-device voice recording; Daily Zen quotes and notes; vision boards of your own photos with a slow reel; date-unlocked challenges; local reminders; 9-step onboarding and a soft paywall with a trial timeline |
+| [Lithe](stretching) | Stretching and mobility | A drawn coach (Noa) hosts a 15-step chat that sets your level and program; a class library with filters, day-by-day programs and a 30-day splits challenge; a full-screen player where Noa breathes in each pose with a hold timer, spoken cues and haptics; progress photos and milestones on the phone; optional Apple Health saving; soft paywall with a free trial and trial timeline |
 
 `base/` is the shared starting point (onboarding, paywall, settings, purchases, SwiftData, rebrand
 script) if you want to build a niche that is not on the list. `CONTRACT.md` lists the rules every

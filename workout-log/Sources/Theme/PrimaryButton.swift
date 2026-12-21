@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The full-width raised button pinned at the bottom of onboarding, the paywall and sheets.
-/// Titles are shown uppercase, like the reference's NEXT and LET'S GO.
+/// Titles are shown uppercase (NEXT, LET'S GO).
 struct PrimaryButton: View {
     let title: String
     var systemImage: String?

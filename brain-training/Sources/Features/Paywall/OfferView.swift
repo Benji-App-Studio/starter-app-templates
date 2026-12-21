@@ -133,7 +133,7 @@ struct OfferView: View {
         .frame(maxWidth: .infinity)
     }
 
-    /// "Secured with the App Store": the reassurance card under the plans, as in the reference.
+    /// "Secured with the App Store": the reassurance card under the plans.
     private var security: some View {
         Label {
             Text(PaywallConfig.security)

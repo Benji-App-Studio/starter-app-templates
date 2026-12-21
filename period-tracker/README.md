@@ -4,19 +4,18 @@ A native iPhone period tracker: log periods with one button, see the next period
 window and ovulation on a calendar, write down symptoms, mood, water, weight and workouts for any
 day, follow guided routines and short reads in Self Care, and read your own cycle history in Mine.
 It tracks periods, trying to conceive, or pregnancy. Everything stays on the device. There is no
-account, nothing is uploaded and there is no HealthKit. Its flow, screens and soft paywall follow
-"Period Tracker Period Calendar", with its own art (Posy, a petal-pink buddy), copy and colours.
+account, nothing is uploaded and there is no HealthKit. Its buddy is Posy, in petal pink.
 SwiftUI, iOS 26, Swift 6.
 
 ## Features
 
-- The reference's 22-step onboarding, in its order: splash, welcome, goal (track my period, try to
+- A 22-step onboarding: splash, welcome, goal (track my period, try to
   conceive, track my pregnancy), birth year, "Are your periods regular?", unexpected bleeding, a
   notification warm-up with a mock reminder, cramps (yes opens pain relief picks), PMS symptoms
   (multi-select), birth control, "We can help", a "building your plan" loader, ready, home theme
   (Blossom, Meadow, Dusk), a buddy (four Posys or none), what Today shows, the paywall, then period
   length, cycle length, the last period on a month grid (one tap fills the usual length) and earlier
-  periods. Sign-in and the partner questions are left out.
+  periods.
 - A soft paywall with a close X: three reviews, two proof points, "7-DAY FREE TRIAL", "First week
   free, then $39.99/year", "Let's start" with "No payment now", Restore and Terms. Price, period and
   trial come from the store product. Closing it continues into the app; locked features bring it
@@ -57,7 +56,7 @@ SwiftUI, iOS 26, Swift 6.
 - **Calendar**: Month and Year in a segmented control, swipe or arrows to change month, Today to
   jump back. Predicted period days are outlined, logged ones filled, fertile days orange, ovulation
   deepest orange, the selected day violet.
-- **Day editor**: a sheet with sections in the reference's order; Symptoms opens a picker with the
+- **Day editor**: a sheet in sections; Symptoms opens a picker with the
   groups and a star rating per symptom.
 - **Routine**: the detail page lists the poses; the player shows Posy, the pose name, a countdown,
   pause and Next, then "Well done" and the day's workout is logged.
@@ -65,10 +64,6 @@ SwiftUI, iOS 26, Swift 6.
 
 ## Design decisions
 
-- **Reference**: "Period Tracker Period Calendar" (ScreensDesign recording, Dec 2026). The onboarding
-  order and copy, the soft paywall, the tabs, the Today hero, the calendar, the day editor and the
-  Self Care layout follow it. Nothing of its brand, mascot, art or articles is used; the references
-  stay outside the repo.
 - **Palette** (`Theme/Theme.swift`): blush page `#FFF7F8` with white cards, ink `#22161C`, rose accent
   `#E0567A` for actions, periods and selection, violet `#6F5CC4` for secondary actions and the
   selected calendar day, indigo `#2E2366` for the countdown. Phases: period rose, follicular grey,
@@ -79,9 +74,8 @@ SwiftUI, iOS 26, Swift 6.
   Calendar cells, rings and the tab bar plus cap at the first accessibility size; the cycle chart,
   the Self Care tiles and the illustrations stop at the largest standard size, and Posy steps aside
   at the accessibility sizes.
-- **Art** (`Resources/Assets.xcassets`): made on Sume with `google/nano-banana-pro` and cut out with
-  `sume/rmbg-1.0`: Posy in twelve poses from one character sheet, and the app icon. 15 generations
-  and 12 cut-outs, $2.19. The prompt log is kept with the references.
+- **Art** (`Resources/Assets.xcassets`): made for this template: Posy in twelve poses, and the app
+  icon.
 - **Predictions** (`Features/Cycle/CycleMath.swift`): pure and local. Average of the last six
   plausible cycles (15–60 days), falling back to the onboarding lengths; ovulation 14 days before
   the next period; fertile window five days before to one day after. Pregnancy is dated from the
@@ -173,5 +167,4 @@ scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
   record per day. Answers, settings and flags are in UserDefaults. Delete all data removes every
   day log, answer and setting, cancels reminders and returns to onboarding; the subscription is
   kept and the paywall step is skipped. Reset app (debug) does the same and also clears the mock purchase.
-- Not taken from the reference: sign-in, partner sharing and invites, account deletion (there is no
-  account), Apple Health sync, ads, and the reference's own articles and art.
+- Not included: accounts and sign-in, partner sharing, Apple Health sync and ads.

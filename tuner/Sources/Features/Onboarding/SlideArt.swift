@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The picture above each feature slide. Slide one is the generated hero, full bleed; the others are drawn
+/// The picture above each feature slide. Slide one is the hero image, full bleed; the others are drawn
 /// from the app's own parts (the dial, the headstocks, a course card, chord boxes).
 struct SlideArt: View {
     let art: OnboardingSlide.Art

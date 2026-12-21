@@ -6,10 +6,6 @@ streak, statistics and achievements build from it. Quill, a hedgehog in round gl
 scarf, guides the way. Everything stays on the phone in SwiftData: no account, no server, no AI.
 iOS 26, Swift 6, SwiftUI only.
 
-The flow, the order of every step and the screen structure follow Bookly: Book Tracker (studied
-from its ScreensDesign replay). The name, colours, type, copy, mascot and all art are this
-template's own. No brand, logo, mascot or artwork from the reference is used.
-
 ## Features
 
 - **Onboarding** (`Sources/Config/OnboardingConfig.swift`, 16 steps): welcome; five questions asked
@@ -18,7 +14,7 @@ template's own. No brand, logo, mascot or artwork from the reference is used.
   day on steppers you can also type into; reading days and time with the system notification
   prompt; add your first book by hand; your name; a three-line "preparing" loader; a personal plan
   built from the answers; then, after the paywall, how you heard about the app, your age and an
-  invite step. Back and a progress line on every question, Skip where the reference has it.
+  invite step. Back and a progress line on every question, Skip on the optional ones.
 - **Paywall** (soft, no trial, shown after the plan): a headline with a close button, a feature
   carousel that advances by itself, two laurel badges, Quill's notes, a Free / PRO table, three
   plans (1 month, 12 months with a computed "SAVE %", lifetime), the price in words, Buy, Restore,
@@ -45,8 +41,8 @@ template's own. No brand, logo, mascot or artwork from the reference is used.
 - **Stats**: a calendar strip and month calendar with covers on reading days, "Your reading
   progress" for a week (free) or a month, year or all time (PRO) with Swift Charts (minutes by day
   or month, genres, formats), totals of notes, achievements and every session.
-- **Quill**: where the reference has an AI assistant, a page built from your own numbers: level,
-  last week's report, three suggestions, a word of the day from your saved words, your quotes.
+- **Quill**: a page built from your own numbers, with no AI: level, last week's report, three
+  suggestions, a word of the day from your saved words, your quotes.
 - **Store**: leaves (one a minute read, 50 per achievement) buy colour looks, a streak freeze or
   repair and extra book slots; light, dark or system appearance; PRO unlocks every look.
 - **More and Settings**: PRO card, invite, rate, contact, PRO features, F.A.Q; name, session flow
@@ -67,18 +63,16 @@ every colour look. A locked tap plays a warning haptic and opens the plans
 
 ### Left out on purpose (no API, no server)
 
-The reference leans on a book database and a server in places. This template has neither, so:
+This template has no book database and no server, so:
 
-- **Book search and ISBN scan** are gone. Books are added by hand; the onboarding step that picks
-  from a grid of popular books is an "add your first book" form instead.
-- **The AI assistant** ("chat with the mascot", curated lists to discover) is gone. Its tab is
-  Quill's page, worked out on the phone from your own sessions.
-- **Email sign-up** is removed from onboarding and from More. Nothing is collected.
-- The tracking prompt is not shown (nothing is tracked), press logos and store awards are replaced
-  by plain facts about the app, and customer testimonials by Quill's own notes.
-- Also not built: ambient sounds, dictation and text-from-photo for quotes, cloud backup, rewarded
-  videos and buying currency, alternate app icons, mascot costumes, readathons, and import from
-  other services.
+- **No book search or ISBN scan.** Books are added by hand, and onboarding has an "add your first
+  book" form.
+- **No AI assistant.** Quill's page is worked out on the phone from your own sessions.
+- **No email sign-up.** Nothing is collected.
+- **No tracking prompt**, because nothing is tracked. The welcome page and the paywall show plain
+  facts about the app and Quill's own notes, not awards or customer testimonials.
+- Also not built: ambient sounds, dictation and text-from-photo for quotes, cloud backup, buying
+  leaves with money, alternate app icons and import from other services.
 
 ## Design
 
@@ -93,10 +87,9 @@ The reference leans on a book database and a server in places. This template has
 - **Surfaces**: rounded white cards on paper, 14 pt rounded-rectangle buttons, sheets with a serif
   title and a close button, a dark "night" card for recommendations and quotes.
 - **Art**: Quill in twelve poses plus two scenes, eight spot illustrations (the six PRO features,
-  the streak flame and the level star), eighteen achievement medallions (`badge-<id>`), eight invented sample book covers and the app icon, generated
-  with Sume (`google/nano-banana-pro`, cut out with `sume/rmbg-1.0`). Prompts and costs are logged
-  in `../../template-references/bookly/gen/prompts.md`. Books without a photo get a cloth cover
-  drawn in SwiftUI from the title.
+  the streak flame and the level star), eighteen achievement medallions (`badge-<id>`), eight
+  invented sample book covers and the app icon, all made for this template. Books without a photo
+  get a cloth cover drawn in SwiftUI from the title.
 - **Motion** (`Sources/Theme/Motion.swift`): one smooth family with no overshoot. Steps rise and
   fade, numbers roll, rings and bars fill, charts draw in once, Quill breathes while idle, confetti
   falls once after a session. Reduce Motion turns movement into fades and stops the loops.

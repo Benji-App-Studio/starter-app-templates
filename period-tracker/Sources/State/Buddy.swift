@@ -1,6 +1,6 @@
 import Foundation
 
-/// Which Posy sits on the Today header, or none. The reference calls these pets.
+/// Which Posy sits on the Today header, or none.
 enum Buddy: String, CaseIterable, Identifiable, Sendable {
     case wave, cozy, reader, sweetheart, none
 

@@ -25,5 +25,5 @@ Do not boot simulators from scripts. The owner runs the app.
 - Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
   no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file.
 - Motion has no bounce. Use the curves in `Theme/Motion.swift` and respect Reduce Motion.
-- The paywall stays hard: no close button, no skip.
+- The paywall is soft: the X closes it and opens the free app. Keep the X, Restore, Terms and Privacy.
 - No TODO comments, placeholder text or unused code in finished work.

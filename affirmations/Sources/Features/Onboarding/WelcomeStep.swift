@@ -11,7 +11,7 @@ struct WelcomeStep: View {
 
     var body: some View {
         ViewThatFits(in: .vertical) {
-            // The page's three parts spread like the reference: the bouquet high, the promise in
+            // The page's three parts spread out: the bouquet high, the promise in
             // the middle, the rotating line resting just above the button.
             VStack(spacing: 0) {
                 art

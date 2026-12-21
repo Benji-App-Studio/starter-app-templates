@@ -19,7 +19,7 @@ struct WeekStrip: View {
                 let isSelected = day == selected
                 Button { selected = day } label: {
                     VStack(spacing: Theme.Spacing.xxs) {
-                        // The picked day grows, as in the reference, so the strip reads at a glance.
+                        // The picked day grows, so the strip reads at a glance.
                         Text(day, format: .dateTime.day())
                             .font(isSelected ? Theme.Typeface.title3.weight(.bold) : Theme.Typeface.headline)
                             .foregroundStyle(isSelected ? Theme.accent : (day > today ? Theme.muted : Theme.ink))

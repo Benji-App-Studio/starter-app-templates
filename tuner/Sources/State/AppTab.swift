@@ -1,6 +1,6 @@
 import Foundation
 
-/// The four tabs, in the reference's order without its AI chords tab.
+/// The four tabs, in order.
 enum AppTab: Hashable {
     case tuner, learn, tools, settings
 }

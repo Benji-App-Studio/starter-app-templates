@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The reference's six steps: four feature slides, "What instrument are you tuning?", then
+/// The six onboarding steps: four feature slides, "What instrument are you tuning?", then
 /// microphone access with the system prompt. Finishing hands over to the paywall pages.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
@@ -91,7 +91,7 @@ struct OnboardingView: View {
         .scrollBounceBehavior(.basedOnSize)
     }
 
-    /// The reference's two-tone title: a white line, then the accent line, then one muted line.
+    /// A two-tone title: a white line, then the accent line, then one muted line.
     private func slideTitle(_ title: String, _ highlight: String, subtitle: String) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             Text("\(Text(title).foregroundStyle(Theme.ink))\n\(Text(highlight).foregroundStyle(Theme.accent))")

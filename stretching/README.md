@@ -7,25 +7,20 @@ breathing slowly, while a timer counts each hold, she reads the cues aloud, and 
 change. Progress photos and milestones stay on the phone. Finished classes can be saved to Apple
 Health. Everything is stored in SwiftData; there is no account. iOS 26, Swift 6, SwiftUI only.
 
-The flow, the order of the steps and the screen structure follow Stretching Mobility: STRETCHIT on
-the App Store. The name, colours, type, copy, coach and all art are this template's own. No brand,
-logo, trainer, face, video or artwork from the reference is used.
+### Everything runs on the phone (no API, no server, no account)
 
-### Dropped or made local (no API, no server, no account)
-
-- **Log in and account**: dropped. Your name and answers live on the phone; Profile edits them.
-- **Streamed trainer videos, downloads and casting**: replaced by bundled drawings of Noa in each
-  pose, a slow breathing loop, an on-screen timer and spoken cues from `AVSpeechSynthesizer`.
-- **Apple Music**: dropped.
-- **Compete with friends and community challenges**: dropped. The month-long challenge became a local
-  program, 30 Days of Splits, tracked on this phone only.
-- **Trainers filter**: there is one coach, so the filter became Focus (body area).
-- **Notification prompt at launch**: moved. Lithe asks only when you turn on a reminder (when you
-  join a program, schedule a class or switch reminders on in Settings).
-- **Yoga wheel prop**: replaced by Wall. Each prop names a household stand-in (books for blocks, a
-  belt or towel for a strap).
-- **Usage statistics in the onboarding** ("x% of users…"): not invented. Noa's lines explain what each
-  answer changes instead.
+- **No log in or account**: your name and answers live on the phone; Profile edits them.
+- **No streamed video**: classes use bundled drawings of Noa in each pose, a slow breathing loop, an
+  on-screen timer and spoken cues from `AVSpeechSynthesizer`. There are no downloads and no casting.
+- **No music**.
+- **No friends or community challenges**: the month-long challenge is a local program, 30 Days of
+  Splits, tracked on this phone only.
+- **One coach**: classes are filtered by Focus (body area), not by trainer.
+- **No notification prompt at launch**: Lithe asks only when you turn on a reminder (when you join a
+  program, schedule a class or switch reminders on in Settings).
+- **Simple props**: each prop names a household stand-in (books for blocks, a belt or towel for a
+  strap).
+- **No invented statistics in the onboarding**: Noa's lines explain what each answer changes instead.
 
 ## Features
 
@@ -120,9 +115,8 @@ Search · Profile · Activities · Settings
 - **Surfaces**: white 22 pt cards, chat bubbles, plum-outlined answer pills that fill when picked, art
   on a soft plum stage, one pinned plum button per screen.
 - **Art**: Noa (a flat-vector woman with a dark low bun, a plum top and oat leggings) in 25 poses
-  and moods, plus the avatar crop and the app icon: 27 images made with Sume (`google/nano-banana-pro`)
-  and cut out locally to transparent PNGs. Rings, bars, bolts, day circles and confetti are drawn in
-  SwiftUI.
+  and moods, plus the avatar crop and the app icon: 27 images made for this template. Rings, bars,
+  bolts, day circles and confetti are drawn in SwiftUI.
 - **Motion** (`Sources/Theme/Motion.swift`): one `.smooth` family with no overshoot. Chat lines
   type, then rise; pills fill; digits roll; the hold ring fills; Noa breathes. Reduce Motion turns
   movement into fades, stills the typing dots and the breathing, and skips the confetti.

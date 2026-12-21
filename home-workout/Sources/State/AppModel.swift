@@ -5,7 +5,7 @@ import SwiftUI
 /// Workout history never goes here; it lives in SwiftData.
 @Observable
 final class AppModel {
-    /// Same order as the reference onboarding: questions, then the soft paywall, then the
+    /// The order of the first run: questions, then the soft paywall, then the
     /// profile and the plan being built.
     enum Stage: Hashable {
         case intro, paywall, finish, app

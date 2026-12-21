@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The color step's backdrop: loose crayon scribbles in the corners, the way the reference
-/// scatters pastel marks around its color dots. The one nearest the dots takes the chosen hue.
+/// The color step's backdrop: loose crayon scribbles in the corners, around the
+/// color dots. The one nearest the dots takes the chosen hue.
 struct ColorScribbles: View {
     let color: TaskColor
 

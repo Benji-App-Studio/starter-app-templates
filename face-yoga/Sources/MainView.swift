@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The app: four tabs as in the reference (Exercise, Today, Statistics, Me). The paywall opened
+/// The app: four tabs (Exercise, Today, Statistics, Me). The paywall opened
 /// from inside the app comes up as a sheet.
 struct MainView: View {
     @Environment(AppModel.self) private var model

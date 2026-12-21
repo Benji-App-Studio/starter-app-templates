@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The only place colors, spacing, radii, sizes and type are defined. Light is designed first, as in
-/// the reference: an airy off-white page, white cards, one blue for actions and progress, and a warm
+/// The only place colors, spacing, radii, sizes and type are defined. Light is designed first:
+/// an airy off-white page, white cards, one blue for actions and progress, and a warm
 /// apricot for highlights (rewards, the streak flame, offers). Dark keeps the same roles on navy.
 enum Theme {
     /// Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK). Buttons, the ring, selections.

@@ -1,4 +1,4 @@
-/// A few exercises played back to back, the offline stand-in for the reference's guided classes.
+/// A few exercises played back to back.
 struct Routine: Identifiable, Hashable, Sendable {
     struct Part: Hashable, Sendable {
         let exerciseID: String

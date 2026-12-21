@@ -3,7 +3,7 @@ import Foundation
 enum PaywallConfig {
     /// `.custom` is the paywall in `Features/Paywall`; `.revenueCat` would show the dashboard paywall.
     static let style: PaywallStyle = .custom
-    /// One weekly plan with a free trial, as the reference app sells it.
+    /// One weekly plan with a free trial.
     static let plans: [PlanConfig] = [
         PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 6.99, trialDays: 7),
     ]

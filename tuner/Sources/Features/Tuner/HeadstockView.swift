@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The instrument's headstock with a note button for each string beside its tuning peg, like the
-/// reference: low strings on the left from the nut up, high strings on the right. Left-handed mode
+/// The instrument's headstock with a note button for each string beside its tuning peg:
+/// low strings on the left from the nut up, high strings on the right. Left-handed mode
 /// mirrors the art and swaps the sides.
 struct HeadstockView: View {
     let instrument: Instrument

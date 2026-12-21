@@ -6,9 +6,7 @@ plan, a soft paywall with an invite code, a discount wheel and a one-time offer,
 guides every step. Everything stays on the phone in SwiftData; there is no account. iOS 26, Swift 6,
 SwiftUI only.
 
-The flow, the order of every step and the screen structure follow the top fasting app on the App
-Store (Fastic, studied from its ScreensDesign replay). The colours, type, copy, mascot and all art
-are this template's own. No brand, logo, mascot or artwork from the reference is used.
+The colours, copy, mascot and all art were made for this template.
 
 ## Features
 
@@ -69,10 +67,8 @@ and the Month and All weight ranges. Any locked tap plays a warning haptic and c
   scaled with Dynamic Type.
 - **Surfaces**: rounded white cards on a soft grey page, capsule buttons, a floating tab bar.
 - **Art**: Pip the otter in seventeen poses (ten general, seven statement scenes), four food
-  plates and 93 small answer pictograms, generated with Sume (`google/nano-banana-pro`, cut out with
-  `sume/rmbg-1.0` or, for the icon sheets, ImageMagick). The prompts and costs are logged in
-  `../../template-references/fastic/gen/prompts.md`. Assets: `pip-*`, `plate-*`, `icon-*` and the
-  app icon in `Sources/Resources/Assets.xcassets`. Each answer names its picture in
+  plates and 93 small answer pictograms, all art made for this template. Assets: `pip-*`, `plate-*`,
+  `icon-*` and the app icon in `Sources/Resources/Assets.xcassets`. Each answer names its picture in
   `OnboardingConfig` (`icon:`, `bars:` or `tally:`).
 - **Motion** (`Sources/Theme/Motion.swift`): one smooth family with no overshoot. Screens slide on
   the step transition, values count up, the gauge and rings fill once, and the wheel spins for 3.2 s.
@@ -146,5 +142,4 @@ scripts/check.sh                 # type-check of every file for iOS 26; passes w
 xcodegen generate                # after adding or removing files
 ```
 
-Not matched from the reference: the workout tab, AI meal scanning, HealthKit step sync, sign-in,
-the tracking prompt (replaced by the notification warm-up) and the courses tab.
+Not included: workouts, courses, AI meal scanning, HealthKit step sync, sign-in and user tracking.

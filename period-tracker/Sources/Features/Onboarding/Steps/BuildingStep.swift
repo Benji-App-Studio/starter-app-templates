@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// "Building your plan": four stages, each with a big Posy and a headline, while a wide bar with
-/// its percentage inside the fill reaches 30, 47, 76 and 100 percent, as in the reference. Moves on by itself.
+/// its percentage inside the fill reaches 30, 47, 76 and 100 percent. Moves on by itself.
 struct BuildingStep: View {
     let onDone: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

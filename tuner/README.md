@@ -6,12 +6,9 @@ plus a soft paywall with a free trial. Native iOS only (SwiftUI, iOS 26, Swift 6
 Everything works offline: pitch detection runs on the phone, nothing is uploaded, and there is no
 account.
 
-It replicates the flow, layouts and paywall of the App Store app "Tuner Pro: Guitar Tuner & Tab" under
-its own name, copy, colours and art. None of the reference app's name, logo or pictures are used.
-
 ## Screens
 
-- **Onboarding, in the reference's order.** Four feature slides, then three steps:
+- **Onboarding.** Four feature slides, then three steps:
   - The slides: tune anywhere (hero art), change tunings and instruments, learn with lessons, and memorize chords.
   - "Which instrument do you play?": a grid of 7 headstocks.
   - Microphone access, with the real iOS prompt.
@@ -66,15 +63,14 @@ reference pitch in Settings moves every target. Debug builds add a test-tone swi
 tapping a string plucks a synthetic note that glides into tune, so the dial can be checked in the
 Simulator.
 
-## Dropped or changed for the no-API rule
+## Not included (no API, no server)
 
-- **Chords AI / "analyze a song"** (the reference uploads a song and returns its chords): dropped. It
-  needs a server and an AI service.
-- **Tabs and songs catalogue, sign-in and sync**: dropped. The lessons are bundled with the app (six
-  courses written for this template), and progress stays on the phone.
-- **Tracking prompt (ATT), analytics and the cross-promoted "app bundle" offer**: dropped.
-- **Lesson audio**: the reference streams recordings. Here every note and chord is synthesized on the
-  phone (Karplus-Strong), and the lesson listens with the same pitch detector as the tuner.
+- **Song analysis** (finding the chords in a song): it needs a server and an AI service.
+- **A tabs and songs catalogue, sign-in and sync**: the lessons are bundled with the app (six courses
+  written for this template), and progress stays on the phone.
+- **Tracking prompt (ATT) and analytics.**
+- **Audio recordings**: every note and chord is synthesized on the phone (Karplus-Strong), and the
+  lesson listens with the same pitch detector as the tuner.
 
 ## Set up in five minutes
 
@@ -106,7 +102,7 @@ The other colours:
 - magenta for the downbeat
 - gold for stars
 
-Accents glow softly, like the reference. The app is dark only (`.preferredColorScheme(.dark)` and a dark
+Accents glow softly. The app is dark only (`.preferredColorScheme(.dark)` and a dark
 launch colour).
 
 Type is SF Pro, with rounded heavy digits for the note name, and all of it is Dynamic Type. At
@@ -114,17 +110,16 @@ accessibility sizes the tuner header, the tool cards and the Reference A4 row st
 squeezing.
 
 There is one motion family: `.smooth`, with no overshoot, 120–350 ms. Reduce Motion turns movement into
-fades and stops the loops. Haptics are tied to state. The motion and haptic inventory is in
-`Theme/Motion.swift` and in the notes alongside this template.
+fades and stops the loops. Haptics are tied to state. The motion values are in `Theme/Motion.swift`.
 
 ## Assets
 
-24 images, all made with Sume (`google/nano-banana-3`, $0.04 each), $1.14 in total:
+24 images, all made for this template:
 - the app icon
 - the onboarding hero (an acoustic guitar by a rainy window)
 - six course covers
 - seven headstocks (guitar 6, 7 and 12, bass 4 and 5, ukulele, violin)
-- nine glossy 3D icons, cut out with Sume background removal ($0.02 each): microphone (onboarding),
+- nine glossy 3D icons: microphone (onboarding),
   bell (trial reminder), flame (streak), trophy (lesson result), metronome, chord grid and eye
   (Tools), crown (Settings), pick (the tuner's first-run card)
 

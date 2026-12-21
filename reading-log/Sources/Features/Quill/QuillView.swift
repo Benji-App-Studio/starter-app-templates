@@ -1,8 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// Quill's page. The reference has an AI assistant here; this app has no AI and no server, so
-/// Quill reads the reader's own numbers instead: a greeting and the level, last week's report,
+/// Quill's page. This app has no AI and no server, so Quill reads the reader's own numbers: a
+/// greeting and the level, last week's report,
 /// suggestions worked out from the goals, a word of the day from the saved words, and the quotes.
 struct QuillView: View {
     @Environment(AppModel.self) private var model

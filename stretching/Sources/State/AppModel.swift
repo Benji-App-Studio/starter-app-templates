@@ -5,7 +5,7 @@ import SwiftUI
 /// preferences. Class history, photos and achievements live in SwiftData.
 @Observable
 final class AppModel {
-    /// Same order as the reference: the chat, the soft paywall, the calories step and the program
+    /// In order: the chat, the soft paywall, the calories step and the program
     /// offer, then the app.
     enum Stage: Hashable {
         case chat, paywall, setup, app
