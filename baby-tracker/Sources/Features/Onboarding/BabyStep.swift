@@ -20,12 +20,15 @@ struct BabyStep: View {
                                     .foregroundStyle(Theme.ink)
                                     .accessibilityAddTraits(.isHeader)
                                 Spacer()
-                                Button("Remove", systemImage: "minus.circle", role: .destructive) {
+                                Button(role: .destructive) {
                                     draft.babies.removeAll { $0.id == baby.id }
+                                } label: {
+                                    Label("Remove", systemImage: "minus.circle")
+                                        .labelStyle(.iconOnly)
+                                        .font(.title3)
+                                        .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
+                                        .contentShape(.rect)
                                 }
-                                .labelStyle(.iconOnly)
-                                .font(.title3)
-                                .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
                             }
                         }
                         BabyFormFields(form: $draft.babies[id: baby.id, fallback: baby], showsArrival: false)

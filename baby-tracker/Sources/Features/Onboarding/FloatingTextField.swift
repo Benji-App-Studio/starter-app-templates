@@ -35,6 +35,7 @@ struct FloatingTextField: View {
                         .textInputAutocapitalization(.words)
                         .submitLabel(.done)
                         .focused($isFocused)
+                        .accessibilityLabel(label)
                         .onSubmit { isFocused = false }
                 }
             }

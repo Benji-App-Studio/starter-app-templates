@@ -13,12 +13,14 @@ struct OnboardingHeader: View {
     var body: some View {
         HStack {
             if let back {
-                Button("Back", systemImage: "chevron.left", action: back)
-                    .labelStyle(.iconOnly)
-                    .font(.title2.weight(.regular))
-                    .foregroundStyle(Theme.ink)
-                    .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
-                    .contentShape(.rect)
+                Button(action: back) {
+                    Label("Back", systemImage: "chevron.left")
+                        .labelStyle(.iconOnly)
+                        .font(.title2.weight(.regular))
+                        .foregroundStyle(Theme.ink)
+                        .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
+                        .contentShape(.rect)
+                }
             }
             Spacer(minLength: 0)
         }

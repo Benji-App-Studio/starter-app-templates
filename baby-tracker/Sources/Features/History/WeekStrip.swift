@@ -22,12 +22,18 @@ struct WeekStrip: View {
                     .foregroundStyle(Theme.secondary)
                     .contentTransition(.opacity)
                 Spacer()
-                Button("Previous week", systemImage: "chevron.left") { shift(-7) }
-                    .labelStyle(.iconOnly)
-                    .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
-                Button("Next week", systemImage: "chevron.right") { shift(7) }
-                    .labelStyle(.iconOnly)
-                    .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
+                Button { shift(-7) } label: {
+                    Label("Previous week", systemImage: "chevron.left")
+                        .labelStyle(.iconOnly)
+                        .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
+                        .contentShape(.rect)
+                }
+                Button { shift(7) } label: {
+                    Label("Next week", systemImage: "chevron.right")
+                        .labelStyle(.iconOnly)
+                        .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
+                        .contentShape(.rect)
+                }
                     .disabled(isLatestWeek)
             }
             .font(.footnote.weight(.semibold))

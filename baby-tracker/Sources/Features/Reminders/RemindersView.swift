@@ -92,12 +92,15 @@ struct RemindersView: View {
             }
             .font(Theme.Typeface.callout)
             .foregroundStyle(Theme.ink)
-            Button("Open Settings") {
+            Button {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            } label: {
+                Text("Open Settings")
+                    .font(Theme.Typeface.callout.weight(.medium))
+                    .foregroundStyle(Theme.accent)
+                    .frame(minHeight: Theme.Size.minTap)
+                    .contentShape(.rect)
             }
-            .font(Theme.Typeface.callout.weight(.medium))
-            .foregroundStyle(Theme.accent)
-            .frame(minHeight: Theme.Size.minTap)
         }
         .padding(.horizontal, Theme.Spacing.md)
         .padding(.top, Theme.Spacing.md)

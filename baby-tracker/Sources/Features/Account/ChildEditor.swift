@@ -17,8 +17,11 @@ struct ChildEditor: View {
                 BabyFormFields(form: $form)
                     .padding(Theme.Spacing.gutter)
                 if baby != nil {
-                    Button("Delete \(form.name.isEmpty ? "child" : form.name)", role: .destructive) { confirmsDelete = true }
-                        .frame(minHeight: Theme.Size.minTap)
+                    Button(role: .destructive) { confirmsDelete = true } label: {
+                        Text("Delete \(form.name.isEmpty ? "child" : form.name)")
+                            .frame(minHeight: Theme.Size.minTap)
+                            .contentShape(.rect)
+                    }
                 }
             }
             .background(Theme.background)

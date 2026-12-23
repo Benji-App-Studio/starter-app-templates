@@ -26,6 +26,7 @@ struct TabProfileHeader<Trailing: View>: View {
                     }
                     trailing
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 HStack(alignment: .bottom, spacing: Theme.Spacing.sm) {
                     Avatar(profile: profile, size: 56)

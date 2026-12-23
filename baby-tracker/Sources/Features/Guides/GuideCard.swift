@@ -22,6 +22,7 @@ struct GuideCard: View {
                 .font(Theme.Typeface.title)
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
             Text(guide.excerpt)
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.ink.opacity(0.8))

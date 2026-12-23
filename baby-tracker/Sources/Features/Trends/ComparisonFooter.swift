@@ -20,7 +20,8 @@ struct ComparisonFooter: View {
         guard let current else { return "Nothing logged in this range yet." }
         guard let previous, previous > 0 else { return "Nothing logged in \(range.previousPhrase) to compare with." }
         if abs(current - previous) / previous < 0.03 { return "About the same as \(range.previousPhrase)." }
-        return "\(current > previous ? "More" : "Less") \(noun) than \(range.previousPhrase)."
+        let fewer = metric.unit == .count ? "Fewer" : "Less"
+        return "\(current > previous ? "More" : fewer) \(noun) than \(range.previousPhrase)."
     }
 
     var body: some View {

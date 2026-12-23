@@ -51,10 +51,13 @@ struct LogSheet: View {
                         PhotoButton(photo: $draft.photo)
                             .padding(.top, Theme.Spacing.xs)
                         if !openedNew && !draft.isNew {
-                            Button("Delete", role: .destructive) { confirmsDelete = true }
-                                .font(Theme.Typeface.body.weight(.medium))
-                                .foregroundStyle(Theme.destructive)
-                                .frame(minWidth: Theme.Size.minTap * 2, minHeight: Theme.Size.minTap)
+                            Button(role: .destructive) { confirmsDelete = true } label: {
+                                Text("Delete")
+                                    .font(Theme.Typeface.body.weight(.medium))
+                                    .foregroundStyle(Theme.destructive)
+                                    .frame(minWidth: Theme.Size.minTap * 2, minHeight: Theme.Size.minTap)
+                                    .contentShape(.rect)
+                            }
                         }
                     }
                     .padding(.horizontal, Theme.Spacing.gutter)

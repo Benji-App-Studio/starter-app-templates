@@ -11,12 +11,14 @@ struct NotificationsStep: View {
         QuestionLayout(title: "Forgot a timer was running? Turn on notifications and we'll remind you.") {
             VStack(spacing: Theme.Spacing.md) {
                 PrimaryButton(title: "Enable Notifications", isLoading: isAsking, action: ask)
-                Button("Not Now", action: next)
-                    .font(Theme.Typeface.callout.weight(.medium))
-                    .foregroundStyle(Theme.ink)
-                    .frame(maxWidth: .infinity, minHeight: Theme.Size.minTap)
-                    .contentShape(.rect)
-                    .disabled(isAsking)
+                Button(action: next) {
+                    Text("Not Now")
+                        .font(Theme.Typeface.callout.weight(.medium))
+                        .foregroundStyle(Theme.ink)
+                        .frame(maxWidth: .infinity, minHeight: Theme.Size.minTap)
+                        .contentShape(.rect)
+                }
+                .disabled(isAsking)
             }
             VStack(spacing: Theme.Spacing.sm) {
                 NotificationPreview(title: "Breastfeeding timer is still running",

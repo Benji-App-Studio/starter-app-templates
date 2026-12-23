@@ -110,13 +110,10 @@ struct CustomPlans: View {
                     .foregroundStyle(Theme.muted)
                     .multilineTextAlignment(.center)
                 HStack(spacing: Theme.Spacing.lg) {
-                    Button("Restore") { Task { notice = await store.restore() } }
-                    Button("Terms") { openURL(AppConfig.termsURL) }
-                    Button("Privacy") { openURL(AppConfig.privacyURL) }
+                    footerLink("Restore") { Task { notice = await store.restore() } }
+                    footerLink("Terms") { openURL(AppConfig.termsURL) }
+                    footerLink("Privacy") { openURL(AppConfig.privacyURL) }
                 }
-                .font(Theme.Typeface.caption.weight(.medium))
-                .foregroundStyle(Theme.secondary)
-                .frame(minHeight: Theme.Size.minTap)
                 .disabled(store.isWorking)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
@@ -127,5 +124,15 @@ struct CustomPlans: View {
         .sensoryFeedback(.selection, trigger: selected)
         .sensoryFeedback(.success, trigger: model.entitled) { _, new in new }
         .onAppear { withAnimation(Motion.step) { appeared = true } }
+    }
+
+    private func footerLink(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(Theme.Typeface.caption.weight(.medium))
+                .foregroundStyle(Theme.secondary)
+                .frame(minHeight: Theme.Size.minTap)
+                .contentShape(.rect)
+        }
     }
 }

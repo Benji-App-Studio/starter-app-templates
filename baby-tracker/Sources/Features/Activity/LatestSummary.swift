@@ -18,8 +18,8 @@ struct LatestSummary: View {
                     compact
                 } else {
                     ViewThatFits(in: .horizontal) {
-                        HStack(spacing: Theme.Spacing.sm) { label(now: context.date); Spacer(minLength: Theme.Spacing.xs); statement }
-                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) { label(now: context.date); statement }
+                        HStack(spacing: Theme.Spacing.sm) { label(now: context.date); Spacer(minLength: Theme.Spacing.xs); statement(.center) }
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) { label(now: context.date); statement(.leading) }
                     }
                 }
             }
@@ -45,9 +45,9 @@ struct LatestSummary: View {
     }
 
     @ViewBuilder
-    private var statement: some View {
+    private func statement(_ alignment: HorizontalAlignment) -> some View {
         if let statement = CardStatement.make(entry, unit: model.volumeUnit) {
-            StatementText(statement: statement)
+            StatementText(statement: statement, alignment: alignment)
         }
     }
 

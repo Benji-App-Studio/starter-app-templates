@@ -39,10 +39,13 @@ struct ReminderEditor: View {
                 VStack(spacing: 0) {
                     form
                     if existing != nil {
-                        Button("Delete reminder", role: .destructive) { confirmsDelete = true }
-                            .font(Theme.Typeface.body.weight(.semibold))
-                            .frame(minHeight: Theme.Size.minTap)
-                            .padding(.top, Theme.Spacing.xl)
+                        Button(role: .destructive) { confirmsDelete = true } label: {
+                            Text("Delete reminder")
+                                .font(Theme.Typeface.body.weight(.semibold))
+                                .frame(minHeight: Theme.Size.minTap)
+                                .contentShape(.rect)
+                        }
+                        .padding(.top, Theme.Spacing.xl)
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)

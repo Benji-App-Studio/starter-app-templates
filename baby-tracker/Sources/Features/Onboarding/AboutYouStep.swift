@@ -34,10 +34,8 @@ struct AboutYouStep: View {
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
-                .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Relationship to baby")
                 .accessibilityValue(model.relationship.title)
-                .accessibilityAddTraits(.isButton)
             }
             NextButton(isEnabled: !model.parentName.trimmingCharacters(in: .whitespaces).isEmpty, action: next)
         }

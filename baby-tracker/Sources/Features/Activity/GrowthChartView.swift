@@ -163,13 +163,19 @@ struct GrowthChartView: View {
             HStack(spacing: Theme.Spacing.xs) {
                 Text(point.entry.start.formatted(date: .abbreviated, time: .omitted))
                 Rectangle().fill(Theme.hairline).frame(width: 1, height: 16)
-                Button("Edit") { route = .edit(point.entry) }
-                    .fontWeight(.semibold)
-                    .frame(minHeight: Theme.Size.minTap)
+                Button { route = .edit(point.entry) } label: {
+                    Text("Edit")
+                        .fontWeight(.semibold)
+                        .frame(minHeight: Theme.Size.minTap)
+                        .contentShape(.rect)
+                }
                 Spacer(minLength: Theme.Spacing.xs)
-                Button("Close", systemImage: "xmark") { selected = nil }
-                    .labelStyle(.iconOnly)
-                    .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
+                Button { selected = nil } label: {
+                    Label("Close", systemImage: "xmark")
+                        .labelStyle(.iconOnly)
+                        .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
+                        .contentShape(.rect)
+                }
             }
             .font(Theme.Typeface.callout)
             .foregroundStyle(Theme.ink)
