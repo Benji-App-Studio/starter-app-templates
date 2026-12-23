@@ -24,41 +24,55 @@ struct TrendsView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    SegmentedPicker(options: TrendRange.allCases.map { ($0, $0.title) }, selection: $range)
+                VStack(alignment: .leading, spacing: 0) {
+                    TabProfileHeader(profile: profile, babies: babies) {
+                        if !profile.isParent { RangeButtons(range: $range) }
+                    }
                     if profile.isParent {
                         EmptyNote(icon: "icon-tea", title: "Trends are for your baby",
-                                  message: "Switch to your baby's profile on the Activity tab to see feeding, sleep and diaper trends.")
-                            .cardSurface()
+                                  message: "Switch to your baby's profile to see feeding, sleep and diaper trends.")
                     } else if entries.isEmpty {
                         EmptyNote(icon: "icon-trends", title: "Trends appear as you log",
                                   message: "After a day or two of feeds, sleep and diapers you'll see averages and how they change.")
-                            .cardSurface()
                     } else {
                         ForEach(TrendMetric.Section.allCases, id: \.self) { section in
                             let list = metrics.filter { $0.section == section }
                             if !list.isEmpty {
-                                SectionLabel(text: section.rawValue)
-                                LazyVGrid(columns: [GridItem(.flexible(), spacing: Theme.Spacing.sm), GridItem(.flexible())], spacing: Theme.Spacing.sm) {
-                                    ForEach(list) { metric in
-                                        NavigationLink(value: metric) {
-                                            MetricCard(metric: metric, range: range, entries: entries)
-                                        }
-                                        .buttonStyle(PressStyle())
+                                Text(section.rawValue)
+                                    .font(Theme.Typeface.display)
+                                    .foregroundStyle(Theme.ink)
+                                    .accessibilityAddTraits(.isHeader)
+                                    .padding(.horizontal, Theme.Spacing.gutter)
+                                    .padding(.top, Theme.Spacing.lg)
+                                    .padding(.bottom, Theme.Spacing.sm)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
+                                ForEach(list) { metric in
+                                    NavigationLink(value: metric) {
+                                        MetricRow(metric: metric, range: range, entries: entries)
                                     }
+                                    .buttonStyle(PressStyle())
                                 }
                             }
                         }
                     }
                 }
-                .padding(Theme.Spacing.gutter)
+                .padding(.bottom, Theme.Spacing.section)
                 .animation(Motion.step, value: range)
+                .animation(Motion.step, value: profile.id)
             }
             .background(Theme.background)
-            .navigationTitle("Trends")
+            .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: TrendMetric.self) { metric in
-                MetricDetailView(metric: metric, initialRange: range, entries: entries)
+                MetricDetailView(metric: metric, initialRange: range, entries: entries, profileName: profileName)
             }
+        }
+    }
+
+    private var profileName: String {
+        switch profile {
+        case .baby(let baby): baby.name
+        case .parent: model.parentName
         }
     }
 }

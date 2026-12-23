@@ -1,22 +1,30 @@
 import SwiftUI
 
-/// Seven day dots: the days used are filled, today's is outlined in apricot.
+/// The trial as one bar: the part used fills in apricot from the left.
 struct TrialProgress: View {
     let daysLeft: Int
     @State private var filled = false
+    @ScaledMetric(relativeTo: .caption) private var height: CGFloat = 8
+
+    private var used: Double {
+        Double(TrialConfig.days - daysLeft) / Double(max(TrialConfig.days, 1))
+    }
 
     var body: some View {
-        let used = TrialConfig.days - daysLeft
-        HStack(spacing: Theme.Spacing.xs) {
-            ForEach(0..<TrialConfig.days, id: \.self) { day in
-                Capsule()
-                    .fill(day < used && filled ? Theme.apricot : Theme.raised)
-                    .overlay { Capsule().strokeBorder(day == used ? Theme.apricot : .clear, lineWidth: 2) }
-                    .frame(height: 10)
+        Capsule()
+            .fill(Theme.raised)
+            .overlay(alignment: .leading) {
+                GeometryReader { proxy in
+                    Capsule()
+                        .fill(Theme.apricot)
+                        .frame(width: filled ? max(height, proxy.size.width * used) : 0)
+                        .opacity(used > 0 ? 1 : 0)
+                }
             }
-        }
-        .accessibilityElement()
-        .accessibilityLabel("\(daysLeft) of \(TrialConfig.days) trial days left")
-        .onAppear { withAnimation(Motion.fill) { filled = true } }
+            .frame(height: height)
+            .clipShape(.capsule)
+            .accessibilityElement()
+            .accessibilityLabel("\(daysLeft) of \(TrialConfig.days) trial days left")
+            .onAppear { withAnimation(Motion.fill) { filled = true } }
     }
 }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A label on the left and a value or control on the right, at least 52 pt tall.
+/// A serif label on the left and a value or control on the right, one ledger line tall.
 struct FormRow<Trailing: View>: View {
     let label: String
     @ViewBuilder let trailing: Trailing
@@ -8,12 +8,12 @@ struct FormRow<Trailing: View>: View {
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
             Text(label)
-                .font(Theme.Typeface.body)
+                .font(Theme.Typeface.rowLabel)
                 .foregroundStyle(Theme.ink)
             Spacer(minLength: Theme.Spacing.xs)
             trailing
         }
-        .padding(.horizontal, Theme.Spacing.md)
-        .frame(minHeight: 52)
+        .padding(.horizontal, Theme.Spacing.lg)
+        .frame(minHeight: Theme.Size.row)
     }
 }

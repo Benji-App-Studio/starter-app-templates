@@ -10,9 +10,9 @@ struct ActivitiesStep: View {
 
     var body: some View {
         @Bindable var model = model
-        QuestionLayout(title: title, subtitle: subtitle,
-                       isEnabled: activities.contains { model.isOn($0) }, action: next) {
-            ActivityToggleList(activities: activities, picks: $model.activities)
+        QuestionLayout(title: title, subtitle: subtitle) {
+            ActivitySwitchList(activities: activities, picks: $model.activities)
+            NextButton(isEnabled: activities.contains { model.isOn($0) }, action: next)
         }
     }
 }

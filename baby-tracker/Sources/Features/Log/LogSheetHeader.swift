@@ -13,19 +13,21 @@ struct LogSheetHeader: View {
         HStack {
             Button(action: close) {
                 Image(systemName: "xmark")
-                    .font(.body.weight(.semibold))
+                    .font(.title3.weight(.light))
                     .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
                     .contentShape(.rect)
             }
             .accessibilityLabel("Close")
             Spacer()
             Text(title)
-                .font(Theme.Typeface.cardTitle)
+                .font(Theme.Typeface.sheetTitle)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             Button(action: save) {
                 Text(saveTitle)
-                    .font(.headline)
+                    .font(.body.weight(.medium))
                     .frame(minWidth: Theme.Size.minTap, minHeight: Theme.Size.minTap)
                     .contentShape(.rect)
             }
@@ -35,8 +37,8 @@ struct LogSheetHeader: View {
         }
         .foregroundStyle(Theme.ink)
         .padding(.horizontal, Theme.Spacing.xs)
-        .padding(.top, Theme.Spacing.sm)
-        .padding(.bottom, Theme.Spacing.xs)
+        .padding(.top, Theme.Spacing.md)
+        .padding(.bottom, Theme.Spacing.sm)
         .background(tint)
     }
 }

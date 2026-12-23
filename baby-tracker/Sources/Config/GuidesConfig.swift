@@ -47,7 +47,7 @@ enum GuidesConfig {
             summary: "The ABCs of safe sleep for naps and nights.",
             art: "guide-safe-sleep", minutes: 4,
             sections: [
-                GuideSection(heading: "Alone, on the Back, in a Crib", body: "Put your baby to sleep on their back, on a firm, flat mattress with a fitted sheet, in a crib, bassinet or play yard. Keep the sleep space bare: no pillows, bumpers, blankets or soft toys. A wearable blanket or sleep sack keeps babies warm without loose bedding."),
+                GuideSection(heading: "Alone, on the back, in a crib", body: "Put your baby to sleep on their back, on a firm, flat mattress with a fitted sheet, in a crib, bassinet or play yard. Keep the sleep space bare: no pillows, bumpers, blankets or soft toys. A wearable blanket or sleep sack keeps babies warm without loose bedding."),
                 GuideSection(heading: "Room sharing", body: "Sharing a room, with your baby in their own sleep space near your bed, is recommended for at least the first six months. Avoid falling asleep with your baby on a sofa or armchair; if you might doze while feeding, do it in your bed with pillows and blankets moved away and move the baby back to their own space when you wake."),
                 GuideSection(heading: "Other things that help", body: "Keep the room at a comfortable temperature and don't overdress your baby. A smoke-free home, breastfeeding when possible and offering a pacifier at sleep time are all linked with lower risk. Sitting devices like car seats and swings are not for routine sleep."),
             ]

@@ -27,23 +27,32 @@ struct MilestonesView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.sm) {
+            VStack(spacing: 0) {
                 ForEach(MilestonesConfig.ages, id: \.self) { age in
                     ageSection(age)
                 }
                 Text(MilestonesConfig.source + " Every child develops at their own pace; talk to your pediatrician if you have concerns.")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
-                    .padding(.top, Theme.Spacing.sm)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.top, Theme.Spacing.lg)
             }
-            .padding(Theme.Spacing.gutter)
+            .padding(.bottom, Theme.Spacing.section)
         }
         .background(Theme.background)
         .navigationTitle("Milestones")
+        .navigationSubtitle(babyName)
+        .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $route) { LogSheet(draft: $0.draft) }
         .sheet(isPresented: $showsPlans) { PlansView() }
         .sensoryFeedback(.success, trigger: checked)
         .onAppear { if open == nil { open = currentAge } }
+    }
+
+    private var babyName: String {
+        if case .baby(let baby) = profile { return baby.name }
+        return ""
     }
 
     /// The age group the baby is in or coming up to.
@@ -53,6 +62,7 @@ struct MilestonesView: View {
         return MilestonesConfig.ages.first { $0 >= months } ?? MilestonesConfig.ages.last ?? 2
     }
 
+    /// An age row ("9 months", the count reached, a chevron) and, when open, its milestones in CDC order.
     private func ageSection(_ age: Int) -> some View {
         let items = MilestonesConfig.items(months: age)
         let done = items.filter { item in entries.contains { $0.title == item.id } }.count
@@ -60,49 +70,45 @@ struct MilestonesView: View {
             Button {
                 withAnimation(Motion.card) { open = open == age ? nil : age }
             } label: {
-                HStack {
+                HStack(spacing: Theme.Spacing.sm) {
                     Text(MilestonesConfig.ageTitle(age))
-                        .font(Theme.Typeface.cardTitle)
+                        .font(Theme.Typeface.headline.weight(.regular))
+                        .foregroundStyle(Theme.ink)
                     Spacer()
-                    Text("\(done)/\(items.count)")
-                        .font(Theme.Typeface.callout.monospacedDigit())
-                        .foregroundStyle(Theme.secondary)
-                        .contentTransition(.numericText())
+                    if done > 0 {
+                        Text("\(done) of \(items.count)")
+                            .font(Theme.Typeface.callout.monospacedDigit())
+                            .foregroundStyle(Theme.secondary)
+                            .contentTransition(.numericText())
+                    }
                     Image(systemName: "chevron.down")
-                        .font(.footnote.weight(.bold))
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Theme.ink)
                         .rotationEffect(.degrees(open == age ? 180 : 0))
                 }
-                .foregroundStyle(Theme.ink)
-                .padding(.horizontal, Theme.Spacing.md)
-                .frame(minHeight: 56)
-                .background(Theme.Tint.growth)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .frame(minHeight: Theme.Size.row)
+                .background(Theme.surface)
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
+            .overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
             .accessibilityAddTraits(.isHeader)
+            .accessibilityValue("\(done) of \(items.count) reached, \(open == age ? "expanded" : "collapsed")")
 
             if open == age {
-                VStack(alignment: .leading, spacing: 0) {
+                VStack(spacing: 0) {
                     ForEach(MilestoneArea.allCases, id: \.self) { area in
-                        let areaItems = items.filter { $0.area == area }
-                        if !areaItems.isEmpty {
-                            Text(area.title)
-                                .font(Theme.Typeface.caption.weight(.semibold))
-                                .foregroundStyle(Theme.secondary)
-                                .padding(.top, Theme.Spacing.md)
-                                .padding(.horizontal, Theme.Spacing.md)
-                            ForEach(areaItems) { item in
-                                MilestoneRow(item: item, entry: entries.first { $0.title == item.id }, birthDate: birthDate,
-                                             toggle: { toggle(item) }, open: { entry in route = .edit(entry) })
-                            }
+                        ForEach(items.filter { $0.area == area }) { item in
+                            MilestoneRow(item: item, entry: entries.first { $0.title == item.id }, birthDate: birthDate,
+                                         toggle: { toggle(item) }, open: { entry in route = .edit(entry) })
                         }
                     }
                 }
-                .padding(.bottom, Theme.Spacing.sm)
                 .transition(Motion.rowTransition(reduceMotion: reduceMotion))
             }
         }
-        .cardSurface()
+        .clipped()
     }
 
     private func toggle(_ item: Milestone) {

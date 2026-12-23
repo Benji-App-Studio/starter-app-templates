@@ -22,20 +22,21 @@ enum Theme {
     static let destructive = Color(light: 0xC2413B, dark: 0xF07B72)
     static let success = Color(light: 0x3E8E5E, dark: 0x7FCB98)
 
-    /// Card header tints, one per activity family. Soft in light, deep and muted in dark.
+    /// Card and log-sheet header tints, one per activity family: saturated like a paper planner's colored tabs
+    /// in light, deep and muted in dark.
     enum Tint {
-        static let feed = Color(light: 0xF7E3A3, dark: 0x4A3F1E)
-        static let pump = Color(light: 0xF6CFC5, dark: 0x4B2C29)
-        static let diaper = Color(light: 0xEADCC6, dark: 0x3F3527)
-        static let sleep = Color(light: 0xCFE2F2, dark: 0x22364A)
-        static let routine = Color(light: 0xDCD2F3, dark: 0x352D4D)
-        static let firsts = Color(light: 0xC7E7DF, dark: 0x1F3F38)
-        static let growth = Color(light: 0xD6E8C4, dark: 0x2D3F23)
-        static let health = Color(light: 0xE6D5F1, dark: 0x3C2C47)
-        static let hydration = Color(light: 0xCDE6F0, dark: 0x1E3A45)
-        static let nutrition = Color(light: 0xF7E3A3, dark: 0x4A3F1E)
-        static let mood = Color(light: 0xD6E8C4, dark: 0x2D3F23)
-        static let journal = Color(light: 0xEADCC6, dark: 0x3F3527)
+        static let feed = Color(light: 0xF3CF6A, dark: 0x5A4A1C)
+        static let pump = Color(light: 0xF0AE9F, dark: 0x5A302A)
+        static let diaper = Color(light: 0xE3D2B4, dark: 0x4A3E2C)
+        static let sleep = Color(light: 0xADD2EE, dark: 0x233D55)
+        static let routine = Color(light: 0xCBBDF0, dark: 0x3D3260)
+        static let firsts = Color(light: 0xA9DCCF, dark: 0x1F4A41)
+        static let growth = Color(light: 0xC2DFA3, dark: 0x334B25)
+        static let health = Color(light: 0xD9C0EE, dark: 0x452F55)
+        static let hydration = Color(light: 0xADD8EA, dark: 0x1D4352)
+        static let nutrition = Color(light: 0xF3CF6A, dark: 0x5A4A1C)
+        static let mood = Color(light: 0xC2DFA3, dark: 0x334B25)
+        static let journal = Color(light: 0xE3D2B4, dark: 0x4A3E2C)
     }
 
     nonisolated enum Spacing {
@@ -52,26 +53,37 @@ enum Theme {
 
     enum Radius {
         static let control: CGFloat = 14
+        /// Inset form fields: barely rounded, so they read as paper rather than bubbles.
+        static let field: CGFloat = 6
         static let card: CGFloat = 22
         static let sheet: CGFloat = 28
     }
 
     enum Size {
         /// Height of the primary button. Never changes between screens.
-        static let primaryButton: CGFloat = 54
-        static let plusButton: CGFloat = 34
+        static let primaryButton: CGFloat = 56
+        static let plusButton: CGFloat = 40
         static let rowIcon: CGFloat = 36
         static let choice: CGFloat = 64
         static let minTap: CGFloat = 44
+        /// Height of a form or list row.
+        static let row: CGFloat = 58
     }
 
-    /// Serif (New York) for titles and numbers that matter; SF for everything people read quickly.
+    /// Serif (New York) for titles, row labels and the numbers that matter, set light and airy the way a
+    /// paper journal reads; SF for values, buttons and everything people scan quickly.
     enum Typeface {
-        static let display = Font.system(.largeTitle, design: .serif, weight: .semibold)
-        static let title = Font.system(.title2, design: .serif, weight: .semibold)
-        static let cardTitle = Font.system(.title3, design: .serif, weight: .semibold)
-        static let timer = Font.system(.largeTitle, design: .serif, weight: .medium).monospacedDigit()
-        static let metric = Font.system(.title2, design: .serif, weight: .semibold).monospacedDigit()
+        static let display = Font.system(.largeTitle, design: .serif, weight: .regular)
+        static let title = Font.system(.title, design: .serif, weight: .regular)
+        /// Log sheet and modal titles ("Breastfeed", "Diaper").
+        static let sheetTitle = Font.system(.title, design: .serif, weight: .regular)
+        static let cardTitle = Font.system(.title2, design: .serif, weight: .regular)
+        /// Left-hand labels in form rows and list rows ("Start Time", "Family").
+        static let rowLabel = Font.system(.title3, design: .serif, weight: .regular)
+        /// Big serif words and values on cards ("right", "dirty", "1200").
+        static let statement = Font.system(size: 40, weight: .regular, design: .serif)
+        static let timer = Font.system(size: 52, weight: .light, design: .serif).monospacedDigit()
+        static let metric = Font.system(.title2, design: .serif, weight: .regular).monospacedDigit()
         static let headline = Font.system(.headline)
         static let body = Font.system(.body)
         static let callout = Font.system(.callout)

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The parent's first name and relationship to the baby.
+/// The parent's first name and relationship to the baby, as paper fields like onboarding.
 struct ParentEditor: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -9,14 +9,16 @@ struct ParentEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                TextField("Your first name", text: $name)
-                    .textContentType(.givenName)
-                Picker("Relationship to baby", selection: $relationship) {
-                    ForEach(Relationship.allCases) { Text($0.title).tag($0) }
+            ScrollView {
+                VStack(spacing: Theme.Spacing.md) {
+                    FloatingTextField(label: "Your first name", text: $name)
+                    FormGroup {
+                        AccountMenuRow(title: "Relationship to baby", options: Relationship.allCases, label: \.title, selection: $relationship)
+                    }
                 }
+                .padding(Theme.Spacing.gutter)
             }
-            .scrollContentBackground(.hidden)
+            .scrollBounceBehavior(.basedOnSize)
             .background(Theme.background)
             .navigationTitle("You")
             .navigationBarTitleDisplayMode(.inline)

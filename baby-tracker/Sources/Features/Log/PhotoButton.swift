@@ -1,21 +1,21 @@
 import PhotosUI
 import SwiftUI
 
-/// "Add Photo" pill; once a photo is chosen it shows a thumbnail with a remove button.
+/// The centered "Add Photo" pill under the ledger; once a photo is chosen it shows above with a remove button.
 struct PhotoButton: View {
     @Binding var photo: Data?
     @State private var item: PhotosPickerItem?
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.sm) {
+        VStack(spacing: Theme.Spacing.md) {
             if let photo, let image = UIImage(data: photo) {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFill()
                     .frame(height: 180)
                     .frame(maxWidth: .infinity)
-                    .clipShape(.rect(cornerRadius: Theme.Radius.control))
-                    .contentShape(.rect(cornerRadius: Theme.Radius.control))
+                    .clipShape(.rect(cornerRadius: Theme.Radius.field))
+                    .contentShape(.rect(cornerRadius: Theme.Radius.field))
                     .overlay(alignment: .topTrailing) {
                         Button {
                             self.photo = nil
@@ -32,13 +32,17 @@ struct PhotoButton: View {
                     }
                     .transition(.opacity)
             }
-            PhotosPicker(photo == nil ? "Add Photo" : "Change Photo", selection: $item, matching: .images)
-                .font(Theme.Typeface.callout.weight(.semibold))
-                .foregroundStyle(Theme.ink)
-                .padding(.horizontal, Theme.Spacing.lg)
-                .frame(minHeight: Theme.Size.minTap)
-                .background(Theme.surface, in: .capsule)
-                .overlay { Capsule().strokeBorder(Theme.hairline) }
+            PhotosPicker(selection: $item, matching: .images) {
+                Text(photo == nil ? "Add Photo" : "Change Photo")
+                    .font(Theme.Typeface.body.weight(.medium))
+                    .foregroundStyle(Theme.ink)
+                    .padding(.horizontal, Theme.Spacing.xl)
+                    .frame(minHeight: Theme.Size.minTap)
+                    .background(Theme.surface, in: .capsule)
+                    .overlay { Capsule().strokeBorder(Theme.ink.opacity(0.15), lineWidth: 1) }
+                    .contentShape(.capsule)
+            }
+            .buttonStyle(PressStyle())
         }
         .animation(Motion.card, value: photo == nil)
         .onChange(of: item) { _, new in

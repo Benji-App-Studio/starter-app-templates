@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A tappable row that shows a value, or "Add" in teal when empty, with a chevron.
+/// A tappable row that shows its value in SF on the right, or a plain "Add" while it is empty.
 struct ValueRow: View {
     let label: String
     let value: String?
@@ -10,15 +10,17 @@ struct ValueRow: View {
         Button(action: action) {
             FormRow(label: label) {
                 Text(value ?? "Add")
-                    .font(Theme.Typeface.body.weight(value == nil ? .semibold : .regular))
-                    .foregroundStyle(value == nil ? Theme.accent : Theme.secondary)
+                    .font(Theme.Typeface.callout.weight(value == nil ? .medium : .regular))
+                    .foregroundStyle(value == nil ? Theme.ink : Theme.secondary)
                     .monospacedDigit()
+                    .contentTransition(.numericText())
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
+                    .font(.footnote.weight(.medium))
                     .foregroundStyle(Theme.muted)
             }
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        .animation(Motion.quick, value: value)
     }
 }

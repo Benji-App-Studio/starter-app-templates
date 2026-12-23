@@ -1,13 +1,16 @@
 import SwiftUI
 
-/// Avatar, the profile switcher ("Mia ⌄"), age, and the reminders and more buttons.
+/// A ringed avatar, the profile switcher ("Mia ⌄" in large serif over today's date), and two small
+/// outlined buttons: the day's Summary and "…" (Set Reminders, Edit Activities).
 struct ProfileHeader: View {
     let profile: Profile
     let babies: [Baby]
     let addChild: () -> Void
+    let summary: () -> Void
     let reminders: () -> Void
     let editActivities: () -> Void
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var name: String {
         switch profile {
@@ -16,14 +19,13 @@ struct ProfileHeader: View {
         }
     }
 
-    private var subtitle: String {
+    /// Spoken with the name so VoiceOver still hears the age or the privacy note the date line replaced.
+    private var about: String {
         switch profile {
         case .baby(let baby): Format.age(birth: baby.birthDate, isBorn: baby.isBorn)
-        case .parent: "Postpartum · only visible to you"
+        case .parent: "Postpartum, only visible to you"
         }
     }
-
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Group {
@@ -31,22 +33,24 @@ struct ProfileHeader: View {
                 // At the largest sizes the name gets its own line instead of truncating beside the buttons.
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     HStack(spacing: Theme.Spacing.sm) {
-                        Avatar(profile: profile, size: 48)
+                        Avatar(profile: profile, size: 56, ringed: true)
                         Spacer()
                         buttons
                     }
                     switcher
                 }
             } else {
-                HStack(spacing: Theme.Spacing.sm) {
-                    Avatar(profile: profile, size: 48)
+                HStack(alignment: .center, spacing: Theme.Spacing.md) {
+                    Avatar(profile: profile, size: 64, ringed: true)
                     switcher
-                    Spacer()
+                    Spacer(minLength: Theme.Spacing.xs)
                     buttons
+                        .alignmentGuide(VerticalAlignment.center) { $0[VerticalAlignment.center] - 14 }
                 }
             }
         }
-        .padding(.top, Theme.Spacing.xs)
+        .padding(.top, Theme.Spacing.md)
+        .padding(.bottom, Theme.Spacing.xs)
     }
 
     private var switcher: some View {
@@ -69,38 +73,35 @@ struct ProfileHeader: View {
             Divider()
             Button("Add child", systemImage: "plus", action: addChild)
         } label: {
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: Theme.Spacing.xxs) {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
                     Text(name)
-                        .font(Theme.Typeface.title)
+                        .font(Theme.Typeface.display)
                         .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+                        .minimumScaleFactor(0.7)
                     Image(systemName: "chevron.down")
-                        .font(.footnote.weight(.bold))
+                        .font(.subheadline.weight(.regular))
                 }
                 .foregroundStyle(Theme.ink)
-                Text(subtitle)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
-                    .multilineTextAlignment(.leading)
+                TimelineView(.everyMinute) { context in
+                    Text(context.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
+                }
             }
             .contentTransition(.opacity)
         }
-        .accessibilityLabel("Profile: \(name). Switch profile")
+        .accessibilityLabel("Profile: \(name), \(about). Switch profile")
     }
 
     private var buttons: some View {
-        HStack(spacing: Theme.Spacing.sm) {
-            HeaderIconButton(symbol: "bell", label: "Reminders", action: reminders)
+        HStack(spacing: Theme.Spacing.xxs) {
+            HeaderIconButton(symbol: "list.bullet.rectangle", label: "Summary", action: summary)
             Menu {
-                Button("Set Reminders", systemImage: "bell", action: reminders)
-                Button("Edit Activities", systemImage: "slider.horizontal.3", action: editActivities)
+                Button("Set Reminders", systemImage: "alarm", action: reminders)
+                Button("Edit Activities", systemImage: "pencil", action: editActivities)
             } label: {
-                Image(systemName: "ellipsis")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Theme.ink)
-                    .frame(width: 40, height: 40)
-                    .background(Theme.surface, in: .circle)
-                    .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
+                HeaderIconLabel(symbol: "ellipsis")
             }
             .accessibilityLabel("More")
         }

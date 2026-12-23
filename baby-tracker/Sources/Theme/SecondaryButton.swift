@@ -8,11 +8,11 @@ struct SecondaryButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.headline)
+                .font(.body.weight(.medium))
                 .frame(maxWidth: .infinity)
                 .frame(height: Theme.Size.primaryButton)
                 .foregroundStyle(Theme.ink)
-                .overlay { Capsule().strokeBorder(Theme.ink.opacity(0.7), lineWidth: 1.5) }
+                .overlay { Capsule().strokeBorder(Theme.ink.opacity(0.85), lineWidth: 1) }
                 .contentShape(.capsule)
         }
         .buttonStyle(PressStyle())

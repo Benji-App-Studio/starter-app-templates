@@ -9,8 +9,12 @@ struct ComboForm: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            SegmentedPicker(options: [("breastfeed", "Breastfeed"), ("bottle", "Bottle Feed")], selection: $draft.comboMode)
+        VStack(spacing: -1) {
+            FormGroup {
+                LogSegmented(options: [("breastfeed", "Breastfeed"), ("bottle", "Bottle Feed")], selection: $draft.comboMode)
+                    .padding(.horizontal, -Theme.Spacing.xs)
+                    .ledgerSection(vertical: Theme.Spacing.xs)
+            }
             Group {
                 if draft.subtype == "bottle" {
                     BottleForm(draft: draft, lastAmountML: lastAmountML)

@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// "Nap Reminder for Mia · Past naptime by 1h 46m" with its switch.
+/// "Nap reminder for Mia · Past naptime by 1h 46m" with its switch.
 struct ReminderRow: View {
     @Bindable var reminder: Reminder
     let babyName: String
@@ -10,32 +10,38 @@ struct ReminderRow: View {
 
     private var title: String {
         if !reminder.isRecurring { return reminder.title.isEmpty ? "Reminder" : reminder.title }
-        if reminder.type == .custom { return reminder.title.isEmpty ? "Custom Reminder" : reminder.title }
-        return "\(reminder.type.title) Reminder for \(babyName)"
+        if reminder.type == .custom { return reminder.title.isEmpty ? "Custom reminder" : reminder.title }
+        return "\(reminder.type.title) reminder for \(babyName)"
     }
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
             Button(action: open) {
                 HStack(spacing: Theme.Spacing.sm) {
-                    ArtIcon(name: reminder.type.icon, size: 34)
+                    ArtIcon(name: reminder.isRecurring ? reminder.type.icon : "icon-reminder", size: 34)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(title).foregroundStyle(Theme.ink)
+                        Text(title)
+                            .font(Theme.Typeface.rowLabel)
+                            .foregroundStyle(Theme.ink)
                         TimelineView(.periodic(from: .now, by: 60)) { context in
                             Text(status(now: context.date))
                                 .font(Theme.Typeface.caption)
                                 .foregroundStyle(Theme.secondary)
                         }
                     }
+                    .multilineTextAlignment(.leading)
+                    Spacer(minLength: 0)
                 }
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
-            Spacer()
             Toggle(title, isOn: $reminder.isOn)
                 .labelsHidden()
                 .tint(Theme.accent)
         }
+        .padding(.horizontal, Theme.Spacing.lg)
+        .padding(.vertical, Theme.Spacing.xs)
+        .frame(minHeight: Theme.Size.row)
         .onChange(of: reminder.isOn) {
             try? context.save()
             Task { await ReminderScheduler.reschedule(context: context) }

@@ -6,20 +6,22 @@ struct PlanRow: View {
     let savingsPercent: Int?
     let isSelected: Bool
     let action: () -> Void
+    @ScaledMetric(relativeTo: .body) private var column: CGFloat = 28
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
+                    .font(.title3.weight(.light))
                     .foregroundStyle(isSelected ? Theme.accent : Theme.muted)
                     .contentTransition(.symbolEffect(.replace))
+                    .frame(width: column)
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     HStack(spacing: Theme.Spacing.xs) {
-                        Text(plan.title).font(Theme.Typeface.headline)
+                        Text(plan.title).font(Theme.Typeface.rowLabel)
                         if let savingsPercent {
                             Text("Save \(savingsPercent)%")
-                                .font(Theme.Typeface.micro.weight(.bold))
+                                .font(Theme.Typeface.micro.weight(.semibold))
                                 .foregroundStyle(Theme.onApricot)
                                 .padding(.horizontal, Theme.Spacing.xs)
                                 .padding(.vertical, 2)
@@ -36,12 +38,15 @@ struct PlanRow: View {
                     .monospacedDigit()
             }
             .foregroundStyle(Theme.ink)
-            .padding(Theme.Spacing.md)
+            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.sm)
+            .frame(minHeight: 72)
             .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.Radius.control)
                     .strokeBorder(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? 2 : 1)
             }
+            .contentShape(.rect(cornerRadius: Theme.Radius.control))
         }
         .buttonStyle(PressStyle())
         .animation(Motion.quick, value: isSelected)

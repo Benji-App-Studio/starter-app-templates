@@ -15,6 +15,10 @@ enum TrialConfig {
         "Trends & history",
     ]
     static let optionsNote = "Opens the subscription options, where you can view plans and upgrade."
+    static let activeMessage = "You have full access to everything \(AppConfig.name) offers: tracking, reminders, trends, guides and every child's profile."
+    static let endsTitle = "When your trial ends"
+    /// Markdown: the bold part is rendered by `Text(LocalizedStringKey:)`.
+    static let endsMessage = "\(AppConfig.name) will become **read-only**. Everything you logged stays here to read, but adding new entries needs a subscription."
     static let endedTitle = "Your free trial has ended"
     static let endedMessage = "Everything you logged is still here to read. Subscribe to keep tracking."
 }

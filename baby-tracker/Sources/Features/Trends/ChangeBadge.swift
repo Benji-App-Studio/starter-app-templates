@@ -1,25 +1,31 @@
 import SwiftUI
 
-/// "▲ 12%" against the previous period. Neutral colors: more sleep or more feeds isn't good or bad by itself.
+/// "↑ 9m 23s" against the previous period, on the family's tint. Neutral ink: more sleep or more feeds
+/// isn't good or bad by itself. With nothing logged before, the whole value counts as the change.
 struct ChangeBadge: View {
+    let metric: TrendMetric
     let current: Double?
     let previous: Double?
+    @Environment(AppModel.self) private var model
 
     var body: some View {
-        if let current, let previous, previous > 0 {
-            let change = (current - previous) / previous * 100
-            let rounded = Int(change.rounded())
-            HStack(spacing: 2) {
-                Image(systemName: rounded == 0 ? "equal" : (rounded > 0 ? "arrow.up" : "arrow.down"))
-                Text(rounded == 0 ? "Same" : "\(abs(rounded))%")
+        if let current {
+            let change = current - (previous ?? 0)
+            let text = metric.format(abs(change), unit: model.volumeUnit)
+            let isSame = text == metric.format(0, unit: model.volumeUnit)
+            HStack(spacing: 3) {
+                Image(systemName: isSame ? "equal" : (change > 0 ? "arrow.up" : "arrow.down"))
+                    .font(Theme.Typeface.micro.weight(.bold))
+                Text(isSame ? "Same" : text)
+                    .font(Theme.Typeface.callout.weight(.medium).monospacedDigit())
             }
-            .font(Theme.Typeface.micro.weight(.semibold))
-            .foregroundStyle(Theme.secondary)
+            .foregroundStyle(Theme.ink)
             .padding(.horizontal, Theme.Spacing.xs)
             .padding(.vertical, 3)
-            .background(Theme.raised, in: .capsule)
+            .background(metric.tint, in: .rect(cornerRadius: Theme.Radius.field))
+            .contentTransition(.numericText())
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(rounded == 0 ? "Same as the previous period" : "\(rounded > 0 ? "Up" : "Down") \(abs(rounded)) percent from the previous period")
+            .accessibilityLabel(isSame ? "Same as the previous period" : "\(change > 0 ? "Up" : "Down") \(text) from the previous period")
         }
     }
 }

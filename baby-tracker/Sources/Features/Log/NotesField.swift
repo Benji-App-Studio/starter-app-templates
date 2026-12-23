@@ -1,22 +1,45 @@
 import SwiftUI
 
-/// The Notes box at the bottom of every form.
+/// The Notes line at the foot of every log: a serif "Notes" sitting in the row until you type, then a
+/// small serif label above the text. Grows with what is written. Wrap it in a `FormGroup`.
 struct NotesField: View {
     var label = "Notes"
     @Binding var text: String
-    var minLines = 3
+    var minLines = 1
+    @FocusState private var focused: Bool
+
+    private var floats: Bool { focused || !text.isEmpty }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            Text(label)
-                .font(Theme.Typeface.callout.weight(.semibold))
-                .foregroundStyle(Theme.secondary)
-            TextField("Add a note", text: $text, axis: .vertical)
+        VStack(alignment: .leading, spacing: 2) {
+            if floats {
+                Text(label)
+                    .font(.system(.footnote, design: .serif))
+                    .foregroundStyle(Theme.secondary)
+                    .transition(.opacity)
+            }
+            TextField("", text: $text, axis: .vertical)
                 .lineLimit(minLines...12)
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.ink)
-                .padding(Theme.Spacing.md)
-                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                .tint(Theme.accent)
+                .focused($focused)
+                .accessibilityLabel(label)
+                .overlay(alignment: minLines > 1 ? .topLeading : .leading) {
+                    if !floats {
+                        Text(label)
+                            .font(Theme.Typeface.rowLabel)
+                            .foregroundStyle(Theme.ink)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
         }
+        .padding(.horizontal, Theme.Spacing.lg)
+        .padding(.vertical, Theme.Spacing.sm)
+        .frame(maxWidth: .infinity, minHeight: Theme.Size.row, alignment: .leading)
+        .contentShape(.rect)
+        .onTapGesture { focused = true }
+        .animation(Motion.quick, value: floats)
     }
 }

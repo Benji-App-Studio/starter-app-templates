@@ -1,7 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// The one sheet every log opens in: tinted header, the kind's form, notes, photo and delete.
+/// The one sheet every log opens in: tinted header, then one white ledger (the kind's form and Notes),
+/// then Add Photo and Delete on the paper below. Lists like foods and medicines push inside it.
 /// Handles discard, delete, the first-save trial notice, timers that keep running, and read-only mode.
 struct LogSheet: View {
     @State private var draft: LogDraft
@@ -15,52 +16,87 @@ struct LogSheet: View {
     @State private var showsTrialStarted = false
     @State private var showsPlans = false
     @State private var saved = 0
+    /// Opened to log something new. A timer saves such an entry as soon as it starts, but Delete stays
+    /// hidden: closing keeps the running timer, and the entry is deleted from its card like any other.
+    @State private var openedNew: Bool
+    @State private var keypad = KeypadModel()
 
     init(draft: LogDraft) {
         _draft = State(initialValue: draft)
+        _openedNew = State(initialValue: draft.isNew)
     }
 
     private var baby: Baby? { babies.first { $0.id == draft.profileID } }
 
     var body: some View {
-        VStack(spacing: 0) {
-            LogSheetHeader(
-                title: draft.kind.title,
-                tint: draft.kind.tint,
-                saveTitle: model.isReadOnly ? "Subscribe" : "Save",
-                canSave: model.isReadOnly || draft.isSaveable,
-                close: close,
-                save: save
-            )
-            ScrollView {
-                VStack(spacing: Theme.Spacing.lg) {
-                    form
-                    if showsNotes {
-                        NotesField(text: $draft.notes)
-                    }
-                    if showsPhoto {
+        NavigationStack {
+            VStack(spacing: 0) {
+                LogSheetHeader(
+                    title: draft.kind.title,
+                    tint: draft.kind.tint,
+                    saveTitle: model.isReadOnly ? "Subscribe" : "Save",
+                    canSave: model.isReadOnly || draft.isSaveable,
+                    close: close,
+                    save: save
+                )
+                ScrollView {
+                    VStack(spacing: Theme.Spacing.lg) {
+                        // Overlapping by a point lets the form's last hairline and Notes' first one coincide.
+                        VStack(spacing: -1) {
+                            form
+                            if showsNotes {
+                                FormGroup { NotesField(text: $draft.notes) }
+                            }
+                        }
                         PhotoButton(photo: $draft.photo)
+                            .padding(.top, Theme.Spacing.xs)
+                        if !openedNew && !draft.isNew {
+                            Button(role: .destructive) { confirmsDelete = true } label: {
+                                Text("Delete")
+                                    .font(Theme.Typeface.body.weight(.medium))
+                                    .foregroundStyle(Theme.destructive)
+                                    .frame(minWidth: Theme.Size.minTap * 2, minHeight: Theme.Size.minTap)
+                                    .contentShape(.rect)
+                            }
+                        }
                     }
-                    if !draft.isNew {
-                        Button("Delete", role: .destructive) { confirmsDelete = true }
-                            .font(Theme.Typeface.body.weight(.semibold))
-                            .frame(minHeight: Theme.Size.minTap)
-                    }
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.bottom, Theme.Spacing.section)
+                    .environment(\.formBleeds, true)
+                    .disabled(model.isReadOnly)
                 }
-                .padding(Theme.Spacing.gutter)
-                .disabled(model.isReadOnly)
+                .scrollDismissesKeyboard(.interactively)
             }
-            .scrollDismissesKeyboard(.interactively)
+            .background(Theme.background)
+            .toolbar(.hidden, for: .navigationBar)
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    if keypad.showsVolumeUnit {
+                        Picker("Unit", selection: volumeUnit) {
+                            ForEach(VolumeUnit.allCases.reversed()) { Text($0.title).tag($0) }
+                        }
+                        .pickerStyle(.segmented)
+                        .fixedSize()
+                    }
+                    Spacer()
+                    Button("Done", action: endEditing)
+                        .fontWeight(.medium)
+                }
+            }
+            .environment(keypad)
         }
-        .background(Theme.background)
         .interactiveDismissDisabled(draft.hasChanges)
-        .confirmationDialog("Do you want to discard these changes?", isPresented: $confirmsDiscard, titleVisibility: .visible) {
+        .alert("Discard Changes", isPresented: $confirmsDiscard) {
+            Button("Cancel", role: .cancel) {}
             Button("Discard", role: .destructive) { dismiss() }
-            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Do you want to discard these changes?")
         }
-        .confirmationDialog("Do you want to delete this entry?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-            Button("Delete", role: .destructive, action: delete)
+        .alert("Delete", isPresented: $confirmsDelete) {
             Button("Cancel", role: .cancel) {}
+            Button("Delete", role: .destructive, action: delete)
+        } message: {
+            Text("Do you want to delete this entry?")
         }
         .sheet(isPresented: $showsTrialStarted, onDismiss: { dismiss() }) {
             TrialStartedSheet()
@@ -117,7 +153,14 @@ struct LogSheet: View {
     }
 
     private var showsNotes: Bool { draft.kind != .journal }
-    private var showsPhoto: Bool { ![.vaccine, .milestone, .hydration].contains(draft.kind) }
+
+    private var volumeUnit: Binding<VolumeUnit> {
+        Binding { model.volumeUnit } set: { model.volumeUnit = $0 }
+    }
+
+    private func endEditing() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
 
     // MARK: Lookups from earlier entries
 

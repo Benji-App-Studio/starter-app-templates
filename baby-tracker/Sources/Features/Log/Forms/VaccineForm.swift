@@ -1,45 +1,24 @@
 import SwiftUI
 
-/// The date and the vaccines given that day.
+/// The date and the vaccines given that day, picked on a list pushed inside the sheet.
 struct VaccineForm: View {
     @Bindable var draft: LogDraft
+    @State private var picking = false
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            FormGroup { DateRow(label: "Date", date: $draft.start, components: .date) }
-            VStack(spacing: 0) {
-                ForEach(HealthConfig.vaccines, id: \.short) { vaccine in
-                    let isOn = draft.tags.contains(vaccine.short)
-                    Button {
-                        if isOn { draft.tags.removeAll { $0 == vaccine.short } } else { draft.tags.append(vaccine.short) }
-                    } label: {
-                        HStack(spacing: Theme.Spacing.sm) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(vaccine.short).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
-                                Text(vaccine.name).font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
-                            }
-                            Spacer()
-                            Image(systemName: isOn ? "checkmark.circle.fill" : "plus.circle")
-                                .font(.title2)
-                                .foregroundStyle(isOn ? Theme.accent : Theme.muted)
-                                .contentTransition(.symbolEffect(.replace))
-                        }
-                        .padding(.horizontal, Theme.Spacing.md)
-                        .frame(minHeight: 58)
-                        .contentShape(.rect)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(isOn ? .isSelected : [])
-                    if vaccine.short != HealthConfig.vaccines.last?.short {
-                        Divider().overlay(Theme.hairline).padding(.leading, Theme.Spacing.md)
-                    }
-                }
+        FormGroup {
+            LogDateRow(label: "Date", date: $draft.start, components: .date)
+            ValueRow(label: "Vaccines", value: draft.tags.isEmpty ? nil : "Edit") { picking = true }
+            ForEach(draft.tags, id: \.self) { vaccine in
+                RemovableRow(title: vaccine) { draft.tags.removeAll { $0 == vaccine } }
             }
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-            .sensoryFeedback(.selection, trigger: draft.tags)
-            Text("Follow the schedule your pediatrician gives you.")
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.muted)
+        }
+        .animation(Motion.card, value: draft.tags)
+        .navigationDestination(isPresented: $picking) {
+            PickList(title: draft.kind.title, tint: draft.kind.tint, addPrompt: "Add Vaccine", section: "Vaccines",
+                     items: HealthConfig.vaccines.map { PickItem(name: $0.short, detail: $0.name) },
+                     selection: $draft.tags,
+                     footnote: "Follow the schedule your pediatrician gives you.")
         }
     }
 }

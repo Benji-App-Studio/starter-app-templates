@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 /// A number in the Trends tab, worked out per day from the entries.
 enum TrendMetric: String, CaseIterable, Identifiable, Hashable {
@@ -68,8 +68,18 @@ enum TrendMetric: String, CaseIterable, Identifiable, Hashable {
 
     var icon: String {
         switch section {
+        case .feed where self == .breastfeedDay: "icon-sunrise"
+        case .feed where self == .breastfeedNight: "icon-night"
         case .feed: self == .pumpTime || self == .pumpAmount ? "icon-pump" : (self == .bottleAmount ? "icon-bottle" : "icon-breastfeed")
-        case .sleep: "icon-sleep"
+        case .sleep:
+            switch self {
+            case .sleepDay: "icon-sunrise"
+            case .sleepNight: "icon-night"
+            case .sleepLongest, .napLength: "icon-hourglass"
+            case .naps: "icon-nap"
+            case .wakeWindow: "icon-clock"
+            default: "icon-sleep"
+            }
         case .diaper: "icon-diaper"
         }
     }
@@ -82,16 +92,61 @@ enum TrendMetric: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
-    /// "3 sessions per day", "2h 10m per day", "24m per session".
-    func headline(_ value: Double, unit volume: VolumeUnit) -> String {
-        let number = format(value, unit: volume)
-        switch self {
-        case .feedSessions: return "\(number) sessions per day"
-        case .naps: return "\(number) naps per day"
-        case .diapers: return "\(number) changes per day"
-        default: return "\(number) \(isPerSession ? "per session" : "per day")"
+    /// The noun after a count: "sessions", "naps", "changes".
+    private func noun(_ value: Double) -> String {
+        let one = value == 1
+        return switch self {
+        case .feedSessions: one ? "session" : "sessions"
+        case .naps: one ? "nap" : "naps"
+        case .diapers: one ? "change" : "changes"
+        default: ""
         }
     }
+
+    /// "3 sessions per day", "2h 10m per day", "24m per session". Over one day there is no "per day".
+    func headline(_ value: Double, unit volume: VolumeUnit, range: TrendRange) -> String {
+        let number = format(value, unit: volume)
+        let perDay = range == .day ? "" : " per day"
+        if self.unit == .count { return "\(number) \(noun(value))\(perDay)" }
+        return isPerSession ? "\(number) per session" : "\(number)\(perDay)"
+    }
+
+    /// The short value on a Trends row: "3 sessions", "9m 23s", "24m average".
+    func summary(_ value: Double, unit volume: VolumeUnit) -> String {
+        let number = format(value, unit: volume)
+        if self.unit == .count { return "\(number) \(noun(value))" }
+        return isPerSession ? "\(number) average" : number
+    }
+
+    /// The tinted background of the change badge, matching the dashboard card of the same family.
+    var tint: Color {
+        switch self {
+        case .pumpTime, .pumpAmount: Theme.Tint.pump
+        default:
+            switch section {
+            case .feed: Theme.Tint.feed
+            case .sleep: Theme.Tint.sleep
+            case .diaper: Theme.Tint.diaper
+            }
+        }
+    }
+
+    /// The bar color used when a metric has a single series.
+    var seriesColor: Color {
+        switch self {
+        case .pumpTime, .pumpAmount: LogKind.pump.seriesColor
+        case .bottleAmount: LogKind.bottle.seriesColor
+        default:
+            switch section {
+            case .feed: LogKind.breastfeed.seriesColor
+            case .sleep: LogKind.sleep.seriesColor
+            case .diaper: LogKind.diaper.seriesColor
+            }
+        }
+    }
+
+    /// The log kinds whose entries this metric reads.
+    var kinds: Set<LogKind> { Set(activities.map(\.kind)) }
 
     // MARK: Values
 
@@ -112,9 +167,9 @@ enum TrendMetric: String, CaseIterable, Identifiable, Hashable {
         case .breastfeedTime:
             return sum(breastfeeds.map { $0.duration() })
         case .breastfeedDay:
-            return sum(breastfeeds.filter { isDaytime($0.start) }.map { $0.duration() })
+            return part(breastfeeds, breastfeeds.filter { isDaytime($0.start) }.map { $0.duration() })
         case .breastfeedNight:
-            return sum(breastfeeds.filter { !isDaytime($0.start) }.map { $0.duration() })
+            return part(breastfeeds, breastfeeds.filter { !isDaytime($0.start) }.map { $0.duration() })
         case .breastfeedSession:
             return average(breastfeeds.map { $0.duration() })
         case .bottleAmount:
@@ -126,9 +181,9 @@ enum TrendMetric: String, CaseIterable, Identifiable, Hashable {
         case .sleepTotal:
             return sum(sleeps.map { $0.duration() })
         case .sleepDay:
-            return sum(sleeps.filter { isDaytime($0.start) }.map { $0.duration() })
+            return part(sleeps, sleeps.filter { isDaytime($0.start) }.map { $0.duration() })
         case .sleepNight:
-            return sum(sleeps.filter { !isDaytime($0.start) }.map { $0.duration() })
+            return part(sleeps, sleeps.filter { !isDaytime($0.start) }.map { $0.duration() })
         case .sleepLongest:
             return sleeps.map { $0.duration() }.max()
         case .naps:
@@ -150,9 +205,58 @@ enum TrendMetric: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
-    /// The headline over a range: the mean of the days that have a value.
+    /// The days of a range that count toward an average: those on or after the profile's first entry.
+    /// A week that started yesterday averages over two days, not seven, and a quiet day after tracking
+    /// began counts as zero instead of being skipped.
+    static func countedDays(_ days: [Date], entries: [LogEntry]) -> [Date] {
+        guard let first = entries.map(\.start).min() else { return [] }
+        let start = Calendar.current.startOfDay(for: first)
+        return days.filter { $0 >= start }
+    }
+
+    /// The headline over a range. Totals and counts are summed and divided by every counted day, so
+    /// daytime plus nighttime always adds up to the total; per-session values average the days that have one.
     func rangeValue(days: [Date], entries: [LogEntry], dayStart: Int, dayEnd: Int) -> Double? {
-        average(days.compactMap { value(day: $0, entries: entries, dayStart: dayStart, dayEnd: dayEnd) })
+        let counted = Self.countedDays(days, entries: entries)
+        let values = counted.map { value(day: $0, entries: entries, dayStart: dayStart, dayEnd: dayEnd) }
+        guard values.contains(where: { $0 != nil }) else { return nil }
+        if isPerSession { return average(values.compactMap { $0 }) }
+        return values.reduce(0) { $0 + ($1 ?? 0) } / Double(counted.count)
+    }
+
+    /// What a value is made of, averaged over the same counted days: feeds by kind, breastfeeding by side.
+    func breakdown(days: [Date], entries: [LogEntry], dayStart: Int, dayEnd: Int) -> [TrendPart] {
+        let counted = Self.countedDays(days, entries: entries)
+        guard !counted.isEmpty else { return [] }
+        let calendar = Calendar.current
+        let list = entries.filter { entry in !entry.isRunning && counted.contains { calendar.isDate(entry.start, inSameDayAs: $0) } }
+        let n = Double(counted.count)
+        switch self {
+        case .feedSessions:
+            return [LogKind.breastfeed, .bottle, .solids, .combo].compactMap { kind in
+                let count = list.filter { $0.kind == kind }.count
+                return count == 0 ? nil : TrendPart(title: kind.title, color: kind.seriesColor, value: Double(count) / n)
+            }
+        case .breastfeedTime, .breastfeedDay, .breastfeedNight:
+            let feeds = list.filter { entry in
+                guard entry.kind == .breastfeed || (entry.kind == .combo && entry.subtype != "bottle") else { return false }
+                if self == .breastfeedTime { return true }
+                let minutes = calendar.component(.hour, from: entry.start) * 60 + calendar.component(.minute, from: entry.start)
+                return (minutes >= dayStart && minutes < dayEnd) == (self == .breastfeedDay)
+            }
+            guard !feeds.isEmpty else { return [] }
+            let left = Double(feeds.reduce(0) { $0 + $1.seconds(.left) }) / n
+            let right = Double(feeds.reduce(0) { $0 + $1.seconds(.right) }) / n
+            return [TrendPart(title: "Left", color: LogKind.breastfeed.seriesColor, value: left),
+                    TrendPart(title: "Right", color: LogKind.bottle.seriesColor, value: right)]
+        default:
+            return []
+        }
+    }
+
+    /// A day or night share of a day's sessions: zero when there were sessions but none in this half.
+    private func part(_ all: [LogEntry], _ values: [Double]) -> Double? {
+        all.isEmpty ? nil : values.reduce(0, +)
     }
 
     private func sum(_ values: [Double]) -> Double? {

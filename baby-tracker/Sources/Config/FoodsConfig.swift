@@ -4,7 +4,7 @@ import Foundation
 enum FoodsConfig {
     static let all: [Food] = [
         Food(name: "Apple", category: "Fruit", icon: "food-apple"),
-        Food(name: "Applesauce", category: "Fruit", icon: "icon-solids"),
+        Food(name: "Applesauce", category: "Fruit", icon: "food-applesauce"),
         Food(name: "Avocado", category: "Fruit", icon: "food-avocado"),
         Food(name: "Banana", category: "Fruit", icon: "food-banana"),
         Food(name: "Blueberries", category: "Fruit", icon: "food-blueberries"),
@@ -13,10 +13,10 @@ enum FoodsConfig {
         Food(name: "Butternut Squash", category: "Vegetable", icon: "food-squash"),
         Food(name: "Carrot", category: "Vegetable", icon: "food-carrot"),
         Food(name: "Potato", category: "Vegetable", icon: "food-potato"),
-        Food(name: "Oatmeal", category: "Grain", icon: "icon-solids"),
-        Food(name: "Yogurt", category: "Dairy", icon: "icon-solids"),
-        Food(name: "Egg", category: "Protein", icon: "icon-nutrition"),
-        Food(name: "Rice", category: "Grain", icon: "icon-nutrition"),
+        Food(name: "Oatmeal", category: "Grain", icon: "food-oatmeal"),
+        Food(name: "Yogurt", category: "Dairy", icon: "food-yogurt"),
+        Food(name: "Egg", category: "Protein", icon: "food-egg"),
+        Food(name: "Rice", category: "Grain", icon: "food-rice"),
     ]
 
     static func icon(for name: String) -> String {

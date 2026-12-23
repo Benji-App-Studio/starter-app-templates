@@ -5,10 +5,10 @@ enum Meal: String, Choice {
     var title: String { rawValue.capitalized }
     var icon: String {
         switch self {
-        case .breakfast: "sunrise"
-        case .lunch: "sun.max"
-        case .dinner: "moon.stars"
-        case .snack: "carrot"
+        case .breakfast: "meal-breakfast"
+        case .lunch: "meal-lunch"
+        case .dinner: "meal-dinner"
+        case .snack: "meal-snack"
         }
     }
 }
