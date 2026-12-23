@@ -1,9 +1,8 @@
 # Notes for AI coding agents
 
-Native SwiftUI app (Lean Hours, a fasting and weight app modelled on the flow of the top fasting
-apps): iOS 26, Swift 6 with MainActor default isolation, SwiftData, UserNotifications, StoreKit via
-RevenueCat, Swift Charts. Read `README.md`, then `../DESIGN-SWIFT.md` if this app lives in the
-templates repo.
+Native SwiftUI app (Lean Hours, a fasting and weight app): iOS 26, Swift 6 with MainActor default
+isolation, SwiftData, UserNotifications, StoreKit via RevenueCat, Swift Charts. Read `README.md`,
+then `../DESIGN-SWIFT.md` if this app lives in the templates repo.
 
 ## Commands
 

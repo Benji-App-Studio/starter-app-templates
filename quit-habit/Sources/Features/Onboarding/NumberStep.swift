@@ -26,11 +26,7 @@ struct NumberStep: View {
                 TextField(placeholder, value: $value, format: .number.grouping(.never))
                     .keyboardType(.numberPad)
                     .focused($focused)
-                    .font(Theme.Typeface.numeral)
-                    .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.center)
-                    .padding(Theme.Spacing.md)
-                    .selectionOutline(focused)
+                    .entryField(isFocused: focused)
                     .accessibilityLabel(question)
                 if let value, !range.contains(value) {
                     FieldMessage(text: "Enter a number from \(range.lowerBound) to \(range.upperBound).", isProblem: true)

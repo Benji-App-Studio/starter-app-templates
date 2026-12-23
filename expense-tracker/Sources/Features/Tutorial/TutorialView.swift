@@ -10,12 +10,10 @@ struct TutorialView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            NavTitle("Tutorial")
-                .frame(minHeight: Theme.Size.hit)
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                        Text("Questions or feedback?")
+                        Label("Questions or feedback?", systemImage: "questionmark.circle")
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.ink)
                         Text("We read every message and usually reply within a day.")
@@ -23,6 +21,8 @@ struct TutorialView: View {
                             .foregroundStyle(Theme.secondary)
                         Button("Contact support") { Support.contact(openURL: openURL) { notice = $0 } }
                             .buttonStyle(.outlineFilled)
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, Theme.Spacing.xxs)
                     }
                     .paperCard()
 
@@ -53,6 +53,11 @@ struct TutorialView: View {
                 .padding(.bottom, Theme.Spacing.xxl)
             }
             .scrollIndicators(.hidden)
+            // The bar rides on the scroll view so content fades softly beneath it, never cut mid-glyph.
+            .safeAreaBar(edge: .top) {
+                NavTitle("Tutorial")
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.hit)
+            }
         }
         .paperBackground()
         .sheet(item: $guide) { GuideSheet(guide: $0) }

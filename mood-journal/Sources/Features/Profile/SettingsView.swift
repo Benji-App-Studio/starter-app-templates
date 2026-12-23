@@ -26,39 +26,42 @@ struct SettingsView: View {
     var body: some View {
         List {
             Section("Account") {
-                Button { editsProfile = true } label: { row("My profile", symbol: "person.crop.circle") }
+                Button { editsProfile = true } label: { row("My account", symbol: "person.fill", tint: Theme.success) }
             }
             Section("Purchases") {
                 if model.entitled {
                     Label("Subscription active", systemImage: "checkmark.seal.fill")
                         .foregroundStyle(Theme.success)
                     Link(destination: URL(string: "https://apps.apple.com/account/subscriptions")!) {
-                        row("Manage subscription", symbol: "creditcard")
+                        row("Manage subscription", symbol: "creditcard.fill", tint: Theme.success)
                     }
                 } else {
-                    Button { model.presentsPaywall = true } label: { row("Start free trial", symbol: "sparkles") }
+                    Button { model.presentsPaywall = true } label: { row("Start free trial", symbol: "sparkles", tint: Theme.success) }
                 }
                 Button {
                     Task { notice = await store.restore() }
-                } label: { row("Restore purchases", symbol: "arrow.clockwise") }
+                } label: { row("Restore purchases", symbol: "arrow.clockwise", tint: Theme.success, chevron: false) }
             }
             Section("Color theme") {
                 Button { picksTheme = true } label: {
-                    HStack {
-                        row("Theme", symbol: "circle.lefthalf.filled")
-                        Text(model.appearance == .system ? "Same as System" : model.appearance.title)
-                            .foregroundStyle(Theme.secondary)
-                    }
+                    row(model.appearance == .system ? "Same as system" : model.appearance.title,
+                        symbol: "paintpalette.fill", tint: Theme.Tint.roseInk)
                 }
             }
             Section("Passcode") {
-                Toggle(isOn: passcodeBinding) { Label("Passcode", systemImage: "lock.fill") }
-                if passcode.isEnabled {
-                    Button { setsPasscode = true } label: { row("Change passcode", symbol: "key") }
+                Toggle(isOn: passcodeBinding) {
+                    label(passcode.isEnabled ? "Enabled" : "Disabled", symbol: "shield.fill", tint: Theme.gold)
                 }
+                .tint(Theme.success)
+                Button { setsPasscode = true } label: {
+                    row("Change passcode", symbol: "key.fill", tint: passcode.isEnabled ? Theme.gold : Theme.secondary,
+                        dimmed: !passcode.isEnabled)
+                }
+                .disabled(!passcode.isEnabled)
             }
             Section {
-                Toggle(isOn: reminderBinding) { Label("Daily check-in", systemImage: "bell.fill") }
+                Toggle(isOn: reminderBinding) { label("Daily check-in", symbol: "bell.fill", tint: Theme.Tint.skyInk) }
+                    .tint(Theme.success)
                 if reminders.isEnabled {
                     Picker("Time", selection: hourBinding) {
                         ForEach(6..<24, id: \.self) { hour in
@@ -81,21 +84,27 @@ struct SettingsView: View {
                     Text("Trial reminder set for \(trial.formatted(.dateTime.month(.wide).day())).")
                 }
             }
-            Section("Feedback") {
-                Button { requestsFeature = true } label: { row("Request a new feature", symbol: "lightbulb") }
-                Button { requestReview() } label: { row("Rate \(AppConfig.name)", symbol: "star") }
-                Button { mail(subject: "\(AppConfig.name) support") } label: { row("Contact support", symbol: "envelope") }
+            Section {
+                Button { requestsFeature = true } label: { row("Request a new feature", symbol: "lightbulb.fill", tint: Theme.gold) }
+                Button { requestReview() } label: { row("Rate \(AppConfig.name)", symbol: "star.fill", tint: Theme.gold) }
+                Button { mail(subject: "\(AppConfig.name) support") } label: {
+                    row("Contact support", symbol: "envelope.fill", tint: Theme.gold)
+                }
+            } header: {
+                Text("Feedback")
+            } footer: {
+                Text("Share your ideas for \(AppConfig.name) improvement")
             }
             Section("Social") {
                 ShareLink(item: "I've been using \(AppConfig.name) to check in with myself. Give it a try.") {
-                    row("Share with friends", symbol: "square.and.arrow.up")
+                    row("Share with friends", symbol: "arrowshape.turn.up.right.fill", tint: Theme.plum)
                 }
             }
             Section("About") {
-                Link(destination: AppConfig.termsURL) { row("Terms of Use", symbol: "doc.text") }
-                Link(destination: AppConfig.privacyURL) { row("Privacy Policy", symbol: "hand.raised") }
+                Link(destination: AppConfig.termsURL) { row("Terms of Use", symbol: "doc.text.fill", tint: Theme.secondary) }
+                Link(destination: AppConfig.privacyURL) { row("Privacy Policy", symbol: "hand.raised.fill", tint: Theme.secondary) }
                 HStack {
-                    Label("Version", systemImage: "info.circle")
+                    label("Version", symbol: "info.circle.fill", tint: Theme.secondary)
                     Spacer()
                     Text("\(AppConfig.version) (\(AppConfig.build))").foregroundStyle(Theme.secondary)
                 }
@@ -123,6 +132,7 @@ struct SettingsView: View {
         .scrollContentBackground(.hidden)
         .paperBackground()
         .navigationTitle("Settings")
+        .toolbarVisibility(.hidden, for: .tabBar)
         .navigationBarTitleDisplayMode(.inline)
         .task { await reminders.refreshAccess() }
         .onChange(of: scenePhase) { _, phase in
@@ -132,23 +142,37 @@ struct SettingsView: View {
         .sheet(isPresented: $picksTheme) { ThemeSheet() }
         .sheet(isPresented: $setsPasscode) { PasscodeSetupView().toastHost() }
         .sheet(isPresented: $requestsFeature) { FeatureRequestSheet() }
-        .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-            Button("Delete everything", role: .destructive) {
-                DataReset.eraseEverything(context: context, model: model, profile: profile, feelings: feelings,
-                                          passcode: passcode, reminders: reminders)
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("This can't be undone. Your subscription is not affected.")
-        }
+        .centeredDialog(isPresented: $confirmsDelete, title: "Are you sure?",
+                        message: "All your data will be lost permanently",
+                        actions: [DialogAction(title: "Go Back", role: .cancel),
+                                  DialogAction(title: "Delete", role: .destructive) {
+                                      DataReset.eraseEverything(context: context, model: model, profile: profile,
+                                                                feelings: feelings, passcode: passcode, reminders: reminders)
+                                  }])
         .noticeAlert($notice)
     }
 
-    private func row(_ title: String, symbol: String) -> some View {
+    /// A coloured glyph and a title, as every settings row leads.
+    private func label(_ title: String, symbol: String, tint: Color, dimmed: Bool = false) -> some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            Image(systemName: symbol)
+                .font(.system(.subheadline, weight: .semibold))
+                .foregroundStyle(tint)
+                .frame(width: Theme.Spacing.xl)
+            Text(title)
+                .foregroundStyle(dimmed ? Theme.secondary : Theme.ink)
+        }
+    }
+
+    private func row(_ title: String, symbol: String, tint: Color, chevron: Bool = true, dimmed: Bool = false) -> some View {
         HStack {
-            Label(title, systemImage: symbol)
-                .foregroundStyle(Theme.ink)
+            label(title, symbol: symbol, tint: tint, dimmed: dimmed)
             Spacer()
+            if chevron {
+                Image(systemName: "chevron.right")
+                    .font(.system(.footnote, weight: .semibold))
+                    .foregroundStyle(dimmed ? Theme.secondary.opacity(0.5) : Theme.accent)
+            }
         }
         .contentShape(.rect)
     }

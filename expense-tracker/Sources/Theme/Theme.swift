@@ -26,12 +26,20 @@ enum Theme {
     static let fill = Color(light: 0x221C1E, dark: 0xF3ECEC).opacity(0.06)
     /// Ticks of a progress bar that are still to fill.
     static let track = Color(light: 0x221C1E, dark: 0xF3ECEC).opacity(0.12)
+    /// Solid hairlines between form and settings rows (lists keep the dashed rule).
+    static let hairline = Color(light: 0x221C1E, dark: 0xF3ECEC).opacity(0.1)
+    /// The glyph on a watercolour category disc: white on the deep light palette, ink on the pale dark one.
+    static let onDisc = Color(light: 0xFFFFFF, dark: 0x2A2324)
+    /// Highlighter strokes behind the summary captions.
+    static let highlightBalance = Color(light: 0x8FB3E8, dark: 0x5B7FB8).opacity(0.45)
+    static let highlightIncome = positive.opacity(0.3)
+    static let highlightExpenses = accent.opacity(0.28)
 
     /// Watercolour category colours, indexed by `Category.colorIndex`.
     static let categoryColors: [Color] = [
         Color(light: 0xE0638F, dark: 0xF08DAE),
         Color(light: 0xE8954A, dark: 0xF2B27A),
-        Color(light: 0xD9B13B, dark: 0xE9CB6E),
+        Color(light: 0xC9A02C, dark: 0xE9CB6E),
         Color(light: 0x4FA868, dark: 0x80C994),
         Color(light: 0x3E9FA3, dark: 0x73C3C6),
         Color(light: 0x5B86C9, dark: 0x8DACDD),
@@ -60,6 +68,8 @@ enum Theme {
         static let chip: CGFloat = 20
         static let field: CGFloat = 12
         static let card: CGFloat = 20
+        /// Onboarding answer cards.
+        static let option: CGFloat = 16
     }
 
     enum Stroke {
@@ -72,8 +82,16 @@ enum Theme {
 
     enum Size {
         static let hit: CGFloat = 44
-        static let button: CGFloat = 54
-        static let row: CGFloat = 52
+        /// Chevrons beside a period title and icons in crowded top bars: full height, narrower.
+        static let barButton: CGFloat = 36
+        static let button: CGFloat = 60
+        static let row: CGFloat = 56
+        /// Onboarding answer cards.
+        static let option: CGFloat = 60
+        /// Chips and kind pills.
+        static let pill: CGFloat = 38
+        /// The amount typed in the transaction editor, before Dynamic Type scaling.
+        static let entryAmount: CGFloat = 48
         static let disc: CGFloat = 32
         static let discLarge: CGFloat = 44
         static let fab: CGFloat = 56
@@ -101,21 +119,31 @@ enum Theme {
         static let numeral = Font.custom(serifName, size: 52, relativeTo: .largeTitle).weight(.medium).italic()
         static let numeralMedium = Font.custom(serifName, size: 34, relativeTo: .title).weight(.semibold).italic()
 
-        /// Uppercase, letter-spaced navigation titles and column captions.
-        static let nav = Font.system(.subheadline, weight: .semibold)
+        /// Uppercase, letter-spaced navigation titles.
+        static let nav = Font.system(.callout, weight: .semibold)
+        /// The day number on a day badge.
+        static let dayNumber = Font.custom(serifName, size: 22, relativeTo: .title2).weight(.semibold).italic()
         static let caption = Font.system(.caption, weight: .medium)
         static let amount = Font.system(.title3, weight: .regular).monospacedDigit()
+        /// Balance, income and expenses in the Summary.
+        static let summary = Font.system(.title2, weight: .regular).monospacedDigit()
         static let title3 = Font.title3
         static let headline = Font.headline
         static let body = Font.body
         static let callout = Font.callout
         static let footnote = Font.footnote
-        /// Uppercase labels on pill buttons.
-        static let button = Font.system(.subheadline, weight: .semibold)
+        /// The full-width CONTINUE-style button: larger and lighter than the pill buttons.
+        static let button = Font.system(.body, weight: .regular)
+        /// Uppercase labels on outlined pill buttons and kind pills.
+        static let pillLabel = Font.system(.subheadline, weight: .semibold)
     }
 
     /// Letter spacing for uppercase captions and pill labels.
     static let tracking: CGFloat = 1.6
+    /// Wider letter spacing for navigation titles and outlined pill buttons.
+    static let trackingWide: CGFloat = 2
+    /// Light letter spacing for the full-width button.
+    static let trackingButton: CGFloat = 1
 }
 
 extension Color {

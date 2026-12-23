@@ -3,8 +3,9 @@ import SwiftUI
 
 /// Everything on the Journal that belongs to one day, with queries filtered to it.
 struct JournalDay: View {
-    let day: Int
+    @Binding var day: Int
     let streak: Int
+    let tint: Color
     @Binding var sheet: JournalSheet?
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
@@ -12,10 +13,12 @@ struct JournalDay: View {
     @Query private var activities: [ActivityLog]
     @Query private var water: [WaterLog]
 
-    init(day: Int, streak: Int, sheet: Binding<JournalSheet?>) {
-        self.day = day
+    init(day: Binding<Int>, streak: Int, tint: Color, sheet: Binding<JournalSheet?>) {
+        _day = day
         self.streak = streak
+        self.tint = tint
         _sheet = sheet
+        let day = day.wrappedValue
         _logs = Query(filter: #Predicate<FoodLog> { $0.day == day }, sort: \.createdAt)
         _activities = Query(filter: #Predicate<ActivityLog> { $0.day == day }, sort: \.createdAt)
         _water = Query(filter: #Predicate<WaterLog> { $0.day == day })
@@ -30,15 +33,52 @@ struct JournalDay: View {
 
     var body: some View {
         let burned = activities.reduce(0) { $0 + $1.calories }
-        VStack(spacing: Theme.Spacing.md) {
+        LazyVStack(spacing: 0, pinnedViews: .sectionHeaders) {
             CalorieSummary(totals: Totals(logs), burned: burned, target: model.dailyTarget, macroGoals: model.macroTargets)
+                .overlay(alignment: .topTrailing) {
+                    HStack(spacing: Theme.Spacing.xxs) {
+                        Image(systemName: "flame.fill").foregroundStyle(Theme.fat)
+                        Text("\(streak)")
+                    }
+                        .font(Theme.Typeface.callout.weight(.bold))
+                        .foregroundStyle(Theme.ink)
+                        .padding(.horizontal, Theme.Spacing.sm)
+                        .frame(minHeight: 28)
+                        .background(Theme.surface, in: .capsule)
+                        .overlay(Capsule().strokeBorder(Theme.fat.opacity(0.6), lineWidth: 1.5))
+                        .accessibilityLabel("\(streak) day streak")
+                }
+                .padding(.top, Theme.Spacing.xs)
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.bottom, Theme.Spacing.lg)
+            .background(tint)
+            Section {
+                content(burned: burned)
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.bottom, Theme.Spacing.lg)
+                    .background(Theme.paper)
+            } header: {
+                JournalHeader(day: $day)
+                    .padding(.vertical, Theme.Spacing.xs)
+                    .background(Theme.paper, in: UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.card,
+                                                                        topTrailingRadius: Theme.Radius.card))
+                    .background(tint)
+            }
+        }
+        .sensoryFeedback(trigger: logged, addedFeedback)
+    }
+
+    private func content(burned: Int) -> some View {
+        VStack(spacing: Theme.Spacing.md) {
             if !model.entitled {
                 OfferCard { sheet = .offer }
             }
-            ForEach(Meal.allCases) { meal in
-                MealCard(meal: meal, logs: logs.filter { $0.meal == meal }, target: model.dailyTarget,
-                         onAdd: { sheet = .addFood(meal) }, onEdit: { sheet = .editLog($0) },
-                         onDelete: { context.delete($0) })
+            VStack(spacing: Theme.Spacing.xs) {
+                ForEach(Meal.allCases) { meal in
+                    MealCard(meal: meal, logs: logs.filter { $0.meal == meal }, target: model.dailyTarget,
+                             onAdd: { sheet = .addFood(meal) }, onEdit: { sheet = .editLog($0) },
+                             onDelete: { context.delete($0) })
+                }
             }
             if day == DayKey.today {
                 SeedCard(streak: streak, loggedFood: !logs.isEmpty,
@@ -54,6 +94,5 @@ struct JournalDay: View {
                 .foregroundStyle(Theme.ink)
                 .buttonStyle(PillButtonStyle(fill: .clear, outline: Theme.hairline, horizontalPadding: Theme.Spacing.lg))
         }
-        .sensoryFeedback(trigger: logged, addedFeedback)
     }
 }

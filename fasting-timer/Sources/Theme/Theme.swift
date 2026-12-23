@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The only place colors, spacing, radii, sizes and type are defined. Light is designed first, as in
-/// the reference: an airy off-white page, white cards, one blue for actions and progress, and a warm
+/// The only place colors, spacing, radii, sizes and type are defined. Light is designed first:
+/// an airy off-white page, white cards, one blue for actions and progress, and a warm
 /// apricot for highlights (rewards, the streak flame, offers). Dark keeps the same roles on navy.
 enum Theme {
     /// Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK). Buttons, the ring, selections.
@@ -12,6 +12,8 @@ enum Theme {
     /// Rewards, streaks, offers and the "best value" badge. Ink on apricot reads at about 9:1.
     static let apricot = Color(light: 0xF59A52, dark: 0xF5A66A)
     static let apricotSoft = Color(light: 0xFDEBDC, dark: 0x3A2A1E)
+    /// Apricot dark enough for small text on white (about 4.6:1).
+    static let apricotInk = Color(light: 0xB55A12, dark: 0xF5A66A)
     static let onApricot = Color(light: 0x2A1606, dark: 0x2A1606)
     /// A reached goal, a completed task, water. Never decoration.
     static let success = Color(light: 0x1F8A5B, dark: 0x4CC38A)
@@ -40,6 +42,8 @@ enum Theme {
         static let xl: CGFloat = 24
         static let section: CGFloat = 32
         static let gutter: CGFloat = 20
+        /// Between answer rows.
+        static let optionGap: CGFloat = 10
     }
 
     enum Radius {
@@ -69,13 +73,34 @@ enum Theme {
     enum Size {
         static let primaryButton: CGFloat = 56
         static let tapTarget: CGFloat = 44
-        static let optionHeight: CGFloat = 60
+        static let optionHeight: CGFloat = 58
         static let icon: CGFloat = 24
         static let iconWell: CGFloat = 40
         static let check: CGFloat = 24
-        static let progressBar: CGFloat = 6
+        static let progressBar: CGFloat = 5
+        /// The segmented onboarding progress bar stays short and centred.
+        static let progressWidth: CGFloat = 196
+        static let backButton: CGFloat = 34
+        static let backGlyph: CGFloat = 14
+        /// The small pictures at the start of an answer row.
+        static let optionArt: CGFloat = 30
+        static let tallyArt: CGFloat = 18
         static let heroArt: CGFloat = 220
         static let stepArt: CGFloat = 160
+        /// The big scene on the "Do you want …?" steps.
+        static let sceneArt: CGFloat = 280
+        /// The native wheels on the height and weight steps, tall enough for five whole rows.
+        static let pickerWheel: CGFloat = 216
+        /// Pip inside a statement quote card.
+        static let quoteArt: CGFloat = 200
+        /// Today's tracker rings.
+        static let trackerRing: CGFloat = 60
+        static let trackerStroke: CGFloat = 5
+        static let trackerGlyph: CGFloat = 20
+        /// The outlined "No" beside a wide "Yes".
+        static let narrowButton: CGFloat = 112
+        /// The opening quote mark on statement cards (a symbol, fixed so it never crowds the text).
+        static let quoteMark: CGFloat = 26
         static let smallArt: CGFloat = 96
         static let fastRing: CGFloat = 260
         static let cardRing: CGFloat = 120
@@ -100,10 +125,16 @@ enum Theme {
         static let stat = Font.custom("Sora-SemiBold", size: 22, relativeTo: .title2)
         static let light = Font.custom("Sora-Light", size: 17, relativeTo: .body)
         static let headline = Font.system(.headline, design: .rounded)
+        /// Answer rows: lighter than a headline so a stack of options reads calmly.
+        static let option = Font.system(.body, design: .rounded).weight(.medium)
         static let body = Font.system(.body)
         static let callout = Font.system(.callout)
         static let caption = Font.system(.footnote)
+        /// Small print inside tight shapes (the billed total under a plan column's weekly price).
+        static let fine = Font.system(.caption)
         static let badge = Font.system(.caption, design: .rounded).weight(.bold)
+        /// The tiny uppercase line on top of a plan column.
+        static let microBadge = Font.system(.caption2, design: .rounded).weight(.heavy)
     }
 
     /// Press feedback: every tappable card and button dims and settles a little, no movement.

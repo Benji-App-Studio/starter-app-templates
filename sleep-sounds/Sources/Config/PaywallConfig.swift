@@ -8,16 +8,16 @@ enum PaywallConfig {
     // Page one: pick a plan.
     static func trialHeadline(days: Int) -> String { "Try \(days) days free" }
     static let planHeadline = "Every sound, every night"
-    static let planSubheadline = "Slow, quiet nights with the whole library and as many mixes as you like."
+    static let planSubheadline = "Deep, quiet nights with every sound and as many mixes as you like."
     static let trialReassurance = "Cancel anytime during the trial"
     static let reassurance = "Cancel anytime in your App Store settings"
 
     // Page two: what is included.
     static let benefits: [Benefit] = [
-        Benefit(symbol: "checkmark", title: "All 27 sounds", body: "Rain, waves, fire, fans, noise and tones, each at its own level."),
-        Benefit(symbol: "checkmark", title: "Mixes made for tonight", body: "Ready-made mixes, and as many of your own as you like."),
-        Benefit(symbol: "checkmark", title: "A timer that fades out", body: "The room goes quiet on its own once you are asleep."),
-        Benefit(symbol: "checkmark", title: "Your nights at a glance", body: "How long you listened, how you slept, your goal."),
+        Benefit(symbol: "checkmark", title: "Fall asleep faster", body: "\(SoundLibrary.all.count) sounds, each at its own level"),
+        Benefit(symbol: "checkmark", title: "Drown out distractions", body: "White, pink and brown noise, fans, rain and waves"),
+        Benefit(symbol: "checkmark", title: "Make every night yours", body: "Ready-made mixes, and as many of your own as you like"),
+        Benefit(symbol: "checkmark", title: "Wake up rested", body: "A timer that fades out, and a log of your week"),
     ]
 
     /// Yearly first: it is the default and the one most people pick.

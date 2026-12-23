@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The paywall's X. It fades in after `Motion.closeDelay`, as the reference does, and cannot be
+/// The paywall's X. It fades in after `Motion.closeDelay` and cannot be
 /// tapped or reached by VoiceOver until it shows.
 struct PaywallCloseButton: View {
     let action: () -> Void

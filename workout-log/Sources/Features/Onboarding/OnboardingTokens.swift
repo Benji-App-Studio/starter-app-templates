@@ -28,6 +28,10 @@ extension Theme.Size {
     static let tourArt: CGFloat = 340
     static let phoneWidth: CGFloat = 220
     static let phoneHeight: CGFloat = 360
+    /// The 3D thumbnail on an equipment row.
+    static let equipmentThumb: CGFloat = 44
+    /// Width of a week mark over the pace slider, about the native thumb's, so marks centre on stops.
+    static let paceMark: CGFloat = 34
     /// A small body map beside a muscle option.
     static let muscleIcon: CGFloat = 40
     /// The figure on the plan's workout card.
@@ -50,6 +54,8 @@ extension Theme.Size {
     /// A line chart's dots.
     static let chartDot: CGFloat = 10
     static let chartFlag: CGFloat = 28
+    /// The row of axis labels under the potential chart.
+    static let chartAxis: CGFloat = 16
     /// The experience option's level bars.
     static let levelBarWidth: CGFloat = 5
     static let levelBarGap: CGFloat = 3

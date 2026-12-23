@@ -11,6 +11,8 @@ struct LevelBadge: View {
             .monospacedDigit()
             .frame(minWidth: Theme.Size.badge, minHeight: Theme.Size.badge)
             .background(Theme.sun, in: .circle)
+            // A badge on the avatar's corner: capped so the digit never spills over the avatar.
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
             .accessibilityLabel("Level \(level)")
     }
 }

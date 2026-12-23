@@ -12,13 +12,13 @@ struct BenefitRow: View {
                 .foregroundStyle(Theme.moon)
                 .frame(width: Theme.Size.symbolColumn)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(benefit.title)
-                    .font(Theme.Typeface.headline)
+                    .font(Theme.Typeface.cardTitle)
                     .foregroundStyle(Theme.onSky)
                 Text(benefit.body)
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.onSkySecondary)
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.onSky.opacity(0.8))
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

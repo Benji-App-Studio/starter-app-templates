@@ -2,7 +2,6 @@ import SwiftData
 import SwiftUI
 
 /// Growth: a gentle way in when things feel heavy (the overwhelm check-in), and how far you've come.
-/// Takes the place of the reference app's sponsored therapy page.
 struct GrowthView: View {
     @Environment(AppModel.self) private var model
     @Query private var checkIns: [CheckIn]

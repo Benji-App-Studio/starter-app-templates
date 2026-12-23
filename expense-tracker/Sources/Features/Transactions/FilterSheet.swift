@@ -53,8 +53,10 @@ struct FilterSheet: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Reset") { filter = EntryFilter() }
+                        .tint(Theme.accent)
                         .disabled(!filter.isActive)
                 }
+                .sharedBackgroundVisibility(.hidden)
             }
         }
         .presentationDetents([.medium, .large])

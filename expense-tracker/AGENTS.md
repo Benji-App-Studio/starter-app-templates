@@ -44,9 +44,15 @@ xcodegen generate                # after editing project.yml or adding/removing/
 
 ## Rules
 
-- **Keep the look.** Paper texture on every screen, script headings, the italic serif for amounts,
-  dashed rules and cards, and one raspberry accent. Art is template-rendered watercolour assets
-  tinted in code, plus our own Sume-generated images. Never use competitor art or branding.
+- **Keep the look.**
+  - Paper texture on every screen and script headings.
+  - The italic serif for the big display figures: net worth, the Insights total and day numbers.
+    Typed amounts in the transaction editor are large plain sans.
+  - Dashed rules and cards for lists of money: Home lines, transactions and accounts. Forms and
+    Settings use the solid `HairlineRule`.
+  - One raspberry accent. Settings symbols each take their own palette colour.
+  - Art is template-rendered watercolour assets tinted in code, plus images made for this template.
+    Never use another app's art or branding.
 - **Modern SwiftUI only:**
   - Use `foregroundStyle`, `NavigationStack`, `Tab` and `@Observable`.
   - Do not use `AnyView`, `DispatchQueue`, `Binding(get:set:)`, `.cornerRadius(` or `UIScreen.main`.

@@ -9,6 +9,8 @@ enum Theme {
     static let background = Color(light: 0xF2F6FC, dark: 0x0D1226)
     /// Cards and rows.
     static let surface = Color(light: 0xFFFFFF, dark: 0x182042)
+    /// The docked wheel under quiz pages, tinted like the system keyboard.
+    static let dock = Color(light: 0xE6EAF2, dark: 0x1C2347)
     /// Wells, tracks, unselected chips.
     static let sunken = Color(light: 0xE4EBF7, dark: 0x232C55)
     static let ink = Color(light: Palette.inkLight, dark: 0xEEF1FF)
@@ -32,9 +34,14 @@ enum Theme {
     /// Coral: challenges and the "I feel like smoking" button's partner tiles.
     static let coral = Color(light: 0xE8624C, dark: 0xFF8D78)
     static let coralWash = coral.opacity(0.14)
+    /// Labels on a coral or mint fill: deep tones, since white falls short of 4.5:1 on both.
+    static let onCoral = Color(light: 0x2A0A04, dark: 0x2A0A04)
     /// Mint: success, money.
     static let mint = Color(light: 0x1E9E74, dark: 0x4FD6A6)
     static let mintWash = mint.opacity(0.14)
+    /// Mint as small text on the page: deepened in light mode for 4.5:1.
+    static let mintInk = Color(light: 0x13744F, dark: 0x4FD6A6)
+    static let onMint = Color(light: 0x062A1D, dark: 0x062A1D)
     static let lilac = Color(light: 0x7B5CD6, dark: 0xB59CFF)
     static let lilacWash = lilac.opacity(0.14)
     static let danger = Color(light: 0xC0392B, dark: 0xFF7A6B)
@@ -73,7 +80,7 @@ enum Theme {
         static let lg: CGFloat = 20
         static let xl: CGFloat = 24
         static let section: CGFloat = 32
-        static let gutter: CGFloat = 20
+        static let gutter: CGFloat = 16
         static let card: CGFloat = 16
     }
 
@@ -105,22 +112,43 @@ enum Theme {
     }
 
     enum Radius {
-        static let control: CGFloat = 16
+        static let control: CGFloat = 12
         static let card: CGFloat = 22
-        static let chip: CGFloat = 20
-        static let bubble: CGFloat = 18
+        static let chip: CGFloat = 12
+        static let bubble: CGFloat = 16
+        /// The speaker's name tag on a chat bubble.
+        static let tag: CGFloat = 10
+        static let brandMark: CGFloat = 12
     }
 
     enum Size {
         static let primaryButton: CGFloat = 56
+        /// The compact centred pill every flow page ends on ("Continue", "Next", "Done").
+        static let flowButton: CGFloat = 46
+        static let flowButtonMinWidth: CGFloat = 132
+        /// Outlined inputs and answer rows.
+        static let field: CGFloat = 50
         static let tapTarget: CGFloat = 44
-        static let answerRow: CGFloat = 60
+        static let answerRow: CGFloat = 50
         static let symbol: CGFloat = 24
         static let dot: CGFloat = 10
         static let meter: CGFloat = 6
         static let settingsWell: CGFloat = 32
         static let settingsRow: CGFloat = 56
-        static let mascotHead: CGFloat = 64
+        static let mascotHead: CGFloat = 76
+        static let bubbleTail: CGFloat = 10
+        static let brandMark: CGFloat = 44
+        static let valueTile: CGFloat = 52
+        static let reassuranceArt: CGFloat = 56
+        static let planCheck: CGFloat = 26
+        static let ringBullet: CGFloat = 16
+        static let listRing: CGFloat = 12
+        static let listSymbol: CGFloat = 24
+        static let paywallArt: CGFloat = 104
+        /// The short rule under the paywall title.
+        static let titleRule: CGFloat = 3
+        /// The quiz progress bar at the top edge.
+        static let topBar: CGFloat = 4
         static let hero: CGFloat = 220
         static let heroLarge: CGFloat = 280
         static let tile: CGFloat = 64
@@ -162,6 +190,18 @@ enum Theme {
         static let heading = Font.custom(bold, size: 18, relativeTo: .headline)
         static let figure = Font.custom(bold, size: 20, relativeTo: .title3)
         static let button = Font.custom(bold, size: 17, relativeTo: .headline)
+        static let flowButton = Font.custom(bold, size: 16, relativeTo: .headline)
+        /// The question in Nimbus's bubble.
+        static let question = Font.custom(bold, size: 16, relativeTo: .headline)
+        /// A typed answer: the name, a year, a number, a price.
+        static let entry = Font.custom(bold, size: 24, relativeTo: .title2)
+        /// Answer rows and chips.
+        static let option = Font.custom(medium, size: 16, relativeTo: .callout)
+        static let optionSelected = Font.custom(bold, size: 16, relativeTo: .callout)
+        /// A guide's line in a chat bubble.
+        static let chat = Font.custom(medium, size: 17, relativeTo: .body)
+        /// "Back", "Close", "Not now": small quiet text buttons.
+        static let quiet = Font.custom(medium, size: 14, relativeTo: .subheadline)
         static let label = Font.custom(medium, size: 16, relativeTo: .callout)
         static let labelStrong = Font.custom(bold, size: 16, relativeTo: .callout)
         static let small = Font.custom(bold, size: 13, relativeTo: .caption)

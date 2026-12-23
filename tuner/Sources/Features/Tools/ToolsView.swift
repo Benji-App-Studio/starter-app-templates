@@ -1,0 +1,55 @@
+import SwiftData
+import SwiftUI
+
+/// The Tools tab: a big Metronome card, then the chord list and the chord
+/// memory game side by side.
+struct ToolsView: View {
+    @Query private var results: [GameResult]
+    @State private var path: [ToolRoute] = []
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let stars = Progress.levelStars(results).values.reduce(0, +)
+        NavigationStack(path: $path) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    Text("Tools")
+                        .font(Theme.Typeface.display)
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                        .padding(.top, Theme.Spacing.xs)
+                    ToolCard(kind: "Tool", title: "Metronome", detail: "Tempo, time signature, subdivisions and tap tempo.",
+                             art: "ArtMetronome", color: Theme.accent, isLarge: true) { path.append(.metronome) }
+                        .accessibilityIdentifier("tools-metronome")
+                    // Side by side; stacked at accessibility text sizes so the
+                    // words in each card are never broken.
+                    let pair = typeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(spacing: Theme.Spacing.md))
+                        : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Spacing.md))
+                    pair {
+                        ToolCard(kind: "Tool", title: "Chords list", detail: "84 chords to see and hear.",
+                                 art: "ArtChords", color: Theme.violet, isLarge: false) { path.append(.chords) }
+                            .accessibilityIdentifier("tools-chords")
+                        ToolCard(kind: "Game", title: "Visual training", detail: stars > 0 ? "\(stars) stars earned" : "Memorize chord shapes.",
+                                 art: "ArtEye", color: Theme.ember, isLarge: false) { path.append(.gameSets) }
+                            .accessibilityIdentifier("tools-game")
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.bottom, Theme.Spacing.xl)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .background(Theme.background)
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(for: ToolRoute.self) { route in
+                switch route {
+                case .metronome: MetronomeView()
+                case .chords: ChordLibraryView()
+                case .gameSets: ChordGameSetsView { path.append(.gameSet($0)) }
+                case let .gameSet(id): ChordGameLevelsView(set: ChordSet.all.first { $0.id == id } ?? ChordSet.all[0])
+                }
+            }
+        }
+    }
+}

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// A group of settings: a small title, then its rows on one rounded card, split by hairlines that
-/// start at the text column.
+/// A group of settings: an optional small title, then each row on its own soft rounded card, a
+/// few points apart.
 struct SettingsSection<Content: View>: View {
     var title: String?
     @ViewBuilder let content: Content
@@ -15,22 +15,13 @@ struct SettingsSection<Content: View>: View {
                     .padding(.leading, Theme.Spacing.xs)
                     .accessibilityAddTraits(.isHeader)
             }
-            VStack(alignment: .leading, spacing: 0) {
-                Group(subviews: content) { rows in
-                    ForEach(rows) { row in
-                        row
-                        if row.id != rows.last?.id {
-                            Rectangle()
-                                .fill(Theme.hairline)
-                                .frame(height: Theme.Stroke.hairline)
-                                .padding(.leading, Theme.Size.symbolColumn + Theme.Spacing.sm)
-                                .accessibilityHidden(true)
-                        }
-                    }
+            Group(subviews: content) { rows in
+                ForEach(rows) { row in
+                    row
+                        .padding(.horizontal, Theme.Spacing.md)
+                        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.settingsRow))
                 }
             }
-            .padding(.horizontal, Theme.Spacing.md)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
         }
     }
 }

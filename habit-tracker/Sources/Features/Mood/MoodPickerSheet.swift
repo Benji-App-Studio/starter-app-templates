@@ -1,7 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// Logging a mood: six faces, then the chosen face large with feeling and impact chips, then Save.
+/// Logging a mood: six faces in a ring around the question, then the chosen face on a card with a
+/// painted stroke under its name, the feeling and impact chips, and Save.
 struct MoodPickerSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
@@ -29,13 +30,30 @@ struct MoodPickerSheet: View {
                 .animation(Motion.step, value: mood)
             }
             .background(Theme.background)
+            .navigationTitle(mood == nil ? "" : Date.now.formatted(.dateTime.month(.twoDigits).day(.twoDigits)))
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Close", systemImage: "xmark") { dismiss() }
+                if mood != nil {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Close", systemImage: "xmark") { dismiss() }
+                    }
                 }
             }
+            .toolbarVisibility(mood == nil ? .hidden : .visible, for: .navigationBar)
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if let mood {
+                if mood == nil {
+                    // On the faces, close is a quiet circled X under the ring.
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark")
+                            .font(Theme.Typeface.bodyStrong)
+                            .foregroundStyle(Theme.ink)
+                            .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                            .overlay(Circle().stroke(Theme.ink.opacity(0.6), lineWidth: Theme.Line.hairline * 1.5))
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityLabel("Close")
+                    .padding(.bottom, Theme.Spacing.xl)
+                } else if let mood {
                     PrimaryButton(title: "Save") {
                         HabitActions.saveMood(mood, feelings: Array(feelings), impacts: Array(impacts), note: note, in: context)
                         model.moodsLogged += 1
@@ -51,34 +69,52 @@ struct MoodPickerSheet: View {
         .sensoryFeedback(.selection, trigger: feelings.count + impacts.count)
     }
 
+    /// The six faces in a ring around the question, each a step around the clock from the last.
     private var faces: some View {
-        VStack(spacing: Theme.Spacing.xl) {
+        let moods = Mood.allCases
+        let radius = Theme.Size.moodRing / 2 - Theme.Size.moodFace
+        return ZStack {
             Text(MoodConfig.prompt)
-                .font(Theme.Typeface.title)
+                .font(Theme.Typeface.heading)
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.md), count: 3), spacing: Theme.Spacing.lg) {
-                ForEach(Mood.allCases) { item in
-                    Button { mood = item } label: {
-                        VStack(spacing: Theme.Spacing.xs) {
-                            Image(item.asset).resizable().scaledToFit()
-                                .frame(width: Theme.Size.moodFace + Theme.Spacing.md, height: Theme.Size.moodFace + Theme.Spacing.md)
-                            Text(item.title).font(Theme.Typeface.label).foregroundStyle(Theme.ink)
-                        }
-                        .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
-                        .contentShape(.rect)
+                .frame(width: radius * 1.1)
+                .background(alignment: .bottom) { brush(Theme.accent).offset(y: Theme.Spacing.xxs) }
+            ForEach(Array(moods.enumerated()), id: \.element) { index, item in
+                let angle = Angle.degrees(Double(index) / Double(moods.count) * 360 - 90)
+                Button { mood = item } label: {
+                    VStack(spacing: Theme.Spacing.xxs) {
+                        Image(item.asset).resizable().scaledToFit()
+                            .frame(width: Theme.Size.moodFace + Theme.Spacing.md, height: Theme.Size.moodFace + Theme.Spacing.md)
+                            .shadow(color: item.color.opacity(0.35), radius: 8, y: 4)
+                        Text(item.title).font(Theme.Typeface.captionStrong).foregroundStyle(Theme.secondary)
                     }
-                    .buttonStyle(PressStyle())
+                    .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
+                    .contentShape(.rect)
                 }
+                .buttonStyle(PressStyle())
+                .offset(x: cos(angle.radians) * radius, y: sin(angle.radians) * radius)
             }
         }
-        .padding(.top, Theme.Spacing.xl)
+        .frame(width: Theme.Size.moodRing, height: Theme.Size.moodRing)
+        .frame(maxWidth: .infinity)
+        .padding(.top, Theme.Size.moodRingTop)
+    }
+
+    /// A soft painted stroke laid under a word, tilted a touch like a highlighter.
+    private func brush(_ color: Color) -> some View {
+        Capsule()
+            .fill(color.opacity(0.28))
+            .frame(height: Theme.Spacing.sm)
+            .rotationEffect(.degrees(-3))
+            .padding(.horizontal, -Theme.Spacing.xs)
+            .accessibilityHidden(true)
     }
 
     private func reasons(_ mood: Mood) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-            VStack(spacing: Theme.Spacing.xs) {
-                Text(Date.now.formatted(date: .abbreviated, time: .shortened))
+            VStack(spacing: Theme.Spacing.sm) {
+                Text(Date.now.formatted(date: .omitted, time: .shortened))
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
                 Button { self.mood = nil } label: {
@@ -87,9 +123,14 @@ struct MoodPickerSheet: View {
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityLabel("\(mood.title). Change mood")
-                Text(mood.title).font(Theme.Typeface.title).foregroundStyle(Theme.ink)
+                Text(mood.title)
+                    .font(Theme.Typeface.title)
+                    .foregroundStyle(Theme.ink)
+                    .background(alignment: .bottom) { brush(mood.color) }
             }
+            .padding(.vertical, Theme.Spacing.lg)
             .frame(maxWidth: .infinity)
+            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
             Text(MoodConfig.reasonPrompt).font(Theme.Typeface.heading).foregroundStyle(Theme.ink)
             chips("Feelings", MoodConfig.feelings, selection: $feelings)
             chips("About", MoodConfig.impacts, selection: $impacts)

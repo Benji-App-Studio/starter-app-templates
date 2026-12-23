@@ -21,7 +21,7 @@ struct PaywallCard: View {
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
                 Button("YAY!", action: onClose)
-                    .buttonStyle(.ink(.cream))
+                    .buttonStyle(.compact(.cream))
             } else {
                 VStack(spacing: Theme.Spacing.sm) {
                     ForEach(PaywallConfig.benefits) { BenefitRow(benefit: $0) }
@@ -32,7 +32,7 @@ struct PaywallCard: View {
                     .padding(.top, Theme.Spacing.xs)
                 plans
                 Button(store.isWorking ? "ONE MOMENT..." : "CONTINUE", action: purchase)
-                    .buttonStyle(.ink(.coral))
+                    .buttonStyle(.compact(.coral))
                     .disabled(store.isWorking || store.plans.isEmpty)
                 links
                 Text(PaywallConfig.footnote)
@@ -57,7 +57,7 @@ struct PaywallCard: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.inkSoft)
                 Button("TRY AGAIN") { Task { await store.loadPlans() } }
-                    .buttonStyle(.ink(.cream, height: Theme.Size.smallButton))
+                    .buttonStyle(.compact(.cream, height: Theme.Size.smallButton))
             }
         } else {
             let shown = store.plans.isEmpty ? PaywallConfig.plans.map(Plan.placeholder) : store.plans
@@ -85,6 +85,7 @@ struct PaywallCard: View {
         Button(action: action) {
             Text("(\(title))")
                 .font(Theme.Typeface.caption)
+                .underline()
                 .foregroundStyle(Theme.inkSoft)
                 .lineLimit(1)
                 .minimumScaleFactor(Theme.Typeface.fit)

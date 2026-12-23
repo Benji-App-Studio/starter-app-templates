@@ -4,53 +4,44 @@ A native iPhone self-discovery journal: track how each day feels, write through 
 worry with guided prompts, keep a small daily routine, and take reflective tests and quizzes about
 personality, love, attachment, focus and more. For people who want to understand themselves a little
 better, a few minutes at a time. Everything stays on the device, with a local profile and no account.
-Its flow, screens and paywall follow Breeze: Self-Discovery Journey, with its own art (Pip, a peach
-seed with a sprout), copy and colours. SwiftUI, iOS 26, Swift 6.
+The art (Pip, a peach seed with a sprout), copy and colours were made for this template. SwiftUI,
+iOS 26, Swift 6.
 
-## Why this niche
+## What it sells
 
-Mood journals alone earn little: Daylio makes under $10K a month on nine million installs
-[[62]](https://appgoblin.info/apps/1194023242). Apps that pair a journal with self-discovery tests and a
-routine earn far more: Breeze sells a weekly plan with a free trial and is one of the category's
-steady earners, and Finch, the gamified self-care journal, makes about $1M a month
-[[58]](https://adapty.io/paywall-library/finch/). Daymood takes Breeze's mix (mood cards, guided
-journaling, a routine with a streak, and tests) and sells it the same way: one weekly plan with a
-7-day trial behind a soft paywall.
-
-| App | Weekly | Monthly | Yearly | Source |
-|---|---|---|---|---|
-| Breeze | $8.49 after a 7-day trial | — | — | ScreensDesign recording, Dec 2026 |
-| Finch (Finch Plus) | — | $5.99–9.99 | $39.99–69.99 | [16](https://apps.apple.com/us/app/finch-self-care-pet/id1528595748) |
-| Daylio | — | $4.99 | $35.99 | [59](https://apps.apple.com/us/app/daylio-journal-mood-tracker/id1194023242) |
+Daymood pairs a mood journal with guided journaling, a routine with a streak, and self-discovery
+tests. It sells them as one weekly plan with a 7-day trial behind a soft paywall.
 
 ## Features
 
-- Breeze's onboarding, step for step, with the account screens folded into a local profile: Create
-  your space, Create profile (photo and name), Select your age (one tap moves on), four test cards to
-  swipe or thumb up and down, a sample test card ("What is your personality type?"), a notification
-  warm-up with Pip pointing at Allow, the free trial guide, and "We'll send a reminder 2 days before
-  your free trial ends" with the real date
+- Onboarding with a local profile instead of an account: Create your space, Create profile (photo and
+  name), Select your age (one tap moves on), four test cards to swipe or thumb up and down, a
+  sample test card ("What is your personality type?"), a notification warm-up with Pip pointing at
+  Allow, the free trial guide, and "We'll send a reminder 2 days before your free trial ends" with
+  the real date
 - A soft trial paywall: Skip and Restore, two Pips, "Try 7 days, then $6.99/week", "No commitment.
   Cancel anytime.", "Secured with the App Store", and "{Name}, Accept Free Trial". Price, period and
   trial come from the store product. Skip opens the app; locked tests bring the paywall back as a sheet
 - After a purchase: "Want Us to Remind You When Your Trial Ends?" schedules a real local notification
   two days before the trial ends, then "Great! Notifications Enabled"
 - Five tabs: Home, Journal, Tests, Growth, Profile
-- Home: notifications, the streak, Your Routine (tasks left, the week, three tasks, See All, Add
-  Task), a one-time routine tip, test and quiz shelves with "n/m completed", a check-in card and the
-  daily affirmation with a shareable card
+- Home: notifications, the streak, Your Routine (tasks left, a week of progress rings where tapping a
+  day changes the list in place, three tasks, Add Task or See All), a one-time routine tip, Test
+  Results tiles and Uplifting Quizzes with "n/m completed", Breathe and Unwind, a check-in card and
+  the daily affirmation with a shareable card
 - Routine: any day of the week, swipe a task to Skip, Edit or Delete, Add New Task with your own task
   or nine popular picks, and a task sheet with start date, times per day and active days. Journaling,
   mood and test tasks tick themselves when you make that entry; Mindful Breathing opens a guided
   breathing circle; simple tasks are a tap
-- Streak: the first activity of a day shows a golden flame screen and "you've started a streak!"
+- Streak: the first activity of a day shows a warm glow with a clay flame and a giant count, then a
+  white page with Pip peeking over the week and "{Name}, you've started a streak!"
 - Journal: Track Your Mood, Foster Gratitude, Ease Anxiety and Release Worry cards, and a feed by day
   with Edit and Delete. A mood card has the date and time, a note, a five-stop slider with Pip's face,
   feelings (positive and negative, add your own, remove and reorder), sixteen activities and a photo.
   Several cards a day are fine. Guided journals are four prompts with "1 of 4" and arrows
 - Stats: average mood by week, month or year, Joy/Down activities, mood distribution, year in pixels
-- Tests: search, featured today, your picks from onboarding, Most Popular, Explore Yourself and
-  Uplifting Quizzes, and a Continue bar. Eight tests and four quizzes, each with real questions,
+- Tests: a search pill over today's featured hero, Most Popular, Uplifting Quizzes, your picks from
+  onboarding and Explore Yourself, and a Continue bar. Eight tests and four quizzes, each with real questions,
   scoring and reflective results: Likert or written answers, resume where you left off, report a
   question by email, share the result as an image or the test as a link, and a one-time rating ask
 - Growth: the overwhelm check-in and how far you've come
@@ -62,43 +53,46 @@ journaling, a routine with a streak, and tests) and sells it the same way: one w
 
 ## Screens
 
-- **Onboarding**: back on the right pages, eight progress dots from the first test card to the
-  reminder page, one main button pinned at the bottom. Age picks on tap. The test cards tilt as you
+- **Onboarding**: eight equal progress dots in the prompt colours just above one main button, which
+  is inset from the edges on a soft halo, over drawn clouds. The trial guide shows three day cards
+  over a progress rail; the reminder page a clay bell and the date. Age picks on tap. The test cards tilt as you
   drag, show a thumb as you pass the threshold and fly off; the thumbs do the same. The notification
   page asks iOS for permission and turns on the daily reminder if allowed.
 - **Paywall**: as above. Plans that fail to load show a retry instead of a price.
 - **Home**: bell (with a badge when there is something new), "Home", the flame and streak count.
-  Then the routine card on a soft fill, the shelves, the check-in card ("Alex, what's been weighing on
+  Then the routine on a full-width warm band with a clay sun, the shelves (each title in its own
+  colour with an icon), Breathe and Unwind, the check-in card ("Alex, what's been weighing on
   you?" opens the overwhelm check-in) and the affirmation.
-- **Routine day**: "Today, December 4, 2026", the week strip, tasks left, every task with swipe
-  actions, Add Task. Delete asks first and keeps past progress.
+- **Routine day**: "Today, December 4, 2026", the week of rings, "n tasks left today", tasks with
+  pending first, then skipped, then done (grey, struck through, a check box), swipe Skip, Edit or
+  Delete, and an Add Task row. Delete asks in a centred dialog and keeps past progress.
 - **Journal**: the Stats pill, the four prompt cards, then day headings with mood cards (face, word,
   time, activities, feelings, note, photo) and guided entries (prompt and answer pairs).
-- **Mood card**: close, the date pill (a wheel), the face and word over the slider, Unhappy and Happy
-  at the ends, then the note, feelings, activities and photo sections, Save card.
-- **Tests**: a card per test with art, title, two lines, minutes and question count, a check when
-  done and a lock when not free. The detail page has the description with "Show full description",
-  What you get, the last result, and Get started, Continue to question N, Retake or Unlock with free
-  trial. Questions show the statement large with five circles (large at the ends) or radio cards, a
-  progress bar, back, a flag and close; past two thirds, "You're one step closer, don't stop".
+- **Mood card**: close, the date pill (a wheel), then "Your note", Mood (face, Unhappy and Happy
+  around a five-stop slider), Feelings, Activities and Photo, with Save card pinned. Feelings and
+  activities open as floating cards over a dim; the feelings editor has minus buttons and reordering.
+- **Tests**: a card per test with art, title, three lines, minutes and question count, a check when
+  done and a lock when not free. The detail page has the art over a white card, the description with
+  "Show full description", What you get with badges, the last result, an outlined "Continue to
+  question n/N" over Get started, Retake or Unlock with free trial. Questions sit at the top in bold
+  with five one-colour rings (large at the ends) or white radio cards, a thick progress track, square
+  flag and close, and a round back button from the second question; past two thirds, "You're one
+  step closer — don't stop". Confirmations everywhere are centred cards, not action sheets.
 - **Result**: the outcome as a first-person line, what it means, a note that it is a reflection and
   not a diagnosis, Share Test Result, Share Link to Test, and the rating card after the first result.
 
 ## Design decisions
 
-- **Reference**: Breeze: Self-Discovery Journey (ScreensDesign recording, Dec 2026). The onboarding
-  order and copy, the paywall, the five tabs, the routine, streak, journal, stats and test screens
-  follow it. Nothing of its brand, mascot, art or test content is used; references stay outside the repo.
 - **Palette** (`Theme/Theme.swift`): warm paper `#FBF6F1` with white cards, ink `#2B2230`, coral accent
   `#D9604A` for main actions, plum `#6B4E9B` for selection (chips, answers, the tab bar), and four
   category tints: sun (mood), rose (gratitude), sky (anxiety), sage (worry). Dark: `#17131A` paper,
   `#241E28` cards, coral `#F08A72`, plum `#BBA5E6`. Five mood colours from clay red to green.
 - **Type**: Newsreader (bundled, OFL) for titles, statements and quotes; SF for everything else. All
   styles scale with Dynamic Type; the keypad and week strip cap at the largest non-accessibility size.
-- **Art** (`Resources/Assets.xcassets`): made on Sume with `google/nano-banana-pro`, cut out with
-  `sume/rmbg-1.0`, shipped @2x and @3x: Pip in eight poses and five mood faces from one character
-  sheet, twelve test covers, the welcome scene and the app icon. 28 images and 9 cut-outs, $3.82.
-  The prompt log is kept with the references.
+- **Art** (`Resources/Assets.xcassets`): made for this template and shipped @2x and @3x: Pip in eight
+  poses and five mood faces from one character sheet, twelve test covers, the welcome scene and the
+  app icon. Six clay spot pieces (calendar, bell, lightbulb, breathing orb, sun and clouds, flame) are
+  single-scale 600 px cut-outs.
 - **Tests** (`Config/Tests/`): one engine for all twelve. A test is data: questions (Likert or
   written options), a scoring rule (bands of the total, the most-chosen category, or four letter
   pairs for the personality type) and outcomes. Results are worded as reflections.
@@ -191,11 +185,8 @@ scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
   clears every one of them and returns to onboarding; the subscription is not touched.
 - Free without a subscription: everything except tests and quizzes, of which Personality Type and
   Which Season Are You? stay free.
-- Not taken from Breeze: account sign-in (Apple, Google, Facebook, email), the tracking prompt,
-  sponsored therapy and specialist cards (replaced by the overwhelm check-in), the relaxing games
-  (Flower Chain, Calming Water ASMR; the popular picks offer breathing and simple check-offs
-  instead), the one-time "Personal guide" offer, and social follow links. Breeze has 43 tests;
-  Daymood ships twelve.
+- Not included: account sign-in (Apple, Google, Facebook, email), a tracking prompt, sponsored
+  therapy or specialist cards, relaxing games, a one-time offer and social follow links.
 - Simulator QA (iPhone, iOS 26, fresh install): the whole onboarding (profile toast, age
   auto-advance, swiping the test cards and tapping the thumbs, the system notification prompt, the
   trial guide and the reminder date) went through to the paywall. Then Skip, then Home and its routine:

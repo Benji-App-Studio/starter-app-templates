@@ -20,8 +20,8 @@ nonisolated struct Goal: Identifiable, Hashable, Sendable {
         switch category {
         case .progress: "Smoke-free for \(Self.duration(days: target))"
         case .money: "Save \(Currency.format(target, code: currencyCode))"
-        case .units: "\(Int(target).formatted()) cigarettes not smoked"
-        case .time: "\(Int(target).formatted()) hours given back"
+        case .units: target == 1 ? "1 cigarette not smoked" : "\(Int(target).formatted()) cigarettes not smoked"
+        case .time: target == 1 ? "1 hour given back" : "\(Int(target).formatted()) hours given back"
         case .cravings: target == 1 ? "Overcome your first craving" : "Overcome \(Int(target)) cravings"
         case .wellbeing: target == 1 ? "Your first daily check-in" : "\(Int(target)) daily check-ins"
         case .breathing: target == 1 ? "Your first breathing exercise" : "\(Int(target)) breathing exercises"

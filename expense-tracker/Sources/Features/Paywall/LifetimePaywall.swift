@@ -39,26 +39,28 @@ struct LifetimePaywall: View {
                 .padding(.bottom, Theme.Spacing.lg)
             }
             .scrollIndicators(.hidden)
-
-            VStack(spacing: Theme.Spacing.xs) {
-                Button(action: purchase) {
-                    if store.isWorking {
-                        ProgressView().tint(Theme.onAccent)
-                    } else {
-                        Text("Continue")
+            // CONTINUE stays pinned; the reviews fade softly beneath it instead of being cut off.
+            .safeAreaBar(edge: .bottom) {
+                VStack(spacing: Theme.Spacing.xs) {
+                    Button(action: purchase) {
+                        if store.isWorking {
+                            ProgressView().tint(Theme.onAccent)
+                        } else {
+                            Text("Continue")
+                        }
                     }
-                }
-                .buttonStyle(.solid)
-                .disabled(plan == nil || store.isWorking)
+                    .buttonStyle(.solid)
+                    .disabled(plan == nil || store.isWorking)
 
-                Text(PaywallConfig.footnote)
-                    .font(Theme.Typeface.footnote)
-                    .foregroundStyle(Theme.secondary)
-                    .multilineTextAlignment(.center)
-                PaywallLinks(restore: restore)
+                    Text(PaywallConfig.footnote)
+                        .font(Theme.Typeface.footnote)
+                        .foregroundStyle(Theme.secondary)
+                        .multilineTextAlignment(.center)
+                    PaywallLinks(restore: restore)
+                }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.sm)
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.sm)
         }
         .background(alignment: .topTrailing) {
             Image(decorative: "Wash")

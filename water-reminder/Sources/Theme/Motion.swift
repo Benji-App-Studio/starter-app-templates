@@ -10,6 +10,10 @@ enum Motion {
     static let step = Animation.smooth(duration: 0.4)
     /// Selection changes.
     static let quick = Animation.smooth(duration: 0.3)
+    /// A card or sheet rising from the bottom of a step.
+    static let sheet = Animation.smooth(duration: 0.45)
+    /// The slow breathing halo that points at the first drink.
+    static let halo = Animation.smooth(duration: 0.9).repeatForever(autoreverses: true)
     /// A finger on a button.
     static let press = Animation.smooth(duration: 0.18)
     /// The character filling after a drink, or emptying after an edit.

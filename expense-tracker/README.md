@@ -1,7 +1,7 @@
 # Tallyo — budget planner on watercolour paper (native SwiftUI)
 
 Tallyo is a budget planner that feels like a paper notebook. Headings are in handwritten script,
-amounts in an italic serif, and soft watercolour washes sit on textured paper. Each budget period
+big figures in an italic serif, and soft watercolour washes sit on textured paper. Each budget period
 (day, week, fortnight, month or year) shows four things:
 
 - what came in and what went out;
@@ -12,23 +12,13 @@ amounts in an italic serif, and soft watercolour washes sit on textured paper. E
 Accounts track net worth, with goal bars for savings and debts. Everything stays on the phone:
 there is no bank connection, no account and no backend.
 
-The template copies the flow, screens and motion of **Fleur – Budget Planner**. The brand, logo,
-copy and art are not copied. Every image is our own, generated on Sume (prompt log kept outside
-the repo).
+The art was made for this template.
 
 ## Why this niche
 
-Budgeting is a permanent App Store search term, and the leaders charge $99–109 a year. A
-manual planner that runs fully on the phone undercuts them and is cheap to run and quick to get
-approved. The template sells a one-time lifetime unlock instead of a subscription; that is the
-pitch the reference app uses.
-
-| App | Monthly | Yearly | Source |
-|---|---|---|---|
-| Copilot | $18 | $109 | [App Store](https://apps.apple.com/us/app/copilot-track-budget-money/id1447330651) |
-| YNAB | $14.99 | $109 | [App Store](https://apps.apple.com/us/app/ynab/id1010865877) |
-| Monarch | $14.99 | $99.99 | [Kiplinger](https://www.kiplinger.com/personal-finance/how-to-save-money/best-budgeting-apps) |
-| Buddy | $9.99 | $49.99 | [Penny Hoarder](https://www.thepennyhoarder.com/budgeting/best-budgeting-apps/) |
+Budgeting is a permanent App Store search term, and well-known budgeting apps charge about $99–109 a
+year. A manual planner that runs fully on the phone undercuts them and is cheap to run and quick to
+get approved. The template sells a one-time lifetime unlock instead of a subscription.
 
 ## Features
 
@@ -87,7 +77,7 @@ pitch the reference app uses.
 | Screen | What is on it |
 |---|---|
 | Welcome | Sprig art, "Welcome to" in script, the app name, a one-line promise, Get started |
-| Question steps | Progress, a serif-italic question, option cards (an SF Symbol or emoji and a label); the selected card fills with the accent wash; Continue |
+| Question steps | Progress, a serif-italic question, option cards (an SF Symbol or emoji and a label); the selected card gains a rose edge and a filled check; Continue |
 | Budget tour | A sample budget: categories with spent / limit lines, explained in one sentence |
 | Goals tour | Sample goal cards with tick bars and centred percentages |
 | Reviews | Placeholder review cards drifting up behind a fade, Continue |
@@ -102,7 +92,7 @@ pitch the reference app uses.
 | Accounts | Net worth, account cards with goal bars, Transfer balance, Create new account |
 | Account editor | Name, group and type, opening balance, goal or debt amount, delete |
 | Tutorial | Support card, guide tiles, FAQ rows that expand |
-| Settings | The sections above, in dashed wells on paper |
+| Settings | The sections above: a coloured symbol per row, native menus and switches, solid hairlines |
 
 ## Design decisions
 
@@ -205,7 +195,7 @@ Sources/
   State/                    AppModel (routing, answers, every setting), Appearance
   Purchases/                PurchaseService protocol, mock, RevenueCat, PurchaseStore
   Theme/                    Theme tokens, PaperBackground, ScriptTitle, NavTitle, CaptionText,
-                            DashedLine and DashedRule, dashed and paper cards, buttons, chips,
+                            DashedLine, DashedRule and HairlineRule, dashed and paper cards, buttons, chips,
                             CategoryDisc, DayBadge, TickBar, HatchedDonut, PeriodNavigator,
                             AddButton, CheckCircle, FlowLayout, Motion
   Features/

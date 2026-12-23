@@ -20,29 +20,30 @@ struct GuidedJournalView: View {
     var body: some View {
         let prompts = kind.prompts
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            HStack {
+            HStack(alignment: .top) {
                 CircleIconButton(symbol: "xmark", label: "Close") {
                     if hasWords && entry == nil { confirmsQuit = true } else { dismiss() }
                 }
                 Spacer()
-                Text(kind.title)
-                    .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
+                VStack(spacing: 2) {
+                    Text(kind.title)
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Text((entry?.date ?? .now).formatted(.dateTime.day().month(.abbreviated).hour().minute()))
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.secondary)
+                }
                 Spacer()
-                Text((entry?.date ?? .now).formatted(.dateTime.day().month(.abbreviated)))
-                    .font(Theme.Typeface.captionBold)
-                    .foregroundStyle(kind.ink)
-                    .padding(.horizontal, Theme.Spacing.sm)
-                    .padding(.vertical, Theme.Spacing.xxs)
-                    .background(kind.tint, in: .capsule)
+                Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
             }
             if prompts.indices.contains(index) && answers.indices.contains(index) {
-                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     Text(prompts[index])
-                        .font(Theme.Typeface.statement)
+                        .font(Theme.Typeface.section)
                         .foregroundStyle(Theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
-                    TextField("Write freely…", text: $answers[index], axis: .vertical)
+                    TextField(JournalConfig.placeholder, text: $answers[index], axis: .vertical)
                         .font(Theme.Typeface.body)
                         .lineLimit(6...)
                         .focused($focused)
@@ -51,47 +52,71 @@ struct GuidedJournalView: View {
                 .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
             Spacer()
-            HStack {
-                CircleIconButton(symbol: "chevron.left", label: "Previous prompt") { move(-1) }
-                    .disabled(index == 0)
-                    .opacity(index == 0 ? Theme.Opacity.disabled : 1)
-                Spacer()
-                Text("\(index + 1) of \(prompts.count)")
-                    .font(Theme.Typeface.label)
-                    .foregroundStyle(Theme.secondary)
-                    .monospacedDigit()
-                Spacer()
-                if index + 1 < prompts.count {
-                    CircleIconButton(symbol: "chevron.right", label: "Next prompt") { move(1) }
-                } else {
-                    Button("Save", action: save)
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.onAccent)
-                        .padding(.horizontal, Theme.Spacing.lg)
-                        .frame(minHeight: Theme.Size.tapTarget)
-                        .background(Theme.accent, in: .capsule)
-                        .buttonStyle(PressStyle())
-                        .disabled(!hasWords)
-                        .opacity(hasWords ? 1 : Theme.Opacity.disabled)
-                }
-            }
         }
-        .padding(Theme.Spacing.gutter)
-        .background(kind.tint.opacity(0.35).ignoresSafeArea())
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.xs)
+        .safeAreaInset(edge: .bottom, spacing: 0) { stepper(count: prompts.count) }
         .paperBackground()
         .animation(Motion.respecting(reduceMotion, Motion.step), value: index)
         .sensoryFeedback(.selection, trigger: index)
-        .confirmationDialog("Are you sure?", isPresented: $confirmsQuit, titleVisibility: .visible) {
-            Button("Quit", role: .destructive) { dismiss() }
-            Button("Go Back", role: .cancel) {}
-        } message: {
-            Text("If you quit, your progress will be lost.")
-        }
+        .centeredDialog(isPresented: $confirmsQuit, title: "Are you sure?",
+                        message: "If you quit, your progress will be lost",
+                        actions: [DialogAction(title: "Go Back", role: .cancel),
+                                  DialogAction(title: "Quit") { dismiss() }])
         .onAppear {
             answers = entry?.answers ?? []
             while answers.count < prompts.count { answers.append("") }
             focused = true
         }
+    }
+
+    /// The bar that rides above the keyboard: back, "1 of 4", and next (or Save on the last prompt).
+    private func stepper(count: Int) -> some View {
+        HStack {
+            arrow("arrow.left", label: "Previous prompt") { move(-1) }
+                .opacity(index == 0 ? 0 : 1)
+                .disabled(index == 0)
+            Spacer()
+            Text("\(index + 1) of \(count)")
+                .font(Theme.Typeface.subheadline)
+                .foregroundStyle(Theme.ink)
+                .monospacedDigit()
+            Spacer()
+            if index + 1 < count {
+                arrow("arrow.right", label: "Next prompt") { move(1) }
+            } else {
+                Button("Save", action: save)
+                    .font(Theme.Typeface.label)
+                    .foregroundStyle(Theme.onAccent)
+                    .padding(.horizontal, Theme.Spacing.md)
+                    .frame(minHeight: Theme.Size.arrowButton)
+                    .background(Theme.accent, in: .capsule)
+                    .buttonStyle(PressStyle())
+                    .disabled(!hasWords)
+                    .opacity(hasWords ? 1 : Theme.Opacity.disabled)
+            }
+        }
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.vertical, Theme.Spacing.xs)
+        .background {
+            Rectangle()
+                .fill(Theme.card)
+                .shadow(color: Theme.shadow, radius: 4, y: -2)
+                .ignoresSafeArea(edges: .bottom)
+        }
+    }
+
+    private func arrow(_ symbol: String, label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(.callout, weight: .bold))
+                .foregroundStyle(Theme.onAccent)
+                .frame(width: Theme.Size.arrowButton, height: Theme.Size.arrowButton)
+                .background(Theme.accent, in: .circle)
+                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel(label)
     }
 
     private var hasWords: Bool {

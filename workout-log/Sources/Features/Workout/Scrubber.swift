@@ -72,8 +72,9 @@ struct Scrubber<Field: Hashable>: View {
         .accessibilityAction { focus.wrappedValue = field }
     }
 
+    /// Last session's number, or a dash; the dash hides while typing so it never sits under the cursor.
     private var prompt: Text {
-        Text(placeholder.map(format) ?? "–")
+        Text(placeholder.map(format) ?? (isFocused ? "" : "–"))
             .foregroundStyle(Theme.muted)
     }
 

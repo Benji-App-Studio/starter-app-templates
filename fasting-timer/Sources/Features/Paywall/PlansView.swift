@@ -10,6 +10,7 @@ struct PlansView: View {
     @State private var selection: PlanID = PaywallConfig.defaultPlan
     @State private var confirming: Plan?
     @State private var notice: Notice?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var profile: Profile { model.profile }
     private var codeApplied: Bool { model.redeemedCode != nil }
@@ -102,6 +103,17 @@ struct PlansView: View {
                 LinkButton(title: "Try again", color: Theme.accent) { Task { await store.loadPlans() } }
             }
             .card()
+        } else if !typeSize.isAccessibilitySize && typeSize <= .xLarge {
+            HStack(alignment: .top, spacing: Theme.Spacing.xs) {
+                ForEach(shownIDs, id: \.self) { id in
+                    let plan = store.plan(id) ?? Plan.placeholder(for: PaywallConfig.plans.first { $0.id == id } ?? PaywallConfig.offer)
+                    PlanColumn(plan: plan, savings: plan.percentOff(comparedTo: store.plan(.oneMonth)),
+                               isSelected: selection == id) { selection = id }
+                        .redacted(reason: store.plan(id) == nil ? .placeholder : [])
+                        .disabled(store.plan(id) == nil)
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
         } else {
             VStack(spacing: Theme.Spacing.sm) {
                 ForEach(shownIDs, id: \.self) { id in

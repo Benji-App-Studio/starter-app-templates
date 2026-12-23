@@ -23,7 +23,7 @@ struct QualityGauge: View {
         .frame(height: Theme.Size.quality / 2 + line, alignment: .top)
         .overlay(alignment: .bottom) {
             VStack(spacing: 0) {
-                Text(score.map(String.init) ?? "–")
+                Text(String(score ?? 0))
                     .font(Theme.Typeface.greeting.monospacedDigit())
                     .foregroundStyle(Theme.ink)
                     .contentTransition(.numericText())

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A category's symbol in its colour on a pale disc of the same colour.
+/// A category's symbol on a watercolour blot of its colour.
 struct CategoryDisc: View {
     let symbol: String
     let colorIndex: Int
@@ -9,10 +9,20 @@ struct CategoryDisc: View {
     var body: some View {
         let color = Theme.color(colorIndex)
         Image(systemName: symbol)
-            .font(.system(size: size * 0.45, weight: .semibold))
-            .foregroundStyle(color)
+            .font(.system(size: size * 0.42, weight: .semibold))
+            .foregroundStyle(Theme.onDisc)
             .frame(width: size, height: size)
-            .background(color.opacity(0.16), in: .circle)
+            .background {
+                Circle().fill(color)
+                    .overlay {
+                        Image(decorative: "WashBlot")
+                            .resizable()
+                            .scaledToFill()
+                            .foregroundStyle(.white.opacity(0.22))
+                            .blendMode(.softLight)
+                    }
+                    .clipShape(.circle)
+            }
             .accessibilityHidden(true)
     }
 }

@@ -5,6 +5,8 @@ import SwiftUI
 /// the row's width, so its text wraps instead of running off the screen.
 struct FlowLayout: Layout {
     let spacing: CGFloat
+    /// `.center` centres each row, as the feelings card does; rows are leading otherwise.
+    var alignment: HorizontalAlignment = .leading
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let rows = arrange(width: proposal.width ?? .infinity, subviews: subviews)
@@ -16,7 +18,7 @@ struct FlowLayout: Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         let rows = arrange(width: bounds.width, subviews: subviews)
         for row in rows {
-            var x = bounds.minX
+            var x = alignment == .center ? bounds.minX + (bounds.width - row.width) / 2 : bounds.minX
             for (index, size) in zip(row.indices, row.sizes) {
                 subviews[index].place(at: CGPoint(x: x, y: bounds.minY + row.y), proposal: ProposedViewSize(size))
                 x += size.width + spacing

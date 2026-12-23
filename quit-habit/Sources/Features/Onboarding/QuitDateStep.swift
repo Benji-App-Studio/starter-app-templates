@@ -1,36 +1,55 @@
 import SwiftUI
 
-/// "What is your quit date?" — the chosen moment in large type over a date and time wheel.
+/// "What is your quit date?" — the chosen moment in an outlined field, set on a date and time wheel
+/// docked at the bottom, with "Previous year" and "Now" shortcuts above it.
 struct QuitDateStep: View {
     let flow: OnboardingFlow
     let onContinue: () -> Void
     @State private var date = Date.now
     @State private var openedAt = Date.now
 
+    private var range: ClosedRange<Date> { (flow.draft.timing ?? .now).range(now: openedAt) }
+    private var isNow: Bool { abs(date.timeIntervalSince(openedAt)) < 60 }
+
     var body: some View {
-        let timing = flow.draft.timing ?? .now
         QuizPage(question: "What is your quit date?", onContinue: submit) {
-            VStack(spacing: Theme.Spacing.md) {
-                Text(label)
-                    .font(Theme.Typeface.display)
-                    .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity)
-                    .padding(Theme.Spacing.md)
-                    .selectionOutline(true)
-                    .contentTransition(.numericText())
-                    .accessibilityHidden(true)
-                DatePicker("Quit date", selection: $date, in: timing.range(now: openedAt), displayedComponents: [.date, .hourAndMinute])
+            Text(isNow ? "Now" : date.formatted(date: .abbreviated, time: .shortened))
+                .font(Theme.Typeface.entry)
+                .foregroundStyle(Theme.accentInk)
+                .multilineTextAlignment(.center)
+                .lineLimit(1)
+                .minimumScaleFactor(Theme.Scale.label)
+                .padding(.horizontal, Theme.Spacing.md)
+                .frame(maxWidth: .infinity, minHeight: Theme.Size.field)
+                .selectionOutline(true)
+                .contentTransition(.numericText())
+                .animation(Motion.quick, value: date)
+                .accessibilityHidden(true)
+        } dock: {
+            WheelDock(
+                leadingTitle: canGoBackYear ? "Previous year" : nil,
+                onLeading: previousYear,
+                trailingTitle: range.contains(openedAt) ? "Now" : nil,
+                onTrailing: { date = openedAt }
+            ) {
+                DatePicker("Quit date", selection: $date, in: range, displayedComponents: [.date, .hourAndMinute])
                     .datePickerStyle(.wheel)
                     .labelsHidden()
-                    .frame(maxWidth: .infinity)
             }
         }
+        .sensoryFeedback(.selection, trigger: date)
         .onAppear(perform: load)
     }
 
-    private var label: String {
-        abs(date.timeIntervalSince(openedAt)) < 60 ? "Now" : date.formatted(date: .abbreviated, time: .shortened)
+    private var canGoBackYear: Bool {
+        guard let earlier = Calendar.current.date(byAdding: .year, value: -1, to: date) else { return false }
+        return range.contains(earlier)
+    }
+
+    private func previousYear() {
+        if let earlier = Calendar.current.date(byAdding: .year, value: -1, to: date), range.contains(earlier) {
+            date = earlier
+        }
     }
 
     private func load() {
@@ -39,7 +58,7 @@ struct QuitDateStep: View {
     }
 
     private func submit() {
-        flow.draft.quitDate = abs(date.timeIntervalSince(openedAt)) < 60 ? .now : date
+        flow.draft.quitDate = isNow ? .now : date
         onContinue()
     }
 }

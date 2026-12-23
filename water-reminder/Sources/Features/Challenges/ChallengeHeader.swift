@@ -1,38 +1,54 @@
 import SwiftUI
 
-/// The colour block at the top of a challenge: label, title, tagline and the character.
+/// The colour block at the top of a challenge: label, title, tagline, TELL FRIENDS and the character
+/// standing at the right edge.
 struct ChallengeHeader: View {
     let challenge: Challenge
+
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let tint = Color(light: challenge.color, dark: challenge.color)
         ZStack(alignment: .bottomTrailing) {
             tint
-            Image(challenge.critter.imageName)
+            Image(decorative: challenge.critter.imageName)
                 .resizable()
                 .scaledToFit()
-                .frame(height: 190)
-                .offset(x: 10, y: 30)
+                .frame(height: Theme.Size.challengeHeaderCritter)
+                .offset(x: Theme.Spacing.lg)
+                .opacity(typeSize.isAccessibilitySize ? 0.35 : 1)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Text("TEN DAYS")
+                Text("10-DAY CHALLENGE")
                     .font(Theme.Typeface.tinyLabel)
-                    .foregroundStyle(.white.opacity(0.85))
+                    .tracking(0.8)
+                    .foregroundStyle(.black.opacity(0.35))
                 Text(challenge.title)
                     .font(Theme.Typeface.display)
                     .foregroundStyle(.white)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(challenge.tagline)
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(.white.opacity(0.9))
+                    .font(Theme.Typeface.title3.weight(.medium))
+                    .foregroundStyle(.white.opacity(0.8))
                     .fixedSize(horizontal: false, vertical: true)
+                ShareLink(item: "\(challenge.title), a 10-day challenge. Staying hydrated with \(AppConfig.name)!") {
+                    Label("TELL FRIENDS", systemImage: "gift.fill")
+                        .font(Theme.Typeface.label)
+                        .tracking(0.6)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, Theme.Spacing.lg)
+                        .frame(minHeight: Theme.Size.pillButton)
+                        .background(.black.opacity(0.14), in: .capsule)
+                }
+                .buttonStyle(PressStyle())
+                .padding(.top, Theme.Spacing.md)
             }
-            .padding(.trailing, 150)
+            .padding(.trailing, typeSize.isAccessibilitySize ? 0 : Theme.Size.challengeHeaderText)
             .padding(Theme.Spacing.gutter)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .padding(.top, Theme.Spacing.xl)
+            .padding(.top, Theme.Size.closeButton + Theme.Spacing.xl)
+            .padding(.bottom, Theme.Spacing.sm)
+            .frame(maxWidth: .infinity, alignment: .topLeading)
         }
-        .frame(minHeight: 260)
         .clipped()
     }
 }

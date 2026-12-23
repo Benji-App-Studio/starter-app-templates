@@ -19,6 +19,8 @@ enum Theme {
     /// Cream: cards, buttons, pills. Cards stay cream at night so the ink still reads.
     static let cream = Color(light: 0xFBF1DC, dark: 0xF4E6CC)
     /// A deeper cream for wells inside cards (fields, rows, tiles).
+    /// The near-white of a form field on cream or on the sky.
+    static let paper = Color(light: 0xFFFDF7, dark: 0xFFFBF2)
     static let creamDeep = Color(light: 0xF1E0BE, dark: 0xE8D4B0)
     static let coral = Color(light: 0xE0675F, dark: 0xE0675F)
     static let sage = Color(light: 0x8FAE86, dark: 0x8FAE86)
@@ -31,6 +33,10 @@ enum Theme {
     /// The shop's wallpaper: a warm strawberry pink with a faint pattern.
     static let shopBackground = Color(light: 0xF6C9C4, dark: 0x4A2A44)
     static let shopPattern = Color(light: 0xE9A9A3, dark: 0x5C3555)
+    /// The cutting board behind every card's recipe sheet: warm honey wood.
+    static let board = Color(light: 0xDDA66C, dark: 0xC7915C)
+    /// The speech bubble: soft cream, no outline, so it reads as the pet talking, not a button.
+    static let bubble = Color(light: 0xFFF8EC, lightOpacity: 0.88, dark: 0xF4E6CC, darkOpacity: 0.9)
     static let markerFill = Color(light: 0xFBF1DC, lightOpacity: 0.92, dark: 0xF4E6CC, darkOpacity: 0.92)
 
     enum Spacing {
@@ -43,6 +49,8 @@ enum Theme {
         static let section: CGFloat = 32
         /// Left and right margin for all screen content.
         static let gutter: CGFloat = 20
+        /// The strip of wood showing around a card's recipe sheet.
+        static let boardRim: CGFloat = 10
     }
 
     enum Stroke {
@@ -56,6 +64,9 @@ enum Theme {
         static let card: CGFloat = 24
         static let tile: CGFloat = 16
         static let pill: CGFloat = 22
+        static let field: CGFloat = 10
+        /// The recipe sheet inside a card's board.
+        static let sheet: CGFloat = 14
     }
 
     /// The printed drop edge under buttons and cards: a solid plum offset, no blur.
@@ -78,15 +89,38 @@ enum Theme {
         static let hit: CGFloat = 44
         static let button: CGFloat = 56
         static let smallButton: CGFloat = 44
+        /// Answer buttons are sized to their words, centred, never full width: at least this wide.
+        static let compactButton: CGFloat = 168
+        /// A pair of buttons side by side on a card (KEEP / STOP, CANCEL / SAVE).
+        static let pairButton: CGFloat = 132
+        /// The rolling pin across the top of every card, and the wheat sprig in its corner.
+        static let cardPin: CGFloat = 150
+        static let cardSprig: CGFloat = 54
+        /// The folded corner of a card's recipe sheet.
+        static let dogEar: CGFloat = 24
+        /// The speech bubble keeps one width, so short and long lines read as the same bubble.
+        static let bubble: CGFloat = 250
         static let pill: CGFloat = 44
         static let pillIcon: CGFloat = 28
+        /// The number and + inside a pill, so 0 and 1,250 make the same pill.
+        static let pillWidth: CGFloat = 84
         static let barIcon: CGFloat = 64
         static let stackIcon: CGFloat = 52
         static let focusBoard: CGFloat = 172
         static let cardMaxWidth: CGFloat = 380
         static let pose: CGFloat = 200
         static let storyPose: CGFloat = 230
+        /// A story line wraps at this width, so each sentence breaks into short spoken phrases.
+        static let storyLine: CGFloat = 310
+        /// The slot above the pet that holds the naming beat's heading, kept empty elsewhere.
+        static let storyHeading: CGFloat = 64
+        /// The two treats floating over the pet on the "the longer you focus" beat.
+        static let storyTreat: CGFloat = 84
+        /// How far the story's answer button sits above the home indicator.
+        static let storyButtonLift: CGFloat = 56
         static let roomPet: CGFloat = 0.27
+        /// The pet in front of the dimmed room while a session runs.
+        static let focusPet: CGFloat = 230
         static let timerDevice: CGFloat = 320
         static let marker: CGFloat = 44
         static let tileArt: CGFloat = 84
@@ -95,7 +129,8 @@ enum Theme {
         static let benefitIcon: CGFloat = 36
         static let close: CGFloat = 44
         static let toggle = CGSize(width: 56, height: 32)
-        static let field: CGFloat = 52
+        /// "NAME:" and its field together.
+        static let nameField: CGFloat = 280
         static let cloud: CGFloat = 280
         /// The room's bottom area keeps one height in every mode, so the room never jumps.
         static let bottomArea: CGFloat = 168
@@ -111,9 +146,12 @@ enum Theme {
         static let headline = Font.custom(FontName.extraBold, size: 20, relativeTo: .title3)
         static let speech = Font.custom(FontName.extraBold, size: 22, relativeTo: .title3)
         static let button = Font.custom(FontName.extraBold, size: 20, relativeTo: .headline)
+        static let pairButton = Font.custom(FontName.extraBold, size: 15, relativeTo: .subheadline)
         static let body = Font.custom(FontName.semibold, size: 17, relativeTo: .body)
         static let label = Font.custom(FontName.extraBold, size: 15, relativeTo: .subheadline)
         static let caption = Font.custom(FontName.semibold, size: 13, relativeTo: .footnote)
+        /// The small aside under a story line, in brackets like a whisper.
+        static let aside = Font.custom(FontName.semibold, size: 12, relativeTo: .footnote)
         static let pill = Font.custom(FontName.extraBold, size: 18, relativeTo: .headline)
         static let display = Font.custom(FontName.extraBold, size: 44, relativeTo: .largeTitle)
         /// How far one-line labels may shrink before the largest text sizes clip them.

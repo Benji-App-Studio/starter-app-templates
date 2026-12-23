@@ -52,7 +52,7 @@ struct TipStoryView: View {
                 .id(index)
                 .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             Spacer(minLength: 0)
-            Image(tip.art)
+            Image(decorative: tip.art)
                 .resizable()
                 .scaledToFit()
                 .clipShape(.rect(cornerRadius: Theme.Radius.card))
@@ -72,18 +72,35 @@ struct TipStoryView: View {
     private var done: some View {
         VStack(spacing: Theme.Spacing.lg) {
             Text("Tip learned!")
-                .font(Theme.Typeface.title)
+                .font(Theme.Typeface.display)
                 .foregroundStyle(ink)
             TipCard(tip: tip, isRead: true)
-                .frame(width: 230, height: 300)
+                .frame(width: Theme.Size.tipDoneWidth, height: Theme.Size.tipDoneHeight)
+                .overlay {
+                    RoundedRectangle(cornerRadius: Theme.Radius.card)
+                        .strokeBorder(.white, lineWidth: Theme.Stroke.plan * 2)
+                }
+                .shadow(color: ink.opacity(0.18), radius: Theme.Spacing.md, y: Theme.Spacing.xs)
                 .overlay(alignment: .bottomTrailing) {
-                    Image(systemName: "trophy.fill")
-                        .font(.system(size: 44))
-                        .foregroundStyle(Color(light: 0xF5B82E, dark: 0xF5B82E))
-                        .offset(x: 18, y: 14)
+                    Image(decorative: "trophy")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: Theme.Size.trophy)
+                        .offset(x: Theme.Spacing.section, y: Theme.Spacing.lg)
+                        .accessibilityHidden(true)
                 }
             Spacer()
-            PillButton(title: "DONE", tint: ink, foreground: .white) { dismiss() }
+            ShareLink(item: "\(tip.title): a hydration tip from \(AppConfig.name).") {
+                Label("TELL FRIENDS", systemImage: "hands.clap.fill")
+                    .font(Theme.Typeface.buttonLarge)
+                    .tracking(0.6)
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, Theme.Spacing.xl)
+                    .frame(minWidth: Theme.Size.pillWidth + Theme.Spacing.section, minHeight: Theme.Size.pillButtonLarge)
+                    .background(ink, in: .capsule)
+            }
+            .buttonStyle(PressStyle())
+            TextAction(title: "DONE", color: ink.opacity(0.7)) { dismiss() }
         }
         .frame(maxWidth: .infinity)
         .padding(.bottom, Theme.Spacing.md)

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ArticleCard: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let article: Article
     let isRead: Bool
     let isLocked: Bool
@@ -16,7 +17,7 @@ struct ArticleCard: View {
             Text(article.title)
                 .font(Theme.Typeface.labelStrong)
                 .foregroundStyle(Theme.ink)
-                .lineLimit(3)
+                .lineLimit(typeSize.isAccessibilitySize ? nil : 3)
                 .multilineTextAlignment(.leading)
             Spacer(minLength: 0)
             HStack {
@@ -29,7 +30,7 @@ struct ArticleCard: View {
                 }
             }
         }
-        .frame(width: Theme.Size.exploreCard, height: Theme.Size.exploreCard * 1.45)
+        .modifier(ArticleCardSizing(isAccessibilitySize: typeSize.isAccessibilitySize))
         .card(padding: Theme.Spacing.sm)
         .accessibilityElement(children: .combine)
     }

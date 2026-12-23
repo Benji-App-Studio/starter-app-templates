@@ -20,14 +20,17 @@ struct DurationSheet: View {
     private var total: Int { hours * 60 + minutes }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-            Text(target == .tonight ? "Select a duration for your mix" : "Default sleep timer")
-                .font(Theme.Typeface.cardTitle)
+        VStack(spacing: Theme.Spacing.md) {
+            Text(target == .tonight ? "Please select a duration for your mix" : "Default sleep timer")
+                .font(Theme.Typeface.hero)
                 .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
+                .padding(.horizontal, Theme.Size.tapTarget)
             Text("The mix fades out over \(NightFormat.fade(model.fadeSeconds)) at the end, then stops.")
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.muted)
+                .multilineTextAlignment(.center)
             HStack(spacing: 0) {
                 Picker("Hours", selection: $hours) {
                     ForEach(0..<10, id: \.self) { Text("\($0) h").tag($0) }
@@ -49,7 +52,12 @@ struct DurationSheet: View {
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.xl)
         .padding(.bottom, Theme.Spacing.xs)
-        .presentationDetents([.medium, .large])
+        .overlay(alignment: .topTrailing) {
+            SheetCloseButton { dismiss() }
+                .padding(.top, Theme.Spacing.sm)
+                .padding(.trailing, Theme.Spacing.sm)
+        }
+        .presentationDetents([.height(Theme.Size.durationSheet), .large])
         .presentationCornerRadius(Theme.Radius.sheet)
         .presentationBackground(Theme.surface)
         .sensoryFeedback(.success, trigger: confirmed)

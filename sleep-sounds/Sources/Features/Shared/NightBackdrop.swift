@@ -12,7 +12,8 @@ struct NightBackdrop: View {
     }
 
     var body: some View {
-        LinearGradient(colors: [Theme.skyTop, Theme.skyBottom], startPoint: .top, endPoint: .bottom)
+        // Flat over the lower quarter, so the pinned footer's solid fade meets the sky without a seam.
+        LinearGradient(stops: [.init(color: Theme.skyTop, location: 0), .init(color: Theme.skyBottom, location: 0.72)], startPoint: .top, endPoint: .bottom)
             .overlay {
                 Canvas { context, size in
                     for star in Self.stars {

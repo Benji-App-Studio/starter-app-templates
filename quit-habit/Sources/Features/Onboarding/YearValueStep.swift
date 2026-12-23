@@ -1,31 +1,31 @@
 import SwiftUI
 
-/// "Based on your information, here's what you can achieve in one year".
+/// "Based on your answers, here's what you can achieve in one year" — four white cards on the sky.
 struct YearValueStep: View {
     let profile: UserProfile
     let onContinue: () -> Void
 
     var body: some View {
         let math = QuitMath(profile: profile, slippedUnits: 0, substituteSpend: 0, now: .now)
+        let units = math.unitsPerDay * 365
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                Text("Based on your answers, here's what you can achieve in one year")
-                    .font(Theme.Typeface.display)
+            VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                Text("Based on your answers, here's what you can achieve in **one year** with \(AppConfig.name).")
+                    .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.ink)
+                    .padding(.bottom, Theme.Spacing.xs)
                     .accessibilityAddTraits(.isHeader)
-                YearValueCard(symbol: "banknote", tint: Theme.mint, value: Currency.format(math.moneyPerDay * 365, code: profile.currencyCode), caption: "saved")
-                YearValueCard(symbol: "nosign", tint: Theme.coral, value: Int(math.unitsPerDay * 365).formatted(), caption: "cigarettes not smoked")
-                YearValueCard(symbol: "hourglass", tint: Theme.accent, value: Int(math.minutesPerDay * 365 / 60).formatted(), caption: "hours given back")
-                Art.pipCheer.image
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: Theme.Size.tile * 1.6, height: Theme.Size.tile * 1.6)
-                    .frame(maxWidth: .infinity)
+                YearValueCard(art: .valueCoins, tint: Theme.sun, value: Currency.format(math.moneyPerDay * 365, code: profile.currencyCode), caption: "saved")
+                YearValueCard(art: .valueNosmoke, tint: Theme.coral, value: Int(units).formatted(), caption: "cigarettes not smoked")
+                YearValueCard(art: .valuePacks, tint: Theme.lilac, value: Int((units / Double(max(profile.perPack, 1))).rounded()).formatted(), caption: "packs you won't buy")
+                YearValueCard(art: .valueHourglass, tint: Theme.accent, value: "\(Int(math.minutesPerDay * 365 / 60).formatted()) hours", caption: "of your time given back")
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.md)
+            .padding(.top, Theme.Spacing.xl)
+            .padding(.bottom, Theme.Spacing.md)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .footerButton("Continue", action: onContinue)
+        .background { SkyBackground(showsHills: true) }
+        .footerButton("Continue", tint: Theme.surface, foreground: Theme.ink, fade: .clear, action: onContinue)
     }
 }

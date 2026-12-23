@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// "What's been weighing on you?": leads to the overwhelm check-in. Takes the place of the
-/// reference app's sponsored specialist card.
+/// "What's been weighing on you?": leads to the overwhelm check-in.
 struct CheckInCard: View {
     @Environment(AppModel.self) private var model
 

@@ -30,14 +30,17 @@ struct RateChart: View {
             }
             .frame(height: Theme.Size.chart)
             Divider().overlay(Theme.hairline)
-            HStack {
-                Spacer()
+            // Each label sits under its marker: the week mark centred on the dot, the end mark
+            // flush right under the flag so it never runs past the card.
+            GeometryReader { proxy in
                 Text(OnboardingConfig.potentialStart)
-                Spacer()
-                Spacer()
+                    .fixedSize()
+                    .position(x: proxy.size.width * Self.points[Self.marks[1]].x, y: proxy.size.height / 2)
                 Text(OnboardingConfig.potentialEnd)
-                Spacer()
+                    .fixedSize()
+                    .frame(width: proxy.size.width, height: proxy.size.height, alignment: .trailing)
             }
+            .frame(height: Theme.Size.chartAxis)
             .font(Theme.Typeface.axis)
             .foregroundStyle(Theme.muted)
         }

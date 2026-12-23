@@ -1,0 +1,78 @@
+import SwiftData
+import SwiftUI
+
+/// The third tab: the streak and hearts, the month, totals, and every workout. All of it is worked
+/// out from the saved sessions each time.
+struct ProgressScreen: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.modelContext) private var context
+    @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
+    @State private var showsRule = false
+
+    var body: some View {
+        let streak = Trainer(model: model, sessions: sessions).streak
+        NavigationStack {
+            List {
+                Section {
+                    StreakCard(streak: streak) { showsRule = true }
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                } header: {
+                    header("Streak", "Hearts cover the workout days you miss.")
+                }
+                if sessions.isEmpty {
+                    Section {
+                        EmptyProgress(partner: model.partner) { model.tab = .today }
+                            .listRowBackground(Color.clear)
+                    }
+                } else {
+                    Section {
+                        MonthCalendar(sessions: sessions, workoutDays: model.workoutDays, missed: streak.missedThisMonth)
+                            .listRowInsets(EdgeInsets())
+                            .listRowBackground(Color.clear)
+                    } header: {
+                        header("Calendar", "Every workout this month, and the days a heart covered.")
+                    }
+                    Section {
+                        Totals(sessions: sessions)
+                            .listRowInsets(EdgeInsets())
+                            .listRowBackground(Color.clear)
+                    } header: {
+                        header("Stats", "What you have put in, by range.")
+                    }
+                    Section {
+                        ForEach(sessions) { session in
+                            SessionRow(session: session)
+                        }
+                        .onDelete { offsets in
+                            for index in offsets { context.delete(sessions[index]) }
+                            try? context.save()
+                        }
+                    } header: {
+                        header("History", "Swipe a workout to delete it.")
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background)
+            .navigationTitle("Progress")
+            .sheet(isPresented: $showsRule) { HeartsRuleSheet() }
+        }
+    }
+
+    /// A section's title with one quiet line under it.
+    private func header(_ title: String, _ caption: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .font(.title3.weight(.bold))
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+            Text(caption)
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.secondary)
+        }
+        .textCase(nil)
+        .padding(.bottom, Theme.Spacing.xxs)
+        .listRowInsets(EdgeInsets(top: Theme.Spacing.md, leading: 0, bottom: Theme.Spacing.xs, trailing: 0))
+    }
+}

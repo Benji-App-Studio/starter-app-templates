@@ -63,7 +63,7 @@ struct SleepView: View {
                             }
                         }
                         .scrollIndicators(.hidden)
-                        .scrollClipDisabled()
+                        .fullBleedRow()
                     }
 
                     Text(status)

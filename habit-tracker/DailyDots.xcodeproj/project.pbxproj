@@ -72,6 +72,7 @@
 		728C840910362B9C411BE97B /* TimeOfDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFA7CE3032A4DD140009C15 /* TimeOfDay.swift */; };
 		746462498AA9F9CEC6312103 /* MemoSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 922C71ADECBFEA0D54803BA5 /* MemoSection.swift */; };
 		782EF14411D7FAD606A0CB5D /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = 6EF7AE7C468EC602B0498136 /* RevenueCatUI */; };
+		78425FC5B2E6C9AC9F5E5B52 /* AmountKeypad.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62F99A2570478C5EA73401FF /* AmountKeypad.swift */; };
 		78EE2C1FC65AE38C7E71535B /* BricolageGrotesque_600SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 43A9BF9C51EAC12FC3367E91 /* BricolageGrotesque_600SemiBold.ttf */; };
 		7BB7160C674E7BBF2D34A601 /* NotificationAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EE6D2DCA527515C2F589845 /* NotificationAccess.swift */; };
 		7C214DBFFE9650BE270C01E6 /* ReminderSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C3C9AC43260E38CCE071B72 /* ReminderSetup.swift */; };
@@ -199,6 +200,7 @@
 		5FB7D47724C11D92B1EE7275 /* QuoteCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteCard.swift; sourceTree = "<group>"; };
 		6123313BCF08D180D790D158 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		612A6A78EF2BC13856329B95 /* ReminderPromptSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderPromptSheet.swift; sourceTree = "<group>"; };
+		62F99A2570478C5EA73401FF /* AmountKeypad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountKeypad.swift; sourceTree = "<group>"; };
 		63052421D32CB090DE60B06E /* WeekStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekStrip.swift; sourceTree = "<group>"; };
 		645FE3308143F7630243B04F /* MonthlyReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthlyReport.swift; sourceTree = "<group>"; };
 		653D67751FD5682270052B9A /* ConfirmStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmStep.swift; sourceTree = "<group>"; };
@@ -564,6 +566,7 @@
 		B5D052A9E5496B12397193FE /* HabitPage */ = {
 			isa = PBXGroup;
 			children = (
+				62F99A2570478C5EA73401FF /* AmountKeypad.swift */,
 				5BD8834AA8311893F403E573 /* GaugeRing.swift */,
 				7BD0B49D5927D8FED1695B7B /* HabitPageTab.swift */,
 				23CB30C879B99C64D040F84C /* HabitPageView.swift */,
@@ -732,6 +735,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				78425FC5B2E6C9AC9F5E5B52 /* AmountKeypad.swift in Sources */,
 				B5384C6FB4E2C71CB2DC13B1 /* AppConfig.swift in Sources */,
 				2DEA6475C4091E33ED46EE47 /* AppModel.swift in Sources */,
 				FA0DDFA6AE86284BFF38B053 /* AppTab.swift in Sources */,

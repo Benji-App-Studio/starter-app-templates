@@ -20,7 +20,8 @@ struct MacroRing: View {
                         .font(Theme.Typeface.axis)
                         .foregroundStyle(Theme.muted)
                 }
-                .padding(Theme.Spacing.xxs)
+                // Clear of the stroke, so a four-digit value like 2,750 scales down instead of touching it.
+                .padding(Theme.Size.ringStrokeSmall + Theme.Spacing.xxs)
             }
             .frame(width: Theme.Size.ringSmall, height: Theme.Size.ringSmall)
             Text(title)

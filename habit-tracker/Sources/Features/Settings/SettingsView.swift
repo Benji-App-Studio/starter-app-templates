@@ -90,8 +90,8 @@ struct SettingsView: View {
             #endif
         }
         .scrollContentBackground(.hidden)
-        // Room for the floating smiley under the last row.
-        .contentMargins(.bottom, Theme.Size.moodButton + Theme.Spacing.md, for: .scrollContent)
+        // A little room under the last row.
+        .contentMargins(.bottom, Theme.Spacing.xl, for: .scrollContent)
         .background(Theme.background)
         .font(Theme.Typeface.body)
         .tint(Theme.accent)

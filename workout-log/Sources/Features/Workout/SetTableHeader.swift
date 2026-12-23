@@ -7,7 +7,7 @@ struct SetTableHeader: View {
     var body: some View {
         HStack(spacing: Theme.Spacing.xxs) {
             Text("Set").frame(width: Theme.Size.setColumn)
-            Text("Previous").frame(width: Theme.Size.previousColumn)
+            Text("Prev").frame(width: Theme.Size.previousColumn)
             Text(units.rawValue).frame(maxWidth: .infinity)
             Text("Reps").frame(maxWidth: .infinity)
             Image(systemName: "checkmark").frame(width: Theme.Size.checkColumn)
@@ -17,7 +17,7 @@ struct SetTableHeader: View {
         .foregroundStyle(Theme.muted)
         .lineLimit(1)
         .minimumScaleFactor(Theme.Fit.label)
-        .padding(.horizontal, Theme.Spacing.xs)
+        .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.vertical, Theme.Spacing.xs)
         .accessibilityHidden(true)
     }

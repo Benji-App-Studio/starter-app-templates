@@ -16,7 +16,7 @@ struct ExerciseAboutPane: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             HStack(spacing: Theme.Spacing.md) {
-                ExerciseIcon(muscle: info.muscle, size: Theme.Size.exerciseIconLarge)
+                ExerciseIcon(muscle: info.muscle, name: info.name, size: Theme.Size.exerciseIconLarge)
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(info.muscle.rawValue)
                         .font(Theme.Typeface.heading)

@@ -12,7 +12,7 @@ struct CreditsCard: View {
     ]
 
     var body: some View {
-        CardShell(title: "CREDITS", onClose: onClose) {
+        CardShell(title: "CREDITS") {
             VStack(spacing: Theme.Spacing.md) {
                 ForEach(Self.lines, id: \.role) { line in
                     VStack(spacing: Theme.Spacing.xxs) {
@@ -29,7 +29,7 @@ struct CreditsCard: View {
             }
             PetView(skin: Catalog.defaultSkin, pose: .wave, size: Theme.Size.pose * 0.5)
             Button("BACK", action: onClose)
-                .buttonStyle(.ink(.cream, height: Theme.Size.smallButton))
+                .buttonStyle(.compact(.cream, height: Theme.Size.smallButton))
         }
     }
 }

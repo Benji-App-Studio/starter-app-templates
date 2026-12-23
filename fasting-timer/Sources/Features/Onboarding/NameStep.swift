@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The preferred name, up to 30 characters, with a counter inside the field.
+/// The preferred name, up to 30 characters: centred text on an underline, the counter under it.
 struct NameStep: View {
     let title: String
     let subtitle: String?
@@ -14,26 +14,28 @@ struct NameStep: View {
     private var trimmed: String { name.trimmingCharacters(in: .whitespaces) }
 
     var body: some View {
-        StepScaffold(title: title, subtitle: subtitle) {
-            HStack(spacing: Theme.Spacing.xs) {
+        StepScaffold(title: title, subtitle: subtitle, placement: .bottom) {
+            VStack(spacing: Theme.Spacing.xs) {
                 TextField("Your name", text: $name)
                     .font(Theme.Typeface.title2)
+                    .multilineTextAlignment(.center)
                     .textContentType(.givenName)
                     .submitLabel(.continue)
                     .focused($focused)
                     .onSubmit { if !trimmed.isEmpty { onNext() } }
+                    .padding(.vertical, Theme.Spacing.sm)
+                Rectangle()
+                    .fill(focused ? Theme.accent : Theme.hairline)
+                    .frame(height: Theme.Stroke.selected)
+                    .animation(Motion.quick, value: focused)
                 Text("\(name.count)/\(Self.limit)")
                     .font(Theme.Typeface.caption.monospacedDigit())
                     .foregroundStyle(Theme.muted)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
                     .dynamicTypeSize(...Theme.denseTypeLimit)
+                    .accessibilityLabel("\(name.count) of \(Self.limit) characters")
             }
-            .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: Theme.Size.optionHeight)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
-            .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.row)
-                    .strokeBorder(focused ? Theme.accent : Theme.hairline, lineWidth: Theme.Stroke.selected)
-            }
+            .padding(.bottom, Theme.Spacing.md)
         } footer: {
             PrimaryButton(title: "Continue", isEnabled: !trimmed.isEmpty, action: onNext)
         }

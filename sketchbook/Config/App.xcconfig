@@ -1,0 +1,24 @@
+// Make this app yours: edit the values below, then build. This is the only setup file.
+// Links are written without "https://" (an xcconfig reads "//" as a comment); the app adds it.
+
+// Name under the icon on the home screen.
+APP_DISPLAY_NAME = Quire
+// Reverse-domain id you registered in App Store Connect, e.g. com.yourcompany.yourapp.
+APP_BUNDLE_ID = com.benjiapp.quire
+// Version shown in the App Store, and the build number (raise it for every upload).
+APP_VERSION = 1.0.0
+APP_BUILD = 1
+// Your Apple team id (Xcode › Settings › Accounts, or developer.apple.com › Membership). Leave empty to pick in Xcode.
+APP_TEAM_ID =
+// Where "Contact us", "Terms of use" and "Privacy policy" in Settings and on the paywall go.
+SUPPORT_EMAIL = hello@quire.app
+TERMS_URL = quire.app/terms
+PRIVACY_URL = quire.app/privacy
+// Brand accent as hex without "#": buttons, selection, the hero. Light and dark appearance.
+ACCENT_LIGHT = E8A030
+ACCENT_DARK = F2B54A
+
+// RevenueCat public iOS key. Put it in Secrets.xcconfig (git-ignored, copy Secrets.example.xcconfig).
+// With no key the app uses a built-in mock purchase, so everything runs out of the box.
+REVENUECAT_API_KEY =
+#include? "Secrets.xcconfig"

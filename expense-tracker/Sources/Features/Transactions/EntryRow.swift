@@ -58,7 +58,7 @@ struct EntryRow: View {
                 entry.paid.toggle()
                 try? context.save()
             } label: {
-                CheckCircle(isOn: entry.paid, color: Theme.positive)
+                CheckCircle(isOn: entry.paid, color: Theme.ink.opacity(0.7))
                     .frame(width: 32, height: Theme.Size.hit)
             }
             .buttonStyle(PressStyle())
@@ -77,7 +77,9 @@ struct EntryRow: View {
     }
 
     private var subtitle: String {
-        if entry.kind == .transfer { return "Transfer" }
+        if entry.kind == .transfer {
+            return "\(entry.account?.name ?? "No account") → \(entry.toAccount?.name ?? "No account")"
+        }
         var parts: [String] = []
         if !entry.note.isEmpty, let category = entry.category?.name { parts.append(category) }
         parts.append(entry.account?.name ?? "No account")

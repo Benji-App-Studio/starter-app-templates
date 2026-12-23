@@ -9,7 +9,8 @@ struct ShortOfPiesCard: View {
     let onClose: () -> Void
 
     var body: some View {
-        CardShell(title: "NOT ENOUGH PIES", onClose: onClose) {
+        // Without Pro the only button is GET PRO, so the X under the board is the way back.
+        CardShell(title: "NOT ENOUGH PIES", onClose: model.entitled ? nil : onClose) {
             PetView(skin: skin, pose: .idle, size: Theme.Size.skinArt, breathes: false)
             Text("\(skin.name) COSTS \(skin.price?.amount ?? 0) PIES. YOU HAVE \(room.state.pies).")
                 .font(Theme.Typeface.body)
@@ -21,10 +22,10 @@ struct ShortOfPiesCard: View {
                 .multilineTextAlignment(.center)
             if model.entitled {
                 Button("OKAY", action: onClose)
-                    .buttonStyle(.ink(.cream))
+                    .buttonStyle(.compact(.cream))
             } else {
                 Button("GET PRO", action: onPro)
-                    .buttonStyle(.ink(.coral))
+                    .buttonStyle(.compact(.coral))
             }
         }
     }

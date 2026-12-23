@@ -19,6 +19,26 @@ struct OnboardingView: View {
         }
     }
 
+    /// Where each progress segment starts: just after the welcome, then at each chapter opener.
+    private var chapterBounds: [Int] {
+        let starts = OnboardingConfig.chapterStarts.compactMap { id in steps.firstIndex { $0.id == id } }
+        return [1] + starts + [steps.count]
+    }
+
+    private var segments: [Double] {
+        let bounds = chapterBounds
+        return (0..<(bounds.count - 1)).map { chapter in
+            let start = bounds[chapter], end = bounds[chapter + 1]
+            let done = Double(index - start + 1) / Double(max(end - start, 1))
+            return min(max(done, 0), 1)
+        }
+    }
+
+    private var isHero: Bool {
+        if case .hero = step.kind { return true }
+        return false
+    }
+
     private var background: Color {
         if case .hero = step.kind { return Theme.hero }
         return Theme.background
@@ -27,7 +47,7 @@ struct OnboardingView: View {
     var body: some View {
         VStack(spacing: 0) {
             if showsHeader {
-                OnboardingHeader(progress: Double(index) / Double(steps.count - 1), onBack: back)
+                OnboardingHeader(segments: segments, track: isHero ? Theme.surface : Theme.track, onBack: back)
                     .background(background)
                     .zIndex(1)
                     .transition(.opacity)
@@ -40,6 +60,18 @@ struct OnboardingView: View {
         .background(background.ignoresSafeArea())
         .animation(Motion.screen, value: index)
         .sensoryFeedback(.impact(weight: .light), trigger: advances)
+        .onAppear(perform: jumpForDebugging)
+    }
+
+    /// Debug builds only: launch with `-debugStep <step id>` (for example `-debugStep weight`) to
+    /// open onboarding on that step while checking layouts.
+    private func jumpForDebugging() {
+        #if DEBUG
+        if let id = UserDefaults.standard.string(forKey: "debugStep"),
+           let found = steps.firstIndex(where: { $0.id == id }) {
+            index = found
+        }
+        #endif
     }
 
     private func next() {

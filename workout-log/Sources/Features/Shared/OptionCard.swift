@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// One answer: a dark rounded card with an optional leading icon, a label, an optional trailing
-/// hint and, for multi-select, a round check. Selected = mint border, mint label, mint tint.
+/// hint and, for multi-select, a round check. Selected = mint border, mint label, mint tint. The row sits on a thicker bottom edge.
 struct OptionCard: View {
     let title: String
     var detail: String?
@@ -54,15 +54,10 @@ struct OptionCard: View {
                 }
             }
             .padding(.horizontal, Theme.Spacing.md)
-            .padding(.vertical, Theme.Spacing.sm)
-            .frame(maxWidth: .infinity, minHeight: Theme.Size.optionRow)
-            .background(isSelected ? Theme.selectTint : Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
-            .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.card)
-                    .strokeBorder(isSelected ? Theme.select : Theme.hairline,
-                                  lineWidth: isSelected ? Theme.Size.selectBorder : Theme.Line.hairline)
-            }
-            .contentShape(.rect(cornerRadius: Theme.Radius.card))
+            .padding(.vertical, Theme.Spacing.xs)
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.optionRow - Theme.Size.tileLip)
+            .tileBackground(isSelected: isSelected)
+            .contentShape(.rect(cornerRadius: Theme.Radius.button))
             .animation(Motion.quick, value: isSelected)
         }
         .buttonStyle(CardPressStyle())

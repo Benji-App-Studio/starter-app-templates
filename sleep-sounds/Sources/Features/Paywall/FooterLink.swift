@@ -8,8 +8,8 @@ struct FooterLink: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(Theme.Typeface.caption.weight(.medium))
-                .foregroundStyle(Theme.onSkySecondary)
+                .font(Theme.Typeface.caption2)
+                .foregroundStyle(Theme.onSky.opacity(0.5))
                 .contentTransition(.opacity)
                 .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
                 .contentShape(.rect)

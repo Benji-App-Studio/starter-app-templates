@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Five tabs, the same as the reference: Activity, History, Trends, Guides and Account.
+/// Five tabs: Activity, History, Trends, Guides and Account.
 struct MainView: View {
     @Environment(AppModel.self) private var model
 

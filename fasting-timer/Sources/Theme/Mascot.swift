@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Pip, the app's otter, in one of its poses. Art comes from Sume (see the README).
+/// Pip, the app's otter, in one of its poses. Art made for this template (see the README).
 struct Mascot: View {
     let pose: MascotPose
     var size: CGFloat = Theme.Size.stepArt

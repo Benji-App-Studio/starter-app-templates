@@ -31,26 +31,26 @@ struct CravingFlow: View {
     @ViewBuilder private var page: some View {
         switch step {
         case .feeling:
-            FlowPage(title: title, accent: Theme.mint, leading: .close, onLeading: router.close, onContinue: { go(.context) }) {
+            FlowPage(title: title, accent: Theme.mint, buttonTint: Theme.mint, buttonForeground: Theme.onMint, leading: .close, onLeading: router.close, onContinue: { go(.context) }) {
                 StrengthSlider(question: overcame ? "How strong was your craving?" : "How strong is your craving?", value: $strength, tint: Theme.mint)
                 MoodPicker(selection: $mood)
             }
         case .context:
-            FlowPage(title: "What is the context?", accent: Theme.mint, onLeading: back, canContinue: situation != nil, onContinue: { go(.strategy) }) {
-                VStack(spacing: Theme.Spacing.sm) {
+            FlowPage(title: "What is the context?", accent: Theme.mint, buttonTint: Theme.mint, buttonForeground: Theme.onMint, onLeading: back, canContinue: situation != nil, onContinue: { go(.strategy) }) {
+                LazyVStack(spacing: 0) {
                     ForEach(CravingContext.allCases) { item in
-                        AnswerRow(title: item.title, symbol: item.symbol, isSelected: situation == item) { situation = item }
+                        ListChoiceRow(title: item.title, symbol: item.symbol, tint: Theme.mintInk, isSelected: situation == item) { situation = item }
                     }
                 }
                 .sensoryFeedback(.selection, trigger: situation)
             }
         case .strategy:
-            FlowPage(title: overcame ? "What helped?" : "I choose an alternative", accent: Theme.mint, onLeading: back,
+            FlowPage(title: overcame ? "What helped?" : "I choose an alternative", accent: Theme.mint, buttonTint: Theme.mint, buttonForeground: Theme.onMint, onLeading: back,
                      canContinue: strategy != nil, onContinue: { go(.feedback) }) {
                 StrategyGrid(options: overcame ? CravingStrategy.allCases.filter(\.overcomes) : CravingStrategy.allCases, selection: $strategy)
             }
         case .feedback:
-            FlowPage(title: strategy?.overcomes == false ? "Thanks for being honest" : "Awesome!", accent: Theme.mint,
+            FlowPage(title: strategy?.overcomes == false ? "Thanks for being honest" : "Awesome!", accent: Theme.mint, buttonTint: Theme.mint, buttonForeground: Theme.onMint,
                      onLeading: back, buttonTitle: "Done", onContinue: save) {
                 Text(strategy?.feedback ?? "")
                     .font(Theme.Typeface.body)

@@ -1,6 +1,6 @@
 import UserNotifications
 
-/// Shows the end-of-session banner while the app is open too, as the original template did.
+/// Shows the end-of-session banner while the app is open too.
 final class AlertPresenter: NSObject, UNUserNotificationCenterDelegate {
     static let shared = AlertPresenter()
 

@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// "Get a better deal": the person spins twice. The first spin always lands on 10%, the second on the
-/// gift, which unlocks the yearly plan at the offer price. No close button, as in the reference.
+/// gift, which unlocks the yearly plan at the offer price. No close button.
 struct WheelView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
@@ -19,7 +19,7 @@ struct WheelView: View {
             ZStack {
                 Art("offer-ribbon", height: 80)
                 Text("Get a better deal")
-                    .font(Theme.Typeface.headline)
+                    .font(Theme.Typeface.lead.weight(.bold))
                     .foregroundStyle(.white)
                     .offset(y: -4)
             }
@@ -32,11 +32,14 @@ struct WheelView: View {
             Spacer(minLength: 0)
             ZStack(alignment: .top) {
                 DiscountWheel(rotation: rotation)
-                Image(systemName: "mappin")
-                    .font(.system(size: 44, weight: .bold))
-                    .foregroundStyle(Theme.button)
-                    .rotationEffect(.degrees(180))
-                    .offset(y: -18)
+                WheelPointer()
+                    .fill(Theme.button)
+                    .overlay(alignment: .top) {
+                        Circle().fill(.white).frame(width: 9, height: 9).padding(.top, 7)
+                    }
+                    .frame(width: 24, height: 50)
+                    .shadow(color: Theme.ink.opacity(0.2), radius: 3, y: 2)
+                    .offset(y: -22)
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, Theme.Spacing.xl)
@@ -62,13 +65,13 @@ struct WheelView: View {
         .sheet(isPresented: $showsSpinAgain) {
             VStack(spacing: Theme.Spacing.md) {
                 Text("\u{1F929} It's not over yet!")
-                    .font(Theme.Typeface.lead.weight(.bold))
+                    .font(.system(.title2, design: .rounded).weight(.bold))
                     .foregroundStyle(Theme.ink)
                 Text("10% off is already great, but who knows? Your next spin might bring even more luck!")
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.body)
                     .multilineTextAlignment(.center)
-                Button("Spin again") {
+                Button("Spin Again") {
                     showsSpinAgain = false
                     Task {
                         try? await Task.sleep(for: .milliseconds(350))

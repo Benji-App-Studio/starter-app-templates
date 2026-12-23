@@ -1,0 +1,37 @@
+import SwiftUI
+
+/// Paper bits that fall once across the screen on a new best score. With Reduce Motion they are
+/// left out entirely.
+struct ConfettiView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var start = Date.now
+
+    private static let colors: [Color] = SkillCategory.allCases.map(\.color)
+    private static let count = 40
+    private static let duration: Double = 2.4
+
+    var body: some View {
+        if !reduceMotion {
+            TimelineView(.animation) { context in
+                Canvas { canvas, size in
+                    let elapsed = context.date.timeIntervalSince(start)
+                    guard elapsed < Self.duration else { return }
+                    for index in 0..<Self.count {
+                        let seed = Double(index)
+                        let x = (seed * 73).truncatingRemainder(dividingBy: 100) / 100 * size.width
+                        let speed = 0.6 + (seed * 37).truncatingRemainder(dividingBy: 40) / 100
+                        let y = -20 + elapsed * speed * size.height * 0.6
+                        let sway = sin(elapsed * 3 + seed) * 18
+                        let rect = CGRect(x: x + sway, y: y, width: 8, height: 12)
+                        canvas.opacity = max(0, 1 - elapsed / Self.duration)
+                        canvas.fill(Path(roundedRect: rect, cornerRadius: 2),
+                                    with: .color(Self.colors[index % Self.colors.count]))
+                    }
+                }
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .onAppear { start = .now }
+        }
+    }
+}

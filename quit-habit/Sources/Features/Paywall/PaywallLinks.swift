@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Restore purchases · Terms · Privacy.
+/// "Restore purchases" in accent, then the underlined Terms of Service - Privacy Policy.
 struct PaywallLinks: View {
     @Environment(PurchaseStore.self) private var store
     let onRestore: () -> Void
@@ -8,22 +8,34 @@ struct PaywallLinks: View {
     let onPrivacy: () -> Void
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: Theme.Spacing.lg) { links }
-            VStack(spacing: Theme.Spacing.xxs) { links }
+        VStack(spacing: 0) {
+            Button("Restore purchases", action: onRestore)
+                .font(Theme.Typeface.small)
+                .foregroundStyle(Theme.accentInk)
+                .frame(minHeight: Theme.Size.tapTarget)
+                .disabled(store.isWorking)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.Spacing.xs) {
+                    legal("Terms of Service", action: onTerms)
+                    Text("-").accessibilityHidden(true)
+                    legal("Privacy Policy", action: onPrivacy)
+                }
+                VStack(spacing: 0) {
+                    legal("Terms of Service", action: onTerms)
+                    legal("Privacy Policy", action: onPrivacy)
+                }
+            }
+            .font(Theme.Typeface.caption)
+            .foregroundStyle(Theme.secondary)
         }
-        .font(Theme.Typeface.caption)
-        .foregroundStyle(Theme.secondary)
+        .frame(maxWidth: .infinity)
         .buttonStyle(PressStyle())
     }
 
-    @ViewBuilder private var links: some View {
-        Button("Restore purchases", action: onRestore)
-            .frame(minHeight: Theme.Size.tapTarget)
-            .disabled(store.isWorking)
-        Button("Terms", action: onTerms)
-            .frame(minHeight: Theme.Size.tapTarget)
-        Button("Privacy", action: onPrivacy)
-            .frame(minHeight: Theme.Size.tapTarget)
+    private func legal(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).underline()
+        }
+        .frame(minHeight: Theme.Size.tapTarget)
     }
 }

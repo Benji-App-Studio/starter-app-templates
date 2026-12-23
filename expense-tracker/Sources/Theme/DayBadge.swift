@@ -12,7 +12,8 @@ struct DayBadge: View {
                 .scaledToFit()
                 .foregroundStyle(Theme.color(colorIndex).opacity(0.55))
             Text(day, format: .number)
-                .font(.system(.headline, weight: .semibold).monospacedDigit())
+                .font(Theme.Typeface.dayNumber)
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                 .foregroundStyle(Theme.ink)
         }
         .frame(width: Theme.Size.badge, height: Theme.Size.badge)

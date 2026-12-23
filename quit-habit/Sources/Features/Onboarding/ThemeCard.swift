@@ -24,7 +24,9 @@ struct ThemeCard: View {
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel(appearance.title)
+        .accessibilityAddTraits(.isButton)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 

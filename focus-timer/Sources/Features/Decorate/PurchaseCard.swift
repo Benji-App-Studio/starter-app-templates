@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The chosen piece, big, with where it goes and a PURCHASE button showing its price.
+/// The chosen piece, big, where it goes set large under it, and a BUY button showing its price.
 struct PurchaseCard: View {
     @Environment(RoomStore.self) private var room
     let item: DecorItem
@@ -9,14 +9,16 @@ struct PurchaseCard: View {
 
     var body: some View {
         CardShell(title: item.name) {
-            Text(item.slot.title)
-                .font(Theme.Typeface.label)
-                .foregroundStyle(Theme.inkSoft)
             Image(decorative: item.art)
                 .resizable()
                 .scaledToFit()
                 .frame(height: Theme.Size.tileArt * 1.8)
                 .accessibilityHidden(true)
+            Text(item.slot.title)
+                .font(Theme.Typeface.headline)
+                .tracking(Theme.Typeface.tracking)
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
             Text("YOU HAVE \(room.balance(item.price.currency)) \(item.price.currency.name)")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.inkSoft)
@@ -26,10 +28,10 @@ struct PurchaseCard: View {
                     PriceTag(price: item.price, tint: Theme.onColor)
                 }
             }
-            .buttonStyle(.ink(.sage))
+            .buttonStyle(.compact(.sage))
             .accessibilityLabel("Buy for \(item.price.amount) \(item.price.currency.name.lowercased())")
             Button("CANCEL", action: onCancel)
-                .buttonStyle(.ink(.coral, height: Theme.Size.smallButton))
+                .buttonStyle(.compact(.coral, height: Theme.Size.smallButton, minWidth: Theme.Size.pairButton))
         }
     }
 }

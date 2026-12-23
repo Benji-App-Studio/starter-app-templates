@@ -1,33 +1,46 @@
 import SwiftUI
 
-/// Nimbus (and Pip) talking: each line a speech bubble from the character drawn above it.
+/// A chat page over the sky and hills: Nimbus (and Pip) standing on the hill at the bottom, their
+/// lines in speech bubbles above them, a white pill to move on. Large type scrolls.
 struct ChatStep: View {
+    var showsBrand = false
     let lines: [ChatLine]
+    let art: Art
+    var artHeight = Theme.Size.hero
+    var buttonTitle = "Continue"
     let onContinue: () -> Void
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.Spacing.xl) {
-                ForEach(lines) { line in
-                    VStack(spacing: Theme.Spacing.sm) {
-                        Text(line.text)
-                            .font(Theme.Typeface.heading)
-                            .foregroundStyle(Theme.ink)
-                            .multilineTextAlignment(.center)
-                            .padding(Theme.Spacing.lg)
-                            .frame(maxWidth: .infinity)
-                            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.bubble))
-                        line.art.image
-                            .resizable()
-                            .scaledToFit()
-                            .frame(maxWidth: lines.count > 1 ? Theme.Size.hero * 0.7 : Theme.Size.hero, maxHeight: lines.count > 1 ? Theme.Size.hero * 0.7 : Theme.Size.hero)
-                    }
+        ViewThatFits(in: .vertical) {
+            scene
+            ScrollView { scene }
+                .scrollBounceBehavior(.basedOnSize)
+        }
+        .background { SkyBackground(showsHills: true) }
+        .footerButton(buttonTitle, tint: Theme.surface, foreground: Theme.ink, fade: .clear, action: onContinue)
+    }
+
+    private var scene: some View {
+        VStack(spacing: Theme.Spacing.lg) {
+            if showsBrand {
+                BrandHeader()
+            }
+            Spacer(minLength: Theme.Spacing.md)
+            VStack(spacing: Theme.Spacing.section) {
+                ForEach(Array(lines.enumerated()), id: \.element.id) { index, line in
+                    ChatBubble(line: line, isTrailing: lines.count > 1 && index.isMultiple(of: 2))
+                        .padding(.leading, lines.count > 1 && index.isMultiple(of: 2) ? Theme.Spacing.section * 2 : 0)
+                        .padding(.trailing, lines.count > 1 && !index.isMultiple(of: 2) ? Theme.Spacing.section * 2 : 0)
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.lg)
+            art.image
+                .resizable()
+                .scaledToFit()
+                .frame(maxHeight: artHeight)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .accessibilityHidden(true)
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .footerButton("Continue", action: onContinue)
+        .frame(maxWidth: .infinity)
     }
 }

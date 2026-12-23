@@ -11,7 +11,7 @@ struct EatingWindowStep: View {
     @State private var end = Date.now
 
     var body: some View {
-        StepScaffold(title: title) {
+        StepScaffold(title: title, placement: .center) {
             VStack(spacing: Theme.Spacing.md) {
                 windowPicker("I usually start eating at…", selection: $start)
                 windowPicker("And finish my last meal by…", selection: $end)

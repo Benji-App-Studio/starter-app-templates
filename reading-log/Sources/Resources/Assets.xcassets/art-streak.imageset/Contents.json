@@ -1,0 +1,7 @@
+{
+  "images" : [
+    { "filename" : "art-streak@2x.png", "idiom" : "universal", "scale" : "2x" },
+    { "filename" : "art-streak@3x.png", "idiom" : "universal", "scale" : "3x" }
+  ],
+  "info" : { "author" : "xcode", "version" : 1 }
+}

@@ -1,35 +1,39 @@
 import SwiftUI
 
-/// Five circles from strongly disagree to strongly agree: large at the ends, small in the middle.
+/// Five rings from strongly disagree to strongly agree, all one colour: largest at the ends,
+/// smallest in the middle. The chosen ring fills with a check.
 struct LikertRow: View {
     let selected: Int
     let choose: (Int) -> Void
 
-    private let sizes = [Theme.Size.likertLarge, 48, Theme.Size.likertSmall, 48, Theme.Size.likertLarge]
+    private let sizes = [Theme.Size.likertLarge, Theme.Size.likertMid, Theme.Size.likertSmall,
+                         Theme.Size.likertMid, Theme.Size.likertLarge]
 
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {
             HStack(spacing: 0) {
                 ForEach(0..<5, id: \.self) { option in
-                    let color = option < 2 ? Theme.plum : option > 2 ? Theme.accent : Theme.secondary
+                    let isOn = selected == option
                     Button { choose(option) } label: {
                         Circle()
-                            .strokeBorder(color, lineWidth: 2.5)
-                            .background(Circle().fill(selected == option ? color : .clear))
+                            .strokeBorder(Theme.accent, lineWidth: Theme.Size.likertStroke)
+                            .background(Circle().fill(isOn ? Theme.accent : Theme.card))
                             .overlay {
-                                if selected == option {
+                                if isOn {
                                     Image(systemName: "checkmark")
-                                        .font(.system(.callout, weight: .bold))
+                                        .font(.system(.title3, weight: .bold))
                                         .foregroundStyle(Theme.onAccent)
+                                        .transition(.scale.combined(with: .opacity))
                                 }
                             }
                             .frame(width: sizes[option], height: sizes[option])
+                            .scaleEffect(isOn ? 1.06 : 1)
                             .frame(maxWidth: .infinity, minHeight: Theme.Size.likertLarge + 8)
                             .contentShape(.rect)
                     }
                     .buttonStyle(PressStyle())
                     .accessibilityLabel(AnswerStyle.likertLabels[option])
-                    .accessibilityAddTraits(selected == option ? .isSelected : [])
+                    .accessibilityAddTraits(isOn ? .isSelected : [])
                 }
             }
             HStack {
@@ -37,8 +41,8 @@ struct LikertRow: View {
                 Spacer()
                 Text(AnswerStyle.likertLabels[4])
             }
-            .font(Theme.Typeface.caption)
-            .foregroundStyle(Theme.secondary)
+            .font(Theme.Typeface.captionBold)
+            .foregroundStyle(Theme.plum)
         }
         .animation(Motion.quick, value: selected)
     }

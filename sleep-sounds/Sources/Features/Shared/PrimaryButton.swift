@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The one primary action on a screen: a soft lavender capsule. Same height and shape everywhere,
+/// The one primary action on a screen: a white capsule on the night (ink by day). Same height and shape everywhere,
 /// always pinned at the foot of the screen.
 struct PrimaryButton: View {
     let title: String
@@ -12,7 +12,7 @@ struct PrimaryButton: View {
         Button(action: action) {
             ZStack {
                 Text(title)
-                    .font(Theme.Typeface.headline)
+                    .font(Theme.Typeface.headline.weight(.semibold))
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .minimumScaleFactor(0.8)
@@ -20,15 +20,15 @@ struct PrimaryButton: View {
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {
                     ProgressView()
-                        .tint(Theme.onAccent)
+                        .tint(Theme.onPrimary)
                 }
             }
             .padding(.horizontal, Theme.Spacing.lg)
             .frame(maxWidth: .infinity)
             // A fixed height at normal sizes; it only grows when large text needs two lines.
             .frame(minHeight: Theme.Size.primaryButton)
-            .foregroundStyle(Theme.onAccent)
-            .background(Theme.accent, in: .capsule)
+            .foregroundStyle(Theme.onPrimary)
+            .background(Theme.primaryFill, in: .capsule)
             .opacity(isEnabled ? 1 : Theme.disabledOpacity)
         }
         .buttonStyle(PressStyle())

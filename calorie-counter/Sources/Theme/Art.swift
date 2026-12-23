@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A decorative illustration from the asset catalog (all generated for BiteCount on Sume).
+/// A decorative illustration from the asset catalog (all made for BiteCount).
 /// Hidden from VoiceOver; the text next to it carries the meaning.
 struct Art: View {
     let name: String

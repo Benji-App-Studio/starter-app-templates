@@ -12,14 +12,14 @@ struct AmountHeadline: View {
             VStack(spacing: Theme.Spacing.xxs) {
                 Text(title)
                     .font(intake.isComplete ? Theme.Typeface.title : Theme.Typeface.numeralHero)
-                    .foregroundStyle(Theme.accent)
+                    .foregroundStyle(showsRemaining && !intake.isComplete ? Theme.ink : Theme.accent)
                     .monospacedDigit()
                     .contentTransition(.numericText(value: Double(intake.hydrationMl)))
                     .lineLimit(1)
                     .minimumScaleFactor(Theme.Scale.hero)
                 Text(subtitle)
-                    .font(Theme.Typeface.subheadline)
-                    .foregroundStyle(Theme.secondary)
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.quietInk)
                     .contentTransition(.opacity)
             }
             .frame(maxWidth: .infinity)

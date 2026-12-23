@@ -11,7 +11,7 @@ struct NavTitle: View {
     var body: some View {
         Text(text.uppercased())
             .font(Theme.Typeface.nav)
-            .tracking(Theme.tracking)
+            .tracking(Theme.trackingWide)
             .foregroundStyle(Theme.ink)
             .lineLimit(1)
             .minimumScaleFactor(0.7)

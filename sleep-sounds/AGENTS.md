@@ -33,8 +33,7 @@ Do not boot simulators from scripts. The owner runs the app.
 - `Sources/Features/Player/Playback.swift` is what tapping a sound or a mix does on every tab: locked
   items open the paywall, a full mix (10 sounds) says so, anything else plays.
 - `Sources/Data/SoundLibrary.swift` lists the 27 sounds and which are free; each has a loop in
-  `Resources/Sounds/<raw value>.m4a` and an `icon-<raw value>` image. Art comes from Sume, never from
-  an OpenAI image model.
+  `Resources/Sounds/<raw value>.m4a` and an `icon-<raw value>` image.
 - `RootView` decides onboarding → paywall → tour → app. Screens change `AppModel`; they never navigate.
 
 ## Rules
@@ -43,8 +42,7 @@ Do not boot simulators from scripts. The owner runs the app.
   no `Binding(get:set:)` in bodies. One type per file, folders by feature.
 - Types used by SwiftData models or `Shape`s are `nonisolated` (the project is MainActor by default).
 - Motion has no bounce. Use the curves in `Theme/Motion.swift` and respect Reduce Motion.
-- The paywall is soft, as in the reference app: an X closes it, 10 sounds stay free, and locked sounds
-  or mixes bring it back (`AppModel.presentsPaywall`).
+- The paywall is soft: an X closes it, 10 sounds stay free, and locked sounds or mixes bring it back (`AppModel.presentsPaywall`).
 - Onboarding, the paywall, the tour and the Sleep tab are always on the night sky (`NightBackdrop`,
   `Theme.sky*`); the other tabs follow the theme setting.
 - No TODO comments, placeholder text or unused code in finished work.

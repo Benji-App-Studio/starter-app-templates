@@ -7,7 +7,7 @@ struct LibraryRow: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            ExerciseIcon(muscle: exercise.muscle)
+            ExerciseIcon(muscle: exercise.muscle, name: exercise.name)
             VStack(alignment: .leading, spacing: Theme.Spacing.hair) {
                 Text(exercise.name)
                     .font(Theme.Typeface.heading)

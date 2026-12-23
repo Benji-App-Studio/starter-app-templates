@@ -23,7 +23,7 @@ struct BreatheFlow: View {
     @ViewBuilder private var page: some View {
         switch step {
         case .list:
-            FlowPage(title: "I breathe", accent: Theme.mint, leading: .close, onLeading: router.close, buttonTitle: nil) {
+            FlowPage(title: "I breathe", accent: Theme.mint, buttonTint: Theme.mint, buttonForeground: Theme.onMint, leading: .close, onLeading: router.close, buttonTitle: nil) {
                 Text("Two minutes of guided breathing to ride out a craving.")
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.secondary)

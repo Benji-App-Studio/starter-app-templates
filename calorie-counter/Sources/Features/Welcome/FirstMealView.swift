@@ -1,56 +1,79 @@
 import SwiftUI
 
-/// "What did you eat today?": pick a meal to log first, or start with an empty day.
+/// "Start by logging your most recent meal": three outlined rows on the camp scene, Berry peeking
+/// over the first one, and a quiet link for anyone who hasn't eaten yet.
 struct FirstMealView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        ViewThatFits(in: .vertical) {
-            content(fills: true)
-            ScrollView { content(fills: false) }
+        ScrollView {
+            VStack(spacing: Theme.Spacing.lg) {
+                Text("Start by logging your most recent meal")
+                    .font(Theme.Typeface.display)
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, Theme.Spacing.xxl)
+                    .accessibilityAddTraits(.isHeader)
+                VStack(spacing: Theme.Spacing.sm) {
+                    ForEach([Meal.breakfast, .lunch, .dinner]) { meal in
+                        row(meal)
+                            // Behind the row, so the card's edge hides Berry's lower half.
+                            .background(alignment: .topTrailing) {
+                                if meal == .breakfast {
+                                    Art("berry-cheer", height: 80)
+                                        .offset(x: -Theme.Spacing.md, y: -44)
+                                        .breathing()
+                                        .accessibilityHidden(true)
+                                }
+                            }
+                    }
+                }
+                .padding(.top, Theme.Spacing.xxl)
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
         }
-        .background(Theme.paper.ignoresSafeArea())
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 0) {
+                CampScene()
+                    .frame(height: 100)
+                Button("I haven't eaten yet today") { model.funnel = .app }
+                    .font(Theme.Typeface.callout)
+                    .underline()
+                    .foregroundStyle(Theme.muted)
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.target)
+                    .background(Theme.paper)
+            }
+        }
+        .background(LinearGradient(colors: [Theme.skyTint, Theme.blush, Theme.paper],
+                                   startPoint: .top, endPoint: .bottom).ignoresSafeArea())
     }
 
-    private func content(fills: Bool) -> some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-            Text("Let's log your first meal")
-                .font(Theme.Typeface.display)
-                .foregroundStyle(Theme.ink)
-                .padding(.top, Theme.Spacing.xxl)
-            VStack(spacing: Theme.Spacing.sm) {
-                ForEach([Meal.breakfast, .lunch, .dinner]) { meal in
-                    Button {
-                        model.pendingMeal = meal
-                        model.funnel = .app
-                    } label: {
-                        HStack(spacing: Theme.Spacing.md) {
-                            Art("meal-\(meal.rawValue)", height: Theme.Size.mealIcon)
-                                .frame(width: Theme.Size.mealIcon)
-                            Text(meal.label)
-                                .font(Theme.Typeface.bodyBold)
-                                .foregroundStyle(Theme.ink)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.6)
-                            Spacer()
-                            Image(systemName: "plus.circle.fill")
-                                .font(.title2)
-                                .foregroundStyle(Theme.accent)
-                        }
-                        .padding(Theme.Spacing.sm)
-                        .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.card))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Log \(meal.label)")
-                }
+    private func row(_ meal: Meal) -> some View {
+        Button {
+            model.pendingMeal = meal
+            model.funnel = .app
+        } label: {
+            HStack(spacing: Theme.Spacing.sm) {
+                Art("meal-\(meal.rawValue)", height: 36)
+                    .frame(width: 36)
+                Text(meal.label)
+                    .font(Theme.Typeface.bodyBold)
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                Spacer(minLength: Theme.Spacing.xs)
+                Image(systemName: "arrow.right")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Theme.ink)
             }
-            if fills { Spacer() }
-            Art("berry-think", height: 140).breathing()
-                .frame(maxWidth: .infinity, alignment: .trailing)
-            Button("I haven't eaten yet today") { model.funnel = .app }
-                .buttonStyle(.primary)
+            .padding(.horizontal, Theme.Spacing.md)
+            .frame(minHeight: 60)
+            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.field))
+            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.field).strokeBorder(Theme.hairline, lineWidth: 2))
+            .contentShape(.rect(cornerRadius: Theme.Radius.field))
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.bottom, Theme.Spacing.xs)
+        .buttonStyle(PressStyle())
+        .accessibilityLabel("Log \(meal.label)")
     }
 }

@@ -1,8 +1,17 @@
 import SwiftUI
 
 struct CircleRulesCard: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Art beside the text; art above it at accessibility sizes so the text keeps the full width.
+    private var layout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Spacing.md))
+    }
+
     var body: some View {
-        HStack(alignment: .top, spacing: Theme.Spacing.md) {
+        layout {
             Art.circleCampfire.image
                 .resizable()
                 .scaledToFit()

@@ -1,0 +1,255 @@
+[
+ {
+  "id": "bath",
+  "title": "Bath time without the drama",
+  "summary": "Make baths calm and quick.",
+  "kind": "hygiene",
+  "minutes": 4,
+  "pose": "bath",
+  "pages": [
+   {
+    "title": "Get ready first",
+    "text": "Put shampoo, towels and treats within reach before your dog comes in.",
+    "pose": "bath"
+   },
+   {
+    "title": "Warm, not hot",
+    "text": "Use lukewarm water and a non-slip mat. Wet from the neck down and keep water away from ears and eyes.",
+    "pose": "bath"
+   },
+   {
+    "title": "Treats throughout",
+    "text": "A lick mat with soft food stuck to the wall keeps many dogs busy.",
+    "pose": "bath",
+    "tip": "Most dogs only need a bath when they're dirty or smelly."
+   }
+  ]
+ },
+ {
+  "id": "brushing",
+  "title": "Brushing the coat",
+  "summary": "A routine for shiny, tangle-free fur.",
+  "kind": "hygiene",
+  "minutes": 3,
+  "pose": "brushing",
+  "pages": [
+   {
+    "title": "Pick the right brush",
+    "text": "Short coats suit a rubber mitt; long coats need a slicker and a comb. Ask a groomer if unsure.",
+    "pose": "brushing"
+   },
+   {
+    "title": "Short and sweet",
+    "text": "Brush for a minute, reward, and stop while your dog is still happy.",
+    "pose": "brushing"
+   },
+   {
+    "title": "Check as you go",
+    "text": "Brushing is a good time to notice lumps, ticks or sore spots. Ask your vet about anything new.",
+    "pose": "vet"
+   }
+  ]
+ },
+ {
+  "id": "nails",
+  "title": "Nail trims step by step",
+  "summary": "Build up to calm nail trims.",
+  "kind": "hygiene",
+  "minutes": 4,
+  "pose": "paw",
+  "pages": [
+   {
+    "title": "Touch paws first",
+    "text": "Touch a paw, treat. Hold it a second, treat. Build up over days.",
+    "pose": "paw"
+   },
+   {
+    "title": "Meet the clippers",
+    "text": "Show the clippers, treat. Touch them to a nail, treat.",
+    "pose": "paw"
+   },
+   {
+    "title": "One nail at a time",
+    "text": "Trim a tiny tip from one nail, then reward. That's a session.",
+    "pose": "celebrate",
+    "tip": "If you're unsure where to cut, ask your vet or groomer to show you."
+   }
+  ]
+ },
+ {
+  "id": "teeth",
+  "title": "Tooth brushing",
+  "summary": "Get your dog used to a toothbrush.",
+  "kind": "hygiene",
+  "minutes": 3,
+  "pose": "brushing",
+  "pages": [
+   {
+    "title": "Dog toothpaste only",
+    "text": "Human toothpaste isn't for dogs. Use one made for them.",
+    "pose": "brushing"
+   },
+   {
+    "title": "Finger first",
+    "text": "Let your dog lick paste from your finger, then rub it along the gums.",
+    "pose": "brushing"
+   },
+   {
+    "title": "Add the brush",
+    "text": "Brush a few teeth at a time and reward.",
+    "pose": "celebrate"
+   }
+  ]
+ },
+ {
+  "id": "ears",
+  "title": "Ear checks",
+  "summary": "Quick, gentle ear handling.",
+  "kind": "hygiene",
+  "minutes": 2,
+  "pose": "vet",
+  "pages": [
+   {
+    "title": "Look and sniff",
+    "text": "Healthy ears look clean and don't smell strong.",
+    "pose": "vet"
+   },
+   {
+    "title": "Handle gently",
+    "text": "Lift the ear flap, look, treat. Keep it short.",
+    "pose": "paw"
+   },
+   {
+    "title": "When to see the vet",
+    "text": "Redness, a strong smell, head shaking or scratching are worth a vet visit.",
+    "pose": "vet"
+   }
+  ]
+ },
+ {
+  "id": "massage",
+  "title": "Relaxing massage",
+  "summary": "Gentle touch your dog can enjoy.",
+  "kind": "relaxation",
+  "minutes": 3,
+  "pose": "relax",
+  "pages": [
+   {
+    "title": "Calm moment",
+    "text": "Choose a time when your dog is already relaxed, like after a walk.",
+    "pose": "relax"
+   },
+   {
+    "title": "Slow strokes",
+    "text": "Use flat, slow strokes along the back and shoulders. Watch for soft eyes and leaning in.",
+    "pose": "relax"
+   },
+   {
+    "title": "Let your dog decide",
+    "text": "If your dog moves away, stop. Massage should always be optional.",
+    "pose": "sleepy"
+   }
+  ]
+ },
+ {
+  "id": "calmCorner",
+  "title": "A calm corner",
+  "summary": "Set up a place to rest.",
+  "kind": "relaxation",
+  "minutes": 3,
+  "pose": "sleepy",
+  "pages": [
+   {
+    "title": "Quiet and cosy",
+    "text": "A bed away from the busiest spot, with a blanket that smells like home.",
+    "pose": "sleepy"
+   },
+   {
+    "title": "Protect rest",
+    "text": "Teach children and guests that a resting dog is left alone.",
+    "pose": "relax"
+   },
+   {
+    "title": "Soft sound",
+    "text": "Low background sound can mask street noise. Try Sounds in Wellbeing.",
+    "pose": "sleepy"
+   }
+  ]
+ },
+ {
+  "id": "sniffWalks",
+  "title": "Sniff walks",
+  "summary": "Slow walks that help dogs unwind.",
+  "kind": "relaxation",
+  "minutes": 3,
+  "pose": "walk",
+  "pages": [
+   {
+    "title": "Let the nose lead",
+    "text": "Pick a quiet place and let your dog set the pace and sniff freely.",
+    "pose": "walk"
+   },
+   {
+    "title": "Longer leash",
+    "text": "A longer leash gives freedom while staying safe.",
+    "pose": "walk"
+   },
+   {
+    "title": "Calm afterwards",
+    "text": "Many dogs nap well after a sniff walk.",
+    "pose": "sleepy"
+   }
+  ]
+ },
+ {
+  "id": "fireworks",
+  "title": "Loud days",
+  "summary": "Help your dog through fireworks and storms.",
+  "kind": "relaxation",
+  "minutes": 4,
+  "pose": "alone",
+  "pages": [
+   {
+    "title": "Plan ahead",
+    "text": "Walk your dog earlier, close curtains and set up a cosy hiding place.",
+    "pose": "alone"
+   },
+   {
+    "title": "Mask the noise",
+    "text": "Play steady background sound and keep the TV or radio on.",
+    "pose": "sleepy"
+   },
+   {
+    "title": "Comfort is fine",
+    "text": "Comforting a scared dog won't reinforce fear. Stay calm and nearby.",
+    "pose": "relax",
+    "tip": "For strong fear, ask your vet about a plan well before the date."
+   }
+  ]
+ },
+ {
+  "id": "carRides",
+  "title": "Calm car rides",
+  "summary": "Short trips that build up to longer journeys.",
+  "kind": "relaxation",
+  "minutes": 3,
+  "pose": "walk",
+  "pages": [
+   {
+    "title": "Car is fun",
+    "text": "Sit in the parked car together and share treats. Get out before your dog wants to.",
+    "pose": "walk"
+   },
+   {
+    "title": "Tiny trips",
+    "text": "Drive around the block, then to somewhere fun.",
+    "pose": "celebrate"
+   },
+   {
+    "title": "Safe travel",
+    "text": "Use a crate or a crash-tested harness.",
+    "pose": "place"
+   }
+  ]
+ }
+]

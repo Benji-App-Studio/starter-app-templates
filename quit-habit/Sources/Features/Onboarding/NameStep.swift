@@ -14,10 +14,7 @@ struct NameStep: View {
                 .textInputAutocapitalization(.words)
                 .submitLabel(.continue)
                 .focused($focused)
-                .font(Theme.Typeface.title)
-                .foregroundStyle(Theme.ink)
-                .padding(Theme.Spacing.md)
-                .selectionOutline(focused)
+                .entryField(isFocused: focused)
                 .onSubmit(submit)
                 .onChange(of: flow.draft.name) { _, name in
                     if name.count > OnboardingFlow.nameLimit {

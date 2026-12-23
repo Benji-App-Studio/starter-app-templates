@@ -40,7 +40,7 @@ struct SoundsView: View {
             .sensoryFeedback(.selection, trigger: model.soundsFilter)
             .sensoryFeedback(.selection, trigger: favoritesOnly)
         }
-        .background(Theme.background)
+        .background { AppBackdrop() }
     }
 
     @ViewBuilder private var sectionTitles: some View {
@@ -77,7 +77,7 @@ struct SoundsView: View {
                 }
             }
             .scrollIndicators(.hidden)
-            .scrollClipDisabled()
+            .fullBleedRow()
 
             if shownSounds.isEmpty {
                 ContentUnavailableView(

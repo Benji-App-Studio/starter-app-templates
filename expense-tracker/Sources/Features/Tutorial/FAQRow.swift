@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A question that opens to show its answer, ruled with a dashed line.
+/// A question that opens to show its answer, ruled with a hairline.
 struct FAQRow: View {
     let item: TutorialContent.Question
     let isOpen: Bool
@@ -15,12 +15,13 @@ struct FAQRow: View {
                         .foregroundStyle(Theme.ink)
                         .multilineTextAlignment(.leading)
                     Spacer(minLength: Theme.Spacing.xs)
-                    Image(systemName: "plus")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Theme.accent)
-                        .rotationEffect(.degrees(isOpen ? 45 : 0))
+                    Image(systemName: "chevron.down")
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(Theme.accent.opacity(0.7))
+                        .rotationEffect(.degrees(isOpen ? 180 : 0))
                         .accessibilityHidden(true)
                 }
+                .padding(.vertical, Theme.Spacing.sm)
                 .frame(minHeight: Theme.Size.row)
                 .contentShape(.rect)
             }
@@ -34,7 +35,7 @@ struct FAQRow: View {
                     .padding(.bottom, Theme.Spacing.sm)
                     .transition(.opacity)
             }
-            DashedRule()
+            HairlineRule()
         }
     }
 }

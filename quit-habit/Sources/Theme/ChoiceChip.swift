@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A multi-select chip. Tapping toggles it; at a maximum, unselected chips turn disabled.
+/// A multi-select chip: an outlined label that takes a 2 pt accent outline and bold accent text when
+/// chosen. Tapping toggles it; at a maximum, unselected chips turn disabled.
 struct ChoiceChip: View {
     let title: String
     let isSelected: Bool
@@ -9,22 +10,21 @@ struct ChoiceChip: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Theme.Spacing.xs) {
-                if isSelected {
-                    Image(systemName: "checkmark")
-                        .font(.footnote.weight(.bold))
-                        .transition(.opacity)
-                        .accessibilityHidden(true)
+            // The bold width is reserved up front so picking a chip never reflows its neighbours.
+            Text(title)
+                .font(Theme.Typeface.optionSelected)
+                .hidden()
+                .overlay {
+                    Text(title)
+                        .font(isSelected ? Theme.Typeface.optionSelected : Theme.Typeface.option)
+                        .foregroundStyle(isSelected ? Theme.accentInk : Theme.ink)
                 }
-                Text(title)
-                    .font(Theme.Typeface.label)
-                    .multilineTextAlignment(.leading)
-            }
-            .foregroundStyle(isSelected ? Theme.accentInk : Theme.ink)
-            .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: Theme.Size.tapTarget)
-            .selectionOutline(isSelected, radius: Theme.Radius.chip)
-            .contentShape(.rect)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, Theme.Spacing.md)
+                .padding(.vertical, Theme.Spacing.xs)
+                .frame(minHeight: Theme.Size.answerRow)
+                .selectionOutline(isSelected, radius: Theme.Radius.chip)
+                .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
         .disabled(!isEnabled)

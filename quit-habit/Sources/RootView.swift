@@ -16,7 +16,7 @@ struct RootView: View {
             }
         }
         .animation(Motion.reduced(Motion.screen, reduceMotion: reduceMotion), value: model.onboardingDone)
-        .preferredColorScheme(model.appearance.colorScheme)
+        .appColorScheme()
         .tint(Theme.accent)
     }
 }

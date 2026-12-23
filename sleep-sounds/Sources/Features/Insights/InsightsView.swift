@@ -92,7 +92,7 @@ struct InsightsView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.md)
         }
-        .background(Theme.background)
+        .background { AppBackdrop() }
         .sensoryFeedback(.success, trigger: ratedCount)
     }
 
@@ -107,9 +107,15 @@ struct InsightsView: View {
                         .foregroundStyle(Theme.muted)
                     Text(bar.night, format: .dateTime.day())
                         .font(Theme.Typeface.callout.weight(.semibold).monospacedDigit())
-                        .foregroundStyle(bar.isTonight ? Theme.onAccent : Theme.ink)
-                        .frame(width: 36, height: 36)
-                        .background(bar.isTonight ? Theme.accent : (bar.minutes > 0 ? Theme.accent.opacity(0.18) : Theme.veil), in: .circle)
+                        .foregroundStyle(bar.isTonight || bar.minutes > 0 ? Theme.ink : Theme.muted)
+                        .frame(width: 38, height: 38)
+                        .background(bar.minutes > 0 && !bar.isTonight ? Theme.accent.opacity(0.18) : .clear, in: .circle)
+                        // Tonight is ringed, the way a calendar marks today.
+                        .overlay {
+                            if bar.isTonight {
+                                Circle().strokeBorder(Theme.ink, lineWidth: 2)
+                            }
+                        }
                 }
                 .frame(maxWidth: .infinity)
                 .accessibilityElement(children: .ignore)

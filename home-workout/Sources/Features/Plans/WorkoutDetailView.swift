@@ -1,0 +1,212 @@
+import SwiftUI
+
+/// One workout before it starts: its icon and length, Start, three quick settings (partner, rounds,
+/// voice), then every move. Tapping a move opens its form tip.
+struct WorkoutDetailView: View {
+    let workout: Workout
+    @Environment(AppModel.self) private var model
+    @State private var rounds = 1
+    @State private var showsRounds = false
+    @State private var info: Move?
+
+    private var isUnlocked: Bool { workout.isFree || model.entitled }
+
+    var body: some View {
+        let moves = workout.moves(for: model.limitations)
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                heading(moves: moves.count)
+                if isUnlocked {
+                    PrimaryButton(title: "Start workout", systemImage: "play.fill") {
+                        model.launch = Trainer(model: model, sessions: []).launch(workout, rounds: rounds)
+                    }
+                } else {
+                    PrimaryButton(title: "Unlock with Pro", systemImage: "lock.open.fill") { model.requestPro() }
+                }
+                actions
+                Text("Moves")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Theme.ink)
+                    .padding(.top, Theme.Spacing.xs)
+                    .accessibilityAddTraits(.isHeader)
+                VStack(spacing: Theme.Spacing.xs) {
+                    ForEach(moves) { move in
+                        Button { info = move } label: {
+                            MoveRow(move: move, partner: model.partner, timing: model.timing)
+                        }
+                        .buttonStyle(PressStyle())
+                        .accessibilityHint("Shows how to do it")
+                    }
+                }
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.bottom, Theme.Spacing.xl)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .background(Theme.background)
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear { rounds = model.startingRounds }
+        .sheet(isPresented: $showsRounds) {
+            RoundsSheet(rounds: $rounds, moves: moves.count)
+        }
+        .sheet(item: $info) { move in
+            MoveInfoSheet(move: move, partner: model.partner)
+        }
+        .sensoryFeedback(.selection, trigger: rounds)
+    }
+
+    private func heading(moves: Int) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            Image(systemName: workout.symbol)
+                .font(.system(size: 34, weight: .semibold))
+                .foregroundStyle(Theme.accent)
+                .frame(width: 72, height: 72)
+                .background(Theme.accentSoft, in: .circle)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                Text(workout.title)
+                    .font(Theme.Typeface.display)
+                    .foregroundStyle(Theme.ink)
+                    .accessibilityAddTraits(.isHeader)
+                Text("\(moves) moves, about \(model.timing.minutes(moves: moves, rounds: rounds)) min")
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.secondary)
+                    .contentTransition(.numericText())
+                    .animation(Motion.quick, value: rounds)
+            }
+            Text("\(workout.summary).")
+                .font(Theme.Typeface.body)
+                .foregroundStyle(Theme.ink)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// Partner, rounds and voice as three tiles in a row; they stack at large text sizes.
+    private var actions: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Theme.Spacing.sm) { tiles }
+            VStack(spacing: Theme.Spacing.sm) { tiles }
+        }
+    }
+
+    @ViewBuilder private var tiles: some View {
+        @Bindable var model = model
+        Menu {
+            Picker("Partner", selection: $model.partner) {
+                ForEach(Partner.allCases) { Text($0.name).tag($0) }
+            }
+        } label: {
+            tile(symbol: "person.fill", title: model.partner.name, caption: "Partner")
+        }
+        .accessibilityLabel("Partner, \(model.partner.name)")
+        Button { showsRounds = true } label: {
+            tile(symbol: "repeat", title: rounds == 1 ? "1 round" : "\(rounds) rounds", caption: "Rounds")
+        }
+        .accessibilityLabel("Rounds, \(rounds)")
+        Button { model.voiceCues.toggle() } label: {
+            tile(symbol: model.voiceCues ? "speaker.wave.2.fill" : "speaker.slash.fill",
+                 title: model.voiceCues ? "On" : "Off", caption: "Voice")
+        }
+        .accessibilityLabel("Voice cues, \(model.voiceCues ? "on" : "off")")
+    }
+
+    private func tile(symbol: String, title: String, caption: String) -> some View {
+        VStack(spacing: Theme.Spacing.xxs) {
+            Image(systemName: symbol)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(Theme.accent)
+                .frame(height: 28)
+                .contentTransition(.symbolEffect(.replace))
+            Text(title)
+                .font(Theme.Typeface.headline)
+                .foregroundStyle(Theme.ink)
+                .contentTransition(.opacity)
+            Text(caption)
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.secondary)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, Theme.Spacing.md)
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.Radius.card).strokeBorder(Theme.hairline)
+        }
+        .contentShape(.rect(cornerRadius: Theme.Radius.card))
+    }
+}
+
+/// One, two or three rounds with how long each takes. More than one round is part of Pro.
+private struct RoundsSheet: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Binding var rounds: Int
+    let moves: Int
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    Text("Each round runs every move once, with a short break between rounds.")
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    GroupedRows {
+                        ForEach(1...3, id: \.self) { count in
+                            Button { pick(count) } label: {
+                                HStack {
+                                    // Side by side normally; the minutes go under the name at accessibility sizes.
+                                    let layout = typeSize.isAccessibilitySize
+                                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                                        : AnyLayout(HStackLayout())
+                                    layout {
+                                        Text(["One round", "Two rounds", "Three rounds"][count - 1])
+                                            .font(Theme.Typeface.body)
+                                            .foregroundStyle(Theme.ink)
+                                        if !typeSize.isAccessibilitySize { Spacer() }
+                                        Text("\(model.timing.minutes(moves: moves, rounds: count)) min")
+                                            .font(Theme.Typeface.body.monospacedDigit())
+                                            .foregroundStyle(Theme.secondary)
+                                    }
+                                    if typeSize.isAccessibilitySize { Spacer() }
+                                    Group {
+                                        if count > 1 && !model.entitled {
+                                            Image(systemName: "lock.fill").foregroundStyle(Theme.muted)
+                                        } else {
+                                            Image(systemName: "checkmark").foregroundStyle(Theme.accent).opacity(count == rounds ? 1 : 0)
+                                        }
+                                    }
+                                    .font(Theme.Typeface.headline)
+                                    .frame(width: 28)
+                                }
+                                .contentShape(.rect)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(count == rounds ? .isSelected : [])
+                        }
+                    }
+                }
+                .padding(Theme.Spacing.gutter)
+            }
+            .background(Theme.background)
+            .navigationTitle("Rounds")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.medium])
+    }
+
+    private func pick(_ count: Int) {
+        if count > 1 && !model.entitled {
+            dismiss()
+            model.requestPro()
+        } else {
+            rounds = count
+        }
+    }
+}

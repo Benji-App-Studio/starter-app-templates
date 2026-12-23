@@ -12,9 +12,10 @@ struct HeightStep: View {
     private var metric: Bool { model.profile.usesMetric }
 
     var body: some View {
-        StepScaffold(title: title) {
+        StepScaffold(title: title, placement: .center) {
+            UnitToggle(metricTitle: "cm", imperialTitle: "ft / in")
+        } content: {
             VStack(spacing: Theme.Spacing.lg) {
-                UnitToggle(metricTitle: "cm", imperialTitle: "ft / in")
                 Group {
                     if metric {
                         Picker("Height", selection: $centimeters) {
@@ -27,8 +28,7 @@ struct HeightStep: View {
                     }
                 }
                 .pickerStyle(.wheel)
-                .frame(height: Theme.Size.wheel)
-                .card()
+                .frame(height: Theme.Size.pickerWheel)
             }
         } footer: {
             PrimaryButton(title: "Continue", action: onNext)

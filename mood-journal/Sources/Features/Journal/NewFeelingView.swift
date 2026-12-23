@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// "Create new feeling": name it (up to 12 letters), pick its group, add it.
+/// "Create new feeling", pushed from the Feelings list: name it (up to 12 letters), pick its group,
+/// add it, and go back to the list.
 struct NewFeelingView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(FeelingStore.self) private var store
@@ -11,40 +12,43 @@ struct NewFeelingView: View {
     @FocusState private var focused: Bool
 
     var body: some View {
-        NavigationStack {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     Text("1. Name the feeling")
                         .font(Theme.Typeface.headline)
-                    TextField("e.g. cozy", text: $name)
+                    TextField("", text: $name, prompt: Text("cozy").foregroundStyle(Theme.secondary.opacity(0.5)))
                         .focused($focused)
                         .textInputAutocapitalization(.never)
+                        .accessibilityLabel("Feeling name")
                         .padding(Theme.Spacing.md)
+                        .frame(minHeight: Theme.Size.primaryButton)
                         .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.control))
+                        .overlay(alignment: .topTrailing) {
+                            Text("\(name.count)/\(MoodConfig.feelingLimit)")
+                                .font(Theme.Typeface.tiny)
+                                .monospacedDigit()
+                                .foregroundStyle(Theme.plum)
+                                .padding(.horizontal, Theme.Spacing.xs)
+                                .padding(.vertical, Theme.Spacing.xxs)
+                                .background(Theme.plumTint, in: .capsule)
+                                .offset(x: -Theme.Spacing.xs, y: -Theme.Spacing.xs)
+                                .accessibilityLabel("\(name.count) of \(MoodConfig.feelingLimit) letters")
+                        }
                         .onChange(of: name) { _, new in
                             if new.count > MoodConfig.feelingLimit { name = String(new.prefix(MoodConfig.feelingLimit)) }
                             duplicate = false
                         }
-                    HStack {
-                        if duplicate {
-                            Text("That feeling is already on your list.")
-                                .foregroundStyle(Theme.danger)
-                        }
-                        Spacer()
-                        Text("\(name.count)/\(MoodConfig.feelingLimit)")
-                            .monospacedDigit()
-                            .foregroundStyle(Theme.secondary)
+                    if duplicate {
+                        Text("That feeling is already on your list.")
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.danger)
                     }
-                    .font(Theme.Typeface.caption)
                 }
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     Text("2. Select the group")
                         .font(Theme.Typeface.headline)
-                    HStack(spacing: Theme.Spacing.xs) {
-                        ForEach(FeelingStore.Group.allCases) { option in
-                            Chip(title: option.title, isOn: group == option) { group = option }
-                        }
-                    }
+                    SegmentToggle(options: FeelingStore.Group.allCases.map { ($0, $0.title) }, selection: $group)
+                        .frame(maxWidth: Theme.Size.segmentWidth)
                 }
                 Spacer()
                 PrimaryButton(title: "Add feeling", isEnabled: !name.trimmingCharacters(in: .whitespaces).isEmpty, action: add)
@@ -54,14 +58,7 @@ struct NewFeelingView: View {
             .paperBackground()
             .navigationTitle("Create new feeling")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
-            }
             .onAppear { focused = true }
-        }
-        .presentationDetents([.medium, .large])
     }
 
     private func add() {

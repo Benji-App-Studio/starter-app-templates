@@ -1,20 +1,22 @@
 import SwiftUI
 
-/// The row at the top of Today and Fast: stars, the streak flame and total hours fasted.
+/// The row at the top of Today and Fast: stars on the left, the streak flame in the middle and
+/// total hours fasted on the right, flat on the page.
 struct AppHeader: View {
     let achievements: Achievements
     var onTap: () -> Void = {}
 
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: Theme.Spacing.md) {
+            HStack(spacing: 0) {
                 item("star.fill", Theme.star, "\(achievements.stars)", "stars")
+                Spacer(minLength: Theme.Spacing.md)
                 item("flame.fill", Theme.apricot, "\(achievements.streak)", "day streak")
+                Spacer(minLength: Theme.Spacing.md)
                 item("clock.fill", Theme.accent, "\(achievements.totalHours)h", "fasted")
             }
-            .padding(.horizontal, Theme.Spacing.md)
-            .frame(minHeight: Theme.Size.tabHeader)
-            .background(Theme.surface, in: .capsule)
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.tabHeader)
+            .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
         .dynamicTypeSize(...Theme.denseTypeLimit)

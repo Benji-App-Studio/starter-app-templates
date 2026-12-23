@@ -7,10 +7,10 @@ extension View {
         background {
             VStack(spacing: 0) {
                 LinearGradient(colors: [Theme.skyBottom.opacity(0), Theme.skyBottom], startPoint: .top, endPoint: .bottom)
-                    .frame(height: Theme.Spacing.xl)
+                    .frame(height: Theme.Spacing.hero)
                 Theme.skyBottom
             }
-            .padding(.top, -Theme.Spacing.xl)
+            .padding(.top, -Theme.Spacing.hero)
             .ignoresSafeArea(edges: .bottom)
         }
     }

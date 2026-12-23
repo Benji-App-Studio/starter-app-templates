@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// One tracker on Today: symbol, value against its goal and a thin progress line.
+/// One tracker on Today: a progress ring with the symbol inside, the name and the value under it.
+/// Four sit in a row in one card; at accessibility sizes they stack.
 struct TrackerTile: View {
     let title: String
     let symbol: String
@@ -10,38 +11,41 @@ struct TrackerTile: View {
     let progress: Double
     let action: () -> Void
 
-    @ScaledMetric(relativeTo: .caption) private var width: CGFloat = 136
-
     var body: some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                HStack {
-                    Image(systemName: symbol).foregroundStyle(tint)
-                    Text(title).font(Theme.Typeface.caption.weight(.semibold)).foregroundStyle(Theme.muted)
-                        .lineLimit(1)
+            VStack(spacing: Theme.Spacing.xs) {
+                ZStack {
+                    Circle().fill(tint.opacity(0.12))
+                    Circle().stroke(Theme.track, lineWidth: Theme.Size.trackerStroke)
+                    Circle()
+                        .trim(from: 0, to: min(max(progress, 0), 1))
+                        .stroke(tint, style: StrokeStyle(lineWidth: Theme.Size.trackerStroke, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                    Image(systemName: symbol)
+                        .font(.system(size: Theme.Size.trackerGlyph, weight: .semibold))
+                        .foregroundStyle(tint)
                 }
-                Text(value)
-                    .font(Theme.Typeface.title2)
-                    .foregroundStyle(Theme.ink)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .contentTransition(.numericText())
-                Text(goal).font(Theme.Typeface.caption).foregroundStyle(Theme.muted).lineLimit(1)
-                GeometryReader { proxy in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(Theme.track)
-                        Capsule().fill(tint).frame(width: proxy.size.width * min(max(progress, 0), 1))
-                    }
-                }
-                .frame(height: 4)
+                .frame(width: Theme.Size.trackerRing, height: Theme.Size.trackerRing)
                 .animation(Motion.value, value: progress)
+                VStack(spacing: 0) {
+                    Text(title)
+                        .font(Theme.Typeface.caption.weight(.semibold))
+                        .foregroundStyle(Theme.ink)
+                    Text(value)
+                        .font(Theme.Typeface.caption.monospacedDigit())
+                        .foregroundStyle(Theme.muted)
+                        .contentTransition(.numericText())
+                }
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
             }
-            .padding(Theme.Spacing.md)
-            .frame(width: width, alignment: .leading)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, Theme.Spacing.xs)
+            .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(title), \(value) \(goal)")
+        .accessibilityAddTraits(.isButton)
     }
 }

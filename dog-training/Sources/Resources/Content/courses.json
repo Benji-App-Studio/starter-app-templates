@@ -1,0 +1,984 @@
+[
+ {
+  "id": "welcome",
+  "title": "Welcome to Goodpup",
+  "summary": "How training works here, and the two tools you'll use every day: treats and the clicker.",
+  "kind": "basics",
+  "pose": "welcome",
+  "isFree": true,
+  "lessons": [
+   {
+    "id": "welcome-how",
+    "title": "How Goodpup works",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Small steps, every day",
+      "text": "Your plan is a path of short lessons and command sessions. Each one takes a few minutes. Do your daily goal, then go play.",
+      "pose": "welcome"
+     },
+     {
+      "title": "Built from your answers",
+      "text": "Commands your dog already knows start as mastered. The behaviour you want help with moves up the path, so the most useful lessons come first.",
+      "pose": "reading"
+     },
+     {
+      "title": "Training is a conversation",
+      "text": "Your dog repeats what earns something good. Our job is to make the right choice easy and worth it, and to skip punishment entirely.",
+      "pose": "sit",
+      "tip": "End every session while your dog still wants more."
+     }
+    ]
+   },
+   {
+    "id": "welcome-rewards",
+    "title": "Rewards that work",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Find your dog's currency",
+      "text": "Soft, pea-sized treats work best: they are fast to eat and easy to carry. Some dogs work harder for a toy or a game of tug. Try a few and watch the tail.",
+      "pose": "fetch"
+     },
+     {
+      "title": "Timing beats size",
+      "text": "A reward lands best within a second or two of the behaviour. A tiny treat right away teaches more than a big one late.",
+      "pose": "paw"
+     },
+     {
+      "title": "Pay well at first",
+      "text": "New skills earn a treat every time. Once your dog gets it right most of the time, reward every second or third try and add praise and play.",
+      "pose": "celebrate",
+      "tip": "Count treats into the day's food so meals stay balanced."
+     }
+    ]
+   },
+   {
+    "id": "welcome-clicker",
+    "title": "Meet the clicker",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "A sound that means yes",
+      "text": "The clicker marks the exact moment your dog did the right thing. Click, then treat. Soon the click itself tells your dog: that, do that again.",
+      "pose": "clicker"
+     },
+     {
+      "title": "Charge it up",
+      "text": "Sit with ten treats. Click, give a treat. Repeat ten times without asking for anything. Watch your dog's ears perk at the click: it's charged.",
+      "pose": "clicker",
+      "tip": "Open the Clicker from the top of My plan or Explore."
+     },
+     {
+      "title": "One click, one treat",
+      "text": "Every click is followed by a treat, even if you clicked by accident. That promise is what keeps the sound meaningful.",
+      "pose": "sit"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "essentials",
+  "title": "New dog essentials",
+  "summary": "A shopping checklist and a calm first week for a puppy or a newly adopted dog.",
+  "kind": "basics",
+  "pose": "shelter",
+  "isFree": true,
+  "lessons": [
+   {
+    "id": "essentials-checklist",
+    "title": "Everything you need for your new dog",
+    "minutes": 4,
+    "pages": [
+     {
+      "title": "Before day one",
+      "text": "Get the basics ready before your dog comes home, so the first days are about getting to know each other. Tick things off as you go.",
+      "pose": "shelter"
+     }
+    ],
+    "checklist": [
+     "Food and water bowls",
+     "The food your dog already eats",
+     "Collar or harness with an ID tag",
+     "A 1.8 m (6 ft) leash",
+     "A bed or crate with a soft blanket",
+     "Chew toys in two or three textures",
+     "Soft training treats",
+     "A treat pouch",
+     "Poop bags",
+     "A brush that suits the coat",
+     "Dog shampoo",
+     "An enzyme cleaner for accidents",
+     "Your vet's phone number saved"
+    ]
+   },
+   {
+    "id": "essentials-first-week",
+    "title": "The first week at home",
+    "minutes": 4,
+    "pages": [
+     {
+      "title": "Keep it quiet",
+      "text": "A new home is a lot to take in. Keep visitors few, walks short and routines the same. Let your dog explore one room at a time.",
+      "pose": "relax"
+     },
+     {
+      "title": "Routine is comfort",
+      "text": "Meals, walks, naps and bedtime at the same times help your dog learn what comes next. Predictability builds confidence fast.",
+      "pose": "sleepy"
+     },
+     {
+      "title": "Give space to come to you",
+      "text": "Sit on the floor and let your dog approach. Reward any curious look with a calm word or a treat. Trust grows from choices your dog makes.",
+      "pose": "come",
+      "tip": "Shelter dogs may need a few weeks to show their real personality."
+     }
+    ]
+   },
+   {
+    "id": "essentials-safe-home",
+    "title": "Dog-proof your home",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Look from dog height",
+      "text": "Get down low and scan for cables, shoes, bins and anything small enough to swallow. Move it up or out of reach.",
+      "pose": "chewing"
+     },
+     {
+      "title": "Safe zones",
+      "text": "A crate, a playpen or a baby gate gives your dog a calm place to rest and keeps mistakes from happening while you can't watch.",
+      "pose": "place"
+     },
+     {
+      "title": "Plants and foods",
+      "text": "Some plants and foods are unsafe for dogs. Check anything new with your vet and keep human snacks out of reach.",
+      "pose": "vet"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "barking",
+  "title": "Quiet please",
+  "summary": "Understand why your dog barks and teach calm alternatives.",
+  "kind": "troubleshooting",
+  "pose": "barking",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "barking-why",
+    "title": "Why dogs bark",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Barking is talking",
+      "text": "Dogs bark to alert, to ask for something, out of boredom, or because they're worried. The fix depends on the reason, so start by watching.",
+      "pose": "barking"
+     },
+     {
+      "title": "Keep a bark diary",
+      "text": "For a few days note when barking happens, what came just before, and what happened next. Patterns show up quickly.",
+      "pose": "reading"
+     },
+     {
+      "title": "Avoid paying for barks",
+      "text": "If barking at you gets attention, a treat or a door opened, it works, so it will continue. Wait for a quiet second, then respond.",
+      "pose": "sit",
+      "tip": "Even a short pause counts at first. Build from there."
+     }
+    ]
+   },
+   {
+    "id": "barking-quiet",
+    "title": "Teach a quiet cue",
+    "minutes": 4,
+    "pages": [
+     {
+      "title": "Mark the silence",
+      "text": "When your dog barks at something, wait for a pause. The instant it's quiet, click and treat. Repeat many times.",
+      "pose": "clicker"
+     },
+     {
+      "title": "Add the word",
+      "text": "Once your dog pauses quickly, say \"Quiet\" just before the pause you expect, then click and treat the silence.",
+      "pose": "sit"
+     },
+     {
+      "title": "Stretch the quiet",
+      "text": "Ask for two seconds of quiet, then five, then ten before the click. Short, successful steps are faster than long failures.",
+      "pose": "relax"
+     }
+    ]
+   },
+   {
+    "id": "barking-window",
+    "title": "Window and doorbell barking",
+    "minutes": 4,
+    "pages": [
+     {
+      "title": "Manage the view",
+      "text": "Frosted film on low windows or a closed curtain removes a lot of triggers while you train.",
+      "pose": "place"
+     },
+     {
+      "title": "Doorbell to mat",
+      "text": "Ring the bell yourself, toss a treat onto your dog's mat, and repeat until the bell sends your dog to the mat by itself.",
+      "pose": "place",
+      "tip": "Practise with a friend before real visitors."
+     },
+     {
+      "title": "Thank and redirect",
+      "text": "When your dog alerts, say \"Thank you\", call them to you and reward. You heard the warning; now there's a job to do.",
+      "pose": "come"
+     }
+    ]
+   }
+  ],
+  "issue": "barking"
+ },
+ {
+  "id": "leash",
+  "title": "Loose-leash walking",
+  "summary": "Walk together without pulling, one calm step at a time.",
+  "kind": "troubleshooting",
+  "pose": "pulling",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "leash-why",
+    "title": "Why dogs pull",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "The world is exciting",
+      "text": "Dogs walk faster than we do and everything smells interesting. Pulling often works, because we follow. We'll change what pays.",
+      "pose": "pulling"
+     },
+     {
+      "title": "The right gear",
+      "text": "A well-fitted harness with a front clip helps. Avoid tools that cause pain; they make walks stressful and can make pulling worse.",
+      "pose": "walk"
+     },
+     {
+      "title": "Rewards live by your leg",
+      "text": "Treats delivered right next to your leg make that spot the best place to be.",
+      "pose": "sit",
+      "tip": "Use your dog's walk food as treats on training walks."
+     }
+    ]
+   },
+   {
+    "id": "leash-indoors",
+    "title": "Start inside",
+    "minutes": 4,
+    "pages": [
+     {
+      "title": "No distractions first",
+      "text": "Clip the leash on at home. Take a step. If your dog stays near your leg, click and treat beside you.",
+      "pose": "walk"
+     },
+     {
+      "title": "Add steps",
+      "text": "Two steps, then three, then a whole room. Reward often for staying close with a slack leash.",
+      "pose": "walk"
+     },
+     {
+      "title": "Change direction",
+      "text": "Turn around cheerfully and reward your dog for following. Turns keep your dog watching you.",
+      "pose": "come"
+     }
+    ]
+   },
+   {
+    "id": "leash-outside",
+    "title": "Take it outside",
+    "minutes": 4,
+    "pages": [
+     {
+      "title": "Be a tree",
+      "text": "When the leash goes tight, stop. Wait. The moment it slackens, click, treat and walk on. Pulling stops the walk; slack moves it.",
+      "pose": "stay"
+     },
+     {
+      "title": "Sniff breaks",
+      "text": "Say \"Go sniff\" and let your dog explore on a loose leash as a reward. Sniffing is a big part of a good walk.",
+      "pose": "walk",
+      "tip": "Short calm walks teach more than long frustrating ones."
+     },
+     {
+      "title": "Build distance slowly",
+      "text": "Start in quiet streets at quiet times. Add busier places only once your dog walks nicely in easy ones.",
+      "pose": "walk"
+     }
+    ]
+   }
+  ],
+  "issue": "pulling"
+ },
+ {
+  "id": "alone",
+  "title": "Calm alone time",
+  "summary": "Help your dog feel safe and relaxed when left alone.",
+  "kind": "troubleshooting",
+  "pose": "alone",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "alone-signs",
+    "title": "Signs of worry",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "What to look for",
+      "text": "Barking or howling after you leave, scratching at doors, accidents or pacing can all mean your dog finds being alone hard.",
+      "pose": "alone"
+     },
+     {
+      "title": "Film a short absence",
+      "text": "Record your dog for ten minutes after you leave. You'll see what really happens and when the worry starts.",
+      "pose": "phone"
+     },
+     {
+      "title": "When to get help",
+      "text": "If your dog panics, hurts themselves or the problem is severe, talk to your vet or a qualified behaviour professional.",
+      "pose": "vet"
+     }
+    ]
+   },
+   {
+    "id": "alone-steps",
+    "title": "Tiny absences",
+    "minutes": 5,
+    "pages": [
+     {
+      "title": "Start below the worry",
+      "text": "Step out of the room for a few seconds and come back calmly before your dog reacts. Success means a relaxed dog.",
+      "pose": "stay"
+     },
+     {
+      "title": "Grow it slowly",
+      "text": "Add seconds, then minutes. Mix short and longer absences so leaving isn't always a big deal.",
+      "pose": "relax",
+      "tip": "If your dog gets worried, go back to an easier step."
+     },
+     {
+      "title": "Boring departures",
+      "text": "Keys, shoes and coats can become triggers. Pick them up often without leaving, so they lose their meaning.",
+      "pose": "sit"
+     }
+    ]
+   },
+   {
+    "id": "alone-comfort",
+    "title": "A good place to wait",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "A cosy spot",
+      "text": "A bed in a quiet corner, a worn T-shirt of yours and soft background sound can help.",
+      "pose": "sleepy"
+     },
+     {
+      "title": "Something to do",
+      "text": "A food puzzle or a long-lasting chew given as you leave turns departures into something good.",
+      "pose": "chewing"
+     },
+     {
+      "title": "Meet needs first",
+      "text": "A walk and a sniff before you leave helps your dog rest while you're away.",
+      "pose": "walk"
+     }
+    ]
+   }
+  ],
+  "issue": "alone"
+ },
+ {
+  "id": "potty",
+  "title": "Potty training",
+  "summary": "A routine that makes outside the obvious place to go.",
+  "kind": "troubleshooting",
+  "pose": "potty",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "potty-routine",
+    "title": "Set a routine",
+    "minutes": 4,
+    "pages": [
+     {
+      "title": "Go out often",
+      "text": "Take your dog out after waking, after meals, after play and every couple of hours for puppies. Go to the same spot each time.",
+      "pose": "potty"
+     },
+     {
+      "title": "Reward outside",
+      "text": "The moment your dog finishes, praise and treat right there. Outside becomes the place that pays.",
+      "pose": "celebrate"
+     },
+     {
+      "title": "Watch for signs",
+      "text": "Sniffing, circling or heading to a corner means: outside now. Calmly lead your dog out.",
+      "pose": "sit",
+      "tip": "A bell by the door can become your dog's way to ask."
+     }
+    ]
+   },
+   {
+    "id": "potty-accidents",
+    "title": "When accidents happen",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Never scold",
+      "text": "Punishment teaches your dog to hide when they go, not to go outside. Calmly take them out and clean up.",
+      "pose": "relax"
+     },
+     {
+      "title": "Clean properly",
+      "text": "Use an enzyme cleaner. Ordinary cleaners leave a smell your dog can still find and may go back to.",
+      "pose": "bath"
+     },
+     {
+      "title": "Supervise or confine",
+      "text": "When you can't watch, a crate or a small pen helps prevent accidents while the habit forms.",
+      "pose": "place"
+     }
+    ]
+   },
+   {
+    "id": "potty-night",
+    "title": "Through the night",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Last trip late",
+      "text": "Take your dog out just before bed and keep the evening drink earlier.",
+      "pose": "sleepy"
+     },
+     {
+      "title": "Boring night trips",
+      "text": "Young puppies may need one trip in the night. Keep it quiet and dim, then straight back to bed.",
+      "pose": "sleepy"
+     },
+     {
+      "title": "Fewer trips over time",
+      "text": "As your puppy grows, they can wait longer. Extend the time gradually.",
+      "pose": "celebrate"
+     }
+    ]
+   }
+  ],
+  "issue": "potty"
+ },
+ {
+  "id": "chewing",
+  "title": "Chew the right things",
+  "summary": "Give chewing a better outlet and protect your things.",
+  "kind": "troubleshooting",
+  "pose": "chewing",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "chewing-need",
+    "title": "Why dogs chew",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "A real need",
+      "text": "Chewing calms dogs, relieves teething and passes the time. The goal is redirecting it, not stopping it.",
+      "pose": "chewing"
+     },
+     {
+      "title": "Offer variety",
+      "text": "Rubber, rope and edible chews in different textures keep things interesting. Rotate them so they stay new.",
+      "pose": "fetch"
+     },
+     {
+      "title": "Size and safety",
+      "text": "Pick chews larger than your dog's mouth and supervise new ones.",
+      "pose": "vet"
+     }
+    ]
+   },
+   {
+    "id": "chewing-swap",
+    "title": "Trade, don't chase",
+    "minutes": 4,
+    "pages": [
+     {
+      "title": "Make a swap",
+      "text": "If your dog has something they shouldn't, offer a treat or a better toy. When they drop it, reward and pick it up calmly.",
+      "pose": "fetch"
+     },
+     {
+      "title": "Don't make it a game",
+      "text": "Chasing a dog with a stolen sock teaches that socks start fun games.",
+      "pose": "spin",
+      "tip": "Teach Drop it in Commands for a smooth swap."
+     },
+     {
+      "title": "Set up for success",
+      "text": "Keep tempting things away and chew toys within reach, especially when your dog is bored or tired.",
+      "pose": "place"
+     }
+    ]
+   }
+  ],
+  "issue": "chewing"
+ },
+ {
+  "id": "nipping",
+  "title": "Gentle mouth",
+  "summary": "Teach puppies and mouthy dogs that people are not chew toys.",
+  "kind": "troubleshooting",
+  "pose": "nipping",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "nipping-why",
+    "title": "Why puppies nip",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Mouths explore",
+      "text": "Puppies explore with their mouths and play with teeth. They need to learn how soft human skin is.",
+      "pose": "nipping"
+     },
+     {
+      "title": "Tired puppies nip more",
+      "text": "Overtired puppies get bitey. Lots of nipping can mean it's nap time.",
+      "pose": "sleepy",
+      "tip": "Most young puppies need many hours of sleep a day."
+     },
+     {
+      "title": "Rough play winds them up",
+      "text": "Hands-on wrestling encourages grabbing. Play with toys instead.",
+      "pose": "fetch"
+     }
+    ]
+   },
+   {
+    "id": "nipping-redirect",
+    "title": "Redirect to toys",
+    "minutes": 4,
+    "pages": [
+     {
+      "title": "Toy in hand",
+      "text": "Keep a tug toy or soft toy handy. When teeth come out, offer the toy and play with that.",
+      "pose": "fetch"
+     },
+     {
+      "title": "Pause the fun",
+      "text": "If teeth touch skin, calmly stop play for a few seconds. Gentle play continues; nips end it.",
+      "pose": "stay"
+     },
+     {
+      "title": "Reward calm",
+      "text": "Notice and reward moments when your puppy is calm around hands.",
+      "pose": "relax"
+     }
+    ]
+   },
+   {
+    "id": "nipping-settle",
+    "title": "Teach a settle",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Calm on cue",
+      "text": "Sit with your puppy on a mat. Reward lying down, relaxing, slow breathing.",
+      "pose": "relax"
+     },
+     {
+      "title": "Build the habit",
+      "text": "Practise settles after play so your puppy learns to switch off.",
+      "pose": "down"
+     },
+     {
+      "title": "Ask for help",
+      "text": "If biting is hard, frequent or comes with stiff body language, talk to a qualified professional.",
+      "pose": "vet"
+     }
+    ]
+   }
+  ],
+  "issue": "nipping"
+ },
+ {
+  "id": "jumping",
+  "title": "Four paws on the floor",
+  "summary": "Greet people calmly instead of jumping up.",
+  "kind": "troubleshooting",
+  "pose": "highFive",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "jumping-greet",
+    "title": "Calm greetings",
+    "minutes": 4,
+    "pages": [
+     {
+      "title": "Jumping is a hello",
+      "text": "Dogs jump to get close to faces. Attention, even pushing away, keeps it working.",
+      "pose": "highFive"
+     },
+     {
+      "title": "Reward four paws",
+      "text": "When you come home, wait for four paws on the floor, then greet and treat low.",
+      "pose": "sit"
+     },
+     {
+      "title": "Ask for a sit",
+      "text": "Once Sit is strong, ask for it at greetings. Sitting and jumping can't happen together.",
+      "pose": "sit",
+      "tip": "Toss treats on the floor so your dog's nose stays low."
+     }
+    ]
+   },
+   {
+    "id": "jumping-guests",
+    "title": "With visitors",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Practise with a friend",
+      "text": "Have a friend come in calmly and only greet once paws are down.",
+      "pose": "come"
+     },
+     {
+      "title": "Leash or gate",
+      "text": "Keep the leash on or use a gate at first so jumping can't happen while you teach.",
+      "pose": "place"
+     },
+     {
+      "title": "Go to the mat",
+      "text": "Teach Place and send your dog to the mat when the doorbell rings.",
+      "pose": "place"
+     }
+    ]
+   }
+  ],
+  "issue": "jumping"
+ },
+ {
+  "id": "recall",
+  "title": "Coming when called",
+  "summary": "Build a recall your dog loves to answer.",
+  "kind": "troubleshooting",
+  "pose": "come",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "recall-basics",
+    "title": "Make coming worth it",
+    "minutes": 4,
+    "pages": [
+     {
+      "title": "Best reward in the world",
+      "text": "Coming to you should always pay big: a special treat, a game, a party.",
+      "pose": "come"
+     },
+     {
+      "title": "Never call for bad news",
+      "text": "Don't call your dog to end fun or do something unpleasant. Go and get them instead.",
+      "pose": "sit"
+     },
+     {
+      "title": "Start close",
+      "text": "Call from a few steps away indoors. Reward and let them go back to what they were doing.",
+      "pose": "come",
+      "tip": "Use a long line outdoors until recall is reliable."
+     }
+    ]
+   },
+   {
+    "id": "recall-games",
+    "title": "Recall games",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Ping-pong",
+      "text": "Two people call the dog back and forth across a room, rewarding each time.",
+      "pose": "spin"
+     },
+     {
+      "title": "Hide and seek",
+      "text": "Hide, call once, and celebrate when your dog finds you.",
+      "pose": "celebrate"
+     },
+     {
+      "title": "Add distractions",
+      "text": "Practise near toys, then outside, then around other dogs, only as your dog succeeds.",
+      "pose": "walk"
+     }
+    ]
+   }
+  ],
+  "issue": "recall"
+ },
+ {
+  "id": "social",
+  "title": "Friendly and confident",
+  "summary": "Gentle, positive meetings with the world.",
+  "kind": "program",
+  "pose": "celebrate",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "social-why",
+    "title": "What socialisation means",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Good experiences",
+      "text": "Socialisation is calm, positive experiences with people, places, sounds and surfaces, not forced meetings.",
+      "pose": "celebrate"
+     },
+     {
+      "title": "Watch body language",
+      "text": "Loose body, soft eyes and a wiggly tail mean fine. Tucked tail, lip licking or turning away mean too much.",
+      "pose": "sit"
+     },
+     {
+      "title": "Let your dog choose",
+      "text": "Let your dog watch from a distance and approach when ready. Reward curiosity.",
+      "pose": "come"
+     }
+    ]
+   },
+   {
+    "id": "social-list",
+    "title": "A gentle checklist",
+    "minutes": 4,
+    "pages": [
+     {
+      "title": "People",
+      "text": "Hats, beards, children at a distance, people with umbrellas. Pair each with treats.",
+      "pose": "welcome"
+     },
+     {
+      "title": "Places and sounds",
+      "text": "Car rides, shop doorways, traffic at a distance, the vacuum. Keep each short and happy.",
+      "pose": "walk"
+     },
+     {
+      "title": "Handling",
+      "text": "Touch paws, ears and mouth gently and reward. Vet visits and grooming get easier.",
+      "pose": "brushing",
+      "tip": "Stop before your dog gets uneasy and try an easier step next time."
+     }
+    ]
+   },
+   {
+    "id": "social-dogs",
+    "title": "Meeting other dogs",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Quality over quantity",
+      "text": "A few calm, friendly dogs teach more than a crowded park.",
+      "pose": "walk"
+     },
+     {
+      "title": "Short hellos",
+      "text": "Let dogs sniff for three seconds, then call your dog away and reward.",
+      "pose": "come"
+     },
+     {
+      "title": "It's fine to skip",
+      "text": "Not every dog needs to meet every dog. Watching calmly is a skill too.",
+      "pose": "relax"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "settle",
+  "title": "Settle and relax",
+  "summary": "Teach your dog to switch off at home and in new places.",
+  "kind": "program",
+  "pose": "relax",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "settle-mat",
+    "title": "The relaxation mat",
+    "minutes": 4,
+    "pages": [
+     {
+      "title": "Choose a mat",
+      "text": "A small rug or towel becomes your dog's calm spot. Bring it anywhere.",
+      "pose": "place"
+     },
+     {
+      "title": "Reward calm",
+      "text": "Reward your dog for lying on the mat, then for sighing, resting their head and staying relaxed.",
+      "pose": "relax"
+     },
+     {
+      "title": "Add time",
+      "text": "Slowly wait longer between treats while your dog stays settled.",
+      "pose": "sleepy",
+      "tip": "Practise when your dog is already a bit tired."
+     }
+    ]
+   },
+   {
+    "id": "settle-daily",
+    "title": "Calm every day",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Sniffing calms",
+      "text": "Sniffy walks and food puzzles help dogs relax more than fast games.",
+      "pose": "walk"
+     },
+     {
+      "title": "Quiet time",
+      "text": "Build rest into the day, with a quiet room and soft sounds. Wellbeing has sounds you can play.",
+      "pose": "sleepy"
+     },
+     {
+      "title": "Massage",
+      "text": "Slow strokes along the back can help some dogs relax. Follow your dog's lead.",
+      "pose": "relax"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "findIt",
+  "title": "Find it",
+  "summary": "A nose game that tires your dog out in minutes.",
+  "kind": "game",
+  "pose": "reading",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "findit-play",
+    "title": "How to play",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Start easy",
+      "text": "Say \"Find it\" and drop a treat by your feet. Repeat a few times.",
+      "pose": "reading"
+     },
+     {
+      "title": "Make it harder",
+      "text": "Toss treats further, then hide them behind furniture while your dog waits.",
+      "pose": "stay"
+     },
+     {
+      "title": "Celebrate the find",
+      "text": "Cheer when your dog finds each treat. Ten minutes of sniffing is great exercise.",
+      "pose": "celebrate"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cupGame",
+  "title": "Cup game",
+  "summary": "Which cup hides the treat? Great for focus.",
+  "kind": "game",
+  "pose": "touch",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "cup-play",
+    "title": "How to play",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "One cup",
+      "text": "Put a treat under a cup while your dog watches. When they nose or paw the cup, lift it.",
+      "pose": "touch"
+     },
+     {
+      "title": "Two cups",
+      "text": "Hide the treat under one of two cups. Reward when your dog chooses right; lift the other if they're wrong and try again.",
+      "pose": "touch"
+     },
+     {
+      "title": "Shuffle",
+      "text": "Slowly slide the cups around before letting your dog choose.",
+      "pose": "spin"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tug",
+  "title": "Tug with rules",
+  "summary": "A fun game that builds self-control.",
+  "kind": "game",
+  "pose": "fetch",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "tug-play",
+    "title": "How to play",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Invite and play",
+      "text": "Offer a long tug toy and say \"Take it\". Play for a few seconds.",
+      "pose": "fetch"
+     },
+     {
+      "title": "Drop it",
+      "text": "Hold the toy still and say \"Drop it\". When your dog lets go, reward and start again.",
+      "pose": "fetch"
+     },
+     {
+      "title": "Teeth end the game",
+      "text": "If teeth touch skin, pause the game for a moment.",
+      "pose": "stay",
+      "tip": "Let your dog win sometimes; it keeps the game fun."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hideSeek",
+  "title": "Hide and seek",
+  "summary": "A recall game for the whole family.",
+  "kind": "game",
+  "pose": "come",
+  "isFree": false,
+  "lessons": [
+   {
+    "id": "hide-play",
+    "title": "How to play",
+    "minutes": 3,
+    "pages": [
+     {
+      "title": "Easy hides",
+      "text": "While a helper holds your dog, hide in plain sight and call once.",
+      "pose": "come"
+     },
+     {
+      "title": "Celebrate",
+      "text": "When your dog finds you, have a party with treats and praise.",
+      "pose": "celebrate"
+     },
+     {
+      "title": "Harder hides",
+      "text": "Hide behind doors and in other rooms as your dog gets the idea.",
+      "pose": "stay"
+     }
+    ]
+   }
+  ]
+ }
+]

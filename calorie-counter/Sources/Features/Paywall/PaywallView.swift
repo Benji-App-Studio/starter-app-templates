@@ -46,9 +46,9 @@ struct PaywallView: View {
                         }
                     }
                     Button("View all plans") { showsAllPlans = true }
-                        .font(Theme.Typeface.callout.weight(.semibold))
+                        .font(Theme.Typeface.callout)
                         .underline()
-                        .foregroundStyle(Theme.ink)
+                        .foregroundStyle(Theme.muted)
                         .frame(minHeight: Theme.Size.target)
                         .disabled(store.plans.isEmpty)
                     PaywallLinks(notice: $notice)
@@ -65,9 +65,7 @@ struct PaywallView: View {
                 Text(onClose == nil ? "Not now" : "Close")
                     .font(Theme.Typeface.callout.weight(.semibold))
                     .padding(.horizontal, Theme.Spacing.sm)
-                    .frame(minWidth: Theme.Size.target, minHeight: 36)
-                    .background(.ultraThinMaterial, in: .capsule)
-                    .frame(minHeight: Theme.Size.target)
+                    .frame(minWidth: Theme.Size.target, minHeight: Theme.Size.target)
                     .contentShape(.rect)
             }
             .buttonStyle(PressStyle())

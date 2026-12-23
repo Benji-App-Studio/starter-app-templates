@@ -1,6 +1,6 @@
 import Foundation
 
-/// The few ways time is written in the app, matching the original template word for word.
+/// The few ways time is written in the app.
 enum NightFormat {
     /// "45 min", "1 h 30 min", or "Off" for the timer setting.
     static func timer(_ minutes: Int?) -> String {
@@ -56,5 +56,11 @@ extension NightFormat {
     static func goal(_ minutes: Int) -> String {
         let rest = minutes % 60
         return rest == 0 ? "\(minutes / 60)h" : "\(minutes / 60)h \(rest)m"
+    }
+
+    /// The ruler's bubble: "8h30", "7h", "9h15".
+    static func goalCompact(_ minutes: Int) -> String {
+        let rest = minutes % 60
+        return rest == 0 ? "\(minutes / 60)h" : "\(minutes / 60)h\(String(format: "%02d", rest))"
     }
 }

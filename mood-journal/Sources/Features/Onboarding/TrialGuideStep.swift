@@ -1,53 +1,74 @@
 import SwiftUI
 
-/// "Free trial guide": what happens today, when the reminder comes, and when the trial ends. Day
-/// numbers come from the plan's trial length.
+/// "Free trial guide": a small calendar, then three cards side by side (today, the reminder day,
+/// the last day) over a rail that marks today as done. Day numbers come from the plan's trial length.
 struct TrialGuideStep: View {
     @Environment(PurchaseStore.self) private var store
     let next: () -> Void
 
     var body: some View {
         let days = TrialInfo.days(store)
-        OnboardingPage(button: OnboardingConfig.next, action: next) {
+        OnboardingPage(button: OnboardingConfig.next, centred: true, action: next) {
+            Image("art-calendar")
+                .resizable()
+                .scaledToFit()
+                .frame(height: Theme.Size.spot)
+                .accessibilityHidden(true)
             OnboardingTitle(title: OnboardingConfig.guideTitle)
-            VStack(alignment: .leading, spacing: 0) {
-                row(symbol: "lock.open.fill", tint: Theme.accent, title: "Today",
-                    body: "You get full access to all \(AppConfig.name) features.", isLast: false)
-                row(symbol: "bell.fill", tint: Theme.gold, title: "Day \(max(days - OnboardingConfig.reminderDaysBefore, 1))",
-                    body: "Get a reminder about the end date of your free trial.", isLast: false)
-                row(symbol: "star.fill", tint: Theme.plum, title: "Day \(days)",
-                    body: "Cancel in advance to avoid payment.", isLast: true)
+            VStack(spacing: Theme.Spacing.md) {
+                HStack(alignment: .top, spacing: Theme.Spacing.xs + 2) {
+                    card(symbol: "lock.open.fill", title: "Today", tint: Theme.plum, isCurrent: true,
+                         body: "You get full access to all \(AppConfig.name) features.")
+                    card(symbol: "bell.fill", title: "Day \(max(days - OnboardingConfig.reminderDaysBefore, 1))",
+                         tint: Theme.plum, isCurrent: false,
+                         body: "Get a reminder about the end date of your free trial.")
+                    card(symbol: "star.fill", title: "Day \(days)", tint: Theme.flame, isCurrent: false,
+                         body: "Cancel in advance to avoid payment.")
+                }
+                // Equal heights, as tall as the longest card and no taller.
+                .fixedSize(horizontal: false, vertical: true)
+                rail
             }
-            .card(padding: Theme.Spacing.lg)
         }
     }
 
-    private func row(symbol: String, tint: Color, title: String, body: String, isLast: Bool) -> some View {
-        HStack(alignment: .top, spacing: Theme.Spacing.md) {
-            VStack(spacing: 0) {
-                Image(systemName: symbol)
-                    .font(.system(.callout, weight: .bold))
-                    .foregroundStyle(Theme.onAccent)
-                    .frame(width: Theme.Size.icon, height: Theme.Size.icon)
-                    .background(tint, in: .circle)
-                if !isLast {
-                    Rectangle()
-                        .fill(tint.opacity(0.35))
-                        .frame(width: 4)
-                        .frame(minHeight: Theme.Spacing.xl)
-                }
-            }
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text(title)
-                    .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
-                Text(body)
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(.bottom, isLast ? 0 : Theme.Spacing.lg)
+    private func card(symbol: String, title: String, tint: Color, isCurrent: Bool, body: String) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            Image(systemName: symbol)
+                .font(.system(.subheadline, weight: .bold))
+                .foregroundStyle(tint)
+            Text(title)
+                .font(Theme.Typeface.heading)
+                .foregroundStyle(tint)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            Text(body)
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.ink.opacity(0.85))
+                .fixedSize(horizontal: false, vertical: true)
         }
+        .padding(Theme.Spacing.sm)
+        .frame(maxWidth: .infinity, minHeight: Theme.Size.guideCard, maxHeight: .infinity, alignment: .topLeading)
+        .background(isCurrent ? Theme.plumTint : Theme.card, in: .rect(cornerRadius: Theme.Radius.control))
+        .overlay(
+            RoundedRectangle(cornerRadius: Theme.Radius.control)
+                .strokeBorder(isCurrent ? Theme.plum : tint.opacity(0.3), lineWidth: isCurrent ? 2 : 1.5)
+        )
         .accessibilityElement(children: .combine)
+    }
+
+    /// Done under today, then a line to two open stops.
+    private var rail: some View {
+        HStack(spacing: 0) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 18))
+                .foregroundStyle(Theme.onPlum, Theme.plum)
+            Capsule().fill(Theme.plum).frame(height: 3)
+            Circle().strokeBorder(Theme.plum, lineWidth: 2).frame(width: 14, height: 14)
+            Capsule().fill(Theme.hairline).frame(height: 3)
+            Circle().strokeBorder(Theme.hairline, lineWidth: 2).frame(width: 14, height: 14)
+        }
+        .padding(.horizontal, Theme.Spacing.xl + Theme.Spacing.xs)
+        .accessibilityHidden(true)
     }
 }

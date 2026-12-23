@@ -1,27 +1,21 @@
 import SwiftUI
 
-/// One paged card on the Coach tab.
+/// One page on the Coach tab: an illustration and the one thing it gives you, straight on the
+/// page's tint.
 struct CoachCard: View {
     let art: String
-    let title: String
     let detail: String
-    let tint: Color
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.md) {
-            Art(art, height: 140)
-            Text(title)
-                .font(Theme.Typeface.displaySmall)
-                .foregroundStyle(Theme.ink)
-                .multilineTextAlignment(.center)
+        VStack(spacing: Theme.Spacing.xl) {
+            Art(art, height: 150)
             Text(detail)
-                .font(Theme.Typeface.body)
+                .font(Theme.Typeface.lead)
                 .foregroundStyle(Theme.body)
                 .multilineTextAlignment(.center)
+                .padding(.horizontal, Theme.Spacing.xl)
         }
-        .padding(Theme.Spacing.lg)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(tint, in: .rect(cornerRadius: Theme.Radius.card))
         .accessibilityElement(children: .combine)
     }
 }

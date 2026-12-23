@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// BALANCE | INCOME | EXPENSES split by dashed rules. At accessibility text sizes the three
+/// BALANCE | INCOME | EXPENSES split by dashed rules, each caption on its own highlighter stroke. At accessibility text sizes the three
 /// figures stack into full-width rows so nothing truncates.
 struct SummaryColumns: View {
     @Environment(AppModel.self) private var model
@@ -10,26 +10,26 @@ struct SummaryColumns: View {
     var body: some View {
         if typeSize.isAccessibilitySize {
             VStack(spacing: Theme.Spacing.sm) {
-                row("Balance", totals.balance)
+                row("Balance", totals.balance, Theme.highlightBalance)
                 DashedRule()
-                row("Income", totals.income)
+                row("Income", totals.income, Theme.highlightIncome)
                 DashedRule()
-                row("Expenses", totals.expenses)
+                row("Expenses", totals.expenses, Theme.highlightExpenses)
             }
         } else {
             HStack(spacing: 0) {
-                column("Balance", totals.balance)
-                DashedRule(axis: .vertical).frame(height: 44)
-                column("Income", totals.income)
-                DashedRule(axis: .vertical).frame(height: 44)
-                column("Expenses", totals.expenses)
+                column("Balance", totals.balance, Theme.highlightBalance)
+                DashedRule(axis: .vertical).frame(height: 52)
+                column("Income", totals.income, Theme.highlightIncome)
+                DashedRule(axis: .vertical).frame(height: 52)
+                column("Expenses", totals.expenses, Theme.highlightExpenses)
             }
         }
     }
 
-    private func column(_ title: String, _ value: Double) -> some View {
-        VStack(spacing: Theme.Spacing.xxs) {
-            CaptionText(title, color: Theme.ink)
+    private func column(_ title: String, _ value: Double, _ highlight: Color) -> some View {
+        VStack(spacing: Theme.Spacing.xs) {
+            CaptionText(title, highlight: highlight)
             amount(value)
         }
         .frame(maxWidth: .infinity)
@@ -37,9 +37,9 @@ struct SummaryColumns: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func row(_ title: String, _ value: Double) -> some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-            CaptionText(title, color: Theme.ink)
+    private func row(_ title: String, _ value: Double, _ highlight: Color) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            CaptionText(title, highlight: highlight)
             amount(value)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -48,7 +48,7 @@ struct SummaryColumns: View {
 
     private func amount(_ value: Double) -> some View {
         Text(model.money(value))
-            .font(Theme.Typeface.amount)
+            .font(Theme.Typeface.summary)
             .foregroundStyle(Theme.ink)
             .lineLimit(1)
             .minimumScaleFactor(0.6)

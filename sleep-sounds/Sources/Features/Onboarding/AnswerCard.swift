@@ -1,32 +1,24 @@
 import SwiftUI
 
-/// One answer on the sky: symbol, label and detail, optional art on the right. Selected answers
-/// get a solid white edge and, on multi-select, a filled check, so colour is never the only cue.
+/// One answer on the sky: a dark card with a hairline edge, an optional mark on the left, the label,
+/// optional art on the right. A chosen answer gets a full white edge and a lighter fill, and its
+/// trait says selected, so colour is never the only cue.
 struct AnswerCard: View {
     let option: OnboardingOption
     let isSelected: Bool
-    var showsCheck = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
-                if let symbol = option.symbol {
-                    Image(systemName: symbol)
-                        .font(Theme.Typeface.headline)
-                        // Capped so it stays inside its fixed column at the largest sizes.
-                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                        .foregroundStyle(Theme.moon)
-                        .frame(width: Theme.Size.symbolColumn)
-                        .accessibilityHidden(true)
-                }
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                leading
+                VStack(alignment: .leading, spacing: 2) {
                     Text(option.label)
-                        .font(Theme.Typeface.headline)
+                        .font(Theme.Typeface.answer)
                         .foregroundStyle(Theme.onSky)
                     if let detail = option.detail {
                         Text(detail)
-                            .font(Theme.Typeface.callout)
+                            .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.onSkySecondary)
                     }
                 }
@@ -36,30 +28,48 @@ struct AnswerCard: View {
                     Image(decorative: art)
                         .resizable()
                         .scaledToFit()
-                        .padding(Theme.Spacing.xxs)
-                        .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                        .background(Theme.onSky.opacity(0.85), in: .rect(cornerRadius: Theme.Radius.control))
-                        .accessibilityHidden(true)
-                }
-                if showsCheck {
-                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(isSelected ? Theme.moon : Theme.skyStroke)
+                        .padding(5)
+                        .frame(width: 40, height: 40)
+                        .background(
+                            LinearGradient(colors: [Theme.tile, Theme.tileDeep], startPoint: .top, endPoint: .bottom),
+                            in: .rect(cornerRadius: 11)
+                        )
                         .accessibilityHidden(true)
                 }
             }
             .padding(.horizontal, Theme.Spacing.md)
-            .padding(.vertical, Theme.Spacing.sm)
-            .frame(minHeight: Theme.Size.primaryButton)
-            .background(isSelected ? Theme.onSky.opacity(0.16) : Theme.skyCard, in: .rect(cornerRadius: Theme.Radius.control))
+            .padding(.vertical, Theme.Spacing.xs)
+            .frame(minHeight: Theme.Size.answer)
+            .background(isSelected ? Theme.skyCardSelected : Theme.skyCard, in: .rect(cornerRadius: Theme.Radius.answer))
             .overlay {
-                RoundedRectangle(cornerRadius: Theme.Radius.control)
-                    .strokeBorder(isSelected ? Theme.onSky : Theme.skyStroke, lineWidth: isSelected ? 2 : Theme.Stroke.hairline)
+                RoundedRectangle(cornerRadius: Theme.Radius.answer)
+                    .strokeBorder(isSelected ? Theme.onSky : Theme.skyStroke, lineWidth: isSelected ? Theme.Stroke.selected : Theme.Stroke.hairline)
             }
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
         .animation(Motion.quick, value: isSelected)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    @ViewBuilder private var leading: some View {
+        if let badge = option.badge {
+            Image(decorative: badge)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 26, height: 26)
+                .accessibilityHidden(true)
+        } else if let gauge = option.gauge {
+            AnswerGauge(fraction: gauge)
+                .frame(width: 26)
+        } else if let symbol = option.symbol {
+            Image(systemName: symbol)
+                .font(Theme.Typeface.callout)
+                // Capped so it stays inside its fixed column at the largest sizes.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                .foregroundStyle(Theme.onSky.opacity(0.85))
+                .frame(width: 26)
+                .accessibilityHidden(true)
+        }
     }
 }

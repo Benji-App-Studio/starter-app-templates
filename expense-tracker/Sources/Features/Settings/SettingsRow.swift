@@ -1,8 +1,10 @@
 import SwiftUI
 
-/// A Settings row: symbol, title, and whatever sits on the right, over a dashed rule.
+/// A Settings row: a symbol in its own colour, the title, and whatever sits on the right, over a
+/// solid hairline.
 struct SettingsRow<Trailing: View>: View {
     let symbol: String
+    var tint: Color = Theme.accent
     let title: String
     var isDestructive = false
     @ViewBuilder let trailing: Trailing
@@ -11,8 +13,9 @@ struct SettingsRow<Trailing: View>: View {
         VStack(spacing: 0) {
             HStack(spacing: Theme.Spacing.sm) {
                 Image(systemName: symbol)
-                    .font(.system(size: 16))
-                    .foregroundStyle(isDestructive ? Theme.over : Theme.accent)
+                    .font(.system(size: 17))
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(isDestructive ? Theme.over : tint)
                     .frame(width: 24)
                     .accessibilityHidden(true)
                 Text(title)
@@ -25,13 +28,13 @@ struct SettingsRow<Trailing: View>: View {
             }
             .frame(minHeight: Theme.Size.row)
             .contentShape(.rect)
-            DashedRule()
+            HairlineRule()
         }
     }
 }
 
 extension SettingsRow where Trailing == SettingsChevron {
-    init(symbol: String, title: String, isDestructive: Bool = false) {
-        self.init(symbol: symbol, title: title, isDestructive: isDestructive) { SettingsChevron() }
+    init(symbol: String, tint: Color = Theme.accent, title: String, isDestructive: Bool = false) {
+        self.init(symbol: symbol, tint: tint, title: title, isDestructive: isDestructive) { SettingsChevron() }
     }
 }

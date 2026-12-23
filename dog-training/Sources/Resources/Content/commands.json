@@ -1,0 +1,552 @@
+[
+ {
+  "id": "name",
+  "title": "Name",
+  "summary": "Your dog looks at you when they hear their name.",
+  "level": 1,
+  "minutes": 3,
+  "equipment": [
+   "Treats",
+   "Clicker"
+  ],
+  "pose": "welcome",
+  "steps": [
+   {
+    "title": "Say it once",
+    "text": "In a quiet room, say your dog's name once in a happy voice.",
+    "pose": "welcome"
+   },
+   {
+    "title": "Mark the look",
+    "text": "The moment your dog looks at you, click and treat.",
+    "pose": "clicker"
+   },
+   {
+    "title": "Practise everywhere",
+    "text": "Repeat in different rooms, then outside with small distractions.",
+    "pose": "walk",
+    "tip": "Never use the name to scold. It should always mean good things."
+   }
+  ],
+  "group": "basic"
+ },
+ {
+  "id": "stand",
+  "title": "Stand",
+  "summary": "Your dog stands up from a sit or down and stays still.",
+  "level": 1,
+  "minutes": 3,
+  "equipment": [
+   "Treats",
+   "Clicker"
+  ],
+  "pose": "walk",
+  "steps": [
+   {
+    "title": "Lure up",
+    "text": "With your dog sitting, hold a treat at nose height and move it slowly forward until they stand.",
+    "pose": "walk"
+   },
+   {
+    "title": "Click the stand",
+    "text": "Click the moment all four paws are planted, then treat.",
+    "pose": "clicker"
+   },
+   {
+    "title": "Add the cue",
+    "text": "Say \"Stand\" just before the lure. Fade the lure to a hand signal over a few sessions.",
+    "pose": "walk",
+    "tip": "Great for vet visits and grooming."
+   }
+  ],
+  "group": "basic"
+ },
+ {
+  "id": "sit",
+  "title": "Sit",
+  "summary": "Your dog sits on cue: the base for calm manners.",
+  "level": 1,
+  "minutes": 3,
+  "equipment": [
+   "Treats",
+   "Clicker"
+  ],
+  "pose": "sit",
+  "steps": [
+   {
+    "title": "Lure the sit",
+    "text": "Hold a treat at your dog's nose and move it slowly up and back. As the head goes up, the bottom goes down.",
+    "pose": "sit"
+   },
+   {
+    "title": "Click and treat",
+    "text": "Click the instant the bottom touches the floor, then treat.",
+    "pose": "clicker"
+   },
+   {
+    "title": "Add the word",
+    "text": "When your dog sits easily, say \"Sit\" just before the hand movement.",
+    "pose": "sit",
+    "tip": "Ask for a sit before meals, doors and greetings."
+   }
+  ],
+  "group": "basic"
+ },
+ {
+  "id": "down",
+  "title": "Down",
+  "summary": "Your dog lies down on cue and relaxes.",
+  "level": 1,
+  "minutes": 4,
+  "equipment": [
+   "Treats",
+   "Clicker"
+  ],
+  "pose": "down",
+  "steps": [
+   {
+    "title": "Start from a sit",
+    "text": "Hold a treat at your dog's nose and lower it slowly to the floor between the paws.",
+    "pose": "down"
+   },
+   {
+    "title": "Slide it out",
+    "text": "Slowly draw the treat along the floor away from the paws. Click as the elbows touch the ground.",
+    "pose": "clicker"
+   },
+   {
+    "title": "Add the cue",
+    "text": "Say \"Down\" before the lure, then fade the lure into a flat hand signal.",
+    "pose": "down",
+    "tip": "Be patient: some dogs need a few tries to fold down."
+   }
+  ],
+  "group": "basic"
+ },
+ {
+  "id": "leaveIt",
+  "title": "Leave it",
+  "summary": "Your dog turns away from something they want.",
+  "level": 2,
+  "minutes": 5,
+  "equipment": [
+   "Treats"
+  ],
+  "pose": "leaveIt",
+  "steps": [
+   {
+    "title": "Closed hand",
+    "text": "Hold a treat in a closed fist. Let your dog sniff and lick. Wait.",
+    "pose": "leaveIt"
+   },
+   {
+    "title": "Reward the choice",
+    "text": "The moment your dog pulls away, click and give a different treat from the other hand.",
+    "pose": "clicker"
+   },
+   {
+    "title": "Add the cue",
+    "text": "Say \"Leave it\" as you present the fist. Then try with a treat on the floor under your foot.",
+    "pose": "leaveIt",
+    "tip": "Always reward from your hand, never with the left item."
+   }
+  ],
+  "group": "basic"
+ },
+ {
+  "id": "come",
+  "title": "Come",
+  "summary": "Your dog runs to you when called.",
+  "level": 2,
+  "minutes": 5,
+  "equipment": [
+   "Treats",
+   "Long line"
+  ],
+  "pose": "come",
+  "steps": [
+   {
+    "title": "Close and happy",
+    "text": "Say \"Come\" from two steps away and step backwards. Reward when your dog reaches you.",
+    "pose": "come"
+   },
+   {
+    "title": "Add distance",
+    "text": "Call from across the room, then from another room.",
+    "pose": "come"
+   },
+   {
+    "title": "Go outside",
+    "text": "Use a long line in a safe area. Reward every recall with something great.",
+    "pose": "walk",
+    "tip": "Never call your dog for something unpleasant."
+   }
+  ],
+  "group": "basic"
+ },
+ {
+  "id": "stay",
+  "title": "Stay",
+  "summary": "Your dog stays in place until released.",
+  "level": 2,
+  "minutes": 5,
+  "equipment": [
+   "Treats"
+  ],
+  "pose": "stay",
+  "steps": [
+   {
+    "title": "Duration first",
+    "text": "Ask for a sit. Wait one second, click and treat. Build up to five seconds.",
+    "pose": "stay"
+   },
+   {
+    "title": "Then distance",
+    "text": "Take one step back, return, click and treat. Add steps slowly.",
+    "pose": "stay"
+   },
+   {
+    "title": "Release cue",
+    "text": "End each stay with your release word, like \"Free\", so your dog knows when it's over.",
+    "pose": "celebrate",
+    "tip": "Change one thing at a time: time, distance or distraction."
+   }
+  ],
+  "group": "basic"
+ },
+ {
+  "id": "highFive",
+  "title": "High five",
+  "summary": "Your dog lifts a paw to touch your palm.",
+  "level": 2,
+  "minutes": 4,
+  "equipment": [
+   "Treats",
+   "Clicker"
+  ],
+  "pose": "highFive",
+  "steps": [
+   {
+    "title": "Paw for a treat",
+    "text": "Hold a treat in a closed fist low near your dog's paw. Click when the paw touches your hand.",
+    "pose": "paw"
+   },
+   {
+    "title": "Open palm",
+    "text": "Switch to an open palm, a little higher each time.",
+    "pose": "highFive"
+   },
+   {
+    "title": "Add the cue",
+    "text": "Say \"High five\" as you offer your palm.",
+    "pose": "highFive"
+   }
+  ],
+  "group": "basic"
+ },
+ {
+  "id": "touch",
+  "title": "Touch",
+  "summary": "Your dog touches your hand with their nose.",
+  "level": 1,
+  "minutes": 3,
+  "equipment": [
+   "Treats",
+   "Clicker"
+  ],
+  "pose": "touch",
+  "steps": [
+   {
+    "title": "Present your hand",
+    "text": "Hold two fingers out close to your dog's nose. Most dogs sniff.",
+    "pose": "touch"
+   },
+   {
+    "title": "Click the boop",
+    "text": "Click as the nose touches your fingers, then treat.",
+    "pose": "clicker"
+   },
+   {
+    "title": "Move your hand",
+    "text": "Present your hand in new places so your dog follows it. Add \"Touch\".",
+    "pose": "touch",
+    "tip": "Touch is a great way to move your dog without pulling."
+   }
+  ],
+  "group": "more"
+ },
+ {
+  "id": "place",
+  "title": "Place",
+  "summary": "Your dog goes to a mat or bed and lies down.",
+  "level": 2,
+  "minutes": 5,
+  "equipment": [
+   "Treats",
+   "Mat"
+  ],
+  "pose": "place",
+  "steps": [
+   {
+    "title": "Reward the mat",
+    "text": "Put a mat down. Click and treat any paw on it.",
+    "pose": "place"
+   },
+   {
+    "title": "All four paws",
+    "text": "Wait for all paws on the mat, then for a down on it.",
+    "pose": "down"
+   },
+   {
+    "title": "Send from distance",
+    "text": "Say \"Place\" and point from a step away, then further.",
+    "pose": "place",
+    "tip": "Use Place when the doorbell rings or at dinner."
+   }
+  ],
+  "group": "more"
+ },
+ {
+  "id": "takeIt",
+  "title": "Take it",
+  "summary": "Your dog takes a toy from your hand on cue.",
+  "level": 1,
+  "minutes": 3,
+  "equipment": [
+   "Treats",
+   "Toy"
+  ],
+  "pose": "fetch",
+  "steps": [
+   {
+    "title": "Offer a toy",
+    "text": "Hold out a toy and say \"Take it\". Click as your dog's mouth closes on it.",
+    "pose": "fetch"
+   },
+   {
+    "title": "Hold it",
+    "text": "Wait a second before the click, then two.",
+    "pose": "fetch"
+   },
+   {
+    "title": "Pair with Drop it",
+    "text": "Swap the toy for a treat and practise both together.",
+    "pose": "celebrate"
+   }
+  ],
+  "group": "more"
+ },
+ {
+  "id": "fetch",
+  "title": "Fetch",
+  "summary": "Your dog brings a thrown toy back to you.",
+  "level": 2,
+  "minutes": 5,
+  "equipment": [
+   "Toy",
+   "Treats"
+  ],
+  "pose": "fetch",
+  "steps": [
+   {
+    "title": "Short throws",
+    "text": "Toss a toy a short way. Cheer as your dog picks it up.",
+    "pose": "fetch"
+   },
+   {
+    "title": "Run away",
+    "text": "Back away as your dog comes toward you, so bringing it back is part of the game.",
+    "pose": "come"
+   },
+   {
+    "title": "Trade",
+    "text": "Swap the toy for a treat or a second toy, then throw again.",
+    "pose": "fetch",
+    "tip": "Two identical toys make trading easy."
+   }
+  ],
+  "group": "more"
+ },
+ {
+  "id": "rollOver",
+  "title": "Roll over",
+  "summary": "Your dog rolls all the way over from a down.",
+  "level": 3,
+  "minutes": 6,
+  "equipment": [
+   "Treats",
+   "Clicker"
+  ],
+  "pose": "rollOver",
+  "steps": [
+   {
+    "title": "Start from down",
+    "text": "Ask for a down. Move a treat from the nose toward the shoulder so your dog tips onto a hip.",
+    "pose": "down"
+   },
+   {
+    "title": "Keep turning",
+    "text": "Continue the lure over the back so your dog rolls onto their back, then the other side.",
+    "pose": "rollOver"
+   },
+   {
+    "title": "Add the cue",
+    "text": "Click the full roll. Add \"Roll over\" and fade to a circling hand signal.",
+    "pose": "rollOver",
+    "tip": "Practise on a soft surface."
+   }
+  ],
+  "group": "more"
+ },
+ {
+  "id": "bow",
+  "title": "Bow",
+  "summary": "Your dog stretches front legs down with their tail in the air.",
+  "level": 3,
+  "minutes": 5,
+  "equipment": [
+   "Treats",
+   "Clicker"
+  ],
+  "pose": "bow",
+  "steps": [
+   {
+    "title": "From a stand",
+    "text": "Lower a treat from the nose straight down between the front paws.",
+    "pose": "bow"
+   },
+   {
+    "title": "Catch it early",
+    "text": "Click as the elbows go down before the back end follows. Treat quickly.",
+    "pose": "clicker"
+   },
+   {
+    "title": "Add the cue",
+    "text": "Say \"Bow\" and practise when your dog naturally stretches.",
+    "pose": "bow"
+   }
+  ],
+  "group": "more"
+ },
+ {
+  "id": "sitPretty",
+  "title": "Sit pretty",
+  "summary": "Your dog sits back on their haunches with front paws up.",
+  "level": 3,
+  "minutes": 5,
+  "equipment": [
+   "Treats",
+   "Clicker"
+  ],
+  "pose": "paw",
+  "steps": [
+   {
+    "title": "Strong sit first",
+    "text": "Ask for a sit. Raise a treat slowly above the nose.",
+    "pose": "sit"
+   },
+   {
+    "title": "Tiny lifts",
+    "text": "Click any lift of the front paws. Keep sessions short; this takes core strength.",
+    "pose": "paw"
+   },
+   {
+    "title": "Build balance",
+    "text": "Reward longer holds over many sessions.",
+    "pose": "paw",
+    "tip": "Skip this one for puppies and dogs with back or joint concerns."
+   }
+  ],
+  "group": "more"
+ },
+ {
+  "id": "dropIt",
+  "title": "Drop it",
+  "summary": "Your dog lets go of what's in their mouth.",
+  "level": 2,
+  "minutes": 4,
+  "equipment": [
+   "Treats",
+   "Toy"
+  ],
+  "pose": "fetch",
+  "steps": [
+   {
+    "title": "Trade",
+    "text": "While your dog holds a toy, put a treat at their nose. When they let go, click and give it.",
+    "pose": "fetch"
+   },
+   {
+    "title": "Add the cue",
+    "text": "Say \"Drop it\" just before you show the treat.",
+    "pose": "fetch"
+   },
+   {
+    "title": "Give it back",
+    "text": "Return the toy after the drop so letting go doesn't mean the game ends.",
+    "pose": "celebrate",
+    "tip": "This makes swapping stolen items easy."
+   }
+  ],
+  "group": "more"
+ },
+ {
+  "id": "spin",
+  "title": "Spin",
+  "summary": "Your dog turns a full circle.",
+  "level": 2,
+  "minutes": 4,
+  "equipment": [
+   "Treats",
+   "Clicker"
+  ],
+  "pose": "spin",
+  "steps": [
+   {
+    "title": "Lure a circle",
+    "text": "Move a treat at nose height in a slow circle.",
+    "pose": "spin"
+   },
+   {
+    "title": "Click the finish",
+    "text": "Click as your dog completes the circle, then treat.",
+    "pose": "clicker"
+   },
+   {
+    "title": "Hand signal",
+    "text": "Make the circle with your hand only, then add \"Spin\".",
+    "pose": "spin"
+   }
+  ],
+  "group": "more"
+ },
+ {
+  "id": "release",
+  "title": "Release cue",
+  "summary": "A word that tells your dog they're free to go.",
+  "level": 1,
+  "minutes": 3,
+  "equipment": [
+   "Treats"
+  ],
+  "pose": "celebrate",
+  "steps": [
+   {
+    "title": "Pick a word",
+    "text": "Choose a word you don't say all the time, like \"Free\" or \"Okay\".",
+    "pose": "celebrate"
+   },
+   {
+    "title": "Pair it",
+    "text": "During a short stay, say the word and toss a treat away from your dog to invite movement.",
+    "pose": "spin"
+   },
+   {
+    "title": "Use it every time",
+    "text": "End every stay, sit and place with your release cue.",
+    "pose": "celebrate"
+   }
+  ],
+  "group": "more"
+ }
+]

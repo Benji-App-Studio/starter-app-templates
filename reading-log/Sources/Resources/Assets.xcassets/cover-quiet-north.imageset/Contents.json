@@ -1,0 +1,7 @@
+{
+  "images" : [
+    { "filename" : "cover-quiet-north@2x.jpg", "idiom" : "universal", "scale" : "2x" },
+    { "filename" : "cover-quiet-north@3x.jpg", "idiom" : "universal", "scale" : "3x" }
+  ],
+  "info" : { "author" : "xcode", "version" : 1 }
+}

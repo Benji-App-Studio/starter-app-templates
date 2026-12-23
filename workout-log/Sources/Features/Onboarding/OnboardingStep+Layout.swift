@@ -4,7 +4,7 @@ import Foundation
 extension OnboardingStep {
     static let tour: [OnboardingStep] = [.featureRanks, .featureBody, .featurePlan, .featureAllInOne]
 
-    /// The thin progress bar restarts for each chapter, like the reference.
+    /// The thin progress bar restarts for each chapter.
     static let chapters: [[OnboardingStep]] = [
         [.hello, .intro, .name, .experience, .goal, .rightPlace, .attribution, .otherApps, .goodHands,
          .sex, .age, .height, .weight],

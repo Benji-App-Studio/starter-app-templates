@@ -45,7 +45,7 @@ Do not boot simulators from scripts. The owner runs the app.
 - The paywall is soft: closable with X. Pro gates drinks beyond the four free ones, characters past
   the fourth, challenges, tips beyond today's three, and creating drinks.
 - Never show the system notification prompt cold: only the reminders onboarding step, the
-  Reminders switch in Settings and the paywall's "Send me a note before the trial ends" switch
-  (asks after a trial starts) ask.
-- Characters and art are our own (Sume generations). Never add another app's mascot, logo or art.
+  Reminders switch in Settings and the paywall's "Remind me before the trial ends" check in the
+  yearly card (asks after a trial starts) ask.
+- Characters and art are our own. Never add another app's mascot, logo or art.
 - No TODO comments, placeholder text or unused code in finished work.

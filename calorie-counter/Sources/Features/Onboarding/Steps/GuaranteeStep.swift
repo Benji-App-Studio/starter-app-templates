@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The reassurance before the paywall. Foodvisor promises a refund; BiteCount promises what Apple
-/// subscriptions actually guarantee: cancel any time.
+/// The reassurance before the paywall: no refund promise, only what Apple subscriptions actually
+/// guarantee, cancel any time.
 struct GuaranteeStep: View {
     let context: QuizContext
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The reference app's single-plan trial paywall: Skip and Restore on top, the two Pips, "Try N days
+/// The single-plan trial paywall: Skip and Restore on top, the two Pips, "Try N days
 /// then $X/week", the reassurance lines and a personal button. Every number comes from the plan.
 struct TrialPaywall: View {
     @Environment(AppModel.self) private var model
@@ -13,61 +13,75 @@ struct TrialPaywall: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                QuietButton(title: "Skip", action: close)
+                corner("Skip", action: close)
                 Spacer()
-                QuietButton(title: "Restore", action: restore)
+                corner("Restore", action: restore)
             }
-            .padding(.horizontal, Theme.Spacing.sm)
+            .padding(.horizontal, Theme.Spacing.xs)
             ScrollView {
                 VStack(spacing: Theme.Spacing.lg) {
                     Image("pip-pair")
                         .resizable()
                         .scaledToFit()
-                        .frame(maxHeight: 280)
+                        .frame(maxHeight: Theme.Size.paywallArt)
                         .opacity(appeared ? 1 : 0)
                         .offset(y: appeared || reduceMotion ? 0 : Motion.rise * 2)
+                        .padding(.top, Theme.Spacing.section)
                         .accessibilityHidden(true)
-                    Text("Unlock every test, quiz and insight")
-                        .font(Theme.Typeface.title)
-                        .foregroundStyle(Theme.ink)
-                        .multilineTextAlignment(.center)
                     offer
                         .opacity(appeared ? 1 : 0)
-                    VStack(spacing: Theme.Spacing.xs) {
-                        Label(PaywallConfig.noCommitment, systemImage: "checkmark.circle.fill")
-                            .foregroundStyle(Theme.ink)
-                        Label(PaywallConfig.secured, systemImage: "lock.shield.fill")
-                            .foregroundStyle(Theme.secondary)
-                    }
-                    .font(Theme.Typeface.callout)
+                    Text(PaywallConfig.noCommitment)
+                        .font(Theme.Typeface.label)
+                        .foregroundStyle(Theme.secondary)
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.md)
+                .padding(.bottom, Theme.Spacing.md)
             }
             .scrollBounceBehavior(.basedOnSize)
-            VStack(spacing: Theme.Spacing.xs) {
-                PrimaryButton(title: "\(model.displayName), Accept Free Trial", isLoading: store.isWorking,
-                              isEnabled: plan != nil && !store.isLoadingPlans, action: purchase)
+            VStack(spacing: Theme.Spacing.sm) {
+                Label(PaywallConfig.secured, systemImage: "apple.logo")
+                    .font(Theme.Typeface.label)
+                    .foregroundStyle(Theme.plum)
+                    .padding(.horizontal, Theme.Spacing.md)
+                    .padding(.vertical, Theme.Spacing.xs)
+                    .background(Theme.plumTint, in: .capsule)
+                PrimaryButton(title: "\(model.displayName),\nAccept Free Trial", isLoading: store.isWorking,
+                              isEnabled: plan != nil && !store.isLoadingPlans, halo: true, action: purchase)
                 Text(PaywallConfig.footnote)
-                    .font(Theme.Typeface.tiny)
+                    .font(Theme.Typeface.tiny.weight(.regular))
                     .foregroundStyle(Theme.secondary)
                     .multilineTextAlignment(.center)
-                HStack(spacing: Theme.Spacing.md) {
-                    Link("Privacy Policy", destination: AppConfig.privacyURL)
+                HStack(spacing: Theme.Spacing.xxs) {
+                    Link("Privacy Policy", destination: AppConfig.privacyURL).underline()
                     Text("&").foregroundStyle(Theme.secondary)
-                    Link("Terms of Use", destination: AppConfig.termsURL)
+                    Link("Terms of Use", destination: AppConfig.termsURL).underline()
                 }
                 .font(Theme.Typeface.caption)
                 .tint(Theme.secondary)
-                .frame(minHeight: Theme.Size.tapTarget)
+                .frame(minHeight: Theme.Size.tapTarget - 8)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
+        }
+        .background(alignment: .bottom) { CloudFooter() }
+        .background {
+            LinearGradient(colors: [Theme.Tint.sun.opacity(0.7), Theme.plumTint.opacity(0.6), Theme.paper],
+                           startPoint: .topLeading, endPoint: .center)
+                .ignoresSafeArea()
         }
         .paperBackground()
         .noticeAlert($notice)
         .onAppear {
             withAnimation(Motion.respecting(reduceMotion, Motion.screen)) { appeared = true }
         }
+    }
+
+    /// Skip and Restore: small and quiet in the top corners.
+    private func corner(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(title, action: action)
+            .font(Theme.Typeface.caption)
+            .foregroundStyle(Theme.secondary)
+            .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
+            .padding(.horizontal, Theme.Spacing.xs)
     }
 
     private var plan: Plan? {
@@ -81,18 +95,22 @@ struct TrialPaywall: View {
         } else {
             let shown = plan ?? PaywallConfig.plans.first.map(Plan.placeholder)
             if let shown {
-                Group {
+                HStack(spacing: Theme.Spacing.xs) {
                     if let days = shown.trialDays, days > 0 {
-                        Text("**Try \(days) days**, then \(shown.displayPrice)/\(shown.period)")
+                        Text("Try \(days) days")
+                            .font(Theme.Typeface.headline)
+                            .foregroundStyle(Theme.plum)
+                            .padding(.horizontal, Theme.Spacing.sm)
+                            .padding(.vertical, Theme.Spacing.xs - 2)
+                            .background(Theme.plumTint, in: .rect(cornerRadius: Theme.Radius.small - 4))
+                        Text("then \(shown.displayPrice)/\(shown.period)")
                     } else {
                         Text("\(shown.displayPrice)/\(shown.period)")
                     }
                 }
-                .font(Theme.Typeface.headline)
+                .font(Theme.Typeface.callout.weight(.medium))
                 .foregroundStyle(Theme.ink)
-                .padding(.horizontal, Theme.Spacing.lg)
-                .padding(.vertical, Theme.Spacing.sm)
-                .background(Theme.Tint.sun, in: .capsule)
+                .accessibilityElement(children: .combine)
                 .redacted(reason: plan == nil ? .placeholder : [])
             }
         }

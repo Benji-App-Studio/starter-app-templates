@@ -29,6 +29,7 @@ struct DiaryView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .background(Theme.background)
+            .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
         }
     }

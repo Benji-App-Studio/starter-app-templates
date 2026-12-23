@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension View {
-    /// Wraps content in the dashed outline Fleur-style planners use for empty states and accounts.
+    /// Wraps content in the dashed outline used for empty states and accounts.
     func dashedCard(padding: CGFloat = Theme.Spacing.md) -> some View {
         self
             .padding(padding)

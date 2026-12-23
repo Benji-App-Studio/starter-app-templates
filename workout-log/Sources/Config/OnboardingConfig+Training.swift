@@ -58,31 +58,32 @@ extension OnboardingConfig {
     static let equipmentBubble = "Is this your equipment? You can change it later."
     static let equipment: [OnboardingEquipmentGroup] = [
         OnboardingEquipmentGroup(title: "Small weights", options: [
-            OnboardingOption(id: "dumbbell", label: "Dumbbells", symbol: "dumbbell.fill"),
-            OnboardingOption(id: "kettlebell", label: "Kettlebells", symbol: "scalemass.fill"),
+            OnboardingOption(id: "dumbbell", label: "Dumbbells"),
+            OnboardingOption(id: "kettlebell", label: "Kettlebells"),
         ]),
         OnboardingEquipmentGroup(title: "Bars and plates", options: [
-            OnboardingOption(id: "barbell", label: "Barbell", symbol: "figure.strengthtraining.traditional"),
-            OnboardingOption(id: "plates", label: "Weight plates", symbol: "circle.circle.fill"),
-            OnboardingOption(id: "ez-bar", label: "EZ bar", symbol: "line.diagonal"),
+            OnboardingOption(id: "barbell", label: "Barbell"),
+            OnboardingOption(id: "plates", label: "Weight plates"),
+            OnboardingOption(id: "ez-bar", label: "EZ bar"),
         ]),
         OnboardingEquipmentGroup(title: "Machines", options: [
-            OnboardingOption(id: "cable", label: "Cable station", symbol: "cable.connector"),
-            OnboardingOption(id: "rower", label: "Rowing machine", symbol: "figure.rower"),
-            OnboardingOption(id: "bike", label: "Exercise bike", symbol: "figure.indoor.cycle"),
-            OnboardingOption(id: "stair", label: "Stair machine", symbol: "figure.stair.stepper"),
-            OnboardingOption(id: "treadmill", label: "Treadmill", symbol: "figure.run"),
+            OnboardingOption(id: "cable", label: "Cable station"),
+            OnboardingOption(id: "rower", label: "Rowing machine"),
+            OnboardingOption(id: "bike", label: "Exercise bike"),
+            OnboardingOption(id: "stair", label: "Stair machine"),
+            OnboardingOption(id: "treadmill", label: "Treadmill"),
         ]),
         OnboardingEquipmentGroup(title: "Other", options: [
-            OnboardingOption(id: "pull-up-bar", label: "Pull-up bar", symbol: "figure.play"),
-            OnboardingOption(id: "bands", label: "Resistance bands", symbol: "lasso"),
+            OnboardingOption(id: "bench", label: "Weight bench"),
+            OnboardingOption(id: "pull-up-bar", label: "Pull-up bar"),
+            OnboardingOption(id: "bands", label: "Resistance bands"),
         ]),
     ]
     /// Equipment ticked for each location before the person adjusts it.
     static let equipmentForLocation: [String: [String]] = [
-        "large-gym": ["dumbbell", "kettlebell", "barbell", "plates", "ez-bar", "cable", "rower", "bike", "stair", "treadmill", "pull-up-bar"],
-        "small-gym": ["dumbbell", "barbell", "plates", "cable", "treadmill", "pull-up-bar"],
-        "garage-gym": ["dumbbell", "barbell", "plates", "pull-up-bar"],
+        "large-gym": ["dumbbell", "kettlebell", "barbell", "plates", "ez-bar", "cable", "rower", "bike", "stair", "treadmill", "bench", "pull-up-bar"],
+        "small-gym": ["dumbbell", "barbell", "plates", "cable", "treadmill", "bench", "pull-up-bar"],
+        "garage-gym": ["dumbbell", "barbell", "plates", "bench", "pull-up-bar"],
         "home": ["dumbbell", "bands"],
         "bodyweight": [],
     ]

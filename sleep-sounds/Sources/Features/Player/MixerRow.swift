@@ -17,13 +17,17 @@ struct MixerRow: View {
                 .overlay(alignment: .topLeading) {
                     Button { mixer.toggle(sound.id) } label: {
                         Image(systemName: "xmark")
-                            .font(.caption2.weight(.bold))
-                            .foregroundStyle(Theme.background)
+                            .font(Theme.Typeface.caption2.weight(.bold))
+                            .foregroundStyle(Theme.onSky)
                             .frame(width: 20, height: 20)
-                            .background(Theme.ink, in: .circle)
+                            .background(Theme.accent.opacity(0.85), in: .circle)
+                            .overlay { Circle().strokeBorder(Theme.onSky.opacity(0.6), lineWidth: Theme.Stroke.hairline) }
+                            // The visible badge stays small; the tap area is the full 44 points.
+                            .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                            .contentShape(.rect)
                     }
                     .buttonStyle(PressStyle())
-                    .offset(x: -14, y: -14)
+                    .offset(x: -18, y: -18)
                     .accessibilityLabel("Remove \(sound.name)")
                 }
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {

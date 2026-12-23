@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// After the quiz: dots circling the character while three bars fill in turn, then the paywall.
+/// After the quiz: rings of dots around a winking Pip while three coloured bars fill one after
+/// another, each with its percent beside it. Then the paywall.
 struct PlanLoaderView: View {
     let onDone: () -> Void
 
@@ -9,49 +10,70 @@ struct PlanLoaderView: View {
     @State private var progress: [Double] = [0, 0, 0]
     @State private var finished = false
 
-    private let labels = ["Reading your answers", "Tuning your daily goal", "Getting your friend ready"]
+    private let rows: [(label: String, color: Color)] = [
+        ("Reading your answers", Theme.accent),
+        ("Tuning your daily goal", Theme.loaderDeep),
+        ("Getting your friend ready", Theme.loaderPink),
+    ]
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.section) {
+        VStack(spacing: 0) {
             Spacer()
             ZStack {
                 DotRing(moving: settings.animations && !reduceMotion)
                     .frame(width: Theme.Size.loaderRing, height: Theme.Size.loaderRing)
-                Image("pip-face")
+                Image(decorative: "pip-face")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: Theme.Size.loaderFace * 1.4)
+                    .frame(width: Theme.Size.loaderFace)
             }
             .accessibilityHidden(true)
-            Text("Creating your plan")
-                .font(Theme.Typeface.title)
-                .foregroundStyle(Theme.ink)
-            VStack(spacing: Theme.Spacing.md) {
-                ForEach(labels.indices, id: \.self) { index in
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                        HStack {
-                            Text(labels[index]).font(Theme.Typeface.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
-                                .fixedSize(horizontal: false, vertical: true)
-                            Spacer()
-                            PercentText(value: progress[index])
-                                .font(Theme.Typeface.subheadline)
-                                .monospacedDigit()
-                                .foregroundStyle(Theme.secondary)
-                        }
-                        ProgressView(value: progress[index]).tint(Theme.accent)
-                    }
-                    .accessibilityElement(children: .combine)
+            Spacer()
+            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                ForEach(rows.indices, id: \.self) { index in
+                    row(index)
                 }
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
+            .frame(maxWidth: Theme.Size.loaderBars + Theme.Size.loaderPercent + Theme.Spacing.sm)
+            .padding(.horizontal, Theme.Spacing.section)
             Spacer()
         }
         .task { await run() }
         .haptic(.success, trigger: finished, enabled: settings.haptics) { _, new in new }
     }
 
+    private func row(_ index: Int) -> some View {
+        let color = rows[index].color
+        return VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            Text(rows[index].label)
+                .font(Theme.Typeface.title3)
+                .foregroundStyle(color)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: Theme.Spacing.sm) {
+                Capsule()
+                    .fill(color.opacity(0.16))
+                    .overlay(alignment: .leading) {
+                        GeometryReader { proxy in
+                            Capsule()
+                                .fill(color)
+                                .frame(width: max(0, proxy.size.width * progress[index]))
+                        }
+                    }
+                    .frame(height: Theme.Size.loaderBarHeight)
+                PercentText(value: progress[index])
+                    .font(Theme.Typeface.subheadline.weight(.bold))
+                    .monospacedDigit()
+                    .foregroundStyle(color)
+                    .lineLimit(1)
+                    .fixedSize()
+                    .frame(minWidth: Theme.Size.loaderPercent, alignment: .leading)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
     private func run() async {
-        for index in labels.indices {
+        for index in rows.indices {
             withAnimation(Motion.loaderBar) { progress[index] = 1 }
             try? await Task.sleep(for: .seconds(1.2))
         }

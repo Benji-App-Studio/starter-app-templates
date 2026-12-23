@@ -19,8 +19,6 @@ struct InsightsView: View {
         let total = shares.reduce(0) { $0 + $1.amount }
 
         VStack(spacing: 0) {
-            PeriodNavigator(title: period.title, isCurrent: offset == 0, step: { offset += $0 }, reset: { offset = 0 })
-                .frame(maxWidth: .infinity)
             ScrollView {
                 VStack(spacing: Theme.Spacing.xl) {
                     KindToggle(kind: $kind)
@@ -59,6 +57,11 @@ struct InsightsView: View {
                 .padding(.bottom, Theme.Spacing.xxl)
             }
             .scrollIndicators(.hidden)
+            // The bar rides on the scroll view so content fades softly beneath it, never cut mid-glyph.
+            .safeAreaBar(edge: .top) {
+                PeriodNavigator(title: period.title, isCurrent: offset == 0, step: { offset += $0 }, reset: { offset = 0 })
+                    .frame(maxWidth: .infinity)
+            }
         }
         .paperBackground()
         .animation(Motion.step, value: kind)

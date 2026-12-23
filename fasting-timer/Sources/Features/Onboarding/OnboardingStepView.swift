@@ -33,8 +33,10 @@ struct OnboardingStepView: View {
             NameStep(title: title, subtitle: subtitle, onNext: onNext)
         case .eatingWindow:
             EatingWindowStep(title: title, onNext: onNext)
-        case .statement:
-            StatementStep(id: step.id, title: title, statement: subtitle, onNext: onNext)
+        case .statement(let pose):
+            StatementStep(id: step.id, title: title, statement: subtitle, pose: pose, style: .quote, onNext: onNext)
+        case .wish(let pose):
+            StatementStep(id: step.id, title: title, statement: nil, pose: pose, style: .wish, onNext: onNext)
         case .notifications:
             NotificationStep(title: title, subtitle: subtitle, onNext: onNext)
         case .loader:

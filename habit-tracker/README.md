@@ -5,9 +5,8 @@ each one, stats, weekly to yearly reports, a mood smiley that floats over every 
 past self" Group tab. Everything stays on the phone in SwiftData; there is no account. iOS 26,
 Swift 6, SwiftUI only.
 
-The flow follows the patterns that work in the top habit trackers on the App Store: a 15-step
-onboarding with a short quiz, a soft paywall after it, five icon tabs and a floating mood button. All
-art, copy, colours and type are this template's own.
+The flow: a 15-step onboarding with a short quiz, a soft paywall after it, then five icon tabs and a
+floating mood button. All art, copy and colours were made for this template.
 
 ## Features
 

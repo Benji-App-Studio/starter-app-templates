@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A thin capsule bar for one macro: grams eaten of the goal.
+/// A short bar for one macro on the Journal header, with its name underneath. The grams live in the
+/// rings that open below.
 struct MacroBar: View {
     let label: String
     let eaten: Double
@@ -9,13 +10,10 @@ struct MacroBar: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-            Text(label)
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.body)
+        VStack(spacing: Theme.Spacing.xxs) {
             Capsule()
-                .fill(Theme.track)
-                .frame(height: 6)
+                .fill(Theme.surface.opacity(0.6))
+                .frame(height: 5)
                 .overlay(alignment: .leading) {
                     GeometryReader { proxy in
                         Capsule()
@@ -24,13 +22,14 @@ struct MacroBar: View {
                     }
                 }
                 .animation(Motion.ring(reduceMotion: reduceMotion), value: eaten)
-            Text("\(Int(eaten)) / \(Int(goal)) g")
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.muted)
-                .monospacedDigit()
+            Text(label)
+                .font(Theme.Typeface.footnote.weight(.semibold))
+                .foregroundStyle(Theme.body)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(label) \(Int(eaten)) of \(Int(goal)) grams")
+        .accessibilityLabel("\(label) \(Int(eaten.rounded())) of \(Int(goal.rounded())) grams")
     }
 }

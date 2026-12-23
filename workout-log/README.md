@@ -6,31 +6,18 @@ weekly quests pay out coins and XP. Kip, a red panda in a sweatband, guides you 
 personal onboarding. Calories and macros sit in their own tab. Everything is stored on the phone
 with SwiftData; there is no account and no backend. iOS 26, Swift 6, dark by default with a light theme.
 
-The structure follows a top ranked-gym-workout app screen by screen (onboarding, soft paywall,
-welcome tour, five tabs). Only the colours, styling and art are Setlog's own: all art is original
-Sume illustration (Kip in nine poses, eight rank crests, six avatars, coin, flame).
+The app opens with onboarding, then a soft paywall, a welcome tour and five tabs. All art was made for
+this template: Kip in nine poses, eight rank crests, six avatars, a coin and a flame.
 
 ## Why this niche
 
-Lifters log every session for years, so retention and lifetime purchases are strong, and the top app
-does about 500K downloads a month at $23.99 a year. A set logger with a rest timer, ranks and a game layer is the
-whole product; no backend is needed beyond sync, which this template leaves out of version one.
+Lifters log every session for years, so retention and lifetime purchases are strong. A set logger with
+a rest timer, ranks and a game layer is the whole product; no backend is needed beyond sync, which this
+template leaves out of version one.
 
-| App | Price (US App Store, Nov 27 2026) | Notes | Source |
-|---|---|---|---|
-| Hevy | $2.99–3.99/mo, $23.99/yr, $74.99 lifetime, no trial | #26 Top Free Health & Fitness; $500K–1M/mo revenue est. (Adapty), about 500K downloads/mo | [45], [48], [49] |
-| Strong | $4.99/mo, $29.99/yr, $99.99 "Forever" | Free tier capped at 3 routines; $10K+/mo (AppGoblin) | [46], [50] |
-| Fitbod | $95.99/yr, no free tier | Paid programs, not a plain log | [47] |
-
-Price pattern: $2.99–4.99 a month, $23.99–29.99 a year, lifetime $74.99–99.99, soft paywall with no
-trial. The template keeps the contract's weekly + yearly packages (mock prices $2.49 / $29.99) and a soft
-paywall with a 7-day trial on the yearly plan; set the real prices in App Store Connect.
-
-Sources: [45] apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350 ·
-[46] apps.apple.com/us/app/strong-workout-tracker-gym-log/id464254577 ·
-[47] sensai.fit/blog/fitness-app-comparison · [48] adapty.io/paywall-library/hevy ·
-[49] screensdesign.com/showcase/hevy-workout-tracker-gym-log ·
-[50] appgoblin.info/apps/464254577
+Apps in this category usually charge $2.99–4.99 a month or $23.99–29.99 a year. The template has weekly
+and yearly plans (mock prices $2.49 / $29.99) and a soft paywall with a 7-day trial on the yearly plan;
+set the real prices in App Store Connect.
 
 ## Features
 
@@ -52,7 +39,9 @@ Sources: [45] apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350 ·
   (the plan's sessions as a path of nodes). The live logger is a full-screen cover: header clock,
   sets done and volume, notes, one table per exercise with steppers and scrub, set check with a rank
   hint, a rest timer sheet with a ring (−15 / +15 / Skip), and Finish with a summary of what is saved.
-  The finish summary shows duration, XP, volume, rank-ups and today's quests on rays.
+  Finishing opens a short chain: Good hustle (confetti, duration / XP / volume tiles, records, share),
+  a rank reveal when an exercise ranked up, the streak, then Your progression (level bar, XP
+  breakdown, today's quests).
 - **Home**: header (avatar, level and XP bar, streak, coins, reminders bell), Getting started (the
   welcome quest with a claim and a reminders card), the custom workout the plan puts next, and the
   Recovery Zone body map (fresh, recovering, sore) with a "ready to train" line.

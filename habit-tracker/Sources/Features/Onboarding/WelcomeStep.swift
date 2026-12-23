@@ -1,30 +1,54 @@
 import SwiftUI
 
-/// The welcome: the illustration between laurels, a scatter of confetti dots, title and line.
+/// The welcome: three gold-laurel promises, the illustration in a scatter of confetti dots, then the
+/// title and line on a white panel rising from the bottom.
 struct WelcomeStep: View {
     var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.Spacing.xl) {
-                Image("art-welcome")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(maxWidth: Theme.Size.illustration, maxHeight: Theme.Size.illustration)
-                    .background(alignment: .center) { confetti }
-                    .accessibilityHidden(true)
-                HStack(spacing: Theme.Spacing.xs) {
-                    Image(systemName: "laurel.leading").accessibilityHidden(true)
-                    Text("Your daily habit companion")
-                        .font(Theme.Typeface.captionStrong)
-                    Image(systemName: "laurel.trailing").accessibilityHidden(true)
+        VStack(spacing: 0) {
+            VStack(spacing: Theme.Spacing.md) {
+                ForEach(OnboardingConfig.welcomeBadges, id: \.title) { badge in
+                    laurel(badge.title, badge.line)
                 }
-                .font(.system(size: Theme.Size.laurel))
-                .foregroundStyle(Theme.gold)
-                StepText(title: OnboardingConfig.welcomeTitle, message: OnboardingConfig.welcomeMessage)
             }
-            .padding(.top, Theme.Spacing.xl)
-            .padding(.bottom, Theme.Spacing.md)
+            .padding(.top, Theme.Spacing.lg)
+            Spacer(minLength: Theme.Spacing.md)
+            Image("art-welcome")
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: Theme.Size.illustration, maxHeight: Theme.Size.illustration)
+                .background(alignment: .center) { confetti }
+                .accessibilityHidden(true)
+            Spacer(minLength: Theme.Spacing.md)
+            StepText(title: OnboardingConfig.welcomeTitle, message: OnboardingConfig.welcomeMessage)
+                .padding(.vertical, Theme.Spacing.xl)
+                .frame(maxWidth: .infinity)
+                // Only the white runs on under the pinned button; the text stays clear of it.
+                .background {
+                    UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.sheet, topTrailingRadius: Theme.Radius.sheet)
+                        .fill(Theme.surface)
+                        .ignoresSafeArea(edges: .bottom)
+                }
         }
-        .scrollBounceBehavior(.basedOnSize)
+    }
+
+    /// A short claim between two gold laurels: bold line on top, small line under it.
+    private func laurel(_ title: String, _ line: String) -> some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            Image(systemName: "laurel.leading")
+            VStack(spacing: 2) {
+                Text(title)
+                    .font(Theme.Typeface.heading)
+                    .foregroundStyle(Theme.ink)
+                Text(line)
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
+            }
+            .frame(minWidth: Theme.Size.laurelText)
+            Image(systemName: "laurel.trailing")
+        }
+        .font(.system(size: Theme.Size.laurel + Theme.Spacing.xs, weight: .light))
+        .foregroundStyle(Theme.gold)
+        .accessibilityElement(children: .combine)
     }
 
     private var confetti: some View {

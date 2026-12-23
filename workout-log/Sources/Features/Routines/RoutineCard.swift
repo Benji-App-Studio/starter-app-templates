@@ -51,7 +51,7 @@ struct RoutineCard: View {
                 ForEach(entries.prefix(Self.shown)) { entry in
                     let info = index.info(entry.exerciseID)
                     HStack(spacing: Theme.Spacing.sm) {
-                        ExerciseIcon(muscle: info.muscle, size: Theme.Size.iconCell)
+                        ExerciseIcon(muscle: info.muscle, name: info.name, size: Theme.Size.iconCell)
                         Text(info.name)
                             .font(Theme.Typeface.label)
                             .foregroundStyle(Theme.ink)

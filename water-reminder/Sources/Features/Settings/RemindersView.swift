@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Reminders: on or off, smart skipping, the window, how often, and which days. Turning them on
-/// asks for notification permission; if it was refused, it explains how to allow it.
+/// Reminders: a sample notification, a header card with the switch and Smart or Every time, the
+/// window, how often, and which days. Turning them on asks for notification permission; if it was
+/// refused, it explains how to allow it.
 struct RemindersView: View {
     @Environment(HydrationSettings.self) private var settings
     @Environment(\.openURL) private var openURL
@@ -10,6 +11,7 @@ struct RemindersView: View {
     @State private var showsDenied = false
     @State private var start = Date.now
     @State private var end = Date.now
+    @State private var editing: WindowEdge?
 
     var body: some View {
         @Bindable var settings = settings
@@ -18,16 +20,29 @@ struct RemindersView: View {
                 NotificationPreview(title: ReminderConfig.title, message: ReminderConfig.bodies[0])
                     .opacity(settings.remindersEnabled ? 1 : Theme.Opacity.disabled)
 
-                SettingsSection {
-                    SettingsRow(title: "Reminders", systemImage: "bell", controlSaysTitle: true) {
-                        Toggle("Reminders", isOn: $settings.remindersEnabled)
-                            .labelsHidden()
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    Toggle(isOn: $settings.remindersEnabled) {
+                        Text("Reminders")
+                            .font(Theme.Typeface.title)
+                            .foregroundStyle(Theme.accentInk)
                     }
-                    SettingsRow(title: "Skip if I just drank", systemImage: "wand.and.stars",
-                                subtitle: "Skip a reminder when you drank recently", controlSaysTitle: true) {
-                        Toggle("Skip if I just drank", isOn: $settings.smartReminders).labelsHidden()
+                    .tint(Theme.accent)
+                    Picker("Kind", selection: $settings.smartReminders) {
+                        Text("Smart").tag(true)
+                        Text("Every time").tag(false)
                     }
+                    .pickerStyle(.segmented)
+                    .disabled(!settings.remindersEnabled)
+                    Text(settings.smartReminders
+                         ? "Smart reminders stay quiet when you have just had a drink."
+                         : "A reminder at every step of the schedule, drink or not.")
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
+                        .contentTransition(.opacity)
+                        .animation(Motion.quick, value: settings.smartReminders)
                 }
+                .padding(Theme.Spacing.lg)
+                .background(Theme.accentWash, in: .rect(cornerRadius: Theme.Radius.settingsCard))
 
                 if access == .denied && settings.remindersEnabled {
                     Button { openSettings() } label: {
@@ -40,15 +55,9 @@ struct RemindersView: View {
                 }
 
                 SettingsSection(title: "Schedule") {
-                    SettingsRow(title: "From", systemImage: "sunrise", controlSaysTitle: true) {
-                        DatePicker("From", selection: $start, displayedComponents: .hourAndMinute)
-                            .labelsHidden()
-                    }
-                    SettingsRow(title: "Until", systemImage: "moon", controlSaysTitle: true) {
-                        DatePicker("Until", selection: $end, displayedComponents: .hourAndMinute)
-                            .labelsHidden()
-                    }
-                    SettingsRow(title: "Every", systemImage: "timer", controlSaysTitle: true) {
+                    timeRow("From", time: start, systemImage: "sunrise.fill", tint: Theme.gold) { editing = .from }
+                    timeRow("Until", time: end, systemImage: "moon.fill", tint: Theme.loaderDeep) { editing = .until }
+                    SettingsRow(title: "Every", systemImage: "timer", tint: Theme.mint, controlSaysTitle: true) {
                         Picker("Every", selection: $settings.reminderInterval) {
                             ForEach(ReminderConfig.intervals, id: \.self) { Text(ReminderSchedule.intervalText($0)).tag($0) }
                         }
@@ -56,7 +65,7 @@ struct RemindersView: View {
                 }
 
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    Text("Days")
+                    Text("Days of the week")
                         .font(Theme.Typeface.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.secondary)
                         .padding(.leading, Theme.Spacing.xs)
@@ -75,6 +84,12 @@ struct RemindersView: View {
         .background(Theme.background)
         .navigationTitle("Reminders")
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $editing) { edge in
+            switch edge {
+            case .from: TimeSheet(title: "From", time: $start)
+            case .until: TimeSheet(title: "Until", time: $end)
+            }
+        }
         .task { access = await Reminders.access() }
         .onAppear {
             start = Self.date(settings.reminderStart)
@@ -94,6 +109,23 @@ struct RemindersView: View {
         } message: {
             Text(ReminderConfig.deniedMessage)
         }
+    }
+
+    private func timeRow(_ title: String, time: Date, systemImage: String, tint: Color,
+                         action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            SettingsRow(title: title, systemImage: systemImage, tint: tint) {
+                Text(time.formatted(date: .omitted, time: .shortened))
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.accentInk)
+                    .padding(.horizontal, Theme.Spacing.sm)
+                    .padding(.vertical, Theme.Spacing.xxs)
+                    .background(Theme.accentWash, in: .capsule)
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityHint("Opens a time wheel")
     }
 
     private var summary: String {

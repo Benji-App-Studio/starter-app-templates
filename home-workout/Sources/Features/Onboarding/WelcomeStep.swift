@@ -1,0 +1,89 @@
+import SwiftUI
+
+/// Step 1: four short pages you can swipe through; the button skips ahead from any of them.
+/// One of them explains Rally's streak hearts.
+struct WelcomeStep: View {
+    @Binding var page: Int
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    struct Page {
+        /// An asset name: a partner pose (`juno-jumping-jacks`) or a badge (`badge-hearts`).
+        let art: String
+        let title: String
+        let body: String
+        var isBadge: Bool { art.hasPrefix("badge-") }
+    }
+
+    static let pages: [Page] = [
+        Page(art: Partner.juno.art("jumping-jacks"), title: "Seven minutes, no gear",
+             body: "Short circuits of bodyweight moves you can do in a living room."),
+        Page(art: Partner.remy.art("squat"), title: "A plan built around you",
+             body: "Your goal, level and any aches shape every workout."),
+        Page(art: "badge-hearts", title: "Hearts keep your streak",
+             body: "Three hearts a month cover the days life gets in the way."),
+        Page(art: Partner.juno.art("ready"), title: "A partner in your ear",
+             body: "Juno or Remy shows each move and counts you down out loud."),
+    ]
+
+    var body: some View {
+        VStack(spacing: Theme.Spacing.md) {
+            Text("Welcome to \(AppConfig.name)")
+                .font(Theme.Typeface.question)
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
+                .padding(.top, Theme.Spacing.lg)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .accessibilityAddTraits(.isHeader)
+            TabView(selection: $page) {
+                ForEach(Self.pages.indices, id: \.self) { index in
+                    pageView(Self.pages[index]).tag(index)
+                }
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            dots
+        }
+        .sensoryFeedback(.selection, trigger: page)
+    }
+
+    private func pageView(_ page: Page) -> some View {
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: Theme.Spacing.lg) {
+                    Spacer(minLength: 0)
+                    Image(decorative: page.art)
+                        .resizable()
+                        .scaledToFit()
+                        .padding(page.isBadge ? Theme.Spacing.section : 0)
+                        .frame(maxHeight: typeSize.isAccessibilitySize ? 150 : 340)
+                    VStack(spacing: Theme.Spacing.xs) {
+                        Text(page.title)
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(Theme.ink)
+                        Text(page.body)
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.secondary)
+                    }
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .frame(minHeight: proxy.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+    }
+
+    private var dots: some View {
+        HStack(spacing: Theme.Spacing.xs) {
+            ForEach(Self.pages.indices, id: \.self) { index in
+                Circle()
+                    .fill(index == page ? Theme.accent : Theme.muted.opacity(0.35))
+                    .frame(width: 7, height: 7)
+            }
+        }
+        .animation(Motion.quick, value: page)
+        .accessibilityElement()
+        .accessibilityLabel("Page \(page + 1) of \(Self.pages.count)")
+    }
+}

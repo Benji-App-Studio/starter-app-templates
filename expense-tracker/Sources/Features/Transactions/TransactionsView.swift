@@ -33,13 +33,6 @@ struct TransactionsView: View {
             .sorted { $0.key > $1.key }
 
         VStack(spacing: 0) {
-            bar(period)
-            if searching {
-                SearchField(prompt: "Search transactions", text: $query)
-                    .padding(.horizontal, Theme.Spacing.gutter)
-                    .padding(.bottom, Theme.Spacing.xs)
-                    .transition(.opacity)
-            }
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                     if showsCalendar, allowsCalendar {
@@ -50,7 +43,8 @@ struct TransactionsView: View {
                     }
                     ForEach(Array(days.enumerated()), id: \.element.key) { index, group in
                         if index == 0 || !Calendar.current.isDate(group.key, equalTo: days[index - 1].key, toGranularity: .month) {
-                            CaptionText(group.key.formatted(.dateTime.month(.wide).year()), color: Theme.ink)
+                            NavTitle(monthTitle(group.key))
+                                .frame(maxWidth: .infinity)
                                 .padding(.top, index == 0 ? 0 : Theme.Spacing.xs)
                         }
                         DayGroup(day: group.key, entries: group.value) { sheet = .edit($0) }
@@ -62,6 +56,18 @@ struct TransactionsView: View {
                 .padding(.bottom, Theme.Size.fab + Theme.Spacing.xxl)
             }
             .scrollIndicators(.hidden)
+            // The bar rides on the scroll view so content fades softly beneath it, never cut mid-glyph.
+            .safeAreaBar(edge: .top) {
+                VStack(spacing: 0) {
+                    bar(period)
+                    if searching {
+                        SearchField(prompt: "Search transactions", text: $query)
+                            .padding(.horizontal, Theme.Spacing.gutter)
+                            .padding(.bottom, Theme.Spacing.xs)
+                            .transition(.opacity)
+                    }
+                }
+            }
             .scrollDismissesKeyboard(.immediately)
         }
         .paperBackground()
@@ -86,16 +92,17 @@ struct TransactionsView: View {
                     if !showsCalendar { selectedDay = nil }
                 }
             } else {
-                Color.clear.frame(width: Theme.Size.hit, height: Theme.Size.hit)
+                Color.clear.frame(width: Theme.Size.barButton, height: Theme.Size.hit)
             }
-            Color.clear.frame(width: Theme.Size.hit, height: Theme.Size.hit)
+            // Balances the two buttons on the right so the period stays centred.
+            Color.clear.frame(width: Theme.Size.barButton, height: Theme.Size.hit)
             Spacer(minLength: 0)
             PeriodNavigator(title: period.title, isCurrent: offset == 0, step: { offset += $0 }, reset: { offset = 0 })
             Spacer(minLength: 0)
             iconButton("Filter", symbol: "line.3.horizontal.decrease") { showsFilter = true }
                 .overlay(alignment: .topTrailing) {
                     if filter.isActive {
-                        Circle().fill(Theme.accent).frame(width: 8, height: 8).padding(10)
+                        Circle().fill(Theme.accent).frame(width: 7, height: 7).padding(8)
                             .accessibilityHidden(true)
                     }
                 }
@@ -113,8 +120,16 @@ struct TransactionsView: View {
             .labelStyle(.iconOnly)
             .font(.system(size: 18))
             .foregroundStyle(Theme.ink)
-            .frame(width: Theme.Size.hit, height: Theme.Size.hit)
+            .frame(width: Theme.Size.barButton, height: Theme.Size.hit)
+            .contentShape(.rect)
             .buttonStyle(PressStyle())
+    }
+
+    /// "AUGUST" for this year, "AUGUST 2025" for any other.
+    private func monthTitle(_ day: Date) -> String {
+        Calendar.current.isDate(day, equalTo: .now, toGranularity: .year)
+            ? day.formatted(.dateTime.month(.wide))
+            : day.formatted(.dateTime.month(.wide).year())
     }
 
     private func emptyText(hasAny: Bool) -> String {

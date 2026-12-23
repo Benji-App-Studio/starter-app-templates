@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Smart reminders: a sample notification over the scene, then the permission ask behind one button.
+/// Smart reminders: the heading, a scene in a speech bubble with a sample notification sliding in,
+/// then the permission ask behind one button. SKIP sits in the top corner (`OnboardingView`).
 struct RemindersStepView: View {
     let onNext: () -> Void
 
@@ -11,38 +12,21 @@ struct RemindersStepView: View {
     @State private var shows = false
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            ZStack(alignment: .top) {
-                if !typeSize.isAccessibilitySize {
-                    Color.clear
-                        .overlay {
-                            Image("reminders-scene")
-                                .resizable()
-                                .scaledToFill()
-                        }
-                        .clipShape(.rect(cornerRadius: Theme.Radius.card))
-                        .accessibilityHidden(true)
-                }
-                NotificationPreview(title: ReminderConfig.sampleTitle, message: ReminderConfig.bodies[1])
-                    .padding(Theme.Spacing.md)
-                    .offset(y: shows || reduceMotion ? 0 : -24)
-                    .opacity(shows ? 1 : 0)
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.section + Theme.Spacing.md)
-            .layoutPriority(-1)
+        VStack(spacing: 0) {
             if typeSize.isAccessibilitySize {
                 ScrollView { copy }
                     .scrollBounceBehavior(.basedOnSize)
             } else {
                 copy
+                Spacer(minLength: Theme.Spacing.xl)
+                scene
+                Spacer(minLength: Theme.Spacing.xl)
             }
-            VStack(spacing: Theme.Spacing.xxs) {
-                PillButton(title: "TURN ON REMINDERS", systemImage: "bell.fill", isLoading: asking, expands: true, action: ask)
-                TextAction(title: "SKIP", action: onNext)
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.xs)
+            PillButton(title: "Remind me to drink", isLoading: asking, height: Theme.Size.pillButtonLarge,
+                       tracking: 0, action: ask)
+                .frame(minWidth: Theme.Size.pillWidth + Theme.Spacing.section * 2)
+                .padding(.horizontal, Theme.Spacing.section)
+                .padding(.bottom, Theme.Spacing.md)
         }
         .task {
             try? await Task.sleep(for: .milliseconds(500))
@@ -52,18 +36,39 @@ struct RemindersStepView: View {
     }
 
     private var copy: some View {
-        VStack(spacing: Theme.Spacing.xs) {
+        VStack(spacing: Theme.Spacing.sm) {
             Text("Gentle nudges")
                 .font(Theme.Typeface.display)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             Text("A friendly note through the day, skipped when you just had a drink.")
-                .font(Theme.Typeface.callout)
+                .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.secondary)
+                .lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .multilineTextAlignment(.center)
-        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.section + Theme.Spacing.xs)
+        .padding(.horizontal, Theme.Spacing.section)
+    }
+
+    private var scene: some View {
+        Color.clear
+            .overlay {
+                Image(decorative: "reminders-scene")
+                    .resizable()
+                    .scaledToFill()
+            }
+            .clipShape(SpeechBubble(radius: Theme.Radius.bubble, tail: Theme.Size.bubbleTail))
+            .overlay(alignment: .top) {
+                NotificationPreview(title: ReminderConfig.sampleTitle, message: ReminderConfig.bodies[1], compact: true)
+                    .padding(Theme.Spacing.md)
+                    .offset(y: shows || reduceMotion ? 0 : -24)
+                    .opacity(shows ? 1 : 0)
+            }
+            .frame(maxWidth: Theme.Size.reminderCard, maxHeight: Theme.Size.reminderCard * 1.2)
+            .padding(.horizontal, Theme.Spacing.section + Theme.Spacing.xxs)
+            .accessibilityElement(children: .contain)
     }
 
     private func ask() {

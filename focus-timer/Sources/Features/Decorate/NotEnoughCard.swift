@@ -21,10 +21,10 @@ struct NotEnoughCard: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.inkSoft)
                 Button("GET PRO", action: onPro)
-                    .buttonStyle(.ink(.coral))
+                    .buttonStyle(.compact(.coral))
             } else {
                 Button("FOCUS TO BAKE MORE", action: onFocus)
-                    .buttonStyle(.ink(.cream))
+                    .buttonStyle(.compact(.cream))
             }
         }
     }

@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Motion {
-    /// The paywall's close button fades in after this long, like the reference.
+    /// The paywall's close button fades in after this long.
     static let closeDelay = Duration.seconds(2)
 }
 

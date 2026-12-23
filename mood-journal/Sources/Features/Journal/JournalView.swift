@@ -25,9 +25,7 @@ struct JournalView: View {
                     }
                     ForEach(groups, id: \.day) { group in
                         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                            Text(group.day.formatted(.dateTime.day().month(.abbreviated).year()))
-                                .font(Theme.Typeface.captionBold)
-                                .foregroundStyle(Theme.secondary)
+                            DayDivider(day: group.day)
                                 .padding(.horizontal, Theme.Spacing.gutter)
                             ForEach(group.items) { item in
                                 FeedCard(item: item, edit: { edit(item) }, delete: { deleting = item })
@@ -45,18 +43,18 @@ struct JournalView: View {
             .animation(Motion.card, value: checkIns.count + journals.count)
         }
         .activitySheet($sheet)
-        .confirmationDialog("Are you sure?", isPresented: deleteBinding, titleVisibility: .visible, presenting: deleting) { item in
-            Button("Delete", role: .destructive) { delete(item) }
-            Button("Cancel", role: .cancel) {}
-        } message: { _ in
-            Text("Once deleted, this card cannot be recovered. It will be removed from your stats and journal.")
-        }
+        .centeredDialog(isPresented: deleteBinding, title: "Are you sure?",
+                        message: "Once deleted, this card cannot be recovered.",
+                        actions: [DialogAction(title: "Cancel", role: .cancel),
+                                  DialogAction(title: "Delete", role: .destructive) {
+                                      if let deleting { delete(deleting) }
+                                  }])
     }
 
     private var header: some View {
         HStack {
             Button { showsStats = true } label: {
-                Label("Stats", systemImage: "chart.bar.fill")
+                Label("Stats", systemImage: "chart.pie.fill")
                     .font(Theme.Typeface.label)
                     .foregroundStyle(Theme.plum)
                     .padding(.horizontal, Theme.Spacing.sm)

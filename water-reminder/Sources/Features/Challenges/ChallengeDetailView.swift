@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A challenge's page: what it is, its rule, its benefits, and START NOW floating at the bottom.
+/// A challenge's page: the colour header with TELL FRIENDS, what it is, its rule, its benefits, and
+/// START NOW floating at the bottom.
 struct ChallengeDetailView: View {
     let challenge: Challenge
     let isRunning: Bool
@@ -17,8 +18,8 @@ struct ChallengeDetailView: View {
                 ChallengeHeader(challenge: challenge)
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     Text(challenge.intro)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.ink)
+                        .font(Theme.Typeface.title3.weight(.regular))
+                        .foregroundStyle(Theme.secondary)
                     Label(challenge.rule.summary, systemImage: "checkmark.seal.fill")
                         .font(Theme.Typeface.callout.weight(.semibold))
                         .foregroundStyle(tint)
@@ -45,13 +46,14 @@ struct ChallengeDetailView: View {
                     }
                 }
                 .padding(Theme.Spacing.gutter)
-                .padding(.bottom, 100)
+                .padding(.top, Theme.Spacing.md)
+                .padding(.bottom, Theme.Size.pillButtonLarge + Theme.Spacing.section)
             }
         }
         .ignoresSafeArea(edges: .top)
         .background(Theme.background)
         .overlay(alignment: .topTrailing) {
-            CloseButton { dismiss() }.padding(Theme.Spacing.sm)
+            CloseButton(fill: .white.opacity(0.25)) { dismiss() }.padding(Theme.Spacing.sm)
         }
         .safeAreaInset(edge: .bottom) {
             Group {
@@ -62,7 +64,9 @@ struct ChallengeDetailView: View {
                     Label("In progress", systemImage: "hourglass")
                         .font(Theme.Typeface.headline).foregroundStyle(tint)
                 } else {
-                    PillButton(title: otherRunning ? "SWITCH TO THIS ONE" : "I'M IN", action: onStart)
+                    PillButton(title: otherRunning ? "SWITCH TO THIS ONE" : "START NOW",
+                               height: Theme.Size.pillButtonLarge, font: Theme.Typeface.buttonLarge, action: onStart)
+                        .frame(minWidth: Theme.Size.pillWidth + Theme.Spacing.section)
                 }
             }
             .padding(.bottom, Theme.Spacing.sm)

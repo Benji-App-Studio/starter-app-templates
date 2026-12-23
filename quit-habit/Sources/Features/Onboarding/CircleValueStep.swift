@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Replaces the reference's community page: the Circle and Diary are the person's own space.
+/// The "space that's yours" page: the Circle and Diary are the person's own space.
 struct CircleValueStep: View {
     let onContinue: () -> Void
 

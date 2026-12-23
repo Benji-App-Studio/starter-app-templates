@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The floating smiley above the tab bar: logs how the day feels. A small + badge says it adds.
+/// The floating smiley on the Home root: logs how the day feels. A small + badge says it adds.
 struct MoodButton: View {
     let action: () -> Void
 
