@@ -20,7 +20,7 @@ struct WelcomeLetter: View {
         return """
         The first months are a blur of feeds, naps and changes. You don't have to hold all of it in your head.
 
-        Log what happens with a tap or two. Nestling keeps the times, shows you the patterns, and nudges you when a timer has been running too long.
+        Log what happens with a tap or two. \(AppConfig.name) keeps the times, shows you the patterns, and nudges you when a timer has been running too long.
 
         \(close) We hope it gives you a little more room to just be with your baby.
         """

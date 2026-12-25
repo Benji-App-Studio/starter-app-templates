@@ -11,7 +11,7 @@ struct QuestionLayout<Content: View>: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            OnboardingHeader(back: back)
+            OnboardingHeader(back: back?.action)
             scroll
         }
     }

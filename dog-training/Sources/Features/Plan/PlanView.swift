@@ -52,6 +52,7 @@ struct PlanView: View {
                     .animation(Motion.quick, value: model.planTipSeen)
                 }
                 .scrollIndicators(.hidden)
+                .miniPlayerClearance()
                 .statusBarScrim()
                 .onAppear {
                     if currentIndex > 2, currentIndex < nodes.count {

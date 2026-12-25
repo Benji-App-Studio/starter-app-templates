@@ -19,8 +19,25 @@ private struct MiniPlayerInset: ViewModifier {
     }
 }
 
+/// Room at the end of a tab's scroll content while the mini player is up. The inset above is set
+/// outside the navigation stack and does not reach the scroll view inside it, so without this
+/// the last controls of a page stay under the player.
+private struct MiniPlayerClearance: ViewModifier {
+    @Environment(SoundPlayer.self) private var sounds
+
+    func body(content: Content) -> some View {
+        content.contentMargins(.bottom, sounds.current == nil ? 0 : Theme.Size.tapTarget + Theme.Spacing.md,
+                               for: .scrollContent)
+    }
+}
+
 extension View {
     func miniPlayerInset() -> some View {
         modifier(MiniPlayerInset())
+    }
+
+    /// For the root scroll view of each tab.
+    func miniPlayerClearance() -> some View {
+        modifier(MiniPlayerClearance())
     }
 }

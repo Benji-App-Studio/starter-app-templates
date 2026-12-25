@@ -3,7 +3,7 @@ import SwiftData
 import SwiftUI
 
 /// Walks: start a live walk (map, timer, distance, Stop), statistics for today, the week, the month
-/// or all time, recent walks, and Add walking for one done without the phone.
+/// or all time, recent walks, and Add a walk for one done without the phone.
 struct WalksView: View {
     @Environment(AppModel.self) private var model
     @Environment(WalkTracker.self) private var tracker
@@ -41,6 +41,7 @@ struct WalksView: View {
                 .animation(Motion.quick, value: range)
             }
             .scrollIndicators(.hidden)
+            .miniPlayerClearance()
             .statusBarScrim()
             .background(Theme.background)
             .toolbarVisibility(.hidden, for: .navigationBar)
@@ -119,7 +120,7 @@ struct WalksView: View {
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Button { adding = true } label: {
-                    Label("Add walking", systemImage: "plus")
+                    Label("Add a walk", systemImage: "plus")
                         .font(Theme.Typeface.callout.weight(.semibold))
                         .foregroundStyle(Theme.accent)
                         .frame(minHeight: Theme.Size.tapTarget)
@@ -143,9 +144,10 @@ struct WalksView: View {
 
     private func stop() {
         guard let result = tracker.stop() else { return }
-        let hour = Calendar.current.component(.hour, from: result.startedAt)
-        let name = hour < 12 ? "Morning walk" : hour < 17 ? "Afternoon walk" : "Evening walk"
-        context.insert(Walk(name: name, startedAt: result.startedAt, seconds: result.seconds, meters: result.meters, route: result.route))
+        context.insert(Walk(name: WalkFormat.name(for: result.startedAt), startedAt: result.startedAt,
+                            seconds: result.seconds, meters: result.meters, route: result.route))
+        // Saved at once so the walk has its permanent id before its page can open.
+        try? context.save()
         finished += 1
     }
 }

@@ -47,12 +47,12 @@ struct SettingsView: View {
                 SettingsSection(title: "Preferences") {
                     NavigationLink {
                         OptionListView(title: "Distance",
-                                       options: [(true, "Kilometres"), (false, "Miles")],
+                                       options: [(true, "Kilometers"), (false, "Miles")],
                                        selection: $model.usesKilometres,
                                        note: "Used for walks and their totals.")
                     } label: {
                         SettingsRow(title: "Distance", symbol: "ruler",
-                                    value: model.usesKilometres ? "Kilometres" : "Miles")
+                                    value: model.usesKilometres ? "Kilometers" : "Miles")
                     }
                     NavigationLink {
                         OptionListView(title: "Theme",

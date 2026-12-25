@@ -15,7 +15,7 @@ enum BabyRoutine: String, Choice {
     var icon: String {
         switch self {
         case .bath: "bathtub"
-        case .tummyTime: "figure.roll"
+        case .tummyTime: "figure.core.training"
         case .story: "book"
         case .walk: "stroller"
         case .play: "teddybear"

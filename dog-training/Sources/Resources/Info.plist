@@ -27,9 +27,9 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Goodpup uses your location during a live walk to draw the route and measure the distance. It stays on this iPhone.</string>
+	<string>$(APP_DISPLAY_NAME) uses your location during a live walk to draw the route and measure the distance. It stays on this iPhone.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Goodpup uses the photos you pick for your dog's profile and moments. They stay on this iPhone.</string>
+	<string>$(APP_DISPLAY_NAME) uses the photos you pick for your dog's profile and moments. They stay on this iPhone.</string>
 	<key>PrivacyURL</key>
 	<string>$(PRIVACY_URL)</string>
 	<key>RevenueCatAPIKey</key>

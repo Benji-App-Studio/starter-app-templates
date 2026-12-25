@@ -9,7 +9,7 @@ struct PassportView: View {
     @Environment(AppModel.self) private var model
     @State private var page = 0
 
-    private let columns = [GridItem(.adaptive(minimum: 96), spacing: Theme.Spacing.sm)]
+    private let columns = [GridItem(.adaptive(minimum: 96), spacing: Theme.Spacing.sm, alignment: .top)]
     private var stamped: Int { Library.courses.filter { progress.isDone($0) }.count }
 
     var body: some View {

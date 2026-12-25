@@ -24,7 +24,7 @@ struct CommandView: View {
         return Int((Double(mine.reduce(0) { $0 + $1.successes }) / Double(attempts) * 100).rounded())
     }
 
-    private var minutesTrained: Int { mine.reduce(0) { $0 + $1.seconds } / 60 }
+    private var secondsTrained: Int { mine.reduce(0) { $0 + $1.seconds } }
 
     var body: some View {
         if let command {
@@ -48,8 +48,8 @@ struct CommandView: View {
                             .foregroundStyle(Theme.ink)
                         StatRow {
                             StatTile(value: successRate.map { "\($0)%" } ?? "–", label: "Success rate")
-                            StatTile(value: "\(minutesTrained) min", label: "Time trained")
-                            StatTile(value: "\(mine.count)", label: "Sessions")
+                            StatTile(value: WalkFormat.duration(secondsTrained), label: "Time trained")
+                            StatTile(value: "\(mine.count)", label: mine.count == 1 ? "Session" : "Sessions")
                         }
                         Text("Most dogs need several short sessions. Stop while it's still fun.")
                             .font(Theme.Typeface.caption)
@@ -69,9 +69,10 @@ struct CommandView: View {
             .scrollIndicators(.hidden)
             .background(Theme.background)
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                PrimaryButton(title: "Start training") {
+                PrimaryButton(title: "Start training", symbol: model.entitled ? nil : "lock.fill") {
                     if model.entitled { training = true } else { model.presentPaywall() }
                 }
+                .accessibilityHint(model.entitled ? "" : "Included with a subscription")
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.xs)
                 .background(Theme.background)

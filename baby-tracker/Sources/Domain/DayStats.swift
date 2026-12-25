@@ -38,6 +38,9 @@ enum DayStats {
             return "\(Format.duration(list.reduce(0) { $0 + $1.duration() }, showSeconds: false)) total"
         case .solids:
             return Array(Set(list.flatMap { $0.foods.map(\.name) })).sorted().joined(separator: ", ")
+        case .growth:
+            // A measurement has no total: show the newest one of the day.
+            return list.max { $0.start < $1.start }.map { EntrySummary.detail($0, unit: unit) } ?? ""
         default:
             return ""
         }

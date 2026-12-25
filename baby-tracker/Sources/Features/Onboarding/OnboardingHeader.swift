@@ -2,7 +2,7 @@ import SwiftUI
 
 extension EnvironmentValues {
     /// Set by `OnboardingView` on question steps; `QuestionLayout` shows a back chevron when present.
-    @Entry var onboardingBack: (() -> Void)? = nil
+    @Entry var onboardingBack: OnboardingBack?
 }
 
 /// The opaque strip across the top of an onboarding screen: it runs up under the status bar so content

@@ -72,7 +72,7 @@ enum OnboardingConfig {
                            OnboardingOption(id: "medium", title: "10-20 min", subtitle: "3 plan steps a day"),
                            OnboardingOption(id: "long", title: "More than 20 min", subtitle: "4 plan steps a day"),
                        ])),
-        OnboardingStep(id: "almostReady", title: "Your and {name}'s training plan is almost ready",
+        OnboardingStep(id: "almostReady", title: "{name}'s training plan is almost ready",
                        kind: .interstitial(.almostReady)),
         OnboardingStep(id: "loader", title: "Creating a program for your fluffy friend…", kind: .loader),
     ]

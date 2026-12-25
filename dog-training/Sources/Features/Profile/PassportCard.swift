@@ -15,7 +15,7 @@ struct PassportCard: View {
                 PassportView(progress: progress, issued: issued)
             } label: {
                 content(title: "Training passport",
-                        detail: "Issued \(issued.formatted(date: .abbreviated, time: .omitted)) · \(stamps) of \(Library.courses.count) stamps",
+                        detail: "\(stamps) of \(Library.courses.count) stamps\nIssued \(issued.formatted(date: .abbreviated, time: .omitted))",
                         showsChevron: true)
             }
             .buttonStyle(PressStyle())

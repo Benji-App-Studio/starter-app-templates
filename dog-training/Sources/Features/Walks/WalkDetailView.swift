@@ -12,7 +12,13 @@ struct WalkDetailView: View {
     @State private var editing = false
     @State private var confirmsDelete = false
 
-    private var walk: Walk? { context.model(for: walkID) as? Walk }
+    /// Set before the delete, so the page never reads a walk that is gone.
+    @State private var removed = false
+
+    private var walk: Walk? {
+        guard !removed, let walk = context.model(for: walkID) as? Walk, !walk.isDeleted else { return nil }
+        return walk
+    }
 
     var body: some View {
         if let walk {
@@ -69,12 +75,16 @@ struct WalkDetailView: View {
             .sheet(isPresented: $editing) { WalkEditor(walk: walk) }
             .confirmationDialog("Delete this walk?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                 Button("Delete", role: .destructive) {
+                    removed = true
                     context.delete(walk)
+                    try? context.save()
                     dismiss()
                 }
             } message: {
                 Text("It comes off your statistics. This cannot be undone.")
             }
+        } else {
+            Theme.background.ignoresSafeArea()
         }
     }
 }

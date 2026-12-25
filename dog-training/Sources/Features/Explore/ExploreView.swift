@@ -45,6 +45,7 @@ struct ExploreView: View {
                 .padding(.bottom, Theme.Spacing.section)
             }
             .scrollIndicators(.hidden)
+            .miniPlayerClearance()
             .statusBarScrim()
             .background(Theme.background)
             .toolbarVisibility(.hidden, for: .navigationBar)

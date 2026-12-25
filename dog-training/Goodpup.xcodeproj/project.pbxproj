@@ -186,6 +186,7 @@
 		C09910C1A2057A5D282DE59F /* Color+Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4C951E293DDC6C7C0376C01 /* Color+Appearance.swift */; };
 		C218546C3BE5DFAA30A593E6 /* MomentComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A75F0AFCECFAD9DD34B00C16 /* MomentComposer.swift */; };
 		C2DF22BEA371232DD0287748 /* PaywallFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB9C4BCE09BA092F29C5B703 /* PaywallFlow.swift */; };
+		C597732959043E0EE2F77FA6 /* MomentViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3455562DD314E78BE128D5E0 /* MomentViewer.swift */; };
 		C5B68191B554CB0A209D1E2D /* AvatarFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5997CCEB35EA88B98F434942 /* AvatarFile.swift */; };
 		C62B21E708AD628B964BB49F /* Benefit.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE0D3918335BA53EF951D4DB /* Benefit.swift */; };
 		C689170297E8C00F0F79A1EF /* ArticleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E28036702BCC046269510350 /* ArticleView.swift */; };
@@ -301,6 +302,7 @@
 		32A89133E37695D7B2DC4251 /* LessonReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonReader.swift; sourceTree = "<group>"; };
 		32DE2C025373E249B9020080 /* PickedPhoto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickedPhoto.swift; sourceTree = "<group>"; };
 		33ED460019B4457BA11E544D /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
+		3455562DD314E78BE128D5E0 /* MomentViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MomentViewer.swift; sourceTree = "<group>"; };
 		372DBC1C35E258566B1E9E75 /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
 		3741C09D7748E21F539ECB73 /* ArticleKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArticleKind.swift; sourceTree = "<group>"; };
 		38929E1F86F63F39198AC8B5 /* clicker.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = clicker.wav; sourceTree = "<group>"; };
@@ -841,6 +843,7 @@
 				A75F0AFCECFAD9DD34B00C16 /* MomentComposer.swift */,
 				B48FEBBDA138E4521F445CCC /* MomentsGrid.swift */,
 				D5466B042A082AAE9C0BE6B2 /* MomentTile.swift */,
+				3455562DD314E78BE128D5E0 /* MomentViewer.swift */,
 				246070E5B3D9B021180D833D /* PassportCard.swift */,
 				BA6528D53EF33D8631CEEF7F /* PassportView.swift */,
 				E77508F50E965FAD35560E04 /* PhotoData.swift */,
@@ -1156,6 +1159,7 @@
 				BB7939E95AE9950526D6289C /* MomentCaption.swift in Sources */,
 				C218546C3BE5DFAA30A593E6 /* MomentComposer.swift in Sources */,
 				83B6E8D846E5EC6DF2B942EC /* MomentTile.swift in Sources */,
+				C597732959043E0EE2F77FA6 /* MomentViewer.swift in Sources */,
 				661F8000DE7A2A762C83EA4A /* MomentsGrid.swift in Sources */,
 				79D7838CC081206C76056224 /* Motion.swift in Sources */,
 				427C520349F08AAC44448394 /* NameStep.swift in Sources */,

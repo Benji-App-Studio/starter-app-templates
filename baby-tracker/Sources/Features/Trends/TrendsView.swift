@@ -62,6 +62,7 @@ struct TrendsView: View {
                 .animation(Motion.step, value: profile.id)
             }
             .background(Theme.background)
+            .statusBarFill()
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: TrendMetric.self) { metric in
                 MetricDetailView(metric: metric, initialRange: range, entries: entries, profileName: profileName)

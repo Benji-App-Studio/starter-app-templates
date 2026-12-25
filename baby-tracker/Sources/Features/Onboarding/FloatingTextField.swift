@@ -33,6 +33,7 @@ struct FloatingTextField: View {
                         .foregroundStyle(Theme.ink)
                         .textContentType(contentType)
                         .textInputAutocapitalization(.words)
+                        .autocorrectionDisabled()
                         .submitLabel(.done)
                         .focused($isFocused)
                         .accessibilityLabel(label)

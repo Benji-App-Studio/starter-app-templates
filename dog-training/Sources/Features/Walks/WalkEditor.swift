@@ -9,7 +9,7 @@ struct WalkEditor: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
-    @State private var name = "Morning walk"
+    @State private var name = WalkFormat.name(for: .now)
     @State private var startedAt = Date.now.addingTimeInterval(-1800)
     @State private var minutes = 30
     /// Tenths of a kilometre or mile.
@@ -22,7 +22,7 @@ struct WalkEditor: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            EditorHeader(title: walk == nil ? "Add walking" : "Edit walk", onClose: { dismiss() })
+            EditorHeader(title: walk == nil ? "Add a walk" : "Edit walk", onClose: { dismiss() })
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     TextField("Walk name", text: $name)
@@ -119,6 +119,9 @@ struct WalkEditor: View {
         } else {
             context.insert(Walk(name: trimmed, startedAt: startedAt, seconds: minutes * 60, meters: meters))
         }
+        // Saved at once: a new record has a temporary id until the first save, and a walk page
+        // opened by that id fails when the id changes.
+        try? context.save()
         saved += 1
         dismiss()
     }

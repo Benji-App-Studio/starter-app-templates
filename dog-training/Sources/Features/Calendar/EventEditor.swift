@@ -23,11 +23,16 @@ struct EventEditor: View {
         event = nil
         _kind = State(initialValue: kind)
         _title = State(initialValue: kind == .custom ? "" : kind.title)
-        let start = Calendar.current.date(bySettingHour: 9, minute: 0, second: 0, of: day) ?? day
+        var start = Calendar.current.date(bySettingHour: 9, minute: 0, second: 0, of: day) ?? day
+        // Today after 9:00: the next full hour, not a time that is already past.
+        if start < .now, Calendar.current.isDateInToday(day) {
+            start = Calendar.current.nextDate(after: .now, matching: DateComponents(minute: 0), matchingPolicy: .nextTime) ?? start
+        }
         _date = State(initialValue: start)
         _isRegular = State(initialValue: kind.defaultRepeat != .none)
         _repeats = State(initialValue: kind.defaultRepeat == .none ? .weekly : kind.defaultRepeat)
-        _notify = State(initialValue: 60)
+        // An hour before, unless that moment is already past: then at the time itself.
+        _notify = State(initialValue: start.addingTimeInterval(-3600) > .now ? 60 : 0)
         _note = State(initialValue: "")
     }
 
@@ -98,6 +103,13 @@ struct EventEditor: View {
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.danger)
                             .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                            // On the button, so the prompt opens next to it.
+                            .confirmationDialog("Delete this event?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                                Button("Delete", role: .destructive, action: delete)
+                                Button("Keep", role: .cancel) {}
+                            } message: {
+                                Text("Its reminders stop too.")
+                            }
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
@@ -112,11 +124,6 @@ struct EventEditor: View {
         .animation(Motion.quick, value: isRegular)
         .sensoryFeedback(.selection, trigger: repeats)
         .sensoryFeedback(.selection, trigger: notify)
-        .confirmationDialog("Delete this event?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-            Button("Delete", role: .destructive, action: delete)
-        } message: {
-            Text("Its reminders stop too.")
-        }
     }
 
     private func notifyTitle(_ minutes: Int?) -> String {
@@ -161,6 +168,7 @@ struct EventEditor: View {
         guard let event else { return }
         Reminders.cancelEvent(id: event.notificationID)
         context.delete(event)
+        try? context.save()
         dismiss()
     }
 }
