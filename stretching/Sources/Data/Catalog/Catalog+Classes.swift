@@ -108,7 +108,7 @@ extension Catalog {
                              .init("cow", 40), .init("side-bend", 45), .init("down-dog", 45)]),
 
         // Desk breaks
-        StretchClass(id: "desk-break", title: "Five-Minute Desk Break", subtitle: "No mat needed",
+        StretchClass(id: "desk-break", title: "Quick Desk Break", subtitle: "No mat needed",
                      category: .desk, difficulty: 1, focus: .neck, props: [.chair],
                      summary: "Stand up from your desk and reset your neck, shoulders and hips.",
                      steps: [.init("neck-stretch", 45), .init("shoulder-cross", 45), .init("side-bend", 40), .init("seated-twist", 45),

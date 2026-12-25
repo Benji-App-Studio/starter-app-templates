@@ -40,10 +40,10 @@ enum AchievementKind: String, CaseIterable, Identifiable, Codable, Sendable {
 
     var detail: String {
         switch self {
-        case .firstClass: "Finish any class"
+        case .firstClass: "Do your first class"
         case .threeDays: "Stretch three days running"
         case .sevenDays: "Stretch seven days running"
-        case .tenClasses: "Finish ten classes"
+        case .tenClasses: "Do ten classes"
         case .hundredPoints: "Earn 100 points"
         case .firstPhoto: "Add a progress photo"
         case .programDone: "Finish every day of a program"

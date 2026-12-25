@@ -36,10 +36,10 @@ targets:
         AccentLight: $(ACCENT_LIGHT)
         AccentDark: $(ACCENT_DARK)
         ITSAppUsesNonExemptEncryption: false
-        NSHealthShareUsageDescription: "Lithe does not read your Health data. It only saves finished classes when you turn this on."
-        NSHealthUpdateUsageDescription: Lithe saves each finished class to Apple Health as a flexibility workout, with its length and an estimate of active energy, when you turn this on.
-        NSCameraUsageDescription: Lithe uses the camera to take progress photos. They stay on this iPhone.
-        NSPhotoLibraryUsageDescription: Lithe lets you pick progress photos from your library. They stay on this iPhone.
+        NSHealthShareUsageDescription: "$(APP_DISPLAY_NAME) does not read your Health data. It only saves finished classes when you turn this on."
+        NSHealthUpdateUsageDescription: "$(APP_DISPLAY_NAME) saves each finished class to Apple Health as a flexibility workout, with its length and an estimate of active energy, when you turn this on."
+        NSCameraUsageDescription: "$(APP_DISPLAY_NAME) uses the camera to take progress photos. They stay on this iPhone."
+        NSPhotoLibraryUsageDescription: "$(APP_DISPLAY_NAME) lets you pick progress photos from your library. They stay on this iPhone."
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false

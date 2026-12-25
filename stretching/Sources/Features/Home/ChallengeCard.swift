@@ -4,6 +4,7 @@ import SwiftUI
 struct ChallengeCard: View {
     let program: StretchProgram
     let done: Int
+    @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -34,6 +35,8 @@ struct ChallengeCard: View {
             }
             .padding(Theme.Spacing.lg)
             .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.card))
+            // The challenge is part of Pro: say so before the tap, like the other locked cards.
+            .overlay(alignment: .topTrailing) { LockBadge(isLocked: !model.isUnlocked(program)) }
         }
         .buttonStyle(PressStyle())
     }

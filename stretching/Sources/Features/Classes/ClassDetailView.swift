@@ -17,10 +17,16 @@ struct ClassDetailView: View {
 
     private var isUnlocked: Bool { program.map(model.isUnlocked) ?? model.isUnlocked(item) }
 
+    /// Names the pose the picture shows, which is the class's main pose and not always its first.
+    private var heroLabel: String {
+        guard let pose = item.poses.first(where: { $0.art == item.art }) else { return "Noa, \(item.title)" }
+        return "Noa in \(pose.name)"
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                PoseArt(art: item.art, label: "Noa in \(item.poses.first?.name ?? item.title)")
+                PoseArt(art: item.art, label: heroLabel)
                     .frame(height: Theme.Size.poseStage)
                     .overlay(alignment: .topTrailing) { LockBadge(isLocked: !isUnlocked) }
 
