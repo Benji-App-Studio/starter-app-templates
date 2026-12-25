@@ -41,6 +41,7 @@ struct WalksView: View {
                 .animation(Motion.quick, value: range)
             }
             .scrollIndicators(.hidden)
+            .miniPlayerClearance()
             .statusBarScrim()
             .background(Theme.background)
             .toolbarVisibility(.hidden, for: .navigationBar)
