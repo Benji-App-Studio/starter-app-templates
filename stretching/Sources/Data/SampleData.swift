@@ -57,7 +57,7 @@ enum SampleData {
             startedAt: start,
             endedAt: start.addingTimeInterval(TimeInterval(seconds)),
             seconds: seconds,
-            points: max(1, seconds / 60),
+            points: ClassSession.minutes(for: seconds),
             calories: model.calories(seconds: seconds),
             programID: programID,
             programDay: day

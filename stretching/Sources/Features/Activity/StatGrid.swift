@@ -17,7 +17,7 @@ struct StatGrid: View {
     var body: some View {
         LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
             tile("\(stats.sessions.count)", stats.sessions.count == 1 ? "class" : "classes", "figure.flexibility")
-            tile("\(stats.seconds / 60)", stats.seconds / 60 == 1 ? "minute" : "minutes", "clock")
+            tile("\(stats.minutes)", stats.minutes == 1 ? "minute" : "minutes", "clock")
             tile("\(stats.points)", stats.points == 1 ? "point" : "points", "star")
             tile("\(streak)", "day streak", "flame")
             if showsCalories {
