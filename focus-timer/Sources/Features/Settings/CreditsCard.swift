@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// Who made the app. Replace the lines with your own team.
+/// Who made the app. The first line follows the app's name; replace the lines with your own team.
 struct CreditsCard: View {
     let onClose: () -> Void
 
     private static let lines: [(role: String, name: String)] = [
-        ("MADE BY", "YOUR STUDIO"),
+        ("MADE BY", "THE \(AppConfig.name.uppercased()) TEAM"),
         ("ART", "PAINTED FOR \(AppConfig.name.uppercased())"),
         ("TYPE", "GRANDSTANDER, SIL OPEN FONT LICENSE"),
         ("BAKER", StoryConfig.defaultName),
