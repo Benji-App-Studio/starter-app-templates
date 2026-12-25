@@ -40,7 +40,7 @@ struct HistoryView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     TabProfileHeader(profile: profile, babies: babies) { buttons }
-                    WeekStrip(selection: $day, marked: Set(entries.map { Calendar.current.startOfDay(for: $0.start) }))
+                    WeekStrip(selection: $day, marked: Set(entries.map { Calendar.current.startOfDay(for: $0.start) }), alignsToGrid: showsGrid)
                     Group {
                         if showsGrid {
                             WeekGrid(days: WeekStrip.week(containing: day), entries: entries) { route = .edit($0) }
@@ -57,6 +57,7 @@ struct HistoryView: View {
                 .animation(Motion.step, value: hidden)
             }
             .background(Theme.background)
+            .statusBarFill()
             .toolbarVisibility(.hidden, for: .navigationBar)
             .sheet(item: $route) { LogSheet(draft: $0.draft) }
             .sheet(isPresented: $showsFilters) { HistoryFilterSheet(cards: cards, hidden: $hidden) }

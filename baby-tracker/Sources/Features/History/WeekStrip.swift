@@ -5,6 +5,8 @@ import SwiftUI
 struct WeekStrip: View {
     @Binding var selection: Date
     let marked: Set<Date>
+    /// True above the 24-hour grid, which has a column of hour labels on the left.
+    var alignsToGrid = false
 
     static func week(containing day: Date) -> [Date] {
         let calendar = Calendar.current
@@ -42,11 +44,15 @@ struct WeekStrip: View {
             .padding(.trailing, Theme.Spacing.xs)
 
             HStack(spacing: 0) {
-                Color.clear.frame(width: WeekGrid.labelWidth)
+                // In grid mode the days sit over the grid's columns, after its hour labels.
+                if alignsToGrid {
+                    Color.clear.frame(width: WeekGrid.labelWidth)
+                }
                 ForEach(week, id: \.self) { day in
                     dayButton(day)
                 }
             }
+            .padding(.horizontal, alignsToGrid ? 0 : Theme.Spacing.xs)
             .animation(Motion.quick, value: selection)
             .gesture(
                 DragGesture(minimumDistance: 30).onEnded { value in
