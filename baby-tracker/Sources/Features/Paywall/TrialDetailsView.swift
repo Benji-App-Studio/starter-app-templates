@@ -3,6 +3,7 @@ import SwiftUI
 /// "You have N days left in your free trial": when it ends, what read-only means, and the way to subscribe.
 struct TrialDetailsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
     @State private var showsPlans = false
 
     /// "Ends Wed, Dec 23 at 1:03 PM": a full date, so a trial that ends on the same weekday next week
@@ -88,5 +89,9 @@ struct TrialDetailsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
         .sheet(isPresented: $showsPlans) { PlansView() }
+        // After a purchase this page is out of date ("7 days left"), so it closes.
+        .onChange(of: model.entitled) { _, entitled in
+            if entitled { dismiss() }
+        }
     }
 }

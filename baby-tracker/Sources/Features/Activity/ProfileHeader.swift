@@ -27,6 +27,12 @@ struct ProfileHeader: View {
         }
     }
 
+    /// "Due in 4 weeks" for a baby on the way; it takes the place of today's date under the name.
+    private var dueText: String? {
+        if case .baby(let baby) = profile, !baby.isBorn { return about }
+        return nil
+    }
+
     var body: some View {
         Group {
             if typeSize.isAccessibilitySize {
@@ -84,7 +90,7 @@ struct ProfileHeader: View {
                 }
                 .foregroundStyle(Theme.ink)
                 TimelineView(.everyMinute) { context in
-                    Text(context.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
+                    Text(dueText ?? context.date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
                         .font(Theme.Typeface.callout)
                         .foregroundStyle(Theme.secondary)
                 }
