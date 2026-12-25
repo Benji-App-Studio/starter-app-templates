@@ -32,6 +32,9 @@ private struct TrialPaywall: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    /// The page dots belong to the full chain. Opened on the plans alone (from a locked item)
+    /// there is one page, so no dots; the row keeps its height so the button does not move.
+    private let showsDots: Bool
     @State private var step: PaywallStep
     @State private var selected = PaywallConfig.defaultPlan
     @State private var notice: Notice?
@@ -41,6 +44,7 @@ private struct TrialPaywall: View {
 
     init(startStep: PaywallStep, onClose: @escaping () -> Void) {
         self.onClose = onClose
+        showsDots = startStep == PaywallStep.allCases.first
         _step = State(initialValue: startStep)
     }
 
@@ -167,6 +171,8 @@ private struct TrialPaywall: View {
     private var footer: some View {
         VStack(spacing: Theme.Spacing.sm) {
             PageDots(count: PaywallStep.allCases.count, current: step.rawValue)
+                .opacity(showsDots ? 1 : 0)
+                .accessibilityHidden(!showsDots)
             switch step {
             case .offer:
                 PrimaryButton(title: "Try it free", style: .ink) { step = .reminder }

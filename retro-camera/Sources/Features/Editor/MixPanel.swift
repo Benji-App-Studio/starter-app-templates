@@ -63,6 +63,7 @@ struct MixPanel: View {
                     .font(Theme.Typeface.label)
                     .foregroundStyle(isOn ? Theme.Darkroom.ink : Theme.Darkroom.secondary)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .frame(width: 72)
             }
             .animation(Motion.quick, value: isOn)

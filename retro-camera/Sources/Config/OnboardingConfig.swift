@@ -45,7 +45,7 @@ enum OnboardingStep: Int, CaseIterable, Identifiable {
     var triedBody: String? {
         switch self {
         case .tryFilm: "Warmer skin and soft gold light. Touch and hold the photo to compare."
-        case .tryFrame: "Every camera has its own border. You can change it in the editor."
+        case .tryFrame: "The Instant camera prints with this border. You can put it on any photo in the editor."
         case .tryPocket: "Your roll is empty and waiting for the first frame."
         default: nil
         }

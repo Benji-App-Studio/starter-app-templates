@@ -35,7 +35,7 @@ enum PaywallConfig {
     /// Without a key the custom paywall is always used.
     static let style: PaywallStyle = .custom
     static let headline = "Develop everything"
-    static let subheadline = "Every film, light leak, border and mix, and your own saved looks."
+    static let subheadline = "Every film and camera, light leak, border and mix, and your own saved looks."
     static let benefits: [Benefit] = [
         Benefit(symbol: "film.stack", text: "All 12 films and the four cameras"),
         Benefit(symbol: "sun.haze", text: "Light leaks, flare, dust and scratches"),

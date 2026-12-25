@@ -212,7 +212,9 @@ struct EditorView: View {
             .disabled(isOriginal)
         }
         .foregroundStyle(Theme.Darkroom.paper)
-        .shadow(color: .black.opacity(0.6), radius: 6)
+        // The foot of the photo can be paper itself (an instant border), so the line sits on a band.
+        .padding(.horizontal, Theme.Spacing.xxs)
+        .background(Theme.Darkroom.scrim, in: .capsule)
         .padding(.horizontal, Theme.Spacing.xs)
         .padding(.bottom, Theme.Spacing.xs)
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)

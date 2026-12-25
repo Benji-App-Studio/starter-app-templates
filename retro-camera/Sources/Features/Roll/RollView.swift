@@ -167,6 +167,9 @@ struct RollView: View {
             .aspectRatio(0.6, contentMode: .fit)
             .overlay { StoredImage(url: RollFiles.thumbnail(item.id), version: item.recipeData) }
             .clipShape(.rect(cornerRadius: Theme.Radius.cell))
+            // A print with a paper border is almost the colour of the page in light mode; the
+            // hairline keeps every cell the same size to the eye.
+            .overlay { RoundedRectangle(cornerRadius: Theme.Radius.cell).strokeBorder(Theme.hairline) }
             .contentShape(.rect(cornerRadius: Theme.Radius.cell))
         if isSelecting {
             Button {

@@ -45,6 +45,18 @@ struct PrintDetailView: View {
                 .buttonStyle(PressStyle())
                 DetailAction(title: "Save", symbol: "square.and.arrow.down", isWorking: isSaving, action: save)
                 DetailAction(title: "Delete", symbol: "trash") { confirmsDelete = true }
+                    .confirmationDialog("Delete this print?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                        Button("Delete", role: .destructive) {
+                            // Leave the screen first, then delete, so nothing reads the deleted row.
+                            dismiss()
+                            Task {
+                                try? await Task.sleep(for: .milliseconds(450))
+                                Darkroom.delete(item, in: context)
+                            }
+                        }
+                    } message: {
+                        Text("It is removed from \(AppConfig.name). A copy already saved to Photos stays there.")
+                    }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.md)
@@ -71,18 +83,6 @@ struct PrintDetailView: View {
         }
         .sensoryFeedback(.selection, trigger: item.isFavorite)
         .sensoryFeedback(.success, trigger: savedCount)
-        .confirmationDialog("Delete this print?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-            Button("Delete", role: .destructive) {
-                // Leave the screen first, then delete, so nothing reads the deleted row.
-                dismiss()
-                Task {
-                    try? await Task.sleep(for: .milliseconds(450))
-                    Darkroom.delete(item, in: context)
-                }
-            }
-        } message: {
-            Text("It is removed from \(AppConfig.name). A copy already saved to Photos stays there.")
-        }
         .noticeAlert($notice)
     }
 

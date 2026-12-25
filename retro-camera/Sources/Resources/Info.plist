@@ -27,9 +27,9 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>
-	<string>Grainbox uses the camera to take photos and develop them with film looks. Photos stay on this phone.</string>
+	<string>$(APP_DISPLAY_NAME) uses the camera to take photos and develop them with film looks. Photos stay on this phone.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Grainbox saves your finished prints and collages to Photos when you tap Save.</string>
+	<string>$(APP_DISPLAY_NAME) saves your finished prints and collages to Photos when you tap Save.</string>
 	<key>PrivacyURL</key>
 	<string>$(PRIVACY_URL)</string>
 	<key>RevenueCatAPIKey</key>

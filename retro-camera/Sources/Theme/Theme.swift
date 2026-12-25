@@ -29,6 +29,9 @@ nonisolated enum Theme {
         static let paper = Color(red: 0.98, green: 0.96, blue: 0.92)
         /// Ink for captions written on print paper.
         static let paperInk = Color(red: 0.17, green: 0.15, blue: 0.13)
+        /// A dark band behind paper-coloured text set over a photo, so the text also reads where
+        /// the photo is pale (a white border, a bright sky).
+        static let scrim = Color.black.opacity(0.5)
     }
 
     enum Spacing {
