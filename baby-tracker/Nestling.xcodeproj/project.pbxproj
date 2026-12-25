@@ -80,6 +80,7 @@
 		46F18AECB5D742353C3542DA /* NextButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF56CD10F1F4D68BDA96CBCD /* NextButton.swift */; };
 		477D31CE1936B846068F457D /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B15EA99BBD3862CDE6F956EB /* HistoryView.swift */; };
 		47C5848115E978B066EFEABB /* LogPushHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8184A28222C59AA87C9135F /* LogPushHeader.swift */; };
+		48137F87FA22F9987857ACD0 /* OnboardingBack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A16A2EA4E0BBE11C0F61632 /* OnboardingBack.swift */; };
 		494CC8660A4F6BCB14550E0F /* ReminderRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A4A500D8FD94567491751B0 /* ReminderRoute.swift */; };
 		4954AB60F3ED0B586E086D08 /* Plan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 368F5213E0A8D798C5941629 /* Plan.swift */; };
 		4977F5616B058CDA2C2DDC0E /* BabyFormState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCE05031F554FBC7E7A0C10A /* BabyFormState.swift */; };
@@ -96,6 +97,7 @@
 		59054FDF405E236E1BBC5FF8 /* FormRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14E97C4691D45AA3F3CEAC03 /* FormRow.swift */; };
 		5952B5897AE2001A39878830 /* PurchaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A483C7739873C1679070191 /* PurchaseStore.swift */; };
 		5ABDD11AED97D8541D6F7CF4 /* DayDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4CED43D29CDD12E0C97916 /* DayDetail.swift */; };
+		5B9ED7488D02B5C734A868BE /* StatusBarFill.swift in Sources */ = {isa = PBXBuildFile; fileRef = B42D14FFA7899880C1E7BC05 /* StatusBarFill.swift */; };
 		5C06532ED9CF5743EE825F55 /* GuideCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D1EA1031EC5940C1883C7DC /* GuideCard.swift */; };
 		5D1373157F2FB892EE5647B1 /* FamilyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F27DAF39D63CC81A51347FC /* FamilyView.swift */; };
 		5D6C46EC2F94CF84D6F4437D /* BreastfeedForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 926DEAEF8DECAFFBB98A8329 /* BreastfeedForm.swift */; };
@@ -152,6 +154,7 @@
 		893ED37B1C69735AB415261F /* Meal.swift in Sources */ = {isa = PBXBuildFile; fileRef = A77EA34C3A4872BB30AAD241 /* Meal.swift */; };
 		8AAB090A16E6E3EDFE17EEEB /* AccountSectionTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFE31252D7EA710E83810A4E /* AccountSectionTitle.swift */; };
 		8AEC04448DC43E1853D61693 /* DateFieldBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61EDDFEA57617FB778E0BFD /* DateFieldBox.swift */; };
+		8BB9DF76C948EC56B0703221 /* PhotoPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A7449FB39BA08AB13CD3E9 /* PhotoPill.swift */; };
 		8D37062178927FB6A09AF672 /* BabyFormFields.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24A236DDDCBCAB0E09F47FA3 /* BabyFormFields.swift */; };
 		8EF79E70D749D71B797B8A7B /* MilestoneForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 610746D14E7BE4CA2D8B6F70 /* MilestoneForm.swift */; };
 		8F685A1F74D0F0B03BC71E54 /* GuideContents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D896C95C62386C4D7A8FC430 /* GuideContents.swift */; };
@@ -332,6 +335,7 @@
 		23E873FA2A218CBB3839B32A /* SegmentedPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentedPicker.swift; sourceTree = "<group>"; };
 		24A236DDDCBCAB0E09F47FA3 /* BabyFormFields.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BabyFormFields.swift; sourceTree = "<group>"; };
 		2789896E4CDB0B50AD26C605 /* MedicalForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalForm.swift; sourceTree = "<group>"; };
+		27A7449FB39BA08AB13CD3E9 /* PhotoPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPill.swift; sourceTree = "<group>"; };
 		27DAED68B653DB553ED8A5D9 /* ComparisonFooter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComparisonFooter.swift; sourceTree = "<group>"; };
 		29C13F29C34BCC1C3E598CEA /* HealthConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthConfig.swift; sourceTree = "<group>"; };
 		2B0AA7E2BF7DB5D988692129 /* ArrivalStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArrivalStep.swift; sourceTree = "<group>"; };
@@ -432,6 +436,7 @@
 		86111057E9D77B73535B782A /* ReminderAddRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderAddRow.swift; sourceTree = "<group>"; };
 		88C9D2F2DB36062718550EDA /* SecondaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondaryButton.swift; sourceTree = "<group>"; };
 		89A447183ED0D8A39D913D44 /* ParentRoutine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentRoutine.swift; sourceTree = "<group>"; };
+		8A16A2EA4E0BBE11C0F61632 /* OnboardingBack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingBack.swift; sourceTree = "<group>"; };
 		8A2AFDF69FC607142654CE3D /* ReminderTypeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderTypeSheet.swift; sourceTree = "<group>"; };
 		8A449F474A4B4B5B8E047B32 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
 		8CB949DED7C2C077A3F0AD45 /* Nestling.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Nestling.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -464,6 +469,7 @@
 		B15EA99BBD3862CDE6F956EB /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		B19869C7791815796A325A73 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
 		B3057FEFF57F6CA0340C0460 /* PlanConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanConfig.swift; sourceTree = "<group>"; };
+		B42D14FFA7899880C1E7BC05 /* StatusBarFill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarFill.swift; sourceTree = "<group>"; };
 		B5205D2C03F6856D43F1780E /* PaywallConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallConfig.swift; sourceTree = "<group>"; };
 		B6236C544E91256B93DEF921 /* DateRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateRow.swift; sourceTree = "<group>"; };
 		B687CB0388190E48EA6FB4EF /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
@@ -671,6 +677,7 @@
 				BD1099027E13B01BC9C650E2 /* LogSheetHeader.swift */,
 				E30CB9E3DDE202DC9E9551A0 /* NotesField.swift */,
 				C7948D3F0F0BEC63927061B9 /* PhotoButton.swift */,
+				27A7449FB39BA08AB13CD3E9 /* PhotoPill.swift */,
 				5D23C3D1386DB39C2C5B25F2 /* Side+Identifiable.swift */,
 				0CC7CBB8CA2073D2F759C25E /* Forms */,
 				F5347E58262ACC9ED608BDD9 /* Parts */,
@@ -809,6 +816,7 @@
 				3D4C750F1B70EE4EFA6D3852 /* Optional+Temperature.swift */,
 				23E873FA2A218CBB3839B32A /* SegmentedPicker.swift */,
 				0D57C72954397BA90FA673F9 /* Set+Contains.swift */,
+				B42D14FFA7899880C1E7BC05 /* StatusBarFill.swift */,
 				C3CCC018424DE42E1742E243 /* ToggleRow.swift */,
 				981093CEF9899A10164E83A9 /* ValueRow.swift */,
 			);
@@ -854,6 +862,7 @@
 				FF56CD10F1F4D68BDA96CBCD /* NextButton.swift */,
 				0DB478F441D56FEAE214BDAB /* NotificationPreview.swift */,
 				47EB101F46B68E61C3F39346 /* NotificationsStep.swift */,
+				8A16A2EA4E0BBE11C0F61632 /* OnboardingBack.swift */,
 				206F92A0E70569FEBCB4E592 /* OnboardingDraft.swift */,
 				CA27BDEA6B98F15A2654FC03 /* OnboardingHeader.swift */,
 				41DD4D88DD1E91A46024301C /* OnboardingStep.swift */,
@@ -1271,6 +1280,7 @@
 				4E5278D3C67F841E8A8E33DE /* Notifications.swift in Sources */,
 				E23F294DF8A194421F45AC12 /* NotificationsStep.swift in Sources */,
 				210F7DE99CF54C7E1EF89E4D /* NutritionForm.swift in Sources */,
+				48137F87FA22F9987857ACD0 /* OnboardingBack.swift in Sources */,
 				C92A9F87168A9234329BD1B2 /* OnboardingDraft.swift in Sources */,
 				C83AEB7BB9C32D2F35D6D052 /* OnboardingHeader.swift in Sources */,
 				3AB18F2C5A21AF677C737F44 /* OnboardingStep.swift in Sources */,
@@ -1284,6 +1294,7 @@
 				FAAFF80ECDA15B1611D8302E /* PaywallConfig.swift in Sources */,
 				D0B63B8FB75A0F117D5245D3 /* PaywallStyle.swift in Sources */,
 				23F5215CBF0C51C73A88B9C2 /* PhotoButton.swift in Sources */,
+				8BB9DF76C948EC56B0703221 /* PhotoPill.swift in Sources */,
 				6F6907369F459C261C7572D1 /* PickItem.swift in Sources */,
 				F505B48E5C98142B6CCB1722 /* PickList.swift in Sources */,
 				801661E7A994DE53A8D54AE0 /* PillSegment.swift in Sources */,
@@ -1339,6 +1350,7 @@
 				1EFE1801775DA10215D7D3FC /* SleepStars.swift in Sources */,
 				696BD0A45037E3FF4916F632 /* SolidsForm.swift in Sources */,
 				320498C0A7B10D89B338ABC3 /* StatementText.swift in Sources */,
+				5B9ED7488D02B5C734A868BE /* StatusBarFill.swift in Sources */,
 				CD53A7F51F4D31A3E0E13227 /* SummaryRange.swift in Sources */,
 				64301881DF41B9B5AC073016 /* SummaryRow.swift in Sources */,
 				A639F6E485BC0EA5D6E93165 /* SummarySheet.swift in Sources */,
