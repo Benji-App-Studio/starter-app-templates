@@ -55,9 +55,11 @@ selected) and lifetime ($49.99), with "Continue with the free version" under the
 - **Challenges**: budget or date, name, amount or day, icon, effort, confidence, why, first step, a
   review card and "Save my challenge"; progress on the dashboard. One is free.
 - **Diary**: every check-in, craving, slip, memory, challenge, trophy, breathing session and post on
-  one timeline, ending with your first day.
+  one timeline, grouped by day and ending with your first day. Chips with counts narrow it to one
+  kind of entry; a card opens the entry in full (every value logged, the note, and a line on what it
+  means). Until something is written, a card shows how to start.
 - **Circle**: house rules, your own posts with categories, likes and delete, "Create a post" (wins
-  "Share your experience"), and "Ask an expert" by email. No accounts and no strangers.
+  "Share your experience"), and "Ask us a question" by email. No accounts and no strangers.
 - **Explore**: four sections of three illustrated articles (the first of each is free), topic pages,
   articles with "Mark as read" ("First read", then "Curious explorer" at five).
 - **Profile and avatar**: name, level and points, "On my way since", my compass (main reason and your
@@ -82,8 +84,9 @@ selected) and lifetime ($49.99), with "Continue with the free version" under the
 | Craving, check-in, challenge, substitutes | Back/Close, an accent title, the page's control, a compact pill in the flow's colour (mint, sun, coral) near the bottom |
 | Breathing session | Time left, the circle, Breathe in / Hold / Breathe out |
 | Trophy / goal moment | Deep blue page, the badge or category icon, title, reason and date or "+50", Share / Next |
-| Diary | Timeline with faces and icons |
-| Circle | Rules card, Create a post, category chips, posts (or "No posts yet"), Ask an expert |
+| Diary | Filter chips, day headings, a rail of entry cards (face, note, craving strength, tags) |
+| Diary entry | Type and date, face and title, the logged values in rows, the note, a closing line |
+| Circle | Rules card, Create a post, category chips, posts (or "No posts yet"), Ask us a question |
 | Explore | Sections of horizontal cards with lock or read marks |
 | Profile / avatar | Avatar, name, level; journey and compass cards / live preview and three pickers |
 | Settings | Old habits, notifications, appearance, subscription, about, data, development |
@@ -118,7 +121,7 @@ challenge and six trophies.
    Run. No key is needed: the paywall uses a built-in mock purchase, and "Reset app" in Settings
    (debug builds) brings it back to the first launch.
 2. **Make it yours.** Open `Config/App.xcconfig`, the only setup file: name, bundle id, version, Apple
-   team id, support email (also used by "Ask an expert"), Terms and Privacy links, light and dark accent. Or run:
+   team id, support email (also used by "Ask us a question"), Terms and Privacy links, light and dark accent. Or run:
    ```bash
    scripts/rebrand.sh --name "Clearair" --bundle com.you.clearair --accent "#2F5BD3" --accent-dark "#8EA8FF" --email you@clearair.app
    ```

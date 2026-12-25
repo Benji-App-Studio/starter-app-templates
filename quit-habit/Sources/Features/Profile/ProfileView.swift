@@ -35,7 +35,7 @@ struct ProfileView: View {
                     }
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                         SectionTitle(title: "My journey")
-                        Label("On my way since \(model.profile.joinedAt.formatted(date: .long, time: .omitted))", systemImage: "calendar")
+                        Label("On my way since \(journeyStart.formatted(date: .long, time: .omitted))", systemImage: "calendar")
                             .font(Theme.Typeface.label)
                             .foregroundStyle(Theme.ink)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -96,5 +96,11 @@ struct ProfileView: View {
 
     private func saveAffirmation() {
         model.profile.affirmation = String(draftAffirmation.trimmingCharacters(in: .whitespacesAndNewlines).prefix(140))
+    }
+
+    /// The quit date when it is before the day the app was installed: someone who quit two weeks
+    /// ago has been on their way for two weeks, not since today.
+    private var journeyStart: Date {
+        min(model.profile.joinedAt, model.profile.quitDate ?? model.profile.joinedAt)
     }
 }

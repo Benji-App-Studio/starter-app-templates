@@ -65,6 +65,10 @@ struct OnboardingPage: View {
             LoaderStep(onDone: advance)
         case .paywall:
             PaywallView(onPurchased: advance, onClose: finish)
+                .overlay(alignment: .topTrailing) {
+                    IconButton(title: "Close", systemImage: "xmark", action: finish)
+                        .padding(.trailing, Theme.Spacing.xs)
+                }
         case .winningTrial:
             OnboardingTrophyStep(trophy: .winningTrial, onClose: finish)
         }

@@ -38,7 +38,7 @@ nonisolated enum Trophy: String, CaseIterable, Identifiable, Sendable {
         case .shareExperience: "writing your first post in the Circle."
         case .stayAlert: "turning on your daily reminder."
         case .firstChallenge: "setting your first challenge."
-        case .piggy: "saving your first \(Int(ProgramConfig.piggyTarget)) in money not spent on cigarettes."
+        case .piggy: "saving your first \(Int(ProgramConfig.piggyTarget)) in your currency by not buying cigarettes."
         }
     }
 

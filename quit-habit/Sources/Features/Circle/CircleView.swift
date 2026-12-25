@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 /// The Circle tab: a private space for your own posts about the journey, the house rules, and
-/// a way to write to an expert. No accounts, no strangers: posts stay on this iPhone.
+/// a way to write to the team. No accounts, no strangers: posts stay on this iPhone.
 struct CircleView: View {
     @Environment(Celebrations.self) private var celebrations
     @Environment(\.modelContext) private var context
@@ -64,7 +64,7 @@ struct CircleView: View {
     private var service: LocalCommunityService { LocalCommunityService(context: context) }
 
     private var expertMail: URL {
-        URL(string: "mailto:\(AppConfig.supportEmail)?subject=Question%20for%20an%20expert") ?? AppConfig.privacyURL
+        URL(string: "mailto:\(AppConfig.supportEmail)?subject=Question") ?? AppConfig.privacyURL
     }
 
     private func like(_ post: CirclePost) {
