@@ -14,7 +14,8 @@ struct SelectableSurface<S: InsettableShape>: ViewModifier {
                     .shadow(color: isSelected ? Theme.shadow : .clear, radius: 8, y: 3)
             }
             .overlay {
-                shape.strokeBorder(isSelected ? .clear : Theme.outline, lineWidth: Theme.Stroke.hairline)
+                // The white lift alone is faint on a dark page, so the chosen one also gets the accent.
+                shape.strokeBorder(isSelected ? Theme.accent : Theme.outline, lineWidth: isSelected ? 2 : Theme.Stroke.hairline)
             }
             .animation(Motion.quick, value: isSelected)
     }

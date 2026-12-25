@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 /// The day's health check: mood, activity, symptoms and feeding as chips, and a note. Saved as it
-/// changes, one check per day.
+/// changes, one check per day. A second tap clears a chip; a check with nothing in it is removed.
 struct HealthCheckEditor: View {
     let day: Date
 
@@ -24,12 +24,12 @@ struct HealthCheckEditor: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
             group("Mood") {
                 ForEach(HealthConfig.moods) { option in
-                    Chip(title: option.title, isSelected: mood == option.id) { set { mood = option.id } }
+                    Chip(title: option.title, isSelected: mood == option.id) { set { mood = mood == option.id ? "" : option.id } }
                 }
             }
             group("Activity") {
                 ForEach(HealthConfig.activity) { option in
-                    Chip(title: option.title, isSelected: activity == option.id) { set { activity = option.id } }
+                    Chip(title: option.title, isSelected: activity == option.id) { set { activity = activity == option.id ? "" : option.id } }
                 }
             }
             group("Symptoms") {
@@ -39,7 +39,7 @@ struct HealthCheckEditor: View {
             }
             group("Feeding") {
                 ForEach(HealthConfig.feeding) { option in
-                    Chip(title: option.title, isSelected: feeding == option.id) { set { feeding = option.id } }
+                    Chip(title: option.title, isSelected: feeding == option.id) { set { feeding = feeding == option.id ? "" : option.id } }
                 }
             }
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
@@ -98,13 +98,18 @@ struct HealthCheckEditor: View {
     private func save() {
         guard loaded else { return }
         let symptomText = HealthConfig.symptoms.map(\.id).filter(symptoms.contains).joined(separator: ",")
+        let isEmpty = mood.isEmpty && activity.isEmpty && symptoms.isEmpty && feeding.isEmpty && note.isEmpty
         if let existing {
-            existing.mood = mood
-            existing.activity = activity
-            existing.symptoms = symptomText
-            existing.feeding = feeding
-            existing.note = note
-        } else if !(mood.isEmpty && activity.isEmpty && symptoms.isEmpty && feeding.isEmpty && note.isEmpty) {
+            if isEmpty {
+                context.delete(existing)
+            } else {
+                existing.mood = mood
+                existing.activity = activity
+                existing.symptoms = symptomText
+                existing.feeding = feeding
+                existing.note = note
+            }
+        } else if !isEmpty {
             context.insert(HealthCheck(day: Calendar.current.startOfDay(for: day), mood: mood, activity: activity,
                                        symptoms: symptomText, feeding: feeding, note: note))
         }
