@@ -15,11 +15,12 @@ struct InlineNumberRow: View {
     @State private var text = ""
     /// The last text written from `value`, so syncing never writes a rounded copy back.
     @State private var synced: String?
+    @State private var selection: TextSelection?
 
     var body: some View {
         FormRow(label: label) {
             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                TextField("", text: $text, prompt: focused ? nil : Text("Add").foregroundStyle(Theme.ink))
+                TextField("", text: $text, selection: $selection, prompt: focused ? nil : Text("Add").foregroundStyle(Theme.ink))
                     .keyboardType(.decimalPad)
                     .focused($focused)
                     .fixedSize()
@@ -55,6 +56,19 @@ struct InlineNumberRow: View {
         }
         .onChange(of: focused) { _, isFocused in
             keypad?.showsVolumeUnit = isFocused && switchesVolumeUnit
+            if isFocused { selectAll() }
+        }
+    }
+
+    /// Selects the old number when the row gets focus, so the first digit typed replaces it.
+    /// Without this the caret can land in front of the old digits and "90" becomes "590".
+    private func selectAll() {
+        guard !text.isEmpty else { return }
+        Task {
+            // The tap that gives focus also puts the caret somewhere: select after it.
+            try? await Task.sleep(for: .milliseconds(80))
+            guard focused, !text.isEmpty else { return }
+            selection = TextSelection(range: text.startIndex..<text.endIndex)
         }
     }
 

@@ -73,6 +73,7 @@ enum Format {
         if !isBorn {
             let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: birth)).day ?? 0
             if days <= 0 { return "Due any day" }
+            if days == 1 { return "Due tomorrow" }
             return days < 14 ? "Due in \(days) days" : "Due in \(days / 7) weeks"
         }
         let parts = calendar.dateComponents([.year, .month, .day], from: birth, to: now)

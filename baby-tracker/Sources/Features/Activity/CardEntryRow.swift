@@ -21,7 +21,7 @@ struct CardEntryRow: View {
     /// A word that adds to the time ("Breast Milk", "Breakfast"); empty when the bar already says it all.
     private var titleText: String {
         switch entry.kind {
-        case .breastfeed, .pump, .sleep, .parentSleep: ""
+        case .pump, .sleep, .parentSleep: ""
         case .bottle: entry.subtype.flatMap(MilkKind.init)?.title ?? ""
         case .solids, .nutrition: entry.subtype.flatMap(Meal.init)?.title ?? EntrySummary.title(entry)
         default: EntrySummary.title(entry)
