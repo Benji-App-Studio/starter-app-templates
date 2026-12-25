@@ -1,26 +1,26 @@
 import SwiftUI
 
-/// History opened from Profile. HistoryView brings its own navigation, so it's shown as a sheet with
-/// a close button, and closes itself if something inside switches tabs.
+/// History opened from Profile as a sheet with a close button. The sheet has its own navigation
+/// stack: without one the rows (workout, record) are links with nowhere to open. It closes itself
+/// if something inside switches tabs.
 struct HistorySheet: View {
     @Environment(Navigator.self) private var navigator
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        HistoryView()
-            .overlay(alignment: .topTrailing) {
-                Button { dismiss() } label: {
-                    Image(systemName: "xmark")
-                        .font(Theme.Icon.cell)
-                        .foregroundStyle(Theme.ink)
-                        .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                        .background(Theme.raised, in: .circle)
+        NavigationStack {
+            HistoryView()
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Close history", systemImage: "xmark", action: close)
+                    }
                 }
-                .buttonStyle(PressStyle())
-                .padding(.trailing, Theme.Spacing.gutter)
-                .accessibilityLabel("Close history")
-            }
-            .onChange(of: navigator.tab) { dismiss() }
-            .onChange(of: navigator.showsWorkout) { _, showing in if showing { dismiss() } }
+        }
+        .onChange(of: navigator.tab) { dismiss() }
+        .onChange(of: navigator.showsWorkout) { _, showing in if showing { dismiss() } }
+    }
+
+    private func close() {
+        dismiss()
     }
 }

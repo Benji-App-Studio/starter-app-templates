@@ -18,18 +18,24 @@ enum RecordMath {
     /// The personal-record rule, shared by the live set table and the saved workout: the heaviest
     /// checked set of an exercise in this workout is a record when it beats that exercise's best
     /// from earlier finished workouts. With no earlier best there is nothing to beat, so the first
-    /// time an exercise is logged only sets the baseline. Returns the ids of the record sets.
+    /// time an exercise is logged only sets the baseline. One lift beaten is one record: when two
+    /// sets reach the same top weight, only the first one (in table order) is the record.
+    /// Returns the ids of the record sets.
     static func personalRecords(_ sets: [RecordCandidate], previousBest: [String: Double]) -> Set<PersistentIdentifier> {
-        let counted = sets.filter { $0.completed && $0.weightKg != nil && ($0.reps ?? 0) > 0 }
+        let counted = sets
+            .filter { $0.completed && $0.weightKg != nil && ($0.reps ?? 0) > 0 }
+            .sorted { $0.order < $1.order }
         var top: [String: Double] = [:]
         for set in counted {
             top[set.exerciseID] = max(top[set.exerciseID] ?? 0, set.weightKg ?? 0)
         }
         var records = Set<PersistentIdentifier>()
-        for set in counted {
+        var recorded = Set<String>()
+        for set in counted where !recorded.contains(set.exerciseID) {
             guard let best = previousBest[set.exerciseID], let weight = set.weightKg else { continue }
             if weight == top[set.exerciseID], weight > best {
                 records.insert(set.id)
+                recorded.insert(set.exerciseID)
             }
         }
         return records
@@ -44,6 +50,23 @@ enum RecordMath {
             set.isPR = records.contains(set.persistentModelID)
         }
         return records.count
+    }
+
+    /// Works the record flags out again for every finished workout, oldest first, each against the
+    /// workouts before it. Run after a workout is deleted: the workout after it may no longer have
+    /// beaten anything, or may now be the first time a lift was logged.
+    static func remarkRecords(in workouts: [Workout]) {
+        var best: [String: Double] = [:]
+        for workout in workouts.filter({ $0.finishedAt != nil }).sorted(by: { $0.startedAt < $1.startedAt }) {
+            let records = personalRecords(workout.sets.map(RecordCandidate.init), previousBest: best)
+            for set in workout.sets {
+                let isRecord = records.contains(set.persistentModelID)
+                if set.isPR != isRecord { set.isPR = isRecord }
+                if set.completed, let weight = set.weightKg {
+                    best[set.exerciseID] = max(best[set.exerciseID] ?? weight, weight)
+                }
+            }
+        }
     }
 
     /// The checked sets of this exercise from its most recent finished workout, for "Last time".
@@ -76,9 +99,11 @@ enum RecordMath {
                 if let current = best[set.exerciseID] {
                     let currentWeight = current.set.weightKg ?? 0
                     let currentReps = current.set.reps ?? 0
+                    // Heavier, or the same weight for more reps. A lift that is only matched keeps
+                    // the date it was first done, wherever the workouts come in the list.
                     let better = weight > currentWeight
                         || (weight == currentWeight && reps > currentReps)
-                        || (weight == currentWeight && reps == currentReps && workout.startedAt > current.date)
+                        || (weight == currentWeight && reps == currentReps && workout.startedAt < current.date)
                     if better { best[set.exerciseID] = (set, workout.startedAt) }
                 } else {
                     best[set.exerciseID] = (set, workout.startedAt)
@@ -95,7 +120,9 @@ enum RecordMath {
                 sessions: sessions[id]?.count ?? 0
             )
         }
-        .sorted { $0.achievedAt > $1.achievedAt }
+        // Two records from the same workout have the same date; the id keeps their order the same
+        // on every visit.
+        .sorted { ($0.achievedAt, $1.exerciseID) > ($1.achievedAt, $0.exerciseID) }
     }
 
     /// Every finished session of one exercise, newest first, with its checked sets.

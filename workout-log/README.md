@@ -30,7 +30,7 @@ set the real prices in App Store Connect.
   length, days a week, notification permission, benefits, a three-bar loader, and the plan page (rings
   for calories and macros, the weight curve, the routines it wrote, a review prompt), then three
   nutrition intro pages. Answers are saved as you go and reused everywhere.
-- **Paywall** (soft): offer page, trial reminder page (2 or 1 day before), then plans with a
+- **Paywall** (soft): offer page, trial reminder page (2 or 3 days before), then plans with a
   timeline, the trial on the yearly plan and a "SAVE x%" badge computed from the real prices. The X
   closes it and the app opens on the free plan; locked features open the same paywall as a sheet.
 - **Welcome**: a Pro splash on rays, a four-page Pro tour (with a gold avatar ring toggle), "Your

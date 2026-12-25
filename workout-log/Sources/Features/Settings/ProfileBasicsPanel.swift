@@ -24,7 +24,7 @@ struct ProfileBasicsPanel: View {
                 increase: { setHeight(profile.heightCm + 1) }
             )
             TableDivider()
-            weightRow(title: "Weight", detail: "Your starting weight. A newer weigh-in in Profile takes over.",
+            weightRow(title: "Weight", detail: "Your latest weight. A weigh-in in Profile updates it.",
                       kg: profile.weightKg, key: ProfileKey.weightKg, units: units)
             TableDivider()
             weightRow(title: "Target weight", detail: "Where your calorie plan is heading",

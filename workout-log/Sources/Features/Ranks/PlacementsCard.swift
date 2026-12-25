@@ -15,7 +15,7 @@ struct PlacementsCard: View {
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text("Rank \(Formats.count(left, "more exercise", "more exercises")) to earn your overall rank.")
+                Text("Log \(Formats.count(left, "more exercise", "more exercises")) in a workout to earn your overall rank. An exercise is ranked from its best set.")
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.muted)
                     .contentTransition(.numericText())
@@ -33,7 +33,7 @@ struct PlacementsCard: View {
             .accessibilityLabel("\(ranked) of \(RankMath.placementCount) placements done")
             FillBar(value: Double(min(ranked, RankMath.placementCount)) / Double(RankMath.placementCount), tint: Theme.select)
                 .accessibilityHidden(true)
-            PrimaryButton(title: "Rank exercises", systemImage: "dumbbell.fill", action: onRank)
+            PrimaryButton(title: "Go to workouts", systemImage: "dumbbell.fill", action: onRank)
         }
         .padding(Theme.Spacing.md)
         .cardBackground(radius: Theme.Radius.hero)

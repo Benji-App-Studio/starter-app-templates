@@ -58,7 +58,7 @@ struct ProfileView: View {
             Button("Manage subscription") { showsManage = true }
             Button("Close", role: .cancel) {}
         } message: {
-            Text("Every routine, the bodygraph and the full rank breakdown are yours. Thanks for backing \(AppConfig.name).")
+            Text("The bodygraph and your next workout on Home are unlocked. Thanks for backing \(AppConfig.name).")
         }
         .alert("Your name", isPresented: $editsName) {
             TextField("Name", text: $draftName)

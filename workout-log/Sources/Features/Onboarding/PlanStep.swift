@@ -30,6 +30,11 @@ struct PlanStep: View {
             .padding(Theme.Spacing.gutter)
         }
         .scrollIndicators(.hidden)
+        // A zero-height bar whose background fills the status bar area, so the rings pass under it
+        // instead of behind the clock.
+        .safeAreaInset(edge: .top, spacing: 0) {
+            Color.clear.frame(height: 0).background(Theme.background)
+        }
         .sensoryFeedback(.success, trigger: shown)
         .onAppear {
             shown = true

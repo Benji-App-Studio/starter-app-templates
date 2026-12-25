@@ -28,7 +28,7 @@ struct SessionRow: View {
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
                 if workout.recordCount > 0 {
-                    Label(Formats.count(workout.recordCount, "PR"), systemImage: "trophy.fill")
+                    Label("\(units.rawValue) · \(Formats.count(workout.recordCount, "PR"))", systemImage: "trophy.fill")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.record)
                         .labelStyle(.titleAndIcon)

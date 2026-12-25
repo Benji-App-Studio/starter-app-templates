@@ -15,8 +15,11 @@ struct PlanPane: View {
     var body: some View {
         let source = planRoutines
         let goal = max(1, model.weeklyGoal)
-        let done = workouts.count { $0.finishedAt != nil && $0.startedAt >= DateMath.startOfWeek(.now) }
-        let stops = PlanStop.week(routines: source, goal: goal, done: done)
+        let logged = workouts
+            .filter { $0.finishedAt != nil && $0.startedAt >= DateMath.startOfWeek(.now) }
+            .sorted { $0.startedAt < $1.startedAt }
+        let done = logged.count
+        let stops = PlanStop.week(routines: source, goal: goal, logged: logged)
 
         ScrollView {
             if stops.isEmpty {

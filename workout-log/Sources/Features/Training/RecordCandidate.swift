@@ -8,8 +8,11 @@ struct RecordCandidate {
     let weightKg: Double?
     let reps: Int?
     let completed: Bool
+    /// Table order (exercise position, then set number), so "the first set to reach the top weight" is the same everywhere.
+    let order: Int
 
     init(_ set: WorkoutSet) {
+        order = set.exercisePosition * 1_000 + set.setNumber
         id = set.persistentModelID
         exerciseID = set.exerciseID
         weightKg = set.weightKg
@@ -17,7 +20,8 @@ struct RecordCandidate {
         completed = set.completed
     }
 
-    init(id: PersistentIdentifier, exerciseID: String, weightKg: Double?, reps: Int?, completed: Bool) {
+    init(id: PersistentIdentifier, exerciseID: String, weightKg: Double?, reps: Int?, completed: Bool, order: Int = 0) {
+        self.order = order
         self.id = id
         self.exerciseID = exerciseID
         self.weightKg = weightKg

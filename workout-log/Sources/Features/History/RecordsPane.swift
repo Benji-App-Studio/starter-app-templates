@@ -14,7 +14,7 @@ struct RecordsPane: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            HeroNumber(value: "\(records.count)", unit: records.count == 1 ? "record" : "records", caption: caption)
+            HeroNumber(value: "\(records.count)", unit: records.count == 1 ? "best lift" : "best lifts", caption: caption)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
 

@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// A card on My Plan: "Workout N" over the routine's name and length. The next one is the accent card
-/// with START; done ones carry a check; any other opens the routine.
+/// with START; a done one carries a check and shows the workout that was logged for it; an upcoming
+/// one opens its routine.
 struct PlanNodeCard: View {
     let stop: PlanStop
     let minutes: Int
@@ -16,24 +17,38 @@ struct PlanNodeCard: View {
                 Button(action: onStart) { face }
                     .buttonStyle(RaisedButtonStyle())
                     .accessibilityLabel("Start \(stop.routine.name), workout \(stop.number)")
+            } else if stop.state == .done {
+                // Not a link: what was logged can be another routine than the one planned here.
+                Button(action: {}) { face }
+                    .buttonStyle(RaisedButtonStyle(face: Theme.surface, lip: Theme.hairline))
+                    .allowsHitTesting(false)
+                    .accessibilityRepresentation { Text("Workout \(stop.number), \(stop.title), done") }
             } else {
                 NavigationLink(value: RoutineRoute.edit(stop.routine)) { face }
                     .buttonStyle(RaisedButtonStyle(face: Theme.surface, lip: Theme.hairline))
-                    .accessibilityLabel("Workout \(stop.number), \(stop.routine.name)\(stop.state == .done ? ", done" : "")")
+                    .accessibilityLabel("Workout \(stop.number), \(stop.routine.name)")
                     .accessibilityHint("Opens the routine")
             }
         }
+    }
+
+    /// A done stop reads what was logged; the others read the plan.
+    private var detail: String {
+        if let logged = stop.logged {
+            return "\(Formats.duration(logged.duration)) · \(Formats.count(logged.completedSets.count, "set")) logged"
+        }
+        return "\(minutes) minutes · \(Formats.count(stop.routine.setCount, "set"))"
     }
 
     private var face: some View {
         let isNext = stop.state == .next
         return HStack(spacing: Theme.Spacing.sm) {
             VStack(alignment: .leading, spacing: Theme.Spacing.hair) {
-                Text(stop.routine.name)
+                Text(stop.title)
                     .font(Theme.Typeface.heading)
                     .foregroundStyle(isNext ? Theme.onAccent : Theme.ink)
                     .lineLimit(2)
-                Text("\(minutes) minutes · \(Formats.count(stop.routine.setCount, "set"))")
+                Text(detail)
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(isNext ? Theme.onAccent : Theme.muted)
                     .lineLimit(1)

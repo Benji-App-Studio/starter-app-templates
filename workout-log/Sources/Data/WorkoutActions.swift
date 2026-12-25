@@ -81,8 +81,13 @@ enum WorkoutActions {
         }
     }
 
+    /// Deletes the workout, then works the record flags out again: a later workout may have been a
+    /// record only against the one that is gone.
     static func delete(_ workout: Workout, in context: ModelContext) {
         context.delete(workout)
+        try? context.save()
+        let rest = (try? context.fetch(FetchDescriptor<Workout>())) ?? []
+        RecordMath.remarkRecords(in: rest.filter { !$0.isDeleted })
         try? context.save()
     }
 

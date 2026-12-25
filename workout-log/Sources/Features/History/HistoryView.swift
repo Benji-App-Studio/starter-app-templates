@@ -22,7 +22,7 @@ struct HistoryView: View {
                     PillSegment(
                         items: [
                             (HistorySegment.workouts, "Workouts \(workouts.count)"),
-                            (HistorySegment.records, "Records \(records.count)")
+                            (HistorySegment.records, "Best lifts \(records.count)")
                         ],
                         selection: $segment
                     )

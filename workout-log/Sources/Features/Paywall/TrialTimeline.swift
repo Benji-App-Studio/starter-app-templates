@@ -16,7 +16,7 @@ struct TrialTimeline: View {
             MilestoneRow(
                 symbol: "lock.open.fill",
                 title: "Today",
-                detail: "Unlock every rank, plan and meal log, and see what changes.",
+                detail: "Unlock the bodygraph and your next workout on Home, and see what changes.",
                 tint: Theme.select
             )
             MilestoneRow(

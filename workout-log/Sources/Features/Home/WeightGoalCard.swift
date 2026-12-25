@@ -17,7 +17,9 @@ struct WeightGoalCard: View {
     }
 
     private var daysLeft: Int {
-        max(DateMath.calendar.dateComponents([.day], from: .now, to: goalDate).day ?? 0, 0)
+        // Whole calendar days, so a goal 12 weeks away reads 84 days all through the first day.
+        let calendar = DateMath.calendar
+        return max(calendar.dateComponents([.day], from: calendar.startOfDay(for: .now), to: calendar.startOfDay(for: goalDate)).day ?? 0, 0)
     }
 
     var body: some View {

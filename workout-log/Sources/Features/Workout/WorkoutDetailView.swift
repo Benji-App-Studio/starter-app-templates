@@ -75,6 +75,11 @@ struct WorkoutDetailView: View {
                     .font(Theme.Typeface.label)
                     .foregroundStyle(Theme.danger)
                     .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                    .confirmationDialog("Delete this workout?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                        Button("Delete", role: .destructive, action: delete)
+                    } message: {
+                        Text("Its sets and any records from it are removed from your history. This can't be undone.")
+                    }
                     .padding(.top, Theme.Spacing.md)
                     .padding(.bottom, Theme.Spacing.section)
             }
@@ -82,11 +87,6 @@ struct WorkoutDetailView: View {
         }
         .background(Theme.background)
         .navigationBarTitleDisplayMode(.inline)
-        .confirmationDialog("Delete this workout?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-            Button("Delete", role: .destructive, action: delete)
-        } message: {
-            Text("Its sets and any records from it are removed from your history. This can't be undone.")
-        }
         .sensoryFeedback(.warning, trigger: confirmsDelete) { _, new in new }
     }
 
