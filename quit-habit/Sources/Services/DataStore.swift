@@ -49,7 +49,7 @@ enum DataStore {
         context.insert(BreathSession(date: day(4, hour: 13), exercise: .calm, seconds: BreathingExercise.calm.totalSeconds))
         context.insert(ArticleRead(articleID: ExploreLibrary.sections[0].articles[0].id, date: day(5)))
         context.insert(Challenge(createdAt: day(10), name: "New running shoes", kind: .budget, budget: 120, targetDate: nil,
-                                 symbol: "figure.run", effort: 3, confidence: 4, why: "Running is my new break.", firstStep: "Put the cash aside every Friday."))
+                                 symbol: "figure.run", effort: 2, confidence: 1, why: "Running is my new break.", firstStep: "Put the cash aside every Friday."))
         for (trophy, offset) in [(Trophy.freshStart, 24), (.firstCheckIn, 20), (.motivatedStrong, 19), (.firstChallenge, 10), (.firstBreath, 4), (.firstRead, 5)] {
             context.insert(TrophyUnlock(trophyID: trophy.rawValue, date: day(offset)))
         }

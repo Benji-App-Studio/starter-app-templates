@@ -34,6 +34,8 @@ enum Theme {
     /// Coral: challenges and the "I feel like smoking" button's partner tiles.
     static let coral = Color(light: 0xE8624C, dark: 0xFF8D78)
     static let coralWash = coral.opacity(0.14)
+    /// Coral as small text on the page: deepened in light mode for 4.5:1.
+    static let coralInk = Color(light: HexColor.mix(0xE8624C, towards: Palette.inkLight, by: 0.3), dark: 0xFF8D78)
     /// Labels on a coral or mint fill: deep tones, since white falls short of 4.5:1 on both.
     static let onCoral = Color(light: 0x2A0A04, dark: 0x2A0A04)
     /// Mint: success, money.
@@ -47,6 +49,8 @@ enum Theme {
     static let danger = Color(light: 0xC0392B, dark: 0xFF7A6B)
     static let dangerWash = danger.opacity(0.12)
     static let unselected = muted.opacity(0.5)
+    /// The line that joins the Diary's entries.
+    static let rail = Color(light: 0xCDD7EA, dark: 0x34406F)
 
     /// The onboarding and celebration sky, top to bottom.
     static let skyTop = Color(light: 0xCFE2FF, dark: 0x1B2560)
@@ -168,6 +172,14 @@ enum Theme {
         static let exploreArt: CGFloat = 96
         static let timelineRail: CGFloat = 28
         static let timelineNode: CGFloat = 14
+        /// Diary: the face or icon on an entry card, and how far down the card its rail node sits.
+        static let diaryGlyph: CGFloat = 48
+        static let diaryNodeCenter: CGFloat = 26
+        static let diaryCompactNodeCenter: CGFloat = 32
+        static let filterChip: CGFloat = 36
+        static let strengthDot: CGFloat = 8
+        static let tagArt: CGFloat = 18
+        static let emptyArt: CGFloat = 150
         static let badge: CGFloat = 22
         static let swatch: CGFloat = 40
     }
