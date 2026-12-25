@@ -6,9 +6,9 @@ enum PaywallConfig {
     static let style: PaywallStyle = .custom
     static let headline = "Premium"
     static let benefits: [Benefit] = [
-        Benefit(symbol: "paintpalette", title: "Customize cards", detail: "Card styles, fonts and text sizes"),
-        Benefit(symbol: "books.vertical", title: "All starter decks", detail: "Every deck in the library, including new ones"),
-        Benefit(symbol: "infinity", title: "Learn without limits", detail: "As many decks, folders and cards as you like"),
+        Benefit(symbol: "paintpalette", title: "Customize cards", detail: "Every card style and font"),
+        Benefit(symbol: "books.vertical", title: "All starter decks", detail: "Every deck in the library"),
+        Benefit(symbol: "infinity", title: "Learn without limits", detail: "As many decks and folders as you like"),
         Benefit(symbol: "slider.horizontal.3", title: "Optimize spaced repetition", detail: "Language and medical algorithm presets"),
         Benefit(symbol: "speaker.wave.2", title: "Master pronunciation", detail: "Autoplay speech on every card"),
     ]

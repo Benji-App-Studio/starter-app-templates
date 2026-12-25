@@ -36,26 +36,28 @@ struct DeckDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(deck.name)
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    Button { showsAlgorithm = true } label: {
-                        // One Text, so large type wraps it like a sentence instead of squeezing columns.
-                        Text("\(Text("Learning algorithm:").foregroundStyle(Theme.ink)) \(Text(deck.algorithm.title).foregroundStyle(Theme.accent).fontWeight(.medium)) \(Text(Image(systemName: "info.circle")).foregroundStyle(Theme.muted))")
-                            .font(Theme.Typeface.callout)
-                            .multilineTextAlignment(.leading)
-                            .frame(minHeight: Theme.Size.tap)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Learning algorithm: \(deck.algorithm.title)")
-                    .accessibilityHint("Shows the algorithms")
+                if !searching {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(deck.name)
+                            .font(Theme.Typeface.display)
+                            .foregroundStyle(Theme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        Button { showsAlgorithm = true } label: {
+                            // One Text, so large type wraps it like a sentence instead of squeezing columns.
+                            Text("\(Text("Learning algorithm:").foregroundStyle(Theme.ink)) \(Text(deck.algorithm.title).foregroundStyle(Theme.accent).fontWeight(.medium)) \(Text(Image(systemName: "info.circle")).foregroundStyle(Theme.muted))")
+                                .font(Theme.Typeface.callout)
+                                .multilineTextAlignment(.leading)
+                                .frame(minHeight: Theme.Size.tap)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Learning algorithm: \(deck.algorithm.title)")
+                        .accessibilityHint("Shows the algorithms")
                 }
 
                 DeckSummaryCard(deck: deck,
                                 onStudy: { start(deck.cardsForToday()) },
                                 onPractice: { start(deck.activeCards.sorted { ($0.due ?? .distantPast) < ($1.due ?? .distantPast) }) })
+                }
 
                 if !deck.cards.isEmpty {
                     cardsHeader
@@ -97,19 +99,21 @@ struct DeckDetailView: View {
             }
         }
         .safeAreaInset(edge: .bottom) {
-            Button { showsAdd = true } label: {
-                Label("Add cards", systemImage: "plus")
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .foregroundStyle(Theme.onInverse)
-                    .padding(.horizontal, Theme.Spacing.lg)
-                    .frame(minHeight: Theme.Size.tap + 4)
-                    .background(Theme.inverse, in: .capsule)
-                    .shadow(color: .black.opacity(0.16), radius: 10, y: 4)
+            if !searching {
+                Button { showsAdd = true } label: {
+                    Label("Add cards", systemImage: "plus")
+                        .font(Theme.Typeface.callout.weight(.semibold))
+                        .foregroundStyle(Theme.onInverse)
+                        .padding(.horizontal, Theme.Spacing.lg)
+                        .frame(minHeight: Theme.Size.tap + 4)
+                        .background(Theme.inverse, in: .capsule)
+                        .shadow(color: .black.opacity(0.16), radius: 10, y: 4)
+                }
+                .buttonStyle(PressStyle())
+                // A floating control: past this size it would cover the content it floats over.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                .padding(.bottom, Theme.Spacing.xs)
             }
-            .buttonStyle(PressStyle())
-            // A floating control: past this size it would cover the content it floats over.
-            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-            .padding(.bottom, Theme.Spacing.xs)
         }
         .sheet(isPresented: $showsAlgorithm) { AlgorithmSheet(deck: deck) }
         .sheet(isPresented: $showsSort) { SortSheet(sort: $sort) }

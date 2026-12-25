@@ -7,8 +7,8 @@ struct LoaderStep: View {
     @State private var filled = 0
 
     private let rows = [
-        ("Algorithm", "Tuned to how you learn"),
-        ("Content", "Starter cards picked from your answers"),
+        ("Algorithm", "Spaced repetition, ready for your first review"),
+        ("Content", "Your first card and your starter deck"),
         ("Focus", "Set to the goal you chose"),
     ]
 

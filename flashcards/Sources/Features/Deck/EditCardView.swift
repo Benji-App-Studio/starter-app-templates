@@ -10,6 +10,10 @@ struct EditCardView: View {
     @State private var back = ""
     @State private var confirmsDelete = false
     @State private var confirmsReset = false
+    @State private var confirmsClose = false
+
+    /// True when a side was changed and not saved.
+    private var hasChanges: Bool { front != card.front || back != card.back }
 
     private var canSave: Bool {
         !front.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -20,10 +24,10 @@ struct EditCardView: View {
         NavigationStack {
             Form {
                 Section("Front side") {
-                    TextField("Front", text: $front, axis: .vertical).lineLimit(1...6)
+                    TextField("Front", text: $front, axis: .vertical).lineLimit(1...6).autocorrectionDisabled()
                 }
                 Section("Back side") {
-                    TextField("Back", text: $back, axis: .vertical).lineLimit(1...6)
+                    TextField("Back", text: $back, axis: .vertical).lineLimit(1...6).autocorrectionDisabled()
                 }
                 Section {
                     LabeledContent("Status", value: card.status(for: deck.algorithm).title(for: deck.algorithm))
@@ -43,7 +47,11 @@ struct EditCardView: View {
             .navigationTitle("Edit card")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") {
+                        if hasChanges { confirmsClose = true } else { dismiss() }
+                    }
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         card.front = front.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -56,6 +64,14 @@ struct EditCardView: View {
             .onAppear {
                 front = card.front
                 back = card.back
+            }
+            .interactiveDismissDisabled(hasChanges)
+            // An alert, so both answers show. A confirmation popover draws only the destructive one.
+            .alert("Discard your changes?", isPresented: $confirmsClose) {
+                Button("Discard", role: .destructive) { dismiss() }
+                Button("Keep editing", role: .cancel) {}
+            } message: {
+                Text("The card keeps the words it had.")
             }
             .confirmationDialog("Delete this card?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                 Button("Delete", role: .destructive) {

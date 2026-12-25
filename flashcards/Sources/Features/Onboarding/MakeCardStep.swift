@@ -12,6 +12,7 @@ struct MakeCardStep: View {
     @State private var pronunciation = true
     @State private var made = false
     @FocusState private var focused: Bool
+    @FocusState private var backFocused: Bool
 
     var body: some View {
         VStack(spacing: 0) {
@@ -46,6 +47,7 @@ struct MakeCardStep: View {
         VStack(spacing: Theme.Spacing.xl) {
             VStack(spacing: Theme.Spacing.sm) {
                 TextField("A word", text: $front)
+                    .autocorrectionDisabled()
                     .font(Theme.Typeface.title)
                     .multilineTextAlignment(.center)
                     .focused($focused)
@@ -55,6 +57,8 @@ struct MakeCardStep: View {
                     .shadow(color: Theme.accent.opacity(0.12), radius: 14, y: 4)
                 TextField("What it means", text: $back, axis: .vertical)
                     .lineLimit(1...3)
+                    .autocorrectionDisabled()
+                    .focused($backFocused)
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
                     .multilineTextAlignment(.center)
@@ -151,6 +155,7 @@ struct MakeCardStep: View {
 
     private func make() {
         focused = false
+        backFocused = false
         let deck = Deck(name: "My first deck", emoji: "🌈", sortIndex: context.nextDeckIndex())
         context.insert(deck)
         deck.cards.append(Card(front: front.trimmingCharacters(in: .whitespaces), back: back.trimmingCharacters(in: .whitespaces)))

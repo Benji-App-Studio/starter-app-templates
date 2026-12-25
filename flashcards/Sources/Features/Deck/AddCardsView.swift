@@ -10,9 +10,16 @@ struct AddCardsView: View {
     @State private var previewBack = false
     @State private var added = 0
     @State private var toast: ToastMessage?
+    @State private var confirmsClose = false
     @FocusState private var field: Field?
 
     private enum Field { case front, back }
+
+    /// True when a side has words that are not saved yet.
+    private var hasDraft: Bool {
+        !front.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            || !back.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
 
     private var canSave: Bool {
         !front.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -68,11 +75,21 @@ struct AddCardsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close", systemImage: "xmark") { dismiss() }
+                    Button("Close", systemImage: "xmark") {
+                        if hasDraft { confirmsClose = true } else { dismiss() }
+                    }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save card", systemImage: "checkmark", action: save).disabled(!canSave)
                 }
+            }
+            .interactiveDismissDisabled(hasDraft)
+            // An alert, so both answers show. A confirmation popover draws only the destructive one.
+            .alert("Discard this card?", isPresented: $confirmsClose) {
+                Button("Discard", role: .destructive) { dismiss() }
+                Button("Keep editing", role: .cancel) {}
+            } message: {
+                Text("The words you typed are not saved.")
             }
             .onAppear { field = .front }
             .toast($toast)
@@ -86,6 +103,7 @@ struct AddCardsView: View {
             FieldLabel(text: title)
             TextField(prompt, text: text, axis: .vertical)
                 .lineLimit(2...6)
+                .autocorrectionDisabled()
                 .font(Theme.Typeface.body)
                 .focused($field, equals: field)
                 .padding(Theme.Spacing.md)

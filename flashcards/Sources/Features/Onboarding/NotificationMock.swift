@@ -27,6 +27,8 @@ struct NotificationMock: View {
                 .frame(minHeight: 44)
             }
             .frame(maxWidth: 260)
+            // The dividers take any height they are offered; without this the card grows to fill the page.
+            .fixedSize(horizontal: false, vertical: true)
             .background(Theme.surface, in: .rect(cornerRadius: 14))
             .padding(6)
             .background(Theme.accentSoft, in: .rect(cornerRadius: 20))

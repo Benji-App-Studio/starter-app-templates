@@ -21,7 +21,7 @@ struct StatStep: View {
                     ("1,800 new \(noun)", true),
                     (" in three months", false),
                 ])
-                Text("About ten minutes a day. Reviews keep each one from fading.")
+                Text("A few minutes a day. Reviews keep each one from fading.")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
                 Spacer(minLength: 0)
