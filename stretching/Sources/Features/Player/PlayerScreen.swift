@@ -10,6 +10,9 @@ struct PlayerScreen: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var confirmsEnd = false
     @State private var breathing = false
+    /// True while the "End this class?" prompt holds the clock for you.
+    @State private var heldForPrompt = false
+    @State private var isEnding = false
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
@@ -29,6 +32,12 @@ struct PlayerScreen: View {
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.bottom, Theme.Spacing.sm)
         .onAppear { startBreathing() }
+        // The clock waits while the prompt is open, and goes on if you keep going.
+        .onChange(of: confirmsEnd) { _, isShown in
+            guard !isShown, heldForPrompt else { return }
+            heldForPrompt = false
+            if !isEnding { player.resume() }
+        }
         .onChange(of: player.isPaused) { _, _ in startBreathing() }
         .onChange(of: reduceMotion) { _, _ in startBreathing() }
         // A new pose is a medium tap; switching to the second side is a heavier one, so you can
@@ -41,9 +50,9 @@ struct PlayerScreen: View {
         }
         .confirmationDialog("End this class?", isPresented: $confirmsEnd, titleVisibility: .visible) {
             if player.holdsDone > 0 {
-                Button("End and save") { onEnd() }
+                Button("End and save") { isEnding = true; onEnd() }
             }
-            Button("End without saving", role: .destructive) { onDiscard() }
+            Button("End without saving", role: .destructive) { isEnding = true; onDiscard() }
             Button("Keep going", role: .cancel) {}
         } message: {
             Text(player.holdsDone > 0 ? "The poses you finished count toward your points." : "Nothing is saved until you finish a pose.")
@@ -57,10 +66,12 @@ struct PlayerScreen: View {
                         // The breathing scale sits on this container, which stays put, so it keeps
                         // running while each new pose fades in inside it.
                         ZStack {
+                            // The second side shows the figure mirrored, so it matches what you do.
                             Image(segment.pose.art)
                                 .resizable()
                                 .scaledToFit()
-                                .id(segment.pose.id)
+                                .scaleEffect(x: segment.side == 2 ? -1 : 1, y: 1)
+                                .id("\(segment.pose.id)-\(segment.side ?? 0)")
                                 .transition(.opacity)
                         }
                         .padding(Theme.Spacing.lg)
@@ -104,7 +115,11 @@ struct PlayerScreen: View {
 
                     controls
 
-                    if let next = player.nextPose {
+                    if segment.side == 1 {
+                        Text("Next: the second side")
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.Player.secondary)
+                    } else if let next = player.nextPose {
                         Text("Next: \(next.name)")
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.Player.secondary)
@@ -116,7 +131,13 @@ struct PlayerScreen: View {
     private var topBar: some View {
         VStack(spacing: Theme.Spacing.sm) {
             HStack {
-                Button { confirmsEnd = true } label: {
+                Button {
+                    if !player.isPaused {
+                        player.pause()
+                        heldForPrompt = true
+                    }
+                    confirmsEnd = true
+                } label: {
                     Image(systemName: "xmark")
                         .font(.body.weight(.semibold))
                         .foregroundStyle(Theme.Player.ink)
@@ -143,7 +164,7 @@ struct PlayerScreen: View {
                     .monospacedDigit()
                     .foregroundStyle(Theme.Player.ink)
                     .frame(minWidth: Theme.Size.tapTarget)
-                    .accessibilityLabel("\(player.remainingSeconds / 60) minutes \(player.remainingSeconds % 60) seconds left in class")
+                    .accessibilityLabel(Duration.seconds(player.remainingSeconds).formatted(.units(allowed: [.minutes, .seconds], width: .wide)) + " left in class")
             }
             .dynamicTypeSize(...Theme.denseTypeLimit)
             ProgressBar(value: player.classProgress, tint: Theme.Player.accent, height: 4)
