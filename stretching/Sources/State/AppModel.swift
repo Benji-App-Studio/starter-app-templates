@@ -189,6 +189,15 @@ final class AppModel {
         toast = text
     }
 
+    /// The details that say who you are. "Delete my data" in Settings removes them with the history.
+    func clearPersonalDetails() {
+        name = ""
+        sex = nil
+        birthDate = nil
+        weightKg = nil
+        heightCm = nil
+    }
+
     /// Back to first launch. Used by the development row in Settings.
     func reset() {
         showsPaywall = false
