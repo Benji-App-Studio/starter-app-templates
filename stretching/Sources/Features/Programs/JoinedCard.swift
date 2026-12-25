@@ -15,7 +15,7 @@ struct JoinedCard: View {
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text("\(program.title) is now your program. Day 1 is waiting on Home.")
+                Text("\(program.title) is now your program. Your next day is waiting on Home.")
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.secondary)
                     .multilineTextAlignment(.center)

@@ -124,10 +124,10 @@ struct SettingsView: View {
                 Button("Delete data", role: .destructive) {
                     deleteData()
                     notice = Notice(title: "Your data is deleted",
-                                    message: "Your history and your personal details are gone from this iPhone.")
+                                    message: "Your history, your name and your body details are gone from this iPhone.")
                 }
             } message: {
-                Text("Classes, points, progress photos, milestones, favorites, scheduled classes and your name, birth date, weight and height are removed. Your level and settings stay. Workouts already saved to Apple Health stay there.")
+                Text("Classes, points, progress photos, milestones, favorites, scheduled classes and your name, sex, birth date, weight and height are removed. Your level, your goal and the other answers you gave Noa, and your settings stay. Workouts already saved to Apple Health stay there.")
             }
             .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
                 Button("Reset", role: .destructive) {

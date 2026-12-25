@@ -63,7 +63,15 @@ struct ProfileView: View {
                     Toggle("Track calories", isOn: $model.tracksCalories)
                     if model.tracksCalories {
                         choicePicker("Sex", selection: $model.sex)
-                        DatePicker("Birth date", selection: $birthDate, in: ...Date.now, displayedComponents: .date)
+                        if model.birthDate == nil {
+                            // No date saved: say so, like the other rows, and do not show a default.
+                            LabeledContent("Birth date") {
+                                Button("Not set") { model.birthDate = birthDate }
+                                    .foregroundStyle(Theme.accent)
+                            }
+                        } else {
+                            DatePicker("Birth date", selection: $birthDate, in: ...Date.now, displayedComponents: .date)
+                        }
                         Picker("Units", selection: $model.usesMetric) {
                             Text("kg, cm").tag(true)
                             Text("lb, in").tag(false)
