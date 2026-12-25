@@ -79,7 +79,7 @@ Health. Everything is stored in SwiftData; there is no account. iOS 26, Swift 6,
 ### Free and Pro
 
 Free: seven classes (Daily Stretch, Morning Wake-Up, Hip Opener Basics, Gentle Back Relief,
-Five-Minute Desk Break, Post-Gym Cool Down, Bedtime Stretch) and the Full Body Health program built from them, plus favorites, scheduling,
+Quick Desk Break, Post-Gym Cool Down, Bedtime Stretch) and the Full Body Health program built from them, plus favorites, scheduling,
 photos and achievements. Pro: the other 21 classes and all other programs, including the 30-day
 splits challenge.
 

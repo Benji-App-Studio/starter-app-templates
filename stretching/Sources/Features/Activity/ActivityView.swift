@@ -35,7 +35,7 @@ struct ActivityView: View {
                             .buttonStyle(.borderedProminent)
                     }
                 } else {
-                    RecentSessions(sessions: Array(ranged.sessions.prefix(5)))
+                    RecentSessions(sessions: ranged.sessions)
                 }
 
                 ProgressPhotosSection()

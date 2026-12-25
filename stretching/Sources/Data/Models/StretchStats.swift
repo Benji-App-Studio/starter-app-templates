@@ -6,6 +6,8 @@ struct StretchStats {
 
     var points: Int { sessions.reduce(0) { $0 + $1.points } }
     var seconds: Int { sessions.reduce(0) { $0 + $1.seconds } }
+    /// The sum of each class's whole minutes, so the total equals the rows under it.
+    var minutes: Int { sessions.reduce(0) { $0 + $1.minutes } }
     var calories: Int { sessions.reduce(0) { $0 + $1.calories } }
 
     /// Sessions since a date, for the Week / Month / Year / All switch.

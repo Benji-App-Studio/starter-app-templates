@@ -55,7 +55,7 @@ struct PlanRow: View {
                         .background(Theme.accent, in: .capsule)
                 }
             }
-            Text(plan.trialDays.map { "\($0) days free, then \(plan.displayPrice) a \(plan.period)" } ?? "Billed every \(plan.period)")
+            Text(plan.trialDays.map { "\($0) days free, then \(plan.displayPrice) a \(plan.period)" } ?? "\(plan.displayPrice) a \(plan.period)")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)
         }

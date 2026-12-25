@@ -39,10 +39,11 @@ enum PaywallConfig {
     static let headline = "Unlock your {program} program"
     static let subheadline = "\(AppConfig.name) Pro opens every class and program. The free classes stay free either way."
     static let benefits: [Benefit] = [
+        // Only what the plan opens: filters, photos and achievements are free, so they are not here.
         Benefit(symbol: "calendar", text: "Every program, day by day, at your level"),
-        Benefit(symbol: "figure.flexibility", text: "The full class library, with new classes in each update"),
-        Benefit(symbol: "slider.horizontal.3", text: "Filters by length, difficulty, props and body area"),
-        Benefit(symbol: "photo.on.rectangle", text: "Progress photos and achievements, kept on this iPhone"),
+        Benefit(symbol: "figure.flexibility", text: "All \(Catalog.classes.count) classes, not only the free ones"),
+        Benefit(symbol: "flame", text: "The 30 Days of Splits challenge"),
+        Benefit(symbol: "moon.stars", text: "Programs for your back, your posture and better sleep"),
     ]
     static let plans: [PlanConfig] = [
         PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 79.99, trialDays: 7),

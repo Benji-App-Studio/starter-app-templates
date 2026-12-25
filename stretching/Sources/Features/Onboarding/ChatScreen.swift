@@ -136,13 +136,18 @@ struct ChatScreen: View {
                 }
             case .preferences:
                 hint("Select all that apply")
-                ForEach(FitnessPreference.allCases) { option in
-                    let isOn = live ? draftPreferences.contains(option) : model.preferences.contains(option)
-                    OptionBox(title: option.title, isSelected: isOn, isMulti: true, isLocked: !live) {
-                        if draftPreferences.contains(option) {
-                            draftPreferences.remove(option)
-                        } else {
-                            draftPreferences.insert(option)
+                // Two columns: ten answers in one column are taller than the screen and push the
+                // question out of view.
+                LazyVGrid(columns: preferenceColumns, spacing: Theme.Spacing.xs) {
+                    ForEach(FitnessPreference.allCases) { option in
+                        let isOn = live ? draftPreferences.contains(option) : model.preferences.contains(option)
+                        OptionBox(title: option.title, isSelected: isOn, isMulti: true, fillsWidth: true,
+                                  isLocked: !live) {
+                            if draftPreferences.contains(option) {
+                                draftPreferences.remove(option)
+                            } else {
+                                draftPreferences.insert(option)
+                            }
                         }
                     }
                 }
@@ -163,6 +168,10 @@ struct ChatScreen: View {
         .frame(maxWidth: .infinity, alignment: .trailing)
         .padding(.top, Theme.Spacing.md)
         .padding(.bottom, Theme.Spacing.sm)
+    }
+
+    private var preferenceColumns: [GridItem] {
+        [GridItem(.flexible(), spacing: Theme.Spacing.xs), GridItem(.flexible())]
     }
 
     private func hint(_ text: String) -> some View {
@@ -204,9 +213,20 @@ struct ChatScreen: View {
         picked = nil
         if step == .birthDate, let birthDate = model.birthDate { draftDate = birthDate }
         if step == .preferences { draftPreferences = model.preferences }
-        try? await Task.sleep(for: reduceMotion ? Motion.typingReduced : Motion.typing)
+        try? await Task.sleep(for: typingPause)
         guard !Task.isCancelled else { return }
         revealed = true
+    }
+
+    /// Noa's reply to the last answer stays alone on screen for this long. A fact gets time to be
+    /// read before the next question and its answers push it up.
+    private var typingPause: Duration {
+        let followsFact = step.previous?.reply.contains { message in
+            if case .fact = message { return true }
+            return false
+        } ?? false
+        if followsFact { return Motion.typingAfterFact }
+        return reduceMotion ? Motion.typingReduced : Motion.typing
     }
 
     /// Leaves the chosen answer outlined long enough to see, then moves on.

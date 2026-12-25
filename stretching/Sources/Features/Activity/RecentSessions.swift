@@ -1,9 +1,18 @@
+import SwiftData
 import SwiftUI
 
-/// The last few classes in the range, with their date, minutes and points.
+/// The last few classes in the range, with their date, minutes and points. Touch and hold a class
+/// to delete it (a class ended by mistake, for example).
 struct RecentSessions: View {
     let sessions: [ClassSession]
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.modelContext) private var context
+    @State private var pendingDelete: ClassSession?
+    @State private var showsAll = false
+
+    /// How many classes show before "Show all".
+    private static let shortCount = 5
+    private var shown: [ClassSession] { showsAll ? sessions : Array(sessions.prefix(Self.shortCount)) }
 
     /// Thumbnail, title and numbers side by side; stacked at the accessibility text sizes.
     private var rowLayout: AnyLayout {
@@ -21,7 +30,7 @@ struct RecentSessions: View {
                     .foregroundStyle(Theme.secondary)
             }
             VStack(spacing: 0) {
-                ForEach(sessions) { session in
+                ForEach(shown) { session in
                     rowLayout {
                         Image(Catalog.stretchClass(session.classID)?.art ?? "noa-wave")
                             .resizable()
@@ -39,7 +48,7 @@ struct RecentSessions: View {
                         }
                         if !typeSize.isAccessibilitySize { Spacer(minLength: Theme.Spacing.xs) }
                         VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: 2) {
-                            Text("\(max(1, session.seconds / 60)) min")
+                            Text("\(session.minutes) min")
                                 .font(Theme.Typeface.callout.weight(.semibold))
                                 .foregroundStyle(Theme.ink)
                             Text(session.points == 1 ? "+1 point" : "+\(session.points) points")
@@ -49,13 +58,39 @@ struct RecentSessions: View {
                     }
                     .padding(.vertical, Theme.Spacing.xs)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(.rect)
                     .accessibilityElement(children: .combine)
-                    if session.id != sessions.last?.id {
+                    .contextMenu {
+                        Button("Delete from history", systemImage: "trash", role: .destructive) { pendingDelete = session }
+                    }
+                    if session.id != shown.last?.id {
                         Divider().overlay(Theme.hairline)
                     }
                 }
             }
             .card(padding: Theme.Spacing.sm)
+            // Older classes stay reachable, so each one can still be looked at or deleted.
+            if sessions.count > Self.shortCount {
+                Button(showsAll ? "Show fewer" : "Show all \(sessions.count) classes") {
+                    withAnimation(Motion.value) { showsAll.toggle() }
+                }
+                .font(Theme.Typeface.callout.weight(.semibold))
+                .foregroundStyle(Theme.accent)
+                .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+            }
         }
+        .confirmationDialog("Delete this class from your history?", isPresented: confirmsDelete, titleVisibility: .visible, presenting: pendingDelete) { session in
+            Button("Delete", role: .destructive) {
+                context.delete(session)
+                try? context.save()
+            }
+            Button("Keep", role: .cancel) {}
+        } message: { session in
+            Text("\(session.title): its minutes and points leave your totals.")
+        }
+    }
+
+    private var confirmsDelete: Binding<Bool> {
+        Binding { pendingDelete != nil } set: { if !$0 { pendingDelete = nil } }
     }
 }

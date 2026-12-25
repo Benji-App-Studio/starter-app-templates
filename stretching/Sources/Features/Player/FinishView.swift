@@ -26,7 +26,7 @@ struct FinishView: View {
                             .foregroundStyle(Theme.Player.secondary)
                     }
                     HStack(spacing: Theme.Spacing.sm) {
-                        let minutes = max(1, session.seconds / 60)
+                        let minutes = session.minutes
                         tile("\(minutes)", minutes == 1 ? "minute" : "minutes")
                         tile("+\(session.points)", session.points == 1 ? "point" : "points")
                         if session.calories > 0 {

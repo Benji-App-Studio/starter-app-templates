@@ -31,4 +31,12 @@ final class ClassSession {
         self.programID = programID
         self.programDay = programDay
     }
+
+    /// Whole minutes, at least one. Rows, totals, the finish page and the points all use this one
+    /// rule, so they always agree ("one point per minute stretched").
+    static func minutes(for seconds: Int) -> Int {
+        max(1, Int((Double(seconds) / 60).rounded()))
+    }
+
+    var minutes: Int { Self.minutes(for: seconds) }
 }

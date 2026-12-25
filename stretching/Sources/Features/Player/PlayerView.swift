@@ -77,7 +77,7 @@ struct PlayerView: View {
             startedAt: player.startedAt,
             endedAt: .now,
             seconds: seconds,
-            points: max(1, Int((Double(seconds) / 60).rounded())),
+            points: ClassSession.minutes(for: seconds),
             calories: model.calories(seconds: seconds),
             programID: finishedAll ? launch.programID : nil,
             programDay: finishedAll ? launch.programDay : nil

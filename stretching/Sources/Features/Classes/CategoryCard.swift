@@ -10,7 +10,9 @@ struct CategoryCard: View {
     private var hours: String {
         let minutes = classes.reduce(0) { $0 + $1.minutes }
         let value = Double(minutes) / 60
-        return value < 1 ? "\(minutes) min" : "\(value.formatted(.number.precision(.fractionLength(0...1)))) hours"
+        if value < 1 { return "\(minutes) min" }
+        let text = value.formatted(.number.precision(.fractionLength(0...1)))
+        return text == "1" ? "1 hour" : "\(text) hours"
     }
 
     var body: some View {
@@ -22,7 +24,7 @@ struct CategoryCard: View {
                 Text(category.blurb)
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
-                Text("\(classes.count) classes | \(hours)")
+                Text("\(classes.count == 1 ? "1 class" : "\(classes.count) classes") | \(hours)")
                     .font(Theme.Typeface.caption.weight(.semibold))
                     .foregroundStyle(Theme.accent)
                     .padding(.top, Theme.Spacing.xxs)

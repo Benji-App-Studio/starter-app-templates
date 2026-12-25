@@ -9,10 +9,14 @@ struct ProfileView: View {
     @State private var weight: Double?
     @State private var height: Double?
     @State private var hasLoaded = false
+    @FocusState private var focus: Field?
+
+    private enum Field: Hashable { case name, weight, height }
 
     var body: some View {
         @Bindable var model = model
         NavigationStack {
+            ScrollViewReader { proxy in
             Form {
                 Section {
                     HStack(spacing: Theme.Spacing.md) {
@@ -20,6 +24,8 @@ struct ProfileView: View {
                         TextField("Your name", text: $model.name)
                             .textContentType(.givenName)
                             .font(Theme.Typeface.headline)
+                            .submitLabel(.done)
+                            .focused($focus, equals: .name)
                     }
                 }
 
@@ -57,21 +63,39 @@ struct ProfileView: View {
                     Toggle("Track calories", isOn: $model.tracksCalories)
                     if model.tracksCalories {
                         choicePicker("Sex", selection: $model.sex)
-                        DatePicker("Birth date", selection: $birthDate, in: ...Date.now, displayedComponents: .date)
+                        if model.birthDate == nil {
+                            // No date saved: say so, like the other rows, and do not show a default.
+                            LabeledContent("Birth date") {
+                                Button("Not set") { model.birthDate = birthDate }
+                                    .foregroundStyle(Theme.accent)
+                            }
+                        } else {
+                            DatePicker("Birth date", selection: $birthDate, in: ...Date.now, displayedComponents: .date)
+                        }
                         Picker("Units", selection: $model.usesMetric) {
                             Text("kg, cm").tag(true)
                             Text("lb, in").tag(false)
                         }
                         LabeledContent("Weight") {
-                            TextField(model.usesMetric ? "kg" : "lb", value: $weight, format: .number.precision(.fractionLength(0...1)))
-                                .keyboardType(.decimalPad)
-                                .multilineTextAlignment(.trailing)
+                            HStack(spacing: Theme.Spacing.xs) {
+                                TextField("Not set", value: $weight, format: .number.precision(.fractionLength(0...1)))
+                                    .keyboardType(.decimalPad)
+                                    .multilineTextAlignment(.trailing)
+                                    .focused($focus, equals: .weight)
+                                Text(model.usesMetric ? "kg" : "lb").foregroundStyle(Theme.secondary)
+                            }
                         }
+                        .id(Field.weight)
                         LabeledContent("Height") {
-                            TextField(model.usesMetric ? "cm" : "in", value: $height, format: .number.precision(.fractionLength(0)))
-                                .keyboardType(.decimalPad)
-                                .multilineTextAlignment(.trailing)
+                            HStack(spacing: Theme.Spacing.xs) {
+                                TextField("Not set", value: $height, format: .number.precision(.fractionLength(0)))
+                                    .keyboardType(.decimalPad)
+                                    .multilineTextAlignment(.trailing)
+                                    .focused($focus, equals: .height)
+                                Text(model.usesMetric ? "cm" : "in").foregroundStyle(Theme.secondary)
+                            }
                         }
+                        .id(Field.height)
                     }
                 } header: {
                     Text("Body")
@@ -80,12 +104,29 @@ struct ProfileView: View {
                 }
             }
             .scrollContentBackground(.hidden)
+            .scrollDismissesKeyboard(.interactively)
+            // Room under the last rows while the number pad is up: its Done button floats over the
+            // page, so the row in use must be able to rise clear of it.
+            .contentMargins(.bottom, focus == .weight || focus == .height ? Theme.Size.tapTarget * 2 : 0, for: .scrollContent)
             .background(Theme.background)
             .foregroundStyle(Theme.ink)
             .navigationTitle("Profile")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+                // The number pad has no return key.
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Done") { focus = nil }
+                }
+            }
+            .onChange(of: focus) { _, field in
+                // The body fields are the last rows: bring the one in use above the number pad.
+                guard let field, field != .name else { return }
+                Task {
+                    try? await Task.sleep(for: .milliseconds(350))
+                    withAnimation { proxy.scrollTo(field, anchor: .center) }
+                }
             }
             .onAppear(perform: load)
             .onChange(of: birthDate) { old, value in
@@ -101,6 +142,7 @@ struct ProfileView: View {
             }
             .onChange(of: model.usesMetric) { _, _ in load() }
             .sensoryFeedback(.selection, trigger: model.level)
+            }
         }
     }
 

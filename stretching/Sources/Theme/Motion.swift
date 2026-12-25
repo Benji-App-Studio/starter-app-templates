@@ -20,6 +20,8 @@ enum Motion {
     static let breathScale: CGFloat = 1.03
     /// How long Noa "types" before a message appears.
     static let typing: Duration = .milliseconds(650)
+    /// The pause after Noa shares a fact, so there is time to read it.
+    static let typingAfterFact: Duration = .milliseconds(2200)
     /// The same pause with Reduce Motion on: messages still arrive in order, just sooner.
     static let typingReduced: Duration = .milliseconds(200)
     /// How long the "Building your program" ring takes to fill.

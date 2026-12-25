@@ -37,7 +37,7 @@ struct StatusCard: View {
             }
             ProgressBar(value: progress, tint: Theme.onAccent)
                 .animation(Motion.animation(Motion.value, reduceMotion: reduceMotion), value: progress)
-            Text(level.next.map { "\($0.threshold - points) points to \($0.title). One point per minute stretched." }
+            Text(level.next.map { "\($0.threshold - points == 1 ? "1 point" : "\($0.threshold - points) points") to \($0.title). One point per minute stretched." }
                  ?? "The top status. Keep stretching.")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.onAccent.opacity(0.9))
