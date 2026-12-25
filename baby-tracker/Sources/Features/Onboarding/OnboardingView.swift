@@ -13,7 +13,7 @@ struct OnboardingView: View {
             content
                 .id(draft.step)
                 .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-                .environment(\.onboardingBack, draft.step.isQuestion ? { go(draft.previous(model: model)) } : nil)
+                .environment(\.onboardingBack, draft.step.isQuestion ? OnboardingBack { go(draft.previous(model: model)) } : nil)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(Theme.background.ignoresSafeArea())
