@@ -23,7 +23,11 @@ struct EventEditor: View {
         event = nil
         _kind = State(initialValue: kind)
         _title = State(initialValue: kind == .custom ? "" : kind.title)
-        let start = Calendar.current.date(bySettingHour: 9, minute: 0, second: 0, of: day) ?? day
+        var start = Calendar.current.date(bySettingHour: 9, minute: 0, second: 0, of: day) ?? day
+        // Today after 9:00: the next full hour, not a time that is already past.
+        if start < .now, Calendar.current.isDateInToday(day) {
+            start = Calendar.current.nextDate(after: .now, matching: DateComponents(minute: 0), matchingPolicy: .nextTime) ?? start
+        }
         _date = State(initialValue: start)
         _isRegular = State(initialValue: kind.defaultRepeat != .none)
         _repeats = State(initialValue: kind.defaultRepeat == .none ? .weekly : kind.defaultRepeat)
@@ -161,6 +165,7 @@ struct EventEditor: View {
         guard let event else { return }
         Reminders.cancelEvent(id: event.notificationID)
         context.delete(event)
+        try? context.save()
         dismiss()
     }
 }

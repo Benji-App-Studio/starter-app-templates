@@ -13,6 +13,9 @@ final class CareEvent {
     /// Minutes before the event to notify, nil for no notification.
     var notifyMinutes: Int?
     var note: String
+    /// Names this event's reminder. Stored, so it is the same after every app start (a hash of the
+    /// record id is not).
+    var reminderID: String = UUID().uuidString
 
     init(title: String, kind: String, date: Date, repeats: String, notifyMinutes: Int?, note: String = "") {
         self.title = title
@@ -23,5 +26,5 @@ final class CareEvent {
         self.note = note
     }
 
-    var notificationID: String { "event-\(persistentModelID.hashValue)" }
+    var notificationID: String { "event-\(reminderID)" }
 }
