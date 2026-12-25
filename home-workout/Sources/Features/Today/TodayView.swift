@@ -29,6 +29,15 @@ struct TodayView: View {
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .ignoresSafeArea(edges: .top)
+                // Scrolled rows pass under this strip, not under the clock and the battery.
+                .overlay(alignment: .top) {
+                    Theme.accent
+                        .frame(height: proxy.safeAreaInsets.top)
+                        .frame(maxHeight: .infinity, alignment: .top)
+                        .ignoresSafeArea(edges: .top)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
                 .background(Theme.background)
                 .toolbarVisibility(.hidden, for: .navigationBar)
                 .navigationDestination(for: String.self) { id in
