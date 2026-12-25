@@ -9,7 +9,7 @@ struct HealthStep: View {
 
     var body: some View {
         StepScroll(title: "Save workouts to Apple Health?",
-                   caption: "Each finished workout is added with its length and an estimate of active energy. Rally reads nothing from Health.") {
+                   caption: "Each finished workout is added with its length and an estimate of active energy. \(AppConfig.name) reads nothing from Health.") {
             Image(systemName: "heart.fill")
                 .font(.system(size: 56, weight: .semibold))
                 .foregroundStyle(Theme.accent)

@@ -31,7 +31,7 @@ struct PlanCard: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityHint(trainer.model.entitled ? "" : "Part of Rally Pro")
+        .accessibilityHint(trainer.model.entitled ? "" : "Part of \(AppConfig.name) Pro")
     }
 
     /// Title with the lock and badge beside it; at accessibility sizes they drop below the title.

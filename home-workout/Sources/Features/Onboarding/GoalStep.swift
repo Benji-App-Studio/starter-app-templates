@@ -8,7 +8,7 @@ struct GoalStep: View {
     @ScaledMetric(relativeTo: .title3) private var iconSize: CGFloat = 52
 
     var body: some View {
-        StepScroll(title: "What do you want from Rally?", caption: "You can change your goal any time in Settings.") {
+        StepScroll(title: "What do you want from \(AppConfig.name)?", caption: "You can change your goal any time in Settings.") {
             VStack(spacing: Theme.Spacing.xxs) {
                 ForEach(Goal.allCases) { goal in
                     row(goal)

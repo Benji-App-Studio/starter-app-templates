@@ -36,8 +36,8 @@ targets:
         AccentLight: $(ACCENT_LIGHT)
         AccentDark: $(ACCENT_DARK)
         ITSAppUsesNonExemptEncryption: false
-        NSHealthShareUsageDescription: "Rally does not read your Health data. It only saves finished workouts when you turn this on in Settings."
-        NSHealthUpdateUsageDescription: Rally saves each finished workout to Apple Health, with its length and an estimate of active energy, when you turn this on in Settings.
+        NSHealthShareUsageDescription: "$(APP_DISPLAY_NAME) does not read your Health data. It only saves finished workouts when you turn this on in Settings."
+        NSHealthUpdateUsageDescription: $(APP_DISPLAY_NAME) saves each finished workout to Apple Health, with its length and an estimate of active energy, when you turn this on in Settings.
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false

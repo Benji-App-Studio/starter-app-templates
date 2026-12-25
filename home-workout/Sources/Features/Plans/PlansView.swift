@@ -35,7 +35,7 @@ struct PlansView: View {
                 } header: {
                     Text("Four-week plans")
                 } footer: {
-                    Text(model.entitled ? "Switching plans starts the new one today." : "Plans are part of Rally Pro. The Classic Seven is always free.")
+                    Text(model.entitled ? "Switching plans starts the new one today." : "Plans are part of \(AppConfig.name) Pro. The Classic Seven is always free.")
                 }
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets(top: Theme.Spacing.xs, leading: 0, bottom: Theme.Spacing.xs, trailing: 0))

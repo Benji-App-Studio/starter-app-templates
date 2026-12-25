@@ -27,9 +27,9 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Rally does not read your Health data. It only saves finished workouts when you turn this on in Settings.</string>
+	<string>$(APP_DISPLAY_NAME) does not read your Health data. It only saves finished workouts when you turn this on in Settings.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Rally saves each finished workout to Apple Health, with its length and an estimate of active energy, when you turn this on in Settings.</string>
+	<string>$(APP_DISPLAY_NAME) saves each finished workout to Apple Health, with its length and an estimate of active energy, when you turn this on in Settings.</string>
 	<key>PrivacyURL</key>
 	<string>$(PRIVACY_URL)</string>
 	<key>RevenueCatAPIKey</key>

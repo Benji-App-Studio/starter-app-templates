@@ -20,7 +20,7 @@ struct AllPlansView: View {
                             .font(Theme.Typeface.display)
                             .foregroundStyle(Theme.ink)
                             .accessibilityAddTraits(.isHeader)
-                        Text("Every plan includes all of Rally Pro. Only the billing changes.")
+                        Text("Every plan includes all of \(AppConfig.name) Pro. Only the billing changes.")
                             .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.secondary)
                     }

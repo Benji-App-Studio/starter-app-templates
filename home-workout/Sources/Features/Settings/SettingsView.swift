@@ -48,7 +48,7 @@ struct SettingsView: View {
                 } footer: {
                     Text(model.autoContinue
                          ? "Rests roll straight into the next move with a 3, 2, 1."
-                         : "Rally waits for you to tap Start before each move, then counts you in.")
+                         : "\(AppConfig.name) waits for you to tap Start before each move, then counts you in.")
                 }
 
                 Section {
@@ -71,7 +71,7 @@ struct SettingsView: View {
                     Text("Apple Health")
                 } footer: {
                     Text(HealthWriter.isAvailable
-                         ? "Saves each finished workout with its length and an estimate of active energy. Rally reads nothing from Health."
+                         ? "Saves each finished workout with its length and an estimate of active energy. \(AppConfig.name) reads nothing from Health."
                          : "Apple Health is not available on this device.")
                 }
 
@@ -82,9 +82,9 @@ struct SettingsView: View {
                 }
 
                 Section("Subscription") {
-                    LabeledContent("Status", value: model.entitled ? "Rally Pro" : "Free")
+                    LabeledContent("Status", value: model.entitled ? "\(AppConfig.name) Pro" : "Free")
                     if !model.entitled {
-                        Button("See Rally Pro", systemImage: "sparkles") { model.requestPro() }
+                        Button("See \(AppConfig.name) Pro", systemImage: "sparkles") { model.requestPro() }
                     }
                     Button {
                         Task { notice = await store.restore() }
@@ -106,7 +106,7 @@ struct SettingsView: View {
                 Section {
                     Button("Delete workout history", systemImage: "trash", role: .destructive) { confirmsDelete = true }
                 } footer: {
-                    Text("Everything Rally stores stays on this phone.")
+                    Text("Everything \(AppConfig.name) stores stays on this phone.")
                 }
 
                 #if DEBUG
@@ -176,7 +176,7 @@ struct SettingsView: View {
             } else {
                 reminderOn = false
                 notice = Notice(title: "Notifications are off",
-                                message: "Allow notifications for Rally in the Settings app to get workout reminders.")
+                                message: "Allow notifications for \(AppConfig.name) in the Settings app to get workout reminders.")
             }
         }
     }
@@ -193,7 +193,7 @@ struct SettingsView: View {
             } else {
                 healthOn = false
                 notice = Notice(title: "Apple Health is off",
-                                message: "Allow Rally to save workouts in the Health app, under Sharing, then try again.")
+                                message: "Allow \(AppConfig.name) to save workouts in the Health app, under Sharing, then try again.")
             }
         }
     }

@@ -36,7 +36,7 @@ enum PaywallConfig {
     static let style: PaywallStyle = .custom
     /// `{plan}` is the plan picked from the goal, e.g. "Burn Plan".
     static let headline = "Your {plan} is ready"
-    static let subheadline = "Rally Pro unlocks your full plan. The Classic Seven stays free either way."
+    static let subheadline = "\(AppConfig.name) Pro unlocks your full plan. The Classic Seven stays free either way."
     static let benefits: [Benefit] = [
         Benefit(symbol: "list.bullet.rectangle", text: "Your four-week plan, built from your answers"),
         Benefit(symbol: "square.grid.2x2", text: "Every workout: Cardio, Core, Legs, Arms and Quiet"),
