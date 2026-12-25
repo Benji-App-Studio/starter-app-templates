@@ -1,7 +1,7 @@
 [
  {
   "id": "welcome",
-  "title": "Welcome to Goodpup",
+  "title": "Welcome to {app}",
   "summary": "How training works here, and the two tools you'll use every day: treats and the clicker.",
   "kind": "basics",
   "pose": "welcome",
@@ -9,7 +9,7 @@
   "lessons": [
    {
     "id": "welcome-how",
-    "title": "How Goodpup works",
+    "title": "How {app} works",
     "minutes": 3,
     "pages": [
      {

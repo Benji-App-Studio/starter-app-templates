@@ -20,11 +20,13 @@ enum Library {
         courses.lazy.flatMap(\.lessons).first { $0.id == id }
     }
 
+    /// The content files name the app as `{app}`, so a renamed app shows its own name.
     private static func load<T: Decodable>(_ name: String) -> [T] {
         guard let url = Bundle.main.url(forResource: name, withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let items = try? JSONDecoder().decode([T].self, from: data)
+              let raw = try? String(contentsOf: url, encoding: .utf8)
         else { return [] }
-        return items
+        let appName = AppConfig.name.replacing("\\", with: "\\\\").replacing("\"", with: "\\\"")
+        let text = raw.replacing("{app}", with: appName)
+        return (try? JSONDecoder().decode([T].self, from: Data(text.utf8))) ?? []
     }
 }

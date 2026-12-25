@@ -69,7 +69,7 @@ struct CourseView: View {
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.muted)
                     .fixedSize(horizontal: false, vertical: true)
-                Label("\(course.lessons.count) lessons · \(course.minutes) min", systemImage: "clock")
+                Label("\(course.lessons.count == 1 ? "1 lesson" : "\(course.lessons.count) lessons") · \(course.minutes) min", systemImage: "clock")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
                     .padding(.top, Theme.Spacing.xxs)

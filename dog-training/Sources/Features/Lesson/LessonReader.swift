@@ -69,7 +69,7 @@ struct LessonReader: View {
             }
         case .lessonDone:
             CelebrationPage(pose: .celebrate, title: "Congratulations!",
-                            message: "You've completed the lesson. Another step closer to your fluffy friend.",
+                            message: "You've completed the lesson. One more step toward a well-trained dog.",
                             button: isCourseDone ? "Continue" : "Done") {
                 if isCourseDone { go(.courseDone) } else { dismiss() }
             }
