@@ -9,7 +9,7 @@ struct SettingsHabitsGroup: View {
         @Bindable var model = model
         SettingsGroup(title: "Old habits") {
             SettingsButtonRow(symbol: "calendar", title: "Quit date",
-                              value: model.profile.quitDate?.formatted(date: .abbreviated, time: .shortened) ?? "Not set") {
+                              value: model.profile.quitDate?.formatted(date: .abbreviated, time: .omitted) ?? "Not set") {
                 router.open(.quitDate)
             }
             SettingsRowLayout(symbol: "number", title: "Cigarettes a day") {
@@ -28,6 +28,7 @@ struct SettingsHabitsGroup: View {
                     .multilineTextAlignment(.trailing)
                     .font(Theme.Typeface.label)
                     .frame(maxWidth: Theme.Size.exploreArt)
+                    .keyboardDone()
             }
             SettingsRowLayout(symbol: "dollarsign.circle", title: "Currency", showsDivider: false) {
                 Picker("Currency", selection: $model.profile.currencyCode) {

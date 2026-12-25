@@ -92,5 +92,7 @@ struct DiaryDetailView: View {
         .scrollBounceBehavior(.basedOnSize)
         .background(Theme.background)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Theme.background, for: .navigationBar)
+        .toolbarBackgroundVisibility(.visible, for: .navigationBar)
     }
 }

@@ -6,19 +6,32 @@ struct DiaryFilterBar: View {
     let counts: [DiaryKind: Int]
     let total: Int
     @Binding var selection: DiaryKind?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private static let allID = "all"
 
     var body: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: Theme.Spacing.xs) {
-                chip(title: "All", symbol: nil, count: total, kind: nil)
-                ForEach(kinds) { kind in
-                    chip(title: kind.title, symbol: kind.symbol, count: counts[kind] ?? 0, kind: kind)
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal) {
+                HStack(spacing: Theme.Spacing.xs) {
+                    chip(title: "All", symbol: nil, count: total, kind: nil)
+                        .id(Self.allID)
+                    ForEach(kinds) { kind in
+                        chip(title: kind.title, symbol: kind.symbol, count: counts[kind] ?? 0, kind: kind)
+                            .id(kind.id)
+                    }
+                }
+            }
+            .scrollIndicators(.hidden)
+            .contentMargins(.horizontal, Theme.Spacing.gutter, for: .scrollContent)
+            .sensoryFeedback(.selection, trigger: selection)
+            // A chip chosen at the edge of the row slides to the middle, so the active filter is
+            // always in view.
+            .onChange(of: selection) { _, chosen in
+                withAnimation(Motion.reduced(Motion.quick, reduceMotion: reduceMotion)) {
+                    proxy.scrollTo(chosen?.id ?? Self.allID, anchor: .center)
                 }
             }
         }
-        .scrollIndicators(.hidden)
-        .contentMargins(.horizontal, Theme.Spacing.gutter, for: .scrollContent)
-        .sensoryFeedback(.selection, trigger: selection)
     }
 
     private func chip(title: String, symbol: String?, count: Int, kind: DiaryKind?) -> some View {

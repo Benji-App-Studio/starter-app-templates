@@ -174,6 +174,7 @@
 		8E6B79D7A7C3E5188D633FE3 /* ConfidencePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0473CDE0702272D01EFC5E2D /* ConfidencePicker.swift */; };
 		8E910BD8DFD39B7B493CC7C6 /* FaceTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D2B5DB6ADD45CEC7A89FF50 /* FaceTile.swift */; };
 		8E9B6C947AAF5DA3DE3446ED /* DiaryRail.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D905350D92FAF6C0EF24F1 /* DiaryRail.swift */; };
+		90492853D6CA02A7E39C13EC /* KeyboardDone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E78D72B60366BF475797D99 /* KeyboardDone.swift */; };
 		90946C5A3B4AC7E8068237AD /* TopicView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 376F4FBA46EAD3BE818E1ED0 /* TopicView.swift */; };
 		9124428F927367FFCDC7F544 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52EE8E693B987E9E7DE7B987 /* SettingsView.swift */; };
 		917B395102BEF983EA2F45EE /* EmotionRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED7759934E3330F1DAB36729 /* EmotionRing.swift */; };
@@ -360,6 +361,7 @@
 		3C945FDF29B9A24B32CF2574 /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
 		3D5E475AED8DBDA1B6ED6ECE /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
 		3E04483255313F1857C0BD06 /* ProgressSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressSection.swift; sourceTree = "<group>"; };
+		3E78D72B60366BF475797D99 /* KeyboardDone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardDone.swift; sourceTree = "<group>"; };
 		3EBA56369FA6E8A5AF5000C0 /* DiaryEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaryEntry.swift; sourceTree = "<group>"; };
 		3F6206CCFDF8A01F11E03A57 /* MainSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainSheetView.swift; sourceTree = "<group>"; };
 		3FE04132F53A50E02AB678F6 /* TrophyUnlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrophyUnlock.swift; sourceTree = "<group>"; };
@@ -664,6 +666,7 @@
 				4248F965553DBC7EED52601B /* FooterButton.swift */,
 				2DD10896E01270F12936EC10 /* HexColor.swift */,
 				A57E0A57E04157C742C763C5 /* IconButton.swift */,
+				3E78D72B60366BF475797D99 /* KeyboardDone.swift */,
 				EEBEBDD6C2171BDA7000B96F /* ListChoiceRow.swift */,
 				FD767073909BFED89E5D1B3E /* LockBadge.swift */,
 				46B11E09D275566943FAE249 /* MascotBubble.swift */,
@@ -1361,6 +1364,7 @@
 				05B11ECE0A7B82FD0CFC1F38 /* IconButton.swift in Sources */,
 				52B90AFAE9B9837FC6CDD9DC /* Identity.swift in Sources */,
 				CB44851AC7626BAAECA0B34F /* KeepProgressStep.swift in Sources */,
+				90492853D6CA02A7E39C13EC /* KeyboardDone.swift in Sources */,
 				B973D02158AD8A7AAC5BA7B2 /* LastChallenge.swift in Sources */,
 				B3C0A1CDAD9F1F040B0DBE39 /* LessonRow.swift in Sources */,
 				C7E0D2D7F0EF237C712503E6 /* LevelBadge.swift in Sources */,

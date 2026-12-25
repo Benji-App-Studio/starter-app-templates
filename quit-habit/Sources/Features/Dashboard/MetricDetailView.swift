@@ -42,6 +42,8 @@ struct MetricDetailView: View {
         .scrollBounceBehavior(.basedOnSize)
         .background(Theme.background)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Theme.background, for: .navigationBar)
+        .toolbarBackgroundVisibility(.visible, for: .navigationBar)
     }
 
     private func value(_ math: QuitMath) -> String {
@@ -61,7 +63,7 @@ struct MetricDetailView: View {
             }
             return "Set your quit date to start the counter."
         case .money:
-            return "Based on \(Currency.format(model.profile.packCost, code: model.profile.currencyCode, fractions: true)) for a pack of \(model.profile.perPack), minus what you spend on substitutes."
+            return "Based on \(Currency.format(model.profile.packCost, code: model.profile.currencyCode, fractions: true)) for a pack of \(model.profile.perPack). What you spend on substitutes is taken off the amount saved."
         case .units:
             return "Based on \(model.profile.perDay) cigarettes a day, minus any you logged."
         case .time:
@@ -71,10 +73,16 @@ struct MetricDetailView: View {
 
     private func forecastValue(_ forecast: Forecast, math: QuitMath) -> String {
         switch metric {
-        case .smokeFree: ""
-        case .money: Currency.format(math.moneyPerDay * forecast.days, code: model.profile.currencyCode)
-        case .units: (math.unitsPerDay * forecast.days).formatted(.number.precision(.fractionLength(0)))
-        case .time: Goal.duration(days: math.minutesPerDay * forecast.days / 1_440)
+        case .smokeFree: return ""
+        case .money:
+            // Cents are shown when there are any ($7.50 a day), so a week is seven times a day.
+            let amount = math.moneyPerDay * forecast.days
+            return Currency.format(amount, code: model.profile.currencyCode, fractions: amount != amount.rounded())
+        case .units: return (math.unitsPerDay * forecast.days).formatted(.number.precision(.fractionLength(0)))
+        case .time:
+            // A forecast is rounded to the nearest day; elapsed time (above) never rounds up.
+            let days = math.minutesPerDay * forecast.days / 1_440
+            return Goal.duration(days: days < 1 ? days : days.rounded())
         }
     }
 

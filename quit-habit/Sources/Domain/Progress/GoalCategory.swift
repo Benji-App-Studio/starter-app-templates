@@ -64,7 +64,7 @@ nonisolated enum GoalCategory: String, CaseIterable, Identifiable, Sendable {
 
     var targets: [Double] {
         switch self {
-        case .progress: [1.0 / 24, 0.5, 1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180, 270, 365, 545, 730]
+        case .progress: [1.0 / 24, 0.5, 1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180, 270, 365, 540, 730]
         case .money: [5, 10, 20, 50, 100, 200, 500, 1_000, 2_000, 5_000]
         case .units: [10, 20, 50, 100, 200, 500, 1_000, 2_000, 5_000, 10_000]
         case .time: [1, 2, 5, 10, 24, 48, 100, 200, 500]

@@ -14,7 +14,7 @@ struct TrophyDetailSheet: View {
                 Text(showcase.trophy.title)
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)
-                Text("To win it: \(showcase.trophy.reason)")
+                Text("Win it by \(showcase.trophy.reason)")
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.secondary)
                     .multilineTextAlignment(.center)

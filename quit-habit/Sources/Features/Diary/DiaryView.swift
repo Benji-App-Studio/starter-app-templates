@@ -21,11 +21,13 @@ struct DiaryView: View {
         let all = entries
         let counts = Dictionary(grouping: all, by: \.kind).mapValues(\.count)
         let kinds = DiaryKind.allCases.filter { counts[$0] != nil }
-        let days = DiaryFeed.days(filter.map { kind in all.filter { $0.kind == kind } } ?? all)
+        // A filter whose last entry was deleted (a post, for example) falls back to everything.
+        let shownKind = filter.flatMap { counts[$0] == nil ? nil : $0 }
+        let days = DiaryFeed.days(shownKind.map { kind in all.filter { $0.kind == kind } } ?? all)
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
-                    Masthead(title: "Diary", subtitle: subtitle(for: all))
+                    Masthead(title: "Diary", subtitle: subtitle(for: all, shown: shownKind.flatMap { counts[$0] }))
                         .padding(.horizontal, Theme.Spacing.gutter)
                     if kinds.count > 1 {
                         DiaryFilterBar(kinds: kinds, counts: counts, total: all.count, selection: $filter)
@@ -75,8 +77,10 @@ struct DiaryView: View {
                           joinedAt: model.profile.joinedAt, currencyCode: model.profile.currencyCode)
     }
 
-    private func subtitle(for all: [DiaryEntry]) -> String {
+    /// `shown` is the number of entries behind the chosen chip, nil when the chip is "All".
+    private func subtitle(for all: [DiaryEntry], shown: Int?) -> String {
         guard all.count > 1, let first = all.last else { return "Everything you log, in one place." }
+        if let shown { return "\(shown) of \(all.count) entries" }
         let since = first.date.formatted(.dateTime.day().month(.wide))
         return "\(all.count) entries since \(since)"
     }

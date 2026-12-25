@@ -56,5 +56,6 @@ struct FlowPage<Content: View>: View {
             }
         }
         .background(Theme.background)
+        .keyboardDone()
     }
 }

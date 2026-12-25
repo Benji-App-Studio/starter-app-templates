@@ -5,6 +5,7 @@ import SwiftUI
 struct ChallengesSection: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
+    @Environment(\.modelContext) private var context
     @Query(sort: \Challenge.createdAt, order: .reverse) private var challenges: [Challenge]
 
     var body: some View {
@@ -14,7 +15,7 @@ struct ChallengesSection: View {
                 VStack(spacing: Theme.Spacing.sm) {
                     ForEach(challenges) { challenge in
                         ChallengeRow(challenge: challenge, progress: challenge.progress(moneyPerDay: math.moneyPerDay, now: math.now),
-                                     currencyCode: model.profile.currencyCode)
+                                     currencyCode: model.profile.currencyCode) { delete(challenge) }
                     }
                 }
             }
@@ -40,6 +41,11 @@ struct ChallengesSection: View {
 
     private var isLocked: Bool {
         !model.entitled && challenges.count >= ProgramConfig.freeChallenges
+    }
+
+    private func delete(_ challenge: Challenge) {
+        context.delete(challenge)
+        try? context.save()
     }
 
     private func add() {

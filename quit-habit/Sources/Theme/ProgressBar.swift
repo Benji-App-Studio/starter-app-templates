@@ -13,9 +13,11 @@ struct ProgressBar: View {
             .frame(height: height)
             .overlay(alignment: .leading) {
                 GeometryReader { proxy in
-                    Rectangle()
+                    // A capsule, so the moving end of the fill is round like the track. It is never
+                    // narrower than its height: below that a capsule has no round end to show.
+                    Capsule()
                         .fill(tint)
-                        .frame(width: proxy.size.width * min(1, max(0, value)))
+                        .frame(width: value > 0 ? max(height, proxy.size.width * min(1, value)) : 0)
                 }
             }
             .clipShape(.rect(cornerRadius: height / 2))

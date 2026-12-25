@@ -4,8 +4,23 @@ struct ChallengeRow: View {
     let challenge: Challenge
     let progress: Double
     let currencyCode: String
+    let onDelete: () -> Void
+    @State private var confirmsDelete = false
 
     var body: some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            summary
+            IconButton(title: "Delete challenge", systemImage: "trash") { confirmsDelete = true }
+        }
+        .card()
+        .confirmationDialog("Delete \(challenge.name)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive, action: onDelete)
+        } message: {
+            Text("The challenge leaves your Progress and your Diary. Trophies you won stay.")
+        }
+    }
+
+    private var summary: some View {
         HStack(spacing: Theme.Spacing.sm) {
             Image(systemName: challenge.symbol)
                 .font(.title3.weight(.semibold))
@@ -23,7 +38,6 @@ struct ChallengeRow: View {
                 ProgressBar(value: progress, tint: Theme.coral)
             }
         }
-        .card()
         .accessibilityElement(children: .combine)
         .accessibilityValue("\(Int(progress * 100)) percent")
     }

@@ -33,6 +33,8 @@ struct TrophiesView: View {
         .scrollBounceBehavior(.basedOnSize)
         .background(Theme.background)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Theme.background, for: .navigationBar)
+        .toolbarBackgroundVisibility(.visible, for: .navigationBar)
         .sheet(item: $shown) { item in
             TrophyDetailSheet(showcase: item)
         }
