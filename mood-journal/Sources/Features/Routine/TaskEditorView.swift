@@ -285,6 +285,8 @@ struct TaskEditorView: View {
                                        timesPerDay: timesPerDay, activeDays: activeDays))
             toasts.show("Routine updated")
         }
+        // Write now: a task must not be lost when the app is closed a moment later.
+        try? context.save()
         dismiss()
         saved()
     }

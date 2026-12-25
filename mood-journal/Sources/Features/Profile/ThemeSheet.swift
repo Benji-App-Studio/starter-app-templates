@@ -19,7 +19,7 @@ struct ThemeSheet: View {
                     dismiss()
                 } label: {
                     HStack {
-                        Text(option == .system ? "Same as System" : option.title)
+                        Text(option == .system ? "Same as system" : option.title)
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.ink)
                         Spacer()
@@ -36,6 +36,7 @@ struct ThemeSheet: View {
             }
         }
         .padding(Theme.Spacing.gutter)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .paperBackground()
         .presentationDetents([.medium])
         .sensoryFeedback(.selection, trigger: model.appearance)

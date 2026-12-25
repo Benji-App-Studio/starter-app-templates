@@ -15,7 +15,8 @@ struct GuidedJournalView: View {
     @State private var index = 0
     @State private var answers: [String] = []
     @State private var confirmsQuit = false
-    @FocusState private var focused: Bool
+    /// The prompt that has the cursor. Each prompt is its own field, so focus names the prompt.
+    @FocusState private var focusedPrompt: Int?
 
     var body: some View {
         let prompts = kind.prompts
@@ -46,9 +47,10 @@ struct GuidedJournalView: View {
                     TextField(JournalConfig.placeholder, text: $answers[index], axis: .vertical)
                         .font(Theme.Typeface.body)
                         .lineLimit(6...)
-                        .focused($focused)
+                        .focused($focusedPrompt, equals: index)
                 }
                 .id(index)
+                .onAppear { focusedPrompt = index }
                 .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
             Spacer()
@@ -66,7 +68,13 @@ struct GuidedJournalView: View {
         .onAppear {
             answers = entry?.answers ?? []
             while answers.count < prompts.count { answers.append("") }
-            focused = true
+        }
+        // The old field leaves with a fade and can take the cursor with it. Give the cursor to the
+        // new field again when the step has settled, so the keyboard stays up.
+        .task(id: index) {
+            focusedPrompt = index
+            try? await Task.sleep(for: .milliseconds(450))
+            if !Task.isCancelled { focusedPrompt = index }
         }
     }
 
@@ -137,6 +145,7 @@ struct GuidedJournalView: View {
             toasts.show("Entry saved")
             model.recordActivity()
         }
+        try? context.save()
         dismiss()
     }
 }

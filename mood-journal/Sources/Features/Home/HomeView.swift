@@ -36,7 +36,8 @@ struct HomeView: View {
                               tests: TestCatalog.tests, completed: completed, open: model.open)
                     TestShelf(title: "Uplifting Quizzes", symbol: "sparkles", color: Theme.Tint.roseInk, style: .quiz,
                               tests: TestCatalog.quizzes, completed: completed, open: model.open)
-                    BreatheCard { sheet = .breathing(nil) }
+                    // A breathing task in today's routine is ticked by this card too.
+                    BreatheCard { sheet = .breathing(tasks.first { $0.action == .breathing && $0.isScheduled(on: .now) }) }
                     CheckInCard()
                         .padding(.horizontal, Theme.Spacing.gutter)
                     AffirmationCard()
@@ -45,6 +46,7 @@ struct HomeView: View {
                 .padding(.vertical, Theme.Spacing.md)
             }
             .paperBackground()
+            .statusBarStrip()
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: HomeRoute.self) { route in
                 switch route {

@@ -3,7 +3,7 @@ import Foundation
 /// Every word of onboarding, in order. The swipe cards point at test ids in `TestCatalog`.
 enum OnboardingConfig {
     static let welcomeTitle = "Create your space"
-    static let welcomeBody = "This allows to save your insights and personalize your journey."
+    static let welcomeBody = "This lets you save your insights and personalize your journey."
     static let welcomeButton = "Get started"
 
     static let profileTitle = "Create profile"

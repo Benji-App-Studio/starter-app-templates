@@ -44,6 +44,7 @@ struct TestsView: View {
             .scrollDismissesKeyboard(.immediately)
             .safeAreaInset(edge: .top) { searchBar }
             .paperBackground()
+            .statusBarStrip()
             .toolbarVisibility(.hidden, for: .navigationBar)
             .animation(Motion.quick, value: searching)
             .safeAreaInset(edge: .bottom) {

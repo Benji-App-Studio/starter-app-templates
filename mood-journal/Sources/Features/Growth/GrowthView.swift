@@ -37,9 +37,9 @@ struct GrowthView: View {
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                         SectionHeader(title: "How far you've come")
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: Theme.Spacing.sm) {
-                            stat("\(checkIns.count)", "mood cards", symbol: "face.smiling", tint: Theme.Tint.sun, ink: Theme.Tint.sunInk)
-                            stat("\(journals.count)", "guided entries", symbol: "book.fill", tint: Theme.Tint.rose, ink: Theme.Tint.roseInk)
-                            stat("\(records.filter(\.isComplete).count)", "tests finished", symbol: "checkmark.seal.fill", tint: Theme.plumTint, ink: Theme.plum)
+                            stat("\(checkIns.count)", checkIns.count == 1 ? "mood card" : "mood cards", symbol: "face.smiling", tint: Theme.Tint.sun, ink: Theme.Tint.sunInk)
+                            stat("\(journals.count)", journals.count == 1 ? "guided entry" : "guided entries", symbol: "book.fill", tint: Theme.Tint.rose, ink: Theme.Tint.roseInk)
+                            stat("\(records.filter(\.isComplete).count)", records.filter(\.isComplete).count == 1 ? "test finished" : "tests finished", symbol: "checkmark.seal.fill", tint: Theme.plumTint, ink: Theme.plum)
                             stat("\(streak.best)", "best streak", symbol: "flame.fill", tint: Theme.Tint.sky, ink: Theme.flame)
                         }
                     }

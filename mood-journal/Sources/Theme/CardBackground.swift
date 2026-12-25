@@ -13,4 +13,19 @@ extension View {
     func paperBackground() -> some View {
         background(Theme.paper.ignoresSafeArea())
     }
+
+    /// A strip of paper over the status bar, for a screen that hides its navigation bar: scrolled
+    /// content passes under the strip, not under the clock and the battery.
+    func statusBarStrip() -> some View {
+        overlay(alignment: .top) {
+            GeometryReader { proxy in
+                Theme.paper
+                    .frame(height: proxy.safeAreaInsets.top)
+                    .frame(maxHeight: .infinity, alignment: .top)
+                    .ignoresSafeArea(edges: .top)
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+    }
 }

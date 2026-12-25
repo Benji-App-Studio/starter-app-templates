@@ -251,6 +251,7 @@ struct MoodEditorView: View {
             toasts.show("Mood added")
             if DayMath.isSameDay(date, .now) { model.recordActivity() }
         }
+        try? context.save()
         dismiss()
     }
 }

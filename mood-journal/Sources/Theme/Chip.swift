@@ -13,6 +13,8 @@ struct Chip: View {
             Text(title)
                 .font(Theme.Typeface.subheadline.weight(isOn ? .semibold : .regular))
                 .foregroundStyle(isOn ? Theme.onPlum : (style == .card ? Theme.secondary : Theme.ink))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
                 .padding(.horizontal, Theme.Spacing.md)
                 .frame(minHeight: Theme.Size.tapTarget - 6)
                 .background(isOn ? Theme.plum : (style == .card ? Theme.card : Theme.fill), in: .capsule)

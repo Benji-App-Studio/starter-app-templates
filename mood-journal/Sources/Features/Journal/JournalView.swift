@@ -38,6 +38,7 @@ struct JournalView: View {
                 .padding(.vertical, Theme.Spacing.md)
             }
             .paperBackground()
+            .statusBarStrip()
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(isPresented: $showsStats) { StatsView() }
             .animation(Motion.card, value: checkIns.count + journals.count)

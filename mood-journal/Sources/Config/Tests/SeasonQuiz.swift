@@ -13,7 +13,7 @@ enum SeasonQuiz {
         cover: "cover-season",
         minutes: 1,
         tags: ["Fun", "Mood"],
-        benefits: ["A two-minute mood lift", "Notice what energises you"],
+        benefits: ["A one-minute mood lift", "Notice what energises you"],
         style: .choice,
         questions: [
             .choose("Pick a morning.", QuizOptions.four(keys, ["Birdsong and an open window", "Sunshine and a swim", "Fog, a scarf and coffee", "Snow outside, blankets inside"])),
