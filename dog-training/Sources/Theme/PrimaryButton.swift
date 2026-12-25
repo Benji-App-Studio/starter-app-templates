@@ -4,6 +4,8 @@ import SwiftUI
 /// Disabled keeps the shape on the track colour; loading swaps the title for a spinner.
 struct PrimaryButton: View {
     let title: String
+    /// A small symbol before the title, such as a lock on an action that needs a subscription.
+    var symbol: String?
     var isLoading = false
     var isEnabled = true
     var fill: Color = Theme.accent
@@ -15,11 +17,18 @@ struct PrimaryButton: View {
     var body: some View {
         Button(action: action) {
             ZStack {
-                Text(title)
-                    .font(Theme.Typeface.headline)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                    .opacity(isLoading ? 0 : 1)
+                HStack(spacing: Theme.Spacing.xs) {
+                    if let symbol {
+                        Image(systemName: symbol)
+                            .font(.subheadline.weight(.semibold))
+                            .accessibilityHidden(true)
+                    }
+                    Text(title)
+                        .font(Theme.Typeface.headline)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                .opacity(isLoading ? 0 : 1)
                 if isLoading {
                     ProgressView().tint(ink)
                 }

@@ -80,9 +80,11 @@ struct TrainerView: View {
                         turns += 1
                         if index < command.steps.count - 1 { stage = .step(index + 1) } else { startTimer() }
                     }
-                    if index == 0 {
-                        LinkButton(title: "Skip to the timer", action: startTimer)
-                    }
+                    // On every step, so "Next" does not move; hidden after the first.
+                    LinkButton(title: "Skip to the timer", action: startTimer)
+                        .opacity(index == 0 ? 1 : 0)
+                        .disabled(index != 0)
+                        .accessibilityHidden(index != 0)
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.xs)

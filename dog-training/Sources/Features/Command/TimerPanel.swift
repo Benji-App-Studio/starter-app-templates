@@ -59,9 +59,8 @@ struct TimerPanel: View {
                     } else {
                         PrimaryButton(title: "Resume") { clock.start() }
                             .transition(.opacity)
-                        PrimaryButton(title: "Finish", fill: Theme.surface, ink: Theme.ink, action: onFinish)
-                            .transition(.opacity)
                     }
+                    PrimaryButton(title: "Finish", fill: Theme.surface, ink: Theme.ink, action: onFinish)
                 }
                 .dynamicTypeSize(...Theme.denseTypeLimit)
                 Button(action: onInstructions) {
