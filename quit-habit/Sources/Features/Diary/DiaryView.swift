@@ -75,7 +75,7 @@ struct DiaryView: View {
                        symbol: "person.2", tint: Theme.accent)
         }
         list.sort { $0.date > $1.date }
-        list.append(DiaryEntry(id: "debut", date: model.profile.joinedAt, title: "Your first day on Clearstreak!",
+        list.append(DiaryEntry(id: "debut", date: model.profile.joinedAt, title: "Your first day on \(AppConfig.name)!",
                                detail: "The start of your journey.", art: .trophySprout, symbol: "sparkles", tint: Theme.mint))
         return list
     }

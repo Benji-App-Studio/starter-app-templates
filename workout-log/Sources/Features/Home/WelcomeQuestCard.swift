@@ -18,7 +18,7 @@ struct WelcomeQuestCard: View {
                     .font(Theme.Typeface.heading)
                 Text(isComplete
                      ? "Every step done. Your bonus is waiting."
-                     : "Finish your first day on Setlog and grab a bonus.")
+                     : "Finish your first day on \(AppConfig.name) and grab a bonus.")
                     .font(Theme.Typeface.body)
                     .opacity(Theme.Opacity.pressed)
                     .fixedSize(horizontal: false, vertical: true)

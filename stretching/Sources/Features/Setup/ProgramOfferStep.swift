@@ -42,7 +42,7 @@ struct ProgramOfferStep: View {
                             .font(Theme.Typeface.body)
                             .foregroundStyle(Theme.ink)
                         if !model.isUnlocked(program) {
-                            Label("Part of Lithe Pro. The free classes stay open either way.", systemImage: "lock.fill")
+                            Label("Part of \(AppConfig.name) Pro. The free classes stay open either way.", systemImage: "lock.fill")
                                 .font(Theme.Typeface.caption)
                                 .foregroundStyle(Theme.secondary)
                         }

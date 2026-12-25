@@ -17,7 +17,7 @@ struct HealthCard: View {
                 Text("Sync with Apple Health")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
-                Text("Save finished classes as flexibility workouts. Lithe reads nothing from Health.")
+                Text("Save finished classes as flexibility workouts. \(AppConfig.name) reads nothing from Health.")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -40,7 +40,7 @@ struct HealthCard: View {
                 model.healthOn = true
             } else {
                 onFailure(Notice(title: "Apple Health is off",
-                                 message: "Allow Lithe to save workouts in the Health app, under Sharing, then try again."))
+                                 message: "Allow \(AppConfig.name) to save workouts in the Health app, under Sharing, then try again."))
             }
             isAsking = false
         }

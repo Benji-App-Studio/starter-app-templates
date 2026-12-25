@@ -3,7 +3,7 @@ import SwiftData
 
 /// Deletes every logged row, or fills the app with a believable month for screenshots and QA.
 enum DataStore {
-    static let saveFailedMessage = "Your data couldn't be saved. Close Clearstreak and try again."
+    static let saveFailedMessage = "Your data couldn't be saved. Close \(AppConfig.name) and try again."
 
     static func clearAll(in context: ModelContext) throws {
         try context.delete(model: CheckIn.self)

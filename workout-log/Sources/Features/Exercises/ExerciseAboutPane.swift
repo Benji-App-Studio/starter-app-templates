@@ -21,7 +21,7 @@ struct ExerciseAboutPane: View {
                     Text(info.muscle.rawValue)
                         .font(Theme.Typeface.heading)
                         .foregroundStyle(Theme.ink)
-                    Text(info.isCustom ? "Your own exercise" : "From the Setlog library")
+                    Text(info.isCustom ? "Your own exercise" : "From the \(AppConfig.name) library")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
                 }

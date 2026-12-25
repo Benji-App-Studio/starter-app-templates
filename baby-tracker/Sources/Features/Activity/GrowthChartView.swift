@@ -65,7 +65,7 @@ struct GrowthChartView: View {
                         TimelineRow(entry: point.entry, showsDate: true) { route = .edit(point.entry) }
                     }
                 }
-                Text("Nestling plots only the measurements you enter. Ask your pediatrician how they compare with growth charts.")
+                Text("\(AppConfig.name) plots only the measurements you enter. Ask your pediatrician how they compare with growth charts.")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
                     .padding(.horizontal, Theme.Spacing.gutter)

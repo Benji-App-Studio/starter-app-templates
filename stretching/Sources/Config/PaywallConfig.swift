@@ -37,7 +37,7 @@ enum PaywallConfig {
     static let style: PaywallStyle = .custom
     /// `{program}` is the program picked from the onboarding answers, e.g. "Hip Mobility".
     static let headline = "Unlock your {program} program"
-    static let subheadline = "Lithe Pro opens every class and program. The free classes stay free either way."
+    static let subheadline = "\(AppConfig.name) Pro opens every class and program. The free classes stay free either way."
     static let benefits: [Benefit] = [
         Benefit(symbol: "calendar", text: "Every program, day by day, at your level"),
         Benefit(symbol: "figure.flexibility", text: "The full class library, with new classes in each update"),

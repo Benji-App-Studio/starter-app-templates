@@ -32,7 +32,7 @@ struct SubstitutesFlow: View {
         switch step {
         case .pick:
             FlowPage(title: "My substitutes", accent: Theme.accentInk, leading: .close, onLeading: router.close, buttonTitle: nil) {
-                Text("Using something to help? Add it and Clearstreak keeps your savings honest.")
+                Text("Using something to help? Add it and \(AppConfig.name) keeps your savings honest.")
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.secondary)
                 LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {

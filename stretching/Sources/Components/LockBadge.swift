@@ -13,7 +13,7 @@ struct LockBadge: View {
                 .padding(compact ? 5 : 7)
                 .background(Theme.ink.opacity(0.75), in: .circle)
                 .padding(compact ? 3 : Theme.Spacing.xs)
-                .accessibilityLabel("Lithe Pro")
+                .accessibilityLabel("\(AppConfig.name) Pro")
         }
     }
 }

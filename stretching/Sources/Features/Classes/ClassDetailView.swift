@@ -94,7 +94,7 @@ struct ClassDetailView: View {
         .navigationTitle(item.title)
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: isUnlocked ? "Start training" : "Unlock with Lithe Pro") { start() }
+            PrimaryButton(title: isUnlocked ? "Start training" : "Unlock with \(AppConfig.name) Pro") { start() }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.xs)
                 .background(Theme.background)

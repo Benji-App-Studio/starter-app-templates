@@ -55,7 +55,7 @@ struct SettingsView: View {
                     Text("Apple Health")
                 } footer: {
                     Text(HealthWriter.isAvailable
-                         ? "Saves each finished class as a flexibility workout with its length and calories. Lithe reads nothing from Health."
+                         ? "Saves each finished class as a flexibility workout with its length and calories. \(AppConfig.name) reads nothing from Health."
                          : "Apple Health is not available on this device.")
                 }
 
@@ -66,9 +66,9 @@ struct SettingsView: View {
                 }
 
                 Section("Subscription") {
-                    LabeledContent("Status", value: model.entitled ? "Lithe Pro" : "Free")
+                    LabeledContent("Status", value: model.entitled ? "\(AppConfig.name) Pro" : "Free")
                     if !model.entitled {
-                        Button("See Lithe Pro", systemImage: "sparkles") { showsPaywall = true }
+                        Button("See \(AppConfig.name) Pro", systemImage: "sparkles") { showsPaywall = true }
                     }
                     Button {
                         Task { notice = await store.restore() }
@@ -90,7 +90,7 @@ struct SettingsView: View {
                 Section {
                     Button("Delete my data", systemImage: "trash", role: .destructive) { confirmsDelete = true }
                 } footer: {
-                    Text("Everything Lithe stores stays on this iPhone: classes, photos, milestones, favorites and your schedule.")
+                    Text("Everything \(AppConfig.name) stores stays on this iPhone: classes, photos, milestones, favorites and your schedule.")
                 }
 
                 #if DEBUG
@@ -169,7 +169,7 @@ struct SettingsView: View {
             } else {
                 reminderOn = false
                 notice = Notice(title: "Notifications are off",
-                                message: "Allow notifications for Lithe in the Settings app to get a daily reminder.")
+                                message: "Allow notifications for \(AppConfig.name) in the Settings app to get a daily reminder.")
             }
         }
     }
@@ -186,7 +186,7 @@ struct SettingsView: View {
             } else {
                 healthOn = false
                 notice = Notice(title: "Apple Health is off",
-                                message: "Allow Lithe to save workouts in the Health app, under Sharing, then try again.")
+                                message: "Allow \(AppConfig.name) to save workouts in the Health app, under Sharing, then try again.")
             }
         }
     }

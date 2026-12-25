@@ -104,7 +104,7 @@ struct SettingsView: View {
             .confirmationDialog("Delete all your data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                 Button("Delete everything", role: .destructive, action: deleteAll)
             } message: {
-                Text("Removes every print, collage and mix from Grainbox. This cannot be undone. Photos you saved to the Photos app stay there.")
+                Text("Removes every print, collage and mix from \(AppConfig.name). This cannot be undone. Photos you saved to the Photos app stay there.")
             }
             .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
                 Button("Reset", role: .destructive) {

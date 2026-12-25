@@ -12,7 +12,7 @@ enum GuidesConfig {
             art: "guide-breastfeed", minutes: 5,
             sections: [
                 GuideSection(heading: "Watch for early cues", body: "Babies tell you they are hungry long before they cry. Look for stirring, turning the head and opening the mouth when something touches the cheek (rooting), and hands moving to the mouth. Offering a feed at these early cues is usually calmer for both of you than waiting for crying, which is a late sign."),
-                GuideSection(heading: "How often newborns feed", body: "Newborns have small stomachs and often feed 8 to 12 times in 24 hours, including at night. Feeds may come in clusters, several close together, especially in the evening. Logging start times and sides in Nestling helps you see the rhythm and remember where to start next."),
+                GuideSection(heading: "How often newborns feed", body: "Newborns have small stomachs and often feed 8 to 12 times in 24 hours, including at night. Feeds may come in clusters, several close together, especially in the evening. Logging start times and sides in \(AppConfig.name) helps you see the rhythm and remember where to start next."),
                 GuideSection(heading: "Switching sides", body: "Many parents offer the second breast after the baby slows down or comes off the first. Starting the next feed on the side you finished with helps both sides stay comfortable. The \"last side\" tag on the Breastfeed form shows where you ended."),
                 GuideSection(heading: "Signs it is going well", body: "Steady weight gain, several wet diapers a day after the first week, and a baby who seems content after most feeds are reassuring signs. Diaper counts in History make this easy to check. If feeding hurts, your baby seems sleepy at every feed, or you are unsure about weight gain, ask a lactation consultant or your pediatrician early."),
             ]
@@ -25,7 +25,7 @@ enum GuidesConfig {
             sections: [
                 GuideSection(heading: "Clean and prepare", body: "Wash your hands and clean bottles, nipples and pump parts after every use. Make formula exactly as the label says, with the scoop that comes in the tin; adding extra water or powder changes what your baby gets. Never warm a bottle in a microwave, because it heats unevenly."),
                 GuideSection(heading: "Paced feeding", body: "Hold your baby fairly upright and keep the bottle closer to level so milk flows slowly. Let your baby draw the nipple in and pause every so often. Paced feeding lets babies show when they are full and works well alongside breastfeeding."),
-                GuideSection(heading: "How much", body: "Amounts grow quickly in the first weeks and differ from baby to baby. Follow your baby's fullness cues, like turning away, slowing down or relaxing their hands, rather than finishing every bottle. Nestling's Use last amount shortcut and the Trends tab show what is typical for your baby."),
+                GuideSection(heading: "How much", body: "Amounts grow quickly in the first weeks and differ from baby to baby. Follow your baby's fullness cues, like turning away, slowing down or relaxing their hands, rather than finishing every bottle. \(AppConfig.name)'s Use last amount shortcut and the Trends tab show what is typical for your baby."),
                 GuideSection(heading: "Storing milk", body: "Label expressed milk with the date. Fresh milk can stay at room temperature for a short time, in the fridge for a few days and in the freezer for months; your local health service publishes exact times. Throw away milk left in a bottle after a feed."),
             ]
         ),
@@ -60,7 +60,7 @@ enum GuidesConfig {
             sections: [
                 GuideSection(heading: "What a wake window is", body: "A wake window is the time between waking up and the next sleep. Very young babies may only manage 45 to 90 minutes awake; by six months many stay up two to three hours, and longer as they grow. These are ranges, not rules."),
                 GuideSection(heading: "Tired signs", body: "Yawning, rubbing eyes, staring off, fussing and turning away from play are common tired signs. Starting the wind-down when you see the first signs often makes settling easier than waiting until your baby is overtired."),
-                GuideSection(heading: "Use your own data", body: "Log naps in Nestling for a week and open Trends to see your baby's average wake window and nap length. A nap reminder based on wake windows can then nudge you when the next nap is coming up."),
+                GuideSection(heading: "Use your own data", body: "Log naps in \(AppConfig.name) for a week and open Trends to see your baby's average wake window and nap length. A nap reminder based on wake windows can then nudge you when the next nap is coming up."),
             ]
         ),
         Guide(
@@ -80,7 +80,7 @@ enum GuidesConfig {
             summary: "Rest, food, water and the signs that mean you should call someone.",
             art: "guide-recovery", minutes: 5,
             sections: [
-                GuideSection(heading: "Rest when you can", body: "Recovery takes weeks, whether you gave birth vaginally or by caesarean. Sleep when the baby sleeps when you can, accept help with meals and chores, and keep visits short. Tracking your own sleep and hydration in Nestling can show you when you are running on empty."),
+                GuideSection(heading: "Rest when you can", body: "Recovery takes weeks, whether you gave birth vaginally or by caesarean. Sleep when the baby sleeps when you can, accept help with meals and chores, and keep visits short. Tracking your own sleep and hydration in \(AppConfig.name) can show you when you are running on empty."),
                 GuideSection(heading: "Eat and drink", body: "Keep water and simple snacks where you feed the baby. If you are breastfeeding, you may notice you are thirstier than usual. Regular meals with protein, fruit, vegetables and whole grains help your energy."),
                 GuideSection(heading: "Your mood", body: "Tearfulness and mood swings in the first two weeks are common. If low mood, anxiety or feeling overwhelmed lasts longer than two weeks, or you have thoughts of harming yourself or your baby, contact your doctor or midwife straight away. The Mood check-in can help you notice patterns, but it is not a substitute for talking to someone."),
                 GuideSection(heading: "When to call", body: "Call your doctor or emergency services for heavy bleeding that soaks a pad in an hour, fever, chest pain, trouble breathing, a severe headache, or pain, redness or swelling in one leg. Trust yourself: if something feels wrong, ask."),

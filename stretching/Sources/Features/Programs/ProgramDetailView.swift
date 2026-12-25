@@ -113,7 +113,7 @@ struct ProgramDetailView: View {
         .safeAreaInset(edge: .bottom) {
             Group {
                 if !isUnlocked {
-                    PrimaryButton(title: "Unlock with Lithe Pro") { showsPaywall = true }
+                    PrimaryButton(title: "Unlock with \(AppConfig.name) Pro") { showsPaywall = true }
                 } else if !isActive {
                     PrimaryButton(title: "Join program") { joining = true }
                 } else if let next = nextDays.first {

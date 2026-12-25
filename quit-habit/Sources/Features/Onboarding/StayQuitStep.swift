@@ -25,7 +25,7 @@ struct StayQuitStep: View {
                     .frame(width: Theme.Size.hero * 0.5, height: Theme.Size.hero * 0.5)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    Text("You quit smoking, congratulations! It can be a bumpy road sometimes. With Clearstreak, you put **all the odds on your side**:")
+                    Text("You quit smoking, congratulations! It can be a bumpy road sometimes. With \(AppConfig.name), you put **all the odds on your side**:")
                     ForEach(points, id: \.self) { point in
                         HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
                             Text("–").foregroundStyle(Theme.accentInk).accessibilityHidden(true)

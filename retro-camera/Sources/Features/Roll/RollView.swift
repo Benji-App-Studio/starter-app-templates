@@ -101,7 +101,7 @@ struct RollView: View {
             ) {
                 Button("Delete", role: .destructive, action: deleteSelection)
             } message: {
-                Text("They are removed from Grainbox. Copies already saved to Photos stay there.")
+                Text("They are removed from \(AppConfig.name). Copies already saved to Photos stay there.")
             }
             .noticeAlert($notice)
             .sensoryFeedback(.selection, trigger: selection)

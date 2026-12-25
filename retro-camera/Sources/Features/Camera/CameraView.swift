@@ -121,7 +121,7 @@ struct CameraView: View {
                 case .notAsked:
                     ViewfinderMessage(
                         symbol: "camera",
-                        title: "Grainbox needs the camera to shoot",
+                        title: "\(AppConfig.name) needs the camera to shoot",
                         line: "Photos stay on this phone.",
                         primary: ("Allow camera", { Task { access = await CameraAccess.request() } }),
                         pickerItem: $pickerItem
@@ -129,7 +129,7 @@ struct CameraView: View {
                 case .denied:
                     ViewfinderMessage(
                         symbol: "camera.badge.ellipsis",
-                        title: "The camera is off for Grainbox",
+                        title: "The camera is off for \(AppConfig.name)",
                         line: "Turn it on in Settings, or develop a photo you already have.",
                         primary: ("Open Settings", openSettings),
                         pickerItem: $pickerItem

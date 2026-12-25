@@ -47,7 +47,7 @@ struct WelcomeLetter: View {
                         .foregroundStyle(Theme.ink)
                         .lineSpacing(3)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("With care, the Nestling team")
+                    Text("With care, the \(AppConfig.name) team")
                         .font(Theme.Typeface.callout)
                         .foregroundStyle(Theme.ink)
                 }

@@ -20,7 +20,7 @@ struct ArticleView: View {
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text("\(article.minutes) min read · The Clearstreak team")
+                Text("\(article.minutes) min read · The \(AppConfig.name) team")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
                 ForEach(article.paragraphs, id: \.self) { paragraph in

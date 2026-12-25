@@ -38,7 +38,7 @@ nonisolated enum SubstituteKind: String, Codable, CaseIterable, Identifiable, Se
         switch self {
         case .gum: "Gum keeps your mouth busy when a craving shows up. Logging what a pack costs keeps your savings honest."
         case .lozenge: "Lozenges are easy to carry everywhere. Track what they cost so your money saved stays accurate."
-        case .patch: "Patches are part of many plans. Add what a box costs and how many you use, and Clearstreak takes it off your savings."
+        case .patch: "Patches are part of many plans. Add what a box costs and how many you use, and the cost comes off your savings."
         case .eCigarette: "If you use an e-cigarette, track your refills. Your savings will show the real difference."
         }
     }

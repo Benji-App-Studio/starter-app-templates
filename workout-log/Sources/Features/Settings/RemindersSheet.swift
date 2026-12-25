@@ -108,7 +108,7 @@ struct RemindersSheet: View {
             Label("Notifications are off", systemImage: "bell.slash.fill")
                 .font(Theme.Typeface.heading)
                 .foregroundStyle(Theme.ink)
-            Text("Setlog isn't allowed to send notifications. Turn them on in the Settings app, then come back here.")
+            Text("\(AppConfig.name) isn't allowed to send notifications. Turn them on in the Settings app, then come back here.")
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)

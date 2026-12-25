@@ -13,7 +13,7 @@ struct OnboardingPage: View {
         case .chatIntro:
             ChatStep(lines: [ChatLine(speaker: .nimbus, text: "Hi, I'm Nimbus! I'll be with you at **every step**, from today to your very last craving.")], art: .nimbusWave, onContinue: advance)
         case .chatProgram:
-            ChatStep(lines: [ChatLine(speaker: .nimbus, text: "Clearstreak turns your answers into **a plan of your own**: a live counter, goals that fit your habits and a toolbox for every craving.")], art: .nimbusPoint, onContinue: advance)
+            ChatStep(lines: [ChatLine(speaker: .nimbus, text: "\(AppConfig.name) turns your answers into **a plan of your own**: a live counter, goals that fit your habits and a toolbox for every craving.")], art: .nimbusPoint, onContinue: advance)
         case .chatSteps:
             ChatStep(lines: [ChatLine(speaker: .nimbus, text: "We keep it simple: **small steps every day**, and every win counted. You'll see progress from the very first hour.")], art: .nimbusThink, onContinue: advance)
         case .chatDuo:

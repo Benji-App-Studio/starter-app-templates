@@ -13,7 +13,7 @@ enum RollActions {
             } catch PhotoLibrarySaver.Failure.denied {
                 return Notice(
                     title: "Photos access is off",
-                    message: "Allow Grainbox to add photos in Settings › Privacy › Photos."
+                    message: "Allow \(AppConfig.name) to add photos in Settings › Privacy › Photos."
                 )
             } catch {
                 return Notice(title: "Could not save", message: "Photos did not accept the print. Try again.")

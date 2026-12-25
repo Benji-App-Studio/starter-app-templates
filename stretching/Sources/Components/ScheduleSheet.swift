@@ -45,7 +45,7 @@ struct ScheduleSheet: View {
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.ink)
                     .frame(minHeight: Theme.Size.tapTarget)
-                Text(remind ? "Lithe will send a notification at this time." : "It will show under Scheduled classes on Home.")
+                Text(remind ? "\(AppConfig.name) will send a notification at this time." : "It will show under Scheduled classes on Home.")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
             }

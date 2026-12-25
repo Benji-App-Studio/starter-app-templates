@@ -24,7 +24,7 @@ enum Notifications {
         content.title = "Is the \(entry.kind.title.lowercased()) timer still running?"
         content.body = entry.kind.isSleep
             ? "\(owner) sleep timer has been on for 5 hours. Stop it if the sleep is over."
-            : "\(owner) \(entry.kind.title.lowercased()) timer has been on for an hour. Stop or adjust it in Nestling."
+            : "\(owner) \(entry.kind.title.lowercased()) timer has been on for an hour. Stop or adjust it in \(AppConfig.name)."
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: limit, repeats: false)
         center.add(UNNotificationRequest(identifier: timerID(entry), content: content, trigger: trigger))

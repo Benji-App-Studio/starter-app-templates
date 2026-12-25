@@ -17,7 +17,7 @@ struct SettingsSubscriptionGroup: View {
             }
             .accessibilityElement(children: .combine)
             if !model.entitled {
-                SettingsButtonRow(symbol: "sparkles", title: "Get Clearstreak Premium") { router.open(.paywall) }
+                SettingsButtonRow(symbol: "sparkles", title: "Get \(AppConfig.name) Premium") { router.open(.paywall) }
             }
             SettingsButtonRow(
                 symbol: "arrow.clockwise",

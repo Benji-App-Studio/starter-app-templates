@@ -81,7 +81,7 @@ struct PrintDetailView: View {
                 }
             }
         } message: {
-            Text("It is removed from Grainbox. A copy already saved to Photos stays there.")
+            Text("It is removed from \(AppConfig.name). A copy already saved to Photos stays there.")
         }
         .noticeAlert($notice)
     }

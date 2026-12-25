@@ -44,7 +44,7 @@ struct CaloriesStep: View {
         ScrollView {
             VStack(spacing: Theme.Spacing.xl) {
                 header(title: "Track calories burned?",
-                       detail: "Lithe can estimate the calories each class burns. You can change this any time in your profile.")
+                       detail: "\(AppConfig.name) can estimate the calories each class burns. You can change this any time in your profile.")
                 VStack(spacing: Theme.Spacing.sm) {
                     ChoiceRow(title: "Track", detail: "A closer number from your height and weight", symbol: "flame") {
                         asking = false

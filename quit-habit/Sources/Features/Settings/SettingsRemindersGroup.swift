@@ -21,7 +21,7 @@ struct SettingsRemindersGroup: View {
                 }
             }
             if denied {
-                FieldMessage(text: "Notifications are off for Clearstreak. Turn them on in the Settings app.", isProblem: true)
+                FieldMessage(text: "Notifications are off for \(AppConfig.name). Turn them on in the Settings app.", isProblem: true)
                     .padding(.vertical, Theme.Spacing.xs)
             }
         }

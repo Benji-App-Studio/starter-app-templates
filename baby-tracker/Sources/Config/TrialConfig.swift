@@ -4,8 +4,8 @@ import Foundation
 enum TrialConfig {
     static let days = 7
     static let startedTitle = "Your free trial has started"
-    static let startedMessage = "Everything in Nestling is unlocked for the next 7 days. We'll let you know before your free trial ends."
-    static let readOnlyLine = "When your trial ends, Nestling will become read-only."
+    static let startedMessage = "Everything in \(AppConfig.name) is unlocked for the next 7 days. We'll let you know before your free trial ends."
+    static let readOnlyLine = "When your trial ends, \(AppConfig.name) will become read-only."
     static let keepTitle = "Subscribe to keep"
     static let keep = [
         "Track feeding, sleep, diapers, postpartum & more",
