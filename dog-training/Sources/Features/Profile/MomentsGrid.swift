@@ -2,7 +2,8 @@ import PhotosUI
 import SwiftData
 import SwiftUI
 
-/// Moments: a photo album of the dog. The first tile adds one; long press to delete.
+/// Moments: a photo album of the dog. The first tile adds one; a tap opens a moment large, with
+/// Delete. A long press offers Delete too. Both ask first.
 struct MomentsGrid: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \Moment.date, order: .reverse) private var moments: [Moment]
@@ -10,6 +11,10 @@ struct MomentsGrid: View {
     @State private var picks = false
     @State private var picked: PickedPhoto?
     @State private var deleted = 0
+    @State private var viewing: Moment?
+    /// Deleted after the viewer has closed, or from the long-press menu after the prompt.
+    @State private var pendingDelete: Moment?
+    @State private var confirming: Moment?
 
     private let columns = [GridItem(.adaptive(minimum: 104), spacing: Theme.Spacing.xs)]
 
@@ -17,26 +22,37 @@ struct MomentsGrid: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             LazyVGrid(columns: columns, spacing: Theme.Spacing.xs) {
                 Button { picks = true } label: {
-                    VStack(spacing: Theme.Spacing.xs) {
-                        Image(systemName: "plus")
-                            .font(.title2.weight(.semibold))
-                        Text("Add moment")
-                            .font(Theme.Typeface.small.weight(.semibold))
-                    }
-                    .foregroundStyle(Theme.accent)
-                    .frame(maxWidth: .infinity)
-                    .aspectRatio(1, contentMode: .fit)
-                    .background(Theme.accentSoft, in: .rect(cornerRadius: Theme.Radius.small))
+                    // A clear square first, as in `MomentTile`, so this tile is as large as a photo.
+                    // (A square made from the label alone shrinks to the label.)
+                    Color.clear
+                        .aspectRatio(1, contentMode: .fit)
+                        .overlay {
+                            VStack(spacing: Theme.Spacing.xs) {
+                                Image(systemName: "plus")
+                                    .font(.title2.weight(.semibold))
+                                Text("Add moment")
+                                    .font(Theme.Typeface.small.weight(.semibold))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.7)
+                            }
+                            .foregroundStyle(Theme.accent)
+                            .padding(.horizontal, Theme.Spacing.xs)
+                        }
+                        .background(Theme.accentSoft, in: .rect(cornerRadius: Theme.Radius.small))
+                        .contentShape(.rect(cornerRadius: Theme.Radius.small))
                 }
                 .buttonStyle(PressStyle())
                 ForEach(moments) { moment in
-                    MomentTile(moment: moment)
-                        .contextMenu {
-                            Button("Delete", systemImage: "trash", role: .destructive) {
-                                context.delete(moment)
-                                deleted += 1
-                            }
-                        }
+                    Button { viewing = moment } label: {
+                        // The photo fills past the square before the clip, so the tap area is set here.
+                        MomentTile(moment: moment)
+                            .contentShape(.rect(cornerRadius: Theme.Radius.small))
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityHint("Opens the photo")
+                    .contextMenu {
+                        Button("Delete", systemImage: "trash", role: .destructive) { confirming = moment }
+                    }
                 }
             }
             if moments.isEmpty {
@@ -45,6 +61,22 @@ struct MomentsGrid: View {
         }
         .photosPicker(isPresented: $picks, selection: $item, matching: .images)
         .sheet(item: $picked) { photo in MomentComposer(photo: photo.data) }
+        .sheet(item: $viewing, onDismiss: {
+            if let moment = pendingDelete { remove(moment) }
+            pendingDelete = nil
+        }) { moment in
+            MomentViewer(photo: moment.photo, caption: moment.caption, date: moment.date) {
+                pendingDelete = moment
+                viewing = nil
+            }
+        }
+        .confirmationDialog("Delete this moment?", isPresented: Binding(get: { confirming != nil }, set: { if !$0 { confirming = nil } }),
+                            titleVisibility: .visible, presenting: confirming) { moment in
+            Button("Delete", role: .destructive) { remove(moment) }
+            Button("Keep", role: .cancel) {}
+        } message: { _ in
+            Text("The photo leaves the app. It stays in your photo library.")
+        }
         .sensoryFeedback(.impact(weight: .light), trigger: deleted)
         .onChange(of: item) { _, value in
             guard let value else { return }
@@ -53,5 +85,11 @@ struct MomentsGrid: View {
                 item = nil
             }
         }
+    }
+
+    private func remove(_ moment: Moment) {
+        context.delete(moment)
+        try? context.save()
+        deleted += 1
     }
 }
