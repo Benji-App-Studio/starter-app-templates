@@ -13,8 +13,9 @@ The name, colours, copy, characters and all art were made for this template.
 - **No account or community**: one local "What should Juno call you?" step (it names your partner)
   takes the place of a sign-up, and there are no friends, clubs, challenges or leaderboards.
 - **No sync** across devices or the web: history lives in SwiftData on the phone.
-- **No videos or voice recordings**: each move has bundled still art, and spoken cues come from
-  `AVSpeechSynthesizer`, on device.
+- **No filmed videos or voice recordings**: each move has bundled art (a still, and in the player
+  a short silent loop of the partner doing the move), and spoken cues come from
+  `AVSpeechSynthesizer`, on device. Nothing is streamed.
 
 ## Features
 
@@ -115,6 +116,13 @@ Progress · How hearts work · Settings · Limitations settings
 - **Art**: Juno and Remy in 24 poses each (22 moves plus ready and cheer), five badges (calendar,
   hearts, medal, stopwatch, streak flame) and the app icon: art made for this template, stored as
   transparent PNGs. Rings, bars, hearts, the arc, the calendar and confetti are drawn in SwiftUI.
+- **Move loops** (`Sources/Resources/Motion`, `Sources/Components/PartnerMotion.swift`): in the
+  player the partner does the move. Each of the 17 moves with a repeated motion has one silent 4
+  second loop for each partner (`<partner>-<move>.mp4`, 480 x 480, white background, about 80 KB
+  each, 34 files, 2.7 MB in all). The loop plays while the clock runs and stops on pause. The five
+  holds (wall sit, plank, side plank, forearm plank, superman) have no file: the still breathes
+  slowly. A move with no file, and Reduce Motion, show the still. To change a loop, replace the file
+  and keep its name; to add a move, add the two files and run `xcodegen generate`.
 - **Motion** (`Sources/Theme/Motion.swift`): one `.smooth` family with no overshoot. Steps rise and
   fade, digits roll, the ring fills through each phase and the move art crossfades. Reduce Motion
   turns movement into fades and skips the confetti. Haptics: selection on choices, a light tap on
@@ -176,10 +184,11 @@ Sources/
   Services/                    Coach (speech), HealthWriter, Reminders, NotificationPermission
   Purchases/                   PurchaseService, mock, RevenueCat, PurchaseStore
   Theme/                       colours, spacing, type, motion, buttons, alerts
-  Components/                  grouped rows, flow layout, arc and medallion, partner art, hearts,
-                               weekday chips, cards, bars
+  Components/                  grouped rows, flow layout, arc and medallion, partner art and move
+                               loops, hearts, weekday chips, cards, bars
   Features/                    Onboarding, Paywall, Today, Plans, Player, Progress, Settings
-  Resources/                   Assets (Juno and Remy poses, badges, icon), Info.plist
+  Resources/                   Assets (Juno and Remy poses, badges, icon), Motion (move loops),
+                               Info.plist
 scripts/check.sh               type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh             fills in Config/App.xcconfig from the command line
 ```

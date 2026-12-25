@@ -18,6 +18,8 @@ enum Motion {
     static let building: Double = 3.2
     /// How long the confetti falls on the finish screen.
     static let confetti: Double = 2.4
+    /// Seconds for one breath of the partner in a hold, like the plank.
+    static let breath: Double = 3.6
     /// How far new content rises while it fades in.
     static let rise: CGFloat = 12
 

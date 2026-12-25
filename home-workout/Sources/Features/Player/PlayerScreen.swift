@@ -156,6 +156,12 @@ struct PlayerScreen: View {
         }
     }
 
+    /// The partner moves while the clock runs: the count-in, the move, and the rest that shows
+    /// the next move. On pause, and while the player waits for you, the partner stays still.
+    private var clockRuns: Bool {
+        player.status == .running || player.status == .countingIn
+    }
+
     private func disc(_ phase: WorkoutPhase, isWork: Bool) -> some View {
         ZStack {
             Circle().stroke(.white.opacity(0.25), lineWidth: 10)
@@ -167,8 +173,10 @@ struct PlayerScreen: View {
             Circle()
                 .fill(.white)
                 .padding(16)
-            PartnerArt(partner: player.launch.partner, pose: phase.move.exercise.rawValue, stage: false)
+            PartnerMotion(partner: player.launch.partner, pose: phase.move.exercise.rawValue, isPlaying: clockRuns)
                 .padding(48)
+                // A clip is a white square: cut it to the white disc so no corner shows on the ring.
+                .clipShape(Circle().inset(by: 16))
                 .opacity(isWork ? 1 : 0.6)
                 .id(phase.move.exercise)
                 .transition(Motion.stepTransition(reduceMotion: reduceMotion))
@@ -311,7 +319,8 @@ struct PlayerScreen: View {
             .frame(width: 52, height: 52)
             .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.control))
             VStack(alignment: .leading, spacing: 2) {
-                Text(next == nil ? "Last move" : "Next up")
+                // During a rest the heading already names the coming move, so this one is the move after it.
+                Text(next == nil ? "Last move" : phase.kind == .work ? "Next up" : "After that")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
                 Text(next?.exercise.title ?? "Finish strong")
