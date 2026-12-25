@@ -15,6 +15,7 @@ struct HealthCheckEditor: View {
     @State private var note = ""
     @State private var loaded = false
     @State private var changes = 0
+    @FocusState private var writesNote: Bool
 
     private var existing: HealthCheck? {
         checks.first { Calendar.current.isDate($0.day, inSameDayAs: day) }
@@ -43,11 +44,24 @@ struct HealthCheckEditor: View {
                 }
             }
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Text("Note").font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
+                HStack {
+                    Text("Note").font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
+                    Spacer()
+                    // Return makes a new line in the note, so the keyboard needs its own way out.
+                    // Here and not on the keyboard, where a floating button covers the field.
+                    if writesNote {
+                        Button("Done") { writesNote = false }
+                            .font(Theme.Typeface.headline)
+                            .foregroundStyle(Theme.accent)
+                            .transition(.opacity)
+                    }
+                }
+                .animation(Motion.quick, value: writesNote)
                 TextField("Anything unusual today?", text: $note, axis: .vertical)
                     .lineLimit(2...5)
                     .padding(Theme.Spacing.md)
                     .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.row))
+                    .focused($writesNote)
                     .onChange(of: note) { save() }
             }
             Label(HealthConfig.disclaimer, systemImage: "info.circle")

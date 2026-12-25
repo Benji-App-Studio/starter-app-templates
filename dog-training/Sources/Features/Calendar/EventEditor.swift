@@ -31,7 +31,8 @@ struct EventEditor: View {
         _date = State(initialValue: start)
         _isRegular = State(initialValue: kind.defaultRepeat != .none)
         _repeats = State(initialValue: kind.defaultRepeat == .none ? .weekly : kind.defaultRepeat)
-        _notify = State(initialValue: 60)
+        // An hour before, unless that moment is already past: then at the time itself.
+        _notify = State(initialValue: start.addingTimeInterval(-3600) > .now ? 60 : 0)
         _note = State(initialValue: "")
     }
 
@@ -102,6 +103,13 @@ struct EventEditor: View {
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.danger)
                             .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                            // On the button, so the prompt opens next to it.
+                            .confirmationDialog("Delete this event?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                                Button("Delete", role: .destructive, action: delete)
+                                Button("Keep", role: .cancel) {}
+                            } message: {
+                                Text("Its reminders stop too.")
+                            }
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
@@ -116,11 +124,6 @@ struct EventEditor: View {
         .animation(Motion.quick, value: isRegular)
         .sensoryFeedback(.selection, trigger: repeats)
         .sensoryFeedback(.selection, trigger: notify)
-        .confirmationDialog("Delete this event?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-            Button("Delete", role: .destructive, action: delete)
-        } message: {
-            Text("Its reminders stop too.")
-        }
     }
 
     private func notifyTitle(_ minutes: Int?) -> String {

@@ -35,6 +35,7 @@ struct CalendarView: View {
                 .animation(Motion.quick, value: day)
             }
             .scrollIndicators(.hidden)
+            .scrollDismissesKeyboard(.interactively)
             .boneBackground(.top)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if tab == .events {
