@@ -102,8 +102,8 @@ enum Theme {
         static let bubble: CGFloat = 250
         static let pill: CGFloat = 44
         static let pillIcon: CGFloat = 28
-        /// The number and + inside a pill, so 0 and 1,250 make the same pill.
-        static let pillWidth: CGFloat = 84
+        /// The least room for the number inside a pill, so 0 and 99 make the same pill.
+        static let pillAmount: CGFloat = 32
         static let barIcon: CGFloat = 64
         static let stackIcon: CGFloat = 52
         static let focusBoard: CGFloat = 172

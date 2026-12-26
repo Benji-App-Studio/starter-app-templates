@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// A cream pill with the balance and a + that opens the shop or the paywall, the treat icon
-/// tucked over its left end.
+/// A cream pill with the treat icon, the balance and a + that opens the shop or the paywall.
+/// The icon sits inside the pill, at its left end.
 struct CurrencyPill: View {
     let currency: Currency
     let amount: Int
@@ -9,6 +9,11 @@ struct CurrencyPill: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.xs) {
+            Image(decorative: currency.icon)
+                .resizable()
+                .scaledToFit()
+                .frame(width: Theme.Size.pillIcon, height: Theme.Size.pillIcon)
+                .accessibilityHidden(true)
             Text(amount, format: .number)
                 .font(Theme.Typeface.pill)
                 .monospacedDigit()
@@ -16,6 +21,7 @@ struct CurrencyPill: View {
                 .contentTransition(.numericText(value: Double(amount)))
                 .lineLimit(1)
                 .minimumScaleFactor(Theme.Typeface.fit)
+                .frame(minWidth: Theme.Size.pillAmount)
             Button(action: onPlus) {
                 Image(systemName: "plus")
                     .font(.system(size: 13, weight: .black))
@@ -29,22 +35,10 @@ struct CurrencyPill: View {
             .buttonStyle(PressStyle())
             .accessibilityLabel(currency == .cookies ? "Get more cookies" : "Get pies with Pro")
         }
-        .frame(minWidth: Theme.Size.pillWidth, alignment: .trailing)
-        .padding(.leading, Theme.Size.pillIcon * 0.75)
+        .padding(.leading, Theme.Spacing.sm)
         .frame(height: Theme.Size.pill)
         .background(Capsule().fill(Theme.cream))
         .overlay(Capsule().strokeBorder(Theme.ink, lineWidth: Theme.Stroke.thin))
-        // The treat sits on the pill's left end, bigger than the pill, like a sticker.
-        .overlay(alignment: .leading) {
-            Image(decorative: currency.icon)
-                .resizable()
-                .scaledToFit()
-                .frame(width: Theme.Size.pillIcon * 1.35, height: Theme.Size.pillIcon * 1.35)
-                .rotationEffect(.degrees(-10))
-                .offset(x: -Theme.Size.pillIcon * 0.45)
-                .accessibilityHidden(true)
-        }
-        .padding(.leading, Theme.Size.pillIcon * 0.45)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("\(amount) \(currency.name.lowercased())")
         .animation(Motion.quick, value: amount)
