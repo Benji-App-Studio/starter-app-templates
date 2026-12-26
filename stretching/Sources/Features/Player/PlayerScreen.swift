@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The dark player: overall progress and time left, Noa breathing in the pose, its name and cue,
+/// The dark player: overall progress and time left, Noa moving in the pose, its name and cue,
 /// the hold countdown, and the controls (previous, back 15, play or pause, ahead 15, next).
 struct PlayerScreen: View {
     let player: ClassPlayer
@@ -67,15 +67,14 @@ struct PlayerScreen: View {
                         // running while each new pose fades in inside it.
                         ZStack {
                             // The second side shows the figure mirrored, so it matches what you do.
-                            Image(segment.pose.art)
-                                .resizable()
-                                .scaledToFit()
+                            PoseMotion(art: segment.pose.art, isPlaying: !player.isPaused)
                                 .scaleEffect(x: segment.side == 2 ? -1 : 1, y: 1)
                                 .id("\(segment.pose.id)-\(segment.side ?? 0)")
                                 .transition(.opacity)
                         }
                         .padding(Theme.Spacing.lg)
-                        .scaleEffect(breathing ? Motion.breathScale : 1)
+                        // A pose with a clip moves by itself. Only a still drawing breathes.
+                        .scaleEffect(breathing && !hasClip(segment.pose.art) ? Motion.breathScale : 1)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .background(Theme.Player.stage, in: .rect(cornerRadius: Theme.Radius.card))
                         .accessibilityElement(children: .ignore)
@@ -205,8 +204,13 @@ struct PlayerScreen: View {
         .accessibilityLabel(label)
     }
 
-    /// Noa's drawing grows a little on each in-breath while the class runs. Paused or with Reduce
-    /// Motion on, she holds still.
+    /// True when the pose plays a clip, which is not the case with Reduce Motion on.
+    private func hasClip(_ art: String) -> Bool {
+        !reduceMotion && PoseClips.url(art: art) != nil
+    }
+
+    /// A pose with no clip: Noa's drawing grows a little on each in-breath while the class runs.
+    /// Paused or with Reduce Motion on, she holds still.
     private func startBreathing() {
         let shouldBreathe = !reduceMotion && !player.isPaused
         if shouldBreathe {

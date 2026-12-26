@@ -2,16 +2,17 @@
 
 A native SwiftUI stretching app. Noa, a drawn coach, hosts a 15-step chat that picks your starting
 level and a program. A soft paywall comes next, with a free trial and a trial timeline. Then come five
-tabs: Home, Classes, Programs, Activity and Search. Classes play full screen: Noa holds each pose,
-breathing slowly, while a timer counts each hold, she reads the cues aloud, and haptics mark each
+tabs: Home, Classes, Programs, Activity and Search. Classes play full screen: Noa does each stretch
+in a short loop, while a timer counts each hold, she reads the cues aloud, and haptics mark each
 change. Progress photos and milestones stay on the phone. Finished classes can be saved to Apple
 Health. Everything is stored in SwiftData; there is no account. iOS 26, Swift 6, SwiftUI only.
 
 ### Everything runs on the phone (no API, no server, no account)
 
 - **No log in or account**: your name and answers live on the phone; Profile edits them.
-- **No streamed video**: classes use bundled drawings of Noa in each pose, a slow breathing loop, an
-  on-screen timer and spoken cues from `AVSpeechSynthesizer`. There are no downloads and no casting.
+- **No streamed video**: classes use bundled drawings of Noa and one short silent loop for each
+  pose, an on-screen timer and spoken cues from `AVSpeechSynthesizer`. There are no downloads and no
+  casting.
 - **No music**.
 - **No friends or community challenges**: the month-long challenge is a local program, 30 Days of
   Splits, tracked on this phone only.
@@ -51,7 +52,7 @@ Health. Everything is stored in SwiftData; there is no account. iOS 26, Swift 6,
 - **Class page**: Noa in the main pose, minutes, points and difficulty at your level, props with
   stand-ins, the summary, every pose with its hold, and Start training. "Please read" tips come first
   until you tick "Don't show this again". A card offers Apple Health until it is on.
-- **Player** (full screen, dark): an 8-second get-ready, then each pose with Noa breathing, the name
+- **Player** (full screen, dark): an 8-second get-ready, then each pose with Noa moving in it, the name
   and cue, and a countdown ring. A sided pose splits into two halves, with a "switch sides" cue between them. Controls:
   previous, back 15 s, play or pause, ahead 15 s, next. The top bar shows class progress and time
   left. The X offers End and save (when a pose is done), End without saving, or Keep going. The
@@ -115,11 +116,21 @@ Search · Profile · Activities · Settings
 - **Surfaces**: white 22 pt cards, chat bubbles, plum-outlined answer pills that fill when picked, art
   on a soft plum stage, one pinned plum button per screen.
 - **Art**: Noa (a flat-vector woman with a dark low bun, a plum top and oat leggings) in 25 poses
-  and moods, plus the avatar crop and the app icon: 27 images made for this template. Rings, bars,
-  bolts, day circles and confetti are drawn in SwiftUI.
+  and moods, plus the avatar crop and the app icon: 27 images made for this template. Each drawing
+  has a transparent background, also inside a gap that the figure closes in (between an arm and
+  the waist), because the player shows it on a dark stage. Rings, bars, bolts, day circles and
+  confetti are drawn in SwiftUI.
+- **Pose loops** (`Sources/Resources/Motion`, `Sources/Components/PoseMotion.swift`): in the player
+  Noa does the stretch. Each of the 23 poses has one silent 4-second loop (`<drawing name>.mp4`,
+  720 x 720, about 55 KB each, 1.2 MB in all): she eases a little deeper into the pose and comes
+  back. The loop plays while the clock runs and stops on pause. Side two of a sided pose shows the
+  same loop mirrored. The background of every clip is the stage colour of the player
+  (`Theme.Player.stage`), so no edge shows: change the two together. A pose with no file, and
+  Reduce Motion, show the drawing. To change a loop, replace the file and keep its name; to add a
+  pose, add its file and run `xcodegen generate`.
 - **Motion** (`Sources/Theme/Motion.swift`): one `.smooth` family with no overshoot. Chat lines
-  type, then rise; pills fill; digits roll; the hold ring fills; Noa breathes. Reduce Motion turns
-  movement into fades, stills the typing dots and the breathing, and skips the confetti.
+  type, then rise; pills fill; digits roll; the hold ring fills; Noa moves in each pose. Reduce
+  Motion turns movement into fades, stills the typing dots and Noa, and skips the confetti.
 - **Haptics**: a selection tick on choices, a light tap in the last three seconds of a hold, a
   medium tap on each new pose, a heavier one on switching sides, and success on finishing, joining
   and Pro.
@@ -184,10 +195,11 @@ Sources/
   Services/                    Coach (speech), HealthWriter, Reminders, NotificationPermission
   Purchases/                   PurchaseService, mock, RevenueCat, PurchaseStore
   Theme/                       colours, spacing, type, motion, buttons, alerts
-  Components/                  class cards and rows, heart, schedule, toast, avatars, bars, bolts
+  Components/                  class cards and rows, pose loops, heart, schedule, toast, avatars, bars,
+                               bolts
   Features/                    Onboarding, Paywall, Setup, Home, Classes, Programs, Player,
                                Activity, Search, Profile, Settings
-  Resources/                   Assets (Noa's poses, icon), Info.plist
+  Resources/                   Assets (Noa's poses, icon), Motion (pose loops), Info.plist
 scripts/check.sh               type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh             fills in Config/App.xcconfig from the command line
 ```

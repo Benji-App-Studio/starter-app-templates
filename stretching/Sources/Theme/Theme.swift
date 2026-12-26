@@ -29,7 +29,9 @@ enum Theme {
     /// The class player is always dark, like a dimmed studio, whatever the app appearance.
     enum Player {
         static let background = Color(light: 0x1B1220, dark: 0x120B16)
-        static let stage = Color(light: 0x2B1E33, dark: 0x22182A)
+        /// The pose clips have this colour as their background (the player always uses the dark
+        /// value), so a clip sits on the stage with no visible edge. Change both together.
+        static let stage = Color(light: 0x2B1E33, dark: 0x23182B)
         static let ink = Color(light: 0xF6EFF8, dark: 0xF6EFF8)
         static let secondary = Color(light: 0xC3B4CB, dark: 0xC3B4CB)
         static let control = Color(light: 0x3A2B44, dark: 0x34263D)
