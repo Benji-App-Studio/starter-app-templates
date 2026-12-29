@@ -73,19 +73,10 @@ struct EditPetCard: View {
     }
 
     private func arrow(_ symbol: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            // A coral arrowhead with a plum outline: the filled symbol under its outline.
-            ZStack {
-                Image(systemName: "\(symbol).fill").foregroundStyle(Theme.coral)
-                Image(systemName: symbol).foregroundStyle(Theme.ink)
-            }
-            .font(.system(size: 34, weight: .bold))
-            .frame(width: Theme.Size.hit, height: Theme.Size.hit)
-            .accessibilityHidden(true)
-        }
-        .buttonStyle(PressStyle())
-        .disabled(!enabled)
-        .opacity(enabled ? 1 : 0)
-        .accessibilityLabel(label)
+        Button(action: action) { InkArrow(symbol: symbol, size: 34) }
+            .buttonStyle(PressStyle())
+            .disabled(!enabled)
+            .opacity(enabled ? 1 : 0)
+            .accessibilityLabel(label)
     }
 }

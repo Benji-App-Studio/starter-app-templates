@@ -27,6 +27,8 @@ struct InkButtonStyle: ButtonStyle {
     var minWidth: CGFloat = Theme.Size.compactButton
     /// Pair buttons share a row: smaller type that may wrap to two lines inside an equal width.
     var paired = false
+    /// Told when the button goes down (true) and comes up (false), for a button that is held.
+    var onPress: ((Bool) -> Void)?
 
     /// Wider than this, a compact label wraps to a second line instead of stretching.
     static let compactMax: CGFloat = 260
@@ -58,6 +60,7 @@ struct InkButtonStyle: ButtonStyle {
             .opacity(isEnabled ? (pressed && reduceMotion ? Theme.Press.opacity : 1) : Theme.Opacity.disabled)
             .contentShape(shape)
             .animation(Motion.quick, value: pressed)
+            .onChange(of: pressed) { _, isDown in onPress?(isDown) }
     }
 }
 
@@ -70,6 +73,11 @@ extension ButtonStyle where Self == InkButtonStyle {
     /// always fits the sheet, and a long label wraps rather than pushing out.
     static func pair(_ kind: InkButtonStyle.Kind = .cream) -> InkButtonStyle {
         InkButtonStyle(kind: kind, height: Theme.Size.smallButton, fullWidth: true, paired: true)
+    }
+
+    /// An answer button that is held instead of tapped.
+    static func hold(_ onPress: @escaping (Bool) -> Void) -> InkButtonStyle {
+        InkButtonStyle(kind: .honey, fullWidth: false, onPress: onPress)
     }
 
     /// The answer button: centred, sized to its words, at least `minWidth` wide.

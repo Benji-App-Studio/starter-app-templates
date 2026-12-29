@@ -1,7 +1,8 @@
 import Foundation
 
-/// The opening story, beat by beat. No quiz: the pet introduces itself, asks for a name and
-/// explains the deal. Rewrite the lines for your own character; keep each one short.
+/// The opening story, step by step. No quiz: the pet introduces itself, asks for a name, explains
+/// the deal and bakes a first batch with you. Rewrite the lines for your own character; keep each
+/// one short.
 enum StoryConfig {
     static let defaultName = "PIP"
     static let nameLimit = 12
@@ -11,32 +12,23 @@ enum StoryConfig {
     static let nameLabel = "NAME:"
 
     static let beats: [StoryBeat] = [
-        StoryBeat(id: 1, pose: .wave, lines: [], button: "HI THERE!"),
+        StoryBeat(id: 1, pose: .wave, line: "OH! YOU SPOTTED ME", button: "HI THERE!"),
         StoryBeat(
-            id: 2, pose: .think,
-            lines: ["OH! YOU SPOTTED ME", "HMM... WHAT'S MY NAME?"],
-            note: "(YOU CAN RENAME ME ANY TIME. I'M STILL WORKING OUT WHO I WANT TO BE...)",
-            asksName: true, button: "YOUR NAME IS..."
+            id: 2, pose: .think, asks: .name,
+            line: "HMM... WHAT'S MY NAME?",
+            note: "(YOU CAN RENAME ME ANY TIME)",
+            button: "YOUR NAME IS..."
         ),
-        StoryBeat(id: 3, pose: .happy, lines: ["{NAME}?... I LOVE IT!"], button: "WHERE DID YOU COME FROM?"),
-        StoryBeat(id: 4, pose: .star, lines: ["A SHOOTING STAR CRUMBLED RIGHT OVER YOUR TOAST ONE MORNING"], button: "A STAR?"),
-        StoryBeat(id: 5, pose: .cookie, lines: ["ONE WARM CRUMB ROLLED INTO YOUR PHONE. NOW THIS IS MY BAKERY"], button: "NEXT"),
-        StoryBeat(id: 6, pose: .phone, lines: ["TRUTH IS, A PHONE IS A VERY NOISY PLACE TO LIVE"], button: "TOO NOISY FOR WHAT?"),
-        StoryBeat(id: 7, pose: .baking, lines: ["BAKING!", "MY COOKIES ARE FAMOUS IN HERE."], button: "NEXT"),
-        StoryBeat(id: 8, pose: .sad, lines: ["BUT EVERY TIME YOU PICK UP YOUR PHONE, I LOOK UP AND FORGET THE OVEN."], button: "NEXT"),
-        StoryBeat(id: 9, pose: .burnt, lines: ["AND THE WHOLE BATCH... BURNS"], button: "I'LL HELP YOU!"),
-        StoryBeat(
-            id: 10, pose: .happy,
-            lines: ["YOU'LL HELP? HOORAY!", "WHEN YOU PUT YOUR PHONE DOWN TO FOCUS, I CAN WATCH MY OVEN"],
-            button: "NEXT"
-        ),
-        StoryBeat(id: 11, pose: .cookie, art: .treats, lines: ["THE LONGER YOU FOCUS, THE MORE I CAN BAKE!"], button: "NEXT"),
-        StoryBeat(id: 12, pose: .idle, art: .room, lines: ["WE CAN SWAP WHAT I BAKE FOR THINGS TO FURNISH MY ROOM!"], button: "NEXT"),
-        StoryBeat(
-            id: 13, pose: .mug, art: .room,
-            lines: ["WITH \(AppConfig.name.uppercased()) PRO I CAN BAKE PIES TOO.", "PIES BUY THE FANCIEST FURNITURE!"],
-            button: "NEXT"
-        ),
-        StoryBeat(id: 14, pose: .wave, art: .room, lines: ["SHALL WE GET STARTED, YOU AND ME?"], button: "LET'S FOCUS!"),
+        StoryBeat(id: 3, pose: .star, line: "{NAME}? I LOVE IT! I FELL OFF A SHOOTING STAR, RIGHT INTO YOUR PHONE", button: "A STAR?"),
+        StoryBeat(id: 4, pose: .baking, line: "YES! AND NOW IT'S MY BAKERY. MY COOKIES ARE FAMOUS IN HERE", button: "THEY SMELL GREAT!"),
+        StoryBeat(id: 5, pose: .sad, line: "BUT EVERY TIME YOU PICK UP YOUR PHONE, I LOOK UP AND FORGET THE OVEN...", button: "OH NO!"),
+        StoryBeat(id: 6, pose: .burnt, line: "AND THE WHOLE BATCH BURNS", button: "I'LL HELP YOU!", sound: .burnt),
+        StoryBeat(id: 7, pose: .idle, asks: .bake, line: "HOORAY! STAY WITH ME WHILE I BAKE. SHALL WE TRY ONE?", button: "HOLD TO BAKE"),
+        StoryBeat(id: 8, pose: .cookie, line: "OUR FIRST COOKIE! THE LONGER YOU FOCUS, THE MORE I CAN BAKE", button: "WHAT ARE THEY FOR?", sound: .done),
+        StoryBeat(id: 9, pose: .happy, showsRoom: true, line: "COOKIES BUY THINGS FOR MY ROOM! SHALL WE GET STARTED, YOU AND ME?", button: "LET'S FOCUS!"),
     ]
+
+    /// The pet's words while the first batch is in the oven, and after letting go too early.
+    static let bakingLine = "SHHH... IT'S IN THE OVEN"
+    static let letGoLine = "SO CLOSE! HOLD ON A LITTLE LONGER"
 }

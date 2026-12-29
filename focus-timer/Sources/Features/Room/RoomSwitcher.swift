@@ -27,18 +27,10 @@ struct RoomSwitcher: View {
     @ViewBuilder
     private func arrow(_ symbol: String, to target: RoomPlace?) -> some View {
         if let target {
-            Button { onMove(target) } label: {
-                ZStack {
-                    Image(systemName: "\(symbol).fill").foregroundStyle(Theme.coral)
-                    Image(systemName: symbol).foregroundStyle(Theme.ink)
-                }
-                .font(.system(size: 24, weight: .bold))
-                .frame(width: Theme.Size.hit, height: Theme.Size.hit)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(PressStyle())
-            .accessibilityLabel("Go to the \(target.name.lowercased())")
-            .transition(.opacity)
+            Button { onMove(target) } label: { InkArrow(symbol: symbol) }
+                .buttonStyle(PressStyle())
+                .accessibilityLabel("Go to the \(target.name.lowercased())")
+                .transition(.opacity)
         } else {
             Color.clear.frame(width: Theme.Size.hit, height: Theme.Size.hit)
         }

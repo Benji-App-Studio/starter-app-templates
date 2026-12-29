@@ -92,6 +92,8 @@ enum Theme {
         static let locked = 0.55
         /// The oven's warmth behind the pet.
         static let warmth = 0.5
+        /// The story's cloud while the first batch bakes at night.
+        static let nightCloud = 0.25
     }
 
     enum Press {
@@ -124,12 +126,14 @@ enum Theme {
         static let cardMaxWidth: CGFloat = 380
         static let pose: CGFloat = 200
         static let storyPose: CGFloat = 230
+        static let storyPoseTyping: CGFloat = 100
+        static let storyPoseBigText: CGFloat = 150
         /// A story line wraps at this width, so each sentence breaks into short spoken phrases.
         static let storyLine: CGFloat = 310
-        /// The slot above the pet that holds the naming beat's heading, kept empty elsewhere.
-        static let storyHeading: CGFloat = 64
-        /// The two treats floating over the pet on the "the longer you focus" beat.
-        static let storyTreat: CGFloat = 84
+        /// The height kept for a step's words: three lines.
+        static let storyWords: CGFloat = 92
+        /// The line at the top of the story that shows how far it is.
+        static let storyLineHeight: CGFloat = 12
         /// How far the story's answer button sits above the home indicator.
         static let storyButtonLift: CGFloat = 56
         static let roomPet: CGFloat = 0.27

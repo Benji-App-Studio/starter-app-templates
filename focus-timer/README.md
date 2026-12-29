@@ -10,9 +10,10 @@ The character, art, copy and palette were made for this template.
 
 ## Features
 
-- **The story.** Fourteen beats, no quiz. Pip waves, asks for a name, explains where it came from,
-  why your phone is a noisy place to bake, and the deal: you focus, it bakes, the bakes buy furniture.
-  The notification prompt shows once over the welcome.
+- **The story.** Nine steps, no quiz. Pip waves, asks for a name, tells where it came from and why
+  batches burn, then bakes one with you: hold the button, night falls, the oven glows and the first
+  cookie comes out. Pip moves on every step, its words type on, small sounds mark the steps, and a line
+  at the top shows how far you are, with a way back. The notification prompt shows once over the welcome.
 - **A welcome gift.** The first room opens with 60 cookies and the decorate tray, so the first piece
   of furniture is in place within a minute.
 - **The room.** One screen: an isometric room under a peach and lilac sky with drifting clouds, the
@@ -68,9 +69,9 @@ WidgetKit, AVFoundation, RevenueCat (Swift Package). No other dependencies.
 - **Surfaces.** Cream cards with a 3 pt plum outline sitting on a solid 6 pt plum edge, no blur.
   Buttons are printed slabs that push down onto their edge when pressed.
 - **Motion** (`Sources/Theme/Motion.swift`). Zero-bounce springs and `.smooth`, 0.28 to 0.5 s. Cards
-  drop in 28 pt and fade, story beats rise 10 pt, Pip's line types on. Pip moves in short loops
-  (`Sources/Resources/Motion/`: every look when idle, baking and sleepy; Sourdough also when happy, sad
-  and burnt), the clouds drift and the oven glow breathes. Under Reduce Motion nothing loops, nothing
+  drop in 28 pt and fade, story steps rise 10 pt, Pip's words type on. Pip moves in short loops
+  (`Sources/Resources/Motion/`: every look when idle, baking and sleepy; Sourdough also when happy, sad,
+  burnt, waving, thinking, on its star and with a cookie), the clouds drift and the oven glow breathes. Under Reduce Motion nothing loops, nothing
   types, and cards only fade.
 - **Art.** 78 images made for this template from one character sheet: Pip in 13 poses, four more looks
   in 6 poses each, two rooms, 27 furniture pieces, 6 icons, the toaster, the board, a cloud and the
@@ -131,7 +132,7 @@ Sources/
   Theme/                        Theme, Motion, InkButtonStyle, InkToggleStyle, PressStyle, Notice
   Data/FocusSession.swift       the SwiftData model: one finished session and what it baked
   Features/
-    Story/                      StoryView, welcome, beat, art, sample room, name field
+    Story/                      StoryView, welcome, step, art, first bake, back and progress, sample room, name field
     Room/                       RoomView, RoomArt (furniture by slot), room switcher, top bar, home bar,
                                 slot marker, treat flight, gift card, break prompt, dimming
     Focus/                      TimerDevice, setup panel, FocusBoardButton, countdown, bake progress,
@@ -146,7 +147,8 @@ Sources/
     Shop/                       ShopView, Pro banner, tiles, wallpaper, purchase and not-enough cards
     Paywall/                    PaywallCard, plan tile, benefit row, upsell and Pro-needed cards
     Settings/                   SettingsCard, section, switch, link, credits, SampleData
-    Shared/                     CardShell, close button, pills, speech bubble, sky, stars, pet and its loops, toast
+    Shared/                     CardShell, close button, pills, speech bubble, typed words, cookie bar, sky, stars,
+                                pet and its loops, toast
   Resources/                    Assets (art, icon, accent, launch colour), Motion (Pip's loops), Sounds,
                                 Fonts (Grandstander + OFL), Info.plist
 scripts/check.sh                type-check the app and the widget for iOS, no simulator
@@ -157,7 +159,8 @@ scripts/rebrand.sh              fills in Config/App.xcconfig from the command li
 
 - `./scripts/check.sh` passes with 0 warnings. `xcodebuild` for the simulator builds clean.
 - Walked through on an iOS 26 simulator with the mock purchases:
-  - First launch: the story with every beat, the gift, trying on and buying the first piece.
+  - First launch: the story with every step, going back, naming with the keyboard up, letting go of the
+    first bake too early, the gift, trying on and buying the first piece.
   - The timer: the one-tap lengths, tags, CANCEL (n), PAUSE and CARRY ON, STOP BAKING and the burnt card,
     KEEP BAKING past the end, COLLECT, the break and its end.
   - A session survives quitting the app, with its background sound.

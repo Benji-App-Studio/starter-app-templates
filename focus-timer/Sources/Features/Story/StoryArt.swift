@@ -1,47 +1,35 @@
 import SwiftUI
 
-/// What sits in the middle of a beat: the pet on its cloud, with treats or a room behind.
+/// What sits in the middle of a step: the pet on its cloud, or small in a furnished room. The oven
+/// glows behind it on the baking step.
 struct StoryArt: View {
-    let art: StoryBeat.Art
     let pose: Pose
     let skin: Skin
+    /// The pet's size on its cloud; the rest follows it.
+    var size: CGFloat = Theme.Size.storyPose
+    var showsRoom = false
+    var ovenIsOn = false
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            switch art {
-            case .pet:
-                cloud
-            case .treats:
-                cloud
-                // The treats float above the pet's ears, in the heading slot this beat leaves
-                // empty, so nothing overlaps the pet and the pet keeps its height.
-                HStack(spacing: Theme.Size.storyPose * 0.45) {
-                    treat(Currency.cookies.icon).rotationEffect(.degrees(-8))
-                    treat(Currency.pies.icon).rotationEffect(.degrees(8))
-                }
-                .frame(maxHeight: .infinity, alignment: .top)
-                .offset(y: -Theme.Size.storyHeading)
-            case .room:
+            if showsRoom {
                 StoryRoom()
+            } else {
+                Image(decorative: "ui-cloud")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: size * 1.15)
+                    .opacity(ovenIsOn ? Theme.Opacity.nightCloud : 1)
             }
-            PetView(skin: skin, pose: pose, size: art == .room ? Theme.Size.storyPose * 0.5 : Theme.Size.storyPose)
-                .padding(.bottom, art == .room ? Theme.Size.storyPose * 0.32 : Theme.Spacing.lg)
+            PetView(skin: skin, pose: pose, size: petSize)
+                .background {
+                    if ovenIsOn { OvenGlow(isOn: true, pet: petSize).transition(.opacity) }
+                }
+                .padding(.bottom, showsRoom ? size * 0.32 : size * 0.09)
         }
-        .frame(height: art == .room ? Theme.Size.storyPose * 1.5 : Theme.Size.storyPose * 1.35)
+        .frame(height: size * (showsRoom ? 1.5 : 1.35))
         .accessibilityHidden(true)
     }
 
-    private var cloud: some View {
-        Image(decorative: "ui-cloud")
-            .resizable()
-            .scaledToFit()
-            .frame(width: Theme.Size.storyPose * 1.15)
-    }
-
-    private func treat(_ name: String) -> some View {
-        Image(decorative: name)
-            .resizable()
-            .scaledToFit()
-            .frame(width: Theme.Size.storyTreat, height: Theme.Size.storyTreat)
-    }
+    private var petSize: CGFloat { showsRoom ? size * 0.5 : size }
 }

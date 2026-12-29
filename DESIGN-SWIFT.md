@@ -45,6 +45,19 @@ another element or an edge; containers 16–20 pt inside; tap targets ≥ 44 pt;
 Dynamic Type up to accessibility sizes without overlap. VoiceOver labels on every icon-only control and
 on custom drawings (`accessibilityElement` + label + value).
 
+**What gives way.** Words, fields and buttons always fit; art makes room for them.
+- Keyboard up: the art shrinks, small asides step out, the button drops its bottom lift, and the field
+  and the button both stay in view. Never let the keyboard cut a character's head or a field in half.
+- Largest text: the art shrinks before any word is cut. Text that would break words apart gets an upper
+  limit (`dynamicTypeSize(...)`), set again on every full-screen cover.
+- Small phone (375 × 667): every bar and button is on screen without scrolling. Size a scene from the
+  space it gets, never from a fixed height.
+- Top bars start below the safe area, clear of the Dynamic Island. Only backgrounds ignore it.
+- A light or a loop that reaches past its box needs room: no hard edge where a scroll view clips it.
+- Steps with different amounts of text keep the art at one height: reserve the text's lines.
+- Changing words never fade through each other: the old ones go first.
+- Anything held or dragged has a second way (a tap for assistive use, or it finishes by itself).
+
 **Unslop.** One bright element per screen (the hero) carries the color and craft; chrome stays quiet
 (tinted neutrals, one accent used rarely). No gradient washes, glows, coloured shadows, glass for its own
 sake, emoji, uppercase tracked labels, middle-dot meta strings, exclamation marks, "Unlock", "Supercharge".
@@ -198,7 +211,7 @@ Each row describes one template as it ships.
 - **Surfaces**: cream cards with a 3 pt plum outline on a solid 6 pt plum edge; buttons are printed slabs that press down onto their edge.
 - **Navigation**: one room screen (Pip, the timer, the furniture); a swipe turns to the garden terrace. Shop and Bakery Book are full screens; settings, sounds, tags and the Pro paywall are cards over the room; Decorate is a bottom tray.
 - **Signature**: a focus session bakes cookies that buy furniture, looks and a second room. While it runs the sky turns to night, the oven glows and a cookie rolls along the progress bar. Collected cookies fly into the wallet.
-- **Onboarding**: a 14-beat story; Pip's line types on; then a gift of 60 cookies to place the first piece.
+- **Onboarding**: a 9-step story with a honey progress line and a way back; Pip moves on every step and its words type on; step 7 is a real first bake (hold the button, night falls, the oven glows); then a gift of 60 cookies to place the first piece.
 - **Tempo**: zero-bounce springs and `.smooth`, 0.28–0.5 s; cards drop 28 pt and fade; Pip moves in short loops, clouds drift, the oven glow breathes; Reduce Motion = no loops, no typing, fades only.
 
 

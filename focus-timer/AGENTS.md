@@ -77,6 +77,11 @@ Do not boot simulators from scripts. The owner runs the app.
   pushes the bars off a small phone: size it from the space it gets, as the baking pet does. Their
   text stops growing at `Theme.Typeface.sceneLimit`; the rest of the app stops at
   `Theme.Typeface.limit`, which each full-screen cover sets again.
+- **What gives way:** words, fields and buttons always fit; the pet makes room for them. In the story it
+  shrinks while the keyboard is up (`storyPoseTyping`) and at the largest text (`storyPoseBigText`), and
+  the answer button drops its lift while typing.
+- **Holding a button:** always give another way. The first bake finishes by itself after one early
+  release, and an assistive tap bakes without holding.
 - **Text fields:** never put one inside `ViewThatFits`. When the keyboard takes space the view is
   swapped and the field loses its focus. Cards use `HuggingHeight` around a scroll view instead.
 - **Art:** art lives in the asset catalog as transparent PNGs at @2x and @3x. When you add a

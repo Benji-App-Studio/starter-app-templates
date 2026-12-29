@@ -31,6 +31,11 @@ enum Motion {
     static let lean = 5.0
     /// Letters typing into a speech bubble.
     static let typeInterval: Duration = .milliseconds(22)
+    /// A new story step's words wait until the last step's words have faded.
+    static let typeWait: Duration = .milliseconds(220)
+    /// The story's first batch: how long the button is held.
+    static let firstBake = Animation.linear(duration: 2.6)
+    static let firstBakeStay: Duration = .seconds(2.6)
     static let toastStay: Duration = .seconds(2.2)
     /// The reward waits for its card to land before counting up.
     static let countDelay: Duration = .milliseconds(250)
