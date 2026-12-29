@@ -3,6 +3,7 @@ import SwiftUI
 /// Deepflow Pro as a card over the room or the shop: four benefits, three plans, CONTINUE, then
 /// restore, terms and privacy. Closing always works; nothing in the app waits behind it.
 struct PaywallCard: View {
+    @Environment(RoomStore.self) private var room
     @Environment(PurchaseStore.self) private var store
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
@@ -15,7 +16,7 @@ struct PaywallCard: View {
     var body: some View {
         CardShell(title: PaywallConfig.title, onClose: onClose) {
             if model.entitled {
-                PetView(skin: Catalog.defaultSkin, pose: .happy, size: Theme.Size.pose * 0.6)
+                PetView(skin: room.skin, pose: .happy, size: Theme.Size.pose * 0.6)
                 Text("YOU HAVE PRO. THANK YOU FOR BAKING WITH US!")
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.ink)

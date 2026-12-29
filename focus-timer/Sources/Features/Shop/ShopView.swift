@@ -38,6 +38,8 @@ struct ShopView: View {
                 .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
             .padding(.horizontal, Theme.Spacing.gutter)
+            // Clear of the fade under the pills.
+            .padding(.top, Theme.Spacing.md)
             .padding(.bottom, Theme.Spacing.section)
             .animation(Motion.step, value: section)
         }
@@ -157,7 +159,7 @@ struct ShopView: View {
 
     private func say(_ ware: Ware) {
         toast = switch ware {
-        case .item: "\(ware.name) IS IN PLACE!"
+        case .item: "HOORAY, \(ware.name)!"
         case .skin: "\(room.petName) IS WEARING \(ware.name)!"
         case .place: "WELCOME TO THE \(ware.name)!"
         }

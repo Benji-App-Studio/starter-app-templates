@@ -196,10 +196,10 @@ Each row describes one template as it ships.
 - **Type**: Grandstander ExtraBold and SemiBold, always in capitals, Dynamic Type.
 - **Palette**: sky peach `#F9DCCB` → lilac `#E6D6F2` (night `#2B1E3D` → `#3E2A4F`), plum ink `#3B2340`, cream `#FBF1DC` cards, coral `#D9604F` accent, sage `#8FAE86` for buy and collect, honey `#E9A84C` badges.
 - **Surfaces**: cream cards with a 3 pt plum outline on a solid 6 pt plum edge; buttons are printed slabs that press down onto their edge.
-- **Navigation**: one room screen (Pip, the timer, the furniture) with Shop, Settings and the Pro paywall as sheets.
-- **Signature**: a focus session bakes cookies that buy furniture and looks for Pip in the Shop.
-- **Onboarding**: a 16-beat story; Pip's line types on.
-- **Tempo**: zero-bounce springs and `.smooth`, 0.28–0.5 s; cards drop 28 pt and fade; Pip breathes slowly; Reduce Motion = no loops, no typing, fades only.
+- **Navigation**: one room screen (Pip, the timer, the furniture); a swipe turns to the garden terrace. Shop and Bakery Book are full screens; settings, sounds, tags and the Pro paywall are cards over the room; Decorate is a bottom tray.
+- **Signature**: a focus session bakes cookies that buy furniture, looks and a second room. While it runs the sky turns to night, the oven glows and a cookie rolls along the progress bar. Collected cookies fly into the wallet.
+- **Onboarding**: a 14-beat story; Pip's line types on; then a gift of 60 cookies to place the first piece.
+- **Tempo**: zero-bounce springs and `.smooth`, 0.28–0.5 s; cards drop 28 pt and fade; Pip moves in short loops, clouds drift, the oven glow breathes; Reduce Motion = no loops, no typing, fades only.
 
 
 ### Wave 2: new templates (Dec 2026)

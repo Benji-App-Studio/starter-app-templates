@@ -4,6 +4,8 @@ import SwiftUI
 /// while the session is paused and holds still under Reduce Motion.
 struct OvenGlow: View {
     let isOn: Bool
+    /// The size of the pet standing in the light.
+    let pet: CGFloat
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var bright = false
 
@@ -11,9 +13,9 @@ struct OvenGlow: View {
         Circle()
             .fill(RadialGradient(
                 colors: [Theme.glow.opacity(Theme.Opacity.warmth), Theme.glow.opacity(0)],
-                center: .center, startRadius: 0, endRadius: Theme.Size.focusPet * 0.85
+                center: .center, startRadius: 0, endRadius: pet * 0.85
             ))
-            .frame(width: Theme.Size.focusPet * 1.7, height: Theme.Size.focusPet * 1.7)
+            .frame(width: pet * 1.7, height: pet * 1.7)
             .opacity(bright ? 1 : 0.7)
             .animation(reduceMotion ? nil : Motion.breathe, value: bright)
             .opacity(isOn ? 1 : 0.25)

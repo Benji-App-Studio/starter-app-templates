@@ -55,8 +55,14 @@ struct BookView: View {
             CloseButton { dismiss() }
                 .padding(.vertical, Theme.Spacing.xs)
                 .frame(maxWidth: .infinity)
+                .background(alignment: .bottom) {
+                    LinearGradient(colors: [Theme.skyBottom.opacity(0), Theme.skyBottom], startPoint: .top, endPoint: .bottom)
+                        .ignoresSafeArea()
+                        .allowsHitTesting(false)
+                }
         }
-        .background(SkyBackground())
+        // Clear sky: the title and pages scroll where the clouds would be.
+        .background(SkyBackground(clouds: false))
         .overlay {
             if let tagging {
                 ZStack {

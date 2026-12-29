@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Who made the app. The first line follows the app's name; replace the lines with your own team.
 struct CreditsCard: View {
+    @Environment(RoomStore.self) private var room
     let onClose: () -> Void
 
     private static let lines: [(role: String, name: String)] = [
@@ -27,7 +28,7 @@ struct CreditsCard: View {
                     .accessibilityElement(children: .combine)
                 }
             }
-            PetView(skin: Catalog.defaultSkin, pose: .wave, size: Theme.Size.pose * 0.5)
+            PetView(skin: room.skin, pose: .wave, size: Theme.Size.pose * 0.5)
             Button("BACK", action: onClose)
                 .buttonStyle(.compact(.cream, height: Theme.Size.smallButton))
         }

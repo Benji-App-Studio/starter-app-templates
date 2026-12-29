@@ -57,8 +57,9 @@ struct RoomView: View {
         .animation(Motion.card, value: toast)
         .fullScreenCover(item: $page) { page in
             switch page {
-            case .shop: ShopView(onFocus: setUpFocus)
-            case .book: BookView()
+            // A cover starts from the system's text size, so each one sets the app's limit again.
+            case .shop: ShopView(onFocus: setUpFocus).dynamicTypeSize(...Theme.Typeface.limit)
+            case .book: BookView().dynamicTypeSize(...Theme.Typeface.limit)
             }
         }
         .sensoryFeedback(trigger: timer.state.kind, timerFeedback)
@@ -104,6 +105,7 @@ struct RoomView: View {
                 .padding(.bottom, Theme.Spacing.xs)
         }
         .padding(.top, Theme.Spacing.xs)
+        .dynamicTypeSize(...Theme.Typeface.sceneLimit)
         .accessibilityHidden(card != nil)
         .background {
             ZStack {
@@ -153,16 +155,15 @@ struct RoomView: View {
             if !isHome {
                 lockedSign.transition(.opacity)
             }
-            if isFocusing, let session = timer.state.session {
-                ZStack {
-                    OvenGlow(isOn: !session.isPaused)
-                    PetView(skin: room.skin, pose: pose, size: Theme.Size.focusPet)
-                }
-                .transition(Motion.popTransition(from: Motion.placeFrom, reduceMotion: reduceMotion))
-                .accessibilityHidden(true)
-            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .overlay {
+            if isFocusing, let session = timer.state.session {
+                baker(session)
+                    .transition(Motion.popTransition(from: Motion.placeFrom, reduceMotion: reduceMotion))
+                    .accessibilityHidden(true)
+            }
+        }
         .overlay(alignment: .bottom) {
             if case .setup(let phase) = mode, timer.state.session == nil {
                 TimerSetupPanel(phase: phase, onTag: { show(.tags) }, onSounds: { show(.sounds) }, onLocked: { show(.proRequired) })
@@ -175,6 +176,17 @@ struct RoomView: View {
         .animation(Motion.step, value: viewing)
         .contentShape(Rectangle())
         .simultaneousGesture(swipe)
+    }
+
+    /// The pet at its table in the oven's light. It takes its size from the room, so a short phone
+    /// gets a smaller pet and the clock and buttons always stay on the screen.
+    private func baker(_ session: TimerSession) -> some View {
+        GeometryReader { proxy in
+            let size = min(Theme.Size.focusPet, proxy.size.height * Theme.Size.focusPetShare)
+            PetView(skin: room.skin, pose: pose, size: size)
+                .background { OvenGlow(isOn: !session.isPaused, pet: size) }
+                .position(x: proxy.size.width / 2, y: proxy.size.height / 2)
+        }
     }
 
     private var lockedSign: some View {
@@ -545,7 +557,7 @@ struct RoomView: View {
         SoundEffects.play(.buy, enabled: room.state.sounds)
         bought += 1
         close()
-        toast = if case .place(let place) = ware { "WELCOME TO THE \(place.name)!" } else { "\(ware.name) IS YOURS!" }
+        toast = if case .place(let place) = ware { "WELCOME TO THE \(place.name)!" } else { "HOORAY, \(ware.name)!" }
         return true
     }
 

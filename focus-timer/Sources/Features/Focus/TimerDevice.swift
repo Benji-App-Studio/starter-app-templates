@@ -36,6 +36,7 @@ struct TimerDevice: View {
                             .lineLimit(1)
                             .minimumScaleFactor(Theme.Typeface.fit)
                     }
+                    .padding(.vertical, Theme.Spacing.xxs)
                     .frame(width: window.width * size.width, height: window.height * size.height)
                     .position(x: window.midX * size.width, y: window.midY * size.height)
 

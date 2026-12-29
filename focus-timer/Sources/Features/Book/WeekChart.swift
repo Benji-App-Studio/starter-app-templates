@@ -65,7 +65,8 @@ struct WeekChart: View {
                     .foregroundStyle(isToday ? Theme.coral : Theme.ink)
             }
             .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.chart + Theme.Size.hit)
+            // Taller only when large text needs it, so every bar stands on the same line.
+            .frame(minHeight: Theme.Size.chart + Theme.Size.hit)
             .contentShape(Rectangle())
         }
         .buttonStyle(PressStyle())

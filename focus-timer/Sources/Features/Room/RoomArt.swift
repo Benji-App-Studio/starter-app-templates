@@ -51,6 +51,7 @@ struct RoomArt: View {
             }
             .accessibilityElement(children: slot == nil ? .ignore : .contain)
             .accessibilityLabel(slot == nil ? summary : "")
+            .accessibilityAction(named: "Pat the pet") { if pet != nil { onPet() } }
     }
 
     private var layers: [Layer] {

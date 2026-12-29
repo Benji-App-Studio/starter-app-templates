@@ -18,9 +18,14 @@ struct Countdown: View {
                 .contentTransition(.numericText(countsDown: !session.isOvertime))
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
-                .accessibilityLabel("\(abs(left) / 60) minutes \(abs(left) % 60) seconds \(session.isOvertime ? "extra" : "left")")
+                .accessibilityLabel("\(Self.spoken(abs(left))) \(session.isOvertime ? "extra" : "left")")
                 .animation(reduceMotion ? nil : Motion.quick, value: left)
         }
+    }
+
+    /// "1 minute, 5 seconds", for VoiceOver.
+    private static func spoken(_ seconds: Int) -> String {
+        Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .wide))
     }
 
     static func format(_ seconds: Int) -> String {

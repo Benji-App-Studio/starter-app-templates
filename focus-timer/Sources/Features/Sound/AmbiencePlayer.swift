@@ -5,6 +5,7 @@ import AVFoundation
 final class AmbiencePlayer {
     private var player: AVAudioPlayer?
     private var current: Ambience = .off
+    private var volume: Float = 0
     private var interruption: (any NSObjectProtocol)?
     private static let fade: TimeInterval = 0.8
 
@@ -21,23 +22,37 @@ final class AmbiencePlayer {
     }
 
     func play(_ ambience: Ambience, volume: Double) {
+        self.volume = Float(volume)
         if ambience == current {
-            player?.setVolume(Float(volume), fadeDuration: 0.1)
+            player?.setVolume(self.volume, fadeDuration: 0.1)
             return
         }
         fadeOut()
         current = ambience
-        guard let url = ambience.url, let next = try? AVAudioPlayer(contentsOf: url) else {
-            try? AVAudioSession.sharedInstance().setCategory(.ambient)
-            return
+        Task {
+            await Self.prepareSession(playing: ambience.url != nil)
+            // Another sound may have been picked while the session woke up.
+            guard current == ambience, player == nil, let url = ambience.url,
+                  let next = try? AVAudioPlayer(contentsOf: url) else { return }
+            next.numberOfLoops = -1
+            next.volume = 0
+            next.play()
+            next.setVolume(self.volume, fadeDuration: Self.fade)
+            player = next
         }
-        // The person chose this sound, so it plays with the ring switch off too.
-        try? AVAudioSession.sharedInstance().setCategory(.playback, options: .mixWithOthers)
-        next.numberOfLoops = -1
-        next.volume = 0
-        next.play()
-        next.setVolume(Float(volume), fadeDuration: Self.fade)
-        player = next
+    }
+
+    /// Waking the audio session can take a moment, so it happens off the main thread. The person
+    /// chose the sound, so it plays with the ring switch off too; without one, effects follow it.
+    @concurrent
+    private nonisolated static func prepareSession(playing: Bool) async {
+        let session = AVAudioSession.sharedInstance()
+        if playing {
+            try? session.setCategory(.playback, options: .mixWithOthers)
+            try? session.setActive(true)
+        } else {
+            try? session.setCategory(.ambient)
+        }
     }
 
     private func fadeOut() {

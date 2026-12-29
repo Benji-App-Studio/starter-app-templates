@@ -24,13 +24,16 @@ struct WareTile: View {
                     .multilineTextAlignment(.center)
                     .lineLimit(1)
                     .minimumScaleFactor(Theme.Typeface.fit)
-                if let inUse {
-                    status(inUse, fill: Theme.sage)
-                } else if let ready {
-                    status(ready, fill: Theme.honey)
-                } else if let price = ware.price {
-                    PriceTag(price: price)
+                Group {
+                    if let inUse {
+                        status(inUse, fill: Theme.sage)
+                    } else if let ready {
+                        status(ready, fill: Theme.honey)
+                    } else if let price = ware.price {
+                        PriceTag(price: price)
+                    }
                 }
+                .frame(minHeight: Theme.Size.wareFooter)
             }
             .padding(Theme.Spacing.sm)
             .frame(maxWidth: .infinity, maxHeight: .infinity)

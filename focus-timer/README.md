@@ -13,31 +13,47 @@ The character, art, copy and palette were made for this template.
 - **The story.** Fourteen beats, no quiz. Pip waves, asks for a name, explains where it came from,
   why your phone is a noisy place to bake, and the deal: you focus, it bakes, the bakes buy furniture.
   The notification prompt shows once over the welcome.
-- **The room.** One screen: an isometric room under a peach and lilac sky, with the treat pills, a
-  speech bubble that types Pip's line, and a bottom bar of the shop cart, the FOCUS! board, and a
-  stack of the paint roller, Pip and the settings cog.
-- **The toaster timer.** 5 to 120 minutes in five-minute steps on a slider with a haptic tick. A
-  session dims the room and turns Pip around to bake. For ten seconds the button reads CANCEL (n);
-  after that STOP BAKING asks first, because stopping burns the batch.
+- **A welcome gift.** The first room opens with 60 cookies and the decorate tray, so the first piece
+  of furniture is in place within a minute.
+- **The room.** One screen: an isometric room under a peach and lilac sky with drifting clouds, the
+  treat pills, a speech bubble that types Pip's line, and a bottom bar of the book, the shop cart, the
+  FOCUS! board, the paint roller, Pip and the settings cog. Pip looks around and blinks, and has
+  something to say when you tap it. Furniture leans when tapped.
+- **Two rooms.** Swipe to the garden terrace, a second room for 300 cookies with its own pieces: a
+  swing, lanterns, sunflowers, a picnic blanket. Each room keeps its own furniture.
+- **The toaster timer.** 5 to 120 minutes on a slider with a haptic tick, or one tap for 15, 25, 45, 60
+  or 90. Pick what you are baking for and a background sound before you start.
+- **A session.** The sky turns to night, the oven glows, Pip turns around to bake and a cookie rolls
+  along the progress bar. For ten seconds the button reads CANCEL (n). After that you can PAUSE, or
+  STOP BAKING, which asks first because stopping burns the batch. With KEEP BAKING on, the oven stays
+  on past the end until you take the batch out, for an hour at most.
+- **Lock Screen and Dynamic Island.** Pip, the time left and a progress bar while a session runs.
 - **Rewards.** One cookie per focused minute, three with Pro, plus a pie every ten minutes with Pro.
-  A result card shows what came out of the oven, then offers a break with its own timer.
-- **Decorate.** Nine fixed slots in the room, each with a + marker. Pick a piece, buy it with cookies
-  or pies, and it appears in place. Owned pieces swap for free; any slot can be emptied.
-- **Shop.** Full screen on strawberry wallpaper: a Pro banner and five looks for Pip, bought with
-  pies. The edit card flips through looks and renames Pip.
+  A result card shows what came out of the oven and how the day adds up, the treats fly into their
+  pills, then a break is offered with its own timer.
+- **Tags.** Work, study, reading, creative and chores to start with. Add your own, up to eight.
+- **Bakery book.** Today, the streak and all time; a chart for every week; time by tag; and every
+  batch, where a tag can still be changed.
+- **Decorate.** Nine fixed spots in each room. Pick a spot and try a piece on in the room before you buy
+  it. Owned pieces swap for free, and any spot can be emptied.
+- **Shop.** Furniture, looks and rooms on three shelves, with a Pro banner. Four of the five looks are
+  bought, one with cookies and three with pies. The edit card flips through looks and renames Pip.
+- **Sounds.** Oven, buying, placing and burnt effects, plus rain, oven, garden and music to focus to,
+  with their own volume. They mix with your own music and keep playing with the screen locked.
 - **Strict focus (Pro).** Leave the app for more than ten seconds during a session and the batch
   burns. Locking the screen does not count, when the phone has a passcode.
 - **Soft paywall.** Never in the story. Opens from the shop banner, the pie +, once during a break,
   and from strict focus. Monthly, yearly (with its saving) and lifetime, with restore, terms and
   privacy. RevenueCat, with a built-in mock so everything runs without keys.
-- **Settings** as a card: sound effects, strict focus, the end-of-session ding, screen always on,
-  Pro status, restore, manage subscription, terms, privacy, rate, contact, credits, version, Delete
-  all data, and in debug builds Load sample data and Reset app.
+- **Settings** as a card: sounds, keep baking, strict focus, the ding (with a heads-up two minutes
+  before the end), screen always on, Pro status, restore, manage subscription, terms, privacy, rate,
+  contact, credits, version, Delete all data, and in debug builds Load sample data, Fast oven (a minute
+  lasts a second) and Reset app.
 - The timer stores the moment a session ends, not a tick count: lock the phone, switch apps, even
   quit, and the batch is paid out when you come back.
 
-Stack: SwiftUI, iOS 26, Swift 6 (MainActor by default), SwiftData, UserNotifications, RevenueCat
-(Swift Package). No other dependencies.
+Stack: SwiftUI, iOS 26, Swift 6 (MainActor by default), SwiftData, UserNotifications, ActivityKit and
+WidgetKit, AVFoundation, RevenueCat (Swift Package). No other dependencies.
 
 ## Design
 
@@ -52,11 +68,13 @@ Stack: SwiftUI, iOS 26, Swift 6 (MainActor by default), SwiftData, UserNotificat
 - **Surfaces.** Cream cards with a 3 pt plum outline sitting on a solid 6 pt plum edge, no blur.
   Buttons are printed slabs that push down onto their edge when pressed.
 - **Motion** (`Sources/Theme/Motion.swift`). Zero-bounce springs and `.smooth`, 0.28 to 0.5 s. Cards
-  drop in 28 pt and fade, story beats rise 10 pt, Pip's line types on, Pip breathes slowly. Under
-  Reduce Motion nothing loops, nothing types, and cards only fade.
-- **Art.** 48 images made for this template from one character sheet: Pip in 13 poses and
-  4 looks, the room, 19 furniture pieces, 5 icons, the toaster, the board, a cloud and the app icon.
-  Transparent PNGs at @2x and @3x in the asset catalog.
+  drop in 28 pt and fade, story beats rise 10 pt, Pip's line types on. Pip moves in short loops
+  (`Sources/Resources/Motion/`: every look when idle, baking and sleepy; Sourdough also when happy, sad
+  and burnt), the clouds drift and the oven glow breathes. Under Reduce Motion nothing loops, nothing
+  types, and cards only fade.
+- **Art.** 78 images made for this template from one character sheet: Pip in 13 poses, four more looks
+  in 6 poses each, two rooms, 27 furniture pieces, 6 icons, the toaster, the board, a cloud and the
+  app icon. Transparent PNGs at @2x and @3x in the asset catalog.
 
 ## Set up in five minutes
 
@@ -100,77 +118,62 @@ Stack: SwiftUI, iOS 26, Swift 6 (MainActor by default), SwiftData, UserNotificat
 project.yml                     XcodeGen spec the .xcodeproj was generated from
 Deepflow.xcodeproj              open this
 Config/                         App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
+Widgets/                        the Lock Screen and Dynamic Island timer, with its small pictures
 Sources/
   DeepflowApp.swift             app entry: model container, room store, timer, purchases
   RootView.swift                story → room; tells the timer when the app leaves and returns
-  Config/                       copy: StoryConfig (+ StoryBeat), RoomCopy, PaywallConfig (+ ProBenefit,
+  Config/                       copy: StoryConfig (+ StoryBeat), RoomCopy, TagConfig, PaywallConfig (+ ProBenefit,
                                 PlanConfig, PlanID, PaywallStyle); AppConfig reads App.xcconfig
-  Game/                         Catalog, DecorItem, RoomSlot, Skin, Pose, Price, Currency, Economy,
-                                Reward, RoomState, RoomStore
-  State/                        AppModel (story done, entitlement), RoomMode, RoomCard
+  Game/                         Catalog, DecorItem, RoomPlace, RoomSlot, Skin, Pose, Ware, Price,
+                                Currency, Economy, Reward, RoomState, RoomStore
+  State/                        AppModel (story done, entitlement), RoomMode, RoomCard, RoomPage
   Purchases/                    PurchaseService protocol, mock, RevenueCat, PurchaseStore, Plan
   Theme/                        Theme, Motion, InkButtonStyle, InkToggleStyle, PressStyle, Notice
   Data/FocusSession.swift       the SwiftData model: one finished session and what it baked
   Features/
     Story/                      StoryView, welcome, beat, art, sample room, name field
-    Room/                       RoomView, RoomArt (furniture by slot), top bar, home bar, slot marker,
-                                break prompt, dimming
-    Focus/                      TimerDevice, setup panel, FocusBoardButton, countdown, running bar,
-                                stop confirm and result cards
-      Engine/                   FocusTimer, TimerState, TimerSession, SessionAlerts, AlertPresenter
-    Decorate/                   pick, purchase and not-enough cards, item tile
+    Room/                       RoomView, RoomArt (furniture by slot), room switcher, top bar, home bar,
+                                slot marker, treat flight, gift card, break prompt, dimming
+    Focus/                      TimerDevice, setup panel, FocusBoardButton, countdown, bake progress,
+                                oven glow, running bar, stop confirm and result cards
+      Engine/                   FocusTimer, TimerState, TimerSession, SessionAlerts, AlertPresenter,
+                                FocusActivity (Lock Screen and Dynamic Island)
+    Tags/                       TagCard, colours
+    Book/                       BookView, week chart, time by tag, batches; BakeryLog does the sums
+    Sound/                      effects, background sounds, SoundCard
+    Decorate/                   the tray and its tiles
     Pet/                        EditPetCard
-    Shop/                       ShopView, Pro banner, look tiles, wallpaper, not-enough-pies card
+    Shop/                       ShopView, Pro banner, tiles, wallpaper, purchase and not-enough cards
     Paywall/                    PaywallCard, plan tile, benefit row, upsell and Pro-needed cards
     Settings/                   SettingsCard, section, switch, link, credits, SampleData
-    Shared/                     CardShell, close button, pills, speech bubble, sky, pet, toast, sounds
-  Resources/                    Assets (art, icon, accent, launch colour), Fonts (Grandstander + OFL), Info.plist
-scripts/check.sh                type-check every Swift file for iOS, no simulator
+    Shared/                     CardShell, close button, pills, speech bubble, sky, stars, pet and its loops, toast
+  Resources/                    Assets (art, icon, accent, launch colour), Motion (Pip's loops), Sounds,
+                                Fonts (Grandstander + OFL), Info.plist
+scripts/check.sh                type-check the app and the widget for iOS, no simulator
 scripts/rebrand.sh              fills in Config/App.xcconfig from the command line
 ```
 
 ## Checks and notes
 
 - `./scripts/check.sh` passes with 0 warnings. `xcodebuild` for the simulator builds clean.
-- QA on an iPhone 17 Pro simulator (iOS 26), walked end to end with the mock purchases:
-  - The story: welcome, the notification prompt, naming the pet and every beat into the room.
-  - The timer: 5–120 minutes in steps of 5, CANCEL (n) in the first 10 seconds, then STOP BAKING
-    with KEEP BAKING. A finished batch pays out, rings the oven and offers a break.
-  - The break: the Pro card shows once, then END BREAK.
-  - Strict focus: Pro only, with the PRO NEEDED card.
-  - A session survives leaving the app and relaunching.
-  - Decorate: the 9 slots, picking, buying with cookies or pies, NOT ENOUGH COOKIES, swapping to
-    an owned piece and TAKE IT OUT.
-  - The pet: renaming, wearing a look and the locked look (SEE IN SHOP).
-  - The shop: NOT ENOUGH PIES leads to the paywall. Buying Pro with the mock shows the thank-you
-    card and hides the banner.
-  - Strict focus as Pro: leaving for longer than the grace period burns the batch (OH NO, IT
-    BURNT!).
-  - Settings: both switches, restore ("Nothing to restore"), Terms (opens the link), credits and
-    back, sample data, delete all data and reset. After a reset the story turns the ding back on.
-  - Renaming the pet with the keyboard up: the card rises and the room keeps its size.
-  - Tried in light and dark. At the largest text size, checked on the home screen and focus
-    setup. The app launches and runs with Reduce Motion on; the fade-only fallback was checked
-    in code.
-  - Not run in the simulator, checked in code only: the Pro pie payout (needs a 10-minute
-    batch), and pressed states and motion smoothness (stills can't show them).
-- After a design polish pass the app was toured again on the same simulator: the
-  story (naming with the keyboard up, the treats and room beats), focus setup, a
-  running batch, STOP BAKING, OH NO IT BURNT, settings scrolled to the bottom, sample data,
-  decorate, picking a piece and the purchase card, the shop scrolled, the paywall and EDIT PIPBUN
-  in light; the welcome, the treats beat, the room, settings, the shop and the paywall in dark.
-  Overlaps found there were fixed and rechecked. A last tour in dark from a fresh install
-  checked naming with the keyboard up, EDIT PIP on a locked look, the shop band scrolled, NOT
-  ENOUGH PIES, PRO NEEDED, NOT ENOUGH COOKIES, settings (the room chrome hidden behind it),
-  credits, and TAKE IT OUT with CONFIRM after sample data. It found that NOT ENOUGH PIES had no
-  way back without Pro; it now has the close button (built and type-checked, not re-toured).
-  COLLECT, the break prompt and END BREAK were not re-run after this pass.
-  Button labels were measured with the bundled font; side-by-side pairs share the row equally
-  in smaller type and wrap, so they stay inside the sheet.
+- Walked through on an iOS 26 simulator with the mock purchases:
+  - First launch: the story with every beat, the gift, trying on and buying the first piece.
+  - The timer: the one-tap lengths, tags, CANCEL (n), PAUSE and CARRY ON, STOP BAKING and the burnt card,
+    KEEP BAKING past the end, COLLECT, the break and its end.
+  - A session survives quitting the app, with its background sound.
+  - The Lock Screen card and the Dynamic Island.
+  - Strict focus as Pro: leaving the app burns the batch.
+  - The book: the chart, a tag changed on an old batch, the totals after it.
+  - The shop's three shelves, buying with pies, NOT ENOUGH PIES, the paywall and the thank-you card.
+  - Opening the garden, decorating both rooms, settings scrolled to the end, and Reset app.
+  - An update over an older install keeps the wallet, the room, the look and every session.
+  - Light and dark, a small phone's size, the largest text, and Reduce Motion (nothing in the room moves).
+- Not tried on a real iPhone yet: how the sounds and haptics feel, strict focus with a locked screen, and
+  the heads-up alert two minutes before the end.
 - Known gaps:
-  - There is no music, only short system sounds.
   - Strict focus can only tell a screen lock from leaving the app when the device has a passcode
     (`protectedDataWillBecomeUnavailable`). Without one, a lock counts as leaving after the grace
     period.
-  - Each of the four bought looks has a single portrait. Only Sourdough has the full set of poses
-    (baking, sleepy, burnt and so on), so other looks show the portrait in every state.
+  - The four bought looks have 6 poses, against 13 for Sourdough. Where a look has no drawing (thinking,
+    holding a mug) it shows its portrait.
+  - The Lock Screen timer is a display only. It has no buttons.

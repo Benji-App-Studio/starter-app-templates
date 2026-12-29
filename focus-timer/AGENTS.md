@@ -2,14 +2,15 @@
 
 Deepflow is a focus timer with a pet. Pip, a bread-loaf bunny, bakes while you keep your phone
 down, and what it bakes furnishes its room. It is a native SwiftUI app: iOS 26, Swift 6 with
-MainActor default isolation, SwiftData, UserNotifications, and StoreKit through RevenueCat. Read
+MainActor default isolation, SwiftData, UserNotifications, ActivityKit with a widget extension,
+AVFoundation, and StoreKit through RevenueCat. Read
 `README.md` first. If this app lives in the templates repo, also read `../DESIGN-SWIFT.md`; its
 "Deepflow" entry is this app's design direction.
 
 ## Commands
 
 ```bash
-scripts/check.sh                 # type-check every Swift file; it must pass before you finish
+scripts/check.sh                 # type-check the app and the widget; it must pass before you finish
 xcodegen generate                # run after adding or removing files, or editing project.yml
 ```
 
@@ -23,25 +24,40 @@ Do not boot simulators from scripts. The owner runs the app.
 - **Copy:** `Sources/Config/` holds the words a non-coder edits:
   - the story beats (`StoryConfig`)
   - the pet's lines in the room (`RoomCopy`)
+  - the tags a new user starts with (`TagConfig`)
   - the Pro paywall text and plans (`PaywallConfig`)
 - **Game:** `Sources/Game/` holds the rules and the catalog:
   - `Catalog` lists every furniture piece and look with its price. Item ids must match the art names
     `item-<id>` and `skin-<id>`.
-  - `RoomSlot` holds the fixed positions in the room, as fractions of the room art.
+  - `RoomPlace` lists the rooms (the bakery and the garden terrace) with their art and price.
+  - `RoomSlot` holds the fixed positions in a room, as fractions of the room art. Every room uses
+    the same slots.
+  - `Ware` is anything the shop sells: a piece, a look or a room. Buying goes through
+    `RoomStore.buy(_:)`.
   - `Economy` sets cookies per minute, the Pro multiplier, pies, the timer ranges and the grace
     periods.
-  - `RoomStore` holds the saved wallet, room and settings.
+  - `RoomStore` holds the saved wallet, rooms and settings. People already have saved rooms: when you
+    add a field to `RoomState`, read it with `decodeIfPresent` in `init(from:)` and give it a default.
 - **Theme:** `Sources/Theme/` is the only place for colors, spacing, sizes, type and motion. It also
   holds the ink button and switch styles.
 - **Engine:** `Sources/Features/Focus/Engine/` is the timer.
   - `FocusTimer` stores the end time, never ticks, and pays out a finished session into
-    `RoomStore`.
+    `RoomStore`. A pause moves the end time; past the end the oven can stay on (`TimerState.extra`).
+  - `FocusActivity` keeps the Lock Screen and Dynamic Island timer in step.
   - Strict focus: leaving the app for longer than the grace period burns the batch. Locking the
     screen does not.
 - **Room:** `Sources/Features/Room/RoomView.swift` is the whole app after the story.
   - The bottom bar follows `RoomMode` and the timer.
   - Cards are a `RoomCard` value, and only one card shows at a time.
-  - The shop is a full-screen cover.
+  - The shop and the bakery book are full-screen covers (`RoomPage`).
+- **Decorate:** `Sources/Features/Decorate/` is the bottom tray. A piece you don't own is tried on in
+  the room first, then bought or put back.
+- **Tags and book:** `Sources/Features/Tags/` and `Sources/Features/Book/`. The book reads
+  `FocusSession` rows; `BakeryLog` does all of its sums.
+- **Sound:** `Sources/Features/Sound/` plays the effects and the background sounds in
+  `Sources/Resources/Sounds/`.
+- **Widget:** `Widgets/` draws the Lock Screen and Dynamic Island timer. Its pictures are small copies
+  named `live-<look>-<pose>`. It shares `Theme`, `FocusActivityAttributes` and the font with the app.
 - **Purchases:** `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use
   `PurchaseStore`. The plans are monthly, yearly and lifetime.
 - **Routing:** `RootView` chooses between the story and the room. There is no hard paywall: Pro is
@@ -52,12 +68,20 @@ Do not boot simulators from scripts. The owner runs the app.
 - **SwiftUI:** use modern SwiftUI only: `foregroundStyle` and `@Observable`. Do not use `AnyView`,
   `DispatchQueue` or `Binding(get:set:)`. Keep one type per file, with folders by feature.
 - **Motion:** never use bounce. Use the curves in `Theme/Motion.swift` (`spring(bounce: 0)`,
-  `.smooth`) and respect Reduce Motion. The pet's slow breathing is the only loop, and it stops under
-  Reduce Motion.
+  `.smooth`) and respect Reduce Motion. Three things may loop: the pet, the clouds and the oven glow.
+  Under Reduce Motion all of them hold still.
+- **Moving pet:** loops are HEVC videos with alpha in `Sources/Resources/Motion/`, named
+  `pip-<look>-<pose>.mov`, 720 × 720 with a premultiplied alpha channel. A pose without a loop shows
+  its still picture, so a new look works before its loops exist.
+- **Fit:** the room and timer screens never scroll. Nothing in them may have a fixed height that
+  pushes the bars off a small phone: size it from the space it gets, as the baking pet does. Their
+  text stops growing at `Theme.Typeface.sceneLimit`; the rest of the app stops at
+  `Theme.Typeface.limit`, which each full-screen cover sets again.
 - **Art:** art lives in the asset catalog as transparent PNGs at @2x and @3x. When you add a
   furniture piece, add its art, add its `Catalog` line, and pick a `RoomSlot` (or add a new slot with
   its position and depth).
 - **Copy:** keep every line in capitals, short and in the pet's voice.
 - **Notifications:** the system prompt shows once, over the story's welcome. After that it comes only
   from the ding switch in Settings.
+- **Testing a timer:** in debug builds, Settings has FAST OVEN, which makes one minute last a second.
 - **Finished work:** leave no TODO comments, placeholder text or unused code.

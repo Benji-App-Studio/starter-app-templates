@@ -51,7 +51,7 @@ struct RunningBar: View {
                         }
                         Button(isFocus ? "STOP BAKING" : "END BREAK", action: onStop).buttonStyle(.pair(.coral))
                     }
-                    .frame(maxWidth: canPause ? Theme.Size.pairButton * 2 + Theme.Spacing.sm : Theme.Size.compactButton)
+                    .frame(maxWidth: canPause ? Theme.Size.runningPair : Theme.Size.compactButton)
                 }
             }
         }

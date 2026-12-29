@@ -10,7 +10,7 @@ struct FocusTopBar: View {
     var body: some View {
         HStack {
             chip(tag ?? "ADD A TAG", action: onTag) {
-                TagDot(color: tag.map(room.color) ?? Theme.nightVeil)
+                TagDot(color: tag.map(room.color) ?? Theme.nightVeil, ring: tag == nil ? Theme.onColor : Theme.ink)
             }
             .accessibilityHint("Changes what this session is for")
             Spacer(minLength: Theme.Spacing.sm)
@@ -33,6 +33,8 @@ struct FocusTopBar: View {
                 Text(title)
                     .font(Theme.Typeface.label)
                     .lineLimit(1)
+                    // Tags are short, so the words always show in full.
+                    .fixedSize()
             }
             .foregroundStyle(Theme.onColor)
             .padding(.horizontal, Theme.Spacing.sm)

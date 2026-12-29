@@ -66,7 +66,7 @@ struct TimerSetupPanel: View {
         Grid(horizontalSpacing: Theme.Spacing.xs, verticalSpacing: Theme.Spacing.xs) {
             GridRow {
                 SetupOption(title: "BAKING FOR", value: room.state.tag ?? TagConfig.none, action: onTag) {
-                    TagDot(color: room.state.tag.map(room.color) ?? Theme.nightVeil)
+                    TagDot(color: room.state.tag.map(room.color) ?? Theme.nightVeil, ring: room.state.tag == nil ? Theme.onColor : Theme.ink)
                 }
                 SetupOption(title: "SOUND", value: room.state.ambience.title, action: onSounds) {
                     Image(systemName: room.state.ambience.symbol)

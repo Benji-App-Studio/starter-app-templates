@@ -21,6 +21,7 @@ struct RootView: View {
         }
         .animation(Motion.screen, value: model.stage)
         .tint(Theme.accent)
+        .dynamicTypeSize(...Theme.Typeface.limit)
         .sensoryFeedback(trigger: model.entitled) { old, new in
             !old && new ? .success : nil
         }

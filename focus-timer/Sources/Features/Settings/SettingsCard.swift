@@ -182,6 +182,8 @@ struct SettingsCard: View {
     }
 
     private func resetApp() {
+        try? context.delete(model: FocusSession.self)
+        try? context.save()
         timer.reset()
         room.reset()
         store.resetMock()

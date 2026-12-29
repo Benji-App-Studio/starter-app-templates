@@ -13,7 +13,7 @@ struct NotEnoughCard: View {
         if let price = ware.price {
             CardShell(title: "NOT ENOUGH \(price.currency.name)", onClose: onClose) {
                 PetView(skin: room.skin, pose: .sad, size: Theme.Size.pose * 0.6)
-                Text("\(ware.name) NEEDS \(max(0, price.amount - room.balance(price.currency))) MORE \(price.currency.name).")
+                Text("ONLY \(max(0, price.amount - room.balance(price.currency))) MORE TO GO FOR \(ware.name).")
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)

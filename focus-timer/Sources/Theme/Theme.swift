@@ -135,10 +135,18 @@ enum Theme {
         static let roomPet: CGFloat = 0.27
         /// The pet in front of the dimmed room while a session runs.
         static let focusPet: CGFloat = 230
+        /// The most of the room's height the baking pet may take.
+        static let focusPetShare: CGFloat = 0.6
         static let timerDevice: CGFloat = 268
+        /// PAUSE and STOP BAKING side by side, each wide enough for one line.
+        static let runningPair: CGFloat = 324
+        /// The price or status line of a shop tile: one height, so names line up across a row.
+        static let wareFooter: CGFloat = 28
+        /// The symbol row of a book figure, tall enough for every symbol used.
+        static let statSymbol: CGFloat = 26
         /// The pet peeking over the timer device, and how much of it the device hides.
-        static let peekingPet: CGFloat = 150
-        static let peekingHidden: CGFloat = 46
+        static let peekingPet: CGFloat = 126
+        static let peekingHidden: CGFloat = 42
         static let marker: CGFloat = 44
         static let tileArt: CGFloat = 84
         static let skinArt: CGFloat = 96
@@ -171,6 +179,11 @@ enum Theme {
     }
 
     enum Typeface {
+        /// Where text stops growing. The lettering is large and in capitals to begin with, so past
+        /// this words would break apart. Cards, the book, the shop and settings all scroll.
+        static let limit = DynamicTypeSize.accessibility1
+        /// The room and timer screens are drawn to fit one screen, so their text stops sooner.
+        static let sceneLimit = DynamicTypeSize.xxLarge
         /// Grandstander, hand-lettered and always set in capitals, like the story's speech.
         static let hero = Font.custom(FontName.extraBold, size: 40, relativeTo: .largeTitle)
         static let countdown = Font.custom(FontName.extraBold, size: 72, relativeTo: .largeTitle)

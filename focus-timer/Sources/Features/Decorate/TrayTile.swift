@@ -33,5 +33,6 @@ struct TrayTile: View {
         .accessibilityLabel(item.name.capitalized)
         .accessibilityValue(owned ? "Owned" : "\(item.price.amount) \(item.price.currency.name.lowercased())")
         .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityRemoveTraits(selected ? [] : .isSelected)
     }
 }

@@ -12,6 +12,7 @@ struct BookStat: View {
             Image(systemName: symbol)
                 .font(.system(size: 20, weight: .bold))
                 .foregroundStyle(Theme.coral)
+                .frame(height: Theme.Size.statSymbol)
             Text(value)
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
@@ -20,6 +21,8 @@ struct BookStat: View {
             Text(title)
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.inkSoft)
+                .lineLimit(1)
+                .minimumScaleFactor(Theme.Typeface.fit)
         }
         .padding(.vertical, Theme.Spacing.sm)
         .padding(.horizontal, Theme.Spacing.xs)

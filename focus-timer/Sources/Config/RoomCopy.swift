@@ -11,7 +11,7 @@ enum RoomCopy {
     static let finished = "A FRESH BATCH! THANK YOU!"
     static let failed = "OOPS... WE'LL BAKE AGAIN!"
     static let breakPrompt = "TIME FOR A BREAK?"
-    static let breakRunning = "BREAK TIME! STRETCH AND SIP SOME WATER"
+    static let breakRunning = "BREAK TIME! REST YOUR EYES A LITTLE"
     static let decorate = "PICK A SPOT, THEN TRY SOMETHING ON!"
     static let breakOver = "BREAK'S OVER! READY TO BAKE?"
     static let lockedPlace = "OOH, WHAT COULD WE GROW OUT HERE?"

@@ -90,5 +90,6 @@ struct DecorateTray: View {
         .buttonStyle(PressStyle())
         .accessibilityLabel("Leave this spot empty")
         .accessibilityAddTraits(isPicked ? .isSelected : [])
+        .accessibilityRemoveTraits(isPicked ? [] : .isSelected)
     }
 }
