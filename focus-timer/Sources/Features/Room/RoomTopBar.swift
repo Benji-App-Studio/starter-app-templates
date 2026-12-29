@@ -29,6 +29,7 @@ struct RoomTopBar: View {
             }
             .buttonStyle(PressStyle())
             .opacity(isDark ? 0 : 1)
+            .accessibilityHidden(isDark)
             .accessibilityLabel("Sounds")
         }
         .padding(.horizontal, Theme.Spacing.gutter)

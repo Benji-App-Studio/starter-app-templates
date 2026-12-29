@@ -6,11 +6,13 @@ final class AmbiencePlayer {
     private var player: AVAudioPlayer?
     private var current: Ambience = .off
     private var volume: Float = 0
+    /// The last change to the audio session; the next one waits for it, so they never cross.
+    private var waking: Task<Void, Never>?
     private var interruption: (any NSObjectProtocol)?
     private static let fade: TimeInterval = 0.8
 
     init() {
-        try? AVAudioSession.sharedInstance().setCategory(.ambient)
+        prepare(playing: false)
         // A phone call stops the player; carry on when it is over.
         interruption = NotificationCenter.default.addObserver(
             forName: AVAudioSession.interruptionNotification, object: nil, queue: .main
@@ -30,7 +32,7 @@ final class AmbiencePlayer {
         fadeOut()
         current = ambience
         Task {
-            await Self.prepareSession(playing: ambience.url != nil)
+            await prepare(playing: ambience.url != nil).value
             // Another sound may have been picked while the session woke up.
             guard current == ambience, player == nil, let url = ambience.url,
                   let next = try? AVAudioPlayer(contentsOf: url) else { return }
@@ -40,6 +42,17 @@ final class AmbiencePlayer {
             next.setVolume(self.volume, fadeDuration: Self.fade)
             player = next
         }
+    }
+
+    @discardableResult
+    private func prepare(playing: Bool) -> Task<Void, Never> {
+        let last = waking
+        let next = Task {
+            await last?.value
+            await Self.prepareSession(playing: playing)
+        }
+        waking = next
+        return next
     }
 
     /// Waking the audio session can take a moment, so it happens off the main thread. The person

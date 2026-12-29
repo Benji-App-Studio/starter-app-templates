@@ -63,8 +63,8 @@ WidgetKit, AVFoundation, RevenueCat (Swift Package). No other dependencies.
   outline and for text on cream. Cream `#FBF1DC` cards and buttons, kept cream at night. Coral
   `#D9604F` accent, coral `#E0675F` for stop and cancel, sage `#8FAE86` for buy and collect, honey
   `#E9A84C` for badges.
-- **Type.** Grandstander ExtraBold and SemiBold (SIL Open Font License), always in capitals, scaled
-  with Dynamic Type.
+- **Type.** Grandstander ExtraBold and SemiBold (SIL Open Font License), always in capitals. It grows
+  with Dynamic Type up to a limit, because large capitals break words apart early.
 - **Surfaces.** Cream cards with a 3 pt plum outline sitting on a solid 6 pt plum edge, no blur.
   Buttons are printed slabs that push down onto their edge when pressed.
 - **Motion** (`Sources/Theme/Motion.swift`). Zero-bounce springs and `.smooth`, 0.28 to 0.5 s. Cards
