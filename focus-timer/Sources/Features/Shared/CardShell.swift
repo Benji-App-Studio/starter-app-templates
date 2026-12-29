@@ -24,8 +24,7 @@ struct CardShell<Content: View>: View {
     private var board: some View {
         let board = RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
         let sheet = RoundedRectangle(cornerRadius: Theme.Radius.sheet, style: .continuous)
-        return ViewThatFits(in: .vertical) {
-            inner
+        return HuggingHeight {
             ScrollView { inner }
                 .scrollBounceBehavior(.basedOnSize)
         }

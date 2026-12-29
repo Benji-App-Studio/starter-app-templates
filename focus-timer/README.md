@@ -164,12 +164,15 @@ scripts/rebrand.sh              fills in Config/App.xcconfig from the command li
   - The Lock Screen card and the Dynamic Island.
   - Strict focus as Pro: leaving the app burns the batch.
   - The book: the chart, a tag changed on an old batch, the totals after it.
+  - Adding and removing a tag, and renaming the pet, with the keyboard up.
+  - Both alerts: the heads-up two minutes before the end, and the end. The Lock Screen card turns to
+    "A FRESH BATCH IS READY!" while the app sleeps.
   - The shop's three shelves, buying with pies, NOT ENOUGH PIES, the paywall and the thank-you card.
   - Opening the garden, decorating both rooms, settings scrolled to the end, and Reset app.
   - An update over an older install keeps the wallet, the room, the look and every session.
   - Light and dark, a small phone's size, the largest text, and Reduce Motion (nothing in the room moves).
-- Not tried on a real iPhone yet: how the sounds and haptics feel, strict focus with a locked screen, and
-  the heads-up alert two minutes before the end.
+- Not tried on a real iPhone yet: how the sounds and haptics feel, and strict focus
+  with a locked screen.
 - Known gaps:
   - Strict focus can only tell a screen lock from leaving the app when the device has a passcode
     (`protectedDataWillBecomeUnavailable`). Without one, a lock counts as leaving after the grace

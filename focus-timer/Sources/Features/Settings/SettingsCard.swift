@@ -107,7 +107,7 @@ struct SettingsCard: View {
         .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
             Button("Reset", role: .destructive, action: resetApp)
         } message: {
-            Text("Back to the first launch: the story, an empty room and no mock subscription.")
+            Text("Back to the first launch: the story, an empty room, an empty book and no mock subscription.")
         }
         .sensoryFeedback(.warning, trigger: confirmsDelete) { _, new in new }
         .sensoryFeedback(.warning, trigger: confirmsReset) { _, new in new }

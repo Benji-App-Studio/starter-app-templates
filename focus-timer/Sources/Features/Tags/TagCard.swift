@@ -27,12 +27,15 @@ struct TagCard: View {
                         .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
-            Button(isEditing ? "DONE EDITING" : "EDIT THE LIST") { isEditing.toggle() }
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.inkSoft)
-                .underline()
-                .frame(minHeight: Theme.Size.hit)
-                .buttonStyle(PressStyle())
+            Button { isEditing.toggle() } label: {
+                Text(isEditing ? "DONE EDITING" : "EDIT THE LIST")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.inkSoft)
+                    .underline()
+                    .frame(minHeight: Theme.Size.hit)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(PressStyle())
         }
         .animation(Motion.quick, value: isEditing)
         .animation(Motion.quick, value: room.state.tags)

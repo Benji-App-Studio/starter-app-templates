@@ -7,10 +7,10 @@ enum PaywallConfig {
     static let style: PaywallStyle = .custom
     static let title = "\(AppConfig.name.uppercased()) PRO"
     static let benefits: [ProBenefit] = [
-        ProBenefit(icon: "icon-pie", title: "BAKE PIES!", detail: "Pies buy the fanciest furniture"),
-        ProBenefit(icon: "icon-cookie", title: "3X COOKIES", detail: "Every focused minute bakes three"),
-        ProBenefit(icon: "icon-decorate", title: "EVERY ROOM PIECE", detail: "Lanterns, a lemon tree, the swing"),
-        ProBenefit(icon: "icon-settings", title: "STRICT FOCUS", detail: "Leave the app and the batch burns"),
+        ProBenefit(icon: "icon-pie", title: "BAKE PIES!", detail: "PIES BUY THE FANCIEST FURNITURE"),
+        ProBenefit(icon: "icon-cookie", title: "3X COOKIES", detail: "EVERY FOCUSED MINUTE BAKES THREE"),
+        ProBenefit(icon: "icon-decorate", title: "EVERY ROOM PIECE", detail: "LANTERNS, A LEMON TREE, THE SWING"),
+        ProBenefit(icon: "icon-settings", title: "STRICT FOCUS", detail: "LEAVE THE APP AND THE BATCH BURNS"),
     ]
     static let choosePlan = "PICK A PLAN"
     static let plans: [PlanConfig] = [

@@ -81,7 +81,7 @@ struct BookView: View {
     private var empty: some View {
         VStack(spacing: Theme.Spacing.md) {
             PetView(skin: room.skin, pose: .think, size: Theme.Size.pose)
-            Text("THE FIRST PAGE IS STILL BLANK. LET'S BAKE A BATCH AND WRITE IT DOWN!")
+            Text("THE FIRST PAGE IS STILL BLANK. LET'S BAKE A BATCH!")
                 .font(Theme.Typeface.speech)
                 .foregroundStyle(Theme.onSky)
                 .multilineTextAlignment(.center)

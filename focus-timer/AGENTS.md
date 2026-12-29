@@ -77,6 +77,8 @@ Do not boot simulators from scripts. The owner runs the app.
   pushes the bars off a small phone: size it from the space it gets, as the baking pet does. Their
   text stops growing at `Theme.Typeface.sceneLimit`; the rest of the app stops at
   `Theme.Typeface.limit`, which each full-screen cover sets again.
+- **Text fields:** never put one inside `ViewThatFits`. When the keyboard takes space the view is
+  swapped and the field loses its focus. Cards use `HuggingHeight` around a scroll view instead.
 - **Art:** art lives in the asset catalog as transparent PNGs at @2x and @3x. When you add a
   furniture piece, add its art, add its `Catalog` line, and pick a `RoomSlot` (or add a new slot with
   its position and depth).

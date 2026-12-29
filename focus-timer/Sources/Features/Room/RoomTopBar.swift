@@ -18,19 +18,20 @@ struct RoomTopBar: View {
             pill(.cookies, amount: room.state.cookies - held.cookies, onPlus: onCookies)
             pill(.pies, amount: room.state.pies - held.pies, onPlus: onPies)
             Spacer(minLength: 0)
-            Button(action: onSounds) {
-                Image(systemName: room.state.sounds ? "speaker.wave.2.fill" : "speaker.slash.fill")
-                    .font(.system(size: 22, weight: .bold))
-                    .symbolRenderingMode(.palette)
-                    .foregroundStyle(Theme.onSky, Theme.coral)
-                    .contentTransition(.symbolEffect(.replace))
-                    .frame(width: Theme.Size.hit, height: Theme.Size.hit)
-                    .contentShape(Rectangle())
+            if !isDark {
+                Button(action: onSounds) {
+                    Image(systemName: room.state.sounds ? "speaker.wave.2.fill" : "speaker.slash.fill")
+                        .font(.system(size: 22, weight: .bold))
+                        .symbolRenderingMode(.palette)
+                        .foregroundStyle(Theme.onSky, Theme.coral)
+                        .contentTransition(.symbolEffect(.replace))
+                        .frame(width: Theme.Size.hit, height: Theme.Size.hit)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityLabel("Sounds")
+                .transition(.opacity)
             }
-            .buttonStyle(PressStyle())
-            .opacity(isDark ? 0 : 1)
-            .accessibilityHidden(isDark)
-            .accessibilityLabel("Sounds")
         }
         .padding(.horizontal, Theme.Spacing.gutter)
     }
