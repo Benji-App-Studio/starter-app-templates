@@ -20,13 +20,13 @@ enum TimerState: Codable, Equatable {
     var kind: Kind {
         switch self {
         case .idle: .idle
-        case .running(let session): session.phase == .focus ? .focusing : .resting
+        case .running(let session): session.phase == .rest ? .resting : session.isOvertime ? .extra : .focusing
         case .finished: .finished
         case .failed: .failed
         }
     }
 
     enum Kind: Hashable {
-        case idle, focusing, resting, finished, failed
+        case idle, focusing, extra, resting, finished, failed
     }
 }

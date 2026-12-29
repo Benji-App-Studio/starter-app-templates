@@ -6,6 +6,8 @@ struct DecorItem: Identifiable, Hashable, Sendable {
     let name: String
     let slot: RoomSlot
     let price: Price
+    /// How far down the art its light sits, 0 to 1. Lights glow while the room is dark.
+    var glow: Double?
 
     var art: String { "item-\(id)" }
 }

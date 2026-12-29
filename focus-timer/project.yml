@@ -23,6 +23,7 @@ targets:
         product: RevenueCat
       - package: RevenueCat
         product: RevenueCatUI
+      - target: DeepflowWidgets
     info:
       path: Sources/Resources/Info.plist
       properties:
@@ -36,6 +37,9 @@ targets:
         AccentLight: $(ACCENT_LIGHT)
         AccentDark: $(ACCENT_DARK)
         ITSAppUsesNonExemptEncryption: false
+        NSSupportsLiveActivities: true
+        UIBackgroundModes:
+          - audio
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSceneManifest:
@@ -58,4 +62,42 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ENABLE_PREVIEWS: YES
+        DEVELOPMENT_TEAM: $(APP_TEAM_ID)
+  # The Lock Screen and Dynamic Island timer.
+  DeepflowWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+      - path: Sources/Resources/Fonts
+        buildPhase: resources
+      # Shared with the app.
+      - path: Sources/Features/Focus/Engine/FocusActivityAttributes.swift
+      - path: Sources/Theme/Theme.swift
+      - path: Sources/Theme/Color+Theme.swift
+      - path: Sources/Config/AppConfig.swift
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AccentLight: $(ACCENT_LIGHT)
+        AccentDark: $(ACCENT_DARK)
+        UIAppFonts:
+          - Grandstander-SemiBold.ttf
+          - Grandstander-ExtraBold.ttf
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).widgets
+        MARKETING_VERSION: $(APP_VERSION)
+        CURRENT_PROJECT_VERSION: $(APP_BUILD)
+        SWIFT_VERSION: "6.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        SWIFT_STRICT_CONCURRENCY: complete
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
         DEVELOPMENT_TEAM: $(APP_TEAM_ID)

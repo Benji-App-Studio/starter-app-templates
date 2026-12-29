@@ -9,7 +9,7 @@ enum PaywallConfig {
     static let benefits: [ProBenefit] = [
         ProBenefit(icon: "icon-pie", title: "BAKE PIES!", detail: "Pies buy the fanciest furniture"),
         ProBenefit(icon: "icon-cookie", title: "3X COOKIES", detail: "Every focused minute bakes three"),
-        ProBenefit(icon: "icon-decorate", title: "EVERY ROOM PIECE", detail: "Windows, lamps and the cosy bed"),
+        ProBenefit(icon: "icon-decorate", title: "EVERY ROOM PIECE", detail: "Lanterns, a lemon tree, the swing"),
         ProBenefit(icon: "icon-settings", title: "STRICT FOCUS", detail: "Leave the app and the batch burns"),
     ]
     static let choosePlan = "PICK A PLAN"

@@ -27,7 +27,7 @@ enum Theme {
     static let honey = Color(light: 0xE9A84C, dark: 0xE9A84C)
     static let onColor = Color(light: 0xFFFBF2, dark: 0xFFFBF2)
     /// The room while a session runs: dimmed, so the countdown is all that is left.
-    static let focusTint = Color(light: 0x2B1E3D, lightOpacity: 0.62, dark: 0x120B1A, darkOpacity: 0.72)
+    static let focusTint = Color(light: 0x2A1C40, lightOpacity: 0.9, dark: 0x120B1A, darkOpacity: 0.72)
     /// Behind a card.
     static let scrim = Color(light: 0x2B1E3D, lightOpacity: 0.38, dark: 0x000000, darkOpacity: 0.5)
     /// The shop's wallpaper: a warm strawberry pink with a faint pattern.
@@ -37,6 +37,18 @@ enum Theme {
     static let board = Color(light: 0xDDA66C, dark: 0xC7915C)
     /// The speech bubble: soft cream, no outline, so it reads as the pet talking, not a button.
     static let bubble = Color(light: 0xFFF8EC, lightOpacity: 0.88, dark: 0xF4E6CC, darkOpacity: 0.9)
+    /// Lamplight and the oven's warmth while the room is dark.
+    static let glow = Color(light: 0xFFC46B, dark: 0xFFC46B)
+    static let star = Color(light: 0xFFF3D6, dark: 0xFFF3D6)
+    /// Small controls set on the night: dark glass when off, text in `onColor`.
+    static let nightVeil = Color(light: 0x3E2C58, lightOpacity: 0.86, dark: 0x2E1F42, darkOpacity: 0.86)
+    static let nightLine = Color(light: 0xFFFBF2, lightOpacity: 0.3, dark: 0xFFFBF2, darkOpacity: 0.28)
+    /// One colour per tag, in the order of the list.
+    static let tags = [
+        coral, honey, sage,
+        Color(light: 0x9C86C4, dark: 0x9C86C4), Color(light: 0x6FA3C7, dark: 0x6FA3C7),
+        Color(light: 0xD98BA6, dark: 0xD98BA6), Color(light: 0xA5744F, dark: 0xA5744F), Color(light: 0x5F9E97, dark: 0x5F9E97),
+    ]
     static let markerFill = Color(light: 0xFBF1DC, lightOpacity: 0.92, dark: 0xF4E6CC, darkOpacity: 0.92)
 
     enum Spacing {
@@ -78,6 +90,8 @@ enum Theme {
     enum Opacity {
         static let disabled = 0.45
         static let locked = 0.55
+        /// The oven's warmth behind the pet.
+        static let warmth = 0.5
     }
 
     enum Press {
@@ -121,7 +135,10 @@ enum Theme {
         static let roomPet: CGFloat = 0.27
         /// The pet in front of the dimmed room while a session runs.
         static let focusPet: CGFloat = 230
-        static let timerDevice: CGFloat = 320
+        static let timerDevice: CGFloat = 268
+        /// The pet peeking over the timer device, and how much of it the device hides.
+        static let peekingPet: CGFloat = 150
+        static let peekingHidden: CGFloat = 46
         static let marker: CGFloat = 44
         static let tileArt: CGFloat = 84
         static let skinArt: CGFloat = 96
@@ -133,7 +150,22 @@ enum Theme {
         static let nameField: CGFloat = 280
         static let cloud: CGFloat = 280
         /// The room's bottom area keeps one height in every mode, so the room never jumps.
-        static let bottomArea: CGFloat = 168
+        static let bottomArea: CGFloat = 188
+        /// The baking bar under the pet, and the cookie riding its tip.
+        static let bakeBar = CGSize(width: 250, height: 14)
+        static let bakeCookie: CGFloat = 32
+        /// One of the four choices under the timer device.
+        static let option: CGFloat = 46
+        static let optionsMax: CGFloat = 330
+        static let presetWidth: CGFloat = 52
+        /// A treat flying from the result card to its pill.
+        static let flyingTreat: CGFloat = 34
+        /// The tray of pieces in decorate mode.
+        static let trayTile: CGFloat = 78
+        static let soundTile: CGFloat = 64
+        static let slider: CGFloat = 26
+        static let chart: CGFloat = 150
+        static let tagDot: CGFloat = 12
         /// Toasts sit just under the treat pills, never over them.
         static let toastTop: CGFloat = 60
     }

@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// The pet, the wallet and the room. Persisted in UserDefaults on every change.
+/// The pet, the wallet and the rooms. Persisted in UserDefaults on every change.
 @Observable
 final class RoomStore {
     var state: RoomState {
@@ -32,11 +32,21 @@ final class RoomStore {
         balance(price.currency) >= price.amount
     }
 
-    func owns(_ item: DecorItem) -> Bool { state.ownedItems.contains(item.id) }
-    func owns(_ skin: Skin) -> Bool { state.ownedSkins.contains(skin.id) }
+    func owns(_ ware: Ware) -> Bool {
+        switch ware {
+        case .item(let item): state.ownedItems.contains(item.id)
+        case .skin(let skin): state.ownedSkins.contains(skin.id)
+        case .place(let place): state.ownedPlaces.contains(place)
+        }
+    }
 
-    func item(in slot: RoomSlot) -> DecorItem? {
-        state.placed[slot].flatMap(Catalog.item)
+    func item(in slot: RoomSlot, of place: RoomPlace) -> DecorItem? {
+        state.rooms[place]?[slot].flatMap(Catalog.item)
+    }
+
+    /// The furniture of a room.
+    func items(in place: RoomPlace) -> [DecorItem] {
+        RoomSlot.allCases.compactMap { item(in: $0, of: place) }
     }
 
     func earn(_ reward: Reward) {
@@ -44,33 +54,46 @@ final class RoomStore {
         state.pies += reward.pies
     }
 
-    /// Spends the price and places the item. False when the wallet is short.
-    @discardableResult
-    func buy(_ item: DecorItem) -> Bool {
-        guard !owns(item) else {
-            place(item)
-            return true
+    /// Spends the price and puts the piece in its place, the look on the pet, or the pet in the
+    /// room. False when the wallet is short.
+    func buy(_ ware: Ware) -> Bool {
+        if !owns(ware), let price = ware.price {
+            guard spend(price) else { return false }
         }
-        guard spend(item.price) else { return false }
-        state.ownedItems.insert(item.id)
-        place(item)
+        switch ware {
+        case .item(let item):
+            state.ownedItems.insert(item.id)
+            put(item, in: state.place)
+        case .skin(let skin):
+            state.ownedSkins.insert(skin.id)
+            state.skin = skin.id
+        case .place(let place):
+            state.ownedPlaces.insert(place)
+            state.place = place
+        }
         return true
     }
 
-    func place(_ item: DecorItem) {
-        state.placed[item.slot] = item.id
+    func put(_ item: DecorItem, in place: RoomPlace) {
+        state.rooms[place, default: [:]][item.slot] = item.id
     }
 
-    func clear(_ slot: RoomSlot) {
-        state.placed[slot] = nil
+    func clear(_ slot: RoomSlot, in place: RoomPlace) {
+        state.rooms[place]?[slot] = nil
     }
 
-    @discardableResult
-    func buy(_ skin: Skin) -> Bool {
-        guard let price = skin.price, !owns(skin) else { return true }
-        guard spend(price) else { return false }
-        state.ownedSkins.insert(skin.id)
-        return true
+    /// Adds a tag and returns it as saved. Nil when the name is empty, taken, or the list is full.
+    func addTag(_ name: String) -> String? {
+        let tag = String(name.trimmingCharacters(in: .whitespacesAndNewlines).uppercased().prefix(TagConfig.nameLimit))
+        guard !tag.isEmpty, !state.tags.contains(tag), state.tags.count < TagConfig.limit else { return nil }
+        state.tags.append(tag)
+        return tag
+    }
+
+    /// Takes a tag off the list. Past sessions keep it.
+    func removeTag(_ tag: String) {
+        state.tags.removeAll { $0 == tag }
+        if state.tag == tag { state.tag = nil }
     }
 
     func rename(_ name: String) {

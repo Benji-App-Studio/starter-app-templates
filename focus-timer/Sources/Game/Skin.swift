@@ -1,6 +1,6 @@
 import Foundation
 
-/// A look for the pet. The default skin uses the posed art; the others show their own portrait.
+/// A look for the pet. `Pose` picks its art.
 struct Skin: Identifiable, Hashable, Sendable {
     let id: String
     let name: String

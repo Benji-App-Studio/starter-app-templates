@@ -63,6 +63,9 @@ enum RoomSlot: String, CaseIterable, Codable, Sendable, Identifiable {
         }
     }
 
+    /// Hung on a wall rather than standing on the floor.
+    var hangs: Bool { depth == 0 }
+
     /// Where the + marker sits in decorate mode: on the item's middle.
     var marker: CGPoint { center }
 }

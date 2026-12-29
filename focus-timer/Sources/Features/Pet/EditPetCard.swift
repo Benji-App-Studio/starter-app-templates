@@ -64,7 +64,7 @@ struct EditPetCard: View {
     }
 
     private var skin: Skin { Catalog.skins[index] }
-    private var owned: Bool { room.owns(skin) }
+    private var owned: Bool { room.owns(.skin(skin)) }
 
     private func save() {
         room.rename(name)

@@ -1,23 +1,24 @@
 import SwiftUI
 
-/// The big mm:ss left in the running phase, read from the end time every second. Each second
-/// rolls down; with Reduce Motion the digits just change.
+/// The big mm:ss left in the running phase, read from the end time every second. Past the end it
+/// counts the extra time up. Each second rolls; with Reduce Motion the digits just change.
 struct Countdown: View {
-    let endsAt: Date
+    let session: TimerSession
     var tint: Color = Theme.onColor
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { context in
-            let left = max(0, Int(endsAt.timeIntervalSince(context.date).rounded(.up)))
-            Text(Self.format(left))
+        TimelineView(.periodic(from: session.startedAt, by: 1)) { context in
+            let seconds = Int(session.left(at: context.date).rounded(.up))
+            let left = session.isOvertime ? min(seconds, 0) : max(seconds, 0)
+            Text((session.isOvertime ? "+" : "") + Self.format(abs(left)))
                 .font(Theme.Typeface.countdown)
                 .monospacedDigit()
                 .foregroundStyle(tint)
-                .contentTransition(.numericText(countsDown: true))
+                .contentTransition(.numericText(countsDown: !session.isOvertime))
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
-                .accessibilityLabel("\(left / 60) minutes \(left % 60) seconds left")
+                .accessibilityLabel("\(abs(left) / 60) minutes \(abs(left) % 60) seconds \(session.isOvertime ? "extra" : "left")")
                 .animation(reduceMotion ? nil : Motion.quick, value: left)
         }
     }

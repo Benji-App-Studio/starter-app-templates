@@ -17,6 +17,18 @@ enum Motion {
     static let tint = Animation.smooth(duration: 0.6)
     /// The pet's idle breathing: a slow, endless rise and fall.
     static let breathe = Animation.easeInOut(duration: 1.8).repeatForever(autoreverses: true)
+    /// Clouds crossing the sky: a few points, very slowly, back and forth.
+    static let drift = Animation.easeInOut(duration: 16).repeatForever(autoreverses: true)
+    static let driftDistance: CGFloat = 36
+    /// One pose of the pet melting into the next.
+    static let pose = Animation.smooth(duration: 0.25)
+    /// Treats flying to their pill: how long each one takes and how far apart they start.
+    static let flight: TimeInterval = 0.7
+    static let flightGap: TimeInterval = 0.06
+    /// How long the pet keeps smiling after a tap.
+    static let tapStay: Duration = .seconds(2.6)
+    /// How far tapped furniture leans, in degrees.
+    static let lean = 5.0
     /// Letters typing into a speech bubble.
     static let typeInterval: Duration = .milliseconds(22)
     static let toastStay: Duration = .seconds(2.2)

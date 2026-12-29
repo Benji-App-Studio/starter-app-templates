@@ -1,18 +1,25 @@
 import SwiftUI
 
-/// The two treat pills and the sound switch: a bare speaker, no chrome, like the art buttons.
+/// The two treat pills and the sounds button: a bare speaker, no chrome, like the art buttons.
 struct RoomTopBar: View {
     @Environment(RoomStore.self) private var room
+    /// Treats already in the wallet that are still on their way to the pills.
+    let held: Reward
+    /// Set on the night sky, where the setup panel has its own sound choice.
+    let isDark: Bool
     let onCookies: () -> Void
     let onPies: () -> Void
+    let onSounds: () -> Void
+    /// Where each pill's icon sits, for treats to fly to.
+    let onPill: (Currency, CGPoint) -> Void
 
     var body: some View {
         HStack(spacing: Theme.Spacing.xs) {
-            CurrencyPill(currency: .cookies, amount: room.state.cookies, onPlus: onCookies)
-            CurrencyPill(currency: .pies, amount: room.state.pies, onPlus: onPies)
+            pill(.cookies, amount: room.state.cookies - held.cookies, onPlus: onCookies)
+            pill(.pies, amount: room.state.pies - held.pies, onPlus: onPies)
             Spacer(minLength: 0)
-            Button(action: toggleSound) {
-                Image(systemName: soundOn ? "speaker.wave.2.fill" : "speaker.slash.fill")
+            Button(action: onSounds) {
+                Image(systemName: room.state.sounds ? "speaker.wave.2.fill" : "speaker.slash.fill")
                     .font(.system(size: 22, weight: .bold))
                     .symbolRenderingMode(.palette)
                     .foregroundStyle(Theme.onSky, Theme.coral)
@@ -21,15 +28,16 @@ struct RoomTopBar: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(PressStyle())
-            .accessibilityLabel(soundOn ? "Sound on" : "Sound off")
-            .accessibilityHint("Turns sound effects on or off")
+            .opacity(isDark ? 0 : 1)
+            .accessibilityLabel("Sounds")
         }
         .padding(.horizontal, Theme.Spacing.gutter)
     }
 
-    private var soundOn: Bool { room.state.sounds }
-
-    private func toggleSound() {
-        room.state.sounds.toggle()
+    private func pill(_ currency: Currency, amount: Int, onPlus: @escaping () -> Void) -> some View {
+        CurrencyPill(currency: currency, amount: max(0, amount), onPlus: onPlus)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                onPill(currency, CGPoint(x: frame.minX + Theme.Spacing.sm + Theme.Size.pillIcon / 2, y: frame.midY))
+            }
     }
 }

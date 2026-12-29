@@ -9,7 +9,7 @@ struct StopConfirmCard: View {
 
     var body: some View {
         CardShell(title: "ARE YOU SURE?") {
-            PetView(skin: room.skin, pose: .sad, size: Theme.Size.pose * 0.6, breathes: false)
+            PetView(skin: room.skin, pose: .sad, size: Theme.Size.pose * 0.6)
             Text("\(name)'S COOKIES WILL BURN.\nTHAT WOULD BE SO SAD.")
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.ink)

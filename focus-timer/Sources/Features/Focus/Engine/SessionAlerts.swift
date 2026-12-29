@@ -1,7 +1,7 @@
 import Foundation
 import UserNotifications
 
-/// Local notifications for the end of a session or break. The system prompt appears once, over the
+/// Local notifications for a session or break. The system prompt appears once, over the
 /// welcome screen of the story, and again only from the alerts switch in Settings.
 enum SessionAlerts {
     private static var center: UNUserNotificationCenter { .current() }
@@ -28,18 +28,12 @@ enum SessionAlerts {
     }
 
     /// Schedules the alert and returns the id needed to cancel it, or nil when it could not be added.
-    static func schedule(_ phase: TimerPhase, name: String, at date: Date) async -> String? {
+    static func schedule(_ alert: SessionAlert, name: String, at date: Date) async -> String? {
         let interval = date.timeIntervalSinceNow
         guard interval > 0 else { return nil }
         let content = UNMutableNotificationContent()
-        switch phase {
-        case .focus:
-            content.title = "Fresh out of the oven"
-            content.body = "\(name) finished the batch. Come and collect your cookies."
-        case .rest:
-            content.title = "Break's over"
-            content.body = "\(name) is ready to bake again."
-        }
+        content.title = alert.title
+        content.body = alert.body(name: name)
         content.sound = .default
         let id = UUID().uuidString
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)

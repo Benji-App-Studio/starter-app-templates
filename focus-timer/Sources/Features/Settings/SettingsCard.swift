@@ -3,7 +3,7 @@ import SwiftData
 import SwiftUI
 import UIKit
 
-/// Settings as separate cream boards stacked over the dimmed room, the close button under them: sound, focus (strict focus, alerts), the screen,
+/// Settings as separate cream boards stacked over the dimmed room, the close button under them: sound, focus (keep baking, strict focus, alerts), the screen,
 /// Pro (status, restore, manage), about (terms, privacy, rate, contact, credits, version), Delete
 /// all data, and in debug builds sample data and Reset app.
 struct SettingsCard: View {
@@ -15,6 +15,7 @@ struct SettingsCard: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
     @Environment(\.scenePhase) private var scenePhase
+    let onSounds: () -> Void
     let onProRequired: () -> Void
     let onCredits: () -> Void
     let onToast: (String) -> Void
@@ -24,6 +25,9 @@ struct SettingsCard: View {
     @State private var notice: Notice?
     @State private var confirmsDelete = false
     @State private var confirmsReset = false
+    #if DEBUG
+    @AppStorage(Economy.fastOvenKey) private var fastOven = false
+    #endif
 
     var body: some View {
         @Bindable var room = room
@@ -33,9 +37,11 @@ struct SettingsCard: View {
                 VStack(spacing: Theme.Spacing.md) {
                     SettingsSection(title: "SOUND") {
                         SettingsSwitch(title: "SOUND EFFECTS", isOn: $room.state.sounds)
+                        SettingsLink(title: "BACKGROUND SOUND", value: room.state.ambience.title, action: onSounds)
                     }
 
                     SettingsSection(title: "FOCUS", note: alertsNote) {
+                        SettingsSwitch(title: "KEEP BAKING PAST THE END", isOn: $room.state.keepBaking)
                         SettingsSwitch(title: "STRICT FOCUS", isOn: $room.state.strict)
                         SettingsSwitch(title: "DING WHEN THE OVEN'S DONE", isOn: $room.state.alerts)
                     }
@@ -67,6 +73,7 @@ struct SettingsCard: View {
                     #if DEBUG
                     SettingsSection(title: "DEVELOPMENT") {
                         SettingsLink(title: "LOAD SAMPLE DATA", action: loadSampleData)
+                        SettingsSwitch(title: "FAST OVEN (1 MIN = 1 SEC)", isOn: $fastOven)
                         SettingsLink(title: "RESET APP", tint: Theme.coral) { confirmsReset = true }
                     }
                     #endif
@@ -95,7 +102,7 @@ struct SettingsCard: View {
         .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive, action: deleteAll)
         } message: {
-            Text("Your treats, furniture, looks and every baked session are removed. Pro stays. This cannot be undone.")
+            Text("Your treats, furniture, rooms, looks, tags and every baked session are removed. Pro stays. This cannot be undone.")
         }
         .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
             Button("Reset", role: .destructive, action: resetApp)
@@ -120,7 +127,7 @@ struct SettingsCard: View {
     private var alertsNote: String {
         permission == .needsSettings
             ? "NOTIFICATIONS ARE OFF FOR \(AppConfig.name.uppercased()) IN IOS SETTINGS. TURN THEM ON THERE TO HEAR THE DING."
-            : "STRICT FOCUS: LEAVE THE APP DURING A SESSION AND THE BATCH BURNS. LOCKING THE SCREEN IS FINE."
+            : "THE DING ALSO GIVES A HEADS-UP \(Economy.headsUp) MINUTES BEFORE. STRICT FOCUS: LEAVE THE APP DURING A SESSION AND THE BATCH BURNS. LOCKING THE SCREEN IS FINE."
     }
 
     private var contactURL: URL {
