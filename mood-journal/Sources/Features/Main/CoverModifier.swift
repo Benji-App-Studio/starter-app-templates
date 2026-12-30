@@ -7,7 +7,7 @@ struct CoverModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onAppear { model.openCovers += 1 }
-            .onDisappear { model.openCovers -= 1 }
+            .onDisappear { model.openCovers = max(model.openCovers - 1, 0) }
     }
 }
 

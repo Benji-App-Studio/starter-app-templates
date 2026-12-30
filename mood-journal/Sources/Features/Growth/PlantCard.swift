@@ -77,7 +77,7 @@ struct PlantCard: View {
         model.plantStage = stage.index
         shown = seen
         guard seen < stage.index else { return }
-        try? await Task.sleep(for: .milliseconds(1300))
+        try? await Task.sleep(for: Motion.beforeGrowing)
         withAnimation(Motion.respecting(reduceMotion, Motion.fill)) {
             shown = stage.index
             grew = true

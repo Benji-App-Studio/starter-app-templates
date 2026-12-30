@@ -120,6 +120,7 @@ final class AppModel {
 
     /// Back to first launch. Used by Delete all data and the development row in Settings.
     func reset() {
+        openCovers = 0
         entitled = false
         paywallDismissed = false
         profileName = ""

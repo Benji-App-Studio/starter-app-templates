@@ -26,8 +26,20 @@ enum Motion {
     static let toastHold = Duration.seconds(2)
     /// The passcode screen leaving, in its own window.
     static let lockFade = 0.25
-    /// The tide over the whole screen: up to cover it, then on and away.
+    /// The tide over the whole screen: up to cover it, then on and away, a little slower.
     static let tide = 0.62
+    static let ebb = 0.8
+    /// The app's pages are built behind the paywall: when it has arrived, and for this long.
+    static let beforeBuilding = Duration.seconds(1.6)
+    static let building = Duration.seconds(0.5)
+    /// The streak page: the count rolls, then the page settles. The week's checks follow one by one.
+    static let beforeRoll = Duration.milliseconds(650)
+    static let beforeSettling = Duration.seconds(2)
+    static let checkLead = 0.45
+    static let checkStagger = 0.13
+    static let checkDraw = 0.16
+    /// The old plant is seen, and its words are written, before the new one grows.
+    static let beforeGrowing = Duration.milliseconds(1300)
     /// One phase of a breath, as long as the pattern asks. Even at both ends, as a breath is.
     static func breath(_ seconds: Int) -> Animation { .easeInOut(duration: Double(seconds)) }
 

@@ -50,11 +50,11 @@ struct StreakView: View {
         .sensoryFeedback(.success, trigger: arrived)
         .task {
             arrived = true
-            try? await Task.sleep(for: .seconds(2))
+            try? await Task.sleep(for: Motion.beforeSettling)
             settle()
         }
         .task {
-            try? await Task.sleep(for: .milliseconds(650))
+            try? await Task.sleep(for: Motion.beforeRoll)
             withAnimation(Motion.respecting(reduceMotion, Motion.celebrate)) { counted = true } completion: { rolled = true }
         }
         .accessibilityAddTraits(.isModal)

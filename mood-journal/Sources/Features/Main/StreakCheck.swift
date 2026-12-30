@@ -24,9 +24,9 @@ struct StreakCheck: View {
             .frame(width: Theme.Size.smallIcon, height: Theme.Size.smallIcon)
             .onAppear {
                 guard isDone else { return }
-                let wait = 0.45 + Double(order) * 0.13
+                let wait = Motion.checkLead + Double(order) * Motion.checkStagger
                 withAnimation(Motion.respecting(reduceMotion, Motion.card).delay(wait)) { filled = true }
-                withAnimation(Motion.card.delay(wait + 0.16)) { drawn = true }
+                withAnimation(Motion.card.delay(wait + Motion.checkDraw)) { drawn = true }
             }
     }
 }

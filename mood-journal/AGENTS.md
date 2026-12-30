@@ -50,8 +50,9 @@ Do not boot simulators from scripts. The owner runs the app.
 
 - Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
   no `DispatchQueue`, no `Binding(get:set:)`. One type per file.
-- Motion is `.smooth` with no bounce, and nothing is just switched on or faded in. Use the parts in
-  `Theme/`: `.ink(text)` for a title that writes itself in and `InkTransition` for words that change,
+- Motion is `.smooth` with no bounce, and never a hard cut. A plain fade is only for small
+  things (a dim, a check, a photo that has loaded). For a page, a picture, a title or a card use the
+  parts in `Theme/`: `.ink(text)` for a title that writes itself in and `InkTransition` for words that change,
   `.reveal(order)` for the parts of a page, `MeltTransition` for one picture or card becoming another,
   `zoomSource` / `zooms(from:in:)` for a page that opens out of its card, `IrisTransition` for a page
   that opens from a point. The whole app changes behind `TideCurtain` (`AppModel.stage`, or

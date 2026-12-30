@@ -82,13 +82,13 @@ struct RootView: View {
 
     private func buildAppOnce() async {
         // After the paywall has arrived. Then off again, so VoiceOver finds only the paywall.
-        try? await Task.sleep(for: .seconds(1.6))
+        try? await Task.sleep(for: Motion.beforeBuilding)
         if !Task.isCancelled { buildsApp = true }
-        try? await Task.sleep(for: .seconds(0.5))
+        try? await Task.sleep(for: Motion.building)
         buildsApp = false
     }
 
-    /// Changes the stage, and does any waiting work, behind a rising tide; under Reduce Motion, with a fade.
+    /// Changes the stage, and does any waiting work, behind a rising tide.
     private func turn() {
         guard let shownStage else {
             shownStage = model.stage
@@ -96,16 +96,11 @@ struct RootView: View {
         }
         // One tide at a time: a second change while it runs is picked up when the screen is covered.
         guard shownStage != model.stage || model.behindTide != nil, tide == 0 else { return }
-        guard !reduceMotion else {
-            model.finishTurn()
-            withAnimation(Motion.respecting(true, Motion.card)) { self.shownStage = model.stage }
-            return
-        }
         tide = 0.001
-        withAnimation(.easeIn(duration: Motion.tide)) { tide = 1 } completion: {
+        withAnimation(Motion.respecting(reduceMotion, .easeIn(duration: Motion.tide))) { tide = 1 } completion: {
             model.finishTurn()
             self.shownStage = model.stage
-            withAnimation(.easeOut(duration: Motion.tide * 1.3)) { tide = 2 } completion: { tide = 0 }
+            withAnimation(Motion.respecting(reduceMotion, .easeOut(duration: Motion.ebb))) { tide = 2 } completion: { tide = 0 }
         }
     }
 

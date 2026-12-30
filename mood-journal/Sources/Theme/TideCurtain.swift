@@ -1,8 +1,10 @@
 import SwiftUI
 
 /// Water that rises over the whole screen and goes on up and away. The screen behind it changes while
-/// it is covered. `progress` runs from 0 (below the screen) over 1 (covered) to 2 (gone).
+/// it is covered. `progress` runs from 0 (below the screen) over 1 (covered) to 2 (gone). Under Reduce
+/// Motion the screen fades to the page colour and back.
 struct TideCurtain: View, Animatable {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var progress: Double
 
     var animatableData: Double {
@@ -17,6 +19,18 @@ struct TideCurtain: View, Animatable {
     ]
 
     var body: some View {
+        Group {
+            if reduceMotion {
+                Theme.paper.opacity(progress > 1 ? 2 - progress : progress)
+            } else {
+                water
+            }
+        }
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
+    }
+
+    private var water: some View {
         Canvas { context, size in
             let reach = size.height + 160
             for layer in Self.layers {
@@ -42,7 +56,5 @@ struct TideCurtain: View, Animatable {
                 context.stroke(crest, with: .color(Theme.Tide.light.opacity(0.7)), lineWidth: 2)
             }
         }
-        .ignoresSafeArea()
-        .accessibilityHidden(true)
     }
 }
