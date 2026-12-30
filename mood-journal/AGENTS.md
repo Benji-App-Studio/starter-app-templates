@@ -30,6 +30,11 @@ Do not boot simulators from scripts. The owner runs the app.
   the app), the profile, one-time flags and the selected tab. `model.open(test)` opens a test or the
   paywall; `model.recordActivity()` must follow anything that counts toward the streak.
 - `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
+- The passcode lock is `PrivacyShield` in its own window (`PrivacyWindow`), so it covers open sheets and
+  the app switcher. Do not move it into the view tree.
+- `Data/PlantStage.swift` works the plant out from the active days; nothing is stored. A missed
+  day never makes it smaller.
+- Breathing patterns and lengths are data in `BreathingConfig`.
 - Routine completion is derived in `Data/RoutineDay.swift`: mood, journaling and test tasks count the
   real entries of that day; only breathing and check-off tasks write `RoutineLog` (via `RoutineLogger`).
 - Toasts go through `ToastCenter.show`; apply `.toastHost()` to every sheet root so they show above it.
@@ -48,5 +53,10 @@ Do not boot simulators from scripts. The owner runs the app.
 - Motion is `.smooth` with no bounce; only the breathing guide loops. Use `Theme/Motion.swift` and
   respect Reduce Motion. Haptics through `.sensoryFeedback`.
 - Pip and the art come from the asset catalog; never draw a stand-in mascot in code.
+- Shadows go on a background shape: `.background(Theme.card.shadow(Theme.Shadow.card), in: shape)`.
+  `.shadow()` on a view with content also darkens every word and chip inside it.
+- Words are never cut. On a short phone or with large text the art gets smaller; pages with a pinned
+  button use the text limits in `Theme.Size`.
+- Lists sorted by a number need a second key (a name), or equal rows change places.
 - The paywall is soft: Skip opens the app and locked tests bring it back.
 - No TODO comments, placeholder text or unused code in finished work.

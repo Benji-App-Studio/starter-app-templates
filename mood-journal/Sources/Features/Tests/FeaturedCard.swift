@@ -44,7 +44,7 @@ struct FeaturedCard: View {
                             .font(.system(.caption, weight: .bold))
                     }
                     .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(Theme.onGold)
                     .padding(.horizontal, Theme.Spacing.xl)
                     .frame(minHeight: Theme.Size.tapTarget - 4)
                     .background(Theme.gold, in: .capsule)

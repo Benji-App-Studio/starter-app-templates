@@ -10,6 +10,9 @@ struct TabTitle: View {
         Text(title)
             .font(Theme.Typeface.heading)
             .foregroundStyle(Theme.ink)
+            .lineLimit(1)
+            .fixedSize()
+            .dynamicTypeSize(...Theme.Size.headerType)
             .frame(minHeight: Theme.Size.tapTarget)
             .accessibilityAddTraits(.isHeader)
     }

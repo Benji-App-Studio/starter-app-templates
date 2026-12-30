@@ -23,6 +23,7 @@ enum Theme {
     static let success = Color(light: 0x3F8A5C, dark: 0x7CC79A)
     static let flame = Color(light: 0xE0662F, dark: 0xF2884F)
     static let gold = Color(light: 0xE8A53A, dark: 0xF2BE5E)
+    static let onGold = Color(light: 0x2B2230, dark: 0x17131A)
     static let shadow = Color.black.opacity(0.06)
 
     /// Shadows for `.background(fill.shadow(...), in: shape)`. Never put one on a view with content.
@@ -88,6 +89,13 @@ enum Theme {
     enum Size {
         static let primaryButton: CGFloat = 56
         static let fixedControlType = DynamicTypeSize.accessibility2
+        /// One-line headers, and symbols inside a circle of a fixed size.
+        static let headerType = DynamicTypeSize.accessibility1
+        static let circleSymbolType = DynamicTypeSize.xxLarge
+        /// Onboarding and the paywall: pages with a pinned button, where larger text would push words out.
+        static let pinnedPageType = DynamicTypeSize.accessibility1
+        /// Pages that do not scroll, and small print under a pinned button.
+        static let fixedPageType = DynamicTypeSize.xLarge
         static let tapTarget: CGFloat = 44
         static let hairline: CGFloat = 1
         static let icon: CGFloat = 40
@@ -169,6 +177,7 @@ enum Theme {
         /// The onboarding swipe card, its art, and the thumbs under it.
         static let swipeCard: CGFloat = 290
         static let swipeArt: CGFloat = 196
+        static let swipeArtLow: CGFloat = 96
         static let thumbButton: CGFloat = 60
         /// A filled capsule text field (name).
         static let field: CGFloat = 50
@@ -180,6 +189,9 @@ enum Theme {
         /// The notification warm-up: Pip reaching up to "Choose it!".
         static let pointerPip: CGFloat = 130
         static let paywallArt: CGFloat = 230
+        static let paywallArtLow: CGFloat = 104
+        /// What the paywall says, without its picture: the picture gets the rest of the height.
+        static let paywallWords: CGFloat = 270
         /// The ring around the bell or check on the trial-reminder cards.
         static let ring: CGFloat = 104
         static let feedFace: CGFloat = 88

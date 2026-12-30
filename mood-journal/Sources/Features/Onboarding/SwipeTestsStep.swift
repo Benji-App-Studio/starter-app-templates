@@ -37,6 +37,7 @@ struct SwipeTestsStep: View {
             .frame(maxWidth: Theme.Size.swipeCard)
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.sm)
+            .layoutPriority(1)
             HStack(spacing: Theme.Spacing.section + Theme.Spacing.xs) {
                 thumb(liked: false)
                 thumb(liked: true)
@@ -49,6 +50,7 @@ struct SwipeTestsStep: View {
             }
         }
         .padding(.top, Theme.Spacing.lg)
+        .dynamicTypeSize(...Theme.Size.fixedPageType)
         .background(alignment: .bottom) { CloudFooter() }
         .sensoryFeedback(.selection, trigger: decided)
         .sensoryFeedback(.impact(weight: .light), trigger: pastThreshold) { _, new in new }

@@ -46,6 +46,7 @@ struct OnboardingPage<Content: View>: View {
                         .foregroundStyle(Theme.secondary)
                         .tint(Theme.plum)
                         .multilineTextAlignment(.center)
+                        .dynamicTypeSize(...Theme.Size.fixedPageType)
                         .padding(.horizontal, Theme.Spacing.section)
                 }
             }

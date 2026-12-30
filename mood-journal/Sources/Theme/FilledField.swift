@@ -14,6 +14,7 @@ struct FilledField: View {
                 .frame(width: Theme.Spacing.lg)
                 .accessibilityHidden(true)
             TextField(placeholder, text: $text)
+                .accessibilityLabel(placeholder)
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.ink)
         }

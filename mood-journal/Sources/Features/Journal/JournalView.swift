@@ -57,6 +57,9 @@ struct JournalView: View {
             Button { showsStats = true } label: {
                 Label("Stats", systemImage: "chart.pie.fill")
                     .font(Theme.Typeface.label)
+                    .lineLimit(1)
+                    .fixedSize()
+                    .dynamicTypeSize(...Theme.Size.headerType)
                     .foregroundStyle(Theme.plum)
                     .padding(.horizontal, Theme.Spacing.sm)
                     .frame(minHeight: Theme.Size.tapTarget - 6)

@@ -6,11 +6,10 @@ struct SwipeCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            Image(test.cover)
-                .resizable()
-                .scaledToFill()
-                .frame(maxWidth: .infinity)
-                .frame(height: Theme.Size.swipeArt)
+            // The art gives way on a short phone; the words never do.
+            Color.clear
+                .frame(minHeight: Theme.Size.swipeArtLow, maxHeight: Theme.Size.swipeArt)
+                .overlay { Image(test.cover).resizable().scaledToFill() }
                 .clipShape(.rect(cornerRadius: Theme.Radius.control))
                 .padding(.bottom, Theme.Spacing.xxs)
                 .accessibilityHidden(true)

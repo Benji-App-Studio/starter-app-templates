@@ -32,7 +32,9 @@ struct ProfileView: View {
                                     .font(Theme.Typeface.tiny.weight(.medium))
                             }
                             .foregroundStyle(Theme.ink)
-                            .frame(width: Theme.Size.editButton.width, height: Theme.Size.editButton.height)
+                            .padding(Theme.Spacing.xs)
+                            .frame(minWidth: Theme.Size.editButton.width, minHeight: Theme.Size.editButton.height)
+                            .dynamicTypeSize(...Theme.Size.fixedControlType)
                             .background(Theme.fill, in: .rect(cornerRadius: Theme.Radius.small + 2))
                         }
                         .buttonStyle(PressStyle())

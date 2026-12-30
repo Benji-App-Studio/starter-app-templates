@@ -28,6 +28,7 @@ struct OnboardingView: View {
             }
             .frame(maxHeight: .infinity)
         }
+        .dynamicTypeSize(...Theme.Size.pinnedPageType)
         .paperBackground()
         .animation(Motion.respecting(reduceMotion, Motion.step), value: step)
         .sensoryFeedback(.selection, trigger: step)

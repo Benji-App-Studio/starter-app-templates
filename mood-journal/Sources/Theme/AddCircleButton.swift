@@ -9,6 +9,7 @@ struct AddCircleButton: View {
         Button(action: action) {
             Image(systemName: "plus")
                 .font(.system(.title3, weight: .medium))
+                .dynamicTypeSize(...Theme.Size.circleSymbolType)
                 .foregroundStyle(Theme.secondary)
                 .frame(width: Theme.Size.addCircle, height: Theme.Size.addCircle)
                 .background(Theme.fill.shadow(Theme.Shadow.control), in: .circle)

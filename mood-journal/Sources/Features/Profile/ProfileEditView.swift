@@ -16,35 +16,38 @@ struct ProfileEditView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    HStack {
-                        Spacer()
-                        VStack(spacing: Theme.Spacing.sm) {
-                            AvatarView(photo: photo, name: name)
-                            PhotosPicker("Change photo", selection: $item, matching: .images)
-                                .font(Theme.Typeface.label)
-                            if photo != nil {
-                                Button("Remove photo", role: .destructive) {
-                                    photo = nil
-                                    item = nil
+                Group {
+                    Section {
+                        HStack {
+                            Spacer()
+                            VStack(spacing: Theme.Spacing.sm) {
+                                AvatarView(photo: photo, name: name)
+                                PhotosPicker("Change photo", selection: $item, matching: .images)
+                                    .font(Theme.Typeface.label)
+                                if photo != nil {
+                                    Button("Remove photo", role: .destructive) {
+                                        photo = nil
+                                        item = nil
+                                    }
+                                        .font(Theme.Typeface.caption)
                                 }
-                                    .font(Theme.Typeface.caption)
                             }
+                            Spacer()
                         }
-                        Spacer()
+                        .listRowBackground(Color.clear)
                     }
-                    .listRowBackground(Color.clear)
-                }
-                Section("Name") {
-                    TextField(OnboardingConfig.namePlaceholder, text: $name)
-                        .textContentType(.givenName)
-                }
-                Section("Age") {
-                    Picker("Age", selection: $age) {
-                        Text("Not set").tag(String?.none)
-                        ForEach(OnboardingConfig.ages, id: \.self) { Text($0).tag(String?.some($0)) }
+                    Section("Name") {
+                        TextField(OnboardingConfig.namePlaceholder, text: $name)
+                            .textContentType(.givenName)
+                    }
+                    Section("Age") {
+                        Picker("Age", selection: $age) {
+                            Text("Not set").tag(String?.none)
+                            ForEach(OnboardingConfig.ages, id: \.self) { Text($0).tag(String?.some($0)) }
+                        }
                     }
                 }
+                .listRowBackground(Theme.card)
             }
             .scrollContentBackground(.hidden)
             .paperBackground()

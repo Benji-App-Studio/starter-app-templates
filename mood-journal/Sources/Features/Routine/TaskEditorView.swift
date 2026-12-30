@@ -26,149 +26,152 @@ struct TaskEditorView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    VStack(spacing: Theme.Spacing.xs) {
-                        Image(systemName: symbol)
-                            .font(.system(.title3, weight: .semibold))
-                            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-                            .foregroundStyle(tint.ink)
-                            .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                            .background(tint.fill, in: .rect(cornerRadius: Theme.Radius.small))
-                        Text("\(category):")
-                            .font(Theme.Typeface.callout)
-                            .foregroundStyle(Theme.secondary)
-                        if isCustom {
-                            TextField("Task name", text: $title)
-                                .font(Theme.Typeface.section)
-                                .multilineTextAlignment(.center)
-                        } else {
-                            Text(title)
-                                .font(Theme.Typeface.section)
-                                .foregroundStyle(Theme.ink)
-                                .multilineTextAlignment(.center)
+                Group {
+                    Section {
+                        VStack(spacing: Theme.Spacing.xs) {
+                            Image(systemName: symbol)
+                                .font(.system(.title3, weight: .semibold))
+                                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                                .foregroundStyle(tint.ink)
+                                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                                .background(tint.fill, in: .rect(cornerRadius: Theme.Radius.small))
+                            Text("\(category):")
+                                .font(Theme.Typeface.callout)
+                                .foregroundStyle(Theme.secondary)
+                            if isCustom {
+                                TextField("Task name", text: $title)
+                                    .font(Theme.Typeface.section)
+                                    .multilineTextAlignment(.center)
+                            } else {
+                                Text(title)
+                                    .font(Theme.Typeface.section)
+                                    .foregroundStyle(Theme.ink)
+                                    .multilineTextAlignment(.center)
+                            }
                         }
+                        .frame(maxWidth: .infinity)
+                        .listRowBackground(Color.clear)
                     }
-                    .frame(maxWidth: .infinity)
-                    .listRowBackground(Color.clear)
-                }
-                if !mode.isEditing {
-                    Section("Start on") {
-                        Button {
-                            withAnimation(Motion.quick) { picksDate.toggle() }
-                        } label: {
-                            HStack(spacing: Theme.Spacing.sm) {
-                                if !typeSize.isAccessibilitySize {
-                                    Image(systemName: "calendar")
-                                        .foregroundStyle(Theme.accent)
+                    if !mode.isEditing {
+                        Section("Start on") {
+                            Button {
+                                withAnimation(Motion.quick) { picksDate.toggle() }
+                            } label: {
+                                HStack(spacing: Theme.Spacing.sm) {
+                                    if !typeSize.isAccessibilitySize {
+                                        Image(systemName: "calendar")
+                                            .foregroundStyle(Theme.accent)
+                                    }
+                                    // The short date at accessibility sizes, so no word breaks mid-way.
+                                    Text(startDate.formatted(date: typeSize.isAccessibilitySize ? .abbreviated : .complete,
+                                                             time: .omitted))
+                                        .foregroundStyle(Theme.ink)
+                                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                                        .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.8)
+                                        .multilineTextAlignment(.leading)
+                                    Spacer()
+                                    Image(systemName: "chevron.down")
+                                        .font(.system(.footnote, weight: .semibold))
+                                        .rotationEffect(.degrees(picksDate ? 180 : 0))
+                                        .foregroundStyle(Theme.ink)
                                 }
-                                // The short date at accessibility sizes, so no word breaks mid-way.
-                                Text(startDate.formatted(date: typeSize.isAccessibilitySize ? .abbreviated : .complete,
-                                                         time: .omitted))
-                                    .foregroundStyle(Theme.ink)
-                                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
-                                    .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.8)
-                                    .multilineTextAlignment(.leading)
-                                Spacer()
-                                Image(systemName: "chevron.down")
-                                    .font(.system(.footnote, weight: .semibold))
-                                    .rotationEffect(.degrees(picksDate ? 180 : 0))
-                                    .foregroundStyle(Theme.ink)
+                            }
+                            if picksDate {
+                                DatePicker("Start on", selection: $startDate, displayedComponents: .date)
+                                    .datePickerStyle(.wheel)
+                                    .labelsHidden()
                             }
                         }
-                        if picksDate {
-                            DatePicker("Start on", selection: $startDate, displayedComponents: .date)
-                                .datePickerStyle(.wheel)
-                                .labelsHidden()
-                        }
                     }
-                }
-                Section("Repeat") {
-                    // At accessibility sizes the stepper moves under its label, so the words never break.
-                    let rowLayout = typeSize.isAccessibilitySize
-                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
-                        : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
-                    rowLayout {
+                    Section("Repeat") {
+                        // At accessibility sizes the stepper moves under its label, so the words never break.
+                        let rowLayout = typeSize.isAccessibilitySize
+                            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+                            : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+                        rowLayout {
+                            HStack(spacing: Theme.Spacing.sm) {
+                                Image(systemName: "number")
+                                    .foregroundStyle(Theme.accent)
+                                Text("Times Per Day")
+                                    .foregroundStyle(Theme.ink)
+                            }
+                            Spacer(minLength: 0)
+                            HStack(spacing: Theme.Spacing.sm) {
+                                stepButton("minus", tint: Theme.fill, ink: Theme.secondary, label: "Fewer times") {
+                                    timesPerDay = max(1, timesPerDay - 1)
+                                }
+                                .disabled(timesPerDay <= 1)
+                                Text("\(timesPerDay)")
+                                    .font(Theme.Typeface.headline)
+                                    .monospacedDigit()
+                                    .foregroundStyle(Theme.ink)
+                                    .contentTransition(.numericText())
+                                    .frame(minWidth: Theme.Spacing.lg)
+                                stepButton("plus", tint: Theme.accent.opacity(0.14), ink: Theme.accent, label: "More times") {
+                                    timesPerDay = min(RoutineConfig.maxTimesPerDay, timesPerDay + 1)
+                                }
+                                .disabled(timesPerDay >= RoutineConfig.maxTimesPerDay)
+                            }
+                        }
+                        .animation(Motion.quick, value: timesPerDay)
+                        .sensoryFeedback(.selection, trigger: timesPerDay)
+                        .accessibilityElement(children: .contain)
+                    }
+                    Section("Active days") {
                         HStack(spacing: Theme.Spacing.sm) {
-                            Image(systemName: "number")
+                            Image(systemName: "arrow.2.squarepath")
                                 .foregroundStyle(Theme.accent)
-                            Text("Times Per Day")
+                            Text(daily ? "Every day" : "Custom days")
                                 .foregroundStyle(Theme.ink)
-                        }
-                        Spacer(minLength: 0)
-                        HStack(spacing: Theme.Spacing.sm) {
-                            stepButton("minus", tint: Theme.fill, ink: Theme.secondary, label: "Fewer times") {
-                                timesPerDay = max(1, timesPerDay - 1)
-                            }
-                            .disabled(timesPerDay <= 1)
-                            Text("\(timesPerDay)")
-                                .font(Theme.Typeface.headline)
-                                .monospacedDigit()
-                                .foregroundStyle(Theme.ink)
-                                .contentTransition(.numericText())
-                                .frame(minWidth: Theme.Spacing.lg)
-                            stepButton("plus", tint: Theme.accent.opacity(0.14), ink: Theme.accent, label: "More times") {
-                                timesPerDay = min(RoutineConfig.maxTimesPerDay, timesPerDay + 1)
-                            }
-                            .disabled(timesPerDay >= RoutineConfig.maxTimesPerDay)
-                        }
-                    }
-                    .animation(Motion.quick, value: timesPerDay)
-                    .sensoryFeedback(.selection, trigger: timesPerDay)
-                    .accessibilityElement(children: .contain)
-                }
-                Section("Active days") {
-                    HStack(spacing: Theme.Spacing.sm) {
-                        Image(systemName: "arrow.2.squarepath")
-                            .foregroundStyle(Theme.accent)
-                        Text(daily ? "Every day" : "Custom days")
-                            .foregroundStyle(Theme.ink)
-                        Spacer()
-                        Button { daily = true; days = Set(1...7) } label: {
-                            Text("Daily")
-                                .font(Theme.Typeface.captionBold)
-                                .foregroundStyle(daily ? Theme.accent : Theme.secondary)
-                                .lineLimit(1)
-                                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                                .padding(.horizontal, Theme.Spacing.sm)
-                                .frame(minHeight: Theme.Size.dayChip)
-                                .background(daily ? Theme.accent.opacity(0.14) : Theme.fill, in: .capsule)
-                        }
-                        .buttonStyle(.plain)
-                        .fixedSize()
-                        .accessibilityAddTraits(daily ? .isSelected : [])
-                    }
-                    HStack(spacing: Theme.Spacing.xxs) {
-                        ForEach(weekdays, id: \.self) { day in
-                            let isOn = daily || days.contains(day)
-                            Button { pick(day) } label: {
-                                Text(DayMath.calendar.veryShortStandaloneWeekdaySymbols[day - 1])
+                            Spacer()
+                            Button { daily = true; days = Set(1...7) } label: {
+                                Text("Daily")
                                     .font(Theme.Typeface.captionBold)
-                                    .foregroundStyle(isOn ? Theme.accent : Theme.secondary)
-                                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-                                    .frame(width: Theme.Size.dayChip, height: Theme.Size.dayChip)
-                                    .background(isOn ? Theme.accent.opacity(0.14) : Theme.fill, in: .circle)
-                                    .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
-                                    .contentShape(.rect)
+                                    .foregroundStyle(daily ? Theme.accent : Theme.secondary)
+                                    .lineLimit(1)
+                                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                                    .padding(.horizontal, Theme.Spacing.sm)
+                                    .frame(minHeight: Theme.Size.dayChip)
+                                    .background(daily ? Theme.accent.opacity(0.14) : Theme.fill, in: .capsule)
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel(DayMath.calendar.weekdaySymbols[day - 1])
-                            .accessibilityAddTraits(isOn ? .isSelected : [])
+                            .fixedSize()
+                            .accessibilityAddTraits(daily ? .isSelected : [])
                         }
+                        HStack(spacing: Theme.Spacing.xxs) {
+                            ForEach(weekdays, id: \.self) { day in
+                                let isOn = daily || days.contains(day)
+                                Button { pick(day) } label: {
+                                    Text(DayMath.calendar.veryShortStandaloneWeekdaySymbols[day - 1])
+                                        .font(Theme.Typeface.captionBold)
+                                        .foregroundStyle(isOn ? Theme.accent : Theme.secondary)
+                                        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                                        .frame(width: Theme.Size.dayChip, height: Theme.Size.dayChip)
+                                        .background(isOn ? Theme.accent.opacity(0.14) : Theme.fill, in: .circle)
+                                        .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                                        .contentShape(.rect)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(DayMath.calendar.weekdaySymbols[day - 1])
+                                .accessibilityAddTraits(isOn ? .isSelected : [])
+                            }
+                        }
+                        .sensoryFeedback(.selection, trigger: days)
+                        .sensoryFeedback(.selection, trigger: daily)
                     }
-                    .sensoryFeedback(.selection, trigger: days)
-                    .sensoryFeedback(.selection, trigger: daily)
-                }
-                if mode.isEditing {
-                    Section {
-                        Button { confirmsDelete = true } label: {
-                            Label {
-                                Text("Delete Task").foregroundStyle(Theme.ink)
-                            } icon: {
-                                Image(systemName: "trash").foregroundStyle(Theme.danger)
+                    if mode.isEditing {
+                        Section {
+                            Button { confirmsDelete = true } label: {
+                                Label {
+                                    Text("Delete Task").foregroundStyle(Theme.ink)
+                                } icon: {
+                                    Image(systemName: "trash").foregroundStyle(Theme.danger)
+                                }
                             }
                         }
                     }
                 }
+                .listRowBackground(Theme.card)
             }
             .scrollContentBackground(.hidden)
             .paperBackground()

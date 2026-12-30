@@ -35,6 +35,7 @@ struct TestDetailView: View {
                         .accessibilityHidden(true)
                     Text(test.title)
                         .font(Theme.Typeface.heading)
+                        .dynamicTypeSize(...Theme.Size.fixedControlType)
                         .foregroundStyle(Theme.ink)
                     HStack(spacing: Theme.Spacing.xxs + 2) {
                         TagPill(text: "\(test.minutes) min")

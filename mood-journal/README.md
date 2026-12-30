@@ -15,52 +15,58 @@ tests. It sells them as one weekly plan with a 7-day trial behind a soft paywall
 ## Features
 
 - Onboarding with a local profile instead of an account: Create your space, Create profile (photo and
-  name), Select your age (one tap moves on), four test cards to swipe or thumb up and down, a
+  name), "How do you feel right now?" (the answer becomes the first mood card), Select your age (one
+  tap moves on), four test cards to swipe or thumb up and down, a
   sample test card ("What is your personality type?"), a notification warm-up with Pip pointing at
   Allow, the free trial guide, and "We'll send a reminder 2 days before your free trial ends" with
-  the real date
+  the real date. The last two pages show only when the plan has a trial
 - A soft trial paywall: Skip and Restore, two Pips, "Try 7 days, then $6.99/week", "No commitment.
-  Cancel anytime.", "Secured with the App Store", and "{Name}, Accept Free Trial". Price, period and
+  Cancel anytime.", three lines on what it opens and what stays free, "Secured with the App Store", and "{Name}, Accept Free Trial". Price, period and
   trial come from the store product. Skip opens the app; locked tests bring the paywall back as a sheet
 - After a purchase: "Want Us to Remind You When Your Trial Ends?" schedules a real local notification
   two days before the trial ends, then "Great! Notifications Enabled"
 - Five tabs: Home, Journal, Tests, Growth, Profile
-- Home: notifications, the streak, Your Routine (tasks left, a week of progress rings where tapping a
+- Home: notifications, the streak, "How are you feeling now?" with five faces (one tap opens the card
+  with that mood), Your Routine (tasks left, a week of progress rings where tapping a
   day changes the list in place, three tasks, Add Task or See All), a one-time routine tip, Test
   Results tiles and Uplifting Quizzes with "n/m completed", Breathe and Unwind, a check-in card and
   the daily affirmation with a shareable card
 - Routine: any day of the week, swipe a task to Skip, Edit or Delete, Add New Task with your own task
   or nine popular picks, and a task sheet with start date, times per day and active days. Journaling,
-  mood and test tasks tick themselves when you make that entry; Mindful Breathing opens a guided
-  breathing circle; simple tasks are a tap
+  mood and test tasks tick themselves when you make that entry; simple tasks are a tap
+- Mindful Breathing: three patterns (Even 4-4, Unwind 4-6, Box 4-4-4-4) for one, two or three minutes,
+  with a count, a ring, a light tap on each phase and Pause. It pauses when you leave the app
 - Streak: the first activity of a day shows a warm glow with a clay flame and a giant count, then a
-  white page with Pip peeking over the week and "{Name}, you've started a streak!"
+  white page where Pip cheers over the week, with a line that fits the length of the streak
 - Journal: Track Your Mood, Foster Gratitude, Ease Anxiety and Release Worry cards, and a feed by day
   with Edit and Delete. A mood card has the date and time, a note, a five-stop slider with Pip's face,
   feelings (positive and negative, add your own, remove and reorder), sixteen activities and a photo.
   Several cards a day are fine. Guided journals are four prompts with "1 of 4" and arrows
-- Stats: average mood by week, month or year, Joy/Down activities, mood distribution, year in pixels
+- Stats: average mood by week, month or year, one plain sentence about the pattern in your cards,
+  Joy/Down activities, mood distribution, year in pixels
 - Tests: a search pill over today's featured hero, Most Popular, Uplifting Quizzes, your picks from
   onboarding and Explore Yourself, and a Continue bar. Eight tests and four quizzes, each with real questions,
   scoring and reflective results: Likert or written answers, resume where you left off, report a
   question by email, share the result as an image or the test as a link, and a one-time rating ask
-- Growth: the overwhelm check-in and how far you've come
+- Growth: Pip waters a clay plant that grows with your active days (0, 3, 7, 14 and 30). A missed day
+  never takes a leaf away. Below it, how far you've come and the overwhelm check-in
 - Profile and Settings: photo, name and age, your results, tests you liked; colour theme, a
-  four-digit passcode (Keychain) that locks the app on launch and return, the daily reminder and its
+  four-digit passcode (Keychain) that locks the app on launch and return, covers it in the app
+  switcher, and can be left only by erasing the app's data, the daily reminder and its
   hour, restore and manage subscription, feature request and support by email, rate, share, terms,
   privacy, version, delete all data; Load sample data and Reset in debug builds
 - SwiftUI, SwiftData, Swift Charts, Swift 6, iOS 26, RevenueCat. No other packages
 
 ## Screens
 
-- **Onboarding**: eight equal progress dots in the prompt colours just above one main button, which
+- **Onboarding**: the welcome picture runs up under the status bar. Equal progress dots in the prompt colours just above one main button, which
   is inset from the edges on a soft halo, over drawn clouds. The trial guide shows three day cards
   over a progress rail; the reminder page a clay bell and the date. Age picks on tap. The test cards tilt as you
   drag, show a thumb as you pass the threshold and fly off; the thumbs do the same. The notification
   page asks iOS for permission and turns on the daily reminder if allowed.
 - **Paywall**: as above. Plans that fail to load show a retry instead of a price.
-- **Home**: bell (with a badge when there is something new), "Home", the flame and streak count.
-  Then the routine on a full-width warm band with a clay sun, the shelves (each title in its own
+- **Home**: bell (with a badge until you have looked), "Home", the flame and streak count, the five
+  faces. Then the routine on a full-width warm band with a clay sun, the shelves (each title in its own
   colour with an icon), Breathe and Unwind, the check-in card ("Alex, what's been weighing on
   you?" opens the overwhelm check-in) and the affirmation.
 - **Routine day**: "Today, December 4, 2026", the week of rings, "n tasks left today", tasks with
@@ -68,18 +74,20 @@ tests. It sells them as one weekly plan with a 7-day trial behind a soft paywall
   Delete, and an Add Task row. Delete asks in a centred dialog and keeps past progress.
 - **Journal**: the Stats pill, the four prompt cards, then day headings with mood cards (face, word,
   time, activities, feelings, note, photo) and guided entries (prompt and answer pairs).
-- **Mood card**: close, the date pill (a wheel), then "Your note", Mood (face, Unhappy and Happy
-  around a five-stop slider), Feelings, Activities and Photo, with Save card pinned. Feelings and
+- **Mood card**: close, the date pill (a wheel), then Mood (face, Unhappy and Happy around a
+  five-stop slider), Feelings, Activities, "Your note" and Photo, with Save card pinned. The note stays
+  above the keyboard as it grows; closing a changed card asks first. Feelings and
   activities open as floating cards over a dim; the feelings editor has minus buttons and reordering.
 - **Tests**: a card per test with art, title, three lines, minutes and question count, a check when
   done and a lock when not free. The detail page has the art over a white card, the description with
   "Show full description", What you get with badges, the last result, an outlined "Continue to
   question n/N" over Get started, Retake or Unlock with free trial. Questions sit at the top in bold
   with five one-colour rings (large at the ends) or white radio cards, a thick progress track, square
-  flag and close, and a round back button from the second question; past two thirds, "You're one
-  step closer — don't stop". Confirmations everywhere are centred cards, not action sheets.
+  flag and close, and a round back button from the second question; past two thirds, "Almost
+  there, keep going". Closing asks "Stop here?" and keeps the answers. Confirmations everywhere are centred cards, not action sheets.
 - **Result**: the outcome as a first-person line, what it means, a note that it is a reflection and
-  not a diagnosis, Share Test Result, Share Link to Test, and the rating card after the first result.
+  not a diagnosis, Share Test Result, Share Link to Test, and one rating card after the first result.
+  When two outcomes tie, the last answer decides.
 
 ## Design decisions
 
@@ -88,19 +96,22 @@ tests. It sells them as one weekly plan with a 7-day trial behind a soft paywall
   category tints: sun (mood), rose (gratitude), sky (anxiety), sage (worry). Dark: `#17131A` paper,
   `#241E28` cards, coral `#F08A72`, plum `#BBA5E6`. Five mood colours from clay red to green.
 - **Type**: Newsreader (bundled, OFL) for titles, statements and quotes; SF for everything else. All
-  styles scale with Dynamic Type; the keypad and week strip cap at the largest non-accessibility size.
-- **Art** (`Resources/Assets.xcassets`): made for this template and shipped @2x and @3x: Pip in eight
-  poses and five mood faces from one character sheet, twelve test covers, the welcome scene and the
-  app icon. Six clay spot pieces (calendar, bell, lightbulb, breathing orb, sun and clouds, flame) are
+  styles scale with Dynamic Type. Pages with a pinned button, one-line headers and symbols in a circle
+  have an upper limit (`Theme.Size`), so no word is cut.
+- **Art** (`Resources/Assets.xcassets`): made for this template and shipped @2x and @3x: Pip in seven
+  poses and five mood faces from one character sheet, five plant stages, twelve test covers, the
+  welcome scene and the app icon. Six clay spot pieces (calendar, bell, lightbulb, breathing orb, sun and clouds, flame) are
   single-scale 600 px cut-outs.
 - **Tests** (`Config/Tests/`): one engine for all twelve. A test is data: questions (Likert or
   written options), a scoring rule (bands of the total, the most-chosen category, or four letter
   pairs for the personality type) and outcomes. Results are worded as reflections.
 - **Navigation**: `TabView` with the `Tab` API; each tab has its own `NavigationStack`. Mood cards,
   guided journals, breathing and test runs are full-screen covers; the paywall from a locked test is
-  a sheet. Root crossfades between onboarding, paywall and app; the passcode lock sits above the app.
+  a sheet. Root crossfades between onboarding, paywall and app; the passcode lock has its own
+  window, above every sheet.
 - **Motion**: `.smooth` only (`Theme/Motion.swift`). Pages and questions rise 12 pt as they fade in,
-  cards fly off on a swipe, toasts drop from the top, chart bars grow once. Reduce Motion turns
+  cards fly off on a swipe, toasts drop from the top, chart bars grow once, the breathing circle follows
+  the breath. Reduce Motion turns
   movement into fades. Haptics on answers, swipes, saves, the streak, and passcode errors.
 - **Honesty**: mail-based features open Mail with the text filled in and say so when Mail isn't set
   up; nothing claims to be sent from inside the app. The trial reminder is a real notification.
@@ -157,16 +168,18 @@ Daymood.xcodeproj            open this
 Config/                      App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
 Sources/
   DaymoodApp.swift           app entry: SwiftData container and the stores
-  RootView.swift             onboarding → paywall → app, crossfaded; passcode lock and toasts on top
+  RootView.swift             onboarding → paywall → app, crossfaded; toasts on top
   Config/                    AppConfig, OnboardingConfig, PaywallConfig, MoodConfig, JournalConfig,
-                             RoutineConfig, AffirmationConfig, ReminderConfig and their types
+                             RoutineConfig, BreathingConfig, GrowthConfig, StreakConfig, AffirmationConfig,
+                             ReminderConfig and their types
     Tests/                   the test engine (definition, questions, scoring) and twelve tests
   State/                     AppModel (routing, profile, flags, tab), ReminderStore, ProfileStore,
-                             FeelingStore, PasscodeStore, ToastCenter, Appearance
+                             FeelingStore, PasscodeStore, PrivacyWindow, ToastCenter, Appearance
   Purchases/                 PurchaseService protocol, mock, RevenueCat, PurchaseStore
   Theme/                     Theme (colours, spacing, radii, sizes, type), Motion, buttons, chips, toasts
   Data/                      CheckIn, JournalEntry, RoutineTask, RoutineLog, TestRecord, InboxItem
-                             (SwiftData), Mood, JournalKind, RoutineDay, Streak, SampleData, DataReset
+                             (SwiftData), Mood, MoodInsight, JournalKind, RoutineDay, Streak, PlantStage,
+                             SampleData, DataReset
   Features/
     Shared/                  WeekStrip, TaskRow, TestCard, TestShelf, ActivitySheet, toasts, mail links
     Onboarding/ Paywall/ Main/
@@ -187,11 +200,8 @@ scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
   Which Season Are You? stay free.
 - Not included: account sign-in (Apple, Google, Facebook, email), a tracking prompt, sponsored
   therapy or specialist cards, relaxing games, a one-time offer and social follow links.
-- Simulator QA (iPhone, iOS 26, fresh install): the whole onboarding (profile toast, age
-  auto-advance, swiping the test cards and tapping the thumbs, the system notification prompt, the
-  trial guide and the reminder date) went through to the paywall. Then Skip, then Home and its routine:
-  mood card (slider, feelings chips on and off, save), the first-streak screen, and six breaths that
-  tick the task. A locked test brought the paywall back; the mock purchase unlocked it and asked about
-  the trial reminder, which was then scheduled. A full test ran to its result, the theme switched to
-  Dark, sample data filled Journal, Stats and Growth, and Home and Tests were checked at the largest
-  accessibility text size.
+- Simulator QA (iPhone, iOS 26): the whole onboarding to Home, one job of each kind and every screen
+  that shows it, the passcode (set, lock over an open card, wrong code, forgot and erase), a paused and
+  resumed breathing session, a quiz to its result, sample data in every tab. Dark mode and the largest
+  text on the main pages; a small phone (375 x 647) on the onboarding, the paywall and Home.
+- Not proven: a real iPhone (vibration, sound), VoiceOver by ear, and a real App Store purchase.

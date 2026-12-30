@@ -13,7 +13,7 @@ struct ValueStep: View {
                     .foregroundStyle(Theme.plum)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, Theme.Spacing.lg)
+                    .padding(.vertical, Theme.Spacing.md)
                     .padding(.horizontal, Theme.Spacing.md)
                     .background(Theme.plumTint, in: .rect(cornerRadius: Theme.Radius.sheet - 4))
                     .padding(.horizontal, Theme.Spacing.md)
@@ -35,7 +35,6 @@ struct ValueStep: View {
             .accessibilityElement(children: .combine)
             .accessibilityLabel("A sample test with true or false answers")
             hint
-                .padding(.top, Theme.Spacing.sm)
             OnboardingTitle(title: OnboardingConfig.valueHeadline)
         }
     }

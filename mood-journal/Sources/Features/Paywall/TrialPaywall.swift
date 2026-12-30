@@ -6,6 +6,7 @@ struct TrialPaywall: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var notice: Notice?
     @State private var appeared = false
     let close: () -> Void
@@ -23,7 +24,9 @@ struct TrialPaywall: View {
                     Image("pip-pair")
                         .resizable()
                         .scaledToFit()
-                        .frame(maxHeight: Theme.Size.paywallArt)
+                        .containerRelativeFrame(.vertical) { height, _ in
+                            typeSize.isAccessibilitySize ? Theme.Size.paywallArtLow : min(max(height - Theme.Size.paywallWords, Theme.Size.paywallArtLow), Theme.Size.paywallArt)
+                        }
                         .opacity(appeared ? 1 : 0)
                         .offset(y: appeared || reduceMotion ? 0 : Motion.rise * 2)
                         .padding(.top, Theme.Spacing.section)
@@ -63,7 +66,9 @@ struct TrialPaywall: View {
                 .frame(minHeight: Theme.Size.tapTarget - 8)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
+            .dynamicTypeSize(...Theme.Size.fixedPageType)
         }
+        .dynamicTypeSize(...Theme.Size.pinnedPageType)
         .background(alignment: .bottom) { CloudFooter() }
         .background {
             LinearGradient(colors: [Theme.Tint.sun.opacity(0.7), Theme.plumTint.opacity(0.6), Theme.paper],

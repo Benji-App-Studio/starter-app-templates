@@ -24,7 +24,7 @@ struct TaskRow: View {
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(quiet ? Theme.secondary : Theme.ink)
                     .strikethrough(entry.isDone, color: Theme.secondary)
-                    .lineLimit(4)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: Theme.Spacing.xs)
             trailing

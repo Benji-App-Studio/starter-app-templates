@@ -29,108 +29,111 @@ struct SettingsView: View {
 
     var body: some View {
         List {
-            Section("Account") {
-                Button { editsProfile = true } label: { row("My account", symbol: "person.fill", tint: Theme.success) }
-            }
-            Section("Purchases") {
-                if model.entitled {
-                    Label("Subscription active", systemImage: "checkmark.seal.fill")
-                        .foregroundStyle(Theme.success)
-                    Link(destination: URL(string: "https://apps.apple.com/account/subscriptions")!) {
-                        row("Manage subscription", symbol: "creditcard.fill", tint: Theme.success)
+            Group {
+                Section("Account") {
+                    Button { editsProfile = true } label: { row("My account", symbol: "person.fill", tint: Theme.success) }
+                }
+                Section("Purchases") {
+                    if model.entitled {
+                        Label("Subscription active", systemImage: "checkmark.seal.fill")
+                            .foregroundStyle(Theme.success)
+                        Link(destination: URL(string: "https://apps.apple.com/account/subscriptions")!) {
+                            row("Manage subscription", symbol: "creditcard.fill", tint: Theme.success)
+                        }
+                    } else {
+                        Button { model.presentsPaywall = true } label: { row(TrialInfo.days(store) > 0 ? "Start free trial" : "Subscribe", symbol: "sparkles", tint: Theme.success) }
                     }
-                } else {
-                    Button { model.presentsPaywall = true } label: { row(TrialInfo.days(store) > 0 ? "Start free trial" : "Subscribe", symbol: "sparkles", tint: Theme.success) }
+                    Button {
+                        Task { notice = await store.restore() }
+                    } label: { row("Restore purchases", symbol: "arrow.clockwise", tint: Theme.success, chevron: false) }
                 }
-                Button {
-                    Task { notice = await store.restore() }
-                } label: { row("Restore purchases", symbol: "arrow.clockwise", tint: Theme.success, chevron: false) }
-            }
-            Section("Color theme") {
-                Button { picksTheme = true } label: {
-                    row(model.appearance == .system ? "Same as system" : model.appearance.title,
-                        symbol: "paintpalette.fill", tint: Theme.Tint.roseInk)
+                Section("Color theme") {
+                    Button { picksTheme = true } label: {
+                        row(model.appearance == .system ? "Same as system" : model.appearance.title,
+                            symbol: "paintpalette.fill", tint: Theme.Tint.roseInk)
+                    }
                 }
-            }
-            Section("Passcode") {
-                Toggle(isOn: $passcodeOn) {
-                    label("Ask for a passcode", symbol: "shield.fill", tint: Theme.gold)
-                }
-                .tint(Theme.success)
-                Button { setsPasscode = true } label: {
-                    row("Change passcode", symbol: "key.fill", tint: passcode.isEnabled ? Theme.gold : Theme.secondary,
-                        dimmed: !passcode.isEnabled)
-                }
-                .disabled(!passcode.isEnabled)
-            }
-            Section {
-                Toggle(isOn: $reminderOn) { label("Daily check-in", symbol: "bell.fill", tint: Theme.Tint.skyInk) }
+                Section("Passcode") {
+                    Toggle(isOn: $passcodeOn) {
+                        label("Ask for a passcode", symbol: "shield.fill", tint: Theme.gold)
+                    }
                     .tint(Theme.success)
-                if reminders.isActive {
-                    Picker("Time", selection: $hour) {
-                        ForEach(6..<24, id: \.self) { hour in
-                            Text(DayMath.calendar.date(bySettingHour: hour, minute: 0, second: 0, of: .now)?
-                                .formatted(date: .omitted, time: .shortened) ?? "\(hour):00").tag(hour)
+                    Button { setsPasscode = true } label: {
+                        row("Change passcode", symbol: "key.fill", tint: passcode.isEnabled ? Theme.gold : Theme.secondary,
+                            dimmed: !passcode.isEnabled)
+                    }
+                    .disabled(!passcode.isEnabled)
+                }
+                Section {
+                    Toggle(isOn: $reminderOn) { label("Daily check-in", symbol: "bell.fill", tint: Theme.Tint.skyInk) }
+                        .tint(Theme.success)
+                    if reminders.isActive {
+                        Picker("Time", selection: $hour) {
+                            ForEach(6..<24, id: \.self) { hour in
+                                Text(DayMath.calendar.date(bySettingHour: hour, minute: 0, second: 0, of: .now)?
+                                    .formatted(date: .omitted, time: .shortened) ?? "\(hour):00").tag(hour)
+                            }
                         }
                     }
-                }
-                if reminders.access == .denied {
-                    Button("Open iOS Settings") {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                    if reminders.access == .denied {
+                        Button("Open iOS Settings") {
+                            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                        }
+                    }
+                } header: {
+                    Text("Reminders")
+                } footer: {
+                    if reminders.access == .denied {
+                        Text("Notifications are off for \(AppConfig.name). Turn them on in iOS Settings to get reminders.")
+                    } else if let trial = reminders.trialReminder {
+                        Text("Trial reminder set for \(trial.formatted(.dateTime.month(.wide).day())).")
                     }
                 }
-            } header: {
-                Text("Reminders")
-            } footer: {
-                if reminders.access == .denied {
-                    Text("Notifications are off for \(AppConfig.name). Turn them on in iOS Settings to get reminders.")
-                } else if let trial = reminders.trialReminder {
-                    Text("Trial reminder set for \(trial.formatted(.dateTime.month(.wide).day())).")
+                Section {
+                    Button { requestsFeature = true } label: { row("Request a new feature", symbol: "lightbulb.fill", tint: Theme.gold) }
+                    Button { requestReview() } label: { row("Rate \(AppConfig.name)", symbol: "star.fill", tint: Theme.gold) }
+                    Button { mail(subject: "\(AppConfig.name) support") } label: {
+                        row("Contact support", symbol: "envelope.fill", tint: Theme.gold)
+                    }
+                } header: {
+                    Text("Feedback")
+                } footer: {
+                    Text("Tell us what would make \(AppConfig.name) better")
                 }
-            }
-            Section {
-                Button { requestsFeature = true } label: { row("Request a new feature", symbol: "lightbulb.fill", tint: Theme.gold) }
-                Button { requestReview() } label: { row("Rate \(AppConfig.name)", symbol: "star.fill", tint: Theme.gold) }
-                Button { mail(subject: "\(AppConfig.name) support") } label: {
-                    row("Contact support", symbol: "envelope.fill", tint: Theme.gold)
+                Section("Social") {
+                    ShareLink(item: "I've been using \(AppConfig.name) to check in with myself. Give it a try.") {
+                        row("Share with friends", symbol: "arrowshape.turn.up.right.fill", tint: Theme.plum)
+                    }
                 }
-            } header: {
-                Text("Feedback")
-            } footer: {
-                Text("Share your ideas for \(AppConfig.name) improvement")
-            }
-            Section("Social") {
-                ShareLink(item: "I've been using \(AppConfig.name) to check in with myself. Give it a try.") {
-                    row("Share with friends", symbol: "arrowshape.turn.up.right.fill", tint: Theme.plum)
+                Section("About") {
+                    Link(destination: AppConfig.termsURL) { row("Terms of Use", symbol: "doc.text.fill", tint: Theme.secondary) }
+                    Link(destination: AppConfig.privacyURL) { row("Privacy Policy", symbol: "hand.raised.fill", tint: Theme.secondary) }
+                    HStack {
+                        label("Version", symbol: "info.circle.fill", tint: Theme.secondary)
+                        Spacer()
+                        Text("\(AppConfig.version) (\(AppConfig.build))").foregroundStyle(Theme.secondary)
+                    }
                 }
-            }
-            Section("About") {
-                Link(destination: AppConfig.termsURL) { row("Terms of Use", symbol: "doc.text.fill", tint: Theme.secondary) }
-                Link(destination: AppConfig.privacyURL) { row("Privacy Policy", symbol: "hand.raised.fill", tint: Theme.secondary) }
-                HStack {
-                    label("Version", symbol: "info.circle.fill", tint: Theme.secondary)
-                    Spacer()
-                    Text("\(AppConfig.version) (\(AppConfig.build))").foregroundStyle(Theme.secondary)
+                Section {
+                    Button("Delete all data", role: .destructive) { confirmsDelete = true }
+                } footer: {
+                    Text("Everything stays on this device. Deleting removes your entries, routine, results, photo and passcode.")
                 }
-            }
-            Section {
-                Button("Delete all data", role: .destructive) { confirmsDelete = true }
-            } footer: {
-                Text("Everything stays on this device. Deleting removes your entries, routine, results, photo and passcode.")
-            }
-            #if DEBUG
-            Section("Development") {
-                Button("Load sample data") {
-                    SampleData.load(into: context, model: model)
-                    toasts.show("Sample data loaded")
+                #if DEBUG
+                Section("Development") {
+                    Button("Load sample data") {
+                        SampleData.load(into: context, model: model)
+                        toasts.show("Sample data loaded")
+                    }
+                    Button("Reset to first launch", role: .destructive) {
+                        store.resetMock()
+                        DataReset.eraseEverything(context: context, model: model, profile: profile, feelings: feelings,
+                                                  passcode: passcode, reminders: reminders)
+                    }
                 }
-                Button("Reset to first launch", role: .destructive) {
-                    store.resetMock()
-                    DataReset.eraseEverything(context: context, model: model, profile: profile, feelings: feelings,
-                                              passcode: passcode, reminders: reminders)
-                }
+                #endif
             }
-            #endif
+            .listRowBackground(Theme.card)
         }
         .tint(Theme.ink)
         .scrollContentBackground(.hidden)

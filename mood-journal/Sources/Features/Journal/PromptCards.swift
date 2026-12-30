@@ -26,6 +26,7 @@ struct PromptCards: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Image(systemName: symbol)
                     .font(.system(.footnote, weight: .bold))
+                    .dynamicTypeSize(...Theme.Size.circleSymbolType)
                     .foregroundStyle(fill)
                     .frame(width: Theme.Size.promptIcon, height: Theme.Size.promptIcon)
                     .background(ink, in: .circle)
@@ -34,14 +35,16 @@ struct PromptCards: View {
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(ink)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)
                 Text(subtitle)
                     .font(Theme.Typeface.tiny)
                     .foregroundStyle(ink.opacity(0.85))
                     .lineLimit(1)
             }
             .padding(Theme.Spacing.sm)
-            .frame(width: Theme.Size.promptWidth, alignment: .leading)
+            // The card gets wider with larger text, so its words are never cut.
+            .fixedSize(horizontal: true, vertical: false)
+            .frame(minWidth: Theme.Size.promptWidth, alignment: .leading)
+            .dynamicTypeSize(...Theme.Size.fixedControlType)
             .frame(minHeight: Theme.Size.promptHeight)
             .background(fill, in: .rect(cornerRadius: Theme.Radius.control))
             .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control).strokeBorder(ink.opacity(0.35), lineWidth: 1.5))

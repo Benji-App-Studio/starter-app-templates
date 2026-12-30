@@ -13,6 +13,7 @@ struct CircleIconButton: View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.system(.callout, weight: .medium))
+                .dynamicTypeSize(...Theme.Size.circleSymbolType)
                 .foregroundStyle(tint)
                 .frame(width: Theme.Size.headerButton, height: Theme.Size.headerButton)
                 .background(fill, in: .circle)

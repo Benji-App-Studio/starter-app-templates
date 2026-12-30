@@ -47,6 +47,8 @@ struct TrialGuideStep: View {
                 .foregroundStyle(Theme.ink.opacity(0.85))
                 .fixedSize(horizontal: false, vertical: true)
         }
+        // Three narrow cards side by side: larger text would break its words.
+        .dynamicTypeSize(...Theme.Size.fixedPageType)
         .padding(Theme.Spacing.sm)
         .frame(maxWidth: .infinity, minHeight: Theme.Size.guideCard, maxHeight: .infinity, alignment: .topLeading)
         .background(isCurrent ? Theme.plumTint : Theme.card, in: .rect(cornerRadius: Theme.Radius.control))
