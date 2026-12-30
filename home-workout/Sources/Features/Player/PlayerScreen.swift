@@ -105,7 +105,7 @@ struct PlayerScreen: View {
             Text(eyebrow(phase))
                 .font(.title3.weight(.semibold).monospacedDigit())
                 .foregroundStyle(Theme.highlight)
-                .contentTransition(.numericText())
+                .contentTransition(.identity)
             Text(phase.move.exercise.title)
                 .font(.system(.largeTitle, weight: .semibold))
                 .foregroundStyle(Theme.onAccent)

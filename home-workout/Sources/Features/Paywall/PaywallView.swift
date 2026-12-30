@@ -45,6 +45,8 @@ private struct CustomPaywall: View {
 
     var body: some View {
         GeometryReader { proxy in
+            // On a small phone the trial switch moves up under the plans, so a price is always on screen.
+            let scrollsTrial = typeSize.isAccessibilitySize || proxy.size.height < 700
             ScrollView {
                 VStack(spacing: 0) {
                     hero(topInset: proxy.safeAreaInsets.top)
@@ -54,10 +56,8 @@ private struct CustomPaywall: View {
                             .font(Theme.Typeface.callout.weight(.semibold))
                             .frame(minHeight: Theme.Size.tapTarget)
                             .disabled(store.plans.isEmpty)
-                        if typeSize.isAccessibilitySize {
-                            trialToggle
-                            finePrint
-                        }
+                        if scrollsTrial { trialToggle }
+                        if typeSize.isAccessibilitySize { finePrint }
                     }
                     .padding(.horizontal, Theme.Spacing.gutter)
                     .padding(.top, Theme.Spacing.sm + 2)
@@ -68,7 +68,7 @@ private struct CustomPaywall: View {
             .scrollBounceBehavior(.basedOnSize)
             .ignoresSafeArea(edges: .top)
             .background(Theme.background)
-            .safeAreaInset(edge: .bottom) { footer }
+            .safeAreaInset(edge: .bottom) { footer(showsTrial: !scrollsTrial) }
         }
         .overlay(alignment: .topTrailing) {
             CloseButton(label: "Close and continue free", action: onClose)
@@ -164,11 +164,9 @@ private struct CustomPaywall: View {
 
     /// At accessibility sizes only the button stays pinned (capped so it keeps to two lines);
     /// the renewal note and the links move to the end of the scroll.
-    private var footer: some View {
+    private func footer(showsTrial: Bool) -> some View {
         VStack(spacing: Theme.Spacing.sm) {
-            if !typeSize.isAccessibilitySize {
-                trialToggle
-            }
+            if showsTrial { trialToggle }
             PrimaryButton(title: ctaTitle, isLoading: store.isWorking, isEnabled: selectedPlan != nil) { buy() }
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             if !typeSize.isAccessibilitySize {

@@ -54,7 +54,8 @@ struct WelcomeStep: View {
                         .resizable()
                         .scaledToFit()
                         .padding(page.isBadge ? Theme.Spacing.section : 0)
-                        .frame(maxHeight: typeSize.isAccessibilitySize ? 150 : 340)
+                        // The two lines of words below come first; on a small phone the art gives way.
+                        .frame(maxHeight: typeSize.isAccessibilitySize ? 150 : min(340, max(150, proxy.size.height - 120)))
                     VStack(spacing: Theme.Spacing.xs) {
                         Text(page.title)
                             .font(.title3.weight(.semibold))

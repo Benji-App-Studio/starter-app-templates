@@ -51,7 +51,7 @@ struct Workout: Identifiable, Hashable {
     )
 
     static let quiet = Workout(
-        id: "quiet", title: "Quiet Seven", summary: "No jumping, kind to neighbours downstairs",
+        id: "quiet", title: "Quiet Seven", summary: "No jumping, kind to neighbors downstairs",
         symbol: "moon.fill",
         exercises: [.march, .stepJacks, .squat, .gluteBridge, .plank, .lunge,
                     .calfRaise, .deadBug, .sideLegRaise, .standingCrunch, .birdDog, .wallSit],

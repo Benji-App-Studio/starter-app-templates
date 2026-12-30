@@ -21,8 +21,8 @@ The name, colours, copy, characters and all art were made for this template.
 
 - **Onboarding** (14 steps, `Sources/Features/Onboarding`): a four-page welcome ("Welcome to Rally",
   one Get started button and the terms line under it); goal as one red card of three rows (lose
-  weight, get strong, get fit); partner as a swipeable carousel (Juno or Remy, the other peeking at
-  the edge); fitness level on a slider, with the partner changing pose and three check lines for
+  weight, get strong, get fit); partner (Juno and Remy side by side, the chosen
+  one larger); fitness level on a slider, with the partner changing pose and three check lines for
   what the level means; limitations as three native switches (wrist pain, no jumping, knee pain)
   with a live count of swapped moves; workout days as weekday chips in a 4 + 3 layout; reminder time
   on a native wheel; a notification warm-up before the system prompt. Then the paywall (step 9) and

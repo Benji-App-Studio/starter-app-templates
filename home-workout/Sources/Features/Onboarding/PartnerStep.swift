@@ -1,42 +1,33 @@
 import SwiftUI
 
-/// Step 3: who shows the moves and talks you through them. A swipeable stage: the chosen partner
-/// stands large in the middle and the other one waits, smaller and faded, at the side.
+/// Step 3: who shows the moves and talks you through them. Both partners stand side by side, whole;
+/// the chosen one is larger and in full color.
 struct PartnerStep: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var shown: Partner?
+
+    private var artHeight: CGFloat { typeSize.isAccessibilitySize ? 200 : 300 }
 
     var body: some View {
         StepScroll(title: "Who do you want to train with?") {
-            ScrollView(.horizontal) {
-                LazyHStack(spacing: 0) {
-                    ForEach(Partner.allCases, id: \.self) { partner in
-                        Button { select(partner) } label: {
-                            PartnerArt(partner: partner, pose: "ready", stage: false)
-                                .frame(height: typeSize.isAccessibilitySize ? 200 : 360)
-                        }
-                        .buttonStyle(.plain)
-                        .containerRelativeFrame(.horizontal)
-                        .scrollTransition(.interactive) { view, phase in
-                            view
-                                .scaleEffect(phase.isIdentity ? 1 : 0.7, anchor: .bottom)
-                                .opacity(phase.isIdentity ? 1 : 0.45)
-                                // Pull the waiting partner in toward the middle so more of them peeks in.
-                                .offset(x: phase.value * -56)
-                        }
-                        .accessibilityLabel(partner.name)
-                        .accessibilityAddTraits(model.partner == partner ? [.isButton, .isSelected] : .isButton)
+            HStack(alignment: .bottom, spacing: 0) {
+                ForEach(Partner.allCases) { partner in
+                    let isChosen = model.partner == partner
+                    Button { select(partner) } label: {
+                        // The art is a square with wide empty sides, so the two squares overlap.
+                        PartnerArt(partner: partner, pose: "ready", stage: false)
+                            .frame(width: artHeight, height: artHeight)
+                            .frame(minWidth: 0, maxWidth: .infinity)
+                            .scaleEffect(isChosen ? 1 : 0.8, anchor: .bottom)
+                            .opacity(isChosen ? 1 : 0.45)
+                            .contentShape(.rect)
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(partner.name)
+                    .accessibilityAddTraits(isChosen ? [.isButton, .isSelected] : .isButton)
                 }
-                .scrollTargetLayout()
             }
-            .scrollTargetBehavior(.viewAligned)
-            .scrollPosition(id: $shown, anchor: .center)
-            .contentMargins(.horizontal, 64, for: .scrollContent)
-            .scrollIndicators(.hidden)
-            .padding(.horizontal, -Theme.Spacing.gutter)
 
             VStack(spacing: Theme.Spacing.xs) {
                 Text(model.partner.name)
@@ -52,25 +43,11 @@ struct PartnerStep: View {
                     .contentTransition(.opacity)
             }
             .animation(Motion.quick, value: model.partner)
-
-            HStack(spacing: Theme.Spacing.xs) {
-                ForEach(Partner.allCases) { partner in
-                    Circle()
-                        .fill(partner == model.partner ? Theme.accent : Theme.muted.opacity(0.35))
-                        .frame(width: 7, height: 7)
-                }
-            }
-            .accessibilityHidden(true)
-        }
-        .onAppear { shown = model.partner }
-        .onChange(of: shown) { _, partner in
-            if let partner, partner != model.partner { model.partner = partner }
         }
         .sensoryFeedback(.selection, trigger: model.partner)
     }
 
     private func select(_ partner: Partner) {
-        withAnimation(Motion.animation(Motion.step, reduceMotion: reduceMotion)) { shown = partner }
-        model.partner = partner
+        withAnimation(Motion.animation(Motion.step, reduceMotion: reduceMotion)) { model.partner = partner }
     }
 }
