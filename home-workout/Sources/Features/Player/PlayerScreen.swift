@@ -37,7 +37,7 @@ struct PlayerScreen: View {
             .sensoryFeedback(.selection, trigger: player.status)
             .confirmationDialog("End this workout?", isPresented: $confirmsEnd, titleVisibility: .visible) {
                 if player.movesDone > 0 {
-                    Button(player.movesDone == 1 ? "End and save 1 move" : "End and save \(player.movesDone) moves") { onEnd() }
+                    Button("End and save \(player.movesDone.counted("move"))") { onEnd() }
                 }
                 Button("End without saving", role: .destructive) { onDiscard() }
                 Button("Keep going", role: .cancel) { player.resume() }
@@ -239,7 +239,7 @@ struct PlayerScreen: View {
     }
 
     private var countdownLabel: String {
-        let seconds = player.secondsLeft == 1 ? "1 second" : "\(player.secondsLeft) seconds"
+        let seconds = player.secondsLeft.counted("second")
         switch player.status {
         case .countingIn: return "Starting in \(player.countIn)"
         case .holding: return "\(seconds), waiting for you to start"

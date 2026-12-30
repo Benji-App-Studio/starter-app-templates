@@ -35,8 +35,8 @@ The name, colours, copy, characters and all art were made for this template.
   Everyday Fit is ready" (the plan your goal picked) and four benefits; yearly (7-day trial,
   per-week price, the weekly price for a year struck through, a "Save N%" tag on the card edge) and
   weekly cards with a radio; "See all plans" opens a sheet of filled plan cards. A "Not sure yet? Try
-  it free" switch flips between the plans. The switch, the CTA and Restore, Terms and Privacy stay
-  pinned; at accessibility sizes only the button stays pinned. The X continues free. Every lock in
+  it free" switch flips between the plans. The switch, the CTA and the links (See all plans,
+  Restore, Terms, Privacy) stay pinned; at accessibility sizes only the button stays pinned. The X continues free. Every lock in
   the app opens it as a sheet.
 - **Today**: a red header with "Today", the streak and this month's hearts, the plan and week, and a
   week strip (today in a white capsule, dots on workout days, checks on done days). Today's workout
@@ -211,7 +211,7 @@ Sources/
   Data/                        Exercise, Workout, Move, WorkoutPlan, WorkoutTiming, WorkoutLaunch,
                                WorkoutSession, OwnWorkout and EarnedAward (SwiftData), Award, AwardBook,
                                BodyArea, Streak, SampleData
-  Services/                    Coach (voice), CoachLine, MusicDucker, HealthWriter, Reminders, NotificationPermission
+  Services/                    Coach (voice), CoachLine, MusicDucker, HealthWriter, Reminders
   Purchases/                   PurchaseService, mock, RevenueCat, PurchaseStore
   Theme/                       colours, spacing, type, motion, buttons, alerts
   Components/                  grouped rows, flow layout, arc and medallion, partner art and move

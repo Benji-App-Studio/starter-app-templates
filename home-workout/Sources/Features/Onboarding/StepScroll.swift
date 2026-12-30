@@ -4,7 +4,6 @@ import SwiftUI
 /// space that is left, and a grey caption under the control. When the text is large it scrolls.
 struct StepScroll<Content: View>: View {
     var title: String?
-    var subtitle: String?
     var caption: String?
     @ViewBuilder let content: Content
 
@@ -13,7 +12,7 @@ struct StepScroll<Content: View>: View {
             ScrollView {
                 VStack(spacing: 0) {
                     if let title {
-                        StepTitle(title: title, subtitle: subtitle)
+                        StepTitle(title: title)
                             .padding(.top, Theme.Spacing.xl)
                     }
                     Spacer(minLength: Theme.Spacing.xl)

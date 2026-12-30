@@ -6,6 +6,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         @Bindable var model = model
@@ -36,6 +37,13 @@ struct RootView: View {
         }
         .onChange(of: model.entitled) { _, entitled in
             if entitled { model.showsPaywall = false }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { model.refreshToday() }
+        }
+        // Midnight, or a new time zone, while the app is open.
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            model.refreshToday()
         }
         .sensoryFeedback(.success, trigger: model.entitled) { _, new in new }
         .preferredColorScheme(model.appearance.colorScheme)

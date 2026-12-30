@@ -12,13 +12,14 @@ struct PlayerView: View {
     @State private var coach: Coach?
     @State private var saved: WorkoutSession?
     @State private var newAwards: [Award] = []
+    @State private var showsFinish = false
 
     var body: some View {
         ZStack {
             Theme.background.ignoresSafeArea()
             if let player {
-                if player.isFinished, let saved {
-                    FinishView(session: saved, partner: launch.partner, awards: newAwards) { close() }
+                if showsFinish, let saved {
+                    FinishView(session: saved, partner: launch.partner, awards: newAwards, reachedEnd: player.isFinished) { close() }
                         .transition(.opacity)
                 } else {
                     PlayerScreen(player: player, onEnd: end, onDiscard: close)
@@ -26,7 +27,7 @@ struct PlayerView: View {
                 }
             }
         }
-        .animation(Motion.screen, value: player?.isFinished)
+        .animation(Motion.screen, value: showsFinish)
         .onAppear(perform: start)
         .onDisappear {
             player?.stop()
@@ -43,6 +44,7 @@ struct PlayerView: View {
                 close()
             } else {
                 save()
+                showsFinish = true
             }
         }
     }
@@ -57,14 +59,15 @@ struct PlayerView: View {
         player.open()
     }
 
-    /// Ends early. Keeps the session when at least one move was finished.
+    /// Ends early and keeps the session. The finish screen comes only when it has an award to show.
     private func end() {
-        guard let player else { return close() }
-        player.stop()
-        if player.movesDone > 0 {
-            save()
+        player?.stop()
+        save()
+        if newAwards.isEmpty {
+            close()
+        } else {
+            showsFinish = true
         }
-        close()
     }
 
     private func close() {
@@ -75,7 +78,7 @@ struct PlayerView: View {
     private func save() {
         guard saved == nil, let player, player.movesDone > 0 else { return }
         let session = WorkoutSession(
-            startedAt: player.startedAt,
+            startedAt: player.startedAt ?? .now,
             endedAt: .now,
             workoutID: launch.workout.id,
             title: launch.workout.title,

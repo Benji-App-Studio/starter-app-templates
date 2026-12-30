@@ -83,11 +83,8 @@ struct OnboardingView: View {
             case .ready:
                 PrimaryButton(title: "Start training") {
                     model.onboardingDone = true
-                    Task {
-                        // Again now that the name is known, so reminders greet by name.
-                        await Reminders.apply(isOn: model.reminderOn, weekdays: model.workoutDays, minutes: model.reminderMinutes,
-                                              partner: model.partner, name: model.displayName)
-                    }
+                    // Again now that the name is known, so reminders greet by name.
+                    Reminders.apply(model)
                 }
             default:
                 PrimaryButton(title: "Continue") { go(by: 1) }
@@ -134,10 +131,8 @@ struct OnboardingView: View {
     private func enableReminders() {
         isWorking = true
         Task {
-            let permission = await Reminders.requestPermission()
-            model.reminderOn = permission == .granted
-            await Reminders.apply(isOn: model.reminderOn, weekdays: model.workoutDays, minutes: model.reminderMinutes,
-                                  partner: model.partner, name: model.displayName)
+            model.reminderOn = await Reminders.requestPermission()
+            Reminders.apply(model)
             isWorking = false
             go(by: 1)
         }

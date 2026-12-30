@@ -3,6 +3,7 @@ import SwiftUI
 /// Totals for a range, as four tiles: workouts, active minutes, active days and estimated energy.
 struct Totals: View {
     let sessions: [WorkoutSession]
+    let today: Date
     @State private var range: StatsRange = .all
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -23,7 +24,7 @@ struct Totals: View {
 
     private var inRange: [WorkoutSession] {
         guard let days = range.days,
-              let start = Calendar.current.date(byAdding: .day, value: -(days - 1), to: Calendar.current.startOfDay(for: .now))
+              let start = Calendar.current.date(byAdding: .day, value: -(days - 1), to: today)
         else { return sessions }
         return sessions.filter { $0.startedAt >= start }
     }

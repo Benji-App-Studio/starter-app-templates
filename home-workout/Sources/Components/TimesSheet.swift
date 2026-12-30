@@ -15,7 +15,7 @@ struct TimesSheet: View {
                         stepper("Move", value: $model.moveSeconds, in: WorkoutTiming.workRange)
                         stepper("Rest", value: $model.restSeconds, in: WorkoutTiming.restRange)
                     }
-                    Text("For every workout. Classic Seven is now about \(model.timing.minutes(moves: Workout.classic.exercises.count, rounds: 1)) minutes.")
+                    Text("For every workout. Classic Seven is now about \(model.timing.minutes(moves: Workout.classic.exercises.count, rounds: 1).counted("minute")).")
                         .font(Theme.Typeface.callout)
                         .foregroundStyle(Theme.secondary)
                         .fixedSize(horizontal: false, vertical: true)

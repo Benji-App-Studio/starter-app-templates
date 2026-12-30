@@ -47,7 +47,8 @@ final class WorkoutPlayer {
     /// a move done twice, after a jump back, counts once.
     private(set) var donePositions: Set<Int> = []
     var movesDone: Int { donePositions.count }
-    let startedAt = Date.now
+    /// When you first tapped Start. Nil until then, so time spent looking around is not training.
+    private(set) var startedAt: Date?
 
     private var phaseEnd: Date = .now
     private var countInEnd: Date = .now
@@ -249,6 +250,7 @@ final class WorkoutPlayer {
     private func beginCountIn(seconds: Int) {
         coach.stop()
         coach.getReady()
+        startedAt = startedAt ?? .now
         status = .countingIn
         countInFrom = seconds
         countIn = seconds

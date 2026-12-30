@@ -56,7 +56,9 @@ final class RevenueCatPurchaseService: PurchaseService {
         }
         let result = try await Purchases.shared.purchase(package: package)
         if result.userCancelled { return false }
-        return Self.isEntitled(result.customerInfo)
+        // Paid, but the product does not unlock the entitlement: say so, or the button seems dead.
+        guard Self.isEntitled(result.customerInfo) else { throw PurchaseError.notUnlocked }
+        return true
     }
 
     func restore() async throws -> Bool {
@@ -80,10 +82,13 @@ final class RevenueCatPurchaseService: PurchaseService {
     }
 
     enum PurchaseError: LocalizedError {
-        case missingPackage
+        case missingPackage, notUnlocked
 
         var errorDescription: String? {
-            "This plan is not available right now. Try again in a moment."
+            switch self {
+            case .missingPackage: "This plan is not available right now. Try again in a moment."
+            case .notUnlocked: "Pro is not active yet. If you were charged, tap Restore in a moment."
+            }
         }
     }
 }

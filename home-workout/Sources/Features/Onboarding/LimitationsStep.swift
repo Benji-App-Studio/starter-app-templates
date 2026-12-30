@@ -31,6 +31,6 @@ struct LimitationsStep: View {
     private var caption: String {
         if model.limitations.isEmpty { return "Turn on any that apply. Workouts adjust to fit." }
         let count = Workout.classic.moves(for: model.limitations).filter { $0.swapReason != nil }.count
-        return count == 1 ? "1 move in Classic Seven will be swapped for you." : "\(count) moves in Classic Seven will be swapped for you."
+        return "\(count.counted("move")) in Classic Seven will be swapped for you."
     }
 }

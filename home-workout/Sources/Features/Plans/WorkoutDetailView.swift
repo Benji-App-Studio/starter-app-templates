@@ -12,7 +12,8 @@ struct WorkoutDetailView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var rounds = 1
+    /// Nil until you pick: then the level and the subscription decide.
+    @State private var chosenRounds: Int?
     @State private var showsRounds = false
     @State private var showsVoice = false
     @State private var showsTimes = false
@@ -20,6 +21,7 @@ struct WorkoutDetailView: View {
     @State private var confirmsDelete = false
     @State private var info: Move?
 
+    private var rounds: Int { chosenRounds ?? model.startingRounds }
     private var isUnlocked: Bool { workout.isFree || model.entitled }
 
     var body: some View {
@@ -52,9 +54,8 @@ struct WorkoutDetailView: View {
         .scrollBounceBehavior(.basedOnSize)
         .background(Theme.background)
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { rounds = model.startingRounds }
         .sheet(isPresented: $showsRounds) {
-            RoundsSheet(rounds: $rounds, moves: moves.count)
+            RoundsSheet(chosen: $chosenRounds, moves: moves.count)
         }
         .sheet(isPresented: $showsVoice) { VoiceSheet() }
         .sheet(isPresented: $showsTimes) { TimesSheet() }
@@ -128,7 +129,7 @@ struct WorkoutDetailView: View {
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text("\(moves == 1 ? "1 move" : "\(moves) moves"), about \(model.timing.minutes(moves: moves, rounds: rounds)) min")
+                Text("\(moves.counted("move")), about \(model.timing.minutes(moves: moves, rounds: rounds)) min")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.secondary)
                     .contentTransition(.numericText())
@@ -160,7 +161,7 @@ struct WorkoutDetailView: View {
         }
         .accessibilityLabel("Partner, \(model.partner.name)")
         Button { showsRounds = true } label: {
-            tile(symbol: "repeat", title: rounds == 1 ? "1 round" : "\(rounds) rounds", caption: "Rounds")
+            tile(symbol: "repeat", title: rounds.counted("round"), caption: "Rounds")
         }
         .accessibilityLabel("Rounds, \(rounds)")
         Button { showsVoice = true } label: {
@@ -198,10 +199,12 @@ struct WorkoutDetailView: View {
 /// One, two or three rounds with how long each takes. More than one round is part of Pro.
 private struct RoundsSheet: View {
     @Environment(\.dynamicTypeSize) private var typeSize
-    @Binding var rounds: Int
+    @Binding var chosen: Int?
     let moves: Int
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+
+    private var rounds: Int { chosen ?? model.startingRounds }
 
     var body: some View {
         NavigationStack {
@@ -265,7 +268,7 @@ private struct RoundsSheet: View {
             dismiss()
             model.requestPro()
         } else {
-            rounds = count
+            chosen = count
         }
     }
 }

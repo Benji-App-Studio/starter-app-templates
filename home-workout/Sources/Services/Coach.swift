@@ -57,14 +57,17 @@ final class Coach {
         talk?.cancel()
         talk = nil
         synthesizer.stopSpeaking(at: .immediate)
-        guard let old = clip else { return }
+        let old = clip
         clip = nil
         // A very short fade, so a line that is cut off does not click.
-        old.setVolume(0, fadeDuration: 0.05)
+        old?.setVolume(0, fadeDuration: 0.05)
         Task { [weak self, music] in
-            try? await Task.sleep(for: .milliseconds(80))
-            old.stop()
-            // The next line may already be on. Then the music stays down.
+            if let old {
+                try? await Task.sleep(for: .milliseconds(80))
+                old.stop()
+            }
+            // The next line may already be on. Then the music stays down. With no next line it
+            // comes back, also when the coach was stopped before a word was heard.
             if self?.talk == nil { await music.release() }
         }
     }

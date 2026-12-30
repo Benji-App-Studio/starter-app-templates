@@ -15,12 +15,12 @@ struct TodayCard: View {
         let swaps = moves.filter { $0.swapReason != nil }.count
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             header(workout)
-            Text("\(workout.summary). \(moves.count) moves, about \(model.timing.minutes(moves: moves.count, rounds: rounds)) minutes\(rounds > 1 ? " over \(rounds) rounds" : "").")
+            Text("\(workout.summary). \(moves.count.counted("move")), about \(model.timing.minutes(moves: moves.count, rounds: rounds).counted("minute"))\(rounds > 1 ? " over \(rounds) rounds" : "").")
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if swaps > 0 {
-                Label(swaps == 1 ? "1 move swapped for you" : "\(swaps) moves swapped for you", systemImage: "arrow.triangle.swap")
+                Label("\(swaps.counted("move")) swapped for you", systemImage: "arrow.triangle.swap")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
             }

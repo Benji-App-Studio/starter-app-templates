@@ -96,7 +96,7 @@ struct OwnWorkoutEditor: View {
     private var summary: String {
         guard !exercises.isEmpty else { return "Pick at least one move." }
         let minutes = model.timing.minutes(moves: exercises.count, rounds: 1)
-        return "\(exercises.count == 1 ? "1 move" : "\(exercises.count) moves"), about \(minutes) min for one round."
+        return "\(exercises.count.counted("move")), about \(minutes) min for one round."
     }
 
     private func save() {

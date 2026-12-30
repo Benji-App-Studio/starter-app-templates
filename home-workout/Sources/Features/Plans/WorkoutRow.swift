@@ -12,7 +12,7 @@ struct WorkoutRow: View {
             }
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(workout.title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
-                Text("\(workout.exercises.count == 1 ? "1 move" : "\(workout.exercises.count) moves"). \(workout.summary)")
+                Text("\(workout.exercises.count.counted("move")). \(workout.summary)")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
             }

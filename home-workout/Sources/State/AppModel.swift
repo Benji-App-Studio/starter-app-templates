@@ -71,6 +71,8 @@ final class AppModel {
     var tab: Tab = .today
     var showsPaywall = false
     var launch: WorkoutLaunch?
+    /// The start of the current day. Everything about "today" reads this, so it changes at midnight.
+    private(set) var today = Calendar.current.startOfDay(for: .now)
 
     private let defaults: UserDefaults
 
@@ -103,10 +105,16 @@ final class AppModel {
     /// Rounds a workout starts with: the level's default with Pro, one round on the free tier.
     var startingRounds: Int { entitled ? level.defaultRounds : 1 }
 
-    /// What the partner calls you; falls back to a plain greeting word.
-    var displayName: String {
+    /// The words with your name after them, or alone when you gave no name.
+    func addressing(_ words: String) -> String {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? "there" : trimmed
+        return trimmed.isEmpty ? words : "\(words), \(trimmed)"
+    }
+
+    /// Call when the app comes back or the day changes, so no screen keeps showing yesterday.
+    func refreshToday() {
+        let now = Calendar.current.startOfDay(for: .now)
+        if now != today { today = now }
     }
 
     var timing: WorkoutTiming {

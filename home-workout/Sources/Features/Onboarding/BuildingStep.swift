@@ -14,7 +14,7 @@ struct BuildingStep: View {
         [
             "Matching moves to \(model.level.title.lowercased()) level",
             model.limitations.isEmpty ? "Checking every move for impact" : "Swapping moves for \(model.limitations.map(\.reason).sorted().joined(separator: " and "))",
-            "Setting \(model.workoutDays.count) workout days a week",
+            "Setting \(model.workoutDays.count.counted("workout day")) a week",
             model.entitled ? "Building your \(model.goal.plan.title)" : "Putting the Classic Seven on your days",
         ]
     }
@@ -61,6 +61,8 @@ struct BuildingStep: View {
                 done = index + 1
             }
             try? await Task.sleep(for: .seconds(pause))
+            // The step can leave the screen before it is done.
+            guard !Task.isCancelled else { return }
             onDone()
         }
         .accessibilityElement(children: .combine)

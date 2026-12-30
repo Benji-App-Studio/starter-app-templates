@@ -7,6 +7,8 @@ struct FinishView: View {
     let session: WorkoutSession
     let partner: Partner
     let awards: [Award]
+    /// False when the workout was ended early.
+    let reachedEnd: Bool
     let onDone: () -> Void
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -19,11 +21,11 @@ struct FinishView: View {
             ScrollView {
                 VStack(spacing: Theme.Spacing.xl) {
                     VStack(spacing: Theme.Spacing.xs) {
-                        Text("Workout complete")
+                        Text(reachedEnd ? "Workout complete" : "Workout saved")
                             .font(Theme.Typeface.display)
                             .foregroundStyle(Theme.ink)
                             .accessibilityAddTraits(.isHeader)
-                        Text("You finished \(session.title). \(partner.name) is proud of you, \(model.displayName).")
+                        Text("\(whatYouDid). \(model.addressing("\(partner.name) is proud of you")).")
                             .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.secondary)
                     }
@@ -69,10 +71,16 @@ struct FinishView: View {
             .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .background(Theme.background)
         }
-        .sensoryFeedback(.success, trigger: true)
+        .sensoryFeedback(.success, trigger: shown)
         .onAppear {
             withAnimation(Motion.screen.delay(0.1)) { shown = true }
         }
+    }
+
+    private var whatYouDid: String {
+        session.movesDone < session.movesTotal
+            ? "You did \(session.movesDone) of \(session.movesTotal) moves of \(session.title)"
+            : "You finished \(session.title)"
     }
 
     /// Minutes, moves and calories side by side with hairlines between, stacked at large text.

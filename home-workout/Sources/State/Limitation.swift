@@ -22,14 +22,6 @@ enum Limitation: String, CaseIterable, Identifiable {
         }
     }
 
-    var symbol: String {
-        switch self {
-        case .wrists: "hand.raised"
-        case .jumps: "figure.jumprope"
-        case .knees: "figure.walk"
-        }
-    }
-
     /// Used in "Swapped for your wrists".
     var reason: String {
         switch self {

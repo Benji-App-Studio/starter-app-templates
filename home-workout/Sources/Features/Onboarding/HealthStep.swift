@@ -6,6 +6,7 @@ struct HealthStep: View {
     @Environment(AppModel.self) private var model
     @State private var isOn = false
     @State private var health = HealthWriter()
+    @State private var notice: Notice?
 
     var body: some View {
         StepScroll(title: "Save workouts to Apple Health?",
@@ -30,6 +31,7 @@ struct HealthStep: View {
                     .foregroundStyle(Theme.secondary)
             }
         }
+        .noticeAlert($notice)
         .onAppear { isOn = model.healthOn }
         .onChange(of: isOn) { _, wantsOn in
             guard wantsOn != model.healthOn else { return }
@@ -37,7 +39,10 @@ struct HealthStep: View {
                 Task {
                     let allowed = await health.requestAccess()
                     model.healthOn = allowed
-                    if !allowed { isOn = false }
+                    if !allowed {
+                        isOn = false
+                        notice = .healthIsOff
+                    }
                 }
             } else {
                 model.healthOn = false

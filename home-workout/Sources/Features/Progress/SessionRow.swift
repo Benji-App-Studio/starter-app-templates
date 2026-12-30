@@ -9,7 +9,7 @@ struct SessionRow: View {
     }
 
     private var moves: String {
-        session.movesDone < session.movesTotal ? "\(session.movesDone) of \(session.movesTotal) moves" : "\(session.movesDone) moves"
+        session.movesDone < session.movesTotal ? "\(session.movesDone) of \(session.movesTotal) moves" : session.movesDone.counted("move")
     }
 
     var body: some View {

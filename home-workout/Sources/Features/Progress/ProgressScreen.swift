@@ -39,14 +39,14 @@ struct ProgressScreen: View {
                         header("Awards", "\(earned.count) of \(Award.allCases.count) earned.")
                     }
                     Section {
-                        MonthCalendar(sessions: sessions, workoutDays: model.workoutDays, missed: streak.missedThisMonth)
+                        MonthCalendar(sessions: sessions, workoutDays: model.workoutDays, missed: streak.missedThisMonth, today: model.today)
                             .listRowInsets(EdgeInsets())
                             .listRowBackground(Color.clear)
                     } header: {
                         header("Calendar", "Every workout this month, and the days a heart covered.")
                     }
                     Section {
-                        Totals(sessions: sessions)
+                        Totals(sessions: sessions, today: model.today)
                             .listRowInsets(EdgeInsets())
                             .listRowBackground(Color.clear)
                     } header: {

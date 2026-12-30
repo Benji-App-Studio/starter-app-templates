@@ -22,22 +22,27 @@ struct Trainer {
         min(1, Double(planSessionsDone) / Double(max(1, planSessionsTotal)))
     }
 
+    private var sessionsToday: [WorkoutSession] {
+        sessions.filter { Calendar.current.isDate($0.startedAt, inSameDayAs: model.today) }
+    }
+
     /// Today's workout. Once you have trained today it stays the one you did, so the card never
     /// calls tomorrow's workout done.
     var todaysWorkout: Workout {
-        let today = sessions.filter { Calendar.current.isDateInToday($0.startedAt) }
-        if let last = today.max(by: { $0.startedAt < $1.startedAt }), let done = Workout.with(id: last.workoutID, own: own), isUnlocked(done) {
+        if let last = sessionsToday.max(by: { $0.startedAt < $1.startedAt }), let done = Workout.with(id: last.workoutID, own: own), isUnlocked(done) {
             return done
         }
-        return model.entitled ? plan.workout(after: planSessionsDone) : .classic
+        // The one you did can be gone, when it was your own and you deleted it. Today still counts
+        // as done, so the plan's workout for today is the one before the next.
+        return model.entitled ? plan.workout(after: max(0, planSessionsDone - (doneToday ? 1 : 0))) : .classic
     }
 
     var isWorkoutDay: Bool {
-        model.workoutDays.contains(Calendar.current.component(.weekday, from: .now))
+        model.workoutDays.contains(Calendar.current.component(.weekday, from: model.today))
     }
 
     var doneToday: Bool {
-        sessions.contains { Calendar.current.isDateInToday($0.startedAt) }
+        !sessionsToday.isEmpty
     }
 
     func isUnlocked(_ workout: Workout) -> Bool {
@@ -45,7 +50,7 @@ struct Trainer {
     }
 
     var streak: Streak {
-        Streak.compute(workoutDates: sessions.map(\.startedAt), workoutDays: model.workoutDays)
+        Streak.compute(workoutDates: sessions.map(\.startedAt), workoutDays: model.workoutDays, now: model.today)
     }
 
     func launch(_ workout: Workout, rounds: Int) -> WorkoutLaunch {

@@ -20,7 +20,6 @@ struct DaysStep: View {
     }
 
     private var summary: String {
-        let count = model.workoutDays.count
-        return count == 1 ? "1 day a week" : "\(count) days a week"
+        "\(model.workoutDays.count.counted("day")) a week"
     }
 }

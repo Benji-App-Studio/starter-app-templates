@@ -18,26 +18,19 @@ nonisolated struct ArcShape: Shape {
     }
 }
 
-/// A white disc with a symbol or a picture in it, ringed by the background so it reads as a badge
+/// A white disc with a picture in it, ringed by the background so it reads as a badge
 /// where it overlaps the arc.
 struct Medallion: View {
-    var symbol: String?
-    var image: String?
+    let image: String
     var size: CGFloat = 96
 
     var body: some View {
         ZStack {
             Circle().fill(Theme.surface)
-            if let image {
-                Image(decorative: image)
-                    .resizable()
-                    .scaledToFit()
-                    .padding(size * 0.16)
-            } else if let symbol {
-                Image(systemName: symbol)
-                    .font(.system(size: size * 0.42, weight: .semibold))
-                    .foregroundStyle(Theme.accent)
-            }
+            Image(decorative: image)
+                .resizable()
+                .scaledToFit()
+                .padding(size * 0.16)
         }
         .frame(width: size, height: size)
         .padding(6)

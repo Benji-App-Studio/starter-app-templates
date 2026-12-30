@@ -6,7 +6,7 @@ struct ReadyStep: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        StepScroll(title: "Your plan is ready, \(model.displayName)") {
+        StepScroll(title: model.addressing("Your plan is ready")) {
             VStack(spacing: 0) {
                 summary
                     .padding(.bottom, Theme.Spacing.section + Theme.Spacing.md + Theme.Spacing.sm)

@@ -20,6 +20,7 @@
 		0B49421E11E81BE3FC77067A /* juno-glute-bridge.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = FBA4511FAE19C7267262C8AC /* juno-glute-bridge.mp4 */; };
 		0C1D4628838D8E7A6C32F0AE /* PartnerStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4272BD9DFA57902EE82ED6CF /* PartnerStep.swift */; };
 		0CFA5E59C15F912C7E7BE300 /* juno-tip-triceps-dip.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E4E73401F0A699D80BF38786 /* juno-tip-triceps-dip.m4a */; };
+		0D6762F82AAD4CC6CCEC4C27 /* Counted.swift in Sources */ = {isa = PBXBuildFile; fileRef = C65E4E642F778AAF09309CCF /* Counted.swift */; };
 		0DA618FDC0CB50051DC3C610 /* HeartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD488FD944718C6454C329E3 /* HeartsView.swift */; };
 		0E54AEF8CFD06FD155948C82 /* juno-push-up-rotation.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = F128B3EFE3E26F0DEBB30A74 /* juno-push-up-rotation.mp4 */; };
 		0E848830436E0DA3029DB7AE /* PlansUnavailable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F94CBF3C3AAA98BA6975B57D /* PlansUnavailable.swift */; };
@@ -116,7 +117,6 @@
 		54023C85A8C490BC21A98578 /* remy-hello.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 893157150C2D0C192B217916 /* remy-hello.m4a */; };
 		5545AF987FC0C54E8D2AA39B /* MovePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 365C69E285BC93AC6F365175 /* MovePicker.swift */; };
 		55B12AF144652C0D9DD31D45 /* juno-tip-wall-sit.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9F168202BA66505F8E3BADAE /* juno-tip-wall-sit.m4a */; };
-		57E90219F8AB99075D05864F /* NotificationPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916DCE5360EFDB3D8727B22C /* NotificationPermission.swift */; };
 		585D9891570611FC082EAB0D /* remy-tip-side-leg-raise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D9824D333096F02D99072E4C /* remy-tip-side-leg-raise.m4a */; };
 		588C417930BE794E17FC529E /* remy-next-glute-bridge.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E3FD2FA1B625BAD095CBA04C /* remy-next-glute-bridge.m4a */; };
 		59AE862AF96F7E6AEA248903 /* remy-dead-bug.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = CC9B20CEDB443AE8810E3139 /* remy-dead-bug.mp4 */; };
@@ -487,7 +487,6 @@
 		8ADEB0E2A3A96CB299D4AE02 /* juno-first-march.m4a */ = {isa = PBXFileReference; path = "juno-first-march.m4a"; sourceTree = "<group>"; };
 		8E8EC82AF23A191C76E0BD01 /* remy-go.m4a */ = {isa = PBXFileReference; path = "remy-go.m4a"; sourceTree = "<group>"; };
 		8E9C53352840EBAF8098C64B /* juno-first-side-plank.m4a */ = {isa = PBXFileReference; path = "juno-first-side-plank.m4a"; sourceTree = "<group>"; };
-		916DCE5360EFDB3D8727B22C /* NotificationPermission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPermission.swift; sourceTree = "<group>"; };
 		91B240495FD85C3EEC958E39 /* remy-next-push-up-rotation.m4a */ = {isa = PBXFileReference; path = "remy-next-push-up-rotation.m4a"; sourceTree = "<group>"; };
 		92397AAB17FC848317E3BD0A /* HealthWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthWriter.swift; sourceTree = "<group>"; };
 		92D9194AF713746D77B8F9C8 /* remy-crunch.mp4 */ = {isa = PBXFileReference; path = "remy-crunch.mp4"; sourceTree = "<group>"; };
@@ -564,6 +563,7 @@
 		C503054CC431B157524454FC /* FinishView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinishView.swift; sourceTree = "<group>"; };
 		C518C05CFC9E605865B3DA0D /* PurchaseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseStore.swift; sourceTree = "<group>"; };
 		C535EC56CFA640FB0D6118C3 /* GoalStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalStep.swift; sourceTree = "<group>"; };
+		C65E4E642F778AAF09309CCF /* Counted.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Counted.swift; sourceTree = "<group>"; };
 		C6AF78363A4E59F29A8DBEC0 /* juno-push-up.mp4 */ = {isa = PBXFileReference; path = "juno-push-up.mp4"; sourceTree = "<group>"; };
 		C74242C3BDF4741E1200B68A /* remy-first-bird-dog.m4a */ = {isa = PBXFileReference; path = "remy-first-bird-dog.m4a"; sourceTree = "<group>"; };
 		C8740C7A4B44D89B82C6E564 /* juno-dead-bug.mp4 */ = {isa = PBXFileReference; path = "juno-dead-bug.mp4"; sourceTree = "<group>"; };
@@ -760,7 +760,6 @@
 				B274C3FE585D3F2FAD59A79F /* CoachLine.swift */,
 				92397AAB17FC848317E3BD0A /* HealthWriter.swift */,
 				15710A716D4B20D02CD4D166 /* MusicDucker.swift */,
-				916DCE5360EFDB3D8727B22C /* NotificationPermission.swift */,
 				69FF2653CD9849779455145F /* Reminders.swift */,
 			);
 			path = Services;
@@ -920,6 +919,7 @@
 				F3E109B4A0BE8923405CE9BE /* Award.swift */,
 				31AD0E7E0702F77A9C3527B5 /* AwardBook.swift */,
 				A638AC1E3AC826A773DD6D24 /* BodyArea.swift */,
+				C65E4E642F778AAF09309CCF /* Counted.swift */,
 				5681B8CA6DC563846660AA5D /* EarnedAward.swift */,
 				2DEA045F8A2E93F3E5C6E4DA /* Exercise.swift */,
 				FB396D820991A475A410E4FB /* Move.swift */,
@@ -1448,6 +1448,7 @@
 				DBD3D876F0EBC958F52A9ECD /* CoachLevel.swift in Sources */,
 				80210D8CA6E27B674DFC1C37 /* CoachLine.swift in Sources */,
 				29C20267BAA884D81D1ABABA /* Confetti.swift in Sources */,
+				0D6762F82AAD4CC6CCEC4C27 /* Counted.swift in Sources */,
 				497FCA49C3445CB7BD985BF3 /* DashboardPaywall.swift in Sources */,
 				EFEEB0E977557B8C698F7DE2 /* DaysStep.swift in Sources */,
 				D725ED17F6147BB5C10C9916 /* EarnedAward.swift in Sources */,
@@ -1481,7 +1482,6 @@
 				C42C7E7770F49857A61DC829 /* MusicDucker.swift in Sources */,
 				82CF6084DF85EBACBFF8E096 /* NameStep.swift in Sources */,
 				4DA12520ABCFEFE91FBD96B4 /* Notice.swift in Sources */,
-				57E90219F8AB99075D05864F /* NotificationPermission.swift in Sources */,
 				A8E25E368CD3C784202D5B76 /* NotificationsStep.swift in Sources */,
 				9F57161E2ED394C43460BE46 /* OnboardingHeader.swift in Sources */,
 				F41AA583F5400B39B6D7C750 /* OnboardingStep.swift in Sources */,

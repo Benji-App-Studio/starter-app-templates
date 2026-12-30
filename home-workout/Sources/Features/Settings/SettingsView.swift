@@ -10,6 +10,7 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showsManage = false
     @State private var showsVoice = false
     @State private var showsTimes = false
@@ -155,9 +156,9 @@ struct SettingsView: View {
                     deleteHistory()
                     try? context.delete(model: OwnWorkout.self)
                     try? context.save()
-                    Reminders.cancelAll()
                     store.resetMock()
                     model.reset()
+                    Reminders.apply(model)
                 }
             } message: {
                 Text("Clears onboarding, the mock subscription and all workouts.")
@@ -169,10 +170,14 @@ struct SettingsView: View {
             }
             .onChange(of: reminderTime) { _, value in
                 model.reminderMinutes = ReminderClock.minutes(from: value)
-                scheduleReminders()
+                Reminders.apply(model)
             }
-            .onChange(of: model.workoutDays) { _, _ in scheduleReminders() }
-            .onChange(of: model.partner) { _, _ in scheduleReminders() }
+            .task(id: scenePhase) {
+                if scenePhase == .active { await checkPermissions() }
+            }
+            .onChange(of: model.workoutDays) { _, _ in Reminders.apply(model) }
+            .onChange(of: model.partner) { _, _ in Reminders.apply(model) }
+            .onChange(of: model.name) { _, _ in Reminders.apply(model) }
             // The goal picks the plan, and a new plan starts today, as it does on Plans.
             .onChange(of: model.goal) { _, _ in model.planStart = Calendar.current.startOfDay(for: .now) }
             .onChange(of: reminderOn) { _, wantsOn in setReminders(wantsOn) }
@@ -200,14 +205,13 @@ struct SettingsView: View {
         guard wantsOn != model.reminderOn else { return }
         guard wantsOn else {
             model.reminderOn = false
-            Reminders.cancelAll()
+            Reminders.apply(model)
             return
         }
         Task {
-            let permission = await Reminders.requestPermission()
-            if permission == .granted {
+            if await Reminders.requestPermission() {
                 model.reminderOn = true
-                scheduleReminders()
+                Reminders.apply(model)
             } else {
                 reminderOn = false
                 notice = Notice(title: "Notifications are off",
@@ -227,16 +231,22 @@ struct SettingsView: View {
                 model.healthOn = true
             } else {
                 healthOn = false
-                notice = Notice(title: "Apple Health is off",
-                                message: "Allow \(AppConfig.name) to save workouts in the Health app, under Sharing, then try again.")
+                notice = .healthIsOff
             }
         }
     }
 
-    private func scheduleReminders() {
-        Task {
-            await Reminders.apply(isOn: model.reminderOn, weekdays: model.workoutDays, minutes: model.reminderMinutes,
-                                  partner: model.partner, name: model.displayName)
+    /// A permission can be taken back in the Settings app. Then the switch here goes off too, so it
+    /// never promises a reminder or a saved workout that does not come.
+    private func checkPermissions() async {
+        if model.reminderOn, await !Reminders.isAllowed() {
+            model.reminderOn = false
+            reminderOn = false
+            Reminders.apply(model)
+        }
+        if model.healthOn, !health.canSave {
+            model.healthOn = false
+            healthOn = false
         }
     }
 

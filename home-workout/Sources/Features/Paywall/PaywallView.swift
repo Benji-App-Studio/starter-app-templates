@@ -52,10 +52,6 @@ private struct CustomPaywall: View {
                     hero(topInset: proxy.safeAreaInsets.top)
                     VStack(spacing: Theme.Spacing.md) {
                         plans
-                        Button("See all plans") { showsAllPlans = true }
-                            .font(Theme.Typeface.callout.weight(.semibold))
-                            .frame(minHeight: Theme.Size.tapTarget)
-                            .disabled(store.plans.isEmpty)
                         if scrollsTrial { trialToggle }
                         if typeSize.isAccessibilitySize { finePrint }
                     }
@@ -189,6 +185,9 @@ private struct CustomPaywall: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             links {
+                Button("See all plans") { showsAllPlans = true }
+                    .frame(minHeight: Theme.Size.tapTarget)
+                    .disabled(store.plans.isEmpty)
                 Button("Restore") { Task { notice = await store.restore() } }
                     .frame(minHeight: Theme.Size.tapTarget)
                 Button("Terms") { openURL(AppConfig.termsURL) }

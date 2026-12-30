@@ -18,6 +18,7 @@ actor MusicDucker {
 
     /// Waits a little first, so the music does not go up and down between two lines.
     func release() {
+        guard isDucked else { return }
         giveBack?.cancel()
         giveBack = Task {
             try? await Task.sleep(for: .seconds(3))

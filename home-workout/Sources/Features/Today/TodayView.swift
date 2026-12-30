@@ -59,7 +59,7 @@ struct TodayView: View {
             Text(eyebrow(trainer))
                 .font(Theme.Typeface.callout.weight(.semibold))
                 .foregroundStyle(Theme.onAccentSecondary)
-            HeaderWeek(sessions: sessions, workoutDays: model.workoutDays)
+            HeaderWeek(sessions: sessions, workoutDays: model.workoutDays, today: model.today)
                 .padding(.top, Theme.Spacing.xs)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
@@ -111,10 +111,11 @@ struct TodayView: View {
 private struct HeaderWeek: View {
     let sessions: [WorkoutSession]
     let workoutDays: Set<Int>
+    let today: Date
 
     private var days: [Date] {
         let calendar = Calendar.current
-        let start = calendar.dateInterval(of: .weekOfYear, for: .now)?.start ?? calendar.startOfDay(for: .now)
+        let start = calendar.dateInterval(of: .weekOfYear, for: today)?.start ?? today
         return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
     }
 
@@ -125,7 +126,7 @@ private struct HeaderWeek: View {
             ForEach(days, id: \.self) { day in
                 let isDone = done.contains(day)
                 let isWorkoutDay = workoutDays.contains(calendar.component(.weekday, from: day))
-                let isToday = calendar.isDateInToday(day)
+                let isToday = calendar.isDate(day, inSameDayAs: today)
                 VStack(spacing: 6) {
                     Text(day.formatted(.dateTime.weekday(.narrow)))
                         .font(Theme.Typeface.headline)

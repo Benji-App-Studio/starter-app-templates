@@ -5,6 +5,7 @@ struct MonthCalendar: View {
     let sessions: [WorkoutSession]
     let workoutDays: Set<Int>
     let missed: [Date]
+    let today: Date
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -12,9 +13,9 @@ struct MonthCalendar: View {
         let done = Set(sessions.map { calendar.startOfDay(for: $0.startedAt) })
         let missedDays = Set(missed)
         // Workout days before the first workout were never planned, so they stay plain.
-        let start = min(done.min() ?? .now, calendar.startOfDay(for: .now))
+        let start = min(done.min() ?? today, today)
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            Text(Date.now.formatted(.dateTime.month(.wide).year()))
+            Text(today.formatted(.dateTime.month(.wide).year()))
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
             Grid(horizontalSpacing: Theme.Spacing.xxs, verticalSpacing: Theme.Spacing.xs) {
@@ -75,8 +76,8 @@ struct MonthCalendar: View {
     /// Leading blanks for the first week, then each day of the month.
     private var cells: [Date?] {
         let calendar = Calendar.current
-        guard let interval = calendar.dateInterval(of: .month, for: .now),
-              let count = calendar.range(of: .day, in: .month, for: .now)?.count else { return [] }
+        guard let interval = calendar.dateInterval(of: .month, for: today),
+              let count = calendar.range(of: .day, in: .month, for: today)?.count else { return [] }
         let firstWeekday = calendar.component(.weekday, from: interval.start)
         let blanks = (firstWeekday - calendar.firstWeekday + 7) % 7
         let days: [Date?] = (0..<count).map { calendar.date(byAdding: .day, value: $0, to: interval.start) }
@@ -84,7 +85,7 @@ struct MonthCalendar: View {
     }
 
     private func cell(_ day: Date, isDone: Bool, isMissed: Bool, isWorkoutDay: Bool) -> some View {
-        let isToday = Calendar.current.isDateInToday(day)
+        let isToday = Calendar.current.isDate(day, inSameDayAs: today)
         return Text(day.formatted(.dateTime.day()))
             .font(Theme.Typeface.caption.weight(isToday ? .bold : .regular))
             .strikethrough(isMissed)
@@ -98,7 +99,7 @@ struct MonthCalendar: View {
             .overlay {
                 if isToday { Circle().strokeBorder(Theme.ink, lineWidth: 1.5).frame(width: 38, height: 38) }
             }
-            .accessibilityLabel("\(day.formatted(date: .complete, time: .omitted))\(isDone ? ", workout done" : isMissed ? ", missed" : "")")
+            .accessibilityLabel("\(day.formatted(date: .complete, time: .omitted))\(isDone ? ", workout done" : isMissed ? ", missed" : isWorkoutDay ? ", workout day" : "")")
     }
 
     private func legend(_ color: Color, _ text: String) -> some View {

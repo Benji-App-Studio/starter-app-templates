@@ -4,6 +4,9 @@ import SwiftUI
 struct Notice: Equatable {
     let title: String
     let message: String
+
+    static let healthIsOff = Notice(title: "Apple Health is off",
+                                    message: "Allow \(AppConfig.name) to save workouts in the Health app, under Sharing, then try again.")
 }
 
 extension View {

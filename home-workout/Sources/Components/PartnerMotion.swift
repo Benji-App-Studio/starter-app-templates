@@ -90,6 +90,7 @@ private final class ClipView: UIView {
     private let player = AVQueuePlayer()
     private let looper: AVPlayerLooper
     private var readiness: NSKeyValueObservation?
+    private var isPlaying = false
 
     init(url: URL) {
         looper = AVPlayerLooper(player: player, templateItem: AVPlayerItem(url: url))
@@ -100,6 +101,8 @@ private final class ClipView: UIView {
         player.isMuted = true
         player.allowsExternalPlayback = false
         player.preventsDisplaySleepDuringVideoPlayback = false
+        // iOS stops a video when the app goes to the background and does not start it again.
+        NotificationCenter.default.addObserver(self, selector: #selector(appIsBack), name: UIApplication.didBecomeActiveNotification, object: nil)
         guard let layer = layer as? AVPlayerLayer else { return }
         layer.player = player
         layer.videoGravity = .resizeAspect
@@ -114,7 +117,12 @@ private final class ClipView: UIView {
         fatalError("ClipView is made in code")
     }
 
+    @objc private func appIsBack() {
+        setPlaying(isPlaying)
+    }
+
     func setPlaying(_ isPlaying: Bool) {
+        self.isPlaying = isPlaying
         if isPlaying {
             player.play()
         } else {
