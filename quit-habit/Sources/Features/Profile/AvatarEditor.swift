@@ -4,13 +4,13 @@ import SwiftUI
 /// Character, background and accessory with a live preview. The crown wins "Royal"; three
 /// accessories are Premium.
 struct AvatarEditor: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
     @Environment(Celebrations.self) private var celebrations
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var style = AvatarStyle()
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: 4)
 
     var body: some View {
         FlowPage(title: "My avatar", leading: .close, onLeading: router.close, buttonTitle: "Choose", onContinue: save) {
@@ -18,9 +18,9 @@ struct AvatarEditor: View {
                 .frame(maxWidth: .infinity)
                 .animation(Motion.reduced(Motion.quick, reduceMotion: reduceMotion), value: style)
             FlowQuestion(text: "Character")
-            LazyVGrid(columns: columns, spacing: Theme.Spacing.xs) {
+            EvenGrid(columns: typeSize.isAccessibilitySize ? 2 : 4, spacing: Theme.Spacing.xs) {
                 ForEach(AvatarCharacter.allCases) { character in
-                    FaceTile(title: character.title, art: character.art, isSelected: style.character == character) {
+                    FaceTile(title: character.title, art: character.art, isSelected: style.character == character, fillsHeight: true) {
                         style.character = character
                     }
                 }
@@ -47,7 +47,7 @@ struct AvatarEditor: View {
                 }
             }
             FlowQuestion(text: "Accessory")
-            LazyVGrid(columns: columns, spacing: Theme.Spacing.xs) {
+            EvenGrid(columns: typeSize.isAccessibilitySize ? 2 : 4, spacing: Theme.Spacing.xs) {
                 ForEach(AvatarAccessory.allCases) { accessory in
                     AccessoryTile(accessory: accessory, isSelected: style.accessory == accessory,
                                   isLocked: accessory.isPremium && !model.entitled) { pick(accessory) }

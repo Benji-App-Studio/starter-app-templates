@@ -5,6 +5,7 @@ import SwiftUI
 struct QuitDateStep: View {
     let flow: OnboardingFlow
     let onContinue: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var date = Date.now
     @State private var openedAt = Date.now
 
@@ -17,7 +18,7 @@ struct QuitDateStep: View {
                 .font(Theme.Typeface.entry)
                 .foregroundStyle(Theme.accentInk)
                 .multilineTextAlignment(.center)
-                .lineLimit(1)
+                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
                 .minimumScaleFactor(Theme.Scale.label)
                 .padding(.horizontal, Theme.Spacing.md)
                 .frame(maxWidth: .infinity, minHeight: Theme.Size.field)
@@ -25,6 +26,7 @@ struct QuitDateStep: View {
                 .contentTransition(.numericText())
                 .animation(Motion.quick, value: date)
                 .accessibilityHidden(true)
+                .gust(1)
         } dock: {
             WheelDock(
                 leadingTitle: canGoBackYear ? "Previous year" : nil,

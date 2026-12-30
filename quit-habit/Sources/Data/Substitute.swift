@@ -26,8 +26,8 @@ final class Substitute {
 
     var costPerDay: Double { perPack > 0 ? packCost / Double(perPack) * Double(perDay) : 0 }
 
-    /// What it has cost since it was added.
-    func spent(until now: Date) -> Double {
-        max(0, now.timeIntervalSince(createdAt) / 86_400) * costPerDay
+    /// What it has cost since it was added, or since `start` when that is later.
+    func spent(since start: Date = .distantPast, until now: Date) -> Double {
+        max(0, now.timeIntervalSince(max(createdAt, start)) / 86_400) * costPerDay
     }
 }

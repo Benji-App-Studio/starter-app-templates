@@ -25,6 +25,7 @@ struct GoalCategoryView: View {
                                             isLast: goal.id == category.goals.last?.id)
                         }
                     }
+                    .card()
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.md)

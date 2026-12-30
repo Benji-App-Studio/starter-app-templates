@@ -7,6 +7,8 @@ nonisolated struct QuitMath: Sendable {
     /// Cigarettes logged with "I smoked" since the quit date, when the counter kept running.
     let slippedUnits: Int
     let substituteSpend: Double
+    /// What the substitutes cost a day, for forecasts.
+    var substitutesPerDay = 0.0
     let now: Date
 
     var quitDate: Date? { profile.quitDate }
@@ -26,6 +28,6 @@ nonisolated struct QuitMath: Sendable {
 
     // Per day, for forecasts and the one-year screen.
     var unitsPerDay: Double { Double(profile.perDay) }
-    var moneyPerDay: Double { unitsPerDay * profile.costPerUnit }
+    var moneyPerDay: Double { max(0, unitsPerDay * profile.costPerUnit - substitutesPerDay) }
     var minutesPerDay: Double { unitsPerDay * ProgramConfig.minutesPerUnit }
 }

@@ -1,13 +1,14 @@
 import SwiftUI
 
-/// The page for the current step.
+/// The page for one step. It gets the step as a value, so a page that leaves keeps its own content.
 struct OnboardingPage: View {
+    let step: OnboardingStep
     let flow: OnboardingFlow
     let finish: () -> Void
 
     var body: some View {
         @Bindable var flow = flow
-        switch flow.step {
+        switch step {
         case .welcome:
             WelcomeStep(onContinue: advance)
         case .chatIntro:
@@ -26,7 +27,9 @@ struct OnboardingPage: View {
         case .identity:
             SingleChoiceStep(question: "You identify yourself as:", options: Identity.allCases, title: \.title, selection: $flow.draft.identity, onContinue: advance)
         case .birthYear:
-            NumberStep(question: "What is your year of birth?", placeholder: "1990", initial: flow.draft.birthYear, range: OnboardingFlow.birthYearRange(), save: saveBirthYear)
+            NumberStep(question: "What is your year of birth?", placeholder: "1990", initial: flow.draft.birthYear, range: OnboardingFlow.birthYearRange()) { year in
+                flow.enter(.birthYear) { $0.birthYear = year }
+            }
         case .reason:
             SingleChoiceStep(question: "Which of the following is the main reason you want to change?", options: QuitReason.allCases, title: \.title, selection: $flow.draft.reason, onContinue: advance)
         case .fears:
@@ -40,7 +43,7 @@ struct OnboardingPage: View {
         case .stayQuit:
             StayQuitStep(onContinue: advance)
         case .startedAge:
-            SingleChoiceStep(question: "When did you start smoking?", options: StartedAge.allCases, title: \.title, selection: $flow.draft.startedAge, onContinue: advance)
+            SingleChoiceStep(question: "When did you start smoking?", options: flow.startedAges, title: \.title, selection: $flow.draft.startedAge, onContinue: advance)
         case .tries:
             SingleChoiceStep(question: "How many times have you tried to quit?", options: QuitTries.allCases, title: \.title, selection: $flow.draft.tries, onContinue: advance)
         case .lastChallenge:
@@ -48,11 +51,15 @@ struct OnboardingPage: View {
         case .circle:
             CircleValueStep(onContinue: advance)
         case .perDay:
-            NumberStep(question: "How many cigarettes did you smoke per day?", placeholder: "10", initial: flow.draft.perDay, range: UserProfile.perDayRange, save: savePerDay)
+            NumberStep(question: "How many cigarettes did you smoke per day?", placeholder: "10", initial: flow.entered.contains(.perDay) ? flow.draft.perDay : nil, range: UserProfile.perDayRange, quickPicks: [5, 10, 15, 20, 30]) { value in
+                flow.enter(.perDay) { $0.perDay = value }
+            }
         case .perPack:
-            NumberStep(question: "How many cigarettes did a pack contain?", placeholder: "20", initial: flow.draft.perPack, range: UserProfile.perPackRange, save: savePerPack)
+            NumberStep(question: "How many cigarettes did a pack contain?", placeholder: "20", initial: flow.entered.contains(.perPack) ? flow.draft.perPack : nil, range: UserProfile.perPackRange, quickPicks: [10, 20, 25]) { value in
+                flow.enter(.perPack) { $0.perPack = value }
+            }
         case .packCost:
-            PackCostStep(flow: flow, onContinue: advance)
+            PackCostStep(flow: flow)
         case .theme:
             ThemeStep(onContinue: advance)
         case .keepProgress:
@@ -65,31 +72,12 @@ struct OnboardingPage: View {
             LoaderStep(onDone: advance)
         case .paywall:
             PaywallView(onPurchased: advance, onClose: finish)
-                .overlay(alignment: .topTrailing) {
-                    IconButton(title: "Close", systemImage: "xmark", action: finish)
-                        .padding(.trailing, Theme.Spacing.xs)
-                }
         case .winningTrial:
             OnboardingTrophyStep(trophy: .winningTrial, onClose: finish)
         }
     }
 
     private func advance() {
-        flow.advance()
-    }
-
-    private func saveBirthYear(_ year: Int) {
-        flow.draft.birthYear = year
-        flow.advance()
-    }
-
-    private func savePerDay(_ value: Int) {
-        flow.draft.perDay = value
-        flow.advance()
-    }
-
-    private func savePerPack(_ value: Int) {
-        flow.draft.perPack = value
         flow.advance()
     }
 }

@@ -54,10 +54,20 @@ enum PaywallConfig {
     static let trialCTA = "Try free & Subscribe"
     static let cta = "Subscribe"
     static let lifetimeCTA = "Buy once"
-    static let footnote = "Recurring billing. Cancel anytime."
+    static let notUnlockedTitle = "Premium is not open yet"
+    static let restoredMessage = "Your purchase is restored. Every feature is unlocked."
     static let freeVersion = "Continue with the free version"
     static let purchasedTitle = "Congratulations!"
     static let purchasedMessage = "You are a Premium member! Every feature is now unlocked."
+
+    /// What will be charged and when, under the button.
+    static func footnote(for plan: Plan?) -> String {
+        guard let plan else { return "Cancel anytime." }
+        guard !plan.period.isEmpty else { return "One payment. Yours forever." }
+        let price = "\(plan.displayPrice) a \(plan.period)"
+        if let days = plan.trialDays { return "\(days) days free, then \(price). Cancel anytime." }
+        return "\(price). Renews until you cancel."
+    }
 
     static func config(for id: PlanID) -> PlanConfig? {
         plans.first { $0.id == id }

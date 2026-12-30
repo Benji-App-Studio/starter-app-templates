@@ -6,7 +6,7 @@ struct MotivationView: View {
     @Environment(Router.self) private var router
 
     var body: some View {
-        FlowPage(title: "My daily affirmation", accent: Theme.sun, leading: .close, onLeading: router.close, buttonTitle: "Done", onContinue: router.close) {
+        FlowPage(title: "My daily affirmation", accent: Theme.sunInk, leading: .close, onLeading: router.close, buttonTitle: "Done", onContinue: router.finish) {
             VStack(spacing: Theme.Spacing.lg) {
                 Art.affirmDunes.image
                     .resizable()
@@ -17,12 +17,7 @@ struct MotivationView: View {
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
-                ShareLink(item: Affirmations.today()) {
-                    Label("Share", systemImage: "square.and.arrow.up")
-                        .font(Theme.Typeface.labelStrong)
-                        .frame(minHeight: Theme.Size.tapTarget)
-                }
-                .tint(Theme.accentInk)
+                SharePictureButton(card: ShareCard(art: .nimbusHeart, title: Affirmations.today(), text: ""), showsTitle: true)
             }
             .card()
             if let reason = model.profile.reason {
@@ -40,7 +35,7 @@ struct MotivationView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .card(fill: Theme.mint.opacity(0.14))
+                .card(tint: Theme.mint.opacity(0.14))
             }
         }
     }

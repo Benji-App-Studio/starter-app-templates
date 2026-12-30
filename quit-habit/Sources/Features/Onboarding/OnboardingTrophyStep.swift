@@ -9,7 +9,7 @@ struct OnboardingTrophyStep: View {
     @State private var date = Date.now
 
     var body: some View {
-        TrophyCelebrationView(trophy: trophy, date: date, onClose: onClose)
+        CelebrationView(moment: Moment(trophies: [TrophyWin(trophy: trophy, date: date)], goals: []), drawsSky: false, onClose: onClose)
             .onAppear(perform: award)
     }
 

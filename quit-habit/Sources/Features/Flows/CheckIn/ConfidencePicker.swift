@@ -6,11 +6,11 @@ struct ConfidencePicker: View {
     @Binding var prefersNot: Bool
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
+        VStack(spacing: Theme.Spacing.md) {
             (selection?.art ?? .weatherCloudy).image
                 .resizable()
                 .scaledToFit()
-                .frame(height: Theme.Size.trophyLarge)
+                .frame(height: Theme.Size.weatherArt)
                 .opacity(selection == nil ? Theme.Fade.locked : 1)
                 .accessibilityHidden(true)
             VStack(spacing: Theme.Spacing.sm) {

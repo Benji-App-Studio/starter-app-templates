@@ -11,10 +11,13 @@ struct MainTabItem: View {
                 Image(systemName: tab.symbol)
                     .font(.body.weight(.semibold))
                     .symbolVariant(isSelected ? .fill : .none)
+                    // Symbols differ in height; one box for all keeps the labels on one line.
+                    .frame(height: Theme.Size.tabIcon)
                 Text(tab.title)
                     .font(Theme.Typeface.small)
                     .lineLimit(1)
                     .minimumScaleFactor(Theme.Scale.label)
+                    .frame(minHeight: Theme.Size.tabLabel)
             }
             .foregroundStyle(isSelected ? Theme.accentInk : Theme.muted)
             .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)

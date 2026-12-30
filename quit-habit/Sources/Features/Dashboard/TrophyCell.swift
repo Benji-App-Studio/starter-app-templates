@@ -15,7 +15,7 @@ struct TrophyCell: View {
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)
         }
-        .frame(maxWidth: .infinity)
+        .card(tint: date == nil ? .clear : Theme.sun.opacity(0.08), fillsHeight: true)
         .accessibilityElement(children: .combine)
     }
 }

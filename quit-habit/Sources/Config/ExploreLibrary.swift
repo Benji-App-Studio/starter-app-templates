@@ -94,8 +94,4 @@ enum ExploreLibrary {
     ]
 
     static var allArticles: [Article] { sections.flatMap(\.articles) }
-
-    static func section(containing article: Article) -> ExploreSection? {
-        sections.first { $0.articles.contains(article) }
-    }
 }

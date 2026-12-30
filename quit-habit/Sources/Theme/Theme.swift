@@ -23,47 +23,38 @@ enum Theme {
     /// The accent as small text on the page, darkened in light mode to keep 4.5:1.
     static let accentInk = Color(light: HexColor.mix(AppConfig.accentLight, towards: Palette.inkLight, by: 0.25), dark: AppConfig.accentDark)
     static let onAccent = Color(light: 0xFFFFFF, dark: 0x0B1030)
-    static let accentWash = accent.opacity(0.12)
+    /// Not see-through: selected rows also stand on the sky.
+    static let accentWash = surface.mix(with: accent, by: 0.12)
 
     /// Sunshine: the daily check-in pill, week dots, statistics.
     static let sun = Color(light: 0xFFC93C, dark: 0xFFD25E)
     static let onSun = Color(light: 0x3A2A00, dark: 0x2A1E00)
     /// Sunshine as title text on the page: deep amber in light mode for 4.5:1, the sun itself in dark.
     static let sunInk = Color(light: 0x8A5A00, dark: 0xFFD25E)
-    static let sunWash = sun.opacity(0.22)
     /// Coral: challenges and the "I feel like smoking" button's partner tiles.
     static let coral = Color(light: 0xE8624C, dark: 0xFF8D78)
-    static let coralWash = coral.opacity(0.14)
     /// Coral as small text on the page: deepened in light mode for 4.5:1.
     static let coralInk = Color(light: HexColor.mix(0xE8624C, towards: Palette.inkLight, by: 0.3), dark: 0xFF8D78)
     /// Labels on a coral or mint fill: deep tones, since white falls short of 4.5:1 on both.
     static let onCoral = Color(light: 0x2A0A04, dark: 0x2A0A04)
     /// Mint: success, money.
     static let mint = Color(light: 0x1E9E74, dark: 0x4FD6A6)
-    static let mintWash = mint.opacity(0.14)
     /// Mint as small text on the page: deepened in light mode for 4.5:1.
     static let mintInk = Color(light: 0x13744F, dark: 0x4FD6A6)
     static let onMint = Color(light: 0x062A1D, dark: 0x062A1D)
     static let lilac = Color(light: 0x7B5CD6, dark: 0xB59CFF)
-    static let lilacWash = lilac.opacity(0.14)
     static let danger = Color(light: 0xC0392B, dark: 0xFF7A6B)
     static let dangerWash = danger.opacity(0.12)
-    static let unselected = muted.opacity(0.5)
+    /// The green of the "disgust" face, for its bar.
+    static let olive = Color(light: 0x8FA83A, dark: 0xB4CC63)
     /// The line that joins the Diary's entries.
     static let rail = Color(light: 0xCDD7EA, dark: 0x34406F)
 
-    /// The onboarding and celebration sky, top to bottom.
-    static let skyTop = Color(light: 0xCFE2FF, dark: 0x1B2560)
-    static let skyBottom = Color(light: 0xF2F6FC, dark: 0x0D1226)
-    /// Trophy and goal celebrations sit on a deeper sky in both appearances.
-    static let celebrationTop = Color(light: 0x2A3F9E, dark: 0x1A2470)
-    static let celebrationBottom = Color(light: 0x16205A, dark: 0x0B1030)
-    static let onCelebration = Color.white
+    /// Round buttons and small labels that lie on the sky.
+    static let onSky = Color(light: 0xFFFFFF, dark: 0x1C2654, lightOpacity: 0.82, darkOpacity: 0.82)
 
     static let shadowContact = Color(light: 0x1B2444, dark: 0x000000, lightOpacity: 0.06, darkOpacity: 0.5)
     static let shadowAmbient = Color(light: 0x1B2444, dark: 0x000000, lightOpacity: 0.06, darkOpacity: 0.35)
-    /// Behind sheets of the + menu and modals.
-    static let scrim = Color.black.opacity(0.45)
 
     enum Palette {
         static let inkLight: UInt32 = 0x1B2444
@@ -84,7 +75,8 @@ enum Theme {
         static let lg: CGFloat = 20
         static let xl: CGFloat = 24
         static let section: CGFloat = 32
-        static let gutter: CGFloat = 16
+        /// Page edge to content, on every page.
+        static let gutter: CGFloat = 20
         static let card: CGFloat = 16
     }
 
@@ -118,6 +110,8 @@ enum Theme {
     enum Radius {
         static let control: CGFloat = 12
         static let card: CGFloat = 22
+        /// The sheet of cards that slides over the hills.
+        static let sheet: CGFloat = 32
         static let chip: CGFloat = 12
         static let bubble: CGFloat = 16
         /// The speaker's name tag on a chat bubble.
@@ -135,7 +129,6 @@ enum Theme {
         static let tapTarget: CGFloat = 44
         static let answerRow: CGFloat = 50
         static let symbol: CGFloat = 24
-        static let dot: CGFloat = 10
         static let meter: CGFloat = 6
         static let settingsWell: CGFloat = 32
         static let settingsRow: CGFloat = 56
@@ -144,8 +137,8 @@ enum Theme {
         static let brandMark: CGFloat = 44
         static let valueTile: CGFloat = 52
         static let reassuranceArt: CGFloat = 56
+        static let planRow: CGFloat = 62
         static let planCheck: CGFloat = 26
-        static let ringBullet: CGFloat = 16
         static let listRing: CGFloat = 12
         static let listSymbol: CGFloat = 24
         static let paywallArt: CGFloat = 104
@@ -162,14 +155,41 @@ enum Theme {
         static let avatarLarge: CGFloat = 132
         static let trophy: CGFloat = 72
         static let trophyLarge: CGFloat = 170
+        static let weatherArt: CGFloat = 104
+        static let trophyMedium: CGFloat = 104
+        /// How far under its place a trophy starts.
+        static let sunrise: CGFloat = 760
         static let tabBar: CGFloat = 64
         static let plusButton: CGFloat = 58
         static let weekDot: CGFloat = 34
         static let goalIcon: CGFloat = 40
-        static let chart: CGFloat = 180
-        static let breathMax: CGFloat = 260
+        static let chart: CGFloat = 220
+        static let historyBar: CGFloat = 10
+        static let historyDot: CGFloat = 8
+        static let historyWeather: CGFloat = 32
+        /// The cloud edge a page rides in on, and how far past the screen it starts.
+        static let crest: CGFloat = 64
+        static let crestRoom: CGFloat = 90
+        /// Progress: Nimbus on the hill, the hills under him, and how far the sheet slides over them.
+        static let sceneMascot: CGFloat = 118
+        static let sceneGround: CGFloat = 58
+        static let sceneOverlap: CGFloat = 30
+        /// Sky above the page, and how far down the sheet meets the clock.
+        static let sceneSpare: CGFloat = 220
+        static let sceneFold: CGFloat = 330
+        static let trail: CGFloat = 78
+        static let trailWalker: CGFloat = 40
+        static let metricArt: CGFloat = 92
+        static let figureArt: CGFloat = 38
+        static let tabIcon: CGFloat = 26
+        static let tabLabel: CGFloat = 16
+        static let cravingSky: CGFloat = 168
+        /// The line Pip follows in a breathing session.
+        static let breathTrack: CGFloat = 150
+        static let breathWalker: CGFloat = 58
         static let exploreCard: CGFloat = 160
         static let exploreArt: CGFloat = 96
+        static let priceField: CGFloat = 130
         static let timelineRail: CGFloat = 28
         static let timelineNode: CGFloat = 14
         /// Diary: the face or icon on an entry card, and how far down the card its rail node sits.
@@ -184,18 +204,13 @@ enum Theme {
         static let swatch: CGFloat = 40
     }
 
-    /// Breathing circle limits.
-    enum Breath {
-        static let restingScale = 0.55
-        static let haloRest = 0.35
-    }
-
     enum Typeface {
         private static let bold = "Manrope-Bold"
         private static let medium = "Manrope-Medium"
 
+        /// The smoke-free counter in the sky.
+        static let hero = Font.custom(bold, size: 84, relativeTo: .largeTitle)
         static let numeral = Font.custom(bold, size: 44, relativeTo: .largeTitle)
-        static let numeralSmall = Font.custom(bold, size: 26, relativeTo: .title2)
         static let masthead = Font.custom(bold, size: 32, relativeTo: .largeTitle)
         static let display = Font.custom(bold, size: 30, relativeTo: .largeTitle)
         static let title = Font.custom(bold, size: 22, relativeTo: .title2)

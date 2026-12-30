@@ -1,6 +1,6 @@
 import Foundation
 
-nonisolated enum BreathPhase: Equatable, Sendable {
+nonisolated enum BreathPhase: Hashable, Sendable {
     case inhale(Int), hold(Int), exhale(Int)
 
     var seconds: Int {
@@ -14,15 +14,6 @@ nonisolated enum BreathPhase: Equatable, Sendable {
         case .inhale: "Breathe in"
         case .hold: "Hold"
         case .exhale: "Breathe out"
-        }
-    }
-
-    /// The circle's size at the end of the phase: full after breathing in, small after breathing out.
-    func endScale(from current: Double, resting: Double) -> Double {
-        switch self {
-        case .inhale: 1
-        case .exhale: resting
-        case .hold: current
         }
     }
 }

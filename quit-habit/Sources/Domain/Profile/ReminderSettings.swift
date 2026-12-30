@@ -1,7 +1,7 @@
 import Foundation
 
 /// The daily check-in reminder. Off until the person says yes to the app's own pre-prompt.
-nonisolated struct ReminderSettings: Codable, Equatable, Sendable {
+nonisolated struct ReminderSettings: Codable, Hashable, Sendable {
     var enabled = false
     var hour = 9
     var minute = 0

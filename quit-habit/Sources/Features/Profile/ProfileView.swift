@@ -10,62 +10,56 @@ struct ProfileView: View {
     @State private var draftAffirmation = ""
 
     var body: some View {
-        VStack(spacing: 0) {
-            FlowHeader(leading: .close, trailingTitle: "Settings", trailingAction: openSettings, onLeading: router.close)
-            ScrollView {
-                VStack(spacing: Theme.Spacing.xl) {
-                    SnapshotReader(tick: .seconds(30)) { _, snapshot in
-                        VStack(spacing: Theme.Spacing.sm) {
-                            AvatarView(style: model.avatar, size: Theme.Size.avatarLarge)
-                            Text(model.profile.displayName)
-                                .font(Theme.Typeface.title)
-                                .foregroundStyle(Theme.ink)
-                            Label("Level \(GoalBook.level(in: snapshot, earned: model.seenGoals)) · \(GoalBook.points(in: snapshot, earned: model.seenGoals)) points", systemImage: "bolt.fill")
-                                .font(Theme.Typeface.labelStrong)
-                                .foregroundStyle(Theme.secondary)
-                            HStack(spacing: Theme.Spacing.sm) {
-                                Button("Edit name", action: startEditingName)
-                                Button("Customize avatar") { router.open(.avatar) }
-                            }
-                            .font(Theme.Typeface.labelStrong)
-                            .foregroundStyle(Theme.accentInk)
-                            .buttonStyle(PressStyle())
-                            .frame(minHeight: Theme.Size.tapTarget)
-                        }
-                    }
-                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                        SectionTitle(title: "My journey")
-                        Label("On my way since \(journeyStart.formatted(date: .long, time: .omitted))", systemImage: "calendar")
-                            .font(Theme.Typeface.label)
+        ScrollView {
+            GustStack(alignment: .center, from: 0) {
+                SnapshotReader(tick: .seconds(30)) { _, snapshot in
+                    VStack(spacing: Theme.Spacing.sm) {
+                        AvatarView(style: model.avatar, size: Theme.Size.avatarLarge)
+                        Text(model.profile.displayName)
+                            .font(Theme.Typeface.title)
                             .foregroundStyle(Theme.ink)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .card()
-                    }
-                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                        SectionTitle(title: "My compass", accessory: "Edit", action: startEditingAffirmation)
-                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                            if let reason = model.profile.reason {
-                                Label(reason.title, systemImage: reason.symbol)
-                                    .font(Theme.Typeface.heading)
-                                    .foregroundStyle(Theme.ink)
-                            }
-                            Text(model.profile.affirmation.isEmpty ? "Add a sentence to come back to when it's hard." : model.profile.affirmation)
-                                .font(Theme.Typeface.body)
-                                .foregroundStyle(model.profile.affirmation.isEmpty ? Theme.secondary : Theme.ink)
+                        Label("Level \(GoalBook.level(in: snapshot, earned: model.seenGoals)) · \(GoalBook.points(in: snapshot, earned: model.seenGoals)) points", systemImage: "bolt.fill")
+                            .font(Theme.Typeface.labelStrong)
+                            .foregroundStyle(Theme.secondary)
+                        AdaptiveStack(spacing: Theme.Spacing.sm) {
+                            pill("Edit name", systemImage: "pencil", action: startEditingName)
+                            pill("Customize avatar", systemImage: "face.smiling") { router.open(.avatar) }
                         }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .card(fill: Theme.mint.opacity(0.14))
                     }
                 }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.md)
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                    SectionTitle(title: "My journey")
+                    Label("On my way since \(journeyStart.formatted(date: .long, time: .omitted))", systemImage: "calendar")
+                        .font(Theme.Typeface.label)
+                        .foregroundStyle(Theme.ink)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .card()
+                }
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                    SectionTitle(title: "My compass", accessory: "Edit", action: startEditingAffirmation)
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        if let reason = model.profile.reason {
+                            Label(reason.title, systemImage: reason.symbol)
+                                .font(Theme.Typeface.heading)
+                                .foregroundStyle(Theme.ink)
+                        }
+                        Text(model.profile.affirmation.isEmpty ? "Add a sentence to come back to when it's hard." : model.profile.affirmation)
+                            .font(Theme.Typeface.body)
+                            .foregroundStyle(model.profile.affirmation.isEmpty ? Theme.secondary : Theme.ink)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .card(tint: Theme.mint.opacity(0.14))
+                }
             }
-            .scrollBounceBehavior(.basedOnSize)
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.vertical, Theme.Spacing.md)
         }
-        .background(Theme.background)
+        .scrollBounceBehavior(.basedOnSize)
+        .under(FlowHeader(leading: .close, trailingTitle: "Settings", trailingAction: openSettings, onLeading: router.close))
         .alert("Your name", isPresented: $editsName) {
             TextField("Name", text: $draftName)
             Button("Save", action: saveName)
+                .disabled(draftName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             Button("Cancel", role: .cancel) {}
         }
         .alert("My compass", isPresented: $editsAffirmation) {
@@ -73,6 +67,18 @@ struct ProfileView: View {
             Button("Save", action: saveAffirmation)
             Button("Cancel", role: .cancel) {}
         }
+    }
+
+    private func pill(_ title: String, systemImage: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .font(Theme.Typeface.small)
+                .foregroundStyle(Theme.accentInk)
+                .padding(.horizontal, Theme.Spacing.md)
+                .frame(minHeight: Theme.Size.tapTarget)
+                .background(Theme.surface.raised, in: .capsule)
+        }
+        .buttonStyle(PressStyle())
     }
 
     private func openSettings() {
@@ -85,7 +91,7 @@ struct ProfileView: View {
     }
 
     private func saveName() {
-        let trimmed = String(draftName.trimmingCharacters(in: .whitespacesAndNewlines).prefix(24))
+        let trimmed = String(draftName.trimmingCharacters(in: .whitespacesAndNewlines).prefix(OnboardingFlow.nameLimit))
         if !trimmed.isEmpty { model.profile.name = trimmed }
     }
 

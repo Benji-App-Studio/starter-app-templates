@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// A plain single-choice row for long lists (craving contexts): the answer on the page with a hairline
-/// under it; picked, the text turns bold in the flow's colour and a small ring appears at the right.
+/// A plain single-choice row for long lists on a card (craving contexts), with a hairline under it; picked, the text turns bold in the flow's colour and a small ring appears at the right.
 struct ListChoiceRow: View {
     /// The icon column grows with Dynamic Type so large symbols never run into the label.
     @ScaledMetric(relativeTo: .body) private var symbolWidth = Theme.Size.listSymbol
@@ -9,6 +8,7 @@ struct ListChoiceRow: View {
     var symbol: String?
     var tint = Theme.accentInk
     let isSelected: Bool
+    var isLast = false
     let action: () -> Void
 
     var body: some View {
@@ -36,7 +36,7 @@ struct ListChoiceRow: View {
                 }
                 .padding(.vertical, Theme.Spacing.sm)
                 .frame(minHeight: Theme.Size.answerRow)
-                Divider()
+                if !isLast { Divider() }
             }
             .contentShape(.rect)
             .animation(Motion.quick, value: isSelected)

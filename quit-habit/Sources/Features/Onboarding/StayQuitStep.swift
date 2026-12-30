@@ -13,7 +13,7 @@ struct StayQuitStep: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.xl) {
+            GustStack(alignment: .center, from: 0) {
                 Text("Stay a non-smoker")
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.accentInk)
@@ -36,6 +36,7 @@ struct StayQuitStep: View {
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .card()
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.lg)

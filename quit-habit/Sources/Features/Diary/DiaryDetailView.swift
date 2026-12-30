@@ -4,6 +4,9 @@ import SwiftUI
 /// app on what it means.
 struct DiaryDetailView: View {
     let entry: DiaryEntry
+    /// Nil for entries that stay.
+    let onDelete: (() -> Void)?
+    @State private var confirmsDelete = false
 
     var body: some View {
         ScrollView {
@@ -94,5 +97,18 @@ struct DiaryDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarBackgroundVisibility(.visible, for: .navigationBar)
+        .toolbar {
+            if let onDelete {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Delete entry", systemImage: "trash", role: .destructive) { confirmsDelete = true }
+                        .tint(Theme.danger)
+                        .confirmationDialog("Delete this entry?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                            Button("Delete", role: .destructive, action: onDelete)
+                        } message: {
+                            Text("It leaves your Diary and your figures. This cannot be undone.")
+                        }
+                }
+            }
+        }
     }
 }

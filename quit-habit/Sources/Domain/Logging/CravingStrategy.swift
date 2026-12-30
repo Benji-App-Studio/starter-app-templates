@@ -42,6 +42,16 @@ nonisolated enum CravingStrategy: String, Codable, CaseIterable, Identifiable, S
     /// The craving still counts as overcome unless the person smoked.
     var overcomes: Bool { self != .aware && self != .smoke }
 
+    /// The last button of the craving flow, which says what comes next.
+    func nextTitle(overcame: Bool) -> String {
+        switch self {
+        case .breathe where !overcame: "Start breathing"
+        case .motivated where !overcame: "Get motivated"
+        case .aware, .smoke: "Log it"
+        default: "Done"
+        }
+    }
+
     /// "Awesome!" feedback after choosing.
     var feedback: String {
         switch self {

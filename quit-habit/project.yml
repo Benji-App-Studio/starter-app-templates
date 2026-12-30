@@ -36,7 +36,9 @@ targets:
         AccentLight: $(ACCENT_LIGHT)
         AccentDark: $(ACCENT_DARK)
         ITSAppUsesNonExemptEncryption: false
-        UILaunchScreen: {}
+        NSPhotoLibraryAddUsageDescription: Saves the pictures you share to your photo library.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:

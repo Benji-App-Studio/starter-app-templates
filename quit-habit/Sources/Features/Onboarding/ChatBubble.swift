@@ -32,9 +32,8 @@ struct ChatBubble: View {
         .padding(.bottom, Theme.Spacing.lg)
         .frame(maxWidth: .infinity, alignment: isAnnouncement ? .center : .leading)
         .background {
-            BubbleShape(tailOnBottom: true, position: isTrailing ? 0.7 : (isAnnouncement ? 0.5 : 0.35))
-                .fill(Theme.surface.opacity(0.96))
-                .shadow(color: Theme.shadowAmbient, radius: 12, y: 4)
+            BubbleShape(tail: .bottom, position: isTrailing ? 0.7 : (isAnnouncement ? 0.5 : 0.35))
+                .fill(Theme.surface.raised)
         }
         .overlay(alignment: isTrailing ? .topTrailing : .topLeading) {
             if let speaker = line.speaker {

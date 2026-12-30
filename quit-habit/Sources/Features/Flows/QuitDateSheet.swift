@@ -1,9 +1,11 @@
+import SwiftData
 import SwiftUI
 
 /// Set or change the quit date. Up to a year ahead; earlier dates count up straight away.
 struct QuitDateSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
+    @Environment(\.modelContext) private var context
     @State private var date = Date.now
     @State private var saved = 0
 
@@ -15,6 +17,7 @@ struct QuitDateSheet: View {
             DatePicker("Quit date", selection: $date, in: range)
                 .datePickerStyle(.graphical)
                 .tint(Theme.accent)
+                .card(padding: Theme.Spacing.sm)
         }
         .onAppear { date = model.profile.quitDate ?? .now }
         .sensoryFeedback(.success, trigger: saved)
@@ -27,6 +30,8 @@ struct QuitDateSheet: View {
 
     private func save() {
         model.profile.quitDate = date
+        // What an earlier date brings with it was reached before today: points, but no celebration.
+        model.markGoalsSeen(in: context)
         saved += 1
         router.close()
     }

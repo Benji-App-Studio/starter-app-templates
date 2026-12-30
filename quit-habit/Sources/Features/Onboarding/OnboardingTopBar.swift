@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// On quiz pages, a thin rounded progress bar at the top, inset to the page gutter like the content
-/// under it; under it a quiet "Back".
+/// under it; under it a round Back button.
 struct OnboardingTopBar: View {
     let flow: OnboardingFlow
 
@@ -12,13 +12,9 @@ struct OnboardingTopBar: View {
                 .accessibilityLabel("Questionnaire progress")
                 .accessibilityHidden(!flow.step.showsProgress)
                 .padding(.horizontal, Theme.Spacing.gutter)
-            if flow.step.allowsBack, flow.path.count > 1 {
-                Button("Back", action: flow.back)
-                    .font(Theme.Typeface.quiet)
-                    .foregroundStyle(Theme.secondary)
-                    .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget, alignment: .leading)
-                    .contentShape(.rect)
-                    .buttonStyle(PressStyle())
+            if flow.path.count > 1 {
+                IconButton(title: "Back", systemImage: "chevron.left", tint: Theme.ink, action: flow.back)
+                    .background(Theme.onSky, in: .circle)
                     .padding(.horizontal, Theme.Spacing.gutter)
             } else {
                 Color.clear.frame(height: Theme.Size.tapTarget)

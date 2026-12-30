@@ -6,18 +6,21 @@ struct GoalCategoryTile: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xs) {
-            Image(systemName: category.symbol)
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(category.tint)
-            Text(category.title)
-                .font(Theme.Typeface.small)
-                .foregroundStyle(Theme.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(Theme.Scale.label)
+            IconWell(symbol: category.symbol, tint: category.tint)
+            VStack(spacing: 0) {
+                Text(category.title)
+                    .font(Theme.Typeface.small)
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(Theme.Scale.label)
+                Text("\(reached) of \(category.goals.count)")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
+                    .monospacedDigit()
+            }
             ProgressBar(value: Double(reached) / Double(max(1, category.goals.count)), tint: category.tint)
         }
-        .frame(maxWidth: .infinity)
-        .card(padding: Theme.Spacing.sm)
+        .card(padding: Theme.Spacing.sm, fillsHeight: true)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(category.title)
         .accessibilityValue("\(reached) of \(category.goals.count) goals")

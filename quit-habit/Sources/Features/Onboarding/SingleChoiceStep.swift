@@ -10,7 +10,7 @@ struct SingleChoiceStep<Option: Identifiable & Hashable>: View {
 
     var body: some View {
         QuizPage(question: question, canContinue: selection != nil, onContinue: onContinue) {
-            VStack(spacing: Theme.Spacing.sm) {
+            GustStack(spacing: Theme.Spacing.sm) {
                 ForEach(options) { option in
                     AnswerRow(title: title(option), isSelected: selection == option) {
                         selection = option

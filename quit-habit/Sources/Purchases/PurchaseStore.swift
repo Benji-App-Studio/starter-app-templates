@@ -51,12 +51,17 @@ final class PurchaseStore {
         isWorking = true
         defer { isWorking = false }
         do {
-            if try await service.purchase(planID) {
+            switch try await service.purchase(planID) {
+            case .unlocked:
                 model?.entitled = true
+                return nil
+            case .cancelled:
+                return nil
+            case .notUnlocked:
+                return "Your payment is being checked and Premium is not open yet. If it does not open in a few minutes, tap Restore purchases."
             }
-            return nil
         } catch {
-            return "Check that you are online and signed in to the App Store, then try again. If you were charged anyway, tap Restore.\n\n\(error.localizedDescription)"
+            return "Check that you are online and signed in to the App Store, then try again. If you were charged anyway, tap Restore purchases.\n\n\(error.localizedDescription)"
         }
     }
 

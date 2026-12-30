@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// A heading and its rows, flat on the page and divided by hairlines: no grouped cards, so Settings
-/// reads like the rest of the app instead of like the system's own Settings.
+/// A heading and its rows on one card, divided by hairlines.
 struct SettingsGroup<Content: View>: View {
     let title: String
     @ViewBuilder let content: Content
@@ -12,6 +11,9 @@ struct SettingsGroup<Content: View>: View {
             VStack(spacing: 0) {
                 content
             }
+            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.xxs)
+            .background(Theme.surface.raised, in: .rect(cornerRadius: Theme.Radius.card))
         }
     }
 }

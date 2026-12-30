@@ -1,12 +1,12 @@
 import SwiftUI
 
-/// "How much did a pack of cigarettes cost?" — a small currency box and the amount. The page opens on
-/// the currency wheel; "Finish" moves on to the amount on the decimal pad.
+/// "How much did a pack of cigarettes cost?": the amount, and a small box with the currency of the
+/// phone's region. The box opens a wheel to change it.
 struct PackCostStep: View {
     let flow: OnboardingFlow
-    let onContinue: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var amount: Double?
-    @State private var picksCurrency = true
+    @State private var picksCurrency = false
     @FocusState private var focused: Bool
 
     private var isValid: Bool { amount.map(UserProfile.packCostRange.contains) ?? false }
@@ -14,7 +14,7 @@ struct PackCostStep: View {
     var body: some View {
         @Bindable var flow = flow
         QuizPage(question: "How much did a pack of cigarettes cost?", canContinue: isValid, onContinue: submit) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            GustStack(spacing: Theme.Spacing.xs) {
                 HStack(spacing: Theme.Spacing.sm) {
                     Button(action: openCurrency) {
                         Text(Currency.symbol(for: flow.draft.currencyCode))
@@ -50,19 +50,20 @@ struct PackCostStep: View {
                     }
                     .pickerStyle(.wheel)
                 }
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .transition(reduceMotion ? .opacity : .move(edge: .bottom))
             }
         }
-        .animation(Motion.step, value: picksCurrency)
+        .animation(Motion.reduced(Motion.fill, reduceMotion: reduceMotion), value: picksCurrency)
         .sensoryFeedback(.selection, trigger: flow.draft.currencyCode)
         .onChange(of: focused) { _, isFocused in
             if isFocused { picksCurrency = false }
         }
         .onAppear(perform: load)
+        .focusAfterArrival($focused)
     }
 
     private func load() {
-        amount = flow.draft.packCost
+        if flow.entered.contains(.packCost) { amount = flow.draft.packCost }
     }
 
     private func openCurrency() {
@@ -77,7 +78,6 @@ struct PackCostStep: View {
 
     private func submit() {
         guard let amount, isValid else { return }
-        flow.draft.packCost = amount
-        onContinue()
+        flow.enter(.packCost) { $0.packCost = amount }
     }
 }

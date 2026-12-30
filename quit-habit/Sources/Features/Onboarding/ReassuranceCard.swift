@@ -18,7 +18,7 @@ struct ReassuranceCard: View {
                 .fixedSize(horizontal: false, vertical: true)
             Text(fear.kicker)
                 .font(Theme.Typeface.small)
-                .foregroundStyle(Theme.mint)
+                .foregroundStyle(Theme.mintInk)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)

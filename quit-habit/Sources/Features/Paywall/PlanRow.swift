@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// One plan as a plain row between hairlines: "$127.99 - Billed annually", a trial or
-/// "No subscription" caption in accent, and a round check at the right (filled when selected).
+/// One plan as a card: the price and how it is billed, a trial or "No subscription" caption in accent,
+/// and a round check at the right (filled when selected).
 struct PlanRow: View {
     let plan: Plan
     let config: PlanConfig
@@ -14,10 +14,16 @@ struct PlanRow: View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    Text("\(Text(plan.displayPrice).font(Theme.Typeface.labelStrong))  -  \(billing)")
-                        .font(Theme.Typeface.label)
-                        .foregroundStyle(Theme.ink)
-                        .monospacedDigit()
+                    AdaptiveStack(alignment: .leading, rowAlignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
+                        Text(plan.displayPrice)
+                            .font(Theme.Typeface.labelStrong)
+                            .foregroundStyle(Theme.ink)
+                            .monospacedDigit()
+                            .fixedSize()
+                        Text(billing)
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.secondary)
+                    }
                     if let note = noteText {
                         Text(note)
                             .font(Theme.Typeface.small)
@@ -27,7 +33,8 @@ struct PlanRow: View {
                 Spacer(minLength: Theme.Spacing.sm)
                 ZStack {
                     Circle()
-                        .fill(isSelected ? Theme.accent : Theme.sunken)
+                        .fill(isSelected ? Theme.accent : Theme.surface)
+                        .strokeBorder(isSelected ? Theme.accent : Theme.rail, lineWidth: Theme.Stroke.selected)
                     Image(systemName: "checkmark")
                         .font(.system(size: check * 0.5, weight: .bold))
                         .foregroundStyle(Theme.onAccent)
@@ -38,8 +45,10 @@ struct PlanRow: View {
                 .animation(Motion.quick, value: isSelected)
                 .accessibilityHidden(true)
             }
+            .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.sm)
-            .frame(minHeight: Theme.Size.answerRow)
+            .frame(minHeight: Theme.Size.planRow)
+            .selectionOutline(isSelected)
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())

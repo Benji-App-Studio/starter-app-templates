@@ -7,7 +7,7 @@ struct ReassuranceStep: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.md) {
+            GustStack(alignment: .center, spacing: Theme.Spacing.md, from: 0) {
                 Text("We know that quitting smoking can seem daunting.")
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.accentInk)

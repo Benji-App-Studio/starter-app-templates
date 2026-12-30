@@ -39,10 +39,8 @@ struct PrimaryButton: View {
             .padding(.vertical, typeSize.isAccessibilitySize ? Theme.Spacing.xs : 0)
             .frame(minWidth: isCompact ? Theme.Size.flowButtonMinWidth : nil, maxWidth: isCompact ? nil : .infinity)
             .frame(minHeight: isCompact ? Theme.Size.flowButton : Theme.Size.primaryButton)
-            .foregroundStyle(foreground)
-            .background(tint, in: .capsule)
-            .shadow(color: isCompact && isEnabled ? tint.opacity(0.35) : .clear, radius: 10, y: 4)
-            .opacity(isEnabled ? 1 : Theme.Fade.disabled)
+            .foregroundStyle(isEnabled ? foreground : Theme.muted)
+            .background((isEnabled ? tint : Theme.sunken).shadow(.drop(color: isCompact && isEnabled ? tint.opacity(0.35) : .clear, radius: 10, y: 4)), in: .capsule)
             .contentShape(.capsule)
         }
         .buttonStyle(PressStyle())

@@ -5,6 +5,17 @@ nonisolated enum StartedAge: String, Codable, CaseIterable, Identifiable, Sendab
 
     var id: String { rawValue }
 
+    var lowestAge: Int {
+        switch self {
+        case .under18: 0
+        case .from18: 18
+        case .from25: 25
+        case .from35: 35
+        case .from50: 50
+        case .over65: 65
+        }
+    }
+
     var title: String {
         switch self {
         case .under18: "Under 18"
@@ -12,7 +23,7 @@ nonisolated enum StartedAge: String, Codable, CaseIterable, Identifiable, Sendab
         case .from25: "Between 25 and 34 years"
         case .from35: "Between 35 and 49 years"
         case .from50: "Between 50 and 64 years"
-        case .over65: "Over 65"
+        case .over65: "65 years or older"
         }
     }
 }

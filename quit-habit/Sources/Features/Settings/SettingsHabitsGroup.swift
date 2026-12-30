@@ -4,6 +4,7 @@ import SwiftUI
 struct SettingsHabitsGroup: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         @Bindable var model = model
@@ -23,16 +24,16 @@ struct SettingsHabitsGroup: View {
                     .fixedSize()
             }
             SettingsRowLayout(symbol: "banknote", title: "Pack price") {
-                TextField("Price", value: $model.profile.packCost, format: .number.precision(.fractionLength(2)))
+                TextField("Price", value: $model.profile.packCost, format: .currency(code: model.profile.currencyCode))
                     .keyboardType(.decimalPad)
-                    .multilineTextAlignment(.trailing)
+                    .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
                     .font(Theme.Typeface.label)
-                    .frame(maxWidth: Theme.Size.exploreArt)
+                    .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : Theme.Size.priceField)
                     .keyboardDone()
             }
             SettingsRowLayout(symbol: "dollarsign.circle", title: "Currency", showsDivider: false) {
                 Picker("Currency", selection: $model.profile.currencyCode) {
-                    ForEach(Currency.codes, id: \.self) { Text($0).tag($0) }
+                    ForEach(Currency.codes, id: \.self) { Text("\(Currency.symbol(for: $0))  \($0)").tag($0) }
                 }
                 .labelsHidden()
                 .tint(Theme.secondary)

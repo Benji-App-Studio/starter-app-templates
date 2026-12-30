@@ -48,15 +48,15 @@ final class RevenueCatPurchaseService: PurchaseService {
         }
     }
 
-    func purchase(_ planID: PlanID) async throws -> Bool {
+    func purchase(_ planID: PlanID) async throws -> PurchaseOutcome {
         let config = PaywallConfig.plans.first { $0.id == planID }
         let offerings = try await Purchases.shared.offerings()
         guard let package = offerings.current?.availablePackages.first(where: { $0.identifier == config?.packageID }) else {
             throw PurchaseError.missingPackage
         }
         let result = try await Purchases.shared.purchase(package: package)
-        if result.userCancelled { return false }
-        return Self.isEntitled(result.customerInfo)
+        if result.userCancelled { return .cancelled }
+        return Self.isEntitled(result.customerInfo) ? .unlocked : .notUnlocked
     }
 
     func restore() async throws -> Bool {

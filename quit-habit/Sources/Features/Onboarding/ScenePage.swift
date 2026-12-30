@@ -25,7 +25,7 @@ struct ScenePage: View {
     }
 
     private var scene: some View {
-        VStack(spacing: Theme.Spacing.xl) {
+        GustStack(alignment: .center, from: 0) {
             art.image
                 .resizable()
                 .scaledToFit()

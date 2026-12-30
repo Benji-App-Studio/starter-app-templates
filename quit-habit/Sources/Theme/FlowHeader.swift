@@ -4,20 +4,16 @@ import SwiftUI
 struct FlowHeader: View {
     var title: String?
     var leading: FlowHeaderButton = .back
+    @Environment(\.flowLeading) private var flowLeading
     var trailingTitle: String?
     var trailingAction: (() -> Void)?
     let onLeading: () -> Void
 
     var body: some View {
         HStack {
-            Button(action: onLeading) {
-                Text(leading.title)
-                    .font(Theme.Typeface.label)
-                    .foregroundStyle(Theme.accentInk)
-                    .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget, alignment: .leading)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(PressStyle())
+            let button = leading == .close ? flowLeading : leading
+            IconButton(title: button.title, systemImage: button.symbol, tint: Theme.ink, action: onLeading)
+                .background(Theme.onSky, in: .circle)
             Spacer(minLength: Theme.Spacing.sm)
             if let title {
                 Text(title)
@@ -38,5 +34,8 @@ struct FlowHeader: View {
             }
         }
         .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.bottom, Theme.Spacing.xs)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .gustStill()
     }
 }

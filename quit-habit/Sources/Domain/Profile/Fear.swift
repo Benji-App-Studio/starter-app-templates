@@ -10,12 +10,12 @@ nonisolated enum Fear: String, Codable, CaseIterable, Identifiable, Sendable {
         switch self {
         case .weightGain: "Weight gain"
         case .cravings: "Strong cravings"
-        case .stress: "Be stressed"
-        case .lowMood: "Be depressed"
-        case .focus: "Lose focus"
+        case .stress: "More stress"
+        case .lowMood: "Feeling low"
+        case .focus: "Losing focus"
         case .withdrawal: "Withdrawal symptoms"
         case .social: "Missing out on social moments"
-        case .failure: "Failure"
+        case .failure: "Failing again"
         }
     }
 

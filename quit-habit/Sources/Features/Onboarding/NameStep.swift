@@ -15,6 +15,7 @@ struct NameStep: View {
                 .submitLabel(.continue)
                 .focused($focused)
                 .entryField(isFocused: focused)
+                .gust(1)
                 .onSubmit(submit)
                 .onChange(of: flow.draft.name) { _, name in
                     if name.count > OnboardingFlow.nameLimit {
@@ -22,7 +23,7 @@ struct NameStep: View {
                     }
                 }
         }
-        .onAppear { focused = true }
+        .focusAfterArrival($focused)
     }
 
     private func submit() {

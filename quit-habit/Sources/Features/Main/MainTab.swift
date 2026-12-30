@@ -5,6 +5,8 @@ enum MainTab: String, CaseIterable, Identifiable {
     case progress, diary, circle, explore
 
     var id: String { rawValue }
+    /// Its place in the bar, which decides from which side it slides in.
+    var index: Int { Self.allCases.firstIndex(of: self) ?? 0 }
 
     var title: String {
         switch self {

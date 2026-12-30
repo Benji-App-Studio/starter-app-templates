@@ -1,43 +1,49 @@
 import SwiftUI
 
+/// One challenge with its progress. A tap opens it to change; the trash asks first.
 struct ChallengeRow: View {
     let challenge: Challenge
     let progress: Double
     let currencyCode: String
+    let onEdit: () -> Void
     let onDelete: () -> Void
     @State private var confirmsDelete = false
 
+    private var isReached: Bool { progress >= 1 }
+
     var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
-            summary
+        HStack(spacing: Theme.Spacing.xs) {
+            Button(action: onEdit) { summary }
+                .buttonStyle(PressStyle())
+                .accessibilityHint("Change this challenge")
             IconButton(title: "Delete challenge", systemImage: "trash") { confirmsDelete = true }
+                .confirmationDialog("Delete \(challenge.name)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                    Button("Delete", role: .destructive, action: onDelete)
+                } message: {
+                    Text("The challenge leaves your Progress and your Diary. Trophies you won stay.")
+                }
         }
         .card()
-        .confirmationDialog("Delete \(challenge.name)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-            Button("Delete", role: .destructive, action: onDelete)
-        } message: {
-            Text("The challenge leaves your Progress and your Diary. Trophies you won stay.")
-        }
     }
 
     private var summary: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Image(systemName: challenge.symbol)
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(Theme.coral)
-                .frame(width: Theme.Size.goalIcon, height: Theme.Size.goalIcon)
-                .background(Theme.coral.opacity(0.14), in: .circle)
-                .accessibilityHidden(true)
+            IconWell(symbol: isReached ? "checkmark" : challenge.symbol, tint: isReached ? Theme.mint : Theme.coral, isSolid: isReached)
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Text(challenge.name)
-                    .font(Theme.Typeface.labelStrong)
-                    .foregroundStyle(Theme.ink)
-                Text(detail)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
-                ProgressBar(value: progress, tint: Theme.coral)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    Text(challenge.name)
+                        .font(Theme.Typeface.labelStrong)
+                        .foregroundStyle(Theme.ink)
+                    Text(isReached ? "Reached. Enjoy it, you earned it!" : detail)
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(isReached ? Theme.mintInk : Theme.secondary)
+                }
+                .multilineTextAlignment(.leading)
+                ProgressBar(value: progress, tint: isReached ? Theme.mint : Theme.coral)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityValue("\(Int(progress * 100)) percent")
     }

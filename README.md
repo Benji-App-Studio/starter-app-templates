@@ -20,7 +20,7 @@ and motion, so the thirty do not read as one template recoloured. `DESIGN-SWIFT.
 | [Setlog](workout-log) | Workout log | A dense set table with scrub-able steppers, a draining rest timer, PR badges |
 | [Nightmix](sleep-sounds) | Sleep sounds | Mix eight real sounds; a slow mesh of coloured light takes the colours of the mix |
 | [Daymood](mood-journal) | Mood journal | Five clay faces, a small plant that grows with the days you show up, a daily routine, twelve tests, a sea that breathes with you, and a year in pixels |
-| [Clearstreak](quit-habit) | Quit smoking / vaping / drinking | A counter that rolls every second, money kept, a breathing circle for cravings |
+| [Clearstreak](quit-habit) | Quit smoking / vaping / drinking | A living sky that clears with every smoke-free day, a running counter, money kept, guided breathing for cravings |
 | [Deepflow](focus-timer) | Focus timer | Turn a kitchen-timer dial to set the minutes; it unwinds while you work |
 | [Petalday](period-tracker) | Period tracker | A one-button countdown hero with Posy beside it; a calendar of logged, predicted, fertile and ovulation days; a + tab that opens any day's log |
 | [Nestling](baby-tracker) | Baby tracker | Feeds with a per-side timer that survives relaunch, sleep, diapers and twenty log kinds, plus an optional postpartum profile, History grid, Trends and local reminders |

@@ -28,6 +28,7 @@ struct ExploreView: View {
                                 .padding(.horizontal, Theme.Spacing.gutter)
                             }
                             .scrollIndicators(.hidden)
+                            .scrollClipDisabled()
                             .padding(.horizontal, -Theme.Spacing.gutter)
                         }
                     }

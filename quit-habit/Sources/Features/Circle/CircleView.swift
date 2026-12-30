@@ -4,12 +4,11 @@ import SwiftUI
 /// The Circle tab: a private space for your own posts about the journey, the house rules, and
 /// a way to write to the team. No accounts, no strangers: posts stay on this iPhone.
 struct CircleView: View {
-    @Environment(Celebrations.self) private var celebrations
+    @Environment(Router.self) private var router
     @Environment(\.modelContext) private var context
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.openURL) private var openURL
     @Query(sort: \CirclePost.date, order: .reverse) private var posts: [CirclePost]
-    @State private var composing = false
-    @State private var published = false
     @State private var filter: CircleCategory?
 
     var body: some View {
@@ -18,7 +17,7 @@ struct CircleView: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     Masthead(title: "Circle", subtitle: "Your space to share how it's going.")
                     CircleRulesCard()
-                    PrimaryButton(title: "Create a post", systemImage: "square.and.pencil") { composing = true }
+                    PrimaryButton(title: "Create a post", systemImage: "square.and.pencil") { router.open(.post) }
                     ScrollView(.horizontal) {
                         HStack(spacing: Theme.Spacing.xs) {
                             ChoiceChip(title: "All categories", isSelected: filter == nil) { filter = nil }
@@ -30,6 +29,8 @@ struct CircleView: View {
                         }
                     }
                     .scrollIndicators(.hidden)
+                    .contentMargins(.horizontal, Theme.Spacing.gutter, for: .scrollContent)
+                    .padding(.horizontal, -Theme.Spacing.gutter)
                     .sensoryFeedback(.selection, trigger: filter)
                     if shown.isEmpty {
                         ContentUnavailableView("No posts yet", systemImage: "bubble.left.and.bubble.right",
@@ -38,6 +39,7 @@ struct CircleView: View {
                         VStack(spacing: Theme.Spacing.sm) {
                             ForEach(shown) { post in
                                 CirclePostCard(post: post, onLike: { like(post) }, onDelete: { delete(post) })
+                                    .blownRow()
                             }
                         }
                     }
@@ -50,10 +52,6 @@ struct CircleView: View {
             .background(Theme.background)
             .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
-            .sensoryFeedback(.success, trigger: posts.count) { old, new in new > old }
-            .sheet(isPresented: $composing, onDismiss: celebrateIfPublished) {
-                CreatePostSheet(onPublished: markPublished)
-            }
         }
     }
 
@@ -72,17 +70,6 @@ struct CircleView: View {
     }
 
     private func delete(_ post: CirclePost) {
-        try? service.delete(post)
-    }
-
-    private func markPublished() {
-        published = true
-    }
-
-    /// The trophy is shown once the compose sheet is gone, so the two never overlap.
-    private func celebrateIfPublished() {
-        guard published else { return }
-        published = false
-        TrophyAwarder.award(.shareExperience, in: context, celebrations: celebrations)
+        withAnimation(Motion.reduced(Motion.fill, reduceMotion: reduceMotion)) { try? service.delete(post) }
     }
 }

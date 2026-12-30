@@ -11,7 +11,7 @@ struct ChallengeReview: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             Label(name, systemImage: symbol)
                 .font(Theme.Typeface.heading)
-                .foregroundStyle(Theme.coral)
+                .foregroundStyle(Theme.coralInk)
             row("Goal", detail)
             row("Why it matters", why)
             row("First step", firstStep)

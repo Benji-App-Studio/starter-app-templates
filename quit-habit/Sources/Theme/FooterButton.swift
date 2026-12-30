@@ -1,14 +1,13 @@
 import SwiftUI
 
-/// Pins a compact centred pill near the bottom (or just above the keyboard), over a soft fade of the
-/// page so long or large-type pages scroll underneath it.
+/// Pins a compact centred pill near the bottom (or just above the keyboard). Long or large-type pages
+/// scroll underneath it. It stands still when the page turns.
 struct FooterButton: ViewModifier {
     let title: String
     var isEnabled = true
     var isLoading = false
     var tint = Theme.accent
     var foreground = Theme.onAccent
-    var fade = Theme.background
     let action: () -> Void
 
     func body(content: Content) -> some View {
@@ -23,17 +22,13 @@ struct FooterButton: ViewModifier {
                 // Stops growing at the largest standard size, like every pinned control, so pages
                 // keep their room at accessibility sizes and every pill matches.
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                .background(alignment: .top) {
-                    LinearGradient(colors: [fade.opacity(0), fade.opacity(0.9)], startPoint: .top, endPoint: .center)
-                        .ignoresSafeArea()
-                        .allowsHitTesting(false)
-                }
+                .gustStill()
         }
     }
 }
 
 extension View {
-    func footerButton(_ title: String, isEnabled: Bool = true, isLoading: Bool = false, tint: Color = Theme.accent, foreground: Color = Theme.onAccent, fade: Color = Theme.background, action: @escaping () -> Void) -> some View {
-        modifier(FooterButton(title: title, isEnabled: isEnabled, isLoading: isLoading, tint: tint, foreground: foreground, fade: fade, action: action))
+    func footerButton(_ title: String, isEnabled: Bool = true, isLoading: Bool = false, tint: Color = Theme.accent, foreground: Color = Theme.onAccent, action: @escaping () -> Void) -> some View {
+        modifier(FooterButton(title: title, isEnabled: isEnabled, isLoading: isLoading, tint: tint, foreground: foreground, action: action))
     }
 }

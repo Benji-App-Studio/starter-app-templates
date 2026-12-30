@@ -55,7 +55,8 @@ struct DiaryFilterBar: View {
             }
             .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
             .padding(.horizontal, Theme.Spacing.sm)
-            .frame(height: Theme.Size.filterChip)
+            .frame(minHeight: Theme.Size.filterChip)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .background(isSelected ? Theme.accent : Theme.surface, in: .capsule)
             .overlay {
                 Capsule().strokeBorder(isSelected ? Color.clear : Theme.hairline, lineWidth: Theme.Stroke.hairline)

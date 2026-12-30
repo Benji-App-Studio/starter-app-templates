@@ -8,6 +8,7 @@ struct LockBadge: View {
             .foregroundStyle(Theme.onAccent)
             .frame(width: Theme.Size.badge, height: Theme.Size.badge)
             .background(Theme.accent, in: .circle)
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             .accessibilityLabel("Premium")
     }
 }

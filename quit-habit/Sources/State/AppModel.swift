@@ -1,4 +1,5 @@
 import Observation
+import SwiftData
 import SwiftUI
 
 /// The small persisted state the root view routes on, plus the profile and preferences.
@@ -32,6 +33,16 @@ final class AppModel {
         seenGoals = Set(defaults.stringArray(forKey: Keys.seenGoals) ?? [])
         showsAvatarTip = defaults.bool(forKey: Keys.avatarTip)
         reminderPromptShown = defaults.bool(forKey: Keys.reminderPrompt)
+    }
+
+    /// Takes everything that is already reached as celebrated: after onboarding for someone who quit
+    /// before, after a changed quit date, and after sample data.
+    func markGoalsSeen(in context: ModelContext, now: Date = .now) {
+        let snapshot = Tally.snapshot(profile: profile, in: context, now: now)
+        seenGoals.formUnion(GoalBook.reached(in: snapshot).map(\.id))
+        if snapshot.money >= ProgramConfig.piggyTarget {
+            TrophyAwarder.award(.piggy, in: context, celebrations: nil, celebrate: false)
+        }
     }
 
     /// Back to first launch. Used by Reset in debug builds.

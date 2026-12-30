@@ -5,10 +5,9 @@ struct SymbolGrid: View {
     let symbols: [String]
     @Binding var selection: String?
     var tint = Theme.accent
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm), count: 3)
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: Theme.Spacing.sm) {
+        EvenGrid(columns: 3) {
             ForEach(symbols, id: \.self) { symbol in
                 Button {
                     selection = symbol

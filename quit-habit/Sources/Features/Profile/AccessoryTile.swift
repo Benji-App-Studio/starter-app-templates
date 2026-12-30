@@ -25,7 +25,7 @@ struct AccessoryTile: View {
                     .minimumScaleFactor(Theme.Scale.label)
             }
             .padding(Theme.Spacing.xs)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .selectionOutline(isSelected)
             .overlay(alignment: .topTrailing) {
                 if isLocked { LockBadge().padding(Theme.Spacing.xxs) }

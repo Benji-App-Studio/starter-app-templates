@@ -26,7 +26,8 @@ enum DataStore {
         let quitDate = calendar.date(byAdding: .day, value: -24, to: now) ?? now
         func day(_ offset: Int, hour: Int = 10) -> Date {
             let base = calendar.date(byAdding: .day, value: -offset, to: now) ?? now
-            return calendar.date(bySettingHour: hour, minute: 15, second: 0, of: base) ?? base
+            // Never later than now: before nine in the morning today's check-in is a moment ago.
+            return min(calendar.date(bySettingHour: hour, minute: 15, second: 0, of: base) ?? base, now.addingTimeInterval(-60))
         }
         let emotions: [CheckInEmotion?] = [.calm, .enjoyment, .fear, nil, .calm, .sadness, .enjoyment]
         for offset in stride(from: 0, through: 20, by: 3) {
@@ -48,8 +49,8 @@ enum DataStore {
         context.insert(Memory(date: day(6, hour: 21), text: "Walked home the long way instead of stopping at the shop. Felt proud.", mood: CravingMood.happy.rawValue))
         context.insert(BreathSession(date: day(4, hour: 13), exercise: .calm, seconds: BreathingExercise.calm.totalSeconds))
         context.insert(ArticleRead(articleID: ExploreLibrary.sections[0].articles[0].id, date: day(5)))
-        context.insert(Challenge(createdAt: day(10), name: "New running shoes", kind: .budget, budget: 120, targetDate: nil,
-                                 symbol: "figure.run", effort: 2, confidence: 1, why: "Running is my new break.", firstStep: "Put the cash aside every Friday."))
+        context.insert(Challenge(createdAt: day(10), name: "A bike of my own", kind: .budget, budget: 120, targetDate: nil,
+                                 symbol: "bicycle", effort: 2, confidence: 1, why: "Riding is my new break.", firstStep: "Put the cash aside every Friday."))
         for (trophy, offset) in [(Trophy.freshStart, 24), (.firstCheckIn, 20), (.motivatedStrong, 19), (.firstChallenge, 10), (.firstBreath, 4), (.firstRead, 5)] {
             context.insert(TrophyUnlock(trophyID: trophy.rawValue, date: day(offset)))
         }

@@ -2,7 +2,8 @@ import SwiftUI
 
 /// Progress · Diary · (+) · Circle · Explore. The + opens the action sheet.
 struct MainTabBar: View {
-    @Binding var selection: MainTab
+    let selection: MainTab
+    let onSelect: (MainTab) -> Void
     let onPlus: () -> Void
 
     var body: some View {
@@ -25,7 +26,7 @@ struct MainTabBar: View {
 
     private func item(_ tab: MainTab) -> some View {
         MainTabItem(tab: tab, isSelected: selection == tab) {
-            selection = tab
+            onSelect(tab)
         }
         .frame(maxWidth: .infinity)
     }

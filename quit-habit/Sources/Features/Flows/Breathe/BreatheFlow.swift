@@ -7,24 +7,20 @@ struct BreatheFlow: View {
     @Environment(Router.self) private var router
     @Environment(Celebrations.self) private var celebrations
     @Environment(\.modelContext) private var context
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var path: [BreatheStep] = [.list]
+    @State private var path = StepPath(BreatheStep.list)
 
     var body: some View {
         page
-            .id(step)
-            .transition(Motion.transition(reduceMotion: reduceMotion))
-            .animation(Motion.reduced(Motion.step, reduceMotion: reduceMotion), value: path)
-            .sensoryFeedback(.success, trigger: path) { _, new in if case .done = new.last { true } else { false } }
+            .stepPages(path)
+            .sensoryFeedback(.success, trigger: path.current) { _, new in if case .done = new { true } else { false } }
     }
 
-    private var step: BreatheStep { path.last ?? .list }
 
     @ViewBuilder private var page: some View {
-        switch step {
+        switch path.current {
         case .list:
-            FlowPage(title: "I breathe", accent: Theme.mint, buttonTint: Theme.mint, buttonForeground: Theme.onMint, leading: .close, onLeading: router.close, buttonTitle: nil) {
-                Text("Two minutes of guided breathing to ride out a craving.")
+            FlowPage(title: "I breathe", accent: Theme.mintInk, buttonTint: Theme.mint, buttonForeground: Theme.onMint, leading: .close, onLeading: router.close, buttonTitle: nil) {
+                Text("Two minutes of guided breathing until a craving passes.")
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.secondary)
                 VStack(spacing: Theme.Spacing.sm) {
@@ -34,11 +30,11 @@ struct BreatheFlow: View {
                 }
             }
         case .detail(let exercise):
-            BreathingDetail(exercise: exercise, onBack: back) { path.append(.session(exercise)) }
+            BreathingDetail(exercise: exercise, onBack: path.back) { path.go(.session(exercise)) }
         case .session(let exercise):
-            BreathingSession(exercise: exercise, onStop: back) { finish(exercise) }
+            BreathingSession(exercise: exercise, onStop: path.back) { finish(exercise) }
         case .done(let exercise):
-            FlowPage(title: "Well done!", accent: exercise.tint, leading: .close, onLeading: router.close, buttonTitle: "Done", onContinue: router.close) {
+            FlowPage(title: "Well done!", accent: exercise.tint, leading: .close, onLeading: router.close, buttonTitle: "Done", onContinue: router.finish) {
                 Text("You gave the craving \(exercise.totalSeconds / 60) quiet minutes. Come back whenever you need it.")
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.ink)
@@ -55,18 +51,14 @@ struct BreatheFlow: View {
         if exercise.isPremium && !model.entitled {
             router.open(.paywall)
         } else {
-            path.append(.detail(exercise))
+            path.go(.detail(exercise))
         }
-    }
-
-    private func back() {
-        path.removeLast()
     }
 
     private func finish(_ exercise: BreathingExercise) {
         context.insert(BreathSession(exercise: exercise, seconds: exercise.totalSeconds))
         try? context.save()
         TrophyAwarder.award(.firstBreath, in: context, celebrations: celebrations)
-        path = [.list, .done(exercise)]
+        path.end(on: .done(exercise))
     }
 }

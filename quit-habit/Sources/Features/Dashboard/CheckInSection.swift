@@ -9,11 +9,11 @@ struct CheckInSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            SectionTitle(title: "Daily check-in", accessory: "This week")
             if !checkedToday {
                 CheckInPrompt(action: openCheckIn)
                     .transition(.opacity)
             }
-            SectionTitle(title: "Daily check-in", accessory: "This week")
             WeekStrip(checkIns: checkIns)
         }
         .animation(Motion.reduced(Motion.reveal, reduceMotion: reduceMotion), value: checkedToday)

@@ -19,7 +19,7 @@ struct ChoiceChip: View {
                         .font(isSelected ? Theme.Typeface.optionSelected : Theme.Typeface.option)
                         .foregroundStyle(isSelected ? Theme.accentInk : Theme.ink)
                 }
-                .multilineTextAlignment(.center)
+                .multilineTextAlignment(.leading)
                 .padding(.horizontal, Theme.Spacing.md)
                 .padding(.vertical, Theme.Spacing.xs)
                 .frame(minHeight: Theme.Size.answerRow)

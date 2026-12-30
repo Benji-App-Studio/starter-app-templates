@@ -1,13 +1,9 @@
 import SwiftUI
 
 /// The paywall's top: Nimbus and Pip with the flag, the accent title with a short rule under it,
-/// a bold line, and the three benefits with ring bullets.
+/// a bold line, and the benefits with a tick each.
 struct PaywallHeader: View {
-    /// The ring bullet grows with the benefit text beside it.
-    @ScaledMetric(relativeTo: .callout) private var ringBullet = Theme.Size.ringBullet
-
     var body: some View {
-        let bulletLift = ringBullet * 0.15
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             Art.paywallHero.image
                 .resizable()
@@ -32,10 +28,9 @@ struct PaywallHeader: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 ForEach(PaywallConfig.benefits) { benefit in
                     HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
-                        Circle()
-                            .strokeBorder(Theme.accent, lineWidth: 4)
-                            .frame(width: ringBullet, height: ringBullet)
-                            .alignmentGuide(.firstTextBaseline) { $0[.bottom] - bulletLift }
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.accent)
                             .accessibilityHidden(true)
                         Text(benefit.text)
                             .font(Theme.Typeface.callout)

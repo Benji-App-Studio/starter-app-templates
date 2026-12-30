@@ -13,7 +13,7 @@ enum TrophyAwarder {
         context.insert(TrophyUnlock(trophyID: id, date: date))
         try? context.save()
         if celebrate {
-            celebrations?.enqueue(.trophy(trophy, date))
+            celebrations?.enqueue(.trophy(TrophyWin(trophy: trophy, date: date)))
         }
         return true
     }

@@ -15,6 +15,7 @@ struct IconButton: View {
                 .foregroundStyle(tint)
                 .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                 .contentShape(.rect)
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
         .buttonStyle(PressStyle())
     }

@@ -15,12 +15,13 @@ nonisolated enum SubstituteKind: String, Codable, CaseIterable, Identifiable, Se
         }
     }
 
-    var singular: String {
+    /// For "Why use …?".
+    var withArticle: String {
         switch self {
         case .gum: "gum"
-        case .lozenge: "lozenge"
-        case .patch: "patch"
-        case .eCigarette: "refill"
+        case .lozenge: "lozenges"
+        case .patch: "patches"
+        case .eCigarette: "an e-cigarette"
         }
     }
 

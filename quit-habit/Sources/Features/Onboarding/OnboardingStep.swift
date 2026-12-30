@@ -23,11 +23,10 @@ enum OnboardingStep: Hashable, CaseIterable {
         isQuiz || self == .reassurance || self == .stayQuit || self == .circle
     }
 
-    /// Pages drawn over the daytime hills art. The art doesn't change with the appearance, so these
-    /// pages (and the Back bar above them) always use the light scheme to keep text readable on it.
-    var isIllustratedScene: Bool {
+    /// Pages where someone stands on the hills. On the others the hills sink so the answers have room.
+    var showsHills: Bool {
         switch self {
-        case .welcome, .chatIntro, .chatProgram, .chatSteps, .chatDuo, .yearValue, .loader: true
+        case .welcome, .chatIntro, .chatProgram, .chatSteps, .chatDuo, .freshStart, .loader, .winningTrial: true
         default: false
         }
     }

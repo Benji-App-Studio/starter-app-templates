@@ -26,6 +26,7 @@ struct BreathingDetail: View {
                             .foregroundStyle(Theme.onAccent)
                             .frame(width: Theme.Size.badge, height: Theme.Size.badge)
                             .background(exercise.tint, in: .circle)
+                            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                         Text("\(phase.instruction) for \(phase.seconds) seconds")
                             .font(Theme.Typeface.label)
                             .foregroundStyle(Theme.ink)

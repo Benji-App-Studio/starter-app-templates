@@ -21,6 +21,7 @@ struct WeekDay: View {
                 }
             }
             .frame(width: Theme.Size.weekDot, height: Theme.Size.weekDot)
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             .overlay {
                 if isToday { Circle().strokeBorder(Theme.accent, lineWidth: Theme.Stroke.selected) }
             }

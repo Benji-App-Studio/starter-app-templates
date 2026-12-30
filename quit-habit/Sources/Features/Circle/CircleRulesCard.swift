@@ -1,17 +1,9 @@
 import SwiftUI
 
+/// What the Circle is for: the art beside the text, or above it at accessibility sizes.
 struct CircleRulesCard: View {
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    /// Art beside the text; art above it at accessibility sizes so the text keeps the full width.
-    private var layout: AnyLayout {
-        typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
-            : AnyLayout(HStackLayout(alignment: .top, spacing: Theme.Spacing.md))
-    }
-
     var body: some View {
-        layout {
+        AdaptiveStack(alignment: .leading, rowAlignment: .top, spacing: Theme.Spacing.md) {
             Art.circleCampfire.image
                 .resizable()
                 .scaledToFit()
@@ -26,6 +18,6 @@ struct CircleRulesCard: View {
                     .foregroundStyle(Theme.secondary)
             }
         }
-        .card(fill: Theme.accentWash)
+        .card(tint: Theme.accentWash)
     }
 }

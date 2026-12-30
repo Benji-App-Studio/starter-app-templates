@@ -7,6 +7,7 @@ struct SettingsDevelopmentGroup: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @Environment(Celebrations.self) private var celebrations
+    @Environment(CloudCurtain.self) private var curtain
     @Environment(\.modelContext) private var context
     @State private var confirmsReset = false
     @State private var loadedSample = 0
@@ -29,6 +30,9 @@ struct SettingsDevelopmentGroup: View {
     private func loadSample() {
         do {
             model.profile.quitDate = try DataStore.loadSample(in: context)
+            // A month of goals is history, not news.
+            model.markGoalsSeen(in: context)
+            celebrations.clear()
             loadedSample += 1
         } catch {
             notice = Notice(title: "Sample data did not load", message: DataStore.saveFailedMessage)
@@ -40,10 +44,12 @@ struct SettingsDevelopmentGroup: View {
     }
 
     private func resetApp() {
-        try? DataStore.clearAll(in: context)
-        celebrations.clear()
-        store.resetMock()
-        model.reset()
+        curtain.change {
+            try? DataStore.clearAll(in: context)
+            celebrations.clear()
+            store.resetMock()
+            model.reset()
+        }
     }
 }
 #endif

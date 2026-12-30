@@ -6,11 +6,18 @@ import Observation
 @Observable
 final class OnboardingFlow {
     var draft = UserProfile()
+    /// The number questions that were answered. Until then their fields are empty, so a default never
+    /// passes for an answer.
+    private(set) var entered: Set<OnboardingStep> = []
     private(set) var path: [OnboardingStep] = [.welcome]
     /// Which way the last move went, for the slide direction.
     private(set) var movedForward = true
 
     var step: OnboardingStep { path.last ?? .welcome }
+
+    init() {
+        draft.currencyCode = Currency.local
+    }
 
     /// The share of the questionnaire done, for the thin bar at the top.
     var progress: Double {
@@ -64,6 +71,22 @@ final class OnboardingFlow {
         case .paywall: .winningTrial
         case .winningTrial: nil
         }
+    }
+
+    /// Saves a number and goes on.
+    func enter(_ step: OnboardingStep, _ change: (inout UserProfile) -> Void) {
+        change(&draft)
+        entered.insert(step)
+        // An answer about age that the new birth year rules out is asked again.
+        if let age = draft.startedAge, !startedAges.contains(age) { draft.startedAge = nil }
+        advance()
+    }
+
+    /// The ages this person can have started at: nobody starts at 50 who is 30 today.
+    var startedAges: [StartedAge] {
+        guard let birthYear = draft.birthYear else { return StartedAge.allCases }
+        let age = Calendar.current.component(.year, from: .now) - birthYear
+        return StartedAge.allCases.filter { $0.lowestAge <= age }
     }
 
     /// Sets the timing and resets the date to that answer's starting point.

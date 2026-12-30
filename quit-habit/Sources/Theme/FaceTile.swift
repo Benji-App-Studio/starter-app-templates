@@ -7,6 +7,8 @@ struct FaceTile: View {
     let title: String
     let art: Art
     let isSelected: Bool
+    /// Beside other tiles in an `EvenGrid`; the emotion ring places its tiles itself.
+    var fillsHeight = false
     var size = Theme.Size.face
     let action: () -> Void
 
@@ -26,7 +28,7 @@ struct FaceTile: View {
                     .minimumScaleFactor(Theme.Scale.label)
             }
             .padding(Theme.Spacing.xs)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .top)
             .selectionOutline(isSelected)
             .contentShape(.rect)
         }

@@ -18,7 +18,7 @@ struct SubstituteTile: View {
                     .multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity)
-            .card(padding: Theme.Spacing.sm)
+            .card(padding: Theme.Spacing.sm, fillsHeight: true)
             .overlay(alignment: .topTrailing) {
                 if isConfigured {
                     Image(systemName: "checkmark.circle.fill")

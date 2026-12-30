@@ -6,6 +6,7 @@ struct DiaryRow: View {
     let entry: DiaryEntry
     let railAbove: Bool
     let railBelow: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Group {
@@ -27,7 +28,9 @@ struct DiaryRow: View {
     /// Trophies and the first day: one line, so a run of wins does not bury what the person wrote.
     private var compactCard: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            DiaryGlyph(entry: entry, size: Theme.Size.goalIcon)
+            if !typeSize.isAccessibilitySize {
+                DiaryGlyph(entry: entry, size: Theme.Size.goalIcon)
+            }
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs / 2) {
                 Text(entry.label)
                     .font(Theme.Typeface.small)
@@ -36,9 +39,10 @@ struct DiaryRow: View {
                     .font(Theme.Typeface.labelStrong)
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.leading)
+                if typeSize.isAccessibilitySize { time }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            time
+            if !typeSize.isAccessibilitySize { time }
             if entry.opensDetail {
                 chevron
             }
@@ -62,11 +66,12 @@ struct DiaryRow: View {
 
     private var card: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
+            AdaptiveStack(alignment: .leading, rowAlignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
                 Label(entry.label, systemImage: entry.kind.symbol)
                     .font(Theme.Typeface.small)
                     .foregroundStyle(entry.kind.ink)
-                Spacer(minLength: Theme.Spacing.xs)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 time
             }
             HStack(spacing: Theme.Spacing.sm) {
@@ -79,7 +84,8 @@ struct DiaryRow: View {
                         Text(subtitle)
                             .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.secondary)
-                            .lineLimit(2)
+                            .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

@@ -6,6 +6,7 @@ import SwiftUI
 struct DiaryView: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
+    @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query private var checkIns: [CheckIn]
     @Query private var cravings: [CravingLog]
@@ -15,7 +16,10 @@ struct DiaryView: View {
     @Query private var trophies: [TrophyUnlock]
     @Query private var breaths: [BreathSession]
     @Query private var posts: [CirclePost]
+    /// The entry the wind takes away.
+    @State private var deleting: DiaryEntry.ID?
     @State private var filter: DiaryKind?
+    @State private var path: [DiaryRoute] = []
 
     var body: some View {
         let all = entries
@@ -24,7 +28,7 @@ struct DiaryView: View {
         // A filter whose last entry was deleted (a post, for example) falls back to everything.
         let shownKind = filter.flatMap { counts[$0] == nil ? nil : $0 }
         let days = DiaryFeed.days(shownKind.map { kind in all.filter { $0.kind == kind } } ?? all)
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     Masthead(title: "Diary", subtitle: subtitle(for: all, shown: shownKind.flatMap { counts[$0] }))
@@ -44,6 +48,7 @@ struct DiaryView: View {
                         ForEach(day.entries) { entry in
                             row(entry, isFirst: entry.id == days.first?.entries.first?.id,
                                 isLast: entry.id == days.last?.entries.last?.id)
+                                .blownRow(entry.id == deleting)
                         }
                     }
                     .padding(.horizontal, Theme.Spacing.gutter)
@@ -55,8 +60,16 @@ struct DiaryView: View {
             .background(Theme.background)
             .statusBarScrim()
             .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(for: DiaryEntry.self) { entry in
-                DiaryDetailView(entry: entry)
+            .navigationDestination(for: DiaryRoute.self) { route in
+                // Looked up again, so a deleted entry never stays on screen.
+                if let entry = all.first(where: { $0.id == route.id }) {
+                    DiaryDetailView(entry: entry, onDelete: entry.isDeletable ? { delete(entry) } : nil)
+                } else {
+                    Theme.background
+                }
+            }
+            .onChange(of: all.map(\.id)) { _, ids in
+                path.removeAll { !ids.contains($0.id) }
             }
         }
     }
@@ -64,7 +77,7 @@ struct DiaryView: View {
     @ViewBuilder private func row(_ entry: DiaryEntry, isFirst: Bool, isLast: Bool) -> some View {
         let row = DiaryRow(entry: entry, railAbove: !isFirst, railBelow: !isLast)
         if entry.opensDetail {
-            NavigationLink(value: entry) { row }
+            NavigationLink(value: DiaryRoute(id: entry.id)) { row }
                 .buttonStyle(PressStyle())
         } else {
             row
@@ -83,6 +96,16 @@ struct DiaryView: View {
         if let shown { return "\(shown) of \(all.count) entries" }
         let since = first.date.formatted(.dateTime.day().month(.wide))
         return "\(all.count) entries since \(since)"
+    }
+
+    /// Goes back first, then removes the row, so the page never shows an entry that is gone.
+    private func delete(_ entry: DiaryEntry) {
+        path.removeAll()
+        deleting = entry.id
+        Task {
+            try? await Task.sleep(for: Motion.beforeDelete)
+            withAnimation(Motion.reduced(Motion.fill, reduceMotion: reduceMotion)) { entry.delete(in: context) }
+        }
     }
 
     private func openCheckIn() {

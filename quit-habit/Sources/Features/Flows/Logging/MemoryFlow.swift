@@ -11,7 +11,7 @@ struct MemoryFlow: View {
     @State private var saved = 0
 
     var body: some View {
-        FlowPage(title: "I write a memory", accent: Theme.coral, leading: .close, onLeading: router.close,
+        FlowPage(title: "I write a memory", accent: Theme.coralInk, leading: .close, onLeading: router.close,
                  buttonTitle: "Save", canContinue: !trimmed.isEmpty, onContinue: save) {
             Text("A moment you want to remember: a win, a hard evening, something you noticed.")
                 .font(Theme.Typeface.body)
@@ -20,10 +20,10 @@ struct MemoryFlow: View {
                 .lineLimit(5...12)
                 .font(Theme.Typeface.body)
                 .focused($focused)
-                .card(padding: Theme.Spacing.sm)
+                .card(padding: Theme.Spacing.md)
             MoodPicker(selection: $mood)
         }
-        .onAppear { focused = true }
+        .focusAfterArrival($focused)
         .sensoryFeedback(.success, trigger: saved)
     }
 
@@ -33,6 +33,6 @@ struct MemoryFlow: View {
         context.insert(Memory(text: trimmed, mood: mood?.rawValue))
         try? context.save()
         saved += 1
-        router.close()
+        router.finish()
     }
 }

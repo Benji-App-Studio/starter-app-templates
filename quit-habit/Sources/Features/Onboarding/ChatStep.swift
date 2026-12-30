@@ -16,14 +16,14 @@ struct ChatStep: View {
             ScrollView { scene }
                 .scrollBounceBehavior(.basedOnSize)
         }
-        .background { SkyBackground(showsHills: true) }
-        .footerButton(buttonTitle, tint: Theme.surface, foreground: Theme.ink, fade: .clear, action: onContinue)
+        .footerButton(buttonTitle, tint: Theme.surface, foreground: Theme.ink, action: onContinue)
     }
 
     private var scene: some View {
         VStack(spacing: Theme.Spacing.lg) {
             if showsBrand {
                 BrandHeader()
+                    .gust()
             }
             Spacer(minLength: Theme.Spacing.md)
             VStack(spacing: Theme.Spacing.section) {
@@ -31,6 +31,7 @@ struct ChatStep: View {
                     ChatBubble(line: line, isTrailing: lines.count > 1 && index.isMultiple(of: 2))
                         .padding(.leading, lines.count > 1 && index.isMultiple(of: 2) ? Theme.Spacing.section * 2 : 0)
                         .padding(.trailing, lines.count > 1 && !index.isMultiple(of: 2) ? Theme.Spacing.section * 2 : 0)
+                        .gust(1 + index * 2)
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
@@ -40,6 +41,7 @@ struct ChatStep: View {
                 .frame(maxHeight: artHeight)
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .accessibilityHidden(true)
+                .gust(3)
         }
         .frame(maxWidth: .infinity)
     }

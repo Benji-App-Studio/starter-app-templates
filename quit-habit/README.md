@@ -21,24 +21,28 @@ selected) and lifetime ($49.99), with "Continue with the free version" under the
 
 ## Features
 
-- **Onboarding (29 pages)**: welcome over the morning hills; three chat pages with
+- **Onboarding (up to 28 pages)**: one sky behind all of it, which clears as you go; a welcome over the hills; three chat pages with
   Nimbus the cloud and Pip the star; name, identity, birth year, main reason, fears (multi-select)
   and one reassurance card per fear; when you quit (Now / Soon / Already / I don't know) with the
   date page; "Stay a non-smoker" only when the date has passed; age you started, past tries and, if
   you tried before, what made it hard; a "space that's yours" page; cigarettes a day, per pack, pack
-  price and currency; the theme picker (Light / Dark / Automatic, applied at once); "Keep your
+  price and currency (your region's to start with; number pages offer quick picks); the theme picker
+  (Light / Dark / Automatic); "Keep your
   progress on this iPhone"; what one year without smoking gives back; the "A fresh start" trophy; a
   2.4 s loader; the paywall. Back pops the pages you visited, never index − 1.
 - **Soft paywall**: Premium benefits, quarterly, yearly with a 3-day trial (selected) and lifetime
   "No subscription", "Try free & Subscribe", Restore, Terms, Privacy, "Continue with the free
   version". A purchase shows "Congratulations! You are a Premium member!" and the "The winning
   trial" trophy. Locked items in the app show a lock and bring the paywall back.
-- **Progress tab**: avatar with its level (opens the profile) and Settings; "How are you today?"
-  until today's check-in; this week's faces; "Smoke-free for" days, hours, minutes and seconds (or
-  "Your quit day" with a countdown or "Set my quit date" before you quit); money, cigarettes and
-  time, each opening a page with per day / week / month / year forecasts; the next goal and nine
-  goal categories with their timelines; trophies; challenges; daily statistics (six check-ins unlock
-  the history) and today's tip; Undo for 8 s (20 s with VoiceOver) after a slip restarts the counter.
+- **Progress tab**: a living scene on top: the sun stands where it is at this hour, the haze lifts with
+  each smoke-free day, and Nimbus walks and says a new line when tapped. On it "Smoke-free for" with
+  the days large and the running clock under them (or "Your quit day" with a countdown or "Set my quit
+  date" before you quit), the avatar with its level (opens the profile) and Settings. On the sheet
+  below: the next goal as a trail your avatar walks; "I feel like smoking"; the daily check-in with this
+  week's faces; money, cigarettes and time, each opening a page with per day / week / month / year
+  forecasts; nine goal categories with their timelines; trophies; challenges; daily statistics (six
+  check-ins unlock the history) and today's tip; Undo for 8 s (20 s with VoiceOver) after a slip
+  restarts the counter.
 - **+ sheet**: "I feel like smoking" and six tiles: I overcame a craving, I smoked, I write a memory,
   I breathe, I get motivated, I configure my substitutes.
 - **Craving flow**: strength slider and eight mood faces, thirteen contexts, six alternatives (let it
@@ -46,24 +50,26 @@ selected) and lifetime ($49.99), with "Continue with the free version" under the
   encouragement and how strong it is now. Overcoming one wins "Motivated and strong"; choosing
   "breathe" opens the breathing exercises.
 - **Breathing**: Calm (free), Energy, Heal and Focus (Premium); each with its length, benefits and
-  steps; a guided two-minute session with a circle that grows and shrinks per phase; "Well done!" and
-  the "First breath" trophy.
+  steps; a guided two-minute session: Pip rides a line that rises and falls with the breath, the sun
+  comes up and goes down with it, and the sky clears towards the end. It waits while the app is in the
+  background. Then "Well done!" and the "First breath" trophy.
 - **Daily check-in**: six emotions in a ring or "I'm feeling indifferent today"; up to three finer
   words (the rest disable at three); because (text or a suggestion); confidence as weather or "I
-  prefer not to answer today"; a summary. The first one wins "First check-in" and offers a daily
+  prefer not to answer today"; a summary. The first one wins "Checked in" and offers a daily
   reminder (the app's own pre-prompt before the system one; yes wins "Stay alert").
 - **Challenges**: budget or date, name, amount or day, icon, effort, confidence, why, first step, a
-  review card and "Save my challenge"; progress on the dashboard. One is free.
+  review card and "Save my challenge"; progress on the dashboard, where a tap opens it to change it.
+  One is free.
 - **Diary**: every check-in, craving, slip, memory, challenge, trophy, breathing session and post on
   one timeline, grouped by day and ending with your first day. Chips with counts narrow it to one
   kind of entry; a card opens the entry in full (every value logged, the note, and a line on what it
-  means). Until something is written, a card shows how to start.
+  means) and can delete it. Until something is written, a card shows how to start.
 - **Circle**: house rules, your own posts with categories, likes and delete, "Create a post" (wins
   "Share your experience"), and "Ask us a question" by email. No accounts and no strangers.
 - **Explore**: four sections of three illustrated articles (the first of each is free), topic pages,
   articles with "Mark as read" ("First read", then "Curious explorer" at five).
 - **Profile and avatar**: name, level and points, "On my way since", my compass (main reason and your
-  own sentence); six characters, seven backgrounds, five accessories (the crown wins "Royal"; party
+  own sentence); six characters, seven backgrounds, five accessories (the crown wins "Royalty"; party
   hat, bow tie and headphones are Premium).
 - **Settings**: old habits (quit date, cigarettes a day, per pack, pack price, currency), the daily
   reminder and its time, theme, subscription (status, Get Premium, Restore, Manage), about (Terms,
@@ -74,16 +80,17 @@ selected) and lifetime ($49.99), with "Continue with the free version" under the
 | Screen | What is on it |
 |---|---|
 | Onboarding | Morning sky; an edge-to-edge progress bar and a quiet Back on quiz pages; Nimbus asks each question in a tailed bubble; outlined answer rows and chips (bold accent text when picked), centred accent fields, native wheels docked where the keyboard would be (quit date, currency); chat pages with name-tagged bubbles over the characters on the hill; a compact centred Continue pill |
-| Paywall | Hero art, accent headline with a short rule, ring-bullet benefits, three plan rows between hairlines with a round check, the button, billing line, free version, Restore, Terms - Privacy |
-| Progress | Avatar and level, check-in pill, week strip, smoke-free card, three figures, next goal, 3 × 3 goal grid, challenges, statistics and tip |
+| Paywall | Hero art, accent headline with a short rule, ticked benefits, three plan cards with a round check, Restore, Terms - Privacy; pinned below: the button, the billing line with the price after the trial, the free version |
+| Progress | The sky scene with the counter, Nimbus and his line; on the sheet: next goal trail, "I feel like smoking", check-in and week, three figures, 3 × 3 goal grid, challenges, statistics and tip |
 | Progress, before quitting | "Your quit day" countdown or "Set my quit date"; figures at 0 with "These start counting on your quit day" |
 | Metric page | The figure set large, how it's worked out, four forecast rows (or Change my quit date) |
+| Check-in history | Week / Month / Year; how often each emotion came up, with its face; confidence as weather over time |
 | Goal category | Title in the category colour, "n / total", a timeline of goals with percentages |
 | Trophies | "n / 12", a note, two columns of badges with dates; locked ones grey with how to win them |
 | + sheet | Close, "I feel like smoking", six coloured tiles |
 | Craving, check-in, challenge, substitutes | Back/Close, an accent title, the page's control, a compact pill in the flow's colour (mint, sun, coral) near the bottom |
-| Breathing session | Time left, the circle, Breathe in / Hold / Breathe out |
-| Trophy / goal moment | Deep blue page, the badge or category icon, title, reason and date or "+50", Share / Next |
+| Breathing session | Breathe in / Hold / Breathe out with the seconds, Nimbus in the lotus seat, Pip on the breath line, time left |
+| Trophy / goal moment | One page for all that one action won: clouds part, the trophy comes up like the sun, then its words, the goals reached and the points; Share, Continue |
 | Diary | Filter chips, day headings, a rail of entry cards (face, note, craving strength, tags) |
 | Diary entry | Type and date, face and title, the logged values in rows, the note, a closing line |
 | Circle | Rules card, Create a post, category chips, posts (or "No posts yet"), Ask us a question |
@@ -102,18 +109,24 @@ challenge and six trophies.
 - **Palette** (`Sources/Theme/Theme.swift`): background `#F2F6FC` / `#0D1226`, surface `#FFFFFF` /
   `#182042`, ink `#1B2444` / `#EEF1FF`, accent sky blue `#2F5BD3` / `#8EA8FF` (`ACCENT_LIGHT` and
   `ACCENT_DARK` in `Config/App.xcconfig`); sun yellow `#FFC93C` for the check-in, coral `#E8624C` for
-  challenges, mint `#1E9E74` for cravings and breathing, lilac `#7B5CD6`; celebrations on deep blue
-  `#2A3F9E` → `#16205A`. Dark mode is designed, not inverted.
+  challenges, mint `#1E9E74` for cravings and breathing, lilac `#7B5CD6`. Dark mode is a night of its own:
+  stars, a moon in place of the sun, dark hills.
 - **Type**: Manrope Bold for figures, titles and buttons, Manrope Medium for labels, SF for body. All
   sizes scale with Dynamic Type; changing numbers use monospaced digits.
-- **Surfaces**: white rounded cards (22 pt) on the sky-tinted page; selected controls get a 2 pt
-  accent outline and a wash; locks are a small badge.
-- **Art**: 67 illustrations made for this template: Nimbus, Pip, six avatar characters, four
+- **Surfaces**: white rounded cards (22 pt) with one soft shadow, 16 pt from the screen edge and 16 pt
+  inside; tiles in a grid are always equal in height (`EvenGrid`); selected controls get a 2 pt accent
+  outline and a wash; symbols stand in round tinted wells (`IconWell`); locks are a small badge.
+- **Art**: 70 illustrations made for this template: Nimbus, Pip, six avatar characters, four
   accessories, twelve trophies, twelve emotion faces, five weather states, four substitutes, ten
-  Explore scenes, the hills, the paywall hero and the campfire.
-- **Motion**: `.smooth` 0.18–0.35 s, no bounce; pages slide and fade, fades only under Reduce Motion;
-  the breathing circle eases over each phase. Haptics follow state changes (selection, success,
-  a warning when the counter restarts).
+  Explore scenes, the paywall hero and the campfire. The sky, sun, moon, stars, clouds and hills are drawn
+  in code (`Theme/Sky`), so they move and follow the time of day.
+- **Motion**: everything moves like the sky, nothing swells or bounces. A page turn is wind: each part of
+  the old page is carried off and each part of the new one comes in a moment after the other, while
+  the header and the button stand still. A flow rides up on a crest of clouds and sinks again. When the
+  whole app changes (into the app, theme, delete, reset) two cloud banks close and part. Tabs
+  slide past each other; the avatar walks its trail; a trophy rises like the sun; a deleted row is blown
+  away. With Reduce Motion every one of these is a short fade. Haptics follow state changes
+  (selection, success, a warning when the counter restarts).
 
 ## Set up in five minutes
 
@@ -155,21 +168,23 @@ Clearstreak.xcodeproj           open this
 Config/                         App.xcconfig (the one setup file), Secrets.example.xcconfig
 Sources/
   ClearstreakApp.swift          entry, SwiftData container (AppSchema.models), environment
-  RootView.swift                onboarding → app, crossfaded
+  RootView.swift                onboarding → app, behind the cloud curtain
   Config/                       AppConfig, PaywallConfig, ProgramConfig, ExploreLibrary, Affirmations, Tips
   Domain/                       Profile (answers, avatar, reminder), Logging (moods, contexts, strategies,
                                 breathing, substitutes), Progress (quit math, goals, trophies), Explore
   Data/                         SwiftData models and AppSchema
-  State/                        AppModel, Appearance, Celebrations (queue), Router (every modal), SlipUndo
+  State/                        AppModel, Appearance, Celebrations (queue) and Moment, Router and MainSheet (every
+                                flow), CloudCurtain (whole-app changes), SlipUndo
   Services/                     Tally, TrophyAwarder (the only trophy writer), DataStore (delete, sample),
                                 ReminderScheduler, CommunityService
   Purchases/                    PurchaseService, mock, RevenueCat, PurchaseStore
   Theme/                        palette, spacing, type, motion, the shared controls (answer rows, chips,
-                                face tiles, buttons, progress bar, header, footer button)
+                                face tiles, buttons, progress bar, header, footer button);
+                                Sky/ (the drawn sky and clouds), Wind/ (page turns, covers, deleted rows)
   Shared/                       Art (asset names, checked by scripts/check-art.sh)
   Features/
     Onboarding/ Paywall/ Celebrations/ Main/ Dashboard/ Flows/ Diary/ Circle/ Explore/ Profile/ Settings/
-  Resources/                    Assets (icon, accent, Art/ with 67 images), Fonts (Manrope), Info.plist
+  Resources/                    Assets (icon, accent, Art/ with 70 images), Fonts (Manrope), Info.plist
 scripts/check.sh                type-check every Swift file for iOS, then check-art.sh
 scripts/rebrand.sh              fills in Config/App.xcconfig
 ```
@@ -181,26 +196,21 @@ reminder, seen goals and flags are in UserDefaults through `AppModel`.
 ## Checks and notes
 
 - `scripts/check.sh` passes with zero warnings (type-check of every Swift file, then `check-art.sh`
-  for the 67 images). The Debug build for the simulator has no warnings from our code.
-- Walked through in the iOS 26 simulator, light and dark:
-  - Onboarding, both branches: "I have already quit" (date page, then "Stay a non-smoker") and
-    "I don't know" (no date pages, pre-quit dashboard). Also checked: Back keeps answers, "Never"
-    skips the last-challenge question, and number fields validate.
-  - The paywall: buying shows the alert and then the trophy; "Continue with the free version" leads to
-    the free tier, where locked items show a lock and reopen the paywall.
-  - On the dashboard: metric pages, goals, the + sheet, and the craving flow (trophy, then the goal
-    moment, queued). Also "I smoked" with a restart and Undo, the check-in (at most 3 chips, the
-    reminder pre-prompt, the check-in trophy), and Explore (Mark as read, the first-read trophy).
-  - Settings: Reset app.
-  - Data survives a reinstall and a relaunch.
-- Fixed during QA: the tab bar covered pinned buttons on pushed pages and the Undo bar. A counter
-  restart took back points already earned. Check-in titles were unreadable in dark mode. Progress
-  bars overflowed, and hidden tabs were exposed to VoiceOver.
-- Not walked through in the simulator this pass: breathing session to the end, memory, motivation,
-  substitutes, challenge, check-in history chart, Circle post, profile and avatar crown, largest
-  Dynamic Type. They type-check and share the controls above.
+  for the 70 images). The Debug build for the simulator has no warnings from our code.
+- Walked through in the iOS 27 simulator:
+  - Onboarding with "I have already quit" and with "I don't know", the paywall (close, restore with nothing
+    to restore, purchase), the free version with its locks, delete my data and reset.
+  - Every flow to its end: craving, slip with Undo, memory, all of a breathing session with a trip to the
+    background, substitutes, both kinds of challenge, check-in with the reminder question (allowed and refused),
+    a post.
+  - Progress with a past, a future and no quit date; metric, goal and trophy pages; the check-in history;
+    the Diary with a deleted entry; articles; profile, avatar and Settings.
+  - The main pages in light and dark, at the largest text, with Reduce Motion, and on an iPhone SE.
+- Not tried: a real iPhone, VoiceOver, a real purchase through RevenueCat, the reminder arriving, and the app
+  staying open over midnight or into a new week.
 
 How it behaves, on purpose:
+
 - Not included: accounts and sign-in, inviting friends, testimonials, expert chat (there is an email
   link instead), user-count claims, life expectancy and an FAQ.
 - The one-year page shows three figures: money, cigarettes and hours.

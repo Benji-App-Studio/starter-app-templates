@@ -4,6 +4,9 @@ import SwiftUI
 /// Delete logged data, after a confirmation that says what goes and what stays.
 struct SettingsDataGroup: View {
     @Environment(\.modelContext) private var context
+    @Environment(AppModel.self) private var model
+    @Environment(CloudCurtain.self) private var curtain
+    @Environment(Celebrations.self) private var celebrations
     @State private var confirmsClear = false
     @State private var notice: Notice?
 
@@ -24,10 +27,15 @@ struct SettingsDataGroup: View {
     }
 
     private func clearData() {
-        do {
-            try DataStore.clearAll(in: context)
-        } catch {
-            notice = Notice(title: "Nothing was deleted", message: DataStore.saveFailedMessage)
+        curtain.change {
+            do {
+                try DataStore.clearAll(in: context)
+                model.markGoalsSeen(in: context)
+                celebrations.clear()
+            } catch {
+                context.rollback()
+                notice = Notice(title: "Nothing was deleted", message: DataStore.saveFailedMessage)
+            }
         }
     }
 }

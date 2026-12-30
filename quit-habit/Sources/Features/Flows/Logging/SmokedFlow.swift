@@ -31,7 +31,7 @@ struct SmokedFlow: View {
                 TextField("Optional note", text: $note, axis: .vertical)
                     .lineLimit(2...5)
                     .font(Theme.Typeface.body)
-                    .card(padding: Theme.Spacing.sm)
+                    .card(padding: Theme.Spacing.md)
             }
             if model.profile.quitDate != nil {
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
@@ -56,6 +56,6 @@ struct SmokedFlow: View {
             router.pendingUndo = SlipUndo(previousQuitDate: previous, slipDate: now)
         }
         saved += 1
-        router.close()
+        router.finish()
     }
 }

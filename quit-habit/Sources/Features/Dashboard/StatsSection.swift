@@ -43,15 +43,16 @@ struct StatsSection: View {
                 .font(Theme.Typeface.label)
                 .foregroundStyle(Theme.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .card(fill: Theme.lilac.opacity(0.14))
+                .card(tint: Theme.lilac.opacity(0.14))
         }
     }
 
     private var message: String {
         let left = needed - checkIns.count
         if left <= 0 { return "Perfect! Your insights are ready." }
-        if left <= needed / 2 { return "Great! You're halfway. \(left) more check-ins to unlock your insights." }
-        return "Only \(left) check-ins left to unlock your insights."
+        let count = left == 1 ? "1 more check-in" : "\(left) more check-ins"
+        if checkIns.isEmpty { return "\(count) and your insights open." }
+        return left <= needed / 2 ? "More than halfway: \(count) and your insights open." : "Good start: \(count) and your insights open."
     }
 
     private func openHistory() {

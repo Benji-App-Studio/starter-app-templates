@@ -34,7 +34,9 @@ struct QuizPage<Content: View, Dock: View>: View {
                 PrimaryButton(title: "Continue", isEnabled: canContinue, isCompact: true, action: onContinue)
                     .padding(.top, Theme.Spacing.md)
                     .padding(.bottom, Theme.Spacing.sm)
+                    .gustStill()
                 dock
+                    .gustDock()
             }
             .frame(maxWidth: .infinity)
             // Pinned controls stop growing at the largest standard size, like the paywall footer, so

@@ -4,22 +4,39 @@ import SwiftUI
 struct MetricDetailView: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
+    @Environment(\.dynamicTypeSize) private var typeSize
     let metric: Metric
 
     var body: some View {
-        SnapshotReader { math, _ in
+        SnapshotReader { math, snapshot in
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                     Masthead(title: metric.title)
-                    Text(value(math))
-                        .font(Theme.Typeface.numeral)
-                        .foregroundStyle(Theme.accentInk)
-                        .monospacedDigit()
-                        .minimumScaleFactor(Theme.Scale.hero)
-                        .lineLimit(1)
-                    Text(explanation(math))
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.secondary)
+                    HStack(spacing: Theme.Spacing.md) {
+                        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                            Text(value(math))
+                                .font(Theme.Typeface.numeral)
+                                .foregroundStyle(Theme.accentInk)
+                                .monospacedDigit()
+                                .minimumScaleFactor(Theme.Scale.hero)
+                                .lineLimit(1)
+                            Text(explanation(math))
+                                .font(Theme.Typeface.callout)
+                                .foregroundStyle(Theme.secondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        if !typeSize.isAccessibilitySize {
+                            metric.art.image
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: Theme.Size.metricArt, height: Theme.Size.metricArt)
+                                .accessibilityHidden(true)
+                        }
+                    }
+                    .card()
+                    if let goal = metric.goals.goals.first(where: { !$0.isReached(in: snapshot) }) {
+                        TrailCard(goal: goal, progress: goal.progress(in: snapshot))
+                    }
                     if metric == .smokeFree {
                         PrimaryButton(title: "Change my quit date", action: openDate)
                     } else {
@@ -31,7 +48,7 @@ struct MetricDetailView: View {
                                                 showsDivider: forecast != .year)
                                 }
                             }
-                            .card(padding: Theme.Spacing.xs)
+                            .card(padding: Theme.Spacing.md)
                         }
                     }
                 }

@@ -23,7 +23,7 @@ struct DiaryEntry: Identifiable, Hashable {
     let currencyCode: String
 
     static func == (lhs: DiaryEntry, rhs: DiaryEntry) -> Bool {
-        lhs.id == rhs.id
+        lhs.id == rhs.id && lhs.date == rhs.date && lhs.currencyCode == rhs.currencyCode
     }
 
     func hash(into hasher: inout Hasher) {

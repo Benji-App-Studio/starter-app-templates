@@ -11,6 +11,12 @@ nonisolated enum Currency {
         "INR": "₹", "JPY": "¥", "CHF": "CHF", "SEK": "kr", "BRL": "R$",
     ]
 
+    /// The currency of the phone's region when the app offers it, dollars otherwise.
+    static var local: String {
+        guard let code = Locale.current.currency?.identifier, codes.contains(code) else { return "USD" }
+        return code
+    }
+
     static func symbol(for code: String) -> String {
         symbols[code] ?? code
     }

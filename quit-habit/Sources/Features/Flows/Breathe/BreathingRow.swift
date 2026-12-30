@@ -8,11 +8,7 @@ struct BreathingRow: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
-                Image(systemName: exercise.symbol)
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(exercise.tint)
-                    .frame(width: Theme.Size.goalIcon, height: Theme.Size.goalIcon)
-                    .background(exercise.tint.opacity(0.16), in: .circle)
+                IconWell(symbol: exercise.symbol, tint: exercise.tint)
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(exercise.title)
                         .font(Theme.Typeface.labelStrong)

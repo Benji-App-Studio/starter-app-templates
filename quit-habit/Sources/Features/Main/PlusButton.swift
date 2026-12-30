@@ -12,6 +12,7 @@ struct PlusButton: View {
                 .frame(width: Theme.Size.plusButton, height: Theme.Size.plusButton)
                 .background(Theme.accent, in: .circle)
                 .contentShape(.circle)
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel("Log something")

@@ -6,24 +6,31 @@ struct ChallengesSection: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
     @Environment(\.modelContext) private var context
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(sort: \Challenge.createdAt, order: .reverse) private var challenges: [Challenge]
+    @Query private var slips: [Slip]
+    @Query private var substitutes: [Substitute]
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             SectionTitle(title: "My challenges")
-            SnapshotReader(tick: .seconds(30)) { math, _ in
+            TimelineView(.everyMinute) { timeline in
                 VStack(spacing: Theme.Spacing.sm) {
                     ForEach(challenges) { challenge in
-                        ChallengeRow(challenge: challenge, progress: challenge.progress(moneyPerDay: math.moneyPerDay, now: math.now),
-                                     currencyCode: model.profile.currencyCode) { delete(challenge) }
+                        ChallengeRow(
+                            challenge: challenge,
+                            progress: Tally.progress(of: challenge, profile: model.profile, slips: slips, substitutes: substitutes, now: timeline.date),
+                            currencyCode: model.profile.currencyCode,
+                            onEdit: { router.open(.challenge(editing: challenge.persistentModelID)) },
+                            onDelete: { delete(challenge) }
+                        )
+                        .blownRow()
                     }
                 }
             }
             Button(action: add) {
                 HStack(spacing: Theme.Spacing.sm) {
-                    Image(systemName: "target")
-                        .font(.title3.weight(.semibold))
-                        .foregroundStyle(Theme.coral)
+                    IconWell(symbol: "target", tint: Theme.coral)
                     Text(challenges.isEmpty ? "Set my first challenge" : "Add a new challenge")
                         .font(Theme.Typeface.labelStrong)
                         .foregroundStyle(Theme.ink)
@@ -44,11 +51,13 @@ struct ChallengesSection: View {
     }
 
     private func delete(_ challenge: Challenge) {
-        context.delete(challenge)
-        try? context.save()
+        withAnimation(Motion.reduced(Motion.fill, reduceMotion: reduceMotion)) {
+            context.delete(challenge)
+            try? context.save()
+        }
     }
 
     private func add() {
-        router.open(isLocked ? .paywall : .challenge)
+        router.open(isLocked ? .paywall : .challenge(editing: nil))
     }
 }

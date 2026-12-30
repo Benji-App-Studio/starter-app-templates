@@ -19,6 +19,8 @@ struct MascotBubble: View {
                     .scaledToFit()
                     .frame(width: Theme.Size.mascotHead, height: Theme.Size.mascotHead)
                     .accessibilityHidden(true)
+                    // Nimbus stays between two questions; only his words change.
+                    .gustStill()
             }
             Text(text)
                 .font(Theme.Typeface.question)
@@ -28,12 +30,12 @@ struct MascotBubble: View {
                 .padding(.vertical, Theme.Spacing.sm + Theme.Spacing.xxs)
                 .frame(maxWidth: .infinity, minHeight: Theme.Size.answerRow, alignment: .leading)
                 .background {
-                    BubbleShape(tailSize: showsMascot ? Theme.Size.bubbleTail : 0, position: 0.4)
-                        .fill(Theme.surface)
-                        .shadow(color: Theme.shadowAmbient, radius: 8, y: 3)
+                    BubbleShape(tail: showsMascot ? .leading : .none, position: 0.4)
+                        .fill(Theme.surface.raised)
                 }
                 .padding(.top, Theme.Spacing.xs)
                 .accessibilityAddTraits(.isHeader)
+                .gust()
         }
     }
 }
