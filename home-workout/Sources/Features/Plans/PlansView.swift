@@ -1,10 +1,13 @@
 import SwiftData
 import SwiftUI
 
-/// The second tab: the three plans (yours first) and every workout. Locked items open the paywall.
+/// The second tab: the three plans (yours first), the workouts you made, and every bundled one.
+/// Locked items open the paywall.
 struct PlansView: View {
     @Environment(AppModel.self) private var model
     @Query private var sessions: [WorkoutSession]
+    @Query(sort: \OwnWorkout.createdAt) private var own: [OwnWorkout]
+    @State private var showsEditor = false
 
     var body: some View {
         let trainer = Trainer(model: model, sessions: sessions)
@@ -42,6 +45,19 @@ struct PlansView: View {
                 .listRowSeparator(.hidden)
 
                 Section {
+                    ForEach(own) { item in
+                        NavigationLink(value: item.workout.id) { WorkoutRow(workout: item.workout, isLocked: false) }
+                    }
+                    Button(action: makeOwn) { newRow }
+                } header: {
+                    header("Your workouts")
+                } footer: {
+                    if !model.entitled {
+                        Text("One workout of your own is free. \(AppConfig.name) Pro has no limit.")
+                    }
+                }
+
+                Section {
                     ForEach(Workout.all) { workout in
                         if trainer.isUnlocked(workout) {
                             NavigationLink(value: workout.id) { WorkoutRow(workout: workout, isLocked: false) }
@@ -56,11 +72,47 @@ struct PlansView: View {
             .scrollContentBackground(.hidden)
             .background(Theme.background)
             .navigationTitle("Plans")
-            .navigationDestination(for: String.self) { id in
-                if let workout = Workout.with(id: id) { WorkoutDetailView(workout: workout) }
-            }
+            .navigationDestination(for: String.self) { WorkoutPage(id: $0) }
+            .sheet(isPresented: $showsEditor) { OwnWorkoutEditor() }
             .sensoryFeedback(.selection, trigger: model.goal)
         }
+    }
+
+    private var needsPro: Bool { !model.entitled && own.count >= OwnWorkout.freeLimit }
+
+    private func makeOwn() {
+        if needsPro {
+            model.requestPro()
+        } else {
+            showsEditor = true
+        }
+    }
+
+    private var newRow: some View {
+        HStack(spacing: Theme.Spacing.md) {
+            Image(systemName: "plus")
+                .font(.body.weight(.bold))
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                .foregroundStyle(Theme.onAccent)
+                .frame(width: Theme.Size.iconWell, height: Theme.Size.iconWell)
+                .background(Theme.accent, in: .circle)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                Text(own.isEmpty ? "Make your own workout" : "Make another workout")
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.ink)
+                Text("Pick the moves and put them in order")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
+            }
+            .multilineTextAlignment(.leading)
+            Spacer(minLength: 0)
+            if needsPro {
+                Image(systemName: "lock.fill").foregroundStyle(Theme.muted).accessibilityLabel("Pro")
+            }
+        }
+        .padding(.vertical, Theme.Spacing.xxs)
+        .contentShape(.rect)
     }
 
     /// The same section title as on Progress.

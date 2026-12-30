@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Step 4: a three-stop slider. The partner's pose and the notes change with it, and the level sets
+/// Step 4: a three-stop slider. The partner's move and the notes change with it, and the level sets
 /// work and rest lengths.
 struct LevelStep: View {
     @Environment(AppModel.self) private var model
@@ -11,7 +11,7 @@ struct LevelStep: View {
     var body: some View {
         StepScroll(title: "How fit are you right now?") {
             VStack(spacing: Theme.Spacing.sm) {
-                PartnerArt(partner: model.partner, pose: model.level.pose, stage: false)
+                MotionDisc(partner: model.partner, pose: model.level.pose)
                     .artHeight(200)
                     .frame(maxWidth: .infinity)
                     .id(model.level)

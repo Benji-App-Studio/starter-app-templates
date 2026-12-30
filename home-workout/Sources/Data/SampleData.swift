@@ -8,6 +8,7 @@ enum SampleData {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
         let workouts = Workout.all
+        var sessions = (try? context.fetch(FetchDescriptor<WorkoutSession>())) ?? []
         let skipped = (1...7).first { offset in
             guard let day = calendar.date(byAdding: .day, value: -offset, to: today) else { return false }
             return model.workoutDays.contains(calendar.component(.weekday, from: day))
@@ -33,6 +34,8 @@ enum SampleData {
                 partner: offset.isMultiple(of: 2) ? .juno : .remy
             )
             context.insert(session)
+            sessions.append(session)
+            _ = AwardBook.record(for: sessions, workoutDays: model.workoutDays, at: session.endedAt, in: context)
         }
         if let start = calendar.date(byAdding: .day, value: -24, to: today), start < model.planStart {
             model.planStart = start

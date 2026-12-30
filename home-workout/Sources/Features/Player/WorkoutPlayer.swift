@@ -43,8 +43,10 @@ final class WorkoutPlayer {
         guard let switchAt = switchSecond else { return false }
         return secondsLeft <= switchAt
     }
-    /// Work phases that ran to the end (skipped ones do not count).
-    private(set) var movesDone = 0
+    /// The moves that ran to the end, by their place in `phases`. A skipped move is not in it, and
+    /// a move done twice, after a jump back, counts once.
+    private(set) var donePositions: Set<Int> = []
+    var movesDone: Int { donePositions.count }
     let startedAt = Date.now
 
     private var phaseEnd: Date = .now
@@ -95,17 +97,17 @@ final class WorkoutPlayer {
         return max(0, Int(activeTotal + running))
     }
 
-    /// The move after the one on screen. During a rest the screen shows the coming move, so this
-    /// is the one after that. Nil on the last move.
-    var upNext: Move? {
-        guard let phase else { return nil }
-        var start = index + 1
-        if phase.kind != .work, let coming = phases[index...].firstIndex(where: { $0.kind == .work }) {
-            start = coming + 1
-        }
-        guard start < phases.count else { return nil }
-        return phases[start...].first { $0.kind == .work }?.move
+    /// The place in `phases` of the move on screen. During a rest that is the move coming up.
+    var shownPosition: Int {
+        phases[index...].firstIndex { $0.kind == .work } ?? index
     }
+
+    /// The place of the move after the one on screen. Nil on the last move.
+    var nextPosition: Int? {
+        phases.indices.dropFirst(shownPosition + 1).first { phases[$0].kind == .work }
+    }
+
+    var upNext: Move? { nextPosition.map { phases[$0].move } }
 
     // MARK: Controls
 
@@ -167,6 +169,16 @@ final class WorkoutPlayer {
             from = coming
         }
         moveOn(after: from)
+    }
+
+    /// Goes straight to a move from the list and waits there for Start. Moves passed over are not
+    /// counted, as with `skip()`.
+    func go(to position: Int) {
+        guard status != .finished, phases.indices.contains(position), phases[position].kind == .work else { return }
+        stopRunningClock()
+        show(position)
+        let move = phases[position].move.exercise
+        coach.say([.nextUp(move), .tapStart], after: Self.settle)
     }
 
     /// Starts the phase on screen again from its full length. A move counts in first.
@@ -257,7 +269,7 @@ final class WorkoutPlayer {
 
     private func phaseEnded() {
         stopRunningClock()
-        if phase?.kind == .work { movesDone += 1 }
+        if phase?.kind == .work { donePositions.insert(index) }
         moveOn(after: index)
     }
 

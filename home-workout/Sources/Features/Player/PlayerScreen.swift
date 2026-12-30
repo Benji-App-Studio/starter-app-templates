@@ -3,8 +3,8 @@ import SwiftUI
 /// What the player shows while a workout runs, on a full-bleed field: red while a move is on, blue
 /// while you rest or the player waits for you. The count and the move sit on top, the partner
 /// stands in a white disc ringed by the phase's progress (tap it to pause), the seconds count down
-/// under it, and the next move waits at the bottom. The main button says what it will do: Start,
-/// Resume or Pause.
+/// under it, and the next move waits at the bottom: tap it, or pull it up, for the list of all moves.
+/// The main button says what it will do: Start, Resume or Pause.
 struct PlayerScreen: View {
     let player: WorkoutPlayer
     let onEnd: () -> Void
@@ -14,6 +14,7 @@ struct PlayerScreen: View {
     @State private var confirmsEnd = false
     @State private var info: Move?
     @State private var showsVoice = false
+    @State private var showsMoves = false
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -44,6 +45,7 @@ struct PlayerScreen: View {
                 Text(player.movesDone > 0 ? "Finished moves count toward your streak." : "Nothing is saved until you finish a move.")
             }
             .sheet(isPresented: $showsVoice) { VoiceSheet(isInWorkout: true) }
+            .sheet(isPresented: $showsMoves) { MovesSheet(player: player) }
             .sheet(item: $info) { move in
                 MoveInfoSheet(move: move, partner: player.launch.partner)
             }
@@ -326,7 +328,46 @@ struct PlayerScreen: View {
     }
 
     /// The panel at the bottom: the move after this one, and the form tips for the move on screen.
+    /// The whole panel opens the list of moves, by a tap or a pull up.
     private func nextUp(_ phase: WorkoutPhase) -> some View {
+        VStack(spacing: Theme.Spacing.xs) {
+            Capsule()
+                .fill(Theme.muted.opacity(0.5))
+                .frame(width: 36, height: 5)
+            HStack(spacing: Theme.Spacing.sm) {
+                Button { showsMoves = true } label: { nextMove(phase) }
+                    .buttonStyle(PressStyle())
+                    .accessibilityElement(children: .combine)
+                    .accessibilityHint("Shows all moves")
+                Button {
+                    player.pause()
+                    info = phase.move
+                } label: {
+                    Image(systemName: "info.circle")
+                        .font(.title2)
+                        .foregroundStyle(Theme.accent)
+                        .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityLabel("How to do \(phase.move.exercise.title)")
+            }
+        }
+        .padding(.horizontal, Theme.Spacing.md)
+        .padding(.top, Theme.Spacing.xs)
+        .padding(.bottom, Theme.Spacing.sm)
+        .background {
+            UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.hero, topTrailingRadius: Theme.Radius.hero)
+                .fill(Theme.surface)
+                .ignoresSafeArea(edges: .bottom)
+        }
+        .gesture(DragGesture(minimumDistance: 20).onEnded { drag in
+            if drag.translation.height < -30 { showsMoves = true }
+        })
+        .dynamicTypeSize(...Theme.denseTypeLimit)
+    }
+
+    private func nextMove(_ phase: WorkoutPhase) -> some View {
         let next = player.upNext
         return HStack(spacing: Theme.Spacing.sm) {
             Group {
@@ -355,29 +396,14 @@ struct PlayerScreen: View {
             }
             .id(next?.exercise)
             .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-            .accessibilityElement(children: .combine)
             Spacer(minLength: Theme.Spacing.xs)
-            Button {
-                player.pause()
-                info = phase.move
-            } label: {
-                Image(systemName: "info.circle")
-                    .font(.title2)
-                    .foregroundStyle(Theme.accent)
-                    .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(PressStyle())
-            .accessibilityLabel("How to do \(phase.move.exercise.title)")
+            Image(systemName: "list.bullet")
+                .font(.title3)
+                .foregroundStyle(Theme.accent)
+                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                .accessibilityHidden(true)
         }
-        .padding(.horizontal, Theme.Spacing.md)
-        .padding(.vertical, Theme.Spacing.sm)
-        .background {
-            UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.hero, topTrailingRadius: Theme.Radius.hero)
-                .fill(Theme.surface)
-                .ignoresSafeArea(edges: .bottom)
-        }
-        .dynamicTypeSize(...Theme.denseTypeLimit)
+        .contentShape(.rect)
     }
 
     private func eyebrow(_ phase: WorkoutPhase) -> String {
@@ -394,53 +420,5 @@ struct PlayerScreen: View {
         case .rest: return "Rest. Up next"
         case .roundRest: return "Round break. Up next"
         }
-    }
-}
-
-/// How to do a move: the partner large, the name, the form tip, and any swap.
-struct MoveInfoSheet: View {
-    let move: Move
-    let partner: Partner
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.Spacing.lg) {
-                PartnerArt(partner: partner, pose: move.exercise.rawValue)
-                    .artHeight(260)
-                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    Text(move.exercise.title)
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    Label {
-                        Text(move.exercise.tip).foregroundStyle(Theme.ink)
-                    } icon: {
-                        Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.done)
-                    }
-                    .font(Theme.Typeface.body)
-                    if let reason = move.swapReason {
-                        Label {
-                            Text("Instead of \(move.original.title.lowercased()), for \(reason.reason)").foregroundStyle(Theme.ink)
-                        } icon: {
-                            Image(systemName: "arrow.triangle.swap").foregroundStyle(Theme.accent)
-                        }
-                        .font(Theme.Typeface.body)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.md)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .overlay(alignment: .topTrailing) {
-            CloseButton { dismiss() }
-                .padding(Theme.Spacing.sm)
-        }
-        .background(Theme.background)
-        .presentationDetents([.medium, .large])
-        .presentationDragIndicator(.visible)
     }
 }

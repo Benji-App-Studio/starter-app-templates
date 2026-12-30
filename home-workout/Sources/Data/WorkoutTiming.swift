@@ -9,17 +9,11 @@ struct WorkoutTiming: Hashable {
     /// Between rounds.
     var roundRest: Int = 30
 
-    init(level: FitnessLevel) {
-        work = level.workSeconds
-        rest = level.restSeconds
-    }
-
-    init(getReady: Int, work: Int, rest: Int, roundRest: Int) {
-        self.getReady = getReady
-        self.work = work
-        self.rest = rest
-        self.roundRest = roundRest
-    }
+    /// The times a person can pick. The shortest ones still leave the voice room for a line and
+    /// the 3, 2, 1.
+    static let workRange = 20...90
+    static let restRange = 10...60
+    static let step = 5
 
     /// Development timing for checking a whole workout in about a minute.
     static let quick = WorkoutTiming(getReady: 3, work: 5, rest: 3, roundRest: 4)

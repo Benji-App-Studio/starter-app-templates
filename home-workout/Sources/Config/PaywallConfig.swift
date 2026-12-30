@@ -41,7 +41,7 @@ enum PaywallConfig {
         Benefit(symbol: "list.bullet.rectangle", text: "Your four-week plan, built from your answers"),
         Benefit(symbol: "square.grid.2x2", text: "Every workout: Cardio, Core, Legs, Arms and Quiet"),
         Benefit(symbol: "arrow.triangle.swap", text: "Moves swapped for your wrists, knees or no jumping"),
-        Benefit(symbol: "repeat", text: "Two and three round workouts"),
+        Benefit(symbol: "repeat", text: "More rounds, and all the workouts you make"),
     ]
     static let plans: [PlanConfig] = [
         PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 39.99, trialDays: 7),

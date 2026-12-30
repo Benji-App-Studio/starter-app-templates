@@ -12,6 +12,7 @@ struct SettingsView: View {
     @Environment(\.requestReview) private var requestReview
     @State private var showsManage = false
     @State private var showsVoice = false
+    @State private var showsTimes = false
     @State private var notice: Notice?
     @State private var confirmsReset = false
     @State private var confirmsDelete = false
@@ -40,22 +41,17 @@ struct SettingsView: View {
                     Picker("Level", selection: $model.level) {
                         ForEach(FitnessLevel.allCases) { Text($0.title).tag($0) }
                     }
+                    Button { showsTimes = true } label: {
+                        sheetRow("Times", value: "\(model.moveSeconds) s, rest \(model.restSeconds) s")
+                    }
+                    .accessibilityHint("Opens the move and rest times")
                     NavigationLink {
                         LimitationsSettings()
                     } label: {
                         LabeledContent("Work around", value: model.limitations.isEmpty ? "Nothing" : model.limitations.map(\.title).sorted().joined(separator: ", "))
                     }
                     Button { showsVoice = true } label: {
-                        LabeledContent("Voice") {
-                            HStack(spacing: Theme.Spacing.xs) {
-                                Text(model.coachLevel.title)
-                                Image(systemName: "chevron.right")
-                                    .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(.tertiary)
-                                    .accessibilityHidden(true)
-                            }
-                        }
-                        .contentShape(.rect)
+                        sheetRow("Voice", value: model.coachLevel.title)
                     }
                     .accessibilityHint("Opens the voice settings")
                     Toggle("Start moves on their own", isOn: $model.autoContinue)
@@ -144,15 +140,18 @@ struct SettingsView: View {
             .navigationTitle("Settings")
             .manageSubscriptionsSheet(isPresented: $showsManage)
             .sheet(isPresented: $showsVoice) { VoiceSheet() }
+            .sheet(isPresented: $showsTimes) { TimesSheet() }
             .noticeAlert($notice)
             .confirmationDialog("Delete all workout history?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                 Button("Delete history", role: .destructive) { deleteHistory() }
             } message: {
-                Text("Your streak, calendar and totals start over. Workouts already saved to Apple Health stay there.")
+                Text("Your streak, awards, calendar and totals start over. The workouts you made stay. Workouts already saved to Apple Health stay there.")
             }
             .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
                 Button("Reset", role: .destructive) {
                     deleteHistory()
+                    try? context.delete(model: OwnWorkout.self)
+                    try? context.save()
                     Reminders.cancelAll()
                     store.resetMock()
                     model.reset()
@@ -178,6 +177,20 @@ struct SettingsView: View {
             .sensoryFeedback(.selection, trigger: model.partner)
             .sensoryFeedback(.selection, trigger: model.level)
         }
+    }
+
+    /// A row that opens a sheet, drawn like the rows that open a page.
+    private func sheetRow(_ title: String, value: String) -> some View {
+        LabeledContent(title) {
+            HStack(spacing: Theme.Spacing.xs) {
+                Text(value)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+        }
+        .contentShape(.rect)
     }
 
     private func setReminders(_ wantsOn: Bool) {
@@ -226,6 +239,7 @@ struct SettingsView: View {
 
     private func deleteHistory() {
         try? context.delete(model: WorkoutSession.self)
+        try? context.delete(model: EarnedAward.self)
         try? context.save()
     }
 

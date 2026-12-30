@@ -31,7 +31,7 @@ enum FitnessLevel: Int, CaseIterable, Identifiable {
         }
     }
 
-    /// The pose the partner shows on the level step.
+    /// The move the partner does on the level step.
     var pose: String {
         switch self {
         case .beginner: "march"

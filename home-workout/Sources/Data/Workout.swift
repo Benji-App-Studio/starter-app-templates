@@ -1,6 +1,7 @@
 import Foundation
 
 /// A circuit of moves done back to back with short rests. The catalog is bundled; nothing is fetched.
+/// The ones a person makes are `OwnWorkout`s, which turn into this.
 struct Workout: Identifiable, Hashable {
     let id: String
     let title: String
@@ -68,7 +69,11 @@ struct Workout: Identifiable, Hashable {
 
     static let all: [Workout] = [.classic, .cardio, .core, .lower, .upper, .quiet]
 
-    static func with(id: String) -> Workout? {
-        all.first { $0.id == id }
+    /// The bundled workout or the own workout with this id.
+    static func with(id: String, own: [OwnWorkout]) -> Workout? {
+        all.first { $0.id == id } ?? own.lazy.map(\.workout).first { $0.id == id }
     }
+
+    /// The ids of the workouts you made start with this.
+    nonisolated static let ownPrefix = "own-"
 }

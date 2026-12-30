@@ -1,11 +1,12 @@
 import SwiftData
 import SwiftUI
 
-/// The end of a workout: a medal in confetti, what was done in one divided row, and the streak and
-/// hearts it fed.
+/// The end of a workout: the partner cheers in confetti, then what was done in one divided row, any
+/// new award, and the streak and hearts it fed. Share sends a picture of it.
 struct FinishView: View {
     let session: WorkoutSession
     let partner: Partner
+    let awards: [Award]
     let onDone: () -> Void
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -29,16 +30,16 @@ struct FinishView: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
 
-                    Image(decorative: "badge-medal")
-                        .resizable()
-                        .scaledToFit()
-                        .padding(Theme.Spacing.xl)
+                    PartnerMotion(partner: partner, pose: "cheer", isPlaying: true)
+                        .padding(Theme.Spacing.xs)
+                        .frame(width: typeSize.isAccessibilitySize ? 140 : 210, height: typeSize.isAccessibilitySize ? 140 : 210)
                         .background(Theme.accentSoft, in: .circle)
-                        .frame(width: typeSize.isAccessibilitySize ? 140 : 210)
                         .scaleEffect(shown ? 1 : 0.85)
                         .opacity(shown ? 1 : 0)
 
                     stats
+
+                    if !awards.isEmpty { awardsCard }
 
                     streakCard(streak)
 
@@ -58,10 +59,15 @@ struct FinishView: View {
                 .allowsHitTesting(false)
         }
         .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: "Done", action: onDone)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.sm)
-                .background(Theme.background)
+            VStack(spacing: Theme.Spacing.xs) {
+                PrimaryButton(title: "Done", action: onDone)
+                ShareCardButton(card: ShareCard(session: session, partner: partner, streak: streak.days))
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.sm)
+            .padding(.bottom, Theme.Spacing.xs)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+            .background(Theme.background)
         }
         .sensoryFeedback(.success, trigger: true)
         .onAppear {
@@ -101,6 +107,29 @@ struct FinishView: View {
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
+    }
+
+    /// The awards this workout earned, one under the other.
+    private var awardsCard: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+            ForEach(awards) { award in
+                HStack(spacing: Theme.Spacing.md) {
+                    AwardBadge(award: award, isEarned: true)
+                        .frame(width: 64)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("New award")
+                            .font(Theme.Typeface.caption.weight(.semibold))
+                            .foregroundStyle(Theme.accent)
+                        Text(award.title)
+                            .font(Theme.Typeface.title)
+                            .foregroundStyle(Theme.ink)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .card()
     }
 
     private func streakCard(_ streak: Streak) -> some View {

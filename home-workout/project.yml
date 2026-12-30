@@ -38,6 +38,7 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         NSHealthShareUsageDescription: "$(APP_DISPLAY_NAME) does not read your Health data. It only saves finished workouts when you turn this on in Settings."
         NSHealthUpdateUsageDescription: $(APP_DISPLAY_NAME) saves each finished workout to Apple Health, with its length and an estimate of active energy, when you turn this on in Settings.
+        NSPhotoLibraryAddUsageDescription: $(APP_DISPLAY_NAME) saves the card of your workout or award to your photos when you choose Save Image.
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false

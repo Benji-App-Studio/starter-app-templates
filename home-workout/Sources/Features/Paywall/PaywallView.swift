@@ -86,7 +86,7 @@ private struct CustomPaywall: View {
     private func hero(topInset: CGFloat) -> some View {
         VStack(spacing: Theme.Spacing.md) {
             if !typeSize.isAccessibilitySize {
-                PartnerArt(partner: model.partner, pose: "cheer", stage: false)
+                PartnerMotion(partner: model.partner, pose: "cheer", isPlaying: true)
                     .padding(Theme.Spacing.xs)
                     .frame(width: 64, height: 64)
                     .background(Theme.surface, in: .circle)

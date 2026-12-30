@@ -1,13 +1,23 @@
+import SwiftData
 import SwiftUI
 
 /// One workout before it starts: its icon and length, Start, three quick settings (partner, rounds,
-/// voice), then every move. Tapping a move opens its form tip.
+/// voice), then every move with the times to change. Tapping a move opens its form tip. One of your
+/// own workouts can be edited or deleted from here.
 struct WorkoutDetailView: View {
     let workout: Workout
+    /// Set for a workout the person made.
+    var own: OwnWorkout?
     @Environment(AppModel.self) private var model
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var rounds = 1
     @State private var showsRounds = false
     @State private var showsVoice = false
+    @State private var showsTimes = false
+    @State private var showsEditor = false
+    @State private var confirmsDelete = false
     @State private var info: Move?
 
     private var isUnlocked: Bool { workout.isFree || model.entitled }
@@ -18,18 +28,14 @@ struct WorkoutDetailView: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                 heading(moves: moves.count)
                 if isUnlocked {
-                    PrimaryButton(title: "Start workout", systemImage: "play.fill") {
+                    PrimaryButton(title: "Start workout", systemImage: "play.fill", isEnabled: !moves.isEmpty) {
                         model.launch = Trainer(model: model, sessions: []).launch(workout, rounds: rounds)
                     }
                 } else {
                     PrimaryButton(title: "Unlock with Pro", systemImage: "lock.open.fill") { model.requestPro() }
                 }
                 actions
-                Text("Moves")
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(Theme.ink)
-                    .padding(.top, Theme.Spacing.xs)
-                    .accessibilityAddTraits(.isHeader)
+                movesHeader
                 VStack(spacing: Theme.Spacing.xs) {
                     ForEach(moves) { move in
                         Button { info = move } label: {
@@ -51,10 +57,62 @@ struct WorkoutDetailView: View {
             RoundsSheet(rounds: $rounds, moves: moves.count)
         }
         .sheet(isPresented: $showsVoice) { VoiceSheet() }
+        .sheet(isPresented: $showsTimes) { TimesSheet() }
+        .sheet(isPresented: $showsEditor) { OwnWorkoutEditor(editing: own) }
+        .toolbar {
+            if own != nil {
+                Menu("More", systemImage: "ellipsis") {
+                    Button("Edit", systemImage: "pencil") { showsEditor = true }
+                    Button("Delete", systemImage: "trash", role: .destructive) { confirmsDelete = true }
+                }
+                .confirmationDialog("Delete \(workout.title)?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                    Button("Delete workout", role: .destructive, action: delete)
+                } message: {
+                    Text("The times you did it stay in your history.")
+                }
+            }
+        }
         .sheet(item: $info) { move in
             MoveInfoSheet(move: move, partner: model.partner)
         }
         .sensoryFeedback(.selection, trigger: rounds)
+    }
+
+    private func delete() {
+        guard let own else { return }
+        dismiss()
+        context.delete(own)
+        try? context.save()
+    }
+
+    /// The title of the list with the times beside it; at the largest text they go under it.
+    private var movesHeader: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+        return layout {
+            Text("Moves")
+                .font(.title3.weight(.bold))
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+            if !typeSize.isAccessibilitySize { Spacer(minLength: Theme.Spacing.sm) }
+            Button { showsTimes = true } label: {
+                HStack(spacing: Theme.Spacing.xs) {
+                    Text("\(model.timing.work) s, rest \(model.timing.rest) s")
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
+                    Image(systemName: "slider.horizontal.3").accessibilityHidden(true)
+                }
+                .font(Theme.Typeface.callout.weight(.semibold))
+                .foregroundStyle(Theme.accent)
+                .frame(minHeight: Theme.Size.tapTarget)
+                .contentShape(.rect)
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityLabel("Moves of \(model.timing.work) seconds, rests of \(model.timing.rest) seconds")
+            .accessibilityHint("Changes the times")
+        }
+        .padding(.top, Theme.Spacing.xs)
     }
 
     private func heading(moves: Int) -> some View {
@@ -70,7 +128,7 @@ struct WorkoutDetailView: View {
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text("\(moves) moves, about \(model.timing.minutes(moves: moves, rounds: rounds)) min")
+                Text("\(moves == 1 ? "1 move" : "\(moves) moves"), about \(model.timing.minutes(moves: moves, rounds: rounds)) min")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.secondary)
                     .contentTransition(.numericText())

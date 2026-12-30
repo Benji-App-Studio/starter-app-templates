@@ -1,27 +1,34 @@
 import SwiftUI
 
-/// Step 1: four short pages you can swipe through; the button skips ahead from any of them.
-/// One of them explains Rally's streak hearts.
+/// Step 1: four short pages you can swipe through; the button skips ahead from any of them. The
+/// partners move on the page you are on. One page explains Rally's streak hearts.
 struct WelcomeStep: View {
     @Binding var page: Int
     @Environment(\.dynamicTypeSize) private var typeSize
 
     struct Page {
-        /// An asset name: a partner pose (`juno-jumping-jacks`) or a badge (`badge-hearts`).
-        let art: String
+        enum Art {
+            /// A partner doing a move, in a white disc.
+            case move(Partner, Exercise)
+            /// A partner who waves at you.
+            case wave(Partner)
+            /// A badge from the asset catalog, such as `badge-hearts`.
+            case badge(String)
+        }
+
+        let art: Art
         let title: String
         let body: String
-        var isBadge: Bool { art.hasPrefix("badge-") }
     }
 
     static let pages: [Page] = [
-        Page(art: Partner.juno.art("jumping-jacks"), title: "Seven minutes, no gear",
+        Page(art: .move(.juno, .jumpingJacks), title: "Seven minutes, no gear",
              body: "Short circuits of bodyweight moves you can do in a living room."),
-        Page(art: Partner.remy.art("squat"), title: "A plan built around you",
+        Page(art: .move(.remy, .squat), title: "A plan built around you",
              body: "Your goal, level and any aches shape every workout."),
-        Page(art: "badge-hearts", title: "Hearts keep your streak",
+        Page(art: .badge("badge-hearts"), title: "Hearts keep your streak",
              body: "Three hearts a month cover the days life gets in the way."),
-        Page(art: Partner.juno.art("ready"), title: "A partner in your ear",
+        Page(art: .wave(.juno), title: "A partner in your ear",
              body: "Juno or Remy shows each move and counts you down out loud."),
     ]
 
@@ -36,7 +43,7 @@ struct WelcomeStep: View {
                 .accessibilityAddTraits(.isHeader)
             TabView(selection: $page) {
                 ForEach(Self.pages.indices, id: \.self) { index in
-                    pageView(Self.pages[index]).tag(index)
+                    pageView(Self.pages[index], isShown: index == page).tag(index)
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
@@ -45,15 +52,12 @@ struct WelcomeStep: View {
         .sensoryFeedback(.selection, trigger: page)
     }
 
-    private func pageView(_ page: Page) -> some View {
+    private func pageView(_ page: Page, isShown: Bool) -> some View {
         GeometryReader { proxy in
             ScrollView {
                 VStack(spacing: Theme.Spacing.lg) {
                     Spacer(minLength: 0)
-                    Image(decorative: page.art)
-                        .resizable()
-                        .scaledToFit()
-                        .padding(page.isBadge ? Theme.Spacing.section : 0)
+                    art(page.art, isShown: isShown)
                         // The two lines of words below come first; on a small phone the art gives way.
                         .frame(maxHeight: typeSize.isAccessibilitySize ? 150 : min(340, max(150, proxy.size.height - 120)))
                     VStack(spacing: Theme.Spacing.xs) {
@@ -72,6 +76,21 @@ struct WelcomeStep: View {
                 .frame(minHeight: proxy.size.height)
             }
             .scrollBounceBehavior(.basedOnSize)
+        }
+    }
+
+    /// Only the page on screen moves.
+    @ViewBuilder private func art(_ art: Page.Art, isShown: Bool) -> some View {
+        switch art {
+        case .move(let partner, let move):
+            MotionDisc(partner: partner, pose: move.rawValue, isPlaying: isShown)
+        case .wave(let partner):
+            PartnerMotion(partner: partner, pose: "ready", isPlaying: isShown)
+        case .badge(let name):
+            Image(decorative: name)
+                .resizable()
+                .scaledToFit()
+                .padding(Theme.Spacing.section)
         }
     }
 

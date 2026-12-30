@@ -82,6 +82,16 @@ enum Exercise: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The part of the body it works most, for the list you pick moves from.
+    var area: BodyArea {
+        switch self {
+        case .jumpingJacks, .highKnees, .stepJacks, .march: .cardio
+        case .pushUp, .tricepsDip, .pushUpRotation: .arms
+        case .crunch, .plank, .sidePlank, .superman, .deadBug, .forearmPlank, .birdDog, .standingCrunch: .core
+        case .wallSit, .stepUp, .squat, .lunge, .gluteBridge, .calfRaise, .sideLegRaise: .legs
+        }
+    }
+
     /// Done on one side, then the other. The coach says when to switch, at half time.
     var switchesSides: Bool {
         self == .sidePlank || self == .sideLegRaise

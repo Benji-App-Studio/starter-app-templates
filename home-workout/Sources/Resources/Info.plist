@@ -30,6 +30,8 @@
 	<string>$(APP_DISPLAY_NAME) does not read your Health data. It only saves finished workouts when you turn this on in Settings.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>$(APP_DISPLAY_NAME) saves each finished workout to Apple Health, with its length and an estimate of active energy, when you turn this on in Settings.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>$(APP_DISPLAY_NAME) saves the card of your workout or award to your photos when you choose Save Image.</string>
 	<key>PrivacyURL</key>
 	<string>$(PRIVACY_URL)</string>
 	<key>RevenueCatAPIKey</key>

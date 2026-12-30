@@ -7,7 +7,7 @@ struct NotificationsStep: View {
 
     var body: some View {
         StepScroll {
-            PartnerArt(partner: model.partner, pose: "cheer")
+            PartnerMotion(partner: model.partner, pose: "cheer", isPlaying: true)
                 .artHeight(260)
                 .frame(maxWidth: .infinity)
             StepTitle(title: "Want a nudge at \(ReminderClock.label(model.reminderMinutes))?",

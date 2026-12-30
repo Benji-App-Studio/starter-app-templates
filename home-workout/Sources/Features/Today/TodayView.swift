@@ -6,9 +6,10 @@ import SwiftUI
 struct TodayView: View {
     @Environment(AppModel.self) private var model
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
+    @Query private var own: [OwnWorkout]
 
     var body: some View {
-        let trainer = Trainer(model: model, sessions: sessions)
+        let trainer = Trainer(model: model, sessions: sessions, own: own)
         GeometryReader { proxy in
             NavigationStack {
                 ScrollView {
@@ -40,11 +41,7 @@ struct TodayView: View {
                 }
                 .background(Theme.background)
                 .toolbarVisibility(.hidden, for: .navigationBar)
-                .navigationDestination(for: String.self) { id in
-                    if let workout = Workout.with(id: id) {
-                        WorkoutDetailView(workout: workout)
-                    }
-                }
+                .navigationDestination(for: String.self) { WorkoutPage(id: $0) }
             }
         }
     }

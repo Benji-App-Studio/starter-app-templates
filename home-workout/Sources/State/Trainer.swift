@@ -5,6 +5,7 @@ import Foundation
 struct Trainer {
     let model: AppModel
     let sessions: [WorkoutSession]
+    var own: [OwnWorkout] = []
 
     var plan: WorkoutPlan { model.goal.plan }
 
@@ -25,7 +26,7 @@ struct Trainer {
     /// calls tomorrow's workout done.
     var todaysWorkout: Workout {
         let today = sessions.filter { Calendar.current.isDateInToday($0.startedAt) }
-        if let last = today.max(by: { $0.startedAt < $1.startedAt }), let done = Workout.with(id: last.workoutID), isUnlocked(done) {
+        if let last = today.max(by: { $0.startedAt < $1.startedAt }), let done = Workout.with(id: last.workoutID, own: own), isUnlocked(done) {
             return done
         }
         return model.entitled ? plan.workout(after: planSessionsDone) : .classic

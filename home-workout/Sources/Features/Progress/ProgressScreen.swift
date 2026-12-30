@@ -1,12 +1,13 @@
 import SwiftData
 import SwiftUI
 
-/// The third tab: the streak and hearts, the month, totals, and every workout. All of it is worked
-/// out from the saved sessions each time.
+/// The third tab: the streak and hearts, awards, the month, totals, and every workout. All but the
+/// awards is worked out from the saved sessions each time.
 struct ProgressScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
+    @Query private var earned: [EarnedAward]
     @State private var showsRule = false
 
     var body: some View {
@@ -26,6 +27,19 @@ struct ProgressScreen: View {
                             .listRowBackground(Color.clear)
                     }
                 } else {
+                    Section {
+                        ZStack {
+                            AwardsCard(earned: earned, sessions: sessions, bestStreak: streak.best)
+                            // The card has its own chevron, so the row's is hidden.
+                            NavigationLink { AwardsView() } label: { EmptyView() }
+                                .opacity(0)
+                                .accessibilityHidden(true)
+                        }
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                    } header: {
+                        header("Awards", "\(earned.count) of \(Award.allCases.count) earned.")
+                    }
                     Section {
                         MonthCalendar(sessions: sessions, workoutDays: model.workoutDays, missed: streak.missedThisMonth)
                             .listRowInsets(EdgeInsets())

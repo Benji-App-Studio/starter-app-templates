@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 /// The full-screen workout. Creates the player and its voice, keeps the screen awake, pauses when
-/// the app goes to the background, and saves the session when the workout ends.
+/// the app goes to the background, and saves the session and its new awards when the workout ends.
 struct PlayerView: View {
     let launch: WorkoutLaunch
     @Environment(AppModel.self) private var model
@@ -11,13 +11,14 @@ struct PlayerView: View {
     @State private var player: WorkoutPlayer?
     @State private var coach: Coach?
     @State private var saved: WorkoutSession?
+    @State private var newAwards: [Award] = []
 
     var body: some View {
         ZStack {
             Theme.background.ignoresSafeArea()
             if let player {
                 if player.isFinished, let saved {
-                    FinishView(session: saved, partner: launch.partner) { close() }
+                    FinishView(session: saved, partner: launch.partner, awards: newAwards) { close() }
                         .transition(.opacity)
                 } else {
                     PlayerScreen(player: player, onEnd: end, onDiscard: close)
@@ -85,6 +86,8 @@ struct PlayerView: View {
             partner: launch.partner
         )
         context.insert(session)
+        let all = (try? context.fetch(FetchDescriptor<WorkoutSession>())) ?? [session]
+        newAwards = AwardBook.record(for: all, workoutDays: model.workoutDays, at: session.endedAt, in: context)
         try? context.save()
         saved = session
         if model.healthOn {
