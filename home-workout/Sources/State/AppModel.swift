@@ -43,7 +43,9 @@ final class AppModel {
     var workoutDays: Set<Int> { didSet { defaults.set(workoutDays.sorted(), forKey: Keys.workoutDays) } }
     var reminderOn: Bool { didSet { defaults.set(reminderOn, forKey: Keys.reminderOn) } }
     var reminderMinutes: Int { didSet { defaults.set(reminderMinutes, forKey: Keys.reminderMinutes) } }
-    var voiceCues: Bool { didSet { defaults.set(voiceCues, forKey: Keys.voiceCues) } }
+    /// How much the partner says, and how loud, next to the phone's own volume.
+    var coachLevel: CoachLevel { didSet { defaults.set(coachLevel.rawValue, forKey: Keys.coachLevel) } }
+    var coachVolume: Double { didSet { defaults.set(coachVolume, forKey: Keys.coachVolume) } }
     /// On (the default): rests roll into the next move. Off: the player waits for Start before each move.
     var autoContinue: Bool { didSet { defaults.set(autoContinue, forKey: Keys.autoContinue) } }
     var healthOn: Bool { didSet { defaults.set(healthOn, forKey: Keys.healthOn) } }
@@ -75,7 +77,8 @@ final class AppModel {
         workoutDays = Set(days)
         reminderOn = defaults.bool(forKey: Keys.reminderOn)
         reminderMinutes = defaults.object(forKey: Keys.reminderMinutes) as? Int ?? 18 * 60
-        voiceCues = defaults.object(forKey: Keys.voiceCues) as? Bool ?? true
+        coachLevel = CoachLevel(rawValue: defaults.string(forKey: Keys.coachLevel) ?? "") ?? .full
+        coachVolume = defaults.object(forKey: Keys.coachVolume) as? Double ?? 1
         autoContinue = defaults.object(forKey: Keys.autoContinue) as? Bool ?? true
         healthOn = defaults.bool(forKey: Keys.healthOn)
         planStart = defaults.object(forKey: Keys.planStart) as? Date ?? Calendar.current.startOfDay(for: .now)
@@ -117,7 +120,8 @@ final class AppModel {
         workoutDays = [2, 4, 6]
         reminderOn = false
         reminderMinutes = 18 * 60
-        voiceCues = true
+        coachLevel = .full
+        coachVolume = 1
         autoContinue = true
         healthOn = false
         planStart = Calendar.current.startOfDay(for: .now)
@@ -140,7 +144,8 @@ final class AppModel {
         static let workoutDays = "app.workoutDays"
         static let reminderOn = "app.reminderOn"
         static let reminderMinutes = "app.reminderMinutes"
-        static let voiceCues = "app.voiceCues"
+        static let coachLevel = "app.coachLevel"
+        static let coachVolume = "app.coachVolume"
         static let autoContinue = "app.autoContinue"
         static let healthOn = "app.healthOn"
         static let planStart = "app.planStart"

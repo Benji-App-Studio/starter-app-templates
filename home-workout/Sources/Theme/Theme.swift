@@ -41,8 +41,9 @@ enum Theme {
         static let lg: CGFloat = 20
         static let xl: CGFloat = 24
         static let section: CGFloat = 32
-        /// Left and right margin for all screen content.
-        static let gutter: CGFloat = 20
+        /// Left and right margin for all screen content. The same as the system's lists and large
+        /// titles, so every screen lines up.
+        static let gutter: CGFloat = 16
     }
 
     enum Radius {

@@ -4,10 +4,19 @@ import SwiftUI
 struct StreakCard: View {
     let streak: Streak
     let onInfo: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        // Side by side normally; at accessibility sizes each part gets the full width, so no word breaks.
+        let isLarge = typeSize.isAccessibilitySize
+        let top = isLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: Theme.Spacing.md))
+        let bottom = isLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            HStack(alignment: .center, spacing: Theme.Spacing.md) {
+            top {
                 Image(decorative: "badge-streak")
                     .resizable()
                     .scaledToFit()
@@ -22,8 +31,8 @@ struct StreakCard: View {
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.ink)
                 }
-                Spacer()
-                VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
+                if !isLarge { Spacer() }
+                VStack(alignment: isLarge ? .leading : .trailing, spacing: Theme.Spacing.xxs) {
                     Text("Best")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
@@ -35,22 +44,23 @@ struct StreakCard: View {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(streak.days) day streak. Best \(streak.best).")
-            HStack(spacing: Theme.Spacing.sm) {
+            bottom {
                 HeartsView(hearts: streak.hearts)
                 Text("left this month")
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
-                Spacer(minLength: 0)
+                if !isLarge { Spacer(minLength: 0) }
                 Button(action: onInfo) {
                     Image(systemName: "info.circle")
                         .font(.body.weight(.semibold))
                         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                        .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                        .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget, alignment: .trailing)
+                        .contentShape(.rect)
                 }
                 .accessibilityLabel("How hearts work")
             }
         }
-        .card(padding: Theme.Spacing.lg)
+        .card()
         .animation(Motion.value, value: streak)
     }
 }

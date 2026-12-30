@@ -23,11 +23,11 @@ enum Partner: String, CaseIterable, Identifiable {
     /// Asset name for a pose, e.g. `juno-squat`.
     func art(_ pose: String) -> String { "\(rawValue)-\(pose)" }
 
-    /// Speech pitch so the two partners sound different with the same system voice.
-    var voicePitch: Float {
+    /// What you hear when you try the voice.
+    var hello: String {
         switch self {
-        case .juno: 1.1
-        case .remy: 0.85
+        case .juno: "Hi, I'm Juno. I'll count you in, and keep your form honest."
+        case .remy: "Hi, I'm Remy. We'll keep it steady, one move at a time."
         }
     }
 }

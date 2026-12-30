@@ -11,6 +11,8 @@ struct MonthCalendar: View {
         let calendar = Calendar.current
         let done = Set(sessions.map { calendar.startOfDay(for: $0.startedAt) })
         let missedDays = Set(missed)
+        // Workout days before the first workout were never planned, so they stay plain.
+        let start = min(done.min() ?? .now, calendar.startOfDay(for: .now))
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             Text(Date.now.formatted(.dateTime.month(.wide).year()))
                 .font(Theme.Typeface.headline)
@@ -30,7 +32,7 @@ struct MonthCalendar: View {
                         ForEach(Array(week.enumerated()), id: \.offset) { _, day in
                             if let day {
                                 cell(day, isDone: done.contains(day), isMissed: missedDays.contains(day),
-                                     isWorkoutDay: workoutDays.contains(calendar.component(.weekday, from: day)))
+                                     isWorkoutDay: day >= start && workoutDays.contains(calendar.component(.weekday, from: day)))
                             } else {
                                 Color.clear.frame(maxWidth: .infinity, minHeight: 36)
                             }

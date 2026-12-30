@@ -23,14 +23,14 @@ enum Motion {
     /// How far new content rises while it fades in.
     static let rise: CGFloat = 12
 
-    /// New content rises a few points as it fades in; old content only fades, so nothing slides across.
+    /// Old content fades out first, then new content fades in and rises a few points. They never
+    /// overlap, so two texts are never drawn over each other.
     static func stepTransition(reduceMotion: Bool) -> AnyTransition {
-        reduceMotion
-            ? .opacity
-            : .asymmetric(
-                insertion: .opacity.combined(with: .offset(y: rise)),
-                removal: .opacity
-            )
+        let arrival: AnyTransition = reduceMotion ? .opacity : .opacity.combined(with: .offset(y: rise))
+        return .asymmetric(
+            insertion: arrival.animation(step.delay(0.12)),
+            removal: .opacity.animation(.smooth(duration: 0.12))
+        )
     }
 
     /// The animation to use, or none under Reduce Motion.

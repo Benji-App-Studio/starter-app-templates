@@ -7,8 +7,9 @@ import Observation
 /// counts them in ("3, 2, 1, go") so they can get into position. With `autoContinue` on (the
 /// default) it then runs as a classic interval timer, each rest rolling into the next move with a
 /// spoken 3, 2, 1; with it off, the player holds again when each rest ends. Pausing stops the clock
-/// and the voice, and resuming a move counts them in again. The voice says little: the first move,
-/// the count-in, the last three seconds of a move, and what comes next when a rest starts.
+/// and the voice, and resuming a move counts them in again. The voice says the first move, the
+/// count-in, one form tip, when to switch sides, the last three seconds of a move, and what comes
+/// next when a rest starts. Each line gets only the time it has before the next count.
 ///
 /// Every clock is an end date, so the countdown stays right however often the view redraws.
 @Observable
@@ -32,18 +33,33 @@ final class WorkoutPlayer {
     private(set) var secondsLeft: Int
     /// The number on screen while counting in.
     private(set) var countIn = 0
+    /// The coach has just asked to switch sides. True for a few seconds.
+    var isSwitchingSides: Bool {
+        guard let switchAt = switchSecond else { return false }
+        return status == .running && (switchAt - 3...switchAt).contains(secondsLeft)
+    }
+    /// The second half of a move that is done on one side, then the other.
+    var isSecondSide: Bool {
+        guard let switchAt = switchSecond else { return false }
+        return secondsLeft <= switchAt
+    }
     /// Work phases that ran to the end (skipped ones do not count).
     private(set) var movesDone = 0
     let startedAt = Date.now
 
     private var phaseEnd: Date = .now
     private var countInEnd: Date = .now
+    /// The number the count-in starts from, and the last one spoken.
+    private var countInFrom = 0
+    private var lastSpoken = 0
     /// What is left of the phase while its clock is stopped.
     private var remaining: TimeInterval
     private var activeTotal: TimeInterval = 0
     private var runningSince: Date?
     private var loop: Task<Void, Never>?
     private let coach: Coach
+    /// A short wait before a line that answers a tap, so quick taps say only the last thing.
+    private static let settle: TimeInterval = 0.35
 
     init(launch: WorkoutLaunch, coach: Coach, autoContinue: Bool) {
         self.launch = launch
@@ -95,15 +111,16 @@ final class WorkoutPlayer {
 
     /// Opens the player holding on the first move and says what it is.
     func open() {
-        coach.activate()
         loop = Task { [weak self] in
             while !Task.isCancelled {
-                try? await Task.sleep(for: .milliseconds(100))
+                guard let wait = self?.untilNextTick else { return }
+                try? await Task.sleep(for: .seconds(wait), tolerance: .zero)
                 self?.tick()
             }
         }
         if let move = phase?.move {
-            coach.say("First up, \(move.exercise.title). Tap start when you're ready.")
+            // Waits for the screen to finish opening.
+            coach.say([.firstUp(move.exercise), .tapStart], after: 0.5)
         }
     }
 
@@ -141,7 +158,6 @@ final class WorkoutPlayer {
     /// On a move: ends it without counting it. On a rest: skips the move coming up.
     func skip() {
         guard let phase, status != .finished else { return }
-        coach.stop()
         stopRunningClock()
         let from: Int
         if phase.kind == .work {
@@ -163,6 +179,7 @@ final class WorkoutPlayer {
             if status == .holding { return }
             beginCountIn(seconds: 3)
         } else {
+            announceRest(phase)
             startRunningClock()
         }
     }
@@ -172,22 +189,36 @@ final class WorkoutPlayer {
         loop?.cancel()
         loop = nil
         stopRunningClock()
-        coach.deactivate()
+        coach.stop()
     }
 
     // MARK: Clock
+
+    /// Wakes just after the next whole second, so every number is on time and evenly spaced.
+    private var untilNextTick: TimeInterval {
+        let end: Date
+        switch status {
+        case .countingIn: end = countInEnd
+        case .running: end = phaseEnd
+        case .holding, .paused, .finished: return 0.1
+        }
+        let left = end.timeIntervalSinceNow
+        return left > 0 ? min(0.1, left - left.rounded(.down) + 0.002) : 0.002
+    }
 
     private func tick() {
         switch status {
         case .countingIn:
             let left = countInEnd.timeIntervalSinceNow
             let whole = max(0, Int(left.rounded(.up)))
-            if whole != countIn {
-                countIn = whole
-                if (1...3).contains(whole) { coach.say("\(whole)") }
+            let shown = min(whole, countInFrom)
+            if shown != countIn { countIn = shown }
+            if whole != lastSpoken, (1...3).contains(whole) {
+                lastSpoken = whole
+                coach.say([.count(whole)])
             }
-            if left <= 0 {
-                coach.say("Go")
+            if left <= 0, let phase {
+                sayGo(phase)
                 startRunningClock()
             }
         case .running:
@@ -204,10 +235,13 @@ final class WorkoutPlayer {
     }
 
     private func beginCountIn(seconds: Int) {
+        coach.stop()
+        coach.getReady()
         status = .countingIn
+        countInFrom = seconds
         countIn = seconds
-        countInEnd = .now.addingTimeInterval(TimeInterval(seconds))
-        if seconds <= 3 { coach.say("\(seconds)") }
+        lastSpoken = 0
+        countInEnd = .now.addingTimeInterval(TimeInterval(seconds) + Self.settle)
     }
 
     private func startRunningClock() {
@@ -235,21 +269,50 @@ final class WorkoutPlayer {
         show(next)
         let phase = phases[next]
         switch phase.kind {
-        case .rest:
-            coach.say("Rest. Next, \(phase.move.exercise.title).")
-            startRunningClock()
-        case .roundRest:
-            coach.say("Round \(phase.round - 1) done.")
+        case .rest, .roundRest:
+            announceRest(phase)
             startRunningClock()
         case .work:
             if autoContinue {
-                coach.say("\(phase.move.exercise.title). Go")
+                sayGo(phase)
                 startRunningClock()
             } else {
                 // Quiet: the screen says what is next and waits for Start.
+                coach.stop()
                 status = .holding
             }
         }
+    }
+
+    // MARK: Voice
+
+    /// The last three seconds are counted aloud, except in a phase too short to leave room for it.
+    private func countsDown(_ phase: WorkoutPhase) -> Bool {
+        phase.seconds > 5 && (phase.kind == .work || autoContinue)
+    }
+
+    /// How long a line can be when it starts now: up to the first number, or the end of the phase.
+    private func timeToTalk(_ phase: WorkoutPhase) -> TimeInterval {
+        remaining - (countsDown(phase) ? 3.2 : 0.2)
+    }
+
+    private func announceRest(_ phase: WorkoutPhase) {
+        let next = CoachLine.nextUp(phase.move.exercise)
+        let opening: CoachLine = phase.kind == .roundRest ? .roundDone(phase.round - 1) : .rest
+        coach.say([opening, next], [next], within: timeToTalk(phase), after: Self.settle)
+    }
+
+    /// "Go", then the form tip when the move starts from its beginning. Later rounds skip the tip.
+    private func sayGo(_ phase: WorkoutPhase) {
+        let isFresh = phase.round == 1 && remaining == TimeInterval(phase.seconds)
+        let lines: [CoachLine] = isFresh ? [.go, .tip(phase.move.exercise)] : [.go]
+        coach.say(lines, [.go], within: timeToTalk(phase))
+    }
+
+    /// The second at which to change sides, for a move that has two.
+    private var switchSecond: Int? {
+        guard let phase, phase.kind == .work, phase.move.exercise.switchesSides else { return nil }
+        return phase.seconds / 2
     }
 
     private func show(_ position: Int) {
@@ -265,21 +328,21 @@ final class WorkoutPlayer {
         secondsLeft = 0
         loop?.cancel()
         loop = nil
-        coach.say("Workout complete. Great work.")
+        // Skipping every move also ends here, and that is nothing to praise.
+        if movesDone > 0 {
+            coach.say([.workoutComplete, .greatWork], after: Self.settle)
+        } else {
+            coach.stop()
+        }
     }
 
     private func cue(_ seconds: Int) {
         guard let phase else { return }
-        switch phase.kind {
-        case .work:
-            if (1...3).contains(seconds), phase.seconds > 5 {
-                coach.say("\(seconds)")
-            }
-        case .rest, .roundRest:
-            // Only a rest that rolls straight into the next move needs the count.
-            if autoContinue, (1...3).contains(seconds) {
-                coach.say("\(seconds)")
-            }
+        if seconds == switchSecond {
+            coach.say([.switchSides])
+        } else if countsDown(phase) {
+            if seconds == 4 { coach.getReady() }
+            if (1...3).contains(seconds) { coach.say([.count(seconds)]) }
         }
     }
 }

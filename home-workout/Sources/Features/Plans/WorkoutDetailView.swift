@@ -7,6 +7,7 @@ struct WorkoutDetailView: View {
     @Environment(AppModel.self) private var model
     @State private var rounds = 1
     @State private var showsRounds = false
+    @State private var showsVoice = false
     @State private var info: Move?
 
     private var isUnlocked: Bool { workout.isFree || model.entitled }
@@ -49,6 +50,7 @@ struct WorkoutDetailView: View {
         .sheet(isPresented: $showsRounds) {
             RoundsSheet(rounds: $rounds, moves: moves.count)
         }
+        .sheet(isPresented: $showsVoice) { VoiceSheet() }
         .sheet(item: $info) { move in
             MoveInfoSheet(move: move, partner: model.partner)
         }
@@ -103,11 +105,10 @@ struct WorkoutDetailView: View {
             tile(symbol: "repeat", title: rounds == 1 ? "1 round" : "\(rounds) rounds", caption: "Rounds")
         }
         .accessibilityLabel("Rounds, \(rounds)")
-        Button { model.voiceCues.toggle() } label: {
-            tile(symbol: model.voiceCues ? "speaker.wave.2.fill" : "speaker.slash.fill",
-                 title: model.voiceCues ? "On" : "Off", caption: "Voice")
+        Button { showsVoice = true } label: {
+            tile(symbol: model.coachLevel.symbol, title: model.coachLevel.shortTitle, caption: "Voice")
         }
-        .accessibilityLabel("Voice cues, \(model.voiceCues ? "on" : "off")")
+        .accessibilityLabel("Voice, \(model.coachLevel.title)")
     }
 
     private func tile(symbol: String, title: String, caption: String) -> some View {

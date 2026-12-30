@@ -11,7 +11,7 @@ struct NotificationsStep: View {
                 .artHeight(260)
                 .frame(maxWidth: .infinity)
             StepTitle(title: "Want a nudge at \(ReminderClock.label(model.reminderMinutes))?",
-                      subtitle: "A short reminder on your workout days makes the habit easier to keep. \(model.partner.name) never sends anything else.")
+                      subtitle: "A short reminder on your workout days makes the habit easier to keep. That is all \(model.partner.name) sends.")
         }
     }
 }

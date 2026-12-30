@@ -13,9 +13,9 @@ The name, colours, copy, characters and all art were made for this template.
 - **No account or community**: one local "What should Juno call you?" step (it names your partner)
   takes the place of a sign-up, and there are no friends, clubs, challenges or leaderboards.
 - **No sync** across devices or the web: history lives in SwiftData on the phone.
-- **No filmed videos or voice recordings**: each move has bundled art (a still, and in the player
-  a short silent loop of the partner doing the move), and spoken cues come from
-  `AVSpeechSynthesizer`, on device. Nothing is streamed.
+- **No filmed videos**: each move has bundled art (a still, and in the player a short silent loop of
+  the partner doing the move). The partner's voice is bundled too, as short recordings. Nothing is
+  streamed.
 
 ## Features
 
@@ -53,10 +53,12 @@ The name, colours, copy, characters and all art were made for this template.
   Resume counts a move back in from 3. Restart and skip (a
   skipped move is not counted) sit either side of the main button, which always says what it will
   do: Start, Resume or Pause. A panel at the bottom shows what is next and an info button for the
-  form tip and swap reason. The X asks before ending. Spoken cues are few and short: the first move
-  on opening, "3, 2, 1, go" on the count-in, the last three seconds of a move, "rest, next" with
-  the coming move, the round change and the finish, in Juno's or Remy's pitch. Nothing is said
-  while the player waits for you. Cues can be turned off in Settings. The idle timer stays off and the
+  form tip and swap reason. The X asks before ending. Juno and Remy each have a recorded voice: the
+  first move on opening, "3, 2, 1, go", a form tip, "switch sides" at half time of a side move, the
+  last three seconds, "rest" and the coming move, the round change and the finish. One line is said
+  at a time: a count never waits behind a sentence, and a line with too little time is left out. The
+  speaker button opens the voice sheet (Full coaching, Counts only, Off, and the volume) while the
+  workout runs; a workout's page and Settings open the same sheet. The idle timer stays off and the
   player pauses when the app leaves the screen. The finish screen shows "Workout complete", a medal,
   minutes moving, moves and estimated calories, and the streak with hearts, with confetti.
 - **Plans**: three four-week plans (Burn, Strength, Everyday Fit), yours first, and all six workouts.
@@ -67,7 +69,7 @@ The name, colours, copy, characters and all art were made for this template.
   streak and hearts; an info button explains the rule), this month's calendar (done, workout day,
   missed), stats for All time, 30 days or 7 days as four badge tiles (workouts, minutes, active days,
   calories), and the history with swipe to delete. An empty state when there is nothing yet.
-- **Settings**: name, partner, level, limitations, spoken cues and "Start moves on their own" (on by default); workout days, reminders and
+- **Settings**: name, partner, goal, level, limitations, voice and "Start moves on their own" (on by default); workout days, reminders and
   reminder time; Apple Health; theme; subscription (status, See Rally Pro, Restore, Manage); Terms,
   Privacy, Rate, Contact and Version; delete workout history. In debug builds, Development has
   "Quick timers (5 s moves)", "Load sample data" and "Reset app".
@@ -123,6 +125,10 @@ Progress · How hearts work · Settings · Limitations settings
   holds (wall sit, plank, side plank, forearm plank, superman) have no file: the still breathes
   slowly. A move with no file, and Reduce Motion, show the still. To change a loop, replace the file
   and keep its name; to add a move, add the two files and run `xcodegen generate`.
+- **Voice** (`Sources/Resources/Voice`): one short recording for each line and partner, named
+  `<partner>-<line>.m4a`. `CoachLine` lists the lines and their words. To change a voice, replace the
+  files and keep the names. A line with no file is read by the phone's own voice, so a new move works
+  before you record it. Run `xcodegen generate` after you add a file.
 - **Motion** (`Sources/Theme/Motion.swift`): one `.smooth` family with no overshoot. Steps rise and
   fade, digits roll, the ring fills through each phase and the move art crossfades. Reduce Motion
   turns movement into fades and skips the confetti. Haptics: selection on choices, a light tap on
@@ -136,7 +142,7 @@ Progress · How hearts work · Settings · Limitations settings
    RevenueCat key is needed: purchases use a built-in mock.
 2. In Settings › Development, turn on "Quick timers (5 s moves)" to walk a whole workout in about two
    minutes, and use "Load sample data" for three weeks of history with one missed day.
-3. Spoken cues need the device volume up; the simulator speaks through the Mac.
+3. The voice needs the device volume up; the simulator speaks through the Mac.
 
 ## Connect RevenueCat
 
@@ -181,13 +187,13 @@ Sources/
                                Goal, Partner, FitnessLevel, Limitation, Appearance, ReminderClock
   Data/                        Exercise, Workout, Move, WorkoutPlan, WorkoutTiming, WorkoutLaunch,
                                WorkoutSession (SwiftData), Streak, SampleData
-  Services/                    Coach (speech), HealthWriter, Reminders, NotificationPermission
+  Services/                    Coach (voice), CoachLine, MusicDucker, HealthWriter, Reminders, NotificationPermission
   Purchases/                   PurchaseService, mock, RevenueCat, PurchaseStore
   Theme/                       colours, spacing, type, motion, buttons, alerts
   Components/                  grouped rows, flow layout, arc and medallion, partner art and move
                                loops, hearts, weekday chips, cards, bars
   Features/                    Onboarding, Paywall, Today, Plans, Player, Progress, Settings
-  Resources/                   Assets (Juno and Remy poses, badges, icon), Motion (move loops),
+  Resources/                   Assets (Juno and Remy poses, badges, icon), Motion (move loops), Voice,
                                Info.plist
 scripts/check.sh               type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh             fills in Config/App.xcconfig from the command line
@@ -205,6 +211,7 @@ scripts/rebrand.sh             fills in Config/App.xcconfig from the command lin
 - The player was checked with quick timers: it holds before the first move, counts in, pauses (by
   the button and by tapping the partner) and resumes, rests, holds again before the next move,
   skips, and finishes counting only completed moves. With "Start moves on their own" on, the rest
-  rolls straight into the next move. The voice itself was not listened to.
-- Not verifiable on the simulator: hearing the spoken cues on a phone, saving to Apple Health on a
+  rolls straight into the next move. The start of each spoken line was timed: counts are one second
+  apart, also after quick pauses, restarts and skips. Every recording was checked word for word.
+- Not verifiable on the simulator: hearing the voice on a phone, how other music gets quieter under it, saving to Apple Health on a
   device, and haptics. They are wired with the system APIs and need a device check before shipping.

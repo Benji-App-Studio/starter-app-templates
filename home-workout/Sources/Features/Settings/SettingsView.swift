@@ -11,6 +11,7 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
     @State private var showsManage = false
+    @State private var showsVoice = false
     @State private var notice: Notice?
     @State private var confirmsReset = false
     @State private var confirmsDelete = false
@@ -30,6 +31,9 @@ struct SettingsView: View {
                             .multilineTextAlignment(.trailing)
                             .submitLabel(.done)
                     }
+                    Picker("Goal", selection: $model.goal) {
+                        ForEach(Goal.allCases) { Text($0.title).tag($0) }
+                    }
                     Picker("Partner", selection: $model.partner) {
                         ForEach(Partner.allCases) { Text($0.name).tag($0) }
                     }
@@ -41,7 +45,19 @@ struct SettingsView: View {
                     } label: {
                         LabeledContent("Work around", value: model.limitations.isEmpty ? "Nothing" : model.limitations.map(\.title).sorted().joined(separator: ", "))
                     }
-                    Toggle("Spoken cues", isOn: $model.voiceCues)
+                    Button { showsVoice = true } label: {
+                        LabeledContent("Voice") {
+                            HStack(spacing: Theme.Spacing.xs) {
+                                Text(model.coachLevel.title)
+                                Image(systemName: "chevron.right")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(.tertiary)
+                                    .accessibilityHidden(true)
+                            }
+                        }
+                        .contentShape(.rect)
+                    }
+                    .accessibilityHint("Opens the voice settings")
                     Toggle("Start moves on their own", isOn: $model.autoContinue)
                 } header: {
                     Text("Workout")
@@ -127,6 +143,7 @@ struct SettingsView: View {
             .foregroundStyle(Theme.ink)
             .navigationTitle("Settings")
             .manageSubscriptionsSheet(isPresented: $showsManage)
+            .sheet(isPresented: $showsVoice) { VoiceSheet() }
             .noticeAlert($notice)
             .confirmationDialog("Delete all workout history?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                 Button("Delete history", role: .destructive) { deleteHistory() }
@@ -154,6 +171,8 @@ struct SettingsView: View {
             }
             .onChange(of: model.workoutDays) { _, _ in scheduleReminders() }
             .onChange(of: model.partner) { _, _ in scheduleReminders() }
+            // The goal picks the plan, and a new plan starts today, as it does on Plans.
+            .onChange(of: model.goal) { _, _ in model.planStart = Calendar.current.startOfDay(for: .now) }
             .onChange(of: reminderOn) { _, wantsOn in setReminders(wantsOn) }
             .onChange(of: healthOn) { _, wantsOn in setHealth(wantsOn) }
             .sensoryFeedback(.selection, trigger: model.partner)

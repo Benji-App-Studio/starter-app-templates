@@ -9,6 +9,7 @@ struct PlayerView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @State private var player: WorkoutPlayer?
+    @State private var coach: Coach?
     @State private var saved: WorkoutSession?
 
     var body: some View {
@@ -33,6 +34,8 @@ struct PlayerView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { player?.pause() }
         }
+        .onChange(of: model.coachLevel) { _, level in coach?.level = level }
+        .onChange(of: model.coachVolume) { _, volume in coach?.volume = volume }
         .onChange(of: player?.isFinished) { _, finished in
             guard finished == true else { return }
             if player?.movesDone == 0 {
@@ -45,9 +48,8 @@ struct PlayerView: View {
 
     private func start() {
         guard player == nil else { return }
-        let coach = Coach()
-        coach.isEnabled = model.voiceCues
-        coach.pitch = launch.partner.voicePitch
+        let coach = Coach(partner: launch.partner, level: model.coachLevel, volume: model.coachVolume)
+        self.coach = coach
         let player = WorkoutPlayer(launch: launch, coach: coach, autoContinue: model.autoContinue)
         self.player = player
         UIApplication.shared.isIdleTimerDisabled = true

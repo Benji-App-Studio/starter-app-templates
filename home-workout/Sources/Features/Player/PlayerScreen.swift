@@ -10,8 +10,11 @@ struct PlayerScreen: View {
     let onEnd: () -> Void
     let onDiscard: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var confirmsEnd = false
     @State private var info: Move?
+    @State private var showsVoice = false
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         if let phase = player.phase {
@@ -40,6 +43,7 @@ struct PlayerScreen: View {
             } message: {
                 Text(player.movesDone > 0 ? "Finished moves count toward your streak." : "Nothing is saved until you finish a move.")
             }
+            .sheet(isPresented: $showsVoice) { VoiceSheet(isInWorkout: true) }
             .sheet(item: $info) { move in
                 MoveInfoSheet(move: move, partner: player.launch.partner)
             }
@@ -61,13 +65,7 @@ struct PlayerScreen: View {
                 player.pause()
                 confirmsEnd = true
             } label: {
-                Image(systemName: "xmark")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Theme.onAccent)
-                    .frame(width: 36, height: 36)
-                    .background(.white.opacity(0.2), in: .circle)
-                    .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                    .contentShape(.rect)
+                topSymbol("xmark")
             }
             .buttonStyle(PressStyle())
             .accessibilityLabel("End workout")
@@ -77,10 +75,29 @@ struct PlayerScreen: View {
                     .font(Theme.Typeface.callout.weight(.semibold).monospacedDigit())
                     .foregroundStyle(Theme.onAccentSecondary)
                     .contentTransition(.numericText())
+                Spacer()
             }
+            // The workout keeps running behind this sheet, so a change is heard at once.
+            Button { showsVoice = true } label: {
+                topSymbol(model.coachLevel.symbol)
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityLabel("Voice, \(model.coachLevel.title)")
         }
         .padding(.horizontal, Theme.Spacing.sm)
         .dynamicTypeSize(...Theme.denseTypeLimit)
+    }
+
+    private func topSymbol(_ name: String) -> some View {
+        Image(systemName: name)
+            .font(.body.weight(.semibold))
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
+            .contentTransition(.symbolEffect(.replace))
+            .foregroundStyle(Theme.onAccent)
+            .frame(width: 36, height: 36)
+            .background(.white.opacity(0.2), in: .circle)
+            .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+            .contentShape(.rect)
     }
 
     private func heading(_ phase: WorkoutPhase) -> some View {
@@ -99,19 +116,19 @@ struct PlayerScreen: View {
                     .font(Theme.Typeface.caption.weight(.medium))
                     .foregroundStyle(Theme.onAccentSecondary)
             }
-            // While it waits for you, the form tip is on screen to read before you begin.
-            if player.status == .holding, phase.kind == .work {
-                Text(phase.move.exercise.tip)
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.onAccentSecondary)
-                    .lineLimit(3)
-                    .padding(.top, Theme.Spacing.xxs)
-            }
+            // The form tip stays on screen, so the partner keeps one size from start to finish.
+            Text(phase.move.exercise.tip)
+                .font(Theme.Typeface.callout)
+                .foregroundStyle(Theme.onAccentSecondary)
+                .lineLimit(typeSize > .xLarge ? 2 : 1, reservesSpace: true)
+                .minimumScaleFactor(0.8)
+                .padding(.top, Theme.Spacing.xxs)
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, Theme.Spacing.gutter)
         .dynamicTypeSize(...Theme.denseTypeLimit)
-        .id(player.index)
+        // A rest already names the coming move, so the name stays still when that move starts.
+        .id(phase.move.exercise)
         .transition(Motion.stepTransition(reduceMotion: reduceMotion))
         .animation(Motion.step, value: player.index)
         .accessibilityElement(children: .combine)
@@ -174,6 +191,8 @@ struct PlayerScreen: View {
                 .fill(.white)
                 .padding(16)
             PartnerMotion(partner: player.launch.partner, pose: phase.move.exercise.rawValue, isPlaying: clockRuns)
+                // On the second side the partner turns round too.
+                .scaleEffect(x: player.isSecondSide ? -1 : 1)
                 .padding(48)
                 // A clip is a white square: cut it to the white disc so no corner shows on the ring.
                 .clipShape(Circle().inset(by: 16))
@@ -250,6 +269,8 @@ struct PlayerScreen: View {
             roundButton("forward.end.fill", label: "Skip", action: player.skip)
                 .accessibilityHint("Moves to the next part of the workout")
         }
+        // The height of the largest button, so nothing above moves when Start becomes Pause.
+        .frame(height: 76)
         .padding(.horizontal, Theme.Spacing.section + Theme.Spacing.xs)
     }
 
@@ -317,17 +338,22 @@ struct PlayerScreen: View {
                 }
             }
             .frame(width: 52, height: 52)
+            .id(next?.exercise)
+            .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.control))
             VStack(alignment: .leading, spacing: 2) {
                 // During a rest the heading already names the coming move, so this one is the move after it.
                 Text(next == nil ? "Last move" : phase.kind == .work ? "Next up" : "After that")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
+                    .contentTransition(.identity)
                 Text(next?.exercise.title ?? "Finish strong")
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
             }
+            .id(next?.exercise)
+            .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             .accessibilityElement(children: .combine)
             Spacer(minLength: Theme.Spacing.xs)
             Button {
@@ -362,7 +388,8 @@ struct PlayerScreen: View {
         default: break
         }
         switch phase.kind {
-        case .work: return "\(player.workNumber) of \(player.totalWorkPhases)"
+        case .work:
+            return player.isSwitchingSides ? "Switch sides" : "\(player.workNumber) of \(player.totalWorkPhases)"
         case .rest: return "Rest. Up next"
         case .roundRest: return "Round break. Up next"
         }

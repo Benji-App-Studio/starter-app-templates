@@ -3,9 +3,9 @@ import SwiftUI
 /// Step 11: a local profile. Rally has no account, so there is no sign-up or email check,
 /// only one name field that stays on the phone.
 struct NameStep: View {
+    @FocusState.Binding var focused: Bool
     let onSubmit: () -> Void
     @Environment(AppModel.self) private var model
-    @FocusState private var focused: Bool
 
     var body: some View {
         @Bindable var model = model

@@ -42,7 +42,7 @@ struct FinishView: View {
 
                     streakCard(streak)
 
-                    if model.healthOn {
+                    if session.savedToHealth {
                         Label("Saved to Apple Health", systemImage: "heart.text.square")
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.secondary)

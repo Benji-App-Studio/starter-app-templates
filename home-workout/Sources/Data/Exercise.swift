@@ -82,6 +82,11 @@ enum Exercise: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Done on one side, then the other. The coach says when to switch, at half time.
+    var switchesSides: Bool {
+        self == .sidePlank || self == .sideLegRaise
+    }
+
     /// What the move strains.
     var strains: Set<Limitation> {
         switch self {

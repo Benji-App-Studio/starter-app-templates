@@ -17,7 +17,7 @@ Do not boot simulators from scripts. The owner runs the app.
 - `Sources/Config/` is the copy a non-coder edits: paywall text, plans and links. Onboarding steps are
   views in `Sources/Features/Onboarding`, ordered by `OnboardingStep`.
 - `Sources/Data/` holds the exercises, workouts and plans; `Sources/Data/Streak.swift` is the hearts rule.
-- `Sources/Services/` holds speech (`Coach`), Apple Health (`HealthWriter`) and reminders.
+- `Sources/Services/` holds the voice (`Coach` plays one `CoachLine` at a time), Apple Health (`HealthWriter`) and reminders.
 - `Sources/Theme/` is the only place for colors, spacing, radii, type and motion.
 - `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
 - `Sources/State/AppModel.swift` holds what the root view routes on. Feature data goes in SwiftData.

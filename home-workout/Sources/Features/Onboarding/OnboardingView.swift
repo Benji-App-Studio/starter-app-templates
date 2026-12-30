@@ -9,6 +9,7 @@ struct OnboardingView: View {
     @State private var step: OnboardingStep
     @State private var welcomePage = 0
     @State private var isWorking = false
+    @FocusState private var nameIsFocused: Bool
 
     init(part: OnboardingStep.Part) {
         self.part = part
@@ -33,8 +34,9 @@ struct OnboardingView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .clipped()
         }
-        .background(Theme.background)
         .safeAreaInset(edge: .bottom) { buttons }
+        // Behind the keyboard too, or its round corners show white.
+        .background(Theme.background.ignoresSafeArea())
         .animation(Motion.step, value: step)
         .sensoryFeedback(.impact(weight: .light), trigger: step)
     }
@@ -49,7 +51,7 @@ struct OnboardingView: View {
         case .days: DaysStep()
         case .reminder: ReminderTimeStep()
         case .notifications: NotificationsStep()
-        case .name: NameStep { go(by: 1) }
+        case .name: NameStep(focused: $nameIsFocused) { go(by: 1) }
         case .building: BuildingStep { go(by: 1) }
         case .health: HealthStep()
         case .ready: ReadyStep()
@@ -112,6 +114,8 @@ struct OnboardingView: View {
 
     private func go(by delta: Int) {
         guard let index = steps.firstIndex(of: step) else { return }
+        // The next step has no field: close the keyboard first, so it does not cover the step.
+        nameIsFocused = false
         let next = index + delta
         if steps.indices.contains(next) {
             if steps[next] == .building, delta < 0 {

@@ -7,270 +7,590 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0273F5690D132C0AA84887B3 /* remy-tip-step-up.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A3E52ED61B67865A6FB29930 /* remy-tip-step-up.m4a */; };
+		0304DFF215F5FA01980E7F69 /* juno-hello.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 83AE6715A47E0DA9E8A3C007 /* juno-hello.m4a */; };
+		0387BC3F3083C7874980BCBE /* juno-tip-lunge.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 369F1CAD27369C7DDD3EDFBD /* juno-tip-lunge.m4a */; };
+		040659E0BE2E1D8CA68426B6 /* juno-tip-squat.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BFEAEB13C26DCC2E0AC2B363 /* juno-tip-squat.m4a */; };
 		061926CFB94DC0495F07E568 /* MockPurchaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53D64FF7AB1F1C552D05A30E /* MockPurchaseService.swift */; };
+		07C05E5643104E7752B3F883 /* juno-first-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C8E2F55680D6D457C6155B81 /* juno-first-plank.m4a */; };
+		084D72FA1B114ABD9D34527B /* juno-next-push-up.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4415B932EC200094C7CADC91 /* juno-next-push-up.m4a */; };
 		0976B94C1695E94052BBF5D3 /* juno-high-knees.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = F31E766F1D651DEA58691D2E /* juno-high-knees.mp4 */; };
+		09D938330A9E9FC8F2072B36 /* remy-complete.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DD77AD200972FD86C459F0AF /* remy-complete.m4a */; };
 		0B49421E11E81BE3FC77067A /* juno-glute-bridge.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = FBA4511FAE19C7267262C8AC /* juno-glute-bridge.mp4 */; };
 		0C1D4628838D8E7A6C32F0AE /* PartnerStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4272BD9DFA57902EE82ED6CF /* PartnerStep.swift */; };
+		0CFA5E59C15F912C7E7BE300 /* juno-tip-triceps-dip.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E4E73401F0A699D80BF38786 /* juno-tip-triceps-dip.m4a */; };
 		0DA618FDC0CB50051DC3C610 /* HeartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD488FD944718C6454C329E3 /* HeartsView.swift */; };
 		0E54AEF8CFD06FD155948C82 /* juno-push-up-rotation.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = F128B3EFE3E26F0DEBB30A74 /* juno-push-up-rotation.mp4 */; };
 		0E848830436E0DA3029DB7AE /* PlansUnavailable.swift in Sources */ = {isa = PBXBuildFile; fileRef = F94CBF3C3AAA98BA6975B57D /* PlansUnavailable.swift */; };
+		0FABFC42A0A1A342E8E1DCD7 /* juno-first-calf-raise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5412A562A02CB8F8A85DA726 /* juno-first-calf-raise.m4a */; };
+		103A172F4A2643696CF885AC /* juno-complete.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 03756313F2281DF921E3949B /* juno-complete.m4a */; };
 		10D08212932225CBA17CC3E3 /* StreakCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E007BF655F65D9C86BDA997 /* StreakCard.swift */; };
+		10D143DA84CB36BACDB3844E /* remy-next-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3EAF76FAE0083B66D5ECB016 /* remy-next-plank.m4a */; };
+		12B5059092DAF031AB4A1424 /* juno-next-side-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7794ECC959AB9B482012F062 /* juno-next-side-plank.m4a */; };
+		13945B8139AF5C4F9E96AAC6 /* juno-next-jumping-jacks.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CC280720F169506F53C73D31 /* juno-next-jumping-jacks.m4a */; };
+		14A05A003453009D724B2CAE /* juno-tip-forearm-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5295A7B258F720F2DF5BBBA4 /* juno-tip-forearm-plank.m4a */; };
+		158FEF18F2847DF99D7F22F9 /* remy-first-superman.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F2A2666F304B750E6F17696C /* remy-first-superman.m4a */; };
 		1728CD76010F4086C5AEAAF1 /* remy-crunch.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 92D9194AF713746D77B8F9C8 /* remy-crunch.mp4 */; };
+		179B9801B6133B28076F7688 /* VoiceSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F9E2A22928266FE7DC7A28 /* VoiceSheet.swift */; };
+		188DCC73E40FF46D4723730A /* remy-tip-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C2D0DB0155FA20DC2B7A2A3A /* remy-tip-plank.m4a */; };
 		1B839D0B11CCC164470E6FC3 /* juno-calf-raise.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = B932823584C65E51917143EC /* juno-calf-raise.mp4 */; };
 		1BF35044717CD8295F59EEA0 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 954E89CE430E1A40157106B9 /* PlayerView.swift */; };
+		1BF37E8B23D68F1B1B289872 /* remy-first-forearm-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0FA7F2827CAA3CE83BE5DA13 /* remy-first-forearm-plank.m4a */; };
 		1C2757355185C497E26BFD31 /* ArtHeight.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A6E0ED4FF82BB442B0CD86 /* ArtHeight.swift */; };
+		1CE682F56A79B4EBED1C216C /* remy-next-side-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EABE7C46329CC85A28CC24DD /* remy-next-side-plank.m4a */; };
+		1E3A3BFE457506E10FC87CFA /* remy-first-jumping-jacks.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B02B089D7F5B12212AC845F7 /* remy-first-jumping-jacks.m4a */; };
+		1EA315E3083F4614431C1110 /* remy-next-high-knees.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1467A307E8FE438452191D81 /* remy-next-high-knees.m4a */; };
+		1F0796EFF22FF8DC2751C722 /* juno-tip-push-up.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D482FC051DFBAB6BCAE33931 /* juno-tip-push-up.m4a */; };
 		1F18E092C4C0EC1396452ADE /* PaywallConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = D91F0ABAF904B8575D1B2139 /* PaywallConfig.swift */; };
+		1F819323668A2C57C4DDF8A9 /* remy-tip-push-up.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 84EB698A3759F898E3B88DAE /* remy-tip-push-up.m4a */; };
+		201AAB98E65FB91655F269EC /* juno-next-forearm-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7D84A8987EB7A531BDA165AF /* juno-next-forearm-plank.m4a */; };
 		234CB93C52FEEEB41EA08ED7 /* ReminderTimeStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6910786BAF410E2FF0A17E30 /* ReminderTimeStep.swift */; };
+		243881F5A3415C5DEF0DC3FD /* juno-first-jumping-jacks.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B70675724E8E701194290F6B /* juno-first-jumping-jacks.m4a */; };
 		24F915C4A16BBA90ACBB78E8 /* Move.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB396D820991A475A410E4FB /* Move.swift */; };
+		252010C674DDDA88FBB787A0 /* remy-next-lunge.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A9428991E186328A95BA30B0 /* remy-next-lunge.m4a */; };
+		25BC01AEE26F802F27D82AE1 /* juno-first-standing-crunch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A21E8B192C76655B00BC7AA3 /* juno-first-standing-crunch.m4a */; };
 		25DF9A69EC559D3A18E79CA8 /* SessionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD6EB7382BA0A0DBF76924A /* SessionRow.swift */; };
+		264DA3FE6067C64345658534 /* juno-next-dead-bug.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CA66D8015F30163444724BE9 /* juno-next-dead-bug.m4a */; };
+		26D708143D2E2F2A34CD56D9 /* juno-tip-step-up.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 81942B73D752426E7A0E5AA2 /* juno-tip-step-up.m4a */; };
+		26FBE30695B414BA970AABC6 /* juno-round-2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0BA96DE76319E3FD4CAE3490 /* juno-round-2.m4a */; };
+		270263AE52A7B4BDB7AB4D53 /* juno-first-high-knees.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 29C58EC5A6437E3BCD360234 /* juno-first-high-knees.m4a */; };
+		271AA8B3273667651D5BA29D /* remy-tip-superman.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 331101D93F0B65444F329167 /* remy-tip-superman.m4a */; };
+		286FD6E6C511691FB599D8D3 /* remy-next-step-up.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 00A3A0C4E07F409B3EB1119C /* remy-next-step-up.m4a */; };
 		28FE6DD630525C7573A86756 /* remy-push-up.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 11D03601E603E8B14CE9FEC2 /* remy-push-up.mp4 */; };
 		2979B717A90A2C83839FEED4 /* TodayCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D4514659C09FB699BB84C1D /* TodayCard.swift */; };
 		29C20267BAA884D81D1ABABA /* Confetti.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80DA2C29AC65098A1B75568F /* Confetti.swift */; };
+		2AE290FBF57B0E7F6D004EF4 /* juno-next-standing-crunch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CF017DEC59C317542BF268BB /* juno-next-standing-crunch.m4a */; };
 		2CFFC0F7F96FC6E9A1BF390A /* PlanRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AFE04CE621F3DE8D49DAB4F /* PlanRow.swift */; };
+		2D14A755922EC5158A280DFA /* juno-next-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3B5750C5058204C758FBEC80 /* juno-next-plank.m4a */; };
 		2DCA293F04B9915232BF47CF /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F71460935C8920EED33CB47 /* PaywallView.swift */; };
 		2DE47A3E37B1FE10F1145866 /* Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A84D6229400098B08CC7BBB6 /* Appearance.swift */; };
 		2E39EF7755DD288684C14F70 /* ArcHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F22746A2A083A7F9AF46B8C1 /* ArcHeader.swift */; };
+		2E88261774FEC85383FB926C /* juno-first-dead-bug.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E7537FEE9EEDF0F4944E15C2 /* juno-first-dead-bug.m4a */; };
+		2F217E5FAD8D68A632D583CA /* remy-tip-jumping-jacks.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A831D07A05C66D25466E5DEB /* remy-tip-jumping-jacks.m4a */; };
 		314E975D105EA2379C852060 /* remy-lunge.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 200418AA6E375093D041D022 /* remy-lunge.mp4 */; };
 		323329ABDC5DEAC47AE61E7F /* juno-triceps-dip.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = B3B7209EFBEEAFF1EB1B727C /* juno-triceps-dip.mp4 */; };
+		33C9BAEB3076BC714327F9BF /* juno-next-step-up.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FF56B1E4055825975952D623 /* juno-next-step-up.m4a */; };
+		34E63740E3AD4AA27AAFBFF9 /* remy-next-step-jacks.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B3E0C2A7963A2634968C4738 /* remy-next-step-jacks.m4a */; };
 		34FC0288142E27281D068883 /* ReadyStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAF0AE6B1D7DD37D237EF8CE /* ReadyStep.swift */; };
+		35A9AF874133E8E6D94D3F17 /* juno-tip-step-jacks.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 13A66C415344F6394F5A91D1 /* juno-tip-step-jacks.m4a */; };
 		365847A42FFC3AC2C0BA32EF /* remy-push-up-rotation.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 725EAFDFA8BB72F6EBA1EC3B /* remy-push-up-rotation.mp4 */; };
 		36DFF5115A7BDB1AC3A6F309 /* GoalStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = C535EC56CFA640FB0D6118C3 /* GoalStep.swift */; };
 		36E3445F90C350DF7CA87565 /* PlanCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41BA51B3C80CF9A512E6C49A /* PlanCard.swift */; };
+		375BFEC0FC690C6796E82C5B /* juno-first-step-up.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 040221B57B2AADF6DE077855 /* juno-first-step-up.m4a */; };
+		387F3DB4476B144D15585956 /* remy-tip-calf-raise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 50114B90B74D93619DCBAFD8 /* remy-tip-calf-raise.m4a */; };
 		393D514356A85F656A9779A7 /* remy-high-knees.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 804AAC0E0F4BE0D7B9E1B727 /* remy-high-knees.mp4 */; };
+		397720AAF7618634236981A6 /* remy-tap-start.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6BDD59F02BD442F75EB146CC /* remy-tap-start.m4a */; };
 		3A9268BF48C2E7D0AB19A258 /* remy-step-jacks.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = A2C2AD51960B119D63CA76C6 /* remy-step-jacks.mp4 */; };
+		3ACACFAA3B4FCED31DB484CA /* remy-first-side-leg-raise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3624F8CAF108E31DFD162147 /* remy-first-side-leg-raise.m4a */; };
+		3CA3072BED3FBDB8399A4C46 /* remy-next-superman.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FB66C2E4A9554B7C12058265 /* remy-next-superman.m4a */; };
 		3CC4B64F8D248E250BFADDB1 /* WorkoutLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA3A0C25A2CD731EA1EB1892 /* WorkoutLaunch.swift */; };
+		3D3EFFA1A122FDEC4909E2F9 /* juno-switch-sides.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D86C6368D1DD91C33EE91A0A /* juno-switch-sides.m4a */; };
 		3E2BC48E45B6EC2CDD4E6217 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B70D444BAFFBA766FA774D5F /* OnboardingView.swift */; };
+		3E603B38C7F8E97E29136D88 /* juno-next-lunge.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5ED1C3449085856BC04B83B8 /* juno-next-lunge.m4a */; };
 		3F864DCFF8BB8883425B88AB /* PartnerMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20AC7A435F0DFC3A59BA9E9B /* PartnerMotion.swift */; };
 		3FA483F9861943EC5A420FBD /* StepScroll.swift in Sources */ = {isa = PBXBuildFile; fileRef = A507ABEC659920E40C77717B /* StepScroll.swift */; };
+		428A6899E712878B0F00F51E /* remy-count-2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 71E6E85D240C1B49A441BE92 /* remy-count-2.m4a */; };
+		42EF4F6FF63A6D9542511B8D /* juno-rest.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 188803B6E572B8F09D9F883D /* juno-rest.m4a */; };
+		43491078C69103FA598F3152 /* remy-tip-triceps-dip.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3370E03B2F6BDA2BCDCCCE8E /* remy-tip-triceps-dip.m4a */; };
+		43CA066EE4950700F9BB8B2D /* remy-next-wall-sit.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A3C53D5FAA596B576AF5DD69 /* remy-next-wall-sit.m4a */; };
+		43CCC746696B1EE260C951BE /* remy-first-march.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9EFCE692DD07D54DE6F1197D /* remy-first-march.m4a */; };
+		450CB87647938D6F4D876085 /* remy-go.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8E8EC82AF23A191C76E0BD01 /* remy-go.m4a */; };
 		4560E42799D1CEA1677CCAB8 /* WelcomeStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 166D628DA00CD2BC119A7C48 /* WelcomeStep.swift */; };
+		470C960D7D9A596F922BD4AB /* remy-next-crunch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A5EE9D3FB6F907475243822C /* remy-next-crunch.m4a */; };
 		497FCA49C3445CB7BD985BF3 /* DashboardPaywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756119F4E4CD3E9A01A8AFBC /* DashboardPaywall.swift */; };
 		4B2F937FDBB96218DF960E6F /* remy-side-leg-raise.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = E337A505A04BB3604A83454F /* remy-side-leg-raise.mp4 */; };
 		4CB968CBF91A6682D572E232 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F7A4F24EF1F519310E46861 /* Theme.swift */; };
+		4D12372DF1052F66F2B4E3E6 /* juno-count-3.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A4D7EE7416CE1A0E0504A595 /* juno-count-3.m4a */; };
 		4DA12520ABCFEFE91FBD96B4 /* Notice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C0DC110F461A12B03597BFD /* Notice.swift */; };
+		4E23E67059247FFB30CCF39A /* remy-first-push-up.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 26D0B115540BD9FD98F35996 /* remy-first-push-up.m4a */; };
+		4E4158A199C797D3A7F3CB3C /* juno-tip-glute-bridge.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 531C1033456AB319EBD2C6BE /* juno-tip-glute-bridge.m4a */; };
+		4E881E2AD4D73EB8673FB0C0 /* remy-next-side-leg-raise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 726EDF296D3792DF618F0FF9 /* remy-next-side-leg-raise.m4a */; };
+		50016D29567BA85CE7CC3743 /* remy-first-side-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B4603610292DFC3FCF2ED05C /* remy-first-side-plank.m4a */; };
 		52B5B30DBE7AE4ACFC530228 /* EmptyProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93DA9357232A8ECC4A3DF73C /* EmptyProgress.swift */; };
+		54023C85A8C490BC21A98578 /* remy-hello.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 893157150C2D0C192B217916 /* remy-hello.m4a */; };
+		55B12AF144652C0D9DD31D45 /* juno-tip-wall-sit.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9F168202BA66505F8E3BADAE /* juno-tip-wall-sit.m4a */; };
 		57E90219F8AB99075D05864F /* NotificationPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = 916DCE5360EFDB3D8727B22C /* NotificationPermission.swift */; };
+		585D9891570611FC082EAB0D /* remy-tip-side-leg-raise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D9824D333096F02D99072E4C /* remy-tip-side-leg-raise.m4a */; };
+		588C417930BE794E17FC529E /* remy-next-glute-bridge.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E3FD2FA1B625BAD095CBA04C /* remy-next-glute-bridge.m4a */; };
 		59AE862AF96F7E6AEA248903 /* remy-dead-bug.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = CC9B20CEDB443AE8810E3139 /* remy-dead-bug.mp4 */; };
 		5A7CEE6A7E9B8EE9B7AE0AA2 /* LimitationsStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63B3503741B4B2433AC8B5C4 /* LimitationsStep.swift */; };
+		5EFA662DBCC7BB3471D0ED2E /* remy-first-crunch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2B4F3277A50E7F93E22187D8 /* remy-first-crunch.m4a */; };
 		5F331D72D2943B3CAA10B5F5 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = A5535EAFA2ABACABA64DC392 /* RevenueCat */; };
 		5F7660F4AB13832EBF2C52FD /* remy-calf-raise.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 420CFBDCC5C478ABD505680A /* remy-calf-raise.mp4 */; };
 		6014336F306F28203DFCB97A /* PlansView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCCD15BBCC30462741AF4D4 /* PlansView.swift */; };
 		6035A0A5F81C43A178A04971 /* remy-jumping-jacks.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 273AAFA85143EC4498180983 /* remy-jumping-jacks.mp4 */; };
 		6054CE50FD01136F5E2CB115 /* juno-side-leg-raise.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = CA4E5C05E463E04635AE4E29 /* juno-side-leg-raise.mp4 */; };
+		605F85D479442F979BF88158 /* juno-tip-side-leg-raise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 949367B62BA2A4407BB82430 /* juno-tip-side-leg-raise.m4a */; };
+		6071E58336BDB03613E99C2B /* remy-first-push-up-rotation.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 98D2B1D790272EE347A2287C /* remy-first-push-up-rotation.m4a */; };
 		60AF60FDBE8E9388AFD4044B /* WeekdayChips.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87C2B4D062DA6C0A72D00BC8 /* WeekdayChips.swift */; };
 		60C852153387C84B277E08AE /* Limitation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36BE5EE90A5F95FB7D047141 /* Limitation.swift */; };
+		621FB2A1BE3E26FEDA057156 /* juno-first-forearm-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CEEE6F1CDA59D0BA5395C24A /* juno-first-forearm-plank.m4a */; };
+		627DF73833C5F31DFCB13B51 /* juno-round-1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9B7BA68E0F7E94B86FD5804A /* juno-round-1.m4a */; };
 		62D5423E8DDDCED8735DCC0F /* BuildingStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C8DC2DB0CEF9F470900CF87 /* BuildingStep.swift */; };
 		633DD49A85AAB8668CE4DC41 /* StepTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CC109FF5CF7286F9E75B9AB /* StepTitle.swift */; };
+		6459CBA516CA5C46D125B31B /* juno-tip-side-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 070E8F0043556CE8155E97BC /* juno-tip-side-plank.m4a */; };
+		653A588734DCAD2D3C978F7D /* juno-count-2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5AF79FDF56F3FEEC2CEB9BF1 /* juno-count-2.m4a */; };
+		65CFF2D28999613DE264705D /* juno-tip-bird-dog.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F10A9BC79582C18BD49806F9 /* juno-tip-bird-dog.m4a */; };
 		683BA90663C637E83F0539E4 /* juno-step-jacks.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 5A9733444BBA2BFE3307174A /* juno-step-jacks.mp4 */; };
 		68405041FECB035D1E5F3D5F /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE97E22640513C58BD67C61E /* RootView.swift */; };
+		6925C7918BA3C5B71866BAA4 /* juno-first-triceps-dip.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 50E16D84920A3605E2020F9E /* juno-first-triceps-dip.m4a */; };
+		6A63DBD7C21AB9A1A7A278D9 /* juno-next-superman.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 993302A5815FFC0CB02C3394 /* juno-next-superman.m4a */; };
 		6B43DA8EE44188CC033CC52F /* WorkoutRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E755BBDC95722EE401959F1 /* WorkoutRow.swift */; };
 		6C1CFFE494A8224CCB940A82 /* FinishView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C503054CC431B157524454FC /* FinishView.swift */; };
 		6CF8D3BCE2E5DFDE56DB7906 /* Exercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DEA045F8A2E93F3E5C6E4DA /* Exercise.swift */; };
+		6DA99EFA171670BB50E28917 /* juno-next-push-up-rotation.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EFE65128C67A63A4A1B20536 /* juno-next-push-up-rotation.m4a */; };
 		6EFD86A85A20142A386D03B7 /* LevelStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38FA5108A819AB20B09C99C7 /* LevelStep.swift */; };
+		6F1EC6B94131E55342C692D1 /* remy-first-high-knees.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F440DAED67C8060BAB745C7E /* remy-first-high-knees.m4a */; };
+		6FAE3532ED8FEB783A7023F5 /* juno-tap-start.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D4AC107D53AC35888E44A7DF /* juno-tap-start.m4a */; };
 		6FCFE0E9208FF5BE713D6A01 /* remy-march.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4C5EA5C3E140C2FE5999690E /* remy-march.mp4 */; };
+		6FD5B90F5C7481B1E9B13C96 /* juno-great-work.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1469F7911F82E62EC03EAB05 /* juno-great-work.m4a */; };
+		701B4B0BBB299C8B9D8D4ED4 /* remy-next-push-up.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A2A7A462A4CE28D7FC687E15 /* remy-next-push-up.m4a */; };
 		70F5C37E7C11A61EF463D974 /* juno-march.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 704E8E27ACC6E84B05A338A8 /* juno-march.mp4 */; };
 		72BE0EED172C83873805B03D /* juno-push-up.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = C6AF78363A4E59F29A8DBEC0 /* juno-push-up.mp4 */; };
+		76CAA57A6801C2898564B494 /* remy-first-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 54F97E3BBD8B8FD5C6E75A4B /* remy-first-plank.m4a */; };
+		787CB87F490984DAE1889736 /* juno-next-wall-sit.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 86502B0A979495392DCC4552 /* juno-next-wall-sit.m4a */; };
 		7923F348CA713A8ABB120D4B /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 878A1101F54E4546999DF64E /* PrimaryButton.swift */; };
 		7935EF5A43AF1AE85A6AC742 /* PlayerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CDEEB080FB21EF9A87F0079 /* PlayerScreen.swift */; };
+		7A580CB7B50BEFFD16D70E44 /* juno-tip-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 50DC73A854DAAD19AA6C712E /* juno-tip-plank.m4a */; };
+		7ADCF9C3E4792750D7764407 /* juno-tip-standing-crunch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B31FA66D4E06D5F63C801B82 /* juno-tip-standing-crunch.m4a */; };
+		7DECF9D7E7D52F08E0C70FDA /* remy-first-standing-crunch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B6A37586151D0E54BF516955 /* remy-first-standing-crunch.m4a */; };
 		7FC313F605583278C47C5CE3 /* ProgressScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E706FCDFD057FAD727F340 /* ProgressScreen.swift */; };
+		80210D8CA6E27B674DFC1C37 /* CoachLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B274C3FE585D3F2FAD59A79F /* CoachLine.swift */; };
+		8085CB1273A35EA0C712306B /* remy-tip-march.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A737EFB11CAC5D466512BF87 /* remy-tip-march.m4a */; };
+		8133167DAF5E81AFB2523970 /* juno-next-squat.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5E2F15B776662DCD4038889C /* juno-next-squat.m4a */; };
 		82CF6084DF85EBACBFF8E096 /* NameStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CA1ED0D29708122E3E7827 /* NameStep.swift */; };
+		82F684BA9A4D01E686FF53F2 /* remy-first-squat.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F363C2EF23A332CF5E333CB8 /* remy-first-squat.m4a */; };
+		8352561F9D20F81C784F9363 /* juno-tip-high-knees.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3F94E98DB14A9F75E05B77CC /* juno-tip-high-knees.m4a */; };
+		83D6E996C51BAF402DBAC1EE /* remy-next-dead-bug.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AEDC951C813BA91616E26E03 /* remy-next-dead-bug.m4a */; };
+		84857359D976F97B6E7F35AC /* remy-tip-dead-bug.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 809DB0916FDBAE213CB941FC /* remy-tip-dead-bug.m4a */; };
+		84AB4157728B5177814DC9AD /* remy-next-march.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F3261F1039CAF7E1C1A1EAD9 /* remy-next-march.m4a */; };
+		84C528C06AEFF3FD8DBCD1F2 /* remy-rest.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EC71044EABBC835AC7171DDF /* remy-rest.m4a */; };
+		851BC36FB3CF39F8BBB13740 /* juno-next-side-leg-raise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D6BA7801AA98821C839B2DDB /* juno-next-side-leg-raise.m4a */; };
+		8600D2F655F11649228F540C /* juno-count-1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9A836AEB4E88D39BA6395135 /* juno-count-1.m4a */; };
 		862E0619C1B286914CBE9441 /* remy-squat.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = E9B28ACB6918072A0253322E /* remy-squat.mp4 */; };
+		87EAD20BDE59017EED614508 /* remy-tip-step-jacks.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B270F7DC53164771C336BAF2 /* remy-tip-step-jacks.m4a */; };
+		88C3AE6833DF97D319356D75 /* remy-first-triceps-dip.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CD45990D61791073383B67A1 /* remy-first-triceps-dip.m4a */; };
 		890542C50EC8BE438E671FF4 /* ReminderClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6767053B25DDA4FB36CED3 /* ReminderClock.swift */; };
+		8940E655B62B61CFC4EA7CC9 /* juno-next-bird-dog.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 726624FF54EAA675D173BC38 /* juno-next-bird-dog.m4a */; };
+		8A6187980353A92C48F8E490 /* juno-first-side-leg-raise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7271068BAEDBBED84B74E92D /* juno-first-side-leg-raise.m4a */; };
 		8AC475185775462F4407DF95 /* AllPlansView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D8C078B29614F51DBC52F61 /* AllPlansView.swift */; };
 		8C409DB94B9B24AFD4FE80EC /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11A8D17B67D300C7187F2A5 /* FlowLayout.swift */; };
 		8D2F326005C8189162B05E5C /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ACF59C1041F87F425B0F8FD /* Motion.swift */; };
+		90BD4EEC15B68892D37E1E14 /* remy-next-push-up-rotation.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 91B240495FD85C3EEC958E39 /* remy-next-push-up-rotation.m4a */; };
+		90CCFE21ADC7E9DE48D5C09E /* juno-next-high-knees.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4E5EA93799CDF55DCB0E841D /* juno-next-high-knees.m4a */; };
+		914073AC8780EAA9C394C7A7 /* juno-first-squat.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2EA6E9705DFB9F5F2BF82E55 /* juno-first-squat.m4a */; };
+		945CA2F6528ED6F355712D44 /* remy-tip-wall-sit.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AABBF8EF54A7F3FFEC26FF04 /* remy-tip-wall-sit.m4a */; };
+		94BD26D0F1AF16BA6792EC2E /* juno-tip-calf-raise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1E28078B4302497236AEB798 /* juno-tip-calf-raise.m4a */; };
 		95CE3835C0D89DDD46546341 /* CloseButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C14640FE1EE1DC0616811E6 /* CloseButton.swift */; };
+		95D5DA753F1C25180EA1C7EC /* remy-next-bird-dog.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AD7BE8FA61469773209570B0 /* remy-next-bird-dog.m4a */; };
 		960A9A6CD594BEB7FBADBDD0 /* PurchaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C518C05CFC9E605865B3DA0D /* PurchaseStore.swift */; };
 		96446DA2B08BA92E820FF8EC /* juno-dead-bug.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = C8740C7A4B44D89B82C6E564 /* juno-dead-bug.mp4 */; };
+		967BCFE97C4861907E454DE3 /* remy-first-step-jacks.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C276FD0416F262D5056F6EE1 /* remy-first-step-jacks.m4a */; };
+		96DA174155A9C56FB0DDD580 /* remy-first-wall-sit.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D6DC51D2928516CEF825D46F /* remy-first-wall-sit.m4a */; };
+		97107DD14DD3E8AA6138A7A8 /* remy-next-triceps-dip.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1709E9A50DAA7C8082BF9397 /* remy-next-triceps-dip.m4a */; };
 		979382C77E9FFF4036139915 /* PlanProgressCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64F8122EEDEA10D2E62726D1 /* PlanProgressCard.swift */; };
 		99C73316A1226DD7C32CABA3 /* Totals.swift in Sources */ = {isa = PBXBuildFile; fileRef = B497490F03D0FD7CA49359EB /* Totals.swift */; };
 		9AA8ECC6451BF93158D77CF0 /* PurchaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B50A75A04E3BFE8A8475A37 /* PurchaseService.swift */; };
+		9BF96AA9C9046004B9D8CA7B /* remy-next-calf-raise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AC9F02B1F30ED8C63B3C2505 /* remy-next-calf-raise.m4a */; };
 		9F57161E2ED394C43460BE46 /* OnboardingHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AA07ED41A96896317A7CBCD /* OnboardingHeader.swift */; };
 		A084E44B98E5C7E056C8BE4E /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC08449BD63EB68717D0A0F /* MainView.swift */; };
+		A0EF0867E19CE1F9D3AB14F3 /* remy-great-work.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CC710DB2B426CE5295BC984A /* remy-great-work.m4a */; };
+		A2C054ADF3248679AF58CE3C /* remy-next-standing-crunch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1A50DA1DC8DC4D3A9368685F /* remy-next-standing-crunch.m4a */; };
 		A2DE351F16B58447EFC48C76 /* Coach.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE5DCCA543AF20372700B3DF /* Coach.swift */; };
+		A3B9CC1A3EBECED39DEB3F36 /* remy-tip-standing-crunch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BC808C9482C42B9015AC4265 /* remy-tip-standing-crunch.m4a */; };
+		A4B6CB47D7895195103FF2E3 /* remy-switch-sides.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 023BEDCE1A5FE5803214B08B /* remy-switch-sides.m4a */; };
+		A5B0DEBDC96722D177F44556 /* juno-first-push-up-rotation.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 51A5920094634120FB968799 /* juno-first-push-up-rotation.m4a */; };
 		A7228E7645D75DBD33622395 /* Goal.swift in Sources */ = {isa = PBXBuildFile; fileRef = D664FD6871A279BA1E5FDC54 /* Goal.swift */; };
 		A8E25E368CD3C784202D5B76 /* NotificationsStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2E4E223ADEBBC904E037ED5 /* NotificationsStep.swift */; };
+		A8E4E9A8C9F3854732BE1313 /* juno-next-calf-raise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D9C14A21CC9EB23A6DBA0B93 /* juno-next-calf-raise.m4a */; };
 		A9AB76341FF370ED93E88389 /* MonthCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19592A8E4DEB9C645988EAEA /* MonthCalendar.swift */; };
+		A9E115B3C51EF4941570ADC4 /* juno-first-step-jacks.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 233E084918D94449CDA5206F /* juno-first-step-jacks.m4a */; };
+		AAE137EDF589EF67DD69E34D /* juno-first-glute-bridge.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 70FFD9297EE22749F1120851 /* juno-first-glute-bridge.m4a */; };
+		AB0267D222EE40DB33A1C085 /* remy-tip-forearm-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D46E24CD7DF77111FD70549B /* remy-tip-forearm-plank.m4a */; };
 		AB7695F0EFF347BD123B320C /* PartnerArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACDBD05902BF9345385C478 /* PartnerArt.swift */; };
 		AD116092A552A83BFAD6FEB0 /* juno-squat.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 196A5FD91E27438AFA1970C2 /* juno-squat.mp4 */; };
 		ADCE4E32C5725599E64A8E48 /* Grouped.swift in Sources */ = {isa = PBXBuildFile; fileRef = F062A8FF01C0E64689C6FD21 /* Grouped.swift */; };
+		AE0413E3853205DF8C648A71 /* juno-first-push-up.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 524289D023C9FE04EAB2ABF1 /* juno-first-push-up.m4a */; };
+		AF05DF231CD32F8EE0BF81C6 /* remy-first-calf-raise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 670CD37D861382D136B265AA /* remy-first-calf-raise.m4a */; };
 		AF3336AFEEA5CB732CD8A055 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59F0DFD27AA6AF5F832C67F7 /* AppConfig.swift */; };
 		AFB557BCF04E8B18ADDCA50C /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9A604558DE2B80DE733CD73 /* WorkoutSession.swift */; };
+		B02E879D3DC093D899FFBA24 /* juno-next-march.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A078BA74D66FC69A123E39A2 /* juno-next-march.m4a */; };
 		B03D3C575CE4E3C53338FFA5 /* remy-triceps-dip.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 254A996FB7A2B847A4C743D7 /* remy-triceps-dip.mp4 */; };
+		B12CB8AAC8C34F4F78B1EF0F /* remy-next-jumping-jacks.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 15E39AA86AB00D8EE916DD40 /* remy-next-jumping-jacks.m4a */; };
 		B178697BD7EDEC1A235C5FA8 /* LimitationsSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24C96B1FFB320B8395547F0E /* LimitationsSettings.swift */; };
 		B22C346282BA96698C581BB4 /* remy-step-up.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 6BFD79C54FDA91FA3FE5E900 /* remy-step-up.mp4 */; };
+		B462C8EDFC5A69A95D0421E3 /* remy-first-glute-bridge.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 938C27CCFD8AB0E084B42EF1 /* remy-first-glute-bridge.m4a */; };
 		B4B0C7BAC1819CAA1F5CAD07 /* WorkoutPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04DE1CE8480936B8C0860167 /* WorkoutPlayer.swift */; };
+		B5BC1FE1460B4B12F9879D96 /* remy-tip-high-knees.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 613B0015E964608E3799FADB /* remy-tip-high-knees.m4a */; };
+		B7D8F2166247F5BEDEC9B2F6 /* remy-tip-crunch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C29A2097C9EA0F4E078F5556 /* remy-tip-crunch.m4a */; };
 		B8E2451C181288FA098671D1 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DAD0EBF5E52754A17A6E64 /* AppModel.swift */; };
+		B97BB3BF3E52E8CBFB5BB337 /* juno-first-bird-dog.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7A86F6958CE2C25804B09927 /* juno-first-bird-dog.m4a */; };
+		B9AA1641C58EF5AF21B0412B /* juno-tip-superman.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 73AC6EC1D032D715F2527E48 /* juno-tip-superman.m4a */; };
+		BA9BA763EF07F06B505854AA /* remy-count-3.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EB475EA8257F8F4F6848C837 /* remy-count-3.m4a */; };
 		BB3B8C82E9631FD1CC876667 /* HealthWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92397AAB17FC848317E3BD0A /* HealthWriter.swift */; };
 		BC2F3BAB3A1A6874010D6645 /* WorkoutTiming.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD7D0BE31D733862720F0BA2 /* WorkoutTiming.swift */; };
+		BF4309F6D88CCDDE527558B3 /* remy-tip-push-up-rotation.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB17C05C89C4D06712341086 /* remy-tip-push-up-rotation.m4a */; };
+		C02DEEF65D751C88293A9F21 /* juno-first-wall-sit.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7C4ACAF8984B60BD32732F7E /* juno-first-wall-sit.m4a */; };
 		C1373702ADAF496151367974 /* WorkoutPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F850A80011DA6127176D364 /* WorkoutPlan.swift */; };
+		C205883B31D840C31DB059DE /* juno-first-crunch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = ADEE2C0EDDF68AD8C179ADC2 /* juno-first-crunch.m4a */; };
 		C25FE8CACE91656FFF04D688 /* RevenueCatPurchaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4235DCF84BEEA11FA787E31 /* RevenueCatPurchaseService.swift */; };
 		C3771A7A3FB97FE03DBD2037 /* ProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0ACB0B9CC428434313FC649 /* ProgressBar.swift */; };
+		C42C7E7770F49857A61DC829 /* MusicDucker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15710A716D4B20D02CD4D166 /* MusicDucker.swift */; };
 		C4B0D76D962E733C5B00544E /* HeartsRuleSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20DC4679FFE1D9CD8AC309E1 /* HeartsRuleSheet.swift */; };
 		C4BCFF19B524A022D3BA3274 /* FitnessLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 684CF22A37B296A62A7FCE47 /* FitnessLevel.swift */; };
+		C4C2F11E2B2F2174DF55A25A /* juno-tip-crunch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BAE471071CE4A804730E2CF4 /* juno-tip-crunch.m4a */; };
+		C66836546B7D4DD1D636830F /* juno-next-glute-bridge.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F848E7A2A7D7F28047B0A539 /* juno-next-glute-bridge.m4a */; };
 		C706D57CFC2769CEF0F6BF80 /* Trainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBCD52DD42A8F64B56A6836E /* Trainer.swift */; };
+		C71C64A8ED5D2252DF8B30C0 /* juno-next-triceps-dip.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A5220B676C3DD6877E9BD987 /* juno-next-triceps-dip.m4a */; };
+		C7C940C702E4C8D7EE3B6EA6 /* juno-go.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 49E19FB80604C51F0711E145 /* juno-go.m4a */; };
 		C7ED96E997B2A6472FB5846B /* SecondaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FC7B2B8641BA21CEEA8811D /* SecondaryButton.swift */; };
 		C8308D1196B7943824DBB6EE /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27EA692FA18A6837246DADD8 /* SampleData.swift */; };
 		CA27B7A99DB8E4F6B70EE82C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D2106280D24CF88662A7D0D1 /* Assets.xcassets */; };
+		CB729EC3D85CB41169CF8352 /* remy-round-2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6D3B8F5BFC08DCF28D039CD5 /* remy-round-2.m4a */; };
+		CDAAA62502EB7D1EE6D411D6 /* juno-first-march.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8ADEB0E2A3A96CB299D4AE02 /* juno-first-march.m4a */; };
+		CF538B6A80FC563F00F0C094 /* juno-next-crunch.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E4568B98DF7FAE09BB878062 /* juno-next-crunch.m4a */; };
 		D12C45B848A636B1D29CC6D2 /* juno-standing-crunch.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = C1A737701077457C39AD326B /* juno-standing-crunch.mp4 */; };
 		D1611BAAE7C90111813A0E20 /* juno-jumping-jacks.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = E570CCBC5C372C3A4F87AFFD /* juno-jumping-jacks.mp4 */; };
+		D174516D6D80D5E1D3CC2A23 /* remy-tip-squat.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F8217D026C818ADF7F0E1286 /* remy-tip-squat.m4a */; };
+		D26D20A964B3C2C3AE1EF058 /* remy-count-1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D9324E4DB8DB5DCA022DABA1 /* remy-count-1.m4a */; };
+		D29ACE14F9A93E211D8CA46D /* juno-tip-jumping-jacks.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4DA1A9814355B945FCEB7385 /* juno-tip-jumping-jacks.m4a */; };
+		D393B80B3C5FC30ACBF7B123 /* remy-first-bird-dog.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C74242C3BDF4741E1200B68A /* remy-first-bird-dog.m4a */; };
 		D46EAA347DB3068F9A02A4AB /* juno-bird-dog.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 0BE79A8D4C68BBA59E17A073 /* juno-bird-dog.mp4 */; };
 		D5DE32976443CE016B2573E7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8530E713356F9F08918460DC /* SettingsView.swift */; };
 		D68119D9A5E6DED05336CCBB /* TrialToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E36393A39B841F6BDB0DDA3C /* TrialToggle.swift */; };
 		D7622350F64882BA58E2E0EB /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6386C60D456D4B2181CEE1A9 /* Card.swift */; };
+		D8F7D2788E8D44D130507003 /* juno-first-lunge.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DFE63F76435131AC0EBDCF14 /* juno-first-lunge.m4a */; };
 		DB05EED7F5055A625AB904BE /* WorkoutPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B4A9019F92E1F4A34E84FDD /* WorkoutPhase.swift */; };
 		DB5139D4F4480407ED56F6E1 /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69FF2653CD9849779455145F /* Reminders.swift */; };
+		DBD3D876F0EBC958F52A9ECD /* CoachLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B6F607360D5D0313065A567 /* CoachLevel.swift */; };
 		DC012A934C9E72746EB4B95F /* Workout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77A7BAB0DF72BCE017291985 /* Workout.swift */; };
+		DCA952C131BB0C46C554FC5C /* juno-tip-dead-bug.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 58416BC7AB1D44CC735FEED8 /* juno-tip-dead-bug.m4a */; };
 		DD46D85B85D5D671EDF9B146 /* MoveRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E20272B1B9A7352FDDD6A68 /* MoveRow.swift */; };
 		DDCCEFAB5AB9E1A674CCD0D4 /* UpsellCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAF36D1EE2595D31C7F5042B /* UpsellCard.swift */; };
 		DE858357791553F50D40A8FA /* juno-step-up.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 351CB43754D210C8F85735BC /* juno-step-up.mp4 */; };
 		DF27BF5487D77B529F90270D /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = 7C056F136C4682E814DB0F06 /* RevenueCatUI */; };
 		E171D31B47CDA667D5971231 /* HealthStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F436B0D1A87B501EDA5A7B7 /* HealthStep.swift */; };
 		E21C974EF5EAB8D1D41CD48F /* WorkoutDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A3C7A10399F46E9D67C3C61 /* WorkoutDetailView.swift */; };
+		E260DABC73D052D8C458388F /* remy-tip-side-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D50F0CDBABC86745BE763ACB /* remy-tip-side-plank.m4a */; };
+		E51850456D71D5DB52A94FA4 /* remy-tip-glute-bridge.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0546B87854C425DCC758E831 /* remy-tip-glute-bridge.m4a */; };
+		E63B5817C3A1EC2563379AF2 /* juno-tip-march.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 602CE8715ADA126FEC1D2C3D /* juno-tip-march.m4a */; };
+		E6B4FBC669E56EB295B4C394 /* remy-next-forearm-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9D1FBB5058184527F0788592 /* remy-next-forearm-plank.m4a */; };
 		E8EF387FA219E64808A8B99F /* juno-lunge.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = C28C16498F6B4AA6B4F41BCA /* juno-lunge.mp4 */; };
+		EA599D5D28F4BF4AD10B29CF /* remy-first-step-up.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CE97F0B768D1F8A552F4E380 /* remy-first-step-up.m4a */; };
+		EB0306899F5DD785A09746F5 /* remy-first-dead-bug.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6678EA21E8161A0213052B48 /* remy-first-dead-bug.m4a */; };
 		EBCD84C2D0077528C7F4FEE8 /* RallyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B56B3E025CF8311865C07E59 /* RallyApp.swift */; };
+		EC9D43231A7613FF6B312065 /* remy-tip-lunge.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D507383F2BF4785CA68A7B38 /* remy-tip-lunge.m4a */; };
+		EDDEC946DEDDFA9ABF5E1D35 /* remy-first-lunge.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3B9C68901113CF53B3ABD3CC /* remy-first-lunge.m4a */; };
+		EDFC1DD8AEFD44ACACE9634B /* juno-first-superman.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8A95672C082F37281F6BF99F /* juno-first-superman.m4a */; };
 		EFEEB0E977557B8C698F7DE2 /* DaysStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC16656687BF79461A811ECD /* DaysStep.swift */; };
 		F24D511ED73767278BC93BAB /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06FDD0DFCF6884FFF7F6CFEE /* TodayView.swift */; };
+		F2A9E4FE69B481493F9B7E5F /* remy-tip-bird-dog.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A5B675037FE129FD2D13D103 /* remy-tip-bird-dog.m4a */; };
 		F41AA583F5400B39B6D7C750 /* OnboardingStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4638C919B704E5082E7C48E9 /* OnboardingStep.swift */; };
 		F4F1690C9E4344765B3B594D /* remy-standing-crunch.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 0DAA76AE2E6219309D1A93F2 /* remy-standing-crunch.mp4 */; };
 		F5ABD70107770EEAA762615D /* Partner.swift in Sources */ = {isa = PBXBuildFile; fileRef = EED330613BAE6EE9E1C36DC4 /* Partner.swift */; };
 		F7153986520C688978129A69 /* remy-bird-dog.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = CEDDC499E813575FD004A645 /* remy-bird-dog.mp4 */; };
+		F71AD031AF2CFCD31041DA72 /* remy-next-squat.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 09CB8DC225286623D30A2A86 /* remy-next-squat.m4a */; };
+		F89A4A4F7895F46C0236D55D /* juno-first-side-plank.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8E9C53352840EBAF8098C64B /* juno-first-side-plank.m4a */; };
+		F919C96BEAF189C18D24A74B /* remy-round-1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EBDF297F38D085988A6AD90A /* remy-round-1.m4a */; };
+		F9E910BE642E7CA0A750A6E5 /* juno-tip-push-up-rotation.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7A661E2776D2556D53FE6FA9 /* juno-tip-push-up-rotation.m4a */; };
 		FBB2C1BAF3469002DED31484 /* juno-crunch.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 0D78DD5EF3D5B31CB2599C02 /* juno-crunch.mp4 */; };
+		FCABCBE7AF41FC2BFD83B055 /* juno-next-step-jacks.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 81D6E838524DB4A07E60E168 /* juno-next-step-jacks.m4a */; };
 		FD0712E2AC40C7B918E7F5E4 /* remy-glute-bridge.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = EDECDB30357CD7DDB9C30F9D /* remy-glute-bridge.mp4 */; };
 		FE1EDCDD10B5E1264460C190 /* Streak.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DDC40F9986D66A702CAE605 /* Streak.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		00A3A0C4E07F409B3EB1119C /* remy-next-step-up.m4a */ = {isa = PBXFileReference; path = "remy-next-step-up.m4a"; sourceTree = "<group>"; };
+		023BEDCE1A5FE5803214B08B /* remy-switch-sides.m4a */ = {isa = PBXFileReference; path = "remy-switch-sides.m4a"; sourceTree = "<group>"; };
+		03756313F2281DF921E3949B /* juno-complete.m4a */ = {isa = PBXFileReference; path = "juno-complete.m4a"; sourceTree = "<group>"; };
+		040221B57B2AADF6DE077855 /* juno-first-step-up.m4a */ = {isa = PBXFileReference; path = "juno-first-step-up.m4a"; sourceTree = "<group>"; };
 		04DE1CE8480936B8C0860167 /* WorkoutPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPlayer.swift; sourceTree = "<group>"; };
+		0546B87854C425DCC758E831 /* remy-tip-glute-bridge.m4a */ = {isa = PBXFileReference; path = "remy-tip-glute-bridge.m4a"; sourceTree = "<group>"; };
 		06FDD0DFCF6884FFF7F6CFEE /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		070E8F0043556CE8155E97BC /* juno-tip-side-plank.m4a */ = {isa = PBXFileReference; path = "juno-tip-side-plank.m4a"; sourceTree = "<group>"; };
+		09CB8DC225286623D30A2A86 /* remy-next-squat.m4a */ = {isa = PBXFileReference; path = "remy-next-squat.m4a"; sourceTree = "<group>"; };
+		0BA96DE76319E3FD4CAE3490 /* juno-round-2.m4a */ = {isa = PBXFileReference; path = "juno-round-2.m4a"; sourceTree = "<group>"; };
 		0BE79A8D4C68BBA59E17A073 /* juno-bird-dog.mp4 */ = {isa = PBXFileReference; path = "juno-bird-dog.mp4"; sourceTree = "<group>"; };
 		0CC109FF5CF7286F9E75B9AB /* StepTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepTitle.swift; sourceTree = "<group>"; };
 		0CCCD15BBCC30462741AF4D4 /* PlansView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansView.swift; sourceTree = "<group>"; };
 		0D78DD5EF3D5B31CB2599C02 /* juno-crunch.mp4 */ = {isa = PBXFileReference; path = "juno-crunch.mp4"; sourceTree = "<group>"; };
 		0DAA76AE2E6219309D1A93F2 /* remy-standing-crunch.mp4 */ = {isa = PBXFileReference; path = "remy-standing-crunch.mp4"; sourceTree = "<group>"; };
 		0E007BF655F65D9C86BDA997 /* StreakCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCard.swift; sourceTree = "<group>"; };
+		0FA7F2827CAA3CE83BE5DA13 /* remy-first-forearm-plank.m4a */ = {isa = PBXFileReference; path = "remy-first-forearm-plank.m4a"; sourceTree = "<group>"; };
 		11D03601E603E8B14CE9FEC2 /* remy-push-up.mp4 */ = {isa = PBXFileReference; path = "remy-push-up.mp4"; sourceTree = "<group>"; };
+		13A66C415344F6394F5A91D1 /* juno-tip-step-jacks.m4a */ = {isa = PBXFileReference; path = "juno-tip-step-jacks.m4a"; sourceTree = "<group>"; };
+		1467A307E8FE438452191D81 /* remy-next-high-knees.m4a */ = {isa = PBXFileReference; path = "remy-next-high-knees.m4a"; sourceTree = "<group>"; };
+		1469F7911F82E62EC03EAB05 /* juno-great-work.m4a */ = {isa = PBXFileReference; path = "juno-great-work.m4a"; sourceTree = "<group>"; };
+		15710A716D4B20D02CD4D166 /* MusicDucker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicDucker.swift; sourceTree = "<group>"; };
+		15E39AA86AB00D8EE916DD40 /* remy-next-jumping-jacks.m4a */ = {isa = PBXFileReference; path = "remy-next-jumping-jacks.m4a"; sourceTree = "<group>"; };
 		166D628DA00CD2BC119A7C48 /* WelcomeStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeStep.swift; sourceTree = "<group>"; };
+		1709E9A50DAA7C8082BF9397 /* remy-next-triceps-dip.m4a */ = {isa = PBXFileReference; path = "remy-next-triceps-dip.m4a"; sourceTree = "<group>"; };
+		188803B6E572B8F09D9F883D /* juno-rest.m4a */ = {isa = PBXFileReference; path = "juno-rest.m4a"; sourceTree = "<group>"; };
 		19592A8E4DEB9C645988EAEA /* MonthCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthCalendar.swift; sourceTree = "<group>"; };
 		196A5FD91E27438AFA1970C2 /* juno-squat.mp4 */ = {isa = PBXFileReference; path = "juno-squat.mp4"; sourceTree = "<group>"; };
 		1992FEDC1F9125FC367F6B42 /* Rally.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Rally.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A50DA1DC8DC4D3A9368685F /* remy-next-standing-crunch.m4a */ = {isa = PBXFileReference; path = "remy-next-standing-crunch.m4a"; sourceTree = "<group>"; };
+		1B6F607360D5D0313065A567 /* CoachLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachLevel.swift; sourceTree = "<group>"; };
+		1E28078B4302497236AEB798 /* juno-tip-calf-raise.m4a */ = {isa = PBXFileReference; path = "juno-tip-calf-raise.m4a"; sourceTree = "<group>"; };
 		1E755BBDC95722EE401959F1 /* WorkoutRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutRow.swift; sourceTree = "<group>"; };
 		1F71460935C8920EED33CB47 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		200418AA6E375093D041D022 /* remy-lunge.mp4 */ = {isa = PBXFileReference; path = "remy-lunge.mp4"; sourceTree = "<group>"; };
 		20AC7A435F0DFC3A59BA9E9B /* PartnerMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartnerMotion.swift; sourceTree = "<group>"; };
 		20DC4679FFE1D9CD8AC309E1 /* HeartsRuleSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartsRuleSheet.swift; sourceTree = "<group>"; };
+		233E084918D94449CDA5206F /* juno-first-step-jacks.m4a */ = {isa = PBXFileReference; path = "juno-first-step-jacks.m4a"; sourceTree = "<group>"; };
 		24C96B1FFB320B8395547F0E /* LimitationsSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitationsSettings.swift; sourceTree = "<group>"; };
 		254A996FB7A2B847A4C743D7 /* remy-triceps-dip.mp4 */ = {isa = PBXFileReference; path = "remy-triceps-dip.mp4"; sourceTree = "<group>"; };
+		26D0B115540BD9FD98F35996 /* remy-first-push-up.m4a */ = {isa = PBXFileReference; path = "remy-first-push-up.m4a"; sourceTree = "<group>"; };
 		273AAFA85143EC4498180983 /* remy-jumping-jacks.mp4 */ = {isa = PBXFileReference; path = "remy-jumping-jacks.mp4"; sourceTree = "<group>"; };
 		275B0A618DC2076A9B8BDDDF /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
 		27EA692FA18A6837246DADD8 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
+		29C58EC5A6437E3BCD360234 /* juno-first-high-knees.m4a */ = {isa = PBXFileReference; path = "juno-first-high-knees.m4a"; sourceTree = "<group>"; };
+		2B4F3277A50E7F93E22187D8 /* remy-first-crunch.m4a */ = {isa = PBXFileReference; path = "remy-first-crunch.m4a"; sourceTree = "<group>"; };
 		2C8DC2DB0CEF9F470900CF87 /* BuildingStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildingStep.swift; sourceTree = "<group>"; };
 		2D4514659C09FB699BB84C1D /* TodayCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayCard.swift; sourceTree = "<group>"; };
 		2DEA045F8A2E93F3E5C6E4DA /* Exercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exercise.swift; sourceTree = "<group>"; };
+		2EA6E9705DFB9F5F2BF82E55 /* juno-first-squat.m4a */ = {isa = PBXFileReference; path = "juno-first-squat.m4a"; sourceTree = "<group>"; };
 		30E706FCDFD057FAD727F340 /* ProgressScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressScreen.swift; sourceTree = "<group>"; };
 		32DAD0EBF5E52754A17A6E64 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		331101D93F0B65444F329167 /* remy-tip-superman.m4a */ = {isa = PBXFileReference; path = "remy-tip-superman.m4a"; sourceTree = "<group>"; };
+		3370E03B2F6BDA2BCDCCCE8E /* remy-tip-triceps-dip.m4a */ = {isa = PBXFileReference; path = "remy-tip-triceps-dip.m4a"; sourceTree = "<group>"; };
 		351CB43754D210C8F85735BC /* juno-step-up.mp4 */ = {isa = PBXFileReference; path = "juno-step-up.mp4"; sourceTree = "<group>"; };
+		3624F8CAF108E31DFD162147 /* remy-first-side-leg-raise.m4a */ = {isa = PBXFileReference; path = "remy-first-side-leg-raise.m4a"; sourceTree = "<group>"; };
+		369F1CAD27369C7DDD3EDFBD /* juno-tip-lunge.m4a */ = {isa = PBXFileReference; path = "juno-tip-lunge.m4a"; sourceTree = "<group>"; };
 		36BE5EE90A5F95FB7D047141 /* Limitation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Limitation.swift; sourceTree = "<group>"; };
 		38FA5108A819AB20B09C99C7 /* LevelStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelStep.swift; sourceTree = "<group>"; };
 		3A3C7A10399F46E9D67C3C61 /* WorkoutDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutDetailView.swift; sourceTree = "<group>"; };
+		3B5750C5058204C758FBEC80 /* juno-next-plank.m4a */ = {isa = PBXFileReference; path = "juno-next-plank.m4a"; sourceTree = "<group>"; };
+		3B9C68901113CF53B3ABD3CC /* remy-first-lunge.m4a */ = {isa = PBXFileReference; path = "remy-first-lunge.m4a"; sourceTree = "<group>"; };
 		3C14640FE1EE1DC0616811E6 /* CloseButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloseButton.swift; sourceTree = "<group>"; };
 		3E20272B1B9A7352FDDD6A68 /* MoveRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveRow.swift; sourceTree = "<group>"; };
+		3EAF76FAE0083B66D5ECB016 /* remy-next-plank.m4a */ = {isa = PBXFileReference; path = "remy-next-plank.m4a"; sourceTree = "<group>"; };
+		3F94E98DB14A9F75E05B77CC /* juno-tip-high-knees.m4a */ = {isa = PBXFileReference; path = "juno-tip-high-knees.m4a"; sourceTree = "<group>"; };
 		41BA51B3C80CF9A512E6C49A /* PlanCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanCard.swift; sourceTree = "<group>"; };
 		420CFBDCC5C478ABD505680A /* remy-calf-raise.mp4 */ = {isa = PBXFileReference; path = "remy-calf-raise.mp4"; sourceTree = "<group>"; };
 		4272BD9DFA57902EE82ED6CF /* PartnerStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartnerStep.swift; sourceTree = "<group>"; };
+		4415B932EC200094C7CADC91 /* juno-next-push-up.m4a */ = {isa = PBXFileReference; path = "juno-next-push-up.m4a"; sourceTree = "<group>"; };
 		4638C919B704E5082E7C48E9 /* OnboardingStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingStep.swift; sourceTree = "<group>"; };
+		49E19FB80604C51F0711E145 /* juno-go.m4a */ = {isa = PBXFileReference; path = "juno-go.m4a"; sourceTree = "<group>"; };
 		4AFE04CE621F3DE8D49DAB4F /* PlanRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanRow.swift; sourceTree = "<group>"; };
 		4C5EA5C3E140C2FE5999690E /* remy-march.mp4 */ = {isa = PBXFileReference; path = "remy-march.mp4"; sourceTree = "<group>"; };
 		4D8C078B29614F51DBC52F61 /* AllPlansView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllPlansView.swift; sourceTree = "<group>"; };
+		4DA1A9814355B945FCEB7385 /* juno-tip-jumping-jacks.m4a */ = {isa = PBXFileReference; path = "juno-tip-jumping-jacks.m4a"; sourceTree = "<group>"; };
+		4E5EA93799CDF55DCB0E841D /* juno-next-high-knees.m4a */ = {isa = PBXFileReference; path = "juno-next-high-knees.m4a"; sourceTree = "<group>"; };
 		4F436B0D1A87B501EDA5A7B7 /* HealthStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthStep.swift; sourceTree = "<group>"; };
+		50114B90B74D93619DCBAFD8 /* remy-tip-calf-raise.m4a */ = {isa = PBXFileReference; path = "remy-tip-calf-raise.m4a"; sourceTree = "<group>"; };
+		50DC73A854DAAD19AA6C712E /* juno-tip-plank.m4a */ = {isa = PBXFileReference; path = "juno-tip-plank.m4a"; sourceTree = "<group>"; };
+		50E16D84920A3605E2020F9E /* juno-first-triceps-dip.m4a */ = {isa = PBXFileReference; path = "juno-first-triceps-dip.m4a"; sourceTree = "<group>"; };
+		51A5920094634120FB968799 /* juno-first-push-up-rotation.m4a */ = {isa = PBXFileReference; path = "juno-first-push-up-rotation.m4a"; sourceTree = "<group>"; };
+		524289D023C9FE04EAB2ABF1 /* juno-first-push-up.m4a */ = {isa = PBXFileReference; path = "juno-first-push-up.m4a"; sourceTree = "<group>"; };
+		5295A7B258F720F2DF5BBBA4 /* juno-tip-forearm-plank.m4a */ = {isa = PBXFileReference; path = "juno-tip-forearm-plank.m4a"; sourceTree = "<group>"; };
+		531C1033456AB319EBD2C6BE /* juno-tip-glute-bridge.m4a */ = {isa = PBXFileReference; path = "juno-tip-glute-bridge.m4a"; sourceTree = "<group>"; };
 		53D64FF7AB1F1C552D05A30E /* MockPurchaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockPurchaseService.swift; sourceTree = "<group>"; };
+		5412A562A02CB8F8A85DA726 /* juno-first-calf-raise.m4a */ = {isa = PBXFileReference; path = "juno-first-calf-raise.m4a"; sourceTree = "<group>"; };
+		54F97E3BBD8B8FD5C6E75A4B /* remy-first-plank.m4a */ = {isa = PBXFileReference; path = "remy-first-plank.m4a"; sourceTree = "<group>"; };
+		58416BC7AB1D44CC735FEED8 /* juno-tip-dead-bug.m4a */ = {isa = PBXFileReference; path = "juno-tip-dead-bug.m4a"; sourceTree = "<group>"; };
 		59F0DFD27AA6AF5F832C67F7 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
 		5A6767053B25DDA4FB36CED3 /* ReminderClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderClock.swift; sourceTree = "<group>"; };
 		5A9733444BBA2BFE3307174A /* juno-step-jacks.mp4 */ = {isa = PBXFileReference; path = "juno-step-jacks.mp4"; sourceTree = "<group>"; };
 		5AA07ED41A96896317A7CBCD /* OnboardingHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingHeader.swift; sourceTree = "<group>"; };
 		5ACDBD05902BF9345385C478 /* PartnerArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartnerArt.swift; sourceTree = "<group>"; };
+		5AF79FDF56F3FEEC2CEB9BF1 /* juno-count-2.m4a */ = {isa = PBXFileReference; path = "juno-count-2.m4a"; sourceTree = "<group>"; };
+		5E2F15B776662DCD4038889C /* juno-next-squat.m4a */ = {isa = PBXFileReference; path = "juno-next-squat.m4a"; sourceTree = "<group>"; };
+		5ED1C3449085856BC04B83B8 /* juno-next-lunge.m4a */ = {isa = PBXFileReference; path = "juno-next-lunge.m4a"; sourceTree = "<group>"; };
+		602CE8715ADA126FEC1D2C3D /* juno-tip-march.m4a */ = {isa = PBXFileReference; path = "juno-tip-march.m4a"; sourceTree = "<group>"; };
+		613B0015E964608E3799FADB /* remy-tip-high-knees.m4a */ = {isa = PBXFileReference; path = "remy-tip-high-knees.m4a"; sourceTree = "<group>"; };
 		6386C60D456D4B2181CEE1A9 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
 		63B3503741B4B2433AC8B5C4 /* LimitationsStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitationsStep.swift; sourceTree = "<group>"; };
 		64F8122EEDEA10D2E62726D1 /* PlanProgressCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanProgressCard.swift; sourceTree = "<group>"; };
+		6678EA21E8161A0213052B48 /* remy-first-dead-bug.m4a */ = {isa = PBXFileReference; path = "remy-first-dead-bug.m4a"; sourceTree = "<group>"; };
+		670CD37D861382D136B265AA /* remy-first-calf-raise.m4a */ = {isa = PBXFileReference; path = "remy-first-calf-raise.m4a"; sourceTree = "<group>"; };
 		684CF22A37B296A62A7FCE47 /* FitnessLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitnessLevel.swift; sourceTree = "<group>"; };
 		6910786BAF410E2FF0A17E30 /* ReminderTimeStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderTimeStep.swift; sourceTree = "<group>"; };
 		69FF2653CD9849779455145F /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
 		6BC08449BD63EB68717D0A0F /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		6BDD59F02BD442F75EB146CC /* remy-tap-start.m4a */ = {isa = PBXFileReference; path = "remy-tap-start.m4a"; sourceTree = "<group>"; };
 		6BFD79C54FDA91FA3FE5E900 /* remy-step-up.mp4 */ = {isa = PBXFileReference; path = "remy-step-up.mp4"; sourceTree = "<group>"; };
 		6C0DC110F461A12B03597BFD /* Notice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notice.swift; sourceTree = "<group>"; };
 		6CDEEB080FB21EF9A87F0079 /* PlayerScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerScreen.swift; sourceTree = "<group>"; };
+		6D3B8F5BFC08DCF28D039CD5 /* remy-round-2.m4a */ = {isa = PBXFileReference; path = "remy-round-2.m4a"; sourceTree = "<group>"; };
 		6E56E7B3E5C80C1CB0AB3ACE /* Rally.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Rally.entitlements; sourceTree = "<group>"; };
 		6F7A4F24EF1F519310E46861 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		6FC7B2B8641BA21CEEA8811D /* SecondaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondaryButton.swift; sourceTree = "<group>"; };
 		704E8E27ACC6E84B05A338A8 /* juno-march.mp4 */ = {isa = PBXFileReference; path = "juno-march.mp4"; sourceTree = "<group>"; };
+		70FFD9297EE22749F1120851 /* juno-first-glute-bridge.m4a */ = {isa = PBXFileReference; path = "juno-first-glute-bridge.m4a"; sourceTree = "<group>"; };
+		71E6E85D240C1B49A441BE92 /* remy-count-2.m4a */ = {isa = PBXFileReference; path = "remy-count-2.m4a"; sourceTree = "<group>"; };
 		725EAFDFA8BB72F6EBA1EC3B /* remy-push-up-rotation.mp4 */ = {isa = PBXFileReference; path = "remy-push-up-rotation.mp4"; sourceTree = "<group>"; };
+		726624FF54EAA675D173BC38 /* juno-next-bird-dog.m4a */ = {isa = PBXFileReference; path = "juno-next-bird-dog.m4a"; sourceTree = "<group>"; };
+		726EDF296D3792DF618F0FF9 /* remy-next-side-leg-raise.m4a */ = {isa = PBXFileReference; path = "remy-next-side-leg-raise.m4a"; sourceTree = "<group>"; };
+		7271068BAEDBBED84B74E92D /* juno-first-side-leg-raise.m4a */ = {isa = PBXFileReference; path = "juno-first-side-leg-raise.m4a"; sourceTree = "<group>"; };
+		73AC6EC1D032D715F2527E48 /* juno-tip-superman.m4a */ = {isa = PBXFileReference; path = "juno-tip-superman.m4a"; sourceTree = "<group>"; };
 		756119F4E4CD3E9A01A8AFBC /* DashboardPaywall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardPaywall.swift; sourceTree = "<group>"; };
+		7794ECC959AB9B482012F062 /* juno-next-side-plank.m4a */ = {isa = PBXFileReference; path = "juno-next-side-plank.m4a"; sourceTree = "<group>"; };
 		77A7BAB0DF72BCE017291985 /* Workout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workout.swift; sourceTree = "<group>"; };
+		7A661E2776D2556D53FE6FA9 /* juno-tip-push-up-rotation.m4a */ = {isa = PBXFileReference; path = "juno-tip-push-up-rotation.m4a"; sourceTree = "<group>"; };
+		7A86F6958CE2C25804B09927 /* juno-first-bird-dog.m4a */ = {isa = PBXFileReference; path = "juno-first-bird-dog.m4a"; sourceTree = "<group>"; };
 		7B4A9019F92E1F4A34E84FDD /* WorkoutPhase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPhase.swift; sourceTree = "<group>"; };
+		7C4ACAF8984B60BD32732F7E /* juno-first-wall-sit.m4a */ = {isa = PBXFileReference; path = "juno-first-wall-sit.m4a"; sourceTree = "<group>"; };
+		7D84A8987EB7A531BDA165AF /* juno-next-forearm-plank.m4a */ = {isa = PBXFileReference; path = "juno-next-forearm-plank.m4a"; sourceTree = "<group>"; };
 		7DDC40F9986D66A702CAE605 /* Streak.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Streak.swift; sourceTree = "<group>"; };
 		804AAC0E0F4BE0D7B9E1B727 /* remy-high-knees.mp4 */ = {isa = PBXFileReference; path = "remy-high-knees.mp4"; sourceTree = "<group>"; };
+		809DB0916FDBAE213CB941FC /* remy-tip-dead-bug.m4a */ = {isa = PBXFileReference; path = "remy-tip-dead-bug.m4a"; sourceTree = "<group>"; };
 		80DA2C29AC65098A1B75568F /* Confetti.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Confetti.swift; sourceTree = "<group>"; };
+		81942B73D752426E7A0E5AA2 /* juno-tip-step-up.m4a */ = {isa = PBXFileReference; path = "juno-tip-step-up.m4a"; sourceTree = "<group>"; };
+		81D6E838524DB4A07E60E168 /* juno-next-step-jacks.m4a */ = {isa = PBXFileReference; path = "juno-next-step-jacks.m4a"; sourceTree = "<group>"; };
+		83AE6715A47E0DA9E8A3C007 /* juno-hello.m4a */ = {isa = PBXFileReference; path = "juno-hello.m4a"; sourceTree = "<group>"; };
+		84EB698A3759F898E3B88DAE /* remy-tip-push-up.m4a */ = {isa = PBXFileReference; path = "remy-tip-push-up.m4a"; sourceTree = "<group>"; };
+		84F9E2A22928266FE7DC7A28 /* VoiceSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceSheet.swift; sourceTree = "<group>"; };
 		8530E713356F9F08918460DC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		86502B0A979495392DCC4552 /* juno-next-wall-sit.m4a */ = {isa = PBXFileReference; path = "juno-next-wall-sit.m4a"; sourceTree = "<group>"; };
 		878A1101F54E4546999DF64E /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
 		87C2B4D062DA6C0A72D00BC8 /* WeekdayChips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekdayChips.swift; sourceTree = "<group>"; };
+		893157150C2D0C192B217916 /* remy-hello.m4a */ = {isa = PBXFileReference; path = "remy-hello.m4a"; sourceTree = "<group>"; };
+		8A95672C082F37281F6BF99F /* juno-first-superman.m4a */ = {isa = PBXFileReference; path = "juno-first-superman.m4a"; sourceTree = "<group>"; };
 		8ACF59C1041F87F425B0F8FD /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
+		8ADEB0E2A3A96CB299D4AE02 /* juno-first-march.m4a */ = {isa = PBXFileReference; path = "juno-first-march.m4a"; sourceTree = "<group>"; };
+		8E8EC82AF23A191C76E0BD01 /* remy-go.m4a */ = {isa = PBXFileReference; path = "remy-go.m4a"; sourceTree = "<group>"; };
+		8E9C53352840EBAF8098C64B /* juno-first-side-plank.m4a */ = {isa = PBXFileReference; path = "juno-first-side-plank.m4a"; sourceTree = "<group>"; };
 		916DCE5360EFDB3D8727B22C /* NotificationPermission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPermission.swift; sourceTree = "<group>"; };
+		91B240495FD85C3EEC958E39 /* remy-next-push-up-rotation.m4a */ = {isa = PBXFileReference; path = "remy-next-push-up-rotation.m4a"; sourceTree = "<group>"; };
 		92397AAB17FC848317E3BD0A /* HealthWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthWriter.swift; sourceTree = "<group>"; };
 		92D9194AF713746D77B8F9C8 /* remy-crunch.mp4 */ = {isa = PBXFileReference; path = "remy-crunch.mp4"; sourceTree = "<group>"; };
+		938C27CCFD8AB0E084B42EF1 /* remy-first-glute-bridge.m4a */ = {isa = PBXFileReference; path = "remy-first-glute-bridge.m4a"; sourceTree = "<group>"; };
 		93DA9357232A8ECC4A3DF73C /* EmptyProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyProgress.swift; sourceTree = "<group>"; };
+		949367B62BA2A4407BB82430 /* juno-tip-side-leg-raise.m4a */ = {isa = PBXFileReference; path = "juno-tip-side-leg-raise.m4a"; sourceTree = "<group>"; };
 		954E89CE430E1A40157106B9 /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
+		98D2B1D790272EE347A2287C /* remy-first-push-up-rotation.m4a */ = {isa = PBXFileReference; path = "remy-first-push-up-rotation.m4a"; sourceTree = "<group>"; };
+		993302A5815FFC0CB02C3394 /* juno-next-superman.m4a */ = {isa = PBXFileReference; path = "juno-next-superman.m4a"; sourceTree = "<group>"; };
+		9A836AEB4E88D39BA6395135 /* juno-count-1.m4a */ = {isa = PBXFileReference; path = "juno-count-1.m4a"; sourceTree = "<group>"; };
 		9B50A75A04E3BFE8A8475A37 /* PurchaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseService.swift; sourceTree = "<group>"; };
+		9B7BA68E0F7E94B86FD5804A /* juno-round-1.m4a */ = {isa = PBXFileReference; path = "juno-round-1.m4a"; sourceTree = "<group>"; };
+		9D1FBB5058184527F0788592 /* remy-next-forearm-plank.m4a */ = {isa = PBXFileReference; path = "remy-next-forearm-plank.m4a"; sourceTree = "<group>"; };
+		9EFCE692DD07D54DE6F1197D /* remy-first-march.m4a */ = {isa = PBXFileReference; path = "remy-first-march.m4a"; sourceTree = "<group>"; };
+		9F168202BA66505F8E3BADAE /* juno-tip-wall-sit.m4a */ = {isa = PBXFileReference; path = "juno-tip-wall-sit.m4a"; sourceTree = "<group>"; };
 		9F850A80011DA6127176D364 /* WorkoutPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPlan.swift; sourceTree = "<group>"; };
 		9FD6EB7382BA0A0DBF76924A /* SessionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRow.swift; sourceTree = "<group>"; };
+		A078BA74D66FC69A123E39A2 /* juno-next-march.m4a */ = {isa = PBXFileReference; path = "juno-next-march.m4a"; sourceTree = "<group>"; };
+		A21E8B192C76655B00BC7AA3 /* juno-first-standing-crunch.m4a */ = {isa = PBXFileReference; path = "juno-first-standing-crunch.m4a"; sourceTree = "<group>"; };
+		A2A7A462A4CE28D7FC687E15 /* remy-next-push-up.m4a */ = {isa = PBXFileReference; path = "remy-next-push-up.m4a"; sourceTree = "<group>"; };
 		A2C2AD51960B119D63CA76C6 /* remy-step-jacks.mp4 */ = {isa = PBXFileReference; path = "remy-step-jacks.mp4"; sourceTree = "<group>"; };
+		A3C53D5FAA596B576AF5DD69 /* remy-next-wall-sit.m4a */ = {isa = PBXFileReference; path = "remy-next-wall-sit.m4a"; sourceTree = "<group>"; };
+		A3E52ED61B67865A6FB29930 /* remy-tip-step-up.m4a */ = {isa = PBXFileReference; path = "remy-tip-step-up.m4a"; sourceTree = "<group>"; };
 		A4235DCF84BEEA11FA787E31 /* RevenueCatPurchaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevenueCatPurchaseService.swift; sourceTree = "<group>"; };
+		A4D7EE7416CE1A0E0504A595 /* juno-count-3.m4a */ = {isa = PBXFileReference; path = "juno-count-3.m4a"; sourceTree = "<group>"; };
 		A507ABEC659920E40C77717B /* StepScroll.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepScroll.swift; sourceTree = "<group>"; };
+		A5220B676C3DD6877E9BD987 /* juno-next-triceps-dip.m4a */ = {isa = PBXFileReference; path = "juno-next-triceps-dip.m4a"; sourceTree = "<group>"; };
+		A5B675037FE129FD2D13D103 /* remy-tip-bird-dog.m4a */ = {isa = PBXFileReference; path = "remy-tip-bird-dog.m4a"; sourceTree = "<group>"; };
+		A5EE9D3FB6F907475243822C /* remy-next-crunch.m4a */ = {isa = PBXFileReference; path = "remy-next-crunch.m4a"; sourceTree = "<group>"; };
+		A737EFB11CAC5D466512BF87 /* remy-tip-march.m4a */ = {isa = PBXFileReference; path = "remy-tip-march.m4a"; sourceTree = "<group>"; };
+		A831D07A05C66D25466E5DEB /* remy-tip-jumping-jacks.m4a */ = {isa = PBXFileReference; path = "remy-tip-jumping-jacks.m4a"; sourceTree = "<group>"; };
 		A84D6229400098B08CC7BBB6 /* Appearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Appearance.swift; sourceTree = "<group>"; };
+		A9428991E186328A95BA30B0 /* remy-next-lunge.m4a */ = {isa = PBXFileReference; path = "remy-next-lunge.m4a"; sourceTree = "<group>"; };
+		AABBF8EF54A7F3FFEC26FF04 /* remy-tip-wall-sit.m4a */ = {isa = PBXFileReference; path = "remy-tip-wall-sit.m4a"; sourceTree = "<group>"; };
+		AC9F02B1F30ED8C63B3C2505 /* remy-next-calf-raise.m4a */ = {isa = PBXFileReference; path = "remy-next-calf-raise.m4a"; sourceTree = "<group>"; };
+		AD7BE8FA61469773209570B0 /* remy-next-bird-dog.m4a */ = {isa = PBXFileReference; path = "remy-next-bird-dog.m4a"; sourceTree = "<group>"; };
+		ADEE2C0EDDF68AD8C179ADC2 /* juno-first-crunch.m4a */ = {isa = PBXFileReference; path = "juno-first-crunch.m4a"; sourceTree = "<group>"; };
+		AEDC951C813BA91616E26E03 /* remy-next-dead-bug.m4a */ = {isa = PBXFileReference; path = "remy-next-dead-bug.m4a"; sourceTree = "<group>"; };
+		B02B089D7F5B12212AC845F7 /* remy-first-jumping-jacks.m4a */ = {isa = PBXFileReference; path = "remy-first-jumping-jacks.m4a"; sourceTree = "<group>"; };
 		B0ACB0B9CC428434313FC649 /* ProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBar.swift; sourceTree = "<group>"; };
 		B11A8D17B67D300C7187F2A5 /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
+		B270F7DC53164771C336BAF2 /* remy-tip-step-jacks.m4a */ = {isa = PBXFileReference; path = "remy-tip-step-jacks.m4a"; sourceTree = "<group>"; };
+		B274C3FE585D3F2FAD59A79F /* CoachLine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachLine.swift; sourceTree = "<group>"; };
 		B2E4E223ADEBBC904E037ED5 /* NotificationsStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsStep.swift; sourceTree = "<group>"; };
+		B31FA66D4E06D5F63C801B82 /* juno-tip-standing-crunch.m4a */ = {isa = PBXFileReference; path = "juno-tip-standing-crunch.m4a"; sourceTree = "<group>"; };
 		B3B7209EFBEEAFF1EB1B727C /* juno-triceps-dip.mp4 */ = {isa = PBXFileReference; path = "juno-triceps-dip.mp4"; sourceTree = "<group>"; };
+		B3E0C2A7963A2634968C4738 /* remy-next-step-jacks.m4a */ = {isa = PBXFileReference; path = "remy-next-step-jacks.m4a"; sourceTree = "<group>"; };
+		B4603610292DFC3FCF2ED05C /* remy-first-side-plank.m4a */ = {isa = PBXFileReference; path = "remy-first-side-plank.m4a"; sourceTree = "<group>"; };
 		B497490F03D0FD7CA49359EB /* Totals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Totals.swift; sourceTree = "<group>"; };
 		B56B3E025CF8311865C07E59 /* RallyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RallyApp.swift; sourceTree = "<group>"; };
+		B6A37586151D0E54BF516955 /* remy-first-standing-crunch.m4a */ = {isa = PBXFileReference; path = "remy-first-standing-crunch.m4a"; sourceTree = "<group>"; };
+		B70675724E8E701194290F6B /* juno-first-jumping-jacks.m4a */ = {isa = PBXFileReference; path = "juno-first-jumping-jacks.m4a"; sourceTree = "<group>"; };
 		B70D444BAFFBA766FA774D5F /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		B932823584C65E51917143EC /* juno-calf-raise.mp4 */ = {isa = PBXFileReference; path = "juno-calf-raise.mp4"; sourceTree = "<group>"; };
+		BAE471071CE4A804730E2CF4 /* juno-tip-crunch.m4a */ = {isa = PBXFileReference; path = "juno-tip-crunch.m4a"; sourceTree = "<group>"; };
 		BAF0AE6B1D7DD37D237EF8CE /* ReadyStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadyStep.swift; sourceTree = "<group>"; };
+		BB17C05C89C4D06712341086 /* remy-tip-push-up-rotation.m4a */ = {isa = PBXFileReference; path = "remy-tip-push-up-rotation.m4a"; sourceTree = "<group>"; };
 		BBCD52DD42A8F64B56A6836E /* Trainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trainer.swift; sourceTree = "<group>"; };
+		BC808C9482C42B9015AC4265 /* remy-tip-standing-crunch.m4a */ = {isa = PBXFileReference; path = "remy-tip-standing-crunch.m4a"; sourceTree = "<group>"; };
 		BD488FD944718C6454C329E3 /* HeartsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartsView.swift; sourceTree = "<group>"; };
 		BD7D0BE31D733862720F0BA2 /* WorkoutTiming.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTiming.swift; sourceTree = "<group>"; };
+		BFEAEB13C26DCC2E0AC2B363 /* juno-tip-squat.m4a */ = {isa = PBXFileReference; path = "juno-tip-squat.m4a"; sourceTree = "<group>"; };
 		C1A737701077457C39AD326B /* juno-standing-crunch.mp4 */ = {isa = PBXFileReference; path = "juno-standing-crunch.mp4"; sourceTree = "<group>"; };
+		C276FD0416F262D5056F6EE1 /* remy-first-step-jacks.m4a */ = {isa = PBXFileReference; path = "remy-first-step-jacks.m4a"; sourceTree = "<group>"; };
 		C28C16498F6B4AA6B4F41BCA /* juno-lunge.mp4 */ = {isa = PBXFileReference; path = "juno-lunge.mp4"; sourceTree = "<group>"; };
+		C29A2097C9EA0F4E078F5556 /* remy-tip-crunch.m4a */ = {isa = PBXFileReference; path = "remy-tip-crunch.m4a"; sourceTree = "<group>"; };
+		C2D0DB0155FA20DC2B7A2A3A /* remy-tip-plank.m4a */ = {isa = PBXFileReference; path = "remy-tip-plank.m4a"; sourceTree = "<group>"; };
 		C503054CC431B157524454FC /* FinishView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinishView.swift; sourceTree = "<group>"; };
 		C518C05CFC9E605865B3DA0D /* PurchaseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseStore.swift; sourceTree = "<group>"; };
 		C535EC56CFA640FB0D6118C3 /* GoalStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalStep.swift; sourceTree = "<group>"; };
 		C6AF78363A4E59F29A8DBEC0 /* juno-push-up.mp4 */ = {isa = PBXFileReference; path = "juno-push-up.mp4"; sourceTree = "<group>"; };
+		C74242C3BDF4741E1200B68A /* remy-first-bird-dog.m4a */ = {isa = PBXFileReference; path = "remy-first-bird-dog.m4a"; sourceTree = "<group>"; };
 		C8740C7A4B44D89B82C6E564 /* juno-dead-bug.mp4 */ = {isa = PBXFileReference; path = "juno-dead-bug.mp4"; sourceTree = "<group>"; };
+		C8E2F55680D6D457C6155B81 /* juno-first-plank.m4a */ = {isa = PBXFileReference; path = "juno-first-plank.m4a"; sourceTree = "<group>"; };
 		CA4E5C05E463E04635AE4E29 /* juno-side-leg-raise.mp4 */ = {isa = PBXFileReference; path = "juno-side-leg-raise.mp4"; sourceTree = "<group>"; };
+		CA66D8015F30163444724BE9 /* juno-next-dead-bug.m4a */ = {isa = PBXFileReference; path = "juno-next-dead-bug.m4a"; sourceTree = "<group>"; };
 		CAF36D1EE2595D31C7F5042B /* UpsellCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpsellCard.swift; sourceTree = "<group>"; };
+		CC280720F169506F53C73D31 /* juno-next-jumping-jacks.m4a */ = {isa = PBXFileReference; path = "juno-next-jumping-jacks.m4a"; sourceTree = "<group>"; };
+		CC710DB2B426CE5295BC984A /* remy-great-work.m4a */ = {isa = PBXFileReference; path = "remy-great-work.m4a"; sourceTree = "<group>"; };
 		CC9B20CEDB443AE8810E3139 /* remy-dead-bug.mp4 */ = {isa = PBXFileReference; path = "remy-dead-bug.mp4"; sourceTree = "<group>"; };
+		CD45990D61791073383B67A1 /* remy-first-triceps-dip.m4a */ = {isa = PBXFileReference; path = "remy-first-triceps-dip.m4a"; sourceTree = "<group>"; };
+		CE97F0B768D1F8A552F4E380 /* remy-first-step-up.m4a */ = {isa = PBXFileReference; path = "remy-first-step-up.m4a"; sourceTree = "<group>"; };
 		CEDDC499E813575FD004A645 /* remy-bird-dog.mp4 */ = {isa = PBXFileReference; path = "remy-bird-dog.mp4"; sourceTree = "<group>"; };
+		CEEE6F1CDA59D0BA5395C24A /* juno-first-forearm-plank.m4a */ = {isa = PBXFileReference; path = "juno-first-forearm-plank.m4a"; sourceTree = "<group>"; };
+		CF017DEC59C317542BF268BB /* juno-next-standing-crunch.m4a */ = {isa = PBXFileReference; path = "juno-next-standing-crunch.m4a"; sourceTree = "<group>"; };
 		D2106280D24CF88662A7D0D1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D46E24CD7DF77111FD70549B /* remy-tip-forearm-plank.m4a */ = {isa = PBXFileReference; path = "remy-tip-forearm-plank.m4a"; sourceTree = "<group>"; };
+		D482FC051DFBAB6BCAE33931 /* juno-tip-push-up.m4a */ = {isa = PBXFileReference; path = "juno-tip-push-up.m4a"; sourceTree = "<group>"; };
+		D4AC107D53AC35888E44A7DF /* juno-tap-start.m4a */ = {isa = PBXFileReference; path = "juno-tap-start.m4a"; sourceTree = "<group>"; };
+		D507383F2BF4785CA68A7B38 /* remy-tip-lunge.m4a */ = {isa = PBXFileReference; path = "remy-tip-lunge.m4a"; sourceTree = "<group>"; };
+		D50F0CDBABC86745BE763ACB /* remy-tip-side-plank.m4a */ = {isa = PBXFileReference; path = "remy-tip-side-plank.m4a"; sourceTree = "<group>"; };
 		D664FD6871A279BA1E5FDC54 /* Goal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Goal.swift; sourceTree = "<group>"; };
+		D6BA7801AA98821C839B2DDB /* juno-next-side-leg-raise.m4a */ = {isa = PBXFileReference; path = "juno-next-side-leg-raise.m4a"; sourceTree = "<group>"; };
+		D6DC51D2928516CEF825D46F /* remy-first-wall-sit.m4a */ = {isa = PBXFileReference; path = "remy-first-wall-sit.m4a"; sourceTree = "<group>"; };
+		D86C6368D1DD91C33EE91A0A /* juno-switch-sides.m4a */ = {isa = PBXFileReference; path = "juno-switch-sides.m4a"; sourceTree = "<group>"; };
 		D91F0ABAF904B8575D1B2139 /* PaywallConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallConfig.swift; sourceTree = "<group>"; };
+		D9324E4DB8DB5DCA022DABA1 /* remy-count-1.m4a */ = {isa = PBXFileReference; path = "remy-count-1.m4a"; sourceTree = "<group>"; };
+		D9824D333096F02D99072E4C /* remy-tip-side-leg-raise.m4a */ = {isa = PBXFileReference; path = "remy-tip-side-leg-raise.m4a"; sourceTree = "<group>"; };
 		D9A604558DE2B80DE733CD73 /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
+		D9C14A21CC9EB23A6DBA0B93 /* juno-next-calf-raise.m4a */ = {isa = PBXFileReference; path = "juno-next-calf-raise.m4a"; sourceTree = "<group>"; };
+		DD77AD200972FD86C459F0AF /* remy-complete.m4a */ = {isa = PBXFileReference; path = "remy-complete.m4a"; sourceTree = "<group>"; };
+		DFE63F76435131AC0EBDCF14 /* juno-first-lunge.m4a */ = {isa = PBXFileReference; path = "juno-first-lunge.m4a"; sourceTree = "<group>"; };
 		E0A6E0ED4FF82BB442B0CD86 /* ArtHeight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtHeight.swift; sourceTree = "<group>"; };
 		E337A505A04BB3604A83454F /* remy-side-leg-raise.mp4 */ = {isa = PBXFileReference; path = "remy-side-leg-raise.mp4"; sourceTree = "<group>"; };
 		E36393A39B841F6BDB0DDA3C /* TrialToggle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrialToggle.swift; sourceTree = "<group>"; };
+		E3FD2FA1B625BAD095CBA04C /* remy-next-glute-bridge.m4a */ = {isa = PBXFileReference; path = "remy-next-glute-bridge.m4a"; sourceTree = "<group>"; };
+		E4568B98DF7FAE09BB878062 /* juno-next-crunch.m4a */ = {isa = PBXFileReference; path = "juno-next-crunch.m4a"; sourceTree = "<group>"; };
+		E4E73401F0A699D80BF38786 /* juno-tip-triceps-dip.m4a */ = {isa = PBXFileReference; path = "juno-tip-triceps-dip.m4a"; sourceTree = "<group>"; };
 		E570CCBC5C372C3A4F87AFFD /* juno-jumping-jacks.mp4 */ = {isa = PBXFileReference; path = "juno-jumping-jacks.mp4"; sourceTree = "<group>"; };
 		E6CA1ED0D29708122E3E7827 /* NameStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NameStep.swift; sourceTree = "<group>"; };
+		E7537FEE9EEDF0F4944E15C2 /* juno-first-dead-bug.m4a */ = {isa = PBXFileReference; path = "juno-first-dead-bug.m4a"; sourceTree = "<group>"; };
 		E9B28ACB6918072A0253322E /* remy-squat.mp4 */ = {isa = PBXFileReference; path = "remy-squat.mp4"; sourceTree = "<group>"; };
+		EABE7C46329CC85A28CC24DD /* remy-next-side-plank.m4a */ = {isa = PBXFileReference; path = "remy-next-side-plank.m4a"; sourceTree = "<group>"; };
+		EB475EA8257F8F4F6848C837 /* remy-count-3.m4a */ = {isa = PBXFileReference; path = "remy-count-3.m4a"; sourceTree = "<group>"; };
+		EBDF297F38D085988A6AD90A /* remy-round-1.m4a */ = {isa = PBXFileReference; path = "remy-round-1.m4a"; sourceTree = "<group>"; };
 		EC16656687BF79461A811ECD /* DaysStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaysStep.swift; sourceTree = "<group>"; };
+		EC71044EABBC835AC7171DDF /* remy-rest.m4a */ = {isa = PBXFileReference; path = "remy-rest.m4a"; sourceTree = "<group>"; };
 		EDECDB30357CD7DDB9C30F9D /* remy-glute-bridge.mp4 */ = {isa = PBXFileReference; path = "remy-glute-bridge.mp4"; sourceTree = "<group>"; };
 		EED330613BAE6EE9E1C36DC4 /* Partner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Partner.swift; sourceTree = "<group>"; };
+		EFE65128C67A63A4A1B20536 /* juno-next-push-up-rotation.m4a */ = {isa = PBXFileReference; path = "juno-next-push-up-rotation.m4a"; sourceTree = "<group>"; };
 		F062A8FF01C0E64689C6FD21 /* Grouped.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Grouped.swift; sourceTree = "<group>"; };
+		F10A9BC79582C18BD49806F9 /* juno-tip-bird-dog.m4a */ = {isa = PBXFileReference; path = "juno-tip-bird-dog.m4a"; sourceTree = "<group>"; };
 		F128B3EFE3E26F0DEBB30A74 /* juno-push-up-rotation.mp4 */ = {isa = PBXFileReference; path = "juno-push-up-rotation.mp4"; sourceTree = "<group>"; };
 		F22746A2A083A7F9AF46B8C1 /* ArcHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArcHeader.swift; sourceTree = "<group>"; };
+		F2A2666F304B750E6F17696C /* remy-first-superman.m4a */ = {isa = PBXFileReference; path = "remy-first-superman.m4a"; sourceTree = "<group>"; };
 		F31E766F1D651DEA58691D2E /* juno-high-knees.mp4 */ = {isa = PBXFileReference; path = "juno-high-knees.mp4"; sourceTree = "<group>"; };
+		F3261F1039CAF7E1C1A1EAD9 /* remy-next-march.m4a */ = {isa = PBXFileReference; path = "remy-next-march.m4a"; sourceTree = "<group>"; };
+		F363C2EF23A332CF5E333CB8 /* remy-first-squat.m4a */ = {isa = PBXFileReference; path = "remy-first-squat.m4a"; sourceTree = "<group>"; };
+		F440DAED67C8060BAB745C7E /* remy-first-high-knees.m4a */ = {isa = PBXFileReference; path = "remy-first-high-knees.m4a"; sourceTree = "<group>"; };
+		F8217D026C818ADF7F0E1286 /* remy-tip-squat.m4a */ = {isa = PBXFileReference; path = "remy-tip-squat.m4a"; sourceTree = "<group>"; };
+		F848E7A2A7D7F28047B0A539 /* juno-next-glute-bridge.m4a */ = {isa = PBXFileReference; path = "juno-next-glute-bridge.m4a"; sourceTree = "<group>"; };
 		F94CBF3C3AAA98BA6975B57D /* PlansUnavailable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansUnavailable.swift; sourceTree = "<group>"; };
 		FA3A0C25A2CD731EA1EB1892 /* WorkoutLaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLaunch.swift; sourceTree = "<group>"; };
 		FB396D820991A475A410E4FB /* Move.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Move.swift; sourceTree = "<group>"; };
+		FB66C2E4A9554B7C12058265 /* remy-next-superman.m4a */ = {isa = PBXFileReference; path = "remy-next-superman.m4a"; sourceTree = "<group>"; };
 		FBA4511FAE19C7267262C8AC /* juno-glute-bridge.mp4 */ = {isa = PBXFileReference; path = "juno-glute-bridge.mp4"; sourceTree = "<group>"; };
 		FE5DCCA543AF20372700B3DF /* Coach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coach.swift; sourceTree = "<group>"; };
 		FE97E22640513C58BD67C61E /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		FF56B1E4055825975952D623 /* juno-next-step-up.m4a */ = {isa = PBXFileReference; path = "juno-next-step-up.m4a"; sourceTree = "<group>"; };
 		FF62403604C7BBA5A4BC1881 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -336,6 +656,7 @@
 				FF62403604C7BBA5A4BC1881 /* Info.plist */,
 				6E56E7B3E5C80C1CB0AB3ACE /* Rally.entitlements */,
 				94AD5AD1E018034B62B4405F /* Motion */,
+				DE318C62E471AEC1EAC1475C /* Voice */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -378,7 +699,9 @@
 			isa = PBXGroup;
 			children = (
 				FE5DCCA543AF20372700B3DF /* Coach.swift */,
+				B274C3FE585D3F2FAD59A79F /* CoachLine.swift */,
 				92397AAB17FC848317E3BD0A /* HealthWriter.swift */,
+				15710A716D4B20D02CD4D166 /* MusicDucker.swift */,
 				916DCE5360EFDB3D8727B22C /* NotificationPermission.swift */,
 				69FF2653CD9849779455145F /* Reminders.swift */,
 			);
@@ -493,6 +816,7 @@
 				5ACDBD05902BF9345385C478 /* PartnerArt.swift */,
 				20AC7A435F0DFC3A59BA9E9B /* PartnerMotion.swift */,
 				B0ACB0B9CC428434313FC649 /* ProgressBar.swift */,
+				84F9E2A22928266FE7DC7A28 /* VoiceSheet.swift */,
 				87C2B4D062DA6C0A72D00BC8 /* WeekdayChips.swift */,
 			);
 			path = Components;
@@ -540,6 +864,7 @@
 			children = (
 				A84D6229400098B08CC7BBB6 /* Appearance.swift */,
 				32DAD0EBF5E52754A17A6E64 /* AppModel.swift */,
+				1B6F607360D5D0313065A567 /* CoachLevel.swift */,
 				684CF22A37B296A62A7FCE47 /* FitnessLevel.swift */,
 				D664FD6871A279BA1E5FDC54 /* Goal.swift */,
 				36BE5EE90A5F95FB7D047141 /* Limitation.swift */,
@@ -559,6 +884,169 @@
 				CAF36D1EE2595D31C7F5042B /* UpsellCard.swift */,
 			);
 			path = Today;
+			sourceTree = "<group>";
+		};
+		DE318C62E471AEC1EAC1475C /* Voice */ = {
+			isa = PBXGroup;
+			children = (
+				03756313F2281DF921E3949B /* juno-complete.m4a */,
+				9A836AEB4E88D39BA6395135 /* juno-count-1.m4a */,
+				5AF79FDF56F3FEEC2CEB9BF1 /* juno-count-2.m4a */,
+				A4D7EE7416CE1A0E0504A595 /* juno-count-3.m4a */,
+				7A86F6958CE2C25804B09927 /* juno-first-bird-dog.m4a */,
+				5412A562A02CB8F8A85DA726 /* juno-first-calf-raise.m4a */,
+				ADEE2C0EDDF68AD8C179ADC2 /* juno-first-crunch.m4a */,
+				E7537FEE9EEDF0F4944E15C2 /* juno-first-dead-bug.m4a */,
+				CEEE6F1CDA59D0BA5395C24A /* juno-first-forearm-plank.m4a */,
+				70FFD9297EE22749F1120851 /* juno-first-glute-bridge.m4a */,
+				29C58EC5A6437E3BCD360234 /* juno-first-high-knees.m4a */,
+				B70675724E8E701194290F6B /* juno-first-jumping-jacks.m4a */,
+				DFE63F76435131AC0EBDCF14 /* juno-first-lunge.m4a */,
+				8ADEB0E2A3A96CB299D4AE02 /* juno-first-march.m4a */,
+				C8E2F55680D6D457C6155B81 /* juno-first-plank.m4a */,
+				51A5920094634120FB968799 /* juno-first-push-up-rotation.m4a */,
+				524289D023C9FE04EAB2ABF1 /* juno-first-push-up.m4a */,
+				7271068BAEDBBED84B74E92D /* juno-first-side-leg-raise.m4a */,
+				8E9C53352840EBAF8098C64B /* juno-first-side-plank.m4a */,
+				2EA6E9705DFB9F5F2BF82E55 /* juno-first-squat.m4a */,
+				A21E8B192C76655B00BC7AA3 /* juno-first-standing-crunch.m4a */,
+				233E084918D94449CDA5206F /* juno-first-step-jacks.m4a */,
+				040221B57B2AADF6DE077855 /* juno-first-step-up.m4a */,
+				8A95672C082F37281F6BF99F /* juno-first-superman.m4a */,
+				50E16D84920A3605E2020F9E /* juno-first-triceps-dip.m4a */,
+				7C4ACAF8984B60BD32732F7E /* juno-first-wall-sit.m4a */,
+				49E19FB80604C51F0711E145 /* juno-go.m4a */,
+				1469F7911F82E62EC03EAB05 /* juno-great-work.m4a */,
+				83AE6715A47E0DA9E8A3C007 /* juno-hello.m4a */,
+				726624FF54EAA675D173BC38 /* juno-next-bird-dog.m4a */,
+				D9C14A21CC9EB23A6DBA0B93 /* juno-next-calf-raise.m4a */,
+				E4568B98DF7FAE09BB878062 /* juno-next-crunch.m4a */,
+				CA66D8015F30163444724BE9 /* juno-next-dead-bug.m4a */,
+				7D84A8987EB7A531BDA165AF /* juno-next-forearm-plank.m4a */,
+				F848E7A2A7D7F28047B0A539 /* juno-next-glute-bridge.m4a */,
+				4E5EA93799CDF55DCB0E841D /* juno-next-high-knees.m4a */,
+				CC280720F169506F53C73D31 /* juno-next-jumping-jacks.m4a */,
+				5ED1C3449085856BC04B83B8 /* juno-next-lunge.m4a */,
+				A078BA74D66FC69A123E39A2 /* juno-next-march.m4a */,
+				3B5750C5058204C758FBEC80 /* juno-next-plank.m4a */,
+				EFE65128C67A63A4A1B20536 /* juno-next-push-up-rotation.m4a */,
+				4415B932EC200094C7CADC91 /* juno-next-push-up.m4a */,
+				D6BA7801AA98821C839B2DDB /* juno-next-side-leg-raise.m4a */,
+				7794ECC959AB9B482012F062 /* juno-next-side-plank.m4a */,
+				5E2F15B776662DCD4038889C /* juno-next-squat.m4a */,
+				CF017DEC59C317542BF268BB /* juno-next-standing-crunch.m4a */,
+				81D6E838524DB4A07E60E168 /* juno-next-step-jacks.m4a */,
+				FF56B1E4055825975952D623 /* juno-next-step-up.m4a */,
+				993302A5815FFC0CB02C3394 /* juno-next-superman.m4a */,
+				A5220B676C3DD6877E9BD987 /* juno-next-triceps-dip.m4a */,
+				86502B0A979495392DCC4552 /* juno-next-wall-sit.m4a */,
+				188803B6E572B8F09D9F883D /* juno-rest.m4a */,
+				9B7BA68E0F7E94B86FD5804A /* juno-round-1.m4a */,
+				0BA96DE76319E3FD4CAE3490 /* juno-round-2.m4a */,
+				D86C6368D1DD91C33EE91A0A /* juno-switch-sides.m4a */,
+				D4AC107D53AC35888E44A7DF /* juno-tap-start.m4a */,
+				F10A9BC79582C18BD49806F9 /* juno-tip-bird-dog.m4a */,
+				1E28078B4302497236AEB798 /* juno-tip-calf-raise.m4a */,
+				BAE471071CE4A804730E2CF4 /* juno-tip-crunch.m4a */,
+				58416BC7AB1D44CC735FEED8 /* juno-tip-dead-bug.m4a */,
+				5295A7B258F720F2DF5BBBA4 /* juno-tip-forearm-plank.m4a */,
+				531C1033456AB319EBD2C6BE /* juno-tip-glute-bridge.m4a */,
+				3F94E98DB14A9F75E05B77CC /* juno-tip-high-knees.m4a */,
+				4DA1A9814355B945FCEB7385 /* juno-tip-jumping-jacks.m4a */,
+				369F1CAD27369C7DDD3EDFBD /* juno-tip-lunge.m4a */,
+				602CE8715ADA126FEC1D2C3D /* juno-tip-march.m4a */,
+				50DC73A854DAAD19AA6C712E /* juno-tip-plank.m4a */,
+				7A661E2776D2556D53FE6FA9 /* juno-tip-push-up-rotation.m4a */,
+				D482FC051DFBAB6BCAE33931 /* juno-tip-push-up.m4a */,
+				949367B62BA2A4407BB82430 /* juno-tip-side-leg-raise.m4a */,
+				070E8F0043556CE8155E97BC /* juno-tip-side-plank.m4a */,
+				BFEAEB13C26DCC2E0AC2B363 /* juno-tip-squat.m4a */,
+				B31FA66D4E06D5F63C801B82 /* juno-tip-standing-crunch.m4a */,
+				13A66C415344F6394F5A91D1 /* juno-tip-step-jacks.m4a */,
+				81942B73D752426E7A0E5AA2 /* juno-tip-step-up.m4a */,
+				73AC6EC1D032D715F2527E48 /* juno-tip-superman.m4a */,
+				E4E73401F0A699D80BF38786 /* juno-tip-triceps-dip.m4a */,
+				9F168202BA66505F8E3BADAE /* juno-tip-wall-sit.m4a */,
+				DD77AD200972FD86C459F0AF /* remy-complete.m4a */,
+				D9324E4DB8DB5DCA022DABA1 /* remy-count-1.m4a */,
+				71E6E85D240C1B49A441BE92 /* remy-count-2.m4a */,
+				EB475EA8257F8F4F6848C837 /* remy-count-3.m4a */,
+				C74242C3BDF4741E1200B68A /* remy-first-bird-dog.m4a */,
+				670CD37D861382D136B265AA /* remy-first-calf-raise.m4a */,
+				2B4F3277A50E7F93E22187D8 /* remy-first-crunch.m4a */,
+				6678EA21E8161A0213052B48 /* remy-first-dead-bug.m4a */,
+				0FA7F2827CAA3CE83BE5DA13 /* remy-first-forearm-plank.m4a */,
+				938C27CCFD8AB0E084B42EF1 /* remy-first-glute-bridge.m4a */,
+				F440DAED67C8060BAB745C7E /* remy-first-high-knees.m4a */,
+				B02B089D7F5B12212AC845F7 /* remy-first-jumping-jacks.m4a */,
+				3B9C68901113CF53B3ABD3CC /* remy-first-lunge.m4a */,
+				9EFCE692DD07D54DE6F1197D /* remy-first-march.m4a */,
+				54F97E3BBD8B8FD5C6E75A4B /* remy-first-plank.m4a */,
+				98D2B1D790272EE347A2287C /* remy-first-push-up-rotation.m4a */,
+				26D0B115540BD9FD98F35996 /* remy-first-push-up.m4a */,
+				3624F8CAF108E31DFD162147 /* remy-first-side-leg-raise.m4a */,
+				B4603610292DFC3FCF2ED05C /* remy-first-side-plank.m4a */,
+				F363C2EF23A332CF5E333CB8 /* remy-first-squat.m4a */,
+				B6A37586151D0E54BF516955 /* remy-first-standing-crunch.m4a */,
+				C276FD0416F262D5056F6EE1 /* remy-first-step-jacks.m4a */,
+				CE97F0B768D1F8A552F4E380 /* remy-first-step-up.m4a */,
+				F2A2666F304B750E6F17696C /* remy-first-superman.m4a */,
+				CD45990D61791073383B67A1 /* remy-first-triceps-dip.m4a */,
+				D6DC51D2928516CEF825D46F /* remy-first-wall-sit.m4a */,
+				8E8EC82AF23A191C76E0BD01 /* remy-go.m4a */,
+				CC710DB2B426CE5295BC984A /* remy-great-work.m4a */,
+				893157150C2D0C192B217916 /* remy-hello.m4a */,
+				AD7BE8FA61469773209570B0 /* remy-next-bird-dog.m4a */,
+				AC9F02B1F30ED8C63B3C2505 /* remy-next-calf-raise.m4a */,
+				A5EE9D3FB6F907475243822C /* remy-next-crunch.m4a */,
+				AEDC951C813BA91616E26E03 /* remy-next-dead-bug.m4a */,
+				9D1FBB5058184527F0788592 /* remy-next-forearm-plank.m4a */,
+				E3FD2FA1B625BAD095CBA04C /* remy-next-glute-bridge.m4a */,
+				1467A307E8FE438452191D81 /* remy-next-high-knees.m4a */,
+				15E39AA86AB00D8EE916DD40 /* remy-next-jumping-jacks.m4a */,
+				A9428991E186328A95BA30B0 /* remy-next-lunge.m4a */,
+				F3261F1039CAF7E1C1A1EAD9 /* remy-next-march.m4a */,
+				3EAF76FAE0083B66D5ECB016 /* remy-next-plank.m4a */,
+				91B240495FD85C3EEC958E39 /* remy-next-push-up-rotation.m4a */,
+				A2A7A462A4CE28D7FC687E15 /* remy-next-push-up.m4a */,
+				726EDF296D3792DF618F0FF9 /* remy-next-side-leg-raise.m4a */,
+				EABE7C46329CC85A28CC24DD /* remy-next-side-plank.m4a */,
+				09CB8DC225286623D30A2A86 /* remy-next-squat.m4a */,
+				1A50DA1DC8DC4D3A9368685F /* remy-next-standing-crunch.m4a */,
+				B3E0C2A7963A2634968C4738 /* remy-next-step-jacks.m4a */,
+				00A3A0C4E07F409B3EB1119C /* remy-next-step-up.m4a */,
+				FB66C2E4A9554B7C12058265 /* remy-next-superman.m4a */,
+				1709E9A50DAA7C8082BF9397 /* remy-next-triceps-dip.m4a */,
+				A3C53D5FAA596B576AF5DD69 /* remy-next-wall-sit.m4a */,
+				EC71044EABBC835AC7171DDF /* remy-rest.m4a */,
+				EBDF297F38D085988A6AD90A /* remy-round-1.m4a */,
+				6D3B8F5BFC08DCF28D039CD5 /* remy-round-2.m4a */,
+				023BEDCE1A5FE5803214B08B /* remy-switch-sides.m4a */,
+				6BDD59F02BD442F75EB146CC /* remy-tap-start.m4a */,
+				A5B675037FE129FD2D13D103 /* remy-tip-bird-dog.m4a */,
+				50114B90B74D93619DCBAFD8 /* remy-tip-calf-raise.m4a */,
+				C29A2097C9EA0F4E078F5556 /* remy-tip-crunch.m4a */,
+				809DB0916FDBAE213CB941FC /* remy-tip-dead-bug.m4a */,
+				D46E24CD7DF77111FD70549B /* remy-tip-forearm-plank.m4a */,
+				0546B87854C425DCC758E831 /* remy-tip-glute-bridge.m4a */,
+				613B0015E964608E3799FADB /* remy-tip-high-knees.m4a */,
+				A831D07A05C66D25466E5DEB /* remy-tip-jumping-jacks.m4a */,
+				D507383F2BF4785CA68A7B38 /* remy-tip-lunge.m4a */,
+				A737EFB11CAC5D466512BF87 /* remy-tip-march.m4a */,
+				C2D0DB0155FA20DC2B7A2A3A /* remy-tip-plank.m4a */,
+				BB17C05C89C4D06712341086 /* remy-tip-push-up-rotation.m4a */,
+				84EB698A3759F898E3B88DAE /* remy-tip-push-up.m4a */,
+				D9824D333096F02D99072E4C /* remy-tip-side-leg-raise.m4a */,
+				D50F0CDBABC86745BE763ACB /* remy-tip-side-plank.m4a */,
+				F8217D026C818ADF7F0E1286 /* remy-tip-squat.m4a */,
+				BC808C9482C42B9015AC4265 /* remy-tip-standing-crunch.m4a */,
+				B270F7DC53164771C336BAF2 /* remy-tip-step-jacks.m4a */,
+				A3E52ED61B67865A6FB29930 /* remy-tip-step-up.m4a */,
+				331101D93F0B65444F329167 /* remy-tip-superman.m4a */,
+				3370E03B2F6BDA2BCDCCCE8E /* remy-tip-triceps-dip.m4a */,
+				AABBF8EF54A7F3FFEC26FF04 /* remy-tip-wall-sit.m4a */,
+			);
+			path = Voice;
 			sourceTree = "<group>";
 		};
 		F588843C7271DE38647B90BA /* Onboarding */ = {
@@ -653,37 +1141,193 @@
 				CA27B7A99DB8E4F6B70EE82C /* Assets.xcassets in Resources */,
 				D46EAA347DB3068F9A02A4AB /* juno-bird-dog.mp4 in Resources */,
 				1B839D0B11CCC164470E6FC3 /* juno-calf-raise.mp4 in Resources */,
+				103A172F4A2643696CF885AC /* juno-complete.m4a in Resources */,
+				8600D2F655F11649228F540C /* juno-count-1.m4a in Resources */,
+				653A588734DCAD2D3C978F7D /* juno-count-2.m4a in Resources */,
+				4D12372DF1052F66F2B4E3E6 /* juno-count-3.m4a in Resources */,
 				FBB2C1BAF3469002DED31484 /* juno-crunch.mp4 in Resources */,
 				96446DA2B08BA92E820FF8EC /* juno-dead-bug.mp4 in Resources */,
+				B97BB3BF3E52E8CBFB5BB337 /* juno-first-bird-dog.m4a in Resources */,
+				0FABFC42A0A1A342E8E1DCD7 /* juno-first-calf-raise.m4a in Resources */,
+				C205883B31D840C31DB059DE /* juno-first-crunch.m4a in Resources */,
+				2E88261774FEC85383FB926C /* juno-first-dead-bug.m4a in Resources */,
+				621FB2A1BE3E26FEDA057156 /* juno-first-forearm-plank.m4a in Resources */,
+				AAE137EDF589EF67DD69E34D /* juno-first-glute-bridge.m4a in Resources */,
+				270263AE52A7B4BDB7AB4D53 /* juno-first-high-knees.m4a in Resources */,
+				243881F5A3415C5DEF0DC3FD /* juno-first-jumping-jacks.m4a in Resources */,
+				D8F7D2788E8D44D130507003 /* juno-first-lunge.m4a in Resources */,
+				CDAAA62502EB7D1EE6D411D6 /* juno-first-march.m4a in Resources */,
+				07C05E5643104E7752B3F883 /* juno-first-plank.m4a in Resources */,
+				A5B0DEBDC96722D177F44556 /* juno-first-push-up-rotation.m4a in Resources */,
+				AE0413E3853205DF8C648A71 /* juno-first-push-up.m4a in Resources */,
+				8A6187980353A92C48F8E490 /* juno-first-side-leg-raise.m4a in Resources */,
+				F89A4A4F7895F46C0236D55D /* juno-first-side-plank.m4a in Resources */,
+				914073AC8780EAA9C394C7A7 /* juno-first-squat.m4a in Resources */,
+				25BC01AEE26F802F27D82AE1 /* juno-first-standing-crunch.m4a in Resources */,
+				A9E115B3C51EF4941570ADC4 /* juno-first-step-jacks.m4a in Resources */,
+				375BFEC0FC690C6796E82C5B /* juno-first-step-up.m4a in Resources */,
+				EDFC1DD8AEFD44ACACE9634B /* juno-first-superman.m4a in Resources */,
+				6925C7918BA3C5B71866BAA4 /* juno-first-triceps-dip.m4a in Resources */,
+				C02DEEF65D751C88293A9F21 /* juno-first-wall-sit.m4a in Resources */,
 				0B49421E11E81BE3FC77067A /* juno-glute-bridge.mp4 in Resources */,
+				C7C940C702E4C8D7EE3B6EA6 /* juno-go.m4a in Resources */,
+				6FD5B90F5C7481B1E9B13C96 /* juno-great-work.m4a in Resources */,
+				0304DFF215F5FA01980E7F69 /* juno-hello.m4a in Resources */,
 				0976B94C1695E94052BBF5D3 /* juno-high-knees.mp4 in Resources */,
 				D1611BAAE7C90111813A0E20 /* juno-jumping-jacks.mp4 in Resources */,
 				E8EF387FA219E64808A8B99F /* juno-lunge.mp4 in Resources */,
 				70F5C37E7C11A61EF463D974 /* juno-march.mp4 in Resources */,
+				8940E655B62B61CFC4EA7CC9 /* juno-next-bird-dog.m4a in Resources */,
+				A8E4E9A8C9F3854732BE1313 /* juno-next-calf-raise.m4a in Resources */,
+				CF538B6A80FC563F00F0C094 /* juno-next-crunch.m4a in Resources */,
+				264DA3FE6067C64345658534 /* juno-next-dead-bug.m4a in Resources */,
+				201AAB98E65FB91655F269EC /* juno-next-forearm-plank.m4a in Resources */,
+				C66836546B7D4DD1D636830F /* juno-next-glute-bridge.m4a in Resources */,
+				90CCFE21ADC7E9DE48D5C09E /* juno-next-high-knees.m4a in Resources */,
+				13945B8139AF5C4F9E96AAC6 /* juno-next-jumping-jacks.m4a in Resources */,
+				3E603B38C7F8E97E29136D88 /* juno-next-lunge.m4a in Resources */,
+				B02E879D3DC093D899FFBA24 /* juno-next-march.m4a in Resources */,
+				2D14A755922EC5158A280DFA /* juno-next-plank.m4a in Resources */,
+				6DA99EFA171670BB50E28917 /* juno-next-push-up-rotation.m4a in Resources */,
+				084D72FA1B114ABD9D34527B /* juno-next-push-up.m4a in Resources */,
+				851BC36FB3CF39F8BBB13740 /* juno-next-side-leg-raise.m4a in Resources */,
+				12B5059092DAF031AB4A1424 /* juno-next-side-plank.m4a in Resources */,
+				8133167DAF5E81AFB2523970 /* juno-next-squat.m4a in Resources */,
+				2AE290FBF57B0E7F6D004EF4 /* juno-next-standing-crunch.m4a in Resources */,
+				FCABCBE7AF41FC2BFD83B055 /* juno-next-step-jacks.m4a in Resources */,
+				33C9BAEB3076BC714327F9BF /* juno-next-step-up.m4a in Resources */,
+				6A63DBD7C21AB9A1A7A278D9 /* juno-next-superman.m4a in Resources */,
+				C71C64A8ED5D2252DF8B30C0 /* juno-next-triceps-dip.m4a in Resources */,
+				787CB87F490984DAE1889736 /* juno-next-wall-sit.m4a in Resources */,
 				0E54AEF8CFD06FD155948C82 /* juno-push-up-rotation.mp4 in Resources */,
 				72BE0EED172C83873805B03D /* juno-push-up.mp4 in Resources */,
+				42EF4F6FF63A6D9542511B8D /* juno-rest.m4a in Resources */,
+				627DF73833C5F31DFCB13B51 /* juno-round-1.m4a in Resources */,
+				26FBE30695B414BA970AABC6 /* juno-round-2.m4a in Resources */,
 				6054CE50FD01136F5E2CB115 /* juno-side-leg-raise.mp4 in Resources */,
 				AD116092A552A83BFAD6FEB0 /* juno-squat.mp4 in Resources */,
 				D12C45B848A636B1D29CC6D2 /* juno-standing-crunch.mp4 in Resources */,
 				683BA90663C637E83F0539E4 /* juno-step-jacks.mp4 in Resources */,
 				DE858357791553F50D40A8FA /* juno-step-up.mp4 in Resources */,
+				3D3EFFA1A122FDEC4909E2F9 /* juno-switch-sides.m4a in Resources */,
+				6FAE3532ED8FEB783A7023F5 /* juno-tap-start.m4a in Resources */,
+				65CFF2D28999613DE264705D /* juno-tip-bird-dog.m4a in Resources */,
+				94BD26D0F1AF16BA6792EC2E /* juno-tip-calf-raise.m4a in Resources */,
+				C4C2F11E2B2F2174DF55A25A /* juno-tip-crunch.m4a in Resources */,
+				DCA952C131BB0C46C554FC5C /* juno-tip-dead-bug.m4a in Resources */,
+				14A05A003453009D724B2CAE /* juno-tip-forearm-plank.m4a in Resources */,
+				4E4158A199C797D3A7F3CB3C /* juno-tip-glute-bridge.m4a in Resources */,
+				8352561F9D20F81C784F9363 /* juno-tip-high-knees.m4a in Resources */,
+				D29ACE14F9A93E211D8CA46D /* juno-tip-jumping-jacks.m4a in Resources */,
+				0387BC3F3083C7874980BCBE /* juno-tip-lunge.m4a in Resources */,
+				E63B5817C3A1EC2563379AF2 /* juno-tip-march.m4a in Resources */,
+				7A580CB7B50BEFFD16D70E44 /* juno-tip-plank.m4a in Resources */,
+				F9E910BE642E7CA0A750A6E5 /* juno-tip-push-up-rotation.m4a in Resources */,
+				1F0796EFF22FF8DC2751C722 /* juno-tip-push-up.m4a in Resources */,
+				605F85D479442F979BF88158 /* juno-tip-side-leg-raise.m4a in Resources */,
+				6459CBA516CA5C46D125B31B /* juno-tip-side-plank.m4a in Resources */,
+				040659E0BE2E1D8CA68426B6 /* juno-tip-squat.m4a in Resources */,
+				7ADCF9C3E4792750D7764407 /* juno-tip-standing-crunch.m4a in Resources */,
+				35A9AF874133E8E6D94D3F17 /* juno-tip-step-jacks.m4a in Resources */,
+				26D708143D2E2F2A34CD56D9 /* juno-tip-step-up.m4a in Resources */,
+				B9AA1641C58EF5AF21B0412B /* juno-tip-superman.m4a in Resources */,
+				0CFA5E59C15F912C7E7BE300 /* juno-tip-triceps-dip.m4a in Resources */,
+				55B12AF144652C0D9DD31D45 /* juno-tip-wall-sit.m4a in Resources */,
 				323329ABDC5DEAC47AE61E7F /* juno-triceps-dip.mp4 in Resources */,
 				F7153986520C688978129A69 /* remy-bird-dog.mp4 in Resources */,
 				5F7660F4AB13832EBF2C52FD /* remy-calf-raise.mp4 in Resources */,
+				09D938330A9E9FC8F2072B36 /* remy-complete.m4a in Resources */,
+				D26D20A964B3C2C3AE1EF058 /* remy-count-1.m4a in Resources */,
+				428A6899E712878B0F00F51E /* remy-count-2.m4a in Resources */,
+				BA9BA763EF07F06B505854AA /* remy-count-3.m4a in Resources */,
 				1728CD76010F4086C5AEAAF1 /* remy-crunch.mp4 in Resources */,
 				59AE862AF96F7E6AEA248903 /* remy-dead-bug.mp4 in Resources */,
+				D393B80B3C5FC30ACBF7B123 /* remy-first-bird-dog.m4a in Resources */,
+				AF05DF231CD32F8EE0BF81C6 /* remy-first-calf-raise.m4a in Resources */,
+				5EFA662DBCC7BB3471D0ED2E /* remy-first-crunch.m4a in Resources */,
+				EB0306899F5DD785A09746F5 /* remy-first-dead-bug.m4a in Resources */,
+				1BF37E8B23D68F1B1B289872 /* remy-first-forearm-plank.m4a in Resources */,
+				B462C8EDFC5A69A95D0421E3 /* remy-first-glute-bridge.m4a in Resources */,
+				6F1EC6B94131E55342C692D1 /* remy-first-high-knees.m4a in Resources */,
+				1E3A3BFE457506E10FC87CFA /* remy-first-jumping-jacks.m4a in Resources */,
+				EDDEC946DEDDFA9ABF5E1D35 /* remy-first-lunge.m4a in Resources */,
+				43CCC746696B1EE260C951BE /* remy-first-march.m4a in Resources */,
+				76CAA57A6801C2898564B494 /* remy-first-plank.m4a in Resources */,
+				6071E58336BDB03613E99C2B /* remy-first-push-up-rotation.m4a in Resources */,
+				4E23E67059247FFB30CCF39A /* remy-first-push-up.m4a in Resources */,
+				3ACACFAA3B4FCED31DB484CA /* remy-first-side-leg-raise.m4a in Resources */,
+				50016D29567BA85CE7CC3743 /* remy-first-side-plank.m4a in Resources */,
+				82F684BA9A4D01E686FF53F2 /* remy-first-squat.m4a in Resources */,
+				7DECF9D7E7D52F08E0C70FDA /* remy-first-standing-crunch.m4a in Resources */,
+				967BCFE97C4861907E454DE3 /* remy-first-step-jacks.m4a in Resources */,
+				EA599D5D28F4BF4AD10B29CF /* remy-first-step-up.m4a in Resources */,
+				158FEF18F2847DF99D7F22F9 /* remy-first-superman.m4a in Resources */,
+				88C3AE6833DF97D319356D75 /* remy-first-triceps-dip.m4a in Resources */,
+				96DA174155A9C56FB0DDD580 /* remy-first-wall-sit.m4a in Resources */,
 				FD0712E2AC40C7B918E7F5E4 /* remy-glute-bridge.mp4 in Resources */,
+				450CB87647938D6F4D876085 /* remy-go.m4a in Resources */,
+				A0EF0867E19CE1F9D3AB14F3 /* remy-great-work.m4a in Resources */,
+				54023C85A8C490BC21A98578 /* remy-hello.m4a in Resources */,
 				393D514356A85F656A9779A7 /* remy-high-knees.mp4 in Resources */,
 				6035A0A5F81C43A178A04971 /* remy-jumping-jacks.mp4 in Resources */,
 				314E975D105EA2379C852060 /* remy-lunge.mp4 in Resources */,
 				6FCFE0E9208FF5BE713D6A01 /* remy-march.mp4 in Resources */,
+				95D5DA753F1C25180EA1C7EC /* remy-next-bird-dog.m4a in Resources */,
+				9BF96AA9C9046004B9D8CA7B /* remy-next-calf-raise.m4a in Resources */,
+				470C960D7D9A596F922BD4AB /* remy-next-crunch.m4a in Resources */,
+				83D6E996C51BAF402DBAC1EE /* remy-next-dead-bug.m4a in Resources */,
+				E6B4FBC669E56EB295B4C394 /* remy-next-forearm-plank.m4a in Resources */,
+				588C417930BE794E17FC529E /* remy-next-glute-bridge.m4a in Resources */,
+				1EA315E3083F4614431C1110 /* remy-next-high-knees.m4a in Resources */,
+				B12CB8AAC8C34F4F78B1EF0F /* remy-next-jumping-jacks.m4a in Resources */,
+				252010C674DDDA88FBB787A0 /* remy-next-lunge.m4a in Resources */,
+				84AB4157728B5177814DC9AD /* remy-next-march.m4a in Resources */,
+				10D143DA84CB36BACDB3844E /* remy-next-plank.m4a in Resources */,
+				90BD4EEC15B68892D37E1E14 /* remy-next-push-up-rotation.m4a in Resources */,
+				701B4B0BBB299C8B9D8D4ED4 /* remy-next-push-up.m4a in Resources */,
+				4E881E2AD4D73EB8673FB0C0 /* remy-next-side-leg-raise.m4a in Resources */,
+				1CE682F56A79B4EBED1C216C /* remy-next-side-plank.m4a in Resources */,
+				F71AD031AF2CFCD31041DA72 /* remy-next-squat.m4a in Resources */,
+				A2C054ADF3248679AF58CE3C /* remy-next-standing-crunch.m4a in Resources */,
+				34E63740E3AD4AA27AAFBFF9 /* remy-next-step-jacks.m4a in Resources */,
+				286FD6E6C511691FB599D8D3 /* remy-next-step-up.m4a in Resources */,
+				3CA3072BED3FBDB8399A4C46 /* remy-next-superman.m4a in Resources */,
+				97107DD14DD3E8AA6138A7A8 /* remy-next-triceps-dip.m4a in Resources */,
+				43CA066EE4950700F9BB8B2D /* remy-next-wall-sit.m4a in Resources */,
 				365847A42FFC3AC2C0BA32EF /* remy-push-up-rotation.mp4 in Resources */,
 				28FE6DD630525C7573A86756 /* remy-push-up.mp4 in Resources */,
+				84C528C06AEFF3FD8DBCD1F2 /* remy-rest.m4a in Resources */,
+				F919C96BEAF189C18D24A74B /* remy-round-1.m4a in Resources */,
+				CB729EC3D85CB41169CF8352 /* remy-round-2.m4a in Resources */,
 				4B2F937FDBB96218DF960E6F /* remy-side-leg-raise.mp4 in Resources */,
 				862E0619C1B286914CBE9441 /* remy-squat.mp4 in Resources */,
 				F4F1690C9E4344765B3B594D /* remy-standing-crunch.mp4 in Resources */,
 				3A9268BF48C2E7D0AB19A258 /* remy-step-jacks.mp4 in Resources */,
 				B22C346282BA96698C581BB4 /* remy-step-up.mp4 in Resources */,
+				A4B6CB47D7895195103FF2E3 /* remy-switch-sides.m4a in Resources */,
+				397720AAF7618634236981A6 /* remy-tap-start.m4a in Resources */,
+				F2A9E4FE69B481493F9B7E5F /* remy-tip-bird-dog.m4a in Resources */,
+				387F3DB4476B144D15585956 /* remy-tip-calf-raise.m4a in Resources */,
+				B7D8F2166247F5BEDEC9B2F6 /* remy-tip-crunch.m4a in Resources */,
+				84857359D976F97B6E7F35AC /* remy-tip-dead-bug.m4a in Resources */,
+				AB0267D222EE40DB33A1C085 /* remy-tip-forearm-plank.m4a in Resources */,
+				E51850456D71D5DB52A94FA4 /* remy-tip-glute-bridge.m4a in Resources */,
+				B5BC1FE1460B4B12F9879D96 /* remy-tip-high-knees.m4a in Resources */,
+				2F217E5FAD8D68A632D583CA /* remy-tip-jumping-jacks.m4a in Resources */,
+				EC9D43231A7613FF6B312065 /* remy-tip-lunge.m4a in Resources */,
+				8085CB1273A35EA0C712306B /* remy-tip-march.m4a in Resources */,
+				188DCC73E40FF46D4723730A /* remy-tip-plank.m4a in Resources */,
+				BF4309F6D88CCDDE527558B3 /* remy-tip-push-up-rotation.m4a in Resources */,
+				1F819323668A2C57C4DDF8A9 /* remy-tip-push-up.m4a in Resources */,
+				585D9891570611FC082EAB0D /* remy-tip-side-leg-raise.m4a in Resources */,
+				E260DABC73D052D8C458388F /* remy-tip-side-plank.m4a in Resources */,
+				D174516D6D80D5E1D3CC2A23 /* remy-tip-squat.m4a in Resources */,
+				A3B9CC1A3EBECED39DEB3F36 /* remy-tip-standing-crunch.m4a in Resources */,
+				87EAD20BDE59017EED614508 /* remy-tip-step-jacks.m4a in Resources */,
+				0273F5690D132C0AA84887B3 /* remy-tip-step-up.m4a in Resources */,
+				271AA8B3273667651D5BA29D /* remy-tip-superman.m4a in Resources */,
+				43491078C69103FA598F3152 /* remy-tip-triceps-dip.m4a in Resources */,
+				945CA2F6528ED6F355712D44 /* remy-tip-wall-sit.m4a in Resources */,
 				B03D3C575CE4E3C53338FFA5 /* remy-triceps-dip.mp4 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -705,6 +1349,8 @@
 				D7622350F64882BA58E2E0EB /* Card.swift in Sources */,
 				95CE3835C0D89DDD46546341 /* CloseButton.swift in Sources */,
 				A2DE351F16B58447EFC48C76 /* Coach.swift in Sources */,
+				DBD3D876F0EBC958F52A9ECD /* CoachLevel.swift in Sources */,
+				80210D8CA6E27B674DFC1C37 /* CoachLine.swift in Sources */,
 				29C20267BAA884D81D1ABABA /* Confetti.swift in Sources */,
 				497FCA49C3445CB7BD985BF3 /* DashboardPaywall.swift in Sources */,
 				EFEEB0E977557B8C698F7DE2 /* DaysStep.swift in Sources */,
@@ -730,6 +1376,7 @@
 				8D2F326005C8189162B05E5C /* Motion.swift in Sources */,
 				24F915C4A16BBA90ACBB78E8 /* Move.swift in Sources */,
 				DD46D85B85D5D671EDF9B146 /* MoveRow.swift in Sources */,
+				C42C7E7770F49857A61DC829 /* MusicDucker.swift in Sources */,
 				82CF6084DF85EBACBFF8E096 /* NameStep.swift in Sources */,
 				4DA12520ABCFEFE91FBD96B4 /* Notice.swift in Sources */,
 				57E90219F8AB99075D05864F /* NotificationPermission.swift in Sources */,
@@ -777,6 +1424,7 @@
 				C706D57CFC2769CEF0F6BF80 /* Trainer.swift in Sources */,
 				D68119D9A5E6DED05336CCBB /* TrialToggle.swift in Sources */,
 				DDCCEFAB5AB9E1A674CCD0D4 /* UpsellCard.swift in Sources */,
+				179B9801B6133B28076F7688 /* VoiceSheet.swift in Sources */,
 				60AF60FDBE8E9388AFD4044B /* WeekdayChips.swift in Sources */,
 				4560E42799D1CEA1677CCAB8 /* WelcomeStep.swift in Sources */,
 				DC012A934C9E72746EB4B95F /* Workout.swift in Sources */,

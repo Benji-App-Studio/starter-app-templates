@@ -19,7 +19,7 @@ struct Workout: Identifiable, Hashable {
     }
 
     static let classic = Workout(
-        id: "classic", title: "Classic Seven", summary: "Twelve moves, whole body, the original circuit",
+        id: "classic", title: "Classic Seven", summary: "Whole body, the original circuit",
         symbol: "bolt.heart.fill",
         exercises: [.jumpingJacks, .wallSit, .pushUp, .crunch, .stepUp, .squat,
                     .tricepsDip, .plank, .highKnees, .lunge, .pushUpRotation, .sidePlank],

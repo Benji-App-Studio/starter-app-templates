@@ -33,7 +33,7 @@ struct PlansView: View {
                         .buttonStyle(PressStyle())
                     }
                 } header: {
-                    Text("Four-week plans")
+                    header("Four-week plans")
                 } footer: {
                     Text(model.entitled ? "Switching plans starts the new one today." : "Plans are part of \(AppConfig.name) Pro. The Classic Seven is always free.")
                 }
@@ -41,7 +41,7 @@ struct PlansView: View {
                 .listRowInsets(EdgeInsets(top: Theme.Spacing.xs, leading: 0, bottom: Theme.Spacing.xs, trailing: 0))
                 .listRowSeparator(.hidden)
 
-                Section("All workouts") {
+                Section {
                     ForEach(Workout.all) { workout in
                         if trainer.isUnlocked(workout) {
                             NavigationLink(value: workout.id) { WorkoutRow(workout: workout, isLocked: false) }
@@ -49,6 +49,8 @@ struct PlansView: View {
                             Button { model.requestPro() } label: { WorkoutRow(workout: workout, isLocked: true) }
                         }
                     }
+                } header: {
+                    header("All workouts")
                 }
             }
             .scrollContentBackground(.hidden)
@@ -59,5 +61,15 @@ struct PlansView: View {
             }
             .sensoryFeedback(.selection, trigger: model.goal)
         }
+    }
+
+    /// The same section title as on Progress.
+    private func header(_ title: String) -> some View {
+        Text(title)
+            .font(.title3.weight(.bold))
+            .foregroundStyle(Theme.ink)
+            .textCase(nil)
+            .accessibilityAddTraits(.isHeader)
+            .listRowInsets(EdgeInsets(top: Theme.Spacing.md, leading: 0, bottom: Theme.Spacing.xs, trailing: 0))
     }
 }

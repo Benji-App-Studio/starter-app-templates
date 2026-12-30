@@ -6,9 +6,10 @@ struct EmptyProgress: View {
     let action: () -> Void
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.md) {
+        VStack(spacing: Theme.Spacing.sm) {
             PartnerArt(partner: partner, pose: "ready")
-                .artHeight(180)
+                // Small enough that the button under it clears the tab bar.
+                .artHeight(120)
             Text("No workouts yet")
                 .font(Theme.Typeface.title)
                 .foregroundStyle(Theme.ink)
