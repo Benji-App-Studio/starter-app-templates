@@ -45,8 +45,10 @@ struct PasscodeLockView: View {
                         message: "A passcode cannot be recovered. Erasing deletes your entries, routine, results, photo and passcode from this device.",
                         actions: [DialogAction(title: "Cancel", role: .cancel),
                                   DialogAction(title: "Erase", role: .destructive) {
-                                      DataReset.eraseEverything(context: context, model: model, profile: profile,
-                                                                feelings: feelings, passcode: passcode, reminders: reminders)
+                                      model.turnOver {
+                                          DataReset.eraseEverything(context: context, model: model, profile: profile,
+                                                                    feelings: feelings, passcode: passcode, reminders: reminders)
+                                      }
                                   }])
     }
 

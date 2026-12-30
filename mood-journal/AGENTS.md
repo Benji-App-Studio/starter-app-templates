@@ -50,8 +50,15 @@ Do not boot simulators from scripts. The owner runs the app.
 
 - Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
   no `DispatchQueue`, no `Binding(get:set:)`. One type per file.
-- Motion is `.smooth` with no bounce; only the breathing guide loops. Use `Theme/Motion.swift` and
-  respect Reduce Motion. Haptics through `.sensoryFeedback`.
+- Motion is `.smooth` with no bounce, and nothing is just switched on or faded in. Use the parts in
+  `Theme/`: `.ink(text)` for a title that writes itself in and `InkTransition` for words that change,
+  `.reveal(order)` for the parts of a page, `MeltTransition` for one picture or card becoming another,
+  `zoomSource` / `zooms(from:in:)` for a page that opens out of its card, `IrisTransition` for a page
+  that opens from a point. The whole app changes behind `TideCurtain` (`AppModel.stage`, or
+  `AppModel.turnOver` for work that empties the app). Only the breathing sea (`TideScene`) loops.
+- Under Reduce Motion each of them is a short fade, never a cut. A new effect needs that too.
+- A cover that can end a day's first activity carries `.holdsStreak()`, so the streak page waits for it.
+- Haptics through `.sensoryFeedback`.
 - Pip and the art come from the asset catalog; never draw a stand-in mascot in code.
 - Shadows go on a background shape: `.background(Theme.card.shadow(Theme.Shadow.card), in: shape)`.
   `.shadow()` on a view with content also darkens every word and chip inside it.

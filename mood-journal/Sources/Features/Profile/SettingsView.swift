@@ -126,9 +126,11 @@ struct SettingsView: View {
                         toasts.show("Sample data loaded")
                     }
                     Button("Reset to first launch", role: .destructive) {
-                        store.resetMock()
-                        DataReset.eraseEverything(context: context, model: model, profile: profile, feelings: feelings,
-                                                  passcode: passcode, reminders: reminders)
+                        model.turnOver {
+                            store.resetMock()
+                            DataReset.eraseEverything(context: context, model: model, profile: profile, feelings: feelings,
+                                                      passcode: passcode, reminders: reminders)
+                        }
                     }
                 }
                 #endif
@@ -162,8 +164,10 @@ struct SettingsView: View {
                         message: "All your data will be lost permanently",
                         actions: [DialogAction(title: "Go Back", role: .cancel),
                                   DialogAction(title: "Delete", role: .destructive) {
-                                      DataReset.eraseEverything(context: context, model: model, profile: profile,
-                                                                feelings: feelings, passcode: passcode, reminders: reminders)
+                                      model.turnOver {
+                                          DataReset.eraseEverything(context: context, model: model, profile: profile,
+                                                                    feelings: feelings, passcode: passcode, reminders: reminders)
+                                      }
                                   }])
         .noticeAlert($notice)
     }

@@ -9,14 +9,11 @@ struct MoodEditorView: View {
     @Environment(\.modelContext) private var context
     @Environment(AppModel.self) private var model
     @Environment(ToastCenter.self) private var toasts
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let checkIn: CheckIn?
-    let day: Date
-    var level: Int?
 
-    @State private var draft = MoodDraft()
+    @State private var draft: MoodDraft
     /// The draft as it was when the card opened.
-    @State private var opened = MoodDraft()
+    @State private var opened: MoodDraft
     @State private var confirmsClose = false
     @FocusState private var noteFocused: Bool
 
@@ -27,6 +24,15 @@ struct MoodEditorView: View {
     @State private var picksFeelings = false
     @State private var picksActivities = false
     @State private var editsFeelings = false
+
+    /// The draft is ready before the first frame, so the card opens with the face that was tapped.
+    init(checkIn: CheckIn?, day: Date, level: Int? = nil) {
+        self.checkIn = checkIn
+        var first = checkIn.map { MoodDraft($0) } ?? MoodDraft(date: DayMath.moment(on: day))
+        if checkIn == nil, let level { first.level = level }
+        _draft = State(initialValue: first)
+        _opened = State(initialValue: first)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -88,7 +94,6 @@ struct MoodEditorView: View {
         }
         .paperBackground()
         .photosPicker(isPresented: $picksPhoto, selection: $photoItem, matching: .images)
-        .onAppear(perform: load)
         .task(id: photoItem) {
             if let data = await PhotoLoader.load(photoItem) { draft.photo = data }
         }
@@ -139,15 +144,18 @@ struct MoodEditorView: View {
                     .resizable()
                     .scaledToFit()
                     .id(mood)
-                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.82)))
+                    .transition(MeltTransition())
             }
             .frame(width: Theme.Size.moodFace, height: Theme.Size.moodFace)
             .accessibilityHidden(true)
-            Text(mood.word)
-                .font(Theme.Typeface.title)
-                .foregroundStyle(Theme.ink)
-                .contentTransition(.opacity)
-                .accessibilityHidden(true)
+            ZStack {
+                Text(mood.word)
+                    .font(Theme.Typeface.title)
+                    .foregroundStyle(Theme.ink)
+                    .id(mood)
+                    .transition(InkTransition(characters: mood.word.count))
+            }
+            .accessibilityHidden(true)
             StopSlider(value: $draft.level, stops: Mood.allCases.count, tint: mood.color, label: "Mood", valueText: mood.word)
             HStack {
                 Text(MoodConfig.lowEnd)
@@ -161,11 +169,11 @@ struct MoodEditorView: View {
         .frame(maxWidth: .infinity)
         .padding(Theme.Spacing.lg)
         .background {
-            RoundedRectangle(cornerRadius: Theme.Radius.sheet)
-                .fill(LinearGradient(colors: [mood.color.opacity(0.34), mood.color.opacity(0.1)], startPoint: .top, endPoint: .bottom))
+            MoodWash(color: mood.color, top: 0.34, bottom: 0.1)
+                .clipShape(.rect(cornerRadius: Theme.Radius.sheet))
                 .background(Theme.card.shadow(Theme.Shadow.card), in: .rect(cornerRadius: Theme.Radius.sheet))
         }
-        .animation(Motion.respecting(reduceMotion, Motion.card), value: mood)
+        .animation(Motion.melt, value: mood)
         .sensoryFeedback(.selection, trigger: mood)
     }
 
@@ -249,16 +257,6 @@ struct MoodEditorView: View {
             row(question: "What photo recaptures the atmosphere of the day?", isEmpty: true,
                 add: AddCircleButton(label: "Add photo") { picksPhoto = true }) { EmptyView() }
         }
-    }
-
-    private func load() {
-        if let checkIn {
-            draft = MoodDraft(checkIn)
-        } else {
-            draft.date = DayMath.moment(on: day)
-            if let level { draft.level = level }
-        }
-        opened = draft
     }
 
     private func close() {

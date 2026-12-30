@@ -35,7 +35,8 @@ tests. It sells them as one weekly plan with a 7-day trial behind a soft paywall
   or nine popular picks, and a task sheet with start date, times per day and active days. Journaling,
   mood and test tasks tick themselves when you make that entry; simple tasks are a tap
 - Mindful Breathing: three patterns (Even 4-4, Unwind 4-6, Box 4-4-4-4) for one, two or three minutes,
-  with a count, a ring, a light tap on each phase and Pause. It pauses when you leave the app
+  on a sea that rises as you breathe in and falls as you breathe out. Pip floats on it, and the sun
+  comes up over the session. A count, a light tap on each phase and Pause. It pauses when you leave the app
 - Streak: the first activity of a day shows a warm glow with a clay flame and a giant count, then a
   white page where Pip cheers over the week, with a line that fits the length of the streak
 - Journal: Track Your Mood, Foster Gratitude, Ease Anxiety and Release Worry cards, and a feed by day
@@ -107,12 +108,15 @@ tests. It sells them as one weekly plan with a 7-day trial behind a soft paywall
   pairs for the personality type) and outcomes. Results are worded as reflections.
 - **Navigation**: `TabView` with the `Tab` API; each tab has its own `NavigationStack`. Mood cards,
   guided journals, breathing and test runs are full-screen covers; the paywall from a locked test is
-  a sheet. Root crossfades between onboarding, paywall and app; the passcode lock has its own
+  a sheet. Onboarding, paywall and app change behind a rising tide; the passcode lock has its own
   window, above every sheet.
-- **Motion**: `.smooth` only (`Theme/Motion.swift`). Pages and questions rise 12 pt as they fade in,
-  cards fly off on a swipe, toasts drop from the top, chart bars grow once, the breathing circle follows
-  the breath. Reduce Motion turns
-  movement into fades. Haptics on answers, swipes, saves, the streak, and passcode errors.
+- **Motion**: `.smooth` only (`Theme/Motion.swift`), and new things are uncovered, not faded in. Titles
+  write themselves letter by letter, the parts of a page arrive one after another, a face melts into
+  the next one while its colour spreads, a card grows into the page it opens and back, a test result
+  and the streak open as a circle, and a new plant grows up out of its pot. Everything is SwiftUI
+  (`TextRenderer`, `Transition`, `MeshGradient`, `Canvas`), with no Metal and no package. Reduce Motion
+  turns all of it into short fades and stills the sea. Haptics on answers, swipes, saves, the streak,
+  and passcode errors.
 - **Honesty**: mail-based features open Mail with the text filled in and say so when Mail isn't set
   up; nothing claims to be sent from inside the app. The trial reminder is a real notification.
 
@@ -168,7 +172,7 @@ Daymood.xcodeproj            open this
 Config/                      App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
 Sources/
   DaymoodApp.swift           app entry: SwiftData container and the stores
-  RootView.swift             onboarding → paywall → app, crossfaded; toasts on top
+  RootView.swift             onboarding → paywall → app, behind a tide; toasts on top
   Config/                    AppConfig, OnboardingConfig, PaywallConfig, MoodConfig, JournalConfig,
                              RoutineConfig, BreathingConfig, GrowthConfig, StreakConfig, AffirmationConfig,
                              ReminderConfig and their types
@@ -176,7 +180,8 @@ Sources/
   State/                     AppModel (routing, profile, flags, tab), ReminderStore, ProfileStore,
                              FeelingStore, PasscodeStore, PrivacyWindow, ToastCenter, Appearance
   Purchases/                 PurchaseService protocol, mock, RevenueCat, PurchaseStore
-  Theme/                     Theme (colours, spacing, radii, sizes, type), Motion, buttons, chips, toasts
+  Theme/                     Theme (colours, spacing, radii, sizes, type), Motion and the transitions,
+                             buttons, chips, toasts
   Data/                      CheckIn, JournalEntry, RoutineTask, RoutineLog, TestRecord, InboxItem
                              (SwiftData), Mood, MoodInsight, JournalKind, RoutineDay, Streak, PlantStage,
                              SampleData, DataReset
@@ -203,5 +208,6 @@ scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
 - Simulator QA (iPhone, iOS 26): the whole onboarding to Home, one job of each kind and every screen
   that shows it, the passcode (set, lock over an open card, wrong code, forgot and erase), a paused and
   resumed breathing session, a quiz to its result, sample data in every tab. Dark mode and the largest
-  text on the main pages; a small phone (375 x 647) on the onboarding, the paywall and Home.
+  text on the main pages; a small phone (375 x 647) on the onboarding, the paywall, Home and breathing.
+  Every transition was recorded and read frame by frame, also with Reduce Motion.
 - Not proven: a real iPhone (vibration, sound), VoiceOver by ear, and a real App Store purchase.

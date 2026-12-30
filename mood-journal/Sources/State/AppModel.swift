@@ -44,8 +44,19 @@ final class AppModel {
     var presentsPaywall = false
     /// The streak screen, raised by the first activity of a day.
     var presentsStreak = false
+    /// Pages open above the tabs. The streak waits for them, or its celebration plays where nobody sees it.
+    var openCovers = 0
     /// A test to open on the Tests tab (from Home, Growth or a routine task).
     var openTest: String?
+
+    /// Work that empties or changes the whole app. The root runs it once the tide covers the screen, so
+    /// nobody sees the pages change under their eyes.
+    private(set) var behindTide: (() -> Void)?
+    func turnOver(_ work: @escaping () -> Void) { if behindTide == nil { behindTide = work } }
+    func finishTurn() {
+        behindTide?()
+        behindTide = nil
+    }
 
     var stage: Stage {
         if !onboardingDone { return .onboarding }

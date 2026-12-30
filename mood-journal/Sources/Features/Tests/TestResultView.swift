@@ -11,7 +11,6 @@ struct TestResultView: View {
     let record: TestRecord
     let done: () -> Void
     @State private var appeared = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let outcome = record.outcomeID.flatMap { id in test.outcomes.first { $0.id == id } } ?? test.outcome(for: record.answers)
@@ -25,21 +24,23 @@ struct TestResultView: View {
                     .frame(height: 180)
                     .clipShape(.rect(cornerRadius: Theme.Radius.card))
                     .accessibilityHidden(true)
+                    .reveal(1)
                 VStack(spacing: Theme.Spacing.sm) {
                     Text(outcome.headline)
                         .font(Theme.Typeface.title)
                         .foregroundStyle(Theme.ink)
+                        .ink(outcome.headline, delay: 0.35)
                         .multilineTextAlignment(.center)
                     Text(outcome.detail)
                         .font(Theme.Typeface.body)
                         .foregroundStyle(Theme.ink)
                         .multilineTextAlignment(.center)
+                        .reveal(7)
                     Text(TestCatalog.disclaimer)
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
+                        .reveal(8)
                 }
-                .opacity(appeared ? 1 : 0)
-                .offset(y: appeared || reduceMotion ? 0 : Motion.rise)
                 VStack(spacing: Theme.Spacing.sm) {
                     Text("Your results are ready to share! Share them your way, directly from \(AppConfig.name).")
                         .font(Theme.Typeface.callout)
@@ -54,19 +55,21 @@ struct TestResultView: View {
                     }
                 }
                 .card()
+                .reveal(9)
                 if !ratingAsked {
                     ratingCard
-                        .transition(.opacity)
+                        .reveal(10)
+                        .transition(MeltTransition())
                 }
             }
             .padding(Theme.Spacing.gutter)
         }
-        .animation(Motion.quick, value: ratingAsked)
+        .animation(Motion.melt, value: ratingAsked)
         .paperBackground()
         .sensoryFeedback(.success, trigger: appeared) { _, new in new }
         .task {
-            try? await Task.sleep(for: .milliseconds(150))
-            withAnimation(Motion.respecting(reduceMotion, Motion.celebrate)) { appeared = true }
+            try? await Task.sleep(for: .milliseconds(400))
+            appeared = true
         }
         .navigationTitle("Your Result")
         .navigationBarTitleDisplayMode(.inline)

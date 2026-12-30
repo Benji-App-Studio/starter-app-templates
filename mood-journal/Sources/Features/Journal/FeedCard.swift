@@ -16,6 +16,7 @@ struct FeedCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
+        .zoomSource(ActivitySheet.entry(item.id))
         .overlay(alignment: .topTrailing) { more }
         .contextMenu {
             Button("Edit", systemImage: "pencil", action: edit)

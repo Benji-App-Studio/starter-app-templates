@@ -7,7 +7,8 @@ import SwiftUI
 struct TestsView: View {
     @Environment(AppModel.self) private var model
     @Query(sort: \TestRecord.startedAt, order: .reverse) private var records: [TestRecord]
-    @State private var path: [String] = []
+    @State private var path: [TestRoute] = []
+    @Namespace private var space
     @State private var query = ""
     @State private var searching = false
     @FocusState private var searchFocused: Bool
@@ -19,11 +20,11 @@ struct TestsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                     if searching {
-                        TestSearchResults(query: query, completed: completed, open: open)
+                        TestSearchResults(query: query, completed: completed) { open($0, nil) }
                             .padding(.horizontal, Theme.Spacing.gutter)
                             .padding(.top, Theme.Spacing.md)
                     } else {
-                        FeaturedCard(test: TestCatalog.featured(on: model.today)) { path.append($0.id) }
+                        FeaturedCard(test: TestCatalog.featured(on: model.today)) { open($0, nil) }
                         TestShelf(title: "Most Popular", symbol: "star.fill", color: Theme.accent,
                                   tests: TestCatalog.tests(TestCatalog.mostPopular),
                                   completed: completed, showsCount: false, open: open)
@@ -52,22 +53,26 @@ struct TestsView: View {
                     continueBar(test: test, record: inProgress)
                 }
             }
-            .navigationDestination(for: String.self) { id in
-                if let test = TestCatalog.test(id) { TestDetailView(test: test) }
+            .navigationDestination(for: TestRoute.self) { route in
+                if let test = TestCatalog.test(route.id) {
+                    TestDetailView(test: test)
+                        .zooms(from: route.source, in: space)
+                }
             }
         }
+        .environment(\.zoomSpace, space)
         .onAppear(perform: openRequested)
         .onChange(of: model.openTest) { openRequested() }
     }
 
-    private func open(_ test: TestDefinition) {
-        path.append(test.id)
+    private func open(_ test: TestDefinition, _ source: String?) {
+        path.append(TestRoute(id: test.id, source: source))
     }
 
     private func openRequested() {
         guard let id = model.openTest else { return }
         model.openTest = nil
-        path = [id]
+        path = [TestRoute(id: id, source: nil)]
     }
 
     /// A pill over the hero; tapped, it becomes a live field with Cancel.
@@ -116,7 +121,7 @@ struct TestsView: View {
     }
 
     private func continueBar(test: TestDefinition, record: TestRecord) -> some View {
-        Button { path.append(test.id) } label: {
+        Button { open(test, nil) } label: {
             HStack(spacing: Theme.Spacing.sm) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Continue \(test.title)")

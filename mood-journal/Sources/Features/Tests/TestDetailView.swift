@@ -136,7 +136,7 @@ struct TestDetailView: View {
             }
         }
         .fullScreenCover(item: $running) { record in
-            TestRunnerView(test: test, record: record).toastHost()
+            TestRunnerView(test: test, record: record).toastHost().holdsStreak()
         }
         .sheet(item: $showsResult) { record in
             NavigationStack {

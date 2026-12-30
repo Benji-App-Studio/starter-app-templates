@@ -20,6 +20,8 @@ struct GuidedJournalView: View {
     @State private var confirmsQuit = false
     /// The prompt that has the cursor. Each prompt is its own field, so focus names the prompt.
     @FocusState private var focusedPrompt: Int?
+    /// The page is open and the keyboard is up. From then on the cursor moves with the prompt.
+    @State private var arrived = false
 
     var body: some View {
         let prompts = kind.prompts
@@ -47,14 +49,16 @@ struct GuidedJournalView: View {
                         .font(Theme.Typeface.section)
                         .foregroundStyle(Theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
+                        .ink(prompts[index])
                     TextField(JournalConfig.placeholder, text: $answers[index], axis: .vertical)
                         .font(Theme.Typeface.body)
                         .lineLimit(6...)
                         .focused($focusedPrompt, equals: index)
+                        .reveal(1)
                 }
                 .id(index)
-                .onAppear { focusedPrompt = index }
-                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                .onAppear { if arrived { focusedPrompt = index } }
+                .transition(.asymmetric(insertion: .identity, removal: AnyTransition(LeaveTransition())))
             }
             Spacer()
         }
@@ -76,9 +80,11 @@ struct GuidedJournalView: View {
         // The old field leaves with a fade and can take the cursor with it. Give the cursor to the
         // new field again when the step has settled, so the keyboard stays up.
         .task(id: index) {
+            if arrived { focusedPrompt = index }
+            try? await Task.sleep(for: arrived ? .milliseconds(450) : Motion.beforeKeyboard)
+            guard !Task.isCancelled else { return }
+            arrived = true
             focusedPrompt = index
-            try? await Task.sleep(for: .milliseconds(450))
-            if !Task.isCancelled { focusedPrompt = index }
         }
     }
 

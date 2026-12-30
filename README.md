@@ -19,7 +19,7 @@ and motion, so the thirty do not read as one template recoloured. `DESIGN-SWIFT.
 | [Sipwell](water-reminder) | Water reminder | A glass with a living water surface that rises as you pour; cups one tap from any tab |
 | [Setlog](workout-log) | Workout log | A dense set table with scrub-able steppers, a draining rest timer, PR badges |
 | [Nightmix](sleep-sounds) | Sleep sounds | Mix eight real sounds; a slow mesh of coloured light takes the colours of the mix |
-| [Daymood](mood-journal) | Mood journal | Five clay faces, a small plant that grows with the days you show up, a daily routine, twelve tests, and a year in pixels |
+| [Daymood](mood-journal) | Mood journal | Five clay faces, a small plant that grows with the days you show up, a daily routine, twelve tests, a sea that breathes with you, and a year in pixels |
 | [Clearstreak](quit-habit) | Quit smoking / vaping / drinking | A counter that rolls every second, money kept, a breathing circle for cravings |
 | [Deepflow](focus-timer) | Focus timer | Turn a kitchen-timer dial to set the minutes; it unwinds while you work |
 | [Petalday](period-tracker) | Period tracker | A one-button countdown hero with Posy beside it; a calendar of logged, predicted, fertile and ovulation days; a + tab that opens any day's log |

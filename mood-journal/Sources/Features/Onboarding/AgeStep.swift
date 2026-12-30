@@ -12,7 +12,7 @@ struct AgeStep: View {
             VStack(spacing: Theme.Spacing.xs) {
                 OnboardingTitle(title: OnboardingConfig.ageTitle)
                     .padding(.bottom, Theme.Spacing.md)
-                ForEach(OnboardingConfig.ages, id: \.self) { age in
+                ForEach(Array(OnboardingConfig.ages.enumerated()), id: \.element) { offset, age in
                     let isOn = picked == age
                     Button { pick(age) } label: {
                         HStack(spacing: Theme.Spacing.md) {
@@ -21,6 +21,7 @@ struct AgeStep: View {
                                     .strokeBorder(isOn ? Theme.plum : Theme.plum.opacity(0.3), lineWidth: 2.5)
                                 if isOn {
                                     Circle().fill(Theme.plum).padding(5)
+                                        .transition(.scale)
                                 }
                             }
                             .frame(width: Theme.Size.radio, height: Theme.Size.radio)
@@ -36,6 +37,7 @@ struct AgeStep: View {
                     }
                     .buttonStyle(PressStyle())
                     .accessibilityAddTraits(isOn ? .isSelected : [])
+                    .reveal(offset + 1)
                 }
             }
             .frame(maxWidth: Theme.Size.narrowColumn)
@@ -43,7 +45,6 @@ struct AgeStep: View {
             .padding(.vertical, Theme.Spacing.lg)
             .frame(maxWidth: .infinity)
         }
-        .background(alignment: .bottom) { CloudFooter() }
         .animation(Motion.quick, value: picked)
         .sensoryFeedback(.selection, trigger: picked)
         .onAppear { picked = model.ageRange }

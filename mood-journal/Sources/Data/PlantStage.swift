@@ -16,9 +16,6 @@ struct PlantStage: Equatable {
 
     static func image(_ index: Int) -> String { "plant\(index)" }
 
-    var title: String { GrowthConfig.stages[index].title }
-    var line: String { GrowthConfig.stages[index].line }
-
     /// Days still needed for the next stage; nil in full bloom.
     var daysToNext: Int? {
         guard index + 1 < GrowthConfig.stages.count else { return nil }

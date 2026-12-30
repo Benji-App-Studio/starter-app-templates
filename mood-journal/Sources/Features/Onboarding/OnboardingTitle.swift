@@ -12,6 +12,7 @@ struct OnboardingTitle: View {
             Text(title)
                 .font(Theme.Typeface.title)
                 .foregroundStyle(Theme.ink)
+                .ink(title)
                 .accessibilityAddTraits(.isHeader)
             if let message {
                 Text(message)

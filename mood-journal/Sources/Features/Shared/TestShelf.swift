@@ -12,7 +12,8 @@ struct TestShelf: View {
     let completed: Set<String>
     var showsCount = true
     var showsSummary = true
-    let open: (TestDefinition) -> Void
+    /// Gets the test and the `zoomSource` id of the card that was tapped.
+    let open: (TestDefinition, String) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
@@ -28,9 +29,11 @@ struct TestShelf: View {
             ScrollView(.horizontal) {
                 HStack(alignment: .top, spacing: Theme.Spacing.sm) {
                     ForEach(tests) { test in
-                        Button { open(test) } label: {
+                        let source = "\(title)-\(test.id)"
+                        Button { open(test, source) } label: {
                             TestCard(test: test, isDone: completed.contains(test.id),
                                      isLocked: !model.canTake(test), showsSummary: showsSummary, style: style)
+                                .zoomSource(source)
                         }
                         .buttonStyle(PressStyle())
                     }

@@ -38,6 +38,7 @@ struct ChoiceList: View {
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityAddTraits(isOn ? .isSelected : [])
+                .reveal(offset + 1)
             }
         }
         .animation(Motion.quick, value: selected)

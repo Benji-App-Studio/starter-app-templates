@@ -23,7 +23,7 @@ struct LikertRow: View {
                                     Image(systemName: "checkmark")
                                         .font(.system(.title3, weight: .bold))
                                         .foregroundStyle(Theme.onAccent)
-                                        .transition(.scale.combined(with: .opacity))
+                                        .transition(MeltTransition())
                                 }
                             }
                             .frame(width: sizes[option], height: sizes[option])
@@ -34,6 +34,7 @@ struct LikertRow: View {
                     .buttonStyle(PressStyle())
                     .accessibilityLabel(AnswerStyle.likertLabels[option])
                     .accessibilityAddTraits(isOn ? .isSelected : [])
+                    .reveal(option + 1)
                 }
             }
             HStack {

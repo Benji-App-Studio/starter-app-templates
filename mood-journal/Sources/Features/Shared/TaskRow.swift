@@ -33,7 +33,8 @@ struct TaskRow: View {
         .padding(.vertical, Theme.Spacing.xs)
         .frame(minHeight: Theme.Size.taskRow)
         .background(entry.isDone || isFuture ? Theme.card.opacity(0.5) : Theme.card, in: .rect(cornerRadius: Theme.Radius.control))
-        .animation(Motion.quick, value: entry.isDone)
+        .zoomSource(ActivitySheet.row(entry.task))
+        .animation(Motion.melt, value: entry.isDone)
         .accessibilityElement(children: .combine)
         .accessibilityValue(entry.isDone ? "Done" : entry.skipped ? "Skipped" : isFuture ? "Planned" : "\(entry.task.timesPerDay - entry.done) left")
     }
@@ -46,7 +47,7 @@ struct TaskRow: View {
                 .foregroundStyle(Theme.secondary)
                 .frame(width: Theme.Size.smallIcon, height: Theme.Size.smallIcon)
                 .background(Theme.hairline, in: .rect(cornerRadius: Theme.Radius.small - 4))
-                .transition(.scale.combined(with: .opacity))
+                .transition(MeltTransition())
         } else if entry.skipped {
             Text("Skipped")
                 .font(Theme.Typeface.captionBold)

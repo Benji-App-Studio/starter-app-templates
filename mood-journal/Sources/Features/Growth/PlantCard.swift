@@ -18,18 +18,19 @@ struct PlantCard: View {
                     .scaledToFit()
                     .frame(height: Theme.Size.plant)
                     .id(picture)
-                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.94, anchor: .bottom)))
+                    .transition(GrowTransition())
             }
             // The small plants leave the top of the picture empty, so the card starts lower for them.
             .frame(height: picture < PlantStage.firstTall ? Theme.Size.plantLow : Theme.Size.plant, alignment: .bottom)
             .clipped()
             .accessibilityHidden(true)
             VStack(spacing: Theme.Spacing.xxs) {
-                Text(grew ? GrowthConfig.grew : stage.title)
+                // The words belong to the plant in the picture, and change with it.
+                let words = GrowthConfig.stages[picture]
+                changing(grew ? GrowthConfig.grew : words.title)
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)
-                    .contentTransition(.opacity)
-                Text(stage.line)
+                changing(words.line)
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
             }
@@ -62,17 +63,26 @@ struct PlantCard: View {
         .task(id: stage.index) { await grow() }
     }
 
+    /// Text that writes its next words in the place of the last ones.
+    private func changing(_ text: String) -> some View {
+        ZStack {
+            Text(text)
+                .id(text)
+                .transition(InkTransition(characters: text.count))
+        }
+    }
+
     private func grow() async {
         let seen = min(model.plantStage, stage.index)
         model.plantStage = stage.index
         shown = seen
         guard seen < stage.index else { return }
-        try? await Task.sleep(for: .milliseconds(600))
-        withAnimation(Motion.respecting(reduceMotion, Motion.celebrate)) {
+        try? await Task.sleep(for: .milliseconds(1300))
+        withAnimation(Motion.respecting(reduceMotion, Motion.fill)) {
             shown = stage.index
             grew = true
         }
         try? await Task.sleep(for: Motion.toastHold)
-        withAnimation(Motion.quick) { grew = false }
+        withAnimation(Motion.melt) { grew = false }
     }
 }

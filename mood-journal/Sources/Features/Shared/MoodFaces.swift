@@ -16,6 +16,7 @@ struct MoodFaces: View {
                             .scaledToFit()
                             .frame(maxWidth: Theme.Size.moodPick)
                             .scaleEffect(isOn ? 1.14 : 1)
+                            .zoomSource(ActivitySheet.face(mood.rawValue))
                         Text(mood.word)
                             .font(Theme.Typeface.tiny.weight(isOn ? .bold : .medium))
                             .foregroundStyle(isOn ? Theme.ink : Theme.secondary)

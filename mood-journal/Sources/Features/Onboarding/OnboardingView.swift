@@ -23,12 +23,14 @@ struct OnboardingView: View {
             ZStack {
                 page
                     .id(step)
-                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                    .transition(.asymmetric(insertion: .identity, removal: AnyTransition(LeaveTransition())))
                     .environment(\.onboardingDots, dots)
             }
             .frame(maxHeight: .infinity)
         }
         .dynamicTypeSize(...Theme.Size.pinnedPageType)
+        // One footer for all pages: it stays while the pages change in front of it.
+        .background(alignment: .bottom) { CloudFooter() }
         .paperBackground()
         .animation(Motion.respecting(reduceMotion, Motion.step), value: step)
         .sensoryFeedback(.selection, trigger: step)

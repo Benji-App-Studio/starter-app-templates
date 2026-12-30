@@ -25,7 +25,7 @@ struct FloatingCardModifier<Card: View>: ViewModifier {
                             .background(Theme.card.shadow(Theme.Shadow.dialog), in: .rect(cornerRadius: Theme.Radius.sheet))
                             .padding(.horizontal, Theme.Size.floatingCardInset)
                             .accessibilityAddTraits(.isModal)
-                            .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.94)))
+                            .transition(MeltTransition())
                     }
                 }
             }

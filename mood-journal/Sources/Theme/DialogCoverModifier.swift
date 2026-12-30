@@ -20,12 +20,12 @@ struct DialogCoverModifier<Card: View>: ViewModifier {
                         .accessibilityHidden(true)
                     if shows {
                         card(close)
-                            .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.92)))
+                            .transition(MeltTransition())
                     }
                 }
                 .presentationBackground(.clear)
                 .onAppear {
-                    withAnimation(Motion.respecting(reduceMotion, Motion.quick)) { shows = true }
+                    withAnimation(Motion.respecting(reduceMotion, Motion.card)) { shows = true }
                 }
                 .sensoryFeedback(.warning, trigger: shows) { _, new in new && warns }
             }

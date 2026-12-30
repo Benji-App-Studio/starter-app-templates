@@ -6,12 +6,13 @@ enum RoutineRunner {
     /// Returns the sheet to show, or nil when the tap was handled in place.
     static func run(_ entry: RoutineEntry, on day: Date, model: AppModel, context: ModelContext,
                     toasts: ToastCenter) -> ActivitySheet? {
+        let source = ActivitySheet.row(entry.task)
         switch entry.task.action {
-        case .mood: return .newMood(day: day, level: nil)
+        case .mood: return ActivitySheet(page: .newMood(day: day, level: nil), source: source)
         case .gratitude, .anxiety, .worry:
-            return entry.task.action.journalKind.map { .newJournal($0, day: day) }
+            return entry.task.action.journalKind.map { ActivitySheet(page: .newJournal($0, day: day), source: source) }
         case .breathing:
-            return .breathing(entry.task, day: day)
+            return ActivitySheet(page: .breathing(entry.task, day: day), source: source)
         case .test:
             model.tab = .tests
             return nil

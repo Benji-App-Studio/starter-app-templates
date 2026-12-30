@@ -8,9 +8,13 @@ struct MainView: View {
     @Environment(PurchaseStore.self) private var store
     @Environment(ReminderStore.self) private var reminders
     @Environment(\.modelContext) private var context
+    /// False behind the paywall and under the tide: nothing may open by itself then.
+    let isShown: Bool
     @State private var asksTrialReminder = false
     @State private var trialReminderSet = false
     @State private var notice: Notice?
+
+    private var showsStreak: Bool { model.presentsStreak && model.openCovers == 0 }
 
     var body: some View {
         @Bindable var model = model
@@ -23,13 +27,13 @@ struct MainView: View {
                 Tab(AppTab.profile.title, systemImage: AppTab.profile.symbol, value: AppTab.profile) { ProfileView() }
             }
             .tint(Theme.plum)
-            if model.presentsStreak {
+            if showsStreak {
                 StreakView { model.presentsStreak = false }
-                    .transition(.opacity)
+                    .transition(IrisTransition(origin: Theme.Size.streakPill))
                     .zIndex(1)
             }
         }
-        .animation(Motion.card, value: model.presentsStreak)
+        .animation(Motion.celebrate, value: showsStreak)
         .sensoryFeedback(.selection, trigger: model.tab)
         .sheet(isPresented: $model.presentsPaywall) {
             PaywallView { model.presentsPaywall = false }
@@ -52,6 +56,7 @@ struct MainView: View {
             addStarters()
             checkTrialQuestion()
         }
+        .onChange(of: isShown) { checkTrialQuestion() }
         .onChange(of: model.entitled) { checkTrialQuestion() }
         .onChange(of: model.presentsPaywall) { checkTrialQuestion() }
     }
@@ -68,7 +73,7 @@ struct MainView: View {
     }
 
     private func checkTrialQuestion() {
-        guard model.entitled, model.trialStartedAt != nil, !model.trialReminderAsked, !model.presentsPaywall else { return }
+        guard isShown, model.entitled, model.trialStartedAt != nil, !model.trialReminderAsked, !model.presentsPaywall else { return }
         asksTrialReminder = true
         model.trialReminderAsked = true
     }

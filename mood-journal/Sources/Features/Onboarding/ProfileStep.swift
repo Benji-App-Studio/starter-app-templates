@@ -37,7 +37,7 @@ struct ProfileStep: View {
         .onAppear { name = model.profileName }
         .task {
             // After the page has arrived, so the keyboard does not push it on the way in.
-            try? await Task.sleep(for: .milliseconds(450))
+            try? await Task.sleep(for: Motion.beforeKeyboard)
             if name.isEmpty { nameFocused = true }
         }
         .task(id: pickedItem) {

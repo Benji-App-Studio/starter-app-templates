@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The shared page shape: scrolling content above the progress dots and one pinned main button,
-/// inset from the edges and sitting on a soft halo, over the cloud footer.
+/// inset from the edges and sitting on a soft halo.
 struct OnboardingPage<Content: View>: View {
     let button: String
     var isEnabled = true
@@ -22,7 +22,11 @@ struct OnboardingPage<Content: View>: View {
                         if let hero {
                             heroImage(hero, height: (proxy.size.height + proxy.safeAreaInsets.top) * Theme.Size.welcomeShare)
                         }
-                        content
+                        Group(subviews: content) { parts in
+                            ForEach(parts.indices, id: \.self) { index in
+                                parts[index].reveal(index)
+                            }
+                        }
                     }
                     .padding(.horizontal, Theme.Spacing.gutter)
                     .padding(.top, hero == nil ? Theme.Spacing.lg : 0)
@@ -52,7 +56,6 @@ struct OnboardingPage<Content: View>: View {
             }
             .padding(.bottom, Theme.Spacing.md)
         }
-        .background(alignment: .bottom) { CloudFooter() }
     }
 
     private func heroImage(_ name: String, height: CGFloat) -> some View {

@@ -65,7 +65,7 @@ struct RoutineCard: View {
                     }
                     .buttonStyle(PressStyle())
                     .disabled(isFuture)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .transition(MeltTransition())
                 }
                 if day.entries.count <= preview {
                     AddTaskRow(action: addTask)

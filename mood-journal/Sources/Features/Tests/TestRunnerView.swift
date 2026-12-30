@@ -18,17 +18,18 @@ struct TestRunnerView: View {
     @State private var advancing = false
 
     var body: some View {
-        Group {
+        ZStack {
             if finished {
                 NavigationStack {
                     TestResultView(test: test, record: record) { dismiss() }
                 }
-                .transition(.opacity)
+                .transition(IrisTransition(origin: .center))
+                .zIndex(1)
             } else {
                 questionPage
             }
         }
-        .animation(Motion.respecting(reduceMotion, Motion.step), value: finished)
+        .animation(Motion.respecting(reduceMotion, Motion.celebrate), value: finished)
         .onAppear { index = min(record.resumeIndex, test.questions.count - 1) }
     }
 
@@ -50,6 +51,7 @@ struct TestRunnerView: View {
                         .foregroundStyle(Theme.ink)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
+                        .ink(question.text)
                         .accessibilityAddTraits(.isHeader)
                     if index >= test.questions.count * 2 / 3 && index < test.questions.count - 1 && test.questions.count > 5 {
                         Text("Almost there, keep going")
@@ -72,7 +74,7 @@ struct TestRunnerView: View {
             .scrollBounceBehavior(.basedOnSize)
             .scrollClipDisabled()
             .id(index)
-            .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+            .transition(.asymmetric(insertion: .identity, removal: AnyTransition(LeaveTransition())))
             HStack {
                 if index > 0 {
                     Button { if !advancing { index -= 1 } } label: {

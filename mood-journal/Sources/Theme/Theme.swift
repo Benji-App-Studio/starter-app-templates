@@ -50,6 +50,20 @@ enum Theme {
         static let sageInk = Color(light: 0x357052, dark: 0x8ACFA6)
     }
 
+    /// The breathing water and the tide between screens. `dusk` is the start of a session, `dawn` its end.
+    enum Tide {
+        static let skyTop = (dusk: Color(light: 0xD5CDF0, dark: 0x1A1730), dawn: Color(light: 0xFFEBD6, dark: 0x3F2F52))
+        static let skyMiddle = (dusk: Color(light: 0xE6DBF3, dark: 0x282142), dawn: Color(light: 0xFFDDC9, dark: 0x6A4258))
+        static let skyLow = (dusk: Color(light: 0xF5DDE0, dark: 0x3A2C52), dawn: Color(light: 0xFFE3A6, dark: 0xA9634F))
+        static let waterTop = (dusk: Color(light: 0xB4C9F0, dark: 0x2F4A78), dawn: Color(light: 0xA9D8E6, dark: 0x3F6E8C))
+        static let waterDeep = (dusk: Color(light: 0x7C97D6, dark: 0x141F3B), dawn: Color(light: 0x68AFCB, dark: 0x1B3B54))
+        static let sun = Color(light: 0xFFD27A, dark: 0xF7B567)
+        static let light = Color(light: 0xFFFFFF, dark: 0xFFE9CF)
+        static let curtainBack = Color(light: 0xC9DDF5, dark: 0x2B3F63)
+        static let curtainMiddle = Color(light: 0xD9CDF0, dark: 0x3A2F56)
+        static let curtainFront = Color(light: 0xFBE3D8, dark: 0x4B3350)
+    }
+
     /// The five mood colours, awful to great, for charts and pixels.
     static let moods: [Color] = [
         Color(light: 0x6C6FC4, dark: 0x8A8DDA),
@@ -131,6 +145,8 @@ enum Theme {
         static let streakFlame: CGFloat = 150
         static let streakFlameSmall: CGFloat = 80
         static let streakPip: CGFloat = 200
+        /// Where Home's flame is on the screen: the streak page opens out of it and closes into it.
+        static let streakPill = UnitPoint(x: 0.88, y: 0.11)
         /// Profile's stacked "Edit profile" button.
         static let editButton = CGSize(width: 118, height: 46)
         /// The task sheet's day chips and its round minus and plus.
@@ -149,9 +165,13 @@ enum Theme {
         static let moodPick: CGFloat = 54
         /// Pip on the lock screen and the privacy cover.
         static let lockPip: CGFloat = 120
-        /// The breathing guide: its full size and the session ring around it.
-        static let breath: CGFloat = 280
-        static let breathRing: CGFloat = 5
+        /// The breathing scene: Pip's size, and the room kept for the words above the highest water, for the
+        /// button under the lowest, and for the choices before a session.
+        static let tidePip: ClosedRange<CGFloat> = 130...220
+        static let tideWords: CGFloat = 240
+        static let tideFloor: CGFloat = 170
+        static let tideControls: CGFloat = 330
+        static let breathDrop: CGFloat = 8
         /// Pip and the plant on Growth, and the part of the picture that the first stages fill.
         static let plant: CGFloat = 230
         static let plantLow: CGFloat = 136
@@ -227,6 +247,8 @@ enum Theme {
 
     /// Newsreader gives headings their warmth; everything you tap or read in rows is SF.
     enum Typeface {
+        /// One or two words alone on a scene.
+        static let hero = Font.custom(FontName.medium, size: 38, relativeTo: .largeTitle)
         static let title = Font.custom(FontName.medium, size: 28, relativeTo: .title)
         static let heading = Font.custom(FontName.medium, size: 22, relativeTo: .title2)
         static let section = Font.custom(FontName.medium, size: 20, relativeTo: .title3)

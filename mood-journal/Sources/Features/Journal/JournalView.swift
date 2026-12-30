@@ -10,7 +10,6 @@ struct JournalView: View {
     @State private var sheet: ActivitySheet?
     @State private var deleting: FeedItem?
     @State private var showsStats = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let groups = FeedItem.grouped(checkIns: checkIns, journals: journals)
@@ -30,7 +29,7 @@ struct JournalView: View {
                             ForEach(group.items) { item in
                                 FeedCard(item: item, edit: { edit(item) }, delete: { deleting = item })
                                     .padding(.horizontal, Theme.Spacing.gutter)
-                                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
+                                    .transition(MeltTransition())
                             }
                         }
                     }
@@ -76,8 +75,8 @@ struct JournalView: View {
 
     private func edit(_ item: FeedItem) {
         switch item {
-        case .mood(let checkIn): sheet = .editMood(checkIn)
-        case .journal(let entry): sheet = .editJournal(entry)
+        case .mood(let checkIn): sheet = ActivitySheet(page: .editMood(checkIn), source: ActivitySheet.entry(checkIn.id))
+        case .journal(let entry): sheet = ActivitySheet(page: .editJournal(entry), source: ActivitySheet.entry(entry.id))
         }
     }
 

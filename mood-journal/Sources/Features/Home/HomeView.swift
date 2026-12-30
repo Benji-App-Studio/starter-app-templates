@@ -24,7 +24,7 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                     header(streak: streak)
                         .padding(.bottom, -Theme.Spacing.lg)
-                    MoodNowCard(latest: latestToday) { sheet = .newMood(day: .now, level: $0) }
+                    MoodNowCard(latest: latestToday) { sheet = ActivitySheet(page: .newMood(day: .now, level: $0), source: ActivitySheet.face($0)) }
                         .padding(.horizontal, Theme.Spacing.gutter)
                     RoutineCard(today: model.today,
                                 routine: { RoutineDay(day: $0, tasks: tasks, logs: logs, checkIns: checkIns,
@@ -33,14 +33,17 @@ struct HomeView: View {
                     if !model.routineTipSeen {
                         RoutineTip { model.routineTipSeen = true }
                             .padding(.horizontal, Theme.Spacing.gutter)
-                            .transition(.opacity)
+                            .transition(MeltTransition())
                     }
                     TestShelf(title: "Test Results", symbol: "rosette", color: Theme.Tint.skyInk, style: .tile,
-                              tests: TestCatalog.tests, completed: completed, open: model.open)
+                              tests: TestCatalog.tests, completed: completed) { test, _ in model.open(test) }
                     TestShelf(title: "Uplifting Quizzes", symbol: "sparkles", color: Theme.Tint.roseInk, style: .quiz,
-                              tests: TestCatalog.quizzes, completed: completed, open: model.open)
+                              tests: TestCatalog.quizzes, completed: completed) { test, _ in model.open(test) }
                     // A breathing task in today's routine is ticked by this card too.
-                    BreatheCard { sheet = .breathing(tasks.first { $0.action == .breathing && $0.isScheduled(on: model.today) }, day: .now) }
+                    BreatheCard {
+                        let task = tasks.first { $0.action == .breathing && $0.isScheduled(on: model.today) }
+                        sheet = ActivitySheet(page: .breathing(task, day: .now), source: ActivitySheet.breatheCard)
+                    }
                     CheckInCard()
                         .padding(.horizontal, Theme.Spacing.gutter)
                     AffirmationCard()

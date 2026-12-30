@@ -44,6 +44,7 @@ struct BreatheCard: View {
                 .contentShape(.rect)
             }
             .buttonStyle(PressStyle())
+            .zoomSource(ActivitySheet.breatheCard)
             .accessibilityLabel("Mindful Breathing. Breathe your stress out")
             .accessibilityHint("Starts the breathing exercise")
         }

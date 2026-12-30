@@ -1,10 +1,10 @@
 import SwiftData
 import SwiftUI
 
-/// Mindful Breathing: pick a pattern and a length, then follow the circle and Pip as they grow and
-/// shrink. A ring counts the session. Pausing, or leaving the app, starts the present breath again.
-/// Finishing ticks the routine task and counts for the streak. Under Reduce Motion only the words
-/// and the ring change.
+/// Mindful Breathing: pick a pattern and a length, then follow the water as it rises and falls under
+/// Pip. The sky goes from dusk to dawn over the session. Pausing, or leaving the app, starts the
+/// present breath again. Finishing ticks the routine task and counts for the streak. Under Reduce
+/// Motion the water stays still and only the words, the drops and the light change.
 struct BreathingView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
@@ -23,7 +23,8 @@ struct BreathingView: View {
     @State private var breaths = 0
     @State private var phase: BreathPhase?
     @State private var secondsLeft = 0
-    @State private var expanded = false
+    /// 0 is the end of a breath out, 1 is the top of a breath in.
+    @State private var fullness = 0.4
 
     private enum Stage { case setup, running, paused, finished }
 
@@ -32,7 +33,7 @@ struct BreathingView: View {
 
     var body: some View {
         page
-            .animation(Motion.card, value: stage)
+            .animation(Motion.melt, value: stage)
             .sensoryFeedback(.impact(weight: .light), trigger: secondsLeft) { _, _ in secondsLeft == phase?.seconds }
             .sensoryFeedback(.success, trigger: stage) { _, now in now == .finished }
             .task(id: stage) { if stage == .running { await run() } }
@@ -44,60 +45,58 @@ struct BreathingView: View {
     }
 
     private var page: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            HStack {
-                CircleIconButton(symbol: "xmark", label: "Close") { dismiss() }
-                Spacer()
+        ZStack(alignment: .top) {
+            TideScene(fullness: reduceMotion ? 0.5 : fullness, dawn: dawn, resting: stage == .running ? 0 : 1, isStill: reduceMotion)
+                .animation(Motion.respecting(reduceMotion, Motion.settle), value: stage)
+                .animation(Motion.settle, value: breaths)
+            VStack(spacing: 0) {
+                HStack {
+                    CircleIconButton(symbol: "xmark", label: "Close", fill: Theme.card.opacity(0.7)) { dismiss() }
+                    Spacer()
+                }
+                words
+                    .padding(.top, Theme.Spacing.xs)
+                Spacer(minLength: 0)
+                ZStack(alignment: .bottom) { controls }
+                    .dynamicTypeSize(...Theme.Size.fixedControlType)
             }
-            Spacer(minLength: 0)
-            guide
-            words
-            Spacer(minLength: 0)
-            controls
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.vertical, Theme.Spacing.md)
         }
-        .padding(Theme.Spacing.gutter)
-        .paperBackground()
     }
+
+    /// The part of the session that is done. The last breath brings the whole sun up.
+    private var dawn: Double { stage == .finished ? 1 : Double(breaths) / Double(total) }
 
     private var words: some View {
-        VStack(spacing: Theme.Spacing.xxs) {
-            Text(headline)
-                .font(Theme.Typeface.title)
-                .foregroundStyle(Theme.ink)
-                .contentTransition(.opacity)
-            Text(caption)
-                .font(Theme.Typeface.callout)
-                .foregroundStyle(Theme.secondary)
-                .monospacedDigit()
+        VStack(spacing: Theme.Spacing.xs) {
+            ZStack {
+                Text(headline)
+                    .font(Theme.Typeface.hero)
+                    .foregroundStyle(Theme.ink)
+                    .id(headline)
+                    .transition(InkTransition(characters: headline.count))
+            }
+            .animation(Motion.quick, value: headline)
+            if stage == .running, let phase {
+                BreathDrops(total: phase.seconds, left: secondsLeft)
+                    .padding(.vertical, Theme.Spacing.xxs)
+                    .transition(MeltTransition())
+            }
+            ZStack {
+                Text(caption)
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.ink.opacity(0.75))
+                    .monospacedDigit()
+                    .id(caption)
+                    .transition(InkTransition(characters: caption.count))
+            }
+            .animation(Motion.quick, value: caption)
         }
         .multilineTextAlignment(.center)
-        .animation(Motion.quick, value: headline)
-        .accessibilityElement(children: .combine)
-    }
-
-    /// The circle, Pip and the session ring.
-    private var guide: some View {
-        let scale: CGFloat = reduceMotion ? 0.8 : expanded ? 1 : 0.55
-        return ZStack {
-            Circle().fill(Theme.Tint.sky)
-            Circle()
-                .fill(Theme.Tint.skyInk.opacity(0.28))
-                .scaleEffect(scale)
-            Image("pip-rest")
-                .resizable()
-                .scaledToFit()
-                .frame(width: Theme.Size.breath * 0.42)
-                .scaleEffect(reduceMotion ? 1 : expanded ? 1.12 : 0.88)
-            Circle().stroke(Theme.hairline, lineWidth: Theme.Size.breathRing)
-            Circle()
-                .trim(from: 0, to: Double(breaths) / Double(total))
-                .stroke(Theme.Tint.skyInk, style: StrokeStyle(lineWidth: Theme.Size.breathRing, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-                .animation(Motion.fill, value: breaths)
-        }
-        .frame(maxWidth: Theme.Size.breath, maxHeight: Theme.Size.breath)
-        .aspectRatio(1, contentMode: .fit)
-        .accessibilityHidden(true)
+        .dynamicTypeSize(...Theme.Size.pinnedPageType)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(headline). \(caption)")
     }
 
     @ViewBuilder
@@ -116,18 +115,38 @@ struct BreathingView: View {
                 PrimaryButton(title: "Start") { stage = .running }
                 Text(BreathingConfig.comfort)
                     .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
+                    .foregroundStyle(Theme.ink.opacity(0.8))
                     .multilineTextAlignment(.center)
             }
+            .dynamicTypeSize(...Theme.Size.fixedPageType)
+            .transition(SinkTransition())
         case .running:
-            QuietButton(title: "Pause", action: pause)
+            Button(action: pause) {
+                Label("Pause", systemImage: "pause.fill")
+                    .font(Theme.Typeface.label)
+                    .foregroundStyle(Theme.ink)
+                    .padding(.horizontal, Theme.Spacing.xl)
+                    .frame(minHeight: Theme.Size.tapTarget)
+                    .background(Theme.card.opacity(0.7), in: .capsule)
+            }
+            .buttonStyle(PressStyle())
+            .transition(SinkTransition())
         case .paused:
             VStack(spacing: Theme.Spacing.xs) {
                 PrimaryButton(title: "Continue") { stage = .running }
-                QuietButton(title: "End here") { dismiss() }
+                Button { dismiss() } label: {
+                    Text("End here")
+                        .font(Theme.Typeface.label)
+                        .foregroundStyle(Theme.ink)
+                        .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(PressStyle())
             }
+            .transition(SinkTransition())
         case .finished:
             PrimaryButton(title: "Done") { dismiss() }
+                .transition(SinkTransition())
         }
     }
 
@@ -145,7 +164,7 @@ struct BreathingView: View {
     private var caption: String {
         switch stage {
         case .setup: "\(pattern.caption). \(total) slow breaths."
-        case .running: phase == nil ? "We start in a moment" : "\(secondsLeft), breath \(current) of \(total)"
+        case .running: phase == nil ? "We start in a moment" : "Breath \(current) of \(total)"
         case .paused: "Breath \(current) of \(total). Take your time."
         case .finished: "\(total) slow breaths, done."
         }
@@ -154,18 +173,20 @@ struct BreathingView: View {
     private func pause() {
         stage = .paused
         phase = nil
-        withAnimation(Motion.respecting(reduceMotion, Motion.screen)) { expanded = false }
+        withAnimation(Motion.settle) { fullness = 0.4 }
     }
 
     /// Leaving the `running` stage cancels this task; each wait then ends at once and it returns.
     private func run() async {
-        guard await wait(seconds: 1) else { return }
+        // The water goes down first, so the first breath in has somewhere to come from.
+        withAnimation(Motion.settle) { fullness = 0 }
+        guard await wait(seconds: 2) else { return }
         while breaths < total {
             for next in pattern.phases {
                 phase = next
-                withAnimation(Motion.respecting(reduceMotion, Motion.breath(next.seconds))) {
-                    if next.kind == .breatheIn { expanded = true }
-                    if next.kind == .breatheOut { expanded = false }
+                withAnimation(Motion.breath(next.seconds)) {
+                    if next.kind == .breatheIn { fullness = 1 }
+                    if next.kind == .breatheOut { fullness = 0 }
                 }
                 for second in 0..<next.seconds {
                     secondsLeft = next.seconds - second

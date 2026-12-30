@@ -5,10 +5,8 @@ import SwiftUI
 struct TrialPaywall: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var notice: Notice?
-    @State private var appeared = false
     let close: () -> Void
 
     var body: some View {
@@ -27,17 +25,16 @@ struct TrialPaywall: View {
                         .containerRelativeFrame(.vertical) { height, _ in
                             typeSize.isAccessibilitySize ? Theme.Size.paywallArtLow : min(max(height - Theme.Size.paywallWords, Theme.Size.paywallArtLow), Theme.Size.paywallArt)
                         }
-                        .opacity(appeared ? 1 : 0)
-                        .offset(y: appeared || reduceMotion ? 0 : Motion.rise * 2)
+                        .reveal(0)
                         .padding(.top, Theme.Spacing.section)
                         .accessibilityHidden(true)
                     offer
-                        .opacity(appeared ? 1 : 0)
+                        .reveal(2)
                     Text(PaywallConfig.noCommitment)
                         .font(Theme.Typeface.label)
                         .foregroundStyle(Theme.secondary)
+                        .reveal(3)
                     benefits
-                        .opacity(appeared ? 1 : 0)
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.md)
@@ -77,14 +74,11 @@ struct TrialPaywall: View {
         }
         .paperBackground()
         .noticeAlert($notice)
-        .onAppear {
-            withAnimation(Motion.respecting(reduceMotion, Motion.screen)) { appeared = true }
-        }
     }
 
     private var benefits: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            ForEach(PaywallConfig.benefits, id: \.text) { benefit in
+            ForEach(Array(PaywallConfig.benefits.enumerated()), id: \.element.text) { offset, benefit in
                 Label {
                     Text(benefit.text)
                         .foregroundStyle(Theme.ink)
@@ -94,6 +88,7 @@ struct TrialPaywall: View {
                         .foregroundStyle(Theme.plum)
                         .frame(width: Theme.Spacing.xl)
                 }
+                .reveal(offset + 4)
             }
         }
         .font(Theme.Typeface.callout)

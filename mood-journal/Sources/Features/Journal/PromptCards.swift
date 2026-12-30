@@ -8,11 +8,13 @@ struct PromptCards: View {
         ScrollView(.horizontal) {
             HStack(spacing: Theme.Spacing.sm) {
                 card(title: "Track Your Mood", subtitle: "Add new journal entry.", symbol: "face.smiling",
-                     fill: Theme.Tint.sun, ink: Theme.Tint.sunInk) { open(.newMood(day: .now, level: nil)) }
+                     fill: Theme.Tint.sun, ink: Theme.Tint.sunInk) { open(ActivitySheet(page: .newMood(day: .now, level: nil), source: ActivitySheet.prompt(nil))) }
+                    .zoomSource(ActivitySheet.prompt(nil))
                 ForEach(JournalKind.allCases) { kind in
                     card(title: kind.title, subtitle: kind.subtitle, symbol: kind.symbol, fill: kind.tint, ink: kind.ink) {
-                        open(.newJournal(kind, day: .now))
+                        open(ActivitySheet(page: .newJournal(kind, day: .now), source: ActivitySheet.prompt(kind)))
                     }
+                    .zoomSource(ActivitySheet.prompt(kind))
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)

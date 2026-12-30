@@ -19,6 +19,7 @@ struct GrowthView: View {
                     TabTitle("Growth")
                         .padding(.bottom, -Theme.Spacing.md)
                     PlantCard(stage: PlantStage(activeDays: streak.activeDays.count))
+                        .reveal(0)
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                         SectionHeader(title: "How far you've come")
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: Theme.Spacing.sm) {
@@ -32,7 +33,9 @@ struct GrowthView: View {
                                  tint: Theme.Tint.sky, ink: Theme.flame)
                         }
                     }
+                    .reveal(2)
                     overwhelmCard
+                        .reveal(4)
                     Text("\(AppConfig.name) is for reflection, not a replacement for professional care. If you're struggling, please reach out to someone you trust or a local helpline.")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)

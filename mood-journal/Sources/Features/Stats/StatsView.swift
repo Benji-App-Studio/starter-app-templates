@@ -21,8 +21,10 @@ struct StatsView: View {
                 }
                 .pickerStyle(.segmented)
                 averageCard(points(inPeriod, interval: interval), interval: interval)
-                if let insight = MoodInsight(inPeriod) { InsightCard(insight: insight) }
+                    .reveal(0)
+                if let insight = MoodInsight(inPeriod) { InsightCard(insight: insight).reveal(1) }
                 JoyDownCard(checkIns: inPeriod, showsJoy: $showsJoy)
+                    .reveal(2)
                 DistributionCard(checkIns: inPeriod)
                 YearPixelsCard(checkIns: checkIns)
             }
@@ -34,7 +36,7 @@ struct StatsView: View {
         .toolbarVisibility(.visible, for: .navigationBar)
         .animation(Motion.quick, value: period)
         .sensoryFeedback(.selection, trigger: period)
-        .onAppear { withAnimation(Motion.fill) { drawn = true } }
+        .onAppear { withAnimation(Motion.fill.delay(Motion.lead * 3)) { drawn = true } }
     }
 
     private func averageCard(_ points: [MoodPoint], interval: DateInterval) -> some View {

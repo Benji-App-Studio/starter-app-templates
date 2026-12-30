@@ -22,15 +22,19 @@ struct SwipeTestsStep: View {
                 .padding(.horizontal, Theme.Spacing.gutter)
             ZStack {
                 ForEach(Array(tests.enumerated()).reversed(), id: \.element.id) { offset, test in
-                    if offset >= index && offset <= index + 1 {
+                    if offset >= index && offset <= index + 2 {
+                        // 0 is the front of the stack. The cards behind come forward as the front one leaves.
+                        let depth = offset == index ? 0 : Double(offset - index) - leaving
                         SwipeCard(test: test)
-                            .scaleEffect(offset == index ? 1 : 0.92, anchor: .top)
-                            .offset(y: offset == index ? 0 : -Theme.Spacing.xs - 2)
+                            .overlay(alignment: .top) { if offset == index { stamp } }
+                            .scaleEffect(1 - 0.08 * depth, anchor: .top)
+                            .offset(y: -Theme.Spacing.sm * depth)
+                            .opacity(min(1, 2 - depth))
                             .offset(offset == index ? drag : .zero)
                             .rotationEffect(.degrees(offset == index && !reduceMotion ? Double(drag.width / 24) : 0))
-                            .overlay(alignment: .top) { if offset == index { stamp } }
                             .gesture(offset == index ? dragGesture : nil)
-                            .transition(.identity)
+                            .accessibilityHidden(offset != index)
+                            .transition(reduceMotion ? .opacity : .identity)
                     }
                 }
             }
@@ -38,11 +42,13 @@ struct SwipeTestsStep: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.sm)
             .layoutPriority(1)
+            .reveal(1)
             HStack(spacing: Theme.Spacing.section + Theme.Spacing.xs) {
                 thumb(liked: false)
                 thumb(liked: true)
             }
             .padding(.top, Theme.Spacing.xs)
+            .reveal(3)
             Spacer(minLength: Theme.Spacing.md)
             if let dots {
                 ProgressDots(count: dots.count, current: dots.current)
@@ -51,23 +57,23 @@ struct SwipeTestsStep: View {
         }
         .padding(.top, Theme.Spacing.lg)
         .dynamicTypeSize(...Theme.Size.fixedPageType)
-        .background(alignment: .bottom) { CloudFooter() }
         .sensoryFeedback(.selection, trigger: decided)
         .sensoryFeedback(.impact(weight: .light), trigger: pastThreshold) { _, new in new }
     }
 
-    @ViewBuilder
+    /// How far the front card is on its way out, 0 to 1.
+    private var leaving: Double { min(1, abs(drag.width) / 300) }
+
+    /// The thumb on the front card. It shows as the card is pulled and leaves with it.
     private var stamp: some View {
-        if abs(drag.width) > 24 {
-            Image(systemName: drag.width > 0 ? "hand.thumbsup.fill" : "hand.thumbsdown.fill")
-                .font(.system(size: 34, weight: .bold))
-                .foregroundStyle(drag.width > 0 ? Theme.success : Theme.danger)
-                .padding(Theme.Spacing.md)
-                .background(Theme.card, in: .circle)
-                .opacity(min(1, abs(drag.width) / threshold))
-                .padding(.top, Theme.Spacing.lg)
-                .accessibilityHidden(true)
-        }
+        Image(systemName: drag.width > 0 ? "hand.thumbsup.fill" : "hand.thumbsdown.fill")
+            .font(.system(size: 34, weight: .bold))
+            .foregroundStyle(drag.width > 0 ? Theme.success : Theme.danger)
+            .padding(Theme.Spacing.md)
+            .background(Theme.card, in: .circle)
+            .opacity(min(1, abs(drag.width) / threshold))
+            .padding(.top, Theme.Spacing.lg)
+            .accessibilityHidden(true)
     }
 
     private var dragGesture: some Gesture {
@@ -112,7 +118,7 @@ struct SwipeTestsStep: View {
             if index + 1 >= tests.count {
                 next()
             } else {
-                index += 1
+                withAnimation(reduceMotion ? Motion.quick : nil) { index += 1 }
             }
         }
     }
