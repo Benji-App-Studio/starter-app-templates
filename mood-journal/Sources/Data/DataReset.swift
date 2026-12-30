@@ -21,6 +21,8 @@ enum DataReset {
         feelings.reset()
         passcode.remove()
         reminders.reset()
+        UserDefaults.standard.removeObject(forKey: BreathingView.patternKey)
+        UserDefaults.standard.removeObject(forKey: BreathingView.minutesKey)
         model.reset()
     }
 }

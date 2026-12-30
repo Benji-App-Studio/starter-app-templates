@@ -6,7 +6,7 @@ enum PersonalityTest {
         id: "personality",
         title: "Personality Type",
         summary: "Find out how you recharge, decide and plan.",
-        about: "Sixteen statements about how you spend energy, take in the world, make choices and organise your days. There are no right answers: pick what is true most of the time, not what you wish were true.",
+        about: "Sixteen statements about how you spend energy, take in the world, make choices and organize your days. There are no right answers: pick what is true most of the time, not what you wish were true.",
         kind: .test,
         cover: "cover-personality",
         minutes: 4,
@@ -14,7 +14,7 @@ enum PersonalityTest {
         benefits: ["See your natural strengths", "Understand how you recharge", "Know what drains you"],
         style: .likert,
         questions: [
-            .agree("After a busy social day I feel energised rather than tired.", key: "E"),
+            .agree("After a busy social day I feel energized rather than tired.", key: "E"),
             .agree("I think out loud and figure things out by talking.", key: "E"),
             .agree("I'd rather have a quiet night in than go to a party.", key: "I"),
             .agree("I need time alone to process before I share how I feel.", key: "I"),

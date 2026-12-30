@@ -5,7 +5,6 @@ import SwiftUI
 struct ProfileStep: View {
     @Environment(AppModel.self) private var model
     @Environment(ProfileStore.self) private var profile
-    @Environment(ToastCenter.self) private var toasts
     @State private var name = ""
     @State private var pickedItem: PhotosPickerItem?
     @State private var picksPhoto = false
@@ -36,6 +35,11 @@ struct ProfileStep: View {
         }
         .photosPicker(isPresented: $picksPhoto, selection: $pickedItem, matching: .images)
         .onAppear { name = model.profileName }
+        .task {
+            // After the page has arrived, so the keyboard does not push it on the way in.
+            try? await Task.sleep(for: .milliseconds(450))
+            if name.isEmpty { nameFocused = true }
+        }
         .task(id: pickedItem) {
             if let data = await PhotoLoader.load(pickedItem, maxSide: 600) { profile.setPhoto(data) }
         }
@@ -46,7 +50,6 @@ struct ProfileStep: View {
     private func save() {
         model.profileName = trimmed
         nameFocused = false
-        toasts.show(OnboardingConfig.profileCreated)
         next()
     }
 }

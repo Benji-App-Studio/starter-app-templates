@@ -20,8 +20,8 @@ struct TaskEditorView: View {
     @State private var picksDate = false
     @State private var confirmsDelete = false
 
-    /// Monday first, as the chips read; values are Calendar weekdays (1 = Sunday).
-    private let weekdays: [(label: String, value: Int)] = [("M", 2), ("T", 3), ("W", 4), ("T", 5), ("F", 6), ("S", 7), ("S", 1)]
+    /// Calendar weekdays (1 = Sunday) from the first day of the week here, as the week on Home.
+    private let weekdays = DayMath.weekdays
 
     var body: some View {
         NavigationStack {
@@ -96,20 +96,20 @@ struct TaskEditorView: View {
                         }
                         Spacer(minLength: 0)
                         HStack(spacing: Theme.Spacing.sm) {
-                        stepButton("minus", tint: Theme.fill, ink: Theme.secondary, label: "Fewer times") {
-                            timesPerDay = max(1, timesPerDay - 1)
-                        }
-                        .disabled(timesPerDay <= 1)
-                        Text("\(timesPerDay)")
-                            .font(Theme.Typeface.headline)
-                            .monospacedDigit()
-                            .foregroundStyle(Theme.ink)
-                            .contentTransition(.numericText())
-                            .frame(minWidth: Theme.Spacing.lg)
-                        stepButton("plus", tint: Theme.accent.opacity(0.14), ink: Theme.accent, label: "More times") {
-                            timesPerDay = min(RoutineConfig.maxTimesPerDay, timesPerDay + 1)
-                        }
-                        .disabled(timesPerDay >= RoutineConfig.maxTimesPerDay)
+                            stepButton("minus", tint: Theme.fill, ink: Theme.secondary, label: "Fewer times") {
+                                timesPerDay = max(1, timesPerDay - 1)
+                            }
+                            .disabled(timesPerDay <= 1)
+                            Text("\(timesPerDay)")
+                                .font(Theme.Typeface.headline)
+                                .monospacedDigit()
+                                .foregroundStyle(Theme.ink)
+                                .contentTransition(.numericText())
+                                .frame(minWidth: Theme.Spacing.lg)
+                            stepButton("plus", tint: Theme.accent.opacity(0.14), ink: Theme.accent, label: "More times") {
+                                timesPerDay = min(RoutineConfig.maxTimesPerDay, timesPerDay + 1)
+                            }
+                            .disabled(timesPerDay >= RoutineConfig.maxTimesPerDay)
                         }
                     }
                     .animation(Motion.quick, value: timesPerDay)
@@ -138,10 +138,10 @@ struct TaskEditorView: View {
                         .accessibilityAddTraits(daily ? .isSelected : [])
                     }
                     HStack(spacing: Theme.Spacing.xxs) {
-                        ForEach(weekdays, id: \.value) { day in
-                            let isOn = daily || days.contains(day.value)
-                            Button { pick(day.value) } label: {
-                                Text(day.label)
+                        ForEach(weekdays, id: \.self) { day in
+                            let isOn = daily || days.contains(day)
+                            Button { pick(day) } label: {
+                                Text(DayMath.calendar.veryShortStandaloneWeekdaySymbols[day - 1])
                                     .font(Theme.Typeface.captionBold)
                                     .foregroundStyle(isOn ? Theme.accent : Theme.secondary)
                                     .dynamicTypeSize(...DynamicTypeSize.xxLarge)
@@ -151,7 +151,7 @@ struct TaskEditorView: View {
                                     .contentShape(.rect)
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel(DayMath.calendar.weekdaySymbols[day.value - 1])
+                            .accessibilityLabel(DayMath.calendar.weekdaySymbols[day - 1])
                             .accessibilityAddTraits(isOn ? .isSelected : [])
                         }
                     }
@@ -170,6 +170,8 @@ struct TaskEditorView: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .paperBackground()
             .animation(Motion.quick, value: daily)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

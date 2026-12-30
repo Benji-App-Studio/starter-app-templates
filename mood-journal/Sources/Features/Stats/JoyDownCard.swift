@@ -10,7 +10,7 @@ struct JoyDownCard: View {
         let color = showsJoy ? Theme.Tint.skyInk : Theme.flame
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             SectionHeader(title: "Joy/Down", color: color)
-            Text("Activities that influenced your mood")
+            Text(showsJoy ? "How often each activity is on your good cards" : "How often each activity is on your low cards")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.ink.opacity(0.8))
             SegmentToggle(options: [(value: true, title: "Joy"), (value: false, title: "Down")], selection: $showsJoy)
@@ -51,14 +51,15 @@ struct JoyDownCard: View {
         .animation(Motion.fill, value: showsJoy)
     }
 
-    /// Share of joy (or down) check-ins that include each activity, top five.
+    /// Share of joy (or down) check-ins that include each activity, top five. Ties go by name, so the
+    /// order stays the same each time.
     private var rows: [(activity: Activity, share: Double)] {
         let pool = checkIns.filter { showsJoy ? $0.moodValue.isJoy : $0.moodValue.isDown }
         guard !pool.isEmpty else { return [] }
         let counts = Dictionary(pool.flatMap(\.activities).map { ($0, 1) }, uniquingKeysWith: +)
         return counts
             .compactMap { id, count in Activity.named(id).map { (activity: $0, share: Double(count) / Double(pool.count)) } }
-            .sorted { $0.share > $1.share }
+            .sorted { ($1.share, $0.activity.title) < ($0.share, $1.activity.title) }
             .prefix(5)
             .map { $0 }
     }

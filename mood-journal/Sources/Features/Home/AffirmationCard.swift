@@ -3,13 +3,14 @@ import SwiftUI
 /// Today's affirmation on a soft sky card with a faint quotation mark behind it, and a white
 /// Share capsule that opens the shareable card.
 struct AffirmationCard: View {
+    @Environment(AppModel.self) private var model
     @State private var shares = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             SectionHeader(title: "Daily Affirmation", symbol: "lightbulb.max.fill", color: Theme.plum)
             VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                Text(AffirmationConfig.today(.now))
+                Text(AffirmationConfig.today(model.today))
                     .font(.system(.title3, weight: .semibold))
                     .foregroundStyle(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
@@ -42,7 +43,7 @@ struct AffirmationCard: View {
             .clipShape(.rect(cornerRadius: Theme.Radius.card))
         }
         .sheet(isPresented: $shares) {
-            AffirmationShareSheet(text: AffirmationConfig.today(.now))
+            AffirmationShareSheet(text: AffirmationConfig.today(model.today))
                 .presentationDetents([.large])
         }
     }

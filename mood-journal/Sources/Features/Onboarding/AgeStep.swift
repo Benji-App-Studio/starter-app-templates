@@ -31,8 +31,7 @@ struct AgeStep: View {
                         }
                         .padding(.horizontal, Theme.Spacing.md)
                         .frame(minHeight: Theme.Size.optionRow)
-                        .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.card))
-                        .shadow(color: Theme.shadow, radius: 8, y: 3)
+                        .background(Theme.card.shadow(Theme.Shadow.card), in: .rect(cornerRadius: Theme.Radius.card))
                         .contentShape(.rect)
                     }
                     .buttonStyle(PressStyle())
@@ -41,7 +40,7 @@ struct AgeStep: View {
             }
             .frame(maxWidth: Theme.Size.narrowColumn)
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.xl)
+            .padding(.vertical, Theme.Spacing.lg)
             .frame(maxWidth: .infinity)
         }
         .background(alignment: .bottom) { CloudFooter() }

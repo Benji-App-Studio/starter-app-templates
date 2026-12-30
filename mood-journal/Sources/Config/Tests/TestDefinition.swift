@@ -32,13 +32,13 @@ struct TestDefinition: Identifiable {
             let id = bands.first { share <= $0.upTo }?.outcomeID ?? bands.last?.outcomeID
             return outcomes.first { $0.id == id } ?? fallback
         case .dominant:
-            var counts: [String: Int] = [:]
-            for (question, answer) in zip(questions, answers) where question.options.indices.contains(answer) {
-                if let key = question.options[answer].key { counts[key, default: 0] += 1 }
+            let picks = zip(questions, answers).compactMap { question, answer in
+                question.options.indices.contains(answer) ? question.options[answer].key : nil
             }
-            let best = outcomes.max { (counts[$0.id] ?? 0) < (counts[$1.id] ?? 0) }
-            let top = counts.values.max() ?? 0
-            return outcomes.first { (counts[$0.id] ?? 0) == top } ?? best ?? fallback
+            let counts = Dictionary(picks.map { ($0, 1) }, uniquingKeysWith: +)
+            let top = counts.values.max()
+            let winner = picks.last { counts[$0] == top }
+            return outcomes.first { $0.id == winner } ?? fallback
         case .axes(let pairs):
             var scores: [String: Int] = [:]
             for (question, answer) in zip(questions, answers) where answer >= 0 {

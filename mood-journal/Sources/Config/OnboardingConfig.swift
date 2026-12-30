@@ -9,10 +9,13 @@ enum OnboardingConfig {
     static let profileTitle = "Create profile"
     static let namePlaceholder = "Name"
     static let profileButton = "Create profile"
-    static let profileCreated = "Profile created"
+
+    /// Said right after the person's name.
+    static let moodTitle = "how do you feel right now?"
+    static let moodBody = "Your first check-in. Any answer is a good one."
 
     static let ageTitle = "Select your age"
-    static let ages = ["under 18", "18-24", "25-34", "35-44", "45-54", "55-64", "65+"]
+    static let ages = ["Under 18", "18-24", "25-34", "35-44", "45-54", "55-64", "65+"]
 
     static let testsTitle = "Choose tests that pique your interest!"
     static let testsBody = "Your favorites will wait for you in the app when you're ready for self-discovery."
@@ -20,7 +23,7 @@ enum OnboardingConfig {
 
     static let valueTitle = "What is your personality type?"
     static let valueRows: [(statement: String, answer: Bool)] = [
-        ("Food is not a great passion for me", false),
+        ("I like to have a plan for the weekend", false),
         ("I am a perfectionist", true),
         ("I get irritable when I'm tired", true),
     ]
@@ -28,14 +31,14 @@ enum OnboardingConfig {
 
     static let notifyAlert = "\(AppConfig.name) wants to send you notifications"
     static let notifyPointer = "Choose it!"
-    static let notifyTitle = "Turn on notifications to stay tuned"
-    static let notifyBody = "You'll get reminders and uplifting quotes and keep up with all updates"
+    static let notifyTitle = "One small nudge a day"
+    static func notifyBody(time: String) -> String {
+        "A reminder at \(time) to check in with yourself. Change the time or turn it off in Settings."
+    }
 
     static let guideTitle = "Free trial guide"
     static let reminderDaysBefore = 2
 
     static let next = "Next"
     static let `continue` = "Continue"
-    /// The dots run across the swipe cards and the four pages after them.
-    static let dotCount = swipeTests.count + 4
 }

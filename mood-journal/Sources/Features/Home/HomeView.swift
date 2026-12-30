@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Home: the routine for this week, test and quiz shelves, a check-in card and today's affirmation.
+/// Home: a quick mood check-in, the routine for this week, test and quiz shelves, a check-in card and today's affirmation.
 struct HomeView: View {
     @Environment(AppModel.self) private var model
     @Environment(ToastCenter.self) private var toasts
@@ -23,8 +23,11 @@ struct HomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                     header(streak: streak)
-                        .padding(.bottom, -Theme.Spacing.section)
-                    RoutineCard(routine: { RoutineDay(day: $0, tasks: tasks, logs: logs, checkIns: checkIns,
+                        .padding(.bottom, -Theme.Spacing.lg)
+                    MoodNowCard(latest: latestToday) { sheet = .newMood(day: .now, level: $0) }
+                        .padding(.horizontal, Theme.Spacing.gutter)
+                    RoutineCard(today: model.today,
+                                routine: { RoutineDay(day: $0, tasks: tasks, logs: logs, checkIns: checkIns,
                                                       journals: journals, records: records) },
                                 run: run, addTask: { addsTask = true }, openDay: { path.append(.routine($0)) })
                     if !model.routineTipSeen {
@@ -37,7 +40,7 @@ struct HomeView: View {
                     TestShelf(title: "Uplifting Quizzes", symbol: "sparkles", color: Theme.Tint.roseInk, style: .quiz,
                               tests: TestCatalog.quizzes, completed: completed, open: model.open)
                     // A breathing task in today's routine is ticked by this card too.
-                    BreatheCard { sheet = .breathing(tasks.first { $0.action == .breathing && $0.isScheduled(on: .now) }) }
+                    BreatheCard { sheet = .breathing(tasks.first { $0.action == .breathing && $0.isScheduled(on: model.today) }, day: .now) }
                     CheckInCard()
                         .padding(.horizontal, Theme.Spacing.gutter)
                     AffirmationCard()
@@ -66,7 +69,7 @@ struct HomeView: View {
     private func header(streak: Streak) -> some View {
         HStack {
             Button { path.append(.inbox) } label: {
-                Image(systemName: inbox.isEmpty ? "bell.fill" : "bell.badge.fill")
+                Image(systemName: unseen == 0 ? "bell.fill" : "bell.badge.fill")
                     .font(.system(.callout, weight: .semibold))
                     .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                     .foregroundStyle(Theme.accent)
@@ -76,16 +79,13 @@ struct HomeView: View {
                     .contentShape(.rect)
             }
             .buttonStyle(PressStyle())
-            .accessibilityLabel(inbox.isEmpty ? "Notifications" : "Notifications, \(inbox.count) new")
+            .accessibilityLabel(unseen == 0 ? "Notifications" : "Notifications, \(unseen) new")
             Spacer()
-            Text("Home")
-                .font(Theme.Typeface.heading)
-                .foregroundStyle(Theme.ink)
-                .accessibilityAddTraits(.isHeader)
+            TabTitle("Home")
             Spacer()
             HStack(spacing: Theme.Spacing.xxs) {
                 Image(systemName: "flame.fill")
-                    .foregroundStyle(streak.isActive(.now) ? Theme.flame : Theme.secondary.opacity(0.6))
+                    .foregroundStyle(streak.isActive(model.today) ? Theme.flame : Theme.secondary.opacity(0.6))
                 Text("\(streak.current)")
                     .foregroundStyle(Theme.ink)
             }
@@ -99,6 +99,13 @@ struct HomeView: View {
         }
         .padding(.horizontal, Theme.Spacing.gutter)
     }
+
+    private var latestToday: CheckIn? {
+        checkIns.filter { DayMath.isSameDay($0.date, model.today) }.max { $0.date < $1.date }
+    }
+
+    /// Notifications that came after the list was last opened.
+    private var unseen: Int { inbox.count { $0.date > model.inboxSeenAt ?? .distantPast } }
 
     private func run(_ entry: RoutineEntry) {
         sheet = RoutineRunner.run(entry, on: .now, model: model, context: context, toasts: toasts)

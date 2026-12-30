@@ -42,41 +42,45 @@ struct TestRunnerView: View {
                     .animation(Motion.quick, value: record.answeredCount)
                 squareButton("xmark", label: "Stop test") { confirmsStop = true }
             }
-            VStack(spacing: Theme.Spacing.lg) {
-                Text(question.text)
-                    .font(.system(.title2, weight: .bold))
-                    .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                if index >= test.questions.count * 2 / 3 && index < test.questions.count - 1 && test.questions.count > 5 {
-                    Text("You're one step closer — don't stop")
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.plum)
-                        .frame(maxWidth: .infinity, minHeight: 26)
-                        .background(Theme.Tint.sky, in: .capsule)
-                        .transition(.opacity)
+            // Long answers at large text sizes scroll; everything else stays still.
+            ScrollView {
+                VStack(spacing: Theme.Spacing.lg) {
+                    Text(question.text)
+                        .font(.system(.title2, weight: .bold))
+                        .foregroundStyle(Theme.ink)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    if index >= test.questions.count * 2 / 3 && index < test.questions.count - 1 && test.questions.count > 5 {
+                        Text("Almost there, keep going")
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.plum)
+                            .frame(maxWidth: .infinity, minHeight: 26)
+                            .background(Theme.Tint.sky, in: .capsule)
+                            .transition(.opacity)
+                    }
+                    switch test.style {
+                    case .likert:
+                        LikertRow(selected: answer, choose: choose)
+                            .padding(.top, Theme.Spacing.section)
+                    case .choice: ChoiceList(options: question.options, selected: answer, choose: choose)
+                    }
                 }
-                switch test.style {
-                case .likert:
-                    LikertRow(selected: answer, choose: choose)
-                        .padding(.top, Theme.Spacing.section)
-                case .choice: ChoiceList(options: question.options, selected: answer, choose: choose)
-                }
+                .padding(.top, Theme.Spacing.page + Theme.Spacing.xl)
+                .padding(.bottom, Theme.Spacing.md)
             }
-            .padding(.top, Theme.Spacing.page + Theme.Spacing.xl)
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollClipDisabled()
             .id(index)
             .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-            Spacer(minLength: Theme.Spacing.md)
             HStack {
                 if index > 0 {
-                    Button { index -= 1 } label: {
+                    Button { if !advancing { index -= 1 } } label: {
                         Image(systemName: "chevron.left")
                             .font(.system(.title3, weight: .semibold))
                             .foregroundStyle(Theme.ink)
                             .frame(width: Theme.Size.backCircle, height: Theme.Size.backCircle)
-                            .background(Theme.card, in: .circle)
-                            .shadow(color: Theme.shadow, radius: 8, y: 3)
+                            .background(Theme.card.shadow(Theme.Shadow.card), in: .circle)
                     }
                     .buttonStyle(PressStyle())
                     .accessibilityLabel("Previous question")
@@ -91,10 +95,10 @@ struct TestRunnerView: View {
         .paperBackground()
         .animation(Motion.respecting(reduceMotion, Motion.step), value: index)
         .sensoryFeedback(.selection, trigger: record.answeredCount)
-        .centeredDialog(isPresented: $confirmsStop, title: "Are you sure?",
-                        message: "You want to stop this test?",
-                        actions: [DialogAction(title: "No", role: .cancel),
-                                  DialogAction(title: "Yes") { dismiss() }])
+        .centeredDialog(isPresented: $confirmsStop, title: "Stop here?",
+                        message: "Your answers are saved. You can continue from the Tests tab.",
+                        actions: [DialogAction(title: "Keep going", role: .cancel),
+                                  DialogAction(title: "Stop") { dismiss() }])
         .sheet(isPresented: $reports) {
             ReportSheet(test: test, question: question.text)
         }
@@ -154,6 +158,7 @@ struct TestRunnerView: View {
         record.outcomeID = test.outcome(for: record.answers).id
         context.insert(InboxItem(title: "\(test.title) result saved",
                                  body: test.outcome(for: record.answers).headline, symbol: "checkmark.seal.fill"))
+        try? context.save()
         model.recordActivity()
         finished = true
     }

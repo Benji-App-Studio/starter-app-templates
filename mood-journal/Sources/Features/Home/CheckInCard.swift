@@ -26,6 +26,7 @@ struct CheckInCard: View {
                 }
                 .buttonStyle(PressStyle())
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             Image("pip-search")
                 .resizable()
                 .scaledToFit()

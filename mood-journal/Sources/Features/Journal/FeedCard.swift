@@ -82,10 +82,8 @@ struct FeedCard: View {
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.ink)
         }
-        if let data = checkIn.photo, let image = UIImage(data: data) {
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFill()
+        if let photo = checkIn.photo {
+            StoredPhoto(data: photo)
                 .frame(maxWidth: .infinity)
                 .frame(height: Theme.Size.photo - 30)
                 .clipShape(.rect(cornerRadius: Theme.Radius.small))

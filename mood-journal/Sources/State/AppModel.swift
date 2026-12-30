@@ -26,10 +26,17 @@ final class AppModel {
     var startersAdded: Bool { didSet { defaults.set(startersAdded, forKey: Keys.startersAdded) } }
     /// The post-purchase "remind you when your trial ends?" question was answered.
     var trialReminderAsked: Bool { didSet { defaults.set(trialReminderAsked, forKey: Keys.trialReminderAsked) } }
-    /// When the subscription first became active here; the trial reminder counts from it.
+    /// When a free trial was started here; the trial reminder counts from it.
     var trialStartedAt: Date? { didSet { defaults.set(trialStartedAt, forKey: Keys.trialStartedAt) } }
     /// The day the streak screen last showed, so it shows once per day at most.
     var celebratedDay: Date? { didSet { defaults.set(celebratedDay, forKey: Keys.celebratedDay) } }
+
+    /// The start of today. Moves at midnight and when the app comes back, so no screen keeps yesterday.
+    private(set) var today = DayMath.start(.now)
+    /// The plant stage last shown on Growth; a higher one now grows in front of the person.
+    var plantStage: Int { didSet { defaults.set(plantStage, forKey: Keys.plantStage) } }
+    /// When the notifications list was last opened; the bell shows a badge for anything newer.
+    var inboxSeenAt: Date? { didSet { defaults.set(inboxSeenAt, forKey: Keys.inboxSeenAt) } }
 
     /// The selected tab. Not persisted: the app opens on Home.
     var tab: AppTab = .home
@@ -68,6 +75,13 @@ final class AppModel {
         trialReminderAsked = defaults.bool(forKey: Keys.trialReminderAsked)
         trialStartedAt = defaults.object(forKey: Keys.trialStartedAt) as? Date
         celebratedDay = defaults.object(forKey: Keys.celebratedDay) as? Date
+        inboxSeenAt = defaults.object(forKey: Keys.inboxSeenAt) as? Date
+        plantStage = defaults.integer(forKey: Keys.plantStage)
+    }
+
+    func refreshToday() {
+        let day = DayMath.start(.now)
+        if day != today { today = day }
     }
 
     /// True when this test can be taken now: free, or the person subscribes.
@@ -86,8 +100,8 @@ final class AppModel {
     }
 
     /// Call after anything that counts toward the streak. The first one each day shows the streak screen.
-    func recordActivity(today: Date = .now) {
-        let day = DayMath.start(today)
+    func recordActivity() {
+        let day = DayMath.start(.now)
         guard celebratedDay.map({ !DayMath.isSameDay($0, day) }) ?? true else { return }
         celebratedDay = day
         presentsStreak = true
@@ -105,6 +119,8 @@ final class AppModel {
         trialReminderAsked = false
         trialStartedAt = nil
         celebratedDay = nil
+        inboxSeenAt = nil
+        plantStage = 0
         tab = .home
         presentsPaywall = false
         presentsStreak = false
@@ -125,5 +141,7 @@ final class AppModel {
         static let trialReminderAsked = "app.trialReminderAsked"
         static let trialStartedAt = "app.trialStartedAt"
         static let celebratedDay = "app.celebratedDay"
+        static let inboxSeenAt = "app.inboxSeenAt"
+        static let plantStage = "app.plantStage"
     }
 }

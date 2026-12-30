@@ -21,7 +21,7 @@ enum TestCatalog {
     static func tests(_ ids: [String]) -> [TestDefinition] { ids.compactMap(test) }
 
     /// A different test leads the tab each day.
-    static func featured(on date: Date = .now) -> TestDefinition {
+    static func featured(on date: Date) -> TestDefinition {
         let day = Calendar.current.ordinality(of: .day, in: .year, for: date) ?? 1
         return tests[day % tests.count]
     }

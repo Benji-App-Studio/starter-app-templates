@@ -23,7 +23,7 @@ struct TestsView: View {
                             .padding(.horizontal, Theme.Spacing.gutter)
                             .padding(.top, Theme.Spacing.md)
                     } else {
-                        FeaturedCard(test: TestCatalog.featured()) { path.append($0.id) }
+                        FeaturedCard(test: TestCatalog.featured(on: model.today)) { path.append($0.id) }
                         TestShelf(title: "Most Popular", symbol: "star.fill", color: Theme.accent,
                                   tests: TestCatalog.tests(TestCatalog.mostPopular),
                                   completed: completed, showsCount: false, open: open)

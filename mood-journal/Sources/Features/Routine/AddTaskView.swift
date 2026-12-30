@@ -74,6 +74,7 @@ struct AddTaskView: View {
         }
         .padding(.leading, Theme.Spacing.sm)
         .padding(.trailing, Theme.Spacing.xxs)
+        .padding(.vertical, Theme.Spacing.xs)
         .frame(minHeight: Theme.Size.taskRow)
         .background(Theme.Tint.sun, in: .rect(cornerRadius: Theme.Radius.control))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control).strokeBorder(Theme.flame.opacity(0.6), lineWidth: 1.5))
@@ -104,6 +105,7 @@ struct AddTaskView: View {
                 .background(Theme.accent.opacity(0.12), in: .circle)
         }
         .padding(.horizontal, Theme.Spacing.sm)
+        .padding(.vertical, Theme.Spacing.xs)
         .frame(minHeight: Theme.Size.taskRow)
         .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.control))
         .contentShape(.rect)

@@ -5,6 +5,7 @@ import SwiftUI
 struct SwipeTestsStep: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.onboardingDots) private var dots
     @Binding var index: Int
     let next: () -> Void
     @State private var drag: CGSize = .zero
@@ -42,10 +43,12 @@ struct SwipeTestsStep: View {
             }
             .padding(.top, Theme.Spacing.xs)
             Spacer(minLength: Theme.Spacing.md)
-            ProgressDots(count: OnboardingConfig.dotCount, current: index)
-                .padding(.bottom, Theme.Spacing.lg)
+            if let dots {
+                ProgressDots(count: dots.count, current: dots.current)
+                    .padding(.bottom, Theme.Spacing.lg)
+            }
         }
-        .padding(.top, Theme.Spacing.xl)
+        .padding(.top, Theme.Spacing.lg)
         .background(alignment: .bottom) { CloudFooter() }
         .sensoryFeedback(.selection, trigger: decided)
         .sensoryFeedback(.impact(weight: .light), trigger: pastThreshold) { _, new in new }
@@ -86,8 +89,7 @@ struct SwipeTestsStep: View {
                 .font(.system(.title2, weight: .semibold))
                 .foregroundStyle(liked ? Theme.success : Theme.accent)
                 .frame(width: Theme.Size.thumbButton, height: Theme.Size.thumbButton)
-                .background(Theme.card, in: .circle)
-                .shadow(color: Theme.shadow, radius: 10, y: 4)
+                .background(Theme.card.shadow(Theme.Shadow.card), in: .circle)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(liked ? "Interested" : "Not for me")

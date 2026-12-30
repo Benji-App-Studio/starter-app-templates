@@ -46,8 +46,7 @@ struct CenteredDialog: View {
             .fixedSize(horizontal: false, vertical: true)
         }
         .frame(width: Theme.Size.dialogWidth)
-        .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.sheet))
-        .shadow(color: .black.opacity(0.18), radius: 24, y: 10)
+        .background(Theme.card.shadow(Theme.Shadow.dialog), in: .rect(cornerRadius: Theme.Radius.sheet))
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
     }

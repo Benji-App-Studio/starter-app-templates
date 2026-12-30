@@ -1,18 +1,11 @@
 import Foundation
 
 /// Onboarding's pages, in order. There are no account screens, only a local profile (no sign-in,
-/// nothing leaves the device).
+/// nothing leaves the device). The last two talk about the free trial and show only when there is one.
 enum OnboardingStep: Int, CaseIterable {
-    case welcome, profile, age, tests, value, notify, guide, reminder
+    case welcome, profile, mood, age, tests, value, notify, guide, reminder
 
-    /// The progress dot this page lights; the swipe cards light the first four themselves.
-    var dot: Int? {
-        switch self {
-        case .welcome, .profile, .age, .tests: nil
-        case .value: OnboardingConfig.swipeTests.count
-        case .notify: OnboardingConfig.swipeTests.count + 1
-        case .guide: OnboardingConfig.swipeTests.count + 2
-        case .reminder: OnboardingConfig.swipeTests.count + 3
-        }
+    static func pages(hasTrial: Bool) -> [OnboardingStep] {
+        hasTrial ? allCases : allCases.filter { $0 != .guide && $0 != .reminder }
     }
 }

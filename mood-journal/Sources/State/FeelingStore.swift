@@ -39,8 +39,8 @@ final class FeelingStore {
         return true
     }
 
-    func remove(_ offsets: IndexSet, from group: Group) {
-        if group == .positive { positive.remove(atOffsets: offsets) } else { negative.remove(atOffsets: offsets) }
+    func remove(_ word: String, from group: Group) {
+        if group == .positive { positive.removeAll { $0 == word } } else { negative.removeAll { $0 == word } }
     }
 
     func move(_ offsets: IndexSet, to index: Int, in group: Group) {

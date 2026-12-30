@@ -9,6 +9,8 @@ struct ProfileEditView: View {
     @Environment(ToastCenter.self) private var toasts
     @State private var name = ""
     @State private var age: String?
+    /// The photo shown here. It is kept only with Save, as the name and the age are.
+    @State private var photo: Data?
     @State private var item: PhotosPickerItem?
 
     var body: some View {
@@ -18,11 +20,14 @@ struct ProfileEditView: View {
                     HStack {
                         Spacer()
                         VStack(spacing: Theme.Spacing.sm) {
-                            AvatarView(photo: profile.photo, name: name)
+                            AvatarView(photo: photo, name: name)
                             PhotosPicker("Change photo", selection: $item, matching: .images)
                                 .font(Theme.Typeface.label)
-                            if profile.photo != nil {
-                                Button("Remove photo", role: .destructive) { profile.setPhoto(nil) }
+                            if photo != nil {
+                                Button("Remove photo", role: .destructive) {
+                                    photo = nil
+                                    item = nil
+                                }
                                     .font(Theme.Typeface.caption)
                             }
                         }
@@ -41,6 +46,8 @@ struct ProfileEditView: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .paperBackground()
             .navigationTitle("Edit profile")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -51,6 +58,7 @@ struct ProfileEditView: View {
                     Button("Save") {
                         model.profileName = name.trimmingCharacters(in: .whitespaces)
                         model.ageRange = age
+                        if photo != profile.photo { profile.setPhoto(photo) }
                         toasts.show("Changes Saved")
                         dismiss()
                     }
@@ -59,9 +67,10 @@ struct ProfileEditView: View {
             .onAppear {
                 name = model.profileName
                 age = model.ageRange
+                photo = profile.photo
             }
             .task(id: item) {
-                if let data = await PhotoLoader.load(item, maxSide: 600) { profile.setPhoto(data) }
+                if let data = await PhotoLoader.load(item, maxSide: 600) { photo = data }
             }
         }
     }

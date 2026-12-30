@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The single-plan trial paywall: Skip and Restore on top, the two Pips, "Try N days
-/// then $X/week", the reassurance lines and a personal button. Every number comes from the plan.
+/// then $X/week", what it opens and a personal button. Every number comes from the plan.
 struct TrialPaywall: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
@@ -33,6 +33,8 @@ struct TrialPaywall: View {
                     Text(PaywallConfig.noCommitment)
                         .font(Theme.Typeface.label)
                         .foregroundStyle(Theme.secondary)
+                    benefits
+                        .opacity(appeared ? 1 : 0)
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.md)
@@ -45,7 +47,7 @@ struct TrialPaywall: View {
                     .padding(.horizontal, Theme.Spacing.md)
                     .padding(.vertical, Theme.Spacing.xs)
                     .background(Theme.plumTint, in: .capsule)
-                PrimaryButton(title: "\(model.displayName),\nAccept Free Trial", isLoading: store.isWorking,
+                PrimaryButton(title: buttonTitle, isLoading: store.isWorking,
                               isEnabled: plan != nil && !store.isLoadingPlans, halo: true, action: purchase)
                 Text(PaywallConfig.footnote)
                     .font(Theme.Typeface.tiny.weight(.regular))
@@ -75,6 +77,24 @@ struct TrialPaywall: View {
         }
     }
 
+    private var benefits: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            ForEach(PaywallConfig.benefits, id: \.text) { benefit in
+                Label {
+                    Text(benefit.text)
+                        .foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                } icon: {
+                    Image(systemName: benefit.symbol)
+                        .foregroundStyle(Theme.plum)
+                        .frame(width: Theme.Spacing.xl)
+                }
+            }
+        }
+        .font(Theme.Typeface.callout)
+        .padding(.top, Theme.Spacing.xs)
+    }
+
     /// Skip and Restore: small and quiet in the top corners.
     private func corner(_ title: String, action: @escaping () -> Void) -> some View {
         Button(title, action: action)
@@ -82,6 +102,10 @@ struct TrialPaywall: View {
             .foregroundStyle(Theme.secondary)
             .frame(minWidth: Theme.Size.tapTarget, minHeight: Theme.Size.tapTarget)
             .padding(.horizontal, Theme.Spacing.xs)
+    }
+
+    private var buttonTitle: String {
+        "\(model.displayName),\n\(TrialInfo.days(store) > 0 ? "Accept Free Trial" : "Subscribe")"
     }
 
     private var plan: Plan? {
@@ -120,7 +144,7 @@ struct TrialPaywall: View {
         guard let plan else { return }
         Task {
             if let message = await store.purchase(plan.id) {
-                notice = Notice(title: "Purchase failed", message: message)
+                notice = Notice(title: "Not unlocked yet", message: message)
             } else if model.entitled {
                 close()
             }

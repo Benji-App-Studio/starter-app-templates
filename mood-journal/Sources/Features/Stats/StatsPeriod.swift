@@ -20,6 +20,11 @@ enum StatsPeriod: String, CaseIterable, Identifiable {
         DayMath.calendar.dateInterval(of: component, for: date) ?? DateInterval(start: date, duration: 86_400)
     }
 
+    /// A period ends where the next one starts: midnight belongs to the new day only.
+    func contains(_ date: Date, in interval: DateInterval) -> Bool {
+        date >= interval.start && date < interval.end
+    }
+
     func shift(_ date: Date, by steps: Int) -> Date {
         DayMath.calendar.date(byAdding: component, value: steps, to: date) ?? date
     }

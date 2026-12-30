@@ -8,7 +8,8 @@ struct PasscodeSetupView: View {
     @State private var first: String?
     @State private var digits = ""
     @State private var mismatch = false
-    @State private var shake = 0
+    @State private var mismatches = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xl) {
@@ -21,18 +22,20 @@ struct PasscodeSetupView: View {
                 .font(Theme.Typeface.title)
                 .foregroundStyle(Theme.ink)
                 .contentTransition(.opacity)
-            Text(mismatch ? "Passcodes didn't match. Try again." : "Four digits to keep your journal private.")
+            Text(mismatch ? "Passcodes didn't match. Try again." : "Four digits to keep your journal private. Pick ones you will remember: they cannot be recovered.")
                 .font(Theme.Typeface.callout)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(mismatch ? Theme.danger : Theme.secondary)
             PasscodeDots(filled: digits.count)
-                .offset(x: shake % 2 == 0 ? 0 : 10)
+                .shake(mismatches, reduceMotion: reduceMotion)
             Spacer()
             KeypadView(type: type) { if !digits.isEmpty { digits.removeLast() } }
         }
         .padding(Theme.Spacing.gutter)
         .paperBackground()
-        .animation(Motion.quick, value: shake)
-        .sensoryFeedback(.error, trigger: shake)
+        .animation(Motion.quick, value: first)
+        .sensoryFeedback(.error, trigger: mismatches)
         .interactiveDismissDisabled()
     }
 
@@ -47,7 +50,7 @@ struct PasscodeSetupView: View {
                 dismiss()
             } else {
                 mismatch = true
-                shake += 1
+                mismatches += 1
                 self.first = nil
                 digits = ""
             }

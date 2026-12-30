@@ -4,6 +4,7 @@ import SwiftUI
 /// Notifications: what the app has told you, newest first. Swipe to clear one.
 struct InboxView: View {
     @Environment(\.modelContext) private var context
+    @Environment(AppModel.self) private var model
     @Query(sort: \InboxItem.date, order: .reverse) private var items: [InboxItem]
 
     var body: some View {
@@ -36,8 +37,12 @@ struct InboxView: View {
                 .listRowBackground(Theme.card)
                 .accessibilityElement(children: .combine)
             }
-            .onDelete { offsets in offsets.map { items[$0] }.forEach(context.delete) }
+            .onDelete { offsets in
+                offsets.map { items[$0] }.forEach(context.delete)
+                try? context.save()
+            }
         }
+        .onAppear { model.inboxSeenAt = .now }
         .scrollContentBackground(.hidden)
         .paperBackground()
         .navigationTitle("Notifications")

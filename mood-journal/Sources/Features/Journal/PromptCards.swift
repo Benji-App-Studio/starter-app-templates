@@ -8,10 +8,10 @@ struct PromptCards: View {
         ScrollView(.horizontal) {
             HStack(spacing: Theme.Spacing.sm) {
                 card(title: "Track Your Mood", subtitle: "Add new journal entry.", symbol: "face.smiling",
-                     fill: Theme.Tint.sun, ink: Theme.Tint.sunInk) { open(.mood(nil)) }
+                     fill: Theme.Tint.sun, ink: Theme.Tint.sunInk) { open(.newMood(day: .now, level: nil)) }
                 ForEach(JournalKind.allCases) { kind in
                     card(title: kind.title, subtitle: kind.subtitle, symbol: kind.symbol, fill: kind.tint, ink: kind.ink) {
-                        open(.journal(kind, nil))
+                        open(.newJournal(kind, day: .now))
                     }
                 }
             }

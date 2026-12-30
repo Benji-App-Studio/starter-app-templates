@@ -16,9 +16,8 @@ struct ToastView: View {
         }
         .padding(.horizontal, Theme.Spacing.lg)
         .frame(minHeight: Theme.Size.toast)
-        .background(Theme.toast, in: .rect(cornerRadius: Theme.Radius.small + 2))
+        .background(Theme.toast.shadow(Theme.Shadow.toast), in: .rect(cornerRadius: Theme.Radius.small + 2))
         .background(.ultraThinMaterial, in: .rect(cornerRadius: Theme.Radius.small + 2))
-        .shadow(color: Color.black.opacity(0.16), radius: 12, y: 4)
         .accessibilityElement(children: .combine)
     }
 }

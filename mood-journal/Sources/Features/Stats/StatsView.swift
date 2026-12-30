@@ -13,7 +13,7 @@ struct StatsView: View {
 
     var body: some View {
         let interval = period.interval(containing: anchor)
-        let inPeriod = checkIns.filter { interval.contains($0.date) }
+        let inPeriod = checkIns.filter { period.contains($0.date, in: interval) }
         ScrollView {
             VStack(spacing: Theme.Spacing.lg) {
                 Picker("Period", selection: $period) {
@@ -21,6 +21,7 @@ struct StatsView: View {
                 }
                 .pickerStyle(.segmented)
                 averageCard(points(inPeriod, interval: interval), interval: interval)
+                if let insight = MoodInsight(inPeriod) { InsightCard(insight: insight) }
                 JoyDownCard(checkIns: inPeriod, showsJoy: $showsJoy)
                 DistributionCard(checkIns: inPeriod)
                 YearPixelsCard(checkIns: checkIns)
@@ -68,9 +69,9 @@ struct StatsView: View {
             }
             .chartXAxis {
                 switch period {
-                case .week: AxisMarks(values: .stride(by: .day)) { AxisValueLabel(format: .dateTime.weekday(.narrow)) }
+                case .week: AxisMarks(values: .stride(by: .day)) { AxisValueLabel(format: .dateTime.weekday(.narrow), centered: true) }
                 case .month: AxisMarks(values: .stride(by: .day, count: 7)) { AxisValueLabel(format: .dateTime.day()) }
-                case .year: AxisMarks(values: .stride(by: .month)) { AxisValueLabel(format: .dateTime.month(.narrow)) }
+                case .year: AxisMarks(values: .stride(by: .month)) { AxisValueLabel(format: .dateTime.month(.narrow), centered: true) }
                 }
             }
             .chartXScale(domain: interval.start...interval.end)
@@ -96,8 +97,8 @@ struct StatsView: View {
                 CircleIconButton(symbol: "chevron.right", label: "Next \(period.rawValue)") {
                     anchor = period.shift(anchor, by: 1)
                 }
-                .disabled(interval.contains(.now))
-                .opacity(interval.contains(.now) ? Theme.Opacity.disabled : 1)
+                .disabled(period.contains(.now, in: interval))
+                .opacity(period.contains(.now, in: interval) ? Theme.Opacity.disabled : 1)
             }
         }
         .card()

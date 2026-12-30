@@ -24,19 +24,17 @@ final class MockPurchaseService: PurchaseService {
                 id: config.id,
                 title: config.title,
                 displayPrice: config.mockPrice.formatted(.currency(code: currency)),
-                price: config.mockPrice,
                 period: config.period,
-                trialDays: config.trialDays,
-                currencyCode: currency
+                trialDays: config.trialDays
             )
         }
     }
 
-    func purchase(_ planID: PlanID) async throws -> Bool {
+    func purchase(_ planID: PlanID) async throws -> PurchaseOutcome {
         try await Task.sleep(for: .milliseconds(800))
         defaults.set(true, forKey: key)
         onChange(true)
-        return true
+        return .unlocked
     }
 
     func restore() async throws -> Bool {
@@ -44,7 +42,7 @@ final class MockPurchaseService: PurchaseService {
         return defaults.bool(forKey: key)
     }
 
-    /// Clears the mock subscription. Called by "Reset app" in Settings.
+    /// Clears the mock subscription. Called by "Reset to first launch" in Settings.
     func reset() {
         defaults.removeObject(forKey: key)
     }

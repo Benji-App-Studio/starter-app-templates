@@ -4,12 +4,12 @@ import SwiftUI
 /// real reminder is scheduled after the trial starts, when the person says yes to it.
 struct TrialReminderStep: View {
     @Environment(PurchaseStore.self) private var store
-    let finish: () -> Void
+    let next: () -> Void
 
     var body: some View {
         let date = ReminderStore.trialReminderDate(trialDays: TrialInfo.days(store))
         let days = OnboardingConfig.reminderDaysBefore
-        OnboardingPage(button: OnboardingConfig.next, centred: true, action: finish) {
+        OnboardingPage(button: OnboardingConfig.next, centred: true, action: next) {
             Image("art-bell")
                 .resizable()
                 .scaledToFit()

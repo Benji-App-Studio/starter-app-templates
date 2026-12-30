@@ -11,9 +11,8 @@ struct AddCircleButton: View {
                 .font(.system(.title3, weight: .medium))
                 .foregroundStyle(Theme.secondary)
                 .frame(width: Theme.Size.addCircle, height: Theme.Size.addCircle)
-                .background(Theme.fill, in: .circle)
+                .background(Theme.fill.shadow(Theme.Shadow.control), in: .circle)
                 .overlay(Circle().stroke(Theme.card, lineWidth: 2))
-                .shadow(color: Theme.shadow, radius: 6, y: 2)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(label)

@@ -58,9 +58,8 @@ struct RingDialog: View {
         .background {
             RoundedRectangle(cornerRadius: Theme.Radius.sheet)
                 .fill(LinearGradient(colors: [ring[0].opacity(0.12), Theme.card], startPoint: .top, endPoint: .center))
-                .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.sheet))
+                .background(Theme.card.shadow(Theme.Shadow.dialog), in: .rect(cornerRadius: Theme.Radius.sheet))
         }
-        .shadow(color: .black.opacity(0.18), radius: 24, y: 10)
         .dynamicTypeSize(...Theme.Size.fixedControlType)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)

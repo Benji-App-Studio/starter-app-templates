@@ -30,6 +30,7 @@ struct TaskRow: View {
             trailing
         }
         .padding(.horizontal, Theme.Spacing.sm)
+        .padding(.vertical, Theme.Spacing.xs)
         .frame(minHeight: Theme.Size.taskRow)
         .background(entry.isDone || isFuture ? Theme.card.opacity(0.5) : Theme.card, in: .rect(cornerRadius: Theme.Radius.control))
         .animation(Motion.quick, value: entry.isDone)

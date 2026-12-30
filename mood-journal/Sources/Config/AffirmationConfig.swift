@@ -8,7 +8,7 @@ enum AffirmationConfig {
         "Your feelings are information, not instructions.",
         "Rest is part of the work.",
         "You can begin again at any moment of the day.",
-        "Being kind to yourself is a skill you are practising.",
+        "Being kind to yourself is a skill you are practicing.",
         "You do not have to earn a slow morning.",
         "Today you only have to do today.",
         "Growth can be quiet and still be real.",
@@ -19,7 +19,7 @@ enum AffirmationConfig {
         "You have handled hard days before.",
     ]
 
-    static func today(_ date: Date = .now) -> String {
+    static func today(_ date: Date) -> String {
         let day = Calendar.current.ordinality(of: .day, in: .year, for: date) ?? 1
         return all[day % all.count]
     }

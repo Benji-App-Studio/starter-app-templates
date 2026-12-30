@@ -10,7 +10,6 @@ struct TestResultView: View {
     let test: TestDefinition
     let record: TestRecord
     let done: () -> Void
-    @State private var rated = false
     @State private var appeared = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -51,16 +50,18 @@ struct TestResultView: View {
                         shareLabel("Share Test Result", symbol: "photo")
                     }
                     ShareLink(item: "Try the \(test.title) \(test.kind == .quiz ? "quiz" : "test") on \(AppConfig.name).") {
-                        shareLabel("Share Link to Test", symbol: "link")
+                        shareLabel("Tell a Friend", symbol: "link")
                     }
                 }
                 .card()
-                if !ratingAsked || rated {
+                if !ratingAsked {
                     ratingCard
+                        .transition(.opacity)
                 }
             }
             .padding(Theme.Spacing.gutter)
         }
+        .animation(Motion.quick, value: ratingAsked)
         .paperBackground()
         .sensoryFeedback(.success, trigger: appeared) { _, new in new }
         .task {
@@ -84,36 +85,23 @@ struct TestResultView: View {
             .background(Theme.accent.opacity(0.1), in: .capsule)
     }
 
+    /// Asks once. The App Store's own sheet takes the rating, and it may choose not to show.
     private var ratingCard: some View {
         VStack(spacing: Theme.Spacing.sm) {
-            if rated {
-                Label("Thanks for your feedback", systemImage: "heart.fill")
-                    .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.Tint.roseInk)
-            } else {
-                Text("Enjoying \(AppConfig.name)?")
-                    .font(Theme.Typeface.section)
-                    .foregroundStyle(Theme.ink)
-                Text("Your review helps more people find their way to self-discovery.")
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.secondary)
-                    .multilineTextAlignment(.center)
-                HStack(spacing: Theme.Spacing.xs) {
-                    ForEach(0..<5, id: \.self) { _ in
-                        Image(systemName: "star.fill").foregroundStyle(Theme.gold)
-                    }
-                }
-                .accessibilityHidden(true)
-                PrimaryButton(title: "Rate Us 5 Stars", color: Theme.gold) {
-                    requestReview()
-                    ratingAsked = true
-                    rated = true
-                }
-                QuietButton(title: "Not now") { ratingAsked = true }
+            Text("Enjoying \(AppConfig.name)?")
+                .font(Theme.Typeface.section)
+                .foregroundStyle(Theme.ink)
+            Text("Your review helps more people find their way to self-discovery.")
+                .font(Theme.Typeface.callout)
+                .foregroundStyle(Theme.ink.opacity(0.7))
+                .multilineTextAlignment(.center)
+            PrimaryButton(title: "Rate the app") {
+                requestReview()
+                ratingAsked = true
             }
+            QuietButton(title: "Not now") { ratingAsked = true }
         }
         .frame(maxWidth: .infinity)
         .card(fill: Theme.Tint.sun)
-        .animation(Motion.quick, value: rated)
     }
 }

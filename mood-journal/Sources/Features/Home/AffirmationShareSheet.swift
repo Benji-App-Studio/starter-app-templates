@@ -18,6 +18,7 @@ struct AffirmationShareSheet: View {
             }
             Spacer()
             card
+                .compositingGroup()
                 .shadow(color: Theme.shadow, radius: 16, y: 6)
             Spacer()
             ShareLink(item: card.image(scale: displayScale), preview: SharePreview(text, image: card.image(scale: 1))) {

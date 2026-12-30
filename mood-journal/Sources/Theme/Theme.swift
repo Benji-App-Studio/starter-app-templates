@@ -24,6 +24,15 @@ enum Theme {
     static let flame = Color(light: 0xE0662F, dark: 0xF2884F)
     static let gold = Color(light: 0xE8A53A, dark: 0xF2BE5E)
     static let shadow = Color.black.opacity(0.06)
+
+    /// Shadows for `.background(fill.shadow(...), in: shape)`. Never put one on a view with content.
+    enum Shadow {
+        static let control = ShadowStyle.drop(color: Theme.shadow, radius: 6, y: 2)
+        static let card = ShadowStyle.drop(color: Theme.shadow, radius: 10, y: 4)
+        static let raised = ShadowStyle.drop(color: Theme.shadow, radius: 16, y: 6)
+        static let toast = ShadowStyle.drop(color: .black.opacity(0.16), radius: 12, y: 4)
+        static let dialog = ShadowStyle.drop(color: .black.opacity(0.18), radius: 24, y: 10)
+    }
     /// The dark translucent toast and its text.
     static let toast = Color(light: 0x2B2230, dark: 0x4A4052, lightAlpha: 0.78, darkAlpha: 0.9)
     static let toastInk = Color.white
@@ -72,7 +81,6 @@ enum Theme {
     enum Radius {
         static let card: CGFloat = 20
         static let control: CGFloat = 16
-        static let chip: CGFloat = 18
         static let small: CGFloat = 12
         static let sheet: CGFloat = 28
     }
@@ -111,10 +119,10 @@ enum Theme {
         static let progressTrack: CGFloat = 9
         static let backCircle: CGFloat = 55
         static let choiceRow: CGFloat = 64
-        /// The streak screen's flame (first and settled) and Pip peeking over the week.
+        /// The streak screen's flame (first, and as it fades) and the cheering Pip that takes its place.
         static let streakFlame: CGFloat = 150
         static let streakFlameSmall: CGFloat = 80
-        static let peekPip: CGFloat = 90
+        static let streakPip: CGFloat = 200
         /// Profile's stacked "Edit profile" button.
         static let editButton = CGSize(width: 118, height: 46)
         /// The task sheet's day chips and its round minus and plus.
@@ -127,10 +135,20 @@ enum Theme {
         static let joyDownList: CGFloat = 160
         /// The clay sun beside "Add Task" in Home's routine header.
         static let routineArtInline: CGFloat = 44
-        static let carouselCard: CGFloat = 148
         static let avatar: CGFloat = 96
-        static let moodFace: CGFloat = 120
-        static let moodFaceSmall: CGFloat = 72
+        /// The mood card's large face, and the five faces to pick from.
+        static let moodFace: CGFloat = 132
+        static let moodPick: CGFloat = 54
+        /// Pip on the lock screen and the privacy cover.
+        static let lockPip: CGFloat = 120
+        /// The breathing guide: its full size and the session ring around it.
+        static let breath: CGFloat = 280
+        static let breathRing: CGFloat = 5
+        /// Pip and the plant on Growth, and the part of the picture that the first stages fill.
+        static let plant: CGFloat = 230
+        static let plantLow: CGFloat = 136
+        /// The share of the room above the button that the welcome scene fills.
+        static let welcomeShare: CGFloat = 0.63
         static let photo: CGFloat = 210
         static let dateSheet: CGFloat = 420
         /// The centred confirm card and its button row.
@@ -159,15 +177,12 @@ enum Theme {
         /// Small illustrations above onboarding titles (calendar, bell).
         static let spot: CGFloat = 96
         static let guideCard: CGFloat = 168
-        /// The notification warm-up: room under the mock for "Choose it!", and Pip reaching up.
-        static let pointerArea: CGFloat = 64
+        /// The notification warm-up: Pip reaching up to "Choose it!".
         static let pointerPip: CGFloat = 130
         static let paywallArt: CGFloat = 230
         /// The ring around the bell or check on the trial-reminder cards.
         static let ring: CGFloat = 104
         static let feedFace: CGFloat = 88
-        static let progress: CGFloat = 6
-        static let mascot: CGFloat = 200
         static let likertLarge: CGFloat = 66
         static let likertMid: CGFloat = 56
         static let likertStroke: CGFloat = 6
@@ -200,13 +215,9 @@ enum Theme {
 
     /// Newsreader gives headings their warmth; everything you tap or read in rows is SF.
     enum Typeface {
-        static let display = Font.custom(FontName.medium, size: 34, relativeTo: .largeTitle)
         static let title = Font.custom(FontName.medium, size: 28, relativeTo: .title)
         static let heading = Font.custom(FontName.medium, size: 22, relativeTo: .title2)
         static let section = Font.custom(FontName.medium, size: 20, relativeTo: .title3)
-        static let statement = Font.custom(FontName.medium, size: 26, relativeTo: .title2)
-        static let quote = Font.custom(FontName.italic, size: 19, relativeTo: .body)
-        static let stat = Font.custom(FontName.medium, size: 64, relativeTo: .largeTitle)
 
         static let body = Font.system(.body)
         static let headline = Font.system(.headline)
@@ -219,8 +230,6 @@ enum Theme {
     }
 
     enum FontName {
-        static let regular = "Newsreader-Regular"
-        static let italic = "Newsreader-Italic"
         static let medium = "Newsreader-Medium"
     }
 }

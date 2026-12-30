@@ -2,8 +2,8 @@ import SwiftData
 import SwiftUI
 
 /// The first activity of the day. First a warm glowing screen with the clay flame and a giant
-/// count over "day streak"; then the page turns white: the flame shrinks to the top, Pip peeks
-/// over the week (starting today), the note, and "I'll Show Up Tomorrow" pinned at the bottom.
+/// count over "day streak"; then the page turns white: Pip cheers under the flame at the top, then
+/// this week, the note, and "I'll Show Up Tomorrow" pinned at the bottom.
 struct StreakView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -61,9 +61,17 @@ struct StreakView: View {
                     .scaledToFit()
                     .frame(height: settled ? Theme.Size.streakFlameSmall : Theme.Size.streakFlame)
                     .scaleEffect(arrived || reduceMotion ? 1 : 0.5)
+                    .opacity(settled ? 0 : 1)
+                    .accessibilityHidden(true)
+                Image("pip-flame")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: Theme.Size.streakPip)
+                    .scaleEffect(settled || reduceMotion ? 1 : 0.6)
+                    .opacity(settled ? 1 : 0)
                     .accessibilityHidden(true)
             }
-            .frame(height: settled ? 180 : nil)
+            .frame(height: settled ? Theme.Size.streakPip : nil)
             if settled {
                 // Settled: the count sits beside its words, never on the art.
                 HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
@@ -97,21 +105,13 @@ struct StreakView: View {
     private func details(_ streak: Streak) -> some View {
         VStack(spacing: Theme.Spacing.lg) {
             weekBox(streak)
-                .overlay(alignment: .top) {
-                    Image("pip-rest")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: Theme.Size.peekPip)
-                        .offset(y: -Theme.Size.peekPip + Theme.Spacing.md)
-                        .accessibilityHidden(true)
-                }
-                .padding(.top, Theme.Size.peekPip - Theme.Spacing.md)
+                .padding(.top, Theme.Spacing.lg)
             VStack(spacing: Theme.Spacing.xs) {
-                Text("\(Text(model.displayName).foregroundStyle(Theme.flame)), you've started a streak!")
+                Text("\(Text(model.displayName).foregroundStyle(Theme.flame)), \(StreakConfig.title(streak.current))")
                     .foregroundStyle(Theme.ink)
                     .font(Theme.Typeface.heading)
                     .multilineTextAlignment(.center)
-                Text("Build a habit of self-acceptance by showing up daily — skip a day, and your streak resets.")
+                Text(StreakConfig.message(streak.current))
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.secondary)
                     .multilineTextAlignment(.center)
@@ -125,11 +125,11 @@ struct StreakView: View {
         .padding(.bottom, Theme.Spacing.md)
     }
 
-    /// Seven boxes starting today; active days are filled with a check, today's label in flame.
+    /// This week; active days are filled with a check, today's label in flame, days to come step back.
     private func weekBox(_ streak: Streak) -> some View {
         HStack(spacing: 0) {
-            ForEach(0..<7, id: \.self) { offset in
-                let day = DayMath.start(Calendar.current.date(byAdding: .day, value: offset, to: .now) ?? .now)
+            ForEach(DayMath.week(containing: model.today), id: \.self) { day in
+                let isToday = day == model.today
                 let done = streak.activeDays.contains(day)
                 VStack(spacing: Theme.Spacing.xs - 2) {
                     Image(systemName: "checkmark")
@@ -138,9 +138,10 @@ struct StreakView: View {
                         .frame(width: Theme.Size.smallIcon, height: Theme.Size.smallIcon)
                         .background(done ? Theme.flame : Theme.card, in: .rect(cornerRadius: Theme.Radius.small - 4))
                     Text(day.formatted(.dateTime.weekday(.abbreviated)))
-                        .font(Theme.Typeface.tiny.weight(.medium))
-                        .foregroundStyle(offset == 0 ? Theme.flame : Theme.secondary)
+                        .font(Theme.Typeface.tiny.weight(isToday ? .bold : .medium))
+                        .foregroundStyle(isToday ? Theme.flame : Theme.secondary)
                 }
+                .opacity(day > model.today ? 0.55 : 1)
                 .frame(maxWidth: .infinity)
             }
         }
@@ -148,6 +149,6 @@ struct StreakView: View {
         .padding(.horizontal, Theme.Spacing.xs)
         .background(Theme.fill, in: .rect(cornerRadius: Theme.Radius.card))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Today's streak week: \(streak.isActive(.now) ? "today done" : "today not done yet")")
+        .accessibilityLabel("This week: \(DayMath.week(containing: model.today).count(where: streak.isActive)) of 7 days active")
     }
 }

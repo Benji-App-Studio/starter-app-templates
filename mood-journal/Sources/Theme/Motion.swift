@@ -17,8 +17,10 @@ enum Motion {
     static let celebrate = Animation.smooth(duration: 0.6)
     /// How long a toast stays.
     static let toastHold = Duration.seconds(2)
-    /// One breath in or out in the breathing guide.
-    static let breathSeconds = 4.0
+    /// The passcode screen leaving, in its own window.
+    static let lockFade = 0.25
+    /// One phase of a breath, as long as the pattern asks. Even at both ends, as a breath is.
+    static func breath(_ seconds: Int) -> Animation { .easeInOut(duration: Double(seconds)) }
     /// How far new content rises as it fades in.
     static let rise: CGFloat = 12
 

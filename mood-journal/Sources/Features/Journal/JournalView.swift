@@ -44,12 +44,12 @@ struct JournalView: View {
             .animation(Motion.card, value: checkIns.count + journals.count)
         }
         .activitySheet($sheet)
-        .centeredDialog(isPresented: deleteBinding, title: "Are you sure?",
-                        message: "Once deleted, this card cannot be recovered.",
-                        actions: [DialogAction(title: "Cancel", role: .cancel),
-                                  DialogAction(title: "Delete", role: .destructive) {
-                                      if let deleting { delete(deleting) }
-                                  }])
+        .centeredDialog(item: $deleting, title: "Are you sure?",
+                        message: { _ in "Once deleted, this card cannot be recovered." },
+                        actions: { item in
+                            [DialogAction(title: "Cancel", role: .cancel),
+                             DialogAction(title: "Delete", role: .destructive) { delete(item) }]
+                        })
     }
 
     private var header: some View {
@@ -64,24 +64,17 @@ struct JournalView: View {
             }
             .buttonStyle(PressStyle())
             Spacer()
-            Text("Journal")
-                .font(Theme.Typeface.heading)
-                .foregroundStyle(Theme.ink)
-                .accessibilityAddTraits(.isHeader)
+            TabTitle("Journal")
             Spacer()
             Color.clear.frame(width: 80, height: 1)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
     }
 
-    private var deleteBinding: Binding<Bool> {
-        Binding { deleting != nil } set: { if !$0 { deleting = nil } }
-    }
-
     private func edit(_ item: FeedItem) {
         switch item {
-        case .mood(let checkIn): sheet = .mood(checkIn)
-        case .journal(let entry): sheet = .journal(entry.kind, entry)
+        case .mood(let checkIn): sheet = .editMood(checkIn)
+        case .journal(let entry): sheet = .editJournal(entry)
         }
     }
 
@@ -90,6 +83,7 @@ struct JournalView: View {
         case .mood(let checkIn): context.delete(checkIn)
         case .journal(let entry): context.delete(entry)
         }
+        try? context.save()
         toasts.show("Card deleted")
     }
 }

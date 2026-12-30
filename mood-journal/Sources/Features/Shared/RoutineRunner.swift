@@ -7,11 +7,11 @@ enum RoutineRunner {
     static func run(_ entry: RoutineEntry, on day: Date, model: AppModel, context: ModelContext,
                     toasts: ToastCenter) -> ActivitySheet? {
         switch entry.task.action {
-        case .mood: return .mood(nil)
+        case .mood: return .newMood(day: day, level: nil)
         case .gratitude, .anxiety, .worry:
-            return entry.task.action.journalKind.map { .journal($0, nil) }
+            return entry.task.action.journalKind.map { .newJournal($0, day: day) }
         case .breathing:
-            return .breathing(entry.task)
+            return .breathing(entry.task, day: day)
         case .test:
             model.tab = .tests
             return nil

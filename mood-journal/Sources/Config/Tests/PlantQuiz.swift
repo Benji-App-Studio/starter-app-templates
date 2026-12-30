@@ -17,7 +17,7 @@ enum PlantQuiz {
         style: .choice,
         questions: [
             .choose("You thrive with…", QuizOptions.four(keys, ["Lots of sunshine", "Gentle shade", "Very little fuss", "A calm routine"])),
-            .choose("Pick a spot at a party.", QuizOptions.four(keys, ["Centre of the room", "A cosy corner", "Near the door", "Out in the garden"])),
+            .choose("Pick a spot at a party.", QuizOptions.four(keys, ["Center of the room", "A cozy corner", "Near the door", "Out in the garden"])),
             .choose("When life gets dry, you…", QuizOptions.four(keys, ["Turn toward the light", "Seek comfort", "Rely on your reserves", "Slow down and breathe"])),
             .choose("Friends describe you as…", QuizOptions.four(keys, ["Cheerful", "Gentle", "Resilient", "Soothing"])),
             .choose("Pick a gift.", QuizOptions.four(keys, ["Concert tickets", "A soft throw", "A sturdy backpack", "A candle"])),

@@ -51,10 +51,16 @@ final class PurchaseStore {
         isWorking = true
         defer { isWorking = false }
         do {
-            if try await service.purchase(planID) {
+            switch try await service.purchase(planID) {
+            case .unlocked:
+                if let days = plans.first(where: { $0.id == planID })?.trialDays, days > 0 { model?.trialStartedAt = .now }
                 model?.entitled = true
+                return nil
+            case .cancelled:
+                return nil
+            case .notUnlocked:
+                return "Your payment is being checked and the app is not unlocked yet. If it does not open in a few minutes, tap Restore."
             }
-            return nil
         } catch {
             return "The purchase did not go through and nothing was charged. Check that you are online and signed in to the App Store, then try again. (\(error.localizedDescription))"
         }

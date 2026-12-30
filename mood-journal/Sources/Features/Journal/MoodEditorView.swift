@@ -2,21 +2,25 @@ import PhotosUI
 import SwiftData
 import SwiftUI
 
-/// A mood card: when, a note, the mood on a five-stop slider, feelings, activities and a photo.
-/// Several cards a day are fine.
+/// A mood card: when, the mood on a five-stop slider with Pip's face, feelings, activities, a note
+/// and a photo. Several cards a day are fine. Closing asks first when something would be lost.
 struct MoodEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @Environment(AppModel.self) private var model
     @Environment(ToastCenter.self) private var toasts
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let checkIn: CheckIn?
+    let day: Date
+    var level: Int?
 
-    @State private var date = Date.now
-    @State private var level = 2
-    @State private var note = ""
-    @State private var feelings: [String] = []
-    @State private var activities: [String] = []
-    @State private var photo: Data?
+    @State private var draft = MoodDraft()
+    /// The draft as it was when the card opened.
+    @State private var opened = MoodDraft()
+    @State private var confirmsClose = false
+    @FocusState private var noteFocused: Bool
+
+    private static let noteID = "note"
     @State private var photoItem: PhotosPickerItem?
     @State private var picksPhoto = false
     @State private var picksDate = false
@@ -25,10 +29,9 @@ struct MoodEditorView: View {
     @State private var editsFeelings = false
 
     var body: some View {
-        let mood = Mood(clamping: level)
         VStack(spacing: 0) {
             HStack {
-                CircleIconButton(symbol: "xmark", label: "Close") { dismiss() }
+                CircleIconButton(symbol: "xmark", label: "Close", action: close)
                 Spacer()
                 Button { picksDate = true } label: {
                     Label(dateLabel, systemImage: "chevron.down")
@@ -37,65 +40,83 @@ struct MoodEditorView: View {
                         .foregroundStyle(Theme.ink)
                         .padding(.horizontal, Theme.Spacing.md)
                         .frame(minHeight: Theme.Size.tapTarget - 8)
-                        .background(Theme.card, in: .capsule)
-                        .shadow(color: Theme.shadow, radius: 6, y: 2)
+                        .background(Theme.card.shadow(Theme.Shadow.control), in: .capsule)
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityLabel("Date, \(dateLabel)")
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.xs)
-            ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                    block("Your note") {
-                        TextField("Add a note...", text: $note, axis: .vertical)
-                            .font(Theme.Typeface.body)
-                            .foregroundStyle(Theme.ink)
-                            .lineLimit(4...10)
+            ScrollViewReader { reader in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                        moodCard(draft.mood)
+                        block("Feelings") { feelingsCard }
+                        block("Activities") { activitiesCard }
+                        block("Your note") {
+                            TextField("Add a note...", text: $draft.note, axis: .vertical)
+                                .font(Theme.Typeface.body)
+                                .foregroundStyle(Theme.ink)
+                                .lineLimit(3...10)
+                                .focused($noteFocused)
+                                .card()
+                        }
+                        .id(Self.noteID)
+                        // Each new line moves the card up, so the words never go behind the button.
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { _ in
+                            guard noteFocused else { return }
+                            withAnimation(Motion.quick) { reader.scrollTo(Self.noteID, anchor: .bottom) }
+                        }
+                        block("Photo") { photoCard }
                     }
-                    block("Mood") { moodCard(mood) }
-                    block("Feelings") { feelingsCard }
-                    block("Activities") { activitiesCard }
-                    block("Photo") { photoCard }
-                }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.md)
-                .padding(.bottom, Theme.Spacing.lg)
-            }
-            .scrollDismissesKeyboard(.interactively)
-            .safeAreaInset(edge: .bottom) {
-                PrimaryButton(title: "Save card", action: save)
                     .padding(.horizontal, Theme.Spacing.gutter)
-                    .padding(.bottom, Theme.Spacing.md)
+                    .padding(.vertical, Theme.Spacing.xs)
+                }
+                .scrollDismissesKeyboard(.interactively)
+                // The whole note stands clear of the keyboard and the button, not only its first line.
+                .onChange(of: noteFocused) { _, focused in
+                    guard focused else { return }
+                    Task {
+                        try? await Task.sleep(for: .milliseconds(350))
+                        withAnimation(Motion.card) { reader.scrollTo(Self.noteID, anchor: .bottom) }
+                    }
+                }
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                BottomBar { PrimaryButton(title: "Save card", action: save) }
             }
         }
         .paperBackground()
         .photosPicker(isPresented: $picksPhoto, selection: $photoItem, matching: .images)
         .onAppear(perform: load)
         .task(id: photoItem) {
-            if let data = await PhotoLoader.load(photoItem) { photo = data }
+            if let data = await PhotoLoader.load(photoItem) { draft.photo = data }
         }
         .sheet(isPresented: $picksDate) {
-            DateSheet(date: $date)
+            DateSheet(date: $draft.date)
         }
         .fullScreenCover(isPresented: $editsFeelings, onDismiss: { picksFeelings = true }) {
             NavigationStack { FeelingsEditView() }.toastHost()
         }
         .floatingCard(isPresented: $picksFeelings) {
-            FeelingsCard(selected: $feelings, edit: {
+            FeelingsCard(selected: $draft.feelings, edit: {
                 picksFeelings = false
                 editsFeelings = true
             }, close: { picksFeelings = false })
         }
         .floatingCard(isPresented: $picksActivities) {
-            ActivitiesCard(selected: $activities) { picksActivities = false }
+            ActivitiesCard(selected: $draft.activities) { picksActivities = false }
         }
+        .centeredDialog(isPresented: $confirmsClose, title: checkIn == nil ? "Leave this card?" : "Leave without saving?",
+                        message: checkIn == nil ? "What you added will be lost." : "Your changes will be lost.",
+                        actions: [DialogAction(title: "Keep writing", role: .cancel),
+                                  DialogAction(title: "Leave", role: .destructive) { dismiss() }])
     }
 
     private var dateLabel: String {
-        let time = date.formatted(.dateTime.hour().minute())
-        if DayMath.isSameDay(date, .now) { return "Today, \(time)" }
-        return "\(date.formatted(.dateTime.day().month(.abbreviated))), \(time)"
+        let time = draft.date.formatted(.dateTime.hour().minute())
+        if DayMath.isSameDay(draft.date, .now) { return "Today, \(time)" }
+        return "\(draft.date.formatted(.dateTime.day().month(.abbreviated))), \(time)"
     }
 
     /// A light label over one part of the card.
@@ -109,52 +130,59 @@ struct MoodEditorView: View {
         }
     }
 
+    /// Pip's face large on a wash of the mood's colour. The word is in ink: the mood colours are too
+    /// pale to read as text.
     private func moodCard(_ mood: Mood) -> some View {
-        VStack(spacing: Theme.Spacing.xxs) {
-            Image(mood.image)
-                .resizable()
-                .scaledToFit()
-                .frame(width: Theme.Size.moodFaceSmall, height: Theme.Size.moodFaceSmall)
-                .id(mood)
-                .transition(.opacity.combined(with: .scale(scale: 0.9)))
+        VStack(spacing: Theme.Spacing.xs) {
+            ZStack {
+                Image(mood.image)
+                    .resizable()
+                    .scaledToFit()
+                    .id(mood)
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.82)))
+            }
+            .frame(width: Theme.Size.moodFace, height: Theme.Size.moodFace)
+            .accessibilityHidden(true)
+            Text(mood.word)
+                .font(Theme.Typeface.title)
+                .foregroundStyle(Theme.ink)
+                .contentTransition(.opacity)
                 .accessibilityHidden(true)
-            HStack(alignment: .firstTextBaseline) {
+            StopSlider(value: $draft.level, stops: Mood.allCases.count, tint: mood.color, label: "Mood", valueText: mood.word)
+            HStack {
                 Text(MoodConfig.lowEnd)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
-                Spacer()
-                Text(mood.word)
-                    .font(Theme.Typeface.heading)
-                    .foregroundStyle(mood.color)
-                    .contentTransition(.opacity)
                 Spacer()
                 Text(MoodConfig.highEnd)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
             }
+            .font(Theme.Typeface.caption)
+            .foregroundStyle(Theme.ink.opacity(0.7))
             .accessibilityHidden(true)
-            StopSlider(value: $level, stops: Mood.allCases.count, tint: mood.color, label: "Mood", valueText: mood.word)
         }
         .frame(maxWidth: .infinity)
-        .card(padding: Theme.Spacing.md)
-        .animation(Motion.quick, value: mood)
+        .padding(Theme.Spacing.lg)
+        .background {
+            RoundedRectangle(cornerRadius: Theme.Radius.sheet)
+                .fill(LinearGradient(colors: [mood.color.opacity(0.34), mood.color.opacity(0.1)], startPoint: .top, endPoint: .bottom))
+                .background(Theme.card.shadow(Theme.Shadow.card), in: .rect(cornerRadius: Theme.Radius.sheet))
+        }
+        .animation(Motion.respecting(reduceMotion, Motion.card), value: mood)
         .sensoryFeedback(.selection, trigger: mood)
     }
 
     private var feelingsCard: some View {
-        row(question: "Which words can describe your feelings?", isEmpty: feelings.isEmpty,
+        row(question: "Which words can describe your feelings?", isEmpty: draft.feelings.isEmpty,
             add: AddCircleButton(label: "Add feelings") { picksFeelings = true }) {
-            ForEach(feelings, id: \.self) { word in
-                Chip(title: word, isOn: true) { feelings.removeAll { $0 == word } }
+            ForEach(draft.feelings, id: \.self) { word in
+                Chip(title: word, isOn: true) { draft.feelings.removeAll { $0 == word } }
                     .accessibilityHint("Removes this feeling")
             }
         }
     }
 
     private var activitiesCard: some View {
-        row(question: "What have you been up to?", isEmpty: activities.isEmpty,
+        row(question: "What have you been up to?", isEmpty: draft.activities.isEmpty,
             add: AddCircleButton(label: "Add activities") { picksActivities = true }) {
-            ForEach(activities.compactMap(Activity.named), id: \.id) { activity in
+            ForEach(draft.activities.compactMap(Activity.named), id: \.id) { activity in
                 VStack(spacing: Theme.Spacing.xxs) {
                     ActivityBadge(activity: activity, size: Theme.Size.activity)
                     Text(activity.title)
@@ -193,10 +221,8 @@ struct MoodEditorView: View {
 
     @ViewBuilder
     private var photoCard: some View {
-        if let photo, let image = UIImage(data: photo) {
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFill()
+        if let photo = draft.photo {
+            StoredPhoto(data: photo)
                 .frame(maxWidth: .infinity)
                 .frame(height: Theme.Size.photo)
                 .clipShape(.rect(cornerRadius: Theme.Radius.card))
@@ -204,7 +230,7 @@ struct MoodEditorView: View {
                     Menu {
                         Button("Choose another photo", systemImage: "photo") { picksPhoto = true }
                         Button("Remove photo", systemImage: "trash", role: .destructive) {
-                            self.photo = nil
+                            draft.photo = nil
                             photoItem = nil
                         }
                     } label: {
@@ -226,30 +252,30 @@ struct MoodEditorView: View {
     }
 
     private func load() {
-        guard let checkIn else { return }
-        date = checkIn.date
-        level = checkIn.mood
-        note = checkIn.note
-        feelings = checkIn.feelings
-        activities = checkIn.activities
-        photo = checkIn.photo
+        if let checkIn {
+            draft = MoodDraft(checkIn)
+        } else {
+            draft.date = DayMath.moment(on: day)
+            if let level { draft.level = level }
+        }
+        opened = draft
+    }
+
+    private func close() {
+        let losesWork = checkIn == nil ? draft.hasDetails : draft != opened
+        if losesWork { confirmsClose = true } else { dismiss() }
     }
 
     private func save() {
-        let mood = Mood(clamping: level)
-        let text = note.trimmingCharacters(in: .whitespacesAndNewlines)
         if let checkIn {
-            checkIn.date = date
-            checkIn.mood = mood.rawValue
-            checkIn.note = text
-            checkIn.feelings = feelings
-            checkIn.activities = activities
-            checkIn.photo = photo
+            draft.write(to: checkIn)
             toasts.show("Changes Saved")
         } else {
-            context.insert(CheckIn(date: date, mood: mood, note: text, feelings: feelings, activities: activities, photo: photo))
+            let checkIn = CheckIn(date: draft.date, mood: draft.mood)
+            draft.write(to: checkIn)
+            context.insert(checkIn)
             toasts.show("Mood added")
-            if DayMath.isSameDay(date, .now) { model.recordActivity() }
+            if DayMath.isSameDay(draft.date, .now) { model.recordActivity() }
         }
         try? context.save()
         dismiss()

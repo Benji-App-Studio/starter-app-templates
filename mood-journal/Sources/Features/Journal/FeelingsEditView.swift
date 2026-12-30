@@ -38,10 +38,9 @@ struct FeelingsEditView: View {
                     }
                     .onMove { store.move($0, to: $1, in: group) }
                 } header: {
-                    Text(group.title.uppercased())
-                        .font(Theme.Typeface.tiny)
-                        .tracking(0.6)
-                        .foregroundStyle(Theme.ink)
+                    Text(group.title)
+                        .font(Theme.Typeface.captionBold)
+                        .foregroundStyle(Theme.secondary)
                 }
             }
         }
@@ -61,17 +60,12 @@ struct FeelingsEditView: View {
             }
         }
         .navigationDestination(isPresented: $adds) { NewFeelingView() }
-        .centeredDialog(isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
-                        title: "Are you sure?",
-                        message: "This entry will be permanently removed from your stats and journal.",
-                        actions: [DialogAction(title: "Cancel", role: .cancel),
-                                  DialogAction(title: "Delete", role: .destructive) { removePending() }])
-    }
-
-    private func removePending() {
-        if let pending, let index = store.words(pending.group).firstIndex(of: pending.word) {
-            store.remove(IndexSet(integer: index), from: pending.group)
-        }
+        .centeredDialog(item: $pending, title: "Remove this feeling?",
+                        message: { "“\($0.word)” leaves this list. Cards you already saved keep it." },
+                        actions: { pending in
+                            [DialogAction(title: "Cancel", role: .cancel),
+                             DialogAction(title: "Remove", role: .destructive) { store.remove(pending.word, from: pending.group) }]
+                        })
     }
 
     private var rowBackground: some View {

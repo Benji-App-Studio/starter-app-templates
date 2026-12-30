@@ -8,10 +8,8 @@ struct AvatarView: View {
 
     var body: some View {
         ZStack {
-            if let photo, let image = UIImage(data: photo) {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
+            if let photo {
+                StoredPhoto(data: photo)
             } else {
                 Theme.Tint.sun
                 Text(name.first.map { String($0).uppercased() } ?? "")

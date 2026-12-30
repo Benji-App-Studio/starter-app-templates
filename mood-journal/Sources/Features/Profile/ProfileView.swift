@@ -87,6 +87,7 @@ struct ProfileView: View {
             .navigationTitle("Profile")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) { TabTitle("Profile") }
                 ToolbarItem(placement: .topBarLeading) {
                     NavigationLink { SettingsView() } label: {
                         Image(systemName: "gearshape.fill")

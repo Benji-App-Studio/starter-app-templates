@@ -4,18 +4,21 @@ import SwiftUI
 /// and See All. Picking another day changes the band in place; future days show their plan greyed.
 struct RoutineCard: View {
     @Environment(\.dynamicTypeSize) private var typeSize
+    let today: Date
     let routine: (Date) -> RoutineDay
     let run: (RoutineEntry) -> Void
     let addTask: () -> Void
     let openDay: (Date) -> Void
-    @State private var selected = DayMath.start(.now)
+    /// The day picked in the strip; nil follows today, also over midnight.
+    @State private var picked: Date?
 
     private let preview = 3
 
     var body: some View {
+        let selected = picked ?? today
         let day = routine(selected)
-        let isFuture = selected > DayMath.start(.now)
-        let isToday = DayMath.isSameDay(selected, .now)
+        let isFuture = selected > today
+        let isToday = selected == today
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             let headerLayout = typeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xs))
@@ -51,8 +54,8 @@ struct RoutineCard: View {
                 }
                 .buttonStyle(PressStyle())
             }
-            WeekStrip(selected: selected, activeDays: [], progress: { routine($0).progress }) {
-                selected = DayMath.start($0)
+            WeekStrip(selected: selected, progress: { routine($0).progress }) {
+                picked = DayMath.start($0)
             }
             .padding(.bottom, Theme.Spacing.xxs)
             VStack(spacing: Theme.Spacing.xs + 2) {
@@ -81,13 +84,11 @@ struct RoutineCard: View {
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.top, Theme.Spacing.md)
         .padding(.bottom, Theme.Spacing.lg)
-        .background(alignment: .top) {
-            ZStack(alignment: .topTrailing) {
-                LinearGradient(colors: [Theme.Tint.sun.opacity(0.55), Theme.plumTint.opacity(0.35)],
-                               startPoint: .top, endPoint: .bottom)
-            }
-            .clipped()
+        .background {
+            LinearGradient(colors: [Theme.Tint.sun.opacity(0.55), Theme.plumTint.opacity(0.35)],
+                           startPoint: .top, endPoint: .bottom)
         }
+        .onChange(of: today) { picked = nil }
         .animation(Motion.quick, value: selected)
         .animation(Motion.quick, value: day.left)
         .sensoryFeedback(.selection, trigger: selected)

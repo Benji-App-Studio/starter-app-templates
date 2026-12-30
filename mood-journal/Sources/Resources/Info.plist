@@ -36,8 +36,6 @@
 	<string>$(TERMS_URL)</string>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Newsreader_400Regular.ttf</string>
-		<string>Newsreader_400Regular_Italic.ttf</string>
 		<string>Newsreader_500Medium.ttf</string>
 	</array>
 	<key>UIApplicationSceneManifest</key>

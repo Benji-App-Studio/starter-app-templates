@@ -8,7 +8,7 @@ struct NotifyStep: View {
     let next: () -> Void
 
     var body: some View {
-        OnboardingPage(button: OnboardingConfig.continue, isEnabled: !isAsking, action: ask) {
+        OnboardingPage(button: OnboardingConfig.continue, isEnabled: !isAsking, centred: true, action: ask) {
             VStack(spacing: Theme.Spacing.xs) {
                 alertMock
                 // Pip under Don't Allow; the pointer under Allow.
@@ -19,19 +19,18 @@ struct NotifyStep: View {
                         .frame(height: Theme.Size.pointerPip)
                         .frame(maxWidth: .infinity)
                     VStack(spacing: 2) {
-                            Image(systemName: "chevron.up")
-                                .font(.system(.callout, weight: .bold))
-                            Text(OnboardingConfig.notifyPointer)
-                                .font(Theme.Typeface.headline)
-                        }
+                        Image(systemName: "chevron.up")
+                            .font(.system(.callout, weight: .bold))
+                        Text(OnboardingConfig.notifyPointer)
+                            .font(Theme.Typeface.headline)
+                    }
                     .foregroundStyle(Theme.plum)
                     .frame(maxWidth: .infinity)
                 }
                 .padding(.horizontal, Theme.Spacing.lg)
             }
-            .padding(.top, Theme.Spacing.xl)
             .accessibilityHidden(true)
-            OnboardingTitle(title: OnboardingConfig.notifyTitle, message: OnboardingConfig.notifyBody, messageIsInk: true)
+            OnboardingTitle(title: OnboardingConfig.notifyTitle, message: OnboardingConfig.notifyBody(time: time), messageIsInk: true)
         }
     }
 
@@ -47,6 +46,7 @@ struct NotifyStep: View {
                     .font(Theme.Typeface.callout)
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, Theme.Spacing.lg)
             .padding(.vertical, Theme.Spacing.md)
@@ -65,11 +65,16 @@ struct NotifyStep: View {
             .frame(height: Theme.Size.tapTarget + 2)
         }
         .background(
-            LinearGradient(colors: [Theme.plumTint, Theme.card], startPoint: .top, endPoint: .bottom),
+            LinearGradient(colors: [Theme.plumTint, Theme.card], startPoint: .top, endPoint: .bottom)
+                .shadow(Theme.Shadow.raised),
             in: .rect(cornerRadius: Theme.Radius.card)
         )
-        .shadow(color: Theme.shadow, radius: 16, y: 6)
         .padding(.horizontal, Theme.Spacing.lg)
+    }
+
+    private var time: String {
+        let date = DayMath.calendar.date(bySettingHour: reminders.hour, minute: 0, second: 0, of: .now) ?? .now
+        return date.formatted(.dateTime.hour())
     }
 
     private func ask() {

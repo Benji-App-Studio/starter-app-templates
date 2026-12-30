@@ -8,6 +8,8 @@ import UserNotifications
 final class ReminderStore {
     private(set) var isEnabled: Bool { didSet { defaults.set(isEnabled, forKey: Keys.enabled) } }
     private(set) var hour: Int { didSet { defaults.set(hour, forKey: Keys.hour) } }
+    /// On here and allowed by iOS: what the switch shows.
+    var isActive: Bool { isEnabled && access != .denied }
     /// The date the trial reminder is set for, when one is pending.
     private(set) var trialReminder: Date? { didSet { defaults.set(trialReminder, forKey: Keys.trial) } }
     /// Refreshed with `refreshAccess()` when Settings appears and when the app comes back from iOS Settings.
@@ -15,6 +17,8 @@ final class ReminderStore {
 
     private let defaults: UserDefaults
     private let center = UNUserNotificationCenter.current()
+    /// The last daily change. The next one waits for it, so quick taps cannot finish out of order.
+    private var dailyWork: Task<Bool, Never>?
     private static let dailyID = "daily-check-in"
     private static let trialID = "trial-ending"
 
@@ -48,22 +52,29 @@ final class ReminderStore {
 
     /// Schedules the daily reminder at `hour` and turns it on. False when iOS would not take it.
     func turnOn(hour: Int) async -> Bool {
-        guard await scheduleDaily(hour: hour) else { return false }
-        self.hour = hour
-        isEnabled = true
-        return true
+        await inOrder {
+            guard await self.scheduleDaily(hour: hour) else { return false }
+            self.hour = hour
+            self.isEnabled = true
+            return true
+        }
     }
 
-    func disable() {
-        center.removePendingNotificationRequests(withIdentifiers: [Self.dailyID])
-        isEnabled = false
+    func disable() async {
+        _ = await inOrder {
+            self.center.removePendingNotificationRequests(withIdentifiers: [Self.dailyID])
+            self.isEnabled = false
+            return true
+        }
     }
 
     /// Saves the hour and reschedules when the reminder is on. False when rescheduling failed.
     func setHour(_ hour: Int) async -> Bool {
         self.hour = hour
-        guard isEnabled else { return true }
-        return await scheduleDaily(hour: hour)
+        return await inOrder {
+            guard self.isEnabled else { return true }
+            return await self.scheduleDaily(hour: self.hour)
+        }
     }
 
     /// Schedules the one-off reminder on `date` at the trial hour. False when iOS would not take it.
@@ -86,10 +97,22 @@ final class ReminderStore {
 
     /// Clears both notifications. Used by Delete all data.
     func reset() {
+        dailyWork?.cancel()
+        dailyWork = nil
         center.removePendingNotificationRequests(withIdentifiers: [Self.dailyID, Self.trialID])
         isEnabled = false
         hour = ReminderConfig.defaultHour
         trialReminder = nil
+    }
+
+    private func inOrder(_ change: @escaping () async -> Bool) async -> Bool {
+        let last = dailyWork
+        let next = Task {
+            _ = await last?.value
+            return await change()
+        }
+        dailyWork = next
+        return await next.value
     }
 
     private func scheduleDaily(hour: Int) async -> Bool {

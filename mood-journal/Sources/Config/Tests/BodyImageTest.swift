@@ -15,7 +15,7 @@ enum BodyImageTest {
         style: .likert,
         questions: [
             .agree("I appreciate what my body lets me do.", reversed: true),
-            .agree("I can look in the mirror without criticising myself.", reversed: true),
+            .agree("I can look in the mirror without criticizing myself.", reversed: true),
             .agree("I wear what I like rather than what hides me.", reversed: true),
             .agree("I treat my body with care, not punishment.", reversed: true),
             .agree("I compare my body to others on social media."),

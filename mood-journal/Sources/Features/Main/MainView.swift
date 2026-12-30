@@ -68,7 +68,7 @@ struct MainView: View {
     }
 
     private func checkTrialQuestion() {
-        guard model.entitled, !model.trialReminderAsked, !model.presentsPaywall, TrialInfo.days(store) > 0 else { return }
+        guard model.entitled, model.trialStartedAt != nil, !model.trialReminderAsked, !model.presentsPaywall else { return }
         asksTrialReminder = true
         model.trialReminderAsked = true
     }

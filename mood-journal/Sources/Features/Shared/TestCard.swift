@@ -2,7 +2,7 @@ import SwiftUI
 
 /// A test or quiz in a carousel. Three looks: `.tile` (Home's Test
 /// Results: art on a soft grey tile, title centred under it), `.quiz` (a bordered card with a
-/// "Test • n questions" caption, title and a three-line summary) and `.standard` (the Tests tab:
+/// "Quiz • 6 questions" caption, title and a three-line summary) and `.standard` (the Tests tab:
 /// art, title, summary and time and length pills). Marks finished and locked tests.
 struct TestCard: View {
     enum Style { case standard, tile, quiz }
@@ -58,7 +58,7 @@ struct TestCard: View {
                 .overlay(alignment: .topTrailing) { badge }
                 .padding(.bottom, Theme.Spacing.xs)
                 .accessibilityHidden(true)
-            Text("Test • \(test.questions.count) questions")
+            Text("\(test.kind == .quiz ? "Quiz" : "Test") • \(test.questions.count) questions")
                 .font(Theme.Typeface.tiny.weight(.medium))
                 .foregroundStyle(Theme.flame)
             Text(test.title)

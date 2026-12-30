@@ -50,6 +50,12 @@ extension View {
         })
     }
 
+    /// The same card for one item (the row being deleted): it shows while `item` is set and clears it on closing.
+    func centeredDialog<Item>(item: Binding<Item?>, title: String, message: @escaping (Item) -> String,
+                              actions: @escaping (Item) -> [DialogAction]) -> some View {
+        modifier(ItemDialogModifier(item: item, title: title, message: message, actions: actions))
+    }
+
     /// Shows any centred card (the trial-reminder prompts) the same way.
     func dialogCover<Card: View>(isPresented: Binding<Bool>,
                                  @ViewBuilder card: @escaping (_ close: @escaping () -> Void) -> Card) -> some View {

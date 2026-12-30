@@ -1,14 +1,14 @@
 import SwiftUI
 
 /// Seven days under three-letter weekday labels. Each day is a ring that fills as the day's tasks
-/// get done (or full on an active day); the selected day sits in a soft tinted capsule and today
+/// get done; the selected day sits in a soft tinted capsule and today
 /// carries a dot above its label.
 struct WeekStrip: View {
+    @Environment(AppModel.self) private var model
     let selected: Date
-    let activeDays: Set<Date>
     var tint: Color = Theme.accent
-    /// How much of a day is done, 0...1. Nil falls back to `activeDays` (full ring or empty).
-    var progress: ((Date) -> Double)?
+    /// How much of a day is done, 0...1.
+    let progress: (Date) -> Double
     let select: (Date) -> Void
 
     var body: some View {
@@ -23,9 +23,9 @@ struct WeekStrip: View {
 
     private func cell(_ day: Date) -> some View {
         let isSelected = DayMath.isSameDay(day, selected)
-        let isToday = DayMath.isSameDay(day, .now)
-        let isPast = DayMath.start(day) < DayMath.start(.now)
-        let filled = progress?(day) ?? (activeDays.contains(DayMath.start(day)) ? 1 : 0)
+        let isToday = day == model.today
+        let isPast = day < model.today
+        let filled = progress(day)
         return Button { select(day) } label: {
             VStack(spacing: Theme.Spacing.xxs + 2) {
                 Circle()

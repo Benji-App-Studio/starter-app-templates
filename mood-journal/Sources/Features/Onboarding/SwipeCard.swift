@@ -29,8 +29,7 @@ struct SwipeCard: View {
             }
             .padding(.top, Theme.Spacing.xxs)
         }
-        .card(padding: Theme.Spacing.md, radius: Theme.Radius.sheet - 4)
-        .shadow(color: Theme.shadow, radius: 16, y: 6)
+        .card(padding: Theme.Spacing.md, radius: Theme.Radius.sheet - 4, shadow: Theme.Shadow.raised)
         .accessibilityElement(children: .combine)
         .accessibilityHint("Swipe right if it interests you, left to pass, or use the buttons below.")
     }

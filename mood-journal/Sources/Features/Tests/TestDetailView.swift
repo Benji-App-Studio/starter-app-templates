@@ -5,6 +5,7 @@ import SwiftUI
 /// offer the trial instead; finished ones show the last result.
 struct TestDetailView: View {
     @Environment(AppModel.self) private var model
+    @Environment(PurchaseStore.self) private var store
     @Environment(\.modelContext) private var context
     @Query(sort: \TestRecord.startedAt, order: .reverse) private var allRecords: [TestRecord]
     let test: TestDefinition
@@ -61,6 +62,24 @@ struct TestDetailView: View {
                 .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.card))
                 .padding(.top, Theme.Size.detailArt / 2)
                 .animation(Motion.quick, value: expanded)
+                if let lastResult, let outcome = lastResult.outcomeID.flatMap({ id in test.outcomes.first { $0.id == id } }) {
+                    Button { showsResult = lastResult } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Your last result")
+                                    .font(Theme.Typeface.caption)
+                                    .foregroundStyle(Theme.secondary)
+                                Text(outcome.headline)
+                                    .font(Theme.Typeface.headline)
+                                    .foregroundStyle(Theme.ink)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(Theme.secondary)
+                        }
+                        .card(fill: Theme.Tint.sun)
+                    }
+                    .buttonStyle(PressStyle())
+                }
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     Text("What you get")
                         .font(Theme.Typeface.section)
@@ -86,24 +105,6 @@ struct TestDetailView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .card()
-                if let lastResult, let outcome = lastResult.outcomeID.flatMap({ id in test.outcomes.first { $0.id == id } }) {
-                    Button { showsResult = lastResult } label: {
-                        HStack {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Your last result")
-                                    .font(Theme.Typeface.caption)
-                                    .foregroundStyle(Theme.secondary)
-                                Text(outcome.headline)
-                                    .font(Theme.Typeface.headline)
-                                    .foregroundStyle(Theme.ink)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").foregroundStyle(Theme.secondary)
-                        }
-                        .card(fill: Theme.Tint.sun)
-                    }
-                    .buttonStyle(PressStyle())
-                }
                 Text(TestCatalog.disclaimer)
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
@@ -112,23 +113,17 @@ struct TestDetailView: View {
         }
         .paperBackground()
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            // The page fades into paper behind the button, so rows never show through it.
-            VStack(spacing: 0) {
-                LinearGradient(colors: [Theme.paper.opacity(0), Theme.paper], startPoint: .top, endPoint: .bottom)
-                    .frame(height: Theme.Spacing.lg)
-                    .allowsHitTesting(false)
+            BottomBar(inset: Theme.Size.onboardingButtonInset) {
                 startButton(inProgress: inProgress, hasResult: lastResult != nil)
-                    .padding(.horizontal, Theme.Size.onboardingButtonInset)
-                    .padding(.bottom, Theme.Spacing.xs)
-                    .background(Theme.paper)
             }
         }
         .toolbarVisibility(.hidden, for: .tabBar)
-        .centeredDialog(isPresented: Binding(get: { restarting != nil }, set: { if !$0 { restarting = nil } }),
-                        title: "Start over?",
-                        message: "Your answers so far will be cleared.",
-                        actions: [DialogAction(title: "Cancel", role: .cancel),
-                                  DialogAction(title: "Start over", role: .destructive) { restart() }])
+        .centeredDialog(item: $restarting, title: "Start over?",
+                        message: { _ in "Your answers so far will be cleared." },
+                        actions: { record in
+                            [DialogAction(title: "Cancel", role: .cancel),
+                             DialogAction(title: "Start over", role: .destructive) { restart(record) }]
+                        })
         .navigationTitle(test.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -152,7 +147,7 @@ struct TestDetailView: View {
     @ViewBuilder
     private func startButton(inProgress: TestRecord?, hasResult: Bool) -> some View {
         if !model.canTake(test) {
-            PrimaryButton(title: "Unlock with free trial", halo: true) { model.presentsPaywall = true }
+            PrimaryButton(title: TrialInfo.days(store) > 0 ? "Unlock with free trial" : "Unlock", halo: true) { model.presentsPaywall = true }
         } else {
             VStack(spacing: Theme.Spacing.sm) {
                 if let inProgress, inProgress.answeredCount > 0 {
@@ -189,8 +184,7 @@ struct TestDetailView: View {
 
     /// Starting over reuses the open record with its answers cleared.
     /// The runner opens once the confirm card has left, so the two covers never overlap.
-    private func restart() {
-        guard let record = restarting else { return }
+    private func restart(_ record: TestRecord) {
         record.answers = Array(repeating: -1, count: test.questions.count)
         Task {
             try? await Task.sleep(for: .milliseconds(450))

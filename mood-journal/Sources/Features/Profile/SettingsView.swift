@@ -22,6 +22,10 @@ struct SettingsView: View {
     @State private var requestsFeature = false
     @State private var confirmsDelete = false
     @State private var notice: Notice?
+    /// What the switches and the time show. A change here asks the stores; `sync` brings back their answer.
+    @State private var passcodeOn = false
+    @State private var reminderOn = false
+    @State private var hour = ReminderConfig.defaultHour
 
     var body: some View {
         List {
@@ -36,7 +40,7 @@ struct SettingsView: View {
                         row("Manage subscription", symbol: "creditcard.fill", tint: Theme.success)
                     }
                 } else {
-                    Button { model.presentsPaywall = true } label: { row("Start free trial", symbol: "sparkles", tint: Theme.success) }
+                    Button { model.presentsPaywall = true } label: { row(TrialInfo.days(store) > 0 ? "Start free trial" : "Subscribe", symbol: "sparkles", tint: Theme.success) }
                 }
                 Button {
                     Task { notice = await store.restore() }
@@ -49,8 +53,8 @@ struct SettingsView: View {
                 }
             }
             Section("Passcode") {
-                Toggle(isOn: passcodeBinding) {
-                    label(passcode.isEnabled ? "Enabled" : "Disabled", symbol: "shield.fill", tint: Theme.gold)
+                Toggle(isOn: $passcodeOn) {
+                    label("Ask for a passcode", symbol: "shield.fill", tint: Theme.gold)
                 }
                 .tint(Theme.success)
                 Button { setsPasscode = true } label: {
@@ -60,10 +64,10 @@ struct SettingsView: View {
                 .disabled(!passcode.isEnabled)
             }
             Section {
-                Toggle(isOn: reminderBinding) { label("Daily check-in", symbol: "bell.fill", tint: Theme.Tint.skyInk) }
+                Toggle(isOn: $reminderOn) { label("Daily check-in", symbol: "bell.fill", tint: Theme.Tint.skyInk) }
                     .tint(Theme.success)
-                if reminders.isEnabled {
-                    Picker("Time", selection: hourBinding) {
+                if reminders.isActive {
+                    Picker("Time", selection: $hour) {
                         ForEach(6..<24, id: \.self) { hour in
                             Text(DayMath.calendar.date(bySettingHour: hour, minute: 0, second: 0, of: .now)?
                                 .formatted(date: .omitted, time: .shortened) ?? "\(hour):00").tag(hour)
@@ -134,13 +138,22 @@ struct SettingsView: View {
         .navigationTitle("Settings")
         .toolbarVisibility(.hidden, for: .tabBar)
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear(perform: sync)
         .task { await reminders.refreshAccess() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await reminders.refreshAccess() } }
         }
+        .onChange(of: reminders.isActive) { sync() }
+        .onChange(of: passcode.isEnabled) { sync() }
+        .onChange(of: passcodeOn) { _, on in setPasscode(on) }
+        .onChange(of: reminderOn) { _, on in setReminder(on) }
+        .onChange(of: hour) { _, hour in
+            guard hour != reminders.hour else { return }
+            Task { _ = await reminders.setHour(hour) }
+        }
         .sheet(isPresented: $editsProfile) { ProfileEditView().toastHost() }
         .sheet(isPresented: $picksTheme) { ThemeSheet() }
-        .sheet(isPresented: $setsPasscode) { PasscodeSetupView().toastHost() }
+        .sheet(isPresented: $setsPasscode, onDismiss: sync) { PasscodeSetupView().toastHost() }
         .sheet(isPresented: $requestsFeature) { FeatureRequestSheet() }
         .centeredDialog(isPresented: $confirmsDelete, title: "Are you sure?",
                         message: "All your data will be lost permanently",
@@ -182,32 +195,36 @@ struct SettingsView: View {
         openURL(url) { accepted in if !accepted { notice = MailLink.unavailable } }
     }
 
-    private var passcodeBinding: Binding<Bool> {
-        Binding { passcode.isEnabled } set: { on in
-            if on { setsPasscode = true } else {
-                passcode.remove()
-                toasts.show("Passcode off")
-            }
+    private func sync() {
+        passcodeOn = passcode.isEnabled
+        reminderOn = reminders.isActive
+        hour = reminders.hour
+    }
+
+    private func setPasscode(_ on: Bool) {
+        guard on != passcode.isEnabled else { return }
+        if on {
+            setsPasscode = true
+        } else {
+            passcode.remove()
+            toasts.show("Passcode off")
         }
     }
 
-    private var reminderBinding: Binding<Bool> {
-        Binding { reminders.isEnabled } set: { on in
-            Task {
-                if on {
-                    guard await reminders.requestAccess(), await reminders.turnOn(hour: reminders.hour) else {
-                        notice = Notice(title: "Notifications are off",
-                                        message: "Turn on notifications for \(AppConfig.name) in iOS Settings to get reminders.")
-                        return
-                    }
-                } else {
-                    reminders.disable()
+    private func setReminder(_ on: Bool) {
+        guard on != reminders.isActive else { return }
+        Task {
+            if on {
+                let allowed = await reminders.requestAccess()
+                let scheduled = allowed ? await reminders.turnOn(hour: hour) : false
+                if !scheduled {
+                    notice = Notice(title: "Notifications are off",
+                                    message: "Turn on notifications for \(AppConfig.name) in iOS Settings to get reminders.")
                 }
+            } else {
+                await reminders.disable()
             }
+            sync()
         }
-    }
-
-    private var hourBinding: Binding<Int> {
-        Binding { reminders.hour } set: { hour in Task { _ = await reminders.setHour(hour) } }
     }
 }

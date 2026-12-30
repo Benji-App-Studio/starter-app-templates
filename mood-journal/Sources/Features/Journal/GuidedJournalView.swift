@@ -11,9 +11,12 @@ struct GuidedJournalView: View {
     @Environment(ToastCenter.self) private var toasts
     let kind: JournalKind
     let entry: JournalEntry?
+    let day: Date
 
     @State private var index = 0
     @State private var answers: [String] = []
+    /// The answers as they were when the entry opened.
+    @State private var opened: [String] = []
     @State private var confirmsQuit = false
     /// The prompt that has the cursor. Each prompt is its own field, so focus names the prompt.
     @FocusState private var focusedPrompt: Int?
@@ -23,7 +26,7 @@ struct GuidedJournalView: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             HStack(alignment: .top) {
                 CircleIconButton(symbol: "xmark", label: "Close") {
-                    if hasWords && entry == nil { confirmsQuit = true } else { dismiss() }
+                    if losesWork { confirmsQuit = true } else { dismiss() }
                 }
                 Spacer()
                 VStack(spacing: 2) {
@@ -31,7 +34,7 @@ struct GuidedJournalView: View {
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.ink)
                         .accessibilityAddTraits(.isHeader)
-                    Text((entry?.date ?? .now).formatted(.dateTime.day().month(.abbreviated).hour().minute()))
+                    Text((entry?.date ?? DayMath.moment(on: day)).formatted(.dateTime.day().month(.abbreviated).hour().minute()))
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
                 }
@@ -61,13 +64,14 @@ struct GuidedJournalView: View {
         .paperBackground()
         .animation(Motion.respecting(reduceMotion, Motion.step), value: index)
         .sensoryFeedback(.selection, trigger: index)
-        .centeredDialog(isPresented: $confirmsQuit, title: "Are you sure?",
-                        message: "If you quit, your progress will be lost",
-                        actions: [DialogAction(title: "Go Back", role: .cancel),
-                                  DialogAction(title: "Quit") { dismiss() }])
+        .centeredDialog(isPresented: $confirmsQuit, title: entry == nil ? "Leave this entry?" : "Leave without saving?",
+                        message: entry == nil ? "What you wrote will be lost." : "Your changes will be lost.",
+                        actions: [DialogAction(title: "Keep writing", role: .cancel),
+                                  DialogAction(title: "Leave", role: .destructive) { dismiss() }])
         .onAppear {
             answers = entry?.answers ?? []
             while answers.count < prompts.count { answers.append("") }
+            opened = answers
         }
         // The old field leaves with a fade and can take the cursor with it. Give the cursor to the
         // new field again when the step has settled, so the keyboard stays up.
@@ -131,6 +135,8 @@ struct GuidedJournalView: View {
         answers.contains { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     }
 
+    private var losesWork: Bool { entry == nil ? hasWords : answers != opened }
+
     private func move(_ step: Int) {
         index = min(max(index + step, 0), kind.prompts.count - 1)
     }
@@ -141,9 +147,9 @@ struct GuidedJournalView: View {
             entry.answers = clean
             toasts.show("Changes Saved")
         } else {
-            context.insert(JournalEntry(date: .now, kind: kind, answers: clean))
+            context.insert(JournalEntry(date: DayMath.moment(on: day), kind: kind, answers: clean))
             toasts.show("Entry saved")
-            model.recordActivity()
+            if DayMath.isSameDay(day, .now) { model.recordActivity() }
         }
         try? context.save()
         dismiss()

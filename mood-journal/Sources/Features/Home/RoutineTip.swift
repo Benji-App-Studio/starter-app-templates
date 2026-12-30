@@ -30,7 +30,6 @@ struct RoutineTip: View {
             }
             .accessibilityLabel("Close tip")
         }
-        .card(padding: Theme.Spacing.sm)
-        .shadow(color: Theme.plum.opacity(0.12), radius: 18, y: 6)
+        .card(padding: Theme.Spacing.sm, shadow: Theme.Shadow.raised)
     }
 }

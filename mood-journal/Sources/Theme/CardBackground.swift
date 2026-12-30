@@ -1,12 +1,13 @@
 import SwiftUI
 
 extension View {
-    /// A white (or lifted plum) rounded card with a faint shadow in light mode.
-    func card(padding: CGFloat = Theme.Spacing.md, radius: CGFloat = Theme.Radius.card, fill: Color = Theme.card) -> some View {
+    /// A white (or lifted plum) rounded card with a faint shadow in light mode. The shadow belongs to
+    /// the background: on the view it would also fall under each word and button inside.
+    func card(padding: CGFloat = Theme.Spacing.md, radius: CGFloat = Theme.Radius.card, fill: Color = Theme.card,
+              shadow: ShadowStyle = Theme.Shadow.card) -> some View {
         self
             .padding(padding)
-            .background(fill, in: .rect(cornerRadius: radius))
-            .shadow(color: Theme.shadow, radius: 10, y: 4)
+            .background(fill.shadow(shadow), in: .rect(cornerRadius: radius))
     }
 
     /// The paper background behind a whole screen.

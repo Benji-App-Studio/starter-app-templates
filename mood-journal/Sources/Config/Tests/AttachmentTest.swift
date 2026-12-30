@@ -57,7 +57,7 @@ enum AttachmentTest {
         ],
         scoring: .dominant,
         outcomes: [
-            TestOutcome(id: "secure", headline: "I bond securely", detail: "You're comfortable with closeness and with space. You trust and communicate openly. Keep modelling that steadiness for the people around you."),
+            TestOutcome(id: "secure", headline: "I bond securely", detail: "You're comfortable with closeness and with space. You trust and communicate openly. Keep modeling that steadiness for the people around you."),
             TestOutcome(id: "anxious", headline: "I bond anxiously", detail: "You care deeply and fear losing connection. Naming your needs directly, and self-soothing before reacting, can help you feel safer."),
             TestOutcome(id: "avoidant", headline: "I value my independence", detail: "You protect your space and rely on yourself. Sharing a small need with someone you trust can feel freeing, not trapping."),
             TestOutcome(id: "fearful", headline: "I want closeness and fear it", detail: "You long for connection but expect hurt. That push and pull makes sense. Gentle, steady relationships, and support, can rebuild trust."),

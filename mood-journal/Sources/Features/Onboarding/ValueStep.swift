@@ -6,7 +6,7 @@ struct ValueStep: View {
     let next: () -> Void
 
     var body: some View {
-        OnboardingPage(button: OnboardingConfig.next, action: next) {
+        OnboardingPage(button: OnboardingConfig.next, centred: true, action: next) {
             VStack(spacing: Theme.Spacing.sm) {
                 Text(OnboardingConfig.valueTitle)
                     .font(Theme.Typeface.title)
@@ -28,8 +28,7 @@ struct ValueStep: View {
                         answer("False", on: !row.answer)
                     }
                     .padding(Theme.Spacing.sm)
-                    .background(Theme.card, in: .rect(cornerRadius: Theme.Radius.card))
-                    .shadow(color: Theme.shadow, radius: 8, y: 3)
+                    .background(Theme.card.shadow(Theme.Shadow.card), in: .rect(cornerRadius: Theme.Radius.card))
                     .opacity(1 - Double(offset) * 0.22)
                 }
             }

@@ -3,7 +3,8 @@ import Observation
 import Security
 
 /// The optional four-digit app passcode, kept in the Keychain. When set, the app asks for it on
-/// launch and whenever it returns from the background.
+/// launch and whenever it returns from the background. The Keychain outlives the app, so a flag in
+/// UserDefaults marks that this install set the code: a code left by a deleted install is dropped.
 @Observable
 final class PasscodeStore {
     static let length = 4
@@ -13,8 +14,12 @@ final class PasscodeStore {
     var isLocked: Bool
 
     private static let service = "daymood.passcode"
+    private static let setKey = "passcode.isSet"
+    private let defaults: UserDefaults
 
-    init() {
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        if !defaults.bool(forKey: Self.setKey) { Self.delete() }
         let enabled = Self.read() != nil
         isEnabled = enabled
         isLocked = enabled
@@ -29,6 +34,7 @@ final class PasscodeStore {
             kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
         ]
         isEnabled = SecItemAdd(query as CFDictionary, nil) == errSecSuccess
+        defaults.set(isEnabled, forKey: Self.setKey)
     }
 
     func verify(_ code: String) -> Bool {
@@ -37,6 +43,7 @@ final class PasscodeStore {
 
     func remove() {
         Self.delete()
+        defaults.removeObject(forKey: Self.setKey)
         isEnabled = false
         isLocked = false
     }

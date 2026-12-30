@@ -8,11 +8,15 @@ enum PaywallConfig {
         PlanConfig(id: .weekly, packageID: "$rc_weekly", title: "Weekly", period: "week", mockPrice: 6.99, trialDays: 7),
     ]
     static let defaultPlan: PlanID = .weekly
+    /// What the subscription opens, and what is free anyway.
+    static let benefits: [(symbol: String, text: String)] = [
+        ("square.grid.2x2.fill", "All \(TestCatalog.all.count) tests and quizzes, with every result"),
+        ("arrow.counterclockwise", "Take them again whenever you change"),
+        ("heart.fill", "Your journal, routine and breathing stay free"),
+    ]
     static let noCommitment = "No commitment. Cancel anytime."
     static let secured = "Secured with the App Store"
     static let footnote = "Payment is charged to your Apple ID when the trial ends unless you cancel at least a day before."
-    /// The trial-guide card that warns before the trial ends, counted back from its last day.
-    static let reminderDayOffset = 2
 
     /// What stays free without a subscription.
     static let freeTests: Set<String> = ["personality", "season"]

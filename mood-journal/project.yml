@@ -39,8 +39,6 @@ targets:
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIAppFonts:
-          - Newsreader_400Regular.ttf
-          - Newsreader_400Regular_Italic.ttf
           - Newsreader_500Medium.ttf
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false

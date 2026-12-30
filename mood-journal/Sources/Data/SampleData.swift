@@ -11,10 +11,9 @@ enum SampleData {
         let today = DayMath.start(.now)
         let notes = [
             "Slow morning, long walk after lunch.", "Big meeting went better than I feared.",
-            "Called Mum. Felt lighter after.", "Tired but proud of finishing the draft.",
+            "Called Mom. Felt lighter after.", "Tired but proud of finishing the draft.",
             "Rainy day, stayed in with a book.", "Couldn't switch off tonight.", "",
         ]
-        let feelings = MoodConfig.positiveFeelings + MoodConfig.negativeFeelings
         for back in 0..<60 where back == 0 || Int.random(in: 0..<10, using: &random) < 8 {
             let day = DayMath.add(days: -back, to: today)
             let count = back == 0 ? 1 : Int.random(in: 1...2, using: &random)
@@ -26,7 +25,7 @@ enum SampleData {
                 let picked = Array(pool.shuffled(using: &random).prefix(Int.random(in: 1...3, using: &random)))
                 let activities = Array(MoodConfig.activities.shuffled(using: &random).prefix(Int.random(in: 1...3, using: &random))).map(\.id)
                 context.insert(CheckIn(date: date, mood: mood, note: notes.randomElement(using: &random) ?? "",
-                                       feelings: picked.filter(feelings.contains), activities: activities))
+                                       feelings: picked, activities: activities))
             }
         }
         for back in [1, 3, 6, 9, 13, 20] {
