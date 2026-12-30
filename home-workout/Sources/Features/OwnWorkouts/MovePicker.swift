@@ -57,9 +57,11 @@ struct MovePicker: View {
 
     /// The form tip, or the move you get instead when this one strains something you work around.
     private func note(_ exercise: Exercise) -> String {
-        let adapted = exercise.adapted(for: model.limitations)
-        guard let reason = adapted.reason else { return exercise.tip }
-        return "You get \(adapted.exercise.title.lowercased()) instead, for \(reason.reason)."
+        // Worked out with the moves picked so far, because the swap depends on them.
+        let picked = exercises.contains(exercise) ? exercises : exercises + [exercise]
+        guard let move = Workout.moves(of: picked, for: model.limitations).first(where: { $0.original == exercise }),
+              let reason = move.swapReason else { return exercise.tip }
+        return "You get \(move.exercise.title.lowercased()) instead, for \(reason.reason)."
     }
 
     private func toggle(_ exercise: Exercise) {

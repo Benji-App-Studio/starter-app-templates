@@ -138,4 +138,11 @@ enum Exercise: String, CaseIterable, Identifiable {
         }
         return (current, reason)
     }
+
+    /// Another move that strains nothing in `limitations`, from the same part of the body if there
+    /// is one left. Nil when every move that fits is taken.
+    func alternative(for limitations: Set<Limitation>, avoiding taken: Set<Exercise>) -> Exercise? {
+        let fitting = Self.allCases.filter { !taken.contains($0) && $0.strains.isDisjoint(with: limitations) }
+        return fitting.first { $0.area == area } ?? fitting.first
+    }
 }

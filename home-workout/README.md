@@ -110,8 +110,9 @@ take it away. "Delete workout history" deletes awards too and leaves the workout
 22 exercises in `Sources/Data/Exercise.swift`, each with a form cue. Limitations swap moves in a
 chain (jumping jacks become step jacks and high knees become marching; with sore wrists push-ups
 become glute bridges and the plank a forearm plank; with sore knees squats become calf raises,
-lunges side leg raises and step-ups standing crunches). Level sets
-work and rest: Beginner 30 s / 15 s, Intermediate 30 s / 10 s, Advanced 40 s / 10 s and two rounds.
+lunges side leg raises and step-ups standing crunches). When two moves would become the same one,
+the second gets another gentle move, so a workout does not repeat a move while one is left.
+Level sets work and rest: Beginner 30 s / 15 s, Intermediate 30 s / 10 s, Advanced 40 s / 10 s and two rounds.
 Your own times take the place of the level's until you pick another level.
 Calories are estimated at 8 kcal per active minute and always shown as "about".
 
@@ -210,7 +211,7 @@ Sources/
                                Goal, Partner, FitnessLevel, Limitation, Appearance, ReminderClock
   Data/                        Exercise, Workout, Move, WorkoutPlan, WorkoutTiming, WorkoutLaunch,
                                WorkoutSession, OwnWorkout and EarnedAward (SwiftData), Award, AwardBook,
-                               BodyArea, Streak, SampleData
+                               BodyArea, Streak, Counted, SampleData
   Services/                    Coach (voice), CoachLine, MusicDucker, HealthWriter, Reminders
   Purchases/                   PurchaseService, mock, RevenueCat, PurchaseStore
   Theme/                       colours, spacing, type, motion, buttons, alerts

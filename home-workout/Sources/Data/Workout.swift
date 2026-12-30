@@ -13,9 +13,29 @@ struct Workout: Identifiable, Hashable {
 
     /// The moves with swaps applied for the person's limitations.
     func moves(for limitations: Set<Limitation>) -> [Move] {
-        exercises.enumerated().map { index, original in
-            let adapted = original.adapted(for: limitations)
-            return Move(index: index, original: original, exercise: adapted.exercise, swapReason: adapted.reason)
+        Self.moves(of: exercises, for: limitations)
+    }
+
+    /// Several moves can have the same gentler one. A workout takes it once, and the others get
+    /// another gentle move, so nothing is done twice while there is a move left that fits.
+    static func moves(of exercises: [Exercise], for limitations: Set<Limitation>) -> [Move] {
+        let adapted = exercises.map { $0.adapted(for: limitations) }
+        var taken = Set(adapted.filter { $0.reason == nil }.map(\.exercise))
+        var previous: Exercise?
+        return zip(exercises, adapted).enumerated().map { index, pair in
+            let (original, swap) = pair
+            var exercise = swap.exercise
+            if swap.reason != nil {
+                if taken.contains(exercise) {
+                    // With none left, a move comes back, but not right after itself.
+                    exercise = exercise.alternative(for: limitations, avoiding: taken)
+                        ?? exercise.alternative(for: limitations, avoiding: previous.map { [$0] } ?? [])
+                        ?? exercise
+                }
+                taken.insert(exercise)
+            }
+            previous = exercise
+            return Move(index: index, original: original, exercise: exercise, swapReason: swap.reason)
         }
     }
 
