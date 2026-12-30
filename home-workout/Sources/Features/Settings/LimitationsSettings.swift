@@ -22,6 +22,7 @@ struct LimitationsSettings: View {
             } footer: {
                 Text("Moves that strain these are swapped for gentler ones in every workout.")
             }
+            .listRowBackground(Theme.surface)
         }
         .scrollContentBackground(.hidden)
         .background(Theme.background)

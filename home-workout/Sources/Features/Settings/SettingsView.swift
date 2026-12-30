@@ -25,114 +25,117 @@ struct SettingsView: View {
         @Bindable var model = model
         NavigationStack {
             Form {
-                Section {
-                    LabeledContent("Name") {
-                        TextField("Name", text: $model.name, prompt: Text("Your name"))
-                            .textContentType(.givenName)
-                            .multilineTextAlignment(.trailing)
-                            .submitLabel(.done)
+                Group {
+                    Section {
+                        LabeledContent("Name") {
+                            TextField("Name", text: $model.name, prompt: Text("Your name"))
+                                .textContentType(.givenName)
+                                .multilineTextAlignment(.trailing)
+                                .submitLabel(.done)
+                        }
+                        Picker("Goal", selection: $model.goal) {
+                            ForEach(Goal.allCases) { Text($0.title).tag($0) }
+                        }
+                        Picker("Partner", selection: $model.partner) {
+                            ForEach(Partner.allCases) { Text($0.name).tag($0) }
+                        }
+                        Picker("Level", selection: $model.level) {
+                            ForEach(FitnessLevel.allCases) { Text($0.title).tag($0) }
+                        }
+                        Button { showsTimes = true } label: {
+                            sheetRow("Times", value: "\(model.moveSeconds) s, rest \(model.restSeconds) s")
+                        }
+                        .accessibilityHint("Opens the move and rest times")
+                        NavigationLink {
+                            LimitationsSettings()
+                        } label: {
+                            LabeledContent("Work around", value: model.limitations.isEmpty ? "Nothing" : model.limitations.map(\.title).sorted().joined(separator: ", "))
+                        }
+                        Button { showsVoice = true } label: {
+                            sheetRow("Voice", value: model.coachLevel.title)
+                        }
+                        .accessibilityHint("Opens the voice settings")
+                        Toggle("Start moves on their own", isOn: $model.autoContinue)
+                    } header: {
+                        Text("Workout")
+                    } footer: {
+                        Text(model.autoContinue
+                             ? "Rests roll straight into the next move with a 3, 2, 1."
+                             : "\(AppConfig.name) waits for you to tap Start before each move, then counts you in.")
                     }
-                    Picker("Goal", selection: $model.goal) {
-                        ForEach(Goal.allCases) { Text($0.title).tag($0) }
-                    }
-                    Picker("Partner", selection: $model.partner) {
-                        ForEach(Partner.allCases) { Text($0.name).tag($0) }
-                    }
-                    Picker("Level", selection: $model.level) {
-                        ForEach(FitnessLevel.allCases) { Text($0.title).tag($0) }
-                    }
-                    Button { showsTimes = true } label: {
-                        sheetRow("Times", value: "\(model.moveSeconds) s, rest \(model.restSeconds) s")
-                    }
-                    .accessibilityHint("Opens the move and rest times")
-                    NavigationLink {
-                        LimitationsSettings()
-                    } label: {
-                        LabeledContent("Work around", value: model.limitations.isEmpty ? "Nothing" : model.limitations.map(\.title).sorted().joined(separator: ", "))
-                    }
-                    Button { showsVoice = true } label: {
-                        sheetRow("Voice", value: model.coachLevel.title)
-                    }
-                    .accessibilityHint("Opens the voice settings")
-                    Toggle("Start moves on their own", isOn: $model.autoContinue)
-                } header: {
-                    Text("Workout")
-                } footer: {
-                    Text(model.autoContinue
-                         ? "Rests roll straight into the next move with a 3, 2, 1."
-                         : "\(AppConfig.name) waits for you to tap Start before each move, then counts you in.")
-                }
 
-                Section {
-                    WeekdayChips(days: $model.workoutDays)
-                        .listRowInsets(EdgeInsets(top: Theme.Spacing.sm, leading: Theme.Spacing.md, bottom: Theme.Spacing.sm, trailing: Theme.Spacing.md))
-                    Toggle("Reminders", isOn: $reminderOn)
-                    if model.reminderOn {
-                        DatePicker("Time", selection: $reminderTime, displayedComponents: .hourAndMinute)
+                    Section {
+                        WeekdayChips(days: $model.workoutDays)
+                            .listRowInsets(EdgeInsets(top: Theme.Spacing.sm, leading: Theme.Spacing.md, bottom: Theme.Spacing.sm, trailing: Theme.Spacing.md))
+                        Toggle("Reminders", isOn: $reminderOn)
+                        if model.reminderOn {
+                            DatePicker("Time", selection: $reminderTime, displayedComponents: .hourAndMinute)
+                        }
+                    } header: {
+                        Text("Workout days")
+                    } footer: {
+                        Text("Only workout days can cost a heart. Reminders come on these days.")
                     }
-                } header: {
-                    Text("Workout days")
-                } footer: {
-                    Text("Only workout days can cost a heart. Reminders come on these days.")
-                }
 
-                Section {
-                    Toggle("Save to Apple Health", isOn: $healthOn)
-                        .disabled(!HealthWriter.isAvailable)
-                } header: {
-                    Text("Apple Health")
-                } footer: {
-                    Text(HealthWriter.isAvailable
-                         ? "Saves each finished workout with its length and an estimate of active energy. \(AppConfig.name) reads nothing from Health."
-                         : "Apple Health is not available on this device.")
-                }
-
-                Section("Appearance") {
-                    Picker("Theme", selection: $model.appearance) {
-                        ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                    Section {
+                        Toggle("Save to Apple Health", isOn: $healthOn)
+                            .disabled(!HealthWriter.isAvailable)
+                    } header: {
+                        Text("Apple Health")
+                    } footer: {
+                        Text(HealthWriter.isAvailable
+                             ? "Saves each finished workout with its length and an estimate of active energy. \(AppConfig.name) reads nothing from Health."
+                             : "Apple Health is not available on this device.")
                     }
-                }
 
-                Section("Subscription") {
-                    LabeledContent("Status", value: model.entitled ? "\(AppConfig.name) Pro" : "Free")
-                    if !model.entitled {
-                        Button("See \(AppConfig.name) Pro", systemImage: "sparkles") { model.requestPro() }
+                    Section("Appearance") {
+                        Picker("Theme", selection: $model.appearance) {
+                            ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                        }
                     }
-                    Button {
-                        Task { notice = await store.restore() }
-                    } label: {
-                        Label(store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
+
+                    Section("Subscription") {
+                        LabeledContent("Status", value: model.entitled ? "\(AppConfig.name) Pro" : "Free")
+                        if !model.entitled {
+                            Button("See \(AppConfig.name) Pro", systemImage: "sparkles") { model.requestPro() }
+                        }
+                        Button {
+                            Task { notice = await store.restore() }
+                        } label: {
+                            Label(store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
+                        }
+                        .disabled(store.isWorking)
+                        Button("Manage subscription", systemImage: "creditcard") { showsManage = true }
                     }
-                    .disabled(store.isWorking)
-                    Button("Manage subscription", systemImage: "creditcard") { showsManage = true }
-                }
 
-                Section("About") {
-                    Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
-                    Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
-                    Button("Rate the app", systemImage: "star") { requestReview() }
-                    Button("Contact us", systemImage: "envelope") { openURL(contactURL) }
-                    LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
-                }
+                    Section("About") {
+                        Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
+                        Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
+                        Button("Rate the app", systemImage: "star") { requestReview() }
+                        Button("Contact us", systemImage: "envelope") { openURL(contactURL) }
+                        LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
+                    }
 
-                Section {
-                    Button("Delete workout history", systemImage: "trash", role: .destructive) { confirmsDelete = true }
-                } footer: {
-                    Text("Everything \(AppConfig.name) stores stays on this phone.")
-                }
+                    Section {
+                        Button("Delete workout history", systemImage: "trash", role: .destructive) { confirmsDelete = true }
+                    } footer: {
+                        Text("Everything \(AppConfig.name) stores stays on this phone.")
+                    }
 
                 #if DEBUG
-                Section("Development") {
-                    Toggle("Quick timers (5 s moves)", isOn: $model.quickTimers)
-                    Button("Load sample data", systemImage: "tray.and.arrow.down") {
-                        SampleData.load(into: context, model: model)
-                        notice = Notice(title: "Sample data loaded", message: "About three weeks of workouts, with one missed day.")
+                    Section("Development") {
+                        Toggle("Quick timers (5 s moves)", isOn: $model.quickTimers)
+                        Button("Load sample data", systemImage: "tray.and.arrow.down") {
+                            SampleData.load(into: context, model: model)
+                            notice = Notice(title: "Sample data loaded", message: "About three weeks of workouts, with one missed day.")
+                        }
+                        Button("Reset app", systemImage: "arrow.counterclockwise", role: .destructive) {
+                            confirmsReset = true
+                        }
                     }
-                    Button("Reset app", systemImage: "arrow.counterclockwise", role: .destructive) {
-                        confirmsReset = true
-                    }
-                }
                 #endif
+                }
+                .listRowBackground(Theme.surface)
             }
             .scrollContentBackground(.hidden)
             .background(Theme.background)

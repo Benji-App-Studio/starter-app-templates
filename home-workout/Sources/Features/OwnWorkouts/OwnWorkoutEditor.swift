@@ -9,8 +9,10 @@ struct OwnWorkoutEditor: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var title = ""
     @State private var exercises: [Exercise] = []
+    @State private var showsPicker = false
     @State private var confirmsDiscard = false
     @FocusState private var nameIsFocused: Bool
 
@@ -32,15 +34,15 @@ struct OwnWorkoutEditor: View {
                         .focused($nameIsFocused)
                         .submitLabel(.done)
                 }
+                .listRowBackground(Theme.surface)
                 Section {
                     ForEach(exercises) { exercise in
                         row(exercise)
                     }
                     .onMove { exercises.move(fromOffsets: $0, toOffset: $1) }
                     .onDelete { exercises.remove(atOffsets: $0) }
-                    NavigationLink {
-                        MovePicker(exercises: $exercises)
-                    } label: {
+                    // A button, because a navigation link is off while a list is in edit mode.
+                    Button { showsPicker = true } label: {
                         Label(exercises.isEmpty ? "Add moves" : "Add or remove moves", systemImage: "plus.circle.fill")
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.accent)
@@ -50,6 +52,7 @@ struct OwnWorkoutEditor: View {
                 } footer: {
                     Text(summary)
                 }
+                .listRowBackground(Theme.surface)
             }
             // The handles to drag are always there, so the order is easy to change.
             .environment(\.editMode, .constant(.active))
@@ -57,6 +60,7 @@ struct OwnWorkoutEditor: View {
             .scrollDismissesKeyboard(.immediately)
             .background(Theme.background)
             .animation(Motion.step, value: exercises)
+            .navigationDestination(isPresented: $showsPicker) { MovePicker(exercises: $exercises) }
             .navigationTitle(editing == nil ? "New workout" : "Edit workout")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -78,8 +82,11 @@ struct OwnWorkoutEditor: View {
 
     private func row(_ exercise: Exercise) -> some View {
         HStack(spacing: Theme.Spacing.sm) {
-            PartnerArt(partner: model.partner, pose: exercise.rawValue, stage: false)
-                .frame(width: 44, height: 44)
+            // At the largest text the name needs the width between the two controls.
+            if !typeSize.isAccessibilitySize {
+                PartnerArt(partner: model.partner, pose: exercise.rawValue, stage: false)
+                    .frame(width: 44, height: 44)
+            }
             Text(exercise.title)
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.ink)

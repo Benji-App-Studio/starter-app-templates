@@ -9,6 +9,7 @@ struct ProgressScreen: View {
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
     @Query private var earned: [EarnedAward]
     @State private var showsRule = false
+    @State private var showsAwards = false
 
     var body: some View {
         let streak = Trainer(model: model, sessions: sessions).streak
@@ -28,13 +29,10 @@ struct ProgressScreen: View {
                     }
                 } else {
                     Section {
-                        ZStack {
+                        Button { showsAwards = true } label: {
                             AwardsCard(earned: earned, sessions: sessions, bestStreak: streak.best)
-                            // The card has its own chevron, so the row's is hidden.
-                            NavigationLink { AwardsView() } label: { EmptyView() }
-                                .opacity(0)
-                                .accessibilityHidden(true)
                         }
+                        .buttonStyle(PressStyle())
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                     } header: {
@@ -65,11 +63,13 @@ struct ProgressScreen: View {
                     } header: {
                         header("History", "Swipe a workout to delete it.")
                     }
+                    .listRowBackground(Theme.surface)
                 }
             }
             .scrollContentBackground(.hidden)
             .background(Theme.background)
             .navigationTitle("Progress")
+            .navigationDestination(isPresented: $showsAwards) { AwardsView() }
             .sheet(isPresented: $showsRule) { HeartsRuleSheet() }
         }
     }

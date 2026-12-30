@@ -21,6 +21,7 @@ Do not boot simulators from scripts. The owner runs the app.
 - `Sources/Theme/` is the only place for colors, spacing, radii, type and motion.
 - `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
 - `Sources/State/AppModel.swift` holds what the root view routes on. Feature data goes in SwiftData.
+  Give every stored property a default, so an update opens the data people already have.
 - `RootView` decides intro → paywall → finish → app. Screens change `AppModel`; they never navigate there.
   Locked taps call `AppModel.requestPro()`, which opens the paywall sheet.
 

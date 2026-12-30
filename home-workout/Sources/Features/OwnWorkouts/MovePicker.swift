@@ -17,6 +17,7 @@ struct MovePicker: View {
                             .accessibilityAddTraits(exercises.contains(exercise) ? .isSelected : [])
                     }
                 }
+                .listRowBackground(Theme.surface)
             }
         }
         // The editor under this page is in edit mode; here a tap picks.

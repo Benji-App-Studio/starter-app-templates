@@ -13,13 +13,16 @@ struct ShareCard: View {
     static let size = CGSize(width: 360, height: 450)
     static let scale: CGFloat = 3
 
+    /// Without the row of numbers the picture takes its place.
+    private var artSize: CGFloat { stats.isEmpty ? 256 : 200 }
+
     var body: some View {
         VStack(spacing: 0) {
             Image(decorative: art)
                 .resizable()
                 .scaledToFit()
-                .padding(art.hasPrefix("badge-") ? 40 : 18)
-                .frame(width: 200, height: 200)
+                .padding(art.hasPrefix("badge-") ? 48 : 18)
+                .frame(width: artSize, height: artSize)
                 .background(.white, in: .circle)
             Text(title)
                 .font(.system(size: 32, weight: .bold))

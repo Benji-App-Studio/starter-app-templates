@@ -56,7 +56,5 @@ struct TimesSheet: View {
             }
         }
         .padding(.vertical, Theme.Spacing.sm)
-        .accessibilityLabel(title)
-        .accessibilityValue("\(value.wrappedValue) seconds")
     }
 }

@@ -56,6 +56,7 @@ struct PlansView: View {
                         Text("One workout of your own is free. \(AppConfig.name) Pro has no limit.")
                     }
                 }
+                .listRowBackground(Theme.surface)
 
                 Section {
                     ForEach(Workout.all) { workout in
@@ -68,6 +69,7 @@ struct PlansView: View {
                 } header: {
                     header("All workouts")
                 }
+                .listRowBackground(Theme.surface)
             }
             .scrollContentBackground(.hidden)
             .background(Theme.background)

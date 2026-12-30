@@ -41,6 +41,7 @@ struct MovesSheet: View {
                         }
                     }
                 }
+                .contentMargins(.top, Theme.Spacing.sm, for: .scrollContent)
                 .scrollContentBackground(.hidden)
                 .background(Theme.background)
                 .onAppear { reader.scrollTo(player.shownPosition, anchor: .center) }
