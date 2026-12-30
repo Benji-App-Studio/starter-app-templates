@@ -5,23 +5,26 @@ import SwiftUI
 /// view follows. The paywall and the player are presented over the app from here too.
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         @Bindable var model = model
+        let change = Motion.stepTransition(reduceMotion: reduceMotion)
         ZStack {
+            Theme.background.ignoresSafeArea()
             switch model.stage {
             case .intro:
                 OnboardingView(part: .intro)
-                    .transition(.opacity)
+                    .transition(change)
             case .paywall:
                 PaywallView { model.paywallSeen = true }
-                    .transition(.opacity)
+                    .transition(change)
             case .finish:
                 OnboardingView(part: .finish)
-                    .transition(.opacity)
+                    .transition(change)
             case .app:
                 MainView()
-                    .transition(.opacity)
+                    .transition(change)
             }
         }
         .animation(Motion.screen, value: model.stage)

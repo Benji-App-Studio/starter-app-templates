@@ -15,7 +15,7 @@ struct BuildingStep: View {
             "Matching moves to \(model.level.title.lowercased()) level",
             model.limitations.isEmpty ? "Checking every move for impact" : "Swapping moves for \(model.limitations.map(\.reason).sorted().joined(separator: " and "))",
             "Setting \(model.workoutDays.count) workout days a week",
-            "Building your \(model.goal.plan.title)",
+            model.entitled ? "Building your \(model.goal.plan.title)" : "Putting the Classic Seven on your days",
         ]
     }
 

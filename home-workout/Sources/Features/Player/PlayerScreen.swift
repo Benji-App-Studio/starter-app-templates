@@ -105,7 +105,8 @@ struct PlayerScreen: View {
             Text(eyebrow(phase))
                 .font(.title3.weight(.semibold).monospacedDigit())
                 .foregroundStyle(Theme.highlight)
-                .contentTransition(.identity)
+                // Changes at once: animated, the new text slides in from where the longer old one began.
+                .transaction { $0.animation = nil }
             Text(phase.move.exercise.title)
                 .font(.system(.largeTitle, weight: .semibold))
                 .foregroundStyle(Theme.onAccent)
