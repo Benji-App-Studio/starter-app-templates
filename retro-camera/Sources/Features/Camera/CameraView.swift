@@ -21,43 +21,67 @@ struct CameraView: View {
     @State private var capture = CaptureService()
     @State private var access = CameraAccess.current
     @State private var position = AVCaptureDevice.Position.back
-    @State private var flashOn = true
+    /// Nil until the person taps the flash; then the camera body no longer decides.
+    @State private var flashChoice: Bool?
+    @State private var sessionFailed = false
     @State private var picked: SourceImage?
     @State private var pickerItem: PhotosPickerItem?
     @State private var isDeveloping = false
-    @State private var blink = false
+    /// The shutter blades in the viewfinder: 1 open, 0 closed.
+    @State private var shutter = 1.0
+    @State private var ejected: EjectedPrint?
+    @State private var viewfinderFrame = CGRect.zero
+    @State private var lastPrintFrame = CGRect.zero
     @State private var shots = 0
     @State private var notice: Notice?
 
     private var camera: CameraBody { CameraBody(rawValue: model.cameraBody) ?? .pocket }
+    private var flashOn: Bool { flashChoice ?? camera.usesFlash }
     private var isLocked: Bool { camera.isPro && !model.entitled }
-    private var usesLiveCamera: Bool { access == .granted && picked == nil }
+    private var usesLiveCamera: Bool { access == .granted && picked == nil && !sessionFailed }
     private var canShoot: Bool { (usesLiveCamera || picked != nil) && !isDeveloping }
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            topBar
+            CameraTopBar(camera: camera, isLive: usesLiveCamera, flashOn: flashOn) {
+                flashChoice = !flashOn
+            } onSwitch: {
+                position = position == .back ? .front : .back
+            }
             viewfinder
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: { viewfinderFrame = $0 }
                 .frame(maxHeight: .infinity)
                 .padding(.horizontal, Theme.Spacing.gutter)
             BodyPicker(selected: camera, entitled: model.entitled) { chosen in
                 model.cameraBody = chosen.rawValue
+                flashChoice = nil
             }
             controls
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.md)
         }
         .padding(.top, Theme.Spacing.xs)
+        .overlay {
+            if let ejected {
+                EjectedPrintView(print: ejected, viewfinder: viewfinderFrame, button: lastPrintFrame) {
+                    self.ejected = nil
+                }
+                .id(ejected.id)
+                .transition(.identity)
+            }
+        }
+        .coordinateSpace(.named(Self.space))
+        .modifier(TabBarRoom())
         .background(Theme.Darkroom.background)
         .environment(\.colorScheme, .dark)
         .task(id: SessionKey(run: isActive && usesLiveCamera && scenePhase == .active, position: position)) {
             await updateSession()
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { access = CameraAccess.current }
+            if phase == .active { refreshAccess() }
         }
         .onChange(of: isActive) { _, active in
-            if active { access = CameraAccess.current }
+            if active { refreshAccess() }
         }
         .onChange(of: pickerItem) { _, item in load(item) }
         .sensoryFeedback(.impact(weight: .medium), trigger: shots)
@@ -67,86 +91,32 @@ struct CameraView: View {
 
     // MARK: - Parts
 
-    private var topBar: some View {
-        HStack {
-            Button(flashOn ? "Flash on" : "Flash off", systemImage: flashOn ? "bolt.fill" : "bolt.slash") {
-                flashOn.toggle()
+    /// The picture in the camera's own shape, or a message as wide as the page.
+    private var viewfinder: some View {
+        ZStack {
+            if picked != nil || usesLiveCamera {
+                frame
+            } else {
+                message
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Theme.Darkroom.panel, in: .rect(cornerRadius: Theme.Radius.print))
             }
-            .labelStyle(.iconOnly)
-            .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-            .foregroundStyle(flashOn ? Theme.Darkroom.accent : Theme.Darkroom.ink)
-            .contentTransition(.symbolEffect(.replace))
-            .disabled(!usesLiveCamera)
-            .opacity(usesLiveCamera ? 1 : 0.4)
-
-            Spacer()
-            VStack(spacing: 2) {
-                Text(camera.recipe.preset.name)
-                    .font(Theme.Typeface.headline)
-                    .foregroundStyle(Theme.Darkroom.ink)
-                    .contentTransition(.opacity)
-                Text(camera.line)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.Darkroom.secondary)
-                    .contentTransition(.opacity)
-            }
-            .lineLimit(1)
-            .animation(Motion.quick, value: camera)
-            Spacer()
-
-            Button("Switch camera", systemImage: "arrow.triangle.2.circlepath") {
-                position = position == .back ? .front : .back
-            }
-            .labelStyle(.iconOnly)
-            .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-            .foregroundStyle(Theme.Darkroom.ink)
-            .disabled(!usesLiveCamera)
-            .opacity(usesLiveCamera ? 1 : 0.4)
         }
-        .font(.title3)
-        .padding(.horizontal, Theme.Spacing.xs)
+        .animation(Motion.reduced(Motion.step, reduceMotion: reduceMotion), value: camera.viewfinderAspect)
     }
 
-    private var viewfinder: some View {
+    private var frame: some View {
         ZStack {
             Theme.Darkroom.panel
             if let picked {
                 RenderedPhoto(source: picked, recipe: camera.recipe.withoutFrame, maxPixel: 1200)
                     .accessibilityLabel("Picked photo with \(camera.recipe.preset.name)")
             } else {
-                switch access {
-                case .granted:
-                    CameraPreview(session: capture.session)
-                        .accessibilityLabel("Camera viewfinder")
-                case .notAsked:
-                    ViewfinderMessage(
-                        symbol: "camera",
-                        title: "\(AppConfig.name) needs the camera to shoot",
-                        line: "Photos stay on this phone.",
-                        primary: ("Allow camera", { Task { access = await CameraAccess.request() } }),
-                        pickerItem: $pickerItem
-                    )
-                case .denied:
-                    ViewfinderMessage(
-                        symbol: "camera.badge.ellipsis",
-                        title: "The camera is off for \(AppConfig.name)",
-                        line: "Turn it on in Settings, or develop a photo you already have.",
-                        primary: ("Open Settings", openSettings),
-                        pickerItem: $pickerItem
-                    )
-                case .unavailable:
-                    ViewfinderMessage(
-                        symbol: "camera.metering.unknown",
-                        title: "No camera on this device",
-                        line: "Pick a photo and the shutter develops it with this camera's film.",
-                        primary: nil,
-                        pickerItem: $pickerItem
-                    )
-                }
+                CameraPreview(session: capture.session)
+                    .accessibilityLabel("Camera viewfinder")
             }
-            if blink {
-                Color.black.transition(.opacity)
-            }
+            ApertureBlades(openness: shutter)
+                .allowsHitTesting(false)
         }
         .aspectRatio(camera.viewfinderAspect, contentMode: .fit)
         .clipShape(.rect(cornerRadius: Theme.Radius.print))
@@ -162,14 +132,55 @@ struct CameraView: View {
                     .padding(Theme.Spacing.xxs)
             }
         }
-        .animation(reduceMotion ? nil : Motion.step, value: camera.viewfinderAspect)
+    }
+
+    @ViewBuilder private var message: some View {
+        if sessionFailed {
+            ViewfinderMessage(
+                symbol: "exclamationmark.camera",
+                title: "The camera did not start",
+                line: "Another app may be using it. Try again, or develop a photo you already have.",
+                primary: ("Try again", { sessionFailed = false }),
+                pickerItem: $pickerItem
+            )
+        } else {
+            switch access {
+            case .notAsked:
+                ViewfinderMessage(
+                    symbol: "camera",
+                    title: "\(AppConfig.name) needs the camera to shoot",
+                    line: "Photos stay on this phone.",
+                    primary: ("Allow camera", { Task { access = await CameraAccess.request() } }),
+                    pickerItem: $pickerItem
+                )
+            case .denied:
+                ViewfinderMessage(
+                    symbol: "camera.badge.ellipsis",
+                    title: "The camera is off for \(AppConfig.name)",
+                    line: "Turn it on in Settings, or develop a photo you already have.",
+                    primary: ("Open Settings", openSettings),
+                    pickerItem: $pickerItem
+                )
+            case .unavailable:
+                ViewfinderMessage(
+                    symbol: "camera.metering.unknown",
+                    title: "No camera on this device",
+                    line: "Pick a photo and the shutter develops it with this camera's film.",
+                    primary: nil,
+                    pickerItem: $pickerItem
+                )
+            case .granted:
+                // The live camera is on screen instead.
+                EmptyView()
+            }
+        }
     }
 
     private var controls: some View {
         HStack {
-            LastPrintButton(item: roll.first) { item in
-                studio.tab = .roll
-            }
+            // The new print arrives here by itself; until then the button keeps the one before.
+            LastPrintButton(item: roll.first { $0.id != ejected?.id }) { studio.openPrint($0.id) }
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: { lastPrintFrame = $0 }
             Spacer()
             ShutterButton(isLocked: isLocked, isBusy: isDeveloping, isEnabled: canShoot || isLocked) {
                 shoot()
@@ -179,11 +190,13 @@ struct CameraView: View {
                 Image(systemName: "photo.on.rectangle")
                     .font(.title3)
                     .foregroundStyle(Theme.Darkroom.ink)
-                    .frame(width: 52, height: 52)
+                    .frame(width: Theme.Size.cameraControl, height: Theme.Size.cameraControl)
                     .background(Theme.Darkroom.control, in: .rect(cornerRadius: Theme.Radius.control))
             }
+            .buttonStyle(PressStyle())
             .accessibilityLabel("Pick a photo to develop")
         }
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 
     // MARK: - Actions
@@ -193,7 +206,7 @@ struct CameraView: View {
             do {
                 try await capture.start(position: position)
             } catch {
-                access = .unavailable
+                sessionFailed = true
             }
         } else {
             await capture.stop()
@@ -207,31 +220,42 @@ struct CameraView: View {
         }
         isDeveloping = true
         shots += 1
+        // The blades run beside the capture, so they never delay the picture.
+        Task { await fireShutter() }
         Task {
             defer { isDeveloping = false }
-            if !reduceMotion {
-                withAnimation(Motion.shutter) { blink = true }
-                try? await Task.sleep(for: .milliseconds(120))
-                withAnimation(Motion.shutter) { blink = false }
-            }
             let source: SourceImage?
             if let picked {
                 source = picked
             } else {
-                let data = try? await capture.capture(flash: flashOn && camera.usesFlash)
-                source = data.flatMap(SourceImage.init(data:))
+                source = (try? await capture.capture(flash: flashOn)).flatMap(SourceImage.init(data:))
             }
             guard let source else {
                 notice = Notice(title: "The shot did not come through", message: "Try again in a moment.")
                 return
             }
             do {
-                try await Darkroom.develop(source, recipe: camera.recipe, in: context)
-                studio.showToast("Developed into your roll")
+                let recipe = camera.recipe
+                let item = try await Darkroom.develop(source, recipe: recipe, in: context)
+                if let image = await ImageFiles.load(RollFiles.thumbnail(item.id)) {
+                    ejected = EjectedPrint(id: item.id, image: image, hasBorder: recipe.frame != .none)
+                }
+                AccessibilityNotification.Announcement("Developed into your roll").post()
             } catch {
                 notice = Notice(title: "Could not develop", message: "There may not be enough space. Try again.")
             }
         }
+    }
+
+    private func fireShutter() async {
+        guard !reduceMotion else { return }
+        await Motion.play(Motion.shutterClose) { shutter = 0 }
+        withAnimation(Motion.shutterOpen) { shutter = 1 }
+    }
+
+    private func refreshAccess() {
+        access = CameraAccess.current
+        sessionFailed = false
     }
 
     private func load(_ item: PhotosPickerItem?) {
@@ -249,6 +273,8 @@ struct CameraView: View {
     private func openSettings() {
         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
     }
+
+    nonisolated private static let space = "camera"
 
     private struct SessionKey: Equatable {
         let run: Bool

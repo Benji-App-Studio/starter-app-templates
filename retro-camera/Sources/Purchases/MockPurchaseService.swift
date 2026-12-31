@@ -32,11 +32,11 @@ final class MockPurchaseService: PurchaseService {
         }
     }
 
-    func purchase(_ planID: PlanID) async throws -> Bool {
+    func purchase(_ planID: PlanID) async throws -> PurchaseOutcome {
         try await Task.sleep(for: .milliseconds(800))
         defaults.set(true, forKey: key)
         onChange(true)
-        return true
+        return .active
     }
 
     func restore() async throws -> Bool {

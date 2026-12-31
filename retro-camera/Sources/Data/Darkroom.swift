@@ -5,7 +5,8 @@ import SwiftData
 /// original (so the photo can be edited again later).
 enum Darkroom {
     static let printPixels: CGFloat = 3000
-    static let originalPixels: CGFloat = 2400
+    /// The same as the print, so a photo edited again later is as sharp as the first time.
+    static let originalPixels = printPixels
     static let thumbnailPixels: CGFloat = 600
 
     enum Failure: Error {
@@ -16,9 +17,9 @@ enum Darkroom {
     @discardableResult
     static func develop(_ source: SourceImage, recipe: EditRecipe, in context: ModelContext) async throws -> RollItem {
         let item = RollItem(kind: .photo, recipe: recipe)
-        try await writeFiles(for: item.id, source: source, recipe: recipe, keepOriginal: true)
-        context.insert(item)
-        try context.save()
+        try await file(item, in: context) {
+            try await writeFiles(for: item.id, source: source, recipe: recipe, keepOriginal: true)
+        }
         return item
     }
 
@@ -37,24 +38,40 @@ enum Darkroom {
               let thumb = await FilmEngine.shared.encodeJPEG(source, maxPixel: thumbnailPixels) else {
             throw Failure.render
         }
-        try RollFiles.write(jpeg, to: RollFiles.full(item.id))
-        try RollFiles.write(thumb, to: RollFiles.thumbnail(item.id))
-        context.insert(item)
-        try context.save()
+        try await file(item, in: context) {
+            try await RollFiles.write(jpeg, to: RollFiles.full(item.id))
+            try await RollFiles.write(thumb, to: RollFiles.thumbnail(item.id))
+        }
         return item
     }
 
-    static func delete(_ item: RollItem, in context: ModelContext) {
-        RollFiles.delete(item.id)
-        context.delete(item)
+    /// Writes the files, then adds the row. When either fails, nothing of the print is left behind.
+    private static func file(_ item: RollItem, in context: ModelContext, writing: () async throws -> Void) async throws {
+        do {
+            try await writing()
+            context.insert(item)
+            try context.save()
+        } catch {
+            context.delete(item)
+            await RollFiles.delete(item.id)
+            throw error
+        }
+    }
+
+    static func delete(_ items: [RollItem], in context: ModelContext) {
+        let ids = items.map(\.id)
+        items.forEach(context.delete)
         try? context.save()
+        // The files go afterwards, off the main thread, so they do not hold up the motion.
+        Task {
+            for id in ids { await RollFiles.delete(id) }
+        }
     }
 
     /// The stored original of a photo, for re-editing.
-    static func original(of item: RollItem) -> SourceImage? {
+    static func original(of item: RollItem) async -> SourceImage? {
         let url = item.kind == .photo ? RollFiles.original(item.id) : RollFiles.full(item.id)
-        guard let data = try? Data(contentsOf: url) else { return nil }
-        return SourceImage(data: data)
+        return await ImageFiles.data(url).flatMap(SourceImage.init(data:))
     }
 
     private static func writeFiles(for id: UUID, source: SourceImage, recipe: EditRecipe, keepOriginal: Bool) async throws {
@@ -66,9 +83,9 @@ enum Darkroom {
         }
         if keepOriginal {
             guard let original = await engine.encodeJPEG(source, maxPixel: originalPixels) else { throw Failure.render }
-            try RollFiles.write(original, to: RollFiles.original(id))
+            try await RollFiles.write(original, to: RollFiles.original(id))
         }
-        try RollFiles.write(developed, to: RollFiles.full(id))
-        try RollFiles.write(thumb, to: RollFiles.thumbnail(id))
+        try await RollFiles.write(developed, to: RollFiles.full(id))
+        try await RollFiles.write(thumb, to: RollFiles.thumbnail(id))
     }
 }

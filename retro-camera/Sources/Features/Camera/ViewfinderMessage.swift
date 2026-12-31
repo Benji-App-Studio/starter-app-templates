@@ -50,6 +50,7 @@ struct ViewfinderMessage: View {
             .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .defaultScrollAnchor(.center)
+        .defaultScrollAnchor(.center, for: .alignment)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }

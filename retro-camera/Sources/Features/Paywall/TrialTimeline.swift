@@ -11,9 +11,9 @@ struct TrialTimeline: View {
         let reminderDay = max(trialDays - 1, 1)
         return [
             ("lock.open.fill", "Today", "Every film and camera, light leak, border and mix opens up. Save your own looks."),
-            ("bell.fill", "In \(reminderDay) \(reminderDay == 1 ? "day" : "days")",
+            ("bell.fill", "In \(DayCount.text(reminderDay))",
              remind ? "Still free. We send a reminder that the trial is ending." : "Still free. Cancel now if it is not for you."),
-            ("checkmark", "In \(trialDays) days", "The trial ends and \(price) begins, unless you cancelled before."),
+            ("checkmark", "In \(DayCount.text(trialDays))", "The trial ends and \(price) begins, unless you cancelled before."),
         ]
     }
 

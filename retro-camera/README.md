@@ -18,8 +18,8 @@ Built with SwiftUI, iOS 26 and Swift 6.
   - Ranger: Honey 200 film, 3:4.
   - Instant: Milkglass film, square, instant border.
   - Twin: Ash 400 black and white, square.
-  - Each body sets the viewfinder shape. There are flash and flip controls, and the shutter develops straight into the roll.
-- **Camera fallback.** With no camera (the simulator), access turned off or access not yet asked, the viewfinder says why. You can pick a photo instead and the shutter develops that.
+  - Each body sets the viewfinder shape. There are flash and flip controls. The shutter blades close, the print comes out blank and develops in your hand, then goes to the last-print button and the roll.
+- **Camera fallback.** With no camera (the simulator), access turned off, access not yet asked or a camera that does not start, the viewfinder says why. You can pick a photo instead and the shutter develops that.
 - **Film engine** (Core Image).
   - 12 films, each a 33³ colour cube built from per-channel tone curves, split toning and saturation, with its own grain and vignette.
   - Strength slider.
@@ -29,7 +29,7 @@ Built with SwiftUI, iOS 26 and Swift 6.
   - Six crops.
 - **Editor.** Tools: Films, Adjust, Light, Frame, Crop and Mix. Hold the photo to compare it with the original.
   - Films sit on five shelves (Warm, Cool, Flash and night, Faded, Black and white) as tall thumbs of your photo. Tap the chosen film again to set its strength.
-  - Every value (strength, the ten adjustments, the light amount) is set on one ruler that replaces the tool row, with ✕ to undo and ✓ to keep.
+  - Every value (strength, the ten adjustments, the light amount) is set on one ruler that replaces the tool row, with ✕ to undo and ✓ to keep. Closing with changes asks first.
   - The film's name sits over the photo with "No film" on the left and a heart on the right.
   - Save mix (Pro) opens a card with the photo and a name field.
 - **Roll.** Every print and collage in three columns of tall cells, newest first.
@@ -78,12 +78,19 @@ Built with SwiftUI, iOS 26 and Swift 6.
   - A locked item shows a gold lock. Trying it is allowed and opens the paywall at Save.
 - **Storage.**
   - SwiftData holds a row per print (`RollItem`: kind, recipe, loved) and per mix.
-  - The pixels are JPEG files in Application Support, under `Roll/`: the print at 3000 px, a 600 px thumbnail and the original at 2400 px, so a photo can be edited again from its original.
+  - The pixels are JPEG files in Application Support, under `Roll/`: the print at 3000 px, a 600 px thumbnail and the original at 3000 px, so a photo can be edited again from its original.
   - Saving to Photos uses add-only access and makes a copy.
-- **Motion** (`Theme/Motion.swift`): `.smooth` only, 180–350 ms.
-  - The one exception is the 0.6 s "develop", where a new print fades up from blank paper.
-  - The shutter blinks.
-  - Under Reduce Motion, steps crossfade, the blink is skipped and prints appear at once.
+- **Motion** (`Theme/Motion.swift` and `Theme/Film/`): eight moments from a film camera. Nothing bounces, breathes or loops, and no page or panel changes with a plain fade. Only a photo that is still loading fades in on its card.
+  1. **Aperture blades** close over the whole app and open on the next part: onboarding, paywall, app and reset.
+  2. **Film advance**: onboarding pages, paywall pages and the five tabs are frames on a strip, with the printed bar between two frames. Tabs are wound in the order of the tab bar.
+  3. **Filter slide**: a new film is pushed over the photo from the right (try steps, paywall, editor, collage).
+  4. **The shutter**: the same blades, fast, in the viewfinder.
+  5. **A print comes out of the camera**, develops from blank paper, and is filed at the last-print button.
+  6. **Developing**: a new print or collage appears on its paper in the roll.
+  7. **Drawers**: the editor's panels, ruler, dock and messages slide out of their own edge.
+  8. **A deleted print** slips off the sheet, then the others close up. The heart filter moves prints the same way.
+  - Words that change in place are uncovered from the left. A print grows out of its cell into its page.
+  - Under Reduce Motion each of these is a short fade.
   - Haptics: selection, the shutter, saves and the trial step.
 
 ### Not included
@@ -151,18 +158,17 @@ project.yml                 XcodeGen spec (camera and add-to-Photos usage string
 Config/                     App.xcconfig (the one setup file), Secrets.example.xcconfig
 Sources/
   GrainboxApp.swift         entry, SwiftData container (RollItem, Mix), environment
-  RootView.swift            onboarding → paywall chain → app, crossfaded
-  MainView.swift            tabs; editor, collage and paywall covers; the toast
-  Config/                   AppConfig, OnboardingConfig, PaywallConfig, MixCatalog, FilmShelf, CollageShelf
+  RootView.swift            onboarding → paywall chain → app, behind the aperture blades
+  Config/                   AppConfig, OnboardingConfig, PaywallConfig (plans, style), MixCatalog, FilmShelf, CollageShelf
   State/                    AppModel (persisted prefs), StudioModel (what is presented), tabs
   Film/                     the engine: catalog, colour cube, tone curves, recipe, FilmEngine actor
   Camera/                   AVFoundation capture actor, preview, access states, camera bodies
   Data/                     RollItem, Mix, RollFiles, Darkroom (develop and file), eraser, sample data
-  Library/                  Photos saver (add-only), picker, sample photos, trial reminder, file loads
-  Components/               RenderedPhoto, ScenePhoto, SnapPrint, Sticker, Masthead, round buttons, Pro badge, toast
-  Features/                 Onboarding, Paywall, Camera, Editor, Roll, Collage, Mixes, Films, Settings
+  Library/                  Photos saver (add-only), picker, sample photos and their finished pictures, trial reminder, file loads
+  Components/               RenderedPhoto, ScenePhoto, SnapPrint, Sticker, Masthead, round buttons, the asking ✕, room for the tab bar, Pro badge, toast
+  Features/                 Main (the tab strip and its glass bar, covers, toast), Onboarding, Paywall, Camera, Editor, Roll, Collage, Mixes, Films, Settings
   Purchases/                PurchaseService protocol, mock, RevenueCat, PurchaseStore
-  Theme/                    colours, spacing, type, motion, primary button, alerts
+  Theme/                    colours, spacing, type, motion, buttons, alerts; Film/ holds the film-camera motion
   Resources/                Assets (cameras, samples, icon), Info.plist
 scripts/check.sh            type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh          fills in Config/App.xcconfig from the command line
@@ -175,14 +181,15 @@ scripts/film-sheet.sh       renders every film, overlay and frame on the samples
 - The Sources contain no `bounce`, `foregroundColor`, `AnyView`, `DispatchQueue`, computed bindings, `.cornerRadius(`, `UIScreen.main`, TODO or `print(`.
 - **Not verified: live camera capture.** The simulator has no camera. The capture path (AVFoundation session, flash, front-camera mirroring, develop on shot) is written and type-checked but was not run. Test it on an iPhone before shipping.
 - The trial reminder and the RevenueCat purchase flow were checked with the mock purchase only.
-- Checked on the simulator, after the rework:
-  - the seven onboarding steps, including Try and touch and hold, at the default and the largest text size;
-  - the paywall chain: offer, reminder ("Not now" included), timeline, and plans with the trial switch on and off, then the mock purchase into Pro. At the largest text size the plans step was scrolled to the end: price, trial switch and links;
-  - the roll empty and with sample data; the banner; Select with Copy look and Paste look; print detail. The grid bar and print detail were also checked at the largest text size;
-  - the editor at the default and the largest text size: film shelves (a shelf name scrolls to its first film), tapping the chosen film again for its strength, the ruler with ✕, Reset and ✓, the Adjust panel, and Save mix with the keyboard up (the editor behind it keeps its size);
-  - Mixes, Films and Collage shelves, with Mixes and Films also at the largest text size; a Night out collage opens on ink paper with Pocket Flash;
-  - Delete my data: prints and mixes go to 0. The delete code never touches the Photos library; a saved copy surviving it was checked in the first build, not again after the rework.
-- At the largest text size, the plans step's floating Close button passes over the text as it scrolls, as a navigation bar would.
+- Checked on the iOS 26 simulator with photos and frame-by-frame recordings, in light and dark, at the default and the largest text size, in a small-phone frame (375 × 647) and with Reduce Motion (the main screens in each mode, not every step in every mode):
+  - the seven onboarding steps with Try, and the blades into the paywall and the app;
+  - the paywall chain, trial switch on and off, the mock purchase, and the paywall as a sheet;
+  - the camera tab with no camera and with access off, and a picked photo from shutter to roll;
+  - the editor: films, tools, the ruler, Save mix with the keyboard up, and the question before closing with changes;
+  - a collage filled, changed to another film, given a caption and saved;
+  - the roll empty and full, print detail, Select, delete, and saving to Photos allowed and refused;
+  - the Collage shelves, Mixes, Films, Settings, Delete my data, Load sample data and Reset app.
+- Not checked: a Restore, the share sheet, hold to compare in the editor, and Reduce Motion for the shutter, delete and heart filter.
 - Every icon-only control has a VoiceOver label and a 44 pt tap area that covers its whole drawn shape (`GlyphButton`). The pictures in onboarding and the roll banner are marked hidden from VoiceOver in code, because the text beside them says what they show. This was not checked with VoiceOver running.
 - Photos runs the save block on its own queue. `PhotoLibrarySaver` builds that block in a `nonisolated` function. A block written inline in main-actor code inherits main-actor isolation, and Swift 6 traps when Photos runs it off the main thread.
 - Known: after switching the theme from Dark to System inside Settings, the Settings sheet keeps the old look until it is closed. This is how SwiftUI handles `preferredColorScheme(nil)` on a sheet that is already open; the rest of the app updates at once.

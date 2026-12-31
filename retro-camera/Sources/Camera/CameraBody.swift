@@ -18,7 +18,7 @@ enum CameraBody: String, CaseIterable, Identifiable {
 
     var line: String {
         switch self {
-        case .pocket: "Throwaway camera, flash on"
+        case .pocket: "Throwaway camera, hard light"
         case .ranger: "Street 35mm, warm"
         case .instant: "Instant print, white border"
         case .twin: "Square black and white"
@@ -36,6 +36,7 @@ enum CameraBody: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The flash is on when this camera is picked up. It can be turned off, or on for the others.
     var usesFlash: Bool { self == .pocket }
 
     /// Shape of the viewfinder, width over height.

@@ -8,26 +8,34 @@ struct RollView: View {
     @Environment(AppModel.self) private var model
     @Environment(StudioModel.self) private var studio
     @Environment(\.modelContext) private var context
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(sort: \RollItem.createdAt, order: .reverse, animation: Motion.step) private var items: [RollItem]
 
     @State private var lovedOnly = false
+    /// The filter as the grid shows it: it follows `lovedOnly` once the other prints have dropped.
+    @State private var gridIsLovedOnly = false
     @State private var isSelecting = false
     @State private var selection: Set<UUID> = []
     @State private var copiedLook: EditRecipe?
     @State private var pickerItem: PhotosPickerItem?
+    /// Prints on their way out, until they are deleted.
+    @State private var dropped: Set<UUID> = []
     @State private var showsSettings = false
-    @State private var confirmsDelete = false
     @State private var isWorking = false
     @State private var notice: Notice?
     @State private var savedCount = 0
+    @Namespace private var prints
 
-    private var shown: [RollItem] { lovedOnly ? items.filter(\.isFavorite) : items }
-    private var chosen: [RollItem] { items.filter { selection.contains($0.id) } }
+    private var shown: [RollItem] { gridIsLovedOnly ? items.filter(\.isFavorite) : items }
+    /// Only prints on screen count: a filter never leaves a hidden print chosen.
+    private var chosen: [RollItem] { shown.filter { selection.contains($0.id) } }
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 6), count: 3)
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: 3)
 
     var body: some View {
-        NavigationStack {
+        @Bindable var studio = studio
+        NavigationStack(path: $studio.rollPath) {
             ScrollView {
                 VStack(spacing: Theme.Spacing.lg) {
                     RollBanner(openCollage: { studio.tab = .collage }, openFilms: { studio.tab = .films })
@@ -35,7 +43,7 @@ struct RollView: View {
                         RollEmptyState(pickerItem: $pickerItem) { studio.tab = .camera }
                     } else {
                         VStack(spacing: Theme.Spacing.sm) {
-                            gridBar
+                            RollBar(count: shown.count, isSelecting: isSelecting, pickerItem: $pickerItem, onSelect: toggleSelecting)
                             if shown.isEmpty {
                                 Text("Tap the heart on a print to keep it here.")
                                     .font(Theme.Typeface.callout)
@@ -44,12 +52,14 @@ struct RollView: View {
                                     .padding(.horizontal, Theme.Spacing.gutter)
                                     .padding(.top, Theme.Spacing.xl)
                             } else {
-                                LazyVGrid(columns: columns, spacing: 6) {
+                                LazyVGrid(columns: columns, spacing: Theme.Spacing.xs) {
                                     ForEach(shown) { item in
                                         cell(item)
+                                            .modifier(Drop(isDropped: dropped.contains(item.id)))
+                                            .transition(.identity)
                                     }
                                 }
-                                .padding(.horizontal, Theme.Spacing.xs)
+                                .padding(.horizontal, Theme.Spacing.gutter)
                             }
                         }
                     }
@@ -63,7 +73,7 @@ struct RollView: View {
                     RoundIconButton(title: "Settings", symbol: "line.3.horizontal") { showsSettings = true }
                 } trailing: {
                     RoundIconButton(title: "Loved prints", symbol: lovedOnly ? "heart.fill" : "heart", isOn: lovedOnly) {
-                        lovedOnly.toggle()
+                        toggleLoved()
                     }
                 }
                 .background(Theme.background)
@@ -72,13 +82,14 @@ struct RollView: View {
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: UUID.self) { id in
                 if let item = items.first(where: { $0.id == id }) {
-                    PrintDetailView(item: item)
+                    PrintDetailView(item: item) { delete([item], after: Motion.betweenSheets) }
+                        .navigationTransition(.zoom(sourceID: id, in: prints))
                 }
             }
             .safeAreaInset(edge: .bottom) {
                 if isSelecting {
                     SelectionDock(
-                        count: selection.count,
+                        count: chosen.count,
                         canEdit: chosen.count == 1 && chosen.first?.kind == .photo,
                         canCopy: chosen.count == 1 && chosen.first?.recipe != nil,
                         canPaste: copiedLook != nil && chosen.contains { $0.kind == .photo },
@@ -87,22 +98,15 @@ struct RollView: View {
                         onCopy: copySelection,
                         onPaste: pasteSelection,
                         onSave: saveSelection,
-                        onDelete: { confirmsDelete = true }
+                        onDelete: deleteSelection
                     )
-                    .transition(.opacity.combined(with: .offset(y: 8)))
+                    .transition(Drawer(edge: .bottom))
                 }
             }
-            .animation(Motion.step, value: isSelecting)
-            .animation(Motion.step, value: lovedOnly)
+            .modifier(TabBarRoom())
+            .animation(Motion.reduced(Motion.drawer, reduceMotion: reduceMotion), value: isSelecting)
             .onChange(of: pickerItem) { _, item in open(item) }
-            .sheet(isPresented: $showsSettings) { SettingsView() }
-            .confirmationDialog(
-                deleteTitle, isPresented: $confirmsDelete, titleVisibility: .visible
-            ) {
-                Button("Delete", role: .destructive, action: deleteSelection)
-            } message: {
-                Text("They are removed from \(AppConfig.name). Copies already saved to Photos stay there.")
-            }
+            .sheet(isPresented: $showsSettings) { SettingsView().appColorScheme(presenterScheme: colorScheme) }
             .noticeAlert($notice)
             .sensoryFeedback(.selection, trigger: selection)
             .sensoryFeedback(.success, trigger: savedCount)
@@ -110,109 +114,35 @@ struct RollView: View {
     }
 
     private var selectionTitle: String {
-        selection.isEmpty ? "Select prints" : "\(selection.count) selected"
+        chosen.isEmpty ? "Select prints" : "\(chosen.count) selected"
     }
 
-    /// The count, importing a photo, and Select.
-    private var gridBar: some View {
-        HStack(spacing: Theme.Spacing.xs) {
-            Text(shown.count == 1 ? "1 print" : "\(shown.count) prints")
-                .font(Theme.Typeface.callout.weight(.medium))
-                .foregroundStyle(Theme.secondary)
-                .monospacedDigit()
-                .contentTransition(.numericText(value: Double(shown.count)))
-                .frame(maxWidth: .infinity, alignment: .leading)
-            if !isSelecting {
-                PhotosPicker(selection: $pickerItem, matching: .images) {
-                    Image(systemName: "plus")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(Theme.ink)
-                        .frame(width: 36, height: 36)
-                        .background(Theme.surface, in: .circle)
-                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                        .contentShape(.circle)
-                }
-                .buttonStyle(PressStyle())
-                .accessibilityLabel("Edit a photo")
-            }
-            Button {
-                isSelecting.toggle()
-                selection = []
-            } label: {
-                Text(isSelecting ? "Done" : "Select")
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .lineLimit(1)
-                    .foregroundStyle(isSelecting ? Theme.background : Theme.ink)
-                    .padding(.horizontal, Theme.Spacing.md)
-                    .frame(minHeight: 36)
-                    .background(isSelecting ? Theme.ink : Theme.surface, in: .capsule)
-                    .frame(minHeight: Theme.Size.tap)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(PressStyle())
-        }
-        .padding(.horizontal, Theme.Spacing.gutter)
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-    }
-
-    private var deleteTitle: String {
-        selection.count == 1 ? "Delete 1 print?" : "Delete \(selection.count) prints?"
-    }
-
-    @ViewBuilder
     private func cell(_ item: RollItem) -> some View {
-        let isOn = selection.contains(item.id)
-        // A clear tall shape sets the cell's size; the photo fills it and is cropped to it.
-        let thumb = Color.clear
-            .aspectRatio(0.6, contentMode: .fit)
-            .overlay { StoredImage(url: RollFiles.thumbnail(item.id), version: item.recipeData) }
-            .clipShape(.rect(cornerRadius: Theme.Radius.cell))
-            // A print with a paper border is almost the colour of the page in light mode; the
-            // hairline keeps every cell the same size to the eye.
-            .overlay { RoundedRectangle(cornerRadius: Theme.Radius.cell).strokeBorder(Theme.hairline) }
-            .contentShape(.rect(cornerRadius: Theme.Radius.cell))
-        if isSelecting {
-            Button {
-                if isOn { selection.remove(item.id) } else { selection.insert(item.id) }
-            } label: {
-                thumb
-                    .overlay {
-                        RoundedRectangle(cornerRadius: Theme.Radius.cell)
-                            .strokeBorder(Theme.accent, lineWidth: isOn ? 3 : 0)
-                    }
-                    .overlay(alignment: .bottomTrailing) {
-                        SelectionMark(isOn: isOn).padding(Theme.Spacing.xs)
-                    }
-                    .animation(Motion.quick, value: isOn)
+        RollCell(
+            item: item,
+            isSelecting: isSelecting,
+            isOn: selection.contains(item.id),
+            isNew: studio.newPrints.contains(item.id),
+            namespace: prints,
+            onDeveloped: { studio.newPrints.remove(item.id) },
+            onToggle: { selection.formSymmetricDifference([item.id]) },
+            onSelect: {
+                isSelecting = true
+                selection = [item.id]
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(item.accessibilityName)
-            .accessibilityAddTraits(isOn ? .isSelected : [])
-        } else {
-            NavigationLink(value: item.id) {
-                thumb.overlay(alignment: .topTrailing) {
-                    if item.isFavorite {
-                        Image(systemName: "heart.fill")
-                            // A badge on a fixed-size cell, so it stays small at every text size.
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .shadow(radius: 2)
-                            .padding(Theme.Spacing.xs)
-                    }
-                }
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(item.accessibilityName)
-            .contextMenu {
-                Button("Select", systemImage: "checkmark.circle") {
-                    isSelecting = true
-                    selection = [item.id]
-                }
-            }
-        }
+        )
     }
 
     // MARK: - Actions
+
+    private func toggleSelecting() {
+        if isSelecting { endSelecting() } else { isSelecting = true }
+    }
+
+    private func endSelecting() {
+        isSelecting = false
+        selection = []
+    }
 
     private func open(_ item: PhotosPickerItem?) {
         guard let item else { return }
@@ -227,10 +157,15 @@ struct RollView: View {
     }
 
     private func editSelection() {
-        guard let item = chosen.first, let source = Darkroom.original(of: item) else { return }
-        isSelecting = false
-        selection = []
-        studio.edit(source, recipe: item.recipe ?? .original, item: item)
+        guard let item = chosen.first else { return }
+        Task {
+            guard let source = await Darkroom.original(of: item) else {
+                notice = Notice(title: "Could not open", message: "The original of this photo is missing.")
+                return
+            }
+            endSelecting()
+            studio.edit(source, recipe: item.recipe ?? .original, item: item)
+        }
     }
 
     private func copySelection() {
@@ -251,7 +186,7 @@ struct RollView: View {
             defer { isWorking = false }
             var done = 0
             for item in targets {
-                guard let source = Darkroom.original(of: item) else { continue }
+                guard let source = await Darkroom.original(of: item) else { continue }
                 // Keep each print's own crop; the look is the film, light, frame and adjustments.
                 var recipe = look
                 recipe.crop = item.recipe?.crop ?? look.crop
@@ -259,10 +194,13 @@ struct RollView: View {
                     done += 1
                 }
             }
+            guard done > 0 else {
+                notice = Notice(title: "Could not paste the look", message: "There may not be enough space. Try again.")
+                return
+            }
             savedCount += 1
             studio.showToast(done == 1 ? "Look pasted on 1 print" : "Look pasted on \(done) prints")
-            isSelecting = false
-            selection = []
+            endSelecting()
         }
     }
 
@@ -272,22 +210,56 @@ struct RollView: View {
         isWorking = true
         Task {
             defer { isWorking = false }
-            if let problem = await RollActions.saveToPhotos(list) {
+            let result = await RollActions.saveToPhotos(list)
+            if let problem = result.problem {
                 notice = problem
+                // The first ones are in Photos; the others stay chosen for the next try.
+                selection.subtract(list.prefix(result.saved).map(\.id))
             } else {
                 savedCount += 1
                 studio.showToast(list.count == 1 ? "Saved to Photos" : "\(list.count) saved to Photos")
-                isSelecting = false
-                selection = []
+                endSelecting()
             }
         }
     }
 
     private func deleteSelection() {
-        for item in items where selection.contains(item.id) {
-            Darkroom.delete(item, in: context)
+        delete(chosen, after: .zero)
+    }
+
+    /// The prints drop off the sheet, then their rows go and the others close up.
+    private func delete(_ items: [RollItem], after wait: Duration) {
+        Task {
+            try? await Task.sleep(for: wait)
+            await Motion.play(Motion.drop) { dropped = Set(items.map(\.id)) }
+            // Selecting ends after the drop: it swaps every cell, which would cut the drop short.
+            endSelecting()
+            withAnimation(Motion.reduced(Motion.step, reduceMotion: reduceMotion)) {
+                Darkroom.delete(items, in: context)
+            }
+            dropped = []
         }
-        selection = []
-        isSelecting = false
+    }
+
+    /// Prints without a heart drop off the sheet, or come back onto it.
+    private func toggleLoved() {
+        lovedOnly.toggle()
+        let others = Set(items.filter { !$0.isFavorite }.map(\.id))
+        let step = Motion.reduced(Motion.step, reduceMotion: reduceMotion)
+        Task {
+            if lovedOnly {
+                selection.subtract(others)
+                await Motion.play(Motion.drop) { dropped = others }
+                // Tapped off again meanwhile: the other branch has put them back.
+                guard lovedOnly else { return }
+                withAnimation(step) { gridIsLovedOnly = true }
+                dropped = []
+            } else {
+                dropped = others
+                withAnimation(step) { gridIsLovedOnly = false }
+                try? await Task.sleep(for: Motion.returnTime)
+                withAnimation(step) { dropped = [] }
+            }
+        }
     }
 }

@@ -5,11 +5,11 @@ import SwiftUI
 /// states: first "Try" (outlined), then the result and "Continue" (filled).
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     @State private var step = OnboardingStep.simple
     @State private var tried: Set<OnboardingStep> = []
     @State private var isPeeking = false
+    @State private var windsForward = true
+    @State private var turnsPage = false
 
     private var isTried: Bool { tried.contains(step) }
     private var needsTry: Bool { step.tryLabel != nil && !isTried }
@@ -21,8 +21,27 @@ struct OnboardingView: View {
     }
 
     var body: some View {
+        ZStack {
+            page
+                .id(step)
+                .transition(FilmAdvance())
+        }
+        .safeAreaInset(edge: .top, spacing: 0) { header }
+        .safeAreaInset(edge: .bottom, spacing: 0) { footer }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+        .background(Theme.Darkroom.background)
+        .animation(Motion.advance, value: step)
+        .animation(Motion.step, value: isTried)
+        .environment(\.windsForward, windsForward)
+        .environment(\.turnsPage, turnsPage)
+        .task(id: step) { await SamplePicture.prepare(step.pictures + nextPictures) }
+        .sensoryFeedback(.selection, trigger: step)
+        .sensoryFeedback(.success, trigger: tried.count)
+    }
+
+    /// The picture and the words, one frame of the film.
+    private var page: some View {
         VStack(spacing: 0) {
-            header
             OnboardingArt(step: step, isTried: isTried, isPeeking: isPeeking)
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.md)
@@ -31,52 +50,35 @@ struct OnboardingView: View {
                 .onLongPressGesture(minimumDuration: 0.12, perform: {}, onPressingChanged: { pressing in
                     isPeeking = pressing && isTried
                 })
-                .id(step)
-                .transition(.opacity)
             words
-                .id(step)
-                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-            PrimaryButton(title: buttonTitle, style: needsTry ? .outline : .accent, action: advance)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.xl)
-            dashes
-                .padding(.top, Theme.Spacing.md)
-                .padding(.bottom, Theme.Spacing.xs)
         }
-        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .background {
             OnboardingBackdrop(step: step, isTried: isTried, isPeeking: isPeeking)
-                .id(step)
-                .transition(.opacity)
                 .ignoresSafeArea()
         }
-        .background(Theme.Darkroom.background)
-        .animation(Motion.step, value: step)
-        .animation(Motion.step, value: isTried)
-        .environment(\.colorScheme, .dark)
-        .sensoryFeedback(.selection, trigger: step)
-        .sensoryFeedback(.success, trigger: tried.count)
+    }
+
+    private var footer: some View {
+        VStack(spacing: Theme.Spacing.md) {
+            PrimaryButton(title: buttonTitle, style: needsTry ? .outline : .accent, action: advance)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .environment(\.turnsPage, false)
+            dashes
+        }
+        .padding(.top, Theme.Spacing.xl)
+        .padding(.bottom, Theme.Spacing.xs)
     }
 
     private var header: some View {
         HStack {
-            Button(action: back) {
-                Image(systemName: "chevron.left")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Theme.Darkroom.paper)
-                    .frame(width: 36, height: 36)
-                    .background(.black.opacity(0.3), in: .circle)
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                    .contentShape(.circle)
-            }
-            .buttonStyle(PressStyle())
-            .accessibilityLabel("Back")
+            GlyphButton(title: "Back", symbol: "chevron.left", tint: Theme.Darkroom.paper,
+                        disc: .black.opacity(0.3), action: back)
             .opacity(step == .simple ? 0 : 1)
             .disabled(step == .simple)
             .accessibilityHidden(step == .simple)
             Spacer()
         }
-        .padding(.horizontal, Theme.Spacing.xs)
+        .padding(.horizontal, Theme.Spacing.discGutter)
     }
 
     private var words: some View {
@@ -91,9 +93,10 @@ struct OnboardingView: View {
         }
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)
-        .contentTransition(.opacity)
+        .id(isTried)
+        .transition(Uncovered())
         .frame(maxWidth: 520)
-        .padding(.horizontal, Theme.Spacing.xl)
+        .padding(.horizontal, Theme.Spacing.gutter)
     }
 
     private var dashes: some View {
@@ -109,13 +112,21 @@ struct OnboardingView: View {
         .accessibilityLabel("Step \(step.rawValue + 1) of \(OnboardingStep.allCases.count)")
     }
 
+    /// Made while this step is on screen, so the next page is complete when it is wound in.
+    private var nextPictures: [SamplePicture] {
+        OnboardingStep(rawValue: step.rawValue + 1)?.pictures ?? PaywallStep.allCases.flatMap(\.pictures)
+    }
+
     private func advance() {
         if needsTry {
+            turnsPage = false
             tried.insert(step)
             return
         }
         isPeeking = false
         if let next = OnboardingStep(rawValue: step.rawValue + 1) {
+            turnsPage = true
+            windsForward = true
             step = next
         } else {
             model.onboardingDone = true
@@ -125,6 +136,8 @@ struct OnboardingView: View {
     private func back() {
         isPeeking = false
         if let previous = OnboardingStep(rawValue: step.rawValue - 1) {
+            turnsPage = true
+            windsForward = false
             step = previous
         }
     }

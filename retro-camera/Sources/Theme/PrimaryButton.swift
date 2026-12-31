@@ -20,7 +20,8 @@ struct PrimaryButton: View {
                 Text(title)
                     .font(.headline)
                     .multilineTextAlignment(.center)
-                    .contentTransition(.opacity)
+                    .id(title)
+                    .transition(Uncovered())
                     .opacity(isLoading ? 0 : 1)
                 if isLoading {
                     ProgressView()
@@ -33,11 +34,13 @@ struct PrimaryButton: View {
             .frame(maxWidth: .infinity)
             .frame(minHeight: Theme.Size.primaryButton)
             .foregroundStyle(foreground)
+            .animation(Motion.quick, value: title)
             .background { background }
             .opacity(isEnabled ? 1 : 0.4)
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .disabled(!isEnabled || isLoading)
         .animation(Motion.quick, value: isEnabled)
         .animation(Motion.step, value: style)

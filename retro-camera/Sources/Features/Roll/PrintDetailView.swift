@@ -4,6 +4,8 @@ import SwiftUI
 /// One print, large, on the darkroom wall. Edit again, love, share, save to Photos or delete.
 struct PrintDetailView: View {
     let item: RollItem
+    /// The roll deletes the print once this page has gone, so nothing reads a deleted row.
+    let onDelete: () -> Void
 
     @Environment(StudioModel.self) private var studio
     @Environment(\.modelContext) private var context
@@ -24,8 +26,8 @@ struct PrintDetailView: View {
     private var content: some View {
         VStack(spacing: Theme.Spacing.md) {
             StoredImage(url: RollFiles.full(item.id), contentMode: .fit, version: item.recipeData)
-                .background(Theme.Darkroom.background)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(.horizontal, Theme.Spacing.gutter)
                 .accessibilityLabel(item.accessibilityName)
 
             if let recipe = item.recipe {
@@ -47,12 +49,8 @@ struct PrintDetailView: View {
                 DetailAction(title: "Delete", symbol: "trash") { confirmsDelete = true }
                     .confirmationDialog("Delete this print?", isPresented: $confirmsDelete, titleVisibility: .visible) {
                         Button("Delete", role: .destructive) {
-                            // Leave the screen first, then delete, so nothing reads the deleted row.
+                            onDelete()
                             dismiss()
-                            Task {
-                                try? await Task.sleep(for: .milliseconds(450))
-                                Darkroom.delete(item, in: context)
-                            }
                         }
                     } message: {
                         Text("It is removed from \(AppConfig.name). A copy already saved to Photos stays there.")
@@ -94,20 +92,22 @@ struct PrintDetailView: View {
     }
 
     private func edit() {
-        guard let source = Darkroom.original(of: item) else {
-            notice = Notice(title: "Could not open", message: "The original of this photo is missing.")
-            return
+        Task {
+            guard let source = await Darkroom.original(of: item) else {
+                notice = Notice(title: "Could not open", message: "The original of this photo is missing.")
+                return
+            }
+            studio.edit(source, recipe: item.recipe ?? .original, item: item)
         }
-        studio.edit(source, recipe: item.recipe ?? .original, item: item)
     }
 
     private func save() {
         isSaving = true
         Task {
             defer { isSaving = false }
-            if let problem = await RollActions.saveToPhotos([item]) {
-                notice = problem
-            } else {
+            let result = await RollActions.saveToPhotos([item])
+            notice = result.problem
+            if result.saved > 0 {
                 savedCount += 1
                 studio.showToast("Saved to Photos")
             }

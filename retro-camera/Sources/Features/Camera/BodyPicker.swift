@@ -6,6 +6,8 @@ struct BodyPicker: View {
     let entitled: Bool
     let onSelect: (CameraBody) -> Void
 
+    @Namespace private var shelf
+
     var body: some View {
         HStack(spacing: Theme.Spacing.xs) {
             ForEach(CameraBody.allCases) { body in
@@ -27,14 +29,14 @@ struct BodyPicker: View {
                     }
                     .padding(.vertical, Theme.Spacing.xs)
                     .padding(.horizontal, Theme.Spacing.xxs)
-                    .background(
-                        body == selected ? Theme.Darkroom.control : .clear,
-                        in: .rect(cornerRadius: Theme.Radius.control)
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: Theme.Radius.control)
-                            .stroke(body == selected ? Theme.Darkroom.accent : .clear, lineWidth: 1.5)
-                    )
+                    .background {
+                        if body == selected {
+                            RoundedRectangle(cornerRadius: Theme.Radius.control)
+                                .fill(Theme.Darkroom.control)
+                                .strokeBorder(Theme.Darkroom.accent, lineWidth: 1.5)
+                                .matchedGeometryEffect(id: "shelf", in: shelf)
+                        }
+                    }
                     .contentShape(.rect)
                 }
                 .buttonStyle(PressStyle())
@@ -45,5 +47,7 @@ struct BodyPicker: View {
         }
         .padding(.horizontal, Theme.Spacing.gutter)
         .animation(Motion.quick, value: selected)
+        // Four bodies share one row, so the names stop growing with the text.
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 }

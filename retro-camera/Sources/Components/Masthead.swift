@@ -17,12 +17,13 @@ struct Masthead<Leading: View, Trailing: View>: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
                 .frame(maxWidth: .infinity)
-                .contentTransition(.opacity)
+                .id(title)
+                .transition(Uncovered())
                 .accessibilityAddTraits(.isHeader)
             trailing
                 .frame(minWidth: Theme.Size.tap, alignment: .trailing)
         }
-        .padding(.horizontal, Theme.Spacing.sm)
+        .padding(.horizontal, Theme.Spacing.discGutter)
         .padding(.vertical, Theme.Spacing.xxs)
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }

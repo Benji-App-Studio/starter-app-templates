@@ -11,12 +11,13 @@ nonisolated enum RollFiles {
     static func original(_ id: UUID) -> URL { directory.appending(path: "\(id.uuidString)-original.jpg") }
     static func thumbnail(_ id: UUID) -> URL { directory.appending(path: "\(id.uuidString)-thumb.jpg") }
 
-    static func write(_ data: Data, to url: URL) throws {
+    @concurrent
+    static func write(_ data: Data, to url: URL) async throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try data.write(to: url, options: .atomic)
     }
 
-    static func delete(_ id: UUID) {
+    @concurrent static func delete(_ id: UUID) async {
         for url in [full(id), original(id), thumbnail(id)] {
             try? FileManager.default.removeItem(at: url)
         }

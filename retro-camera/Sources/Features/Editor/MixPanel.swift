@@ -41,7 +41,7 @@ struct MixPanel: View {
                     thumb(name: mix.name, look: mix.recipe)
                 }
             }
-            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.md)
         }
         .scrollIndicators(.hidden)

@@ -13,9 +13,4 @@ enum SampleLibrary {
     static func source(_ name: String) -> SourceImage? {
         data(name).flatMap(SourceImage.init(data:))
     }
-
-    /// A sample for a film card, picked so neighbouring cards differ.
-    static func name(for index: Int) -> String {
-        names[index % names.count]
-    }
 }

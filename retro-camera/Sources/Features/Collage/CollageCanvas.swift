@@ -15,11 +15,13 @@ struct CollageCanvas: View {
             paper.color
             ForEach(slots.indices, id: \.self) { index in
                 let rect = slots[index]
-                Group {
+                // A real container: in a Group the transition's mask would stay behind when the slot is moved.
+                ZStack {
                     if let image = images[index] {
                         Image(uiImage: image)
                             .resizable()
                             .scaledToFill()
+                            .transition(Uncovered())
                     } else {
                         paper.emptySlot
                     }

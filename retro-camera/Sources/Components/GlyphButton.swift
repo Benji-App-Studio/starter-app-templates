@@ -26,6 +26,8 @@ struct GlyphButton: View {
                 .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
+        // The disc has a fixed size, so the glyph stops growing with the text.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .accessibilityLabel(title)
     }
 }

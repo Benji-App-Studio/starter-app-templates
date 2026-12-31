@@ -14,13 +14,23 @@ struct SelectionDock: View {
     let onSave: () -> Void
     let onDelete: () -> Void
 
+    @State private var confirmsDelete = false
+
     var body: some View {
         HStack(spacing: 0) {
             item("Edit", "slider.horizontal.3", enabled: canEdit, action: onEdit)
             item("Copy look", "doc.on.doc", enabled: canCopy, action: onCopy)
             item("Paste look", "doc.on.clipboard", enabled: canPaste, action: onPaste)
             item("Save", "square.and.arrow.down", enabled: count > 0, action: onSave)
-            item("Delete", "trash", enabled: count > 0, action: onDelete)
+            item("Delete", "trash", enabled: count > 0) { confirmsDelete = true }
+                .confirmationDialog(count == 1 ? "Delete 1 print?" : "Delete \(count) prints?",
+                                    isPresented: $confirmsDelete, titleVisibility: .visible) {
+                    Button("Delete", role: .destructive, action: onDelete)
+                } message: {
+                    Text(count == 1
+                         ? "It is removed from \(AppConfig.name). A copy already saved to Photos stays there."
+                         : "They are removed from \(AppConfig.name). Copies already saved to Photos stay there.")
+                }
         }
         .overlay {
             if isWorking {
@@ -32,9 +42,12 @@ struct SelectionDock: View {
         }
         .padding(.horizontal, Theme.Spacing.xs)
         .padding(.vertical, Theme.Spacing.xs)
-        .background(Theme.accent, in: .capsule)
-        .shadow(color: .black.opacity(0.15), radius: 12, y: 4)
-        .padding(.horizontal, Theme.Spacing.md)
+        .background {
+            Capsule()
+                .fill(Theme.accent)
+                .shadow(color: .black.opacity(0.15), radius: 12, y: 4)
+        }
+        .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.bottom, Theme.Spacing.xs)
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .disabled(isWorking)

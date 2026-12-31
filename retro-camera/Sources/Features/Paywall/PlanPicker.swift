@@ -89,7 +89,7 @@ struct PlanPicker: View {
     }
 
     private func lead(_ plan: Plan) -> String {
-        if let days = plan.trialDays { return "\(days) days free, then" }
+        if let days = plan.trialDays { return "\(DayCount.text(days)) free, then" }
         if plan.id == .yearly, let savingsPercent { return "Save \(savingsPercent)% against weekly" }
         return "Billed every \(plan.period)"
     }

@@ -5,16 +5,20 @@ import SwiftUI
 /// Building a collage: tap a slot to fill it, choose one film for every photo, a paper colour and
 /// a caption. Saving renders the sheet at 1600 px wide and files it in the roll.
 struct CollageEditorView: View {
-    let layout: CollageLayout
+    private let start: CollageStart
 
     @Environment(AppModel.self) private var model
     @Environment(StudioModel.self) private var studio
-    @Environment(PurchaseStore.self) private var store
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
 
     @State private var sources: [Int: SourceImage] = [:]
     @State private var images: [Int: UIImage] = [:]
+    /// The photos in the film before this one, for the slide from one to the other.
+    @State private var previousImages: [Int: UIImage]?
+    @State private var filmChanges = 0
+    /// The film the photos on the sheet are developed with.
+    @State private var developedFilm: String
     @State private var filmID: String
     @State private var paper: CollagePaper
     @State private var caption = ""
@@ -26,14 +30,15 @@ struct CollageEditorView: View {
     @State private var notice: Notice?
     @State private var savedCount = 0
 
-    init(layout: CollageLayout, paper: CollagePaper = .cream, filmID: String = "honey200") {
-        self.layout = layout
-        _paper = State(initialValue: paper)
-        _filmID = State(initialValue: filmID)
+    init(start: CollageStart) {
+        self.start = start
+        _paper = State(initialValue: start.paper)
+        _filmID = State(initialValue: start.filmID)
+        _developedFilm = State(initialValue: start.filmID)
     }
 
+    private var layout: CollageLayout { start.layout }
     private var isComplete: Bool { images.count == layout.slotCount }
-    private var film: FilmPreset { FilmCatalog.preset(filmID) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -41,7 +46,8 @@ struct CollageEditorView: View {
             GeometryReader { proxy in
                 let size = fitted(in: proxy.size)
                 ZStack(alignment: .topLeading) {
-                    CollageCanvas(layout: layout, images: images, paper: paper, caption: caption, size: size)
+                    FilmChange(before: previousImages.map { canvas($0, size: size) }, after: canvas(images, size: size))
+                        .id(filmChanges)
                     ForEach(Array(layout.slots(in: size).enumerated()), id: \.offset) { index, rect in
                         Button {
                             activeSlot = index
@@ -65,22 +71,22 @@ struct CollageEditorView: View {
                 }
                 .frame(width: size.width, height: size.height)
                 .clipShape(.rect(cornerRadius: Theme.Radius.print))
-                .shadow(color: .black.opacity(0.3), radius: 12, y: 4)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .animation(Motion.step, value: paper)
             }
-            .padding(Theme.Spacing.lg)
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.vertical, Theme.Spacing.md)
             controls
         }
         .background(Theme.Darkroom.background)
-        .environment(\.colorScheme, .dark)
+        // Also behind the rounded corners of the keyboard.
+        .presentationBackground(Theme.Darkroom.background)
         .photosPicker(isPresented: $pickerShown, selection: $pickerItem, matching: .images)
         .onChange(of: pickerItem) { _, item in load(item) }
         .task(id: filmID) { await redevelopAll() }
         .sheet(isPresented: $showsPaywall) {
             PaywallView { showsPaywall = false }
-                .environment(model)
-                .environment(store)
+                .appColorScheme(presenterScheme: .dark)
         }
         .onChange(of: model.entitled) { _, entitled in
             if entitled { showsPaywall = false }
@@ -94,7 +100,9 @@ struct CollageEditorView: View {
 
     private var topBar: some View {
         HStack {
-            GlyphButton(title: "Close", symbol: "xmark", font: .title3) { dismiss() }
+            CloseButton(hasChanges: !sources.isEmpty || !caption.isEmpty, question: "Discard this collage?",
+                        message: "It is not in your roll yet.", onClose: { dismiss() })
+                .frame(minWidth: 72, alignment: .leading)
             Spacer()
             Text(layout.title)
                 .font(Theme.Typeface.headline)
@@ -115,12 +123,18 @@ struct CollageEditorView: View {
                 .background(Theme.Darkroom.accent, in: .capsule)
                 .opacity(isComplete ? 1 : 0.4)
                 .frame(minHeight: Theme.Size.tap)
+                .padding(.trailing, Theme.Spacing.gutter - Theme.Spacing.discGutter)
             }
             .buttonStyle(PressStyle())
             .disabled(!isComplete || isSaving)
             .accessibilityHint(isComplete ? "" : "Fill every slot first")
         }
-        .padding(.horizontal, Theme.Spacing.xs)
+        .padding(.horizontal, Theme.Spacing.discGutter)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+    }
+
+    private func canvas(_ images: [Int: UIImage], size: CGSize) -> CollageCanvas {
+        CollageCanvas(layout: layout, images: images, paper: paper, caption: caption, size: size)
     }
 
     private var controls: some View {
@@ -140,7 +154,7 @@ struct CollageEditorView: View {
                             .font(Theme.Typeface.caption.weight(.medium))
                             .foregroundStyle(isOn ? Theme.Darkroom.background : Theme.Darkroom.ink)
                             .padding(.horizontal, Theme.Spacing.sm)
-                            .frame(height: 36)
+                            .frame(minHeight: 36)
                             .background(isOn ? Theme.Darkroom.ink : Theme.Darkroom.control, in: .capsule)
                             .frame(minHeight: Theme.Size.tap)
                         }
@@ -149,7 +163,7 @@ struct CollageEditorView: View {
                         .accessibilityAddTraits(isOn ? .isSelected : [])
                     }
                 }
-                .padding(.horizontal, Theme.Spacing.md)
+                .padding(.horizontal, Theme.Spacing.gutter)
             }
             .scrollIndicators(.hidden)
 
@@ -169,18 +183,19 @@ struct CollageEditorView: View {
                     .accessibilityAddTraits(option == paper ? .isSelected : [])
                 }
             }
-            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.horizontal, Theme.Spacing.discGutter)
 
             TextField("Add a caption", text: $caption)
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.Darkroom.ink)
                 .padding(.horizontal, Theme.Spacing.md)
-                .frame(height: Theme.Size.tap)
+                .frame(minHeight: Theme.Size.tap)
                 .background(Theme.Darkroom.panel, in: .rect(cornerRadius: Theme.Radius.control))
-                .padding(.horizontal, Theme.Spacing.md)
+                .padding(.horizontal, Theme.Spacing.gutter)
                 .submitLabel(.done)
         }
         .padding(.bottom, Theme.Spacing.md)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 
     private func fitted(in size: CGSize) -> CGSize {
@@ -197,21 +212,36 @@ struct CollageEditorView: View {
                 return
             }
             sources[slot] = source
-            images[slot] = await develop(source)
+            // The film can change while the photo develops, so it is done again until the two agree.
+            var film: String
+            var image: UIImage?
+            repeat {
+                film = filmID
+                image = await develop(source, film: film)
+            } while film != filmID
+            withAnimation(Motion.step) { images[slot] = image }
         }
     }
 
+    /// The photos in the film now chosen. A newer choice cancels this one, so an old film never lands last.
     private func redevelopAll() async {
+        guard filmID != developedFilm else { return }
+        let film = filmID
+        var developed = images
         for (slot, source) in sources {
-            images[slot] = await develop(source)
+            developed[slot] = await develop(source, film: film)
+            if Task.isCancelled { return }
         }
+        // A photo that came in meanwhile is already in this film.
+        previousImages = images
+        images.merge(developed) { $1 }
+        developedFilm = film
+        filmChanges += 1
     }
 
-    private func develop(_ source: SourceImage) async -> UIImage? {
-        guard let image = await FilmEngine.shared.render(source, recipe: EditRecipe(presetID: filmID), maxPixel: 1400) else {
-            return nil
-        }
-        return UIImage(cgImage: image.cgImage)
+    private func develop(_ source: SourceImage, film: String) async -> UIImage? {
+        await FilmEngine.shared.render(source, recipe: EditRecipe(presetID: film), maxPixel: 1400)
+            .map { UIImage(cgImage: $0.cgImage) }
     }
 
     private func save() {
@@ -219,7 +249,7 @@ struct CollageEditorView: View {
         let width: CGFloat = 1600
         let size = CGSize(width: width, height: width / CollageLayout.aspect)
         let renderer = ImageRenderer(
-            content: CollageCanvas(layout: layout, images: images, paper: paper, caption: caption, size: size)
+            content: canvas(images, size: size)
         )
         renderer.scale = 1
         guard let jpeg = renderer.uiImage?.jpegData(compressionQuality: 0.9) else {
@@ -230,7 +260,8 @@ struct CollageEditorView: View {
         Task {
             defer { isSaving = false }
             do {
-                try await Darkroom.fileCollage(jpeg, in: context)
+                let item = try await Darkroom.fileCollage(jpeg, in: context)
+                studio.newPrints.insert(item.id)
                 savedCount += 1
                 studio.showToast("Collage saved to your roll")
                 dismiss()

@@ -9,8 +9,8 @@ struct LightPanel: View {
     var body: some View {
         OptionChipsPanel(
             options: LightOverlay.allCases, selection: $recipe.light,
-            title: { $0.title }, symbol: { $0.symbol }, isLocked: { $0.isPro && !entitled },
+            title: { $0.title }, isLocked: { $0.isPro && !entitled },
             onReselect: { option in if option != .none { onAmount() } }
-        )
+        ) { Image(systemName: $0.symbol).font(.title3) }
     }
 }

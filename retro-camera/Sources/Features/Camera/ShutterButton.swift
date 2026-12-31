@@ -31,11 +31,3 @@ struct ShutterButton: View {
         .accessibilityLabel(isLocked ? "Shutter, needs Pro" : "Shutter")
     }
 }
-
-private struct ShutterPressStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.92 : 1)
-            .animation(Motion.quick, value: configuration.isPressed)
-    }
-}

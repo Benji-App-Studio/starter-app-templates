@@ -46,17 +46,23 @@ final class PurchaseStore {
         }
     }
 
-    /// Returns an error message to show, or nil when it worked or the person cancelled.
-    func purchase(_ planID: PlanID) async -> String? {
+    /// Returns what to tell the person, or nil when it worked or they cancelled.
+    func purchase(_ planID: PlanID) async -> Notice? {
         isWorking = true
         defer { isWorking = false }
         do {
-            if try await service.purchase(planID) {
+            switch try await service.purchase(planID) {
+            case .active:
                 model?.entitled = true
+                return nil
+            case .cancelled:
+                return nil
+            case .notActive:
+                return Notice(title: "Pro is not on yet",
+                              message: "The purchase went through, but the subscription is not active. Tap Restore in a moment.")
             }
-            return nil
         } catch {
-            return "The purchase did not go through. \(error.localizedDescription)"
+            return Notice(title: "Purchase failed", message: "The purchase did not go through. \(error.localizedDescription)")
         }
     }
 

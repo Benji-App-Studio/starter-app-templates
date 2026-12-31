@@ -9,6 +9,7 @@ enum DataEraser {
         try context.save()
         RollFiles.deleteAll()
         TrialReminder.cancel()
+        model.wantsTrialReminder = false
         model.favoriteFilms = []
     }
 }

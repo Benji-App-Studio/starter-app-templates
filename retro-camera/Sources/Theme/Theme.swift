@@ -32,6 +32,15 @@ nonisolated enum Theme {
         /// A dark band behind paper-coloured text set over a photo, so the text also reads where
         /// the photo is pale (a white border, a bright sky).
         static let scrim = Color.black.opacity(0.5)
+        /// The cool grey of a photo as shot, for the Before mark.
+        static let unfiltered = Color(red: 0.42, green: 0.48, blue: 0.56)
+        /// The aperture blades: two near-blacks and the light on an edge.
+        static let blade = Color(red: 0.075, green: 0.07, blue: 0.066)
+        static let bladeAlternate = Color(red: 0.1, green: 0.093, blue: 0.088)
+        static let bladeEdge = Color(red: 0.34, green: 0.32, blue: 0.30)
+        /// The clear part of a strip of film and the words printed on it.
+        static let filmBase = Color(red: 0.06, green: 0.045, blue: 0.035)
+        static let filmPrint = Color(red: 0.93, green: 0.62, blue: 0.25)
     }
 
     enum Spacing {
@@ -44,6 +53,8 @@ nonisolated enum Theme {
         static let section: CGFloat = 32
         /// Left and right margin for all screen content.
         static let gutter: CGFloat = 20
+        /// For a row of 44 pt buttons that draw a 36 pt disc: puts the disc's edge on the gutter.
+        static let discGutter: CGFloat = 16
     }
 
     enum Radius {
@@ -63,7 +74,9 @@ nonisolated enum Theme {
         static let primaryButton: CGFloat = 54
         static let shutter: CGFloat = 76
         static let tap: CGFloat = 44
-        static let filmThumb: CGFloat = 64
+        static let tabBar: CGFloat = 60
+        /// The last print and the photo picker, either side of the shutter.
+        static let cameraControl: CGFloat = 52
     }
 
     enum Typeface {

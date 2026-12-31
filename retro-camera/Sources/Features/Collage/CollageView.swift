@@ -35,6 +35,7 @@ struct CollageView: View {
                 .padding(.top, Theme.Spacing.xs)
                 .padding(.bottom, Theme.Spacing.section)
             }
+            .modifier(TabBarRoom())
             .safeAreaInset(edge: .top, spacing: 0) {
                 Masthead(title: "Collage") {
                     Color.clear.frame(width: Theme.Size.tap, height: Theme.Size.tap)
@@ -89,11 +90,11 @@ struct CollageView: View {
         guard images[shelf.id] == nil else { return }
         var set: [Int: UIImage] = [:]
         for (index, name) in shelf.scenes.enumerated() {
-            guard let source = SampleLibrary.source(name),
-                  let image = await FilmEngine.shared.render(source, recipe: EditRecipe(presetID: shelf.filmID), maxPixel: 420)
+            let picture = SamplePicture(name: name, recipe: EditRecipe(presetID: shelf.filmID), maxPixel: 420)
+            guard let image = await picture.make()
             else { continue }
             set[index] = UIImage(cgImage: image.cgImage)
         }
-        images[shelf.id] = set
+        withAnimation(Motion.step) { images[shelf.id] = set }
     }
 }

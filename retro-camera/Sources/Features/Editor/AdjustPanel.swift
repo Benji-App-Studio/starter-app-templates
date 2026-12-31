@@ -38,7 +38,7 @@ struct AdjustPanel: View {
                     .accessibilityValue(inUse ? "Changed" : "")
                 }
             }
-            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.md)
         }
         .scrollIndicators(.hidden)

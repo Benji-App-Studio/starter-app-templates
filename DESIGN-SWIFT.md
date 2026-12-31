@@ -424,24 +424,26 @@ Each is a new folder built from `base/`, fully offline.
   - Darkroom: near-black `#0E0D0C`, panels `#1C1A18`, controls `#2E2B29`, warm-white ink, a coral accent.
 - **Surfaces**:
   - Prints have nearly square corners (4 pt), like paper. Cards are 20 pt; chips are 8–12 pt.
-  - The system tab bar.
+  - A glass capsule tab bar of our own over a strip of five pages.
   - The camera, editor and collage maker are full-screen darkroom covers; the in-app paywall is a sheet.
-- **Navigation**: `TabView` with Roll, Collage, Camera (centre), Mixes and Films. Settings opens from the menu button on Roll. Print detail is pushed.
+- **Navigation**: five tabs, Roll, Collage, Camera (centre), Mixes and Films. Settings opens from the menu button on Roll. Print detail is pushed.
 - **Signature**:
   - The camera tab's row of four drawn cameras: Pocket, Ranger, Instant and Twin. Each loads a film, a crop and a border, and reshapes the viewfinder.
-  - Every new print develops in from blank paper over 0.6 s.
+  - A shot closes the shutter blades, the print comes out blank, develops and is filed in the roll.
 - **Engine**:
   - 12 films as 33³ colour cubes from per-channel tone curves, split toning and saturation, each with its own grain and vignette.
   - Strength, ten adjustments, light leaks, flare, dust and scratches (drawn in code), three borders and six crops.
   - All of it lives in `Sources/Film`, with a macOS contact-sheet tool.
-- **Onboarding**: 7 steps. Four show-me pages, then three try steps where the real engine applies Honey 200, the instant border and Pocket Flash to our photo. Fixed header (dashes) and fixed button.
-- **Paywall**: soft. The chain runs offer → trial reminder (local notification permission) → trial timeline (Today / In 2 days / In 3 days, from the plan) → plans. The plans step has before and after, three benefits, weekly with a 3-day trial or yearly, a free-trial switch and an X.
+- **Onboarding**: 7 steps. Four show-me pages, then three try steps where the real engine applies Honey 200, the instant border and Pocket Flash to our photo. The page turns as film; the button and the dashes stand still.
+- **Paywall**: soft. The chain runs offer → trial reminder (local notification permission) → trial timeline (Today / In 2 days / In 3 days, from the plan) → plans. The plans step has before and after, weekly with a 3-day trial or yearly, a free-trial switch and an X.
 - **Camera fallback**: when there is no camera, access is denied or access is not asked, the viewfinder says why and offers a photo picker. The shutter then develops the picked photo.
-- **Tempo**:
-  - `.smooth` 180–350 ms with no overshoot; the develop fade is 0.6 s.
-  - The shutter blinks for 0.25 s.
-  - Steps rise 10 pt and fade.
-  - Under Reduce Motion: crossfades, no blink, prints appear at once.
+- **Tempo**: no bounce and no loops. Grainbox moves like a film camera, so it departs from the general rules above:
+  - Whole-app changes happen behind aperture blades (0.42 s to close, 0.62 s to open).
+  - Onboarding and paywall pages (0.55 s) and tabs (0.45 s) are wound on as frames of one strip of film.
+  - A film is a filter pushed over the photo; words that change are uncovered from the left.
+  - A new print develops over 1.5 s; a deleted one slips off the sheet before the others close up.
+  - Panels, the ruler and the dock slide out of their own edge (`.smooth`, about 0.35 s).
+  - Under Reduce Motion each of these is a short fade.
 
 ### Brightwit — brain training (`brain-training`, target `Brightwit`)
 - **World**: an evening study nook with Pip, an orange fox cub in a soft clay-toy render: ink-navy pages in dark, warm cream in light, and bright jewel-tone game tiles that look the same in both. **Character**: playful, encouraging, quick; never clinical, and self-check reports say they are not a diagnosis.

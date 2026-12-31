@@ -8,24 +8,23 @@ struct EditorView: View {
 
     @Environment(AppModel.self) private var model
     @Environment(StudioModel.self) private var studio
-    @Environment(PurchaseStore.self) private var store
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var editor: EditorModel
     @State private var tool = EditorTool.films
+    @State private var windsForward = true
     @State private var focus: EditorFocus?
     /// The recipe when the ruler opened, so ✕ can put it back.
     @State private var focusStart: EditRecipe?
     @State private var namingMix = false
-    @State private var showsOriginal = false
     @State private var isSaving = false
     @State private var showsPaywall = false
     @State private var savedCount = 0
     @State private var mixCount = 0
     @State private var notice: Notice?
-    @State private var toast: String?
+    @State private var toast: Toast?
 
     init(request: EditorRequest) {
         self.request = request
@@ -36,64 +35,41 @@ struct EditorView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            topBar
-            preview
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .padding(.horizontal, Theme.Spacing.xs)
-                .padding(.vertical, Theme.Spacing.xs)
-            ZStack {
-                if let focus {
-                    focusPanel(focus)
-                        .transition(.opacity)
-                } else {
-                    VStack(spacing: 0) {
-                        ZStack {
-                            panel
-                                .id(tool)
-                                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-                        }
-                        .frame(height: 132, alignment: .top)
-                        toolRow
-                    }
-                    .transition(.opacity)
+            EditorTopBar(entitled: model.entitled, needsPro: needsPro, isSaving: isSaving,
+                         canSave: editor.preview != nil, hasChanges: editor.recipe != request.recipe,
+                         isNew: request.item == nil, onClose: { dismiss() }, onSaveMix: startMix, onSave: save)
+            EditorPhoto(editor: editor)
+                .overlay {
+                    // The line lies on the foot of the photo, whatever shape the photo has.
+                    Color.clear
+                        .aspectRatio(editor.preview?.aspect ?? 1, contentMode: .fit)
+                        .overlay(alignment: .bottom) { filmLine }
                 }
-            }
-            .animation(Motion.step, value: tool)
-            .animation(Motion.step, value: focus)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.xs)
+            tools
         }
         .background(Theme.Darkroom.background)
         .ignoresSafeArea(.keyboard)
         .overlay {
             if namingMix {
-                ZStack {
-                    Color.black.opacity(0.55)
-                        .ignoresSafeArea()
-                        .onTapGesture { namingMix = false }
-                    SaveMixCard(preview: editor.preview, suggestedName: editor.recipe.preset.name,
-                                onCancel: { namingMix = false }, onSave: saveMix)
-                }
-                .transition(.opacity)
-            }
-        }
-        .animation(Motion.step, value: namingMix)
-        .overlay(alignment: .top) {
-            if let toast {
-                ToastBanner(text: toast)
-                    .padding(.top, Theme.Size.tap + Theme.Spacing.xs)
+                Theme.Darkroom.scrim
+                    .ignoresSafeArea()
+                    .onTapGesture { namingMix = false }
+                    .accessibilityHidden(true)
                     .transition(.opacity)
-                    .task(id: toast) {
-                        try? await Task.sleep(for: .seconds(2))
-                        self.toast = nil
-                    }
+                SaveMixCard(preview: editor.preview, suggestedName: editor.recipe.preset.name,
+                            onCancel: { namingMix = false }, onSave: saveMix)
+                    .transition(Drawer(edge: .bottom, beyond: 400))
             }
         }
-        .animation(Motion.step, value: toast)
-        .environment(\.colorScheme, .dark)
+        .animation(Motion.reduced(Motion.drawer, reduceMotion: reduceMotion), value: namingMix)
+        .toast($toast, topPadding: Theme.Size.tap + Theme.Spacing.xs)
+        .presentationBackground(Theme.Darkroom.background)
         .task { await editor.start() }
         .sheet(isPresented: $showsPaywall) {
             PaywallView { showsPaywall = false }
-                .environment(model)
-                .environment(store)
+                .appColorScheme(presenterScheme: .dark)
         }
         .onChange(of: model.entitled) { _, entitled in
             if entitled { showsPaywall = false }
@@ -107,117 +83,47 @@ struct EditorView: View {
 
     // MARK: - Parts
 
-    private var topBar: some View {
-        HStack {
-            GlyphButton(title: "Close", symbol: "xmark", disc: Theme.Darkroom.control) { dismiss() }
-            Spacer()
-            Button(action: startMix) {
-                Label {
-                    Text("Save mix")
-                } icon: {
-                    Image(systemName: model.entitled ? "square.stack.3d.up" : "lock.fill")
-                }
-                .font(Theme.Typeface.callout.weight(.semibold))
-                .foregroundStyle(Theme.Darkroom.ink)
-                .padding(.horizontal, Theme.Spacing.md)
-                .frame(minHeight: 36)
-                .overlay(Capsule().strokeBorder(Theme.Darkroom.accent, lineWidth: 1.5))
-                .frame(minHeight: Theme.Size.tap)
-            }
-            .buttonStyle(PressStyle())
-            .accessibilityLabel(model.entitled ? "Save as a mix" : "Save as a mix, needs Pro")
-            Spacer()
-            Button(action: save) {
-                ZStack {
-                    if isSaving {
-                        ProgressView().tint(Theme.Darkroom.paperInk)
-                    } else {
-                        Image(systemName: "arrow.down.to.line")
-                            .font(.body.weight(.bold))
-                            .foregroundStyle(Theme.Darkroom.paperInk)
-                    }
-                }
-                .frame(width: 36, height: 36)
-                .background(Theme.Darkroom.paper, in: .circle)
-                .overlay(alignment: .topTrailing) {
-                    if needsPro { ProBadge().scaleEffect(0.75).offset(x: 5, y: -5) }
-                }
-                .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-            }
-            .buttonStyle(PressStyle())
-            .disabled(isSaving || editor.preview == nil)
-            .accessibilityLabel(needsPro ? "Save to roll, needs Pro" : "Save to roll")
-        }
-        .padding(.horizontal, Theme.Spacing.xs)
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-    }
-
-    private var preview: some View {
-        ZStack {
-            if let image = showsOriginal ? editor.original : editor.preview {
-                Image(decorative: image.cgImage, scale: 1)
-                    .resizable()
-                    .scaledToFit()
-                    .clipShape(.rect(cornerRadius: Theme.Radius.print))
-            } else {
-                ProgressView().tint(Theme.Darkroom.ink)
-            }
-            if showsOriginal {
-                Text("Original")
-                    .font(Theme.Typeface.label)
-                    .foregroundStyle(Theme.Darkroom.ink)
-                    .padding(.horizontal, Theme.Spacing.sm)
-                    .padding(.vertical, Theme.Spacing.xxs)
-                    .background(.black.opacity(0.55), in: .capsule)
-                    .frame(maxHeight: .infinity, alignment: .top)
-                    .padding(.top, Theme.Spacing.xs)
-            }
-        }
-        .contentShape(.rect)
-        .onLongPressGesture(minimumDuration: 0.12, perform: {}, onPressingChanged: { showsOriginal = $0 })
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Photo with \(editor.recipe.preset.name)")
-        .accessibilityHint("Touch and hold to see the original")
-        .overlay(alignment: .bottom) {
-            if tool == .films && focus == nil && !showsOriginal {
-                filmLine
-            }
-        }
-    }
-
-    /// Over the foot of the photo: no film, the film's name, and a heart to keep it in Films.
+    @ViewBuilder
     private var filmLine: some View {
-        let film = editor.recipe.preset
-        let isOriginal = film.id == FilmCatalog.original.id
-        return HStack {
-            GlyphButton(title: "No film", symbol: "circle.slash", font: .title3, tint: Theme.Darkroom.paper) {
-                editor.recipe.presetID = FilmCatalog.original.id
-            }
-            .opacity(isOriginal ? 0.4 : 1)
-            .disabled(isOriginal)
-            Spacer()
-            Text(film.name)
-                .font(.system(.title2, design: .serif, weight: .regular))
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .contentTransition(.opacity)
-                .animation(Motion.quick, value: film.id)
-            Spacer()
-            GlyphButton(title: model.isFavorite(film.id) ? "Remove from loved films" : "Love this film",
-                        symbol: model.isFavorite(film.id) ? "heart.fill" : "heart",
-                        font: .title3, tint: Theme.Darkroom.paper) {
-                model.toggleFavorite(film.id)
-            }
-            .opacity(isOriginal ? 0 : 1)
-            .disabled(isOriginal)
+        if tool == .films && focus == nil && editor.preview != nil {
+            let film = editor.recipe.preset
+            FilmLine(film: film, isLoved: model.isFavorite(film.id),
+                     onClear: { editor.recipe.presetID = FilmCatalog.original.id },
+                     onLove: { model.toggleFavorite(film.id) })
         }
-        .foregroundStyle(Theme.Darkroom.paper)
-        // The foot of the photo can be paper itself (an instant border), so the line sits on a band.
-        .padding(.horizontal, Theme.Spacing.xxs)
-        .background(Theme.Darkroom.scrim, in: .capsule)
-        .padding(.horizontal, Theme.Spacing.xs)
-        .padding(.bottom, Theme.Spacing.xs)
-        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+    }
+
+    private var tools: some View {
+        ZStack(alignment: .bottom) {
+            if let focus {
+                @Bindable var editor = editor
+                RulerPanel(title: focus.title, value: $editor.recipe[dynamicMember: focus.keyPath],
+                           range: focus.range, resetValue: focus.resetValue, onClose: closeRuler)
+                    .transition(swap)
+            } else {
+                VStack(spacing: 0) {
+                    ZStack {
+                        panel
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .id(tool)
+                            .transition(FilmAdvance(hasGap: false))
+                    }
+                    .frame(height: 132, alignment: .top)
+                    .environment(\.windsForward, windsForward)
+                    ToolRow(selected: tool, recipe: editor.recipe, onSelect: select)
+                }
+                .transition(swap)
+            }
+        }
+        .frame(minHeight: 192, alignment: .bottom)
+        .animation(Motion.panel, value: tool)
+        .animation(Motion.drawer, value: focus)
+    }
+
+    /// The tools and the ruler share the bottom edge: one is down before the other comes up.
+    private var swap: AsymmetricTransition<some Transition, some Transition> {
+        AsymmetricTransition(insertion: Drawer(edge: .bottom).animation(Motion.drawerIn),
+                             removal: Drawer(edge: .bottom).animation(Motion.drawerOut))
     }
 
     @ViewBuilder
@@ -235,102 +141,31 @@ struct EditorView: View {
         case .frame:
             OptionChipsPanel(
                 options: PhotoFrame.allCases, selection: $editor.recipe.frame,
-                title: { $0.title }, symbol: { $0.symbol }, isLocked: { $0.isPro && !model.entitled }
-            )
+                title: { $0.title }, isLocked: { $0.isPro && !model.entitled }
+            ) { Image(systemName: $0.symbol).font(.title3) }
         case .crop:
             OptionChipsPanel(
                 options: CropRatio.allCases, selection: $editor.recipe.crop,
-                title: { $0.title }, symbol: { _ in nil }, isLocked: { _ in false }
-            )
+                title: { $0.title }, isLocked: { _ in false }
+            ) { CropShape(ratio: $0) }
         case .mix:
             MixPanel(recipe: $editor.recipe, thumbSource: editor.thumbSource, entitled: model.entitled, onSave: startMix)
         }
     }
 
-    private func focusPanel(_ focus: EditorFocus) -> some View {
-        @Bindable var editor = editor
-        return VStack(spacing: Theme.Spacing.sm) {
-            RulerSlider(title: focus.title, value: $editor.recipe[dynamicMember: focus.keyPath], range: focus.range)
-                .padding(.horizontal, Theme.Spacing.md)
-                .padding(.top, Theme.Spacing.sm)
-            HStack {
-                GlyphButton(title: "Cancel", symbol: "xmark", font: .title3.weight(.semibold)) { close(keep: false) }
-                Spacer()
-                Button {
-                    editor.recipe[keyPath: focus.keyPath] = focus.resetValue
-                } label: {
-                    Text("Reset")
-                        .font(Theme.Typeface.callout.weight(.medium))
-                        .foregroundStyle(Theme.Darkroom.secondary)
-                        .padding(.horizontal, Theme.Spacing.md)
-                        .frame(minHeight: Theme.Size.tap)
-                        .contentShape(.rect)
-                }
-                Spacer()
-                GlyphButton(title: "Done", symbol: "checkmark", font: .title3.weight(.semibold)) { close(keep: true) }
-            }
-            .frame(minHeight: 52)
-            .padding(.horizontal, Theme.Spacing.xs)
-            .background(Theme.Darkroom.panel)
-        }
-    }
+    // MARK: - Tools
 
-    private var toolRow: some View {
-        HStack(spacing: 0) {
-            ForEach(EditorTool.allCases) { item in
-                Button { tool = item } label: {
-                    VStack(spacing: Theme.Spacing.xxs) {
-                        Image(systemName: item.symbol)
-                            .font(.system(size: 20, weight: .regular))
-                            .frame(height: 26)
-                            .overlay(alignment: .topTrailing) {
-                                if isInUse(item) {
-                                    Circle()
-                                        .fill(Theme.Darkroom.accent)
-                                        .frame(width: 7, height: 7)
-                                        .offset(x: 7, y: -3)
-                                }
-                            }
-                        Text(item.title)
-                            .font(Theme.Typeface.label)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                    }
-                    .foregroundStyle(item == tool ? Theme.Darkroom.ink : Theme.Darkroom.secondary.opacity(0.75))
-                    .frame(maxWidth: .infinity, minHeight: 56)
-                    .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-                .accessibilityValue(isInUse(item) ? "In use" : "")
-                .accessibilityAddTraits(item == tool ? .isSelected : [])
-            }
-        }
-        .padding(.horizontal, Theme.Spacing.xxs)
-        .padding(.top, Theme.Spacing.xxs)
-        .background(Theme.Darkroom.panel)
-        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+    private func select(_ next: EditorTool) {
+        windsForward = next.position > tool.position
+        tool = next
     }
-
-    private func isInUse(_ item: EditorTool) -> Bool {
-        let recipe = editor.recipe
-        switch item {
-        case .films: return recipe.presetID != FilmCatalog.original.id
-        case .adjust: return !recipe.adjust.isNeutral
-        case .light: return recipe.light != .none
-        case .frame: return recipe.frame != .none
-        case .crop: return recipe.crop != .original
-        case .mix: return false
-        }
-    }
-
-    // MARK: - Ruler
 
     private func open(_ next: EditorFocus) {
         focusStart = editor.recipe
         focus = next
     }
 
-    private func close(keep: Bool) {
+    private func closeRuler(keep: Bool) {
         if !keep, let focusStart { editor.recipe = focusStart }
         focusStart = nil
         focus = nil
@@ -339,22 +174,24 @@ struct EditorView: View {
     // MARK: - Mix
 
     private func startMix() {
-        guard model.entitled else {
-            showsPaywall = true
-            return
-        }
-        namingMix = true
+        if model.entitled { namingMix = true } else { showsPaywall = true }
     }
 
     private func saveMix(_ name: String) {
-        context.insert(Mix(name: name, recipe: editor.recipe))
-        try? context.save()
         namingMix = false
-        mixCount += 1
-        toast = "Mix saved: \(name)"
+        let mix = Mix(name: name, recipe: editor.recipe)
+        context.insert(mix)
+        do {
+            try context.save()
+            mixCount += 1
+            toast = Toast(text: "Mix saved: \(name)")
+        } catch {
+            context.delete(mix)
+            notice = Notice(title: "Could not save the mix", message: "There may not be enough space. Try again.")
+        }
     }
 
-    // MARK: - Save
+    // MARK: - Close and save
 
     private func save() {
         if needsPro {
@@ -369,7 +206,8 @@ struct EditorView: View {
                 if let item = request.item {
                     try await Darkroom.redevelop(item, source: request.source, recipe: recipe, in: context)
                 } else {
-                    try await Darkroom.develop(request.source, recipe: recipe, in: context)
+                    let item = try await Darkroom.develop(request.source, recipe: recipe, in: context)
+                    studio.newPrints.insert(item.id)
                 }
                 savedCount += 1
                 studio.showToast("Saved to your roll")

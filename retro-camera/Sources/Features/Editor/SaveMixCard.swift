@@ -17,14 +17,21 @@ struct SaveMixCard: View {
                 Text("Save new mix?")
                     .font(.system(.title3, design: .serif, weight: .bold).italic())
                     .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
                     .frame(maxWidth: .infinity)
                 GlyphButton(title: "Cancel", symbol: "xmark", tint: Theme.ink, action: onCancel)
             }
             if let preview {
-                Image(decorative: preview.cgImage, scale: 1)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 112, height: 112)
+                // On a small phone with the keyboard up, the picture gives way before the words do.
+                Color.clear
+                    .aspectRatio(1, contentMode: .fit)
+                    .frame(maxHeight: 88)
+                    .overlay {
+                        Image(decorative: preview.cgImage, scale: 1)
+                            .resizable()
+                            .scaledToFill()
+                    }
                     .clipShape(.rect(cornerRadius: Theme.Radius.control))
                     .accessibilityHidden(true)
             }
@@ -67,12 +74,19 @@ struct SaveMixCard: View {
         .padding([.horizontal, .bottom], Theme.Spacing.lg)
         .padding(.top, Theme.Spacing.xs)
         .frame(maxWidth: 340)
-        .background(Theme.background, in: .rect(cornerRadius: Theme.Radius.sheet))
-        .shadow(color: .black.opacity(0.3), radius: 24, y: 12)
+        .background {
+            RoundedRectangle(cornerRadius: Theme.Radius.sheet)
+                .fill(Theme.background)
+                .shadow(color: .black.opacity(0.3), radius: 24, y: 12)
+        }
         .padding(.horizontal, Theme.Spacing.gutter)
-        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .environment(\.colorScheme, .light)
-        .onAppear { fieldFocused = true }
+        .task {
+            // The keyboard comes when the card is in place, so the two do not push each other.
+            try? await Task.sleep(for: Motion.beforeKeyboard)
+            fieldFocused = true
+        }
     }
 
     private func save() {
