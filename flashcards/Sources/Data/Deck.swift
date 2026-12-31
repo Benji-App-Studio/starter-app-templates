@@ -5,9 +5,10 @@ import SwiftData
 final class Deck {
     var id: UUID
     var name: String
+    /// The icon of decks made before covers existed. New decks have a `coverID`.
     var emoji: String
-    /// Asset name of the clay illustration for starter decks; user decks use `emoji`.
-    var artName: String?
+    /// The box front the person chose. Nil for a bundled deck that keeps its own.
+    var coverID: String?
     /// Set when the deck came from the bundled library.
     var libraryID: String?
     var createdAt: Date
@@ -27,13 +28,13 @@ final class Deck {
     var textSize: Double
     var centered: Bool
 
-    init(name: String, emoji: String = "📘", artName: String? = nil, libraryID: String? = nil,
+    init(name: String, coverID: String? = nil, libraryID: String? = nil,
          sortIndex: Int = 0, frontLanguage: String = "en-US", backLanguage: String = "en-US",
          algorithm: Algorithm = .general, createdAt: Date = .now) {
         id = UUID()
         self.name = name
-        self.emoji = emoji
-        self.artName = artName
+        emoji = "📘"
+        self.coverID = coverID
         self.libraryID = libraryID
         self.createdAt = createdAt
         self.sortIndex = sortIndex
@@ -67,12 +68,12 @@ final class Deck {
 
     var activeCards: [Card] { cards.filter { !$0.isFrozen } }
 
-    /// New cards plus cards due by the end of today, oldest due first.
+    /// Reviews due today, the oldest first, then the new cards in the order they were added.
     func cardsForToday(now: Date = .now) -> [Card] {
-        let end = Calendar.current.startOfDay(for: now).addingTimeInterval(86_400)
-        return activeCards
-            .filter { $0.isDue(before: end) }
-            .sorted { ($0.due ?? $0.createdAt) < ($1.due ?? $1.createdAt) }
+        let waiting = activeCards.filter { $0.isForToday(now: now) }
+        let reviews = waiting.filter { $0.due != nil }.sorted { ($0.due ?? now) < ($1.due ?? now) }
+        let new = waiting.filter { $0.due == nil }.sorted { $0.createdAt < $1.createdAt }
+        return reviews + new
     }
 
     func count(_ status: LearningStatus) -> Int {

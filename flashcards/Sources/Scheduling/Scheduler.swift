@@ -36,16 +36,26 @@ nonisolated enum Scheduler {
         return (next.due ?? now).timeIntervalSince(now)
     }
 
+    /// New cards, cards due by now, and cards due later today, except the ones already answered "Got it"
+    /// today. Fast review gives half-day gaps; without that exception a day would never end.
+    static func isForToday(due: Date?, lastReviewed: Date?, lastGrade: Grade?, now: Date, calendar: Calendar) -> Bool {
+        guard let due, due > now else { return true }
+        guard calendar.isDate(due, inSameDayAs: now) else { return false }
+        guard lastGrade == .gotIt, let lastReviewed else { return true }
+        return !calendar.isDate(lastReviewed, inSameDayAs: now)
+    }
+
     /// "10m", "6d", "3mo".
     static func shortLabel(_ seconds: TimeInterval) -> String {
         let minutes = seconds / 60
         if minutes < 60 { return "\(max(1, Int(minutes.rounded())))m" }
         let hours = minutes / 60
-        if hours < 24 { return "\(Int(hours.rounded()))h" }
+        // 23 h 50 min is a day to a person, and the button that gave the gap said "1d".
+        if hours.rounded() < 24 { return "\(Int(hours.rounded()))h" }
         let days = hours / 24
         if days < 30 { return "\(Int(days.rounded()))d" }
         if days < 365 { return "\(Int((days / 30).rounded()))mo" }
-        return "\(Int((days / 365).rounded()))y"
+        return "\(max(1, Int((days / 365).rounded())))y"
     }
 
     /// Gaps a card gets if every answer is "Got it", for the onboarding curve.

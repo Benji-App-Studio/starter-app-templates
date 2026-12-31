@@ -9,7 +9,7 @@ struct HelpCenterView: View {
         ("Where are my cards stored?", "Only on this iPhone. There is no account and nothing is uploaded. Export a deck as CSV from its menu to keep a copy."),
         ("What does freezing a card do?", "A frozen card stays in the deck but never shows up for study until you unfreeze it."),
         ("How is my streak counted?", "Any day with at least one answered card counts. Miss a day and the streak starts again; your longest streak is kept."),
-        ("How do I cancel Premium?", "Subscriptions are managed by Apple. Open Settings in this app and tap Manage subscription, or go to your Apple ID in the Settings app."),
+        ("How do I cancel Premium?", "Subscriptions are managed by Apple. Open Settings in this app and tap Manage subscription, or open Settings on your iPhone, tap your name and then Subscriptions."),
     ]
 
     var body: some View {
@@ -27,8 +27,7 @@ struct HelpCenterView: View {
                 .tint(Theme.accent)
             }
         }
-        .scrollContentBackground(.hidden)
-        .background(Theme.background)
+        .listPage()
         .navigationTitle("Help center")
         .navigationBarTitleDisplayMode(.inline)
     }

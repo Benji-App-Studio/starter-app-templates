@@ -1,29 +1,33 @@
 import SwiftData
 import SwiftUI
 
+/// What was done and what is coming: the streak, today's goal, the next seven days and the calendar.
 struct ActivityView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppModel.self) private var model
     @Query private var reviews: [ReviewLog]
-    @State private var month = Calendar.current.dateInterval(of: .month, for: .now)?.start ?? .now
+    @Query(filter: #Predicate<Deck> { !$0.isArchived }) private var decks: [Deck]
     @State private var showsGoal = false
 
-    private var streak: Streak { Streak(dates: reviews.map(\.date)) }
-    private var todayCount: Int { reviews.filter { Calendar.current.isDateInToday($0.date) }.count }
+    /// Different cards, so a card that was missed and answered again counts once.
+    private var studiedToday: Int {
+        Set(reviews.filter { Calendar.current.isDateInToday($0.date) }.map(\.cardID)).count
+    }
 
     var body: some View {
+        let streak = Streak(dates: reviews.map(\.date))
         ScrollView {
             VStack(spacing: Theme.Spacing.md) {
-                HStack(spacing: Theme.Spacing.sm) {
-                    tile(art: "art-flame", value: streak.current(), label: "Day streak")
-                    tile(art: "art-trophy", value: streak.longest, label: "Longest streak")
-                }
-                goalCard
-                MonthCalendar(month: $month, streak: streak)
-                    .padding(Theme.Spacing.md)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+                StreakPanel(streak: streak)
+                goalPanel
+                ForecastPanel(forecast: Forecast(cards: decks.flatMap(\.activeCards), days: 7))
+                MonthCalendar(streak: streak)
+                    .padding(.vertical, Theme.Spacing.sm)
+                    .padding(.horizontal, Theme.Spacing.xs)
+                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.flashcard))
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.xl)
+            .padding(.vertical, Theme.Spacing.xs)
         }
         .background(Theme.background)
         .navigationTitle("Activity")
@@ -31,60 +35,27 @@ struct ActivityView: View {
         .sheet(isPresented: $showsGoal) { DailyGoalSheet() }
     }
 
-    private func tile(art: String, value: Int, label: String) -> some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            Image(art)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 40, height: 40)
-                .accessibilityHidden(true)
-            Text("\(value)")
-                .font(Theme.Typeface.number)
-                .foregroundStyle(Theme.ink)
-                .contentTransition(.numericText())
-            Text(label)
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.secondary)
+    private var goalPanel: some View {
+        Button { showsGoal = true } label: {
+            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.xxs))
+                    : AnyLayout(HStackLayout())
+                layout {
+                    Text(studiedToday >= model.dailyGoal ? "Goal reached" : "Today's goal")
+                        .font(Theme.Typeface.title)
+                    if !typeSize.isAccessibilitySize { Spacer() }
+                    Text("Change")
+                        .font(Theme.Typeface.callout.weight(.semibold))
+                }
+                GoalCards(studied: studiedToday, goal: model.dailyGoal)
+            }
+            .foregroundStyle(.white)
+            .padding(Theme.Spacing.lg)
+            .background(Theme.today, in: .rect(cornerRadius: Theme.Radius.flashcard))
+            .contentShape(.rect)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Theme.Spacing.md)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+        .buttonStyle(PressStyle())
         .accessibilityElement(children: .combine)
-    }
-
-    private var goalCard: some View {
-        let progress = min(1, Double(todayCount) / Double(max(model.dailyGoal, 1)))
-        return HStack(spacing: Theme.Spacing.md) {
-            ZStack {
-                Circle().stroke(Theme.raised, lineWidth: 8)
-                Circle()
-                    .trim(from: 0, to: progress)
-                    .stroke(Theme.success, style: StrokeStyle(lineWidth: 8, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                    .animation(Motion.fill, value: progress)
-                Text("\(todayCount)")
-                    .font(Theme.Typeface.headline)
-                    .monospacedDigit()
-                    .foregroundStyle(Theme.ink)
-            }
-            .frame(width: 64, height: 64)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Daily goal").font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
-                Text(todayCount >= model.dailyGoal ? "Done for today. Nice."
-                                                   : "Study \(model.dailyGoal) cards a day")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
-            }
-            Spacer()
-            Button { showsGoal = true } label: {
-                Text("Edit")
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
-                    .frame(minWidth: Theme.Size.tap, minHeight: Theme.Size.tap)
-                    .contentShape(.rect)
-            }
-        }
-        .padding(Theme.Spacing.md)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+        .accessibilityHint("Changes the daily goal")
     }
 }

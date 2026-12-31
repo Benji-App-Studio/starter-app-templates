@@ -4,26 +4,29 @@ import SwiftUI
 struct OptionRow: View {
     let option: OnboardingOption
     let isSelected: Bool
-    /// Trailing symbol when not selected; nil for a row that only shows a fact.
-    var accessory: String? = "chevron.right"
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.md) {
                 OptionTile(option: option)
-                Text(option.label)
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                if let symbol = isSelected ? "checkmark" : accessory {
-                    Image(systemName: symbol)
-                        .font(.subheadline.weight(isSelected ? .bold : .regular))
-                        .foregroundStyle(isSelected ? Theme.accent : Theme.muted)
-                        .contentTransition(.symbolEffect(.replace))
-                        .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(option.label)
+                        .font(Theme.Typeface.headline)
+                        .foregroundStyle(Theme.ink)
+                    if let detail = option.detail {
+                        Text(detail)
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.secondary)
+                    }
                 }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: isSelected ? "checkmark" : "chevron.right")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(isSelected ? Theme.accent : Theme.muted)
+                    .contentTransition(.symbolEffect(.replace))
+                    .accessibilityHidden(true)
             }
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.xs)

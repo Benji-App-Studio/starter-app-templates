@@ -1,14 +1,13 @@
 import SwiftUI
 
-/// This week, Monday to Sunday, with a mark on days that had reviews.
+/// This week, from the phone's first weekday, with a mark on days that had reviews.
 struct WeekRow: View {
     let streak: Streak
     var revealed = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var days: [Date] {
-        var calendar = Calendar.current
-        calendar.firstWeekday = 2
+        let calendar = Calendar.current
         let start = calendar.dateInterval(of: .weekOfYear, for: .now)?.start ?? .now
         return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
     }
@@ -23,14 +22,15 @@ struct WeekRow: View {
                         .font(Theme.Typeface.caption.weight(isToday ? .bold : .regular))
                         .foregroundStyle(isToday ? Theme.ink : Theme.secondary)
                     ZStack {
-                        Circle()
-                            .fill(active ? Theme.peach : Theme.raised)
-                        if active {
-                            Image(systemName: "checkmark").font(.caption.weight(.heavy)).foregroundStyle(.white)
-                        }
+                        RoundedRectangle(cornerRadius: 7).fill(Theme.raised)
+                        // The day's tick is wiped on from the left.
+                        RoundedRectangle(cornerRadius: 7)
+                            .fill(Theme.flame)
+                            .overlay { Image(systemName: "checkmark").font(.system(size: 13, weight: .heavy)).foregroundStyle(.white) }
+                            .mask(alignment: .leading) { Rectangle().frame(width: active ? 30 : 0) }
                     }
-                    .frame(width: 32, height: 32)
-                    .animation(Motion.quick.delay(reduceMotion ? 0 : 0.3 + Double(offset) * 0.06), value: revealed)
+                    .frame(width: 30, height: 36)
+                    .animation(Motion.step.delay(reduceMotion ? 0 : Double(offset) * 0.07), value: revealed)
                 }
                 .frame(maxWidth: .infinity)
                 .accessibilityElement(children: .ignore)

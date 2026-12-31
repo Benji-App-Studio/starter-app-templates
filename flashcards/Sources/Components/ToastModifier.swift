@@ -1,14 +1,15 @@
 import SwiftUI
 
 extension View {
-    /// Shows `toast` at the bottom for a few seconds.
-    func toast(_ toast: Binding<ToastMessage?>, action: @escaping () -> Void = {}) -> some View {
-        modifier(ToastModifier(toast: toast, action: action))
+    /// Shows `toast` at the bottom for a few seconds, `room` above the edge.
+    func toast(_ toast: Binding<ToastMessage?>, room: CGFloat = 0, action: @escaping () -> Void = {}) -> some View {
+        modifier(ToastModifier(toast: toast, room: room, action: action))
     }
 }
 
 struct ToastModifier: ViewModifier {
     @Binding var toast: ToastMessage?
+    let room: CGFloat
     let action: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -20,7 +21,7 @@ struct ToastModifier: ViewModifier {
                         action()
                         toast = nil
                     }
-                    .padding(.bottom, Theme.Spacing.md)
+                    .padding(.bottom, room + Theme.Spacing.md)
                     .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
                     .task(id: current.id) {
                         try? await Task.sleep(for: .seconds(current.actionTitle == nil ? 2 : 4))

@@ -22,6 +22,7 @@ struct AlgorithmSheet: View {
         .padding(.horizontal, Theme.Spacing.md)
         .padding(.top, Theme.Spacing.xs)
         .background(Theme.surface)
+        .proSheet(\.proOverSheet)
         .presentationDetents([.large])
         .presentationCornerRadius(Theme.Radius.tray)
     }

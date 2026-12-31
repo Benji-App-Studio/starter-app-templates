@@ -6,7 +6,6 @@ struct DeckConfirmations: ViewModifier {
     @Environment(\.modelContext) private var context
     @Binding var archive: Deck?
     @Binding var delete: Deck?
-    let onDeleted: () -> Void
     @State private var showsArchive = false
     @State private var showsDelete = false
 
@@ -27,11 +26,10 @@ struct DeckConfirmations: ViewModifier {
                 Button("Delete", role: .destructive) {
                     context.delete(deck)
                     delete = nil
-                    onDeleted()
                 }
                 Button("Cancel", role: .cancel) { delete = nil }
             } message: { deck in
-                Text("\(deck.name) and its \(deck.cards.count) cards will be removed. This action is irreversible.")
+                Text("\(deck.name) and its \(deck.cards.count) cards will be removed. You cannot get them back.")
             }
     }
 }

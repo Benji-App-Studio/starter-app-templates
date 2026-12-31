@@ -31,19 +31,4 @@ enum SampleData {
             }
         }
     }
-
-    /// Deletes every stored object one by one. Batch `delete(model:)` fails on models with
-    /// relationships (a card's deck, a deck's folder), so it would leave decks behind.
-    static func deleteAll(in context: ModelContext) {
-        deleteEach(ReviewLog.self, in: context)
-        deleteEach(Card.self, in: context)
-        deleteEach(Deck.self, in: context)
-        deleteEach(Folder.self, in: context)
-        try? context.save()
-    }
-
-    private static func deleteEach<Model: PersistentModel>(_ type: Model.Type, in context: ModelContext) {
-        let all = (try? context.fetch(FetchDescriptor<Model>())) ?? []
-        for object in all { context.delete(object) }
-    }
 }

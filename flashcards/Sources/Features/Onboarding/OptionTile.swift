@@ -9,7 +9,7 @@ struct OptionTile: View {
             if let emoji = option.emoji {
                 Text(emoji).font(.title3)
             } else if let symbol = option.symbol {
-                Image(systemName: symbol, variableValue: option.level)
+                Image(systemName: symbol)
                     .font(.body.weight(.semibold))
                     .foregroundStyle(option.tint ?? Theme.accent)
             }

@@ -1,54 +1,32 @@
 import SwiftUI
 
-/// The card being studied: the front at the top, and after a tap the answer below a divider.
+/// A card on the study table: the question on one side, the answer under a ruled line on the other.
 struct StudyCard: View {
-    /// Grows the deck's chosen text size with Dynamic Type.
-    @ScaledMetric(relativeTo: .title2) private var textScale: CGFloat = 1
-    let card: Card
+    let content: CardContent
     let appearance: CardAppearance
-    let revealed: Bool
-    let onSpeak: () -> Void
+    let isTurned: Bool
+    var stamp: Grade?
+    var stampStrength = 0.0
+    var onSpeak: (() -> Void)?
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            text(card.front)
-            if revealed {
-                Rectangle()
-                    .fill(appearance.style.ink.opacity(0.1))
-                    .frame(height: 1)
-                    .transition(.opacity)
-                text(card.back)
-                    .transition(.opacity)
+        FlipCard(flipped: isTurned) {
+            CardFace(side: content.front, appearance: appearance, onSpeak: onSpeak)
+        } back: {
+            CardFace(side: content.back, question: content.front.text.isEmpty ? nil : content.front.text,
+                     appearance: appearance, onSpeak: onSpeak)
+        }
+        .overlay(alignment: stamp == .notQuite ? .topTrailing : .topLeading) {
+            if let stamp {
+                InkStamp(grade: stamp, strength: stampStrength)
+                    .padding(Theme.Spacing.lg)
+                    .padding(.top, Theme.Spacing.xxs)
             }
-            Spacer(minLength: 0)
         }
-        .padding(.horizontal, Theme.Spacing.xl)
-        .padding(.top, Theme.Spacing.section + Theme.Spacing.sm)
-        .padding(.bottom, Theme.Spacing.xl)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(appearance.style.background, in: .rect(cornerRadius: Theme.Radius.flashcard))
-        .overlay {
-            RoundedRectangle(cornerRadius: Theme.Radius.flashcard).strokeBorder(Theme.hairline)
+        .background {
+            RoundedRectangle(cornerRadius: Theme.Radius.flashcard)
+                .fill(.black.opacity(0.001))
+                .shadow(color: .black.opacity(0.14), radius: 8, y: 4)
         }
-        .overlay(alignment: .topTrailing) {
-            Button { onSpeak() } label: {
-                Label("Listen", systemImage: "speaker.wave.2")
-                    .labelStyle(.iconOnly)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(appearance.style.ink.opacity(0.45))
-                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                    .contentShape(.rect)
-            }
-            .padding(Theme.Spacing.xxs)
-        }
-    }
-
-    private func text(_ value: String) -> some View {
-        Text(value)
-            .font(.system(size: appearance.size * textScale, weight: .regular, design: appearance.font.design))
-            .foregroundStyle(appearance.style.ink)
-            .multilineTextAlignment(appearance.centered ? .center : .leading)
-            .frame(maxWidth: .infinity, alignment: appearance.centered ? .center : .leading)
-            .minimumScaleFactor(0.5)
     }
 }

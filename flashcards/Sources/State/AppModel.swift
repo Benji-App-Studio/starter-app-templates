@@ -22,10 +22,12 @@ final class AppModel {
     /// Minutes after midnight.
     var reminderMinutes: Int { didSet { defaults.set(reminderMinutes, forKey: Keys.reminderMinutes) } }
     var hapticsOn: Bool { didSet { defaults.set(hapticsOn, forKey: Keys.hapticsOn) } }
-    var bannerDismissed: Bool { didSet { defaults.set(bannerDismissed, forKey: Keys.bannerDismissed) } }
-    var foldersTipDismissed: Bool { didSet { defaults.set(foldersTipDismissed, forKey: Keys.foldersTip) } }
     /// Start of the last day the streak celebration was shown.
     var lastCelebration: Date? { didSet { defaults.set(lastCelebration, forKey: Keys.lastCelebration) } }
+    /// Study opens with the answer field.
+    var typesAnswers: Bool { didSet { defaults.set(typesAnswers, forKey: Keys.typesAnswers) } }
+    /// Set when it is a good moment to ask for a rating. Home asks once the study screen has closed.
+    var asksForReview = false
     var sessionsCompleted: Int { didSet { defaults.set(sessionsCompleted, forKey: Keys.sessions) } }
 
     var stage: Stage {
@@ -47,14 +49,18 @@ final class AppModel {
         remindersOn = defaults.bool(forKey: Keys.remindersOn)
         reminderMinutes = defaults.integer(forKey: Keys.reminderMinutes)
         hapticsOn = defaults.bool(forKey: Keys.hapticsOn)
-        bannerDismissed = defaults.bool(forKey: Keys.bannerDismissed)
-        foldersTipDismissed = defaults.bool(forKey: Keys.foldersTip)
         lastCelebration = defaults.object(forKey: Keys.lastCelebration) as? Date
+        typesAnswers = defaults.bool(forKey: Keys.typesAnswers)
         sessionsCompleted = defaults.integer(forKey: Keys.sessions)
     }
 
     func answer(_ questionID: String) -> String? {
         answers[questionID]
+    }
+
+    /// Pro decks are locked without Premium, except the language chosen in the onboarding.
+    func isLocked(_ deck: StarterDeck) -> Bool {
+        deck.isPro && !entitled && deck.id != answer(OnboardingConfig.languageID)
     }
 
     var reminderTime: Date {
@@ -70,10 +76,9 @@ final class AppModel {
         answers = [:]
         entitled = false
         paywallSeen = false
-        bannerDismissed = false
-        foldersTipDismissed = false
         lastCelebration = nil
         sessionsCompleted = 0
+        typesAnswers = false
         onboardingDone = false
     }
 
@@ -87,9 +92,8 @@ final class AppModel {
         static let remindersOn = "app.remindersOn"
         static let reminderMinutes = "app.reminderMinutes"
         static let hapticsOn = "app.hapticsOn"
-        static let bannerDismissed = "app.bannerDismissed"
-        static let foldersTip = "app.foldersTipDismissed"
         static let lastCelebration = "app.lastCelebration"
+        static let typesAnswers = "app.typesAnswers"
         static let sessions = "app.sessionsCompleted"
     }
 }

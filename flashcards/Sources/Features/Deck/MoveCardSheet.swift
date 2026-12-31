@@ -5,19 +5,17 @@ struct MoveCardSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Query(filter: #Predicate<Deck> { !$0.isArchived }, sort: \Deck.sortIndex) private var decks: [Deck]
     let card: Card
-    let from: Deck
 
     var body: some View {
         NavigationStack {
             List {
-                ForEach(decks.filter { $0 != from }) { deck in
+                ForEach(decks.filter { $0 != card.deck }) { deck in
                     Button {
-                        from.cards.removeAll { $0 == card }
-                        deck.cards.append(card)
+                        card.deck = deck
                         dismiss()
                     } label: {
                         HStack(spacing: Theme.Spacing.sm) {
-                            DeckIcon(deck: deck, size: 36)
+                            DeckIcon(cover: deck.cover, size: 32)
                             Text(deck.name).foregroundStyle(Theme.ink)
                         }
                         .frame(minHeight: Theme.Size.tap)
@@ -30,8 +28,7 @@ struct MoveCardSheet: View {
                                            description: Text("Create another deck first."))
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background(Theme.background)
+            .listPage()
             .navigationTitle("Move card to")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

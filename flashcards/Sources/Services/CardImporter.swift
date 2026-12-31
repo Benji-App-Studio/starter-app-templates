@@ -8,7 +8,7 @@ enum CardImporter {
     static func rows(from url: URL) throws -> [CSVRow] {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        guard let text = try? String(contentsOf: url, encoding: .utf8) else { throw Failure.unreadable }
+        guard let data = try? Data(contentsOf: url), let text = CSV.decode(data) else { throw Failure.unreadable }
         let rows = CSV.parse(text)
         guard !rows.isEmpty else { throw Failure.empty }
         return rows

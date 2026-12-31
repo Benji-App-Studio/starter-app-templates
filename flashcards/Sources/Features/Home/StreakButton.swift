@@ -19,8 +19,14 @@ struct StreakButton: View {
                     .foregroundStyle(Theme.ink)
                     .contentTransition(.numericText())
             }
-            .frame(minWidth: Theme.Size.tap, minHeight: Theme.Size.tap)
+            .padding(.leading, Theme.Spacing.sm)
+            .padding(.trailing, Theme.Spacing.md)
+            .frame(minHeight: Theme.Size.tap)
+            .background(Theme.surface, in: .capsule)
+            .contentShape(.capsule)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
+        .buttonStyle(PressStyle())
         .accessibilityLabel("Streak: \(streak == 1 ? "1 day" : "\(streak) days"). Open activity")
     }
 }

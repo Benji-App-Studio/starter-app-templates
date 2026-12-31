@@ -24,9 +24,13 @@ struct Plan: Identifiable, Hashable {
         pricePerMonth?.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
     }
 
-    /// "/month", "/year", or "once" for lifetime.
-    var periodLabel: String {
-        period.isEmpty ? "ONCE" : "/\(period.uppercased())"
+    /// What is paid and when, in one line under the button.
+    var terms: String {
+        switch (id, trialDays) {
+        case (.lifetime, _): "One payment of \(displayPrice). No subscription."
+        case (_, let days?): "\(days) days free, then \(displayPrice) a \(period). Cancel any time."
+        default: "\(displayPrice) a \(period). Cancel any time."
+        }
     }
 
     /// A stand-in tile with the configured shape, shown redacted while real prices load.

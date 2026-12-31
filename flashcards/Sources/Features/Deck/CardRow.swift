@@ -14,29 +14,13 @@ struct CardRow: View {
     }
 
     var body: some View {
-        let status = card.status(for: algorithm)
         HStack(alignment: .top, spacing: Theme.Spacing.sm) {
             Button(action: onEdit) {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    Text(card.front)
-                        .font(Theme.Typeface.callout.weight(.medium))
-                        .foregroundStyle(Theme.ink)
-                        .lineLimit(2)
-                    Text(card.back)
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.secondary)
-                        .lineLimit(2)
-                    HStack(spacing: Theme.Spacing.xs) {
-                        Circle().fill(status.color).frame(width: 8, height: 8)
-                        Text(status.title(for: algorithm))
-                        if card.isFrozen {
-                            Label("Frozen", systemImage: "snowflake")
-                        } else if let dueText {
-                            Text("· \(dueText)")
-                        }
+                HStack(alignment: .top, spacing: Theme.Spacing.sm) {
+                    if let photo = card.frontPhoto ?? card.backPhoto {
+                        CardPhoto(data: photo).frame(width: 52, height: 52)
                     }
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
+                    words
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(.rect)
@@ -64,5 +48,35 @@ struct CardRow: View {
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
         .opacity(card.isFrozen ? 0.6 : 1)
         .haptic(.selection, trigger: card.isFrozen)
+    }
+
+    private var words: some View {
+        let status = card.status(for: algorithm)
+        return VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            if !card.front.isEmpty {
+                Text(card.front)
+                    .font(Theme.Typeface.callout.weight(.semibold))
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(2)
+            }
+            if !card.back.isEmpty {
+                Text(card.back)
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+                    .lineLimit(2)
+            }
+            HStack(spacing: Theme.Spacing.xs) {
+                Circle().fill(status.color).frame(width: 8, height: 8)
+                Text(status.title(for: algorithm))
+                if card.isFrozen {
+                    Label("Frozen", systemImage: "snowflake")
+                } else if let dueText {
+                    Text(dueText)
+                }
+            }
+            .font(Theme.Typeface.caption)
+            .foregroundStyle(Theme.secondary)
+        }
+        .multilineTextAlignment(.leading)
     }
 }

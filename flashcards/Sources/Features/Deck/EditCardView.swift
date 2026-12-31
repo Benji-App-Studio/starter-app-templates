@@ -3,47 +3,36 @@ import SwiftUI
 
 struct EditCardView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var context
     let card: Card
-    let deck: Deck
-    @State private var front = ""
-    @State private var back = ""
+    /// The screen that opened this one deletes the card, after this one has closed.
+    let onDelete: () -> Void
+    @State private var draft: CardContent
     @State private var confirmsDelete = false
     @State private var confirmsReset = false
     @State private var confirmsClose = false
 
-    /// True when a side was changed and not saved.
-    private var hasChanges: Bool { front != card.front || back != card.back }
-
-    private var canSave: Bool {
-        !front.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && !back.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    init(card: Card, onDelete: @escaping () -> Void) {
+        self.card = card
+        self.onDelete = onDelete
+        _draft = State(initialValue: card.content)
     }
+
+    /// True when a side was changed and not saved.
+    private var hasChanges: Bool { draft != card.content }
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section("Front side") {
-                    TextField("Front", text: $front, axis: .vertical).lineLimit(1...6).autocorrectionDisabled()
+            ScrollView {
+                VStack(spacing: Theme.Spacing.md) {
+                    CardSideEditor(title: "Front", prompt: "Word, question or term", side: $draft.front)
+                    CardSideEditor(title: "Back", prompt: "Meaning, answer or definition", side: $draft.back)
+                    facts
+                    actions
                 }
-                Section("Back side") {
-                    TextField("Back", text: $back, axis: .vertical).lineLimit(1...6).autocorrectionDisabled()
-                }
-                Section {
-                    LabeledContent("Status", value: card.status(for: deck.algorithm).title(for: deck.algorithm))
-                    LabeledContent("Reviews in a row", value: "\(card.reps)")
-                    if let due = card.due {
-                        LabeledContent("Next review", value: due.formatted(date: .abbreviated, time: .shortened))
-                    }
-                }
-                Section {
-                    Button(card.isFrozen ? "Unfreeze card" : "Freeze card", systemImage: "snowflake") { card.isFrozen.toggle() }
-                    Button("Reset progress", systemImage: "arrow.counterclockwise") { confirmsReset = true }
-                    Button("Delete card", systemImage: "trash", role: .destructive) { confirmsDelete = true }
-                }
+                .padding(Theme.Spacing.gutter)
             }
-            .scrollContentBackground(.hidden)
-            .background(Theme.background)
+            .scrollDismissesKeyboard(.interactively)
+            .background(Theme.surface)
             .navigationTitle("Edit card")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -54,16 +43,11 @@ struct EditCardView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-                        card.front = front.trimmingCharacters(in: .whitespacesAndNewlines)
-                        card.back = back.trimmingCharacters(in: .whitespacesAndNewlines)
+                        card.update(draft.trimmed)
                         dismiss()
                     }
-                    .disabled(!canSave)
+                    .disabled(!draft.isComplete || !hasChanges)
                 }
-            }
-            .onAppear {
-                front = card.front
-                back = card.back
             }
             .interactiveDismissDisabled(hasChanges)
             // An alert, so both answers show. A confirmation popover draws only the destructive one.
@@ -71,21 +55,63 @@ struct EditCardView: View {
                 Button("Discard", role: .destructive) { dismiss() }
                 Button("Keep editing", role: .cancel) {}
             } message: {
-                Text("The card keeps the words it had.")
+                Text("The card stays as it was.")
             }
-            .confirmationDialog("Delete this card?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                Button("Delete", role: .destructive) {
-                    context.delete(card)
-                    dismiss()
+            .haptic(.selection, trigger: card.isFrozen)
+        }
+    }
+
+    private var facts: some View {
+        let status = card.status(for: card.algorithm)
+        return VStack(spacing: Theme.Spacing.sm) {
+            LabeledContent("Status") {
+                HStack(spacing: Theme.Spacing.xs) {
+                    Circle().fill(status.color).frame(width: 9, height: 9)
+                    Text(card.isFrozen ? "Frozen" : status.title(for: card.algorithm))
                 }
-            } message: {
-                Text("This action is irreversible.")
             }
-            .confirmationDialog("Reset progress?", isPresented: $confirmsReset, titleVisibility: .visible) {
-                Button("Reset", role: .destructive) { card.resetProgress(algorithm: deck.algorithm) }
-            } message: {
-                Text("The card goes back to Not studied.")
+            LabeledContent("Right in a row", value: card.reps, format: .number)
+            if let due = card.due {
+                LabeledContent("Next review", value: due <= .now ? "Now" : due.formatted(date: .abbreviated, time: .omitted))
             }
         }
+        .font(Theme.Typeface.callout)
+        .foregroundStyle(Theme.ink)
+        .padding(.horizontal, Theme.Spacing.xxs)
+        .padding(.vertical, Theme.Spacing.xs)
+    }
+
+    private var actions: some View {
+        VStack(spacing: Theme.Spacing.xs) {
+            action(card.isFrozen ? "Unfreeze card" : "Freeze card", symbol: "snowflake") { card.isFrozen.toggle() }
+            action("Start this card again", symbol: "arrow.counterclockwise") { confirmsReset = true }
+                .confirmationDialog("Start this card again?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                    Button("Start again", role: .destructive) { card.resetProgress(algorithm: card.algorithm) }
+                } message: {
+                    Text("The card goes back to Not studied.")
+                }
+            action("Delete card", symbol: "trash", color: Theme.danger) { confirmsDelete = true }
+                .confirmationDialog("Delete this card?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                    Button("Delete", role: .destructive) {
+                        onDelete()
+                        dismiss()
+                    }
+                } message: {
+                    Text("You cannot get it back.")
+                }
+        }
+    }
+
+    private func action(_ title: String, symbol: String, color: Color = Theme.ink, perform: @escaping () -> Void) -> some View {
+        Button(action: perform) {
+            Label(title, systemImage: symbol)
+                .font(Theme.Typeface.callout.weight(.semibold))
+                .foregroundStyle(color)
+                .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButton, alignment: .leading)
+                .padding(.horizontal, Theme.Spacing.md)
+                .background(Theme.field, in: .rect(cornerRadius: Theme.Radius.control))
+                .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle())
     }
 }

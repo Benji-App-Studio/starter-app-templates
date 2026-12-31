@@ -1,32 +1,32 @@
 import SwiftUI
 
-/// A single-choice question. Picking an option saves it and moves on.
+/// A question with one answer. Picking it saves it and lifts the page off.
 struct ChoiceStep: View {
     @Environment(AppModel.self) private var model
     let id: String
     let title: String
-    var message: String?
     let options: [OnboardingOption]
     let next: () -> Void
-    @State private var advancing = false
+    @State private var isLeaving = false
 
     var body: some View {
-        QuestionStepLayout(title: title, message: message) {
-            ForEach(options) { option in
-                OptionRow(option: option, isSelected: model.answer(id) == option.id) {
-                    pick(option.id)
+        OnboardingPage(title: title) {
+            VStack(spacing: Theme.Spacing.xs) {
+                ForEach(options) { option in
+                    OptionRow(option: option, isSelected: model.answer(id) == option.id) { pick(option.id) }
                 }
             }
         }
     }
 
     private func pick(_ option: String) {
-        guard !advancing else { return }
-        advancing = true
+        guard !isLeaving else { return }
+        isLeaving = true
         model.answers[id] = option
         Task {
-            try? await Task.sleep(for: .milliseconds(280))
+            try? await Task.sleep(for: Motion.beforeNextPage)
             next()
+            isLeaving = false
         }
     }
 }

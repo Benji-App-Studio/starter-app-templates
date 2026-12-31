@@ -6,6 +6,8 @@ final class Card {
     var id: UUID
     var front: String
     var back: String
+    @Attribute(.externalStorage) var frontPhoto: Data?
+    @Attribute(.externalStorage) var backPhoto: Data?
     var createdAt: Date
     var isFrozen: Bool
     var ease: Double
@@ -41,10 +43,18 @@ final class Card {
         }
     }
 
+    var algorithm: Algorithm { deck?.algorithm ?? .general }
+
     /// New cards are always due; reviewed cards when their date has come.
     func isDue(before date: Date) -> Bool {
         guard let due else { return true }
         return due < date
+    }
+
+    /// Whether the card belongs in today's study.
+    func isForToday(now: Date = .now) -> Bool {
+        Scheduler.isForToday(due: due, lastReviewed: lastReviewed,
+                             lastGrade: lastGradeRaw.flatMap(Grade.init), now: now, calendar: .current)
     }
 
     func status(for algorithm: Algorithm) -> LearningStatus {

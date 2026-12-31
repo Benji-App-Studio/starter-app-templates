@@ -13,8 +13,9 @@ extension ModelContext {
         return (folders.map(\.sortIndex).max() ?? -1) + 1
     }
 
-    func liveDeckCount() -> Int {
-        (try? fetchCount(FetchDescriptor<Deck>(predicate: #Predicate { !$0.isArchived }))) ?? 0
+    /// Decks the person made and has not archived. Library decks do not count toward the free limit.
+    func ownDeckCount() -> Int {
+        (try? fetchCount(FetchDescriptor<Deck>(predicate: #Predicate { !$0.isArchived && $0.libraryID == nil }))) ?? 0
     }
 
     func folderCount() -> Int {
@@ -23,7 +24,7 @@ extension ModelContext {
 
     /// A copy of the deck with the same cards, with or without review progress.
     func duplicate(_ deck: Deck, keepProgress: Bool) -> Deck {
-        let copy = Deck(name: "\(deck.name) copy", emoji: deck.emoji, artName: deck.artName, libraryID: nil,
+        let copy = Deck(name: "\(deck.name) copy", coverID: deck.cover.id,
                         sortIndex: nextDeckIndex(), frontLanguage: deck.frontLanguage,
                         backLanguage: deck.backLanguage, algorithm: deck.algorithm)
         copy.folder = deck.folder
@@ -36,7 +37,7 @@ extension ModelContext {
         copy.centered = deck.centered
         insert(copy)
         for card in deck.cards.sorted(by: { $0.createdAt < $1.createdAt }) {
-            let clone = Card(front: card.front, back: card.back, algorithm: deck.algorithm, createdAt: card.createdAt)
+            let clone = Card(content: card.content, algorithm: deck.algorithm, createdAt: card.createdAt)
             if keepProgress {
                 clone.reviewState = card.reviewState
                 clone.lastReviewed = card.lastReviewed
@@ -46,5 +47,19 @@ extension ModelContext {
             copy.cards.append(clone)
         }
         return copy
+    }
+
+    /// Deletes every stored object one by one. Batch `delete(model:)` fails on models with
+    /// relationships (a card's deck, a deck's folder), so it would leave decks behind.
+    func deleteEverything() {
+        deleteEach(ReviewLog.self)
+        deleteEach(Card.self)
+        deleteEach(Deck.self)
+        deleteEach(Folder.self)
+        try? save()
+    }
+
+    private func deleteEach<Model: PersistentModel>(_ type: Model.Type) {
+        for object in (try? fetch(FetchDescriptor<Model>())) ?? [] { delete(object) }
     }
 }

@@ -6,7 +6,7 @@ struct ProBadge: View {
         // pull a nested Label's icon out into the row's icon column.
         HStack(spacing: 3) {
             Image(systemName: "lock.fill").imageScale(.small)
-            Text("PRO")
+            Text("Premium")
         }
         .font(Theme.Typeface.micro)
         .foregroundStyle(Theme.accent)
@@ -15,5 +15,7 @@ struct ProBadge: View {
         .background(Theme.accentSoft, in: .capsule)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Premium")
+        .fixedSize()
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 }

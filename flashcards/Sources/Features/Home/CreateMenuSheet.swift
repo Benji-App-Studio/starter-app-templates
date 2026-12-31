@@ -3,7 +3,6 @@ import SwiftUI
 /// The "+" menu: new deck, new folder, import from a CSV file.
 struct CreateMenuSheet: View {
     @Environment(\.dismiss) private var dismiss
-    let showsFolder: Bool
     let onNewDeck: () -> Void
     let onNewFolder: () -> Void
     let onImport: () -> Void
@@ -17,9 +16,7 @@ struct CreateMenuSheet: View {
             ScrollView {
                 VStack(spacing: Theme.Spacing.xs) {
                     SheetRow(title: "New deck", detail: "Start a set of cards", symbol: "rectangle.stack.badge.plus") { pick(onNewDeck) }
-                    if showsFolder {
-                        SheetRow(title: "New folder", detail: "Group decks by subject", symbol: "folder.badge.plus") { pick(onNewFolder) }
-                    }
+                    SheetRow(title: "New folder", detail: "Group decks by subject", symbol: "folder.badge.plus") { pick(onNewFolder) }
                     SheetRow(title: "Import cards", detail: "From a CSV file: front, back", symbol: "square.and.arrow.down") { pick(onImport) }
                 }
             }
@@ -27,7 +24,7 @@ struct CreateMenuSheet: View {
         }
         .padding(.horizontal, Theme.Spacing.md)
         .padding(.top, Theme.Spacing.xs)
-        .presentationDetents([.height(100 + rowsHeight * (showsFolder ? 3 : 2)), .large])
+        .presentationDetents([.height(100 + rowsHeight * 3), .large])
         .presentationCornerRadius(Theme.Radius.tray)
         .presentationBackground(Theme.surface)
     }

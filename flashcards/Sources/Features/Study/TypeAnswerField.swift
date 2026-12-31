@@ -1,64 +1,67 @@
 import SwiftUI
 
-/// Type-the-answer mode: check what you typed against the back of the card.
+/// The answer field under the card. The keyboard's Done and the button beside it turn the card. The
+/// keyboard stays up from card to card while there is something to type.
 struct TypeAnswerField: View {
     @Binding var text: String
-    let answer: String
-    let revealed: Bool
+    /// False while the card asks for no words: the field waits without its keyboard.
+    let wantsKeyboard: Bool
     let onCheck: () -> Void
     @FocusState private var focused: Bool
 
-    private var isCorrect: Bool {
-        normalize(text) == normalize(answer)
-    }
-
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            HStack(spacing: Theme.Spacing.xs) {
-                TextField("Type the answer", text: $text)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .focused($focused)
-                    .submitLabel(.done)
-                    .onSubmit(onCheck)
-                    .disabled(revealed)
-                    .padding(.horizontal, Theme.Spacing.md)
-                    .frame(minHeight: 48)
-                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: Theme.Radius.control)
-                            .strokeBorder(borderColor, lineWidth: revealed ? 2 : 1)
-                    }
-                if !revealed {
-                    Button { onCheck() } label: {
-                        Text("Check")
-                            .font(Theme.Typeface.headline)
-                            .foregroundStyle(Theme.onAccent)
-                            .padding(.horizontal, Theme.Spacing.md)
-                            .frame(minHeight: 48)
-                            .background(Theme.accent, in: .rect(cornerRadius: Theme.Radius.control))
-                            .contentShape(.rect)
-                    }
-                        .buttonStyle(PressStyle())
+        HStack(spacing: Theme.Spacing.xs) {
+            TextField("Type the answer", text: $text)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .focused($focused)
+                .submitLabel(.done)
+                .onSubmit {
+                    focused = true
+                    onCheck()
                 }
+                .foregroundStyle(Theme.ink)
+                .padding(.horizontal, Theme.Spacing.md)
+                .frame(minHeight: Theme.Size.primaryButton)
+                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+            Button(action: onCheck) {
+                Text("Check")
+                    .lineLimit(1)
+                    .fixedSize()
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.onPaper)
+                    .padding(.horizontal, Theme.Spacing.lg)
+                    .frame(minHeight: Theme.Size.primaryButton)
+                    .background(Theme.paper, in: .rect(cornerRadius: Theme.Radius.control))
+                    .contentShape(.rect)
             }
-            if revealed {
-                Label(isCorrect ? "Correct" : "Not quite. The answer is shown above.",
-                      systemImage: isCorrect ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
-                    .font(Theme.Typeface.caption.weight(.semibold))
-                    .foregroundStyle(isCorrect ? Theme.success : Theme.warning)
-            }
+            .buttonStyle(PressStyle())
         }
-        .onAppear { focused = true }
+        // One line with a button beside it: larger words would break in two.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .task(id: wantsKeyboard) {
+            // The study screen and its cards arrive first, and lie still before the page grows again.
+            try? await Task.sleep(for: wantsKeyboard ? Motion.beforeKeyboard : Motion.beforeKeyboardLeaves)
+            guard !Task.isCancelled else { return }
+            focused = wantsKeyboard
+        }
     }
 
-    private var borderColor: Color {
-        guard revealed else { return Theme.hairline }
-        return isCorrect ? Theme.success : Theme.warning
+    /// Case, accents and punctuation do not matter. "Türkiye (Turkey)" is right with either name or both.
+    static func matches(_ typed: String, _ answer: String) -> Bool {
+        let given = normalized(typed)
+        var right = [answer]
+        // Brackets in a formula are part of the answer.
+        if !answer.contains("="), let names = answer.wholeMatch(of: /(.+) \(([^()]+)\)/) {
+            right += [String(names.output.1), String(names.output.2)]
+        }
+        return !given.isEmpty && right.contains { normalized($0) == given }
     }
 
-    private func normalize(_ value: String) -> String {
+    private static func normalized(_ value: String) -> String {
         value.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
-            .trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters))
+            .components(separatedBy: CharacterSet.alphanumerics.inverted)
+            .filter { !$0.isEmpty }
+            .joined(separator: " ")
     }
 }

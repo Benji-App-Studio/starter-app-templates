@@ -27,5 +27,6 @@ struct SheetHeader: View {
             }
         }
         .frame(minHeight: Theme.Size.tap)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }

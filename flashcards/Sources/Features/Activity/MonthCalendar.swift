@@ -1,98 +1,87 @@
 import SwiftUI
 
+/// The days with study, month by month. Months slide past each other. The arrows turn them:
+/// a swipe would be taken by the system as "back".
 struct MonthCalendar: View {
-    @Binding var month: Date
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let streak: Streak
+    @State private var month = Calendar.current.dateInterval(of: .month, for: .now)?.start ?? .now
+    @State private var isForward = true
 
-    private var calendar: Calendar {
-        var calendar = Calendar.current
-        calendar.firstWeekday = 2
-        return calendar
-    }
+    private let calendar = Calendar.current
 
-    private var days: [Date?] {
-        guard let range = calendar.range(of: .day, in: .month, for: month) else { return [] }
-        let weekday = calendar.component(.weekday, from: month)
-        let leading = (weekday - calendar.firstWeekday + 7) % 7
-        let dates = range.compactMap { calendar.date(byAdding: .day, value: $0 - 1, to: month) }
-        return Array(repeating: nil, count: leading) + dates
-    }
-
-    private var activeCount: Int { days.compactMap { $0 }.filter(streak.isActive).count }
-
-    private var symbols: [String] {
-        let symbols = calendar.veryShortWeekdaySymbols
-        return Array(symbols[1...] + symbols[..<1])
-    }
+    private var isThisMonth: Bool { calendar.isDate(month, equalTo: .now, toGranularity: .month) }
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.sm) {
+        VStack(spacing: Theme.Spacing.xs) {
             HStack {
-                Button { shift(-1) } label: {
-                    Label("Previous month", systemImage: "chevron.left")
-                        .labelStyle(.iconOnly)
-                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                        .contentShape(.rect)
-                }
+                arrow("Previous month", symbol: "chevron.left", by: -1)
                 Spacer()
                 VStack(spacing: 0) {
                     Text(month.formatted(.dateTime.month(.wide).year()))
-                        .font(Theme.Typeface.headline)
+                        .font(Theme.Typeface.title)
                         .foregroundStyle(Theme.ink)
-                    Text(activeCount == 1 ? "1 active day" : "\(activeCount) active days")
+                    Text(activeDays == 1 ? "1 day with study" : "\(activeDays) days with study")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.secondary)
-                        .contentTransition(.numericText())
                 }
+                .contentTransition(.opacity)
                 Spacer()
-                Button { shift(1) } label: {
-                    Label("Next month", systemImage: "chevron.right")
-                        .labelStyle(.iconOnly)
-                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                        .contentShape(.rect)
-                }
-                    .disabled(calendar.isDate(month, equalTo: .now, toGranularity: .month))
+                arrow("Next month", symbol: "chevron.right", by: 1)
+                    .disabled(isThisMonth)
+                    .opacity(isThisMonth ? 0.3 : 1)
             }
-            .foregroundStyle(Theme.accent)
-
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xxs), count: 7), spacing: Theme.Spacing.xxs) {
-                ForEach(symbols.indices, id: \.self) { index in
-                    Text(symbols[index])
-                        .font(Theme.Typeface.micro)
-                        .foregroundStyle(Theme.muted)
-                        .frame(height: 20)
-                }
-                ForEach(days.indices, id: \.self) { index in
-                    if let day = days[index] {
-                        let active = streak.isActive(day)
-                        let isToday = calendar.isDateInToday(day)
-                        Text("\(calendar.component(.day, from: day))")
-                            .font(Theme.Typeface.callout.weight(active ? .bold : .regular))
-                            .monospacedDigit()
-                            .foregroundStyle(active ? .white : Theme.ink)
-                            .frame(maxWidth: .infinity, minHeight: 36)
-                            .background {
-                                Circle()
-                                    .fill(active ? Theme.peach : .clear)
-                                    .overlay { Circle().strokeBorder(isToday ? Theme.accent : .clear, lineWidth: 2) }
-                                    .frame(width: 36, height: 36)
-                            }
-                            .accessibilityLabel("\(day.formatted(date: .long, time: .omitted)), \(active ? "studied" : "no study")")
-                    } else {
-                        Color.clear.frame(minHeight: 36)
-                    }
-                }
+            weekdays
+            ZStack(alignment: .top) {
+                MonthGrid(month: month, streak: streak)
+                    .id(month)
+                    .transition(reduceMotion ? AnyTransition.opacity
+                        : .asymmetric(insertion: .move(edge: isForward ? .trailing : .leading), removal: .move(edge: isForward ? .leading : .trailing)))
             }
-            // Fixed day cells: past xxxLarge the numbers would not fit their circles.
-            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-            .id(month)
-            .transition(.opacity)
+            .frame(maxWidth: .infinity)
+            .clipped()
         }
-        .animation(Motion.step, value: month)
+        // Fixed day cells: past this size the numbers would not fit their places.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .haptic(.selection, trigger: month)
     }
 
+    private var weekdays: some View {
+        let symbols = calendar.veryShortWeekdaySymbols
+        let first = calendar.firstWeekday - 1
+        return HStack(spacing: 0) {
+            ForEach(0..<7, id: \.self) { index in
+                Text(symbols[(index + first) % 7])
+                    .font(Theme.Typeface.caption.weight(.semibold))
+                    .foregroundStyle(Theme.secondary)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func arrow(_ title: String, symbol: String, by value: Int) -> some View {
+        Button { shift(value) } label: {
+            Label(title, systemImage: symbol)
+                .labelStyle(.iconOnly)
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(Theme.accent)
+                .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                .contentShape(.rect)
+        }
+    }
+
+    private var activeDays: Int {
+        streak.activeDays.count { calendar.isDate($0, equalTo: month, toGranularity: .month) }
+    }
+
     private func shift(_ value: Int) {
-        if let next = calendar.date(byAdding: .month, value: value, to: month) { month = next }
+        guard let next = calendar.date(byAdding: .month, value: value, to: month) else { return }
+        isForward = value > 0
+        Task {
+            // The month that leaves learns its way first.
+            try? await Task.sleep(for: Motion.frame)
+            withAnimation(Motion.tab) { month = next }
+        }
     }
 }

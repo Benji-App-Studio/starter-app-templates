@@ -1,35 +1,50 @@
 import SwiftUI
 
-/// Back arrow and a thin ink progress line, the same on every step that has them.
+/// Back and the pages done so far, the same on every page that has them.
 struct OnboardingHeader: View {
     let progress: Double
     let onBack: () -> Void
+    /// Leaves out a page that only asks for a permission.
+    let onSkip: (() -> Void)?
 
     var body: some View {
         HStack(spacing: Theme.Spacing.xs) {
-            Button { onBack() } label: {
-                Label("Back", systemImage: "arrow.left")
+            Button(action: onBack) {
+                Label("Back", systemImage: "chevron.left")
                     .labelStyle(.iconOnly)
-                    .font(.title3.weight(.medium))
-                    .foregroundStyle(Theme.ink)
+                    .font(.system(size: 18, weight: .bold))
+                    .foregroundStyle(.white)
                     .frame(width: Theme.Size.tap, height: Theme.Size.tap)
                     .contentShape(.rect)
             }
+            .buttonStyle(PressStyle())
             GeometryReader { proxy in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.hairline)
-                    Capsule()
-                        .fill(Theme.ink)
-                        .frame(width: max(12, proxy.size.width * progress))
-                }
+                Capsule()
+                    .fill(.white.opacity(0.25))
+                    .overlay(alignment: .leading) {
+                        Capsule().fill(.white).frame(width: max(12, proxy.size.width * progress))
+                    }
             }
-            .frame(height: 4)
-            .padding(.horizontal, Theme.Spacing.lg)
+            .frame(height: 6)
             .animation(Motion.fill, value: progress)
             .accessibilityElement()
-            .accessibilityLabel("Onboarding progress")
+            .accessibilityLabel("Progress")
             .accessibilityValue(Text(progress, format: .percent.precision(.fractionLength(0))))
-            Color.clear.frame(width: Theme.Size.tap, height: Theme.Size.tap)
+            ZStack {
+                if let onSkip {
+                    Button(action: onSkip) {
+                        Text("Skip")
+                            .font(Theme.Typeface.callout.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                            .contentShape(.rect)
+                    }
+                    .transition(.opacity.animation(Motion.fade))
+                }
+            }
+            .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+            .dynamicTypeSize(...DynamicTypeSize.large)
         }
+        .padding(.horizontal, Theme.Spacing.xxs)
     }
 }

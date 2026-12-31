@@ -7,7 +7,7 @@ Read `README.md`, then `../DESIGN-SWIFT.md` if this app lives in the templates r
 
 ```bash
 scripts/check.sh                 # type-check every Swift file; must pass before you finish
-scripts/test-scheduler.sh        # run the SM-2 scheduler checks on the Mac (no simulator)
+scripts/test-scheduler.sh        # run the SM-2 and CSV checks on the Mac (no simulator)
 xcodegen generate                # only after editing project.yml (targets, packages, Info.plist keys)
 ```
 
@@ -15,7 +15,8 @@ Do not boot simulators from scripts. The owner runs the app.
 
 ## Where things live
 
-- `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans, links.
+- `Sources/Config/` is the copy a non-coder edits: onboarding choices, habit cards, paywall text by
+  reason, plans, limits, links.
 - `Sources/Theme/` is the only place for colors, spacing, radii, type and motion.
 - `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
 - `Sources/State/AppModel.swift` holds what the root view routes on. Feature data goes in SwiftData.
@@ -24,9 +25,13 @@ Do not boot simulators from scripts. The owner runs the app.
 
 ## Rules
 
-- Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
+- Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `@Observable`, no `AnyView`,
   no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file.
-- Motion has no bounce. Use the curves in `Theme/Motion.swift` and respect Reduce Motion.
+- Everything moves like cards on a table: dealt, lifted, turned, stamped, squared up. No bounce, no loops,
+  no plain fades between pages. Use the curves in `Theme/Motion.swift`; with Reduce Motion, fade.
+- The three tabs are `Features/Main/TabStrip`, which slides the pages side by side in the order of the bar.
+- One sheet can only present from the top page. A sheet with Pro features carries its own `.proSheet`.
+- Fixed objects (boxes, card pictures, the tab bar) cap their text size; pages with text scroll.
 - The paywall is soft: a close button after onboarding and on every Pro lock. Free limits live in
   `Config/ProLimits.swift`; Pro checks read `AppModel.entitled`.
 - Spaced repetition lives in `Sources/Scheduling/` as pure functions with an injected date. Keep it

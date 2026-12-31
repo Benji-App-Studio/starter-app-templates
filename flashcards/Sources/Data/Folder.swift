@@ -25,6 +25,7 @@ final class Folder {
     var subtitle: String {
         let count = liveDecks.count
         let today = liveDecks.reduce(0) { $0 + $1.cardsForToday().count }
+        if count == 0 { return "No decks yet" }
         let decks = count == 1 ? "1 deck" : "\(count) decks"
         return today > 0 ? "\(decks) · Cards for today: \(today)" : decks
     }

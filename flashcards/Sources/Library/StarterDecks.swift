@@ -4,7 +4,7 @@ import Foundation
 enum StarterDecks {
     static let all: [StarterDeck] = [
         StarterDeck(
-            id: "spanish", title: "Spanish essentials", category: .languages, art: "art-paella", emoji: "🇪🇸",
+            id: "spanish", title: "Spanish essentials", category: .languages,
             frontLanguage: "es-ES", backLanguage: "en-US", isPro: false,
             about: "The words you need in your first week in a Spanish-speaking country: greetings, food, directions and numbers.",
             cards: [
@@ -31,7 +31,7 @@ enum StarterDecks {
             ]
         ),
         StarterDeck(
-            id: "french", title: "French essentials", category: .languages, art: "art-croissant", emoji: "🇫🇷",
+            id: "french", title: "French essentials", category: .languages,
             frontLanguage: "fr-FR", backLanguage: "en-US", isPro: false,
             about: "Everyday French for cafés, trains and small talk, with the phrases that open every conversation.",
             cards: [
@@ -58,7 +58,7 @@ enum StarterDecks {
             ]
         ),
         StarterDeck(
-            id: "german", title: "German essentials", category: .languages, art: "art-pretzel", emoji: "🇩🇪",
+            id: "german", title: "German essentials", category: .languages,
             frontLanguage: "de-DE", backLanguage: "en-US", isPro: true,
             about: "Core German for getting around: polite phrases, food, time and the questions travellers ask most.",
             cards: [
@@ -85,7 +85,7 @@ enum StarterDecks {
             ]
         ),
         StarterDeck(
-            id: "italian", title: "Italian essentials", category: .languages, art: "art-espresso", emoji: "🇮🇹",
+            id: "italian", title: "Italian essentials", category: .languages,
             frontLanguage: "it-IT", backLanguage: "en-US", isPro: true,
             about: "Italian for coffee bars, trattorias and piazzas: short phrases that get you a long way.",
             cards: [
@@ -112,7 +112,7 @@ enum StarterDecks {
             ]
         ),
         StarterDeck(
-            id: "portuguese", title: "Portuguese essentials", category: .languages, art: "art-pastel", emoji: "🇵🇹",
+            id: "portuguese", title: "Portuguese essentials", category: .languages,
             frontLanguage: "pt-PT", backLanguage: "en-US", isPro: true,
             about: "European Portuguese for Lisbon and beyond: greetings, food and finding your way.",
             cards: [
@@ -139,7 +139,7 @@ enum StarterDecks {
             ]
         ),
         StarterDeck(
-            id: "hiragana", title: "Japanese hiragana", category: .languages, art: "art-onigiri", emoji: "🇯🇵",
+            id: "hiragana", title: "Japanese hiragana", category: .languages,
             frontLanguage: "ja-JP", backLanguage: "en-US", isPro: true,
             about: "The first twenty hiragana, the building blocks of written Japanese, with their romaji readings.",
             cards: [
@@ -166,7 +166,7 @@ enum StarterDecks {
             ]
         ),
         StarterDeck(
-            id: "capitals", title: "World capitals", category: .geography, art: "art-globe", emoji: "🌍",
+            id: "capitals", title: "World capitals", category: .geography,
             frontLanguage: "en-US", backLanguage: "en-US", isPro: false,
             about: "Twenty capitals across every continent, from the obvious to the ones people mix up.",
             cards: [
@@ -193,7 +193,7 @@ enum StarterDecks {
             ]
         ),
         StarterDeck(
-            id: "elements", title: "Periodic table", category: .science, art: "art-flask", emoji: "⚗️",
+            id: "elements", title: "Periodic table", category: .science,
             frontLanguage: "en-US", backLanguage: "en-US", isPro: true,
             about: "The first twenty elements: symbol on the front, name and atomic number on the back.",
             cards: [
@@ -220,7 +220,7 @@ enum StarterDecks {
             ]
         ),
         StarterDeck(
-            id: "body", title: "Human body", category: .science, art: "art-brain", emoji: "🧠",
+            id: "body", title: "Human body", category: .science,
             frontLanguage: "en-US", backLanguage: "en-US", isPro: false,
             about: "Organs and bones every student meets first, each with what it does in one line.",
             cards: [
@@ -244,6 +244,168 @@ enum StarterDecks {
                 CSVRow(front: "Cornea", back: "The clear front layer of the eye"),
                 CSVRow(front: "Retina", back: "Turns light into nerve signals"),
                 CSVRow(front: "Tendon", back: "Connects muscle to bone"),
+            ]
+        ),
+        StarterDeck(
+            id: "flags", title: "Flags of the world", category: .geography,
+            frontLanguage: "en-US", backLanguage: "en-US", isPro: false,
+            about: "Twenty flags that turn up in quizzes, at sports events and on food labels. The front is the flag, the back is the country.",
+            cards: [
+                CSVRow(front: "🇯🇵", back: "Japan"),
+                CSVRow(front: "🇧🇷", back: "Brazil"),
+                CSVRow(front: "🇨🇦", back: "Canada"),
+                CSVRow(front: "🇮🇳", back: "India"),
+                CSVRow(front: "🇰🇷", back: "South Korea"),
+                CSVRow(front: "🇲🇽", back: "Mexico"),
+                CSVRow(front: "🇰🇪", back: "Kenya"),
+                CSVRow(front: "🇳🇴", back: "Norway"),
+                CSVRow(front: "🇬🇷", back: "Greece"),
+                CSVRow(front: "🇦🇷", back: "Argentina"),
+                CSVRow(front: "🇯🇲", back: "Jamaica"),
+                CSVRow(front: "🇿🇦", back: "South Africa"),
+                CSVRow(front: "🇳🇵", back: "Nepal"),
+                CSVRow(front: "🇨🇭", back: "Switzerland"),
+                CSVRow(front: "🇹🇷", back: "Türkiye (Turkey)"),
+                CSVRow(front: "🇻🇳", back: "Vietnam"),
+                CSVRow(front: "🇪🇬", back: "Egypt"),
+                CSVRow(front: "🇵🇹", back: "Portugal"),
+                CSVRow(front: "🇸🇪", back: "Sweden"),
+                CSVRow(front: "🇳🇿", back: "New Zealand"),
+            ]
+        ),
+        StarterDeck(
+            id: "states", title: "US state capitals", category: .geography,
+            frontLanguage: "en-US", backLanguage: "en-US", isPro: true,
+            about: "The capitals people get wrong. None of them is the biggest city in its state.",
+            cards: [
+                CSVRow(front: "California", back: "Sacramento"),
+                CSVRow(front: "New York", back: "Albany"),
+                CSVRow(front: "Texas", back: "Austin"),
+                CSVRow(front: "Florida", back: "Tallahassee"),
+                CSVRow(front: "Illinois", back: "Springfield"),
+                CSVRow(front: "Washington", back: "Olympia"),
+                CSVRow(front: "Nevada", back: "Carson City"),
+                CSVRow(front: "Michigan", back: "Lansing"),
+                CSVRow(front: "Pennsylvania", back: "Harrisburg"),
+                CSVRow(front: "Kentucky", back: "Frankfort"),
+                CSVRow(front: "Louisiana", back: "Baton Rouge"),
+                CSVRow(front: "Maryland", back: "Annapolis"),
+                CSVRow(front: "Oregon", back: "Salem"),
+                CSVRow(front: "Missouri", back: "Jefferson City"),
+                CSVRow(front: "Vermont", back: "Montpelier"),
+                CSVRow(front: "Alaska", back: "Juneau"),
+                CSVRow(front: "South Dakota", back: "Pierre"),
+                CSVRow(front: "Connecticut", back: "Hartford"),
+                CSVRow(front: "Maine", back: "Augusta"),
+                CSVRow(front: "New Hampshire", back: "Concord"),
+            ]
+        ),
+        StarterDeck(
+            id: "cell", title: "Inside the cell", category: .science,
+            frontLanguage: "en-US", backLanguage: "en-US", isPro: true,
+            about: "The parts of a cell and what each one does, with enzymes and four processes that biology exams often ask about.",
+            cards: [
+                CSVRow(front: "nucleus", back: "holds the cell's DNA and controls what it does"),
+                CSVRow(front: "mitochondrion", back: "releases energy from food as ATP"),
+                CSVRow(front: "ribosome", back: "builds proteins"),
+                CSVRow(front: "cell membrane", back: "controls what enters and leaves the cell"),
+                CSVRow(front: "cell wall", back: "the stiff outer layer of a plant cell, made mostly of cellulose"),
+                CSVRow(front: "chloroplast", back: "makes sugar with light, in plants and algae"),
+                CSVRow(front: "vacuole", back: "stores water and keeps a plant cell firm"),
+                CSVRow(front: "cytoplasm", back: "everything between the membrane and the nucleus"),
+                CSVRow(front: "rough endoplasmic reticulum", back: "folds and moves the proteins made on its ribosomes"),
+                CSVRow(front: "smooth endoplasmic reticulum", back: "makes lipids, such as fats and steroids"),
+                CSVRow(front: "Golgi apparatus", back: "packs and sorts proteins for delivery"),
+                CSVRow(front: "lysosome", back: "breaks down waste with enzymes"),
+                CSVRow(front: "cytoskeleton", back: "the protein fibers that give a cell its shape"),
+                CSVRow(front: "nucleolus", back: "makes the parts of ribosomes"),
+                CSVRow(front: "chromosome", back: "a long, tightly packed thread of DNA and protein"),
+                CSVRow(front: "enzyme", back: "a protein that speeds up a reaction"),
+                CSVRow(front: "osmosis", back: "water moving through a semipermeable membrane toward the stronger solution"),
+                CSVRow(front: "diffusion", back: "particles spreading from where there are many to where there are few"),
+                CSVRow(front: "mitosis", back: "a division that makes two identical nuclei, just before the cell splits in two"),
+                CSVRow(front: "meiosis", back: "a division that makes four cells with half the chromosomes"),
+            ]
+        ),
+        StarterDeck(
+            id: "space", title: "Space", category: .science,
+            frontLanguage: "en-US", backLanguage: "en-US", isPro: true,
+            about: "Planets, moons and stars in twenty short questions.",
+            cards: [
+                CSVRow(front: "Which planet is closest to the Sun?", back: "Mercury"),
+                CSVRow(front: "Which planet is the largest?", back: "Jupiter"),
+                CSVRow(front: "Which planet is the hottest?", back: "Venus"),
+                CSVRow(front: "How many planets orbit the Sun?", back: "eight"),
+                CSVRow(front: "Which star is closest to Earth?", back: "the Sun"),
+                CSVRow(front: "Which galaxy do we live in?", back: "the Milky Way"),
+                CSVRow(front: "How long does sunlight take to reach Earth?", back: "about 8 minutes"),
+                CSVRow(front: "What keeps planets in their orbits?", back: "gravity"),
+                CSVRow(front: "Which planet spins on its side?", back: "Uranus"),
+                CSVRow(front: "Which planet is farthest from the Sun?", back: "Neptune"),
+                CSVRow(front: "Which planet is called the red planet?", back: "Mars"),
+                CSVRow(front: "Who first walked on the Moon?", back: "Neil Armstrong, in 1969"),
+                CSVRow(front: "What is a light-year?", back: "the distance light travels in one year"),
+                CSVRow(front: "What are Saturn's rings made of?", back: "mostly ice, with some rock and dust"),
+                CSVRow(front: "Where is the tallest volcano we know?", back: "on Mars: Olympus Mons"),
+                CSVRow(front: "Where is the main asteroid belt?", back: "between Mars and Jupiter"),
+                CSVRow(front: "What happens in a solar eclipse?", back: "the Moon passes between the Sun and Earth"),
+                CSVRow(front: "Which moon is the largest?", back: "Ganymede, a moon of Jupiter"),
+                CSVRow(front: "What is the Sun mostly made of?", back: "hydrogen and helium"),
+                CSVRow(front: "What causes the tides?", back: "mostly the Moon's gravity"),
+            ]
+        ),
+        StarterDeck(
+            id: "words", title: "Exam words", category: .exams,
+            frontLanguage: "en-US", backLanguage: "en-US", isPro: false,
+            about: "Twenty words that reading and writing tests love, each with a meaning short enough to remember.",
+            cards: [
+                CSVRow(front: "ambiguous", back: "open to more than one meaning"),
+                CSVRow(front: "benevolent", back: "kind and wishing to do good"),
+                CSVRow(front: "candid", back: "honest and direct"),
+                CSVRow(front: "concise", back: "short and clear"),
+                CSVRow(front: "diligent", back: "careful and hardworking"),
+                CSVRow(front: "ephemeral", back: "lasting a very short time"),
+                CSVRow(front: "frugal", back: "careful with money"),
+                CSVRow(front: "gregarious", back: "fond of company"),
+                CSVRow(front: "impartial", back: "fair, not taking sides"),
+                CSVRow(front: "inevitable", back: "certain to happen"),
+                CSVRow(front: "lucid", back: "clear and easy to understand"),
+                CSVRow(front: "meticulous", back: "very careful about details"),
+                CSVRow(front: "novel (adjective)", back: "new and unusual"),
+                CSVRow(front: "obsolete", back: "no longer used, out of date"),
+                CSVRow(front: "pragmatic", back: "practical, guided by what works"),
+                CSVRow(front: "resilient", back: "able to recover quickly"),
+                CSVRow(front: "scrutinize", back: "to examine very closely"),
+                CSVRow(front: "tedious", back: "long, slow and dull"),
+                CSVRow(front: "ubiquitous", back: "found everywhere"),
+                CSVRow(front: "verbose", back: "using more words than needed"),
+            ]
+        ),
+        StarterDeck(
+            id: "math", title: "Math formulas", category: .exams,
+            frontLanguage: "en-US", backLanguage: "en-US", isPro: true,
+            about: "The formulas to know by heart before a geometry or algebra test.",
+            cards: [
+                CSVRow(front: "area of a circle", back: "A = πr²"),
+                CSVRow(front: "circumference of a circle", back: "C = 2πr"),
+                CSVRow(front: "area of a triangle", back: "A = ½ × base × height"),
+                CSVRow(front: "Pythagorean theorem", back: "a² + b² = c²"),
+                CSVRow(front: "quadratic formula", back: "x = (−b ± √(b² − 4ac)) / (2a)"),
+                CSVRow(front: "slope between two points", back: "m = (y₂ − y₁) / (x₂ − x₁)"),
+                CSVRow(front: "slope-intercept form of a line", back: "y = mx + b"),
+                CSVRow(front: "distance between two points", back: "d = √((x₂ − x₁)² + (y₂ − y₁)²)"),
+                CSVRow(front: "volume of a cylinder", back: "V = πr²h"),
+                CSVRow(front: "volume of a cone", back: "V = ⅓πr²h"),
+                CSVRow(front: "volume of a sphere", back: "V = ⁴⁄₃πr³"),
+                CSVRow(front: "surface area of a sphere", back: "S = 4πr²"),
+                CSVRow(front: "sine of an angle in a right triangle", back: "opposite ÷ hypotenuse"),
+                CSVRow(front: "cosine of an angle in a right triangle", back: "adjacent ÷ hypotenuse"),
+                CSVRow(front: "tangent of an angle in a right triangle", back: "opposite ÷ adjacent"),
+                CSVRow(front: "angles of a triangle add up to", back: "180°"),
+                CSVRow(front: "difference of squares", back: "a² − b² = (a + b)(a − b)"),
+                CSVRow(front: "total after n years of compound interest, added once a year", back: "A = P(1 + r)ⁿ"),
+                CSVRow(front: "logarithm of a product", back: "log(ab) = log a + log b"),
+                CSVRow(front: "average of a set of numbers", back: "their sum ÷ how many there are"),
             ]
         ),
     ]

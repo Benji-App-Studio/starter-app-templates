@@ -1,144 +1,125 @@
 import SwiftData
 import SwiftUI
 
+/// The bundled decks as boxes: one shelf for each subject, or the results of a search on shelves of two.
 struct LibraryView: View {
+    @Environment(\.tabBarRoom) private var tabBarRoom
+    @Environment(\.pageSize) private var page
     @Environment(Router.self) private var router
     @Query private var decks: [Deck]
     @State private var query = ""
-    @State private var category: LibraryCategory?
-    @State private var preview: StarterDeck?
-    @State private var toast: ToastMessage?
-    @State private var lastAdded: Deck?
-    /// Carousel tiles widen with large text so deck titles wrap between words, not inside them.
-    @ScaledMetric(relativeTo: .headline) private var tileWidth: CGFloat = 160
+    @FocusState private var isSearching: Bool
+    @Namespace private var zoom
 
     private var addedIDs: Set<String> { Set(decks.compactMap(\.libraryID)) }
 
+    private var needle: String { query.trimmingCharacters(in: .whitespaces) }
+
     private var results: [StarterDeck] {
-        let needle = query.trimmingCharacters(in: .whitespaces)
-        return StarterDecks.all.filter { deck in
-            (category == nil || deck.category == category)
-                && (needle.isEmpty || deck.title.localizedStandardContains(needle)
-                    || deck.cards.contains { $0.front.localizedStandardContains(needle) || $0.back.localizedStandardContains(needle) })
+        StarterDecks.all.filter { deck in
+            deck.title.localizedStandardContains(needle) || deck.category.rawValue.localizedStandardContains(needle)
+                || deck.cards.contains { $0.front.localizedStandardContains(needle) || $0.back.localizedStandardContains(needle) }
         }
     }
 
     var body: some View {
-        NavigationStack {
+        @Bindable var router = router
+        NavigationStack(path: $router.libraryPath) {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    Text("Ready-made decks, written by us. Add one and start studying.")
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.secondary)
-                        .padding(.horizontal, Theme.Spacing.gutter)
-
-                    chips
-
-                    if !query.isEmpty || category != nil {
-                        LazyVGrid(columns: [GridItem(.flexible(), spacing: Theme.Spacing.sm), GridItem(.flexible())],
-                                  spacing: Theme.Spacing.sm) {
-                            ForEach(results) { tile($0) }
-                        }
-                        .padding(.horizontal, Theme.Spacing.gutter)
-                        if results.isEmpty {
-                            ContentUnavailableView.search(text: query)
-                        }
+                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                        Text("Library")
+                            .font(Theme.Typeface.statement)
+                            .foregroundStyle(Theme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        searchField
+                    }
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    if needle.isEmpty {
+                        ForEach(LibraryCategory.allCases) { shelf($0) }
+                    } else if results.isEmpty {
+                        EmptyStateView(art: "art-help", title: "Nothing for “\(needle)”",
+                                       message: "Try a subject, a language or a word on a card.")
                     } else {
-                        ForEach(LibraryCategory.allCases) { section in
-                            carousel(section)
+                        ForEach(rows(results)) { row in
+                            boxes(row.decks, width: (page.width - Theme.Spacing.gutter * 2 - Theme.Spacing.lg) / 2, spacing: Theme.Spacing.lg)
                         }
                     }
                 }
-                .padding(.bottom, Theme.Spacing.xl)
+                .padding(.top, Theme.Spacing.xs)
+                .padding(.bottom, tabBarRoom)
             }
+            .scrollDismissesKeyboard(.immediately)
             .background(Theme.background)
-            .navigationTitle("\(AppConfig.name) library")
-            .searchable(text: $query, prompt: "Search decks and words")
-            .sheet(item: $preview) { deck in
-                LibraryDeckPreview(deck: deck, isAdded: addedIDs.contains(deck.id)) { added in
-                    lastAdded = added
-                    toast = ToastMessage(text: "Deck added", actionTitle: "Open deck")
-                }
+            .toolbarVisibility(.hidden, for: .navigationBar)
+            .navigationDestination(for: StarterDeck.self) { deck in
+                LibraryDeckPreview(deck: deck)
+                    .navigationTransition(.zoom(sourceID: deck.id, in: zoom))
             }
-            .toast($toast) {
-                if let lastAdded { router.open(lastAdded) }
-            }
-            .animation(Motion.step, value: category)
         }
     }
 
-    private var chips: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: Theme.Spacing.xs) {
-                chip("All", isSelected: category == nil) { category = nil }
-                ForEach(LibraryCategory.allCases) { item in
-                    chip(item.rawValue, isSelected: category == item) { category = item }
+    private var searchField: some View {
+        HStack(spacing: Theme.Spacing.xs) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(Theme.muted)
+                .accessibilityHidden(true)
+            TextField("Search decks and words", text: $query)
+                .focused($isSearching)
+                .submitLabel(.search)
+                .autocorrectionDisabled()
+            if !query.isEmpty {
+                Button {
+                    query = ""
+                } label: {
+                    Label("Clear search", systemImage: "xmark.circle.fill")
+                        .labelStyle(.iconOnly)
+                        .foregroundStyle(Theme.muted)
+                        .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                        .contentShape(.rect)
                 }
+                .padding(.trailing, -Theme.Spacing.sm)
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
         }
-        .scrollIndicators(.hidden)
-        .haptic(.selection, trigger: category)
+        .padding(.horizontal, Theme.Spacing.md)
+        .frame(minHeight: 48)
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+        .contentShape(.rect)
+        .onTapGesture { isSearching = true }
     }
 
-    private func chip(_ title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title)
-                .font(Theme.Typeface.callout.weight(.semibold))
-                .foregroundStyle(isSelected ? Theme.onAccent : Theme.ink)
-                .padding(.horizontal, Theme.Spacing.md)
-                .frame(minHeight: 40)
-                .background(isSelected ? Theme.accent : Theme.surface, in: .capsule)
-                .overlay { Capsule().strokeBorder(isSelected ? .clear : Theme.hairline) }
-                .frame(minHeight: Theme.Size.tap)
-        }
-        .buttonStyle(PressStyle())
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
-    private func carousel(_ section: LibraryCategory) -> some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            // "See all" moves under the title when both don't fit on one line at large text sizes.
-            ViewThatFits(in: .horizontal) {
-                HStack {
-                    sectionTitle(section)
-                    Spacer()
-                    seeAll(section)
-                }
-                VStack(alignment: .leading, spacing: 0) {
-                    sectionTitle(section)
-                    seeAll(section)
-                }
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
+    private func shelf(_ category: LibraryCategory) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            PageHeading(text: category.rawValue)
             ScrollView(.horizontal) {
-                HStack(spacing: Theme.Spacing.sm) {
-                    ForEach(StarterDecks.all.filter { $0.category == section }) { tile($0).frame(width: min(tileWidth, 260)) }
-                }
-                .padding(.horizontal, Theme.Spacing.gutter)
+                boxes(StarterDecks.all.filter { $0.category == category }, width: page.width * 0.36, spacing: Theme.Spacing.md)
+                    .frame(minWidth: page.width, alignment: .leading)
             }
             .scrollIndicators(.hidden)
+            .scrollClipDisabled()
         }
     }
 
-    private func sectionTitle(_ section: LibraryCategory) -> some View {
-        Text(section.rawValue).font(Theme.Typeface.title).foregroundStyle(Theme.ink)
-    }
-
-    private func seeAll(_ section: LibraryCategory) -> some View {
-        Button { category = section } label: {
-            Text("See all")
-                .font(Theme.Typeface.callout.weight(.semibold))
-                .foregroundStyle(Theme.accent)
-                .frame(minHeight: Theme.Size.tap)
-                .contentShape(.rect)
+    private func boxes(_ decks: [StarterDeck], width: CGFloat, spacing: CGFloat) -> some View {
+        Shelf(items: decks, boxWidth: width, spacing: spacing) { deck in
+            NavigationLink(value: deck) {
+                DeckBox(cover: deck.cover, title: deck.title, width: width)
+                    .matchedTransitionSource(id: deck.id, in: zoom)
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityLabel("\(deck.title), \(deck.cards.count) cards\(addedIDs.contains(deck.id) ? ", in your boxes" : "")")
+        } caption: { deck in
+            LibraryCaption(deck: deck, isAdded: addedIDs.contains(deck.id))
         }
     }
 
-    private func tile(_ deck: StarterDeck) -> some View {
-        Button { preview = deck } label: {
-            LibraryDeckTile(deck: deck, isAdded: addedIDs.contains(deck.id))
-        }
-        .buttonStyle(PressStyle())
+    private struct Row: Identifiable {
+        let decks: [StarterDeck]
+        var id: String { decks[0].id }
+    }
+
+    private func rows(_ decks: [StarterDeck]) -> [Row] {
+        stride(from: 0, to: decks.count, by: 2).map { Row(decks: Array(decks[$0..<min($0 + 2, decks.count)])) }
     }
 }

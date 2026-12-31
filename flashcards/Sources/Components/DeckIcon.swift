@@ -1,32 +1,17 @@
 import SwiftUI
 
-/// A deck's picture: the clay art for starter decks, the emoji for decks the person made.
+/// A deck's box front, small, for rows and menus.
 struct DeckIcon: View {
-    let emoji: String
-    let art: String?
+    let cover: DeckCover
     var size: CGFloat = Theme.Size.rowIcon
 
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: size * 0.28)
-                .fill(Theme.accentSoft)
-            if let art {
-                Image(art)
-                    .resizable()
-                    .scaledToFit()
-                    .padding(size * 0.1)
-            } else {
-                Text(emoji)
-                    .font(.system(size: size * 0.5))
-            }
-        }
-        .frame(width: size, height: size)
-        .accessibilityHidden(true)
-    }
-}
-
-extension DeckIcon {
-    init(deck: Deck, size: CGFloat = Theme.Size.rowIcon) {
-        self.init(emoji: deck.emoji, art: deck.artName, size: size)
+        Image(cover.art)
+            .resizable()
+            .scaledToFill()
+            .frame(width: size, height: size * 1.2)
+            .clipShape(.rect(cornerRadius: size * 0.16))
+            .overlay { RoundedRectangle(cornerRadius: size * 0.16).strokeBorder(.black.opacity(0.08)) }
+            .accessibilityHidden(true)
     }
 }

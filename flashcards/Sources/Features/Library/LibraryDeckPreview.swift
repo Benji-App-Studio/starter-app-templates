@@ -1,135 +1,74 @@
 import SwiftData
 import SwiftUI
 
-/// A starter deck before adding it: tap through the cards, read what it covers, add it.
+/// A library deck before it is added: look through its real cards on a table in the box's color.
 struct LibraryDeckPreview: View {
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.pageSize) private var page
     @Environment(\.modelContext) private var context
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
     @Environment(Speaker.self) private var speaker
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Query private var decks: [Deck]
     let deck: StarterDeck
-    let isAdded: Bool
-    let onAdded: (Deck) -> Void
-    @State private var index = 0
-    @State private var showsBack = false
 
-    private var card: CSVRow { deck.cards[index] }
-    private var locked: Bool { deck.isPro && !model.entitled }
+    private var added: Deck? { decks.first { $0.libraryID == deck.id && !$0.isArchived } }
+    private var locked: Bool { model.isLocked(deck) }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    HStack(spacing: Theme.Spacing.md) {
-                        DeckIcon(emoji: deck.emoji, art: deck.art, size: 72)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(deck.title).font(Theme.Typeface.title).foregroundStyle(Theme.ink)
-                            Text("\(deck.cards.count) cards · \(deck.category.rawValue)")
-                                .font(Theme.Typeface.caption)
-                                .foregroundStyle(Theme.secondary)
-                        }
-                    }
-
-                    VStack(spacing: Theme.Spacing.xs) {
-                        HStack {
-                            Text("Card \(index + 1)/\(deck.cards.count)")
-                                .font(Theme.Typeface.caption.weight(.semibold))
-                                .foregroundStyle(Theme.secondary)
-                                .contentTransition(.numericText())
-                            Spacer()
-                            Button {
-                                speaker.speak(showsBack ? card.back : card.front,
-                                              language: showsBack ? deck.backLanguage : deck.frontLanguage)
-                            } label: {
-                                Label("Listen", systemImage: "speaker.wave.2.fill")
-                                    .labelStyle(.iconOnly)
-                                    .foregroundStyle(Theme.accent)
-                                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
-                                    .contentShape(.rect)
-                            }
-                        }
-                        Button(action: advance) {
-                            ZStack {
-                            FlipCard(flipped: showsBack) {
-                                FlashcardFace(text: card.front, caption: "Front", minHeight: 220)
-                            } back: {
-                                FlashcardFace(text: card.back, caption: "Back", minHeight: 220)
-                            }
-                            .id(index)
-                            .transition(Motion.cardAdvance(reduceMotion: reduceMotion))
-                            }
-                        }
-                        .buttonStyle(PressStyle())
-                        .accessibilityHint("Shows the other side, then the next card")
-                        Text("Tap the card to flip it, then again for the next one.")
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.muted)
-                    }
-
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                        SectionLabel(text: "About")
-                        Text(deck.about).font(Theme.Typeface.body).foregroundStyle(Theme.ink)
-                    }
-
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                        SectionLabel(text: "Cards in deck")
-                        ForEach(deck.cards, id: \.self) { row in
-                            HStack {
-                                Text(row.front).font(Theme.Typeface.callout.weight(.semibold)).foregroundStyle(Theme.ink)
-                                Spacer()
-                                Text(row.back).font(Theme.Typeface.callout).foregroundStyle(Theme.secondary)
-                                    .multilineTextAlignment(.trailing)
-                            }
-                            .padding(.vertical, Theme.Spacing.xs)
-                            Divider()
-                        }
-                    }
+        let ink = deck.cover.onTable
+        ScrollView {
+            VStack(spacing: Theme.Spacing.lg) {
+                VStack(spacing: Theme.Spacing.xxs) {
+                    Text(deck.title)
+                        .font(Theme.Typeface.statement)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(deck.about)
+                        .font(Theme.Typeface.callout)
+                        .opacity(0.9)
                 }
-                .padding(Theme.Spacing.gutter)
-                .padding(.bottom, 80)
-            }
-            .background(Theme.background)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Close", systemImage: "xmark") { dismiss() }
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, Theme.Spacing.gutter)
+
+                BrowseStack(cards: deck.cards.map { CardContent(front: CardSide(text: $0.front), back: CardSide(text: $0.back)) }) { card, isBack in
+                    speaker.speak(isBack ? card.back.text : card.front.text, language: isBack ? deck.backLanguage : deck.frontLanguage)
                 }
+                .frame(width: min(300, page.width - 80), height: min(380, page.height * 0.46))
+
+                Text("\(deck.cards.count) cards. Tap one to turn it.")
+                    .font(Theme.Typeface.callout.weight(.semibold))
             }
-            .safeAreaInset(edge: .bottom) {
-                PrimaryButton(title: isAdded ? "Already in your decks" : (locked ? "Unlock with Premium" : "Add deck"),
-                              isEnabled: !isAdded, action: add)
-                    .padding(.horizontal, Theme.Spacing.gutter)
-                    .padding(.vertical, Theme.Spacing.sm)
-                    .background(Theme.background)
-            }
-            .animation(Motion.flip, value: index)
-            .haptic(.selection, trigger: showsBack)
+            .foregroundStyle(ink)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, Theme.Spacing.md)
         }
+        .defaultScrollAnchor(.center, for: .alignment)
+        .scrollBounceBehavior(.basedOnSize)
+        .background(deck.cover.table)
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            PrimaryButton(title: buttonTitle, look: .paper, action: act)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.xs)
+                .background(deck.cover.table)
+        }
+        .haptic(.success, trigger: added != nil) { _, new in new }
+        .onDisappear { speaker.stop() }
     }
 
-    private func advance() {
-        if showsBack {
-            var instant = Transaction()
-            instant.disablesAnimations = true
-            withTransaction(instant) { showsBack = false }
-            index = (index + 1) % deck.cards.count
-        } else {
-            showsBack = true
-        }
+    private var buttonTitle: String {
+        if added != nil { return "Open the box" }
+        return locked ? "Unlock with Premium" : "Add to my boxes"
+    }
+
+    private func act() {
+        if let added { return router.open(added) }
+        guard !locked else { return router.askForPro(.deck(deck), then: add) }
+        add()
     }
 
     private func add() {
-        if locked {
-            router.showsPaywall = true
-            return
-        }
-        guard model.entitled || context.liveDeckCount() < ProLimits.freeDecks else {
-            router.showsPaywall = true
-            return
-        }
-        let added = deck.install(in: context, sortIndex: context.nextDeckIndex())
-        dismiss()
-        onAdded(added)
+        deck.install(in: context, sortIndex: context.nextDeckIndex())
     }
 }

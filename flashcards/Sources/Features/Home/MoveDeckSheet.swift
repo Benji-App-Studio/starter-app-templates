@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// "Select location": Home or one of the folders.
+/// Where a deck goes: Home or one of the folders.
 struct MoveDeckSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \Folder.sortIndex) private var folders: [Folder]
@@ -15,9 +15,8 @@ struct MoveDeckSheet: View {
                     row(title: folder.name, emoji: folder.emoji, isSelected: deck.folder == folder) { deck.folder = folder }
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background(Theme.background)
-            .navigationTitle("Select location")
+            .listPage()
+            .navigationTitle("Move deck to")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }

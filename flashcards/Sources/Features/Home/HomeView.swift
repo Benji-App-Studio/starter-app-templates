@@ -1,8 +1,9 @@
 import SwiftData
 import SwiftUI
 
+/// Today's cards on top, then folders, then the decks as boxes on shelves.
 struct HomeView: View {
-    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.tabBarRoom) private var tabBarRoom
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
     @Environment(\.modelContext) private var context
@@ -10,208 +11,148 @@ struct HomeView: View {
     @Query(sort: \Folder.sortIndex) private var folders: [Folder]
     @Query private var reviews: [ReviewLog]
     @State private var sheet: HomeSheet?
-    @State private var editMode: EditMode = .inactive
     @State private var pendingArchive: Deck?
     @State private var pendingDelete: Deck?
     @State private var importing = false
     @State private var notice: Notice?
+    @Namespace private var zoom
 
     private var looseDecks: [Deck] { decks.filter { $0.folder == nil } }
-    private var streak: Int { Streak(dates: reviews.map(\.date)).current() }
     private var isEmpty: Bool { decks.isEmpty && folders.isEmpty }
 
     var body: some View {
         @Bindable var router = router
         NavigationStack(path: $router.homePath) {
-            List {
-                if isEmpty {
-                    Section {
-                        HomeBanner(art: "art-bulb", title: "Unsure where to start?",
-                                   message: "Add a ready-made deck from the library, or make your own cards.",
-                                   actionTitle: "Browse library") { router.tab = .library }
-                    }
-                } else if !model.foldersTipDismissed {
-                    Section {
-                        HomeBanner(art: "art-stack", title: "Use folders to keep decks tidy",
-                                   message: "Group decks by subject or by exam.",
-                                   actionTitle: "Learn more", action: { sheet = .tour },
-                                   onDismiss: { model.foldersTipDismissed = true })
-                    }
-                }
-
-                if !folders.isEmpty {
-                    Section {
-                        ForEach(folders) { folder in
-                            NavigationLink(value: HomeRoute.folder(folder)) { FolderRow(folder: folder) }
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                    header
+                    top.padding(.horizontal, Theme.Spacing.gutter)
+                    if !folders.isEmpty { folderList }
+                    if !isEmpty {
+                        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                            PageHeading(text: "Your boxes")
+                            DeckShelves(decks: looseDecks, zoom: zoom, menu: menu) { newDeck(in: nil) }
                         }
-                        .onMove(perform: moveFolders)
-                    } header: {
-                        SectionLabel(text: "Folders")
                     }
                 }
-
-                if !looseDecks.isEmpty {
-                    Section {
-                        ForEach(looseDecks) { deck in
-                            NavigationLink(value: HomeRoute.deck(deck)) { DeckRow(deck: deck) }
-                                .deckRowActions(deck,
-                                                onAddCards: { sheet = .addCards(deck) },
-                                                onMove: { sheet = .move(deck) },
-                                                onRename: { sheet = .rename(deck) },
-                                                onArchive: { pendingArchive = deck },
-                                                onDelete: { pendingDelete = deck })
-                        }
-                        .onMove(perform: moveDecks)
-                    } header: {
-                        SectionLabel(text: "Decks")
-                    }
-                }
-
-                if !isEmpty {
-                    Section {
-                        createPrompt(font: Theme.Typeface.callout.weight(.medium))
-                            .frame(minHeight: 64)
-                    }
-                    .listRowBackground(Color.clear)
-                } else if typeSize.isAccessibilitySize {
-                    // At large text sizes the banner reaches the middle of the screen, so the prompt follows it in the list.
-                    Section {
-                        createPrompt(font: Theme.Typeface.title)
-                            .padding(.vertical, Theme.Spacing.md)
-                    }
-                    .listRowBackground(Color.clear)
-                }
-
-                Color.clear.frame(height: 72).listRowBackground(Color.clear)
+                .padding(.bottom, tabBarRoom)
             }
-            .overlay {
-                // An empty home puts the one thing to do in the middle of the screen.
-                if isEmpty && !typeSize.isAccessibilitySize {
-                    createPrompt(font: Theme.Typeface.title)
-                        .padding(.horizontal, Theme.Spacing.section)
-                }
-            }
-            .listStyle(.insetGrouped)
-            .scrollContentBackground(.hidden)
             .background(Theme.background)
-            .navigationTitle("Home")
-            .navigationBarTitleDisplayMode(.inline)
-            .environment(\.editMode, $editMode)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    StreakButton(streak: streak) { router.homePath.append(.activity) }
-                }
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button("Archive", systemImage: "archivebox") { router.homePath.append(.archive) }
-                    Button(editMode.isEditing ? "Done" : "Reorder", systemImage: editMode.isEditing ? "checkmark" : "pencil") {
-                        withAnimation(Motion.step) { editMode = editMode.isEditing ? .inactive : .active }
-                    }
-                    .disabled(isEmpty)
-                }
-            }
-            .overlay(alignment: .bottomTrailing) {
-                Button { sheet = .create(nil) } label: {
-                    Label("Create", systemImage: "plus")
-                        .labelStyle(.iconOnly)
-                        .font(.title2.weight(.medium))
-                        .foregroundStyle(Theme.onAccent)
-                        .frame(width: 56, height: 56)
-                        .background(Theme.accent, in: .circle)
-                        .overlay { Circle().strokeBorder(.white.opacity(0.25), lineWidth: 1) }
-                        .contentShape(.rect)
-                }
-                    .shadow(color: Theme.accent.opacity(0.3), radius: 10, y: 5)
-                    .buttonStyle(PressStyle())
-                    .padding(Theme.Spacing.gutter)
-            }
+            .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: HomeRoute.self) { route in
                 switch route {
-                case .deck(let deck): DeckDetailView(deck: deck)
-                case .folder(let folder): FolderView(folder: folder)
+                case .deck(let deck):
+                    DeckDetailView(deck: deck).navigationTransition(.zoom(sourceID: deck.id, in: zoom))
+                case .folder(let folder): FolderView(folder: folder, zoom: zoom)
                 case .archive: ArchiveView()
                 case .activity: ActivityView()
                 }
             }
             .sheet(item: $sheet) { sheet in
                 switch sheet {
-                case .create(let folder):
-                    CreateMenuSheet(showsFolder: folder == nil,
-                                    onNewDeck: { newDeck(in: folder) },
-                                    onNewFolder: newFolder,
-                                    onImport: { importing = true })
+                case .create:
+                    CreateMenuSheet(onNewDeck: { newDeck(in: nil) }, onNewFolder: newFolder, onImport: startImport)
                 case .newDeck(let folder):
                     DeckFormSheet(deck: nil, folder: folder) { router.homePath.append(.deck($0)) }
                 case .newFolder: FolderFormSheet(folder: nil)
-                case .rename(let deck): DeckFormSheet(deck: deck)
+                case .arrange: ArrangeSheet()
+                case .edit(let deck): DeckFormSheet(deck: deck)
                 case .move(let deck): MoveDeckSheet(deck: deck)
                 case .addCards(let deck): AddCardsView(deck: deck)
-                case .tour: FolderTourView()
                 }
             }
             .deckConfirmations(archive: $pendingArchive, delete: $pendingDelete)
-            .fileImporter(isPresented: $importing, allowedContentTypes: [.commaSeparatedText, .tabSeparatedText, .plainText]) { result in
-                importFile(result)
-            }
+            .fileImporter(isPresented: $importing, allowedContentTypes: [.commaSeparatedText, .tabSeparatedText, .plainText],
+                          onCompletion: importFile)
             .noticeAlert($notice)
-            .haptic(.impact(weight: .light), trigger: editMode.isEditing)
         }
     }
 
-    /// "Create new deck, or add one from the Library", with the key words in ink and the rest quieter.
-    private func createPrompt(font: Font) -> some View {
-        Button {
-            sheet = .create(nil)
-        } label: {
-            VStack(spacing: 2) {
-                Text("\(Text("\(Image(systemName: "plus.circle")) Create new").foregroundStyle(Theme.ink)) \(Text("deck").foregroundStyle(Theme.muted))")
-                Text("\(Text("or add one from the").foregroundStyle(Theme.muted)) \(Text("\(Image(systemName: "books.vertical")) Library").foregroundStyle(Theme.ink))")
+    private var header: some View {
+        HStack(spacing: Theme.Spacing.xs) {
+            StreakButton(streak: Streak(dates: reviews.map(\.date)).current()) { router.homePath.append(.activity) }
+            Spacer()
+            Menu {
+                Button("Change the order", systemImage: "arrow.up.arrow.down") { sheet = .arrange }
+                    .disabled(isEmpty)
+                Button("Archive", systemImage: "archivebox") { router.homePath.append(.archive) }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: Theme.Size.tap, height: Theme.Size.tap)
+                    .background(Theme.surface, in: .circle)
+                    .contentShape(.circle)
             }
-            .font(font)
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity)
-            .contentShape(.rect)
+            .accessibilityLabel("Home options")
+            IconButton(title: "Create", symbol: "plus") { sheet = .create }
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Create new deck, or add one from the Library")
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.xs)
+        .padding(.bottom, -Theme.Spacing.xs)
+    }
+
+    @ViewBuilder private var top: some View {
+        if decks.isEmpty {
+            WelcomeCard(onBrowse: { router.tab = .library }, onCreate: { newDeck(in: nil) })
+        } else {
+            let plan = TodayPlan(decks: decks, studied: studiedToday, goal: model.dailyGoal)
+            TodayCard(plan: plan, hasMore: plan.cards.isEmpty && decks.contains { !$0.cardsForToday().isEmpty }) {
+                let cards = plan.cards.isEmpty ? TodayPlan.cards(from: decks, newLimit: ProLimits.extraCards) : plan.cards
+                router.study = StudyLaunch(cards: cards, scope: .today)
+            }
+        }
+    }
+
+    private var folderList: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            PageHeading(text: "Folders")
+            VStack(spacing: Theme.Spacing.xs) {
+                ForEach(folders) { folder in
+                    NavigationLink(value: HomeRoute.folder(folder)) { FolderPanel(folder: folder) }
+                        .buttonStyle(PressStyle())
+                }
+            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+        }
+    }
+
+    private var studiedToday: Int {
+        Set(reviews.filter { Calendar.current.isDateInToday($0.date) }.map(\.cardID)).count
+    }
+
+    private var menu: DeckMenuActions {
+        DeckMenuActions(onAddCards: { sheet = .addCards($0) }, onEdit: { sheet = .edit($0) }, onMove: { sheet = .move($0) },
+                        onArchive: { pendingArchive = $0 }, onDelete: { pendingDelete = $0 })
     }
 
     private func newDeck(in folder: Folder?) {
-        guard model.entitled || context.liveDeckCount() < ProLimits.freeDecks else {
-            router.showsPaywall = true
-            return
+        guard model.entitled || context.ownDeckCount() < ProLimits.freeDecks else {
+            return router.askForPro(.decks) { sheet = .newDeck(folder) }
         }
         sheet = .newDeck(folder)
     }
 
     private func newFolder() {
         guard model.entitled || context.folderCount() < ProLimits.freeFolders else {
-            router.showsPaywall = true
-            return
+            return router.askForPro(.folders) { sheet = .newFolder }
         }
         sheet = .newFolder
     }
 
-    private func moveDecks(from source: IndexSet, to destination: Int) {
-        var ordered = looseDecks
-        ordered.move(fromOffsets: source, toOffset: destination)
-        for (index, deck) in ordered.enumerated() { deck.sortIndex = index }
-    }
-
-    private func moveFolders(from source: IndexSet, to destination: Int) {
-        var ordered = folders
-        ordered.move(fromOffsets: source, toOffset: destination)
-        for (index, folder) in ordered.enumerated() { folder.sortIndex = index }
+    private func startImport() {
+        guard model.entitled || context.ownDeckCount() < ProLimits.freeDecks else {
+            return router.askForPro(.decks) { importing = true }
+        }
+        importing = true
     }
 
     private func importFile(_ result: Result<URL, any Error>) {
-        guard model.entitled || context.liveDeckCount() < ProLimits.freeDecks else {
-            router.showsPaywall = true
-            return
-        }
         do {
             let url = try result.get()
             let rows = try CardImporter.rows(from: url)
-            let deck = Deck(name: url.deletingPathExtension().lastPathComponent, emoji: "📥", sortIndex: context.nextDeckIndex())
+            let deck = Deck(name: url.deletingPathExtension().lastPathComponent, coverID: DeckCover.standard.id,
+                            sortIndex: context.nextDeckIndex())
             context.insert(deck)
             CardImporter.add(rows, to: deck)
             router.homePath.append(.deck(deck))

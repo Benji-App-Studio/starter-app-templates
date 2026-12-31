@@ -7,35 +7,36 @@ iOS 26, Swift 6, SwiftData), with its own look and art.
 
 ## Features
 
-- **Onboarding, 19 steps** (16 when the goal isn't languages): splash, welcome, goal, languages, level,
-  focus, "here to help", make your first card from a word, pick starter decks (really added), a pace
-  calculator, three memory-habit questions, a repetition curve taken from the scheduler itself, the
-  forgetting curve (Ebbinghaus, 1885), privacy, a notification warm-up before the real prompt, and a
-  personalizing loader
-- **Soft paywall** after onboarding: close, Restore, Monthly, Annual with a 3-day trial (preselected) and
-  Lifetime; the same paywall opens as a sheet from every Pro lock
-- **Home**: streak flame, folders and decks with reorder, swipe to add cards, export, archive or delete,
-  move between folders, an archive, a folder tour, a create menu (new deck, new folder, import CSV)
-- **Deck**: cards for today with Not studied / Learning / Mastered, four algorithm presets (Fast review,
-  General, Language, Medical), search, sort, filter, per-card edit, move, freeze and delete, add cards with
-  an optional reverse card and a flipping preview
-- **Study**: tap to reveal, type-the-answer mode, undo, on-device speech, edit/move/freeze from the
-  session, the next gap shown under each answer, a completion screen and a daily streak celebration with a
-  shareable image
-- **Library**: nine starter decks (Spanish, French, German, Italian, Portuguese, Japanese hiragana, World
-  capitals, Periodic table, Human body; 180 cards), search across cards, categories, tap-through preview
-  with speech
-- **Activity**: day streak, longest streak, month calendar, daily goal ring
+- **Onboarding, 13 pages** (11 when the goal isn't a language), built as a stack of cards: goal, language,
+  level, cards a day, a first card written right on the paper (own picture if they like), starter boxes that
+  are really added, three habit cards that change real settings, the gaps between reviews taken from the
+  scheduler itself, the forgetting curve (Ebbinghaus, 1885), privacy, the reminder with the real prompt, and
+  a packing page
+- **Soft paywall** after onboarding: close, Restore, Monthly, Yearly with a 3-day trial (preselected) and
+  Lifetime, always in sight. The same paywall opens as a sheet from every lock, with a headline and an order
+  of benefits that fit the reason
+- **Home**: today's cards in a fan with the daily goal, decks as printed boxes on shelves with the ready
+  cards standing out of them, folders, change the order, an archive, a create menu (deck, folder, CSV)
+- **Deck**: four learning algorithms (Fast review, General, Language, Medical), search, sort, filter, a
+  picture on either side of a card, an optional reverse card, move, freeze, start again and delete
+- **Study**: turn the card, then tap or swipe Not quite / Got it with the real next gap on each button;
+  type short answers, undo, on-device speech, edit, move and freeze on the way; a finish page with the day
+  the cards come back and a tear-off calendar for the streak, with a picture to share
+- **Library**: fifteen starter decks of 20 cards (six languages, World capitals, US state capitals, Flags,
+  Periodic table, Human body, Inside the cell, Space, Math formulas, Exam words), search across cards, and a
+  look through every deck before it is added
+- **Activity**: day streak, daily goal, what comes back in the next seven days, month calendar
 - **Deck settings**: algorithm, shuffle, speech languages and autoplay, card styles, fonts, text size and
-  alignment with a live preview, import/export CSV, rename, move, duplicate (with or without progress),
-  reset progress, archive, delete
-- **Settings**: Premium card, appearance, haptics, daily reminder and time, daily goal, offline help center,
-  privacy, terms, feedback mail, rate, restore, manage subscription, version, delete all data; Load sample
-  data and Reset in debug builds
+  alignment with a live preview, import/export CSV, rename, cover, move, duplicate (with or without
+  progress), reset progress, archive, delete
+- **Settings**: Premium card, appearance, haptics, reminders that name the number of cards and stay quiet on
+  days with none, daily goal, offline help center, privacy, terms, feedback mail, rate, restore, manage
+  subscription, version, delete all data; Load sample data and Reset in debug builds
 
 ### Free and Pro
 
-Free: up to 5 decks and 2 folders, the four free starter decks, the Fast and General presets, the Classic
+Free: up to 5 decks and 2 folders, six starter decks and the language
+chosen in the onboarding, the Fast and General presets, the Classic
 card style. Pro: unlimited decks and folders, every starter deck, Language and Medical presets, all card
 styles and fonts, speech autoplay. Limits live in `Sources/Config/ProLimits.swift`.
 
@@ -55,26 +56,29 @@ styles and fonts, speech autoplay. Limits live in `Sources/Config/ProLimits.swif
 
 ```
 Sources/
-  RecalloApp.swift, RootView.swift, MainView.swift   entry, onboarding → paywall → tabs
+  RecalloApp.swift, RootView.swift   entry; onboarding → paywall → app behind dealt cards
   Config/        AppConfig, OnboardingConfig, PaywallConfig, ProLimits
-  State/         AppModel (preferences, routing), Router (tab, Home path, Pro sheet)
+  State/         AppModel (preferences, routing), Router (tab, Home path, study, paywall requests)
   Scheduling/    SM-2: Algorithm presets, SchedulerParams, Scheduler (pure, date injected)
-  Data/          SwiftData models: Deck, Folder, Card, ReviewLog; Streak; SampleData
+  Data/          SwiftData models: Deck, Folder, Card, ReviewLog; CardContent, DeckCover, TodayPlan,
+                 Forecast, Streak, SampleData
   Library/       bundled starter decks
-  Services/      Speaker (AVSpeechSynthesizer), Reminders, CSV import/export
-  Components/    flashcard faces, flip card, toasts, deck icons, status bar
-  Features/      Onboarding, Paywall, Home, Deck, Study, Activity, Library, Settings
+  Services/      Speaker (AVSpeechSynthesizer), Reminders, CardPicture, CSV import/export
+  Components/    DeckBox and Shelf, card faces, flip card, the dealt-cards cover, toasts, status bar
+  Features/      Main (tabs), Onboarding, Paywall, Home, Deck, Study, Activity, Library, Settings
   Purchases/     PurchaseService protocol, mock, RevenueCat, PurchaseStore
   Theme/         colors, spacing, type, motion tokens, haptics
 scripts/check.sh            type-check every Swift file, no simulator
-scripts/test-scheduler.sh   build and run the SM-2 checks on the Mac
+scripts/test-scheduler.sh   build and run the SM-2 and CSV checks on the Mac
 ```
 
 ## Checks and notes
 
-- `scripts/check.sh` type-checks the app with 0 warnings; `scripts/test-scheduler.sh` runs 17 scheduler
-  checks against fixed dates (intervals, lapses, ease floor, caps, labels).
-- Clay-style art made for this template: icon, mark, welcome, help, rainbow, suitcase, nine UI objects
-  and nine deck covers.
-- Motion uses one curve family with no bounce (`Theme/Motion.swift`); flips and slides crossfade under
-  Reduce Motion. Haptics follow the in-app Haptic feedback switch.
+- `scripts/check.sh` type-checks the app with 0 warnings; `scripts/test-scheduler.sh` runs 35 checks:
+  intervals, lapses, ease floor, caps and labels against fixed dates, and the CSV reader against awkward
+  files.
+- Clay-style art made for this template: icon, box, archive, bell, flame, help, lock, stack, rainbow and the
+  printed deck covers.
+- Motion is a deck of cards (`Theme/Motion.swift`): dealt, lifted, turned and squared up, with no bounce.
+  Under Reduce Motion every movement is a short fade. Haptics follow the in-app Haptic feedback switch.
+- All pages scroll when they must: they hold at the largest text size and on a 4.7-inch phone.

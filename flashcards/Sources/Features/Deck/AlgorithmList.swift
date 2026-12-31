@@ -14,7 +14,7 @@ struct AlgorithmList: View {
                 let locked = algorithm.isPro && !model.entitled
                 Button {
                     if locked {
-                        router.showsPaywall = true
+                        router.askForPro(.algorithm, fromSheet: true) { deck.algorithm = algorithm }
                     } else {
                         deck.algorithm = algorithm
                         onPick()

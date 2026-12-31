@@ -1,50 +1,42 @@
 import SwiftUI
 
-/// Shared layout for an onboarding step that is not a question: the title on top, the visual in the
-/// open space below it, then the step's content and a footer pinned at the bottom.
-struct OnboardingPage<Visual: View, Content: View, Footer: View>: View {
+/// One card of the onboarding stack: a title and the page's content, in the middle while they fit and
+/// scrolling when they do not.
+struct OnboardingPage<Content: View>: View {
     let title: String
     var message: String?
-    @ViewBuilder var visual: Visual
     @ViewBuilder var content: Content
-    @ViewBuilder var footer: Footer
 
     var body: some View {
-        VStack(spacing: 0) {
-            ScrollView {
-                VStack(spacing: Theme.Spacing.lg) {
-                    VStack(spacing: Theme.Spacing.xs) {
-                        Text(title)
-                            .font(Theme.Typeface.display)
-                            .foregroundStyle(Theme.ink)
-                        if let message {
-                            Text(message)
-                                .font(Theme.Typeface.callout)
-                                .foregroundStyle(Theme.secondary)
-                        }
+        ScrollView {
+            VStack(spacing: Theme.Spacing.xl) {
+                VStack(spacing: Theme.Spacing.xs) {
+                    Text(title)
+                        .font(Theme.Typeface.display)
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    if let message {
+                        Text(message)
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.secondary)
                     }
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, Theme.Spacing.xs)
-                    visual
-                        .frame(maxWidth: .infinity)
-                    content
                 }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.lg)
-                .padding(.bottom, Theme.Spacing.md)
-                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                // Cards that fall into a box pass behind the words.
+                .zIndex(1)
+                content
             }
-            .scrollBounceBehavior(.basedOnSize)
-            footer
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.md)
+            .padding(.horizontal, Theme.Spacing.lg)
+            .padding(.vertical, Theme.Spacing.xl)
+            .frame(maxWidth: .infinity)
         }
-    }
-}
-
-extension OnboardingPage where Footer == EmptyView {
-    init(title: String, message: String? = nil, @ViewBuilder visual: () -> Visual, @ViewBuilder content: () -> Content) {
-        self.init(title: title, message: message, visual: visual, content: content, footer: { EmptyView() })
+        .defaultScrollAnchor(.center, for: .alignment)
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
+        .background(Theme.surface)
+        .clipShape(.rect(cornerRadius: Theme.Radius.tray))
+        .overlay { RoundedRectangle(cornerRadius: Theme.Radius.tray).strokeBorder(Theme.hairline) }
     }
 }

@@ -1,59 +1,38 @@
 import SwiftUI
 
 struct ScienceStep: View {
-    @ScaledMetric(relativeTo: .caption) private var swatchLift: CGFloat = 4
-    let next: () -> Void
+    @State private var progress = 0.0
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.md) {
-            CenteredScroll(spacing: Theme.Spacing.md) {
-                Spacer(minLength: 0)
-                Text("Spaced repetition goes back to research from")
-                    .font(Theme.Typeface.display)
-                    .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.center)
-                Text("1885")
-                    .font(.system(size: 72, weight: .heavy, design: .rounded))
-                    .foregroundStyle(Theme.accent)
-                Text("\(Text("when Hermann Ebbinghaus measured ").foregroundStyle(Theme.ink))\(Text("how fast we forget").foregroundStyle(Theme.accent)), and how review stops it.")
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.center)
-                ForgettingCurve()
-                    .frame(height: 120)
-                    .padding(.top, Theme.Spacing.xs)
-                // Side by side when both fit on one line, stacked at large text sizes.
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: Theme.Spacing.md) { legendItems }
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) { legendItems }
+        OnboardingPage(title: "Known since 1885",
+                       message: "That year Hermann Ebbinghaus measured how fast we forget, and how reviews stop it.") {
+            VStack(spacing: Theme.Spacing.lg) {
+                ForgettingCurve(progress: progress)
+                    .frame(height: 170)
+                    .padding(.horizontal, Theme.Spacing.xs)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    legend(Theme.accent, "With reviews at the right time")
+                    legend(Theme.muted, "Without reviews")
                 }
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(Theme.secondary)
-                Rectangle().fill(Theme.hairline).frame(height: 1).padding(.horizontal, Theme.Spacing.xl)
-                Text("\"Memory: A Contribution to Experimental Psychology\" (1885)")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Text("“Memory: A Contribution to Experimental Psychology”, 1885. The chart shows the idea, not his numbers.")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.secondary)
-                    .multilineTextAlignment(.center)
-                Spacer(minLength: 0)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            PrimaryButton(title: "Continue", action: next)
-                .padding(.horizontal, Theme.Spacing.gutter)
         }
-        .padding(.bottom, Theme.Spacing.md)
-    }
-
-    @ViewBuilder private var legendItems: some View {
-        legend(Theme.muted, "Without review")
-        legend(Theme.accent, "With spaced reviews")
+        .task {
+            try? await Task.sleep(for: Motion.beforeMoment)
+            withAnimation(Motion.draw) { progress = 1 }
+        }
     }
 
     private func legend(_ color: Color, _ text: String) -> some View {
-        let lift = swatchLift
-        return HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
-            Capsule().fill(color).frame(width: 14, height: 4)
-                // Sits at the middle of the first line, also when the label wraps.
-                .alignmentGuide(.firstTextBaseline) { $0.height / 2 + lift }
+        HStack(spacing: Theme.Spacing.xs) {
+            Capsule().fill(color).frame(width: 18, height: 4)
             Text(text)
         }
+        .font(Theme.Typeface.callout)
+        .foregroundStyle(Theme.ink)
     }
 }

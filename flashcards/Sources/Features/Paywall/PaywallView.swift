@@ -5,13 +5,14 @@ import SwiftUI
 /// paywall is shown instead.
 struct PaywallView: View {
     @Environment(PurchaseStore.self) private var store
+    var reason: ProRequest.Reason = .overview
     let onClose: () -> Void
 
     var body: some View {
         if store.showsDashboardPaywall {
             DashboardPaywall(onClose: onClose)
         } else {
-            CustomPaywall(onClose: onClose)
+            CustomPaywall(reason: reason, onClose: onClose)
         }
     }
 }

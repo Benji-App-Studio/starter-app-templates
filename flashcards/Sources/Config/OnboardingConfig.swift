@@ -1,12 +1,22 @@
 import SwiftUI
 
-/// Copy and choices for onboarding. Answers are stored in `AppModel.answers` under these ids.
+/// Copy and choices for onboarding. Answers are stored in `AppModel.answers` under these ids, and each
+/// one changes something in the app.
 enum OnboardingConfig {
+    static let goalID = "goal"
+    static let languageID = "language"
+    static let levelID = "level"
+    static let languageGoal = "languages"
+    static let knowsSomeLevel = "some"
+
     static let goals: [OnboardingOption] = [
-        OnboardingOption(id: "languages", label: "Learn languages", symbol: "translate", tint: Theme.accent),
-        OnboardingOption(id: "exam", label: "Prepare for an exam", symbol: "list.clipboard", tint: Theme.warning),
-        OnboardingOption(id: "other", label: "Something else", symbol: "atom", tint: Theme.success),
+        OnboardingOption(id: languageGoal, label: "Words of a new language", symbol: "character.bubble.fill", tint: Theme.accent),
+        OnboardingOption(id: "exam", label: "Things for an exam", symbol: "graduationcap.fill", tint: Theme.warning),
+        OnboardingOption(id: "other", label: "Something else", symbol: "globe.europe.africa.fill", tint: Theme.success),
     ]
+
+    /// The box that is picked for a goal without a language.
+    static let suggestedDecks = ["exam": "words", "other": "flags"]
 
     static let languages: [OnboardingOption] = [
         OnboardingOption(id: "spanish", label: "Spanish", emoji: "🇪🇸"),
@@ -17,26 +27,23 @@ enum OnboardingConfig {
         OnboardingOption(id: "portuguese", label: "Portuguese", emoji: "🇵🇹"),
     ]
 
+    /// The level decides which side of the language cards comes first.
     static let levels: [OnboardingOption] = [
-        OnboardingOption(id: "beginner", label: "Beginner", symbol: "cellularbars", level: 0.3),
-        OnboardingOption(id: "intermediate", label: "Intermediate", symbol: "cellularbars", level: 0.6),
-        OnboardingOption(id: "fluent", label: "Fluent", symbol: "cellularbars", level: 1),
+        OnboardingOption(id: "new", label: "I am starting out", detail: "You see the new word and remember the English", symbol: "leaf.fill", tint: Theme.success),
+        OnboardingOption(id: knowsSomeLevel, label: "I know some already", detail: "You see the English and remember the word", symbol: "tree.fill", tint: Theme.success),
     ]
 
-    static let focus: [OnboardingOption] = [
-        OnboardingOption(id: "words", label: "New words", symbol: "character.textbox"),
-        OnboardingOption(id: "grammar", label: "Grammar", symbol: "text.word.spacing", tint: Theme.danger),
-        OnboardingOption(id: "both", label: "Both", symbol: "graduationcap.fill"),
-    ]
-
-    static let habitAnswers: [OnboardingOption] = [
-        OnboardingOption(id: "yes", label: "Yes, that's me", symbol: "heart", tint: Theme.accent),
-        OnboardingOption(id: "no", label: "No, not so much", symbol: "xmark", tint: Theme.accent),
-    ]
+    static let hearsWords = "hears"
+    static let likesSurprise = "surprise"
+    static let typesAnswers = "types"
 
     static let habits: [HabitQuestion] = [
-        HabitQuestion(id: "habit.forget", text: "Do you forget things you learned only a week ago?"),
-        HabitQuestion(id: "habit.cram", text: "Is it hard to keep all your notes and words in one place?"),
-        HabitQuestion(id: "habit.time", text: "Would you like to recall new words faster when you need them?"),
+        HabitQuestion(id: hearsWords, text: "I remember a word better when I hear it", effect: "The speaker reads both sides", symbol: "ear.fill", cover: "chat"),
+        HabitQuestion(id: likesSurprise, text: "I like it when I can't guess what comes next", effect: "Your cards are shuffled", symbol: "shuffle", cover: "art"),
+        HabitQuestion(id: typesAnswers, text: "I want to write the answers, not just think them", effect: "Study opens with the keyboard", symbol: "keyboard.fill", cover: "code"),
     ]
+
+    static let exampleWord = "Rainbow"
+    static let exampleMeaning = "An arc of colors in the sky after rain"
+    static let firstDeckName = "My first deck"
 }
