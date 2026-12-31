@@ -15,7 +15,7 @@ extension Catalog {
                        classIDs: ["hip-opener-basics", "daily-stretch", "hip-flexor-release", "deep-hips", "hip-opener-basics",
                                   "lower-back-unwind", "deep-hips", "hip-flexor-release", "middle-split-path", "hip-opener-basics",
                                   "deep-hips", "hip-flexor-release", "full-body-deep", "deep-hips"]),
-        StretchProgram(id: "back-relief", title: "Back Relief", subtitle: "14 days · back pain",
+        StretchProgram(id: "back-relief", title: "Back Relief", subtitle: "14 days · stiff backs",
                        summary: "Gentle classes for a stiff or achy back, building toward more movement.",
                        art: "noa-child-pose", focus: .back,
                        classIDs: ["gentle-back", "lower-back-unwind", "spine-mobility", "gentle-back", "posture-reset",

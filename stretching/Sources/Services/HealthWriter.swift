@@ -41,7 +41,7 @@ final class HealthWriter {
         )
         do {
             try await builder.beginCollection(at: start)
-            try await builder.addSamples([energy])
+            if calories > 0 { try await builder.addSamples([energy]) }
             try await builder.endCollection(at: end)
             return try await builder.finishWorkout() != nil
         } catch {

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One achievement: a symbol in a circle, its name, and the date or what it takes. Locked ones are
+/// One achievement: a symbol on a small woven patch, its name, and the date or what it takes. Locked ones are
 /// muted, with the requirement as the caption.
 struct AchievementBadge: View {
     let kind: AchievementKind
@@ -9,11 +9,13 @@ struct AchievementBadge: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xs) {
-            Image(systemName: isEarned ? kind.symbol : "lock.fill")
+            Image(systemName: kind.symbol)
                 .font(.title2)
-                .foregroundStyle(isEarned ? Theme.onAccent : Theme.muted)
-                .frame(width: 56, height: 56)
-                .background(isEarned ? Theme.accent : Theme.well, in: .circle)
+                .foregroundStyle(isEarned ? .white : Theme.muted)
+                .frame(width: 64, height: 56)
+                .background {
+                    WovenMat(stripes: [MatStripe(color: isEarned ? kind.thread : Theme.well, weight: 1)])
+                }
             Text(kind.title)
                 .font(Theme.Typeface.caption.weight(.semibold))
                 .foregroundStyle(isEarned ? Theme.ink : Theme.secondary)

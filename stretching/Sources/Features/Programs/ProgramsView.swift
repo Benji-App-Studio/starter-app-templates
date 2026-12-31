@@ -1,27 +1,18 @@
-import SwiftData
 import SwiftUI
+import SwiftData
 
-/// The challenge at the top, then every program with your progress in it.
+/// Every program as a mat: yours first, then the challenge, then the others.
 struct ProgramsView: View {
     @Environment(AppModel.self) private var model
     @Query private var sessions: [ClassSession]
 
-    private var stats: StretchStats { StretchStats(sessions: sessions) }
-
     var body: some View {
+        let stats = StretchStats(sessions: sessions)
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                if let challenge = Catalog.challenge {
-                    ChallengeCard(program: challenge, done: stats.completedDays(of: challenge.id).count)
-                }
-                SectionHeader(title: "Health programs")
-                ForEach(Catalog.programs.filter { !$0.isChallenge }) { program in
-                    NavigationLink(value: program) {
-                        ProgramCard(program: program, done: stats.completedDays(of: program.id).count,
-                                    isActive: model.activeProgramID == program.id,
-                                    isLocked: !model.isUnlocked(program))
-                    }
-                    .buttonStyle(PressStyle())
+            LazyVStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                ForEach(ordered) { program in
+                    ProgramCard(program: program, completed: stats.completedDays(of: program.id), label: label(for: program),
+                                source: "programs")
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
@@ -29,5 +20,16 @@ struct ProgramsView: View {
         }
         .navigationTitle("Programs")
         .toolbarTitleDisplayMode(.inlineLarge)
+    }
+
+    private var ordered: [StretchProgram] {
+        let mine = Catalog.programs.filter { $0.id == model.activeProgramID }
+        let others = Catalog.programs.filter { $0.id != model.activeProgramID }
+        return mine + others.filter(\.isChallenge) + others.filter { !$0.isChallenge }
+    }
+
+    private func label(for program: StretchProgram) -> String? {
+        if program.id == model.activeProgramID { return "My program" }
+        return program.isChallenge ? "Challenge" : nil
     }
 }

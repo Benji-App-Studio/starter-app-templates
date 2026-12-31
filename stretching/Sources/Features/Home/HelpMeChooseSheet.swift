@@ -80,8 +80,8 @@ struct HelpMeChooseSheet: View {
     @ViewBuilder private var result: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             if wantsProgram == true, let program = pickedProgram {
-                ChatBubble(text: "Try \(program.title): \(program.dayCount) days, about \(program.averageMinutes) minutes a day.")
-                NavigationLink(value: program) {
+                words("\(program.title)", "\(program.dayCount) days, about \(program.averageMinutes(at: model.level)) minutes a day.")
+                NavigationLink(value: ProgramRoute(programID: program.id)) {
                     HStack(spacing: Theme.Spacing.md) {
                         PoseArt(art: program.art, radius: Theme.Radius.control, padding: Theme.Spacing.xs)
                             .frame(width: 96, height: 96)
@@ -95,7 +95,7 @@ struct HelpMeChooseSheet: View {
                 }
                 .buttonStyle(PressStyle())
             } else if let item = pickedClass {
-                ChatBubble(text: "\(item.title) fits: \(item.minutes(at: model.level)) minutes for your \(item.focus.title.lowercased()).")
+                words("\(item.title)", "\(item.minutes(at: model.level)) minutes for your \(item.focus.title.lowercased()).")
                 ClassRow(item: item)
                     .card(padding: Theme.Spacing.sm)
                 Text("Tap the class to see its poses and start.")
@@ -105,18 +105,35 @@ struct HelpMeChooseSheet: View {
         }
     }
 
+    /// Noa's pick, in the same words as every question.
+    private func words(_ title: String, _ detail: String) -> some View {
+        VStack(spacing: Theme.Spacing.xxs) {
+            Text("Noa's pick").font(Theme.Typeface.callout.weight(.semibold)).foregroundStyle(Theme.accent)
+            WrittenText(text: title)
+                .font(Theme.Typeface.title)
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+            Text(detail).font(Theme.Typeface.body).foregroundStyle(Theme.secondary)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.vertical, Theme.Spacing.md)
+    }
+
     private var pickedClass: StretchClass? {
         let maxDifficulty = model.level.rawValue + 1
+        // The first of the best ones, so the same answers always give the same class.
         let pool = Catalog.classes.filter { $0.difficulty <= maxDifficulty }
-        let ranked = pool.sorted { score($0) > score($1) }
-        return ranked.first
+        let best = pool.map(score).max()
+        return pool.first { score($0) == best }
     }
 
     private func score(_ item: StretchClass) -> Int {
         var value = 0
         if item.focus == area { value += 4 }
         if item.poses.contains(where: { $0.area == area }) { value += 1 }
-        if item.length == length { value += 3 }
+        if ClassLength(minutes: item.minutes(at: model.level)) == length { value += 3 }
         if model.isUnlocked(item) { value += 2 }
         if item.category == model.goal?.category { value += 1 }
         return value

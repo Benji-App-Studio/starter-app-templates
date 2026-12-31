@@ -1,41 +1,43 @@
-import SwiftData
 import SwiftUI
+import SwiftData
 
-/// Home: the month-long challenge, your program's days, Help me choose, scheduled classes, the
-/// daily stretch, rows picked from your onboarding answers, and new classes.
+/// Home: Noa's room at this hour, with the one class for now on its floor. Below it lie your mat, your
+/// program, the classes you scheduled, and rows picked from your answers.
 struct HomeView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.now) private var now
     @Query(sort: \ClassSession.startedAt, order: .reverse) private var sessions: [ClassSession]
     @Query(sort: \ScheduledClass.date) private var scheduled: [ScheduledClass]
+    @State private var start: ClassStart
     @State private var choosing = false
+
+    /// `isWaiting` when Home is still behind the last step before the app.
+    init(isWaiting: Bool) {
+        _start = State(initialValue: ClassStart(isAway: isWaiting))
+    }
 
     private var stats: StretchStats { StretchStats(sessions: sessions) }
 
+    /// From one hour ago, so a class you are just late for is still there.
     private var upcoming: [ScheduledClass] {
-        let start = Calendar.current.startOfDay(for: .now)
-        return scheduled.filter { $0.date >= start }
+        scheduled.filter { $0.date > now.addingTimeInterval(-3600) }
     }
 
     var body: some View {
-        ScrollView {
+        let plan = TodayPlan(program: model.activeProgram, sessions: sessions, now: now)
+        let hour = RoomHour(at: now)
+        RoomPage(art: plan?.item.art ?? "noa-wave", hour: hour, start: start) {
+            if let plan {
+                TodayFloor(plan: plan, hour: hour, onStart: { begin(plan) }, onOther: { choosing = true })
+            }
+        } page: {
             VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-                greeting
-                if let challenge = Catalog.challenge {
-                    ChallengeCard(program: challenge, done: stats.completedDays(of: challenge.id).count)
-                }
-                if let program = model.activeProgram {
-                    ProgramStrip(program: program, completed: stats.completedDays(of: program.id))
-                } else if let program = model.recommendedProgram {
-                    RecommendedProgramCard(program: program)
-                }
-                helpMeChoose
+                MyMatCard(sessions: sessions)
+                programs
                 if !upcoming.isEmpty {
                     ScheduledSection(items: upcoming)
                 }
-                if let daily = Catalog.dailyStretch() {
-                    DailyStretchCard(item: daily)
-                }
-                ForEach(personalRows, id: \.title) { row in
+                ForEach(HomeRow.rows(for: model)) { row in
                     ClassStrip(title: row.title, classes: row.classes)
                 }
                 if model.sleep?.isShort == true, let sleep = Catalog.program("better-sleep"), model.activeProgramID != sleep.id {
@@ -49,67 +51,36 @@ struct HomeView: View {
                 }
                 ClassStrip(title: "New classes", classes: Catalog.newClasses, seeAll: "All new")
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.section)
         }
         .navigationTitle("Home")
-        .toolbarTitleDisplayMode(.inlineLarge)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(removing: .title)
         .sheet(isPresented: $choosing) { HelpMeChooseSheet() }
+        .presentsClass(start)
+        .onChange(of: model.stage) { _, stage in
+            if stage == .app { start.comeBack() }
+        }
     }
 
-    private var greeting: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-            Text(model.name.isEmpty ? "Ready to stretch?" : "Hi, \(model.displayName)")
-                .font(Theme.Typeface.title)
-                .foregroundStyle(Theme.ink)
-            if let goal = model.goal {
-                Text("Working toward: \(goal.title.lowercased())")
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.secondary)
+    /// Your program, or the one that fits your answers. The challenge has its own card until it is yours.
+    private var programs: some View {
+        VStack(spacing: Theme.Spacing.md) {
+            if let program = model.activeProgram {
+                card(program, label: "My program")
+            } else if let program = model.recommendedProgram {
+                card(program, label: "Picked for you")
+            }
+            if let challenge = Catalog.challenge, challenge.id != model.activeProgramID {
+                card(challenge, label: "Challenge")
             }
         }
-        .padding(.top, Theme.Spacing.xs)
     }
 
-    private var helpMeChoose: some View {
-        Button { choosing = true } label: {
-            HStack(spacing: Theme.Spacing.sm) {
-                CoachAvatar(size: Theme.Size.iconWell)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Help me choose a class")
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.ink)
-                    Text("Three taps and Noa picks one for right now")
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.secondary)
-                }
-                .multilineTextAlignment(.leading)
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.bold))
-                    .foregroundStyle(Theme.muted)
-            }
-            .card()
-        }
-        .buttonStyle(PressStyle())
+    private func card(_ program: StretchProgram, label: String) -> some View {
+        ProgramCard(program: program, completed: stats.completedDays(of: program.id), label: label, source: "home")
     }
 
-    /// Rows that come straight from the onboarding answers: desk days, an active week, and each sport.
-    private var personalRows: [(title: String, classes: [StretchClass])] {
-        var rows: [(String, [StretchClass])] = []
-        if model.routine == .office {
-            rows.append(("For your desk days", Catalog.classes(in: .desk)))
-        }
-        if model.exercise?.isActive == true {
-            rows.append(("Recovery for active weeks", Catalog.classes(in: .recovery)))
-        }
-        for preference in FitnessPreference.allCases where model.preferences.contains(preference) {
-            let picks = Catalog.classes.filter { $0.focus == preference.area }
-            if !picks.isEmpty, !rows.contains(where: { $0.0 == preference.rowTitle }) {
-                rows.append((preference.rowTitle, picks))
-            }
-            if rows.count >= 4 { break }
-        }
-        return rows
+    private func begin(_ plan: TodayPlan) {
+        start.start(plan.item, program: plan.program, day: plan.day, model: model)
     }
 }

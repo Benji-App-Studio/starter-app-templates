@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Classes you scheduled with the + button, soonest first. Swipe or use the menu to remove one.
+/// Classes you scheduled with the + button, soonest first. The menu removes one.
 struct ScheduledSection: View {
     let items: [ScheduledClass]
     @Environment(\.modelContext) private var context
@@ -13,7 +13,7 @@ struct ScheduledSection: View {
                 ForEach(items) { scheduled in
                     if let item = Catalog.stretchClass(scheduled.classID) {
                         HStack(spacing: Theme.Spacing.sm) {
-                            NavigationLink(value: item) {
+                            NavigationLink(value: ClassRoute(classID: item.id, source: scheduled.id.uuidString)) {
                                 HStack(spacing: Theme.Spacing.sm) {
                                     Image(item.art)
                                         .resizable()
@@ -21,11 +21,12 @@ struct ScheduledSection: View {
                                         .frame(width: 52, height: 52)
                                         .background(Theme.accentSoft, in: .rect(cornerRadius: Theme.Radius.control))
                                         .accessibilityHidden(true)
+                                        .zoomSource(scheduled.id.uuidString)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(item.title)
                                             .font(Theme.Typeface.headline)
                                             .foregroundStyle(Theme.ink)
-                                        Text(scheduled.date.formatted(.dateTime.weekday(.wide).hour().minute()))
+                                        Text(scheduled.date.spokenDay)
                                             .font(Theme.Typeface.caption)
                                             .foregroundStyle(Theme.secondary)
                                     }
@@ -63,7 +64,6 @@ struct ScheduledSection: View {
     }
 
     private func remove(_ scheduled: ScheduledClass) {
-        Reminders.cancelClass(id: scheduled.id)
         context.delete(scheduled)
         try? context.save()
     }

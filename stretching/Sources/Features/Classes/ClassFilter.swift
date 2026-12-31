@@ -12,8 +12,8 @@ struct ClassFilter: Equatable {
 
     var isActive: Bool { count > 0 }
 
-    func matches(_ item: StretchClass) -> Bool {
-        (lengths.isEmpty || lengths.contains(item.length))
+    func matches(_ item: StretchClass, level: Level) -> Bool {
+        (lengths.isEmpty || lengths.contains(ClassLength(minutes: item.minutes(at: level))))
             && (difficulties.isEmpty || difficulties.contains(item.difficulty))
             && (equipment.isEmpty || !equipment.isDisjoint(with: item.props))
             && (areas.isEmpty || worksOn(item))

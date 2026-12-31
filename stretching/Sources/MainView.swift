@@ -9,7 +9,7 @@ struct MainView: View {
         @Bindable var model = model
         TabView(selection: $model.tab) {
             Tab("Home", systemImage: "house", value: AppModel.Tab.home) {
-                TabStack { HomeView() }
+                TabStack { HomeView(isWaiting: model.stage != .app) }
             }
             Tab("Classes", systemImage: "figure.flexibility", value: AppModel.Tab.classes) {
                 TabStack { ClassesView() }
@@ -25,6 +25,7 @@ struct MainView: View {
             }
         }
         .overlay(alignment: .bottom) { ToastView() }
+        .modifier(ReminderPlanner())
         .sheet(isPresented: $model.showsProfile) { ProfileView() }
         .sheet(isPresented: $model.showsSettings) { SettingsView() }
     }

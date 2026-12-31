@@ -19,7 +19,7 @@ struct ClassStrip: View {
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: Theme.Spacing.md) {
                     ForEach(classes) { item in
-                        ClassCard(item: item)
+                        ClassCard(item: item, source: title)
                     }
                 }
                 .scrollTargetLayout()

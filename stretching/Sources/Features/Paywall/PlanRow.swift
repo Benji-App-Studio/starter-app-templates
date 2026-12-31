@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One plan on the paywall: name, savings, the weekly price, and the billed price.
+/// One plan on the paywall. The price you pay is the big one, and the price of a week is under it.
 struct PlanRow: View {
     let plan: Plan
     let savingsPercent: Int?
@@ -10,12 +10,7 @@ struct PlanRow: View {
     var body: some View {
         Button(action: action) {
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: Theme.Spacing.sm) {
-                    CheckMark(isOn: isSelected)
-                    names(stacked: false)
-                    Spacer(minLength: Theme.Spacing.sm)
-                    price(alignment: .trailing)
-                }
+                row
                 VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     HStack { CheckMark(isOn: isSelected); Spacer() }
                     names(stacked: true)
@@ -23,7 +18,8 @@ struct PlanRow: View {
                 }
             }
             .foregroundStyle(Theme.ink)
-            .padding(Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.md)
+            .padding(.horizontal, Theme.Spacing.sm)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(isSelected ? Theme.accentSoft : Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
             .overlay {
@@ -36,6 +32,16 @@ struct PlanRow: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
+    private var row: some View {
+        HStack(spacing: 0) {
+            CheckMark(isOn: isSelected)
+                .padding(.trailing, Theme.Spacing.sm)
+            names(stacked: false)
+            Spacer(minLength: Theme.Spacing.xs)
+            price(alignment: .trailing)
+        }
+    }
+
     /// Side by side when the row fits; at large sizes the savings badge drops below the name.
     private func names(stacked: Bool) -> some View {
         let title = stacked
@@ -43,7 +49,9 @@ struct PlanRow: View {
             : AnyLayout(HStackLayout(spacing: Theme.Spacing.xs))
         return VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
             title {
-                Text(plan.title).font(Theme.Typeface.headline)
+                Text(plan.title)
+                    .font(Theme.Typeface.headline)
+                    .fixedSize()
                 if let savingsPercent {
                     Text("Save \(savingsPercent)%")
                         .font(Theme.Typeface.badge)
@@ -55,7 +63,7 @@ struct PlanRow: View {
                         .background(Theme.accent, in: .capsule)
                 }
             }
-            Text(plan.trialDays.map { "\($0) days free, then \(plan.displayPrice) a \(plan.period)" } ?? "\(plan.displayPrice) a \(plan.period)")
+            Text(plan.trialDays.map { "\($0) days free first" } ?? "Billed every \(plan.period)")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)
         }
@@ -63,10 +71,10 @@ struct PlanRow: View {
 
     private func price(alignment: HorizontalAlignment) -> some View {
         VStack(alignment: alignment, spacing: 0) {
-            Text(plan.displayPricePerWeek)
+            Text("\(plan.displayPrice) a \(plan.period)")
                 .font(Theme.Typeface.headline)
                 .monospacedDigit()
-            Text("per week")
+            Text("\(plan.displayPricePerWeek) a week")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)
         }

@@ -17,13 +17,10 @@ struct StretchClass: Identifiable, Hashable, Sendable {
     /// Shown under "New classes" on Home.
     var isNew = false
 
-    /// Seconds a class runs at a level, the get-ready lead-in excluded.
+    /// Seconds a class runs at a level, with the time to get into each pose.
     func seconds(for level: Level) -> Int {
-        steps.reduce(0) { $0 + level.hold($1.seconds) }
+        ClassTimeline.parts(of: self) { level.hold($0) }.reduce(0) { $0 + $1.seconds }
     }
-
-    /// Rounded minutes at the intermediate level, as the catalog lists it.
-    var minutes: Int { minutes(at: .intermediate) }
 
     /// Rounded minutes at the person's own level, the length every class card and page shows.
     func minutes(at level: Level) -> Int {
@@ -37,8 +34,6 @@ struct StretchClass: Identifiable, Hashable, Sendable {
         let main = steps.max { $0.seconds < $1.seconds }?.poseID ?? steps.first?.poseID ?? ""
         return Catalog.pose(main)?.art ?? "noa-wave"
     }
-
-    var length: ClassLength { ClassLength(minutes: minutes) }
 
     var propsLine: String {
         let real = props.filter { $0 != .none }

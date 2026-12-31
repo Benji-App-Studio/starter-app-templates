@@ -1,40 +1,32 @@
-import SwiftData
 import SwiftUI
+import SwiftData
 
-/// Your status and points, totals for a week, month, year or all time, recent classes, progress
-/// photos and achievements.
+/// Your mat and how far it takes you, totals for a week, month, year or all time, recent classes,
+/// progress photos and achievements.
 struct ActivityView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.now) private var now
     @Query(sort: \ClassSession.startedAt, order: .reverse) private var sessions: [ClassSession]
     @Query private var photos: [ProgressPhoto]
     @Query(sort: \ReportedAchievement.date, order: .reverse) private var reported: [ReportedAchievement]
     @State private var range = ActivityRange.week
     @State private var reporting = false
 
-    private var all: StretchStats { StretchStats(sessions: sessions) }
-    private var ranged: StretchStats { all.since(range.start) }
-
     var body: some View {
+        let all = StretchStats(sessions: sessions)
+        let ranged = all.since(range.start(at: now))
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.section) {
-                StatusCard(points: all.points)
-
-                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                    RangeBoxes(range: $range)
-                    StatGrid(stats: ranged, streak: all.currentStreak, showsCalories: model.tracksCalories)
-                    WeekStrip(sessions: sessions)
-                }
+                MatStatusCard(sessions: sessions)
 
                 if sessions.isEmpty {
-                    ContentUnavailableView {
-                        Label("No classes yet", systemImage: "figure.flexibility")
-                    } description: {
-                        Text("Finish a class and your minutes, points and streak show up here.")
-                    } actions: {
-                        Button("Find a class") { model.tab = .classes }
-                            .buttonStyle(.borderedProminent)
-                    }
+                    PrimaryButton(title: "Find your first class") { model.tab = .classes }
                 } else {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                        RangeBoxes(range: $range)
+                        StatsCard(stats: ranged, streak: all.currentStreak, bestStreak: all.bestStreak, showsCalories: model.tracksCalories)
+                        WeekStrip(sessions: sessions)
+                    }
                     RecentSessions(sessions: ranged.sessions)
                 }
 

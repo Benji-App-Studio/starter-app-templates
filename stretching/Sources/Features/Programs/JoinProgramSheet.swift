@@ -1,20 +1,19 @@
 import SwiftUI
 
-/// A short sheet: choose a level and a reminder time, then Start program. Asking for notification
-/// permission happens here, only if Reminders is switched on.
+/// Join a program: your level and a time for the reminder. The sheet is as high as its content.
 struct JoinProgramSheet: View {
     let program: StretchProgram
     let onJoined: () -> Void
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var level = Level.beginner
     @State private var time = ReminderClock.date(from: 19 * 60)
-    @State private var remind = true
-    @State private var pickingTime = false
+    @State private var remind = false
     @State private var isJoining = false
     @State private var joined = false
-    @State private var detent = PresentationDetent.medium
+    @State private var isReminderSet = true
+    @State private var height: CGFloat = 460
 
     var body: some View {
         ZStack {
@@ -22,18 +21,21 @@ struct JoinProgramSheet: View {
                 JoinedCard(program: program) {
                     dismiss()
                     onJoined()
+                    if !isReminderSet { model.sayNotificationsAreOff() }
                 }
-                .transition(.opacity)
+                .transition(reduceMotion ? AnyTransition(.opacity) : AnyTransition(GlideTransition()))
             } else {
-                form
+                form.transition(reduceMotion ? AnyTransition(.opacity) : AnyTransition(GlideTransition()))
             }
         }
-        .background(Theme.background)
-        .animation(Motion.step, value: joined)
-        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large], selection: $detent)
+        .animation(reduceMotion ? Motion.step : Motion.glide, value: joined)
+        .clipped()
+        .presentationBackground(Theme.background)
+        .presentationDetents([.height(height), .large])
         .presentationDragIndicator(.visible)
         .onAppear {
             level = model.level
+            remind = model.reminderOn
             time = ReminderClock.date(from: model.reminderMinutes)
         }
     }
@@ -42,54 +44,32 @@ struct JoinProgramSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                 SheetHeader(title: program.title) { dismiss() }
-
-                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                    Menu {
-                        Picker("Your level", selection: $level) {
-                            ForEach(Level.allCases) { Text($0.title).tag($0) }
-                        }
-                    } label: {
-                        OutlinedField(label: "Your level", value: level.title, symbol: "chevron.up.chevron.down")
+                Menu {
+                    Picker("Your level", selection: $level) {
+                        ForEach(Level.allCases) { Text($0.title).tag($0) }
                     }
-                    .accessibilityLabel("Your level, \(level.title)")
-                    Text(level.detail)
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.secondary)
-                        .padding(.leading, Theme.Spacing.xxs)
-                }
-
-                VStack(spacing: Theme.Spacing.sm) {
-                    Toggle("Reminders", isOn: $remind)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.ink)
-                        .frame(minHeight: Theme.Size.tapTarget)
-                    if remind {
-                        FieldButton(label: "Remind me at", value: time.formatted(date: .omitted, time: .shortened),
-                                    symbol: "clock", isActive: pickingTime) {
-                            pickingTime.toggle()
-                            if pickingTime { detent = .large }
+                } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Your level: \(level.title)").font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
+                            Text(level.detail).font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
                         }
-                        if pickingTime {
-                            DatePicker("Remind me at", selection: $time, displayedComponents: .hourAndMinute)
-                                .datePickerStyle(.wheel)
-                                .labelsHidden()
-                                .frame(maxWidth: .infinity)
-                        }
+                        .multilineTextAlignment(.leading)
+                        Spacer(minLength: Theme.Spacing.xs)
+                        Image(systemName: "chevron.up.chevron.down").font(.footnote.weight(.semibold)).foregroundStyle(Theme.secondary)
+                            .accessibilityHidden(true)
                     }
+                    .card()
                 }
-                .animation(Motion.step, value: remind)
-                .animation(Motion.step, value: pickingTime)
+                ReminderPicker(isOn: $remind, time: $time)
+                PrimaryButton(title: "Start program", isLoading: isJoining, action: join)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.xs)
+            .padding(.bottom, Theme.Spacing.md)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 + 12 }
         }
         .scrollBounceBehavior(.basedOnSize)
-        .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: "Start program", isLoading: isJoining) { join() }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.xs)
-                .background(Theme.background)
-        }
         .sensoryFeedback(.selection, trigger: level)
     }
 
@@ -97,17 +77,8 @@ struct JoinProgramSheet: View {
         isJoining = true
         Task {
             model.level = level
-            model.activeProgramID = program.id
-            model.reminderMinutes = ReminderClock.minutes(from: time)
-            if remind {
-                let permission = await Reminders.requestPermission()
-                model.reminderOn = permission == .granted
-            } else {
-                model.reminderOn = false
-            }
-            await Reminders.applyDaily(isOn: model.reminderOn, minutes: model.reminderMinutes, programTitle: program.title)
+            isReminderSet = await model.join(program, remind: remind, at: ReminderClock.minutes(from: time))
             isJoining = false
-            detent = .medium
             joined = true
         }
     }

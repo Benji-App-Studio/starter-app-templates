@@ -1,7 +1,7 @@
 import Foundation
 
-/// Onboarding step 10, several allowed. Each one adds a class row on Home.
-enum FitnessPreference: String, ChatChoice, Codable, Sendable {
+/// Each one adds a class row on Home.
+enum FitnessPreference: String, AnswerChoice, Codable, Sendable {
     case gym, yoga, dance, running, weights, martialArts, gymnastics, skating, crossTraining, other
 
     var title: String {
@@ -16,6 +16,22 @@ enum FitnessPreference: String, ChatChoice, Codable, Sendable {
         case .skating: "Figure skating"
         case .crossTraining: "Cross training"
         case .other: "Other"
+        }
+    }
+
+    /// The pose Noa takes when you choose this.
+    var art: String {
+        switch self {
+        case .gym: "noa-shoulder-cross"
+        case .yoga: "noa-down-dog"
+        case .dance: "noa-front-split"
+        case .running: "noa-quad-stretch"
+        case .weights: "noa-bridge"
+        case .martialArts: "noa-straddle"
+        case .gymnastics: "noa-half-split"
+        case .skating: "noa-pigeon"
+        case .crossTraining: "noa-low-lunge"
+        case .other: "noa-side-bend"
         }
     }
 }

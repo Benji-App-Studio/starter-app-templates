@@ -25,89 +25,95 @@ struct SettingsView: View {
         @Bindable var model = model
         NavigationStack {
             Form {
-                Section {
-                    Picker("Level", selection: $model.level) {
-                        ForEach(Level.allCases) { Text($0.title).tag($0) }
+                Group {
+                    Section {
+                        Picker("Level", selection: $model.level) {
+                            ForEach(Level.allCases) { Text($0.title).tag($0) }
+                        }
+                        Picker("Noa's voice", selection: $model.voiceLevel) {
+                            ForEach(VoiceLevel.allCases) { Text($0.title).tag($0) }
+                        }
+                        Toggle("Tips before a class", isOn: $model.showsClassTips)
+                    } header: {
+                        Text("Training")
+                    } footer: {
+                        Text("Your level sets how long each pose is held. You can change Noa's voice and its volume during a class too.")
                     }
-                    Toggle("Voice cues", isOn: $model.voiceCues)
-                    Toggle("Tips before a class", isOn: $model.showsClassTips)
-                } header: {
-                    Text("Training")
-                } footer: {
-                    Text("Your level sets how long each pose is held. Noa reads each pose and says when to switch sides.")
-                }
 
-                Section {
-                    Toggle("Daily reminder", isOn: $reminderOn)
-                    if model.reminderOn {
-                        DatePicker("Time", selection: $reminderTime, displayedComponents: .hourAndMinute)
+                    Section {
+                        Toggle("Daily reminder", isOn: $reminderOn)
+                        if model.reminderOn {
+                            DatePicker("Time", selection: $reminderTime, displayedComponents: .hourAndMinute)
+                        }
+                    } header: {
+                        Text("Reminders")
+                    } footer: {
+                        Text("One a day, and none on a day you already stretched. Classes you schedule have their own reminder.")
                     }
-                } header: {
-                    Text("Reminders")
-                } footer: {
-                    Text("One nudge a day. Classes you schedule with + get their own reminder.")
-                }
 
-                Section {
-                    Toggle("Save to Apple Health", isOn: $healthOn)
-                        .disabled(!HealthWriter.isAvailable)
-                } header: {
-                    Text("Apple Health")
-                } footer: {
-                    Text(HealthWriter.isAvailable
-                         ? "Saves each finished class as a flexibility workout with its length and calories. \(AppConfig.name) reads nothing from Health."
-                         : "Apple Health is not available on this device.")
-                }
-
-                Section("Appearance") {
-                    Picker("Theme", selection: $model.appearance) {
-                        ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                    Section {
+                        Toggle("Save to Apple Health", isOn: $healthOn)
+                            .disabled(!HealthWriter.isAvailable)
+                    } header: {
+                        Text("Apple Health")
+                    } footer: {
+                        Text(HealthWriter.isAvailable
+                             ? "Saves each finished class as a flexibility workout with its length and calories. \(AppConfig.name) reads nothing from Health."
+                             : "Apple Health is not available on this device.")
                     }
-                }
 
-                Section("Subscription") {
-                    LabeledContent("Status", value: model.entitled ? "\(AppConfig.name) Pro" : "Free")
-                    if !model.entitled {
-                        Button("See \(AppConfig.name) Pro", systemImage: "sparkles") { showsPaywall = true }
+                    Section("Appearance") {
+                        Picker("Theme", selection: $model.appearance) {
+                            ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                        }
                     }
-                    Button {
-                        Task { notice = await store.restore() }
-                    } label: {
-                        Label(store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
-                    }
-                    .disabled(store.isWorking)
-                    Button("Manage subscription", systemImage: "creditcard") { showsManage = true }
-                }
 
-                Section("About") {
-                    Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
-                    Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
-                    Button("Rate the app", systemImage: "star") { requestReview() }
-                    Button("Contact us", systemImage: "envelope") { openURL(contactURL) }
-                    LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
-                }
-
-                Section {
-                    Button("Delete my data", systemImage: "trash", role: .destructive) { confirmsDelete = true }
-                } footer: {
-                    Text("Everything \(AppConfig.name) stores stays on this iPhone: classes, photos, milestones, favorites and your schedule.")
-                }
-
-                #if DEBUG
-                Section("Development") {
-                    Toggle("Quick timers (5 s holds)", isOn: $model.quickTimers)
-                    Button("Load sample data", systemImage: "tray.and.arrow.down") {
-                        SampleData.load(into: context, model: model)
-                        notice = Notice(title: "Sample data loaded",
-                                        message: "About three weeks of classes, a program in progress, favorites, a scheduled class, photos and milestones.")
+                    Section("Subscription") {
+                        LabeledContent("Status", value: model.entitled ? "\(AppConfig.name) Pro" : "Free")
+                        if !model.entitled {
+                            Button("See \(AppConfig.name) Pro", systemImage: "sparkles") { showsPaywall = true }
+                        }
+                        Button {
+                            Task { notice = await store.restore() }
+                        } label: {
+                            Label(store.isWorking ? "Restoring…" : "Restore purchases", systemImage: "arrow.clockwise")
+                        }
+                        .disabled(store.isWorking)
+                        Button("Manage subscription", systemImage: "creditcard") { showsManage = true }
                     }
-                    Button("Reset app", systemImage: "arrow.counterclockwise", role: .destructive) {
-                        confirmsReset = true
+
+                    Section("About") {
+                        Button("Terms of use", systemImage: "doc.text") { openURL(AppConfig.termsURL) }
+                        Button("Privacy policy", systemImage: "hand.raised") { openURL(AppConfig.privacyURL) }
+                        Button("Rate the app", systemImage: "star") { requestReview() }
+                        Button("Contact us", systemImage: "envelope") { openURL(contactURL) }
+                        LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
                     }
+
+                    Section {
+                        Button("Delete my data", systemImage: "trash", role: .destructive) { confirmsDelete = true }
+                    } footer: {
+                        Text("Everything \(AppConfig.name) stores stays on this iPhone: classes, photos, milestones, favorites and your schedule.")
+                    }
+
+                    #if DEBUG
+                    Section("Development") {
+                        Toggle("Quick timers (5 s holds)", isOn: $model.quickTimers)
+                        Button("Load sample data", systemImage: "tray.and.arrow.down") {
+                            SampleData.load(into: context, model: model)
+                            notice = Notice(title: "Sample data loaded",
+                                            message: "About three weeks of classes, a program in progress, favorites, a scheduled class, photos and milestones.")
+                        }
+                        Button("Reset app", systemImage: "arrow.counterclockwise", role: .destructive) {
+                            confirmsReset = true
+                        }
+                    }
+                    #endif
                 }
-                #endif
+                .listRowBackground(Theme.surface)
             }
             .scrollContentBackground(.hidden)
+            .presentationBackground(Theme.background)
             .background(Theme.background)
             .foregroundStyle(Theme.ink)
             .navigationTitle("Settings")
@@ -117,7 +123,7 @@ struct SettingsView: View {
             }
             .manageSubscriptionsSheet(isPresented: $showsManage)
             .sheet(isPresented: $showsPaywall) {
-                PaywallView { showsPaywall = false }
+                PaywallView(topic: .everything) { showsPaywall = false }
             }
             .noticeAlert($notice)
             .confirmationDialog("Delete all your data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
@@ -150,7 +156,6 @@ struct SettingsView: View {
             }
             .onChange(of: reminderTime) { _, value in
                 model.reminderMinutes = ReminderClock.minutes(from: value)
-                applyReminder()
             }
             .onChange(of: reminderOn) { _, wantsOn in setReminder(wantsOn) }
             .onChange(of: healthOn) { _, wantsOn in setHealth(wantsOn) }
@@ -163,13 +168,11 @@ struct SettingsView: View {
         guard wantsOn != model.reminderOn else { return }
         guard wantsOn else {
             model.reminderOn = false
-            applyReminder()
             return
         }
         Task {
             if await Reminders.requestPermission() == .granted {
                 model.reminderOn = true
-                applyReminder()
             } else {
                 reminderOn = false
                 notice = Notice(title: "Notifications are off",
@@ -195,13 +198,6 @@ struct SettingsView: View {
         }
     }
 
-    private func applyReminder() {
-        let isOn = model.reminderOn
-        let minutes = model.reminderMinutes
-        let title = model.activeProgram?.title
-        Task { await Reminders.applyDaily(isOn: isOn, minutes: minutes, programTitle: title) }
-    }
-
     private func deleteData() {
         Reminders.cancelAll()
         deleteAll(ClassSession.self)
@@ -212,7 +208,6 @@ struct SettingsView: View {
         try? context.save()
         model.activeProgramID = nil
         model.clearPersonalDetails()
-        if model.reminderOn { applyReminder() }
     }
 
     /// Deletes item by item so open lists update straight away.

@@ -1,14 +1,14 @@
 import Observation
 import SwiftUI
 
-/// The small persisted state the root view routes on, plus the onboarding answers, the profile and
-/// preferences. Class history, photos and achievements live in SwiftData.
+/// The small persisted state the root view routes on, plus your answers, the profile and preferences.
+/// Class history, photos and achievements live in SwiftData.
 @Observable
 final class AppModel {
-    /// In order: the chat, the soft paywall, the calories step and the program
-    /// offer, then the app.
+    /// In order: the questions with the first stretch and your plan, the soft paywall, the start of a
+    /// program, then the app.
     enum Stage: Hashable {
-        case chat, paywall, setup, app
+        case questions, paywall, setup, app
     }
 
     enum Tab: Hashable {
@@ -17,22 +17,22 @@ final class AppModel {
 
     // MARK: Routing
 
-    /// The onboarding chat step to resume on, so a relaunch mid-chat picks up where it left off.
-    var chatStep: ChatStep { didSet { defaults.set(chatStep.rawValue, forKey: Keys.chatStep) } }
-    var chatDone: Bool { didSet { defaults.set(chatDone, forKey: Keys.chatDone) } }
+    /// Saved, so you go on where you stopped.
+    var step: OnboardingStep { didSet { defaults.set(step.rawValue, forKey: Keys.step) } }
+    var questionsDone: Bool { didSet { defaults.set(questionsDone, forKey: Keys.questionsDone) } }
     var paywallSeen: Bool { didSet { defaults.set(paywallSeen, forKey: Keys.paywallSeen) } }
     var setupDone: Bool { didSet { defaults.set(setupDone, forKey: Keys.setupDone) } }
     /// Last known entitlement. Refreshed by `PurchaseStore`.
     var entitled: Bool { didSet { defaults.set(entitled, forKey: Keys.entitled) } }
 
     var stage: Stage {
-        if !chatDone { return .chat }
+        if !questionsDone { return .questions }
         if !paywallSeen && !entitled { return .paywall }
         if !setupDone { return .setup }
         return .app
     }
 
-    // MARK: Onboarding answers
+    // MARK: Your answers
 
     var goal: MainGoal? { didSet { store(goal, Keys.goal) } }
     var startFocus: StartFocus? { didSet { store(startFocus, Keys.startFocus) } }
@@ -58,7 +58,9 @@ final class AppModel {
     var tracksCalories: Bool { didSet { defaults.set(tracksCalories, forKey: Keys.tracksCalories) } }
     /// The program shown as "My program" on Home.
     var activeProgramID: String? { didSet { defaults.set(activeProgramID, forKey: Keys.activeProgramID) } }
-    var voiceCues: Bool { didSet { defaults.set(voiceCues, forKey: Keys.voiceCues) } }
+    var voiceLevel: VoiceLevel { didSet { defaults.set(voiceLevel.rawValue, forKey: Keys.voiceLevel) } }
+    /// 0...1, on top of the phone's own volume.
+    var voiceVolume: Double { didSet { defaults.set(voiceVolume, forKey: Keys.voiceVolume) } }
     /// The "Please read" tips before a class, until "Don't show this again".
     var showsClassTips: Bool { didSet { defaults.set(showsClassTips, forKey: Keys.showsClassTips) } }
     var reminderOn: Bool { didSet { defaults.set(reminderOn, forKey: Keys.reminderOn) } }
@@ -71,7 +73,6 @@ final class AppModel {
     // MARK: Screen state, not persisted
 
     var tab: Tab = .home
-    var showsPaywall = false
     var showsProfile = false
     var showsSettings = false
     var toast: String?
@@ -80,8 +81,8 @@ final class AppModel {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        chatStep = ChatStep(rawValue: defaults.integer(forKey: Keys.chatStep)) ?? .welcome
-        chatDone = defaults.bool(forKey: Keys.chatDone)
+        step = OnboardingStep(saved: defaults.integer(forKey: Keys.step))
+        questionsDone = defaults.bool(forKey: Keys.questionsDone)
         paywallSeen = defaults.bool(forKey: Keys.paywallSeen)
         setupDone = defaults.bool(forKey: Keys.setupDone)
         entitled = defaults.bool(forKey: Keys.entitled)
@@ -103,7 +104,10 @@ final class AppModel {
         usesMetric = defaults.object(forKey: Keys.usesMetric) as? Bool ?? (Locale.current.measurementSystem != .us)
         tracksCalories = defaults.object(forKey: Keys.tracksCalories) as? Bool ?? true
         activeProgramID = defaults.string(forKey: Keys.activeProgramID)
-        voiceCues = defaults.object(forKey: Keys.voiceCues) as? Bool ?? true
+        // Before there were levels, the voice was one switch.
+        voiceLevel = VoiceLevel(rawValue: defaults.string(forKey: Keys.voiceLevel) ?? "")
+            ?? (defaults.object(forKey: Keys.voiceCues) as? Bool ?? true ? .full : .off)
+        voiceVolume = defaults.object(forKey: Keys.voiceVolume) as? Double ?? 1
         showsClassTips = defaults.object(forKey: Keys.showsClassTips) as? Bool ?? true
         reminderOn = defaults.bool(forKey: Keys.reminderOn)
         reminderMinutes = defaults.object(forKey: Keys.reminderMinutes) as? Int ?? 19 * 60
@@ -114,15 +118,10 @@ final class AppModel {
 
     // MARK: Derived
 
-    var displayName: String {
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? "You" : trimmed
-    }
+    /// Your name without spaces around it. Empty until you add one.
+    var displayName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
 
-    var initials: String {
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? "" : String(trimmed.prefix(1)).uppercased()
-    }
+    var initials: String { String(displayName.prefix(1)).uppercased() }
 
     /// The starting level the answers point to: how long you have stretched and how flexible you
     /// feel. From 65 it starts one level gentler, with shorter holds.
@@ -173,17 +172,33 @@ final class AppModel {
         return (level ?? self.level).hold(seconds)
     }
 
+    /// The parts of a class at your level. Quick timers also shorten the time between poses.
+    func parts(of item: StretchClass) -> [ClassPart] {
+        shortened(ClassTimeline.parts(of: item) { hold($0) })
+    }
+
+    /// The first stretch of all, before there is a program: one pose, twenty seconds.
+    func firstStretchParts(_ pose: Pose) -> [ClassPart] {
+        shortened([ClassPart(kind: .move, pose: pose, seconds: ClassTimeline.firstMove, side: nil, poseIndex: 0),
+                   ClassPart(kind: .hold, pose: pose, seconds: 20, side: nil, poseIndex: 0)])
+    }
+
+    private func shortened(_ parts: [ClassPart]) -> [ClassPart] {
+        #if DEBUG
+        if quickTimers {
+            return parts.map {
+                ClassPart(kind: $0.kind, pose: $0.pose, seconds: $0.kind == .hold ? 5 : 3, side: $0.side, poseIndex: $0.poseIndex)
+            }
+        }
+        #endif
+        return parts
+    }
+
     func isUnlocked(_ item: StretchClass) -> Bool { entitled || item.isFree }
 
     func isUnlocked(_ program: StretchProgram) -> Bool { entitled || program.isFree }
 
     // MARK: Actions
-
-    /// Opens the paywall from the root, for screens that are not inside a sheet. Class and program
-    /// pages present their own, so it works inside sheets too.
-    func requestPro() {
-        showsPaywall = true
-    }
 
     func showToast(_ text: String) {
         toast = text
@@ -200,7 +215,6 @@ final class AppModel {
 
     /// Back to first launch. Used by the development row in Settings.
     func reset() {
-        showsPaywall = false
         showsProfile = false
         showsSettings = false
         tab = .home
@@ -221,7 +235,8 @@ final class AppModel {
         heightCm = nil
         tracksCalories = true
         activeProgramID = nil
-        voiceCues = true
+        voiceLevel = .full
+        voiceVolume = 1
         showsClassTips = true
         reminderOn = false
         reminderMinutes = 19 * 60
@@ -229,8 +244,8 @@ final class AppModel {
         entitled = false
         setupDone = false
         paywallSeen = false
-        chatDone = false
-        chatStep = .welcome
+        questionsDone = false
+        step = .welcome
     }
 
     // MARK: Storage
@@ -246,8 +261,8 @@ final class AppModel {
     }
 
     private enum Keys {
-        static let chatStep = "app.chatStep"
-        static let chatDone = "app.chatDone"
+        static let step = "app.chatStep"
+        static let questionsDone = "app.chatDone"
         static let paywallSeen = "app.paywallSeen"
         static let setupDone = "app.setupDone"
         static let entitled = "app.entitled"
@@ -270,6 +285,8 @@ final class AppModel {
         static let tracksCalories = "profile.tracksCalories"
         static let activeProgramID = "program.active"
         static let voiceCues = "pref.voiceCues"
+        static let voiceLevel = "pref.voiceLevel"
+        static let voiceVolume = "pref.voiceVolume"
         static let showsClassTips = "pref.showsClassTips"
         static let reminderOn = "pref.reminderOn"
         static let reminderMinutes = "pref.reminderMinutes"

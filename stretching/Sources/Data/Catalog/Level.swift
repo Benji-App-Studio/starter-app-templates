@@ -18,7 +18,7 @@ enum Level: Int, CaseIterable, Identifiable, Codable, Sendable {
     var detail: String {
         switch self {
         case .beginner: "Shorter holds, more time to settle in"
-        case .intermediate: "Holds as written"
+        case .intermediate: "Normal holds"
         case .advanced: "Longer holds for deeper range"
         }
     }

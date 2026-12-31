@@ -23,19 +23,25 @@ enum Theme {
     static let bolt = Color(light: 0xC77A12, dark: 0xF2B54A)
     /// A finished day, a saved class.
     static let done = Color(light: 0x2E8B62, dark: 0x5FCB96)
-    /// The coach's chat bubbles.
-    static let bubble = Color(light: 0xECE5EE, dark: 0x2A2130)
+    /// The Apple Health symbol.
+    static let heart = Color(light: 0xE0245E, dark: 0xFF4F7E)
 
     /// The class player is always dark, like a dimmed studio, whatever the app appearance.
     enum Player {
         static let background = Color(light: 0x1B1220, dark: 0x120B16)
-        /// The pose clips have this colour as their background (the player always uses the dark
-        /// value), so a clip sits on the stage with no visible edge. Change both together.
+        /// A raised tile on the dark page.
         static let stage = Color(light: 0x2B1E33, dark: 0x23182B)
         static let ink = Color(light: 0xF6EFF8, dark: 0xF6EFF8)
         static let secondary = Color(light: 0xC3B4CB, dark: 0xC3B4CB)
         static let control = Color(light: 0x3A2B44, dark: 0x34263D)
         static let accent = Color(light: 0xD9A6EC, dark: 0xD9A6EC)
+    }
+
+    /// The room when a class starts.
+    enum Lights {
+        /// Laid over the room as a filter, so the room keeps its own colours.
+        static let down = Color(light: 0x5B4660, dark: 0x5B4660)
+        static let lamp = Color(light: 0xF6B36B, dark: 0xF6B36B)
     }
 
     /// Above this the dense rows (day circles, stat tiles, header) stop growing; text elsewhere keeps going.
@@ -56,7 +62,8 @@ enum Theme {
     enum Radius {
         static let control: CGFloat = 14
         static let card: CGFloat = 22
-        static let bubble: CGFloat = 18
+        /// The page that lies over the room.
+        static let sheet: CGFloat = 30
         /// Answer boxes, form fields and the compact buttons beside them.
         static let option: CGFloat = 12
     }
@@ -70,13 +77,10 @@ enum Theme {
         static let optionHeight: CGFloat = 50
         static let progressBar: CGFloat = 6
         static let avatar: CGFloat = 36
-        static let chatAvatar: CGFloat = 44
-        static let dayCircle: CGFloat = 40
         /// A class picture in a list, a little wider than tall.
         static let classThumb = CGSize(width: 108, height: 84)
         static let photoTile: CGFloat = 96
-        static let poseStage: CGFloat = 300
-        static let ring: CGFloat = 92
+        static let ring: CGFloat = 112
         static let ringStroke: CGFloat = 7
     }
 
@@ -86,6 +90,8 @@ enum Theme {
 
     enum Typeface {
         static let display = Font.system(.largeTitle, design: .rounded, weight: .bold)
+        /// The pose you are in, big enough to read from the mat.
+        static let pose = Font.system(.title, design: .rounded, weight: .bold)
         static let title = Font.system(.title2, design: .rounded, weight: .bold)
         static let section = Font.system(.title3, design: .rounded, weight: .semibold)
         static let headline = Font.system(.headline)

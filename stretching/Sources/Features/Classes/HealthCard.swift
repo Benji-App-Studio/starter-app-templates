@@ -11,7 +11,7 @@ struct HealthCard: View {
         HStack(alignment: .top, spacing: Theme.Spacing.sm) {
             Image(systemName: "heart.text.square.fill")
                 .font(.title2)
-                .foregroundStyle(Color(light: 0xE0245E, dark: 0xFF4F7E))
+                .foregroundStyle(Theme.heart)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 Text("Sync with Apple Health")
@@ -27,7 +27,7 @@ struct HealthCard: View {
                         .contentShape(.rect)
                 }
                 .font(Theme.Typeface.callout.weight(.semibold))
-                    .disabled(isAsking)
+                .disabled(isAsking)
             }
         }
         .card()

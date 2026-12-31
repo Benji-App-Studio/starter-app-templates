@@ -50,11 +50,13 @@ enum PaywallConfig {
         PlanConfig(id: .monthly, packageID: "$rc_monthly", title: "Monthly", period: "month", mockPrice: 9.99),
     ]
     static let defaultPlan: PlanID = .yearly
-    static let footnote = "Renews automatically until you cancel in your App Store settings. Cancel anytime."
-    /// The trial timeline shown before the plans, in order.
-    static let timeline: [TrialMilestone] = [
-        TrialMilestone(symbol: "lock.open.fill", title: "Today", detail: "Every class and program opens. Start your first class."),
-        TrialMilestone(symbol: "bell.fill", title: "Day 5", detail: "See how it feels. You can cancel in your App Store settings at any time."),
-        TrialMilestone(symbol: "star.fill", title: "Day 7", detail: "Your subscription starts. Cancel before then and you pay nothing."),
-    ]
+    static let footnote = "Renews by itself until you cancel in your App Store settings."
+    /// The free days as the paywall shows them. The number of days and the price come from the store.
+    static func timeline(days: Int, price: String, period: String) -> [TrialMilestone] {
+        [
+            TrialMilestone(daysFromNow: 0, detail: "Everything opens."),
+            TrialMilestone(daysFromNow: max(1, days - 2), detail: "Still time to cancel."),
+            TrialMilestone(daysFromNow: days, detail: "\(price) for the \(period) starts."),
+        ].filter { $0.daysFromNow == 0 || $0.daysFromNow == days || days > 3 }
+    }
 }

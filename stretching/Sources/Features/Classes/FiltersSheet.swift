@@ -3,11 +3,12 @@ import SwiftUI
 /// Duration, difficulty, props and body area. Apply shows how many classes match before you leave.
 struct FiltersSheet: View {
     @Binding var filter: ClassFilter
+    @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var draft = ClassFilter()
 
-    private var matches: Int { Catalog.classes.filter(draft.matches).count }
+    private var matches: Int { Catalog.classes.filter { draft.matches($0, level: model.level) }.count }
 
     var body: some View {
         NavigationStack {

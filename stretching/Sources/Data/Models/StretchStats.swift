@@ -67,6 +67,8 @@ struct StretchStats {
         case .hundredPoints: points >= 100
         case .firstPhoto: photos > 0
         case .programDone: Catalog.programs.contains { completedDays(of: $0.id).count >= $0.dayCount }
+        case .fiftyClasses: sessions.count >= 50
+        case .everyColor: Set(sessions.compactMap { Catalog.stretchClass($0.classID)?.category }).count == ClassCategory.allCases.count
         default: false
         }
     }

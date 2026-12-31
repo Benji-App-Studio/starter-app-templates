@@ -121,7 +121,7 @@ extension Catalog {
                              .init("child-pose", 60)]),
         StretchClass(id: "after-work", title: "After-Work Unwind", subtitle: "Leave the day behind",
                      category: .desk, difficulty: 2, focus: .back, props: [.none],
-                     summary: "A seven-minute class for the end of a sitting day: folds, lunges and a long twist.",
+                     summary: "A class for the end of a sitting day: folds, lunges and a long twist.",
                      steps: [.init("standing-fold", 60), .init("low-lunge", 60), .init("down-dog", 45), .init("child-pose", 60),
                              .init("supine-twist", 75), .init("knees-to-chest", 45), .init("bridge", 45)],
                      isNew: true),

@@ -1,16 +1,16 @@
 import SwiftUI
 
-/// An answer as an outlined box. A free answer has a thin outline and quiet text; a chosen one
-/// takes a plum outline, plum text and a pale plum wash. In the chat the boxes hug their text and
-/// sit on the right, one per line; in forms and lists they fill the width.
+/// An answer as an outlined box. A free answer has a thin outline; a chosen one takes a plum outline,
+/// plum text and a pale plum wash.
 struct OptionBox: View {
     let title: String
     let isSelected: Bool
-    /// Multi-select answers show a check once chosen, so it reads as "one of several".
+    /// Where you can choose more than one, a chosen answer has a check.
     var isMulti = false
     var fillsWidth = false
-    /// A past answer in the chat: shown as it was chosen, not tappable.
-    var isLocked = false
+    /// As high as the box next to it.
+    var fillsHeight = false
+    var minHeight: CGFloat = Theme.Size.optionHeight
     let action: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -36,23 +36,21 @@ struct OptionBox: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .foregroundStyle(isSelected ? Theme.accent : Theme.secondary)
-            .fontWeight(isSelected ? .medium : .regular)
+            .foregroundStyle(isSelected ? Theme.accent : Theme.ink)
+            .fontWeight(.medium)
             .padding(.horizontal, sidePadding)
             .padding(.vertical, Theme.Spacing.sm)
             .frame(maxWidth: fillsWidth ? .infinity : nil)
-            .frame(minHeight: Theme.Size.optionHeight)
+            .frame(minHeight: minHeight, maxHeight: fillsHeight ? .infinity : nil)
             .background(isSelected ? Theme.accentSoft : Theme.surface, in: shape)
             .overlay {
                 shape.strokeBorder(isSelected ? Theme.accent : Theme.outline,
                                    lineWidth: isSelected ? Theme.Stroke.selected : 1)
             }
             .contentShape(shape)
-            .opacity(isLocked && !isSelected ? 0.55 : 1)
             .animation(Motion.quick, value: isSelected)
         }
         .buttonStyle(PressStyle())
-        .disabled(isLocked)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

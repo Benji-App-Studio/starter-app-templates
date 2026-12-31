@@ -1,10 +1,10 @@
-import Foundation
+import SwiftUI
 
 /// Achievements on the Activity tab. Some are earned automatically from sessions and photos; the
 /// flexibility milestones are reported by the stretcher, since only they can see their split.
 enum AchievementKind: String, CaseIterable, Identifiable, Codable, Sendable {
     // Earned
-    case firstClass, threeDays, sevenDays, tenClasses, hundredPoints, firstPhoto, programDone
+    case firstClass, threeDays, sevenDays, tenClasses, hundredPoints, firstPhoto, programDone, fiftyClasses, everyColor
     // Reported
     case leftSplit, rightSplit, middleSplit, touchToes, palmsFlat, deepSquat
 
@@ -29,6 +29,8 @@ enum AchievementKind: String, CaseIterable, Identifiable, Codable, Sendable {
         case .hundredPoints: "100 points"
         case .firstPhoto: "First progress photo"
         case .programDone: "Program finished"
+        case .fiftyClasses: "Fifty classes"
+        case .everyColor: "Every color"
         case .leftSplit: "Left split"
         case .rightSplit: "Right split"
         case .middleSplit: "Middle split"
@@ -47,7 +49,22 @@ enum AchievementKind: String, CaseIterable, Identifiable, Codable, Sendable {
         case .hundredPoints: "Earn 100 points"
         case .firstPhoto: "Add a progress photo"
         case .programDone: "Finish every day of a program"
+        case .fiftyClasses: "Do fifty classes"
+        case .everyColor: "Do a class of each kind"
         default: "Reported by you"
+        }
+    }
+
+    /// The yarn of its patch.
+    var thread: Color {
+        switch self {
+        case .firstClass, .touchToes: ClassCategory.flexibility.thread
+        case .threeDays, .palmsFlat, .fiftyClasses: ClassCategory.mobility.thread
+        case .sevenDays, .leftSplit: ClassCategory.splits.thread
+        case .tenClasses, .deepSquat: ClassCategory.backCare.thread
+        case .hundredPoints, .rightSplit: ClassCategory.recovery.thread
+        case .firstPhoto, .everyColor: ClassCategory.desk.thread
+        case .programDone, .middleSplit: ClassCategory.relax.thread
         }
     }
 
@@ -60,6 +77,8 @@ enum AchievementKind: String, CaseIterable, Identifiable, Codable, Sendable {
         case .hundredPoints: "bolt.fill"
         case .firstPhoto: "camera"
         case .programDone: "flag.checkered"
+        case .fiftyClasses: "50.circle"
+        case .everyColor: "paintpalette"
         case .leftSplit, .rightSplit: "figure.gymnastics"
         case .middleSplit: "figure.cooldown"
         case .touchToes: "figure.flexibility"

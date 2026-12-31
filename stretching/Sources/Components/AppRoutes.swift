@@ -1,27 +1,35 @@
 import SwiftUI
 
-/// The pages any stack in the app can push: a class, a program day, a program, a category and a
-/// titled list. Used by every tab and by sheets that host their own stack.
+/// The pages any stack in the app can push: a class (also as a program day), a program, a category and
+/// a titled list. Used by every tab and by sheets that host their own stack.
 struct AppRoutes: ViewModifier {
+    @Namespace private var space
+
     func body(content: Content) -> some View {
         content
-            .navigationDestination(for: StretchClass.self) { item in
-                ClassDetailView(item: item)
-            }
-            .navigationDestination(for: DayRoute.self) { route in
-                if let program = Catalog.program(route.programID),
-                   let item = program.days.first(where: { $0.number == route.day })?.stretchClass {
-                    ClassDetailView(item: item, program: program, day: route.day)
+            .environment(\.zoomSpace, space)
+            .navigationDestination(for: ClassRoute.self) { route in
+                if let item = Catalog.stretchClass(route.classID) {
+                    ClassDetailView(item: item, program: route.programID.flatMap(Catalog.program), day: route.day)
+                        .zoomsFrom(route.source)
+                        .environment(\.zoomSpace, space)
                 }
             }
-            .navigationDestination(for: StretchProgram.self) { program in
-                ProgramDetailView(program: program)
+            .navigationDestination(for: ProgramRoute.self) { route in
+                if let program = Catalog.program(route.programID) {
+                    ProgramDetailView(program: program)
+                        .zoomsFrom(route.source)
+                        .environment(\.zoomSpace, space)
+                }
             }
             .navigationDestination(for: ClassCategory.self) { category in
                 ClassListView(title: category.title, subtitle: category.blurb, classes: Catalog.classes(in: category))
+                    .zoomsFrom(category.id)
+                    .environment(\.zoomSpace, space)
             }
             .navigationDestination(for: ClassListRoute.self) { route in
                 ClassListView(title: route.title, subtitle: nil, classes: route.classIDs.compactMap(Catalog.stretchClass))
+                    .environment(\.zoomSpace, space)
             }
     }
 }

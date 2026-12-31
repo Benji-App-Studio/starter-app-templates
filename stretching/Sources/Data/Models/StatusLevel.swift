@@ -6,11 +6,11 @@ enum StatusLevel: Int, CaseIterable {
 
     var title: String {
         switch self {
-        case .explorer: "Explorer"
-        case .junior: "Junior"
-        case .regular: "Regular"
-        case .devoted: "Devoted"
-        case .master: "Master"
+        case .explorer: "First threads"
+        case .junior: "Small mat"
+        case .regular: "Good mat"
+        case .devoted: "Long mat"
+        case .master: "Master weaver"
         }
     }
 

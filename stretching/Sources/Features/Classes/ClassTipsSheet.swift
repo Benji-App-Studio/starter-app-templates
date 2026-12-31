@@ -1,17 +1,18 @@
 import SwiftUI
 
-/// "Before you start", shown before a class: a few safety and comfort tips, with Don't show this again.
+/// "Before you start": a few safety and comfort tips, shown before your first class. Settings can bring
+/// them back.
 struct ClassTipsSheet: View {
     let onStart: () -> Void
-    @Environment(AppModel.self) private var model
-    @State private var hideNextTime = false
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// The height of the tips and the button, so the sheet is as high as its words.
+    @State private var height: CGFloat = 480
     @ScaledMetric(relativeTo: .body) private var iconWidth = 28.0
 
     private let tips: [(String, String)] = [
         ("wind", "Breathe slowly. Stretch to a gentle pull, never to pain."),
-        ("speaker.wave.2", "Noa talks you through each pose. Turn your sound on, or read the cues on screen."),
-        ("arrow.left.arrow.right", "Sided poses switch halfway. You will hear \"switch sides\" and feel a tap."),
+        ("speaker.wave.2", "Noa talks you through each pose, and her words are on screen too. You choose how much she says."),
+        ("timer", "You get time to move into each pose. The clock starts when the hold does."),
         ("cross.case", "If you have an injury or a health condition, check with a professional first."),
     ]
 
@@ -39,35 +40,18 @@ struct ClassTipsSheet: View {
                 }
             }
             .padding(Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.xs)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 + Theme.Size.primaryButton + Theme.Spacing.xl }
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom) {
-            VStack(spacing: Theme.Spacing.xs) {
-                Button { hideNextTime.toggle() } label: {
-                    HStack(spacing: Theme.Spacing.sm) {
-                        CheckMark(isOn: hideNextTime, isSquare: true)
-                        Text("Don't show this again")
-                            .font(Theme.Typeface.callout)
-                            .foregroundStyle(Theme.ink)
-                    }
-                    .frame(minHeight: Theme.Size.tapTarget)
-                    .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(hideNextTime ? .isSelected : [])
-                .sensoryFeedback(.selection, trigger: hideNextTime)
-                PrimaryButton(title: "Start") {
-                    if hideNextTime { model.showsClassTips = false }
-                    onStart()
-                }
-            }
+            PrimaryButton(title: "Start", action: onStart)
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.sm)
             .background(Theme.background)
         }
         .background(Theme.background)
-        // Tall enough for the tips at default sizes; full height once the text grows.
-        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.fraction(0.62), .large])
+        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.height(height), .large])
         .presentationDragIndicator(.visible)
     }
 }

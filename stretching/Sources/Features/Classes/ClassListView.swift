@@ -15,9 +15,7 @@ struct ClassListView: View {
                         .foregroundStyle(Theme.secondary)
                         .padding(.bottom, Theme.Spacing.xs)
                 }
-                ForEach(classes) { item in
-                    ClassRow(item: item, showsSchedule: true)
-                }
+                ClassList(classes: classes)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.section)

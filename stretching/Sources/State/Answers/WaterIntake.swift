@@ -1,7 +1,7 @@
 import Foundation
 
-/// Onboarding step 12. Shown in Profile with a daily water tip on Home.
-enum WaterIntake: String, ChatChoice, Codable, Sendable {
+/// Set in Profile, with a daily water tip on Home.
+enum WaterIntake: String, AnswerChoice, Codable, Sendable {
     case underTwo, twoFour, fiveSeven, overSeven
 
     var title: String {

@@ -4,6 +4,8 @@ import SwiftUI
 struct ClassRow: View {
     let item: StretchClass
     var showsSchedule = false
+    /// The part of the page the row is in, because one class can be on a page twice.
+    var source = "row"
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -14,15 +16,20 @@ struct ClassRow: View {
             : AnyLayout(HStackLayout(spacing: spacing))
     }
 
+    private var zoomID: String { "\(source)-\(item.id)" }
+
     var body: some View {
         let row = layout(Theme.Spacing.sm)
         let meta = layout(Theme.Spacing.xs)
         row {
-            NavigationLink(value: item) {
+            NavigationLink(value: ClassRoute(classID: item.id, source: zoomID)) {
                 HStack(spacing: Theme.Spacing.sm) {
-                    PoseArt(art: item.art, radius: Theme.Radius.control, padding: Theme.Spacing.xxs)
+                    PoseArt(art: item.art, radius: 0, padding: Theme.Spacing.xxs)
                         .frame(width: Theme.Size.classThumb.width, height: Theme.Size.classThumb.height)
+                        .overlay(alignment: .bottom) { ThreadLine(category: item.category) }
+                        .clipShape(.rect(cornerRadius: Theme.Radius.control))
                         .overlay(alignment: .topTrailing) { LockBadge(isLocked: !model.isUnlocked(item), compact: true) }
+                        .zoomSource(zoomID)
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                         Text(item.title)
                             .font(Theme.Typeface.headline)

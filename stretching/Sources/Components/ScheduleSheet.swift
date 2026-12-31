@@ -1,98 +1,65 @@
 import SwiftData
 import SwiftUI
 
-/// A short sheet to pick a day and time for a class, with an optional reminder. Done adds it to
-/// Scheduled classes on Home.
+/// Plan a class for a day and a time, with a reminder if you want one. The sheet is as high as its
+/// content.
 struct ScheduleSheet: View {
     let item: StretchClass
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var date = Calendar.current.date(byAdding: .hour, value: 1, to: .now) ?? .now
     @State private var remind = true
-    @State private var picking: Picking?
-    @State private var detent = PresentationDetent.medium
-
-    enum Picking { case day, time }
+    @State private var isSaving = false
+    @State private var height: CGFloat = 380
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                SheetHeader(title: "Schedule your class") { dismiss() }
+            VStack(spacing: Theme.Spacing.lg) {
+                SheetHeader(title: "Plan this class") { dismiss() }
                 Text(item.title)
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
-                    .frame(maxWidth: .infinity)
                     .multilineTextAlignment(.center)
-
-                FieldButton(label: "Day", value: date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()),
-                            symbol: "calendar", isActive: picking == .day) { toggle(.day) }
-                if picking == .day {
+                VStack(spacing: Theme.Spacing.xs) {
+                    // Only times that are still to come can be chosen.
                     DatePicker("Day", selection: $date, in: Date.now..., displayedComponents: .date)
-                        .datePickerStyle(.graphical)
-                        .labelsHidden()
+                        .frame(minHeight: Theme.Size.tapTarget)
+                    Divider().overlay(Theme.hairline)
+                    DatePicker("Time", selection: $date, in: Date.now..., displayedComponents: .hourAndMinute)
+                        .frame(minHeight: Theme.Size.tapTarget)
+                    Divider().overlay(Theme.hairline)
+                    Toggle("Remind me", isOn: $remind)
+                        .frame(minHeight: Theme.Size.tapTarget)
                 }
-                FieldButton(label: "Time", value: date.formatted(date: .omitted, time: .shortened),
-                            symbol: "clock", isActive: picking == .time) { toggle(.time) }
-                if picking == .time {
-                    DatePicker("Time", selection: $date, displayedComponents: .hourAndMinute)
-                        .datePickerStyle(.wheel)
-                        .labelsHidden()
-                        .frame(maxWidth: .infinity)
-                }
-                Toggle("Reminder", isOn: $remind)
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.ink)
-                    .frame(minHeight: Theme.Size.tapTarget)
-                Text(remind ? "\(AppConfig.name) will send a notification at this time." : "It will show under Scheduled classes on Home.")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
+                .font(Theme.Typeface.body)
+                .foregroundStyle(Theme.ink)
+                .card()
+                PrimaryButton(title: "Add to my classes", isLoading: isSaving, action: save)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .animation(Motion.step, value: picking)
+            .padding(.top, Theme.Spacing.xs)
+            .padding(.bottom, Theme.Spacing.md)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 + 12 }
         }
         .scrollBounceBehavior(.basedOnSize)
-        .background(Theme.background)
-        .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: "Done") { save() }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.xs)
-                .background(Theme.background)
-        }
-        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large], selection: $detent)
+        .presentationBackground(Theme.background)
+        .presentationDetents([.height(height), .large])
         .presentationDragIndicator(.visible)
     }
 
-    private func toggle(_ field: Picking) {
-        picking = picking == field ? nil : field
-        if picking != nil { detent = .large }
-    }
-
     private func save() {
-        let scheduled = ScheduledClass(classID: item.id, date: date, remind: remind)
-        context.insert(scheduled)
-        try? context.save()
-        let id = scheduled.id
-        let title = item.title
-        let when = date
-        if remind {
-            Task {
-                if await Reminders.requestPermission() == .granted {
-                    await Reminders.schedule(classID: item.id, id: id, title: title, at: when)
-                }
-            }
+        isSaving = true
+        Task {
+            // Only a reminder that iOS allows is promised.
+            let mayRemind = remind ? await Reminders.requestPermission() == .granted : false
+            context.insert(ScheduledClass(classID: item.id, date: date, remind: mayRemind))
+            try? context.save()
+            let day = date.spokenDay
+            model.showToast(remind && !mayRemind
+                ? "Planned for \(day), without a reminder. Notifications are off in Settings."
+                : "\(item.title): \(day)")
+            dismiss()
         }
-        model.showToast("\(title) is scheduled for \(dayText(when))")
-        dismiss()
-    }
-
-    /// "today at 7:00 PM", "tomorrow at 8:30 AM" or "Friday, Dec 19 at 7:00 PM".
-    private func dayText(_ date: Date) -> String {
-        let calendar = Calendar.current
-        let time = date.formatted(date: .omitted, time: .shortened)
-        if calendar.isDateInToday(date) { return "today at \(time)" }
-        if calendar.isDateInTomorrow(date) { return "tomorrow at \(time)" }
-        return "\(date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day())) at \(time)"
     }
 }

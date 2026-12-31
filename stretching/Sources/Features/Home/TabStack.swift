@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One tab's navigation stack, with the shared header (avatar and name, gear) and the routes every
+/// One tab's navigation stack, with the shared header (your avatar, and the gear) and the routes every
 /// tab can open (see `AppRoutes`).
 struct TabStack<Content: View>: View {
     @ViewBuilder let content: Content
@@ -12,16 +12,9 @@ struct TabStack<Content: View>: View {
                 .background(Theme.background)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button { model.showsProfile = true } label: {
-                            HStack(spacing: Theme.Spacing.xs) {
-                                UserAvatar()
-                                Text(model.displayName)
-                                    .font(Theme.Typeface.headline)
-                                    .foregroundStyle(Theme.ink)
-                                    .lineLimit(1)
-                            }
-                        }
-                        .accessibilityLabel("Profile, \(model.displayName)")
+                        Button { model.showsProfile = true } label: { UserAvatar() }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Profile")
                     }
                     .sharedBackgroundVisibility(.hidden)
                     ToolbarItem(placement: .topBarTrailing) {

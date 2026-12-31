@@ -16,9 +16,8 @@ enum ActivityRange: String, CaseIterable, Identifiable {
     }
 
     /// Where the range starts, or nil for all time.
-    var start: Date? {
+    func start(at now: Date) -> Date? {
         let calendar = Calendar.current
-        let now = Date.now
         return switch self {
         case .week: calendar.dateInterval(of: .weekOfYear, for: now)?.start
         case .month: calendar.dateInterval(of: .month, for: now)?.start

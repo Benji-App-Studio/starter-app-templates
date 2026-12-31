@@ -5,7 +5,7 @@ struct SleepTipCard: View {
     let program: StretchProgram
 
     var body: some View {
-        NavigationLink(value: program) {
+        NavigationLink(value: ProgramRoute(programID: program.id)) {
             HStack(spacing: Theme.Spacing.md) {
                 Image(systemName: "moon.stars.fill")
                     .font(.title2)

@@ -13,7 +13,7 @@ struct ReportedAchievementView: View {
             ScrollView {
                 VStack(spacing: Theme.Spacing.lg) {
                     if let data = item.photoData {
-                        PhotoThumb(data: data)
+                        PhotoThumb(data: data, side: 1200)
                             .frame(height: 320)
                             .frame(maxWidth: .infinity)
                             .clipShape(.rect(cornerRadius: Theme.Radius.card))

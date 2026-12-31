@@ -20,9 +20,14 @@ struct StretchProgram: Identifiable, Hashable, Sendable {
 
     var dayCount: Int { classIDs.count }
 
-    /// The typical class length, for the program card.
-    var averageMinutes: Int {
-        let minutes = days.compactMap { $0.stretchClass?.minutes }
+    /// The first day that is still open, or nil when the program is done.
+    func nextDay(after completed: Set<Int>) -> ProgramDay? {
+        days.first { !completed.contains($0.number) }
+    }
+
+    /// The typical class length at a level, for the program card.
+    func averageMinutes(at level: Level) -> Int {
+        let minutes = days.compactMap { $0.stretchClass?.minutes(at: level) }
         guard !minutes.isEmpty else { return 0 }
         return Int((Double(minutes.reduce(0, +)) / Double(minutes.count)).rounded())
     }

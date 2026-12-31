@@ -19,8 +19,11 @@ enum Catalog {
     static var challenge: StretchProgram? { programs.first(where: \.isChallenge) }
 
     /// One free class a day, the same for everyone on a given date.
-    static func dailyStretch(on date: Date = .now) -> StretchClass? {
-        let free = classes.filter(\.isFree)
+    static func dailyStretch(on date: Date, skipping done: Set<String> = []) -> StretchClass? {
+        let all = classes.filter(\.isFree)
+        // After the first one, another one. When you did them all, start again.
+        let rest = all.filter { !done.contains($0.id) }
+        let free = rest.isEmpty ? all : rest
         guard !free.isEmpty else { return nil }
         let day = Calendar.current.ordinality(of: .day, in: .era, for: date) ?? 0
         return free[day % free.count]

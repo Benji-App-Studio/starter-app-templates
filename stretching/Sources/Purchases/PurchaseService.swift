@@ -37,8 +37,7 @@ protocol PurchaseService: AnyObject {
     func configure(onChange: @escaping (Bool) -> Void)
     func isEntitled() async throws -> Bool
     func plans() async throws -> [Plan]
-    /// True when the purchase went through, false when the person cancelled.
-    func purchase(_ planID: PlanID) async throws -> Bool
+    func purchase(_ planID: PlanID) async throws -> PurchaseOutcome
     /// The entitlement after restoring.
     func restore() async throws -> Bool
     /// True when the paywall designed in the RevenueCat dashboard can be shown.

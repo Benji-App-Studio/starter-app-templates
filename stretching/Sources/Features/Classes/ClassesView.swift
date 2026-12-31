@@ -4,11 +4,12 @@ import SwiftUI
 /// The class library: your favorites, then the category cards. With filters on, a list of the
 /// classes that match.
 struct ClassesView: View {
+    @Environment(AppModel.self) private var model
     @Query(sort: \FavoriteClass.addedAt, order: .reverse) private var favorites: [FavoriteClass]
     @State private var filter = ClassFilter()
     @State private var showsFilters = false
 
-    private var filtered: [StretchClass] { Catalog.classes.filter(filter.matches) }
+    private var filtered: [StretchClass] { Catalog.classes.filter { filter.matches($0, level: model.level) } }
 
     var body: some View {
         ScrollView {
@@ -31,13 +32,19 @@ struct ClassesView: View {
                             ContentUnavailableView("No classes match", systemImage: "line.3.horizontal.decrease.circle",
                                                    description: Text("Try fewer filters, or clear them to see everything."))
                         }
-                        ForEach(filtered) { item in
-                            ClassRow(item: item, showsSchedule: true)
+                        if !filtered.isEmpty {
+                            ClassList(classes: filtered, source: "filtered")
                         }
                     }
                 } else {
                     let favoriteClasses = favorites.compactMap { Catalog.stretchClass($0.classID) }
-                    if !favoriteClasses.isEmpty {
+                    if favoriteClasses.count == 1 {
+                        // One card in a row would leave the rest of the row empty.
+                        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                            SectionHeader(title: "Favorites")
+                            ClassList(classes: favoriteClasses, source: "Favorites")
+                        }
+                    } else if !favoriteClasses.isEmpty {
                         ClassStrip(title: "Favorites", classes: favoriteClasses)
                     }
                     VStack(spacing: Theme.Spacing.md) {
@@ -46,6 +53,7 @@ struct ClassesView: View {
                                 CategoryCard(category: category)
                             }
                             .buttonStyle(PressStyle())
+                            .zoomSource(category.id)
                         }
                     }
                 }
@@ -56,19 +64,17 @@ struct ClassesView: View {
         }
         .navigationTitle("Classes")
         .toolbarTitleDisplayMode(.inlineLarge)
-        .safeAreaInset(edge: .top, alignment: .trailing) {
-            Button { showsFilters = true } label: {
-                Label(filter.isActive ? "Filters (\(filter.count))" : "Filters", systemImage: "line.3.horizontal.decrease")
-                    .font(Theme.Typeface.callout.weight(.semibold))
-                    .foregroundStyle(filter.isActive ? Theme.onAccent : Theme.accent)
-                    .padding(.horizontal, Theme.Spacing.md)
-                    .frame(minHeight: Theme.Size.tapTarget)
-                    .background(filter.isActive ? Theme.accent : Theme.accentSoft, in: .capsule)
-                    .contentTransition(.numericText())
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { showsFilters = true } label: {
+                    if filter.isActive {
+                        Text("\(filter.count) on").font(Theme.Typeface.callout.weight(.semibold))
+                    } else {
+                        Image(systemName: "line.3.horizontal.decrease")
+                    }
+                }
+                .accessibilityLabel(filter.isActive ? "Filters, \(filter.count) on" : "Filters")
             }
-            .buttonStyle(PressStyle())
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.xs)
         }
         .sheet(isPresented: $showsFilters) {
             FiltersSheet(filter: $filter)

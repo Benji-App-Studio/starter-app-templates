@@ -8,6 +8,7 @@ struct RecentSessions: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.modelContext) private var context
     @State private var pendingDelete: ClassSession?
+    @State private var confirmsDelete = false
     @State private var showsAll = false
 
     /// How many classes show before "Show all".
@@ -24,12 +25,13 @@ struct RecentSessions: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             SectionHeader(title: "Recent classes")
-            if sessions.isEmpty {
-                Text("No classes in this range.")
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.secondary)
-            }
             VStack(spacing: 0) {
+                if sessions.isEmpty {
+                    Text("No classes in this range.")
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
+                        .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget, alignment: .leading)
+                }
                 ForEach(shown) { session in
                     rowLayout {
                         Image(Catalog.stretchClass(session.classID)?.art ?? "noa-wave")
@@ -61,7 +63,10 @@ struct RecentSessions: View {
                     .contentShape(.rect)
                     .accessibilityElement(children: .combine)
                     .contextMenu {
-                        Button("Delete from history", systemImage: "trash", role: .destructive) { pendingDelete = session }
+                        Button("Delete from history", systemImage: "trash", role: .destructive) {
+                            pendingDelete = session
+                            confirmsDelete = true
+                        }
                     }
                     if session.id != shown.last?.id {
                         Divider().overlay(Theme.hairline)
@@ -79,7 +84,7 @@ struct RecentSessions: View {
                 .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
             }
         }
-        .confirmationDialog("Delete this class from your history?", isPresented: confirmsDelete, titleVisibility: .visible, presenting: pendingDelete) { session in
+        .confirmationDialog("Delete this class from your history?", isPresented: $confirmsDelete, titleVisibility: .visible, presenting: pendingDelete) { session in
             Button("Delete", role: .destructive) {
                 context.delete(session)
                 try? context.save()
@@ -88,9 +93,5 @@ struct RecentSessions: View {
         } message: { session in
             Text("\(session.title): its minutes and points leave your totals.")
         }
-    }
-
-    private var confirmsDelete: Binding<Bool> {
-        Binding { pendingDelete != nil } set: { if !$0 { pendingDelete = nil } }
     }
 }
