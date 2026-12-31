@@ -9,7 +9,7 @@ enum SampleData {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
         let baby = Baby(name: "Mia", birthDate: calendar.date(byAdding: .day, value: -96, to: today) ?? today,
-                        isBorn: true, sex: .girl, isFirst: true)
+                        isBorn: true)
         context.insert(baby)
         let id = baby.id
 
@@ -108,7 +108,7 @@ enum SampleData {
 
         for milestoneID in ["m2-1", "m2-2", "m2-5"] {
             let milestone = LogEntry(kind: .milestone, profileID: id, start: calendar.date(byAdding: .day, value: -20, to: today) ?? today)
-            milestone.subtype = milestoneID
+            milestone.title = milestoneID
             context.insert(milestone)
         }
 

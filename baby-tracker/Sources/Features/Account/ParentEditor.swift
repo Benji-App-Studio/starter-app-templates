@@ -1,42 +1,38 @@
 import SwiftUI
 
-/// The parent's first name and relationship to the baby, as paper fields like onboarding.
+/// The parent's first name and what they are to the baby.
 struct ParentEditor: View {
-    @Environment(AppModel.self) private var model
+    private let model: AppModel
     @Environment(\.dismiss) private var dismiss
-    @State private var name = ""
-    @State private var relationship: Relationship = .mother
+    @State private var name: String
+    @State private var relationship: Relationship
+
+    init(model: AppModel) {
+        self.model = model
+        _name = State(initialValue: model.parentName)
+        _relationship = State(initialValue: model.relationship)
+    }
 
     var body: some View {
-        NavigationStack {
+        VStack(spacing: 0) {
+            LogSheetHeader(title: "You", saveTitle: "Save", canSave: true, close: { dismiss() }, save: save)
             ScrollView {
-                VStack(spacing: Theme.Spacing.md) {
-                    FloatingTextField(label: "Your first name", text: $name)
-                    FormGroup {
-                        AccountMenuRow(title: "Relationship to baby", options: Relationship.allCases, label: \.title, selection: $relationship)
-                    }
+                FormGroup {
+                    FormField(label: "Your first name", text: $name, isName: true)
+                    AccountMenuRow(title: "Your role", options: Relationship.allCases, label: \.title, selection: $relationship)
                 }
-                .padding(Theme.Spacing.gutter)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.xs)
             }
             .scrollBounceBehavior(.basedOnSize)
-            .background(Theme.background)
-            .navigationTitle("You")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
-                        model.parentName = name.trimmingCharacters(in: .whitespaces)
-                        model.relationship = relationship
-                        dismiss()
-                    }
-                }
-            }
         }
-        .presentationDetents([.medium])
-        .onAppear {
-            name = model.parentName
-            relationship = model.relationship
-        }
+        .background(Theme.background)
+        .presentationDetents([.medium, .large])
+    }
+
+    private func save() {
+        model.parentName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        model.relationship = relationship
+        dismiss()
     }
 }

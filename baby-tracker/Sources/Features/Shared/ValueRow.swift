@@ -20,7 +20,7 @@ struct ValueRow: View {
             }
             .contentShape(.rect)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressStyle())
         .animation(Motion.quick, value: value)
     }
 }

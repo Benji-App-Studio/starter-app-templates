@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A baby first: the date and what happened, like "First word: mama". Ideas help while it is empty.
+/// A first time: the date and what happened, like "First word: mama". Ideas help while it is empty.
 struct FirstForm: View {
     @Bindable var draft: LogDraft
 
@@ -9,7 +9,7 @@ struct FirstForm: View {
     var body: some View {
         FormGroup {
             LogDateRow(label: "Date", date: $draft.start, components: .date)
-            LabeledTextRow(label: "Baby First", placeholder: "First word: mama", text: $draft.title)
+            FormField(label: "What happened", placeholder: "First word: mama", text: $draft.title)
             if draft.title.isEmpty {
                 FlowLayout {
                     ForEach(ideas, id: \.self) { idea in
@@ -19,7 +19,7 @@ struct FirstForm: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, Theme.Spacing.lg)
                 .padding(.vertical, Theme.Spacing.md)
-                .transition(.opacity)
+                .transition(Unfold())
             }
         }
         .animation(Motion.card, value: draft.title.isEmpty)

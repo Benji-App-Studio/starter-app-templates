@@ -7,16 +7,8 @@ struct AmountRow: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        let unit = model.volumeUnit
-        InlineNumberRow(
-            label: label,
-            unit: unit.title,
-            value: Binding(
-                get: { millilitres.map(unit.display) },
-                set: { millilitres = $0.map(unit.millilitres) }
-            ),
-            fractionDigits: unit == .ml ? 0 : 1,
-            switchesVolumeUnit: true
-        )
+        let unit = model.units.volume
+        InlineNumberRow(label: label, unit: unit.title, value: $millilitres[volume: unit],
+                        fractionDigits: unit == .ml ? 0 : 1, switchesVolumeUnit: true)
     }
 }

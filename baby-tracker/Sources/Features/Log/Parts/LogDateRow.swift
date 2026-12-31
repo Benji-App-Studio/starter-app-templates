@@ -6,10 +6,9 @@ struct LogDateRow: View {
     let label: String
     @Binding var date: Date
     var components: DatePickerComponents = [.date, .hourAndMinute]
-    var range: ClosedRange<Date> = Date.distantPast...Date.now.addingTimeInterval(86_400 * 366)
+    var range: ClosedRange<Date> = Date.distantPast...Date.now
     var isSet = true
     @State private var isOpen = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var value: String {
         guard isSet else { return "Add" }
@@ -29,7 +28,7 @@ struct LogDateRow: View {
                 }
                 .contentShape(.rect)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressStyle())
             .accessibilityLabel(label)
             .accessibilityValue(value)
             .accessibilityHint(isOpen ? "Closes the time wheels" : "Opens the time wheels")
@@ -40,7 +39,7 @@ struct LogDateRow: View {
                     .frame(maxWidth: .infinity)
                     .padding(.horizontal, Theme.Spacing.md)
                     .padding(.bottom, Theme.Spacing.xs)
-                    .transition(Motion.rowTransition(reduceMotion: reduceMotion))
+                    .transition(Unfold())
             }
         }
         .clipped()

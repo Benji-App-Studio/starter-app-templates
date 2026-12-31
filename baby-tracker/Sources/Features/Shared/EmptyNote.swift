@@ -14,6 +14,7 @@ struct EmptyNote: View {
             Text(title)
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
             Text(message)
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.secondary)

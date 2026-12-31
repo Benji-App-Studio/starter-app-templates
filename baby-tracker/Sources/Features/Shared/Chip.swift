@@ -12,7 +12,7 @@ struct Chip: View {
                 if isOn {
                     Image(systemName: "checkmark")
                         .font(.caption.weight(.bold))
-                        .transition(.opacity.combined(with: .scale(scale: 0.6)))
+                        .transition(.identity)
                 }
                 Text(title)
             }

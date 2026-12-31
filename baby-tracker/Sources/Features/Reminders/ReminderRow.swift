@@ -4,14 +4,17 @@ import SwiftUI
 /// "Nap reminder for Mia · Past naptime by 1h 46m" with its switch.
 struct ReminderRow: View {
     @Bindable var reminder: Reminder
-    let babyName: String
+    /// The child it is for; nil for the parent.
+    let baby: Baby?
     let open: () -> Void
     @Environment(\.modelContext) private var context
+    @Environment(AppModel.self) private var model
 
     private var title: String {
         if !reminder.isRecurring { return reminder.title.isEmpty ? "Reminder" : reminder.title }
         if reminder.type == .custom { return reminder.title.isEmpty ? "Custom reminder" : reminder.title }
-        return "\(reminder.type.title) reminder for \(babyName)"
+        guard let baby else { return "\(reminder.type.title) reminder" }
+        return "\(reminder.type.title) reminder for \(baby.name)"
     }
 
     var body: some View {
@@ -34,7 +37,7 @@ struct ReminderRow: View {
                 }
                 .contentShape(.rect)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressStyle())
             Toggle(title, isOn: $reminder.isOn)
                 .labelsHidden()
                 .tint(Theme.accent)
@@ -44,23 +47,27 @@ struct ReminderRow: View {
         .frame(minHeight: Theme.Size.row)
         .onChange(of: reminder.isOn) {
             try? context.save()
-            Task { await ReminderScheduler.reschedule(context: context) }
+            ReminderScheduler.refresh(context: context, model: model)
         }
         .sensoryFeedback(.selection, trigger: reminder.isOn)
     }
 
     private func status(now: Date) -> String {
         guard reminder.isOn else { return "Off" }
-        if !reminder.isRecurring { return reminder.date.map(Format.dayTime) ?? "No time set" }
+        if !reminder.isRecurring {
+            guard let date = reminder.date else { return "No time set" }
+            return date > now ? Format.dayTime(date) : "Done · \(Format.dayTime(date))"
+        }
         switch reminder.type {
         case .feed, .pump:
-            let kinds: [LogKind] = reminder.type == .feed ? [.breastfeed, .bottle, .solids, .combo] : [.pump]
             let every = "Every \(Format.duration(TimeInterval(reminder.intervalMinutes * 60)))"
-            guard let last = ReminderScheduler.lastStart(kinds: kinds, profile: reminder.profileID, context: context) else { return every }
-            let due = last.addingTimeInterval(TimeInterval(reminder.intervalMinutes * 60))
+            guard let due = ReminderScheduler.nextSession(for: reminder, context: context) else {
+                return "\(every), from the next \(reminder.type == .feed ? "feed" : "pumping") on"
+            }
             return due > now ? "\(every) · next at \(Format.time(due))" : "\(every) · due \(Format.ago(due, now: now))"
         case .nap:
-            return NapPlan.status(for: reminder, lastWake: ReminderScheduler.lastWake(profile: reminder.profileID, context: context), now: now)
+            if let baby, !baby.isBorn { return "Starts when \(baby.name) is here" }
+            return NapPlan.status(for: reminder, sleeps: ReminderScheduler.recentSleeps(profile: reminder.profileID, context: context), now: now).text(now: now)
         case .custom:
             return reminder.times.sorted().map(Format.minutesOfDay).joined(separator: ", ")
         }

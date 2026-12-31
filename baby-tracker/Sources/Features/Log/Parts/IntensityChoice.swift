@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Mild, Moderate, Severe as three dots that deepen in tone, ringed when chosen. Nothing is chosen until
+/// Slight, Medium, Strong as three dots that deepen in tone, ringed when chosen. Nothing is chosen until
 /// someone taps, so opening the sheet never counts as a change.
 struct IntensityChoice: View {
     @Binding var selection: String?
@@ -16,9 +16,9 @@ struct IntensityChoice: View {
                     VStack(spacing: Theme.Spacing.xs) {
                         Circle()
                             .fill(Theme.accent.opacity([0.3, 0.6, 1][index]))
-                            .padding(isOn ? 4 : 0)
-                            .overlay { Circle().strokeBorder(isOn ? Theme.ink : .clear, lineWidth: 1.5) }
+                            .padding(5)
                             .frame(width: size, height: size)
+                            .overlay { ChoiceRing(shape: Circle(), isOn: isOn) }
                         Text(level.title)
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(isOn ? Theme.ink : Theme.secondary)
@@ -31,6 +31,7 @@ struct IntensityChoice: View {
                 .accessibilityAddTraits(isOn ? [.isSelected, .isButton] : .isButton)
             }
         }
+        .dynamicTypeSize(...Theme.Typeface.limit)
         .animation(Motion.quick, value: selection)
         .sensoryFeedback(.selection, trigger: selection)
     }

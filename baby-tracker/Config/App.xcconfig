@@ -14,6 +14,8 @@ APP_TEAM_ID =
 SUPPORT_EMAIL = support@example.com
 TERMS_URL = example.com/terms
 PRIVACY_URL = example.com/privacy
+// The app's page on the App Store; "Share" in Account sends it.
+STORE_URL = apps.apple.com
 // Brand accent as hex without "#": buttons, selection, the hero. Light and dark appearance.
 ACCENT_LIGHT = 2E5E5A
 ACCENT_DARK = 8CC5BD

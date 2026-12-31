@@ -3,13 +3,15 @@ import SwiftUI
 /// Date, weight, height and head size, each typed in place. Any one is enough to save.
 struct GrowthForm: View {
     @Bindable var draft: LogDraft
+    @Environment(AppModel.self) private var model
 
     var body: some View {
+        let unit = model.units.body
         FormGroup {
             LogDateRow(label: "Date", date: $draft.start, components: .date)
-            InlineNumberRow(label: "Weight", unit: "kg", value: $draft.weightKg)
-            InlineNumberRow(label: "Height", unit: "cm", value: $draft.heightCm, fractionDigits: 1)
-            InlineNumberRow(label: "Head Size", unit: "cm", value: $draft.headCm, fractionDigits: 1)
+            WeightRow(kg: $draft.weightKg)
+            InlineNumberRow(label: "Height", unit: unit.lengthTitle, value: $draft.heightCm[length: unit], fractionDigits: 1)
+            InlineNumberRow(label: "Head size", unit: unit.lengthTitle, value: $draft.headCm[length: unit], fractionDigits: 1)
         }
     }
 }

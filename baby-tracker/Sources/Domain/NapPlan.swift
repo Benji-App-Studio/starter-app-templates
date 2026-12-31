@@ -1,25 +1,54 @@
 import Foundation
 
-/// The nap times a nap reminder fires at, in minutes after midnight, kept inside the daytime hours.
+/// The parent's own nap plan, as clock times. Fixed times are used as they are; wake windows are counted
+/// from the last logged wake-up, so the screens and the notifications always say the same.
 enum NapPlan {
-    /// Assumed nap length when planning wake windows ahead of time.
+    /// Assumed nap length when planning the naps after the next one.
     static let assumedNapMinutes = 60
+    /// A first wake-up this long before the set morning still counts as the start of the day.
+    private static let earlyMorning: TimeInterval = 2 * 3600
 
-    static func times(for reminder: Reminder, lastWake: Date?) -> [Int] {
-        let count = max(1, min(5, reminder.napsPerDay))
-        if !reminder.usesWakeWindows {
-            return Array(reminder.times.prefix(count)).filter { $0 >= reminder.wakeMinutes && $0 < reminder.bedMinutes }
+    static func status(for reminder: Reminder, sleeps: [LogEntry], now: Date = .now) -> NapStatus {
+        if sleeps.contains(where: \.isRunning) { return .sleeping }
+        guard let due = remaining(reminder, sleeps: sleeps, now: now).first else { return .done }
+        return due > now ? .next(due) : .overdue(due)
+    }
+
+    /// The naps still to come today, soonest first. With wake windows the first one can already be past.
+    static func remaining(_ reminder: Reminder, sleeps: [LogEntry], now: Date) -> [Date] {
+        let morning = clock(reminder.wakeMinutes, on: now), evening = clock(reminder.bedMinutes, on: now)
+        guard reminder.usesWakeWindows else {
+            return planned(reminder, on: now).filter { $0 > now }
         }
-        var result: [Int] = []
-        var awake = reminder.wakeMinutes
-        for index in 0..<count {
-            let window = index < reminder.wakeWindows.count ? reminder.wakeWindows[index] : (reminder.wakeWindows.last ?? 120)
-            let nap = awake + window
-            guard nap < reminder.bedMinutes else { break }
+        let finished = sleeps.filter { !$0.isRunning && $0.finish(at: now) <= now }
+        let naps = finished.filter { $0.start >= morning && $0.start < evening }.count
+        let lastWake = finished.map { $0.finish(at: now) }.filter { $0 >= morning.addingTimeInterval(-earlyMorning) }.max()
+        return chain(reminder, from: lastWake ?? morning, skipping: naps, evening: evening)
+    }
+
+    /// The plan for a day nothing is logged on yet.
+    static func planned(_ reminder: Reminder, on day: Date) -> [Date] {
+        let morning = clock(reminder.wakeMinutes, on: day), evening = clock(reminder.bedMinutes, on: day)
+        guard reminder.usesWakeWindows else {
+            return reminder.times.prefix(reminder.napsPerDay).map { clock($0, on: day) }
+                .filter { $0 >= morning && $0 < evening }.sorted()
+        }
+        return chain(reminder, from: morning, skipping: 0, evening: evening)
+    }
+
+    private static func chain(_ reminder: Reminder, from wake: Date, skipping done: Int, evening: Date) -> [Date] {
+        var result: [Date] = [], awake = wake
+        for window in reminder.wakeWindows.prefix(reminder.napsPerDay).dropFirst(done) {
+            let nap = awake.addingTimeInterval(TimeInterval(window * 60))
+            guard nap < evening else { break }
             result.append(nap)
-            awake = nap + assumedNapMinutes
+            awake = nap.addingTimeInterval(TimeInterval(assumedNapMinutes * 60))
         }
         return result
+    }
+
+    static func clock(_ minutes: Int, on day: Date) -> Date {
+        Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: day) ?? day
     }
 
     /// Fixed nap times spread evenly across the day, used when the parent first picks a count.
@@ -30,18 +59,5 @@ enum NapPlan {
 
     static func defaultWindows(count: Int) -> [Int] {
         Array([105, 135, 150, 165, 180].prefix(count))
-    }
-
-    /// "Next nap at 1:30 PM" or "Past naptime by 1h 46m", for the reminder row.
-    static func status(for reminder: Reminder, lastWake: Date?, now: Date = .now) -> String {
-        let minutesNow = Calendar.current.component(.hour, from: now) * 60 + Calendar.current.component(.minute, from: now)
-        let planned = times(for: reminder, lastWake: lastWake)
-        if reminder.usesWakeWindows, let wake = lastWake, Calendar.current.isDateInToday(wake) {
-            let window = reminder.wakeWindows.first ?? 120
-            let due = wake.addingTimeInterval(TimeInterval(window * 60))
-            return due > now ? "Next nap at \(Format.time(due))" : "Past naptime by \(Format.duration(now.timeIntervalSince(due), showSeconds: false))"
-        }
-        if let next = planned.first(where: { $0 > minutesNow }) { return "Next nap at \(Format.minutesOfDay(next))" }
-        return planned.isEmpty ? "No naps inside daytime hours" : "Naps done for today"
     }
 }

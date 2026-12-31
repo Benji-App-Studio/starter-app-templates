@@ -4,19 +4,19 @@ import SwiftUI
 struct DiaperForm: View {
     @Bindable var draft: LogDraft
     @State private var showsDetail = true
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var isDirty: Bool { draft.tags.contains(DiaperKind.dirty.rawValue) }
 
     var body: some View {
         FormGroup {
             LogDateRow(label: "Time", date: $draft.start)
-            HStack(spacing: Theme.Spacing.md) {
+            HStack(alignment: .top, spacing: Theme.Spacing.md) {
                 ForEach(DiaperKind.allCases) { kind in
-                    WordCircle(title: kind.title, isOn: draft.tags.contains(kind.rawValue)) { toggle(kind) }
+                    ChoiceCircle(title: kind.title, icon: kind.icon, isOn: draft.tags.contains(kind.rawValue)) { toggle(kind) }
+                        .frame(maxWidth: .infinity)
                 }
             }
-            .ledgerSection(vertical: Theme.Spacing.section)
+            .formBlock()
             .sensoryFeedback(.selection, trigger: draft.tags)
 
             if isDirty {
@@ -24,7 +24,7 @@ struct DiaperForm: View {
                     Button {
                         withAnimation(Motion.card) { showsDetail.toggle() }
                     } label: {
-                        FormRow(label: "Texture & Color") {
+                        FormRow(label: "Texture and color") {
                             Image(systemName: "chevron.down")
                                 .font(.footnote.weight(.medium))
                                 .foregroundStyle(Theme.ink)
@@ -32,24 +32,24 @@ struct DiaperForm: View {
                         }
                         .contentShape(.rect)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PressStyle())
                     .accessibilityValue(showsDetail ? "Open" : "Closed")
                     if showsDetail {
                         VStack(spacing: Theme.Spacing.md) {
-                            swatches(DiaperDetail.textures) { SwatchChoice(title: $0, isOn: $1, art: DiaperSwatch.art($0), action: $2) }
-                            swatches(DiaperDetail.colors) { SwatchChoice(title: $0, isOn: $1, color: DiaperSwatch.color($0), action: $2) }
+                            swatches(DiaperDetail.textures) { SwatchChoice(title: $0, isOn: $1, face: .art(DiaperSwatch.art($0)), action: $2) }
+                            swatches(DiaperDetail.colors) { SwatchChoice(title: $0, isOn: $1, face: .color(DiaperSwatch.color($0)), action: $2) }
                         }
                         .padding(.horizontal, Theme.Spacing.sm)
                         .padding(.bottom, Theme.Spacing.lg)
-                        .transition(Motion.rowTransition(reduceMotion: reduceMotion))
+                        .transition(Unfold())
                     }
                 }
                 .clipped()
-                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                .transition(Unfold())
             }
 
             ToggleRow(label: "Blowout", isOn: $draft.flagA)
-            ToggleRow(label: "Diaper Rash", isOn: $draft.flagB)
+            ToggleRow(label: "Diaper rash", isOn: $draft.flagB)
         }
         .animation(Motion.card, value: isDirty)
     }

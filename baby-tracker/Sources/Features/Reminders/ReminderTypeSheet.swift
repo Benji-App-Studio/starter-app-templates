@@ -1,46 +1,48 @@
 import SwiftUI
 
-/// The kinds of recurring reminder, each with what it does and its drawing. Choosing one closes the sheet.
+/// The kinds of recurring reminder that fit the profile, each with what it does and its drawing.
+/// Choosing one closes the sheet.
 struct ReminderTypeSheet: View {
+    let types: [ReminderType]
     let choose: (ReminderType) -> Void
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 0) {
-                ForEach(ReminderType.allCases) { type in
-                    if type != ReminderType.allCases.first {
-                        Rectangle().fill(Theme.hairline).frame(height: 1)
-                    }
-                    Button {
-                        choose(type)
-                        dismiss()
-                    } label: {
-                        HStack(spacing: Theme.Spacing.md) {
-                            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                                Text(type.title)
-                                    .font(Theme.Typeface.cardTitle)
-                                    .foregroundStyle(Theme.ink)
-                                Text(type.explanation)
-                                    .font(Theme.Typeface.caption)
-                                    .foregroundStyle(Theme.secondary)
+        VStack(spacing: 0) {
+            SheetHeader(title: "Recurring reminder", symbol: "xmark", label: "Close", action: { dismiss() }) { EmptyView() }
+            ScrollView {
+                FormGroup {
+                    ForEach(types) { type in
+                        Button {
+                            choose(type)
+                            dismiss()
+                        } label: {
+                            HStack(spacing: Theme.Spacing.md) {
+                                ArtIcon(name: type.icon, size: 44)
+                                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                                    Text(type.title)
+                                        .font(Theme.Typeface.rowLabel)
+                                        .foregroundStyle(Theme.ink)
+                                    Text(type.explanation)
+                                        .font(Theme.Typeface.caption)
+                                        .foregroundStyle(Theme.secondary)
+                                }
+                                .multilineTextAlignment(.leading)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                             }
-                            .multilineTextAlignment(.leading)
-                            Spacer(minLength: Theme.Spacing.sm)
-                            ArtIcon(name: type.icon, size: 48)
+                            .padding(.horizontal, Theme.Spacing.lg)
+                            .padding(.vertical, Theme.Spacing.md)
+                            .contentShape(.rect)
                         }
-                        .padding(.horizontal, Theme.Spacing.gutter)
-                        .padding(.vertical, Theme.Spacing.md)
-                        .contentShape(.rect)
+                        .buttonStyle(PressStyle())
                     }
-                    .buttonStyle(.plain)
                 }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.xs)
             }
-            .padding(.top, Theme.Spacing.sm)
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .background(Theme.surface)
+        .background(Theme.background)
         .presentationDetents([.medium, .large])
-        .presentationBackground(Theme.surface)
     }
 }

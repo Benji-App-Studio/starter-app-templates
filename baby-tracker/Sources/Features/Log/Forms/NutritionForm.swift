@@ -8,8 +8,8 @@ struct NutritionForm: View {
     var body: some View {
         FormGroup {
             ChoiceRow<Meal>(selection: $draft.subtype, size: 52)
-                .ledgerSection(vertical: Theme.Spacing.lg)
-            LogDateRow(label: "Start Time", date: $draft.start)
+                .formBlock(vertical: Theme.Spacing.lg)
+            LogDateRow(label: "Start time", date: $draft.start)
             ValueRow(label: "Food", value: draft.foods.isEmpty ? nil : "Edit") { picking = true }
             ForEach(draft.foods) { food in
                 RemovableRow(title: food.name) {
@@ -19,19 +19,8 @@ struct NutritionForm: View {
         }
         .animation(Motion.card, value: draft.foods)
         .navigationDestination(isPresented: $picking) {
-            PickList(title: draft.kind.title, tint: draft.kind.tint, addPrompt: "Add Food", section: "Foods",
-                     items: [], selection: foodNames)
-        }
-    }
-
-    private var foodNames: Binding<[String]> {
-        Binding {
-            draft.foods.map(\.name)
-        } set: { names in
-            draft.foods.removeAll { !names.contains($0.name) }
-            for name in names where !draft.foods.contains(where: { $0.name == name }) {
-                draft.foods.append(FoodLog(name: name, category: "Food"))
-            }
+            PickList(title: draft.kind.title, addPrompt: "Add food", section: "Foods",
+                     items: [], selection: $draft.foodNames)
         }
     }
 }

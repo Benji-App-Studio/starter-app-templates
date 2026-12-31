@@ -1,13 +1,12 @@
 import SwiftUI
 
-/// Temperature typed in the person's own unit (°F in the US, °C elsewhere), stored in °C.
+/// Temperature typed in the person's own unit, stored in °C.
 struct TemperatureRow: View {
     @Binding var celsius: Double?
-
-    private var usesFahrenheit: Bool { Locale.current.measurementSystem == .us }
+    @Environment(AppModel.self) private var model
 
     var body: some View {
-        InlineNumberRow(label: "Temperature", unit: usesFahrenheit ? "°F" : "°C",
-                        value: $celsius[converting: usesFahrenheit], fractionDigits: 1)
+        let unit = model.units.temperature
+        InlineNumberRow(label: "Temperature", unit: unit.title, value: $celsius[temperature: unit], fractionDigits: 1)
     }
 }

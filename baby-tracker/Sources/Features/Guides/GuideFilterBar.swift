@@ -40,7 +40,7 @@ struct GuideFilterBar: View {
                         .frame(minHeight: Theme.Size.minTap)
                         .contentShape(.rect)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(PressStyle())
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }

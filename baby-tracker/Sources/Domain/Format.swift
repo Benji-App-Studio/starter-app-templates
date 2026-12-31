@@ -46,25 +46,16 @@ enum Format {
         return date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
     }
 
+    /// "9:10 – 10:02 PM", or one time when both ends show the same minute.
+    static func span(_ start: Date, _ end: Date) -> String {
+        guard end.timeIntervalSince(start) >= 60 else { return time(start) }
+        return (start..<end).formatted(.interval.hour().minute())
+    }
+
     /// "7:00 AM" from minutes after midnight.
     static func minutesOfDay(_ minutes: Int) -> String {
         let date = Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: .now) ?? .now
         return time(date)
-    }
-
-    static func temperature(_ celsius: Double) -> String {
-        let measurement = Measurement(value: celsius, unit: UnitTemperature.celsius)
-        return measurement.formatted(.measurement(width: .abbreviated, usage: .person, numberFormatStyle: .number.precision(.fractionLength(1))))
-    }
-
-    static func weight(_ kg: Double) -> String {
-        Measurement(value: kg, unit: UnitMass.kilograms)
-            .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...2))))
-    }
-
-    static func length(_ cm: Double) -> String {
-        Measurement(value: cm, unit: UnitLength.centimeters)
-            .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...1))))
     }
 
     /// "3 weeks old", "4 months old", "Due in 5 weeks".
@@ -72,12 +63,14 @@ enum Format {
         let calendar = Calendar.current
         if !isBorn {
             let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: birth)).day ?? 0
-            if days <= 0 { return "Due any day" }
+            if days < 0 { return "Due date was \(birth.formatted(.dateTime.month(.abbreviated).day()))" }
+            if days == 0 { return "Due today" }
             if days == 1 { return "Due tomorrow" }
             return days < 14 ? "Due in \(days) days" : "Due in \(days / 7) weeks"
         }
-        let parts = calendar.dateComponents([.year, .month, .day], from: birth, to: now)
+        let parts = calendar.dateComponents([.year, .month, .day], from: calendar.startOfDay(for: birth), to: calendar.startOfDay(for: now))
         let years = parts.year ?? 0, months = parts.month ?? 0, days = parts.day ?? 0
+        if years + months + days <= 0 { return "Born today" }
         if years > 0 { return years == 1 && months == 0 ? "1 year old" : "\(years)y \(months)m old" }
         if months > 0 { return months == 1 ? "1 month old" : "\(months) months old" }
         let weeks = days / 7
@@ -87,7 +80,8 @@ enum Format {
 
     /// "Age 9m 3d", shown under a checked milestone.
     static func ageShort(birth: Date, at date: Date) -> String {
-        let parts = Calendar.current.dateComponents([.month, .day], from: birth, to: date)
+        let calendar = Calendar.current
+        let parts = calendar.dateComponents([.month, .day], from: calendar.startOfDay(for: birth), to: calendar.startOfDay(for: date))
         return "Age \(max(0, parts.month ?? 0))m \(max(0, parts.day ?? 0))d"
     }
 }

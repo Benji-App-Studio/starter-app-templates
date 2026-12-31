@@ -1,204 +1,102 @@
-import Charts
+import SwiftData
 import SwiftUI
 
-/// One metric over the range: a serif headline, then Calendar (a 24-hour grid of the days), Graph (a bar
-/// per day against the average) or Entries (every entry behind the number, by day).
+/// One metric over the range: the number, a bar per day against the average, the week as a 24-hour grid,
+/// and every entry behind it.
 struct MetricDetailView: View {
+    enum Mode: Int, CaseIterable, Comparable {
+        case graph, calendar, entries
+
+        var title: String {
+            switch self {
+            case .graph: "Days"
+            case .calendar: "24 hours"
+            case .entries: "Entries"
+            }
+        }
+
+        static func < (left: Mode, right: Mode) -> Bool { left.rawValue < right.rawValue }
+    }
+
     let metric: TrendMetric
-    let entries: [LogEntry]
-    let profileName: String
-    @State private var range: TrendRange
-    @State private var mode = Mode.calendar
-    @State private var route: LogRoute?
-    @State private var grown = false
     @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(Navigator.self) private var navigator
+    @Query private var entries: [LogEntry]
+    @State private var mode = Mode.graph
 
-    enum Mode: String, CaseIterable { case calendar = "Calendar", graph = "Graph", entries = "Entries" }
-
-    init(metric: TrendMetric, initialRange: TrendRange, entries: [LogEntry], profileName: String) {
+    init(metric: TrendMetric, profile: Profile) {
         self.metric = metric
-        self.entries = entries
-        self.profileName = profileName
-        _range = State(initialValue: initialRange)
-    }
-
-    private var days: [Date] { range.days() }
-    private var counted: [Date] { TrendMetric.countedDays(days, entries: entries) }
-    private var metricEntries: [LogEntry] {
-        let kinds = metric.kinds
-        return entries.filter { kinds.contains($0.kind) }
-    }
-    private var current: Double? { metric.rangeValue(days: days, entries: entries, dayStart: model.dayStartMinutes, dayEnd: model.dayEndMinutes) }
-    private var previous: Double? { metric.rangeValue(days: range.days(offset: 1), entries: entries, dayStart: model.dayStartMinutes, dayEnd: model.dayEndMinutes) }
-    private var parts: [TrendPart] { metric.breakdown(days: days, entries: entries, dayStart: model.dayStartMinutes, dayEnd: model.dayEndMinutes) }
-
-    /// "Averaged over the 2 days since you started logging", when tracking began inside the range.
-    private var basis: String? {
-        guard range != .day, !counted.isEmpty, counted.count < days.count, !metric.isPerSession else { return nil }
-        return counted.count == 1 ? "Logging started today, so this is today's total." : "Averaged over the \(counted.count) days since logging started."
+        let id = profile.id
+        _entries = Query(filter: #Predicate { $0.profileID == id }, sort: \.start)
     }
 
     var body: some View {
+        let book = TrendBook(entries: entries, today: model.today, dayStart: model.dayStartMinutes, dayEnd: model.dayEndMinutes)
+        let counted = book.counted(navigator.range)
+        let current = metric.value(over: counted, book: book)
+        let parts = metric.breakdown(over: counted, book: book)
         ScrollView {
-            VStack(spacing: Theme.Spacing.md) {
+            VStack(spacing: Theme.Spacing.lg) {
                 VStack(spacing: Theme.Spacing.xs) {
-                    Text(current.map { metric.headline($0, unit: model.volumeUnit, range: range) } ?? "No entries yet")
+                    Text(current.map { metric.headline($0, unit: model.units.volume, range: navigator.range) } ?? "Nothing logged yet")
                         .font(Theme.Typeface.display)
                         .foregroundStyle(Theme.ink)
-                        .multilineTextAlignment(.center)
                         .contentTransition(.numericText())
-                    if let basis {
-                        Text(basis)
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.secondary)
-                            .multilineTextAlignment(.center)
-                    }
+                        .accessibilityAddTraits(.isHeader)
+                    Text(basis(counted, today: book.today))
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
+                    ComparisonNote(metric: metric, range: navigator.range, current: current,
+                                   previous: metric.value(over: book.counted(navigator.range, offset: 1), book: book))
                 }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.lg)
-                SegmentedPicker(options: Mode.allCases.map { ($0, $0.rawValue) }, selection: $mode)
-                    .padding(.horizontal, Theme.Spacing.gutter)
-                Group {
+                .multilineTextAlignment(.center)
+                .animation(Motion.step, value: navigator.range)
+                SegmentedPicker(options: Mode.allCases.map { ($0, $0.title) }, selection: $mode)
+                TimePages(value: mode) { mode in
                     switch mode {
-                    case .calendar: calendar
-                    case .graph: graph
+                    case .graph: MetricChart(metric: metric, range: navigator.range, average: current, book: book)
+                    case .calendar:
+                        WeekGrid(days: navigator.range.days(endingAt: model.today), entries: own, showsDayHeader: true) { navigator.edit($0) }
                     case .entries: entryList
                     }
                 }
-                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-                .id(mode)
+                if mode != .entries, !parts.isEmpty { SeriesLegend(metric: metric, parts: parts) }
             }
-            .padding(.bottom, Theme.Spacing.section)
-            .animation(Motion.step, value: mode)
-            .animation(Motion.step, value: range)
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.vertical, Theme.Spacing.md)
         }
         .background(Theme.background)
         .navigationTitle(metric.title)
-        .navigationSubtitle(profileName)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Menu {
-                    Picker("Range", selection: $range) {
-                        ForEach(TrendRange.allCases) { Text($0.longTitle).tag($0) }
-                    }
-                } label: {
-                    HStack(spacing: Theme.Spacing.xxs) {
-                        Text(range.title)
-                        Image(systemName: "chevron.down").font(.caption.weight(.semibold))
-                    }
-                    .font(Theme.Typeface.callout.weight(.medium))
-                    .foregroundStyle(Theme.ink)
-                }
-                .accessibilityLabel("Range, \(range.longTitle)")
-            }
-        }
-        .sheet(item: $route) { LogSheet(draft: $0.draft) }
-        .sensoryFeedback(.selection, trigger: range)
-        .onAppear { withAnimation(Motion.fill) { grown = true } }
+        .toolbar { ToolbarItem(placement: .primaryAction) { RangeMenu() } }
     }
 
-    private var summary: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            if !parts.isEmpty {
-                SeriesLegend(metric: metric, parts: parts, layout: .row)
-                    .padding(.horizontal, Theme.Spacing.gutter)
-            }
-            ComparisonFooter(metric: metric, range: range, current: current, previous: previous)
-        }
-        .padding(.top, Theme.Spacing.sm)
+    private var own: [LogEntry] {
+        let kinds = metric.kinds
+        return entries.filter { kinds.contains($0.kind) }
     }
 
-    // MARK: Calendar
-
-    private var calendar: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            WeekGrid(days: days, entries: metricEntries, showsDayHeader: true) { route = .edit($0) }
-                .id(range)
-            summary
-        }
+    /// Says what the number was counted over, so an average never surprises.
+    private func basis(_ counted: [DateInterval], today: Date) -> String {
+        guard counted.first?.start != today else { return "Today so far" }
+        let days = counted.count == 1 ? "1 full day" : "\(counted.count) full days"
+        return metric == .sleepLongest ? "In the last \(days)" : "Average of \(days), without today"
     }
 
-    // MARK: Graph
-
-    /// One bar per day, stacked by part where the metric has parts (feeds by kind, breastfeeding by side).
-    private var bars: [(day: Date, part: String, color: Color, value: Double)] {
-        days.flatMap { day -> [(day: Date, part: String, color: Color, value: Double)] in
-            let dayParts = metric.breakdown(days: [day], entries: entries, dayStart: model.dayStartMinutes, dayEnd: model.dayEndMinutes)
-            if !dayParts.isEmpty { return dayParts.map { (day, $0.title, $0.color, $0.value) } }
-            let value = metric.value(day: day, entries: entries, dayStart: model.dayStartMinutes, dayEnd: model.dayEndMinutes) ?? 0
-            return [(day, metric.title, metric.seriesColor, value)]
-        }
-    }
-
-    private var graph: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            Chart {
-                ForEach(Array(bars.enumerated()), id: \.offset) { _, bar in
-                    BarMark(x: .value("Day", bar.day, unit: .day), y: .value(metric.title, grown ? bar.value : 0))
-                        .foregroundStyle(bar.color)
-                }
-                if let current, !metric.isPerSession || metric == .sleepLongest {
-                    RuleMark(y: .value("Average", current))
-                        .foregroundStyle(Theme.ink)
-                        .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [2, 3]))
-                        .annotation(position: .overlay, alignment: .leading) {
-                            Text("AVG")
-                                .font(Theme.Typeface.micro.weight(.bold))
-                                .foregroundStyle(Theme.surface)
-                                .padding(.horizontal, 5)
-                                .padding(.vertical, 2)
-                                .background(Theme.ink, in: .rect(cornerRadius: 4))
-                        }
-                }
-            }
-            .chartYAxis {
-                AxisMarks(position: .leading) { value in
-                    AxisGridLine(stroke: StrokeStyle(lineWidth: 1, dash: [3, 3])).foregroundStyle(Theme.hairline)
-                    AxisValueLabel {
-                        if let number = value.as(Double.self) { Text(metric.format(number, unit: model.volumeUnit)) }
-                    }
-                    .foregroundStyle(Theme.secondary)
-                }
-            }
-            .chartXAxis {
-                AxisMarks(values: .stride(by: .day, count: range == .twoWeeks ? 2 : 1)) { _ in
-                    AxisValueLabel(format: .dateTime.day(), centered: true)
-                        .foregroundStyle(Theme.secondary)
-                }
-            }
-            .chartLegend(.hidden)
-            .frame(height: 300)
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.md)
-            .background(Theme.surface)
-            summary
-        }
-    }
-
-    // MARK: Entries
-
+    @ViewBuilder
     private var entryList: some View {
-        let start = days.first ?? .now
-        let list = metricEntries.filter { $0.start >= start }
-        let groups = Dictionary(grouping: list) { Calendar.current.startOfDay(for: $0.start) }
-        return VStack(alignment: .leading, spacing: 0) {
-            if list.isEmpty {
-                EmptyNote(icon: metric.icon, title: "No entries in this range", message: "Entries you log will be listed here.")
-            }
-            ForEach(groups.keys.sorted(by: >), id: \.self) { day in
-                Text(day.formatted(date: .abbreviated, time: .omitted))
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.ink)
-                    .accessibilityAddTraits(.isHeader)
-                    .padding(.horizontal, Theme.Spacing.gutter)
-                    .padding(.top, Theme.Spacing.lg)
-                    .padding(.bottom, Theme.Spacing.xs)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
-                ForEach((groups[day] ?? []).sorted { $0.start > $1.start }) { entry in
-                    TimelineRow(entry: entry) { route = .edit(entry) }
+        let start = navigator.range.days(endingAt: model.today).first ?? model.today
+        let days = Dictionary(grouping: own.filter { $0.start >= start }) { Calendar.current.startOfDay(for: $0.start) }
+        if days.isEmpty {
+            EmptyNote(icon: metric.icon, title: "No entries in this range", message: "What you log is listed here.")
+        } else {
+            VStack(spacing: Theme.Spacing.xl) {
+                ForEach(days.keys.sorted(by: >), id: \.self) { day in
+                    ListSection(title: Format.day(day)) {
+                        ForEach((days[day] ?? []).sorted { $0.start > $1.start }) { entry in
+                            TimelineRow(entry: entry) { navigator.edit(entry) }
+                        }
+                    }
                 }
             }
         }

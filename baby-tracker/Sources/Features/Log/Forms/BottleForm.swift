@@ -1,35 +1,24 @@
 import SwiftUI
 
-/// Breast milk or formula, start time and the amount typed in place.
+/// The amount in the bottle, which milk, when, and the same amount typed in for an exact number.
 struct BottleForm: View {
     @Bindable var draft: LogDraft
     let lastAmountML: Double?
 
-    private var amountLabel: String {
-        switch draft.milk.flatMap(MilkKind.init) {
-        case .breastMilk: "Breast Milk Amount"
-        case .formula: "Formula Amount"
-        case nil: "Amount"
-        }
-    }
+    private var milk: MilkKind? { draft.milk.flatMap(MilkKind.init) }
 
     var body: some View {
         FormGroup {
-            HStack(spacing: Theme.Spacing.lg) {
-                ForEach(MilkKind.allCases) { kind in
-                    WordCircle(title: kind.title, isOn: draft.milk == kind.rawValue) {
-                        draft.milk = draft.milk == kind.rawValue ? nil : kind.rawValue
-                    }
-                }
-            }
-            .ledgerSection(vertical: Theme.Spacing.section)
-            .sensoryFeedback(.selection, trigger: draft.milk)
-
-            LogDateRow(label: "Start Time", date: $draft.start)
-            AmountRow(label: amountLabel, millilitres: $draft.amountML)
+            BottleDial(millilitres: $draft.amountML, milk: milk)
+                .formBlock()
             if draft.amountML == nil, let lastAmountML {
                 UseLastAmountRow(millilitres: lastAmountML) { draft.amountML = lastAmountML }
+                    .transition(Unfold())
             }
+            AmountRow(label: "Exact amount", millilitres: $draft.amountML)
+            ChoiceRow<MilkKind>(selection: $draft.milk)
+                .formBlock()
+            LogDateRow(label: "Start time", date: $draft.start)
         }
         .animation(Motion.card, value: draft.amountML == nil)
     }

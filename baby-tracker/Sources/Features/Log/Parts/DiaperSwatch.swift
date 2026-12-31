@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// What each diaper texture and color chip shows. Colors here are the stool colors themselves (data, not
-/// theme), so they stay the same in light and dark. Texture glyphs stand in until hand-drawn art lands.
+/// What each diaper texture and color swatch shows. Colors here are the stool colors themselves (data, not
+/// theme), so they stay the same in light and dark.
 enum DiaperSwatch {
     static func color(_ name: String) -> Color {
         switch name {
@@ -16,14 +16,4 @@ enum DiaperSwatch {
 
     /// The hand-drawn texture icon for a texture name.
     static func art(_ texture: String) -> String { "diaper-" + texture.lowercased() }
-
-    static func symbol(_ texture: String) -> String {
-        switch texture {
-        case "Runny": "drop.fill"
-        case "Mucousy": "humidity.fill"
-        case "Mushy": "cloud.fill"
-        case "Solid": "capsule.fill"
-        default: "circle.grid.2x2.fill"
-        }
-    }
 }

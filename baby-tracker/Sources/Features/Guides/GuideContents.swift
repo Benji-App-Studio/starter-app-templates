@@ -3,11 +3,14 @@ import SwiftUI
 /// The table of contents pinned to the bottom of an article. Closed it is one tinted bar; open, it lists
 /// every section, and choosing one scrolls the article there.
 struct GuideContents: View {
+    /// The closed bar; the article keeps this much free at its end.
+    static let barHeight: CGFloat = 52
+
     let sections: [GuideSection]
     let tint: Color
     @Binding var isOpen: Bool
     let select: (GuideSection) -> Void
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(spacing: 0) {
@@ -27,46 +30,51 @@ struct GuideContents: View {
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.lg)
-                .frame(minHeight: 52)
+                .frame(minHeight: Self.barHeight)
                 .contentShape(.rect)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressStyle())
             .accessibilityHint(isOpen ? "Closes the list of sections" : "Lists the sections of this article")
             if isOpen {
-                ScrollView {
-                    VStack(spacing: 0) {
-                        ForEach(sections) { section in
-                            Rectangle().fill(Theme.hairline).frame(height: 1)
-                            Button {
-                                select(section)
-                            } label: {
-                                HStack(spacing: Theme.Spacing.sm) {
-                                    Text(section.heading)
-                                        .font(Theme.Typeface.body)
-                                        .foregroundStyle(Theme.ink)
-                                        .multilineTextAlignment(.leading)
-                                    Spacer(minLength: Theme.Spacing.xs)
-                                    Image(systemName: "chevron.right")
-                                        .font(.footnote.weight(.medium))
-                                        .foregroundStyle(Theme.muted)
-                                }
-                                .padding(.horizontal, Theme.Spacing.lg)
-                                .frame(minHeight: Theme.Size.row)
-                                .contentShape(.rect)
-                            }
-                            .buttonStyle(.plain)
-                        }
+                Group {
+                    if typeSize.isAccessibilitySize {
+                        ScrollView { list }.frame(height: 360)
+                    } else {
+                        list
                     }
                 }
-                .scrollBounceBehavior(.basedOnSize)
-                .frame(maxHeight: 360)
                 .background(Theme.surface)
-                .transition(Motion.rowTransition(reduceMotion: reduceMotion))
+                .transition(Unfold())
             }
         }
-        .background(tint, in: UnevenRoundedRectangle(topLeadingRadius: 16, topTrailingRadius: 16))
-        .clipShape(UnevenRoundedRectangle(topLeadingRadius: 16, topTrailingRadius: 16))
-        .shadow(color: Theme.ink.opacity(0.08), radius: 8, y: -2)
+        .background(tint)
+        .clipShape(.rect(cornerRadius: Theme.Radius.card))
+        .shadow(color: Theme.ink.opacity(0.12), radius: 12, y: 4)
+        .padding(.horizontal, Theme.Spacing.gutter)
         .sensoryFeedback(.selection, trigger: isOpen)
+    }
+
+    private var list: some View {
+        FormGroup {
+            ForEach(sections) { section in
+                Button { select(section) } label: {
+                    HStack(spacing: Theme.Spacing.sm) {
+                        Text(section.heading)
+                            .font(Theme.Typeface.body)
+                            .foregroundStyle(Theme.ink)
+                            .multilineTextAlignment(.leading)
+                        Spacer(minLength: Theme.Spacing.xs)
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.medium))
+                            .foregroundStyle(Theme.muted)
+                    }
+                    .padding(.horizontal, Theme.Spacing.lg)
+                    .padding(.vertical, Theme.Spacing.xs)
+                    .frame(minHeight: Theme.Size.row)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(PressStyle())
+            }
+        }
     }
 }

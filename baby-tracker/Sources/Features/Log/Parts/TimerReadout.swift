@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The big thin serif clock on timer sheets: "9 M 20 S", "1 H 17 M". Seconds appear once there are any,
+/// The big thin serif clock on timer sheets: "9 m 20 s", "1 h 17 m". Seconds appear once there are any,
 /// or while the timer runs; hours only where a timer can run that long (sleep, pumping).
 struct TimerReadout: View {
     let seconds: Int
@@ -12,11 +12,11 @@ struct TimerReadout: View {
         let m = showsHours ? (seconds % 3600) / 60 : seconds / 60
         let s = seconds % 60
         var result: [(String, String)] = []
-        if showsHours { result.append(("\(h)", "H")) }
+        if showsHours { result.append(("\(h)", "h")) }
         let padsMinutes = showsHours && h > 0
-        result.append((padsMinutes ? String(format: "%02d", m) : "\(m)", "M"))
+        result.append((padsMinutes ? String(format: "%02d", m) : "\(m)", "m"))
         if isRunning || s > 0 {
-            result.append((seconds >= 60 ? String(format: "%02d", s) : "\(s)", "S"))
+            result.append((seconds >= 60 ? String(format: "%02d", s) : "\(s)", "s"))
         }
         return result
     }
@@ -28,7 +28,7 @@ struct TimerReadout: View {
                     .font(Theme.Typeface.timer)
                     .contentTransition(.numericText())
                 Text(part.unit)
-                    .font(.system(.caption2, design: .serif))
+                    .font(.system(.footnote, design: .serif))
                     .padding(.leading, 1)
                     .padding(.trailing, part.unit == parts.last?.unit ? 0 : Theme.Spacing.xs)
             }

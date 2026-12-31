@@ -15,7 +15,11 @@ struct PrimaryButton: View {
         Button(action: action) {
             ZStack {
                 HStack(spacing: Theme.Spacing.xs) {
-                    Text(title)
+                    ZStack {
+                        Text(title)
+                            .id(title)
+                            .transition(WordSwap())
+                    }
                     if showsChevron {
                         Image(systemName: "chevron.right")
                             .font(.footnote.weight(.semibold))
@@ -28,14 +32,18 @@ struct PrimaryButton: View {
                     ProgressView().tint(foreground)
                 }
             }
-            .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.primaryButton)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.xxs)
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButton)
             .foregroundStyle(foreground)
             .background(fill, in: .capsule)
+            .clipShape(.capsule)
             .opacity(isEnabled ? 1 : 0.4)
         }
         .buttonStyle(PressStyle())
         .disabled(!isEnabled || isLoading)
         .animation(Motion.quick, value: isEnabled)
+        .animation(Motion.step, value: title)
     }
 }

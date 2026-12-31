@@ -86,6 +86,29 @@ final class LogEntry {
         return max(0, Int(now.timeIntervalSince(started)))
     }
 
+    /// A feed measured by time at the breast, not by the amount in a bottle.
+    var isAtBreast: Bool { kind == .breastfeed || (kind == .combo && subtype != "bottle") }
+
+    /// The milestone's id. Early sample data kept it in `subtype`.
+    var milestoneID: String { title.isEmpty ? subtype ?? "" : title }
+
+    /// When the entry was over: a timer's last second, a sleep's end, or the moment itself.
+    func finish(at now: Date = .now) -> Date {
+        if kind.isSleep { return isRunning ? now : (end ?? start) }
+        return start.addingTimeInterval(duration(at: now))
+    }
+
+    /// A sleep belongs to every span it touches; everything else to the one it started in.
+    func falls(in span: DateInterval, now: Date = .now) -> Bool {
+        if start >= span.start && start < span.end { return true }
+        return kind.isSleep && start < span.start && finish(at: now) > span.start
+    }
+
+    /// The seconds of a sleep that lie inside the span.
+    func sleep(in span: DateInterval, now: Date = .now) -> TimeInterval {
+        max(0, min(finish(at: now), span.end).timeIntervalSince(max(start, span.start)))
+    }
+
     /// Total duration: timed sides for feeds and pumps (a single timer banks on the left), start to end for sleep.
     func duration(at now: Date = .now) -> TimeInterval {
         if kind.isSleep {

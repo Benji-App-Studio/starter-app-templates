@@ -1,55 +1,37 @@
 import SwiftData
 import SwiftUI
 
-/// Averages over 1, 7 or 14 days for feeding, sleep and diapers, each against the period before.
+/// What the days add up to for feeding, sleep and diapers, each against the days before.
 struct TrendsView: View {
+    let profile: Profile
     @Environment(AppModel.self) private var model
-    @Query(sort: \Baby.createdAt) private var babies: [Baby]
-    @Query(sort: \LogEntry.start) private var all: [LogEntry]
-    @State private var range: TrendRange = .week
+    @Environment(Navigator.self) private var navigator
+    @Query private var entries: [LogEntry]
 
-    private var profile: Profile {
-        Profile.resolve(model.selectedProfile, babies: babies, tracksPostpartum: model.tracksPostpartum)
-    }
-
-    private var entries: [LogEntry] {
+    init(profile: Profile) {
+        self.profile = profile
         let id = profile.id
-        return all.filter { $0.profileID == id }
-    }
-
-    private var metrics: [TrendMetric] {
-        TrendMetric.allCases.filter { metric in metric.activities.contains { model.isOn($0) } }
+        _entries = Query(filter: #Predicate { $0.profileID == id }, sort: \.start)
     }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    TabProfileHeader(profile: profile, babies: babies) {
-                        if !profile.isParent { RangeButtons(range: $range) }
-                    }
-                    if profile.isParent {
-                        EmptyNote(icon: "icon-tea", title: "Trends are for your baby",
-                                  message: "Switch to your baby's profile to see feeding, sleep and diaper trends.")
-                    } else if entries.isEmpty {
-                        EmptyNote(icon: "icon-trends", title: "Trends appear as you log",
-                                  message: "After a day or two of feeds, sleep and diapers you'll see averages and how they change.")
-                    } else {
-                        ForEach(TrendMetric.Section.allCases, id: \.self) { section in
-                            let list = metrics.filter { $0.section == section }
-                            if !list.isEmpty {
-                                Text(section.rawValue)
-                                    .font(Theme.Typeface.display)
-                                    .foregroundStyle(Theme.ink)
-                                    .accessibilityAddTraits(.isHeader)
-                                    .padding(.horizontal, Theme.Spacing.gutter)
-                                    .padding(.top, Theme.Spacing.lg)
-                                    .padding(.bottom, Theme.Spacing.sm)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
-                                ForEach(list) { metric in
-                                    NavigationLink(value: metric) {
-                                        MetricRow(metric: metric, range: range, entries: entries)
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                if profile.isParent {
+                    EmptyNote(icon: "icon-tea", title: "Trends are for your baby",
+                              message: "Switch to your baby at the top to see feeding, sleep and diapers over time.")
+                } else if entries.isEmpty {
+                    EmptyNote(icon: "icon-trends", title: "Trends appear as you log",
+                              message: "After a day or two of feeds, sleep and diapers you see averages and how they change.")
+                } else {
+                    let book = TrendBook(entries: entries, today: model.today, dayStart: model.dayStartMinutes, dayEnd: model.dayEndMinutes)
+                    ForEach(TrendMetric.Section.allCases, id: \.self) { section in
+                        let metrics = TrendMetric.allCases.filter { $0.section == section && $0.activities.contains(where: model.isOn) }
+                        if !metrics.isEmpty {
+                            ListSection(title: section.rawValue) {
+                                ForEach(metrics) { metric in
+                                    Button { navigator.path.append(.metric(metric)) } label: {
+                                        MetricRow(metric: metric, range: navigator.range, book: book)
                                     }
                                     .buttonStyle(PressStyle())
                                 }
@@ -57,23 +39,10 @@ struct TrendsView: View {
                         }
                     }
                 }
-                .padding(.bottom, Theme.Spacing.section)
-                .animation(Motion.step, value: range)
-                .animation(Motion.step, value: profile.id)
             }
-            .background(Theme.background)
-            .statusBarFill()
-            .toolbarVisibility(.hidden, for: .navigationBar)
-            .navigationDestination(for: TrendMetric.self) { metric in
-                MetricDetailView(metric: metric, initialRange: range, entries: entries, profileName: profileName)
-            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .animation(Motion.step, value: navigator.range)
         }
-    }
-
-    private var profileName: String {
-        switch profile {
-        case .baby(let baby): baby.name
-        case .parent: model.parentName
-        }
+        .background(Theme.background)
     }
 }

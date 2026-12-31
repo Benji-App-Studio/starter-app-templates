@@ -8,7 +8,6 @@ struct ReminderPickerRow<Picker: View>: View {
     let id: String
     @Binding var open: String?
     @ViewBuilder let picker: Picker
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var isOpen: Bool { open == id }
 
@@ -34,7 +33,7 @@ struct ReminderPickerRow<Picker: View>: View {
                 .frame(minHeight: Theme.Size.row)
                 .contentShape(.rect)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressStyle())
             .accessibilityValue(value)
             .accessibilityHint(isOpen ? "Closes the picker" : "Opens a picker")
             if isOpen {
@@ -42,7 +41,7 @@ struct ReminderPickerRow<Picker: View>: View {
                     .frame(maxWidth: .infinity)
                     .padding(.horizontal, Theme.Spacing.md)
                     .padding(.bottom, Theme.Spacing.xs)
-                    .transition(Motion.rowTransition(reduceMotion: reduceMotion))
+                    .transition(Unfold())
             }
         }
         .clipped()

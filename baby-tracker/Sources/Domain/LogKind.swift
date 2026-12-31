@@ -10,14 +10,14 @@ enum LogKind: String, CaseIterable, Identifiable, Codable, Sendable {
     var title: String {
         switch self {
         case .breastfeed: "Breastfeed"
-        case .bottle: "Bottle Feed"
+        case .bottle: "Bottle feed"
         case .solids: "Solids"
-        case .combo: "Combo Feed"
+        case .combo: "Combo feed"
         case .pump: "Pump"
         case .diaper: "Diaper"
         case .sleep, .parentSleep: "Sleep"
         case .routine, .parentRoutine: "Routine"
-        case .first: "Baby First"
+        case .first: "Baby first"
         case .growth: "Growth"
         case .milestone: "Milestone"
         case .medical: "Medical"
@@ -27,6 +27,16 @@ enum LogKind: String, CaseIterable, Identifiable, Codable, Sendable {
         case .parentHealth: "Health"
         case .mood: "Mood"
         case .journal: "Journal"
+        }
+    }
+
+    /// One word where several kinds stand side by side.
+    var shortTitle: String {
+        switch self {
+        case .breastfeed: "Breast"
+        case .bottle: "Bottle"
+        case .combo: "Combo"
+        default: title
         }
     }
 
@@ -86,17 +96,12 @@ enum LogKind: String, CaseIterable, Identifiable, Codable, Sendable {
         }
     }
 
+    /// Things that belong to a day, not to a moment in it.
+    var isAllDay: Bool { [.first, .growth, .milestone, .vaccine].contains(self) }
+
     var isParent: Bool {
         switch self {
         case .hydration, .nutrition, .parentHealth, .mood, .journal, .parentRoutine, .parentSleep: true
-        default: false
-        }
-    }
-
-    /// Kinds whose entry can carry a running timer.
-    var hasTimer: Bool {
-        switch self {
-        case .breastfeed, .pump, .sleep, .parentSleep, .combo: true
         default: false
         }
     }

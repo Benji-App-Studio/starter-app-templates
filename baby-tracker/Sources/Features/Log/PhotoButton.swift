@@ -1,7 +1,7 @@
 import PhotosUI
 import SwiftUI
 
-/// The centered "Add Photo" pill under the ledger; once a photo is chosen it shows above with a remove button.
+/// The centered "Add photo" pill under the form; once a photo is chosen it shows above with a remove button.
 struct PhotoButton: View {
     @Binding var photo: Data?
     @State private var item: PhotosPickerItem?
@@ -14,8 +14,8 @@ struct PhotoButton: View {
                     .scaledToFill()
                     .frame(height: 180)
                     .frame(maxWidth: .infinity)
-                    .clipShape(.rect(cornerRadius: Theme.Radius.field))
-                    .contentShape(.rect(cornerRadius: Theme.Radius.field))
+                    .clipShape(.rect(cornerRadius: Theme.Radius.card))
+                    .contentShape(.rect(cornerRadius: Theme.Radius.card))
                     .overlay(alignment: .topTrailing) {
                         Button {
                             self.photo = nil
@@ -23,16 +23,16 @@ struct PhotoButton: View {
                         } label: {
                             Image(systemName: "xmark")
                                 .font(.footnote.weight(.bold))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Theme.onScrim)
                                 .frame(width: 30, height: 30)
-                                .background(.black.opacity(0.5), in: .circle)
+                                .background(Theme.scrim, in: .circle)
                                 .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
                         }
                         .accessibilityLabel("Remove photo")
                     }
-                    .transition(.opacity)
+                    .transition(Unfold())
             }
-            let title = photo == nil ? "Add Photo" : "Change Photo"
+            let title = photo == nil ? "Add photo" : "Change photo"
             PhotosPicker(selection: $item, matching: .images) {
                 PhotoPill(title: title)
             }
@@ -42,11 +42,9 @@ struct PhotoButton: View {
         .onChange(of: item) { _, new in
             guard let new else { return }
             Task {
-                if let data = try? await new.loadTransferable(type: Data.self),
-                   let image = UIImage(data: data),
-                   let compressed = image.jpegData(compressionQuality: 0.7) {
-                    photo = compressed
-                }
+                guard let data = try? await new.loadTransferable(type: Data.self),
+                      let small = await PhotoShrink.jpeg(from: data) else { return }
+                photo = small
             }
         }
     }

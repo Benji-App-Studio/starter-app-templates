@@ -1,44 +1,26 @@
 import SwiftUI
 
-/// Bundled articles under a large serif title, with All / Feeding / Sleep / You text filters.
+/// Bundled articles with All / Feeding / Sleep / You filters.
 struct GuidesView: View {
+    @Environment(Navigator.self) private var navigator
     @State private var category: GuideCategory?
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var guides: [Guide] {
-        guard let category else { return GuidesConfig.all }
-        return GuidesConfig.all.filter { $0.category == category }
-    }
+    private var guides: [Guide] { GuidesConfig.all.filter { category == nil || $0.category == category } }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("Guides")
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    GuideFilterBar(selection: $category)
-                        .padding(.bottom, Theme.Spacing.md)
-                    LazyVStack(alignment: .leading, spacing: Theme.Spacing.section + Theme.Spacing.xs) {
-                        ForEach(guides) { guide in
-                            NavigationLink(value: guide) { GuideCard(guide: guide) }
-                                .buttonStyle(PressStyle())
-                                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-                        }
-                    }
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                GuideFilterBar(selection: $category)
+                ForEach(guides) { guide in
+                    Button { navigator.path.append(.guide(guide)) } label: { GuideCard(guide: guide) }
+                        .buttonStyle(PressStyle())
                 }
-                .frame(maxWidth: 640, alignment: .leading)
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.xs)
-                .padding(.bottom, Theme.Spacing.section)
-                .animation(Motion.step, value: category)
             }
-            .background(Theme.background)
-            .toolbarVisibility(.hidden, for: .navigationBar)
-            .navigationTitle("Guides")
-            .navigationDestination(for: Guide.self) { GuideArticleView(guide: $0) }
+            .frame(maxWidth: Theme.Size.reading, alignment: .leading)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .animation(Motion.card, value: category)
         }
+        .background(Theme.background)
     }
 }

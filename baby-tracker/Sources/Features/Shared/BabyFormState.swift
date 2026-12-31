@@ -2,12 +2,13 @@ import Foundation
 
 /// The editable fields of a child, shared by onboarding and the Account child editor.
 struct BabyFormState: Identifiable, Hashable {
+    /// Stands in until a baby on the way has a name.
+    static let unnamed = "Baby"
+
     var id = UUID()
     var name = ""
     var birthDate = Date.now
     var isBorn = true
-    var sex: BabySex = .none
-    var isFirst = true
 
     init() {}
 
@@ -21,12 +22,12 @@ struct BabyFormState: Identifiable, Hashable {
         name = baby.name
         birthDate = baby.birthDate
         isBorn = baby.isBorn
-        sex = baby.sex
-        isFirst = baby.isFirst
     }
 
     var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
-    var isValid: Bool { !trimmedName.isEmpty }
+    /// A baby on the way may have no name yet.
+    var isValid: Bool { !isBorn || !trimmedName.isEmpty }
+    private var savedName: String { trimmedName.isEmpty ? Self.unnamed : trimmedName }
 
     /// Born babies can't have a birthday in the future; due dates are up to ten months ahead.
     var dateRange: ClosedRange<Date> {
@@ -45,16 +46,14 @@ struct BabyFormState: Identifiable, Hashable {
     }
 
     func makeBaby() -> Baby {
-        let baby = Baby(name: trimmedName, birthDate: birthDate, isBorn: isBorn, sex: sex, isFirst: isFirst)
+        let baby = Baby(name: savedName, birthDate: birthDate, isBorn: isBorn)
         baby.id = id
         return baby
     }
 
     func apply(to baby: Baby) {
-        baby.name = trimmedName
+        baby.name = savedName
         baby.birthDate = birthDate
         baby.isBorn = isBorn
-        baby.sex = sex
-        baby.isFirst = isFirst
     }
 }

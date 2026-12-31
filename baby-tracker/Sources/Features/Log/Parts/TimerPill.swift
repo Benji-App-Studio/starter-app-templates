@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Start Left" / "Stop Left" under a timer: an outlined capsule at rest, filled apricot while running.
+/// "Start timer" / "Stop timer" under a timer: an outlined capsule at rest, filled apricot while running.
 struct TimerPill: View {
     let title: String
     let isRunning: Bool

@@ -4,6 +4,9 @@ import Foundation
 nonisolated enum Side: String, Codable, Sendable {
     case left, right, single
 
+    /// The other breast, the one to start the next feed on.
+    var other: Side { self == .left ? .right : .left }
+
     var title: String {
         switch self {
         case .left: "Left"

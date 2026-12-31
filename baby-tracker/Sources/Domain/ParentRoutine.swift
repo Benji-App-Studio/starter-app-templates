@@ -14,12 +14,12 @@ enum ParentRoutine: String, Choice {
     }
     var icon: String {
         switch self {
-        case .walk: "figure.walk"
-        case .stretch: "figure.flexibility"
-        case .shower: "shower"
-        case .meditate: "wind"
-        case .pelvicFloor: "figure.core.training"
-        case .outside: "tree"
+        case .walk: "icon-stroller"
+        case .stretch: "icon-stretch"
+        case .shower: "icon-shower"
+        case .meditate: "icon-breathe"
+        case .pelvicFloor: "icon-pelvic-floor"
+        case .outside: "icon-tree"
         }
     }
 }

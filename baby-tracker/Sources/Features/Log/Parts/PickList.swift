@@ -4,8 +4,7 @@ import SwiftUI
 /// into a check. Typing filters the list and offers to add what was typed. Picks apply as they are made.
 struct PickList: View {
     let title: String
-    let tint: Color
-    /// "Add Food", "Add Medication".
+    /// "Add food", "Add medicine".
     let addPrompt: String
     /// The caption over the list: "Foods", "Vaccines".
     let section: String
@@ -33,39 +32,34 @@ struct PickList: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            LogPushHeader(title: title, tint: tint)
+            LogPushHeader(title: title)
+            searchField
             ScrollView {
-                LazyVStack(spacing: 0) {
-                    searchField
+                VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                     if canAddTyped {
-                        row(title: "Add \u{201C}\(trimmed)\u{201D}", detail: nil, icon: nil, isOn: false, serif: false) { addTyped() }
-                        hairline
+                        FormGroup {
+                            row(title: "Add \u{201C}\(trimmed)\u{201D}", detail: nil, icon: nil, isOn: false, serif: false, action: addTyped)
+                        }
                     }
                     if !shown.isEmpty {
-                        Text(section)
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.secondary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.horizontal, Theme.Spacing.lg)
-                            .padding(.vertical, Theme.Spacing.xs)
-                            .background(Theme.background)
-                            .accessibilityAddTraits(.isHeader)
-                        hairline
-                    }
-                    ForEach(shown) { item in
-                        let isOn = selection.contains(item.name)
-                        row(title: item.name, detail: item.detail, icon: item.icon, isOn: isOn, serif: true) { toggle(item.name) }
-                            .accessibilityAddTraits(isOn ? .isSelected : [])
-                        hairline
+                        ListSection(title: section) {
+                            ForEach(shown) { item in
+                                let isOn = selection.contains(item.name)
+                                row(title: item.name, detail: item.detail, icon: item.icon, isOn: isOn, serif: true) { toggle(item.name) }
+                                    .accessibilityAddTraits(isOn ? .isSelected : [])
+                            }
+                        }
                     }
                     if let footnote {
                         Text(footnote)
                             .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.muted)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(Theme.Spacing.lg)
+                            .foregroundStyle(Theme.secondary)
+                            .padding(.horizontal, Theme.Spacing.xxs)
                     }
                 }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.xs)
+                .padding(.bottom, Theme.Spacing.section)
             }
             .scrollDismissesKeyboard(.interactively)
         }
@@ -100,16 +94,11 @@ struct PickList: View {
                 .accessibilityLabel("Clear")
             }
         }
-        .padding(.leading, Theme.Spacing.sm)
+        .padding(.leading, Theme.Spacing.md)
         .frame(minHeight: Theme.Size.minTap)
-        .background(Theme.raised, in: .rect(cornerRadius: Theme.Radius.field + 2))
-        .padding(.horizontal, Theme.Spacing.md)
-        .padding(.vertical, Theme.Spacing.sm)
-        .background(Theme.surface)
-    }
-
-    private var hairline: some View {
-        Rectangle().fill(Theme.hairline).frame(height: 1)
+        .background(Theme.surface, in: .capsule)
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.bottom, Theme.Spacing.sm)
     }
 
     private func row(title: String, detail: String?, icon: String?, isOn: Bool, serif: Bool, action: @escaping () -> Void) -> some View {
@@ -127,19 +116,14 @@ struct PickList: View {
                     }
                 }
                 Spacer(minLength: Theme.Spacing.xs)
-                Image(systemName: isOn ? "checkmark.circle.fill" : "plus.circle")
-                    .font(.title2.weight(.light))
-                    .foregroundStyle(isOn ? Theme.accent : Theme.ink)
-                    .contentTransition(.symbolEffect(.replace))
-                    .accessibilityHidden(true)
+                PickMark(isOn: isOn, openSymbol: "plus")
             }
             .padding(.horizontal, Theme.Spacing.lg)
             .padding(.vertical, Theme.Spacing.xs)
             .frame(maxWidth: .infinity, minHeight: Theme.Size.row, alignment: .leading)
-            .background(Theme.surface)
             .contentShape(.rect)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressStyle())
     }
 
     private func toggle(_ name: String) {

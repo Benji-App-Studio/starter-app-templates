@@ -1,55 +1,48 @@
 import SwiftData
 import SwiftUI
 
-/// Welcome, seven short questions and a letter. Back steps through the same path the answers took.
+/// Welcome, seven short questions and a letter. The nest and the buttons stay on screen; only the words
+/// between them change. The nest is woven further round with every answer.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var draft = OnboardingDraft()
+    @State private var keyboardIsUp = false
 
     var body: some View {
-        ZStack {
-            content
-                .id(draft.step)
-                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-                .environment(\.onboardingBack, draft.step.isQuestion ? OnboardingBack { go(draft.previous(model: model)) } : nil)
+        GeometryReader { proxy in
+            VStack(spacing: 0) {
+                OnboardingNest(draft: draft, height: nestHeight(in: proxy.size.height)) { move { draft.goBack(model: model) } }
+                ZStack(alignment: .top) {
+                    OnboardingPage(draft: draft)
+                        .id(draft.step)
+                        .transition(StepSwap(forward: draft.movesOn))
+                }
+                .frame(maxHeight: .infinity, alignment: .top)
+                .overlay(alignment: .top) { PageEdge() }
+                OnboardingFooter(draft: draft) { move { draft.goOn(model: model) } }
+            }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(Theme.background.ignoresSafeArea())
-        .animation(Motion.step, value: draft.step)
+        .background(Theme.background)
+        .animation(Motion.reduced(Motion.onboarding, reduceMotion: reduceMotion), value: draft.step)
+        .animation(Motion.card, value: keyboardIsUp)
         .sensoryFeedback(.impact(weight: .light), trigger: draft.step)
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardIsUp = true }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardIsUp = false }
     }
 
-    @ViewBuilder private var content: some View {
+    private func nestHeight(in height: CGFloat) -> CGFloat {
         switch draft.step {
-        case .welcome:
-            OnboardingWelcome { go(.arrival) }
-        case .arrival:
-            ArrivalStep(draft: draft) { go(draft.next(model: model)) }
-        case .aboutYou:
-            AboutYouStep(draft: draft) { go(draft.next(model: model)) }
-        case .baby:
-            BabyStep(draft: draft) { go(draft.next(model: model)) }
-        case .babyActivities:
-            ActivitiesStep(title: "What baby activities do you want to track?",
-                           subtitle: "Not sure? You can turn activities on and off any time from the Activity tab.",
-                           activities: TrackedActivity.baby) { go(draft.next(model: model)) }
-        case .postpartum:
-            PostpartumStep(draft: draft) { go(draft.next(model: model)) }
-        case .parentActivities:
-            ActivitiesStep(title: "What do you want to track for yourself?",
-                           subtitle: "Your own tracking lives on a profile of your own. Turn activities on and off whenever you like.",
-                           activities: TrackedActivity.parent) { go(draft.next(model: model)) }
-        case .notifications:
-            NotificationsStep(babyName: draft.babies.first?.trimmedName ?? "") { go(draft.next(model: model)) }
-        case .letter:
-            WelcomeLetter(name: model.parentName, subscribed: model.entitled) { draft.finish(model: model, context: context) }
+        case .welcome: min(height * 0.5, 400)
+        case .arrival, .postpartum: min(height * 0.42, 300)
+        case .letter: min(height * 0.32, 250)
+        default: keyboardIsUp ? 56 : 104
         }
     }
 
-    private func go(_ step: OnboardingStep?) {
-        guard let step else { return }
-        draft.step = step
+    /// The keyboard goes first, so the pages do not swap while the screen is still changing height.
+    private func move(_ step: () -> Void) {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        step()
     }
 }

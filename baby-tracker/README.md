@@ -1,38 +1,41 @@
 # Nestling
 
-A native iPhone baby tracker: feeds (breast with a two-side timer, bottle, solids, combo, pumping),
-sleep, diapers, routines, firsts, growth, milestones, medical and vaccines, plus an optional profile
-for the parent's own postpartum recovery (hydration, nutrition, health, mood, journal, routines and
-sleep). History by day and week, Trends, reminders, and short guides. Everything stays on the device:
-no account, no sync, no server. The art is a hand-drawn nest and ink-and-pastel icons, made for this
+A native iPhone baby tracker whose home screen is a nest. Everything a family logs is woven into the
+nest at its hour: blossoms for feeds, feathers for diapers, blue yarn for sleep, berries for pumping.
+It tracks feeds (breast with a two-side timer, bottle, solids, combo), pumping, sleep, diapers,
+routines, firsts, growth, milestones, medical and vaccines, plus an optional page for the parent's own
+recovery. Everything stays on the device: no account, no sync, no server. The art was made for this
 template. SwiftUI, iOS 26, Swift 6.
 
 ## Features
 
-- Nine-step onboarding: welcome, "Is your baby here yet?", about you (first name and a relationship
-  sheet), tell us about your baby (name, birthdate or due date, sex, first baby, Add Another Baby),
-  baby activities (13 switches), "Track postpartum health for yourself?" (No skips the next page and
-  Back follows the same path), your own activities (7 switches), a notification warm-up, and a
-  "Welcome to the nest" letter
-- A soft, local 7-day free trial that starts on the first save ("Your free trial has started").
-  A banner shows the days left and opens the trial details; after the trial the app is read-only:
-  everything stays visible, + buttons show a lock and open the plans, which always close
-- Five tabs: Activity, History, Trends, Guides, Account
-- Activity: profile switcher (each baby and You), Add child, reminders bell, Edit Activities, a card
-  per activity group with the latest entry, "x ago", running timers, Show More and a + button.
-  Every log sheet has its own form, notes, a photo, delete with confirmation and discard-changes
-- Feed timers keep running across relaunch; a local notification fires if one runs too long
-- Reminders: feed and pump (after the last session), naps (fixed times or wake windows within the
-  baby's day) and custom daily or one-time reminders, all local notifications
-- History: week strip, day timeline and a 24-hour × 7-day grid
-- Trends: day, week and two-week ranges for feeds, sleep and diapers with change badges, and a detail
-  page per metric with Calendar, Graph (with an average line) and Entries
-- Growth chart (weight, length, head) from the baby's own entries; CDC milestone checklist by age
-- Guides: seven illustrated articles in All, Feeding, Sleep and You, with a table of contents
-- Account: children, your profile, postpartum switch, subscription status, restore and manage, theme,
-  volume unit, reminders, notifications, contact, rate, share, terms, privacy, version, delete all
-  data; Load sample data and Reset in debug builds
-- SwiftUI, SwiftData, Swift Charts, Swift 6, iOS 26, RevenueCat. No other packages
+- **The nest**: a 24-hour dial with midnight at the bottom and noon at the top. A sun by day and a moon
+  by night stand at the time of now. The chick sleeps in the bowl while a sleep runs, and the bowl turns
+  dark. A new entry flies to its hour. A baby on the way is an egg, and it hatches when you say the baby is here
+- **Onboarding**: nine steps with one nest that weaves itself further round with each answer. Two ways:
+  the baby is here, or on the way (a name is optional then). Twins and more, what to track, a page for the
+  parent or not, a notification preview, and a welcome letter
+- **Logging**: a sleep starts and ends with one button on the home screen; four tiles for feed, diaper,
+  sleep and pump say how long ago the last one was.
+  A bottle you fill by dragging, a nursing timer that hands over from side to side, "Same as last time", and a
+  row to change the kind of feed without starting again. Notes and a photo on every entry
+- **Timers** run on when the app is closed, and a local notification asks if one runs too long
+- **Undo**: a deleted entry comes back with one tap
+- **Reminders**: feed and pump (counted from the last session), naps (fixed times or wake windows),
+  daily and one-time reminders, all local notifications
+- **History**: the days of a week with totals and a timeline, or the week as a 24-hour grid, with filters
+- **Trends**: averages for 1, 7 or 14 days against the time before; each number opens its days, its hours and
+  its entries. Today is not counted in an average until it is over
+- **Growth, milestones, health**: charts from the baby's own entries, a milestone checklist by age, medicine
+  doses, temperatures and vaccines
+- **You**: hydration, meals, health, mood, journal, routines and sleep on a page of your own
+- **Guides**: seven illustrated articles with a table of contents
+- **Trial**: 7 free days that start with the first saved entry, with no payment details. After it the app is
+  read-only: everything stays visible, a running timer can still be stopped, and the rest opens the plans,
+  which always close
+- fl oz or mL, lb and in or kg and cm, °F or °C, light and dark, every text size, Reduce Motion,
+  VoiceOver labels
+- SwiftUI, SwiftData, Swift Charts, RevenueCat. No other packages
 
 ## Left out on purpose
 
@@ -52,14 +55,15 @@ the baby's own measurements.
 ```
 Sources/
   NestlingApp.swift       app entry, SwiftData container (LogEntry, Baby, Reminder)
-  RootView.swift          onboarding → app; MainView.swift holds the five tabs
+  RootView.swift          onboarding → app, changed behind the dawn cover
   Config/                 copy and content: paywall, trial, guides, milestones, foods, vaccines
-  Domain/                 activity kinds, choices, formatting, notifications, stats
+  Domain/                 log kinds, LogBook (save, stop, delete, undo), stats, nap plan, reminders
   Data/                   SwiftData models and sample data
-  State/                  AppModel (settings, trial), profiles, tabs
+  State/                  AppModel (settings, trial), Navigator (tab, pages, sheets), profiles
   Purchases/              PurchaseService protocol, mock, RevenueCat, PurchaseStore
-  Theme/                  colours, spacing, type, motion, buttons
-  Features/               Onboarding, Activity, Log, History, Trends, Guides, Reminders, Account, Paywall, Shared
+  Theme/                  colours, spacing, type, motion, transitions, buttons
+  Features/               Shell (header, tab strip, sheets), Activity (Nest/ is the dial), Log, History, Trends,
+                          Guides, Reminders, Account, Paywall, Onboarding, Dawn, Shared
 scripts/check.sh          type-check every Swift file for iOS, no simulator
 ```
 
@@ -67,5 +71,6 @@ scripts/check.sh          type-check every Swift file for iOS, no simulator
 
 - Guides and milestones are general information, not medical advice; the app says so on each article.
 - Milestones are adapted from the CDC's "Learn the Signs. Act Early." checklists (public domain).
-- Motion uses one curve family with no overshoot (`Theme/Motion.swift`) and falls back to fades under
-  Reduce Motion.
+- Motion has no overshoot and no loops (`Theme/Motion.swift`), and becomes short fades under Reduce Motion.
+- Old installs keep their data: the stored names in `LogEntry`, `Baby` and `Reminder` did not change.
+- Load sample data (two weeks) is in Account › Help › Advanced settings, in debug builds only.

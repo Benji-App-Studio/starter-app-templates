@@ -1,74 +1,65 @@
 import SwiftUI
 
-/// One saved entry as a full-width row: icon, "6:00 AM  Breakfast", a short bar for timed feeds, sleeps
-/// and bottles, the details, and a chevron. Used by History, Trends entries and the growth list.
+/// One saved entry: its drawing on the family's tint, what it was, and when, from start to end for
+/// everything that has a length. Used by Activity, History, Trends and Growth.
 struct TimelineRow: View {
     let entry: LogEntry
+    /// True in a list that has no day above it.
     var showsDate = false
     let open: () -> Void
     @Environment(AppModel.self) private var model
-    @State private var grown = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
-    /// The bar's share of its full width: an hour of feeding or sleep, or 240 mL, fills it.
-    private var fraction: Double? {
-        switch entry.kind {
-        case .breastfeed, .pump, .sleep, .parentSleep:
-            return min(1, entry.duration() / 3600)
-        case .combo:
-            if entry.subtype == "bottle" { return entry.amountML.map { min(1, $0 / 240) } }
-            return min(1, entry.duration() / 3600)
-        case .bottle, .hydration:
-            return entry.amountML.map { min(1, $0 / 240) }
-        default:
-            return nil
-        }
+    /// "9:10 – 10:02 PM", "3:14 PM", and nothing but the day for things that have no time.
+    private var time: String {
+        if entry.kind.isAllDay { return showsDate ? Format.day(entry.start) : "" }
+        let clock = entry.isRunning ? "Since \(Format.time(entry.start))" : Format.span(entry.start, entry.finish())
+        return showsDate ? "\(Format.day(entry.start)), \(clock)" : clock
     }
 
     var body: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs))
         Button(action: open) {
-            HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-                ArtIcon(name: entry.kind.icon, size: 36)
-                    .padding(.top, 2)
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
-                        Text(showsDate ? Format.dayTime(entry.start) : Format.time(entry.start))
-                            .font(Theme.Typeface.body.monospacedDigit())
+            HStack(spacing: Theme.Spacing.sm) {
+                KindBadge(kind: entry.kind)
+                VStack(alignment: .leading, spacing: 2) {
+                    layout {
                         Text(EntrySummary.title(entry))
-                            .font(Theme.Typeface.body)
+                            .font(Theme.Typeface.rowLabel)
+                            .foregroundStyle(Theme.ink)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Text(time)
+                            .font(Theme.Typeface.caption.monospacedDigit())
+                            .foregroundStyle(Theme.secondary)
                     }
-                    .foregroundStyle(Theme.ink)
-                    let detail = EntrySummary.detail(entry, unit: model.volumeUnit)
-                    HStack(spacing: Theme.Spacing.xs) {
-                        if let fraction, fraction > 0 {
-                            Capsule()
-                                .fill(entry.kind.seriesColor)
-                                .frame(width: max(8, 96 * (grown ? fraction : 0)), height: 5)
-                        }
-                        if !detail.isEmpty {
-                            Text(detail)
-                                .font(Theme.Typeface.callout)
-                                .foregroundStyle(Theme.secondary)
-                                .lineLimit(3)
-                                .multilineTextAlignment(.leading)
-                        }
+                    if entry.isRunning {
+                        TimelineView(.periodic(from: entry.start, by: 1)) { detail(at: $0.date) }
+                    } else {
+                        detail(at: .now)
                     }
                 }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.muted)
-                    .frame(maxHeight: .infinity)
+                .multilineTextAlignment(.leading)
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.sm)
             .frame(minHeight: Theme.Size.row)
-            .background(Theme.surface)
             .contentShape(.rect)
         }
-        .buttonStyle(.plain)
-        .overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
+        .buttonStyle(PressStyle())
         .accessibilityElement(children: .combine)
         .accessibilityHint("Opens the entry")
-        .onAppear { withAnimation(Motion.fill) { grown = true } }
+    }
+
+    @ViewBuilder
+    private func detail(at now: Date) -> some View {
+        let text = EntrySummary.detail(entry, units: model.units, now: now)
+        if !text.isEmpty {
+            Text(text)
+                .font(Theme.Typeface.callout.monospacedDigit())
+                .foregroundStyle(Theme.secondary)
+                .lineLimit(3)
+        }
     }
 }

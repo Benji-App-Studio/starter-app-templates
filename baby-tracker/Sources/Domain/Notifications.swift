@@ -1,14 +1,17 @@
 import Foundation
 import UserNotifications
 
-/// Local notifications only: the timer safety net and the parent's reminders. Nothing leaves the phone.
+/// Local notifications only: the timer safety net, the parent's reminders and the end of the trial.
+/// Nothing leaves the phone.
 enum Notifications {
-    static var center: UNUserNotificationCenter { .current() }
+    private static let timerPrefix = "timer."
+    private static var center: UNUserNotificationCenter { .current() }
 
     static func status() async -> UNAuthorizationStatus {
         await center.notificationSettings().authorizationStatus
     }
 
+    /// Asks the system once; after that it answers what the person chose.
     @discardableResult
     static func requestPermission() async -> Bool {
         (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
@@ -16,55 +19,40 @@ enum Notifications {
 
     // MARK: Timer safety net
 
-    /// "Forgot a timer was running?" `owner` reads "Mia's" or "Your".
-    /// Fires if a feed or pump timer runs over an hour, or sleep over five.
-    static func scheduleTimerCheck(for entry: LogEntry, owner: String) {
-        let limit: TimeInterval = entry.kind.isSleep ? 5 * 3600 : 3600
-        let content = UNMutableNotificationContent()
-        content.title = "Is the \(entry.kind.title.lowercased()) timer still running?"
-        content.body = entry.kind.isSleep
-            ? "\(owner) sleep timer has been on for 5 hours. Stop it if the sleep is over."
-            : "\(owner) \(entry.kind.title.lowercased()) timer has been on for an hour. Stop or adjust it in \(AppConfig.name)."
-        content.sound = .default
-        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: limit, repeats: false)
-        center.add(UNNotificationRequest(identifier: timerID(entry), content: content, trigger: trigger))
+    /// "Is the timer still running?", once a feed or pump timer reaches an hour, or a sleep five, counting
+    /// the time that was already banked. `owner` reads "Mia's" or "Your". A stopped timer takes it back.
+    static func checkTimer(of entry: LogEntry, owner: String) {
+        guard entry.isRunning else { return cancelTimerChecks([entry.id]) }
+        let hours = entry.kind.isSleep ? 5 : 1
+        let left = TimeInterval(hours * 3600) - entry.duration()
+        let name = entry.kind.title.lowercased()
+        let notice = PlannedNotice(
+            id: timerPrefix + entry.id.uuidString,
+            title: "Is the \(name) timer still running?",
+            body: "\(owner) \(name) timer has been on for \(hours == 1 ? "an hour" : "\(hours) hours"). Stop or adjust it in \(AppConfig.name).",
+            moment: .once(.now.addingTimeInterval(left)))
+        cancelTimerChecks([entry.id])
+        if left > 0 { center.add(notice.request) }
     }
 
-    static func cancelTimerCheck(for entry: LogEntry) {
-        center.removePendingNotificationRequests(withIdentifiers: [timerID(entry)])
+    static func cancelTimerChecks(_ entries: [UUID]) {
+        let ids = entries.map { timerPrefix + $0.uuidString }
+        center.removePendingNotificationRequests(withIdentifiers: ids)
+        center.removeDeliveredNotifications(withIdentifiers: ids)
     }
-
-    private static func timerID(_ entry: LogEntry) -> String { "timer.\(entry.id.uuidString)" }
 
     // MARK: Reminders
 
-    static func add(id: String, title: String, body: String, at date: Date) {
-        guard date > .now else { return }
-        let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = body
-        content.sound = .default
-        let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
-        let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
-        center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
-    }
-
-    static func addDaily(id: String, title: String, body: String, minutes: Int) {
-        let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = body
-        content.sound = .default
-        let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: minutes / 60, minute: minutes % 60), repeats: true)
-        center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
-    }
-
-    static func removeAll(prefix: String) async {
-        let pending = await center.pendingNotificationRequests()
-        let ids = pending.map(\.identifier).filter { $0.hasPrefix(prefix) }
-        center.removePendingNotificationRequests(withIdentifiers: ids)
+    /// Swaps every pending notice whose id starts with `prefix` for the new ones.
+    static func replace(prefix: String, with notices: [PlannedNotice]) async {
+        let old = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
+        guard !Task.isCancelled else { return }
+        center.removePendingNotificationRequests(withIdentifiers: old)
+        for notice in notices { try? await center.add(notice.request) }
     }
 
     static func removeEverything() {
         center.removeAllPendingNotificationRequests()
+        center.removeAllDeliveredNotifications()
     }
 }

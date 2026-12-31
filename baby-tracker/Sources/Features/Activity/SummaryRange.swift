@@ -4,12 +4,9 @@ import Foundation
 enum SummaryRange: Hashable {
     case today, last24Hours
 
-    var title: String { self == .today ? "Today" : "Last 24 Hours" }
+    var title: String { self == .today ? "Today" : "Last 24 hours" }
 
-    func contains(_ date: Date, now: Date = .now) -> Bool {
-        switch self {
-        case .today: Calendar.current.isDateInToday(date)
-        case .last24Hours: date > now.addingTimeInterval(-86_400) && date <= now
-        }
+    func span(today: Date, now: Date = .now) -> DateInterval {
+        self == .today ? DayStats.span(of: today) : DateInterval(start: now.addingTimeInterval(-86_400), end: now.addingTimeInterval(1))
     }
 }

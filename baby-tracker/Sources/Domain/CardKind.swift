@@ -7,8 +7,11 @@ enum CardKind: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    static let baby: [CardKind] = [.feed, .pump, .diaper, .sleep, .routines, .firsts, .growth, .health]
+    static let baby: [CardKind] = [.feed, .diaper, .sleep, .pump, .routines, .firsts, .growth, .health]
     static let parent: [CardKind] = [.hydration, .nutrition, .parentHealth, .mood, .journal, .parentRoutines, .parentSleep]
+
+    /// Logged many times a day, so they get a tile on Activity.
+    static let quick: Set<CardKind> = [.feed, .diaper, .sleep, .pump, .hydration, .nutrition, .mood, .parentSleep]
 
     var title: String {
         switch self {
@@ -17,7 +20,7 @@ enum CardKind: String, CaseIterable, Identifiable {
         case .diaper: "Diaper"
         case .sleep, .parentSleep: "Sleep"
         case .routines, .parentRoutines: "Routines"
-        case .firsts: "Baby Firsts"
+        case .firsts: "Baby firsts"
         case .growth: "Growth"
         case .health, .parentHealth: "Health"
         case .hydration: "Hydration"
@@ -52,42 +55,16 @@ enum CardKind: String, CaseIterable, Identifiable {
     var icon: String { kinds[0].icon }
     var tint: Color { kinds[0].tint }
 
-    /// What the empty card invites, e.g. "Track a feeding session".
+    /// What the tile invites while nothing was logged lately.
     var emptyText: String {
         switch self {
-        case .feed: "Track a feeding session"
-        case .pump: "Track a pumping session"
-        case .diaper: "Track a diaper change"
-        case .sleep: "Track a nap or night sleep"
-        case .routines: "Track bath, tummy time and more"
-        case .firsts: "Save a first smile, word or step"
-        case .growth: "Add weight, height and head size"
-        case .health: "Track medicine, temperature and vaccines"
-        case .hydration: "Track a glass of water"
-        case .nutrition: "Track a meal or snack"
-        case .parentHealth: "Track how your body feels"
-        case .mood: "Check in with yourself"
-        case .journal: "Write a few lines about today"
-        case .parentRoutines: "Track a walk, stretch or shower"
-        case .parentSleep: "Track your rest"
-        }
-    }
-
-    /// The word used in "Last ___".
-    var lastNoun: String {
-        switch self {
-        case .feed: "feeding"
-        case .pump: "pump"
-        case .diaper: "change"
-        case .sleep, .parentSleep: "sleep"
-        case .routines, .parentRoutines: "routine"
-        case .firsts: "first"
-        case .growth: "measurement"
-        case .health, .parentHealth: "entry"
-        case .hydration: "drink"
-        case .nutrition: "meal"
-        case .mood: "check-in"
-        case .journal: "entry"
+        case .feed: "Log a feed"
+        case .pump: "Log a pumping"
+        case .diaper: "Log a change"
+        case .sleep, .parentSleep: "Log a sleep"
+        case .hydration: "Log a drink"
+        case .nutrition: "Log a meal"
+        default: "Check in"
         }
     }
 }

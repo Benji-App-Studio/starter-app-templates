@@ -4,17 +4,10 @@ import Foundation
 enum TrialConfig {
     static let days = 7
     static let startedTitle = "Your free trial has started"
-    static let startedMessage = "Everything in \(AppConfig.name) is unlocked for the next 7 days. We'll let you know before your free trial ends."
-    static let readOnlyLine = "When your trial ends, \(AppConfig.name) will become read-only."
+    static let startedMessage = "Everything in \(AppConfig.name) is unlocked for the next \(days) days. We'll let you know before your free trial ends."
+    static let endsSoonTitle = "Your free trial ends tomorrow"
+    static let endsSoonMessage = "Everything you logged stays here to read. Subscribe to keep adding."
     static let keepTitle = "Subscribe to keep"
-    static let keep = [
-        "Track feeding, sleep, diapers, postpartum & more",
-        "Unlimited child profiles",
-        "Reminders for feeds, naps and pumping",
-        "Milestones and growth",
-        "Trends & history",
-    ]
-    static let optionsNote = "Opens the subscription options, where you can view plans and upgrade."
     static let activeMessage = "You have full access to everything \(AppConfig.name) offers: tracking, reminders, trends, guides and every child's profile."
     static let endsTitle = "When your trial ends"
     /// Markdown: the bold part is rendered by `Text(LocalizedStringKey:)`.

@@ -1,15 +1,17 @@
 import SwiftUI
 
-/// Nestling's own plans screen: the nest mark, what a subscription keeps, two plans and the legal links.
+/// The app's own plans screen: the nest and what a subscription keeps, then the two plans
+/// pinned over the button, so the price is always in view.
 struct CustomPlans: View {
     @Environment(PurchaseStore.self) private var store
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var selected = PaywallConfig.defaultPlan
     @State private var notice: Notice?
-    @State private var appeared = false
+    @State private var woven = 0.0
 
     private var selectedPlan: Plan? { store.plans.first { $0.id == selected } }
 
@@ -28,111 +30,104 @@ struct CustomPlans: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                ArtIcon(name: "art-mark", size: 96)
-                    .frame(maxWidth: .infinity)
-                    .opacity(appeared ? 1 : 0)
-                    .offset(y: appeared || reduceMotion ? 0 : 12)
-
-                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                    Text(PaywallConfig.headline)
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
-                    Text(PaywallConfig.subheadline)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.secondary)
-                        .lineSpacing(3)
-                }
-
-                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                    ForEach(PaywallConfig.benefits) { benefit in
-                        IconLine(text: benefit.text) {
-                            Image(systemName: benefit.symbol).foregroundStyle(Theme.accent)
-                        }
-                        .font(Theme.Typeface.body)
-                    }
-                }
-
-                VStack(spacing: Theme.Spacing.sm) {
-                    if store.plans.isEmpty && store.plansFailed && !store.isLoadingPlans {
-                        PlansUnavailable { Task { await store.loadPlans() } }
-                    } else if store.plans.isEmpty {
-                        ForEach(PaywallConfig.plans, id: \.id) { config in
-                            PlanRow(plan: .placeholder(for: config), savingsPercent: nil, isSelected: config.id == selected) {}
-                                .redacted(reason: .placeholder)
-                                .disabled(true)
-                        }
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("Loading plans")
-                    } else {
-                        ForEach(store.plans) { plan in
-                            PlanRow(plan: plan, savingsPercent: plan.id == .yearly ? savingsPercent : nil, isSelected: plan.id == selected) {
-                                selected = plan.id
-                            }
-                        }
-                    }
-                }
-                .animation(Motion.step, value: store.plans.isEmpty)
+        VStack(spacing: 0) {
+            SheetHeader(title: "", symbol: "xmark", label: "Close", action: { dismiss() }) {
+                footerLink("Restore") { Task { notice = await store.restore() } }
+                    .disabled(store.isWorking)
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.xl)
-            .padding(.bottom, Theme.Spacing.xl)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .background(Theme.background)
-        .overlay(alignment: .topTrailing) {
-            Button {
-                dismiss()
-            } label: {
-                Image(systemName: "xmark")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Theme.secondary)
-                    .frame(width: 32, height: 32)
-                    .background(Theme.raised, in: .circle)
-                    .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
-            }
-            .accessibilityLabel("Close")
-            .padding(Theme.Spacing.sm)
-        }
-        .safeAreaInset(edge: .bottom) {
-            VStack(spacing: Theme.Spacing.sm) {
-                PrimaryButton(title: ctaTitle, isLoading: store.isWorking, isEnabled: selectedPlan != nil,
-                              fill: Theme.apricot, foreground: Theme.onApricot) {
-                    Task {
-                        if let message = await store.purchase(selected) {
-                            notice = Notice(title: "Purchase failed", message: message)
-                        }
+            ScrollView {
+                VStack(spacing: Theme.Spacing.xl) {
+                    NestDial(woven: woven)
+                        .background { NestBowl(scene: .awake).scaleEffect(NestDial.bowl + 0.03) }
+                        .frame(maxWidth: 148)
+                    VStack(spacing: Theme.Spacing.xs) {
+                        Text(PaywallConfig.headline)
+                            .font(Theme.Typeface.display)
+                            .foregroundStyle(Theme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(PaywallConfig.subheadline)
+                            .font(Theme.Typeface.body)
+                            .foregroundStyle(Theme.secondary)
+                            .lineSpacing(2)
                     }
-                }
-                Text(PaywallConfig.footnote)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
                     .multilineTextAlignment(.center)
-                HStack(spacing: Theme.Spacing.lg) {
-                    footerLink("Restore") { Task { notice = await store.restore() } }
-                    footerLink("Terms") { openURL(AppConfig.termsURL) }
-                    footerLink("Privacy") { openURL(AppConfig.privacyURL) }
+                    FormGroup {
+                        ForEach(PaywallConfig.benefits) { BenefitRow(benefit: $0) }
+                    }
+                    if typeSize.isAccessibilitySize { plans }
                 }
-                .disabled(store.isWorking)
+                .frame(maxWidth: Theme.Size.reading)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.bottom, Theme.Spacing.xl)
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.sm)
-            .background(Theme.background)
+            .scrollBounceBehavior(.basedOnSize)
+            .overlay(alignment: .top) { PageEdge() }
+            footer
         }
+        .background(Theme.background)
         .noticeAlert($notice)
         .sensoryFeedback(.selection, trigger: selected)
         .sensoryFeedback(.success, trigger: model.entitled) { _, new in new }
-        .onAppear { withAnimation(Motion.step) { appeared = true } }
+        .onAppear { withAnimation(Motion.reduced(Motion.nest, reduceMotion: reduceMotion)) { woven = 1 } }
+    }
+
+    private var plans: some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: Theme.Spacing.sm)) : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+        return layout {
+            if store.plans.isEmpty && store.plansFailed && !store.isLoadingPlans {
+                PlansUnavailable { Task { await store.loadPlans() } }
+            } else if store.plans.isEmpty {
+                ForEach(PaywallConfig.plans, id: \.id) { config in
+                    PlanCard(plan: .placeholder(for: config), savingsPercent: nil, isSelected: config.id == selected) {}
+                        .redacted(reason: .placeholder)
+                        .disabled(true)
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Loading plans")
+            } else {
+                ForEach(store.plans) { plan in
+                    PlanCard(plan: plan, savingsPercent: plan.id == .yearly ? savingsPercent : nil, isSelected: plan.id == selected) {
+                        selected = plan.id
+                    }
+                }
+            }
+        }
+    }
+
+    private var footer: some View {
+        VStack(spacing: Theme.Spacing.xs) {
+            // With very large text they scroll with the page, so the button keeps its place.
+            if !typeSize.isAccessibilitySize { plans.padding(.bottom, Theme.Spacing.xxs) }
+            PrimaryButton(title: ctaTitle, isLoading: store.isWorking, isEnabled: selectedPlan != nil,
+                          fill: Theme.apricot, foreground: Theme.onApricot) {
+                Task { notice = await store.purchase(selected) }
+            }
+            Text(PaywallConfig.footnote)
+                .font(Theme.Typeface.caption)
+                .foregroundStyle(Theme.secondary)
+                .multilineTextAlignment(.center)
+            HStack(spacing: Theme.Spacing.xl) {
+                footerLink("Terms") { openURL(AppConfig.termsURL) }
+                footerLink("Privacy") { openURL(AppConfig.privacyURL) }
+            }
+        }
+        .frame(maxWidth: Theme.Size.reading)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.sm)
+        .background(Theme.background, ignoresSafeAreaEdges: .bottom)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 
     private func footerLink(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(Theme.Typeface.caption.weight(.medium))
+                .font(Theme.Typeface.callout.weight(.medium))
                 .foregroundStyle(Theme.secondary)
                 .frame(minHeight: Theme.Size.minTap)
                 .contentShape(.rect)
         }
+        .buttonStyle(PressStyle())
     }
 }

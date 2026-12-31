@@ -1,47 +1,46 @@
 import SwiftUI
 
-/// Pumping: one timer, start and total time, then amounts per side ("Left/Right") or as one total.
+/// Pumping: one timer beside the bottle it fills, the start, then amounts per side ("Left/Right") or as one total.
 struct PumpForm: View {
     @Bindable var draft: LogDraft
     let timerChanged: () -> Void
     @Environment(AppModel.self) private var model
     @State private var editing = false
 
+    private var total: Double? { EntrySummaryDraft.pumpTotal(draft) }
     private var isLR: Bool { draft.pumpMode == "lr" }
 
     var body: some View {
         FormGroup {
-            VStack(spacing: Theme.Spacing.md) {
-                LogSegmented(options: [("lr", "Left/Right"), ("total", "Total")], selection: $draft.pumpMode)
-                    .padding(.horizontal, -Theme.Spacing.xs)
-                TimelineView(.periodic(from: .now, by: 1)) { context in
-                    HStack(spacing: 0) {
-                        TimerReadout(seconds: draft.totalSeconds(at: context.date), showsHours: true, isRunning: draft.isRunning)
-                        EditTimeButton(label: "Edit pump time", isHidden: draft.isRunning) { editing = true }
-                            .padding(.trailing, -Theme.Spacing.sm)
+            HStack(spacing: Theme.Spacing.md) {
+                // Fills with what is typed below.
+                MilkBottle(level: min((total ?? 0) / MilkBottle.full, 1), color: Theme.Milk.breast)
+                    .frame(height: Theme.Size.bottle * 0.72)
+                    .animation(Motion.fill, value: total)
+                VStack(spacing: Theme.Spacing.sm) {
+                    TimelineView(.periodic(from: .now, by: 1)) { context in
+                        HStack(spacing: 0) {
+                            TimerReadout(seconds: draft.totalSeconds(at: context.date), showsHours: true, isRunning: draft.isRunning)
+                            EditTimeButton(label: "Edit pump time", isHidden: draft.isRunning) { editing = true }
+                                .padding(.trailing, -Theme.Spacing.sm)
+                        }
                     }
+                    TimerPill(title: draft.isRunning ? "Stop timer" : "Start timer", isRunning: draft.isRunning, action: toggle)
+                        .sensoryFeedback(.impact(weight: .medium), trigger: draft.isRunning)
                 }
-                TimerPill(title: draft.isRunning ? "Stop Timer" : "Start Timer", isRunning: draft.isRunning, action: toggle)
-                    .sensoryFeedback(.impact(weight: .medium), trigger: draft.isRunning)
+                .frame(maxWidth: .infinity)
             }
-            .ledgerSection(vertical: Theme.Spacing.sm)
-            .padding(.bottom, Theme.Spacing.md)
-
-            LogDateRow(label: "Start Time", date: $draft.start)
-            TimelineView(.periodic(from: .now, by: 1)) { context in
-                FormRow(label: "Total Time") {
-                    Text(Format.duration(TimeInterval(draft.totalSeconds(at: context.date))))
-                        .font(Theme.Typeface.callout.monospacedDigit())
-                        .foregroundStyle(Theme.secondary)
-                        .contentTransition(.numericText())
-                }
-            }
+            .dynamicTypeSize(...Theme.Typeface.limit)
+            .formBlock(vertical: Theme.Spacing.lg)
+            LogDateRow(label: "Start time", date: $draft.start)
+            SegmentedPicker(options: [("lr", "Left and right"), ("total", "Total")], selection: $draft.pumpMode)
+                .formBlock(vertical: Theme.Spacing.sm)
             if isLR {
-                AmountRow(label: "Left Side Amount", millilitres: $draft.leftML)
-                AmountRow(label: "Right Side Amount", millilitres: $draft.rightML)
-                TotalRow(value: EntrySummaryDraft.pumpTotal(draft).map(model.volumeUnit.format))
+                AmountRow(label: "Left side", millilitres: $draft.leftML)
+                AmountRow(label: "Right side", millilitres: $draft.rightML)
+                TotalRow(value: model.units.volume.format(total ?? 0))
             } else {
-                AmountRow(label: "Total Amount", millilitres: $draft.amountML)
+                AmountRow(label: "Total amount", millilitres: $draft.amountML)
             }
         }
         .animation(Motion.step, value: isLR)

@@ -9,13 +9,13 @@ struct RoutineForm<Value: Choice>: View {
         FormGroup {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: Theme.Spacing.md) {
                 ForEach(options) { option in
-                    ChoiceCircle(title: option.title, icon: option.icon, usesSymbol: option.usesSymbol,
+                    ChoiceCircle(title: option.title, icon: option.icon,
                                  isOn: draft.subtype == option.rawValue) {
                         draft.subtype = draft.subtype == option.rawValue ? nil : option.rawValue
                     }
                 }
             }
-            .ledgerSection(vertical: Theme.Spacing.lg)
+            .formBlock(vertical: Theme.Spacing.lg)
             .sensoryFeedback(.selection, trigger: draft.subtype)
             LogDateRow(label: "Time", date: $draft.start)
         }

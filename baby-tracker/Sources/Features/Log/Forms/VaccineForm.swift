@@ -15,7 +15,7 @@ struct VaccineForm: View {
         }
         .animation(Motion.card, value: draft.tags)
         .navigationDestination(isPresented: $picking) {
-            PickList(title: draft.kind.title, tint: draft.kind.tint, addPrompt: "Add Vaccine", section: "Vaccines",
+            PickList(title: draft.kind.title, addPrompt: "Add vaccine", section: "Vaccines",
                      items: HealthConfig.vaccines.map { PickItem(name: $0.short, detail: $0.name) },
                      selection: $draft.tags,
                      footnote: "Follow the schedule your pediatrician gives you.")

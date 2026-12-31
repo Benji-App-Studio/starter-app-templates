@@ -14,7 +14,7 @@ struct EditTimeButton: View {
                 .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
                 .contentShape(.rect)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressStyle())
         .accessibilityLabel(label)
         .opacity(isHidden ? 0 : 1)
         .disabled(isHidden)

@@ -9,22 +9,18 @@ struct ComboForm: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(spacing: -1) {
-            FormGroup {
-                LogSegmented(options: [("breastfeed", "Breastfeed"), ("bottle", "Bottle Feed")], selection: $draft.comboMode)
-                    .padding(.horizontal, -Theme.Spacing.xs)
-                    .ledgerSection(vertical: Theme.Spacing.xs)
-            }
-            Group {
+        VStack(spacing: Theme.Spacing.md) {
+            SegmentedPicker(options: [("breastfeed", "Breastfeed"), ("bottle", "Bottle")], selection: $draft.comboMode)
+            ZStack(alignment: .top) {
                 if draft.subtype == "bottle" {
                     BottleForm(draft: draft, lastAmountML: lastAmountML)
+                        .transition(TimeSlide(forward: true))
                 } else {
                     BreastfeedForm(draft: draft, previousSide: previousSide, timerChanged: timerChanged)
+                        .transition(TimeSlide(forward: false))
                 }
             }
-            .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-            .id(draft.subtype)
+            .animation(Motion.reduced(Motion.tab, reduceMotion: reduceMotion), value: draft.subtype)
         }
-        .animation(Motion.step, value: draft.subtype)
     }
 }

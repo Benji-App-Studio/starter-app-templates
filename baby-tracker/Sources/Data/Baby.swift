@@ -9,21 +9,15 @@ final class Baby {
     /// Birthdate, or the due date while `isBorn` is false.
     var birthDate: Date = Date.now
     var isBorn: Bool = true
-    var sexRaw: String = BabySex.none.rawValue
+    /// Asked by earlier versions. Kept so an update does not drop what a family filled in.
+    var sexRaw: String = "none"
     var isFirst: Bool = true
     var createdAt: Date = Date.now
 
-    init(name: String, birthDate: Date, isBorn: Bool, sex: BabySex, isFirst: Bool) {
+    init(name: String, birthDate: Date, isBorn: Bool) {
         self.name = name
         self.birthDate = birthDate
         self.isBorn = isBorn
-        self.sexRaw = sex.rawValue
-        self.isFirst = isFirst
-    }
-
-    var sex: BabySex {
-        get { BabySex(rawValue: sexRaw) ?? .none }
-        set { sexRaw = newValue.rawValue }
     }
 
     var initial: String { name.first.map { String($0).uppercased() } ?? "B" }

@@ -8,9 +8,9 @@ struct GrowthChartView: View {
     @State var metric: GrowthMetric
     let profileID: UUID
     @Environment(AppModel.self) private var model
+    @Environment(Navigator.self) private var navigator
     @Query(sort: \LogEntry.start) private var all: [LogEntry]
     @Query private var babies: [Baby]
-    @State private var route: LogRoute?
     @State private var selected: UUID?
     @State private var drawn = false
 
@@ -52,22 +52,17 @@ struct GrowthChartView: View {
                               message: "Add one with the Add button and it will appear here.")
                 } else {
                     chart
-                    Text("Measurements")
-                        .font(Theme.Typeface.title)
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                        .padding(.horizontal, Theme.Spacing.gutter)
-                        .padding(.top, Theme.Spacing.section)
-                        .padding(.bottom, Theme.Spacing.sm)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
-                    ForEach(points.reversed()) { point in
-                        TimelineRow(entry: point.entry, showsDate: true) { route = .edit(point.entry) }
+                    ListSection(title: "Measurements") {
+                        ForEach(points.reversed()) { point in
+                            TimelineRow(entry: point.entry, showsDate: true) { navigator.edit(point.entry) }
+                        }
                     }
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.top, Theme.Spacing.xl)
                 }
                 Text("\(AppConfig.name) plots only the measurements you enter. Ask your pediatrician how they compare with growth charts.")
                     .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
+                    .foregroundStyle(Theme.secondary)
                     .padding(.horizontal, Theme.Spacing.gutter)
                     .padding(.top, Theme.Spacing.lg)
             }
@@ -75,15 +70,12 @@ struct GrowthChartView: View {
         }
         .background(Theme.background)
         .navigationTitle("Growth")
-        .navigationSubtitle(baby?.name ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button("Add") { route = .new(.growth, profileID) }
-                    .disabled(model.isReadOnly)
+                Button("Add", systemImage: "plus") { navigator.log(.growth, for: profileID, model: model) }
             }
         }
-        .sheet(item: $route) { LogSheet(draft: $0.draft) }
         .onAppear { withAnimation(Motion.fill) { drawn = true } }
         .onChange(of: metric) { selected = nil }
         .animation(Motion.step, value: metric)
@@ -96,21 +88,21 @@ struct GrowthChartView: View {
         let base = list.first?.value ?? 0
         let chosen = list.first { $0.id == selected }
         return VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-            Text(metric.unit)
+            Text(metric.unit(model.units.body))
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.secondary)
             Chart {
                 ForEach(list) { point in
-                    LineMark(x: .value("Age", point.x), y: .value(metric.title, drawn ? point.value : base))
+                    LineMark(x: .value("Age", point.x), y: .value(metric.title, plotted(drawn ? point.value : base)))
                         .foregroundStyle(Theme.accent)
                         .lineStyle(StrokeStyle(lineWidth: 1.5))
                         .interpolationMethod(.monotone)
-                    PointMark(x: .value("Age", point.x), y: .value(metric.title, drawn ? point.value : base))
+                    PointMark(x: .value("Age", point.x), y: .value(metric.title, plotted(drawn ? point.value : base)))
                         .foregroundStyle(Theme.accent)
                         .symbolSize(point.id == selected ? 0 : 40)
                 }
                 if let chosen {
-                    PointMark(x: .value("Age", chosen.x), y: .value(metric.title, chosen.value))
+                    PointMark(x: .value("Age", chosen.x), y: .value(metric.title, plotted(chosen.value)))
                         .symbol {
                             Circle().strokeBorder(Theme.ink, lineWidth: 1.5)
                                 .background(Theme.surface, in: .circle)
@@ -148,22 +140,26 @@ struct GrowthChartView: View {
                         }
                 }
             }
-            .frame(height: 340)
+            .frame(height: 280)
             .overlay(alignment: .bottomTrailing) {
-                if let chosen { callout(chosen).padding(.bottom, 36).transition(.opacity) }
+                if let chosen { callout(chosen).padding(.bottom, 36).transition(Unfold()) }
             }
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("\(metric.title) chart, \(list.count) measurements, latest \(metric.format(list.last?.value ?? 0))")
+            .accessibilityLabel("\(metric.title) chart, \(list.count) measurements, latest \(metric.format(list.last?.value ?? 0, in: model.units.body))")
         }
+        .padding(Theme.Spacing.md)
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
         .padding(.horizontal, Theme.Spacing.gutter)
     }
+
+    private func plotted(_ value: Double) -> Double { metric.plotted(value, in: model.units.body) }
 
     private func callout(_ point: Point) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: Theme.Spacing.xs) {
                 Text(point.entry.start.formatted(date: .abbreviated, time: .omitted))
                 Rectangle().fill(Theme.hairline).frame(width: 1, height: 16)
-                Button { route = .edit(point.entry) } label: {
+                Button { navigator.edit(point.entry) } label: {
                     Text("Edit")
                         .fontWeight(.semibold)
                         .frame(minHeight: Theme.Size.minTap)
@@ -182,7 +178,7 @@ struct GrowthChartView: View {
             .padding(.leading, Theme.Spacing.sm)
             .background(Theme.raised)
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(metric.title) **\(metric.format(point.value))**")
+                Text("\(metric.title) **\(metric.format(point.value, in: model.units.body))**")
                 if let birth {
                     let age = Calendar.current.dateComponents([.month, .day], from: birth, to: point.entry.start)
                     Text("Age **\(max(0, age.month ?? 0))m \(max(0, age.day ?? 0))d**")

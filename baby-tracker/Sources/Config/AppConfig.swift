@@ -9,6 +9,8 @@ enum AppConfig {
     static let supportEmail = info("SupportEmail") ?? "support@example.com"
     static let termsURL = link(info("TermsURL") ?? "example.com/terms")
     static let privacyURL = link(info("PrivacyURL") ?? "example.com/privacy")
+    /// The app's page on the App Store, for sharing.
+    static let storeURL = link(info("StoreURL") ?? "apps.apple.com")
     /// Accent as 0xRRGGBB for light and dark appearance, from `ACCENT_LIGHT` / `ACCENT_DARK`.
     static let accentLight = hex(info("AccentLight")) ?? 0x2F5D50
     static let accentDark = hex(info("AccentDark")) ?? 0x7FB8A6

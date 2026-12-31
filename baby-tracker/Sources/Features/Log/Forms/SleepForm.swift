@@ -10,16 +10,15 @@ struct SleepForm: View {
         FormGroup {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 VStack(spacing: Theme.Spacing.xs) {
-                    SleepStars(isRunning: draft.isRunning)
-                    Text("Total Time")
-                        .font(.system(.title3, design: .serif))
-                        .foregroundStyle(Theme.ink)
+                    NestBowl(scene: draft.isRunning ? .asleep : .awake)
+                        .frame(width: Theme.Size.sleepBowl)
+                        .padding(.bottom, Theme.Spacing.xs)
                     HStack(spacing: 0) {
                         TimerReadout(seconds: draft.totalSeconds(at: context.date), showsHours: true, isRunning: draft.isRunning)
                         EditTimeButton(label: "Edit sleep time", isHidden: draft.isRunning) { editing = true }
                             .padding(.trailing, -Theme.Spacing.sm)
                     }
-                    TimerPill(title: draft.isRunning ? "Stop Timer" : "Start Timer", isRunning: draft.isRunning) {
+                    TimerPill(title: draft.isRunning ? "Stop timer" : "Start timer", isRunning: draft.isRunning) {
                         if draft.isRunning { draft.stopTimer() } else { draft.startTimer(.single) }
                         timerChanged()
                     }
@@ -27,12 +26,20 @@ struct SleepForm: View {
                     .sensoryFeedback(.impact(weight: .medium), trigger: draft.isRunning)
                 }
             }
-            .ledgerSection(vertical: Theme.Spacing.lg)
+            .formBlock(vertical: Theme.Spacing.lg)
 
-            LogDateRow(label: "Start Time", date: $draft.start)
+            LogDateRow(label: "Start time", date: $draft.start)
             if !draft.isRunning {
-                LogDateRow(label: "End Time", date: $draft.end[default: draft.start],
-                           range: draft.start...Date.now.addingTimeInterval(86_400), isSet: draft.end != nil)
+                LogDateRow(label: "End time", date: $draft.end[default: draft.start],
+                           range: draft.start...max(draft.start, Date.now), isSet: draft.end != nil)
+                if let end = draft.end, end < draft.start {
+                    Text("The end has to come after the start.")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.destructive)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, Theme.Spacing.lg)
+                        .padding(.vertical, Theme.Spacing.sm)
+                }
             }
         }
         .animation(Motion.card, value: draft.isRunning)

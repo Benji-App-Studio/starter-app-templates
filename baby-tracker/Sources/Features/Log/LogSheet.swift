@@ -1,9 +1,9 @@
 import SwiftData
 import SwiftUI
 
-/// The one sheet every log opens in: tinted header, then one white ledger (the kind's form and Notes),
+/// The one sheet every log opens in: header, then the kind's form and Notes on cards,
 /// then Add Photo and Delete on the paper below. Lists like foods and medicines push inside it.
-/// Handles discard, delete, the first-save trial notice, timers that keep running, and read-only mode.
+/// Handles discard, delete, timers that keep running, and read-only mode.
 struct LogSheet: View {
     @State private var draft: LogDraft
     @Environment(AppModel.self) private var model
@@ -11,15 +11,16 @@ struct LogSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Query private var babies: [Baby]
     @State private var confirmsDiscard = false
-    @State private var confirmsDelete = false
     @State private var deleted = false
-    @State private var showsTrialStarted = false
     @State private var showsPlans = false
     @State private var saved = 0
     /// Opened to log something new. A timer saves such an entry as soon as it starts, but Delete stays
     /// hidden: closing keeps the running timer, and the entry is deleted from its card like any other.
     @State private var openedNew: Bool
     @State private var keypad = KeypadModel()
+    /// Which way the forms slide when the kind changes.
+    @State private var movesOn = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(draft: LogDraft) {
         _draft = State(initialValue: draft)
@@ -29,30 +30,39 @@ struct LogSheet: View {
     private var baby: Baby? { babies.first { $0.id == draft.profileID } }
 
     var body: some View {
+        @Bindable var model = model
         NavigationStack {
             VStack(spacing: 0) {
                 LogSheetHeader(
                     title: draft.kind.title,
-                    tint: draft.kind.tint,
                     saveTitle: model.isReadOnly ? "Subscribe" : "Save",
                     canSave: model.isReadOnly || draft.isSaveable,
                     close: close,
                     save: save
                 )
                 ScrollView {
-                    VStack(spacing: Theme.Spacing.lg) {
-                        // Overlapping by a point lets the form's last hairline and Notes' first one coincide.
-                        VStack(spacing: -1) {
-                            form
-                            if showsNotes {
-                                FormGroup { NotesField(text: $draft.notes) }
-                            }
+                    VStack(spacing: Theme.Spacing.md) {
+                        if openedNew, siblings.count > 1 {
+                            KindSwitch(kinds: siblings, selection: draft.kind, select: turn)
+                                // A running timer has saved the entry. The row stays, so nothing moves under the finger.
+                                .disabled(!draft.isNew)
                         }
-                        PhotoButton(photo: $draft.photo)
-                            .padding(.top, Theme.Spacing.xs)
-                        if !openedNew && !draft.isNew {
-                            Button(role: .destructive) { confirmsDelete = true } label: {
-                                Text("Delete")
+                        ZStack(alignment: .top) {
+                            form
+                                .id(draft.kind)
+                                .transition(TimeSlide(forward: movesOn))
+                        }
+                        .animation(Motion.reduced(Motion.tab, reduceMotion: reduceMotion), value: draft.kind)
+                        if showsNotes {
+                            FormGroup { FormField(label: "Notes", text: $draft.notes, lines: 1...12) }
+                        }
+                        if !model.isReadOnly || draft.photo != nil {
+                            PhotoButton(photo: $draft.photo)
+                                .padding(.top, Theme.Spacing.xs)
+                        }
+                        if !openedNew, !draft.isNew, !model.isReadOnly {
+                            Button(role: .destructive, action: delete) {
+                                Text("Delete entry")
                                     .font(Theme.Typeface.body.weight(.medium))
                                     .foregroundStyle(Theme.destructive)
                                     .frame(minWidth: Theme.Size.minTap * 2, minHeight: Theme.Size.minTap)
@@ -62,17 +72,17 @@ struct LogSheet: View {
                     }
                     .padding(.horizontal, Theme.Spacing.gutter)
                     .padding(.bottom, Theme.Spacing.section)
-                    .environment(\.formBleeds, true)
                     .disabled(model.isReadOnly)
                 }
                 .scrollDismissesKeyboard(.interactively)
             }
+            .containerBackground(Theme.background, for: .navigation)
             .background(Theme.background)
             .toolbar(.hidden, for: .navigationBar)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     if keypad.showsVolumeUnit {
-                        Picker("Unit", selection: volumeUnit) {
+                        Picker("Unit", selection: $model.units.volume) {
                             ForEach(VolumeUnit.allCases.reversed()) { Text($0.title).tag($0) }
                         }
                         .pickerStyle(.segmented)
@@ -86,20 +96,11 @@ struct LogSheet: View {
             .environment(keypad)
         }
         .interactiveDismissDisabled(draft.hasChanges)
-        .alert("Discard Changes", isPresented: $confirmsDiscard) {
-            Button("Cancel", role: .cancel) {}
+        .alert("Discard changes?", isPresented: $confirmsDiscard) {
+            Button("Keep editing", role: .cancel) {}
             Button("Discard", role: .destructive) { dismiss() }
         } message: {
-            Text("Do you want to discard these changes?")
-        }
-        .alert("Delete", isPresented: $confirmsDelete) {
-            Button("Cancel", role: .cancel) {}
-            Button("Delete", role: .destructive, action: delete)
-        } message: {
-            Text("Do you want to delete this entry?")
-        }
-        .sheet(isPresented: $showsTrialStarted, onDismiss: { dismiss() }) {
-            TrialStartedSheet()
+            Text("What you filled in is not saved yet.")
         }
         .sheet(isPresented: $showsPlans) {
             PlansView()
@@ -152,11 +153,21 @@ struct LogSheet: View {
         }
     }
 
-    private var showsNotes: Bool { draft.kind != .journal }
-
-    private var volumeUnit: Binding<VolumeUnit> {
-        Binding { model.volumeUnit } set: { model.volumeUnit = $0 }
+    /// The kinds of the same tile that are switched on.
+    private var siblings: [LogKind] {
+        let card = CardKind.allCases.first { CardKind.quick.contains($0) && $0.kinds.contains(draft.kind) }
+        return card?.activities.filter(model.isOn).map(\.kind) ?? []
     }
+
+    private func turn(to kind: LogKind) {
+        guard let from = siblings.firstIndex(of: draft.kind), let to = siblings.firstIndex(of: kind), from != to else { return }
+        endEditing()
+        movesOn = to > from
+        // The direction is set before the forms change places, so the old one leaves the right way.
+        Task { draft = draft.turned(into: kind) }
+    }
+
+    private var showsNotes: Bool { draft.kind != .journal }
 
     private func endEditing() {
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
@@ -187,13 +198,12 @@ struct LogSheet: View {
 
     // MARK: Actions
 
-    private func timerChanged() {
+    private func timerChanged() { commit() }
+
+    private func commit() {
         let entry = draft.commit(in: context)
-        if entry.isRunning {
-            Notifications.scheduleTimerCheck(for: entry, owner: draft.kind.isParent || baby == nil ? "Your" : "\(baby?.name ?? "")'s")
-        } else {
-            Notifications.cancelTimerCheck(for: entry)
-        }
+        if openedNew { model.fresh = entry.id }
+        LogBook.settle(entry, context: context, model: model)
     }
 
     private func close() {
@@ -205,26 +215,14 @@ struct LogSheet: View {
             showsPlans = true
             return
         }
-        let entry = draft.commit(in: context)
-        if !entry.isRunning { Notifications.cancelTimerCheck(for: entry) }
+        commit()
         saved += 1
-        if draft.kind.isFeed || draft.kind == .pump || draft.kind == .sleep {
-            Task { await ReminderScheduler.reschedule(context: context) }
-        }
-        if model.startTrialIfNeeded() {
-            showsTrialStarted = true
-        } else {
-            dismiss()
-        }
+        dismiss()
     }
 
     private func delete() {
         deleted = true
-        if let entry = draft.entry {
-            Notifications.cancelTimerCheck(for: entry)
-            context.delete(entry)
-            try? context.save()
-        }
+        if let entry = draft.entry { LogBook.delete(entry, context: context, model: model) }
         dismiss()
     }
 }

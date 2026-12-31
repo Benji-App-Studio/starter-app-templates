@@ -31,20 +31,14 @@ struct NapPlanEditor: View {
                     .pickerStyle(.wheel)
                     .frame(height: 160)
                 }
-                ReminderPickerRow(label: "Schedule", value: nap.usesWindows ? "Wake windows" : "Fixed times", id: "schedule", open: $open) {
-                    Picker("Schedule", selection: $nap.usesWindows) {
-                        Text("Fixed times").tag(false)
-                        Text("Wake windows").tag(true)
-                    }
-                    .pickerStyle(.wheel)
-                    .frame(height: 120)
-                }
+                SegmentedPicker(options: [(false, "Fixed times"), (true, "Wake windows")], selection: $nap.usesWindows)
+                    .formBlock(vertical: Theme.Spacing.md)
                 if nap.usesWindows {
                     WakeWindowTimeline(nap: $nap, open: $open)
                 } else {
                     ForEach(nap.fixed.indices, id: \.self) { index in
                         ReminderPickerRow(label: "Nap \(index + 1)", value: Format.time(nap.fixed[index]), id: "nap.\(index)", open: $open) {
-                            DatePicker("Nap \(index + 1)", selection: $nap.fixed.element(index, fallback: .now), displayedComponents: .hourAndMinute)
+                            DatePicker("Nap \(index + 1)", selection: $nap.fixed[at: index, fallback: .now], displayedComponents: .hourAndMinute)
                                 .datePickerStyle(.wheel)
                                 .labelsHidden()
                         }

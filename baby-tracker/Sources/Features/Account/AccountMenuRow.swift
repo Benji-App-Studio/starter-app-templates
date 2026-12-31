@@ -14,13 +14,15 @@ struct AccountMenuRow<Value: Hashable & Identifiable>: View {
             }
         } label: {
             HStack(spacing: Theme.Spacing.sm) {
-                Text(title)
-                    .font(Theme.Typeface.rowLabel)
-                    .foregroundStyle(Theme.ink)
-                Spacer(minLength: Theme.Spacing.xs)
-                Text(label(selection))
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.secondary)
+                RowStack {
+                    Text(title)
+                        .font(Theme.Typeface.rowLabel)
+                        .foregroundStyle(Theme.ink)
+                } value: {
+                    Text(label(selection))
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
+                }
                 Image(systemName: "chevron.up.chevron.down")
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(Theme.muted)

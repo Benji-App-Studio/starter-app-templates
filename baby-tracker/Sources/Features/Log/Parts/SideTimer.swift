@@ -1,30 +1,61 @@
 import SwiftUI
 
-/// One breast's timer: the "last side" tag, the clock with its pencil, and the Start/Stop pill.
+/// One breast's timer: a tap starts it or hands over from the other side. The filled field belongs to
+/// the running side and slides across with the feed.
 struct SideTimer: View {
     let side: Side
     let seconds: Int
     let isRunning: Bool
-    let isTagged: Bool
-    let tint: Color
+    /// The side the last feed ended on, or this one did.
+    let isLast: Bool
+    let field: Namespace.ID
     let toggle: () -> Void
     let edit: () -> Void
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.sm) {
-            LastSideTag(tint: tint)
-                .padding(.horizontal, Theme.Spacing.xs)
-                .opacity(isTagged ? 1 : 0)
-                .accessibilityHidden(!isTagged)
-            HStack(spacing: 0) {
-                TimerReadout(seconds: seconds, isRunning: isRunning)
-                    .accessibilityLabel("\(side.title) side, \(Format.duration(TimeInterval(seconds)))")
-                EditTimeButton(label: "Edit \(side.title) time", isHidden: isRunning, action: edit)
-                    .padding(.trailing, -Theme.Spacing.sm)
+        VStack(spacing: Theme.Spacing.xs) {
+            Button(action: toggle) {
+                VStack(spacing: Theme.Spacing.xs) {
+                    Text(side.title)
+                        .font(Theme.Typeface.rowLabel)
+                    TimerReadout(seconds: seconds, isRunning: isRunning)
+                    Label(isRunning ? "Pause" : seconds > 0 ? "Go on" : "Start", systemImage: isRunning ? "pause.fill" : "play.fill")
+                        .font(Theme.Typeface.caption.weight(.semibold))
+                        .contentTransition(.symbolEffect(.replace))
+                }
+                .foregroundStyle(Theme.ink)
+                .frame(maxWidth: .infinity, minHeight: Theme.Size.sideTimer)
+                .background {
+                    ZStack {
+                        shape.fill(Theme.raised.opacity(0.5))
+                        if isRunning {
+                            shape.fill(Theme.Tint.feed)
+                                .matchedGeometryEffect(id: "field", in: field)
+                                .transition(.identity)
+                        }
+                        shape.strokeBorder(Theme.outline, lineWidth: 1)
+                    }
+                }
+                .contentShape(shape)
             }
-            TimerPill(title: "\(isRunning ? "Stop" : "Start") \(side.title)", isRunning: isRunning, action: toggle)
+            .buttonStyle(PressStyle())
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(side.title) side, \(Format.duration(TimeInterval(seconds)))\(isLast ? ", last side" : "")")
+            .accessibilityHint(isRunning ? "Pauses the timer" : "Starts the timer on this side")
+            .accessibilityAddTraits(isRunning ? [.isButton, .isSelected] : .isButton)
+            Button(action: edit) {
+                Text(isLast ? "Last side · Edit" : "Edit time")
+                    .font(Theme.Typeface.caption)
+                    .foregroundStyle(Theme.secondary)
+                    .frame(maxWidth: .infinity, minHeight: Theme.Size.minTap)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(PressStyle())
+            .disabled(isRunning)
+            .opacity(isRunning ? 0 : 1)
+            .accessibilityLabel("Edit \(side.title.lowercased()) time")
         }
-        .frame(maxWidth: .infinity)
-        .animation(Motion.quick, value: isTagged)
     }
+
+    private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: Theme.Radius.card) }
 }

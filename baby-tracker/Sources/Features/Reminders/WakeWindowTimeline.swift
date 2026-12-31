@@ -5,18 +5,17 @@ import SwiftUI
 struct WakeWindowTimeline: View {
     @Binding var nap: NapDraft
     @Binding var open: String?
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .title3) private var column: CGFloat = 32
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            stop("Good morning at \(Format.minutesOfDay(nap.wake))", symbol: "icon-sunrise")
+            stop("Good morning at \(Format.minutesOfDay(nap.wake))", art: "icon-sunrise")
             ForEach(nap.windows.indices, id: \.self) { index in
                 window(index)
-                stop("Nap \(index + 1)", symbol: "icon-nap")
+                stop("Nap \(index + 1)", art: "icon-nap")
             }
             rail
-            stop("Goodnight at \(Format.minutesOfDay(nap.bed))", symbol: "icon-night")
+            stop("Goodnight at \(Format.minutesOfDay(nap.bed))", art: "icon-night")
         }
         .padding(.horizontal, Theme.Spacing.lg)
         .padding(.vertical, Theme.Spacing.md)
@@ -24,17 +23,9 @@ struct WakeWindowTimeline: View {
         .background(Theme.surface)
     }
 
-    private func stop(_ title: String, symbol: String) -> some View {
+    private func stop(_ title: String, art: String) -> some View {
         HStack(spacing: Theme.Spacing.sm) {
-            Group {
-                if symbol.contains("-") {
-                    ArtIcon(name: symbol, size: column)
-                } else {
-                    Image(systemName: symbol).font(.title3.weight(.light)).foregroundStyle(Theme.ink)
-                }
-            }
-            .frame(width: column)
-            .accessibilityHidden(true)
+            ArtIcon(name: art, size: column)
             Text(title)
                 .font(Theme.Typeface.rowLabel)
                 .foregroundStyle(Theme.ink)
@@ -69,14 +60,14 @@ struct WakeWindowTimeline: View {
                     }
                     .contentShape(.rect)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(PressStyle())
                 .accessibilityLabel("Wake window before nap \(index + 1)")
                 .accessibilityValue(Format.duration(TimeInterval(nap.windows[index] * 60)))
             }
             .padding(.vertical, Theme.Spacing.xs)
             if isOpen {
-                DurationWheel(minutes: $nap.windows.element(index, fallback: 120), range: 30...300)
-                    .transition(Motion.rowTransition(reduceMotion: reduceMotion))
+                DurationWheel(minutes: $nap.windows[at: index, fallback: 120], range: 30...300)
+                    .transition(Unfold())
             }
         }
         .clipped()

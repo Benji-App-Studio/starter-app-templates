@@ -9,6 +9,8 @@ final class LogDraft {
     let kind: LogKind
     let profileID: UUID
     private(set) var entry: LogEntry?
+    /// Kept apart from `entry`, which must not be read once it is deleted.
+    private let entryID: UUID?
 
     var start: Date
     var end: Date?
@@ -46,13 +48,23 @@ final class LogDraft {
         self.kind = kind
         self.profileID = profileID
         self.start = start
+        entryID = nil
         if kind == .combo { subtype = "breastfeed" }
         if kind == .pump { subtype = "lr" }
         baseline = signature
     }
 
+    /// A new entry of another kind that keeps what does not depend on the kind.
+    func turned(into kind: LogKind) -> LogDraft {
+        let other = LogDraft(kind: kind, profileID: profileID, start: start)
+        other.notes = notes
+        other.photo = photo
+        return other
+    }
+
     init(entry: LogEntry) {
         self.entry = entry
+        entryID = entry.id
         kind = entry.kind
         profileID = entry.profileID
         start = entry.start
@@ -76,7 +88,7 @@ final class LogDraft {
         heightCm = entry.heightCm
         headCm = entry.headCm
         temperatureC = entry.temperatureC
-        title = entry.title
+        title = entry.kind == .milestone ? entry.milestoneID : entry.title
         notes = entry.notes
         photo = entry.photo
         baseline = signature
@@ -127,7 +139,8 @@ final class LogDraft {
     func startTimer(_ side: Side, now: Date = .now) {
         if isRunning { bankRunning(now: now) }
         if kind.isSleep {
-            start = now
+            // A sleep that was stopped too early goes on from its own start.
+            if end == nil { start = now }
             end = nil
         } else if leftSeconds + rightSeconds == 0 {
             start = now
@@ -154,6 +167,16 @@ final class LogDraft {
     }
 
     // MARK: Saving
+
+    /// Puts a deleted entry back as it was, under its old id.
+    func restore(in context: ModelContext) -> LogEntry {
+        let id = entryID
+        entry = nil
+        let restored = commit(in: context)
+        if let id { restored.id = id }
+        try? context.save()
+        return restored
+    }
 
     /// Writes the draft into its entry, inserting one if needed, and saves.
     @discardableResult

@@ -18,7 +18,7 @@ struct MedicalForm: View {
                     RemovableRow(title: symptom) { draft.tags.removeAll { $0 == symptom } }
                 }
             }
-            ValueRow(label: "Medication", value: draft.medications.isEmpty ? nil : "Edit") { pickingMedication = true }
+            ValueRow(label: "Medicine", value: draft.medications.isEmpty ? nil : "Edit") { pickingMedication = true }
             ForEach(draft.medications) { dose in
                 RemovableRow(title: dose.name) {
                     draft.medications.removeAll { $0.id == dose.id }
@@ -36,24 +36,12 @@ struct MedicalForm: View {
         .animation(Motion.card, value: draft.medications)
         .animation(Motion.card, value: draft.tags)
         .navigationDestination(isPresented: $pickingSymptoms) {
-            PickList(title: draft.kind.title, tint: draft.kind.tint, addPrompt: "Add Symptom", section: "Symptoms",
+            PickList(title: draft.kind.title, addPrompt: "Add symptom", section: "Symptoms",
                      items: HealthConfig.symptoms.map { PickItem(name: $0) }, selection: $draft.tags)
         }
         .navigationDestination(isPresented: $pickingMedication) {
-            PickList(title: draft.kind.title, tint: draft.kind.tint, addPrompt: "Add Medication", section: "Medications",
-                     items: HealthConfig.commonMedicines.map { PickItem(name: $0) }, selection: medicationNames)
-        }
-    }
-
-    /// Picked medicine names, kept in step with the doses (a medicine keeps its dose while it stays picked).
-    private var medicationNames: Binding<[String]> {
-        Binding {
-            draft.medications.map(\.name)
-        } set: { names in
-            draft.medications.removeAll { !names.contains($0.name) }
-            for name in names where !draft.medications.contains(where: { $0.name == name }) {
-                draft.medications.append(MedicationDose(name: name, dose: ""))
-            }
+            PickList(title: draft.kind.title, addPrompt: "Add medicine", section: "Medicines",
+                     items: HealthConfig.commonMedicines.map { PickItem(name: $0) }, selection: $draft.medicineNames)
         }
     }
 }

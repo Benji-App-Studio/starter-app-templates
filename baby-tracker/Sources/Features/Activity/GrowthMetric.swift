@@ -9,7 +9,7 @@ enum GrowthMetric: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .weight: "Weight"
         case .height: "Height"
-        case .head: "Head Size"
+        case .head: "Head size"
         }
     }
 
@@ -22,7 +22,12 @@ enum GrowthMetric: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
-    var unit: String { self == .weight ? "kg" : "cm" }
+    func unit(_ body: BodyUnit) -> String { self == .weight ? body.weightTitle : body.lengthTitle }
+
+    /// The stored value in the unit of the chart's axis.
+    func plotted(_ value: Double, in body: BodyUnit) -> Double {
+        self == .weight ? body.weight(fromKg: value) : body.length(fromCm: value)
+    }
 
     func value(_ entry: LogEntry) -> Double? {
         switch self {
@@ -32,8 +37,8 @@ enum GrowthMetric: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
-    func format(_ value: Double) -> String {
-        self == .weight ? Format.weight(value) : Format.length(value)
+    func format(_ value: Double, in body: BodyUnit) -> String {
+        self == .weight ? body.formatWeight(value) : body.formatLength(value)
     }
 
     /// Age in months, with a fraction, for the chart's x axis.

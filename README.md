@@ -23,7 +23,7 @@ and motion, so the thirty do not read as one template recoloured. `DESIGN-SWIFT.
 | [Clearstreak](quit-habit) | Quit smoking / vaping / drinking | A living sky that clears with every smoke-free day, a running counter, money kept, guided breathing for cravings |
 | [Deepflow](focus-timer) | Focus timer | Turn a kitchen-timer dial to set the minutes; it unwinds while you work |
 | [Petalday](period-tracker) | Period tracker | A one-button countdown hero with Posy beside it; a calendar of logged, predicted, fertile and ovulation days; a + tab that opens any day's log |
-| [Nestling](baby-tracker) | Baby tracker | Feeds with a per-side timer that survives relaunch, sleep, diapers and twenty log kinds, plus an optional postpartum profile, History grid, Trends and local reminders |
+| [Nestling](baby-tracker) | Baby tracker | A nest that is the baby's day: every feed, sleep and diaper is woven in at its hour; one-tap sleep, a nursing timer, reminders, Trends, and a page for the parent, fully offline |
 | [Stridely](step-counter) | Step counter | A step ring that fills toward your goal, charts by day, week, month or year, GPS workouts, hexagon award badges and personal challenges, all from the phone's own pedometer or Apple Health, fully offline |
 | [Goodpup](dog-training) | Dog training | A dog quiz that builds a daily path of lessons, a real clicker, a command trainer with a timer, walks on a map, a care calendar and calming sounds, with Biscuit the puppy in 33 poses, fully offline |
 | [Dayline](daily-planner) | Daily planner | A colourful day timeline with named free time, a "now" countdown, a quarter-hour time wheel, and an Inbox you swipe onto days |

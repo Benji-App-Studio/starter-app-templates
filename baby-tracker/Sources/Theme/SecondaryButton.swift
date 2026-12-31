@@ -9,8 +9,10 @@ struct SecondaryButton: View {
         Button(action: action) {
             Text(title)
                 .font(.body.weight(.medium))
-                .frame(maxWidth: .infinity)
-                .frame(height: Theme.Size.primaryButton)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, Theme.Spacing.md)
+                .padding(.vertical, Theme.Spacing.xxs)
+                .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButton)
                 .foregroundStyle(Theme.ink)
                 .overlay { Capsule().strokeBorder(Theme.ink.opacity(0.85), lineWidth: 1) }
                 .contentShape(.capsule)

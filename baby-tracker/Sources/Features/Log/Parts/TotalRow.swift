@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The right-aligned "Total 250 mL" line under the pump's side amounts.
 struct TotalRow: View {
-    let value: String?
+    let value: String
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
@@ -10,7 +10,7 @@ struct TotalRow: View {
             Text("Total")
                 .font(Theme.Typeface.rowLabel)
                 .foregroundStyle(Theme.ink)
-            Text(value ?? "0")
+            Text(value)
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.secondary)
                 .monospacedDigit()

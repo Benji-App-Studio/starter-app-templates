@@ -17,7 +17,7 @@ struct MilestoneForm: View {
                     .foregroundStyle(Theme.muted)
                     .multilineTextAlignment(.center)
             }
-            .ledgerSection(vertical: Theme.Spacing.md)
+            .formBlock(vertical: Theme.Spacing.md)
             LogDateRow(label: "Date", date: $draft.start, components: .date)
             if let birthDate {
                 FormRow(label: "Age") {

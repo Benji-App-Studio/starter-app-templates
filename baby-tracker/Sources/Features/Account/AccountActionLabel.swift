@@ -8,7 +8,8 @@ struct AccountActionLabel: View {
     var body: some View {
         Text(title)
             .font(Theme.Typeface.body.weight(.medium))
-            .foregroundStyle(role == .destructive ? Theme.destructive : Theme.ink)
+            .foregroundStyle(role == .destructive ? Theme.destructive : Theme.accent)
+            .padding(.vertical, Theme.Spacing.xs)
             .frame(maxWidth: .infinity, minHeight: Theme.Size.row, alignment: .leading)
             .padding(.horizontal, Theme.Spacing.lg)
             .contentShape(.rect)

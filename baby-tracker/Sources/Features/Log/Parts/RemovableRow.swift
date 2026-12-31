@@ -15,7 +15,7 @@ struct RemovableRow<Trailing: View>: View {
                     .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
                     .contentShape(.rect)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressStyle())
             .accessibilityLabel("Remove \(title)")
             Text(title)
                 .font(Theme.Typeface.rowLabel)

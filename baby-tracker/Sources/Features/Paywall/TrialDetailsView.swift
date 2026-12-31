@@ -21,11 +21,7 @@ struct TrialDetailsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    Text(model.isTrialActive ? "FREE TRIAL" : "TRIAL ENDED")
-                        .font(Theme.Typeface.micro.weight(.semibold))
-                        .kerning(1.2)
-                        .foregroundStyle(Theme.apricot)
-                    Text(model.isTrialActive ? "You have \(daysLeftText) in your free trial" : TrialConfig.endedTitle)
+                    Text(model.isTrialActive ? "\(daysLeftText) in your free trial" : TrialConfig.endedTitle)
                         .font(Theme.Typeface.display)
                         .foregroundStyle(Theme.ink)
                         .accessibilityAddTraits(.isHeader)
@@ -34,36 +30,24 @@ struct TrialDetailsView: View {
                         .foregroundStyle(Theme.secondary)
                         .lineSpacing(3)
                 }
-
                 if model.isTrialActive {
-                    VStack(spacing: Theme.Spacing.xs) {
-                        ViewThatFits(in: .horizontal) {
-                            HStack {
-                                Text(endText).foregroundStyle(Theme.ink)
-                                Spacer(minLength: Theme.Spacing.sm)
-                                Text(daysLeftText).foregroundStyle(Theme.apricot)
-                            }
-                            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                                Text(endText).foregroundStyle(Theme.ink)
-                                Text(daysLeftText).foregroundStyle(Theme.apricot)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                        .font(Theme.Typeface.caption.weight(.semibold))
-                        .monospacedDigit()
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                         TrialProgress(daysLeft: model.trialDaysLeft)
+                        Text(endText)
+                            .font(Theme.Typeface.callout)
+                            .foregroundStyle(Theme.ink)
+                            .monospacedDigit()
                     }
                     TrialEndsCard()
                 }
-
-                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     Text(TrialConfig.keepTitle)
                         .font(Theme.Typeface.cardTitle)
                         .foregroundStyle(Theme.ink)
+                        .padding(.horizontal, Theme.Spacing.xxs)
                         .accessibilityAddTraits(.isHeader)
-                    ForEach(TrialConfig.keep, id: \.self) { line in
-                        IconLine(text: line) { TrialCheck() }
-                            .font(Theme.Typeface.body)
+                    FormGroup {
+                        ForEach(PaywallConfig.benefits) { BenefitRow(benefit: $0) }
                     }
                 }
             }
@@ -72,19 +56,11 @@ struct TrialDetailsView: View {
             .padding(.bottom, Theme.Spacing.xl)
         }
         .background(Theme.background)
-        .safeAreaInset(edge: .bottom) {
-            VStack(spacing: Theme.Spacing.xs) {
-                PrimaryButton(title: "See subscription options", fill: Theme.apricot, foreground: Theme.onApricot, showsChevron: true) { showsPlans = true }
-                Text(TrialConfig.optionsNote)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
-                    .multilineTextAlignment(.center)
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.sm)
-            .padding(.bottom, Theme.Spacing.sm)
-            .background(Theme.background)
-            .overlay(alignment: .top) { Rectangle().fill(Theme.hairline).frame(height: 1) }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            PrimaryButton(title: "See the plans", fill: Theme.apricot, foreground: Theme.onApricot) { showsPlans = true }
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.vertical, Theme.Spacing.sm)
+                .background(Theme.background, ignoresSafeAreaEdges: .bottom)
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)

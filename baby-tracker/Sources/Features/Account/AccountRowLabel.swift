@@ -7,27 +7,35 @@ struct AccountRowLabel: View {
     var subtitle: String?
     var value: String?
     var chevron = true
+    var symbol: String?
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(Theme.Typeface.rowLabel)
-                    .foregroundStyle(Theme.ink)
-                if let subtitle {
-                    Text(subtitle)
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.secondary)
-                }
+            if let symbol {
+                Image(systemName: symbol)
+                    .font(.title3)
+                    .foregroundStyle(Theme.accent)
+                    .frame(width: Theme.Size.mark)
+                    .accessibilityHidden(true)
             }
-            .multilineTextAlignment(.leading)
-            Spacer(minLength: Theme.Spacing.xs)
-            if let value {
-                Text(value)
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.secondary)
-                    .multilineTextAlignment(.trailing)
-                    .monospacedDigit()
+            RowStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(Theme.Typeface.rowLabel)
+                        .foregroundStyle(Theme.ink)
+                    if let subtitle {
+                        Text(subtitle)
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.secondary)
+                    }
+                }
+            } value: {
+                if let value {
+                    Text(value)
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
+                        .monospacedDigit()
+                }
             }
             if chevron {
                 Image(systemName: "chevron.right")

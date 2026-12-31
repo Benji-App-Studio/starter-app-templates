@@ -6,7 +6,6 @@ struct FoodCard: View {
     @Binding var food: FoodLog
     let isExpanded: Bool
     let toggle: () -> Void
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var summary: String {
         let picks = [
@@ -40,7 +39,7 @@ struct FoodCard: View {
                 .padding(Theme.Spacing.md)
                 .contentShape(.rect)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressStyle())
             .accessibilityValue(isExpanded ? "Open" : "Closed")
 
             if isExpanded {
@@ -53,16 +52,16 @@ struct FoodCard: View {
                     .padding(.horizontal, Theme.Spacing.xs)
                     .padding(.bottom, Theme.Spacing.md)
                     hairline
-                    NotesField(label: "Notes for \(food.name)", text: $food.notes)
+                    FormField(label: "Notes for \(food.name)", text: $food.notes, lines: 1...12)
                     hairline
-                    ToggleRow(label: "Allergic Reaction", isOn: $food.allergic)
+                    ToggleRow(label: "Allergic reaction", isOn: $food.allergic)
                 }
-                .transition(Motion.rowTransition(reduceMotion: reduceMotion))
+                .transition(Unfold())
             }
         }
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.field))
-        .overlay { RoundedRectangle(cornerRadius: Theme.Radius.field).strokeBorder(Theme.hairline, lineWidth: 1) }
-        .clipShape(.rect(cornerRadius: Theme.Radius.field))
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+        .overlay { RoundedRectangle(cornerRadius: Theme.Radius.control).strokeBorder(Theme.hairline, lineWidth: 1) }
+        .clipShape(.rect(cornerRadius: Theme.Radius.control))
     }
 
     private var hairline: some View {

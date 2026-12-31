@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// One milestone, full width: the text in serif, "Age 9m 3d" once reached, and a check / plus circle.
-/// Tap the circle to toggle; tap a reached milestone's text to edit the date.
+/// One milestone: the text in serif, "Age 9m 3d" once reached, and a round mark that toggles it.
+/// Tap a reached milestone's text to change its date or add a note.
 struct MilestoneRow: View {
     let item: Milestone
     let entry: LogEntry?
@@ -18,41 +18,31 @@ struct MilestoneRow: View {
                     Text(item.text)
                         .font(Theme.Typeface.rowLabel)
                         .foregroundStyle(Theme.ink)
-                        .multilineTextAlignment(.leading)
                     if let entry, let birthDate {
                         Text(Format.ageShort(birth: birthDate, at: entry.start))
                             .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.secondary)
-                            .transition(.opacity)
                     }
                 }
+                .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, Theme.Spacing.sm)
                 .contentShape(.rect)
             }
-            .buttonStyle(.plain)
-            .accessibilityHidden(true)
+            .buttonStyle(PressStyle())
+            .accessibilityHidden(entry == nil)
+            .accessibilityHint("Opens the entry")
             Button(action: toggle) {
-                ZStack {
-                    Circle().fill(Theme.accent).opacity(entry == nil ? 0 : 1)
-                    Circle().strokeBorder(Theme.ink, lineWidth: 1.5).opacity(entry == nil ? 1 : 0)
-                    Image(systemName: entry == nil ? "plus" : "checkmark")
-                        .font(.body.weight(.medium))
-                        .foregroundStyle(entry == nil ? Theme.ink : Theme.onAccent)
-                        .contentTransition(.symbolEffect(.replace))
-                }
-                .frame(width: 34, height: 34)
-                .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
-                .contentShape(.rect)
+                PickMark(isOn: entry != nil, openSymbol: "plus")
+                    .frame(width: Theme.Size.minTap, height: Theme.Size.minTap)
+                    .contentShape(.rect)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressStyle())
             .accessibilityLabel(entry == nil ? "Mark reached: \(item.text)" : "Reached: \(item.text). Unmark")
         }
-        .padding(.leading, Theme.Spacing.gutter)
-        .padding(.trailing, Theme.Spacing.sm)
+        .padding(.leading, Theme.Spacing.lg)
+        .padding(.trailing, Theme.Spacing.xs)
         .frame(minHeight: Theme.Size.row)
-        .background(Theme.surface)
-        .overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
-        .animation(Motion.quick, value: entry == nil)
+        .animation(Motion.card, value: entry == nil)
     }
 }

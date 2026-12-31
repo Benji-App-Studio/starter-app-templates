@@ -9,6 +9,7 @@ struct AccountFootnote: View {
             .font(Theme.Typeface.caption)
             .foregroundStyle(Theme.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Theme.Spacing.xxs)
             .padding(.top, Theme.Spacing.sm)
     }
 }

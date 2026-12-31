@@ -4,6 +4,7 @@ import SwiftUI
 /// not-medical-advice note, more articles, and a table of contents pinned to the bottom.
 struct GuideArticleView: View {
     let guide: Guide
+    @Environment(Navigator.self) private var navigator
     @State private var showsContents = false
     /// True once the hero art has scrolled away; the bar under the status bar turns solid then.
     @State private var pastHero = false
@@ -18,14 +19,14 @@ struct GuideArticleView: View {
 
     var body: some View {
         GeometryReader { outer in
-        // The page runs under the status bar and the back button. A jump from the contents list
-        // must put its heading below them, so it stops that far before the heading.
-        let barHeight = outer.safeAreaInsets.top
-        let jumpOffset = barHeight + Theme.Spacing.md
+            // The page runs under the status bar and the back button. A jump from the contents list
+            // must put its heading below them, so it stops that far before the heading.
+            let barHeight = outer.safeAreaInsets.top
+            let jumpOffset = barHeight + Theme.Spacing.md
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     Color.clear
-                        .frame(height: 340)
+                        .frame(height: Self.heroHeight)
                         .frame(maxWidth: .infinity)
                         .overlay {
                             Image(guide.art)
@@ -75,7 +76,7 @@ struct GuideArticleView: View {
                             .accessibilityAddTraits(.isHeader)
                             .padding(.top, Theme.Spacing.xl)
                         ForEach(more) { other in
-                            NavigationLink(value: other) { GuideMoreRow(guide: other) }
+                            Button { navigator.path.append(.guide(other)) } label: { GuideMoreRow(guide: other) }
                                 .buttonStyle(PressStyle())
                         }
                     }
@@ -89,7 +90,7 @@ struct GuideArticleView: View {
             }
             .scrollPosition($position)
             .onScrollGeometryChange(for: Bool.self) { geometry in
-                geometry.contentOffset.y > 340 - barHeight
+                geometry.contentOffset.y > Self.heroHeight - barHeight
             } action: { _, isPast in
                 pastHero = isPast
             }
@@ -105,7 +106,8 @@ struct GuideArticleView: View {
                     .allowsHitTesting(false)
             }
             .background(Theme.background)
-            .safeAreaInset(edge: .bottom, spacing: 0) {
+            .contentMargins(.bottom, GuideContents.barHeight, for: .scrollContent)
+            .overlay(alignment: .bottom) {
                 GuideContents(sections: guide.sections, tint: guide.category.tint, isOpen: $showsContents) { section in
                     withAnimation(Motion.card) { showsContents = false }
                     guard let top = headingTops[section.id] else { return }
@@ -119,4 +121,5 @@ struct GuideArticleView: View {
     }
 
     private nonisolated static let page = "guide-article"
+    private nonisolated static let heroHeight: CGFloat = 340
 }

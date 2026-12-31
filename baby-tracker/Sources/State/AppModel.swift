@@ -5,8 +5,6 @@ import SwiftUI
 /// Logged data never goes here; it lives in SwiftData.
 @Observable
 final class AppModel {
-    /// The selected tab, so any screen can send people to another one (History's "Start tracking").
-    var tab: AppTab = .activity
     enum Stage: Hashable {
         case onboarding, app
     }
@@ -25,10 +23,29 @@ final class AppModel {
     var selectedProfile: UUID? { didSet { defaults.set(selectedProfile?.uuidString, forKey: Keys.selectedProfile) } }
     /// Set by the first save; the local free trial runs `TrialConfig.days` from here.
     var trialStartedAt: Date? { didSet { defaults.set(trialStartedAt, forKey: Keys.trialStartedAt) } }
-    var volumeUnit: VolumeUnit { didSet { defaults.set(volumeUnit.rawValue, forKey: Keys.volumeUnit) } }
+    var units: Units {
+        didSet {
+            defaults.set(units.volume.rawValue, forKey: Keys.volumeUnit)
+            defaults.set(units.body.rawValue, forKey: Keys.bodyUnit)
+            defaults.set(units.temperature.rawValue, forKey: Keys.temperatureUnit)
+        }
+    }
     /// The baby's daytime hours in minutes after midnight. Splits day and night in Trends; bounds nap reminders.
     var dayStartMinutes: Int { didSet { defaults.set(dayStartMinutes, forKey: Keys.dayStart) } }
     var dayEndMinutes: Int { didSet { defaults.set(dayEndMinutes, forKey: Keys.dayEnd) } }
+
+    /// The start of the current day. Screens read this instead of asking the clock, so "Today" moves on
+    /// at midnight while the app stays open.
+    private(set) var today = Calendar.current.startOfDay(for: .now)
+    /// The note over the tab bar after a one-tap action.
+    var note: PillNote?
+    /// A new entry that is not in the nest yet: it is woven in once nothing covers the home screen.
+    var fresh: UUID?
+    /// The first save just started the trial; the main screen says so once nothing covers it.
+    var announcesTrial = false
+
+    /// The parent's name, or "You" when it was left out.
+    var parentTitle: String { parentName.isEmpty ? "You" : parentName }
 
     var stage: Stage { onboardingDone ? .app : .onboarding }
 
@@ -46,9 +63,22 @@ final class AppModel {
         activities = defaults.object(forKey: Keys.activities) == nil ? Set(TrackedActivity.allCases) : Set(stored)
         selectedProfile = defaults.string(forKey: Keys.selectedProfile).flatMap(UUID.init)
         trialStartedAt = defaults.object(forKey: Keys.trialStartedAt) as? Date
-        volumeUnit = VolumeUnit(rawValue: defaults.string(forKey: Keys.volumeUnit) ?? "") ?? .ml
+        let usual = defaults.bool(forKey: Keys.onboardingDone) ? Units.beforeSettings : .regional
+        units = Units(
+            volume: VolumeUnit(rawValue: defaults.string(forKey: Keys.volumeUnit) ?? "") ?? usual.volume,
+            body: BodyUnit(rawValue: defaults.string(forKey: Keys.bodyUnit) ?? "") ?? usual.body,
+            temperature: TemperatureUnit(rawValue: defaults.string(forKey: Keys.temperatureUnit) ?? "") ?? usual.temperature)
         dayStartMinutes = defaults.object(forKey: Keys.dayStart) as? Int ?? 420
         dayEndMinutes = defaults.object(forKey: Keys.dayEnd) as? Int ?? 1140
+        // Written down at once, so finishing onboarding or a move abroad never changes them.
+        defaults.set(units.volume.rawValue, forKey: Keys.volumeUnit)
+        defaults.set(units.body.rawValue, forKey: Keys.bodyUnit)
+        defaults.set(units.temperature.rawValue, forKey: Keys.temperatureUnit)
+    }
+
+    func refreshToday() {
+        let now = Calendar.current.startOfDay(for: .now)
+        if now != today { today = now }
     }
 
     // MARK: Trial and access
@@ -74,11 +104,18 @@ final class AppModel {
 
     var isReadOnly: Bool { !canLog }
 
-    /// Starts the trial on the first save. Returns true the one time it starts, so the caller can say so.
-    func startTrialIfNeeded() -> Bool {
-        guard trialStartedAt == nil, !entitled else { return false }
+    /// Where the subscription stands, in a few words.
+    var planLine: String {
+        if entitled { return "Subscribed" }
+        if isTrialActive { return "Free trial · \(trialDaysLeft) \(trialDaysLeft == 1 ? "day" : "days") left" }
+        return trialStartedAt == nil ? "No subscription" : "Trial ended · read-only"
+    }
+
+    /// Starts the trial on the first save.
+    func startTrialIfNeeded() {
+        guard trialStartedAt == nil, !entitled else { return }
         trialStartedAt = .now
-        return true
+        announcesTrial = true
     }
 
     // MARK: Activities
@@ -107,6 +144,11 @@ final class AppModel {
         trialStartedAt = nil
         dayStartMinutes = 420
         dayEndMinutes = 1140
+        appearance = .system
+        units = .regional
+        note = nil
+        fresh = nil
+        announcesTrial = false
     }
 
     private enum Keys {
@@ -120,6 +162,8 @@ final class AppModel {
         static let selectedProfile = "app.selectedProfile"
         static let trialStartedAt = "app.trialStartedAt"
         static let volumeUnit = "app.volumeUnit"
+        static let bodyUnit = "app.bodyUnit"
+        static let temperatureUnit = "app.temperatureUnit"
         static let dayStart = "app.dayStart"
         static let dayEnd = "app.dayEnd"
     }

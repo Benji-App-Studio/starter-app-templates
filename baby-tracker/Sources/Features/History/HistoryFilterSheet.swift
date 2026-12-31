@@ -1,61 +1,52 @@
 import SwiftUI
 
-/// Which activity families History shows. Changes apply when Apply is tapped.
+/// Which activities History shows. Changes apply at once, so the days behind the sheet follow.
 struct HistoryFilterSheet: View {
-    let cards: [CardKind]
-    @Binding var hidden: Set<CardKind>
+    let isParent: Bool
+    @Environment(AppModel.self) private var model
+    @Environment(Navigator.self) private var navigator
     @Environment(\.dismiss) private var dismiss
-    @State private var draft: Set<CardKind> = []
 
     var body: some View {
         VStack(spacing: 0) {
-            LogSheetHeader(title: "Filters", tint: Theme.raised, saveTitle: "Apply", canSave: true,
-                           close: { dismiss() }, save: {
-                               hidden = draft
-                               dismiss()
-                           })
+            SheetHeader(title: "Show in History", symbol: "xmark", label: "Close", action: { dismiss() }) {
+                if !navigator.hiddenCards.isEmpty {
+                    Button("Show all") { navigator.hiddenCards = [] }
+                        .font(Theme.Typeface.callout.weight(.medium))
+                        .foregroundStyle(Theme.accent)
+                        .frame(minHeight: Theme.Size.minTap)
+                }
+            }
             ScrollView {
-                VStack(spacing: 0) {
-                    ForEach(cards) { card in
-                        let isOn = !draft.contains(card)
+                FormGroup {
+                    ForEach(model.visibleCards(parent: isParent)) { card in
+                        let isOn = !navigator.hiddenCards.contains(card)
                         Button {
-                            if isOn { draft.insert(card) } else { draft.remove(card) }
+                            if isOn { navigator.hiddenCards.insert(card) } else { navigator.hiddenCards.remove(card) }
                         } label: {
-                            HStack(spacing: Theme.Spacing.md) {
-                                ArtIcon(name: card.icon, size: 36)
+                            HStack(spacing: Theme.Spacing.sm) {
+                                KindBadge(icon: card.icon, tint: card.tint)
                                 Text(card.title)
                                     .font(Theme.Typeface.rowLabel)
                                     .foregroundStyle(Theme.ink)
                                 Spacer()
-                                ZStack {
-                                    Circle().strokeBorder(Theme.ink, lineWidth: 1.5)
-                                        .opacity(isOn ? 0 : 1)
-                                    Circle().fill(Theme.accent)
-                                        .opacity(isOn ? 1 : 0)
-                                    Image(systemName: "checkmark")
-                                        .font(.footnote.weight(.bold))
-                                        .foregroundStyle(Theme.onAccent)
-                                        .opacity(isOn ? 1 : 0)
-                                }
-                                .frame(width: 32, height: 32)
+                                PickMark(isOn: isOn)
                             }
-                            .padding(.horizontal, Theme.Spacing.gutter)
+                            .padding(.horizontal, Theme.Spacing.md)
+                            .padding(.vertical, Theme.Spacing.xs)
                             .frame(minHeight: Theme.Size.row)
-                            .background(Theme.surface)
                             .contentShape(.rect)
                         }
-                        .buttonStyle(.plain)
-                        .overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
+                        .buttonStyle(PressStyle())
                         .accessibilityAddTraits(isOn ? .isSelected : [])
-                        .animation(Motion.quick, value: isOn)
                     }
                 }
-                .padding(.top, Theme.Spacing.md)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.bottom, Theme.Spacing.section)
             }
         }
         .background(Theme.background)
-        .sensoryFeedback(.selection, trigger: draft)
-        .onAppear { draft = hidden }
+        .sensoryFeedback(.selection, trigger: navigator.hiddenCards)
         .presentationDetents([.medium, .large])
     }
 }

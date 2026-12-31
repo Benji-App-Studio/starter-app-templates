@@ -1,37 +1,34 @@
 import SwiftUI
 
-/// "Recurring reminder ... Add": a line icon, serif label, and "Add" on the right.
+/// "Recurring reminder ... Add": a drawing, what it adds, and a plus.
 struct ReminderAddRow: View {
     let title: String
-    let symbol: String
+    let art: String
     let action: () -> Void
     @ScaledMetric(relativeTo: .title3) private var column: CGFloat = 34
+
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
-                Group {
-                    if symbol.contains("-") {
-                        ArtIcon(name: symbol, size: column)
-                    } else {
-                        Image(systemName: symbol).font(.title2.weight(.light)).foregroundStyle(Theme.ink)
-                    }
+                if !typeSize.isAccessibilitySize {
+                    ArtIcon(name: art, size: min(column, 44))
                 }
-                .frame(width: column)
-                .accessibilityHidden(true)
                 Text(title)
                     .font(Theme.Typeface.rowLabel)
                     .foregroundStyle(Theme.ink)
                 Spacer(minLength: Theme.Spacing.xs)
-                Text("Add")
-                    .font(Theme.Typeface.callout.weight(.medium))
-                    .foregroundStyle(Theme.ink)
+                Image(systemName: "plus")
+                    .font(.callout.weight(.semibold))
+                    .foregroundStyle(Theme.accent)
+                    .accessibilityHidden(true)
             }
             .padding(.horizontal, Theme.Spacing.lg)
             .frame(minHeight: Theme.Size.row)
             .contentShape(.rect)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressStyle())
         .accessibilityLabel("Add \(title.lowercased())")
     }
 }

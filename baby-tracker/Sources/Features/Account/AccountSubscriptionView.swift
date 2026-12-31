@@ -3,25 +3,19 @@ import SwiftUI
 /// Status, the free trial, subscribing, restoring and managing the App Store subscription.
 struct AccountSubscriptionView: View {
     @Environment(AppModel.self) private var model
+    @Environment(Navigator.self) private var navigator
     @Environment(PurchaseStore.self) private var store
     @State private var showsManage = false
     @State private var showsPlans = false
     @State private var notice: Notice?
 
-    private var statusText: String {
-        if model.entitled { return "Subscribed" }
-        if model.isTrialActive { return "Free trial · \(model.trialDaysLeft) \(model.trialDaysLeft == 1 ? "day" : "days") left" }
-        if model.trialStartedAt != nil { return "Trial ended · read-only" }
-        return "No subscription"
-    }
-
     var body: some View {
         AccountPage(title: "Subscription") {
             FormGroup {
-                AccountRowLabel(title: "Status", value: statusText, chevron: false)
+                AccountRowLabel(title: "Status", value: model.planLine, chevron: false)
                     .accessibilityElement(children: .combine)
                 if !model.entitled, model.trialStartedAt != nil {
-                    NavigationLink { TrialDetailsView() } label: { AccountRowLabel(title: "Free trial details") }
+                    Button { navigator.path.append(.trial) } label: { AccountRowLabel(title: "Free trial details") }
                 }
                 Button { showsManage = true } label: { AccountRowLabel(title: "Manage") }
                 if !model.entitled {
@@ -34,8 +28,8 @@ struct AccountSubscriptionView: View {
                 }
                 .disabled(store.isWorking)
             }
-            .buttonStyle(.plain)
-            .padding(.top, Theme.Spacing.lg)
+            .buttonStyle(PressStyle())
+            .padding(.top, Theme.Spacing.md)
             AccountFootnote(text: "Subscriptions are billed and managed by the App Store. Deleting your data never cancels one.")
         }
         .sheet(isPresented: $showsPlans) { PlansView() }

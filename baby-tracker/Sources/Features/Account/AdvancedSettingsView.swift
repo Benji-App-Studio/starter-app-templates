@@ -14,9 +14,14 @@ struct AdvancedSettingsView: View {
         AccountPage(title: "Advanced settings") {
             FormGroup {
                 Button { confirmsDelete = true } label: { AccountActionLabel(title: "Delete all data", role: .destructive) }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PressStyle())
+                    .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                        Button("Delete everything", role: .destructive) { deleteAll(resetMock: false) }
+                    } message: {
+                        Text("Removes every baby, entry, photo and reminder from this iPhone and starts over. This can't be undone.")
+                    }
             }
-            .padding(.top, Theme.Spacing.lg)
+            .padding(.top, Theme.Spacing.md)
             AccountFootnote(text: "Everything is stored only on this iPhone. Nothing is sent to a server.")
 
             #if DEBUG
@@ -29,21 +34,16 @@ struct AdvancedSettingsView: View {
                     AccountActionLabel(title: "Load sample data")
                 }
                 Button { confirmsReset = true } label: { AccountActionLabel(title: "Reset app", role: .destructive) }
+                    .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
+                        Button("Reset", role: .destructive) { deleteAll(resetMock: true) }
+                    } message: {
+                        Text("Clears all data, onboarding, the trial and the mock subscription.")
+                    }
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressStyle())
             #endif
         }
         .noticeAlert($notice)
-        .confirmationDialog("Delete all data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-            Button("Delete everything", role: .destructive) { deleteAll(resetMock: false) }
-        } message: {
-            Text("Removes every baby, entry, photo and reminder from this iPhone and starts over. This can't be undone.")
-        }
-        .confirmationDialog("Reset app?", isPresented: $confirmsReset, titleVisibility: .visible) {
-            Button("Reset", role: .destructive) { deleteAll(resetMock: true) }
-        } message: {
-            Text("Clears all data, onboarding, the trial and the mock subscription.")
-        }
     }
 
     private func deleteAll(resetMock: Bool) {

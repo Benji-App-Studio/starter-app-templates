@@ -9,7 +9,7 @@ struct ChoiceRow<Value: Choice>: View {
     var body: some View {
         HStack(alignment: .top, spacing: Theme.Spacing.xs) {
             ForEach(options) { option in
-                ChoiceCircle(title: option.title, icon: option.icon, usesSymbol: option.usesSymbol,
+                ChoiceCircle(title: option.title, icon: option.icon,
                              isOn: selection == option.rawValue, size: size) {
                     selection = selection == option.rawValue ? nil : option.rawValue
                 }
