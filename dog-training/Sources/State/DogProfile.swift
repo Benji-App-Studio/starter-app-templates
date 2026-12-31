@@ -30,10 +30,6 @@ nonisolated struct DogProfile: Equatable, Sendable {
         role = answers[Key.role] ?? "friend"
     }
 
-    /// "she" or "he", for copy such as "Is she from a shelter?".
-    var pronoun: String { gender == "girl" ? "she" : "he" }
-    var possessive: String { gender == "girl" ? "her" : "his" }
-
     /// Plan steps a day, from the daily time answer.
     var dailyGoal: Int {
         switch dailyTime {
@@ -45,7 +41,7 @@ nonisolated struct DogProfile: Equatable, Sendable {
         }
     }
 
-    /// "1 year 4 months", from the birthday when it is set, otherwise the onboarding age bracket.
+    /// "1 year 4 mo", from the birthday when it is set, otherwise the onboarding age bracket.
     var ageText: String {
         guard let birthday else { return ageBracket }
         let parts = Calendar.current.dateComponents([.year, .month], from: birthday, to: .now)
@@ -66,9 +62,6 @@ nonisolated struct DogProfile: Equatable, Sendable {
         default: "Over 7 years"
         }
     }
-
-    /// "Good girl" or "Good boy", for the passport.
-    var goodTitle: String { gender == "girl" ? "Good girl" : "Good boy" }
 
     /// The stored answer keys. Onboarding and the profile editor write them.
     enum Key {

@@ -1,4 +1,3 @@
-import MapKit
 import SwiftData
 import SwiftUI
 
@@ -24,23 +23,15 @@ struct WalkDetailView: View {
         if let walk {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    if walk.coordinates.count > 1 {
-                        Map(initialPosition: .automatic, interactionModes: [.zoom, .pan]) {
-                            MapPolyline(coordinates: walk.coordinates)
-                                .stroke(Theme.accent, style: StrokeStyle(lineWidth: Theme.Stroke.path, lineCap: .round, lineJoin: .round))
-                            if let first = walk.coordinates.first {
-                                Annotation("Start", coordinate: first) {
-                                    Circle().fill(Theme.mint).frame(width: 14, height: 14)
-                                }
-                            }
+                    Group {
+                        if walk.coordinates.count > 1 {
+                            RouteMap(coordinates: walk.coordinates)
+                        } else {
+                            SceneStage(scenes: [.park], place: 0.6, pose: .walk, size: 190, zoom: 1.1)
                         }
-                        .frame(height: Theme.Size.map)
-                        .clipShape(.rect(cornerRadius: Theme.Radius.card))
-                        .accessibilityLabel("Map of the route")
-                    } else {
-                        ArtTile(pose: .walk, fill: Theme.mintSoft, size: Theme.Size.stepArt)
-                            .frame(maxWidth: .infinity)
                     }
+                    .frame(height: Theme.Size.routeMap)
+                    .clipShape(.rect(cornerRadius: Theme.Radius.card))
                     VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                         Text(walk.name)
                             .font(Theme.Typeface.title)
@@ -56,6 +47,7 @@ struct WalkDetailView: View {
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.xs)
                 .padding(.bottom, Theme.Spacing.section)
             }
             .background(Theme.background)

@@ -69,7 +69,7 @@ struct CatalogView: View {
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.section)
-            .animation(Motion.quick, value: filter)
+            .animation(Motion.unfold, value: filter)
         }
         .background(Theme.background)
         .navigationTitle(kind.title)

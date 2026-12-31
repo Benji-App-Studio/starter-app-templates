@@ -15,6 +15,7 @@ struct MomentsGrid: View {
     /// Deleted after the viewer has closed, or from the long-press menu after the prompt.
     @State private var pendingDelete: Moment?
     @State private var confirming: Moment?
+    @State private var notice: Notice?
 
     private let columns = [GridItem(.adaptive(minimum: 104), spacing: Theme.Spacing.xs)]
 
@@ -42,6 +43,7 @@ struct MomentsGrid: View {
                         .contentShape(.rect(cornerRadius: Theme.Radius.small))
                 }
                 .buttonStyle(PressStyle())
+                .accessibilityLabel("Add a moment")
                 ForEach(moments) { moment in
                     Button { viewing = moment } label: {
                         // The photo fills past the square before the clip, so the tap area is set here.
@@ -57,8 +59,10 @@ struct MomentsGrid: View {
             }
             if moments.isEmpty {
                 EmptyState(pose: .phone, title: "No moments yet", message: "Keep the good days here: walks, naps and new tricks.")
+                    .card()
             }
         }
+        .motion(Motion.unfold, value: moments.count)
         .photosPicker(isPresented: $picks, selection: $item, matching: .images)
         .sheet(item: $picked) { photo in MomentComposer(photo: photo.data) }
         .sheet(item: $viewing, onDismiss: {
@@ -70,22 +74,25 @@ struct MomentsGrid: View {
                 viewing = nil
             }
         }
-        .confirmationDialog("Delete this moment?", isPresented: Binding(get: { confirming != nil }, set: { if !$0 { confirming = nil } }),
+        .confirmationDialog("Delete this moment?", isPresented: isConfirming,
                             titleVisibility: .visible, presenting: confirming) { moment in
             Button("Delete", role: .destructive) { remove(moment) }
             Button("Keep", role: .cancel) {}
         } message: { _ in
             Text("The photo leaves the app. It stays in your photo library.")
         }
+        .noticeAlert($notice)
         .sensoryFeedback(.impact(weight: .light), trigger: deleted)
         .onChange(of: item) { _, value in
             guard let value else { return }
             Task {
-                if let data = await PhotoData.load(value, maxSide: 1600) { picked = PickedPhoto(data: data) }
+                if let data = await PhotoData.load(value, maxSide: 1600) { picked = PickedPhoto(data: data) } else { notice = PhotoData.failed }
                 item = nil
             }
         }
     }
+
+    private var isConfirming: Binding<Bool> { Binding { confirming != nil } set: { if !$0 { confirming = nil } } }
 
     private func remove(_ moment: Moment) {
         context.delete(moment)

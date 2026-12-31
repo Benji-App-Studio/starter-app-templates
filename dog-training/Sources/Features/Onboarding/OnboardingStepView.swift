@@ -16,10 +16,10 @@ struct OnboardingStepView: View {
         case .gender:
             GenderStep(title: title, onNext: onNext)
         case .single(let options):
-            ChoiceStep(id: step.id, title: title, subtitle: subtitle, pose: step.pose, options: options,
+            ChoiceStep(id: step.id, title: title, subtitle: subtitle, options: options,
                        allowsMany: false, onNext: onNext)
         case .multi(let options):
-            ChoiceStep(id: step.id, title: title, subtitle: subtitle, pose: step.pose, options: options,
+            ChoiceStep(id: step.id, title: title, subtitle: subtitle, options: options,
                        allowsMany: true, onNext: onNext)
         case .chips(let options):
             ChipsStep(id: step.id, title: title, subtitle: subtitle, options: options, onNext: onNext)

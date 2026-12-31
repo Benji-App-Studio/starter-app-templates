@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A group of Settings cards under a small uppercase label, with an optional note below.
+/// Settings that belong together: a heading, their rows on one card, and an optional note below.
 struct SettingsSection<Content: View, Footer: View>: View {
     let title: String
     @ViewBuilder var content: Content
@@ -8,13 +8,11 @@ struct SettingsSection<Content: View, Footer: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            Text(title.uppercased())
-                .font(Theme.Typeface.small.weight(.semibold))
-                .tracking(1)
-                .foregroundStyle(Theme.muted)
-                .padding(.leading, Theme.Spacing.xs)
+            Text(title)
+                .font(Theme.Typeface.title3)
+                .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
-            content
+            RowCard(inset: Theme.Size.iconWell + Theme.Spacing.sm) { content }
             footer
         }
     }

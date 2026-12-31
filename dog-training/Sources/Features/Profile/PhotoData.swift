@@ -6,11 +6,22 @@ enum PhotoData {
     static func load(_ item: PhotosPickerItem, maxSide: CGFloat) async -> Data? {
         guard let data = try? await item.loadTransferable(type: Data.self),
               let image = UIImage(data: data) else { return nil }
-        let longest = max(image.size.width, image.size.height)
-        guard longest > maxSide else { return image.jpegData(compressionQuality: 0.8) }
+        return await image.shrunk(to: maxSide).jpegData(compressionQuality: 0.8)
+    }
+
+    /// A small picture for a tile, made away from the main thread.
+    static func thumbnail(_ data: Data, maxSide: CGFloat) async -> UIImage? {
+        await UIImage(data: data)?.shrunk(to: maxSide)
+    }
+
+    static let failed = Notice(title: "Photo not added", message: "It could not be loaded. Photos in iCloud need a connection.", pose: .phone)
+}
+
+private extension UIImage {
+    func shrunk(to maxSide: CGFloat) async -> UIImage {
+        let longest = max(size.width, size.height)
+        guard longest > maxSide else { return self }
         let scale = maxSide / longest
-        let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
-        let thumb = await image.byPreparingThumbnail(ofSize: size) ?? image
-        return thumb.jpegData(compressionQuality: 0.8)
+        return await byPreparingThumbnail(ofSize: CGSize(width: size.width * scale, height: size.height * scale)) ?? self
     }
 }

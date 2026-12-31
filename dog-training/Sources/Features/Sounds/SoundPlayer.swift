@@ -9,13 +9,19 @@ final class SoundPlayer {
     private(set) var isPlaying = false
     /// When the sleep timer stops the sound, nil when it plays until stopped.
     private(set) var endsAt: Date?
+    /// The sleep timer's length, for the chips.
+    private(set) var timerMinutes: Int?
 
     private let engine = AVAudioEngine()
     private var source: AVAudioSourceNode?
     private var timer: Task<Void, Never>?
+    private var resumesAfterCall = false
+    private var observers: [any NSObjectProtocol] = []
 
+    /// Starts a sound. A sleep timer that runs goes on for the new one.
     func play(_ sound: SoothingSound) {
         stopEngine()
+        watchSession()
         let format = engine.outputNode.inputFormat(forBus: 0)
         let generator = NoiseGenerator(sound: sound, sampleRate: format.sampleRate)
         let node = Self.makeSource(generator)
@@ -31,33 +37,41 @@ final class SoundPlayer {
             current = sound
             isPlaying = true
         } catch {
-            stopEngine()
-            current = nil
+            stop()
         }
     }
 
     func toggle() {
         guard let current else { return }
         if isPlaying {
-            engine.pause()
-            isPlaying = false
-        } else if (try? engine.start()) != nil {
-            isPlaying = true
+            pause()
         } else {
+            // From the start: the speaker or the headphones may have changed in the meantime.
             play(current)
         }
     }
 
+    private func pause() {
+        engine.pause()
+        isPlaying = false
+    }
+
     func stop() {
+        timer?.cancel()
         stopEngine()
         current = nil
         endsAt = nil
+        timerMinutes = nil
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        // Back to the quiet category, so the clicker obeys the silent switch again.
+        try? AVAudioSession.sharedInstance().setCategory(.ambient)
     }
 
     /// Stops the sound after `minutes`, fading over the last few seconds. Nil clears the timer.
     func setTimer(minutes: Int?) {
         timer?.cancel()
+        timerMinutes = minutes
+        engine.mainMixerNode.outputVolume = 1
         guard let minutes else {
             endsAt = nil
             return
@@ -73,6 +87,40 @@ final class SoundPlayer {
                 if Task.isCancelled { return }
             }
             self.stop()
+        }
+    }
+
+    /// A call or another app takes the sound away: the button shows it, and it comes back after a call.
+    /// New headphones stop the engine, so it starts again. When headphones are taken out it pauses, so a
+    /// quiet sound does not go on through the speaker.
+    private func watchSession() {
+        guard observers.isEmpty else { return }
+        let center = NotificationCenter.default
+        observers.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
+            let began = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt == AVAudioSession.InterruptionType.began.rawValue
+            let options = AVAudioSession.InterruptionOptions(rawValue: note.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0)
+            MainActor.assumeIsolated { self?.interrupted(began: began, mayResume: options.contains(.shouldResume)) }
+        })
+        observers.append(center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
+            let reason = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
+            guard reason == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue else { return }
+            MainActor.assumeIsolated { self?.pause() }
+        })
+        observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, self.isPlaying, let current = self.current else { return }
+                self.play(current)
+            }
+        })
+    }
+
+    private func interrupted(began: Bool, mayResume: Bool) {
+        if began {
+            resumesAfterCall = isPlaying
+            isPlaying = false
+        } else {
+            if resumesAfterCall, mayResume, let current { play(current) }
+            resumesAfterCall = false
         }
     }
 
@@ -92,7 +140,6 @@ final class SoundPlayer {
     }
 
     private func stopEngine() {
-        timer?.cancel()
         engine.stop()
         if let source {
             engine.detach(source)

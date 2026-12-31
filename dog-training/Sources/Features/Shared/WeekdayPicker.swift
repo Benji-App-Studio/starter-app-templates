@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Seven round day buttons, Monday or Sunday first as the locale prefers.
+/// Seven round day buttons, Monday or Sunday first as the locale prefers. One day always stays on.
 struct WeekdayPicker: View {
     @Binding var selection: Set<Int>
 
@@ -14,7 +14,7 @@ struct WeekdayPicker: View {
             ForEach(ordered, id: \.self) { day in
                 let isOn = selection.contains(day)
                 Button {
-                    if isOn { selection.remove(day) } else { selection.insert(day) }
+                    if !isOn { selection.insert(day) } else if selection.count > 1 { selection.remove(day) }
                 } label: {
                     Text(Calendar.current.veryShortWeekdaySymbols[day - 1])
                         .font(Theme.Typeface.callout.weight(.semibold))

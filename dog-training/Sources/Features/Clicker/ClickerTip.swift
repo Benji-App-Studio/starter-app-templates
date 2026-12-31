@@ -5,7 +5,8 @@ struct ClickerTip: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
             HStack {
                 Text("Important tip")
                     .font(Theme.Typeface.title2)
@@ -20,10 +21,13 @@ struct ClickerTip: View {
             Text("Once your dog's ears perk up at the sound, use the click to mark the exact moment they do something right. Every click is followed by a treat.")
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.muted)
-            Spacer(minLength: 0)
-            PrimaryButton(title: "Got it") { dismiss() }
+            }
+            .padding(Theme.Spacing.gutter)
         }
-        .padding(Theme.Spacing.gutter)
+        .scrollIndicators(.hidden)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            SceneFootBar { PrimaryButton(title: "Got it") { dismiss() } }
+        }
         .presentationDetents([.medium, .large])
         .presentationBackground(Theme.background)
     }

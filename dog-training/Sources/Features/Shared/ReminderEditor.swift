@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The time and the seven day circles for the training reminder. Used after the paywall and in
-/// Settings.
+/// Settings, inside a card of their own.
 struct ReminderEditor: View {
     @Binding var reminder: TrainingReminder
 
@@ -19,7 +19,6 @@ struct ReminderEditor: View {
                 WeekdayPicker(selection: $reminder.weekdays)
             }
         }
-        .card(padding: Theme.Spacing.lg)
         .onAppear { time = reminder.time }
         .onChange(of: time) { _, value in reminder.setTime(value) }
     }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One Settings row as its own white card: the symbol in a soft disc, the title, an optional value
+/// One Settings row in its section's card: the symbol in a soft disc, the title, an optional value
 /// in muted, and a chevron when it leads somewhere. Callers wrap it in a Button or NavigationLink.
 struct SettingsRow: View {
     let title: String
@@ -31,6 +31,8 @@ struct SettingsRow: View {
                     .accessibilityHidden(true)
             }
         }
-        .settingsCard()
+        .padding(.vertical, Theme.Spacing.sm)
+        .frame(minHeight: Theme.Size.optionHeight)
+        .contentShape(.rect)
     }
 }

@@ -1,48 +1,59 @@
 import SwiftUI
 
-/// The layout every question shares: a centred title and subtitle, scrolling content 32 pt below,
-/// and a fixed action area above the home indicator.
-struct StepScaffold<Content: View, Footer: View>: View {
+/// The layout every question shares: the title, the answers under it in a scroll view, and a fixed foot with
+/// Continue at the same height on every question and, over it, a link where one is needed.
+struct StepScaffold<Content: View>: View {
     let title: String
     var subtitle: String?
-    var centered = true
+    var isReady = true
+    var link: String?
+    var onLink: () -> Void = {}
+    let onNext: () -> Void
     @ViewBuilder let content: Content
-    @ViewBuilder let footer: Footer
+
+    /// The button of the last question was coral; this one starts so and then takes its own colour.
+    @State private var hasArrived = false
 
     var body: some View {
         ScrollView {
-            VStack(alignment: centered ? .center : .leading, spacing: Theme.Spacing.section) {
-                VStack(alignment: centered ? .center : .leading, spacing: Theme.Spacing.xs) {
+            VStack(spacing: Theme.Spacing.xl) {
+                VStack(spacing: Theme.Spacing.xs) {
                     Text(title)
                         .font(Theme.Typeface.title)
                         .foregroundStyle(Theme.ink)
-                        .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
                     if let subtitle {
                         Text(subtitle)
-                            .font(Theme.Typeface.body)
+                            .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.muted)
-                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                .multilineTextAlignment(centered ? .center : .leading)
-                .frame(maxWidth: .infinity, alignment: centered ? .center : .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .comesIn(0)
                 content
+                    .comesIn(1)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.md)
-            .padding(.bottom, Theme.Spacing.xl)
+            .padding(.top, Theme.Spacing.xl)
+            .padding(.bottom, Theme.Spacing.lg)
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.hidden)
-        .statusBarScrim()
+        .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            VStack(spacing: Theme.Spacing.xs) { footer }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.sm)
-                .padding(.bottom, Theme.Spacing.xs)
-                .dynamicTypeSize(...Theme.denseTypeLimit)
-                .background(Theme.background)
+            SceneFootBar {
+                if let link {
+                    LinkButton(title: link, color: Theme.accent, action: onLink)
+                        .transition(Unfold())
+                }
+                PrimaryButton(title: "Continue", isEnabled: isReady || !hasArrived, showsChevron: true) {
+                    if isReady { onNext() }
+                }
+            }
+            .motion(Motion.unfold, value: link)
         }
+        .onAppear { hasArrived = true }
     }
 }

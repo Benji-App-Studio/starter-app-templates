@@ -1,21 +1,18 @@
 import SwiftUI
 
-/// One part of an editor: a hairline above, a title3 heading, then the controls.
+/// One part of an editor: a heading and its controls on a card.
 struct EditorSection<Content: View>: View {
     let title: String
     @ViewBuilder var content: Content
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            Rectangle()
-                .fill(Theme.hairline)
-                .frame(height: Theme.Stroke.hairline)
-                .padding(.bottom, Theme.Spacing.xs)
             Text(title)
-                .font(Theme.Typeface.title3)
+                .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
             content
         }
+        .card()
     }
 }

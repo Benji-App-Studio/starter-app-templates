@@ -22,7 +22,7 @@ struct FloatingAddButton: View {
         .padding(.bottom, Theme.Spacing.xs)
         .frame(maxWidth: .infinity)
         .background {
-            LinearGradient(colors: [Theme.surface.opacity(0), Theme.surface], startPoint: .top, endPoint: .center)
+            LinearGradient(colors: [Theme.background.opacity(0), Theme.background], startPoint: .top, endPoint: .center)
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
         }

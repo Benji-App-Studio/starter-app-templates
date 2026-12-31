@@ -12,7 +12,7 @@ struct PlanTile: View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 HStack(alignment: .top) {
-                    if let badge = plan.badge {
+                    if let badge = plan.hasTrial ? "Free trial" : plan.badge {
                         Text(badge)
                             .font(Theme.Typeface.badge)
                             .foregroundStyle(plan.hasTrial ? Theme.onAccent : Theme.onCaramel)
@@ -30,7 +30,7 @@ struct PlanTile: View {
                 Text(plan.hasTrial ? "\(plan.trialDays) days free" : plan.displayPrice)
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
-                Text(plan.hasTrial ? "Then \(plan.displayPrice) / week" : "\(plan.displayPricePerDay)/day")
+                Text(plan.hasTrial ? "Then \(plan.priceAndPeriod)" : "\(plan.displayPricePerDay)/day")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
             }

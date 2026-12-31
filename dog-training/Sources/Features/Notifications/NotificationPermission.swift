@@ -1,6 +1,6 @@
 import Foundation
 
-/// Where notification permission stands. Read without asking; only the pre-prompt asks.
+/// Where notification permission stands. `Reminders` reads it and asks for it.
 enum NotificationPermission {
     case granted
     /// iOS has not asked yet; the system prompt can still be shown.

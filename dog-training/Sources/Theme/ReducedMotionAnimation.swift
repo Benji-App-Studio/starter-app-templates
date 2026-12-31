@@ -7,7 +7,7 @@ struct ReducedMotionAnimation<Value: Equatable>: ViewModifier {
     let value: Value
 
     func body(content: Content) -> some View {
-        content.animation(Motion.animation(animation, reduceMotion: reduceMotion), value: value)
+        content.animation(reduceMotion ? nil : animation, value: value)
     }
 }
 

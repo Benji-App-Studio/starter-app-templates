@@ -13,14 +13,18 @@ enum Theme {
     /// Done, mastered, calm. Ink on mint reads at about 10:1.
     static let mint = Color(light: 0x2E8A66, dark: 0x6FD3AE)
     static let mintSoft = Color(light: 0xD9F2E7, dark: 0x1B3A2F)
+    /// The shaded edge under the stones on My plan.
+    static let mintEdge = Color(light: 0x1F6B4E, dark: 0x3C9A7B)
+    static let accentEdge = Color(light: 0x9A3F1D, dark: 0xB45F38)
     static let onMint = Color(light: 0xFFFFFF, dark: 0x0F2A20)
     /// Rewards: the level badge, stars, the "best value" badge.
     static let caramel = Color(light: 0xD48A36, dark: 0xE9A85E)
     static let caramelSoft = Color(light: 0xFAEBD7, dark: 0x3A2C1B)
     static let onCaramel = Color(light: 0x2A1606, dark: 0x2A1606)
-    /// The blue section page in onboarding and the sleep and relaxation tiles.
+    /// The commands section in onboarding, and the calming sounds.
     static let sky = Color(light: 0xDCEBFA, dark: 0x1B2A3A)
     static let skyInk = Color(light: 0x2D6CB0, dark: 0x8CBEF0)
+    static let onSkyInk = Color(light: 0xFFFFFF, dark: 0x10202E)
     static let danger = Color(light: 0xC2413D, dark: 0xE5635F)
 
     static let background = Color(light: 0xFBF6EE, dark: 0x17130F)
@@ -31,19 +35,20 @@ enum Theme {
     static let muted = Color(light: 0x6E6258, dark: 0xB2A79C)
     static let track = Color(light: 0xEDE3D5, dark: 0x3A322B)
     static let hairline = Color(light: 0xE7DCCD, dark: 0x3A322B)
-    /// The peach fill behind section openers in onboarding.
-    static let hero = Color(light: 0xFCE3D3, dark: 0x3B2418)
-    /// The full-colour pages that close each onboarding section (white text on all three, 4.5:1 or
-    /// better), and the warm yellow that highlights the dog's name and the facts on them.
-    static let sectionCaramel = Color(light: 0xA65A1E, dark: 0x6B3A14)
-    static let sectionMint = Color(light: 0x22735A, dark: 0x174D3C)
-    static let sectionSky = Color(light: 0x2C63A6, dark: 0x1D3F6B)
+    /// The warm yellow of the facts in onboarding and the passport's foil.
     static let sun = Color(light: 0xFFD27A, dark: 0xFFD27A)
-    /// White in both modes: buttons and discs that sit on a saturated fill, where `surface` would
-    /// turn dark in dark mode. `onPaper` is the ink on them.
-    static let paper = Color(light: 0xFFFFFF, dark: 0xFFF8F0)
-    static let onPaper = Color(light: 0x2A211A, dark: 0x2A211A)
     static let onSun = Color(light: 0x3A2306, dark: 0x3A2306)
+
+    /// Biscuit's bandana when it is pulled over the whole screen, and the shade in its folds.
+    static let cloth = Color(light: 0x7FCFB0, dark: 0x2F6B57)
+    static let clothFold = Color(light: 0x57B494, dark: 0x245445)
+    /// The passport's cover, and the back of its pages.
+    static let passport = Color(light: 0x2A7D63, dark: 0x1D5846)
+    static let paperBack = Color(light: 0xF4ECDF, dark: 0x2E2721)
+    /// The wood between the house and the park in Biscuit's scenes, and the sand of the trail on My plan.
+    static let doorPost = Color(light: 0xC98D55, dark: 0x5A4030)
+    static let sand = Color(light: 0xF1DFC3, dark: 0x352B22)
+    static let sandEdge = Color(light: 0xE3CBA6, dark: 0x463A2E)
 
     /// The faint bones scattered on the page behind the quieter screens.
     static let bone = Color(light: 0xF2E6D6, dark: 0x221B16)
@@ -67,12 +72,12 @@ enum Theme {
         static let small: CGFloat = 12
         static let row: CGFloat = 16
         static let card: CGFloat = 24
+        static let sheet: CGFloat = 30
     }
 
     nonisolated enum Stroke {
         static let hairline: CGFloat = 1
         static let selected: CGFloat = 2
-        static let ring: CGFloat = 14
         static let path: CGFloat = 6
     }
 
@@ -100,15 +105,14 @@ enum Theme {
         static let levelBar: CGFloat = 14
         /// The height of a callout's pointer; it is twice as wide.
         static let pointer: CGFloat = 12
-        static let heroArt: CGFloat = 220
-        /// The full-bleed course hero and Biscuit on it.
-        static let courseHero: CGFloat = 260
+        /// Biscuit above the clicker.
         static let courseHeroArt: CGFloat = 200
         static let lessonDisc: CGFloat = 44
         static let lessonRow: CGFloat = 76
-        static let pledgeArt: CGFloat = 240
         static let settingsRow: CGFloat = 72
         static let floatingPill: CGFloat = 48
+        static let tabBar: CGFloat = 62
+        static let miniPlayer: CGFloat = 54
         /// The wheel picker on a bottom card, and the card's height.
         static let wheel: CGFloat = 216
         static let wheelSheet: CGFloat = 400
@@ -120,29 +124,36 @@ enum Theme {
         static let avatar: CGFloat = 44
         static let bigAvatar: CGFloat = 112
         static let pathNode: CGFloat = 92
-        static let timerRing: CGFloat = 240
-        static let clicker: CGFloat = 220
+        static let clicker: CGFloat = 190
+        static let clickerWidth: CGFloat = 320
         static let tile: CGFloat = 160
         static let genderTile: CGFloat = 164
         static let genderGlyph: CGFloat = 52
         static let factDisc: CGFloat = 60
         static let heartDisc: CGFloat = 32
-        static let tileArt: CGFloat = 96
-        static let playDisc: CGFloat = 40
-        static let soundArt: CGFloat = 84
-        static let soundTile: CGFloat = 168
-        static let heroTile: CGFloat = 220
-        static let heroTileArt: CGFloat = 132
+        static let tileArt: CGFloat = 104
+        static let tileWindow: CGFloat = 138
+        static let crown: CGFloat = 26
+        static let searchField: CGFloat = 48
+        /// Biscuit's scene on top of a course, a command or an article, below the status bar.
+        static let scene: CGFloat = 262
+        static let sceneSmall: CGFloat = 180
+        static let articleArt: CGFloat = 176
+        static let valueLine: CGFloat = 52
+        static let bowl: CGFloat = 84
+        static let trailDog: CGFloat = 104
+        static let routeMap: CGFloat = 340
+        static let stamp: CGFloat = 104
+        static let tally: CGFloat = 72
+        static let searchArt: CGFloat = 54
+        static let walkScene: CGFloat = 170
+        static let heroTile: CGFloat = 196
         /// The full-width Troubleshooting tile, Biscuit on it, and its progress bar.
-        static let wideTile: CGFloat = 140
+        static let wideTile: CGFloat = 136
         static let wideTileArt: CGFloat = 108
-        static let wideTileBar: CGFloat = 60
-        static let dot: CGFloat = 8
-        static let dotActive: CGFloat = 10
         static let planTile: CGFloat = 132
         static let map: CGFloat = 260
         static let chart: CGFloat = 140
-        static let dayCell: CGFloat = 44
         /// The centred card that replaces alerts and small sheets.
         static let centeredCard: CGFloat = 320
         static let cardArt: CGFloat = 110
@@ -164,15 +175,13 @@ enum Theme {
         /// Typed answers in onboarding (name, breed): large, on a single rule.
         static let field = Font.system(.title, design: .rounded).weight(.semibold)
         static let stat = Font.system(.title2, design: .rounded).weight(.bold)
-        static let timer = Font.system(.largeTitle, design: .rounded).weight(.heavy)
+        static let timer = Font.system(size: 54, weight: .heavy, design: .rounded)
     }
 
     /// Press feedback: every tappable card and button dims and settles a little.
     enum Press {
         static let scale: CGFloat = 0.97
         static let opacity: Double = 0.85
-        /// The clicker's inner button pressing in.
-        static let clickerScale: CGFloat = 0.94
     }
 
     /// The dimmed screen behind a centred card. Black in both modes, so it reads as a dim, not a tint.

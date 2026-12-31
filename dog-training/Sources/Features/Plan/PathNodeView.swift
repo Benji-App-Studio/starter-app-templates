@@ -1,103 +1,109 @@
 import SwiftUI
 
-/// One stop on the path: Biscuit in a round tile with a ring, a tick, a lock or a count badge, and
-/// the title under it. The current stop breathes slowly unless Reduce Motion is on.
+/// One stop on the trail. Done: a mint stone with a paw print. Next: a warm stone for Biscuit to stand on, with
+/// what to do under its title. Later: a small quiet picture of what comes.
 struct PathNodeView: View {
     let node: PlanNode
     let state: PathNodeState
+    /// The step opens with a subscription this person does not have.
+    let isPaid: Bool
     let remaining: Int
     let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var glow = false
-
-    private var ring: Color {
-        switch state {
-        case .done: Theme.mint
-        case .current: Theme.accent
-        case .locked, .pro: Theme.track
-        }
-    }
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: Theme.Spacing.xs) {
+            VStack(spacing: Theme.Spacing.xxs) {
                 ZStack {
-                    Circle()
-                        .fill(state == .current ? Theme.accentSoft : Theme.surface)
-                    Mascot(pose: node.pose, size: Theme.Size.pathNode * 0.78)
-                        .saturation(state == .locked || state == .pro ? 0.2 : 1)
-                        .opacity(state == .locked || state == .pro ? 0.6 : 1)
-                    Circle()
-                        .strokeBorder(ring, lineWidth: Theme.Stroke.path)
-                    Circle()
-                        .stroke(Theme.accent.opacity(0.35), lineWidth: Theme.Stroke.path)
-                        .scaleEffect(glow ? 1.16 : 1)
-                        .opacity(state == .current && glow ? 0 : (state == .current ? 1 : 0))
+                    switch state {
+                    case .done:
+                        stone(fill: Theme.mint, edge: Theme.mintEdge, size: 62)
+                            .overlay {
+                                Image(systemName: "pawprint.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(Theme.onMint)
+                                    .rotationEffect(.degrees(-10))
+                                    .offset(y: -2)
+                            }
+                            .transition(reduceMotion ? AnyTransition.opacity : AnyTransition(Stamped()))
+                    case .current:
+                        stone(fill: Theme.accent, edge: Theme.accentEdge, size: 84)
+                            .overlay(alignment: .topTrailing) {
+                                if isPaid { badge }
+                            }
+                    case .locked, .pro:
+                        stone(fill: Theme.surface, edge: Theme.sandEdge, size: 70)
+                            .overlay {
+                                Mascot(pose: node.pose, size: 58)
+                                    .saturation(0.25)
+                                    .opacity(0.62)
+                                    .offset(y: -2)
+                            }
+                            .overlay(alignment: .topTrailing) {
+                                badge.offset(x: 5, y: -3)
+                            }
+                    }
                 }
                 .frame(width: Theme.Size.pathNode, height: Theme.Size.pathNode)
-                .overlay(alignment: .topTrailing) { badge }
+                .animation(Motion.stamp, value: state)
                 Text(node.title)
                     .font(Theme.Typeface.callout.weight(.semibold))
                     .foregroundStyle(state == .locked || state == .pro ? Theme.muted : Theme.ink)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
-                    .frame(width: Theme.Size.pathNode * 1.6)
+                    .padding(.horizontal, Theme.Spacing.xs)
+                    .padding(.vertical, 2)
+                    .background(Theme.background.opacity(0.86), in: .rect(cornerRadius: Theme.Radius.small))
+                if state == .current {
+                    Text(call)
+                        .font(Theme.Typeface.caption.weight(.semibold))
+                        .foregroundStyle(Theme.onAccent)
+                        .padding(.horizontal, Theme.Spacing.sm)
+                        .padding(.vertical, Theme.Spacing.xxs)
+                        .background(Theme.accent, in: .capsule)
+                        .transition(WordSwap())
+                }
             }
+            .frame(width: Theme.Size.pathNode * 1.75)
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
         .dynamicTypeSize(...Theme.denseTypeLimit)
         .accessibilityLabel(node.title)
         .accessibilityValue(accessibilityState)
-        .onAppear(perform: startGlow)
-        .onChange(of: state) { startGlow() }
     }
 
-    @ViewBuilder private var badge: some View {
-        switch state {
-        case .done:
-            badgeCircle(symbol: "checkmark", fill: Theme.mint, ink: Theme.onMint)
-        case .locked:
-            badgeCircle(symbol: "lock.fill", fill: Theme.well, ink: Theme.muted)
-        case .pro:
-            badgeCircle(symbol: "crown.fill", fill: Theme.caramel, ink: Theme.onCaramel)
-        case .current:
-            if remaining > 0 {
-                Text("\(remaining)")
-                    .font(Theme.Typeface.badge.monospacedDigit())
-                    .foregroundStyle(Theme.onAccent)
-                    .frame(minWidth: Theme.Size.icon, minHeight: Theme.Size.icon)
-                    .background(Theme.accent, in: .circle)
-            }
+    /// A round stone seen a little from above.
+    private func stone(fill: Color, edge: Color, size: CGFloat) -> some View {
+        ZStack {
+            Circle().fill(edge).offset(y: 5)
+            Circle().fill(fill)
         }
+        .frame(width: size, height: size)
     }
 
-    private func badgeCircle(symbol: String, fill: Color, ink: Color) -> some View {
-        Image(systemName: symbol)
-            .font(.caption.weight(.bold))
-            .foregroundStyle(ink)
-            .frame(width: Theme.Size.icon + 4, height: Theme.Size.icon + 4)
-            .background(fill, in: .circle)
+    private var badge: some View {
+        Image(systemName: isPaid ? "crown.fill" : "lock.fill")
+            .font(.system(size: 11, weight: .bold))
+            .foregroundStyle(isPaid ? Theme.onCaramel : Theme.muted)
+            .frame(width: Theme.Size.icon, height: Theme.Size.icon)
+            .background(isPaid ? Theme.caramel : Theme.well, in: .circle)
             .overlay { Circle().strokeBorder(Theme.surface, lineWidth: Theme.Stroke.selected) }
-            .accessibilityHidden(true)
+    }
+
+    private var call: String {
+        guard case .course(let course) = node else { return "Start" }
+        if remaining == course.lessons.count { return remaining == 1 ? "1 lesson" : "\(remaining) lessons" }
+        return "\(remaining) more to go"
     }
 
     private var accessibilityState: String {
         switch state {
         case .done: "Done"
-        case .current: remaining > 1 ? "Up next, \(remaining) lessons" : "Up next"
+        case .current: isPaid ? "Up next, included with a subscription" : remaining > 1 ? "Up next, \(remaining) lessons" : "Up next"
         case .locked: "Locked until the step before is done"
         case .pro: "Included with a subscription"
         }
-    }
-
-    private func startGlow() {
-        guard state == .current, !reduceMotion else {
-            glow = false
-            return
-        }
-        glow = false
-        withAnimation(.smooth(duration: 1.6).repeatForever(autoreverses: false)) { glow = true }
     }
 }

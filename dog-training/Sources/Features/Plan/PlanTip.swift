@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// The first look at My plan: a callout that points down at the path, with a caramel "Got it"
-/// capsule that puts it away.
+/// The first look at My plan: a callout that points down at the trail, with "Got it" to put it away.
 struct PlanTip: View {
     let onDismiss: () -> Void
 
@@ -14,7 +13,7 @@ struct PlanTip: View {
                         .font(Theme.Typeface.headline)
                         .foregroundStyle(Theme.ink)
                         .accessibilityAddTraits(.isHeader)
-                    Text("This is your plan. It starts with short lessons, then practice. Tap the glowing step.")
+                    Text("This is your plan. It starts with short lessons, then practice. Tap the step Biscuit stands on.")
                         .font(Theme.Typeface.callout)
                         .foregroundStyle(Theme.muted)
                         .fixedSize(horizontal: false, vertical: true)

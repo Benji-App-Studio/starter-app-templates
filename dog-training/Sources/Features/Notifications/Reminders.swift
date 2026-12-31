@@ -4,9 +4,17 @@ import UserNotifications
 /// Every notification the app sends: the training reminder on the chosen days, and a notice before
 /// each calendar event that asks for one. iOS is asked for permission only from the app's own
 /// screens ("Stay on track!", the reminder switch, an event's notification), never cold.
+///
+/// What iOS has waiting is always rebuilt from a `ReminderPlan`: when something in it changes, when the
+/// app comes back, and when permission is given. So nothing is left behind and nothing runs out.
 enum Reminders {
-    private static let trainingPrefix = "training-"
+    /// How many dates ahead an event gets that iOS cannot repeat by itself.
+    private static let datedCount = 6
+    /// iOS keeps 64 waiting notifications for an app.
+    private static let limit = 64
     private static var center: UNUserNotificationCenter { .current() }
+    private static var plan: ReminderPlan?
+    private static var work: Task<Void, Never>?
 
     /// Reads the current state without asking.
     static func currentPermission() async -> NotificationPermission {
@@ -22,61 +30,65 @@ enum Reminders {
         let current = await currentPermission()
         guard current == .notAsked else { return current }
         let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+        if granted, let plan { apply(plan) }
         return granted ? .granted : .denied
     }
 
-    /// Replaces the training reminders with one per chosen weekday, or clears them when off.
-    static func applyTraining(_ reminder: TrainingReminder, dogName: String) async {
-        cancelTraining()
-        guard reminder.isOn else { return }
-        for weekday in reminder.weekdays {
-            let content = UNMutableNotificationContent()
-            content.title = "Training time"
-            content.body = "A few minutes with \(dogName) keeps the plan moving. Today's steps are ready."
-            content.sound = .default
-            var components = DateComponents()
-            components.weekday = weekday
-            components.hour = reminder.hour
-            components.minute = reminder.minute
-            let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
-            try? await center.add(UNNotificationRequest(identifier: "\(trainingPrefix)\(weekday)", content: content, trigger: trigger))
+    /// Replaces everything that waits with this plan. A newer plan ends the work on an older one.
+    static func apply(_ next: ReminderPlan) {
+        plan = next
+        let earlier = work
+        earlier?.cancel()
+        work = Task {
+            await earlier?.value
+            guard await currentPermission() == .granted, !Task.isCancelled else { return }
+            center.removeAllPendingNotificationRequests()
+            for request in requests(for: next, now: .now) {
+                guard !Task.isCancelled else { return }
+                try? await center.add(request)
+            }
         }
-    }
-
-    static func cancelTraining() {
-        center.removePendingNotificationRequests(withIdentifiers: (1...7).map { "\(trainingPrefix)\($0)" })
-    }
-
-    /// One notification ahead of an event, repeating with the event. Replaces any earlier one.
-    static func scheduleEvent(id: String, title: String, date: Date, repeats: EventRepeat, minutesBefore: Int?) async {
-        cancelEvent(id: id)
-        guard let minutesBefore else { return }
-        let fireDate = date.addingTimeInterval(TimeInterval(-minutesBefore * 60))
-        let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = minutesBefore == 0
-            ? "Starting now."
-            : "Coming up at \(date.formatted(date: .omitted, time: .shortened))."
-        content.sound = .default
-        let calendar = Calendar.current
-        let components: DateComponents
-        switch repeats {
-        case .none: components = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: fireDate)
-        case .daily: components = calendar.dateComponents([.hour, .minute], from: fireDate)
-        case .weekly: components = calendar.dateComponents([.weekday, .hour, .minute], from: fireDate)
-        case .monthly: components = calendar.dateComponents([.day, .hour, .minute], from: fireDate)
-        case .yearly: components = calendar.dateComponents([.month, .day, .hour, .minute], from: fireDate)
-        }
-        if repeats == .none, fireDate < .now { return }
-        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: repeats != .none)
-        try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
-    }
-
-    static func cancelEvent(id: String) {
-        center.removePendingNotificationRequests(withIdentifiers: [id])
     }
 
     static func cancelAll() {
+        plan = nil
+        work?.cancel()
         center.removeAllPendingNotificationRequests()
+    }
+
+    /// The repeating ones first, then the dated ones that come soonest, up to what iOS keeps.
+    private static func requests(for plan: ReminderPlan, now: Date) -> [UNNotificationRequest] {
+        var repeating: [UNNotificationRequest] = []
+        var dated: [(date: Date, request: UNNotificationRequest)] = []
+        if plan.training.isOn {
+            let body = "A few minutes with \(plan.dogName) keeps the plan moving. Today's steps are ready."
+            for weekday in plan.training.weekdays.sorted() {
+                let parts = DateComponents(hour: plan.training.hour, minute: plan.training.minute, weekday: weekday)
+                repeating.append(request("training-\(weekday)", title: "Training time", body: body, at: parts, repeats: true))
+            }
+        }
+        for event in plan.events {
+            let dates = event.next(datedCount, after: now)
+            // iOS starts a repeating notice at once, so it is used only when its first one is the right one.
+            if let parts = event.repeatingParts,
+               UNCalendarNotificationTrigger(dateMatching: parts, repeats: true).nextTriggerDate() == dates.first {
+                repeating.append(request(event.id, title: event.title, body: event.body, at: parts, repeats: true))
+                continue
+            }
+            for (step, date) in dates.enumerated() {
+                let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+                dated.append((date, request("\(event.id)-\(step)", title: event.title, body: event.body, at: parts, repeats: false)))
+            }
+        }
+        return Array((repeating + dated.sorted { $0.date < $1.date }.map(\.request)).prefix(limit))
+    }
+
+    private static func request(_ id: String, title: String, body: String, at parts: DateComponents, repeats: Bool) -> UNNotificationRequest {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        content.sound = .default
+        return UNNotificationRequest(identifier: id, content: content,
+                                     trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: repeats))
     }
 }

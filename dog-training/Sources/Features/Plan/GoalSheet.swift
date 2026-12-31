@@ -10,23 +10,34 @@ struct GoalSheet: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.lg) {
-            Mascot(pose: .trophy, size: Theme.Size.stepArt)
-            VStack(spacing: Theme.Spacing.xs) {
-                Text("Today's goal completed!")
-                    .font(Theme.Typeface.title)
-                    .foregroundStyle(Theme.ink)
-                    .accessibilityAddTraits(.isHeader)
-                Text("\(goal) \(goal == 1 ? "step" : "steps") done. \(dogName) earned a long sniffy walk and a nap.")
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.muted)
+            ScrollView {
+                VStack(spacing: Theme.Spacing.lg) {
+                    Mascot(pose: .trophy, size: Theme.Size.stepArt, moves: true)
+                    words
+                }
+                .frame(maxWidth: .infinity)
             }
-            .multilineTextAlignment(.center)
+            .scrollBounceBehavior(.basedOnSize)
+            .defaultScrollAnchor(.center)
             PrimaryButton(title: "Great!") { dismiss() }
         }
         .padding(Theme.Spacing.gutter)
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
         .presentationBackground(Theme.background)
         .sensoryFeedback(.success, trigger: shown)
         .onAppear { shown = true }
+    }
+
+    private var words: some View {
+        VStack(spacing: Theme.Spacing.xs) {
+            Text("Today's goal completed!")
+                .font(Theme.Typeface.title)
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+            Text("You reached your goal of \(goal) for today. \(dogName) earned a long sniffy walk and a nap.")
+                .font(Theme.Typeface.body)
+                .foregroundStyle(Theme.muted)
+        }
+        .multilineTextAlignment(.center)
     }
 }

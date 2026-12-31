@@ -3,13 +3,17 @@ import SwiftUI
 /// One page of an article inside the scrolling article.
 struct ArticleSection: View {
     let page: LessonPage
-    let fill: Color
+    let tint: TileTint
+    /// The first section has the scene on top of the article for its picture.
+    var showsArt = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            if let pose = page.pose {
-                ArtTile(pose: pose, fill: fill, size: Theme.Size.stepArt)
-                    .frame(maxWidth: .infinity)
+            if showsArt, let pose = page.pose {
+                ArtWindow(pose: pose, tint: tint, size: Theme.Size.stepArt, moves: true, floor: 0.88)
+                    .frame(height: Theme.Size.articleArt)
+                    .clipShape(.rect(cornerRadius: Theme.Radius.card))
+                    .padding(.bottom, Theme.Spacing.xs)
             }
             Text(page.title)
                 .font(Theme.Typeface.title3)
@@ -19,14 +23,8 @@ struct ArticleSection: View {
                 .font(Theme.Typeface.body)
                 .foregroundStyle(Theme.ink)
                 .lineSpacing(4)
-            if let tip = page.tip {
-                Label(tip, systemImage: "lightbulb.fill")
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.ink)
-                    .padding(Theme.Spacing.md)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Theme.caramelSoft, in: .rect(cornerRadius: Theme.Radius.row))
-            }
+            if let tip = page.tip { TipNote(text: tip) }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

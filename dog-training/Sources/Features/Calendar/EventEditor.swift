@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 /// Sets up an event: the title, regular or one-time, the date and time, how it repeats, when to
-/// notify, and a note. Saving schedules the notification; Delete removes both.
+/// notify, and a note. The reminder follows the saved event.
 struct EventEditor: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
@@ -16,6 +16,7 @@ struct EventEditor: View {
     @State private var notify: Int?
     @State private var note: String
     @State private var confirmsDelete = false
+    @FocusState private var writesName: Bool
 
     private static let notifyOptions: [Int?] = [nil, 0, 15, 60, 1440]
 
@@ -27,6 +28,10 @@ struct EventEditor: View {
         // Today after 9:00: the next full hour, not a time that is already past.
         if start < .now, Calendar.current.isDateInToday(day) {
             start = Calendar.current.nextDate(after: .now, matching: DateComponents(minute: 0), matchingPolicy: .nextTime) ?? start
+            // The last hour of the day: a minute before midnight, still on the chosen day.
+            if !Calendar.current.isDateInToday(start) {
+                start = Calendar.current.date(bySettingHour: 23, minute: 59, second: 0, of: day) ?? start
+            }
         }
         _date = State(initialValue: start)
         _isRegular = State(initialValue: kind.defaultRepeat != .none)
@@ -57,22 +62,27 @@ struct EventEditor: View {
             EditorHeader(title: event == nil ? kind.title : "Edit event", canSave: !trimmedTitle.isEmpty,
                          onClose: { dismiss() }, onSave: save)
             ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                         TextField("Event name", text: $title)
-                            .font(Theme.Typeface.title)
+                            .font(Theme.Typeface.title2)
                             .foregroundStyle(Theme.ink)
                             .submitLabel(.done)
+                            .focused($writesName)
+                            .task {
+                                // An event of your own starts with its name, once the sheet is up.
+                                guard event == nil, trimmedTitle.isEmpty else { return }
+                                try? await Task.sleep(for: Motion.sheetArrives)
+                                writesName = !Task.isCancelled
+                            }
                         TextField("Add a note: clinic, dose, anything to remember", text: $note, axis: .vertical)
                             .font(Theme.Typeface.callout)
                             .foregroundStyle(Theme.muted)
                             .lineLimit(1...5)
                     }
+                    .card()
                     EditorSection(title: "Event type") {
-                        HStack(spacing: Theme.Spacing.xs) {
-                            Chip(title: "One-time", isSelected: !isRegular, look: .filter, fillsWidth: true) { isRegular = false }
-                            Chip(title: "Regular", isSelected: isRegular, look: .filter, fillsWidth: true) { isRegular = true }
-                        }
+                        PillSegments(options: [false, true], selection: $isRegular) { $0 ? "Regular" : "One-time" }
                     }
                     EditorSection(title: isRegular ? "Starts" : "Date and time") {
                         HStack(spacing: Theme.Spacing.xs) {
@@ -89,12 +99,14 @@ struct EventEditor: View {
                                 }
                             }
                         }
-                        .transition(.opacity)
+                        .transition(Unfold())
                     }
                     EditorSection(title: "Notification before the event") {
                         LazyVGrid(columns: chipColumns, spacing: Theme.Spacing.xs) {
                             ForEach(Self.notifyOptions, id: \.self) { option in
                                 Chip(title: notifyTitle(option), isSelected: notify == option, look: .filter, fillsWidth: true) { notify = option }
+                                    .disabled(!isAhead(option))
+                                    .opacity(isAhead(option) ? 1 : Theme.disabledOpacity)
                             }
                         }
                     }
@@ -121,15 +133,29 @@ struct EventEditor: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .tint(Theme.accent)
-        .animation(Motion.quick, value: isRegular)
+        .motion(Motion.unfold, value: isRegular)
+        .onChange(of: date) { keepNoticeAhead() }
+        .onChange(of: isRegular) { keepNoticeAhead() }
         .sensoryFeedback(.selection, trigger: repeats)
         .sensoryFeedback(.selection, trigger: notify)
+    }
+
+    /// A notice for a one-time event whose moment is already past would never come.
+    private func isAhead(_ minutes: Int?) -> Bool {
+        guard let minutes, !isRegular else { return true }
+        return EventNotice.due(minutes, before: date) > .now
+    }
+
+    /// After a new date the notice moves to the longest one that can still come.
+    private func keepNoticeAhead() {
+        guard !isAhead(notify) else { return }
+        notify = Self.notifyOptions.last(where: isAhead) ?? nil
     }
 
     private func notifyTitle(_ minutes: Int?) -> String {
         switch minutes {
         case nil: "None"
-        case 0: "At the time"
+        case 0: "On time"
         case 15: "15 min"
         case 60: "1 hour"
         default: "1 day"
@@ -138,35 +164,23 @@ struct EventEditor: View {
 
     private func save() {
         let rule = isRegular ? repeats : .none
-        let target: CareEvent
         if let event {
             event.title = trimmedTitle
             event.date = date
             event.repeats = rule.rawValue
             event.notifyMinutes = notify
             event.note = note
-            target = event
         } else {
-            target = CareEvent(title: trimmedTitle, kind: kind.rawValue, date: date, repeats: rule.rawValue,
-                               notifyMinutes: notify, note: note)
-            context.insert(target)
+            context.insert(CareEvent(title: trimmedTitle, kind: kind.rawValue, date: date, repeats: rule.rawValue,
+                                     notifyMinutes: notify, note: note))
         }
         try? context.save()
-        let id = target.notificationID
-        let title = target.title
-        Task {
-            if notify != nil, await Reminders.requestPermission() == .granted {
-                await Reminders.scheduleEvent(id: id, title: title, date: date, repeats: rule, minutesBefore: notify)
-            } else {
-                Reminders.cancelEvent(id: id)
-            }
-        }
+        if notify != nil { Task { _ = await Reminders.requestPermission() } }
         dismiss()
     }
 
     private func delete() {
         guard let event else { return }
-        Reminders.cancelEvent(id: event.notificationID)
         context.delete(event)
         try? context.save()
         dismiss()

@@ -14,15 +14,12 @@ struct ChipsStep: View {
     @State private var changes = 0
 
     var body: some View {
-        StepScaffold(title: title, subtitle: subtitle) {
+        StepScaffold(title: title, subtitle: subtitle, isReady: !selection.isEmpty, link: "None of the above", onLink: chooseNone, onNext: onNext) {
             FlowLayout(spacing: Theme.Spacing.xs) {
                 ForEach(options) { option in
                     Chip(title: option.title, isSelected: selection.contains(option.id), showsCheck: true) { toggle(option.id) }
                 }
             }
-        } footer: {
-            PrimaryButton(title: "Continue", isEnabled: !selection.isEmpty, showsChevron: true, action: onNext)
-            LinkButton(title: "None of the above", action: chooseNone)
         }
         .onAppear { selection = model.choices(id).subtracting(["none"]) }
         .sensoryFeedback(.selection, trigger: changes)

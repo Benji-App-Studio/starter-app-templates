@@ -1,13 +1,14 @@
 import SwiftData
 import SwiftUI
 
-/// A lesson full screen: pages that slide sideways with a progress row on top, a checklist when the
-/// lesson has one, "Was it helpful?" at the end of the last page, then "Congratulations!".
+/// A lesson full screen. Biscuit walks from page to page through one place while the words change under
+/// him, a checklist follows when the lesson has one, then "Was it helpful?" and "Congratulations!".
 /// Finishing the last lesson of a course adds a stamp to the training passport.
 struct LessonReader: View {
     let course: Course
     let lesson: Lesson
 
+    @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -18,6 +19,9 @@ struct LessonReader: View {
     @State private var celebrations = 0
     /// The "Was it helpful?" answer on the last page; nil until one is picked.
     @State private var rating: Int?
+    /// This lesson was the one that finished the course, so its stamp is new.
+    @State private var finishesCourse = false
+    @State private var gate = TurnGate()
 
     private var pageCount: Int { lesson.pages.count + (lesson.checklist == nil ? 0 : 1) }
 
@@ -25,107 +29,122 @@ struct LessonReader: View {
         switch stage {
         case .page(let index): index
         case .checklist: lesson.pages.count
-        default: pageCount - 1
+        case .lessonDone, .courseDone: pageCount - 1
         }
     }
 
+    private var isOver: Bool { stage == .lessonDone || stage == .courseDone }
+
+    private var pose: MascotPose {
+        switch stage {
+        case .page(let index): lesson.pages[index].pose ?? course.pose
+        case .checklist: .reading
+        case .lessonDone: .celebrate
+        case .courseDone: .trophy
+        }
+    }
+
+    /// One step along the scene for each page.
+    private var place: Double {
+        let step = switch stage {
+        case .page, .checklist: pageIndex
+        case .lessonDone: pageCount
+        case .courseDone: pageCount + 1
+        }
+        return course.pose.scene == .home || course.pose.scene == .park ? 0.2 + 0.16 * Double(step) : 0.5
+    }
+
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: Theme.Spacing.sm) {
+        ReaderLayout(scene: course.pose.scene, place: place, pose: pose, page: stage, forward: forward, isBig: isOver) {
+            HStack {
                 ChromeButton(symbol: "chevron.down", label: "Close") { dismiss() }
-                PageProgress(count: pageCount, current: pageIndex)
+                Spacer()
+                if !isOver {
+                    PageProgress(count: pageCount, current: pageIndex)
+                        .transition(Drawer(edge: .top))
+                }
+                Spacer()
                 Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
             }
-            .padding(.horizontal, Theme.Spacing.xs)
-            ZStack {
-                content
-                    .id(stage)
-                    .transition(Motion.pageTransition(forward: forward, reduceMotion: reduceMotion))
-            }
-            .frame(maxHeight: .infinity)
-            .clipped()
+        } prop: {
+            if stage == .courseDone { ConfettiView() }
+        } words: {
+            words
+        } foot: {
+            foot
         }
-        .background(Theme.background.ignoresSafeArea())
-        .animation(Motion.screen, value: stage)
         .sensoryFeedback(.selection, trigger: turns)
         .sensoryFeedback(.success, trigger: celebrations)
     }
 
-    @ViewBuilder private var content: some View {
+    @ViewBuilder private var words: some View {
         switch stage {
         case .page(let index):
-            PageView(page: lesson.pages[index], fill: course.kind.fill) {
+            let page = lesson.pages[index]
+            ReaderWords(kicker: index == 0 ? lesson.title : nil, title: page.title, text: page.text, tip: page.tip) {
                 if index == lesson.pages.count - 1 && lesson.checklist == nil {
                     HelpfulPicker(rating: $rating)
                 }
             }
-            .safeAreaInset(edge: .bottom) { pageButtons(index: index) }
         case .checklist:
-            ChecklistPage(lesson: lesson) {
-                HelpfulPicker(rating: $rating)
-            }
-            .safeAreaInset(edge: .bottom) {
-                bottomBar { PrimaryButton(title: "Complete") { complete() } }
-            }
+            ChecklistPage(lesson: lesson) { HelpfulPicker(rating: $rating) }
         case .lessonDone:
-            CelebrationPage(pose: .celebrate, title: "Congratulations!",
-                            message: "You've completed the lesson. One more step toward a well-trained dog.",
-                            button: isCourseDone ? "Continue" : "Done") {
-                if isCourseDone { go(.courseDone) } else { dismiss() }
-            }
+            ReaderWords(title: "Congratulations!", text: "You've completed the lesson. One more step toward a well-trained dog.", centered: true) { EmptyView() }
         case .courseDone:
-            CelebrationPage(pose: .trophy, title: "Course complete!",
-                            message: "You've finished \"\(course.title)\". A new stamp is in the training passport.",
-                            button: "Done", showsConfetti: true) { dismiss() }
+            ReaderWords(title: "Course complete!", text: courseDoneText, centered: true) { EmptyView() }
         }
     }
 
-    private var isCourseDone: Bool {
-        let done = Set(records.map(\.lessonID))
-        return course.lessons.allSatisfy { done.contains($0.id) }
+    /// The first course is finished before the passport exists.
+    private var courseDoneText: String {
+        "You've finished \"\(course.title)\". " + (model.passportIssued == nil
+            ? "Its stamp comes with the training passport, after the pledges."
+            : "A new stamp is in the training passport.")
     }
 
-    private func pageButtons(index: Int) -> some View {
-        bottomBar {
-            HStack(spacing: Theme.Spacing.sm) {
-                if index > 0 {
-                    Button { back(from: index) } label: {
-                        Image(systemName: "chevron.left")
-                            .font(.body.weight(.semibold))
-                            .foregroundStyle(Theme.ink)
-                            .frame(width: Theme.Size.primaryButton, height: Theme.Size.primaryButton)
-                            .background(Theme.surface, in: .circle)
-                    }
-                    .buttonStyle(PressStyle())
-                    .accessibilityLabel("Previous page")
-                }
-                let last = index == lesson.pages.count - 1
-                PrimaryButton(title: last && lesson.checklist == nil ? "Complete" : "Next") {
-                    if !last { go(.page(index + 1)) } else if lesson.checklist != nil { go(.checklist) } else { complete() }
-                }
+    private var foot: some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            if canGoBack {
+                BackDisc(label: "Previous page", action: back)
+                    .transition(.move(edge: .leading).combined(with: .opacity))
             }
+            PrimaryButton(title: buttonTitle, action: next)
         }
     }
 
-    private func bottomBar<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
-        content()
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.sm)
-            .padding(.bottom, Theme.Spacing.xs)
-            .background(Theme.background)
-            .dynamicTypeSize(...Theme.denseTypeLimit)
+    private var canGoBack: Bool { pageIndex > 0 && !isOver }
+
+    private var buttonTitle: String {
+        switch stage {
+        case .page: pageIndex == pageCount - 1 ? "Complete" : "Next"
+        case .checklist: "Complete"
+        case .lessonDone: finishesCourse ? "Continue" : "Done"
+        case .courseDone: "Done"
+        }
+    }
+
+    private func next() {
+        guard gate.opens() else { return }
+        switch stage {
+        case .page(let index):
+            if index < lesson.pages.count - 1 { go(.page(index + 1)) } else if lesson.checklist != nil { go(.checklist) } else { complete() }
+        case .checklist: complete()
+        case .lessonDone: if finishesCourse { go(.courseDone) } else { dismiss() }
+        case .courseDone: dismiss()
+        }
+    }
+
+    private func back() {
+        guard canGoBack else { return }
+        forward = false
+        turns += 1
+        withAnimation(Motion.reduced(Motion.stage, reduceMotion: reduceMotion)) { stage = .page(pageIndex - 1) }
     }
 
     private func go(_ next: ReaderStage) {
         forward = true
         turns += 1
-        stage = next
-    }
-
-    private func back(from index: Int) {
-        forward = false
-        turns += 1
-        stage = .page(index - 1)
+        withAnimation(Motion.reduced(Motion.stage, reduceMotion: reduceMotion)) { stage = next }
     }
 
     private func complete() {
@@ -133,6 +152,8 @@ struct LessonReader: View {
             existing.rating = rating ?? existing.rating
         } else {
             context.insert(LessonRecord(lessonID: lesson.id, rating: rating))
+            let done = Set(records.map(\.lessonID)).union([lesson.id])
+            finishesCourse = course.lessons.allSatisfy { done.contains($0.id) }
         }
         try? context.save()
         celebrations += 1

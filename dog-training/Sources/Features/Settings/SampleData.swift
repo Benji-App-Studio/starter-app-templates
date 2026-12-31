@@ -14,7 +14,7 @@ enum SampleData {
         var offset = -11
         for id in finished {
             for lesson in Library.course(id)?.lessons ?? [] {
-                context.insert(LessonRecord(lessonID: lesson.id, completedAt: day(offset), rating: 5))
+                context.insert(LessonRecord(lessonID: lesson.id, completedAt: day(offset), rating: 1))
                 offset = min(offset + 1, 0)
             }
         }

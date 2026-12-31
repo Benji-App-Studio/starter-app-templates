@@ -5,25 +5,25 @@ import SwiftUI
 struct PaywallFlow: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var step: PaywallStep = .plans
+    @State private var step: PaywallStep?
 
     var body: some View {
         ZStack {
-            switch step {
+            switch step ?? (model.entitled ? .reminders : .plans) {
             case .plans:
-                PlansView(onClose: { step = .reminders }, onPurchased: { step = .reminders })
+                PlansView(onClose: showReminders)
+                    .transition(TimeSlide(forward: true))
             case .reminders:
-                ReminderSetupView(onDone: finish)
+                ReminderSetupView { model.paywallDismissed = true }
+                    .transition(TimeSlide(forward: true))
             }
         }
-        .id(step)
-        .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-        .animation(Motion.screen, value: step)
         .background(Theme.background.ignoresSafeArea())
-        .onAppear { if model.entitled { step = .reminders } }
+        // Kept from the start: a purchase must not take the page away before its thank-you.
+        .onAppear { step = model.entitled ? .reminders : .plans }
     }
 
-    private func finish() {
-        model.paywallDismissed = true
+    private func showReminders() {
+        withAnimation(Motion.reduced(Motion.tab, reduceMotion: reduceMotion)) { step = .reminders }
     }
 }

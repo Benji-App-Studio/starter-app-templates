@@ -26,6 +26,15 @@ struct CommandsCatalogView: View {
         }
     }
 
+    private var emptyMessage: String {
+        switch filter {
+        case .favorites: "Tap the heart on a command to keep it here."
+        case .inProgress: "Commands you've trained show up here until they're mastered."
+        case .mastered: "Commands your dog knows show up here."
+        case .all, .easy, .medium, .advanced: ""
+        }
+    }
+
     private var columns: [GridItem] {
         Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.md), count: typeSize.isAccessibilitySize ? 1 : 2)
     }
@@ -43,7 +52,7 @@ struct CommandsCatalogView: View {
                 .scrollIndicators(.hidden)
                 .scrollClipDisabled()
                 if commands.isEmpty {
-                    EmptyState(pose: .sit, title: "Nothing here yet", message: "Try another filter, or start training a command.")
+                    EmptyState(pose: .sit, title: "Nothing here yet", message: emptyMessage)
                 } else {
                     LazyVGrid(columns: columns, spacing: Theme.Spacing.md) {
                         ForEach(commands) { command in
@@ -57,7 +66,7 @@ struct CommandsCatalogView: View {
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.section)
-            .animation(Motion.quick, value: filter)
+            .animation(Motion.unfold, value: filter)
         }
         .background(Theme.background)
         .navigationTitle("Commands")

@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The segmented control used across the app: a soft capsule track with a white pill under the
-/// selected segment that slides between segments (crossfades under Reduce Motion). Each segment is
+/// selected segment that slides between segments (jumps under Reduce Motion). Each segment is
 /// a button with the selected trait, so VoiceOver reads it like the system control.
 struct PillSegments<Value: Hashable>: View {
     let options: [Value]
@@ -25,19 +25,19 @@ struct PillSegments<Value: Hashable>: View {
                         .minimumScaleFactor(0.8)
                         .padding(.horizontal, Theme.Spacing.xs)
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.segment - Theme.Spacing.xxs * 2)
-                        .background {
-                            if isSelected {
-                                Capsule()
-                                    .fill(Theme.surface)
-                                    .shadow(color: Theme.shadow, radius: 2, y: 1)
-                                    .matchedGeometryEffect(id: "pill", in: pill)
-                            }
-                        }
+                        .matchedGeometryEffect(id: option, in: pill)
                         .contentShape(.capsule)
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
+        }
+        // Behind all of them, so it never slides over a word.
+        .background {
+            Capsule()
+                .fill(Theme.surface)
+                .shadow(color: Theme.shadow, radius: 2, y: 1)
+                .matchedGeometryEffect(id: selection, in: pill, isSource: false)
         }
         .padding(Theme.Spacing.xxs)
         .frame(minHeight: Theme.Size.segment)

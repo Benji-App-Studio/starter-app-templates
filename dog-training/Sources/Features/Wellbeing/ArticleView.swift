@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// An article: every page one after another on one scroll. Free users see the first page and an
-/// invitation to subscribe.
+/// An article: its scene, then every page one after another on one scroll. Free users see the first page
+/// and an invitation to subscribe.
 struct ArticleView: View {
     let articleID: String
 
@@ -11,8 +11,8 @@ struct ArticleView: View {
 
     var body: some View {
         if let article {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+            SceneSheet(pose: article.pose) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                         Text(article.title)
                             .font(Theme.Typeface.title)
@@ -22,9 +22,10 @@ struct ArticleView: View {
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.muted)
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                     ForEach(Array(article.pages.enumerated()), id: \.offset) { index, page in
                         if model.entitled || index == 0 {
-                            ArticleSection(page: page, fill: article.kind == .hygiene ? Theme.sky : Theme.mintSoft)
+                            ArticleSection(page: page, tint: .at(index + 1), showsArt: index > 0)
                         }
                     }
                     if !model.entitled {
@@ -32,21 +33,15 @@ struct ArticleView: View {
                             Text("Read the rest with \(AppConfig.name) PRO")
                                 .font(Theme.Typeface.headline)
                                 .foregroundStyle(Theme.ink)
+                                .multilineTextAlignment(.center)
                             PrimaryButton(title: "See plans") { model.presentPaywall() }
                         }
+                        .frame(maxWidth: .infinity)
                         .card()
                     }
                 }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.section)
             }
-            .scrollIndicators(.hidden)
-            .background(Theme.background)
-            .navigationTitle(article.title)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) { FavoriteButton(id: article.id) }
-            }
+            .scenePageBar(title: article.title, favoriteID: article.id)
         }
     }
 }

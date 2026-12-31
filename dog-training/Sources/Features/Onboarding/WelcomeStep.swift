@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The first screen: Biscuit, the promise, Get started, Restore and the legal links.
+/// The first words under Biscuit's greeting: the promise, Get started, Restore and the legal links.
 struct WelcomeStep: View {
     let title: String
     let subtitle: String
@@ -10,46 +10,35 @@ struct WelcomeStep: View {
     @State private var notice: Notice?
 
     var body: some View {
-        GeometryReader { proxy in
-            ScrollView {
-                content.frame(minHeight: proxy.size.height)
-            }
-            .scrollBounceBehavior(.basedOnSize)
-            .statusBarScrim()
-        }
-        .background { BoneBackdrop() }
-        .noticeAlert($notice)
-    }
-
-    private var content: some View {
-        VStack(spacing: Theme.Spacing.xl) {
-            Spacer(minLength: Theme.Spacing.section)
-            Mascot(pose: .welcome, size: Theme.Size.heroArt)
-                .modifier(BreathingEffect())
+        ScrollView {
             VStack(spacing: Theme.Spacing.xs) {
                 Text(title)
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
+                    .comesIn(0, wait: 0.5)
                 Text(subtitle)
                     .font(Theme.Typeface.body)
                     .foregroundStyle(Theme.muted)
+                    .comesIn(1, wait: 0.5)
             }
+            .fixedSize(horizontal: false, vertical: true)
             .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
             .padding(.horizontal, Theme.Spacing.gutter)
-            Spacer(minLength: Theme.Spacing.xl)
-            VStack(spacing: Theme.Spacing.xs) {
+            .padding(.vertical, Theme.Spacing.xl)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.hidden)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            SceneFootBar {
                 PrimaryButton(title: "Get started", showsChevron: true, action: onNext)
-                PrimaryButton(title: store.isRestoring ? "Restoring…" : "I have a subscription",
-                              fill: Theme.surface, ink: Theme.ink, action: restore)
-                    .overlay { Capsule().strokeBorder(Theme.outline).allowsHitTesting(false) }
+                LinkButton(title: store.isRestoring ? "Restoring…" : "I have a subscription", color: Theme.accent, action: restore)
                     .disabled(store.isWorking)
-                    .padding(.top, Theme.Spacing.xs)
                 LegalLinks()
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.xs)
         }
+        .noticeAlert($notice)
     }
 
     private func restore() {

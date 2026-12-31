@@ -10,7 +10,7 @@ struct GenderStep: View {
     @State private var selection: String?
 
     var body: some View {
-        StepScaffold(title: title) {
+        StepScaffold(title: title, isReady: selection != nil, onNext: onNext) {
             let layout = typeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(spacing: Theme.Spacing.sm))
                 : AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
@@ -18,8 +18,6 @@ struct GenderStep: View {
                 tile(id: "girl", title: "Girl", glyph: "\u{2640}\u{FE0E}", tint: Theme.accent)
                 tile(id: "boy", title: "Boy", glyph: "\u{2642}\u{FE0E}", tint: Theme.skyInk)
             }
-        } footer: {
-            PrimaryButton(title: "Continue", isEnabled: selection != nil, showsChevron: true, action: onNext)
         }
         .onAppear { selection = model.answer(DogProfile.Key.gender) }
         .sensoryFeedback(.selection, trigger: selection)

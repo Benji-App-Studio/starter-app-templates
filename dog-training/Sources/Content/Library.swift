@@ -27,6 +27,12 @@ enum Library {
         else { return [] }
         let appName = AppConfig.name.replacing("\\", with: "\\\\").replacing("\"", with: "\\\"")
         let text = raw.replacing("{app}", with: appName)
-        return (try? JSONDecoder().decode([T].self, from: Data(text.utf8))) ?? []
+        do {
+            return try JSONDecoder().decode([T].self, from: Data(text.utf8))
+        } catch {
+            // One wrong pose or a missing comma empties the whole list: say where while developing.
+            assertionFailure("\(name).json: \(error)")
+            return []
+        }
     }
 }

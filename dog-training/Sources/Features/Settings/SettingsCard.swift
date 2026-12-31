@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The white card each Settings row sits on, at least 72 pt tall.
+/// One row on a white card of its own, at least 72 pt tall.
 struct SettingsCard: ViewModifier {
     func body(content: Content) -> some View {
         content

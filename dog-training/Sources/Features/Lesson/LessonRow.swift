@@ -1,8 +1,7 @@
 import SwiftUI
 
 /// "1. Why dogs bark · 3 min · Reading", led by a disc that says where the lesson stands: a tick
-/// when done, play on the next one, a lock or a crown otherwise. The next lesson sits on a soft
-/// accent card; the others are plain rows on the sheet.
+/// when done, play on the next one, a lock or a crown otherwise.
 struct LessonRow: View {
     let number: Int
     let lesson: Lesson
@@ -15,6 +14,7 @@ struct LessonRow: View {
                 Image(systemName: symbol)
                     .font(.system(size: 17, weight: .bold))
                     .foregroundStyle(symbolInk)
+                    .contentTransition(.symbolEffect(.replace))
                     .frame(width: Theme.Size.lessonDisc, height: Theme.Size.lessonDisc)
                     .background(discFill, in: .circle)
                     .accessibilityHidden(true)
@@ -30,11 +30,10 @@ struct LessonRow: View {
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.sm)
             .frame(minHeight: Theme.Size.lessonRow)
-            .background(state == .next ? Theme.accentSoft : .clear, in: .rect(cornerRadius: Theme.Radius.row))
-            .contentShape(.rect(cornerRadius: Theme.Radius.row))
+            .contentShape(.rect)
+            .animation(Motion.value, value: state)
         }
         .buttonStyle(PressStyle())
         .accessibilityElement(children: .combine)

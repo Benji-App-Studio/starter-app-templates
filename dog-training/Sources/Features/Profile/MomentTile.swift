@@ -3,15 +3,18 @@ import SwiftUI
 /// One moment in the grid: the photo with its caption over the bottom edge.
 struct MomentTile: View {
     let moment: Moment
+    @State private var image: UIImage?
 
     var body: some View {
         Color.clear
             .aspectRatio(1, contentMode: .fit)
             .overlay {
-                if let image = UIImage(data: moment.photo) {
+                if let image {
                     Image(uiImage: image).resizable().scaledToFill()
                 }
             }
+            .background(Theme.well)
+            .task { image = await PhotoData.thumbnail(moment.photo, maxSide: 500) }
             .overlay(alignment: .bottomLeading) {
                 Text(moment.caption)
                     .font(Theme.Typeface.badge)

@@ -9,39 +9,41 @@ struct ClickerView: View {
     @State private var clicks = 0
     @State private var pressed = false
     @State private var showsTip = false
-    private let sound = ClickSound()
+    @State private var sound = ClickSound()
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.xl) {
+        VStack(spacing: Theme.Spacing.lg) {
             HStack {
                 ChromeButton(symbol: "chevron.down", label: "Close") { dismiss() }
-                Spacer()
-                Button { showsTip = true } label: {
-                    Image(systemName: "info.circle")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(Theme.muted)
-                        .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
-                }
-                .buttonStyle(PressStyle())
-                .accessibilityLabel("How to use the clicker")
+                Text("Clicker")
+                    .font(Theme.Typeface.headline)
+                    .foregroundStyle(Theme.ink)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityAddTraits(.isHeader)
+                ChromeButton(symbol: "info", label: "How to use the clicker") { showsTip = true }
             }
             .padding(.horizontal, Theme.Spacing.xs)
-            Text("Clicker")
-                .font(Theme.Typeface.title)
-                .foregroundStyle(Theme.ink)
-                .accessibilityAddTraits(.isHeader)
-            Spacer()
+            Spacer(minLength: 0)
+            Mascot(pose: .clicker, size: Theme.Size.courseHeroArt, moves: true)
+                .padding(.bottom, -Theme.Spacing.section)
             Button(action: click) {
                 ZStack {
-                    Circle().fill(Theme.mint)
-                    Circle().fill(Theme.caramel).padding(Theme.Spacing.xl)
-                        .scaleEffect(pressed && !reduceMotion ? Theme.Press.clickerScale : 1)
-                    Text("CLICK")
+                    Capsule().fill(Theme.mintEdge).offset(y: 8)
+                    Capsule().fill(Theme.mint)
+                    // The metal tongue of a clicker, bent in while it is pressed.
+                    Capsule()
+                        .fill(LinearGradient(colors: [Theme.caramelSoft, Theme.caramel], startPoint: pressed ? .bottom : .top, endPoint: pressed ? .top : .bottom))
+                        .padding(Theme.Spacing.xl)
+                        .offset(y: pressed && !reduceMotion ? 5 : 0)
+                        .shadow(color: .black.opacity(pressed ? 0.05 : 0.22), radius: pressed ? 1 : 5, y: pressed ? 1 : 5)
+                    Text("Click")
                         .font(Theme.Typeface.title.weight(.heavy))
                         .foregroundStyle(Theme.onCaramel)
+                        .offset(y: pressed && !reduceMotion ? 5 : 0)
                 }
-                .frame(width: Theme.Size.clicker, height: Theme.Size.clicker)
-                .contentShape(.circle)
+                .frame(maxWidth: Theme.Size.clickerWidth)
+                .frame(height: Theme.Size.clicker)
+                .contentShape(.capsule)
             }
             .buttonStyle(.plain)
             .dynamicTypeSize(...Theme.denseTypeLimit)
@@ -50,14 +52,19 @@ struct ClickerView: View {
             Text(clicks == 0 ? "Click, then treat." : "\(clicks) \(clicks == 1 ? "click" : "clicks"). Every click earns a treat.")
                 .font(Theme.Typeface.callout)
                 .foregroundStyle(Theme.muted)
-                .contentTransition(.numericText())
-            Spacer()
+                .contentTransition(.numericText(value: Double(clicks)))
+                .motion(Motion.quick, value: clicks)
+            Spacer(minLength: 0)
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.horizontal, Theme.Spacing.gutter - Theme.Spacing.xs)
         .background(Theme.background.ignoresSafeArea())
         .sensoryFeedback(.impact(weight: .heavy), trigger: clicks)
         .sheet(isPresented: $showsTip, onDismiss: { model.clickerTipSeen = true }) { ClickerTip() }
-        .onAppear { if !model.clickerTipSeen { showsTip = true } }
+        .task {
+            guard !model.clickerTipSeen else { return }
+            try? await Task.sleep(for: .seconds(0.7))
+            showsTip = true
+        }
     }
 
     private func click() {

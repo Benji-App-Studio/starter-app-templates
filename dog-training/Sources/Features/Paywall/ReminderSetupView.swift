@@ -9,19 +9,26 @@ struct ReminderSetupView: View {
     @State private var draft = TrainingReminder()
     @State private var isAsking = false
     @State private var confirmed = 0
+    @State private var notice: Notice?
 
     var body: some View {
-        StepScaffold(title: "Stay on track!", subtitle: "A short reminder on training days helps you and \(model.dog.name) keep going.", centered: true) {
-            VStack(spacing: Theme.Spacing.lg) {
-                Mascot(pose: .bell, size: Theme.Size.stepArt)
+        ReaderLayout(scene: .home, place: 0.7, pose: .bell, page: 0) {
+            EmptyView()
+        } prop: {
+            EmptyView()
+        } words: {
+            ReaderWords(title: "Stay on track!", text: "A short reminder on training days helps you and \(model.dog.name) keep going.", centered: true) {
                 ReminderEditor(reminder: $draft)
+                    .card()
             }
-        } footer: {
-            PrimaryButton(title: "Get reminders", isLoading: isAsking, isEnabled: !draft.weekdays.isEmpty, action: turnOn)
+        } foot: {
+            PrimaryButton(title: "Get reminders", isLoading: isAsking, action: turnOn)
             LinkButton(title: "Skip", action: onDone)
         }
         .onAppear { draft = model.reminder }
         .sensoryFeedback(.success, trigger: confirmed)
+        .noticeAlert($notice)
+        .onChange(of: notice) { _, now in if now == nil { onDone() } }
     }
 
     private func turnOn() {
@@ -31,10 +38,13 @@ struct ReminderSetupView: View {
             var reminder = draft
             reminder.isOn = permission == .granted
             model.reminder = reminder
-            await Reminders.applyTraining(reminder, dogName: model.dog.name)
             if reminder.isOn { confirmed += 1 }
             isAsking = false
-            onDone()
+            if reminder.isOn {
+                onDone()
+            } else {
+                notice = Notice(title: "Reminders are off", message: "Notifications are not allowed. You can turn them on later in Settings, on \(model.dog.name)'s profile.", pose: .bell)
+            }
         }
     }
 }

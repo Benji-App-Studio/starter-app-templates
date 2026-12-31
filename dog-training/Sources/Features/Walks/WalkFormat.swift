@@ -4,7 +4,7 @@ import Foundation
 enum WalkFormat {
     static func distance(_ meters: Double, kilometres: Bool) -> String {
         let value = kilometres ? meters / 1000 : meters / 1609.344
-        return "\(value.formatted(.number.precision(.fractionLength(value < 10 ? 2 : 1)))) \(kilometres ? "km" : "mi")"
+        return "\(value.formatted(.number.precision(.fractionLength(value < 1 && value > 0 ? 2 : 1)))) \(kilometres ? "km" : "mi")"
     }
 
     static func duration(_ seconds: Int) -> String {

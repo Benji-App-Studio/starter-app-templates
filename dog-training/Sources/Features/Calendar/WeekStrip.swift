@@ -1,16 +1,16 @@
 import SwiftUI
 
-/// Seven days with arrows to move a week: the weekday over the date in a circle, filled dark for
-/// the chosen day and ringed for today, with a dot under days that have events.
+/// Seven days with arrows (or a swipe) to move a week: the weekday over the date, a dark disc that slides to
+/// the chosen day, a ring on today, and a dot under days that have events.
 struct WeekStrip: View {
     @Binding var selection: Date
-    let marked: Set<Date>
+    let forward: Bool
+    let marked: (Date) -> Bool
 
-    private var days: [Date] {
-        let calendar = Calendar.current
-        let start = calendar.dateInterval(of: .weekOfYear, for: selection)?.start ?? selection
-        return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
-    }
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var disc
+
+    private var start: Date { Calendar.current.dateInterval(of: .weekOfYear, for: selection)?.start ?? selection }
 
     var body: some View {
         VStack(spacing: Theme.Spacing.xs) {
@@ -20,51 +20,73 @@ struct WeekStrip: View {
                 Text(selection.formatted(.dateTime.month(.wide).year()))
                     .font(Theme.Typeface.headline)
                     .foregroundStyle(Theme.ink)
+                    .contentTransition(.interpolate)
                 Spacer()
                 arrow("chevron.right", label: "Next week", by: 7)
             }
-            HStack(spacing: Theme.Spacing.xxs) {
-                ForEach(days, id: \.self) { day in
-                    let isOn = Calendar.current.isDate(day, inSameDayAs: selection)
-                    let isToday = Calendar.current.isDateInToday(day)
-                    Button { selection = Calendar.current.startOfDay(for: day) } label: {
-                        VStack(spacing: Theme.Spacing.xs) {
-                            Text(day.formatted(.dateTime.weekday(.narrow)))
-                                .font(Theme.Typeface.small)
-                                .foregroundStyle(Theme.muted)
-                            Text(day.formatted(.dateTime.day()))
-                                .font(Theme.Typeface.headline.monospacedDigit())
-                                .foregroundStyle(isOn ? Theme.background : Theme.ink)
-                                .frame(width: Theme.Size.dayDisc, height: Theme.Size.dayDisc)
-                                .background(isOn ? Theme.ink : .clear, in: .circle)
-                                .overlay {
-                                    if isToday && !isOn {
-                                        Circle().strokeBorder(Theme.outline, lineWidth: Theme.Stroke.selected)
-                                    }
-                                }
-                            Circle()
-                                .fill(Theme.accent)
-                                .frame(width: 5, height: 5)
-                                .opacity(marked.contains(Calendar.current.startOfDay(for: day)) ? 1 : 0)
-                        }
-                        .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
-                        .contentShape(.rect)
-                        .animation(Motion.quick, value: isOn)
-                    }
-                    .buttonStyle(PressStyle())
-                    .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
-                    .accessibilityValue(marked.contains(Calendar.current.startOfDay(for: day)) ? "Has events" : "")
-                    .accessibilityAddTraits(isOn ? .isSelected : [])
-                }
+            ZStack {
+                week
+                    .id(start)
+                    .transition(TimeSlide(forward: forward))
+            }
+            .contentShape(.rect)
+            .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded { value in
+                guard abs(value.translation.width) > abs(value.translation.height) * 1.5, abs(value.translation.width) > 40 else { return }
+                move(by: value.translation.width < 0 ? 7 : -7)
+            })
+        }
+        .padding(.horizontal, Theme.Spacing.xs)
+        .padding(.vertical, Theme.Spacing.xs)
+        .background(Theme.surface)
+        .clipShape(.rect(cornerRadius: Theme.Radius.card))
+        .dynamicTypeSize(...Theme.denseTypeLimit)
+        .sensoryFeedback(.selection, trigger: selection)
+    }
+
+    private var week: some View {
+        HStack(spacing: 0) {
+            ForEach(0..<7, id: \.self) { offset in
+                if let day = Calendar.current.date(byAdding: .day, value: offset, to: start) { cell(day) }
             }
         }
-        .dynamicTypeSize(...Theme.denseTypeLimit)
+    }
+
+    private func cell(_ day: Date) -> some View {
+        let isOn = Calendar.current.isDate(day, inSameDayAs: selection)
+        let hasEvents = marked(day)
+        return Button { selection = Calendar.current.startOfDay(for: day) } label: {
+            VStack(spacing: Theme.Spacing.xxs) {
+                Text(day.formatted(.dateTime.weekday(.narrow)))
+                    .font(Theme.Typeface.small)
+                    .foregroundStyle(Theme.muted)
+                Text(day.formatted(.dateTime.day()))
+                    .font(Theme.Typeface.headline.monospacedDigit())
+                    .foregroundStyle(isOn ? Theme.background : Theme.ink)
+                    .frame(width: Theme.Size.dayDisc, height: Theme.Size.dayDisc)
+                    .background {
+                        if isOn {
+                            Circle().fill(Theme.ink)
+                                .matchedGeometryEffect(id: reduceMotion ? "\(day)" : "disc", in: disc)
+                        } else if Calendar.current.isDateInToday(day) {
+                            Circle().strokeBorder(Theme.accent, lineWidth: Theme.Stroke.selected)
+                        }
+                    }
+                Circle()
+                    .fill(Theme.accent)
+                    .frame(width: 5, height: 5)
+                    .opacity(hasEvents ? 1 : 0)
+            }
+            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+            .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
+        .accessibilityValue(hasEvents ? "Has events" : "")
+        .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 
     private func arrow(_ symbol: String, label: String, by days: Int) -> some View {
-        Button {
-            selection = Calendar.current.date(byAdding: .day, value: days, to: selection) ?? selection
-        } label: {
+        Button { move(by: days) } label: {
             Image(systemName: symbol)
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Theme.ink)
@@ -73,5 +95,9 @@ struct WeekStrip: View {
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(label)
+    }
+
+    private func move(by days: Int) {
+        selection = Calendar.current.date(byAdding: .day, value: days, to: selection) ?? selection
     }
 }

@@ -1,8 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// A command's page: level, length and equipment, the dog's statistics on it, Start, and "My dog
-/// knows this command".
+/// A command's page: Biscuit doing it, level, length and equipment, the dog's own numbers on it, Start,
+/// and "My dog knows this command".
 struct CommandView: View {
     let commandID: String
 
@@ -12,26 +12,20 @@ struct CommandView: View {
     @Query(sort: \TrainingSession.date, order: .reverse) private var sessions: [TrainingSession]
     @State private var training = false
     @State private var changes = 0
-    @State private var knows = false
 
     private var command: Command? { Library.command(commandID) }
     private var isMastered: Bool { mastered.contains { $0.commandID == commandID } }
     private var mine: [TrainingSession] { sessions.filter { $0.commandID == commandID } }
-
     private var successRate: Int? {
         let attempts = mine.reduce(0) { $0 + $1.attempts }
         guard attempts > 0 else { return nil }
         return Int((Double(mine.reduce(0) { $0 + $1.successes }) / Double(attempts) * 100).rounded())
     }
 
-    private var secondsTrained: Int { mine.reduce(0) { $0 + $1.seconds } }
-
     var body: some View {
         if let command {
-            ScrollView {
+            SceneSheet(pose: command.pose) {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    ArtTile(pose: command.pose, fill: isMastered ? Theme.mintSoft : Theme.accentSoft, size: Theme.Size.heroArt)
-                        .frame(maxWidth: .infinity)
                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                         Text(command.title)
                             .font(Theme.Typeface.title)
@@ -41,70 +35,74 @@ struct CommandView: View {
                             .font(Theme.Typeface.body)
                             .foregroundStyle(Theme.muted)
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                     facts(command)
-                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                        Text("Command statistics")
+                    numbers
+                    Toggle(isOn: mastery) {
+                        Label("My dog knows this command", systemImage: isMastered ? "checkmark.seal.fill" : "checkmark.seal")
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.ink)
-                        StatRow {
-                            StatTile(value: successRate.map { "\($0)%" } ?? "–", label: "Success rate")
-                            StatTile(value: WalkFormat.duration(secondsTrained), label: "Time trained")
-                            StatTile(value: "\(mine.count)", label: mine.count == 1 ? "Session" : "Sessions")
-                        }
-                        Text("Most dogs need several short sessions. Stop while it's still fun.")
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.muted)
-                    }
-                    Toggle(isOn: $knows) {
-                        Label("My dog knows this command", systemImage: "checkmark.seal")
-                            .font(Theme.Typeface.headline)
-                            .foregroundStyle(Theme.ink)
+                            .contentTransition(.symbolEffect(.replace))
                     }
                     .tint(Theme.mint)
                     .card()
                 }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.section)
             }
-            .scrollIndicators(.hidden)
-            .background(Theme.background)
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                PrimaryButton(title: "Start training", symbol: model.entitled ? nil : "lock.fill") {
-                    if model.entitled { training = true } else { model.presentPaywall() }
+                SceneFootBar {
+                    PrimaryButton(title: "Start training", symbol: model.entitled ? nil : "lock.fill") {
+                        if model.entitled { training = true } else { model.presentPaywall() }
+                    }
+                    .accessibilityHint(model.entitled ? "" : "Included with a subscription")
                 }
-                .accessibilityHint(model.entitled ? "" : "Included with a subscription")
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.vertical, Theme.Spacing.xs)
-                .background(Theme.background)
-                .dynamicTypeSize(...Theme.denseTypeLimit)
             }
-            .navigationTitle(command.title)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) { FavoriteButton(id: command.id) }
-            }
-            .fullScreenCover(isPresented: $training) { TrainerView(command: command) }
+            .scenePageBar(title: command.title, favoriteID: command.id)
+            .fullScreenCover(isPresented: $training) { TrainerView(command: command, isMastered: isMastered) }
             .sensoryFeedback(.success, trigger: changes)
-            .onAppear { knows = isMastered }
-            .onChange(of: isMastered) { _, value in knows = value }
-            .onChange(of: knows) { _, value in if value != isMastered { setMastered(value) } }
         }
     }
 
+    /// Level, length and equipment in one card.
     private func facts(_ command: Command) -> some View {
-        StatRow {
-            StatTile(value: command.levelTitle, label: "Level")
-            StatTile(value: "\(command.minutes) min", label: "Length")
-            StatTile(value: command.equipment.joined(separator: ", "), label: "Equipment")
+        VStack(spacing: 0) {
+            ValueLine(title: "Level") {
+                LevelBars(level: command.level)
+                Text(command.levelTitle)
+            }
+            Divider().overlay(Theme.hairline)
+            ValueLine(title: "Length") { Text("\(command.minutes) min") }
+            Divider().overlay(Theme.hairline)
+            ValueLine(title: "You need") { Text(command.equipment.joined(separator: ", ")) }
+        }
+        .padding(.horizontal, Theme.Spacing.md)
+        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+    }
+
+    @ViewBuilder private var numbers: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            Text("\(model.dog.name)'s practice")
+                .font(Theme.Typeface.headline)
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+            if mine.isEmpty {
+                Text("No sessions yet. Most dogs need several short ones: stop while it's still fun.")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                StatRow {
+                    StatTile(value: successRate.map { "\($0)%" } ?? "–", label: "Went right")
+                    StatTile(value: WalkFormat.duration(mine.reduce(0) { $0 + $1.seconds }), label: "Trained")
+                    StatTile(value: "\(mine.count)", label: mine.count == 1 ? "Session" : "Sessions")
+                }
+            }
         }
     }
+
+    private var mastery: Binding<Bool> { Binding { isMastered } set: { setMastered($0) } }
 
     private func setMastered(_ on: Bool) {
-        if on {
-            context.insert(MasteredCommand(commandID: commandID))
-            changes += 1
-        } else {
-            for record in mastered where record.commandID == commandID { context.delete(record) }
-        }
+        withAnimation(Motion.quick) { context.setMastered(commandID, on) }
+        if on { changes += 1 }
     }
 }

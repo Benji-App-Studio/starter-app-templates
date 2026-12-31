@@ -13,11 +13,10 @@ enum PaywallConfig {
         Benefit(symbol: "leaf", text: "Every calming sound and wellbeing article"),
     ]
     static let plans: [PlanConfig] = [
-        PlanConfig(id: .oneWeek, packageID: "$rc_weekly", title: "1 week", days: 7, badge: "FREE TRIAL",
-                   mockPrice: 9.99, mockTrialDays: 3),
+        PlanConfig(id: .oneWeek, packageID: "$rc_weekly", title: "1 week", days: 7, mockPrice: 9.99, mockTrialDays: 3),
         PlanConfig(id: .threeMonths, packageID: "$rc_three_month", title: "3 months", days: 91, mockPrice: 29.99),
         PlanConfig(id: .sixMonths, packageID: "$rc_six_month", title: "6 months", days: 182, mockPrice: 39.99),
-        PlanConfig(id: .twelveMonths, packageID: "$rc_annual", title: "1 year", days: 365, badge: "BEST VALUE",
+        PlanConfig(id: .twelveMonths, packageID: "$rc_annual", title: "1 year", days: 365, badge: "Best value",
                    mockPrice: 59.99),
     ]
     static let defaultPlan: PlanID = .oneWeek

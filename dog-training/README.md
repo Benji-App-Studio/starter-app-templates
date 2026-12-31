@@ -3,11 +3,11 @@
 A native SwiftUI dog training app. A short quiz about your dog builds a daily training plan, written
 lessons walk you through each skill, a built-in clicker and a command trainer run the sessions, and a
 walk log, care calendar and calming sounds cover the rest of the day. Biscuit, a cream puppy in a mint
-bandana, appears on every screen. Everything is stored on the phone with SwiftData and works offline;
+bandana, lives in painted scenes and really does what each page is about. Everything is stored on the phone with SwiftData and works offline;
 there is no account and no backend. iOS 26, Swift 6, light and dark.
 
 It opens with an onboarding quiz and a soft paywall with a free trial, then four tabs and a dog
-profile. The art was made for this template (Biscuit in 33 poses).
+profile. The art was made for this template (Biscuit in 36 poses, each with a moving clip, and four painted scenes).
 
 ## Why this niche
 
@@ -23,28 +23,30 @@ Connect.
 
 - **Onboarding** (14 pages in three sections, each with its own colour on a three-part progress
   bar): welcome; *Dog's personality*: girl or boy, age, breed (searchable list), name, adopted from a
-  shelter; "in good company" page; *Command skills*: two pages of command chips; "learn a little every
-  day" chart; *Training goals*: behaviours to work on (multi-select), minutes a day (which sets plan
-  steps a day); "plan almost ready" page; a loader that pauses once to ask the dog's role in your
+  shelter; "in good company" page; *Command skills*: two pages of command chips; a page about short
+  sessions; *Training goals*: behaviours to work on (multi-select), minutes a day (which sets the goal
+  for a day); "plan almost ready" page; a loader that pauses once to ask the dog's role in your
   life. Answers are saved as you go and fill the dog's profile, the plan and the copy (`{name}`).
-- **Paywall** (soft): before/after art, "Choose your plan" with four plans in a two-by-two grid
-  (per-day price, FREE TRIAL and BEST VALUE tags), then a trial reminder setup page. The X opens the
+- **Paywall** (soft): "Choose your plan" with four plans in a two-by-two grid (per-day price, "Free
+  trial" and "Best value" tags; the trial is offered only to people the store gives one), a thank-you,
+  then a page to set up training reminders. The X opens the
   app on the free plan; locked lessons open the same plans as a sheet. Restore, Terms and Privacy.
-- **My plan**: the dog's level card and daily goal, today's steps as a winding path of nodes (done,
-  current, locked), a tip, and the clicker.
+- **My plan**: the dog's level card and daily goal, the steps as a sand trail (done,
+  current, locked) that Biscuit trots along when a step is done, a tip, and the clicker.
 - **Explore**: courses by kind (Basics, Troubleshooting, Programs, Games), a command catalog with
   filters and favourites, and a card for a walk in progress. A course opens its lessons; a lesson is a
   paged reader (text, checklist, rating, celebration with confetti); the dog parent commitment
   (five pledges answered "I do") issues the training passport. A command opens
-  its steps and a trainer with a session clock, rep counter and summary saved as a training session.
+  its steps and a trainer with a session clock, a tally of tries that fills his bowl with treats, and a summary
+  saved as a training session.
 - **Clicker**: a full-screen clicker with its own bundled click sound (AVFoundation) and tips.
 - **Wellbeing**: Hygiene and Relaxation articles, and Sounds (calming noise generated on device,
   a mini player above the tab bar, a sleep timer). The care calendar opens from here: events with
   repeats and reminders (vet, grooming, meds) and health check-ins.
 - **Walks**: start a walk (CoreLocation route on a MapKit map, live clock and distance), stop to
-  save, or add one by hand; totals by today, week, month or all; edit or delete a walk.
-- **Dog profile** (avatar on every tab): photo, info and stats, a training passport with one stamp
-  per course, Moments (photos from your library with captions), edit the dog's details, and Settings.
+  save, or add one by hand; a walk that iOS cut off is kept; totals by today, week, month or all; edit or delete a walk.
+- **Dog profile** (avatar on every tab): photo, info and stats, a training passport, a book whose
+  pages turn, with one stamp per course, Moments (photos from your library with captions), edit the dog's details, and Settings.
 - **Settings**: training reminder (days and time, real local notifications), distance unit, theme
   (System / Light / Dark), subscription (status, restore, manage), Terms, Privacy, Contact, Version,
   delete all data, and in debug builds Load sample data and Reset app.
@@ -68,7 +70,9 @@ full-screen covers; the in-app paywall is a sheet.
 - **Type**: SF Pro Rounded, bold for titles and numbers.
 - **Palette**: one coral-rust accent for actions and progress, mint (Biscuit's bandana) for done and
   calm states, caramel for rewards and Pro. Dark keeps the roles on warm brown.
-- **Motion**: smooth curves with no overshoot, 0.15 to 0.35 s, a crossfade under Reduce Motion.
+- **Motion**: Biscuit's own world moves things. He trots from page to page while the scene passes by, and
+  pulls his bandana over the screen when the whole app changes. Smooth curves with no overshoot, a short
+  crossfade under Reduce Motion.
 
 ## Set up in five minutes
 
@@ -101,7 +105,7 @@ full-screen covers; the in-app paywall is a sheet.
 > 2. Rewrite the onboarding copy in `Sources/Config/OnboardingConfig.swift` for <who the app is for>. Keep the step ids and the keys in `DogProfile.Key`.
 > 3. Edit or add lessons in `Sources/Resources/Content/*.json`. Keep existing ids; new lessons need a `MascotPose` that exists in the asset catalog.
 > 4. Rewrite the headline and benefits in `Sources/Config/PaywallConfig.swift`. Keep the plan ids and package ids.
-> 5. Replace Biscuit only with original art: one `biscuit-<pose>` image set per `MascotPose` case.
+> 5. Replace Biscuit only with original art, all of him together: the `biscuit-<pose>` image sets, his clips in `Resources/Motion` (each starts and ends on its still) and the `scene-` pictures. `MascotPose.assetName` says which still a pose uses.
 > 6. Keep the no-overshoot motion. Finish with `scripts/check.sh` passing with zero warnings. No TODOs, placeholder text or unused code.
 
 ## Ship it
@@ -111,8 +115,8 @@ full-screen covers; the in-app paywall is a sheet.
 3. Product › Archive, then Distribute App to upload the build.
 4. Fill in the listing (screenshots: load the sample data in a debug build; privacy policy URL; the
    terms-of-use link, same as `TERMS_URL`). The app asks for location (walks, when in use, with
-   background updates during a walk) and photo library access (dog photo and Moments); the purpose
-   strings are in `project.yml`. Test the paywall with a Sandbox tester and submit.
+   background updates during a walk; the purpose string is in `project.yml`) and for notifications.
+   Photos come through the system picker, which needs no permission. Test the paywall with a Sandbox tester and submit.
 
 ## Folder map
 
@@ -122,9 +126,8 @@ Config/                         App.xcconfig (the one setup file), Secrets.examp
 Sources/
   GoodpupApp.swift              entry, model container, environment
   RootView.swift                onboarding → paywall → app
-  MainView.swift                the four tabs, profile cover, paywall sheet
   Config/                       onboarding steps and options, paywall and plans, commitment, care
-                                event kinds, health check items, notification copy
+                                event kinds, health check items
   Content/                      Library (reads the JSON), Course, Lesson, LessonPage, Command, Article
   State/                        AppModel (stage, answers, tab, theme, reminders), DogProfile, AppTab
   Purchases/                    PurchaseService, mock, RevenueCat, PurchaseStore
@@ -133,8 +136,10 @@ Sources/
                                 CareEvent, HealthCheck, Moment, ChecklistTick
   Features/
     Onboarding/                 OnboardingView and one view per step kind, loader, role sheet
-    Paywall/                    plans grid, plan tile, reminder setup, before/after art
-    Plan/                       My plan: level card, path of nodes, goal sheet, plan maths
+    Paywall/                    plans grid, plan tile, thank-you, reminder setup
+    Main/                       the four tabs, tab bar, profile cover, reminder upkeep
+    Stage/                      the painted scenes, Biscuit's walk through them, the bandana
+    Plan/                       My plan: level card, trail, goal sheet, plan maths
     Explore/                    courses, command catalog and filters, live walk card
     Lesson/                     course page, lesson reader and its page kinds
     Command/                    command page, trainer, session clock, summary
@@ -142,12 +147,14 @@ Sources/
     Wellbeing/                  hygiene and relaxation articles
     Sounds/                     generated calming sounds, player, mini player, sleep timer
     Calendar/                   care events, health check-ins, week strip, editors
-    Walks/                      tracker, live panel, stats, walk list, detail, editor
-    Profile/                    profile, passport, moments, edit dog
+    Walks/                      tracker, live card, stats, walk list, detail, editor
+    Profile/                    profile, moments, edit dog
+    Passport/                   the book, its pages and stamps
     Settings/                   settings, delete data, sample data
     Notifications/              permission, reminders, presenter
     Shared/                     routes, headers, avatar, tiles, progress, empty states
-  Resources/                    Assets (icon, 33 Biscuit poses), Content JSON, clicker.wav, Info.plist
+  Resources/                    Assets (icon, 36 Biscuit poses, scenes, props), Motion (his clips),
+                                Content JSON, clicker.wav, Info.plist
 scripts/check.sh                type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh              fills in Config/App.xcconfig from the command line
 ```
@@ -162,6 +169,7 @@ xcodegen generate                # after editing project.yml or adding files
 - `scripts/check.sh` passes with zero warnings; a full `xcodebuild` for a generic iOS Simulator
   destination succeeds. RevenueCat files are compiled by Xcode, not by the script.
 - Distances are stored in metres and walk times in seconds; units convert on display.
-- A walk keeps fixes better than 50 m accuracy and ignores steps under 3 m, so standing still adds no
-  distance.
-- Art made for this template: Biscuit in 33 poses, as cutouts.
+- A walk keeps fixes better than 50 m accuracy and ignores steps under 3 m or half the accuracy, so
+  standing still adds almost no distance. The walk is saved to a file at its
+  second point and every fifth one; if iOS closes the app, the walk up to there goes to the list.
+- Art made for this template: Biscuit in 36 poses as cutouts, 38 see-through clips, four scenes, the props.

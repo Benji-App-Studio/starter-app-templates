@@ -24,6 +24,7 @@ struct RailHeader: View {
         Text(title)
             .font(Theme.Typeface.title2)
             .foregroundStyle(Theme.ink)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .accessibilityAddTraits(.isHeader)
     }
 

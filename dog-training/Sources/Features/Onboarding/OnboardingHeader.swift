@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The back arrow, the section label ("Dog's personality 2/5") and a progress bar with one part per
+/// Over the scene: the back arrow, and on a light strip the section's name with a progress bar of one part per
 /// section, each in its section's colour.
 struct OnboardingHeader: View {
     let section: OnboardingSection
@@ -8,30 +8,30 @@ struct OnboardingHeader: View {
     let onBack: () -> Void
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
+        HStack(spacing: Theme.Spacing.xs) {
             ChromeButton(symbol: "chevron.left", label: "Back", action: onBack)
-
-            VStack(spacing: Theme.Spacing.xs) {
-                Text("\(section.title) \(position.index)/\(position.count)")
+            HStack(spacing: Theme.Spacing.sm) {
+                Text(section.title)
                     .font(Theme.Typeface.caption.weight(.semibold))
-                    .foregroundStyle(section.color)
-                    .contentTransition(.numericText())
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .fixedSize()
+                    .contentTransition(.interpolate)
                 HStack(spacing: Theme.Spacing.xxs) {
-                    ForEach(OnboardingSection.allCases, id: \.self) { part in
-                        bar(for: part)
-                    }
+                    ForEach(OnboardingSection.allCases, id: \.self) { bar(for: $0) }
                 }
                 .frame(height: Theme.Size.progressBar)
             }
+            .padding(.horizontal, Theme.Spacing.md)
+            .frame(height: Theme.Size.chrome)
+            .background(Theme.surface.opacity(0.92), in: .capsule)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(section.title)
             .accessibilityValue("Question \(position.index) of \(position.count)")
-            .motion(Motion.value, value: position.index)
-
-            Color.clear.frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
         }
-        .padding(.horizontal, Theme.Spacing.xs)
-        .dynamicTypeSize(...Theme.denseTypeLimit)
+        .padding(.leading, Theme.Spacing.xs)
+        .padding(.trailing, Theme.Spacing.gutter)
+        .dynamicTypeSize(...Theme.illustrationTypeLimit)
     }
 
     private func bar(for part: OnboardingSection) -> some View {

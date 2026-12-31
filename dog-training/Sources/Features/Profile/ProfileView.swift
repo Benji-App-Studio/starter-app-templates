@@ -12,48 +12,61 @@ struct ProfileView: View {
     @State private var photo: PhotosPickerItem?
     @State private var editing = false
     @State private var picksPhoto = false
+    @State private var notice: Notice?
 
     var body: some View {
+        @Bindable var model = model
         NavigationStack {
             ScrollView {
                 VStack(spacing: Theme.Spacing.lg) {
                     header
                     PillSegments(options: ProfileSegment.allCases, selection: $segment) { $0.title }
-                    Group {
+                    ZStack(alignment: .top) {
                         switch segment {
-                        case .info: ProfileInfo(onEdit: { editing = true })
-                        case .moments: MomentsGrid()
+                        case .info:
+                            ProfileInfo(onEdit: { editing = true })
+                                .transition(.asymmetric(insertion: AnyTransition(TimeSlide(forward: false)), removal: AnyTransition(TimeSlide(forward: true))))
+                        case .moments:
+                            MomentsGrid()
+                                .transition(.asymmetric(insertion: AnyTransition(TimeSlide(forward: true)), removal: AnyTransition(TimeSlide(forward: false))))
                         }
                     }
-                    .transition(.opacity)
+                    .animation(Motion.reduced(Motion.tab, reduceMotion: reduceMotion), value: segment)
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.bottom, Theme.Spacing.section)
-                .animation(Motion.animation(Motion.quick, reduceMotion: reduceMotion), value: segment)
             }
             .scrollIndicators(.hidden)
+            .ignoresSafeArea(edges: .top)
+            .clearBarOverScene()
             .background(Theme.background)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Close", systemImage: "xmark") { dismiss() }
+                        .tint(Theme.ink)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink {
                         SettingsView()
                     } label: {
-                        Image(systemName: "gearshape")
+                        Image(systemName: "gearshape").foregroundStyle(Theme.ink)
                     }
                     .accessibilityLabel("Settings")
                 }
+            }
+            .navigationDestination(isPresented: $model.showsPassport) {
+                PassportView(issued: model.passportIssued ?? .now)
             }
             .appDestinations()
         }
         .tint(Theme.accent)
         .sheet(isPresented: $editing) { EditDogView() }
+        .paywallSheet(isOnTop: true)
+        .noticeAlert($notice)
         .onChange(of: photo) { _, item in
             guard let item else { return }
             Task {
-                if let data = await PhotoData.load(item, maxSide: 600) { model.setAvatar(data) }
+                if let data = await PhotoData.load(item, maxSide: 600) { model.setAvatar(data) } else { notice = PhotoData.failed }
                 photo = nil
             }
         }
@@ -61,6 +74,11 @@ struct ProfileView: View {
 
     private var header: some View {
         VStack(spacing: Theme.Spacing.xs) {
+            ScenePanorama(scenes: [.park], place: 0.72)
+                .frame(height: Theme.Size.scene)
+                .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: Theme.Radius.sheet, bottomTrailingRadius: Theme.Radius.sheet))
+                .padding(.horizontal, -Theme.Spacing.gutter)
+                .padding(.bottom, -Theme.Size.bigAvatar / 2 - Theme.Spacing.xs)
             Button { picksPhoto = true } label: {
                 DogAvatar(size: Theme.Size.bigAvatar)
                     .overlay(alignment: .bottomTrailing) {
@@ -84,6 +102,5 @@ struct ProfileView: View {
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, Theme.Spacing.xs)
     }
 }

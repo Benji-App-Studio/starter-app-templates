@@ -26,6 +26,7 @@ struct MomentComposer: View {
                     }
                     TextField("Caption", text: $caption)
                         .font(Theme.Typeface.body)
+                        .submitLabel(.done)
                         .padding(Theme.Spacing.md)
                         .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
                     FlowLayout(spacing: Theme.Spacing.xs) {
@@ -36,6 +37,7 @@ struct MomentComposer: View {
                 }
                 .padding(Theme.Spacing.gutter)
             }
+            .scrollDismissesKeyboard(.interactively)
             .background(Theme.background)
             .navigationTitle("New moment")
             .navigationBarTitleDisplayMode(.inline)
@@ -44,6 +46,7 @@ struct MomentComposer: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         context.insert(Moment(caption: trimmed, photo: photo))
+                        try? context.save()
                         saved += 1
                         dismiss()
                     }

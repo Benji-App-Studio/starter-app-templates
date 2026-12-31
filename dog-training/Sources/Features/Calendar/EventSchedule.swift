@@ -11,11 +11,16 @@ enum EventSchedule {
         case .none: return target == start
         case .daily: return true
         case .weekly: return calendar.component(.weekday, from: start) == calendar.component(.weekday, from: target)
-        case .monthly: return calendar.component(.day, from: start) == calendar.component(.day, from: target)
-        case .yearly:
-            return calendar.component(.day, from: start) == calendar.component(.day, from: target)
-                && calendar.component(.month, from: start) == calendar.component(.month, from: target)
+        case .monthly: return falls(start, on: target)
+        case .yearly: return calendar.component(.month, from: start) == calendar.component(.month, from: target) && falls(start, on: target)
         }
+    }
+
+    /// The same day of the month; the 29th to the 31st come on the last day of a shorter month.
+    private static func falls(_ start: Date, on target: Date) -> Bool {
+        let calendar = Calendar.current
+        let last = calendar.range(of: .day, in: .month, for: target)?.count ?? 31
+        return calendar.component(.day, from: target) == min(calendar.component(.day, from: start), last)
     }
 
     /// The event's time on `day`.

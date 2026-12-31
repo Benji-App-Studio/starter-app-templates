@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The floating bar above the tab bar while a sound is on: its name, play or pause, and stop.
+/// The floating bar over the tab bar while a sound is on: its name, play or pause, and stop.
 struct MiniPlayer: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(SoundPlayer.self) private var player
@@ -36,8 +36,9 @@ struct MiniPlayer: View {
                 .accessibilityLabel("Stop")
             }
             .foregroundStyle(Theme.ink)
-            .padding(.horizontal, Theme.Spacing.md)
-            .padding(.vertical, Theme.Spacing.xxs)
+            .padding(.leading, Theme.Spacing.lg)
+            .padding(.trailing, Theme.Spacing.xs)
+            .frame(height: Theme.Size.miniPlayer)
             .glassEffect(.regular, in: .capsule)
             .dynamicTypeSize(...Theme.denseTypeLimit)
         }

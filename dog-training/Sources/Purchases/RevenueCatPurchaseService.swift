@@ -31,6 +31,8 @@ final class RevenueCatPurchaseService: PurchaseService {
     func plans() async throws -> [Plan] {
         let offerings = try await Purchases.shared.offerings()
         let packages = offerings.current?.availablePackages ?? []
+        // Someone who had the trial before pays at once, so they are not promised one.
+        let eligibility = await Purchases.shared.checkTrialOrIntroDiscountEligibility(packages: packages)
         return PaywallConfig.plans.compactMap { config in
             guard let package = packages.first(where: { $0.identifier == config.packageID }) else { return nil }
             let product = package.storeProduct
@@ -42,20 +44,24 @@ final class RevenueCatPurchaseService: PurchaseService {
                 days: config.days,
                 badge: config.badge,
                 currencyCode: product.currencyCode ?? "USD",
-                trialDays: Self.trialDays(product.introductoryDiscount)
+                trialDays: eligibility[package]?.status.isEligible == true ? Self.trialDays(product.introductoryDiscount) : 0
             )
         }
     }
 
-    func purchase(_ planID: PlanID) async throws -> Bool {
+    func purchase(_ planID: PlanID) async throws -> PurchaseOutcome {
         let config = PaywallConfig.plans.first { $0.id == planID }
         let offerings = try await Purchases.shared.offerings()
         guard let package = offerings.current?.availablePackages.first(where: { $0.identifier == config?.packageID }) else {
             throw PurchaseError.missingPackage
         }
-        let result = try await Purchases.shared.purchase(package: package)
-        if result.userCancelled { return false }
-        return Self.isEntitled(result.customerInfo)
+        do {
+            let result = try await Purchases.shared.purchase(package: package)
+            if result.userCancelled { return .cancelled }
+            return Self.isEntitled(result.customerInfo) ? .purchased : .notActive
+        } catch ErrorCode.paymentPendingError {
+            return .pending
+        }
     }
 
     func restore() async throws -> Bool {

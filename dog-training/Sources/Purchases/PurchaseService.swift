@@ -7,10 +7,18 @@ protocol PurchaseService: AnyObject {
     func configure(onChange: @escaping (Bool) -> Void)
     func isEntitled() async throws -> Bool
     func plans() async throws -> [Plan]
-    /// True when the purchase went through, false when the person cancelled.
-    func purchase(_ planID: PlanID) async throws -> Bool
+    func purchase(_ planID: PlanID) async throws -> PurchaseOutcome
     /// The entitlement after restoring.
     func restore() async throws -> Bool
+}
+
+/// How a purchase ended when the store reported no error.
+enum PurchaseOutcome {
+    case purchased, cancelled
+    /// Someone else has to approve it first (Ask to Buy).
+    case pending
+    /// Paid, but the entitlement did not open: the product is not attached to it in RevenueCat.
+    case notActive
 }
 
 enum PurchaseServiceFactory {

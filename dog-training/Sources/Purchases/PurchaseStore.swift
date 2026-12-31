@@ -10,7 +10,7 @@ final class PurchaseStore {
     private(set) var isRestoring = false
     /// Either a purchase or a restore is running; both buttons wait.
     var isWorking: Bool { isPurchasing || isRestoring }
-    /// True while plans are being fetched; the paywall shows placeholder rows instead of jumping.
+    /// True while plans are being fetched; the paywall shows grey tiles instead of jumping.
     private(set) var isLoadingPlans = false
     /// True when the store could not be reached; the paywall offers a retry.
     private(set) var plansFailed = false
@@ -49,17 +49,24 @@ final class PurchaseStore {
         }
     }
 
-    /// Returns an error message to show, or nil when it worked or the person cancelled.
-    func purchase(_ planID: PlanID) async -> String? {
+    /// Returns what to tell the person, or nil when it worked or they cancelled.
+    func purchase(_ planID: PlanID) async -> Notice? {
         isPurchasing = true
         defer { isPurchasing = false }
         do {
-            if try await service.purchase(planID) {
+            switch try await service.purchase(planID) {
+            case .purchased:
                 model?.entitled = true
+                return nil
+            case .cancelled:
+                return nil
+            case .pending:
+                return Notice(title: "Waiting for approval", message: "Your plan opens as soon as the purchase is approved.")
+            case .notActive:
+                return Notice(title: "Payment received", message: "Your plan is not open yet. Try Restore in a moment, or write to \(AppConfig.supportEmail).")
             }
-            return nil
         } catch {
-            return "The purchase did not go through. \(error.localizedDescription)"
+            return Notice(title: "Purchase failed", message: "The purchase did not go through. \(error.localizedDescription)")
         }
     }
 

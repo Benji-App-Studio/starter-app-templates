@@ -30,9 +30,9 @@ struct EventRow: View {
                     .accessibilityLabel("Notification on")
             }
         }
-        .padding(Theme.Spacing.sm)
-        .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.row))
-        .contentShape(.rect(cornerRadius: Theme.Radius.row))
+        .padding(.vertical, Theme.Spacing.sm)
+        .frame(minHeight: Theme.Size.settingsRow)
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
     }
 }

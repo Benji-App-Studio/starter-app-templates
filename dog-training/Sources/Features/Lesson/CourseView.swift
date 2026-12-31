@@ -1,9 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// A course: Biscuit full bleed on the course colour, then a white sheet with what it covers, who
-/// wrote it, and the lessons in order.
-/// Lessons open one after another ("the previous lesson is waiting"); paid courses open the plans.
+/// A course: Biscuit in his scene, then a sheet with what it covers, the lessons in order and who wrote
+/// it. Lessons open one after another; paid courses open the plans.
 struct CourseView: View {
     let courseID: String
 
@@ -18,22 +17,41 @@ struct CourseView: View {
 
     var body: some View {
         if let course {
-            ScrollView {
-                VStack(spacing: -Theme.Radius.card) {
-                    hero(course)
-                    sheet(course)
+            SceneSheet(pose: course.pose) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        Text(course.kind.title)
+                            .font(Theme.Typeface.callout.weight(.semibold))
+                            .foregroundStyle(Theme.accent)
+                        Text(course.title)
+                            .font(Theme.Typeface.title)
+                            .foregroundStyle(Theme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(course.summary)
+                            .font(Theme.Typeface.body)
+                            .foregroundStyle(Theme.muted)
+                        Label("\(CourseProgress(course: course, done: doneCount(in: course)).title) · \(course.minutes) min", systemImage: "clock")
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.muted)
+                            .padding(.top, Theme.Spacing.xxs)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                    VStack(spacing: 0) {
+                        ForEach(Array(course.lessons.enumerated()), id: \.element.id) { index, lesson in
+                            if index > 0 {
+                                Divider().overlay(Theme.hairline).padding(.leading, Theme.Size.lessonDisc + Theme.Spacing.md)
+                            }
+                            LessonRow(number: index + 1, lesson: lesson, state: state(of: index, in: course)) {
+                                open(index, in: course)
+                            }
+                        }
+                    }
+                    .padding(.horizontal, Theme.Spacing.md)
+                    .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+                    AuthorCard()
                 }
             }
-            .scrollIndicators(.hidden)
-            .background(Theme.surface)
-            .navigationTitle(course.title)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
-            // The hero carries the course, so the bar shows no title over it.
-            .toolbar(removing: .title)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) { FavoriteButton(id: course.id) }
-            }
+            .scenePageBar(title: course.title, favoriteID: course.id)
             .fullScreenCover(item: $reading) { lesson in
                 LessonReader(course: course, lesson: lesson)
             }
@@ -42,61 +60,12 @@ struct CourseView: View {
         }
     }
 
-    /// Biscuit on the course colour, full bleed, running up under the status bar.
-    private func hero(_ course: Course) -> some View {
-        Mascot(pose: course.pose, size: Theme.Size.courseHeroArt)
-            .frame(maxWidth: .infinity)
-            .frame(height: Theme.Size.courseHero)
-            .padding(.bottom, Theme.Radius.card)
-            .background(alignment: .bottom) {
-                course.kind.fill.padding(.top, -Theme.Size.courseHero)
-            }
-    }
-
-    /// The white sheet with rounded top corners that overlaps the hero.
-    private func sheet(_ course: Course) -> some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Text(course.kind.title.uppercased())
-                    .font(Theme.Typeface.badge)
-                    .foregroundStyle(Theme.accent)
-                Text(course.title)
-                    .font(Theme.Typeface.title)
-                    .foregroundStyle(Theme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                Text(course.summary)
-                    .font(Theme.Typeface.body)
-                    .foregroundStyle(Theme.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-                Label("\(course.lessons.count == 1 ? "1 lesson" : "\(course.lessons.count) lessons") · \(course.minutes) min", systemImage: "clock")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.muted)
-                    .padding(.top, Theme.Spacing.xxs)
-            }
-            AuthorCard()
-            Rectangle()
-                .fill(Theme.hairline)
-                .frame(height: Theme.Stroke.hairline)
-            VStack(spacing: Theme.Spacing.xs) {
-                ForEach(Array(course.lessons.enumerated()), id: \.element.id) { index, lesson in
-                    LessonRow(number: index + 1, lesson: lesson, state: state(of: index, in: course)) {
-                        open(index, in: course)
-                    }
-                }
-            }
-        }
-        .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.top, Theme.Spacing.xl)
-        .padding(.bottom, Theme.Spacing.section)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.surface, in: UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.card,
-                                                              topTrailingRadius: Theme.Radius.card))
+    private func doneCount(in course: Course) -> Int {
+        course.lessons.filter { done.contains($0.id) }.count
     }
 
     private func state(of index: Int, in course: Course) -> LessonRowState {
-        let lesson = course.lessons[index]
-        if done.contains(lesson.id) { return .done }
+        if done.contains(course.lessons[index].id) { return .done }
         if !course.isFree && !model.entitled { return .pro }
         let previousDone = index == 0 || done.contains(course.lessons[index - 1].id)
         return previousDone ? .next : .locked

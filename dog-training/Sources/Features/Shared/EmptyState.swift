@@ -10,7 +10,7 @@ struct EmptyState: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {
-            Mascot(pose: pose, size: Theme.Size.smallArt)
+            Mascot(pose: pose, size: Theme.Size.smallArt, moves: true)
             Text(title)
                 .font(Theme.Typeface.headline)
                 .foregroundStyle(Theme.ink)

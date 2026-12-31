@@ -8,6 +8,7 @@ struct Plan: Identifiable, Hashable {
     let displayPrice: String
     let price: Decimal
     let days: Int
+    /// "Best value" or nil; a plan with a trial says "Free trial" instead.
     let badge: String?
     let currencyCode: String
     /// Free days before the first charge, 0 when there is no trial.
@@ -20,13 +21,20 @@ struct Plan: Identifiable, Hashable {
 
     var hasTrial: Bool { trialDays > 0 }
 
-    /// "Then $9.99 / week" under a trial; the total otherwise.
-    var billingLine: String {
-        switch days {
-        case 7: hasTrial ? "\(trialDays) days free, then \(displayPrice) / week" : "\(displayPrice) / week"
-        case 365: "\(displayPrice) billed every year"
-        default: "\(displayPrice) billed every \(days / 30) months"
+    /// "$9.99 every week", "$29.99 every 3 months".
+    var priceAndPeriod: String {
+        let period = switch days {
+        case ..<14: "week"
+        case ..<45: "month"
+        case 360...: "year"
+        default: "\(Int((Double(days) / 30.4).rounded())) months"
         }
+        return "\(displayPrice) every \(period)"
+    }
+
+    /// What will be charged, and when.
+    var billingLine: String {
+        hasTrial ? "\(trialDays) days free, then \(priceAndPeriod)" : priceAndPeriod
     }
 
     static func placeholder(for config: PlanConfig) -> Plan {

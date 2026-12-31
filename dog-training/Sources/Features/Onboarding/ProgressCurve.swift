@@ -26,7 +26,8 @@ struct ProgressCurve: View {
                     Circle().fill(Theme.mint)
                         .frame(width: Theme.Spacing.md, height: Theme.Spacing.md)
                         .position(x: size.width - Theme.Spacing.xs, y: Theme.Spacing.xs)
-                        .opacity(drawn)
+                        .scaleEffect(drawn >= 1 ? 1 : 0)
+                        .animation(reduceMotion ? nil : Motion.quick.delay(1.95), value: drawn)
                 }
             }
             .frame(height: Theme.Size.chart)
@@ -41,7 +42,7 @@ struct ProgressCurve: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Progress chart: \(commands(known)) now, \(commands(total)) in \(AppConfig.name)")
         .onAppear {
-            if reduceMotion { drawn = 1 } else { withAnimation(.smooth(duration: 1.2)) { drawn = 1 } }
+            if reduceMotion { drawn = 1 } else { withAnimation(Motion.draw.delay(0.55)) { drawn = 1 } }
         }
     }
 

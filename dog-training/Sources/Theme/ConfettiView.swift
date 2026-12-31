@@ -4,13 +4,14 @@ import SwiftUI
 struct ConfettiView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var start = Date.now
+    @State private var isOver = false
 
     private static let colors: [Color] = [Theme.accent, Theme.mint, Theme.caramel, Theme.skyInk]
     private static let count = 60
     private static let duration: Double = 2.6
 
     var body: some View {
-        if !reduceMotion {
+        if !reduceMotion, !isOver {
             TimelineView(.animation) { context in
                 Canvas { canvas, size in
                     let elapsed = context.date.timeIntervalSince(start)
@@ -31,7 +32,11 @@ struct ConfettiView: View {
             }
             .allowsHitTesting(false)
             .accessibilityHidden(true)
-            .onAppear { start = .now }
+            .task {
+                start = .now
+                try? await Task.sleep(for: .seconds(Self.duration))
+                isOver = true
+            }
         }
     }
 }

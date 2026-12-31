@@ -1,14 +1,18 @@
 import SwiftData
 import SwiftUI
 
-/// The care calendar: a week strip, then the chosen day on a white panel with its events or its
-/// health check, and a floating Add event pill.
+/// The care calendar: a week strip, then the chosen day with its events or its health check, and a
+/// floating Add event pill. Days slide past each other in the direction of time.
 struct CalendarView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(sort: \CareEvent.date) private var events: [CareEvent]
     @State private var tab: CalendarTab = .events
     @State private var day = Calendar.current.startOfDay(for: .now)
+    /// The way the next day or half comes from.
+    @State private var forward = true
     @State private var addingKind: CareEventKind?
     @State private var picksTemplate = false
     @State private var editing: CareEvent?
@@ -24,22 +28,25 @@ struct CalendarView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
-                    VStack(spacing: Theme.Spacing.md) {
-                        PillSegments(options: CalendarTab.allCases, selection: $tab) { $0.title }
-                        WeekStrip(selection: $day, marked: markedDays)
+                    PillSegments(options: CalendarTab.allCases, selection: chosenTab) { $0.title }
+                    WeekStrip(selection: chosenDay, forward: forward, marked: marked)
+                    ZStack(alignment: .top) {
+                        page
+                            .id(Page(tab: tab, day: day))
+                            .transition(TimeSlide(forward: forward))
                     }
-                    .padding(.horizontal, Theme.Spacing.gutter)
-                    panel
                 }
-                .animation(Motion.quick, value: tab)
-                .animation(Motion.quick, value: day)
+                .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.xs)
+                .padding(.bottom, Theme.Spacing.section)
             }
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.interactively)
-            .boneBackground(.top)
+            .background(Theme.background)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if tab == .events {
                     FloatingAddButton(title: "Add event") { picksTemplate = true }
+                        .transition(Drawer())
                 }
             }
             .navigationTitle("Calendar")
@@ -57,60 +64,67 @@ struct CalendarView: View {
             .sheet(item: $editing) { event in EventEditor(event: event) }
         }
         .sensoryFeedback(.selection, trigger: day)
-        .task(id: editing == nil && addingKind == nil) {
+        // Also after the system's question and after a visit to the iPhone's Settings.
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
             notificationsOff = await Reminders.currentPermission() == .needsSettings
         }
     }
 
-    /// Days in the strip's week with at least one event.
-    private var markedDays: Set<Date> {
-        let calendar = Calendar.current
-        let start = calendar.dateInterval(of: .weekOfYear, for: day)?.start ?? day
-        return Set((0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
-            .filter { date in events.contains { EventSchedule.occurs($0, on: date) } })
+    private struct Page: Hashable {
+        let tab: CalendarTab
+        let day: Date
     }
 
-    @ViewBuilder private var eventList: some View {
-        if dayEvents.isEmpty {
-            EmptyState(pose: .vet, title: "No events", message: "Add vet visits, grooming, medicine and more. You can get a reminder before each one.")
-        } else {
-            if notificationsOff && dayEvents.contains(where: { $0.notifyMinutes != nil }) {
-                NotificationsOffNote {
-                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                }
-            }
-            VStack(spacing: Theme.Spacing.sm) {
-                ForEach(dayEvents) { event in
-                    Button { editing = event } label: { EventRow(event: event, day: day) }
-                        .buttonStyle(PressStyle())
-                        .transition(.opacity)
-                }
-            }
-            .motion(Motion.quick, value: dayEvents.count)
-        }
+    /// Set through `show`, which knows the way the page comes from.
+    private var chosenTab: Binding<CalendarTab> { Binding { tab } set: { show($0) } }
+    private var chosenDay: Binding<Date> { Binding { day } set: { show($0) } }
+
+    private func show(_ next: CalendarTab) {
+        forward = next == .health
+        withAnimation(Motion.reduced(Motion.tab, reduceMotion: reduceMotion)) { tab = next }
     }
 
-    /// The chosen day on a white panel with rounded top corners, running to the bottom of the page.
-    private var panel: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+    private func show(_ next: Date) {
+        guard next != day else { return }
+        forward = next > day
+        withAnimation(Motion.reduced(Motion.tab, reduceMotion: reduceMotion)) { day = next }
+    }
+
+    private func marked(_ date: Date) -> Bool {
+        events.contains { EventSchedule.occurs($0, on: date) }
+    }
+
+    private var page: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             Text(day.formatted(.dateTime.weekday(.wide).day().month(.wide)))
                 .font(Theme.Typeface.title2)
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
             switch tab {
             case .events: eventList
-            case .health: HealthCheckEditor(day: day).id(day)
+            case .health: HealthCheckEditor(day: day)
             }
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.top, Theme.Spacing.xl)
-        .padding(.bottom, Theme.Spacing.section)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(alignment: .top) {
-            // Runs on past the content, so the panel always reaches the bottom of the screen.
-            UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.card, topTrailingRadius: Theme.Radius.card)
-                .fill(Theme.surface)
-                .padding(.bottom, -Theme.Size.courseHero * 4)
+    }
+
+    @ViewBuilder private var eventList: some View {
+        if dayEvents.isEmpty {
+            EmptyState(pose: .vet, title: "No events", message: "Add vet visits, grooming, medicine and more. You can get a reminder before each one.")
+                .card()
+        } else {
+            RowCard(inset: Theme.Size.iconWell + Theme.Spacing.sm) {
+                ForEach(dayEvents) { event in
+                    Button { editing = event } label: { EventRow(event: event, day: day) }
+                        .buttonStyle(PressStyle())
+                }
+            }
+            if notificationsOff && dayEvents.contains(where: { $0.notifyMinutes != nil }) {
+                NotificationsOffNote {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+            }
         }
     }
 }

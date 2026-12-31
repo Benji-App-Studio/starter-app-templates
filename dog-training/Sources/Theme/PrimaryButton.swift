@@ -21,10 +21,12 @@ struct PrimaryButton: View {
                     if let symbol {
                         Image(systemName: symbol)
                             .font(.subheadline.weight(.semibold))
+                            .contentTransition(.symbolEffect(.replace))
                             .accessibilityHidden(true)
                     }
                     Text(title)
                         .font(Theme.Typeface.headline)
+                        .contentTransition(.interpolate)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                 }
@@ -33,7 +35,7 @@ struct PrimaryButton: View {
                     ProgressView().tint(ink)
                 }
             }
-            .padding(.horizontal, Theme.Spacing.section + Theme.Spacing.xs)
+            .padding(.horizontal, showsChevron ? Theme.Spacing.section + Theme.Spacing.xs : Theme.Spacing.md)
             .frame(maxWidth: .infinity)
             .overlay(alignment: .trailing) {
                 if showsChevron && !isLoading {

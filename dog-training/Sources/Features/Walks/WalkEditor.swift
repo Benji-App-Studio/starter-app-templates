@@ -24,19 +24,19 @@ struct WalkEditor: View {
         VStack(spacing: 0) {
             EditorHeader(title: walk == nil ? "Add a walk" : "Edit walk", onClose: { dismiss() })
             ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     TextField("Walk name", text: $name)
-                        .font(Theme.Typeface.title)
+                        .font(Theme.Typeface.title3)
                         .foregroundStyle(Theme.ink)
                         .submitLabel(.done)
-                        .padding(.bottom, Theme.Spacing.md)
-                    Rectangle()
-                        .fill(Theme.hairline)
-                        .frame(height: Theme.Stroke.hairline)
-                    ValueRow(title: WalkField.start.title,
-                             value: startedAt.formatted(.dateTime.weekday(.abbreviated).hour().minute())) { picking = .start }
-                    ValueRow(title: WalkField.duration.title, value: "\(minutes) min") { picking = .duration }
-                    ValueRow(title: WalkField.distance.title, value: distanceText(tenths)) { picking = .distance }
+                        .frame(minHeight: Theme.Size.tapTarget)
+                        .card()
+                    RowCard {
+                        ValueRow(title: WalkField.start.title,
+                                 value: startedAt.formatted(.dateTime.weekday(.abbreviated).hour().minute())) { picking = .start }
+                        ValueRow(title: WalkField.duration.title, value: "\(minutes) min") { picking = .duration }
+                        ValueRow(title: WalkField.distance.title, value: distanceText(tenths)) { picking = .distance }
+                    }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.top, Theme.Spacing.lg)
@@ -84,13 +84,13 @@ struct WalkEditor: View {
                 .labelsHidden()
         case .duration:
             Picker("Duration", selection: $minutes) {
-                ForEach(Array(stride(from: 5, through: 300, by: 5)), id: \.self) { Text("\($0) min").tag($0) }
+                ForEach(1...max(300, minutes), id: \.self) { Text("\($0) min").tag($0) }
             }
             .pickerStyle(.wheel)
             .labelsHidden()
         case .distance:
             Picker("Distance", selection: $tenths) {
-                ForEach(0...300, id: \.self) { Text(distanceText($0)).tag($0) }
+                ForEach(0...max(300, tenths), id: \.self) { Text(distanceText($0)).tag($0) }
             }
             .pickerStyle(.wheel)
             .labelsHidden()
@@ -105,7 +105,7 @@ struct WalkEditor: View {
         guard let walk else { return }
         name = walk.name
         startedAt = walk.startedAt
-        minutes = max(5, (walk.seconds / 60 + 2) / 5 * 5)
+        minutes = max(1, walk.seconds / 60)
         tenths = Int((walk.meters / unitMeters * 10).rounded())
     }
 
@@ -114,8 +114,9 @@ struct WalkEditor: View {
         if let walk {
             walk.name = trimmed
             walk.startedAt = startedAt
-            walk.seconds = minutes * 60
-            walk.meters = meters
+            // The wheels show whole minutes and tenths: a live walk keeps its exact numbers unless they moved.
+            if minutes != max(1, walk.seconds / 60) { walk.seconds = minutes * 60 }
+            if tenths != Int((walk.meters / unitMeters * 10).rounded()) { walk.meters = meters }
         } else {
             context.insert(Walk(name: trimmed, startedAt: startedAt, seconds: minutes * 60, meters: meters))
         }

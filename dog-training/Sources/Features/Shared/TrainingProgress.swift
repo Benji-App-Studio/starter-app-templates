@@ -24,9 +24,4 @@ struct TrainingProgress {
     func isStarted(_ course: Course) -> Bool {
         lessonsDone(in: course) > 0
     }
-
-    /// The first lesson not yet done, in order.
-    func nextLesson(in course: Course) -> Lesson? {
-        course.lessons.first { !lessons.contains($0.id) }
-    }
 }

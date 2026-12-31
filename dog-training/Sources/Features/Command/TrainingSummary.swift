@@ -1,45 +1,52 @@
 import SwiftUI
 
-/// After a session: the time, the tries and, when most tries went right, an offer to mark the
-/// command as mastered.
+/// After a session: the time, the tries and, when the command is not on the list yet, an offer to mark it
+/// as mastered.
 struct TrainingSummary: View {
     let command: Command
     let seconds: Int
     let successes: Int
     let attempts: Int
+    let isMastered: Bool
     @Binding var markMastered: Bool
-    let onDone: () -> Void
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.xl) {
-                Mascot(pose: .celebrate, size: Theme.Size.stepArt)
+            VStack(spacing: Theme.Spacing.lg) {
                 // Fewer than half the tries right is still practice, but not a "nice session".
                 Text(attempts > 0 && successes * 2 < attempts ? "Good try!" : "Nice session!")
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
+                    .comesIn(0)
                 StatRow {
                     StatTile(value: Duration.seconds(seconds).formatted(.time(pattern: .minuteSecond)), label: "Trained")
-                    StatTile(value: "\(successes)/\(attempts)", label: "Right tries")
+                    StatTile(value: "\(successes)/\(attempts)", label: "Tries right")
                     StatTile(value: attempts > 0 ? "\(Int((Double(successes) / Double(attempts) * 100).rounded()))%" : "–", label: "Success")
                 }
-                Toggle(isOn: $markMastered) {
-                    Label("Mark \(command.title) as mastered", systemImage: "checkmark.seal")
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(Theme.ink)
+                .comesIn(1)
+                if isMastered {
+                    Label("\(command.title) is on the mastered list", systemImage: "checkmark.seal.fill")
+                        .font(Theme.Typeface.callout.weight(.medium))
+                        .foregroundStyle(Theme.mint)
+                        .comesIn(2)
+                } else {
+                    Toggle(isOn: $markMastered) {
+                        Label("Mark \(command.title) as mastered", systemImage: "checkmark.seal")
+                            .font(Theme.Typeface.headline)
+                            .foregroundStyle(Theme.ink)
+                    }
+                    .tint(Theme.mint)
+                    .card()
+                    .comesIn(2)
                 }
-                .tint(Theme.mint)
-                .card()
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.lg)
+            .padding(.top, Theme.Spacing.xl)
+            .padding(.bottom, Theme.Spacing.md)
         }
-        .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: "Done", action: onDone)
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.xs)
-                .dynamicTypeSize(...Theme.denseTypeLimit)
-        }
+        .scrollIndicators(.hidden)
+        .scrollBounceBehavior(.basedOnSize)
     }
 }

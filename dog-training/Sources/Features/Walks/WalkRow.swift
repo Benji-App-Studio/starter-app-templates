@@ -29,9 +29,9 @@ struct WalkRow: View {
                     .foregroundStyle(Theme.muted)
             }
         }
-        .padding(Theme.Spacing.sm)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.row))
-        .contentShape(.rect(cornerRadius: Theme.Radius.row))
+        .padding(.vertical, Theme.Spacing.sm)
+        .frame(minHeight: Theme.Size.settingsRow)
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
     }
 }

@@ -6,7 +6,6 @@ struct ChoiceStep: View {
     let id: String
     let title: String
     let subtitle: String?
-    var pose: MascotPose?
     let options: [OnboardingOption]
     let allowsMany: Bool
     let onNext: () -> Void
@@ -16,22 +15,14 @@ struct ChoiceStep: View {
     @State private var changes = 0
 
     var body: some View {
-        StepScaffold(title: title, subtitle: subtitle) {
+        StepScaffold(title: title, subtitle: subtitle, isReady: !selection.isEmpty, link: allowsMany ? "None of the above" : nil,
+                     onLink: chooseNone, onNext: onNext) {
             VStack(spacing: Theme.Spacing.sm) {
-                if let pose {
-                    Mascot(pose: pose, size: Theme.Size.stepArt)
-                        .frame(maxWidth: .infinity)
-                }
                 ForEach(options) { option in
                     OptionRow(option: option, isSelected: selection.contains(option.id), isSquare: allowsMany) {
                         toggle(option)
                     }
                 }
-            }
-        } footer: {
-            PrimaryButton(title: "Continue", isEnabled: !selection.isEmpty, showsChevron: true, action: onNext)
-            if allowsMany {
-                LinkButton(title: "None of the above", action: chooseNone)
             }
         }
         .onAppear { selection = model.choices(id).subtracting(["none"]) }

@@ -11,7 +11,7 @@ enum OnboardingStepKind: Hashable, Sendable {
     case multi([OnboardingOption])
     case breed
     case name
-    /// A full-colour page that closes a section.
+    /// A page between questions: Biscuit large, with a few words.
     case interstitial(OnboardingInterstitial)
     case loader
 }

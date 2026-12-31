@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// "Creating a program": four thin bars fill one after another, each counting its own percentage up
-/// and showing a tick when done, with Biscuit in a card below. After the second line it pauses to
+/// "Creating a plan": four thin bars fill one after another, each counting its own percentage up
+/// and showing a tick when done, while Biscuit is busy above. After the second line it pauses to
 /// ask the dog's role, then finishes and ends onboarding. With Reduce Motion
 /// each line steps straight to full.
 struct LoaderStep: View {
@@ -21,15 +21,10 @@ struct LoaderStep: View {
     private static let steps = 25
 
     var body: some View {
-        GeometryReader { proxy in
-            ScrollView {
-                content.frame(minHeight: proxy.size.height)
-            }
+        ScrollView { content }
             .scrollBounceBehavior(.basedOnSize)
-            .statusBarScrim()
             .scrollIndicators(.hidden)
-        }
-        .sensoryFeedback(.success, trigger: finished)
+            .sensoryFeedback(.success, trigger: finished)
         .centeredCard(isPresented: $asksRole) {
             RoleSheet { role in
                 model.setAnswer(role, for: DogProfile.Key.role)
@@ -52,29 +47,22 @@ struct LoaderStep: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-                .padding(.top, Theme.Spacing.xl)
+                .comesIn(0)
             VStack(spacing: Theme.Spacing.lg) {
                 ForEach(OnboardingConfig.loaderLines.indices, id: \.self) { index in
                     LoaderLine(title: OnboardingText.fill(OnboardingConfig.loaderLines[index], dog: dog),
                                progress: progress[index], isDone: done.contains(index))
+                        .comesIn(index + 1)
                 }
             }
-            Spacer(minLength: Theme.Spacing.md)
-            VStack(spacing: Theme.Spacing.sm) {
-                Mascot(pose: .phone, size: Theme.Size.stepArt)
-                Text("Biscuit is putting \(dog.name)'s lessons in order")
-                    .font(Theme.Typeface.callout)
-                    .foregroundStyle(Theme.muted)
-                    .multilineTextAlignment(.center)
-            }
-            .card(padding: Theme.Spacing.lg)
-            .frame(maxWidth: .infinity)
-            Spacer(minLength: Theme.Spacing.md)
         }
+        .padding(.vertical, Theme.Spacing.xl)
         .padding(.horizontal, Theme.Spacing.gutter)
     }
 
     private func run() async {
+        // Biscuit gets home first.
+        try? await Task.sleep(for: Motion.beforeKeyboard)
         for index in progress.indices {
             if reduceMotion {
                 progress[index] = 1

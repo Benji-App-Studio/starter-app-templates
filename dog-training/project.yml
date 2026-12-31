@@ -43,7 +43,6 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         NSLocationWhenInUseUsageDescription: "$(APP_DISPLAY_NAME) uses your location during a live walk to draw the route and measure the distance. It stays on this iPhone."
-        NSPhotoLibraryUsageDescription: "$(APP_DISPLAY_NAME) uses the photos you pick for your dog's profile and moments. They stay on this iPhone."
         UIBackgroundModes:
           - location
           - audio

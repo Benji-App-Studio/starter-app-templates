@@ -7,6 +7,8 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
+    @Environment(WalkTracker.self) private var tracker
+    @Environment(SoundPlayer.self) private var sounds
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
@@ -27,15 +29,13 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                 SettingsSection(title: "Reminders") {
                     Toggle(isOn: $reminderOn) {
-                        Label("Training reminder", systemImage: "bell")
-                            .font(Theme.Typeface.headline)
-                            .foregroundStyle(Theme.ink)
+                        SettingsRow(title: "Training reminder", symbol: "bell", showsChevron: false)
                     }
                     .tint(Theme.accent)
-                    .settingsCard()
                     if reminderOn {
                         ReminderEditor(reminder: $model.reminder)
-                            .transition(.opacity)
+                            .padding(.vertical, Theme.Spacing.md)
+                            .transition(Unfold())
                     }
                 } footer: {
                     if permission == .needsSettings {
@@ -93,7 +93,7 @@ struct SettingsView: View {
                     Button { requestReview() } label: {
                         SettingsRow(title: "Rate the app", symbol: "star")
                     }
-                    Button { if let url = AppConfig.contactURL { openURL(url) } } label: {
+                    Button(action: contact) {
                         SettingsRow(title: "Contact us", symbol: "envelope")
                     }
                     SettingsRow(title: "Version", symbol: "info.circle",
@@ -109,7 +109,7 @@ struct SettingsView: View {
                     .confirmationDialog("Delete all data?", isPresented: $confirmsDeleteData, titleVisibility: .visible) {
                         Button("Delete", role: .destructive, action: deleteData)
                     } message: {
-                        Text("Deletes lesson progress, training sessions, walks, events, health checks and moments, and turns reminders off. This cannot be undone.")
+                        Text("Deletes \(model.dog.name)'s profile and photo, lessons, training sessions, walks, events, health checks and moments, and stops all reminders. The app starts again from the beginning; your subscription stays. This cannot be undone.")
                     }
                 }
 
@@ -136,10 +136,10 @@ struct SettingsView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.md)
             .padding(.bottom, Theme.Spacing.section)
-            .animation(Motion.quick, value: reminderOn)
+            .motion(Motion.unfold, value: reminderOn)
         }
         .scrollIndicators(.hidden)
-        .boneBackground(.top)
+        .background(Theme.background)
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
         .manageSubscriptionsSheet(isPresented: $showsManage)
@@ -153,8 +153,13 @@ struct SettingsView: View {
             if phase == .active { Task { permission = await Reminders.currentPermission() } }
         }
         .onChange(of: reminderOn) { _, on in applyReminder(on) }
-        .onChange(of: model.reminder) { _, reminder in
-            Task { await Reminders.applyTraining(reminder, dogName: model.dog.name) }
+    }
+
+    /// Opens a new mail; without a mail app the address is shown instead.
+    private func contact() {
+        guard let url = AppConfig.contactURL else { return }
+        openURL(url) { opened in
+            if !opened { notice = Notice(title: "Write to us", message: AppConfig.supportEmail, pose: .phone) }
         }
     }
 
@@ -180,16 +185,17 @@ struct SettingsView: View {
     }
 
     private func deleteData() {
+        _ = tracker.stop()
+        sounds.stop()
         DataReset.deleteAll(in: context)
-        model.favorites = []
-        model.passportIssued = nil
-        model.reminder.isOn = false
-        reminderOn = false
         Reminders.cancelAll()
         resets += 1
+        model.reset(keepsSubscription: true)
     }
 
     private func resetApp() {
+        _ = tracker.stop()
+        sounds.stop()
         store.resetMock()
         Reminders.cancelAll()
         model.reset()

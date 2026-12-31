@@ -35,7 +35,7 @@ struct HelpfulPicker: View {
                             .background(Theme.surface, in: .circle)
                             .overlay {
                                 Circle().strokeBorder(isPicked ? Theme.accent : Theme.hairline,
-                                                      lineWidth: isPicked ? Theme.Stroke.selected + 1 : Theme.Stroke.hairline)
+                                                      lineWidth: isPicked ? Theme.Stroke.selected : Theme.Stroke.hairline)
                             }
                             .contentShape(.circle)
                     }

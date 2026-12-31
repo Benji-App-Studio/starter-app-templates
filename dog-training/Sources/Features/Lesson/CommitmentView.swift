@@ -1,153 +1,121 @@
 import SwiftUI
 
-/// "Dog parent commitment": an intro, then five pledge cards answered "I do" (the last with a
-/// heart), then confetti and the training passport, issued today. A single bar with an "n/5"
-/// count tracks the pledges.
+/// "Dog parent commitment": five short promises. Each "I do" presses a paw print into the row, and after
+/// the fifth the training passport is issued.
 struct CommitmentView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var started = false
-    @State private var index = 0
-    @State private var finished = false
+    /// 0 is the intro, 1 to 5 the promises, 6 the end.
+    @State private var page = 0
     @State private var pledges = 0
+    @State private var isPressing = false
+    @State private var gate = TurnGate()
 
     private let cards = CommitmentConfig.pledges
 
-    private var answered: Int { finished ? cards.count : index }
+    private var isOver: Bool { page > cards.count }
+    private var pledge: LessonPage? { page > 0 && !isOver ? cards[page - 1] : nil }
+    private var pose: MascotPose { isOver ? .trophy : pledge?.pose ?? .reading }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: Theme.Spacing.sm) {
+        ReaderLayout(scene: .home, place: 0.18 + 0.1 * Double(page), pose: pose, page: page, isBig: isOver) {
+            HStack {
                 ChromeButton(symbol: "chevron.down", label: "Close") { dismiss() }
-                if started {
-                    ProgressBar(value: Double(answered) / Double(cards.count))
-                        .accessibilityLabel("Pledges")
-                    Text("\(answered)/\(cards.count)")
-                        .font(Theme.Typeface.headline.monospacedDigit())
-                        .foregroundStyle(Theme.muted)
-                        .contentTransition(.numericText(value: Double(answered)))
-                        .accessibilityHidden(true)
-                } else {
-                    Spacer()
-                }
+                Spacer()
             }
-            .padding(.leading, Theme.Spacing.xs)
-            .padding(.trailing, Theme.Spacing.gutter)
-            .dynamicTypeSize(...Theme.denseTypeLimit)
-            ZStack {
-                if finished {
-                    CelebrationPage(pose: .trophy, title: "Welcome to the pack!",
-                                    message: "\(model.dog.name)'s training passport is issued. Every course you finish adds a stamp.",
-                                    button: "See the passport", showsConfetti: true) {
-                        model.showsProfile = true
-                        dismiss()
-                    }
-                    .transition(.opacity)
-                } else if started {
-                    card(cards[index], isLast: index == cards.count - 1)
-                        .id(index)
-                        .transition(Motion.pageTransition(forward: true, reduceMotion: reduceMotion))
-                } else {
-                    intro
-                        .transition(Motion.pageTransition(forward: true, reduceMotion: reduceMotion))
-                }
+        } prop: {
+            if isOver { ConfettiView() }
+        } words: {
+            if isOver {
+                ReaderWords(title: "Welcome to the pack!",
+                            text: "\(model.dog.name)'s training passport is issued. Every course you finish adds a stamp.", centered: true) { EmptyView() }
+            } else if let pledge {
+                ReaderWords(kicker: "I promise to", title: pledge.title, text: pledge.text) { EmptyView() }
+            } else {
+                ReaderWords(title: "Dog parent commitment",
+                            text: "Five short promises to \(model.dog.name). Say \"I do\" to each, and the training passport is yours.") { EmptyView() }
             }
-            .frame(maxHeight: .infinity)
-            .clipped()
+        } foot: {
+            if page > 0 {
+                PawRow(count: cards.count, pressed: pledges)
+                    .padding(.bottom, Theme.Spacing.sm)
+                    .transition(.identity)
+            }
+            PrimaryButton(title: isOver ? "See the passport" : page == 0 ? "Start" : "I do", symbol: page == cards.count ? "heart.fill" : nil,
+                          action: next)
+                .disabled(isPressing)
         }
-        .background(Theme.background.ignoresSafeArea())
-        .animation(Motion.screen, value: index)
-        .animation(Motion.screen, value: started)
-        .animation(Motion.screen, value: finished)
         .sensoryFeedback(.impact(weight: .medium), trigger: pledges)
-        .sensoryFeedback(.success, trigger: finished)
+        .sensoryFeedback(.success, trigger: isOver)
     }
 
-    private var intro: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            ScrollView {
-                VStack(spacing: Theme.Spacing.lg) {
-                    Mascot(pose: .reading, size: Theme.Size.courseHeroArt)
-                    Text("Dog parent commitment")
-                        .font(Theme.Typeface.display)
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    Text("Five short promises to \(model.dog.name). Say \"I do\" to each, and the training passport is yours.")
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.muted)
-                }
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity)
-                .padding(.top, Theme.Spacing.section)
+    private func next() {
+        guard gate.opens() else { return }
+        if isOver {
+            dismiss()
+            // The profile opens once this cover is gone: two covers cannot change places at once.
+            Task {
+                try? await Task.sleep(for: .seconds(0.55))
+                model.showsPassport = true
+                model.showsProfile = true
             }
-            .scrollIndicators(.hidden)
-            .scrollBounceBehavior(.basedOnSize)
-            PrimaryButton(title: "Start", showsChevron: true) { started = true }
-                .dynamicTypeSize(...Theme.denseTypeLimit)
+            return
         }
-        .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.bottom, Theme.Spacing.xs)
+        guard page > 0 else {
+            turn()
+            return
+        }
+        isPressing = true
+        pledges = page
+        Task {
+            // The paw print is seen before the page moves on.
+            try? await Task.sleep(for: .seconds(0.55))
+            if page == cards.count, model.passportIssued == nil { model.passportIssued = .now }
+            turn()
+            isPressing = false
+        }
     }
 
-    private func card(_ pledge: LessonPage, isLast: Bool) -> some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                    if let pose = pledge.pose {
-                        Mascot(pose: pose, size: Theme.Size.stepArt)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: Theme.Size.pledgeArt)
-                            .background(Theme.well, in: .rect(cornerRadius: Theme.Radius.row))
-                    }
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                        Text("I promise to")
-                            .font(Theme.Typeface.callout)
-                            .foregroundStyle(Theme.muted)
-                        Text(pledge.title)
-                            .font(Theme.Typeface.title2)
-                            .foregroundStyle(Theme.ink)
-                            .accessibilityAddTraits(.isHeader)
-                        Text(pledge.text)
-                            .font(Theme.Typeface.body)
-                            .foregroundStyle(Theme.ink.opacity(0.85))
-                            .lineSpacing(3)
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(.top, Theme.Spacing.md)
-            }
-            .scrollIndicators(.hidden)
-            .scrollBounceBehavior(.basedOnSize)
-            Group {
-                if isLast {
-                    Button(action: takePledge) {
-                        Label("I do", systemImage: "heart.fill")
-                            .font(Theme.Typeface.headline)
-                            .foregroundStyle(Theme.onAccent)
-                            .frame(maxWidth: .infinity, minHeight: Theme.Size.primaryButton)
-                            .background(Theme.accent, in: .capsule)
-                            .contentShape(.capsule)
-                    }
-                    .buttonStyle(PrimaryPressStyle())
-                } else {
-                    PrimaryButton(title: "I do", fill: Theme.surface, ink: Theme.ink, action: takePledge)
-                }
-            }
-            .dynamicTypeSize(...Theme.denseTypeLimit)
-        }
-        .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.bottom, Theme.Spacing.xs)
+    private func turn() {
+        withAnimation(Motion.reduced(Motion.stage, reduceMotion: reduceMotion)) { page += 1 }
     }
+}
 
-    private func takePledge() {
-        pledges += 1
-        if index < cards.count - 1 {
-            index += 1
-        } else {
-            if model.passportIssued == nil { model.passportIssued = .now }
-            finished = true
+/// Five places for a paw print. A new one comes down on its place and leaves its colour there.
+private struct PawRow: View {
+    let count: Int
+    let pressed: Int
+
+    var body: some View {
+        HStack(spacing: Theme.Spacing.md) {
+            ForEach(1...count, id: \.self) { place in
+                PawPlace(isPressed: place <= pressed)
+                    .rotationEffect(.degrees(place.isMultiple(of: 2) ? 9 : -9))
+            }
         }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement()
+        .accessibilityLabel("Promises")
+        .accessibilityValue("\(pressed) of \(count)")
+    }
+}
+
+private struct PawPlace: View {
+    let isPressed: Bool
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ZStack {
+            Image(systemName: "pawprint.fill").foregroundStyle(Theme.track)
+            if isPressed {
+                Image(systemName: "pawprint.fill")
+                    .foregroundStyle(Theme.accent)
+                    .transition(reduceMotion ? AnyTransition.opacity : AnyTransition(Stamped()))
+            }
+        }
+        .font(.title2)
+        .animation(Motion.stamp, value: isPressed)
     }
 }

@@ -5,9 +5,9 @@ struct PlanConfig: Sendable {
     /// RevenueCat package identifier inside the current offering.
     let packageID: String
     let title: String
-    /// Length of one billing period in days (7, 90, 180, 365).
+    /// Length of one billing period in days (7, 91, 182, 365).
     let days: Int
-    /// "FREE TRIAL", "BEST VALUE" or nil.
+    /// "Best value" or nil. The "Free trial" badge comes from the store's offer.
     var badge: String?
     /// Price used by the mock purchase when no RevenueCat key is set.
     let mockPrice: Decimal

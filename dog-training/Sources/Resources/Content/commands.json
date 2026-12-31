@@ -9,12 +9,12 @@
    "Treats",
    "Clicker"
   ],
-  "pose": "welcome",
+  "pose": "name",
   "steps": [
    {
     "title": "Say it once",
     "text": "In a quiet room, say your dog's name once in a happy voice.",
-    "pose": "welcome"
+    "pose": "name"
    },
    {
     "title": "Mark the look",
@@ -40,12 +40,12 @@
    "Treats",
    "Clicker"
   ],
-  "pose": "walk",
+  "pose": "stand",
   "steps": [
    {
     "title": "Lure up",
     "text": "With your dog sitting, hold a treat at nose height and move it slowly forward until they stand.",
-    "pose": "walk"
+    "pose": "stand"
    },
    {
     "title": "Click the stand",
@@ -55,7 +55,7 @@
    {
     "title": "Add the cue",
     "text": "Say \"Stand\" just before the lure. Fade the lure to a hand signal over a few sessions.",
-    "pose": "walk",
+    "pose": "stand",
     "tip": "Great for vet visits and grooming."
    }
   ],
@@ -316,7 +316,7 @@
    "Treats",
    "Toy"
   ],
-  "pose": "fetch",
+  "pose": "dropIt",
   "steps": [
    {
     "title": "Offer a toy",
@@ -326,7 +326,7 @@
    {
     "title": "Hold it",
     "text": "Wait a second before the click, then two.",
-    "pose": "fetch"
+    "pose": "dropIt"
    },
    {
     "title": "Pair with Drop it",
@@ -438,7 +438,7 @@
    "Treats",
    "Clicker"
   ],
-  "pose": "paw",
+  "pose": "sitPretty",
   "steps": [
    {
     "title": "Strong sit first",
@@ -448,12 +448,12 @@
    {
     "title": "Tiny lifts",
     "text": "Click any lift of the front paws. Keep sessions short; this takes core strength.",
-    "pose": "paw"
+    "pose": "sitPretty"
    },
    {
     "title": "Build balance",
     "text": "Reward longer holds over many sessions.",
-    "pose": "paw",
+    "pose": "sitPretty",
     "tip": "Skip this one for puppies and dogs with back or joint concerns."
    }
   ],
@@ -469,7 +469,7 @@
    "Treats",
    "Toy"
   ],
-  "pose": "fetch",
+  "pose": "dropIt",
   "steps": [
    {
     "title": "Trade",
@@ -479,7 +479,7 @@
    {
     "title": "Add the cue",
     "text": "Say \"Drop it\" just before you show the treat.",
-    "pose": "fetch"
+    "pose": "dropIt"
    },
    {
     "title": "Give it back",

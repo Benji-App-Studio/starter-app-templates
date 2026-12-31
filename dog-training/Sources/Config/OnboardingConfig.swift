@@ -1,7 +1,7 @@
 import Foundation
 
 /// The quiz in order: five personality questions, two pages of known commands,
-/// two training goals, a coloured page after each section, then the loader (which asks the dog's
+/// two training goals, a page after each section, then the loader (which asks the dog's
 /// role half way). `{name}` is the dog's name; `{app}` the app's. Keep the step ids: the plan and
 /// the profile read them through `DogProfile`.
 enum OnboardingConfig {
@@ -41,45 +41,48 @@ enum OnboardingConfig {
 
     static let steps: [OnboardingStep] = [
         OnboardingStep(id: "welcome", title: "Start personalizing {app}",
-                       subtitle: "Answer a few questions to tailor the app for you and your pup", kind: .welcome),
-        OnboardingStep(id: DogProfile.Key.gender, title: "Your dog is:", section: .personality, kind: .gender),
-        OnboardingStep(id: DogProfile.Key.age, title: "Choose your dog's age:", section: .personality,
+                       subtitle: "Answer a few questions to tailor the app for you and your pup", pose: .welcome, kind: .welcome),
+        OnboardingStep(id: DogProfile.Key.gender, title: "Your dog is:", section: .personality, pose: .sit, kind: .gender),
+        OnboardingStep(id: DogProfile.Key.age, title: "Choose your dog's age:",
+                       subtitle: "Puppies and older dogs start with different lessons", section: .personality, pose: .stand,
                        kind: .single(ageOptions)),
         OnboardingStep(id: DogProfile.Key.breed, title: "What breed is your dog?",
-                       subtitle: "Get breed-based tips for faster and easier learning", section: .personality, kind: .breed),
+                       subtitle: "It goes on your dog's profile and passport", section: .personality, pose: .sitPretty, kind: .breed),
         OnboardingStep(id: DogProfile.Key.name, title: "What's your dog's name?",
-                       subtitle: "{app} will tailor the training to your dog", section: .personality, kind: .name),
+                       subtitle: "You will see it all through {app}", section: .personality, pose: .name, kind: .name),
         OnboardingStep(id: DogProfile.Key.shelter, title: "Did you adopt {name} from a shelter?",
-                       subtitle: "Adopted dogs get lessons on settling in and building trust", section: .personality,
+                       subtitle: "Adopted dogs get lessons on settling in first", section: .personality,
                        pose: .shelter, kind: .single([
                            OnboardingOption(id: "yes", title: "Yes"),
                            OnboardingOption(id: "no", title: "No"),
                        ])),
-        OnboardingStep(id: "goodCompany", title: "{name} is in good company!", kind: .interstitial(.goodCompany)),
+        OnboardingStep(id: "goodCompany", title: "{name} is in good company!", section: .personality, pose: .celebrate,
+                       kind: .interstitial(.goodCompany)),
         OnboardingStep(id: DogProfile.Key.commandsBasic, title: "Which commands does {name} know?",
-                       subtitle: "Mark all that your dog knows for sure!", section: .commands,
+                       subtitle: "Mark all that your dog knows for sure", section: .commands, pose: .highFive,
                        kind: .chips(commandOptions(group: "basic"))),
         OnboardingStep(id: DogProfile.Key.commandsMore, title: "What about these?",
-                       subtitle: "Mark all that your dog knows for sure!", section: .commands,
+                       subtitle: "Mark all that your dog knows for sure", section: .commands, pose: .bow,
                        kind: .chips(commandOptions(group: "more"))),
-        OnboardingStep(id: "progress", title: "Learn a little every day", kind: .interstitial(.progress)),
+        OnboardingStep(id: "progress", title: "Learn a little every day", section: .commands, pose: .fetch,
+                       kind: .interstitial(.progress)),
         OnboardingStep(id: DogProfile.Key.issues, title: "Which behaviour would you like to work on?",
-                       subtitle: "Choose all that apply:", section: .goals, kind: .multi(issueOptions)),
+                       subtitle: "Choose all that apply", section: .goals, pose: .pulling, kind: .multi(issueOptions)),
         OnboardingStep(id: DogProfile.Key.dailyTime, title: "How much time a day can you spend training?",
-                       section: .goals, kind: .single([
-                           OnboardingOption(id: "tiny", title: "Less than 5 min", subtitle: "1 plan step a day"),
-                           OnboardingOption(id: "short", title: "5-10 min", subtitle: "2 plan steps a day"),
-                           OnboardingOption(id: "medium", title: "10-20 min", subtitle: "3 plan steps a day"),
-                           OnboardingOption(id: "long", title: "More than 20 min", subtitle: "4 plan steps a day"),
+                       section: .goals, pose: .bell, kind: .single([
+                           OnboardingOption(id: "tiny", title: "Less than 5 min", subtitle: "1 lesson or command a day"),
+                           OnboardingOption(id: "short", title: "5 to 10 min", subtitle: "2 lessons or commands a day"),
+                           OnboardingOption(id: "medium", title: "10 to 20 min", subtitle: "3 lessons or commands a day"),
+                           OnboardingOption(id: "long", title: "More than 20 min", subtitle: "4 lessons or commands a day"),
                        ])),
-        OnboardingStep(id: "almostReady", title: "{name}'s training plan is almost ready",
+        OnboardingStep(id: "almostReady", title: "{name}'s training plan is almost ready", section: .goals, pose: .reading,
                        kind: .interstitial(.almostReady)),
-        OnboardingStep(id: "loader", title: "Creating a program for your fluffy friend…", kind: .loader),
+        OnboardingStep(id: "loader", title: "Creating {name}'s plan", pose: .phone, kind: .loader),
     ]
 
-    /// The loader's four lines. `{breed}` is filled in.
+    /// The loader's four lines.
     static let loaderLines = [
-        "Matching tips to your breed: {breed}",
+        "Picking first lessons for {name}'s age",
         "Checking which commands {name} knows",
         "Ordering lessons for your goals",
         "Setting up your daily plan",

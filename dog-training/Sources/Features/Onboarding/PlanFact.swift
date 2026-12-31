@@ -16,7 +16,7 @@ struct PlanFact: View {
                 .background(Theme.sun, in: .circle)
             Text(label)
                 .font(Theme.Typeface.callout)
-                .foregroundStyle(.white)
+                .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)

@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// The three quiz sections. Each has its own colour on the progress bar and its label, and the
-/// section page that closes it uses the same colour.
+/// The three quiz sections. Each has its own colour on the progress bar and its label.
 enum OnboardingSection: String, CaseIterable, Sendable {
     case personality, commands, goals
 

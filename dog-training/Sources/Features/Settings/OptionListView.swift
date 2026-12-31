@@ -40,7 +40,7 @@ struct OptionListView<Value: Hashable>: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.md)
         }
-        .boneBackground(.top)
+        .background(Theme.background)
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(.selection, trigger: selection)

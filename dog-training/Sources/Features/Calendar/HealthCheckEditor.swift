@@ -22,7 +22,7 @@ struct HealthCheckEditor: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             group("Mood") {
                 ForEach(HealthConfig.moods) { option in
                     Chip(title: option.title, isSelected: mood == option.id) { set { mood = mood == option.id ? "" : option.id } }
@@ -53,7 +53,7 @@ struct HealthCheckEditor: View {
                         Button("Done") { writesNote = false }
                             .font(Theme.Typeface.headline)
                             .foregroundStyle(Theme.accent)
-                            .transition(.opacity)
+                            .transition(WordSwap())
                     }
                 }
                 .animation(Motion.quick, value: writesNote)
@@ -64,9 +64,11 @@ struct HealthCheckEditor: View {
                     .focused($writesNote)
                     .onChange(of: note) { save() }
             }
+            .card()
             Label(HealthConfig.disclaimer, systemImage: "info.circle")
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.muted)
+                .padding(.top, Theme.Spacing.xs)
         }
         .sensoryFeedback(.selection, trigger: changes)
         .onAppear(perform: load)
@@ -77,6 +79,7 @@ struct HealthCheckEditor: View {
             Text(title).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
             FlowLayout(spacing: Theme.Spacing.xs) { content() }
         }
+        .card()
     }
 
     private func set(_ change: () -> Void) {

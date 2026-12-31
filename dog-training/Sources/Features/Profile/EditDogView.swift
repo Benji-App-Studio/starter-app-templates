@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Edit what onboarding asked, laid out as onboarding asked it: caps labels over a large underlined
+/// Edit what onboarding asked, laid out as onboarding asked it: small labels over a large underlined
 /// name and breed (with breed pills), gender and age as answer chips, the birthday on a wheel card,
 /// and the shelter toggle. Saves into the same answers the rest of the app reads.
 struct EditDogView: View {
@@ -149,12 +149,11 @@ struct EditDogView: View {
         .sensoryFeedback(.selection, trigger: age)
     }
 
-    /// A small caps label over its control.
+    /// A small label over its control.
     private func field<Content: View>(_ label: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            Text(label.uppercased())
-                .font(Theme.Typeface.small.weight(.semibold))
-                .tracking(1)
+            Text(label)
+                .font(Theme.Typeface.callout.weight(.semibold))
                 .foregroundStyle(Theme.muted)
                 .accessibilityAddTraits(.isHeader)
             content()

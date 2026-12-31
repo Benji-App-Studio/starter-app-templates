@@ -30,12 +30,22 @@ final class AppModel {
     /// The dog's photo, saved as a file next to the app's data.
     private(set) var avatar: Data?
 
+    /// The commands named in onboarding were put on the mastered list; it happens once.
+    var knownCommandsSeeded: Bool { didSet { defaults.set(knownCommandsSeeded, forKey: Keys.knownCommandsSeeded) } }
+
+    /// The course stamps that have already come down in the passport.
+    var seenStamps: Set<String> { didSet { defaults.set(Array(seenStamps), forKey: Keys.seenStamps) } }
+
     /// Navigation inside the app. Not persisted.
     var tab: AppTab = .plan
+    /// Pages pushed on top of the open tab. The tab bar sinks while there are any.
+    var pushedPages = 0
     /// A paywall opened from inside the app (a locked lesson, Settings).
     var presentedPaywall: PaywallEntry?
     /// The dog's profile, opened from the avatar on any tab.
     var showsProfile = false
+    /// The profile opens on the passport, right after the pledges.
+    var showsPassport = false
 
     var stage: Stage {
         if !onboardingDone { return .onboarding }
@@ -58,6 +68,8 @@ final class AppModel {
         favorites = Set(defaults.stringArray(forKey: Keys.favorites) ?? [])
         clickerTipSeen = defaults.bool(forKey: Keys.clickerTipSeen)
         planTipSeen = defaults.bool(forKey: Keys.planTipSeen)
+        seenStamps = Set(defaults.stringArray(forKey: Keys.seenStamps) ?? [])
+        knownCommandsSeeded = defaults.bool(forKey: Keys.knownCommandsSeeded)
         passportIssued = defaults.object(forKey: Keys.passportIssued) as? Date
         reminder = TrainingReminder(defaults: defaults)
         avatar = AvatarFile.read()
@@ -91,19 +103,22 @@ final class AppModel {
         presentedPaywall = .plans
     }
 
-    /// Back to first launch. Used by the development row in Settings.
-    func reset() {
+    /// Back to first launch. "Delete all data" keeps the subscription, which belongs to the Apple ID.
+    func reset(keepsSubscription: Bool = false) {
         answers = [:]
-        entitled = false
+        if !keepsSubscription { entitled = false }
         paywallDismissed = false
         favorites = []
         clickerTipSeen = false
         planTipSeen = false
         passportIssued = nil
+        knownCommandsSeeded = false
+        seenStamps = []
         reminder = TrainingReminder()
         setAvatar(nil)
         tab = .plan
         showsProfile = false
+        showsPassport = false
         onboardingDone = false
     }
 
@@ -118,5 +133,7 @@ final class AppModel {
         static let clickerTipSeen = "app.clickerTipSeen"
         static let planTipSeen = "app.planTipSeen"
         static let passportIssued = "app.passportIssued"
+        static let seenStamps = "app.seenStamps"
+        static let knownCommandsSeeded = "app.knownCommandsSeeded"
     }
 }
