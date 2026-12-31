@@ -13,14 +13,6 @@ enum WelcomeStage: Hashable {
     /// "Your first 30 days".
     case firstDays
 
-    /// Pro pages sit on the violet backdrop; the last two use the app's own background.
-    var isHero: Bool {
-        switch self {
-        case .celebration, .splash, .tour: true
-        case .name, .firstDays: false
-        }
-    }
-
     /// The dock's button; nil on the page that moves on by itself.
     var buttonTitle: String? {
         switch self {

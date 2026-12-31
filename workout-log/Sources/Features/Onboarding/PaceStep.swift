@@ -13,7 +13,7 @@ struct PaceStep: View {
         let profile = flow.draft(model.profile)
         let change = OnboardingWeightChange(currentKg: profile.weightKg, targetKg: profile.targetKg)
         QuestionPage(bubble: OnboardingConfig.paceBubble) {
-            VStack(spacing: Theme.Spacing.xl) {
+            RackStack(alignment: .center, spacing: Theme.Spacing.xl) {
                 card(profile, change: change)
                 VStack(spacing: Theme.Spacing.sm) {
                     // Thumb-wide marks pushed apart by spacers sit right over the slider's stops.
@@ -41,7 +41,6 @@ struct PaceStep: View {
                 }
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             }
-            .padding(.top, Theme.Spacing.md)
         }
         .onAppear { slider = Double(weeks.firstIndex(of: flow.paceWeeks) ?? weeks.count - 1) }
         .onChange(of: slider) { _, new in flow.paceWeeks = weeks[min(max(Int(new.rounded()), 0), weeks.count - 1)] }

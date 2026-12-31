@@ -1,24 +1,22 @@
 import SwiftUI
 
 /// The card at the top of an exercise in the live log: its icon and name (opens the exercise), a menu
-/// for sets, the rest timer chip, and the exercise's current rank, or a nudge to earn one.
+/// for sets, and the exercise's current rank, or a nudge to earn one.
 struct ExerciseBlockHeader: View {
     let info: ExerciseInfo
+    let group: ExerciseGroup
     let rank: ExerciseRank?
     let lastTime: [SetValues]
     let units: WeightUnit
-    let restSeconds: Int
-    let canRemoveSet: Bool
-    let onRest: (Int) -> Void
     let onAddSet: () -> Void
     let onRemoveSet: () -> Void
     let onRemoveExercise: () -> Void
+    @State private var removal: PendingRemoval?
+    @State private var asks = false
 
     var body: some View {
         VStack(spacing: 0) {
             titleRow
-            TableDivider()
-            restRow
             TableDivider()
             rankRow
         }
@@ -40,7 +38,7 @@ struct ExerciseBlockHeader: View {
                         Text(lastLine)
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.muted)
-                            .lineLimit(1)
+                            .lineLimit(2)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -51,10 +49,10 @@ struct ExerciseBlockHeader: View {
 
             Menu {
                 Button("Add a set", systemImage: "plus", action: onAddSet)
-                if canRemoveSet {
-                    Button("Remove last set", systemImage: "minus", action: onRemoveSet)
+                if group.sets.count > 1 {
+                    Button("Remove last set", systemImage: "minus", action: removeLastSet)
                 }
-                Button("Remove exercise", systemImage: "trash", role: .destructive, action: onRemoveExercise)
+                Button("Remove exercise", systemImage: "trash", role: .destructive, action: removeExercise)
             } label: {
                 Label("\(info.name) options", systemImage: "ellipsis")
                     .labelStyle(.iconOnly)
@@ -63,49 +61,17 @@ struct ExerciseBlockHeader: View {
                     .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                     .contentShape(.rect)
             }
+            .confirmationDialog(removal?.title ?? "", isPresented: $asks, titleVisibility: .visible, presenting: removal) { pending in
+                Button(pending.confirmTitle, role: .destructive) { confirm(pending) }
+                Button("Keep it", role: .cancel) {}
+            } message: { pending in
+                Text(pending.message)
+            }
+            .sensoryFeedback(.warning, trigger: asks) { _, new in new }
         }
         .padding(.leading, Theme.Spacing.sm)
         .padding(.trailing, Theme.Spacing.xxs)
         .padding(.vertical, Theme.Spacing.xs)
-    }
-
-    private var restRow: some View {
-        Menu {
-            Section("Rest after each set") {
-                ForEach(TrainingOptions.restSeconds, id: \.self) { seconds in
-                    if seconds == restSeconds {
-                        Button(Formats.rest(seconds), systemImage: "checkmark") { onRest(seconds) }
-                    } else {
-                        Button(Formats.rest(seconds)) { onRest(seconds) }
-                    }
-                }
-            }
-        } label: {
-            HStack(spacing: Theme.Spacing.xs) {
-                Image(systemName: "timer")
-                    .font(Theme.Icon.row)
-                    .foregroundStyle(Theme.muted)
-                    .accessibilityHidden(true)
-                Text("Rest timer")
-                    .font(Theme.Typeface.label)
-                    .foregroundStyle(Theme.muted)
-                Text(Formats.rest(restSeconds))
-                    .font(Theme.Typeface.label)
-                    .foregroundStyle(Theme.ink)
-                    .monospacedDigit()
-                    .contentTransition(.numericText())
-                Spacer(minLength: Theme.Spacing.xs)
-                Image(systemName: "pencil")
-                    .font(Theme.Icon.chevron)
-                    .foregroundStyle(Theme.accent)
-                    .accessibilityHidden(true)
-            }
-            .padding(.horizontal, Theme.Spacing.sm)
-            .frame(minHeight: Theme.Size.tapTarget)
-            .contentShape(.rect)
-        }
-        .accessibilityLabel("Rest timer, \(Formats.rest(restSeconds))")
-        .accessibilityHint("Changes how long you rest after each set")
     }
 
     @ViewBuilder private var rankRow: some View {
@@ -117,7 +83,7 @@ struct ExerciseBlockHeader: View {
                         Text(rank.tier.next.map { "\(rank.tier.title) · next \($0.title)" } ?? "\(rank.tier.title) · top rank")
                             .font(Theme.Typeface.label)
                             .foregroundStyle(Theme.ink)
-                            .lineLimit(1)
+                            .lineLimit(2)
                             .minimumScaleFactor(Theme.Fit.label)
                         FillBar(value: rank.tier.next == nil ? 1 : rank.progress, tint: Theme.accent, height: Theme.Size.xxsBar)
                     }
@@ -134,6 +100,27 @@ struct ExerciseBlockHeader: View {
         }
         .padding(.horizontal, Theme.Spacing.sm)
         .padding(.vertical, Theme.Spacing.sm)
+    }
+
+    /// Removes at once when nothing checked would go; otherwise asks first.
+    private func removeLastSet() {
+        if group.sets.last?.completed == true { ask(.lastSet) } else { onRemoveSet() }
+    }
+
+    private func removeExercise() {
+        if group.sets.contains(where: \.completed) { ask(.exercise) } else { onRemoveExercise() }
+    }
+
+    private func ask(_ kind: PendingRemoval.Kind) {
+        removal = PendingRemoval(kind: kind, group: group, exerciseName: info.name)
+        asks = true
+    }
+
+    private func confirm(_ pending: PendingRemoval) {
+        switch pending.kind {
+        case .exercise: onRemoveExercise()
+        case .lastSet: onRemoveSet()
+        }
     }
 
     private var lastLine: String {

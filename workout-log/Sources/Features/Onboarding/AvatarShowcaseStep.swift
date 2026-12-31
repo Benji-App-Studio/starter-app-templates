@@ -4,11 +4,14 @@ import SwiftUI
 struct AvatarShowcaseStep: View {
     let bubble: String
     let title: String
-    let avatar: Int
+    /// Which of the person's own avatars, by `OnboardingConfig.avatars(for:)`.
+    let place: Int
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         QuestionPage(bubble: bubble, title: title, pose: .talk) {
-            AvatarHero(avatar: avatar)
+            AvatarHero(avatar: OnboardingConfig.avatars(for: model.profile.sex)[place])
+                .racked(2)
         }
     }
 }

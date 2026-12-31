@@ -29,5 +29,6 @@ struct MealSectionHeader: View {
             .buttonStyle(PressStyle())
             .accessibilityLabel("Add \(slot.title.lowercased())")
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }

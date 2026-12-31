@@ -2,10 +2,11 @@ import SwiftUI
 
 /// Training setup, the plan and the nutrition intro.
 struct OnboardingTrainingContent: View {
+    let step: OnboardingStep
     @Bindable var flow: OnboardingFlow
 
     var body: some View {
-        switch flow.step {
+        switch step {
         case .location: LocationStep()
         case .equipment: EquipmentStep()
         case .lastMuscles: LastMusclesStep()
@@ -14,8 +15,8 @@ struct OnboardingTrainingContent: View {
         case .notifications: NotificationsStep(flow: flow)
         case .benefits: BenefitsStep()
         case .loader: LoaderStep(onDone: flow.advance)
-        case .plan: PlanStep(flow: flow)
-        default: NutritionIntroStep(step: flow.step)
+        case .plan: PlanStep()
+        default: NutritionIntroStep(step: step)
         }
     }
 }

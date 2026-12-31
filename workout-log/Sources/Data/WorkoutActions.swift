@@ -81,10 +81,31 @@ enum WorkoutActions {
         }
     }
 
+    /// Puts a saved set right and works the records out again.
+    static func update(_ set: WorkoutSet, weightKg: Double?, reps: Int, in context: ModelContext) {
+        set.weightKg = weightKg
+        set.reps = reps
+        remarkAll(in: context)
+    }
+
+    /// Takes one set out of a finished workout, numbers the ones after it again and works the records out.
+    static func removeSavedSet(_ set: WorkoutSet, in context: ModelContext) {
+        let siblings = set.workout?.sets.filter { $0.exercisePosition == set.exercisePosition && $0 != set } ?? []
+        removeSet(set, in: context)
+        for (offset, sibling) in siblings.sorted(by: { $0.setNumber < $1.setNumber }).enumerated() {
+            sibling.setNumber = offset + 1
+        }
+        remarkAll(in: context)
+    }
+
     /// Deletes the workout, then works the record flags out again: a later workout may have been a
     /// record only against the one that is gone.
     static func delete(_ workout: Workout, in context: ModelContext) {
         context.delete(workout)
+        remarkAll(in: context)
+    }
+
+    private static func remarkAll(in context: ModelContext) {
         try? context.save()
         let rest = (try? context.fetch(FetchDescriptor<Workout>())) ?? []
         RecordMath.remarkRecords(in: rest.filter { !$0.isDeleted })

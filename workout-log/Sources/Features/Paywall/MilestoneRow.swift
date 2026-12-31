@@ -22,6 +22,7 @@ struct MilestoneRow: View {
                     .padding(.top, Theme.Size.milestoneNode / 2)
                 Image(systemName: symbol)
                     .font(Theme.Icon.bar)
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                     .foregroundStyle(Theme.onAccent)
                     .frame(width: Theme.Size.milestoneNode, height: Theme.Size.milestoneNode)
                     .background(tint, in: .circle)

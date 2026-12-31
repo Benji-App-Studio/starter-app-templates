@@ -5,9 +5,7 @@ import SwiftUI
 struct PaywallSheet: View {
     @Environment(PurchaseStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var checkout = PlanCheckout()
-    @State private var hasRisen = false
 
     var body: some View {
         Group {
@@ -22,8 +20,6 @@ struct PaywallSheet: View {
                     PlanOffer(checkout: checkout)
                         .padding(.horizontal, Theme.Spacing.gutter)
                         .padding(.bottom, Theme.Spacing.xl)
-                        .opacity(hasRisen ? 1 : 0)
-                        .offset(y: hasRisen || reduceMotion ? 0 : Motion.rise)
                 }
                 .background { HeroBackdrop() }
                 .safeAreaInset(edge: .top, spacing: 0) {
@@ -38,7 +34,6 @@ struct PaywallSheet: View {
                     PlanDock(checkout: checkout) { dismiss() }
                 }
                 .noticeAlert($checkout.notice)
-                .onAppear { withAnimation(Motion.step) { hasRisen = true } }
             }
         }
         .environment(\.colorScheme, .dark)

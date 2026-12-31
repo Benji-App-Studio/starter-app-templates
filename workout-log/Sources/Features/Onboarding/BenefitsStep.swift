@@ -7,7 +7,7 @@ struct BenefitsStep: View {
     var body: some View {
         let profile = model.profile
         QuestionPage(bubble: OnboardingConfig.benefitsBubble(name: profile.displayName), pose: .cheer) {
-            VStack(spacing: Theme.Spacing.sm) {
+            RackStack(spacing: Theme.Spacing.sm) {
                 ForEach(OnboardingConfig.benefits[profile.goal] ?? []) { benefit in
                     HStack(spacing: Theme.Spacing.md) {
                         Image(systemName: benefit.symbol)

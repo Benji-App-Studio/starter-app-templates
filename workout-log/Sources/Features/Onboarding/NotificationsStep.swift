@@ -10,7 +10,7 @@ struct NotificationsStep: View {
 
     var body: some View {
         QuestionPage(bubble: OnboardingConfig.notificationsBubble) {
-            VStack(spacing: Theme.Spacing.xl) {
+            RackStack(alignment: .center, spacing: Theme.Spacing.xl) {
                 NotificationPreview()
                 HStack(spacing: 0) {
                     WheelPicker(values: Array(1...12), selection: $hour, showsPill: false)

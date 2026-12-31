@@ -95,7 +95,7 @@ struct BodyWeightView: View {
                 Text("Target \(Formats.weight(profile.targetKg, model.units))")
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
-                Text(abs(toGo) < 0.25 ? "Right on it" : "\(Formats.weight(abs(toGo), model.units)) to \(toGo > 0 ? "gain" : "lose")")
+                Text(abs(toGo) < 0.25 ? "Right on it" : "\(Formats.weightGap(current, profile.targetKg, model.units)) to \(toGo > 0 ? "gain" : "lose")")
                     .font(Theme.Typeface.heading)
                     .foregroundStyle(Theme.gold)
                     .contentTransition(.numericText())

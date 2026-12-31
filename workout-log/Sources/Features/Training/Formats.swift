@@ -13,6 +13,12 @@ enum Formats {
         "\(weightValue(kg, units)) \(units.rawValue)"
     }
 
+    /// The distance between two weights, as the two shown numbers give it: 165.3 to 172 lb is "6.7 lb".
+    static func weightGap(_ from: Double, _ to: Double, _ units: WeightUnit) -> String {
+        let gap = abs(units.display(to) - units.display(from))
+        return "\(gap.formatted(.number.precision(.fractionLength(0...1)).grouping(.never))) \(units.rawValue)"
+    }
+
     /// Session volume in whole units with grouping: "12,480".
     static func volume(_ kg: Double, _ units: WeightUnit) -> String {
         Int(units.fromKilograms(kg).rounded()).formatted(.number)

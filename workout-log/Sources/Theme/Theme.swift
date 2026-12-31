@@ -47,9 +47,16 @@ enum Theme {
     static let blockQuiet = Color(light: 0xB9B3A8, dark: 0x4D475C)
     /// The track under a bar or ring.
     static let track = Color(light: 0xE6E1D9, dark: 0x312C3E)
-    /// Muscles on the body map that have no data yet.
-    static let bodyBase = Color(light: 0xDAD4CB, dark: 0x3E3850)
-    static let bodyOutline = Color(light: 0xC6BFB4, dark: 0x4C4560)
+    /// The body map: muscles that have no data yet, the body under them, and the parts that are no muscle.
+    static let bodyBase = Color(light: 0xE3DDD3, dark: 0x4E4766)
+    static let bodyOutline = Color(light: 0xB9B1A4, dark: 0x2B2639)
+    static let bodySkin = Color(light: 0xF0EBE3, dark: 0x635A7F)
+    static let bodyHair = Color(light: 0x9A9183, dark: 0x3A3450)
+    /// The slats of the roller shutter, from their lit edge to their shaded one.
+    static let shutterLight = Color(light: 0x54407F, dark: 0x54407F)
+    static let shutterDark = Color(light: 0x32245A, dark: 0x32245A)
+    /// The light from above on the onboarding floor.
+    static let spotlight = Color(light: 0xFFFFFF, dark: 0x33284F)
     /// Macro colours on Nutrition.
     static let protein = Color(light: 0xD4486A, dark: 0xF0708E)
     static let carbs = Color(light: 0x2F8FD0, dark: 0x5FB4EE)
@@ -107,14 +114,11 @@ enum Theme {
         static let checkColumn: CGFloat = 44
         /// − and + inside a stepper: 28 × 44 so a weight like 102.5 fits on a 375 pt phone.
         static let stepButton: CGFloat = 28
+        /// Reps are two figures; the rest of the row goes to the weight ("154.3").
+        static let repsField: CGFloat = 92
         static let fieldHeight: CGFloat = 44
         /// Points of sideways drag per step when scrubbing a field.
         static let scrubStep: CGFloat = 14
-        static let weekRing: CGFloat = 248
-        static let weekRingStroke: CGFloat = 16
-        static let todayDot: CGFloat = 6
-        static let progressCell: CGFloat = 24
-        static let drainBar: CGFloat = 8
         /// The darker lip under a raised button; pressing sinks the face by this much.
         static let buttonLip: CGFloat = 5
         /// A progress bar inside a card.
@@ -127,6 +131,9 @@ enum Theme {
         static let mascotSmall: CGFloat = 80
         /// Mascot alone on an info page.
         static let mascotLarge: CGFloat = 220
+        /// The most of a page's height that Kip or a chart may take.
+        static let mascotShare = 0.37
+        static let chartShare = 0.28
         /// A rank crest in a row, and as the hero of a card.
         static let rankSmall: CGFloat = 36
         static let rankLarge: CGFloat = 120
@@ -137,6 +144,8 @@ enum Theme {
         /// An option card's leading icon slot.
         static let optionIcon: CGFloat = 32
         static let optionRow: CGFloat = 56
+        /// A close-up of one muscle in a row.
+        static let muscleTile: CGFloat = 44
         /// Body map height on a card.
         static let bodyMap: CGFloat = 240
         /// Rings: calories hero and the small macro rings.
@@ -146,14 +155,12 @@ enum Theme {
         static let ringStrokeSmall: CGFloat = 7
         /// Selection border width.
         static let selectBorder: CGFloat = 2
-        /// The grabber at the top of the rest panel.
+        /// The thin bars: the rest clock, a quest row, the sets done.
         static let xxsBar: CGFloat = 4
-        static let restPanelMaxWidth: CGFloat = 560
+        static let restDockMaxWidth: CGFloat = 560
         static let chart: CGFloat = 176
         static let emptyMark: CGFloat = 88
         static let iconCell: CGFloat = 28
-        /// A meter toward a goal (the week board) and the goal ticks in Settings.
-        static let meter: CGFloat = 6
         /// Set blocks under a routine or session row: one block per set.
         static let blockHeight: CGFloat = 10
         static let blockWidth: CGFloat = 6
@@ -167,12 +174,11 @@ enum Theme {
         /// The trend draws at most this many sessions.
         static let sparkSessions = 8
         static let swatch: CGFloat = 12
-        /// The onboarding plan table: compact rows and a fixed label column.
-        static let planRow: CGFloat = 40
+        /// The label column of the pace slider.
         static let planLabel: CGFloat = 64
         static let chip: CGFloat = 64
-        /// Swipe the rest panel down this far to dismiss it.
-        static let panelDismiss: CGFloat = 60
+        /// Swipe the rest dock down this far to skip the rest.
+        static let dockDismiss: CGFloat = 60
         /// The editor's sets stepper takes this share of the row.
         static let setsStepperShare: CGFloat = 0.4
         /// Bar width as a share of each week's slot on the volume chart.
@@ -231,9 +237,8 @@ enum Theme {
         static let bar = Font.body.weight(.semibold)
         /// Leading glyphs of settings and benefit rows.
         static let row = Font.body
-        /// The add button beside a screen title and the picker's check boxes.
+        /// The add button beside a screen title.
         static let large = Font.title3.weight(.semibold)
-        static let box = Font.title3
     }
 
     /// SF Pro Rounded throughout: heavy for numbers and titles, like a game scoreboard.

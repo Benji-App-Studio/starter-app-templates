@@ -6,13 +6,17 @@ extension Theme.Size {
     static let rayBurst: CGFloat = 340
     /// The big avatar on the avatar pages.
     static let avatarHero: CGFloat = 260
-    /// A tile in the 2 × 3 avatar grid.
-    static let avatarTile: CGFloat = 132
-    /// The square Yes / No and Male / Female cards.
-    static let squareCard: CGFloat = 150
-    /// The commit circle around Kip.
-    static let commitRing: CGFloat = 240
-    static let commitStroke: CGFloat = 12
+    /// A tile in the avatar grid.
+    static let avatarTile: CGFloat = 148
+    /// The Yes / No and Male / Female cards, and the body on the second.
+    static let squareCard: CGFloat = 170
+    static let sexFigure: CGFloat = 250
+    /// The bar that Kip's plates slide onto, as high as its biggest plate.
+    static let commitBar: CGFloat = 118
+    /// Kip alone on a page.
+    static let mascotHero: CGFloat = 250
+    /// The pose with the bar overhead is drawn smaller in its frame.
+    static let mascotLifting: CGFloat = 310
     /// One row of the age and time wheels.
     static let wheelRow: CGFloat = 52
     static let wheelRows: CGFloat = 5
@@ -26,14 +30,12 @@ extension Theme.Size {
     static let rulerTall: CGFloat = 360
     /// A feature-tour art panel and the phone frame on the nutrition pages.
     static let tourArt: CGFloat = 340
-    static let phoneWidth: CGFloat = 220
+    static let phoneWidth: CGFloat = 270
     static let phoneHeight: CGFloat = 360
     /// The 3D thumbnail on an equipment row.
     static let equipmentThumb: CGFloat = 44
     /// Width of a week mark over the pace slider, about the native thumb's, so marks centre on stops.
     static let paceMark: CGFloat = 34
-    /// A small body map beside a muscle option.
-    static let muscleIcon: CGFloat = 40
     /// The figure on the plan's workout card.
     static let planFigure: CGFloat = 150
     /// The calorie ring in the tour art and the nutrition rings page.
@@ -68,9 +70,7 @@ extension Theme.Fit {
 
 extension Motion {
     /// A finished commit waits this long before moving on, so the success state is seen.
-    static let commitSettle = Duration.milliseconds(700)
-    /// The commit label switches to "Almost there" after this share of the hold.
-    static let commitAlmost: Double = 0.55
+    static let commitSettle = Duration.milliseconds(900)
 }
 
 extension Theme.Size {
@@ -81,5 +81,5 @@ extension Theme.Size {
 
 extension Theme.Size {
     /// Kip on the reassurance pages, between the bubble size and the info-page size.
-    static let mascotMedium: CGFloat = 150
+    static let mascotMedium: CGFloat = 180
 }

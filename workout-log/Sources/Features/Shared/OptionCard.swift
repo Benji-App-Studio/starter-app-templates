@@ -13,54 +13,19 @@ struct OptionCard: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
-            HStack(spacing: Theme.Spacing.sm) {
-                if let image {
-                    Image(image)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: Theme.Size.optionIcon, height: Theme.Size.optionIcon)
-                        .accessibilityHidden(true)
-                } else if let symbol {
-                    Image(systemName: symbol)
-                        .font(Theme.Icon.row.weight(.semibold))
-                        .foregroundStyle(isSelected ? Theme.select : Theme.muted)
-                        .frame(width: Theme.Size.optionIcon, height: Theme.Size.optionIcon)
-                        .accessibilityHidden(true)
-                }
-                VStack(alignment: .leading, spacing: Theme.Spacing.hair) {
-                    Text(title)
-                        .font(Theme.Typeface.heading)
-                        .foregroundStyle(isSelected ? Theme.select : Theme.ink)
-                    if let detail {
-                        Text(detail)
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.muted)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .multilineTextAlignment(.leading)
-                if let trailing {
-                    Text(trailing)
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(isSelected ? Theme.select : Theme.muted)
-                }
-                if showsCheck {
-                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                        .font(Theme.Icon.large)
-                        .foregroundStyle(isSelected ? Theme.select : Theme.hairline)
-                        .contentTransition(.symbolEffect(.replace))
-                        .accessibilityHidden(true)
-                }
+        LeadingOptionCard(title: title, detail: detail, trailing: trailing, isSelected: isSelected, showsCheck: showsCheck,
+                          action: action) {
+            if let image {
+                Image(image)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: Theme.Size.optionIcon, height: Theme.Size.optionIcon)
+            } else if let symbol {
+                Image(systemName: symbol)
+                    .font(Theme.Icon.row.weight(.semibold))
+                    .foregroundStyle(isSelected ? Theme.select : Theme.muted)
+                    .frame(width: Theme.Size.optionIcon, height: Theme.Size.optionIcon)
             }
-            .padding(.horizontal, Theme.Spacing.md)
-            .padding(.vertical, Theme.Spacing.xs)
-            .frame(maxWidth: .infinity, minHeight: Theme.Size.optionRow - Theme.Size.tileLip)
-            .tileBackground(isSelected: isSelected)
-            .contentShape(.rect(cornerRadius: Theme.Radius.button))
-            .animation(Motion.quick, value: isSelected)
         }
-        .buttonStyle(CardPressStyle())
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

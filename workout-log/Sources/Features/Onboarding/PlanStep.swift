@@ -1,18 +1,15 @@
-import StoreKit
 import SwiftUI
 
 /// "Your plan is ready": the goal and date, daily calories and macros, the workout plan, the
-/// weight curve and an FAQ. Asks for an App Store rating once, when the page first appears.
+/// weight curve and an FAQ.
 struct PlanStep: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.requestReview) private var requestReview
-    @Bindable var flow: OnboardingFlow
     @State private var shown = false
 
     var body: some View {
         let profile = model.profile
         ScrollView {
-            VStack(spacing: Theme.Spacing.lg) {
+            RackStack(alignment: .center, spacing: Theme.Spacing.lg, from: 0) {
                 PlanHeadline(profile: profile, units: model.units)
                 DailyRecommendationCard(profile: profile)
                 WorkoutPlanCard(profile: profile)
@@ -30,17 +27,10 @@ struct PlanStep: View {
             .padding(Theme.Spacing.gutter)
         }
         .scrollIndicators(.hidden)
-        // A zero-height bar whose background fills the status bar area, so the rings pass under it
-        // instead of behind the clock.
-        .safeAreaInset(edge: .top, spacing: 0) {
-            Color.clear.frame(height: 0).background(Theme.background)
-        }
+        // Any space above keeps the scroll view out of the status bar, so the rings never pass behind
+        // the clock.
+        .padding(.top, Theme.Line.hairline)
         .sensoryFeedback(.success, trigger: shown)
-        .onAppear {
-            shown = true
-            guard !flow.reviewAsked else { return }
-            flow.reviewAsked = true
-            requestReview()
-        }
+        .onAppear { shown = true }
     }
 }

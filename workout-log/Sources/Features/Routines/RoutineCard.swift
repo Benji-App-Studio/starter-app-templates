@@ -46,6 +46,12 @@ struct RoutineCard: View {
                         .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
                         .contentShape(.rect)
                 }
+                .confirmationDialog("Delete “\(routine.name)”?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                    Button("Delete routine", role: .destructive, action: onDelete)
+                    Button("Keep it", role: .cancel) {}
+                } message: {
+                    Text("Past workouts logged from it stay in your history.")
+                }
             }
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 ForEach(entries.prefix(Self.shown)) { entry in
@@ -75,12 +81,6 @@ struct RoutineCard: View {
         }
         .padding(Theme.Spacing.md)
         .cardBackground()
-        .confirmationDialog("Delete “\(routine.name)”?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-            Button("Delete routine", role: .destructive, action: onDelete)
-            Button("Keep it", role: .cancel) {}
-        } message: {
-            Text("Past workouts logged from it stay in your history.")
-        }
         .sensoryFeedback(.warning, trigger: confirmsDelete) { _, new in new }
     }
 }

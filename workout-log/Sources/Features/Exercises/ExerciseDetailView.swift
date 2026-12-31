@@ -7,7 +7,6 @@ struct ExerciseDetailView: View {
     let exerciseID: String
 
     @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(sort: \Workout.startedAt) private var workouts: [Workout]
     @Query private var customExercises: [CustomExercise]
     @Query private var weighIns: [BodyWeightEntry]
@@ -28,11 +27,10 @@ struct ExerciseDetailView: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
                 ScreenHeader(title: info.name, subtitle: info.muscle.rawValue)
                 SegmentBar(items: DetailSegment.allCases.map { ($0, $0.rawValue) }, selection: $segment)
-                ZStack(alignment: .top) {
+                SlidingPanes(tabs: DetailSegment.allCases, selection: segment) { segment in
                     switch segment {
                     case .about:
                         ExerciseAboutPane(info: info)
-                            .transition(Motion.stepTransition(reduceMotion: reduceMotion))
                     case .rank:
                         ExerciseRankPane(
                             info: info,
@@ -40,16 +38,12 @@ struct ExerciseDetailView: View {
                             bodyweightKg: bodyweight,
                             units: model.units
                         )
-                        .transition(Motion.stepTransition(reduceMotion: reduceMotion))
                     case .stats:
                         ExerciseStatsPane(sessions: sessions, units: model.units)
-                            .transition(Motion.stepTransition(reduceMotion: reduceMotion))
                     case .history:
                         ExerciseHistoryPane(sessions: sessions, workouts: workouts, units: model.units)
-                            .transition(Motion.stepTransition(reduceMotion: reduceMotion))
                     }
                 }
-                .animation(reduceMotion ? nil : Motion.step, value: segment)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.bottom, Theme.Spacing.section)

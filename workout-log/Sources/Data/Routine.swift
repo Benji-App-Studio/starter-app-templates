@@ -29,6 +29,11 @@ final class Routine {
         entries.reduce(0) { $0 + $1.targetSets }
     }
 
+    /// About how long it takes with this rest between sets.
+    func minutes(rest: Int) -> Int {
+        SessionLength.minutes(sets: setCount, exercises: entries.count, rest: rest)
+    }
+
     /// Start of the last finished workout from this routine.
     var lastPerformedAt: Date? {
         workouts.filter { $0.finishedAt != nil }.map(\.startedAt).max()

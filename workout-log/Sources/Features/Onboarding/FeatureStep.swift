@@ -5,20 +5,22 @@ struct FeatureStep: View {
     let step: OnboardingStep
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                Text(OnboardingConfig.featureTitles[step] ?? "")
-                    .font(Theme.Typeface.display)
-                    .foregroundStyle(Theme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                art
-                    .frame(maxWidth: .infinity)
-            }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.lg)
+        FilledPage {
+            Text(OnboardingConfig.featureTitles[step] ?? "")
+                .font(Theme.Typeface.display)
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityAddTraits(.isHeader)
+                .padding(.top, Theme.Spacing.sm)
+                .racked()
+        } content: {
+            art
+                // Pictures of the app, not text to read.
+                .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                .frame(maxWidth: .infinity)
+                .racked(2)
         }
-        .scrollIndicators(.hidden)
     }
 
     @ViewBuilder private var art: some View {

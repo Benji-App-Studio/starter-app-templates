@@ -50,6 +50,7 @@ struct PlanPane: View {
             }
         }
         .defaultScrollAnchor(.bottom)
+        .defaultScrollAnchor(.top, for: .alignment)
         .background(Theme.background)
     }
 
@@ -105,7 +106,7 @@ struct PlanPane: View {
         let onLeft = !stop.number.isMultiple(of: 2)
         return HStack(alignment: .bottom, spacing: Theme.Spacing.xs) {
             if !onLeft { kipSlot(stop) }
-            PlanNodeCard(stop: stop, minutes: model.profile.durationMinutes) { onStart(stop.routine) }
+            PlanNodeCard(stop: stop, minutes: stop.routine.minutes(rest: model.restSeconds)) { onStart(stop.routine) }
             if onLeft { kipSlot(stop) }
         }
     }
@@ -114,7 +115,7 @@ struct PlanPane: View {
     private func kipSlot(_ stop: PlanStop) -> some View {
         Group {
             if stop.state == .next {
-                Mascot(pose: .lift, size: Theme.Size.mascotSmall, breathes: true)
+                Mascot(pose: .lift, size: Theme.Size.planInset)
             } else {
                 Color.clear
             }

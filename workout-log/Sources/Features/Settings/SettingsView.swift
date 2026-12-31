@@ -110,6 +110,11 @@ struct SettingsView: View {
                         }
                         .buttonStyle(PressStyle())
                         TableDivider()
+                        NavigationLink { LicencesView() } label: {
+                            SettingsRow(title: "Licences", symbol: "text.page")
+                        }
+                        .buttonStyle(PressStyle())
+                        TableDivider()
                         SettingsRow(title: "Version", symbol: "info.circle") {
                             Text("\(AppConfig.version) (\(AppConfig.build))")
                                 .font(Theme.Typeface.label)

@@ -5,7 +5,6 @@ enum TrainingOptions {
     static let restSeconds = [30, 45, 60, 90, 120, 150, 180]
     static let defaultRestSeconds = 90
     static let weeklyGoals = Array(1...7)
-    static let defaultWeeklyGoal = 3
     /// Sets added for an exercise picked into a routine or an empty workout.
     static let defaultSets = 3
     /// What the set-table fields accept, in display units.
@@ -16,5 +15,4 @@ enum TrainingOptions {
     static let routineNameLimit = 40
     /// Longest name a custom exercise keeps; longer typed names are cut here when created.
     static let exerciseNameLimit = 40
-    static let weeksPerYear = 52
 }

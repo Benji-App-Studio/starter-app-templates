@@ -1,11 +1,12 @@
 import SwiftUI
 
-/// Tour page three: the first routine of the starter plan as a card, with the weeks ahead.
+/// Tour page three: the first day of a gym plan as a card, with the weeks ahead.
 struct PlanPreviewArt: View {
-    @Environment(AppModel.self) private var model
+    /// Nobody has answered yet, so the page shows what a full gym gives.
+    private let plan = PlanBuilder.plan(for: OnboardingConfig.tourProfile)
 
     var body: some View {
-        let routine = OnboardingExercises.firstRoutine(model.starterPlan)
+        let routine = OnboardingExercises.firstRoutine(plan)
         VStack(spacing: Theme.Spacing.md) {
             HStack(spacing: Theme.Spacing.xs) {
                 ForEach(1...OnboardingConfig.tourWeeks, id: \.self) { week in
@@ -21,16 +22,12 @@ struct PlanPreviewArt: View {
                 Text(routine.name)
                     .font(Theme.Typeface.heading)
                     .foregroundStyle(Theme.ink)
-                Text(model.starterPlan.splitName)
+                Text(plan.splitName)
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
                 ForEach(routine.exercises.prefix(4), id: \.name) { exercise in
                     HStack {
-                        Image(systemName: "dumbbell.fill")
-                            .font(Theme.Icon.cell)
-                            .foregroundStyle(Theme.accent)
-                            .frame(width: Theme.Size.iconCell, height: Theme.Size.iconCell)
-                            .background(Theme.raised, in: .rect(cornerRadius: Theme.Radius.small))
+                        MuscleTile(muscle: exercise.muscle, size: Theme.Size.iconCell)
                         Text(exercise.name)
                             .font(Theme.Typeface.label)
                             .foregroundStyle(Theme.ink)

@@ -1,14 +1,16 @@
 import SwiftUI
 
-/// The rank reveal after Finish: the best new rank as a big crest in light rays, the tier name in its
-/// colour, a ladder of pips showing how far up it sits, then every other exercise that ranked up.
+/// The rank reveal after Finish: the best new rank falls in edge over edge like a thrown medal, settles,
+/// and a band of light runs over it while the pips of the ladder light one by one. Under it, every other
+/// exercise that ranked up.
 struct FinishRankPage: View {
     let changes: [RankUp]
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var revealed = false
+    @State private var landed = false
+    @State private var settled = false
 
     var body: some View {
-        ScrollView {
+        FilledPage {
             if let top = changes.first {
                 VStack(spacing: Theme.Spacing.lg) {
                     VStack(spacing: Theme.Spacing.xxs) {
@@ -26,19 +28,16 @@ struct FinishRankPage: View {
                             .font(Theme.Typeface.label)
                             .foregroundStyle(Theme.onHeroMuted)
                     }
-                    .padding(.top, Theme.Spacing.section)
                     .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(.isHeader)
+                    .racked()
 
-                    TierPips(tier: top.to)
+                    TierPips(tier: top.to, isLit: settled)
+                        .racked(1)
 
-                    ZStack {
-                        RayBurst(tint: top.to.ranksTint)
-                        RankCrest(tier: top.to, size: Theme.Size.rankHero)
-                            .scaleEffect(revealed || reduceMotion ? 1 : 0.6)
-                            .opacity(revealed ? 1 : 0)
-                    }
-                    .frame(height: Theme.Size.rankHero + Theme.Spacing.section * 2)
+                    crest(top.to)
+                        .frame(height: Theme.Size.rankHero + Theme.Spacing.section * 2)
+                        .racked(2)
 
                     if changes.count > 1 {
                         VStack(spacing: 0) {
@@ -48,32 +47,35 @@ struct FinishRankPage: View {
                             }
                         }
                         .cardBackground()
+                        .racked(3)
                     }
                 }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.lg)
             }
         }
-        .scrollIndicators(.hidden)
-        .onAppear {
-            withAnimation(reduceMotion ? Motion.quick : Motion.reveal) { revealed = true }
+        .task {
+            try? await Task.sleep(for: Motion.beforeMoment)
+            withAnimation(Motion.reduced(Motion.crest, reduceMotion: reduceMotion)) { landed = true }
+            try? await Task.sleep(for: Motion.crestFalls)
+            settled = true
         }
+        .sensoryFeedback(.impact(weight: .heavy), trigger: settled)
     }
-}
 
-/// Eight small hexagons, one per tier, lit up to `tier`.
-struct TierPips: View {
-    let tier: RankTier
-
-    var body: some View {
-        HStack(spacing: Theme.Spacing.xxs + Theme.Spacing.hair) {
-            ForEach(RankTier.allCases) { step in
-                Image(systemName: "hexagon.fill")
-                    .font(Theme.Icon.row)
-                    .foregroundStyle(step <= tier ? tier.ranksTint : Theme.onHero.opacity(Theme.Opacity.tint))
-            }
+    private func crest(_ tier: RankTier) -> some View {
+        ZStack {
+            RayBurst(tint: tier.ranksTint)
+                .opacity(settled ? 1 : 0)
+                .animation(Motion.fill, value: settled)
+            RankCrest(tier: tier, size: Theme.Size.rankHero)
+                .overlay {
+                    ShineBand(isRunning: settled)
+                        .mask { RankCrest(tier: tier, size: Theme.Size.rankHero) }
+                }
+                .rotation3DEffect(.degrees(landed || reduceMotion ? 0 : -900), axis: (x: 1, y: 0.12, z: 0), perspective: 0.4)
+                .visualEffect { [landed, reduceMotion] effect, _ in
+                    effect.offset(y: landed || reduceMotion ? 0 : -640)
+                }
+                .opacity(landed || !reduceMotion ? 1 : 0)
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Tier \(tier.rawValue) of \(RankTier.allCases.count)")
     }
 }

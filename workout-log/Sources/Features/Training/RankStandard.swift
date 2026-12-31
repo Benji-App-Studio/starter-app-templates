@@ -33,5 +33,16 @@ enum RankStandard: Sendable {
         "pull-up": .reps(15),
         "dip": .reps(20),
         "plank": .reps(90),
+        "bodyweight-squat": .reps(60),
+        "glute-bridge": .reps(50),
+        "lunge": .load(bodyweightMultiple: 0.8),
+        "goblet-squat": .load(bodyweightMultiple: 0.6),
+        "kettlebell-goblet-squat": .load(bodyweightMultiple: 0.6),
+        "kettlebell-swing": .load(bodyweightMultiple: 0.6),
+        "superman": .reps(40),
+        "reverse-snow-angel": .reps(30),
+        "pike-push-up": .reps(25),
+        "diamond-push-up": .reps(30),
+        "bench-dip": .reps(35),
     ]
 }

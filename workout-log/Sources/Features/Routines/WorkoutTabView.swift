@@ -17,7 +17,7 @@ struct WorkoutTabView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            Group {
+            SlidingPanes(tabs: [WorkoutTab.tracker, .plan], selection: tab) { tab in
                 switch tab {
                 case .tracker:
                     TrackerPane(

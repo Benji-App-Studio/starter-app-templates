@@ -4,6 +4,15 @@ import Foundation
 extension OnboardingConfig {
     static func tourWeek(_ week: Int) -> String { "Week \(week)" }
     static let tourWeeks = 3
+    /// Whose plan the tour shows: a regular in a full gym.
+    static var tourProfile: Profile {
+        var profile = Profile.defaults
+        profile.experience = "intermediate"
+        profile.location = "large-gym"
+        profile.equipment = equipmentForLocation["large-gym"] ?? []
+        profile.daysPerWeek = 4
+        return profile
+    }
     static let startWorkout = "Start workout"
     static let sampleKcalLeft = 1240
     static let kcalLeft = "kcal left"

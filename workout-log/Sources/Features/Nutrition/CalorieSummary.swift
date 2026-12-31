@@ -34,6 +34,7 @@ struct CalorieSummary: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .animation(Motion.fill, value: food)
     }
 

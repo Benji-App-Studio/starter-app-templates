@@ -5,8 +5,8 @@ struct ProCelebration: View {
     let onFinish: () -> Void
 
     var body: some View {
-        CenteredScrollPage {
-            VStack(spacing: Theme.Spacing.section) {
+        FilledPage {
+            RackStack(alignment: .center, spacing: Theme.Spacing.section, from: 0) {
                 Text("Welcome to Pro!".uppercased())
                     .font(Theme.Typeface.splash)
                     .foregroundStyle(Theme.onHero)
@@ -16,7 +16,7 @@ struct ProCelebration: View {
                 Circle()
                     .fill(Theme.onHero)
                     .frame(width: Theme.Size.proMedallion, height: Theme.Size.proMedallion)
-                    .overlay { Mascot(pose: .cheer, size: Theme.Size.proMedallionMascot, breathes: true) }
+                    .overlay { Mascot(pose: .cheer, size: Theme.Size.proMedallionMascot) }
             }
         }
         .task {

@@ -11,7 +11,7 @@ struct TargetWeightStep: View {
         let scale = WeightScale(units: model.units)
         let current = scale.tick(for: flow.weightKg)
         QuestionPage(bubble: OnboardingConfig.targetBubble, title: OnboardingConfig.targetTitle) {
-            VStack(spacing: Theme.Spacing.lg) {
+            RackStack(alignment: .center, spacing: Theme.Spacing.lg) {
                 HeroValue(value: scale.text(flow.targetKg), unit: scale.unitLabel)
                 TargetCard(currentKg: flow.weightKg, targetKg: flow.targetKg, units: model.units)
                 RulerPicker(axis: .horizontal, count: scale.count, majorEvery: scale.majorEvery, index: $index,
@@ -21,7 +21,6 @@ struct TargetWeightStep: View {
                     .accessibilityValue("\(scale.text(flow.targetKg)) \(scale.unitLabel)")
             }
             .frame(maxWidth: .infinity)
-            .padding(.top, Theme.Spacing.md)
         }
         .onAppear { index = scale.tick(for: flow.targetKg) }
         .onChange(of: index) { _, new in flow.targetKg = WeightScale(units: model.units).kilograms(for: new) }

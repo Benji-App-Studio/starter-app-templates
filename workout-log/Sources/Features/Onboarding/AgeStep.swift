@@ -6,7 +6,7 @@ struct AgeStep: View {
 
     var body: some View {
         QuestionPage(bubble: OnboardingConfig.ageBubble) {
-            VStack(spacing: Theme.Spacing.md) {
+            RackStack(alignment: .center, spacing: Theme.Spacing.md) {
                 WheelPicker(values: Array(OnboardingConfig.ageRange), selection: $flow.age)
                     .padding(.horizontal, Theme.Size.heroInset)
                     .accessibilityLabel(OnboardingConfig.ageBubble)
@@ -15,7 +15,6 @@ struct AgeStep: View {
                     .foregroundStyle(Theme.muted)
             }
             .frame(maxWidth: .infinity)
-            .padding(.top, Theme.Spacing.xl)
         }
     }
 }

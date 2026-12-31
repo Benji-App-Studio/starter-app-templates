@@ -3,10 +3,9 @@ import SwiftUI
 /// The pages between the paywall and the app. A buyer sees "Welcome to Pro", the "PRO" splash and the
 /// Pro tour (ending on "Your trial has started" when the purchase started one); someone who closed the
 /// paywall skips straight to "Welcome, name". Both end on "Your first 30 days", whose button sets
-/// `welcomeDone`. Same chrome as onboarding: pages change in place, the button stays pinned.
+/// `welcomeDone`. The parts of each page slide on as in onboarding; the button stays pinned.
 struct WelcomeView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(PaywallConfig.trialStartedKey) private var trialDays = 0
     /// Decided once on appear, so a later change to `entitled` cannot reroute the pages.
@@ -15,17 +14,9 @@ struct WelcomeView: View {
     var body: some View {
         ZStack {
             if let step {
-                if step.isHero {
-                    HeroBackdrop()
-                        .transition(.opacity)
-                } else {
-                    Theme.background
-                        .ignoresSafeArea()
-                        .transition(.opacity)
+                TurningPages(step: step, isForward: true) { step in
+                    page(step)
                 }
-                page(step)
-                    .id(step)
-                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -36,14 +27,18 @@ struct WelcomeView: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if let title = step?.buttonTitle {
-                ActionDock(title: title, action: advance)
+                ActionDock(title: title, isClear: true, action: advance)
+                    .transition(reduceMotion ? .opacity : .move(edge: .bottom))
             }
         }
-        .environment(\.colorScheme, step?.isHero == false ? colorScheme : .dark)
+        .background { HeroBackdrop() }
+        .animation(Motion.reduced(Motion.dockUp, reduceMotion: reduceMotion), value: step?.buttonTitle == nil)
+        .environment(\.colorScheme, .dark)
         .onAppear {
             guard step == nil else { return }
             step = model.entitled ? .celebration : .name
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
     @ViewBuilder
@@ -67,13 +62,13 @@ struct WelcomeView: View {
         let next: WelcomeStage?
         switch step {
         case .celebration: next = .splash
-        case .splash: next = .tour(.adFree)
+        case .splash: next = .tour(.ranks)
         case .tour(let page): next = page.next(includesTrial: trialDays > 0).map(WelcomeStage.tour) ?? .name
         case .name: next = .firstDays
         case .firstDays: next = nil
         }
         if let next {
-            withAnimation(Motion.step) { self.step = next }
+            self.step = next
         } else {
             model.welcomeDone = true
         }

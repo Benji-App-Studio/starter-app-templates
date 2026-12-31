@@ -6,7 +6,8 @@ struct PhoneFrame<Content: View>: View {
 
     var body: some View {
         content
-            .padding(Theme.Spacing.sm)
+            .padding(.horizontal, Theme.Size.phoneBezel + Theme.Spacing.sm)
+            .padding(.vertical, Theme.Size.phoneBezel + Theme.Spacing.md)
             .frame(width: Theme.Size.phoneWidth)
             .frame(minHeight: Theme.Size.phoneHeight, alignment: .top)
             .background(Theme.background, in: .rect(cornerRadius: Theme.Size.phoneRadius))
@@ -15,5 +16,6 @@ struct PhoneFrame<Content: View>: View {
                     .strokeBorder(Theme.hairline, lineWidth: Theme.Size.phoneBezel)
             }
             .accessibilityHidden(true)
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 }

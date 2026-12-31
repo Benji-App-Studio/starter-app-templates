@@ -6,6 +6,7 @@ import SwiftUI
 struct ProfileView: View {
     @Environment(AppModel.self) private var model
     @Environment(Navigator.self) private var navigator
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Query(sort: \Workout.startedAt) private var workouts: [Workout]
     @Query private var meals: [Meal]
     @Query private var customExercises: [CustomExercise]
@@ -39,6 +40,8 @@ struct ProfileView: View {
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.md)
             }
+            // Keeps the page out of the status bar: nothing scrolls behind the clock.
+            .padding(.top, Theme.Line.hairline)
             .background(Theme.background)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: ProfileRoute.self) { route in
@@ -77,7 +80,7 @@ struct ProfileView: View {
     }
 
     private func tiles(claimable: Int) -> some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: 4), spacing: Theme.Spacing.md) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.xs), count: dynamicTypeSize.isAccessibilitySize ? 2 : 4), spacing: Theme.Spacing.md) {
             ProfileTile(title: "Pro", symbol: "crown.fill", tint: Theme.gold) {
                 if model.entitled { showsProInfo = true } else { navigator.showsPaywall = true }
             }

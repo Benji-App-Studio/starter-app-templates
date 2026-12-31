@@ -37,10 +37,7 @@ struct RoutineFolder<Content: View>: View {
             .accessibilityValue(isExpanded ? "Open" : "Closed")
             .sensoryFeedback(.impact(weight: .light), trigger: isExpanded)
 
-            if isExpanded {
-                content
-                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-            }
+            Unrolled(isOpen: isExpanded) { content }
         }
     }
 }

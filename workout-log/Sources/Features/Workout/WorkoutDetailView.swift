@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 /// A finished workout: total volume, the scoreboard, its note, the records it set and every set,
-/// one card per exercise. Delete asks first.
+/// one card per exercise. Tap a set to put it right; Delete asks first.
 struct WorkoutDetailView: View {
     let workout: Workout
 
@@ -11,6 +11,7 @@ struct WorkoutDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @Query private var customExercises: [CustomExercise]
     @State private var confirmsDelete = false
+    @State private var editing: WorkoutSet?
 
     var body: some View {
         if workout.isDeleted || workout.modelContext == nil {
@@ -65,7 +66,11 @@ struct WorkoutDetailView: View {
                         LoggedBlockHeader(info: index.info(group.exerciseID))
                         ForEach(group.sets) { set in
                             TableDivider()
-                            LoggedSetRow(set: set, units: model.units)
+                            Button { editing = set } label: {
+                                LoggedSetRow(set: set, units: model.units)
+                            }
+                            .buttonStyle(PressStyle())
+                            .accessibilityHint("Changes or deletes this set")
                         }
                     }
                     .cardBackground()
@@ -87,6 +92,7 @@ struct WorkoutDetailView: View {
         }
         .background(Theme.background)
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $editing) { EditSetSheet(set: $0, exerciseName: index.name($0.exerciseID)) }
         .sensoryFeedback(.warning, trigger: confirmsDelete) { _, new in new }
     }
 

@@ -1,17 +1,22 @@
 import SwiftUI
 
-/// "Pick an avatar": six avatars in a 2 × 3 grid. Single select; the picked one gets the mint border.
+/// "Pick an avatar": six avatars in two rows of three, the person's own first. Single select; the picked one gets the mint border.
 struct AvatarPickStep: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
         let selected = model.answer(ProfileKey.avatar)
         QuestionPage(bubble: OnboardingConfig.avatarPickBubble) {
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: Theme.Spacing.md),
-                                GridItem(.flexible(), spacing: Theme.Spacing.md)],
-                      spacing: Theme.Spacing.md) {
-                ForEach(1...OnboardingConfig.avatarCount, id: \.self) { avatar in
-                    tile(avatar, isSelected: selected == String(avatar))
+            let avatars = OnboardingConfig.avatars(for: model.profile.sex)
+            Grid(horizontalSpacing: Theme.Spacing.sm, verticalSpacing: Theme.Spacing.sm) {
+                ForEach(0..<2, id: \.self) { row in
+                    GridRow {
+                        ForEach(0..<3, id: \.self) { column in
+                            let avatar = avatars[row * 3 + column]
+                            tile(avatar, isSelected: selected == String(avatar))
+                                .racked(1 + row * 3 + column)
+                        }
+                    }
                 }
             }
             .sensoryFeedback(.selection, trigger: selected)
@@ -25,7 +30,7 @@ struct AvatarPickStep: View {
             Image("avatar-\(avatar)")
                 .resizable()
                 .scaledToFit()
-                .padding(Theme.Spacing.sm)
+                .padding(Theme.Spacing.xs)
                 .frame(maxWidth: .infinity, minHeight: Theme.Size.avatarTile, maxHeight: Theme.Size.avatarTile)
                 .background(isSelected ? Theme.selectTint : Theme.surface, in: .rect(cornerRadius: Theme.Radius.hero))
                 .overlay {

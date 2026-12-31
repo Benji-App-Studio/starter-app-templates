@@ -9,7 +9,7 @@ struct SetTableHeader: View {
             Text("Set").frame(width: Theme.Size.setColumn)
             Text("Prev").frame(width: Theme.Size.previousColumn)
             Text(units.rawValue).frame(maxWidth: .infinity)
-            Text("Reps").frame(maxWidth: .infinity)
+            Text("Reps").frame(maxWidth: Theme.Size.repsField)
             Image(systemName: "checkmark").frame(width: Theme.Size.checkColumn)
         }
         .textCase(.uppercase)
@@ -20,5 +20,6 @@ struct SetTableHeader: View {
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.vertical, Theme.Spacing.xs)
         .accessibilityHidden(true)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 }

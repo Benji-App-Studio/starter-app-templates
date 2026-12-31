@@ -9,8 +9,8 @@ struct ProTourContent: View {
 
     var body: some View {
         @Bindable var model = model
-        CenteredScrollPage {
-            VStack(spacing: Theme.Spacing.xl) {
+        FilledPage {
+            RackStack(alignment: .center, spacing: Theme.Spacing.xl, from: 0) {
                 if page == .trial {
                     TrialBell()
                     Text("Your \(trialDays)-day trial has started")
@@ -38,8 +38,6 @@ struct ProTourContent: View {
     private func art(model: Bindable<AppModel>) -> some View {
         let profile = self.model.profile
         switch page {
-        case .adFree:
-            ProAdFreeArt()
         case .ranks:
             ProMuscleArt()
         case .plans:

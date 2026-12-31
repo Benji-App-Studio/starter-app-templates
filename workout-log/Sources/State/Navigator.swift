@@ -13,6 +13,8 @@ final class Navigator {
     var showsPaywall = false
     /// The Good Hustle summary of the workout just finished; set by the workout cover, shown by `WorkoutCover`.
     var finishedWorkoutID: PersistentIdentifier?
+    /// Set when the workout that earns the App Store rating question closes; `MainView` asks.
+    var asksForReview = false
     let rest = RestTimer()
 
     /// Starts a workout from a routine (or empty) and opens it. When another one is still open,

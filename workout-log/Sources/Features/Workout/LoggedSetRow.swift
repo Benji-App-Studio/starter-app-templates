@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A saved set in a finished workout: number, weight × reps, and the PR mark when it was one.
+/// A saved set in a finished workout: number, weight × reps, the PR mark when it was one and the pencil that opens it.
 struct LoggedSetRow: View {
     let set: WorkoutSet
     let units: WeightUnit
@@ -19,9 +19,14 @@ struct LoggedSetRow: View {
             if set.isPR {
                 RecordBadge()
             }
+            Image(systemName: "pencil")
+                .font(Theme.Icon.cell)
+                .foregroundStyle(Theme.muted)
+                .accessibilityHidden(true)
         }
         .padding(.horizontal, Theme.Spacing.md)
         .frame(minHeight: Theme.Size.row)
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
     }
 }

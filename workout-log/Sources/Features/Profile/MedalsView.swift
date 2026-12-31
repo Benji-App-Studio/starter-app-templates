@@ -36,8 +36,8 @@ struct MedalsView: View {
                 .font(Theme.Typeface.title)
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: Theme.Size.profileMedal + Theme.Spacing.lg), spacing: Theme.Spacing.md)],
-                      spacing: Theme.Spacing.lg) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.sm, alignment: .top), count: 3),
+                      spacing: Theme.Spacing.sm) {
                 ForEach(medals) { MedalCell(medal: $0) }
             }
         }

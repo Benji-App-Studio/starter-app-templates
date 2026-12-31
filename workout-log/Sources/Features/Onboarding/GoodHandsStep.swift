@@ -4,7 +4,7 @@ import SwiftUI
 struct GoodHandsStep: View {
     var body: some View {
         QuestionPage(bubble: OnboardingConfig.goodHandsBubble) {
-            VStack(spacing: Theme.Spacing.xl) {
+            RackStack(alignment: .center, spacing: Theme.Spacing.xl) {
                 ComparisonChart()
                 Text("\(Text(OnboardingConfig.goodHandsLead).foregroundStyle(Theme.accent)) \(OnboardingConfig.goodHandsRest)")
                     .foregroundStyle(Theme.ink)

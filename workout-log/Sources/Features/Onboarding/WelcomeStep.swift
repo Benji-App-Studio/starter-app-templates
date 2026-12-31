@@ -3,9 +3,10 @@ import SwiftUI
 /// The first page: Kip waving, the app's name as a wordmark, the tagline and a row of lifters.
 struct WelcomeStep: View {
     var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.Spacing.lg) {
-                Mascot(pose: .wave, size: Theme.Size.mascotLarge, breathes: true)
+        FilledPage {
+            RackStack(alignment: .center, spacing: Theme.Spacing.lg, from: 0) {
+                Mascot(pose: .wave, size: Theme.Size.mascotHero)
+                    .background { RayBurst() }
                 VStack(spacing: Theme.Spacing.xs) {
                     Text(AppConfig.name.uppercased())
                         .font(Theme.Typeface.splash)
@@ -25,15 +26,10 @@ struct WelcomeStep: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: size, height: size)
-                            .opacity(index == 3 ? 1 : Theme.Opacity.done)
                     }
                 }
                 .accessibilityHidden(true)
             }
-            .padding(Theme.Spacing.gutter)
-            .frame(maxWidth: .infinity)
         }
-        .defaultScrollAnchor(.center, for: .alignment)
-        .scrollIndicators(.hidden)
     }
 }

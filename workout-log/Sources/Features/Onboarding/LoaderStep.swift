@@ -9,11 +9,13 @@ struct LoaderStep: View {
 
     var body: some View {
         let bars = OnboardingConfig.loaderBars
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+        FilledPage {
+            RackStack(alignment: .center, spacing: Theme.Spacing.xl, from: 0) {
+                Mascot(pose: barsDone == bars.count ? .cheer : .lift, size: Theme.Size.mascotLarge)
                 Text(OnboardingConfig.loaderTitle)
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
                 TimelineView(.animation) { context in
                     let elapsed = context.date.timeIntervalSince(start)
@@ -24,17 +26,12 @@ struct LoaderStep: View {
                         }
                     }
                 }
-                HStack(alignment: .top, spacing: Theme.Spacing.md) {
-                    Mascot(pose: .think, size: Theme.Size.mascotSmall, breathes: true)
-                    Text(OnboardingConfig.loaderFootnote)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.muted)
-                }
-                .padding(.top, Theme.Spacing.lg)
+                Text(OnboardingConfig.loaderFootnote)
+                    .font(Theme.Typeface.body)
+                    .foregroundStyle(Theme.muted)
+                    .multilineTextAlignment(.center)
             }
-            .padding(Theme.Spacing.gutter)
         }
-        .scrollIndicators(.hidden)
         .sensoryFeedback(trigger: barsDone) { _, count in
             count == bars.count ? .success : .impact(weight: .light)
         }

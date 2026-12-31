@@ -3,8 +3,8 @@ import SwiftUI
 /// The big "PRO" splash under the app's name, with sparkles and Kip lifting.
 struct ProSplash: View {
     var body: some View {
-        CenteredScrollPage {
-            VStack(spacing: Theme.Spacing.xl) {
+        FilledPage {
+            RackStack(alignment: .center, spacing: Theme.Spacing.xl, from: 0) {
                 VStack(spacing: 0) {
                     Text(AppConfig.name.uppercased())
                         .font(Theme.Typeface.splash)
@@ -19,7 +19,7 @@ struct ProSplash: View {
                 .overlay(alignment: .bottomLeading) { sparkle.offset(x: -Theme.Spacing.xl) }
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
-                Mascot(pose: .lift, breathes: true)
+                Mascot(pose: .lift)
                     .background {
                         Circle()
                             .fill(Theme.onHero.opacity(Theme.Opacity.tint))

@@ -45,7 +45,7 @@ struct ExerciseRankPane: View {
                     .foregroundStyle(Theme.ink)
                 if let next = rank.tier.next {
                     FillBar(value: rank.progress, tint: Theme.select)
-                    Text("Next: \(next.title), \(requirement(for: next).lowercased())")
+                    Text("Next: \(next.title) · \(requirement(for: next))")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
                         .multilineTextAlignment(.center)

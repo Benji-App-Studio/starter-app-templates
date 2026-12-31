@@ -3,15 +3,15 @@ import SwiftUI
 /// "Your first 30 days": four milestones on a timeline, from the first log to a month in.
 struct FirstDaysPage: View {
     var body: some View {
-        CenteredScrollPage {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+        FilledPage {
+            RackStack(spacing: Theme.Spacing.xl, from: 0) {
                 Text("Your first 30 days")
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.ink)
                     .frame(maxWidth: .infinity)
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
-                VStack(spacing: 0) {
+                RackStack(spacing: 0) {
                     MilestoneRow(
                         symbol: "figure.strengthtraining.traditional",
                         title: "Day 1: Log workouts and meals",

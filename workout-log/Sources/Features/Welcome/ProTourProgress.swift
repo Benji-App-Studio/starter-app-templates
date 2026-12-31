@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The Pro tour's progress row: five numbered steps and a check, joined by a bar that fills up to
+/// The Pro tour's progress row: four numbered steps and a check, joined by a bar that fills up to
 /// the current one.
 struct ProTourProgress: View {
     let current: ProTourPage
@@ -8,7 +8,7 @@ struct ProTourProgress: View {
     var body: some View {
         HStack(spacing: 0) {
             ForEach(ProTourPage.allCases, id: \.self) { page in
-                if page != .adFree {
+                if page != .ranks {
                     Capsule()
                         .fill(page.rawValue <= current.rawValue ? Theme.accent : Theme.raised)
                         .frame(height: Theme.Size.progressBar)

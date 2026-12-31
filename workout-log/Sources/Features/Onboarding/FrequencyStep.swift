@@ -10,7 +10,7 @@ struct FrequencyStep: View {
         let count = model.answer(ProfileKey.daysPerWeek)
         let days = OnboardingAnswers.list(model.answer(ProfileKey.specificDays))
         QuestionPage(bubble: OnboardingConfig.frequencyBubble) {
-            VStack(spacing: Theme.Spacing.sm) {
+            RackStack(spacing: Theme.Spacing.xs) {
                 PillSegment(items: [(false, OnboardingConfig.perWeek), (true, OnboardingConfig.specificDays)],
                             selection: $flow.specificDays)
                     .padding(.bottom, Theme.Spacing.xs)

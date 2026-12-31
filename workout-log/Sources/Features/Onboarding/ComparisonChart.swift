@@ -3,6 +3,7 @@ import SwiftUI
 /// Good-hands chart: a steady line that comes down and holds next to a dashed quick fix that dips
 /// and rebounds. Shape only, no numbers: it illustrates the idea, it does not report results.
 struct ComparisonChart: View {
+    @Environment(\.pageHeight) private var pageHeight
     private static let steady = [CGPoint(x: 0, y: 0.2), CGPoint(x: 0.3, y: 0.3), CGPoint(x: 0.6, y: 0.68),
                                  CGPoint(x: 0.85, y: 0.8), CGPoint(x: 1, y: 0.82)]
     private static let quick = [CGPoint(x: 0, y: 0.2), CGPoint(x: 0.28, y: 0.55), CGPoint(x: 0.45, y: 0.76),
@@ -32,7 +33,7 @@ struct ComparisonChart: View {
                             .font(Theme.Typeface.caption)
                             .foregroundStyle(Theme.muted)
                             .frame(maxWidth: .infinity, alignment: .trailing)
-                            .padding(.trailing, Theme.Spacing.lg)
+                            .padding(.trailing, Theme.Spacing.section)
                         Text(OnboardingConfig.goodHandsSteady)
                             .font(Theme.Typeface.heading)
                             .foregroundStyle(Theme.accent)
@@ -41,7 +42,7 @@ struct ComparisonChart: View {
                     }
                 }
             }
-            .frame(height: Theme.Size.chart)
+            .frame(height: min(Theme.Size.chart, pageHeight * Theme.Size.chartShare))
             Divider().overlay(Theme.hairline)
             HStack {
                 Text(OnboardingConfig.goodHandsStart)

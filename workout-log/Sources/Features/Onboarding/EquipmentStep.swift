@@ -9,7 +9,7 @@ struct EquipmentStep: View {
     var body: some View {
         let selected = OnboardingAnswers.list(model.answer(ProfileKey.equipment))
         QuestionPage(bubble: OnboardingConfig.equipmentBubble) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+            RackStack(spacing: Theme.Spacing.lg) {
                 ForEach(OnboardingConfig.equipment) { group in
                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                         Text(group.title)

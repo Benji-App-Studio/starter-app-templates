@@ -23,19 +23,20 @@ struct SessionRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         } trailing: {
             VStack(alignment: .trailing, spacing: Theme.Spacing.xxs) {
-                Text(Formats.volume(workout.volumeKg, units))
-                    .font(Theme.Typeface.numeralSmall)
-                    .foregroundStyle(Theme.ink)
-                    .lineLimit(1)
-                if workout.recordCount > 0 {
-                    Label("\(units.rawValue) · \(Formats.count(workout.recordCount, "PR"))", systemImage: "trophy.fill")
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.record)
-                        .labelStyle(.titleAndIcon)
-                } else {
+                HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xxs) {
+                    Text(Formats.volume(workout.volumeKg, units))
+                        .font(Theme.Typeface.numeralSmall)
+                        .foregroundStyle(Theme.ink)
                     Text(units.rawValue)
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
+                }
+                .lineLimit(1)
+                if workout.recordCount > 0 {
+                    Label(Formats.count(workout.recordCount, "PR"), systemImage: "trophy.fill")
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.record)
+                        .labelStyle(.titleAndIcon)
                 }
             }
             .fixedSize()

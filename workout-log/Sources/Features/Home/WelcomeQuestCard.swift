@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The green Getting Started card: the welcome quest's title, how much of it is done as a ring, and
+/// The first Getting Started card: the welcome quest's title, how much of it is done as a ring, and
 /// Continue (opens the checklist) or, once every step is done, Claim.
 struct WelcomeQuestCard: View {
     let steps: [Quest]
@@ -16,19 +16,21 @@ struct WelcomeQuestCard: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text("Welcome quest")
                     .font(Theme.Typeface.heading)
+                    .foregroundStyle(Theme.ink)
                 Text(isComplete
                      ? "Every step done. Your bonus is waiting."
                      : "Finish your first day on \(AppConfig.name) and grab a bonus.")
                     .font(Theme.Typeface.body)
-                    .opacity(Theme.Opacity.pressed)
+                    .foregroundStyle(Theme.muted)
                     .fixedSize(horizontal: false, vertical: true)
                     .contentTransition(.opacity)
             }
             Spacer(minLength: 0)
             HStack(alignment: .center, spacing: Theme.Spacing.md) {
-                ProgressRing(value: fraction, tint: Theme.onAccent, lineWidth: Theme.Size.ringStrokeSmall) {
+                ProgressRing(value: fraction, tint: Theme.success, lineWidth: Theme.Size.ringStrokeSmall) {
                     Text(fraction, format: .percent.precision(.fractionLength(0)))
                         .font(Theme.Typeface.badge)
+                        .foregroundStyle(Theme.ink)
                         .contentTransition(.numericText())
                         .minimumScaleFactor(Theme.Fit.number)
                 }
@@ -39,16 +41,14 @@ struct WelcomeQuestCard: View {
                 PrimaryButton(
                     title: isComplete ? "Claim" : "Continue",
                     systemImage: isComplete ? "gift.fill" : nil,
-                    face: Theme.surface, lip: Theme.hairline, ink: Theme.ink,
                     action: isComplete ? onClaim : onContinue
                 )
                 .fixedSize()
             }
         }
-        .foregroundStyle(Theme.onAccent)
         .padding(Theme.Spacing.lg)
         .frame(maxWidth: .infinity, minHeight: Theme.Size.homeHeroCard, alignment: .topLeading)
-        .background(Theme.success, in: .rect(cornerRadius: Theme.Radius.hero))
+        .cardBackground(radius: Theme.Radius.hero)
         .animation(Motion.step, value: isComplete)
     }
 }

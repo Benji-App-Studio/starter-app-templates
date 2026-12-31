@@ -12,7 +12,10 @@ struct MedalCell: View {
                 .frame(width: Theme.Size.profileMedal, height: Theme.Size.profileMedal)
                 .background(medal.isEarned ? Theme.gold : Theme.raised, in: .circle)
                 .overlay {
-                    Circle().strokeBorder(medal.isEarned ? Theme.gold : Theme.hairline, lineWidth: Theme.Size.selectBorder)
+                    // The rim of a weight plate.
+                    Circle()
+                        .inset(by: Theme.Spacing.xxs)
+                        .strokeBorder(medal.isEarned ? Theme.onAccent.opacity(Theme.Opacity.tint) : Theme.hairline, lineWidth: Theme.Size.selectBorder)
                 }
             Text(medal.title)
                 .font(Theme.Typeface.label)

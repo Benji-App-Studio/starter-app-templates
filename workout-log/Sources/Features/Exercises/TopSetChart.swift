@@ -30,10 +30,12 @@ struct TopSetChart: View {
                 .foregroundStyle(point.id == points.count - 1 ? Theme.accent : Theme.ink)
                 .symbolSize(point.id == points.count - 1 ? Theme.Size.chartPointLatest : Theme.Size.chartPoint)
         }
+        .chartPlotStyle { $0.plotSweep() }
         .chartYScale(domain: .automatic(includesZero: false))
         .chartXAxis {
             AxisMarks(values: [0, max(0, points.count - 1)]) { value in
-                AxisValueLabel {
+                // The last date hangs inside the plot, or the edge would drop it.
+                AxisValueLabel(anchor: value.index == 0 ? .topLeading : .topTrailing) {
                     if let index = value.as(Int.self), points.indices.contains(index) {
                         Text(Formats.shortDate(points[index].date))
                             .font(Theme.Typeface.axis)

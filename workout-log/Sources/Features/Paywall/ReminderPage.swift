@@ -6,8 +6,8 @@ struct ReminderPage: View {
     @Binding var daysBefore: Int
 
     var body: some View {
-        CenteredScrollPage {
-            VStack(spacing: Theme.Spacing.xl) {
+        FilledPage {
+            RackStack(alignment: .center, spacing: Theme.Spacing.xl, from: 0) {
                 Text(PaywallConfig.reminderTitle)
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)

@@ -1,27 +1,17 @@
 import SwiftUI
 
-/// A big square answer card (Yes / No, Male / Female): a large glyph over an uppercase label.
-/// `glyph` is an SF Symbol name, or a plain character like ♂ when `isSymbol` is false.
-struct SquareChoiceCard: View {
+/// A big answer card (Yes / No, Male / Female): art over an uppercase label.
+struct SquareChoiceCard<Art: View>: View {
     let title: String
-    let glyph: String
-    var isSymbol = true
     let isSelected: Bool
     let action: () -> Void
+    @ViewBuilder let art: Art
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: Theme.Spacing.sm) {
-                Group {
-                    if isSymbol {
-                        Image(systemName: glyph)
-                    } else {
-                        Text(glyph)
-                    }
-                }
-                .font(Theme.Typeface.numeralMedium)
-                .foregroundStyle(isSelected ? Theme.select : Theme.muted)
-                .accessibilityHidden(true)
+            VStack(spacing: Theme.Spacing.md) {
+                art
+                    .accessibilityHidden(true)
                 Text(title.uppercased())
                     .font(Theme.Typeface.button)
                     .foregroundStyle(isSelected ? Theme.select : Theme.ink)

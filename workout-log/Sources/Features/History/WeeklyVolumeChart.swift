@@ -8,13 +8,25 @@ struct WeeklyVolumeChart: View {
     let weeks: [WeekVolume]
     let units: WeightUnit
 
+    /// Every second week, counted back from this one, so the dates never touch.
+    private var labelled: Set<String> {
+        Set(weeks.reversed().enumerated().filter { $0.offset.isMultiple(of: 2) }.map { Formats.shortDate($0.element.start) })
+    }
+
     private var isEmpty: Bool { weeks.allSatisfy { $0.volumeKg == 0 } }
 
     var body: some View {
+        DrawOnAppear { drawn in
+            chart(drawn)
+        }
+    }
+
+    /// The bars stand up from the base line as `drawn` goes to 1.
+    private func chart(_ drawn: Double) -> some View {
         Chart(weeks) { week in
             BarMark(
                 x: .value("Week", Formats.shortDate(week.start)),
-                y: .value("Volume", units.fromKilograms(week.volumeKg)),
+                y: .value("Volume", units.fromKilograms(week.volumeKg) * drawn),
                 width: .ratio(Theme.Size.barShare)
             )
             .foregroundStyle(week.isCurrent ? Theme.accent : Theme.chartQuiet)
@@ -24,12 +36,11 @@ struct WeeklyVolumeChart: View {
         .chartXAxis {
             AxisMarks { value in
                 AxisValueLabel {
-                    if let label = value.as(String.self) {
+                    if let label = value.as(String.self), labelled.contains(label) {
                         Text(label)
                             .font(Theme.Typeface.axis)
                             .foregroundStyle(label == weeks.last.map { Formats.shortDate($0.start) } ? Theme.accent : Theme.muted)
-                            .lineLimit(1)
-                            .minimumScaleFactor(Theme.Fit.label)
+                            .fixedSize()
                     }
                 }
             }

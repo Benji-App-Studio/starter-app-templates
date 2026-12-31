@@ -6,21 +6,16 @@ struct NutritionIntroStep: View {
     let step: OnboardingStep
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.Spacing.xl) {
-                MascotBubble(text: text, pose: pose)
-                PhoneFrame {
-                    switch step {
-                    case .nutritionLog: MealEntryArt()
-                    case .nutritionRings: NutritionRingsArt()
-                    default: MealListArt()
-                    }
+        QuestionPage(bubble: text, pose: pose) {
+            PhoneFrame {
+                switch step {
+                case .nutritionLog: MealEntryArt()
+                case .nutritionRings: NutritionRingsArt()
+                default: MealListArt()
                 }
             }
-            .padding(Theme.Spacing.gutter)
-            .frame(maxWidth: .infinity)
+            .racked(1)
         }
-        .scrollIndicators(.hidden)
     }
 
     private var text: String {

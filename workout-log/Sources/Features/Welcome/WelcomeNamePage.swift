@@ -8,8 +8,8 @@ struct WelcomeNamePage: View {
     private var showsRing: Bool { model.entitled && model.proBorder }
 
     var body: some View {
-        CenteredScrollPage {
-            VStack(spacing: Theme.Spacing.lg) {
+        FilledPage {
+            RackStack(alignment: .center, spacing: Theme.Spacing.lg, from: 0) {
                 Image(model.profile.avatarAsset)
                     .resizable()
                     .scaledToFill()

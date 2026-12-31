@@ -1,6 +1,6 @@
 import Foundation
 
-/// Calendar helpers. Weeks run Monday to Sunday, as on the week ring.
+/// Calendar helpers. Weeks run Monday to Sunday.
 enum DateMath {
     static var calendar: Calendar {
         var calendar = Calendar.current

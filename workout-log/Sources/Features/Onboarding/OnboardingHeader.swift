@@ -23,5 +23,6 @@ struct OnboardingHeader: View {
         .padding(.leading, Theme.Spacing.xs)
         .padding(.trailing, Theme.Spacing.gutter)
         .frame(height: Theme.Size.tapTarget)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 }

@@ -24,12 +24,13 @@ struct FinishStatCard: View {
                 .lineLimit(1)
                 .minimumScaleFactor(Theme.Fit.number)
                 .contentTransition(.numericText())
-            .padding(.horizontal, Theme.Spacing.xs)
-            .frame(maxWidth: .infinity, minHeight: Theme.Size.finishStatValue)
-            .background(Theme.heroBottom, in: .rect(cornerRadius: Theme.Radius.table - Theme.Spacing.xxs))
-            .padding([.horizontal, .bottom], Theme.Spacing.xxs)
+                .padding(.horizontal, Theme.Spacing.xs)
+                .frame(maxWidth: .infinity, minHeight: Theme.Size.finishStatValue)
+                .background(Theme.heroBottom, in: .rect(cornerRadius: Theme.Radius.table - Theme.Spacing.xxs))
+                .padding([.horizontal, .bottom], Theme.Spacing.xxs)
         }
         .background(tint, in: .rect(cornerRadius: Theme.Radius.table))
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityElement(children: .combine)
     }
 }

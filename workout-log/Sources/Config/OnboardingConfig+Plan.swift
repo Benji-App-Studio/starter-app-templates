@@ -40,7 +40,7 @@ extension OnboardingConfig {
     ]
 
     static let nutritionTrack = "Food is a big part of your goal, so logging it is quick."
-    static let nutritionLog = "Type what you ate and the calories. Add protein, carbs and fat if you know them."
+    static let nutritionLog = "Type what you ate and the calories. The macros are up to you."
     static let nutritionRings = "Fill your rings each day and you'll stay on track."
     static let sampleMeals: [(slot: String, name: String, kcal: Int)] = [
         ("Breakfast", "Oats and berries", 420),

@@ -20,7 +20,7 @@ struct RanksView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.section) {
                 SegmentBar(items: RankSection.allCases.map { (value: $0, title: $0.title) }, selection: $section)
-                Group {
+                SlidingPanes(tabs: RankSection.allCases, selection: section) { section in
                     switch section {
                     case .yourRank:
                         YourRankPane(
@@ -37,12 +37,10 @@ struct RanksView: View {
                         CalculatorPane(index: index, bodyweightKg: bodyweight, units: model.units)
                     }
                 }
-                .transition(.opacity)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.md)
             .padding(.bottom, Theme.Spacing.section)
-            .animation(Motion.step, value: section)
         }
         .background(Theme.background)
         .safeAreaInset(edge: .top, spacing: 0) {

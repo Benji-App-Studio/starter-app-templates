@@ -32,6 +32,7 @@ struct RankHistoryChart: View {
                     PointMark(x: .value("Week", point.weekStart), y: .value("Tier", point.tier.rawValue))
                         .foregroundStyle(point.tier.ranksTint)
                 }
+                .chartPlotStyle { $0.plotSweep() }
                 .chartYScale(domain: RankTier.stone.rawValue...RankTier.legend.rawValue)
                 .chartYAxis {
                     AxisMarks(values: RankTier.allCases.map(\.rawValue)) { value in

@@ -39,6 +39,7 @@ struct SegmentBar<Value: Hashable>: View {
         .overlay(alignment: .bottom) {
             Rectangle().fill(Theme.hairline).frame(height: Theme.Line.hairline)
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .animation(Motion.step, value: selection)
         .sensoryFeedback(.selection, trigger: selection)
     }

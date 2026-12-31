@@ -11,7 +11,7 @@ struct WeightStep: View {
         @Bindable var model = model
         let scale = WeightScale(units: model.units)
         QuestionPage(bubble: OnboardingConfig.weightBubble) {
-            VStack(spacing: Theme.Spacing.lg) {
+            RackStack(alignment: .center, spacing: Theme.Spacing.lg) {
                 PillSegment(items: [(WeightUnit.kg, OnboardingConfig.kgLabel), (WeightUnit.lb, OnboardingConfig.lbsLabel)], selection: $model.units)
                     .frame(maxWidth: Theme.Size.unitToggle)
                 HeroValue(value: scale.text(flow.weightKg), unit: scale.unitLabel)

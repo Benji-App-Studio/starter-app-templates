@@ -22,6 +22,7 @@ struct BMICard: View {
             Text(OnboardingConfig.bmiDetail)
                 .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Theme.Spacing.md)

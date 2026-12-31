@@ -53,7 +53,7 @@ enum RecordMath {
     }
 
     /// Works the record flags out again for every finished workout, oldest first, each against the
-    /// workouts before it. Run after a workout is deleted: the workout after it may no longer have
+    /// workouts before it. Run after a workout is deleted or a saved set changes: the workout after it may no longer have
     /// beaten anything, or may now be the first time a lift was logged.
     static func remarkRecords(in workouts: [Workout]) {
         var best: [String: Double] = [:]

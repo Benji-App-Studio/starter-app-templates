@@ -26,7 +26,7 @@ final class AppModel {
     var restSeconds: Int { didSet { defaults.set(restSeconds, forKey: Keys.restSeconds) } }
     /// Sessions a week chosen in Settings; 0 means "use the onboarding answer".
     var weeklyGoalOverride: Int { didSet { defaults.set(weeklyGoalOverride, forKey: Keys.weeklyGoal) } }
-    /// True once the starter routines for the experience answer were written.
+    /// True once the starter routines were written.
     var routinesSeeded: Bool { didSet { defaults.set(routinesSeeded, forKey: Keys.routinesSeeded) } }
     /// Coins earned from claimed quests.
     var coins: Int { didSet { defaults.set(coins, forKey: Keys.coins) } }
@@ -58,9 +58,8 @@ final class AppModel {
         set { weeklyGoalOverride = newValue }
     }
 
-    var starterPlan: StarterPlan {
-        StarterPlans.plan(forExperience: answer(ProfileKey.experience))
-    }
+    /// The routines the answers lead to.
+    var starterPlan: StarterPlan { PlanBuilder.plan(for: profile) }
 
     private let defaults: UserDefaults
 

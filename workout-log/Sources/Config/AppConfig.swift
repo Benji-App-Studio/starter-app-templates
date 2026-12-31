@@ -3,6 +3,8 @@ import Foundation
 /// Identity and links, read from `Config/App.xcconfig` through Info.plist so a buyer edits one file.
 /// The fallbacks only apply if a key goes missing from the build.
 enum AppConfig {
+    /// The App Store rating is asked for after this many finished workouts.
+    static let reviewAfterWorkouts = 3
     static let name = info("CFBundleDisplayName") ?? "Setlog"
     static let version = info("CFBundleShortVersionString") ?? "1.0.0"
     static let build = info("CFBundleVersion") ?? "1"

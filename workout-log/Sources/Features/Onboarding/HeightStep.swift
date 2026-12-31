@@ -11,7 +11,7 @@ struct HeightStep: View {
 
     var body: some View {
         QuestionPage(bubble: OnboardingConfig.heightBubble) {
-            VStack(spacing: Theme.Spacing.md) {
+            RackStack(alignment: .center, spacing: Theme.Spacing.md) {
                 PillSegment(items: [(false, OnboardingConfig.feetInches), (true, OnboardingConfig.centimetres)],
                             selection: $flow.heightMetric)
                     .frame(maxWidth: Theme.Size.unitToggle)

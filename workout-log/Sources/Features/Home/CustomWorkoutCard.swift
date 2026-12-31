@@ -6,6 +6,7 @@ struct CustomWorkoutCard: View {
     let routine: Routine
     let splitName: String
     let index: ExerciseIndex
+    let minutes: Int
     let isLocked: Bool
     let onStart: () -> Void
     let onUnlock: () -> Void
@@ -24,6 +25,9 @@ struct CustomWorkoutCard: View {
                         if isLocked {
                             Label("PRO", systemImage: "lock.fill")
                                 .font(Theme.Typeface.badge)
+                                .lineLimit(1)
+                                .fixedSize()
+                                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                                 .foregroundStyle(Theme.onAccent)
                                 .padding(.horizontal, Theme.Spacing.xs)
                                 .padding(.vertical, Theme.Spacing.hair)
@@ -54,7 +58,7 @@ struct CustomWorkoutCard: View {
                 Mascot(pose: .lift, size: Theme.Size.homeWorkoutMascot)
             }
             HStack(alignment: .center, spacing: Theme.Spacing.sm) {
-                Text("\(Formats.count(routine.setCount, "set")) · \(Formats.duration(Double(routine.setCount) * Self.secondsPerSet))")
+                Text("\(Formats.count(routine.setCount, "set")) · \(minutes) min")
                     .font(Theme.Typeface.label)
                     .foregroundStyle(Theme.onHeroMuted)
                     .lineLimit(1)
@@ -72,7 +76,4 @@ struct CustomWorkoutCard: View {
         .background(Theme.heroTop, in: .rect(cornerRadius: Theme.Radius.hero))
         .accessibilityElement(children: .contain)
     }
-
-    /// A rough session length: a set and its rest take about two and a half minutes.
-    private static let secondsPerSet: TimeInterval = 150
 }

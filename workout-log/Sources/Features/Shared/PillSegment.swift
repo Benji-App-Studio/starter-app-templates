@@ -19,7 +19,7 @@ struct PillSegment<Value: Hashable>: View {
                         .foregroundStyle(isOn ? Theme.onAccent : Theme.muted)
                         .lineLimit(1)
                         .minimumScaleFactor(Theme.Fit.label)
-                        .padding(.horizontal, Theme.Spacing.md)
+                        .padding(.horizontal, Theme.Spacing.xs)
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget - Theme.Spacing.xs)
                         .background {
                             if isOn {
@@ -36,6 +36,7 @@ struct PillSegment<Value: Hashable>: View {
         }
         .padding(Theme.Spacing.xxs)
         .background(Theme.raised, in: .capsule)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .animation(Motion.step, value: selection)
         .sensoryFeedback(.selection, trigger: selection)
     }

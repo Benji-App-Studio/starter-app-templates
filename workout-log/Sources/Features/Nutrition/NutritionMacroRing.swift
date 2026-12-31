@@ -35,5 +35,6 @@ struct NutritionMacroRing: View {
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(title): \(Int(grams.rounded())) of \(target) grams")
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 }

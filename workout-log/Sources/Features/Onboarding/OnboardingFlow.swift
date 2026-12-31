@@ -6,6 +6,8 @@ import Observation
 @Observable
 final class OnboardingFlow {
     private(set) var step: OnboardingStep = .welcome
+    /// Which way the pages turn.
+    private(set) var isForward = true
     var name = ""
     var age = Profile.defaults.age
     var heightCm = Profile.defaults.heightCm
@@ -19,8 +21,6 @@ final class OnboardingFlow {
     var specificDays = false
     /// True while the notification request is open.
     var isWorking = false
-    /// The App Store review prompt is asked once, on the plan page.
-    var reviewAsked = false
     private var loaded = false
 
     private let steps = OnboardingStep.allCases
@@ -40,6 +40,9 @@ final class OnboardingFlow {
         specificDays = !profile.specificDays.isEmpty
     }
 
+    /// The name as it will be kept; empty when nothing but spaces was typed.
+    var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+
     /// The profile with the unsaved drafts applied, for live cards (BMI, pace, plan).
     func draft(_ profile: Profile) -> Profile {
         var profile = profile
@@ -53,6 +56,7 @@ final class OnboardingFlow {
 
     func advance() {
         guard let index = steps.firstIndex(of: step), index + 1 < steps.count else { return }
+        isForward = true
         step = steps[index + 1]
     }
 
@@ -61,11 +65,14 @@ final class OnboardingFlow {
         repeat {
             index -= 1
         } while index > 0 && steps[index].isAutomatic
-        if index >= 0 { step = steps[index] }
+        guard index >= 0 else { return }
+        isForward = false
+        step = steps[index]
     }
 
     /// Skip on the feature tour jumps straight to Kip's hello.
     func skipTour() {
+        isForward = true
         step = .hello
     }
 
@@ -73,7 +80,7 @@ final class OnboardingFlow {
     func save(into model: AppModel) {
         switch step {
         case .name:
-            model.setAnswer(name.trimmingCharacters(in: .whitespacesAndNewlines), for: ProfileKey.name)
+            model.setAnswer(trimmedName, for: ProfileKey.name)
         case .age:
             model.setAnswer(String(age), for: ProfileKey.age)
         case .height:

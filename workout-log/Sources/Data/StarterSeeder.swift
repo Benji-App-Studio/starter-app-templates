@@ -1,20 +1,9 @@
 import Foundation
 import SwiftData
 
-/// Writes the starter routines for the experience answer.
+/// Writes the starter routines the answers lead to.
 enum StarterSeeder {
-    /// The onboarding plan step: replaces whatever an earlier visit to the step wrote, so going back
-    /// and changing the experience answer rewrites the routines. Before onboarding is done there are
-    /// no routines of the user's own to lose.
-    static func writeForOnboarding(_ plan: StarterPlan, model: AppModel, in context: ModelContext) {
-        if let existing = try? context.fetch(FetchDescriptor<Routine>()) {
-            for routine in existing { context.delete(routine) }
-        }
-        insert(plan, in: context)
-        model.routinesSeeded = true
-    }
-
-    /// Fallback for Home and Routines: writes the plan once if onboarding never did.
+    /// Writes the plan once, when Home or the Workout tab first opens.
     static func seedIfNeeded(model: AppModel, in context: ModelContext) {
         guard !model.routinesSeeded else { return }
         insert(model.starterPlan, in: context)

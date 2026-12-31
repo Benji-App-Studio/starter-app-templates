@@ -1,27 +1,20 @@
 import SwiftUI
 
-/// An info page: Kip in the middle saying one line from a bubble above, optionally on light rays.
+/// An info page: Kip in the middle on soft rays, saying one line from a bubble above. Use a pose that
+/// shows all of him; the ones cut at the waist float at this size.
 struct SpeechPage: View {
     let text: String
-    var pose: MascotPose = .talk
-    var rays = false
+    let pose: MascotPose
 
     var body: some View {
-        ScrollView {
+        FilledPage {
             VStack(spacing: Theme.Spacing.xl) {
                 SpeechBubble(text: text, tail: .bottom)
-                    .padding(.horizontal, Theme.Spacing.gutter)
-                ZStack {
-                    if rays {
-                        RayBurst()
-                    }
-                    Mascot(pose: pose, size: Theme.Size.mascotLarge, breathes: true)
-                }
+                    .racked(1)
+                Mascot(pose: pose, size: Theme.Size.mascotHero)
+                    .background { RayBurst() }
+                    .racked()
             }
-            .padding(.vertical, Theme.Spacing.lg)
-            .frame(maxWidth: .infinity)
         }
-        .defaultScrollAnchor(.center, for: .alignment)
-        .scrollIndicators(.hidden)
     }
 }

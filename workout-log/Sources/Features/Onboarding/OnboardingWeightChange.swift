@@ -13,7 +13,7 @@ struct OnboardingWeightChange {
     var percentText: String { share.formatted(.percent.precision(.fractionLength(1))) }
 
     /// "7 kg" or "15 lb", without a sign.
-    func amount(_ units: WeightUnit) -> String { Formats.weight(abs(deltaKg), units) }
+    func amount(_ units: WeightUnit) -> String { Formats.weightGap(currentKg, targetKg, units) }
 
     /// "−7 kg" or "+3 kg".
     func signed(_ units: WeightUnit) -> String { (isLoss ? "−" : "+") + amount(units) }

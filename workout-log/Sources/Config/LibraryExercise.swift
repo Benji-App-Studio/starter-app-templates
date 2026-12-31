@@ -5,4 +5,9 @@ struct LibraryExercise: Sendable {
     let id: String
     let name: String
     let muscle: MuscleGroup
+    /// Everything it takes; empty for a move that needs only the floor.
+    var needs: Set<Gear> = []
+
+    /// Logged by reps alone.
+    var isBodyweight: Bool { !needs.contains(where: \.isLoad) }
 }

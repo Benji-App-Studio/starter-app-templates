@@ -17,15 +17,14 @@ struct FinishProgressPage: View {
         let shown = filled ? totalXP : before
         let level = ProgressMath.level(forXP: shown)
 
-        ScrollView {
-            VStack(spacing: Theme.Spacing.lg) {
+        FilledPage {
+            RackStack(alignment: .center, spacing: Theme.Spacing.lg, from: 0) {
                 Text("Your progression")
                     .font(Theme.Typeface.display)
                     .foregroundStyle(Theme.onHero)
-                    .padding(.top, Theme.Spacing.section)
                     .accessibilityAddTraits(.isHeader)
 
-                Mascot(pose: .flex, size: Theme.Size.progressMascot, breathes: true)
+                Mascot(pose: .flex, size: Theme.Size.progressMascot)
 
                 VStack(spacing: Theme.Spacing.xs) {
                     HStack {
@@ -40,7 +39,7 @@ struct FinishProgressPage: View {
                     FillBar(value: ProgressMath.levelProgress(forXP: shown), tint: Theme.carbs,
                             height: Theme.Size.questBar, glossy: true)
                     Button {
-                        withAnimation(Motion.panel) { showsBreakdown.toggle() }
+                        withAnimation(Motion.step) { showsBreakdown.toggle() }
                     } label: {
                         Label(showsBreakdown ? "Hide XP breakdown" : "Show XP breakdown",
                               systemImage: showsBreakdown ? "chevron.up" : "chevron.down")
@@ -51,7 +50,7 @@ struct FinishProgressPage: View {
                             .contentShape(.rect)
                     }
                     .buttonStyle(PressStyle())
-                    if showsBreakdown {
+                    Unrolled(isOpen: showsBreakdown) {
                         VStack(spacing: Theme.Spacing.xxs) {
                             ForEach(ProgressMath.xpParts(for: workout), id: \.label) { part in
                                 HStack {
@@ -65,7 +64,6 @@ struct FinishProgressPage: View {
                         }
                         .padding(Theme.Spacing.sm)
                         .background(Theme.raised, in: .rect(cornerRadius: Theme.Radius.table))
-                        .transition(.opacity)
                     }
                 }
                 .padding(Theme.Spacing.md)
@@ -91,10 +89,7 @@ struct FinishProgressPage: View {
                     .cardBackground()
                 }
             }
-            .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Spacing.lg)
         }
-        .scrollIndicators(.hidden)
         .task {
             try? await Task.sleep(for: Motion.xpFillDelay)
             withAnimation(reduceMotion ? Motion.quick : Motion.fill) { filled = true }

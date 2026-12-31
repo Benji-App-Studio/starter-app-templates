@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// An exercise's round badge: a 3D piece of the kit it uses (picked from its name) on a raised disc,
-/// or its muscle group's figure when no kit fits (push-ups, planks, machines).
+/// or a close-up of the muscle it trains when no kit fits (push-ups, planks, machines).
 struct ExerciseIcon: View {
     let muscle: MuscleGroup
     var name = ""
@@ -15,13 +15,12 @@ struct ExerciseIcon: View {
                     .scaledToFit()
                     .padding(size * Theme.Size.exerciseArtInset)
             } else {
-                Image(systemName: muscle.symbol)
-                    .font(.system(size: size * Theme.Size.exerciseGlyphShare, weight: .semibold))
-                    .foregroundStyle(Theme.accent)
+                MuscleTile(muscle: muscle, size: size)
             }
         }
         .frame(width: size, height: size)
         .background(Theme.raised, in: .circle)
+        .clipShape(.circle)
         .overlay {
             Circle().strokeBorder(Theme.hairline, lineWidth: Theme.Line.hairline)
         }
@@ -29,9 +28,10 @@ struct ExerciseIcon: View {
     }
 
     /// Name words to kit art, first match wins, so "Dumbbell Bench Press" is a dumbbell, not a bar.
-    private static let kit: [(words: [String], art: String)] = [
-        (["dumbbell", "lateral raise", "arnold", "hammer", "rear delt", "chest fly", "biceps curl", "split squat"], "eq-dumbbell"),
+    private static let kit: [(words: [String], art: String?)] = [
+        (["bodyweight", "push-up", "bridge", "bench dip"], nil),
         (["kettlebell", "swing"], "eq-kettlebell"),
+        (["dumbbell", "goblet", "lateral raise", "arnold", "hammer", "rear delt", "chest fly", "biceps curl", "split squat"], "eq-dumbbell"),
         (["cable", "face pull", "pulldown", "pushdown"], "eq-cable"),
         (["pull-up", "chin-up", "hanging"], "eq-pull-up-bar"),
         (["skull", "preacher", "ez"], "eq-ez-bar"),
@@ -47,6 +47,6 @@ struct ExerciseIcon: View {
     static func art(for name: String) -> String? {
         let lower = name.lowercased()
         guard !lower.isEmpty else { return nil }
-        return kit.first { $0.words.contains { lower.contains($0) } }?.art
+        return kit.first { $0.words.contains { lower.contains($0) } }.flatMap(\.art)
     }
 }

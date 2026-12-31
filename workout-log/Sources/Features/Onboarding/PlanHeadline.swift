@@ -9,7 +9,7 @@ struct PlanHeadline: View {
     var body: some View {
         let change = OnboardingWeightChange(currentKg: profile.weightKg, targetKg: profile.targetKg)
         VStack(spacing: Theme.Spacing.sm) {
-            Mascot(pose: .cheer, size: Theme.Size.mascotMedium, breathes: true)
+            Mascot(pose: .cheer, size: Theme.Size.mascotMedium)
             Text(OnboardingConfig.planLead)
                 .font(Theme.Typeface.label)
                 .foregroundStyle(Theme.muted)

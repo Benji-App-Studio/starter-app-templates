@@ -1,19 +1,18 @@
 import Foundation
 
-/// The Pro tour after a purchase: five feature pages, then "Your trial has started" when the
+/// The Pro tour after a purchase: four feature pages, then "Your trial has started" when the
 /// purchase started one.
 enum ProTourPage: Int, CaseIterable, Hashable {
-    case adFree, ranks, plans, meals, border, trial
+    case ranks, plans, meals, border, trial
 
     /// The numbered steps on the progress row; the trial page is the check after them.
-    static let numberedCount = 5
+    static let numberedCount = 4
 
     var buttonTitle: String { self == .border ? "I'm committed" : "Next" }
 
     /// The headline reads lead + highlight + tail, with the highlight in gold.
     var lead: String {
         switch self {
-        case .adFree: "Stay focused with"
         case .ranks: "Target weak muscles and"
         case .plans: "Get workouts"
         case .meals: "Track your"
@@ -24,7 +23,6 @@ enum ProTourPage: Int, CaseIterable, Hashable {
 
     var highlight: String {
         switch self {
-        case .adFree: "no ads, ever"
         case .ranks: "climb the ranks"
         case .plans: "made for you"
         case .meals: "meals and macros"
@@ -35,7 +33,6 @@ enum ProTourPage: Int, CaseIterable, Hashable {
 
     var tail: String {
         switch self {
-        case .adFree: ". Just you and your next set."
         case .ranks: ""
         case .plans: ", no guesswork"
         case .meals: " in a few taps"

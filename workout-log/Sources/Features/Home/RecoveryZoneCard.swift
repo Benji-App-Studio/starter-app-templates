@@ -69,7 +69,8 @@ struct RecoveryZoneCard: View {
             return "Everything is still recovering. A rest day counts as training too."
         }
         let names = ready.map { $0.rawValue.lowercased() }.formatted(.list(type: .and))
-        return "Your \(names) \(ready.count == 1 ? "is" : "are") fully recovered."
+        let isOne = ready.count == 1 && !ready[0].isPluralWord
+        return "Your \(names) \(isOne ? "is" : "are") fully recovered."
     }
 
     private var mapLabel: String {

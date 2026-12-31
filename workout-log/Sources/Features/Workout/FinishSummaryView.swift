@@ -9,7 +9,6 @@ struct FinishSummaryView: View {
     let onContinue: () -> Void
 
     @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(filter: #Predicate<Workout> { $0.finishedAt != nil }) private var finished: [Workout]
     @Query private var meals: [Meal]
     @Query private var customExercises: [CustomExercise]
@@ -28,14 +27,14 @@ struct FinishSummaryView: View {
 
         ZStack {
             HeroBackdrop(showsRays: page == .hustle)
-            Group {
+            TurningPages(step: page, isForward: true) { page in
                 switch page {
                 case .hustle:
                     FinishHustlePage(workout: workout, index: index, units: model.units)
                 case .ranks:
                     FinishRankPage(changes: rankUps)
                 case .streak:
-                    FinishStreakPage(workouts: finished)
+                    FinishStreakPage(workout: workout, workouts: finished)
                 case .progress:
                     FinishProgressPage(
                         workout: workout,
@@ -44,8 +43,6 @@ struct FinishSummaryView: View {
                     )
                 }
             }
-            .id(page)
-            .transition(Motion.stepTransition(reduceMotion: reduceMotion))
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             HStack(spacing: Theme.Spacing.sm) {
@@ -53,6 +50,7 @@ struct FinishSummaryView: View {
                     ShareLink(item: shareText) {
                         Image(systemName: "square.and.arrow.up")
                             .font(Theme.Icon.bar)
+                            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                             .frame(width: Theme.Size.primaryButton - Theme.Size.buttonLip,
                                    height: Theme.Size.primaryButton - Theme.Size.buttonLip)
                             .foregroundStyle(Theme.ink)
@@ -65,6 +63,7 @@ struct FinishSummaryView: View {
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.sm)
             .padding(.bottom, Theme.Spacing.xs)
+            .background(Theme.heroBottom)
         }
         .toolbar(.hidden, for: .navigationBar)
         .sensoryFeedback(.success, trigger: page)
@@ -75,7 +74,7 @@ struct FinishSummaryView: View {
             onContinue()
             return
         }
-        withAnimation(reduceMotion ? Motion.quick : Motion.screen) { page = pages[at + 1] }
+        page = pages[at + 1]
     }
 
     private var shareText: String {

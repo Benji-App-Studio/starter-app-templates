@@ -20,6 +20,7 @@ struct ProfileTile: View {
                         if badge > 0 {
                             Text("\(badge)")
                                 .font(Theme.Typeface.badge)
+                                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                                 .foregroundStyle(Theme.onAccent)
                                 .padding(.horizontal, Theme.Spacing.xxs)
                                 .background(Theme.record, in: .capsule)

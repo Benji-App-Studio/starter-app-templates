@@ -29,6 +29,9 @@ struct BodyWeightChart: View {
                     Text("Target").font(Theme.Typeface.axis).foregroundStyle(Theme.gold)
                 }
         }
+        .chartPlotStyle { $0.plotSweep() }
+        // The latest point keeps clear of the numbers on the right.
+        .chartXScale(range: .plotDimension(startPadding: Theme.Spacing.xs, endPadding: Theme.Spacing.sm))
         .chartYScale(domain: (low - pad)...(high + pad))
         .chartXAxis {
             AxisMarks(values: .automatic(desiredCount: 4)) { _ in

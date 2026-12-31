@@ -14,11 +14,6 @@ enum Reminders {
         return granted ?? false
     }
 
-    static func isAuthorized() async -> Bool {
-        let settings = await UNUserNotificationCenter.current().notificationSettings()
-        return settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional
-    }
-
     /// One repeating preview per weekday (1 = Sunday … 7 = Saturday) at `minutes` after midnight.
     /// An empty `weekdays` list means every day.
     static func scheduleWorkoutPreviews(weekdays: [Int], minutes: Int, name: String) async {

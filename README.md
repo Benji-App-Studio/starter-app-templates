@@ -17,7 +17,7 @@ and motion, so the thirty do not read as one template recoloured. `DESIGN-SWIFT.
 | [BiteCount](calorie-counter) | Calorie counter | A nutrition-label look; a calories-left ring with macro rings that move on every log |
 | [Lean Hours](fasting-timer) | Intermittent fasting timer | Night-sky, dark-first; hold to start a fast; the ring turns gold at the goal |
 | [Sipwell](water-reminder) | Water reminder | A glass with a living water surface that rises as you pour; cups one tap from any tab |
-| [Setlog](workout-log) | Workout log | A dense set table with scrub-able steppers, a draining rest timer, PR badges |
+| [Setlog](workout-log) | Workout log | A gym plan built from your answers, a fast set table with a rest dock, and a rank for every lift |
 | [Nightmix](sleep-sounds) | Sleep sounds | Mix eight real sounds; a slow mesh of coloured light takes the colours of the mix |
 | [Daymood](mood-journal) | Mood journal | Five clay faces, a small plant that grows with the days you show up, a daily routine, twelve tests, a sea that breathes with you, and a year in pixels |
 | [Clearstreak](quit-habit) | Quit smoking / vaping / drinking | A living sky that clears with every smoke-free day, a running counter, money kept, guided breathing for cravings |

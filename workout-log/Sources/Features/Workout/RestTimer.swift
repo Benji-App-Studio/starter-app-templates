@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 /// The rest countdown, keyed on a wall-clock end time so it stays right if the app is busy or in the
-/// background for a moment.
+/// background for a moment. After a skip it keeps its last look, so the dock leaves as it was.
 @Observable
 final class RestTimer {
     private(set) var endsAt: Date?
@@ -11,8 +11,8 @@ final class RestTimer {
     private(set) var isDone = false
     /// Bumped when the clock reaches zero, for the success haptic.
     private(set) var finishCount = 0
-
-    var isRunning: Bool { endsAt != nil }
+    /// True while the dock is up: from the start of the rest to the skip or "Go".
+    private(set) var isRunning = false
 
     func remaining(at date: Date) -> TimeInterval {
         guard let endsAt else { return 0 }
@@ -26,6 +26,7 @@ final class RestTimer {
     }
 
     func start(seconds: Int) {
+        isRunning = true
         isDone = false
         total = TimeInterval(seconds)
         endsAt = Date.now.addingTimeInterval(total)
@@ -33,7 +34,7 @@ final class RestTimer {
 
     /// Adds or removes seconds from the running clock; never below now.
     func adjust(by seconds: Int) {
-        guard let endsAt, !isDone else { return }
+        guard let endsAt, isRunning, !isDone else { return }
         let next = max(Date.now, endsAt.addingTimeInterval(TimeInterval(seconds)))
         total = max(1, total + TimeInterval(seconds))
         self.endsAt = next
@@ -46,7 +47,6 @@ final class RestTimer {
     }
 
     func skip() {
-        isDone = false
-        endsAt = nil
+        isRunning = false
     }
 }

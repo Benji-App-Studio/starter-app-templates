@@ -24,12 +24,17 @@ extension OnboardingConfig {
     static let avatarMeetTitle = "Meet your avatar"
     static let avatarReflectBubble = "Your avatar grows with you and celebrates every win."
     static let avatarReflectTitle = "A reflection of you"
-    static let avatarOwnBubble = "Give it any look you like."
+    static let avatarOwnBubble = "Pick the one that feels like you."
     static let avatarOwnTitle = "Make it yours"
-    /// The avatar art shown on the three intro pages, 1…6.
-    static let avatarShowcase: [OnboardingStep: Int] = [.avatarMeet: 1, .avatarReflect: 4, .avatarOwn: 5]
+    /// Which of the person's own avatars stands on each intro page.
+    static let avatarShowcase: [OnboardingStep: Int] = [.avatarMeet: 0, .avatarReflect: 1, .avatarOwn: 2]
     static let avatarPickBubble = "Pick an avatar to start with. You can change it later."
-    static let avatarCount = 6
+    /// The avatar art by sex, `avatar-N`.
+    static let avatars: [Sex: [Int]] = [.female: [1, 3, 5], .male: [2, 4, 6]]
+    /// All avatars, the person's own first.
+    static func avatars(for sex: Sex) -> [Int] {
+        (avatars[sex] ?? []) + (avatars[sex == .female ? .male : .female] ?? [])
+    }
     static let lookingGood = "Looking good"
     static let lookingGoodDetail = "Now let's learn a bit more about you."
 

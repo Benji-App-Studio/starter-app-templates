@@ -11,8 +11,7 @@ struct RealisticStep: View {
             text: change.isSteady
                 ? OnboardingConfig.realisticSteady
                 : OnboardingConfig.realistic(change: change.amount(model.units), lose: change.isLoss),
-            pose: .flex,
-            rays: true
+            pose: .flex
         )
     }
 }

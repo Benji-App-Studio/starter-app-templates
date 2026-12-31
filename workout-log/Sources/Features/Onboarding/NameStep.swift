@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "What should I call you?": a text field with a pencil. The keyboard opens with the page and
+/// "What should I call you?": a text field with a pencil. The keyboard opens once the page has arrived and
 /// the pinned Next rides above it; Return moves on when a name is typed.
 struct NameStep: View {
     @Bindable var flow: OnboardingFlow
@@ -8,7 +8,7 @@ struct NameStep: View {
     @FocusState private var focused: Bool
 
     var body: some View {
-        QuestionPage(bubble: OnboardingConfig.nameBubble, title: OnboardingConfig.nameTitle) {
+        QuestionPage(bubble: OnboardingConfig.nameBubble, title: OnboardingConfig.nameTitle, centers: false) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 HStack(spacing: Theme.Spacing.sm) {
                     TextField(OnboardingConfig.namePlaceholder, text: $flow.name)
@@ -38,7 +38,11 @@ struct NameStep: View {
                     .font(Theme.Typeface.caption)
                     .foregroundStyle(Theme.muted)
             }
+            .racked(2)
         }
-        .onAppear { focused = true }
+        .task {
+            try? await Task.sleep(for: Motion.beforeKeyboard)
+            if !Task.isCancelled { focused = true }
+        }
     }
 }

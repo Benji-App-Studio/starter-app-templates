@@ -4,11 +4,10 @@ import SwiftData
 /// Development only: a believable profile when onboarding left it empty, five weeks of finished
 /// workouts over the routines (Monday, Wednesday and Friday at 18:00) with weights creeping up 2.5 kg a
 /// week, two weeks of meals and a run of weigh-ins, so every tab has something to show. Meals and
-/// weigh-ins are skipped if some already exist, so loading twice doesn't double them.
+/// weigh-ins are skipped if they already exist, so loading twice doesn't double them.
 enum SampleData {
     private static let weeks = 5
     private static let trainingDays = [0, 2, 4]
-    private static let bodyweight: Set<String> = ["pull-up", "push-up", "dip", "plank", "hanging-knee-raise", "ab-wheel", "russian-twist"]
     private static let baseWeights: [String: Double] = [
         "squat": 80, "front-squat": 60, "deadlift": 100, "romanian-deadlift": 70, "bench-press": 60,
         "incline-bench-press": 50, "incline-dumbbell-press": 22.5, "dumbbell-press": 25, "overhead-press": 40,
@@ -70,16 +69,18 @@ enum SampleData {
         }
     }
 
-    /// Eight weigh-ins over four weeks, drifting down toward the target and ending on the profile weight.
+    /// Weigh-ins over four weeks that lead to the profile weight, coming from the side away from the target.
     private static func addWeighIns(model: AppModel, in context: ModelContext) {
-        guard ((try? context.fetchCount(FetchDescriptor<BodyWeightEntry>())) ?? 0) == 0 else { return }
+        // Onboarding logs today's weight, so one entry is still an empty history.
+        guard ((try? context.fetchCount(FetchDescriptor<BodyWeightEntry>())) ?? 0) < 2 else { return }
         let latest = model.profile.weightKg
         let steps = [1.6, 1.3, 1.1, 1.2, 0.8, 0.5, 0.3, 0]
+        let side: Double = model.profile.targetKg > latest ? -1 : 1
         let today = DateMath.startOfDay(.now)
-        for (offset, extra) in steps.enumerated() {
+        for (offset, extra) in steps.dropLast().enumerated() {
             let day = DateMath.adding(days: -(steps.count - 1 - offset) * 4, to: today)
             let date = DateMath.calendar.date(bySettingHour: 7, minute: 30, second: 0, of: day) ?? day
-            context.insert(BodyWeightEntry(date: min(date, .now), kg: ((latest + extra) * 10).rounded() / 10))
+            context.insert(BodyWeightEntry(date: min(date, .now), kg: ((latest + side * extra) * 10).rounded() / 10))
         }
     }
 
@@ -102,7 +103,7 @@ enum SampleData {
                 context.insert(workout)
                 workout.routine = routine
                 for entry in routine.orderedEntries {
-                    let weightless = bodyweight.contains(entry.exerciseID)
+                    let weightless = ExerciseLibrary.byID[entry.exerciseID]?.isBodyweight ?? false
                     let weight: Double? = weightless ? nil : (baseWeights[entry.exerciseID] ?? 20) + Double(progress) * 2.5
                     for number in 1...max(1, entry.targetSets) {
                         let reps = weightless ? 10 + progress : (number == entry.targetSets ? 6 : 8)

@@ -2,7 +2,8 @@ import SwiftData
 import SwiftUI
 
 /// The onboarding: welcome, feature tour, the questions in three chapters, the plan and the
-/// nutrition intro. Each page rises in over the last; Back keeps every answer.
+/// nutrition intro. The parts of each page slide on like plates; Back turns them the other way and keeps
+/// every answer.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
@@ -13,28 +14,35 @@ struct OnboardingView: View {
 
     var body: some View {
         let step = flow.step
-        VStack(spacing: 0) {
-            if let page = OnboardingStep.tour.firstIndex(of: step) {
-                TourSegments(count: OnboardingStep.tour.count, current: page)
-            } else if step.showsHeader {
-                OnboardingHeader(progress: step.progress, showsProgress: step.showsProgress, onBack: flow.back)
-            }
-            ZStack {
-                OnboardingStepContent(flow: flow, onNext: next)
-                    .id(step)
-                    .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        TurningPages(step: step, isForward: flow.isForward) { step in
+            OnboardingStepContent(step: step, flow: flow, onNext: next)
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            header(step)
+                .frame(height: Theme.Size.tapTarget)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if step.hasDock {
                 dock(step)
+                    .transition(reduceMotion ? .opacity : .move(edge: .bottom))
             }
         }
-        .background(Theme.background)
-        .animation(Motion.step, value: step)
+        .background { SpotlightBackdrop() }
+        .animation(Motion.reduced(Motion.dockUp, reduceMotion: reduceMotion), value: step.hasDock)
         .noticeAlert($notice)
         .onAppear { flow.load(model.profile, units: model.units) }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+    }
+
+    /// Stands still while the pages turn; empty on the pages without a way back.
+    @ViewBuilder private func header(_ step: OnboardingStep) -> some View {
+        if let page = OnboardingStep.tour.firstIndex(of: step) {
+            TourSegments(count: OnboardingStep.tour.count, current: page)
+        } else if step.showsHeader {
+            OnboardingHeader(progress: step.progress, showsProgress: step.showsProgress, onBack: flow.back)
+        } else {
+            Color.clear
+        }
     }
 
     @ViewBuilder private func dock(_ step: OnboardingStep) -> some View {
@@ -58,7 +66,7 @@ struct OnboardingView: View {
     private func canContinue(_ step: OnboardingStep) -> Bool {
         switch step {
         case .name:
-            !flow.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            !flow.trimmedName.isEmpty
         case .experience, .goal, .attribution, .otherApps, .sex, .diet, .location, .duration, .avatarPick:
             model.answer(answerKey(step)) != nil
         case .blockers:
@@ -94,7 +102,9 @@ struct OnboardingView: View {
         return date.formatted(date: .omitted, time: .shortened)
     }
 
+    /// Also the keyboard's Return, so it checks the answer too.
     private func next() {
+        guard canContinue(flow.step) else { return }
         flow.save(into: model)
         flow.advance()
     }

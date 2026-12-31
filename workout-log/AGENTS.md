@@ -19,20 +19,25 @@ Do not boot simulators from scripts. The owner runs the app.
   accent. `Sources/Config/AppConfig.swift` reads it through Info.plist and `Theme.accent` reads
   `AppConfig`; never hard-code those values.
 - `Sources/Config/` is the copy a non-coder edits: onboarding steps, paywall text and plans, the
-  starter plans per experience, the 40 built-in exercises, rest and goal options.
+  training splits (`StarterPlans`: days of `PlanSlot`s), the 56 built-in exercises with the `Gear` each
+  one needs, rest and goal options.
 - `Sources/Features/Training/` is the maths: Monday-first weeks (`DateMath`), every printed number
   and date (`Formats`), and `RecordMath` (the personal-record rule, "last time", records, sessions).
-  Keep SwiftUI out of it.
+  `PlanBuilder` turns the onboarding answers into routines; `SessionLength` is the one place that says how
+  long a routine takes. Keep SwiftUI out of it.
 - `Sources/Data/` holds the SwiftData models, `ExerciseIndex` (built-in plus custom exercises),
   `WorkoutActions` and `RoutineActions` (every write), `StarterSeeder` and the development sample data.
 - `Sources/Features/Workout/` is the live logger: the set table (`SetRowView`, `Scrubber`, `ScrubGesture`,
-  `CheckCell`), the rest card (`RestTimer`, `RestPanel`, `RestRing`) and the finish summary.
+  `CheckCell`), the rest dock (`RestTimer`, `RestDock`) and the finish pages. `WorkoutCover` saves the
+  workout behind the shutter, so nobody sees the unchecked rows go.
 - The game layer is pure maths in `Features/Training/`: `RankMath`/`RankTier` (eight crests from estimated
   1RM ÷ body weight), `ProgressMath` (XP, levels, streak), `QuestMath`, `RecoveryMath`, `NutritionMath`.
   Coins, bonus XP and claimed quests are persisted on `AppModel`.
 - Tabs: `Features/Routines` (Workout tab: Tracker and My Plan), `Home`, `Ranks`, `Nutrition`, `Profile`
   (quests, medals, body weight, settings). `Features/Shared` holds Kip the mascot, `OptionCard`,
-  `BodyMap` (code-drawn), `RankCrest` and `AppHeader`.
+  `BodyMap`, `RankCrest`, `AppHeader` and `FilledPage` (the layout of every full-screen page).
+- `Features/Shared/Body/BodyFigure+….swift` is path data made from an MIT-licensed SVG set. Do not edit it by
+  hand; keep `THIRD-PARTY.md` and Settings › About › Licences with it.
 - `Sources/Theme/` is the only place for colors, spacing, radii, sizes, type and motion, plus the
   table surface (`TablePanel`, `TableDivider`, `TableSectionHeader`), `ActionDock` and the buttons.
 - `Sources/Purchases/` is the only code that talks to RevenueCat. Screens use `PurchaseStore`.
@@ -52,7 +57,8 @@ Do not boot simulators from scripts. The owner runs the app.
   `Routine.orderedEntries`; routines sort by `order`.
 - The live table's keyboard focus is one `@FocusState` of `SetField` in `ActiveWorkoutView`; a
   `Scrubber` only says which field it is. Add new number fields to `SetField.order` so Next reaches
-  them. While a field is focused the rest timer shows as the one-row `RestStrip`, never the full panel.
+  them.
+- A saved set changes only through `WorkoutActions.update` and `removeSavedSet`: they work the records out again.
 - Anything that deletes checked sets or a whole workout asks first and says how many sets go.
 - Leave a screen before deleting the model it shows (see `WorkoutDetailView.delete`), and bump
   `AppModel.dataGeneration` before bulk deletes so open stacks pop.
@@ -60,7 +66,10 @@ Do not boot simulators from scripts. The owner runs the app.
   buttons sit at the same height. Put anything of variable height above the button, never below.
 - Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,
   no `DispatchQueue`, no `Binding(get:set:)` in bodies. One type per file.
-- Motion uses the curves in `Theme/Motion.swift` (smooth, no overshoot) and respects Reduce Motion. The only
-  loops are Kip's slow breath and the slow light rays, both off under Reduce Motion.
+- Motion lives in `Theme/Motion.swift` and `Theme/Iron/`. Pages that follow each other go in `TurningPages`, and
+  their parts take `.racked(order)` or sit in a `RackStack`; tabs inside a screen go in `SlidingPanes`; whole
+  screens change in `ShutterSwitch`. No bounce, no growing bubbles, no plain fade between pages; the only
+  loop is the slow light rays. Every piece checks Reduce Motion and becomes a short fade.
+- Art that shares a page with text takes its height from `\.pageHeight`, so a small phone cuts nothing off.
 - The paywall is soft: its plan page has an X (sets `paywallClosed`).
 - No TODO comments, placeholder text or unused code in finished work.

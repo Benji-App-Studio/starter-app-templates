@@ -1,13 +1,13 @@
 import SwiftData
 import SwiftUI
 
-/// The live log: notes, then each exercise as a card (rest chip, rank) over its set table. Checking a
-/// set fills blanks from last time, turns the row green, flags a record and starts the rest timer. The
-/// screen owns the keyboard focus, so the number pad's toolbar can move Next along the table (weight,
-/// reps, next set), and the rest card shrinks to one row while the keyboard is up.
+/// The live log: notes and the rest length, then each exercise as a card with its rank over its set
+/// table. Checking a set fills blanks from last time, turns the row green, flags a record and starts
+/// the rest timer. The screen owns the keyboard focus, so the number pad's toolbar can move Next along the table (weight,
+/// reps, next set). The rest dock stays low, and the next set scrolls into sight above it.
 struct ActiveWorkoutView: View {
     let workout: Workout
-    let onFinish: (Workout) -> Void
+    let onFinish: () -> Void
 
     @Environment(AppModel.self) private var model
     @Environment(Navigator.self) private var navigator
@@ -22,6 +22,8 @@ struct ActiveWorkoutView: View {
     @FocusState private var notesFocused: Bool
     /// Set by Next; the scroll view brings that row into view, then it takes the keyboard.
     @State private var pendingFocus: SetField?
+    /// The set after the one just checked; the log scrolls it into sight.
+    @State private var nextUp: PersistentIdentifier?
     /// The set whose check was refused for missing reps.
     @State private var missingReps: PersistentIdentifier?
     @State private var commit: SetCommit?
@@ -29,14 +31,8 @@ struct ActiveWorkoutView: View {
     @State private var addTicks = 0
     @State private var notes = ""
     @State private var showsPicker = false
-    @State private var confirmsLeave = false
-    @State private var confirmsFinish = false
-    @State private var removal: PendingRemoval?
-    @State private var confirmsRemoval = false
-    @State private var saveFailed = false
 
     private var timer: RestTimer { navigator.rest }
-    private var isTyping: Bool { focus != nil || notesFocused }
 
     var body: some View {
         let index = ExerciseIndex(custom: customExercises)
@@ -56,6 +52,8 @@ struct ActiveWorkoutView: View {
                     NotesField(text: $notes, isFocused: $notesFocused)
                         .padding(.horizontal, Theme.Spacing.gutter)
                         .padding(.top, Theme.Spacing.xs)
+                    RestLengthRow(seconds: model.restSeconds) { model.restSeconds = $0 }
+                        .padding(.horizontal, Theme.Spacing.gutter)
 
                     if groups.isEmpty {
                         EmptyState(
@@ -73,15 +71,13 @@ struct ActiveWorkoutView: View {
                         VStack(alignment: .leading, spacing: 0) {
                             ExerciseBlockHeader(
                                 info: index.info(group.exerciseID),
+                                group: group,
                                 rank: ranks[group.exerciseID],
                                 lastTime: lastTime,
                                 units: model.units,
-                                restSeconds: model.restSeconds,
-                                canRemoveSet: group.sets.count > 1,
-                                onRest: { model.restSeconds = $0 },
                                 onAddSet: { addSet(to: group) },
-                                onRemoveSet: { removeLastSet(of: group, name: index.name(group.exerciseID)) },
-                                onRemoveExercise: { removeExercise(group, name: index.name(group.exerciseID)) }
+                                onRemoveSet: { removeLastSet(of: group) },
+                                onRemoveExercise: { removeExercise(group) }
                             )
                             .padding(.horizontal, Theme.Spacing.gutter)
                             .padding(.bottom, Theme.Spacing.xs)
@@ -118,6 +114,10 @@ struct ActiveWorkoutView: View {
                 }
                 .animation(reduceMotion ? nil : Motion.step, value: groups.map(\.sets.count))
             }
+            .onChange(of: nextUp) { _, next in
+                guard let next else { return }
+                bringUp(next, using: proxy)
+            }
             .onChange(of: pendingFocus) { _, target in
                 guard let target else { return }
                 moveFocus(to: target, using: proxy)
@@ -126,27 +126,18 @@ struct ActiveWorkoutView: View {
         .scrollDismissesKeyboard(.interactively)
         .background(Theme.background)
         .safeAreaInset(edge: .top, spacing: 0) {
-            LoggerHeader(
-                workout: workout,
-                timer: timer,
-                units: model.units,
-                onLeave: { confirmsLeave = true },
-                onFinish: { confirmsFinish = true }
-            )
+            LoggerHeader(workout: workout, units: model.units) {
+                LeaveWorkoutButton(message: leaveMessage, onKeep: leaveForLater, onDiscard: discard)
+            } finish: {
+                FinishWorkoutButton(hasCheckedSets: !workout.completedSets.isEmpty, message: finishMessage(records: records.count),
+                                    onFinish: finish, onDiscard: discard)
+            }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            Group {
-                if timer.isRunning {
-                    if isTyping {
-                        RestStrip(timer: timer, onSkip: skipRest)
-                            .transition(.opacity)
-                    } else {
-                        RestPanel(timer: timer, onDismiss: skipRest)
-                            .transition(Motion.panelTransition(reduceMotion: reduceMotion))
-                    }
-                }
+            if timer.isRunning {
+                RestDock(timer: timer, onSkip: skipRest)
+                    .transition(reduceMotion ? .opacity : .move(edge: .bottom))
             }
-            .animation(reduceMotion ? nil : Motion.panel, value: isTyping)
         }
         .task(id: timer.endsAt) { await waitForRest() }
         .onAppear { notes = WorkoutNotes.text(for: workout) }
@@ -169,38 +160,10 @@ struct ActiveWorkoutView: View {
                 .bold()
             }
         }
-        .confirmationDialog("Leave this workout?", isPresented: $confirmsLeave, titleVisibility: .visible) {
-            Button("Keep for later", action: leaveForLater)
-            Button("Discard workout", role: .destructive, action: discard)
-            Button("Keep going", role: .cancel) {}
-        } message: {
-            Text(leaveMessage)
-        }
-        .confirmationDialog(finishTitle, isPresented: $confirmsFinish, titleVisibility: .visible) {
-            if workout.completedSets.isEmpty {
-                Button("Discard workout", role: .destructive, action: discard)
-            } else {
-                Button("Finish and save", action: finish)
-            }
-            Button("Keep going", role: .cancel) {}
-        } message: {
-            Text(finishMessage(records: records.count))
-        }
         .sheet(isPresented: $showsPicker) {
             ExercisePickerView(excluded: []) { ids in
                 WorkoutActions.addExercises(ids, to: workout, history: history, in: context)
             }
-        }
-        .confirmationDialog(removal?.title ?? "", isPresented: $confirmsRemoval, titleVisibility: .visible, presenting: removal) { pending in
-            Button(pending.confirmTitle, role: .destructive) { confirmRemoval(pending) }
-            Button("Keep it", role: .cancel) {}
-        } message: { pending in
-            Text(pending.message)
-        }
-        .alert("The workout was not saved", isPresented: $saveFailed) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("Your checked sets are still here. Tap Finish to try again; if it keeps failing, restart the app and resume it from Home.")
         }
         .sensoryFeedback(trigger: commit) { _, new in
             new?.isRecord == true ? .success : .impact(weight: .heavy)
@@ -208,7 +171,6 @@ struct ActiveWorkoutView: View {
         .sensoryFeedback(.selection, trigger: uncheckTicks)
         .sensoryFeedback(.impact(weight: .light), trigger: addTicks)
         .sensoryFeedback(.success, trigger: timer.finishCount)
-        .sensoryFeedback(.warning, trigger: confirmsRemoval) { _, new in new }
     }
 
     // MARK: Copy for the dialogs
@@ -218,11 +180,7 @@ struct ActiveWorkoutView: View {
         guard checked > 0 else {
             return "Nothing is checked off yet. Keep it for later and resume it from Home, or discard it."
         }
-        return "\(Formats.count(checked, "checked set")) stay with it. Resume it from Home and finish to save them to History. Discard deletes them."
-    }
-
-    private var finishTitle: String {
-        workout.completedSets.isEmpty ? "No sets checked off" : "Finish workout?"
+        return "Keep it with \(Formats.count(checked, "checked set")) and resume it from Home, or discard it and lose what you logged."
     }
 
     private func finishMessage(records: Int) -> String {
@@ -263,7 +221,8 @@ struct ActiveWorkoutView: View {
         let records = RecordMath.personalRecords(workout.sets.map(RecordCandidate.init), previousBest: best)
         commit = SetCommit(count: (commit?.count ?? 0) + 1, isRecord: records.contains(set.persistentModelID))
         if focus != nil { focus = nil }
-        withAnimation(Motion.panel) { timer.start(seconds: model.restSeconds) }
+        withAnimation(Motion.reduced(Motion.dockUp, reduceMotion: reduceMotion)) { timer.start(seconds: model.restSeconds) }
+        nextUp = workout.orderedSets.first { !$0.completed && ($0.exercisePosition, $0.setNumber) > (set.exercisePosition, set.setNumber) }?.persistentModelID
     }
 
     private func addSet(to group: ExerciseGroup) {
@@ -272,38 +231,14 @@ struct ActiveWorkoutView: View {
         try? context.save()
     }
 
-    /// Removes at once when nothing checked would go; otherwise asks first.
-    private func removeLastSet(of group: ExerciseGroup, name: String) {
-        guard group.sets.count > 1, let last = group.sets.last else { return }
-        if last.completed {
-            ask(PendingRemoval(kind: .lastSet, group: group, exerciseName: name))
-        } else {
-            WorkoutActions.removeSet(last, in: context)
-        }
-    }
-
-    private func removeExercise(_ group: ExerciseGroup, name: String) {
-        if group.sets.contains(where: \.completed) {
-            ask(PendingRemoval(kind: .exercise, group: group, exerciseName: name))
-        } else {
-            WorkoutActions.removeExercise(at: group.position, from: workout, in: context)
-        }
-    }
-
-    private func ask(_ pending: PendingRemoval) {
-        removal = pending
-        confirmsRemoval = true
-    }
-
-    private func confirmRemoval(_ pending: PendingRemoval) {
+    private func removeLastSet(of group: ExerciseGroup) {
         focus = nil
-        switch pending.kind {
-        case .exercise:
-            WorkoutActions.removeExercise(at: pending.group.position, from: workout, in: context)
-        case .lastSet:
-            if let last = pending.group.sets.last { WorkoutActions.removeSet(last, in: context) }
-        }
-        removal = nil
+        if let last = group.sets.last { WorkoutActions.removeSet(last, in: context) }
+    }
+
+    private func removeExercise(_ group: ExerciseGroup) {
+        focus = nil
+        WorkoutActions.removeExercise(at: group.position, from: workout, in: context)
     }
 
     // MARK: Keyboard
@@ -315,6 +250,14 @@ struct ActiveWorkoutView: View {
 
     private func advance(in fields: [SetField]) {
         pendingFocus = next(after: focus, in: fields)
+    }
+
+    /// Brings the next set to the middle once the rest dock is up, so it is never behind it.
+    private func bringUp(_ next: PersistentIdentifier, using proxy: ScrollViewProxy) {
+        Task {
+            try? await Task.sleep(for: Motion.beforeMoment)
+            withAnimation(reduceMotion ? nil : Motion.turn) { proxy.scrollTo(next, anchor: .center) }
+        }
     }
 
     /// The lazy table may not have built the next exercise yet: bring its table in first, then centre
@@ -338,31 +281,31 @@ struct ActiveWorkoutView: View {
     // MARK: Rest
 
     private func skipRest() {
-        withAnimation(Motion.panel) { timer.skip() }
+        withAnimation(Motion.reduced(Motion.dockDown, reduceMotion: reduceMotion)) { timer.skip() }
     }
 
-    /// Sleeps until the rest is over, shows "Go" for a moment, then lets the panel go. A rest that ran
+    /// Sleeps until the rest is over, shows "Go" for a moment, then lets the dock go. A rest that ran
     /// out while the app was away closes without the "Go" moment.
     private func waitForRest() async {
-        guard let endsAt = timer.endsAt, !timer.isDone else { return }
+        guard let endsAt = timer.endsAt, timer.isRunning, !timer.isDone else { return }
         let wait = endsAt.timeIntervalSinceNow
         if wait > 0 {
             try? await Task.sleep(for: .seconds(wait))
         }
-        guard !Task.isCancelled, timer.endsAt == endsAt else { return }
+        guard !Task.isCancelled, timer.isRunning, timer.endsAt == endsAt else { return }
         if -endsAt.timeIntervalSinceNow > Motion.restStale {
             skipRest()
             return
         }
         timer.markDone()
         try? await Task.sleep(for: Motion.restDoneHold)
-        guard !Task.isCancelled, timer.endsAt == endsAt else { return }
+        guard !Task.isCancelled, timer.isRunning, timer.endsAt == endsAt else { return }
         skipRest()
     }
 
     /// Back from the background: the clock is wall-clock, so only a rest that is long over needs closing.
     private func settleStaleRest() {
-        guard let endsAt = timer.endsAt, -endsAt.timeIntervalSinceNow > Motion.restStale else { return }
+        guard timer.isRunning, let endsAt = timer.endsAt, -endsAt.timeIntervalSinceNow > Motion.restStale else { return }
         skipRest()
     }
 
@@ -371,12 +314,8 @@ struct ActiveWorkoutView: View {
     private func finish() {
         guard !workout.completedSets.isEmpty else { return }
         focus = nil
-        guard WorkoutActions.finish(workout, history: history, in: context) else {
-            saveFailed = true
-            return
-        }
-        timer.skip()
-        onFinish(workout)
+        notesFocused = false
+        onFinish()
     }
 
     /// Closes the cover; the workout stays open in SwiftData and the rest timer keeps running.

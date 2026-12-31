@@ -38,7 +38,7 @@ struct TrainingPanel: View {
                 title: "Weekly goal",
                 value: "\(weeklyGoal)",
                 unit: weeklyGoal == 1 ? "session a week" : "sessions a week",
-                detail: "Sets the week ring and the sessions on Home",
+                detail: "Sets the stops on My Plan and the weekly quest",
                 canDecrease: weeklyGoal > (TrainingOptions.weeklyGoals.first ?? 1),
                 canIncrease: weeklyGoal < (TrainingOptions.weeklyGoals.last ?? 7),
                 decrease: { weeklyGoal -= 1 },

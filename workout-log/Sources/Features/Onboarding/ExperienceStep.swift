@@ -8,7 +8,7 @@ struct ExperienceStep: View {
         let question = OnboardingConfig.experience(name: model.profile.displayName)
         let selected = model.answer(question.id)
         QuestionPage(bubble: question.bubble) {
-            VStack(spacing: Theme.Spacing.sm) {
+            RackStack(spacing: Theme.Spacing.sm) {
                 ForEach(Array(question.options.enumerated()), id: \.element.id) { level, option in
                     LeadingOptionCard(title: option.label, detail: option.detail, isSelected: selected == option.id) {
                         model.setAnswer(option.id, for: question.id)

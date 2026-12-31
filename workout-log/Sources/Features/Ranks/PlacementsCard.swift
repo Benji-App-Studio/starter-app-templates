@@ -29,6 +29,7 @@ struct PlacementsCard: View {
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.ranksPlacementSlot)
                 }
             }
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(ranked) of \(RankMath.placementCount) placements done")
             FillBar(value: Double(min(ranked, RankMath.placementCount)) / Double(RankMath.placementCount), tint: Theme.select)

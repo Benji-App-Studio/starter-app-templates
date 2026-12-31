@@ -9,6 +9,8 @@ struct ProPhoneFrame<Content: View>: View {
         VStack(spacing: Theme.Spacing.sm) {
             content
         }
+        // A picture of the app, not text to read.
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .padding(Theme.Spacing.md)
         .frame(maxWidth: Theme.Size.proPhoneWidth)
         .background(Theme.surface, in: .rect(cornerRadius: Theme.Size.proPhoneRadius))

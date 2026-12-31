@@ -5,6 +5,7 @@ import SwiftUI
 struct LeadingOptionCard<Leading: View>: View {
     let title: String
     var detail: String?
+    var trailing: String?
     let isSelected: Bool
     var showsCheck = false
     let action: () -> Void
@@ -14,6 +15,7 @@ struct LeadingOptionCard<Leading: View>: View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.sm) {
                 leading
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Theme.Spacing.hair) {
                     Text(title)
@@ -27,11 +29,17 @@ struct LeadingOptionCard<Leading: View>: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .multilineTextAlignment(.leading)
+                if let trailing {
+                    Text(trailing)
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(isSelected ? Theme.select : Theme.muted)
+                }
                 if showsCheck {
                     Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                         .font(Theme.Icon.large)
                         .foregroundStyle(isSelected ? Theme.select : Theme.hairline)
                         .contentTransition(.symbolEffect(.replace))
+                        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                         .accessibilityHidden(true)
                 }
             }

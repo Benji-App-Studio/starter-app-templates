@@ -7,7 +7,8 @@ personal onboarding. Calories and macros sit in their own tab. Everything is sto
 with SwiftData; there is no account and no backend. iOS 26, Swift 6, dark by default with a light theme.
 
 The app opens with onboarding, then a soft paywall, a welcome tour and five tabs. All art was made for
-this template: Kip in nine poses, eight rank crests, six avatars, a coin and a flame.
+this template (Kip in nine poses, eight rank crests, six avatars, a coin and a flame), except the body
+figures, which are MIT-licensed drawings (see `THIRD-PARTY.md`).
 
 ## Why this niche
 
@@ -23,25 +24,30 @@ set the real prices in App Store Connect.
 
 - **Onboarding** (about 60 pages in chapters, each with its own progress bar): welcome, a four-page
   rank tour, Kip's hello, name, experience, top goal, "You're in the right place", a press-and-hold
-  commitment on Kip, attribution, other apps, "You're in good hands" chart, sex, age wheel, height
+  commitment that loads Kip's barbell, attribution, other apps, "You're in good hands" chart, sex (two body figures), age wheel, height
   and weight rulers (live BMI card), avatar showcase and pick, target weight ruler (starts +3 kg to
   build muscle, −5 kg to lose weight, level otherwise), pace slider, blockers (multi-select), diet,
-  potential chart, training location and equipment, last trained muscles on a body map, session
+  potential chart, training location and equipment, last trained muscles on close-ups of the body map, session
   length, days a week, notification permission, benefits, a three-bar loader, and the plan page (rings
-  for calories and macros, the weight curve, the routines it wrote, a review prompt), then three
-  nutrition intro pages. Answers are saved as you go and reused everywhere.
+  for calories and macros, the weight curve, the routines it wrote), then three nutrition intro
+  pages. Answers are saved as you go and reused everywhere.
+- **A plan from the answers**: `PlanBuilder` picks the split from experience and days a week, only takes
+  exercises the person has the equipment for, fills the minutes they have, and does not open with the
+  muscles they trained last.
 - **Paywall** (soft): offer page, trial reminder page (2 or 3 days before), then plans with a
   timeline, the trial on the yearly plan and a "SAVE x%" badge computed from the real prices. The X
-  closes it and the app opens on the free plan; locked features open the same paywall as a sheet.
+  closes it on any page and the app opens on the free plan; locked features open the same paywall as a sheet.
 - **Welcome**: a Pro splash on rays, a four-page Pro tour (with a gold avatar ring toggle), "Your
   trial has started", and a first-30-days plan. Free users get a short name-and-goal welcome.
 - **Workout tab**: Tracker (resume card, New routine, Empty workout, routines in folders) and My Plan
   (the plan's sessions as a path of nodes). The live logger is a full-screen cover: header clock,
-  sets done and volume, notes, one table per exercise with steppers and scrub, set check with a rank
-  hint, a rest timer sheet with a ring (−15 / +15 / Skip), and Finish with a summary of what is saved.
-  Finishing opens a short chain: Good hustle (confetti, duration / XP / volume tiles, records, share),
+  sets done and volume, notes, one table per exercise with steppers and scrub, a set check that runs green over
+  the row, a low rest dock (−15 / +15 / Skip) that keeps the next set in sight, and Finish with a summary
+  of what is saved.
+  Finishing opens a short chain: Good hustle (confetti, duration / XP / volume tiles, the muscles you trained, records, share),
   a rank reveal when an exercise ranked up, the streak, then Your progression (level bar, XP
-  breakdown, today's quests).
+  breakdown, today's quests). After the third workout the app asks for an App Store rating. In a saved
+  workout, tap a set to change or delete it; the records follow.
 - **Home**: header (avatar, level and XP bar, streak, coins, reminders bell), Getting started (the
   welcome quest with a claim and a reminders card), the custom workout the plan puts next, and the
   Recovery Zone body map (fresh, recovering, sore) with a "ready to train" line.
@@ -70,8 +76,11 @@ reminders sheet open from anywhere.
 - **Type**: SF Pro Rounded, heavy for titles and numbers, so figures read like a scoreboard.
 - **Palette**: one orange accent for actions, mint for selected answers and progress, gold for Pro
   and rewards, tier colours only on rank crests.
-- **Motion**: smooth, no-overshoot curves between 0.15 and 0.45 s; the only loops are Kip's slow
-  breath and the slowly turning rays behind celebrations, both off under Reduce Motion. Haptics:
+- **Motion**: things in the gym move like gym things. The parts of a page slide on one after the other
+  like plates onto a bar, and Kip, the progress bar and the button stay where they are; whole screens
+  change behind a roller shutter; a rank crest falls in edge over edge; the streak flame burns up from its
+  foot; muscles fill with colour. No bounce and no breathing. The only loop is the light rays that turn slowly behind
+  celebrations; Reduce Motion stops them and turns the rest into short fades. Haptics:
   selection on every pick, light taps on add and hold start, success on commits, records, claims and
   saves, warning before deletes.
 
@@ -96,7 +105,7 @@ reminders sheet open from anywhere.
    paywall (it shows the user's plan and computes the saving from the store prices), or set
    `PaywallConfig.style` to `.revenueCat` for the paywall designed in the RevenueCat dashboard. Test
    purchases on a device with a Sandbox account or with a StoreKit configuration.
-4. **Change the words.** Onboarding questions, paywall copy and plans, the starter routines, the 40
+4. **Change the words.** Onboarding questions, paywall copy and plans, the training splits, the 56
    built-in exercises, rank standards and the rest and goal options are in `Sources/Config/`
    and `Sources/Features/Training/`.
 5. **Hand the rest to your AI tool.** Use the prompt below. The core feature lives in
@@ -107,7 +116,7 @@ reminders sheet open from anywhere.
 > Rebrand this workout log as `<App Name>`. Read README.md, AGENTS.md and, if present, ../DESIGN-SWIFT.md first.
 > 1. Fill in `Config/App.xcconfig` (name, bundle id, team, support email, links, light and dark accent), or run `scripts/rebrand.sh --name "<App Name>" --bundle <com.company.app> --accent "<#hex>" --accent-dark "<#hex>" --email <address>`. Text on the accent must stay 4.5:1.
 > 2. Rewrite the onboarding copy in `Sources/Config/OnboardingConfig.swift` for <who the app is for>. Keep the step order and the answer keys in `ProfileKey`.
-> 3. If the brand wants different starter routines or exercises, edit `Sources/Config/StarterPlans.swift` and `Sources/Config/ExerciseLibrary.swift` (ids are stable slugs; logged sets refer to them).
+> 3. If the brand wants different training splits or exercises, edit `Sources/Config/StarterPlans.swift` and `Sources/Config/ExerciseLibrary.swift` (ids are stable slugs; logged sets refer to them; `needs` is the equipment a move takes).
 > 4. Rewrite the headline, subheadline and benefits in `Sources/Config/PaywallConfig.swift`. Keep the plan ids and package ids.
 > 5. For another typeface, add its .ttf files to `Sources/Resources/Fonts`, list them under `UIAppFonts` in `project.yml`, use their PostScript names in `Theme.Typeface`, and run `xcodegen generate`.
 > 6. Keep the logger, the rank system and the no-overshoot motion; replace Kip and the crests only with original art. Finish with `scripts/check.sh` passing with zero warnings. No TODOs, placeholder text or unused code.
@@ -132,21 +141,22 @@ Sources/
   RootView.swift                onboarding → paywall → welcome → app
   MainView.swift, AppTab.swift  the five tabs, the workout cover and the paywall sheet
   Config/                       copy and options: onboarding (steps, questions, tips, FAQ), paywall
-                                and plans, starter plans, exercise library, muscles, training options
+                                and plans, training splits, exercise library with its equipment, licences
   State/                        AppModel (stage, answers, coins, XP, quests, reminders, theme),
                                 Profile (answers read back), Navigator, Reminders, goal, sex, units
   Purchases/                    PurchaseService, mock, RevenueCat, PurchaseStore
-  Theme/                        Theme (palette, spacing, radii, sizes, type), Motion, button styles
+  Theme/                        Theme (palette, spacing, radii, sizes, type), Motion, button styles;
+                                Iron/ has the page turn, the panes and the roller shutter
   Data/                         SwiftData models (Routine, RoutineEntry, Workout, WorkoutSet,
                                 CustomExercise, Meal, BodyWeightEntry), actions, seeding, sample data
   Features/
     Training/                   the maths: ranks and standards, records, recovery, progress and
-                                levels, quests, nutrition targets, week plan, formats
+                                levels, quests, nutrition targets, the plan builder, formats
     Onboarding/                 OnboardingView, OnboardingFlow and one view per step
     Paywall/                    offer, reminder, plan checkout, timeline, paywall sheet
     Welcome/                    Pro splash, Pro tour, trial started, first days, free welcome
     Routines/                   Workout tab: Tracker, My Plan path, routine folders and editor
-    Workout/                    live logger, set rows, rest timer and panel, finish summary, detail
+    Workout/                    live logger, set rows, rest timer and dock, finish pages, saved workout
     Home/                       header sections, welcome quest, custom workout, Recovery Zone
     Ranks/                      Your rank, bodygraph, calculator, rank history
     Nutrition/                  calories and macro rings, day switcher, meal form and rows
@@ -154,8 +164,8 @@ Sources/
     Exercises/                  library, picker, exercise detail (stats, history, rank, about)
     History/                    workouts and records panes, weekly volume chart
     Settings/                   settings, reminders sheet, steppers and choice cells
-    Shared/                     AppHeader, Mascot and bubbles, BodyMap, RankCrest, rays, rings,
-                                segments, empty states
+    Shared/                     AppHeader, Mascot and bubbles, Body/ (the figures), RankCrest,
+                                rings, segments, page layout, empty states
   Resources/                    Assets (icon, Kip, crests, avatars, coin, flame), Info.plist
 scripts/check.sh                type-check every Swift file for iOS, no simulator
 scripts/rebrand.sh              fills in Config/App.xcconfig from the command line
@@ -172,7 +182,8 @@ xcodegen generate                # after editing project.yml or adding files
   script.
 - Run in the simulator (iPhone, iOS 26): full onboarding, paywall with a mock purchase, the Pro tour,
   every tab empty and with sample data, logging and finishing a workout, adding a meal, claiming
-  quests, light and dark, and the largest Dynamic Type size on Home.
+  quests, changing a saved set, light and dark, the largest Dynamic Type size, a small phone and Reduce
+  Motion.
 - Weights are stored in kilograms; units convert on display and input.
 - Ranks use bodyweight-relative standards per exercise from the estimated one-rep max (Epley);
   a muscle's rank is the average of its ranked exercises, and the overall rank needs ten placements.

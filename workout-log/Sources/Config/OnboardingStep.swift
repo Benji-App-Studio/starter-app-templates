@@ -2,7 +2,7 @@ import Foundation
 
 /// Every onboarding page, in order. The view layer decides how each one looks; the copy lives in
 /// `OnboardingConfig`. Remove a case to drop a page.
-enum OnboardingStep: String, CaseIterable, Hashable, Sendable {
+enum OnboardingStep: Int, CaseIterable, Hashable, Comparable, Sendable {
     case welcome
     case featureRanks, featureBody, featurePlan, featureAllInOne
     case hello, intro, name, experience, goal, rightPlace, commit, welcomeSplash
@@ -11,4 +11,6 @@ enum OnboardingStep: String, CaseIterable, Hashable, Sendable {
     case targetWeight, realistic, pace, blockers, gotYou, diet, potential
     case location, equipment, lastMuscles, duration, frequency, notifications, benefits
     case loader, plan, nutritionTrack, nutritionLog, nutritionRings
+
+    static func < (lhs: OnboardingStep, rhs: OnboardingStep) -> Bool { lhs.rawValue < rhs.rawValue }
 }

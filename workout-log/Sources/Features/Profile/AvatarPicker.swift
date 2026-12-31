@@ -5,34 +5,34 @@ import SwiftUI
 struct AvatarPicker: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var choice = Profile.defaults.avatar
 
-    private static let choices = Array(1...6)
+    private var choices: [Int] { OnboardingConfig.avatars(for: model.profile.sex) }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: Theme.Spacing.xl) {
-                    Image("avatar-\(choice)")
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: Theme.Size.profileAvatar, height: Theme.Size.profileAvatar, alignment: .top)
-                        .background(Theme.raised)
-                        .clipShape(.circle)
-                        .id(choice)
-                        .transition(reduceMotion ? .opacity : Motion.stepTransition(reduceMotion: false))
-                        .accessibilityLabel("Avatar \(choice)")
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: Theme.Size.profileAvatarChoice), spacing: Theme.Spacing.md)],
+                    SlidingPanes(tabs: choices, selection: choice) { number in
+                        Image("avatar-\(number)")
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: Theme.Size.profileAvatar, height: Theme.Size.profileAvatar, alignment: .top)
+                    }
+                    .frame(width: Theme.Size.profileAvatar, height: Theme.Size.profileAvatar)
+                    .background(Theme.raised)
+                    .clipShape(.circle)
+                    .accessibilityElement()
+                    .accessibilityLabel("Avatar \(choice)")
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.md), count: 3),
                               spacing: Theme.Spacing.md) {
-                        ForEach(Self.choices, id: \.self) { number in
+                        ForEach(choices, id: \.self) { number in
                             cell(number)
                         }
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.lg)
-                .animation(Motion.step, value: choice)
             }
             .background(Theme.background)
             .safeAreaInset(edge: .bottom, spacing: 0) {

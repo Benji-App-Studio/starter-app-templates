@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The open workout, tinted amber, with its clock running. Tapping it brings the set table back.
+/// The open workout, tinted with the accent, with its clock running. Tapping it brings the set table back.
 struct ResumeRow: View {
     let workout: Workout
     let action: () -> Void
@@ -17,11 +17,9 @@ struct ResumeRow: View {
                     Text(workout.name)
                         .font(Theme.Typeface.heading)
                         .foregroundStyle(Theme.ink)
-                        .lineLimit(2)
                     Text("\(Formats.count(setsDone, "set")) done, tap to go back")
                         .font(Theme.Typeface.caption)
                         .foregroundStyle(Theme.muted)
-                        .lineLimit(2)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Text(timerInterval: workout.startedAt...Date.distantFuture, countsDown: false)
@@ -30,6 +28,7 @@ struct ResumeRow: View {
                     .monospacedDigit()
                     .lineLimit(1)
                     .fixedSize()
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             }
             .padding(Theme.Spacing.md)
             .background(Theme.accentTint, in: .rect(cornerRadius: Theme.Radius.table))

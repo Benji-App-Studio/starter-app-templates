@@ -34,7 +34,10 @@ struct ProBorderCard: View {
                         .opacity(isOn ? 1 : 0)
                 }
                 .accessibilityHidden(true)
-            Toggle("Pro profile ring", isOn: $isOn)
+            Toggle(isOn: $isOn) {
+                Text("Pro profile ring")
+                    .fixedSize(horizontal: false, vertical: true)
+            }
                 .font(Theme.Typeface.heading)
                 .foregroundStyle(Theme.ink)
                 .tint(Theme.select)

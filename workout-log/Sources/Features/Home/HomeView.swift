@@ -127,6 +127,7 @@ struct HomeView: View {
                 routine: next,
                 splitName: model.starterPlan.splitName,
                 index: index,
+                minutes: next.minutes(rest: model.restSeconds),
                 isLocked: !model.entitled,
                 onStart: { pending = navigator.begin(next, in: context) },
                 onUnlock: { navigator.showsPaywall = true }

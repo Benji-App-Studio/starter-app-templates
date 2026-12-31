@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// One line of the live set table: the set number (or PR), last session's matching set, weight, reps
-/// and the check. A checked row turns success green across the card. When a set was checked without
+/// and the check. Green runs across a checked row from its check. When a set was checked without
 /// reps, a line under it says what is missing while the reps field takes the keyboard.
 struct SetRowView: View {
     let set: WorkoutSet
@@ -53,8 +53,11 @@ struct SetRowView: View {
                     field: SetField(set, .reps),
                     onChange: setReps
                 )
+                .frame(maxWidth: Theme.Size.repsField)
                 CheckCell(isDone: set.completed, setNumber: set.setNumber, action: onToggle)
             }
+            // One line of figures: larger text would leave room for none of them.
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             if needsReps {
                 Text("Add the reps for set \(set.setNumber), then check it off.")
                     .font(Theme.Typeface.caption)
@@ -68,8 +71,16 @@ struct SetRowView: View {
         // success wash still runs the full width.
         .padding(.horizontal, Theme.Spacing.gutter)
         .padding(.vertical, Theme.Spacing.xs)
-        .background(set.completed ? Theme.successRow : .clear)
-        .animation(reduceMotion ? nil : Motion.step, value: set.completed)
+        .background(alignment: .trailing) {
+            // The green runs over the row from the check.
+            GeometryReader { proxy in
+                Rectangle()
+                    .fill(Theme.successRow)
+                    .frame(width: set.completed ? proxy.size.width : 0)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+        }
+        .animation(Motion.reduced(Motion.sweep, reduceMotion: reduceMotion), value: set.completed)
         .animation(reduceMotion ? nil : Motion.step, value: needsReps)
     }
 
@@ -88,7 +99,7 @@ struct SetRowView: View {
             }
         }
         .frame(width: Theme.Size.setColumn)
-        .animation(Motion.badge, value: isRecord)
+        .animation(Motion.step, value: isRecord)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(isRecord ? "Set \(set.setNumber), personal record" : "Set \(set.setNumber)")
     }

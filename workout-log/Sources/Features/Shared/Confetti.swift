@@ -6,11 +6,12 @@ struct Confetti: View {
     var colors: [Color] = [Theme.accent, Theme.gold, Theme.select, Theme.protein, Theme.carbs]
     var count = 46
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var start = Date.now
+    /// The bits fall once the page has arrived.
+    @State private var start = Date.now.addingTimeInterval(0.5)
 
     var body: some View {
         TimelineView(.animation(paused: reduceMotion)) { context in
-            let elapsed = reduceMotion ? Motion.confettiFall : context.date.timeIntervalSince(start)
+            let elapsed = reduceMotion ? Motion.confettiFall : max(context.date.timeIntervalSince(start), 0)
             Canvas { canvas, size in
                 for index in 0..<count {
                     draw(index, elapsed: elapsed, in: &canvas, size: size)

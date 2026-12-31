@@ -3,6 +3,7 @@ import SwiftUI
 /// Potential chart: a curve that starts slow, flattens for a week, then climbs to a flag at 30 days.
 /// An illustration of momentum, not a forecast, so it carries no numbers.
 struct RateChart: View {
+    @Environment(\.pageHeight) private var pageHeight
     private static let points = [CGPoint(x: 0, y: 0.82), CGPoint(x: 0.18, y: 0.62), CGPoint(x: 0.4, y: 0.58),
                                  CGPoint(x: 0.7, y: 0.25), CGPoint(x: 1, y: 0.06)]
     private static let marks = [0, 2, 4]
@@ -28,7 +29,7 @@ struct RateChart: View {
                     }
                 }
             }
-            .frame(height: Theme.Size.chart)
+            .frame(height: min(Theme.Size.chart, pageHeight * Theme.Size.chartShare))
             Divider().overlay(Theme.hairline)
             // Each label sits under its marker: the week mark centred on the dot, the end mark
             // flush right under the flag so it never runs past the card.
@@ -59,6 +60,7 @@ struct RateChart: View {
         .stroke(Theme.accent.opacity(Theme.Opacity.disabled), style: StrokeStyle(lineWidth: Theme.Line.hairline, dash: Theme.Line.dash))
         if index == Self.points.count - 1 {
             Image(systemName: "flag.fill")
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                 .font(Theme.Icon.cell)
                 .foregroundStyle(Theme.onAccent)
                 .frame(width: Theme.Size.chartFlag, height: Theme.Size.chartFlag)

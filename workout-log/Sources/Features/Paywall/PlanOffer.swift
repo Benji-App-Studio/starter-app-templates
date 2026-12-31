@@ -15,7 +15,7 @@ struct PlanOffer: View {
     }
 
     var body: some View {
-        VStack(spacing: Theme.Spacing.xl) {
+        RackStack(alignment: .center, spacing: Theme.Spacing.xl, from: 0) {
             Text(PaywallConfig.planHeadline(trialDays: trialDays))
                 .font(Theme.Typeface.title)
                 .foregroundStyle(Theme.ink)

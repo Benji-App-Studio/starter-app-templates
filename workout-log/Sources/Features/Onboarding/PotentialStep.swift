@@ -6,14 +6,13 @@ struct PotentialStep: View {
 
     var body: some View {
         QuestionPage(bubble: OnboardingConfig.potentialBubble(name: model.profile.displayName)) {
-            VStack(spacing: Theme.Spacing.xl) {
+            RackStack(alignment: .center, spacing: Theme.Spacing.xl) {
                 RateChart()
                 Text("\(OnboardingConfig.potentialLead) \(Text(OnboardingConfig.potentialAccent).foregroundStyle(Theme.accent))")
                     .font(Theme.Typeface.title)
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
             }
-            .padding(.top, Theme.Spacing.md)
         }
     }
 }
