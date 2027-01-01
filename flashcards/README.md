@@ -46,11 +46,21 @@ styles and fonts, speech autoplay. Limits live in `Sources/Config/ProLimits.swif
    No key is needed: the paywall uses a built-in mock purchase.
 2. **Make it yours.** Edit `Config/App.xcconfig` (name, bundle id, team, email, links, accent), or run
    `scripts/rebrand.sh --name "Your App" --bundle com.you.app --accent "#6C4CF1" --email you@app.com`.
-3. **Connect RevenueCat.** Create the `pro` entitlement and a default offering with `$rc_monthly`,
+3. **Connect your accounts.** Follow [SETUP.md](SETUP.md): it uses Superwall for the paywall.
+   Only if you prefer RevenueCat: create the `pro` entitlement and a default offering with `$rc_monthly`,
    `$rc_annual` and `$rc_lifetime`. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig`
    and paste your public iOS key.
 4. **Change the words.** Onboarding choices, paywall copy and plans are in `Sources/Config/`; starter decks
    are in `Sources/Library/StarterDecks.swift`.
+
+## Connect your own accounts
+
+[SETUP.md](SETUP.md) takes you and your AI coding tool from the practice paywall to your own app, step by step: App Store Connect products,
+the same paywall made real in Superwall, your own Supabase database, and Mixpanel events for the onboarding and the main actions.
+
+- [`setup/superwall-prompt.md`](setup/superwall-prompt.md) builds this app's paywall in the Superwall editor
+- [`setup/supabase.sql`](setup/supabase.sql) makes this app's tables
+- [`setup/paywall/`](setup/paywall) has pictures of the paywall to compare with
 
 ## Folder map
 

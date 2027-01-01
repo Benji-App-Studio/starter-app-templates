@@ -48,6 +48,13 @@ Do not boot simulators from scripts. The owner runs the app.
 - `RootView` decides onboarding → paywall → welcome → app. Screens change `AppModel`; they never navigate there.
   A locked Pro feature inside the app sets `navigator.showsPaywall` to open `PaywallSheet`.
 
+## Connecting real services
+
+- `SETUP.md` is the guide for App Store Connect, Superwall, Supabase and Mixpanel. `setup/` holds the tables, the
+  Superwall prompt and the pictures of the paywall. Use them only when the owner asks for it.
+- While you follow it, its steps come before what this file says about RevenueCat, accounts, servers and analytics.
+- Ask the owner before you create, publish or change anything in one of their accounts. They paste every key themself.
+
 ## Rules
 
 - Change the record rule only in `RecordMath.personalRecords`; the live badge, the commit haptic and

@@ -150,6 +150,8 @@ Profile · Activities · Settings
 
 ## Connect RevenueCat
 
+[SETUP.md](SETUP.md) uses Superwall for the paywall. This is the other way, only if you prefer RevenueCat.
+
 Create the subscriptions in App Store Connect, a `pro` entitlement and a default offering with
 `$rc_annual` (with the 7-day trial) and `$rc_monthly`. Copy `Config/Secrets.example.xcconfig` to
 `Config/Secrets.xcconfig` (git-ignored) and paste your public iOS key. Set `PaywallConfig.style` to
@@ -169,6 +171,15 @@ copy, plans and the trial timeline are in `Sources/Config/PaywallConfig.swift`. 
 programs are in `Sources/Data/Catalog/`. The first questions are in
 `Sources/State/OnboardingStep.swift`, with the answers and Noa's replies in `Sources/State/Answers/`.
 What she says in a class is in `Sources/Services/CoachLine.swift`: record a line again when you change it.
+
+## Connect your own accounts
+
+[SETUP.md](SETUP.md) takes you and your AI coding tool from the practice paywall to your own app, step by step: App Store Connect products,
+the same paywall made real in Superwall, your own Supabase database, and Mixpanel events for the onboarding and the main actions.
+
+- [`setup/superwall-prompt.md`](setup/superwall-prompt.md) builds this app's paywall in the Superwall editor
+- [`setup/supabase.sql`](setup/supabase.sql) makes this app's tables
+- [`setup/paywall/`](setup/paywall) has pictures of the paywall to compare with
 
 ## Ship it
 

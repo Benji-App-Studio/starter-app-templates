@@ -34,6 +34,8 @@ Sources/
   Features/<feature>/   one folder per feature; the niche's core feature lives here
   Resources/            Assets.xcassets, Info.plist, Fonts/, Sounds/
 scripts/check.sh, scripts/rebrand.sh
+SETUP.md                the guide for the owner's accounts: App Store Connect, Superwall, Supabase, Mixpanel (section 10)
+setup/                  supabase.sql, superwall-prompt.md, paywall/ (pictures of the paywall)
 ```
 
 Do not add top-level folders. Do not move code between these folders.
@@ -101,6 +103,8 @@ One screen: the header and primary button never move; each step appears in place
 1. Title + one paragraph  2. Features  3. Screens  4. Design decisions  5. Run it  6. Connect RevenueCat
 7. Rebrand  8. Ship it  9. Folder map  10. Checks and notes
 
+Before "Ship it" comes "Connect your own accounts", which links to `SETUP.md` and `setup/`.
+
 ## 9. Definition of done
 
 - `scripts/check.sh` passes (swiftc type-check for iOS, no simulator).
@@ -108,3 +112,17 @@ One screen: the header and primary button never move; each step appears in place
 - README complete per section 8 and mentions nothing that is not in the code.
 - Running the app from a fresh install walks onboarding → paywall → mock purchase → app, and "Reset app"
   in Settings brings it back to onboarding.
+
+## 10. SETUP.md and setup/
+
+The app itself keeps its practice paywall and has no backend and no analytics (section 4). `SETUP.md` holds the code that
+connects them, so the owner adds it only when they want it. `dog-training/` is the example to follow.
+
+- `SETUP.md`: products for every `packageID`; the Superwall entitlement `pro`, the placements and the code; a table for every
+  `@Model` with the function that saves it; every onboarding step in order with its id, answers and column; every event with its
+  place in the code; what must never be sent; the promises in the app ("stays on this iPhone") that change; a last check.
+- `setup/supabase.sql`: one table per model and `profiles`, row level security on each, `delete_my_account()`. Safe to run twice.
+- `setup/superwall-prompt.md`: the exact sizes, colours, words and states of this app's paywall. No typed price.
+- `setup/paywall/`: the paywall in light and dark, more pages or states, and the art to upload, each under 700 KB.
+- When the onboarding, a model, a plan or the paywall changes, change these files in the same commit.
+- The code in the guide is applied to a clean copy of the app and built before it is pushed.

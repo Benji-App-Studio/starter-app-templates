@@ -36,6 +36,13 @@ Do not boot simulators from scripts. The owner runs the app.
 - A page that can start a class has a `ClassStart` and `.presentsClass(start)`: tips, paywall and
   player come with it, also inside sheets.
 
+## Connecting real services
+
+- `SETUP.md` is the guide for App Store Connect, Superwall, Supabase and Mixpanel. `setup/` holds the tables, the
+  Superwall prompt and the pictures of the paywall. Use them only when the owner asks for it.
+- While you follow it, its steps come before what this file says about RevenueCat, accounts, servers and analytics.
+- Ask the owner before you create, publish or change anything in one of their accounts. They paste every key themself.
+
 ## Rules
 
 - Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,

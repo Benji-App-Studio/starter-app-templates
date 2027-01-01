@@ -46,6 +46,13 @@ Do not boot simulators from scripts. The owner runs the app.
 - `DataReset.eraseEverything` must clear every store you add (SwiftData, files, Keychain, defaults,
   notifications). `SampleData` should fill every tab.
 
+## Connecting real services
+
+- `SETUP.md` is the guide for App Store Connect, Superwall, Supabase and Mixpanel. `setup/` holds the tables, the
+  Superwall prompt and the pictures of the paywall. Use them only when the owner asks for it.
+- While you follow it, its steps come before what this file says about RevenueCat, accounts, servers and analytics.
+- Ask the owner before you create, publish or change anything in one of their accounts. They paste every key themself.
+
 ## Rules
 
 - Modern SwiftUI only: `foregroundStyle`, `NavigationStack`, `Tab`, `@Observable`, no `AnyView`,

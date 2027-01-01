@@ -354,6 +354,15 @@ Goodpup keeps everything on the phone. With Supabase it also keeps a copy in you
 
 **Check:** in **Table Editor** every table below is there and none shows *Unrestricted*.
 
+### Promises to change first
+
+The app tells people that their data stays on the phone. From the first row you send, that is not true any more. Change these words **in the same version** that connects Supabase,
+together with your privacy policy and App Store Connect › App Privacy. Or leave that data out of Supabase, and keep the promise.
+
+| File | What it says now |
+|---|---|
+| `project.yml` (`NSLocationWhenInUseUsageDescription`) | "… to draw the route and measure the distance. It stays on this iPhone." |
+
 ### The tables
 
 One person is one user. Each row has a `user_id` that the database fills in.
@@ -372,8 +381,7 @@ One person is one user. Each row has a `user_id` that the database fills in.
 
 Every column, with its type and its allowed values, is in [`setup/supabase.sql`](setup/supabase.sql).
 
-- **Walk routes are places where a person lives.** The app promises "It stays on this iPhone" when it asks for the location (`NSLocationWhenInUseUsageDescription` in `project.yml`).
-  Either send walks without the route (leave `route` out, it stays empty), or change that sentence and your privacy policy first.
+- **Walk routes show where a person lives.** The simplest way: send walks without the route (leave `route` out, it stays empty). Then the promise above stays true.
 - **Photos** (`Moment.photo` and the dog's picture) go to the private bucket `photos` with `Backend.uploadPhoto`. Save the path it returns in `photo_path` or `avatar_path`.
 - `HealthCheck.symptoms` is one text with commas in the app and a list in the table: split it at the commas.
 
@@ -582,7 +590,7 @@ After step 14 come the paywall and then the reminder page.
 | `moment_added` | A photo is added | `MomentComposer.swift` | |
 | `sound_played` | A calming sound starts | `SoundPlayer.play()` | `sound_id` |
 
-**Never send:** the dog's name, a typed breed, notes, captions, symptoms, or anything about the place of a walk.
+**Never send to Mixpanel:** the dog's name, a typed breed, notes, captions, symptoms, or anything about the place of a walk. Superwall does get the dog's name, because the paywall's headline shows it.
 
 ### The code
 

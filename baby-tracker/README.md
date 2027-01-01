@@ -48,7 +48,16 @@ the baby's own measurements.
 1. Open `Nestling.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press Run. No key is
    needed: purchases use a built-in mock.
 2. Edit `Config/App.xcconfig` for the name, bundle id, links and accent colours.
-3. Put a RevenueCat public key in `Config/Secrets.xcconfig` to sell real plans.
+3. To sell real plans, follow [SETUP.md](SETUP.md). Only if you prefer RevenueCat to Superwall: put its public key in `Config/Secrets.xcconfig`.
+
+## Connect your own accounts
+
+[SETUP.md](SETUP.md) takes you and your AI coding tool from the practice paywall to your own app, step by step: App Store Connect products,
+the same paywall made real in Superwall, your own Supabase database, and Mixpanel events for the onboarding and the main actions.
+
+- [`setup/superwall-prompt.md`](setup/superwall-prompt.md) builds this app's paywall in the Superwall editor
+- [`setup/supabase.sql`](setup/supabase.sql) makes this app's tables
+- [`setup/paywall/`](setup/paywall) has pictures of the paywall to compare with
 
 ## Folder map
 

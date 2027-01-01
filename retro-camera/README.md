@@ -117,6 +117,8 @@ The template has no API and needs nothing online, so it has:
 
 ## Connect RevenueCat
 
+[SETUP.md](SETUP.md) uses Superwall for the paywall. This is the other way, only if you prefer RevenueCat.
+
 1. In App Store Connect create two auto-renewable subscriptions in one group: weekly and yearly. Give the weekly one a 3-day free introductory offer, which is what the paywall chain describes.
 2. In RevenueCat:
    - Create the `pro` entitlement.
@@ -142,6 +144,15 @@ The template has no API and needs nothing online, so it has:
    > Rewrite the copy in `Sources/Config/`, tune or add films in `Sources/Film/FilmCatalog.swift` and check
    > them with `scripts/film-sheet.sh`. Keep the engine in `Sources/Film/`, the roll storage in `Sources/Data/`,
    > the camera fallback and the paywall contract. Finish with `scripts/check.sh` passing.
+
+## Connect your own accounts
+
+[SETUP.md](SETUP.md) takes you and your AI coding tool from the practice paywall to your own app, step by step: App Store Connect products,
+the same paywall made real in Superwall, your own Supabase database, and Mixpanel events for the onboarding and the main actions.
+
+- [`setup/superwall-prompt.md`](setup/superwall-prompt.md) builds this app's paywall in the Superwall editor
+- [`setup/supabase.sql`](setup/supabase.sql) makes this app's tables
+- [`setup/paywall/`](setup/paywall) has pictures of the paywall to compare with
 
 ## Ship it
 

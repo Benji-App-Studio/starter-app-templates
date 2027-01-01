@@ -48,6 +48,13 @@ Do not boot simulators from scripts. The owner runs the app.
 - `RootView` decides onboarding → paywall → app. Screens change `AppModel`; they never navigate there.
 - `Sources/Theme/` is the only place for colors, spacing, radii, sizes, type and motion.
 
+## Connecting real services
+
+- `SETUP.md` is the guide for App Store Connect, Superwall, Supabase and Mixpanel. `setup/` holds the tables, the
+  Superwall prompt and the pictures of the paywall. Use them only when the owner asks for it.
+- While you follow it, its steps come before what this file says about RevenueCat, accounts, servers and analytics.
+- Ask the owner before you create, publish or change anything in one of their accounts. They paste every key themself.
+
 ## Rules
 
 - The paywall is soft: the plans page has an X that opens the app on the free plan.

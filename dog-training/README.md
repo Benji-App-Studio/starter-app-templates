@@ -88,7 +88,8 @@ full-screen covers; the in-app paywall is a sheet.
    ```
    Text on the accent is white in light and near-black in dark, so keep 4.5:1. Replace
    `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024, no alpha, no text).
-3. **Connect RevenueCat.** In App Store Connect create four auto-renewable subscriptions (1 week with a
+3. **Connect your accounts.** Follow [SETUP.md](SETUP.md): it uses Superwall for the paywall.
+   Only if you prefer RevenueCat: in App Store Connect create four auto-renewable subscriptions (1 week with a
    3-day trial, 3 months, 6 months, 1 year) in one group. In RevenueCat create the `pro` entitlement and
    a default offering with `$rc_weekly`, `$rc_three_month`, `$rc_six_month` and `$rc_annual` packages.
    Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your
@@ -107,6 +108,15 @@ full-screen covers; the in-app paywall is a sheet.
 > 4. Rewrite the headline and benefits in `Sources/Config/PaywallConfig.swift`. Keep the plan ids and package ids.
 > 5. Replace Biscuit only with original art, all of him together: the `biscuit-<pose>` image sets, his clips in `Resources/Motion` (each starts and ends on its still) and the `scene-` pictures. `MascotPose.assetName` says which still a pose uses.
 > 6. Keep the no-overshoot motion. Finish with `scripts/check.sh` passing with zero warnings. No TODOs, placeholder text or unused code.
+
+## Connect your own accounts
+
+[SETUP.md](SETUP.md) takes you and your AI coding tool from the practice paywall to your own app, step by step: App Store Connect products,
+the same paywall made real in Superwall, your own Supabase database, and Mixpanel events for the onboarding and the main actions.
+
+- [`setup/superwall-prompt.md`](setup/superwall-prompt.md) builds this app's paywall in the Superwall editor
+- [`setup/supabase.sql`](setup/supabase.sql) makes this app's tables
+- [`setup/paywall/`](setup/paywall) has pictures of the paywall to compare with
 
 ## Ship it
 

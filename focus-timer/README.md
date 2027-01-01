@@ -89,7 +89,8 @@ WidgetKit, AVFoundation, RevenueCat (Swift Package). No other dependencies.
    scripts/rebrand.sh --name "Tendtime" --bundle com.you.tendtime --accent "#1F6F5F" --accent-dark "#6FB59E" --email you@tendtime.app
    ```
    Then replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024 × 1024).
-3. **Connect RevenueCat.** In App Store Connect create a monthly and a yearly auto-renewable
+3. **Connect your accounts.** Follow [SETUP.md](SETUP.md): it uses Superwall for the paywall.
+   Only if you prefer RevenueCat: in App Store Connect create a monthly and a yearly auto-renewable
    subscription in one group, plus a non-consumable lifetime purchase. In RevenueCat create the `pro`
    entitlement and a default offering with `$rc_monthly`, `$rc_annual` and `$rc_lifetime` packages
    attached to those products. Copy
@@ -102,6 +103,15 @@ WidgetKit, AVFoundation, RevenueCat (Swift Package). No other dependencies.
    > rewrite `StoryConfig`, `RoomCopy` and the names in `Catalog`, keep every line in capitals and
    > short. Keep the item ids unless you also replace the art. Keep the motion (no bounce), the soft
    > paywall and the one-screen room. Finish with `scripts/check.sh` passing and no TODOs.
+
+## Connect your own accounts
+
+[SETUP.md](SETUP.md) takes you and your AI coding tool from the practice paywall to your own app, step by step: App Store Connect products,
+the same paywall made real in Superwall, your own Supabase database, and Mixpanel events for the onboarding and the main actions.
+
+- [`setup/superwall-prompt.md`](setup/superwall-prompt.md) builds this app's paywall in the Superwall editor
+- [`setup/supabase.sql`](setup/supabase.sql) makes this app's tables
+- [`setup/paywall/`](setup/paywall) has pictures of the paywall to compare with
 
 ## Ship it
 

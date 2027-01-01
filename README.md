@@ -59,8 +59,9 @@ the whole app. Each app's README covers the rest:
    support email, Terms and Privacy links, accent colours). Edit it, or run
    `scripts/rebrand.sh --name "Your App" --bundle com.you.yourapp --accent "#RRGGBB"`, then paste the
    AI prompt from the README into Claude Code, Cursor or Codex.
-2. **Charge**: create the products and the `pro` entitlement in RevenueCat, copy
-   `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` and add your public iOS key.
+2. **Connect your accounts**: the ten apps with a `SETUP.md` have a full guide for App Store Connect, Superwall, Supabase
+   and Mixpanel, with the tables and a prompt that builds the same paywall in Superwall. In the other apps, create the products
+   and the `pro` entitlement in RevenueCat, copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` and add your public iOS key.
 3. **Ship**: set your team in Signing & Capabilities, archive, upload to App Store Connect and follow
    the Starter's two-week plan.
 

@@ -132,7 +132,8 @@ tests. It sells them as one weekly plan with a 7-day trial behind a soft paywall
    scripts/rebrand.sh --name "Innerly" --bundle com.you.innerly --accent "#D9604A" --accent-dark "#F08A72" --email you@innerly.app
    ```
    Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024).
-3. **Connect RevenueCat.** In App Store Connect create one weekly auto-renewable subscription with a
+3. **Connect your accounts.** Follow [SETUP.md](SETUP.md): it uses Superwall for the paywall.
+   Only if you prefer RevenueCat: in App Store Connect create one weekly auto-renewable subscription with a
    7-day free introductory offer. In RevenueCat create the `pro` entitlement and a default offering
    with a `$rc_weekly` package. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig`
    (git-ignored) and paste your public iOS key. Set `PaywallConfig.style` to `.revenueCat` if you want
@@ -153,6 +154,15 @@ tests. It sells them as one weekly plan with a 7-day trial behind a soft paywall
    > 3. Adjust prompts, feelings, activities and routine picks in `Sources/Config/`.
    > 4. Keep Pip, the palette, the tab layout and the motion unless I say otherwise.
    > 5. Finish with `scripts/check.sh` passing and no TODOs, placeholder text or unused code.
+
+## Connect your own accounts
+
+[SETUP.md](SETUP.md) takes you and your AI coding tool from the practice paywall to your own app, step by step: App Store Connect products,
+the same paywall made real in Superwall, your own Supabase database, and Mixpanel events for the onboarding and the main actions.
+
+- [`setup/superwall-prompt.md`](setup/superwall-prompt.md) builds this app's paywall in the Superwall editor
+- [`setup/supabase.sql`](setup/supabase.sql) makes this app's tables
+- [`setup/paywall/`](setup/paywall) has pictures of the paywall to compare with
 
 ## Ship it
 

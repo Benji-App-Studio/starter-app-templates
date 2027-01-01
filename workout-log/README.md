@@ -98,7 +98,8 @@ reminders sheet open from anywhere.
    Every orange button and highlight reads the accent; text on it is near-black, so keep the
    accent light enough for 4.5:1. Replace
    `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024, no text).
-3. **Connect RevenueCat.** In App Store Connect create two auto-renewable subscriptions (weekly and
+3. **Connect your accounts.** Follow [SETUP.md](SETUP.md): it uses Superwall for the paywall.
+   Only if you prefer RevenueCat: in App Store Connect create two auto-renewable subscriptions (weekly and
    yearly) in one group. In RevenueCat create the `pro` entitlement and a default offering with
    `$rc_weekly` and `$rc_annual` packages attached to them. Copy `Config/Secrets.example.xcconfig` to
    `Config/Secrets.xcconfig` (git-ignored) and paste your public iOS key (`appl_…`). Keep the built-in
@@ -120,6 +121,15 @@ reminders sheet open from anywhere.
 > 4. Rewrite the headline, subheadline and benefits in `Sources/Config/PaywallConfig.swift`. Keep the plan ids and package ids.
 > 5. For another typeface, add its .ttf files to `Sources/Resources/Fonts`, list them under `UIAppFonts` in `project.yml`, use their PostScript names in `Theme.Typeface`, and run `xcodegen generate`.
 > 6. Keep the logger, the rank system and the no-overshoot motion; replace Kip and the crests only with original art. Finish with `scripts/check.sh` passing with zero warnings. No TODOs, placeholder text or unused code.
+
+## Connect your own accounts
+
+[SETUP.md](SETUP.md) takes you and your AI coding tool from the practice paywall to your own app, step by step: App Store Connect products,
+the same paywall made real in Superwall, your own Supabase database, and Mixpanel events for the onboarding and the main actions.
+
+- [`setup/superwall-prompt.md`](setup/superwall-prompt.md) builds this app's paywall in the Superwall editor
+- [`setup/supabase.sql`](setup/supabase.sql) makes this app's tables
+- [`setup/paywall/`](setup/paywall) has pictures of the paywall to compare with
 
 ## Ship it
 

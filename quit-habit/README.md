@@ -139,7 +139,8 @@ challenge and six trophies.
    scripts/rebrand.sh --name "Clearair" --bundle com.you.clearair --accent "#2F5BD3" --accent-dark "#8EA8FF" --email you@clearair.app
    ```
    Then replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024 × 1024).
-3. **Connect RevenueCat.** Create the `pro` entitlement and a default offering with `$rc_three_month`,
+3. **Connect your accounts.** Follow [SETUP.md](SETUP.md): it uses Superwall for the paywall.
+   Only if you prefer RevenueCat: create the `pro` entitlement and a default offering with `$rc_three_month`,
    `$rc_annual` and `$rc_lifetime` packages. Copy `Config/Secrets.example.xcconfig` to
    `Config/Secrets.xcconfig` (git-ignored) and paste your public iOS key. A trial on the yearly
    product shows "3 days free trial" and "Try free & Subscribe" on its own.
@@ -150,6 +151,15 @@ challenge and six trophies.
 5. **Hand the rest to your AI tool.** "Read AGENTS.md and ../DESIGN-SWIFT.md. Rebrand Clearstreak for
    <your audience>: rewrite the copy in Sources/Config and Sources/Domain, keep the onboarding order,
    the paywall plan ids and the Settings rows, and finish with scripts/check.sh passing with zero warnings."
+
+## Connect your own accounts
+
+[SETUP.md](SETUP.md) takes you and your AI coding tool from the practice paywall to your own app, step by step: App Store Connect products,
+the same paywall made real in Superwall, your own Supabase database, and Mixpanel events for the onboarding and the main actions.
+
+- [`setup/superwall-prompt.md`](setup/superwall-prompt.md) builds this app's paywall in the Superwall editor
+- [`setup/supabase.sql`](setup/supabase.sql) makes this app's tables
+- [`setup/paywall/`](setup/paywall) has pictures of the paywall to compare with
 
 ## Ship it
 

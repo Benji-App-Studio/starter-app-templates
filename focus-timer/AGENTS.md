@@ -63,6 +63,13 @@ Do not boot simulators from scripts. The owner runs the app.
 - **Routing:** `RootView` chooses between the story and the room. There is no hard paywall: Pro is
   offered from the shop banner, the pie pill, once during a break, and from strict focus.
 
+## Connecting real services
+
+- `SETUP.md` is the guide for App Store Connect, Superwall, Supabase and Mixpanel. `setup/` holds the tables, the
+  Superwall prompt and the pictures of the paywall. Use them only when the owner asks for it.
+- While you follow it, its steps come before what this file says about RevenueCat, accounts, servers and analytics.
+- Ask the owner before you create, publish or change anything in one of their accounts. They paste every key themself.
+
 ## Rules
 
 - **SwiftUI:** use modern SwiftUI only: `foregroundStyle` and `@Observable`. Do not use `AnyView`,
