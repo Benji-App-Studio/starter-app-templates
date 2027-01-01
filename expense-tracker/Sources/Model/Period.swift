@@ -11,28 +11,35 @@ struct Period: Hashable {
         var monthStartDay = 1
         /// 1 = Sunday … 7 = Saturday, as `Calendar.firstWeekday`.
         var firstWeekday = 1
+        /// Two-week periods count from a fixed Monday. On, they start one week later, to fit a payday.
+        var shiftsFortnight = false
     }
 
     static func containing(_ date: Date, frequency: BudgetFrequency, rules: Rules, calendar base: Calendar = .current) -> Period {
         var calendar = base
         calendar.firstWeekday = rules.firstWeekday
         let day = calendar.startOfDay(for: date)
+        /// The start of a day that lies some time later. In some places a day does not begin at 0:00 when
+        /// the clock changes, so an added day has to be rounded.
+        func after(_ start: Date, _ component: Calendar.Component, _ value: Int) -> Date {
+            calendar.startOfDay(for: calendar.date(byAdding: component, value: value, to: start) ?? start)
+        }
         let start: Date
         let end: Date
         switch frequency {
         case .day:
             start = day
-            end = calendar.date(byAdding: .day, value: 1, to: start) ?? start
+            end = after(start, .day, 1)
         case .week:
             start = calendar.dateInterval(of: .weekOfYear, for: day)?.start ?? day
-            end = calendar.date(byAdding: .day, value: 7, to: start) ?? start
+            end = after(start, .day, 7)
         case .fortnight:
             let week = calendar.dateInterval(of: .weekOfYear, for: day)?.start ?? day
             let anchor = calendar.dateInterval(of: .weekOfYear, for: Self.fortnightAnchor)?.start ?? Self.fortnightAnchor
-            let weeks = calendar.dateComponents([.day], from: anchor, to: week).day.map { Int(floor(Double($0) / 7)) } ?? 0
-            let offset = weeks - Self.mod(weeks, 2)
-            start = calendar.date(byAdding: .day, value: offset * 7, to: anchor) ?? week
-            end = calendar.date(byAdding: .day, value: 14, to: start) ?? start
+            let weeks = calendar.dateComponents([.day], from: anchor, to: week).day.map { Int((Double($0) / 7).rounded()) } ?? 0
+            let offset = weeks - Self.mod(weeks + (rules.shiftsFortnight ? 1 : 0), 2)
+            start = after(anchor, .day, offset * 7)
+            end = after(start, .day, 14)
         case .month:
             let startDay = min(max(rules.monthStartDay, 1), 28)
             var parts = calendar.dateComponents([.year, .month, .day], from: day)
@@ -40,11 +47,11 @@ struct Period: Hashable {
                 parts.month = (parts.month ?? 1) - 1
             }
             parts.day = startDay
-            start = calendar.date(from: parts) ?? day
-            end = calendar.date(byAdding: .month, value: 1, to: start) ?? start
+            start = calendar.startOfDay(for: calendar.date(from: parts) ?? day)
+            end = after(start, .month, 1)
         case .year:
             start = calendar.dateInterval(of: .year, for: day)?.start ?? day
-            end = calendar.date(byAdding: .year, value: 1, to: start) ?? start
+            end = after(start, .year, 1)
         }
         return Period(frequency: frequency, start: start, end: end)
     }
@@ -76,29 +83,41 @@ struct Period: Hashable {
         while day < end {
             result.append(day)
             guard let next = calendar.date(byAdding: .day, value: 1, to: day) else { break }
-            day = next
+            day = calendar.startOfDay(for: next)
         }
         return result
     }
 
-    /// "AUGUST 2026", "AUG 23 – AUG 29", "TUE, AUG 25" or "2026", in capitals like the navigator shows it.
-    var title: String {
-        let last = Calendar.current.date(byAdding: .day, value: -1, to: end) ?? start
-        let text: String
+    /// The last day that belongs to the period.
+    var lastDay: Date { Calendar.current.date(byAdding: .day, value: -1, to: end) ?? start }
+
+    /// Days from `date` to the end, that day included. 0 when the period does not contain it.
+    func daysLeft(from date: Date, calendar: Calendar = .current) -> Int {
+        guard contains(date) else { return 0 }
+        let today = calendar.startOfDay(for: date)
+        return days(calendar: calendar).count { $0 >= today }
+    }
+
+    /// "August", "August 2025" in another year, "Aug 23 – Aug 29", "Tue, Aug 25" or "2026".
+    func title(now: Date = .now) -> String {
+        let last = lastDay
         switch frequency {
         case .day:
-            text = start.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+            return start.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
         case .week, .fortnight:
-            text = "\(start.formatted(.dateTime.month(.abbreviated).day())) – \(last.formatted(.dateTime.month(.abbreviated).day()))"
+            return Self.span(start, last)
         case .month:
-            let startsOnFirst = Calendar.current.component(.day, from: start) == 1
-            text = startsOnFirst
-                ? start.formatted(.dateTime.month(.wide).year())
-                : "\(start.formatted(.dateTime.month(.abbreviated).day())) – \(last.formatted(.dateTime.month(.abbreviated).day()))"
+            guard Calendar.current.component(.day, from: start) == 1 else { return Self.span(start, last) }
+            return Calendar.current.isDate(start, equalTo: now, toGranularity: .year)
+                ? start.formatted(.dateTime.month(.wide))
+                : start.formatted(.dateTime.month(.wide).year())
         case .year:
-            text = start.formatted(.dateTime.year())
+            return start.formatted(.dateTime.year())
         }
-        return text.uppercased()
+    }
+
+    private static func span(_ first: Date, _ last: Date) -> String {
+        "\(first.formatted(.dateTime.month(.abbreviated).day())) – \(last.formatted(.dateTime.month(.abbreviated).day()))"
     }
 
     /// A fixed Monday all fortnights count from, so the same two weeks always pair up.

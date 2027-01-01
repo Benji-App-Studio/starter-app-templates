@@ -109,14 +109,16 @@ Each row is a direction, not a layout to copy. Keep the app's RN features and da
 Each row describes one template as it ships.
 
 ### Tallyo — expense tracker (`expense-tracker`, target `Tallyo`)
-- **World**: a planner notebook: watercolour on cold-press paper, script headings, dashed rules. **Character**: soft, feminine, calm.
-- **Type**: Mrs Saint Delafield (script headings, weekdays); Cormorant Garamond Italic (amounts, questions); SF for the rest. Both custom fonts scale with Dynamic Type.
-- **Palette**: paper `#F6F3EE` (dark `#2A2324`), ink `#221C1E`, accent raspberry `#D4537E` (dark `#E57FA0`), positive `#3F9E5E`, over `#D0473C`; eight watercolour category tints.
-- **Surfaces**: paper texture on every screen; dashed-outline cards or a raised paper card; no shadows; solid or outlined raspberry capsules; system Liquid Glass tab bar.
-- **Navigation**: `TabView` — Home, Transactions, Insights, Accounts, Tutorial.
-- **Signature**: `TickBar` (a row of drawn ticks for budget, goals and debts), a hatched donut on Insights, watercolour day blots.
-- **Onboarding and paywall**: a guided setup that ends on a reviews wall and a lifetime launch-offer paywall.
-- **Tempo**: `.smooth` 0.3–0.45 s, no bounce; numbers count with `numericText`; Reduce Motion = plain fades.
+- **World**: a desk with paper envelopes on it. Every budget is an envelope, and its banknotes stand out of it as far as there is money left. **Character**: soft, warm, honest about money.
+- **Idea**: you see what is left without reading a number. Spending takes a note out, a new month fills every envelope again, and a goal that is reached is sealed with wax.
+- **Type**: Cormorant Garamond Italic (titles, names, big amounts); Mrs Saint Delafield only when the app writes something itself (its name, a new month); SF for the rest. All of them scale with Dynamic Type.
+- **Palette**: paper `#F6F3EE` (dark `#2A2324`), cards `#FFFDFB` (dark `#352C2E`), ink `#221C1E`, rose accent `#C8426F` (dark `#E57FA0`), money left `#2F7F4A`, over `#C23D33`; eight watercolour envelope colours; green notes, red wax.
+- **Surfaces**: a fine paper texture on every screen; rounded paper cards (20 pt) with a 20 pt gutter; no row touches the edge of the screen; the sheets have the same paper.
+- **Navigation**: a floating bar with names — Envelopes, Activity, Insights, Accounts — around one round button for a new entry. The pages lie next to each other and pass by.
+- **Signature**: the envelope, drawn in code: flap, notes, pocket, creases, a wash of colour. Insights cuts one banknote into the parts that went out.
+- **Onboarding**: six pages that fill the first envelopes; each answer is used from the first day.
+- **Paywall**: soft (X) — an envelope with the three things Premium adds, the name of the thing that was tapped, and the one payment above the button.
+- **Tempo**: pages 0.4–0.5 s, a flap 0.5 s, a flying note 1 s; whole pages go into an envelope and come out of it. Reduce Motion: nothing flies or folds, short cross-fades.
 
 ### Daily Dots — habit tracker (`habit-tracker`, target `DailyDots`)
 - **World**: a small print shop; every habit is a two-ink print made of dots, one day of ink at a time. **Character**: warm, graphic, patient.

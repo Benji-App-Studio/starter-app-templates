@@ -1,39 +1,48 @@
 import SwiftUI
 
-/// The only place colours, spacing, radii, sizes and type are defined. The world is a planner on
-/// textured paper: ink text, a signature script for section titles, dashed rules and cards, one rose
-/// accent, and watercolour category colours. Light and dark are designed together.
+/// The only place colours, spacing, radii, sizes and type are defined. The world is a desk with paper
+/// envelopes on it: ink text, italic book letters for titles and names, one rose accent, and
+/// watercolour paper in eight category colours. Light and dark are designed together.
 enum Theme {
     /// Rose. Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK).
     static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
     static let onAccent = Color(light: 0xFFFFFF, dark: 0x2A1720)
+    /// The accent for words: a little deeper, so small text stays readable on paper.
+    static let accentInk = accent.mix(with: ink, by: 0.22)
     /// A wash of the accent behind selected chips and cards.
     static let accentWash = accent.opacity(0.13)
     /// Money left, income and goals on track.
-    static let positive = Color(light: 0x3F9E5E, dark: 0x7FCB92)
+    static let positive = Color(light: 0x2F7F4A, dark: 0x7FCB92)
     /// Over budget and destructive actions.
-    static let over = Color(light: 0xD0473C, dark: 0xF07F72)
+    static let over = Color(light: 0xC23D33, dark: 0xF07F72)
     /// Shown under the paper texture and wherever the texture cannot be, such as the launch screen.
     static let paper = Color(light: 0xF6F3EE, dark: 0x2A2324)
     /// Cards that sit on the paper.
     static let card = Color(light: 0xFFFDFB, dark: 0x352C2E)
+    /// The chosen part of a switch: paper that lies a little higher than a card.
+    static let picked = Color(light: 0xFFFDFB, dark: 0x564A4D)
     static let ink = Color(light: 0x221C1E, dark: 0xF3ECEC)
-    static let secondary = Color(light: 0x6F6567, dark: 0xBCB0B2)
-    static let muted = Color(light: 0x9A9092, dark: 0x8C8082)
-    /// Dashed rules and card outlines.
-    static let rule = Color(light: 0x221C1E, dark: 0xF3ECEC).opacity(0.2)
-    /// Unselected chips, fields and the "No" button.
+    static let secondary = Color(light: 0x675D5F, dark: 0xBCB0B2)
+    /// Small marks such as chevrons. Words use `secondary`.
+    static let muted = Color(light: 0x8C8183, dark: 0x9A8E90)
+    /// The thin line between rows of one card.
+    static let rule = Color(light: 0x221C1E, dark: 0xF3ECEC).opacity(0.1)
+    /// Unselected chips and fields.
     static let fill = Color(light: 0x221C1E, dark: 0xF3ECEC).opacity(0.06)
-    /// Ticks of a progress bar that are still to fill.
-    static let track = Color(light: 0x221C1E, dark: 0xF3ECEC).opacity(0.12)
-    /// Solid hairlines between form and settings rows (lists keep the dashed rule).
-    static let hairline = Color(light: 0x221C1E, dark: 0xF3ECEC).opacity(0.1)
-    /// The glyph on a watercolour category disc: white on the deep light palette, ink on the pale dark one.
+    /// The glyph on a category disc: white on the deep light palette, ink on the pale dark one.
     static let onDisc = Color(light: 0xFFFFFF, dark: 0x2A2324)
-    /// Highlighter strokes behind the summary captions.
-    static let highlightBalance = Color(light: 0x8FB3E8, dark: 0x5B7FB8).opacity(0.45)
-    static let highlightIncome = positive.opacity(0.3)
-    static let highlightExpenses = accent.opacity(0.28)
+    /// Banknotes: green paper and the ink printed on it.
+    static let note = Color(light: 0xDCE7D2, dark: 0xA9BBA0)
+    static let noteInk = Color(light: 0x5C7F5E, dark: 0x3E5740)
+    /// Sealing wax, and the mark pressed into it.
+    static let wax = Color(light: 0xB23A48, dark: 0xA83F4C)
+    static let onWax = Color(light: 0xF6D9D6, dark: 0xF2CFCC)
+    /// The soft shadow that one piece of paper throws on the next.
+    static let shadow = Color(light: 0x5A3A42, dark: 0x000000).opacity(0.2)
+
+    /// Envelope paper in a category colour, and its inside.
+    static func envelope(_ tint: Color) -> Color { card.mix(with: tint, by: 0.2) }
+    static func envelopeInside(_ tint: Color) -> Color { card.mix(with: tint, by: 0.42) }
 
     /// Watercolour category colours, indexed by `Category.colorIndex`.
     static let categoryColors: [Color] = [
@@ -46,6 +55,9 @@ enum Theme {
         Color(light: 0x9A6BC9, dark: 0xBA98DD),
         Color(light: 0xA9785B, dark: 0xCDA187),
     ]
+
+    /// What VoiceOver calls them.
+    static let colorNames = ["Rose", "Orange", "Yellow", "Green", "Teal", "Blue", "Purple", "Brown"]
 
     static func color(_ index: Int) -> Color {
         categoryColors[((index % categoryColors.count) + categoryColors.count) % categoryColors.count]
@@ -65,85 +77,59 @@ enum Theme {
     }
 
     enum Radius {
-        static let chip: CGFloat = 20
         static let field: CGFloat = 12
         static let card: CGFloat = 20
-        /// Onboarding answer cards.
-        static let option: CGFloat = 16
     }
 
     enum Stroke {
-        static let hairline: CGFloat = 1
         static let selected: CGFloat = 1.5
-        static let dash = StrokeStyle(lineWidth: 1, dash: [4, 4])
         static let tick: CGFloat = 2.5
         static let tickGap: CGFloat = 3
     }
 
     enum Size {
         static let hit: CGFloat = 44
-        /// Chevrons beside a period title and icons in crowded top bars: full height, narrower.
-        static let barButton: CGFloat = 36
-        static let button: CGFloat = 60
+        static let button: CGFloat = 56
         static let row: CGFloat = 56
-        /// Onboarding answer cards.
-        static let option: CGFloat = 60
-        /// Chips and kind pills.
         static let pill: CGFloat = 38
-        /// The amount typed in the transaction editor, before Dynamic Type scaling.
-        static let entryAmount: CGFloat = 48
-        static let disc: CGFloat = 32
-        static let discLarge: CGFloat = 44
-        static let fab: CGFloat = 56
-        static let tickBar: CGFloat = 28
-        static let tickBarSmall: CGFloat = 16
-        static let donut: CGFloat = 232
-        static let badge: CGFloat = 44
-        static let swatch: CGFloat = 44
-        static let blob: CGFloat = 132
-        static let sprig: CGFloat = 180
+        static let disc: CGFloat = 34
+        static let tickBar: CGFloat = 22
+        static let badge: CGFloat = 42
+        static let tabBar: CGFloat = 60
+        /// Free space under the last row of a tab, so it can be scrolled clear of the bar.
+        static let tabClearance: CGFloat = 104
+        /// The amount typed in the entry editor, before Dynamic Type scaling.
+        static let entryAmount: CGFloat = 54
     }
 
     enum Typeface {
         private static let scriptName = "MrsSaintDelafield-Regular"
         private static let serifName = "Cormorant Garamond"
 
-        /// Section titles: Summary, Income, Expenses, weekday names.
-        static let script = Font.custom(scriptName, size: 52, relativeTo: .largeTitle)
-        static let scriptSmall = Font.custom(scriptName, size: 36, relativeTo: .title)
-        /// The welcome screen's two lines.
-        static let scriptHero = Font.custom(scriptName, size: 72, relativeTo: .largeTitle)
-        /// Onboarding questions and the paywall headline.
-        static let question = Font.custom(serifName, size: 34, relativeTo: .title).weight(.medium).italic()
-        /// Net worth and the amount being entered.
-        static let numeral = Font.custom(serifName, size: 52, relativeTo: .largeTitle).weight(.medium).italic()
-        static let numeralMedium = Font.custom(serifName, size: 34, relativeTo: .title).weight(.semibold).italic()
+        private static func serif(_ size: CGFloat, _ style: Font.TextStyle, _ weight: Font.Weight = .semibold) -> Font {
+            Font.custom(serifName, size: size, relativeTo: style).weight(weight).italic()
+        }
 
-        /// Uppercase, letter-spaced navigation titles.
-        static let nav = Font.system(.callout, weight: .semibold)
-        /// The day number on a day badge.
-        static let dayNumber = Font.custom(serifName, size: 22, relativeTo: .title2).weight(.semibold).italic()
-        static let caption = Font.system(.caption, weight: .medium)
-        static let amount = Font.system(.title3, weight: .regular).monospacedDigit()
-        /// Balance, income and expenses in the Summary.
-        static let summary = Font.system(.title2, weight: .regular).monospacedDigit()
-        static let title3 = Font.title3
-        static let headline = Font.headline
+        /// Handwriting, for the two times the app writes something itself: its name and a new month.
+        static let script = Font.custom(scriptName, size: 76, relativeTo: .largeTitle)
+        /// What is left to spend, and net worth.
+        static let hero = serif(60, .largeTitle)
+        /// The title of a page and of a tab.
+        static let title = serif(34, .largeTitle)
+        /// The title of a card or a group.
+        static let heading = serif(25, .title2)
+        /// The name on an envelope.
+        static let name = serif(21, .title3)
+        static let dayNumber = serif(21, .title3)
+
         static let body = Font.body
         static let callout = Font.callout
+        static let amount = Font.body.monospacedDigit()
         static let footnote = Font.footnote
-        /// The full-width CONTINUE-style button: larger and lighter than the pill buttons.
-        static let button = Font.system(.body, weight: .regular)
-        /// Uppercase labels on outlined pill buttons and kind pills.
-        static let pillLabel = Font.system(.subheadline, weight: .semibold)
+        static let button = Font.system(.body, weight: .semibold)
+        static let label = Font.system(.callout, weight: .semibold)
+        static let micro = Font.system(.caption2, weight: .medium)
     }
-
-    /// Letter spacing for uppercase captions and pill labels.
-    static let tracking: CGFloat = 1.6
-    /// Wider letter spacing for navigation titles and outlined pill buttons.
-    static let trackingWide: CGFloat = 2
-    /// Light letter spacing for the full-width button.
-    static let trackingButton: CGFloat = 1
 }
 
 extension Color {

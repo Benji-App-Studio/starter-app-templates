@@ -1,8 +1,8 @@
 import Foundation
 import SwiftData
 
-/// Debug-only demo ledger: four accounts (spending, two savings goals, a loan), budgets on the
-/// everyday categories and about four months of transactions, for screenshots and QA.
+/// Demo data for debug builds: four accounts (spending, two savings goals, a loan), envelopes for the
+/// everyday categories and about four months of entries.
 enum SampleData {
     static func load(into context: ModelContext, now: Date = .now) {
         try? LedgerStore.deleteAll(context)
@@ -38,7 +38,7 @@ enum SampleData {
             let dayOfMonth = calendar.component(.day, from: day)
             let weekday = calendar.component(.weekday, from: day)
             if dayOfMonth == 1 {
-                add(.income, 4200, "Salary", on: day, note: "Salary")
+                add(.income, 4200, "Salary", on: day)
                 add(.expense, 1200, "Rent", on: day)
                 add(.expense, 49.99, "Internet", on: day)
                 add(.transfer, 200, nil, on: day, to: vacation)

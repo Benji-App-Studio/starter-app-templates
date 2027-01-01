@@ -1,12 +1,7 @@
-import Foundation
+/// The first run, in order. Every step after the welcome sets something in the app.
+enum OnboardingStep: Int, CaseIterable {
+    case welcome, rhythm, amount, envelopes, fill, goal
 
-enum OnboardingStep: Hashable {
-    case welcome
-    case question(OnboardingQuestion)
-    /// "Budget effortlessly for every category."
-    case budgetTour
-    /// "It can help you track both debt and savings."
-    case goalsTour
-    /// Review cards drifting past.
-    case reviews
+    var next: OnboardingStep? { OnboardingStep(rawValue: rawValue + 1) }
+    var previous: OnboardingStep? { OnboardingStep(rawValue: rawValue - 1) }
 }

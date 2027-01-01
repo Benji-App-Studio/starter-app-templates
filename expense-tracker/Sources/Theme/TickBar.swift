@@ -23,11 +23,11 @@ struct TickBar: View {
                     shown = clamped
                 } else {
                     shown = 0
-                    withAnimation(Motion.fill) { shown = clamped }
+                    withAnimation(Motion.notes) { shown = clamped }
                 }
             }
             .onChange(of: clamped) { _, value in
-                withAnimation(reduceMotion ? nil : Motion.fill) { shown = value }
+                withAnimation(reduceMotion ? nil : Motion.notes) { shown = value }
             }
             .accessibilityElement()
             .accessibilityLabel("Progress")

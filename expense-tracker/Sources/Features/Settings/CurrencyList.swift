@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// CURRENCY: every currency by name with its code, searchable, the chosen one checked.
+/// Every currency by its name, with a search field. The chosen one has a check.
 struct CurrencyList: View {
-    @Environment(AppModel.self) private var model
+    @Binding var selection: String
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
 
@@ -13,49 +13,55 @@ struct CurrencyList: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(spacing: 0) {
+            VStack(spacing: Theme.Spacing.md) {
                 SearchField(prompt: "Search", text: $query)
-                    .padding(.bottom, Theme.Spacing.sm)
-                ForEach(shown, id: \.self) { code in
-                    Button {
-                        model.currency = code
-                        dismiss()
-                    } label: {
-                        VStack(spacing: 0) {
-                            HStack(spacing: Theme.Spacing.sm) {
-                                Text(Money.symbol(code))
-                                    .font(Theme.Typeface.callout)
-                                    .foregroundStyle(Theme.secondary)
-                                    .frame(width: 44, alignment: .leading)
-                                Text(Money.name(code))
-                                    .font(Theme.Typeface.body)
-                                    .foregroundStyle(Theme.ink)
-                                    .lineLimit(1)
-                                Spacer()
-                                Text(code)
-                                    .font(Theme.Typeface.footnote.monospaced())
-                                    .foregroundStyle(Theme.secondary)
-                                if code == model.currency {
+                if shown.isEmpty {
+                    Text("There is no currency with “\(query)” in its name.")
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
+                        .card()
+                } else {
+                    LazyVStack(spacing: 0) {
+                        ForEach(shown, id: \.self) { code in
+                            Button {
+                                selection = code
+                                dismiss()
+                            } label: {
+                                HStack(spacing: Theme.Spacing.sm) {
+                                    Text(Money.name(code))
+                                        .font(Theme.Typeface.body)
+                                        .foregroundStyle(Theme.ink)
+                                        .multilineTextAlignment(.leading)
+                                    Spacer(minLength: Theme.Spacing.xs)
+                                    Text(code)
+                                        .font(Theme.Typeface.footnote.monospaced())
+                                        .foregroundStyle(Theme.secondary)
                                     Image(systemName: "checkmark")
-                                        .foregroundStyle(Theme.accent)
+                                        .font(.body.weight(.semibold))
+                                        .foregroundStyle(Theme.accentInk)
+                                        .opacity(code == selection ? 1 : 0)
                                 }
+                                .padding(.vertical, Theme.Spacing.xs)
+                                .frame(minHeight: Theme.Size.row)
+                                .contentShape(.rect)
                             }
-                            .frame(minHeight: Theme.Size.row)
-                            .contentShape(.rect)
-                            HairlineRule()
+                            .buttonStyle(PressStyle())
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(Money.name(code))
+                            .accessibilityAddTraits(code == selection ? [.isButton, .isSelected] : .isButton)
+                            if code != shown.last { RowRule() }
                         }
                     }
-                    .buttonStyle(PressStyle())
-                    .accessibilityAddTraits(code == model.currency ? .isSelected : [])
+                    .rowsCard()
                 }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.top, Theme.Spacing.xs)
             .padding(.bottom, Theme.Spacing.xxl)
         }
-        .scrollDismissesKeyboard(.immediately)
-        .toolbar {
-            ToolbarItem(placement: .principal) { NavTitle("Currency") }
-        }
+        .scrollDismissesKeyboard(.interactively)
+        .scrollEdgeEffectStyle(.soft, for: .top)
+        .toolbar { ToolbarItem(placement: .principal) { BarTitle("Currency") } }
         .navigationBarTitleDisplayMode(.inline)
         .paperBackground()
     }

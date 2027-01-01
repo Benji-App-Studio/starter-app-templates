@@ -11,19 +11,14 @@ struct Plan: Identifiable, Hashable {
     let trialDays: Int?
     let currencyCode: String
 
-    /// Price per week, so a yearly plan can be compared with the weekly one. A lifetime plan is its price.
-    var pricePerWeek: Decimal {
-        switch id {
-        case .weekly: price
-        case .yearly: price / 52
-        case .lifetime: price
-        }
-    }
-
     var isLifetime: Bool { id == .lifetime }
 
-    var displayPricePerWeek: String {
-        pricePerWeek.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
+    /// Everything to know before paying, in one line.
+    var terms: String {
+        if isLifetime { return "One payment of \(displayPrice). No subscription." }
+        let price = "\(displayPrice) a \(period)"
+        guard let trialDays else { return "\(price). Renews until you cancel." }
+        return "\(trialDays) days free, then \(price). Renews until you cancel."
     }
 
     /// A stand-in row with the configured shape, shown redacted while real prices load.
@@ -40,8 +35,7 @@ protocol PurchaseService: AnyObject {
     func configure(onChange: @escaping (Bool) -> Void)
     func isEntitled() async throws -> Bool
     func plans() async throws -> [Plan]
-    /// True when the purchase went through, false when the person cancelled.
-    func purchase(_ planID: PlanID) async throws -> Bool
+    func purchase(_ planID: PlanID) async throws -> PurchaseOutcome
     /// The entitlement after restoring.
     func restore() async throws -> Bool
     /// True when the paywall designed in the RevenueCat dashboard can be shown.

@@ -12,7 +12,7 @@ and motion, so the thirty do not read as one template recoloured. `DESIGN-SWIFT.
 
 | App | Niche | What makes it feel good |
 |---|---|---|
-| [Tallyo](expense-tracker) | Budget and expense tracker | A serif "left today" number over a month runway; a ledger-page onboarding; a built-in keypad |
+| [Tallyo](expense-tracker) | Budget and expense tracker | Every budget is a paper envelope: its banknotes show what is left, spending takes one out, and a new month fills them all again |
 | [Daily Dots](habit-tracker) | Habit tracker | Every habit is a print made of ink dots: a done day rolls one day of ink on the paper, twenty days make a print for your wall, and a missed day takes nothing away; Dot, a drop of ink, does the printing |
 | [BiteCount](calorie-counter) | Calorie counter | Your day is a donut: every food takes a bite, and a small strawberry walks along the rim |
 | [Lean Hours](fasting-timer) | Intermittent fasting timer | Night-sky, dark-first; hold to start a fast; the ring turns gold at the goal |
@@ -59,7 +59,7 @@ the whole app. Each app's README covers the rest:
    support email, Terms and Privacy links, accent colours). Edit it, or run
    `scripts/rebrand.sh --name "Your App" --bundle com.you.yourapp --accent "#RRGGBB"`, then paste the
    AI prompt from the README into Claude Code, Cursor or Codex.
-2. **Connect your accounts**: the twelve apps with a `SETUP.md` have a full guide for App Store Connect, Superwall, Supabase
+2. **Connect your accounts**: the thirteen apps with a `SETUP.md` have a full guide for App Store Connect, Superwall, Supabase
    and Mixpanel, with the tables and a prompt that builds the same paywall in Superwall. In the other apps, create the products
    and the `pro` entitlement in RevenueCat, copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` and add your public iOS key.
 3. **Ship**: set your team in Signing & Capabilities, archive, upload to App Store Connect and follow

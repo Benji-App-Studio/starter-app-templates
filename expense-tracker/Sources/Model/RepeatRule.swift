@@ -11,19 +11,29 @@ nonisolated enum RepeatRule: String, CaseIterable, Identifiable, Codable, Sendab
         case .never: "Never"
         case .daily: "Daily"
         case .weekly: "Weekly"
-        case .fortnightly: "Fortnightly"
+        case .fortnightly: "Every 2 weeks"
         case .monthly: "Monthly"
         }
     }
 
-    /// The occurrence after `date`, or nil for `.never`.
-    func next(after date: Date, calendar: Calendar = .current) -> Date? {
+    /// The first occurrence after `date` in a series that began at `first`. It counts from the first
+    /// row, so a bill of the 31st comes on the last day of a short month and on the 31st again after it.
+    func next(after date: Date, first: Date, calendar: Calendar = .current) -> Date? {
+        let component: Calendar.Component
+        let length: Int
         switch self {
-        case .never: nil
-        case .daily: calendar.date(byAdding: .day, value: 1, to: date)
-        case .weekly: calendar.date(byAdding: .day, value: 7, to: date)
-        case .fortnightly: calendar.date(byAdding: .day, value: 14, to: date)
-        case .monthly: calendar.date(byAdding: .month, value: 1, to: date)
+        case .never: return nil
+        case .daily: (component, length) = (.day, 1)
+        case .weekly: (component, length) = (.day, 7)
+        case .fortnightly: (component, length) = (.day, 14)
+        case .monthly: (component, length) = (.month, 1)
         }
+        let gone = calendar.dateComponents([component], from: first, to: date).value(for: component) ?? 0
+        var step = max(gone / length, 0)
+        while let next = calendar.date(byAdding: component, value: step * length, to: first) {
+            if next > date { return next }
+            step += 1
+        }
+        return nil
     }
 }

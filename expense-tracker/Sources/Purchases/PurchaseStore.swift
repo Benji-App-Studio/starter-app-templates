@@ -46,17 +46,20 @@ final class PurchaseStore {
         }
     }
 
-    /// Returns an error message to show, or nil when it worked or the person cancelled.
-    func purchase(_ planID: PlanID) async -> String? {
+    /// Returns what to tell the person, or nil when it worked or they cancelled.
+    func purchase(_ planID: PlanID) async -> Notice? {
         isWorking = true
         defer { isWorking = false }
         do {
-            if try await service.purchase(planID) {
-                model?.entitled = true
+            switch try await service.purchase(planID) {
+            case .unlocked: model?.entitled = true
+            case .cancelled: break
+            case .pending:
+                return Notice(title: "Not active yet", message: "The App Store has not confirmed the payment. If someone has to approve it, Premium opens after that. You can also try Restore in a moment.")
             }
             return nil
         } catch {
-            return "Nothing was charged. Check that you are online, then try again.\n\n\(error.localizedDescription)"
+            return Notice(title: "Purchase failed", message: "The purchase did not go through. Check your connection and try again.")
         }
     }
 
@@ -68,8 +71,8 @@ final class PurchaseStore {
             let active = try await service.restore()
             model?.entitled = active
             return active
-                ? Notice(title: "Purchases restored", message: "Premium is unlocked on this device.")
-                : Notice(title: "Nothing to restore", message: "No purchase was found for this Apple ID.")
+                ? Notice(title: "Premium is back", message: "Your purchase was found and Premium is open.")
+                : Notice(title: "Nothing to restore", message: "No purchase was found for this Apple Account.")
         } catch {
             return Notice(title: "Restore failed", message: "Check your connection and try again.")
         }

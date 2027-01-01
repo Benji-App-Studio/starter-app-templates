@@ -1,79 +1,74 @@
 import SwiftData
 import SwiftUI
 
-/// The period at a glance: premium card, Summary (balance, income, expenses), the overall budget as
-/// a tick bar, Income and Expenses by category, EDIT BUDGET, and the rose + to add a transaction.
+/// What is left to spend, the envelopes, and below them the money that went out or came in without one.
 struct HomeView: View {
-    let openTutorial: () -> Void
+    @Binding var path: [Route]
 
     @Environment(AppModel.self) private var model
-    @Query(sort: \Entry.date, order: .reverse) private var entries: [Entry]
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Query private var entries: [Entry]
     @Query(sort: \Category.order) private var categories: [Category]
+    @Query private var moves: [EnvelopeMove]
+    @Namespace private var namespace
     @State private var offset = 0
-    @State private var sheet: EntrySheet?
-    @State private var editsBudget = false
+    @State private var fills = false
     @State private var showsSettings = false
-
-    private var period: Period { model.period().shifted(by: offset, rules: model.rules) }
+    @State private var moveFrom: Category?
 
     var body: some View {
-        let period = period
-        let totals = PeriodTotals(entries: entries, period: period)
-        let budget = BudgetMath(categories: categories, entries: entries, period: period, rules: model.rules,
-                                auto: model.autoBudget, manual: model.manualBudget, carryOver: model.carryOver)
-        let hasLimits = categories.contains { $0.kind == .expense && $0.limit != nil }
-
-        VStack(spacing: 0) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
-                    if !model.entitled {
-                        PremiumCard { model.presentsPaywall = true }
-                    }
-                    VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                        ScriptTitle("Summary")
-                        SummaryColumns(totals: totals)
-                        if model.showsOverallBar, budget.available > 0 {
-                            OverallBudget(budget: budget)
-                                .padding(.top, Theme.Spacing.xs)
+        let board = Board(categories: categories, entries: entries, moves: moves, period: model.period(offset: offset),
+                          rules: model.rules, options: model.boardOptions)
+        NavigationStack(path: $path) {
+            ScrollViewReader { scroller in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
+                        PeriodHeader(offset: $offset) {
+                            IconButton(symbol: "gearshape", label: "Settings") { showsSettings = true }
+                        }
+                        if board.total + board.carried != 0 {
+                            LeftToSpend(board: board, isCurrent: offset == 0)
+                        } else {
+                            FirstEnvelopesCard(hasEnvelopes: !board.envelopes.isEmpty) { fills = true }
+                        }
+                        if !board.envelopes.isEmpty {
+                            EnvelopeGrid(board: board, offset: offset, namespace: namespace,
+                                         open: { path.append(.envelope($0, offset: offset)) }, move: { moveFrom = $0 })
+                            if board.period.contains(model.today), !model.autoBudget, board.unassigned > 0.005 {
+                                UnassignedCard(amount: board.unassigned) { fills = true }
+                            }
+                            WashButton(title: "Change the envelopes", symbol: "slider.horizontal.3") { fills = true }
+                        }
+                        if !board.loose.isEmpty {
+                            TotalsCard(title: board.envelopes.isEmpty ? "Spent" : "Spent without an envelope", rows: board.loose)
+                        }
+                        if !board.earned.isEmpty {
+                            TotalsCard(title: "Money in", rows: board.earned, isIncome: true)
                         }
                     }
-                    if !model.budgetPromptAnswered, !hasLimits {
-                        BudgetPromptCard(
-                            no: { model.budgetPromptAnswered = true },
-                            yes: { model.budgetPromptAnswered = true; editsBudget = true }
-                        )
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                }
+                .safeAreaPadding(.bottom, Theme.Size.tabClearance)
+                .scrollIndicators(.hidden)
+                .scrollEdgeEffectHidden(true, for: .top)
+                .onChange(of: model.flight) { _, flight in
+                    guard let flight else { return }
+                    Task {
+                        // With the keyboard still up the page would count as half as high. And only as far
+                        // as needed: an envelope that is on the screen stays where it is.
+                        try? await Task.sleep(for: Motion.editorCloses)
+                        withAnimation(Motion.unlessReduced(Motion.step, reduceMotion)) { if path.isEmpty { scroller.scrollTo(flight.categoryID) } }
                     }
-                    IncomeSection(categories: categories, totals: totals) { sheet = .new(.income) }
-                    ExpensesSection(categories: categories, totals: totals) { sheet = .new(.expense) }
-                    Button("Edit budget") { editsBudget = true }
-                        .buttonStyle(.outline)
-                        .frame(maxWidth: .infinity)
-                }
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.top, Theme.Spacing.xs)
-                .padding(.bottom, Theme.Size.fab + Theme.Spacing.xxl)
-            }
-            .scrollIndicators(.hidden)
-            // The bar rides on the scroll view so content fades softly beneath it, never cut mid-glyph.
-            .safeAreaBar(edge: .top) {
-                HomeHeader(period: period, isCurrent: offset == 0, step: { offset += $0 }, reset: { offset = 0 }) {
-                    showsSettings = true
                 }
             }
+            .clockGround()
+            .paperBackground()
+            .toolbarVisibility(.hidden, for: .navigationBar)
+            .routes(in: namespace)
         }
-        .paperBackground()
-        .overlay(alignment: .bottomTrailing) {
-            AddButton { sheet = .new(.expense) }
-                .padding(Theme.Spacing.gutter)
-        }
-        .animation(Motion.step, value: offset)
-        .entryEditor($sheet)
-        .sheet(isPresented: $editsBudget) { BudgetEditor() }
-        .sheet(isPresented: $showsSettings) {
-            SettingsView(openTutorial: {
-                showsSettings = false
-                openTutorial()
-            })
-        }
+        .onChange(of: model.dataGeneration) { offset = 0 }
+        .sheet(isPresented: $fills) { FillSheet() }
+        .sheet(isPresented: $showsSettings) { SettingsView() }
+        .sheet(item: $moveFrom) { MoveSheet(from: $0, offset: offset) }
     }
 }

@@ -2,7 +2,7 @@ import CoreTransferable
 import Foundation
 import UniformTypeIdentifiers
 
-/// Every transaction as a CSV file for the share sheet.
+/// Every entry as a CSV file for the share sheet.
 nonisolated struct CSVFile: Transferable {
     let text: String
     let fileName: String
@@ -16,7 +16,7 @@ nonisolated struct CSVFile: Transferable {
 
     @MainActor static func make(entries: [Entry], currency: String) -> CSVFile {
         var lines = ["Date,Type,Amount,Currency,Category,Account,To account,Paid,Repeats,Note"]
-        let dateStyle = Date.ISO8601FormatStyle().year().month().day()
+        let dateStyle = Date.ISO8601FormatStyle(timeZone: .current).year().month().day()
         for entry in entries.sorted(by: { $0.date < $1.date }) {
             let fields = [
                 entry.date.formatted(dateStyle),
@@ -32,7 +32,7 @@ nonisolated struct CSVFile: Transferable {
             ]
             lines.append(fields.map(escape).joined(separator: ","))
         }
-        return CSVFile(text: lines.joined(separator: "\n"), fileName: "\(AppConfig.name) transactions.csv")
+        return CSVFile(text: lines.joined(separator: "\n"), fileName: "\(AppConfig.name) entries.csv")
     }
 
     private static func escape(_ field: String) -> String {

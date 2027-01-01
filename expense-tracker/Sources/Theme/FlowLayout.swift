@@ -3,6 +3,8 @@ import SwiftUI
 /// Lays chips out left to right, wrapping onto new lines as needed.
 struct FlowLayout: Layout {
     var spacing: CGFloat = 8
+    /// Each line in the middle instead of on the left.
+    var centers = false
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let rows = arrange(subviews, width: proposal.width ?? .infinity)
@@ -14,9 +16,10 @@ struct FlowLayout: Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         var y = bounds.minY
         for row in arrange(subviews, width: bounds.width) {
-            var x = bounds.minX
+            var x = centers ? bounds.minX + max((bounds.width - row.width) / 2, 0) : bounds.minX
             for index in row.indices {
-                let size = subviews[index].sizeThatFits(.unspecified)
+                let natural = subviews[index].sizeThatFits(.unspecified)
+                let size = CGSize(width: min(natural.width, bounds.width), height: natural.height)
                 subviews[index].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
                 x += size.width + spacing
             }
@@ -34,7 +37,8 @@ struct FlowLayout: Layout {
         var rows: [Row] = []
         var current = Row()
         for index in subviews.indices {
-            let size = subviews[index].sizeThatFits(.unspecified)
+            let natural = subviews[index].sizeThatFits(.unspecified)
+            let size = CGSize(width: min(natural.width, width), height: natural.height)
             let needed = current.indices.isEmpty ? size.width : current.width + spacing + size.width
             if needed > width, !current.indices.isEmpty {
                 rows.append(current)

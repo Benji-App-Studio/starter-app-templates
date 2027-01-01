@@ -17,6 +17,7 @@ struct Chip: View {
                 }
                 Text(title)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.6)
             }
             .font(Theme.Typeface.body)
             .foregroundStyle(Theme.ink)

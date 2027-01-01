@@ -1,16 +1,15 @@
 import SwiftUI
 
-/// The day number on a watercolour blot, heading each day in Transactions.
+/// The number of a day on a drop of watercolour.
 struct DayBadge: View {
     let day: Int
-    let colorIndex: Int
 
     var body: some View {
         ZStack {
             Image(decorative: "WashBlot")
                 .resizable()
                 .scaledToFit()
-                .foregroundStyle(Theme.color(colorIndex).opacity(0.55))
+                .foregroundStyle(Theme.color(day).opacity(0.5))
             Text(day, format: .number)
                 .font(Theme.Typeface.dayNumber)
                 .dynamicTypeSize(...DynamicTypeSize.xxLarge)

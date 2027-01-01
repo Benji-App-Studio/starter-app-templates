@@ -1,7 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// CATEGORIES: expense and income categories. Tap to edit or delete, drag the handle to reorder.
+/// Every category. A tap changes one; touch and hold moves it to another place, and the envelopes on
+/// the first page lie in the same order.
 struct CategoriesView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \Category.order) private var categories: [Category]
@@ -10,11 +11,6 @@ struct CategoriesView: View {
 
     var body: some View {
         List {
-            Text("Tap a category to edit or delete it. Touch and hold to reorder.")
-                .font(Theme.Typeface.footnote)
-                .foregroundStyle(Theme.secondary)
-                .listRowBackground(Color.clear)
-                .listRowSeparator(.hidden)
             ForEach(CategoryKind.allCases) { kind in
                 Section {
                     ForEach(categories.filter { $0.kind == kind }) { category in
@@ -24,29 +20,43 @@ struct CategoriesView: View {
                                 Text(category.name)
                                     .font(Theme.Typeface.body)
                                     .foregroundStyle(Theme.ink)
-                                Spacer()
-                                SettingsChevron()
+                                Spacer(minLength: Theme.Spacing.xs)
+                                Chevron()
                             }
-                            .frame(minHeight: Theme.Size.row)
+                            .frame(minHeight: 44)
                             .contentShape(.rect)
                         }
                         .buttonStyle(PressStyle())
-                        .listRowBackground(Color.clear)
                     }
                     .onMove { move(kind: kind, from: $0, to: $1) }
-                    Button("New \(kind.title.lowercased()) category", systemImage: "plus") { creating = kind }
-                        .foregroundStyle(Theme.accent)
-                        .listRowBackground(Color.clear)
+                    Button { creating = kind } label: {
+                        Label("New category", systemImage: "plus")
+                            .font(Theme.Typeface.label)
+                            .foregroundStyle(Theme.accentInk)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(PressStyle())
                 } header: {
-                    CaptionText(kind.title)
+                    GroupTitle(kind == .expense ? "Money out" : "Money in")
+                        .textCase(nil)
+                        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: Theme.Spacing.xs, trailing: 0))
+                } footer: {
+                    if kind == .expense {
+                        Text("Touch and hold a category to move it. The envelopes lie in this order.")
+                            .font(Theme.Typeface.footnote)
+                            .foregroundStyle(Theme.secondary)
+                    }
                 }
+                .listRowBackground(Theme.card)
+                .listRowSeparatorTint(Theme.rule)
             }
         }
-        .listStyle(.plain)
+        .listStyle(.insetGrouped)
+        .contentMargins(.horizontal, Theme.Spacing.gutter, for: .scrollContent)
         .scrollContentBackground(.hidden)
-        .toolbar {
-            ToolbarItem(placement: .principal) { NavTitle("Categories") }
-        }
+        .scrollEdgeEffectStyle(.soft, for: .top)
+        .toolbar { ToolbarItem(placement: .principal) { BarTitle("Categories") } }
         .navigationBarTitleDisplayMode(.inline)
         .paperBackground()
         .sheet(item: $editing) { CategoryEditor(category: $0, kind: $0.kind) }

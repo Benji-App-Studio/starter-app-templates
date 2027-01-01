@@ -1,39 +1,45 @@
 import SwiftUI
 
-/// Calm, settling motion: one smooth curve, 0.3–0.4 s, nothing overshoots. Under Reduce Motion
-/// every movement becomes a plain crossfade.
+/// Tallyo moves like paper on a desk: notes slide in and out of envelopes, flaps turn on their crease,
+/// pages lie next to each other. Nothing pops and nothing bounces twice. Each movement has a quiet form
+/// for Reduce Motion: a short cross-fade, or the end state at once.
 enum Motion {
-    /// Root changes: onboarding to paywall to app.
-    static let screen = Animation.smooth(duration: 0.4)
-    /// Content changing in place: the next onboarding step, a section appearing.
+    /// A control answering a finger.
+    static let quick = Animation.smooth(duration: 0.2)
+    /// Something changing its place or size on a page.
     static let step = Animation.smooth(duration: 0.36)
-    /// Selection and press feedback; the shortest the app uses.
-    static let quick = Animation.smooth(duration: 0.3)
-    /// Tick bars and budget lines filling to their value, like ink spreading; no overshoot.
-    static let fill = Animation.smooth(duration: 0.35)
-    /// The Insights donut drawing itself clockwise, once.
-    static let draw = Animation.smooth(duration: 0.35)
-    /// The paywall heart's single beat: up, then back.
-    static let beatUp: TimeInterval = 0.15
-    static let beatDown: TimeInterval = 0.2
-    static let beatScale: CGFloat = 1.05
-    /// The Welcome sprig rising into place.
-    static let rise = Animation.smooth(duration: 0.35)
-    static let riseDistance: CGFloat = 10
-    /// Review cards drifting past on the social-proof step, points per second.
-    static let reviewDrift: Double = 22
+    /// Notes rising in an envelope or sinking back.
+    static let notes = Animation.spring(duration: 0.7, bounce: 0.18)
+    /// A flap turning.
+    static let flap = Animation.spring(duration: 0.55, bounce: 0.1)
+    /// A whole page moving.
+    static let page = Animation.smooth(duration: 0.42)
+    /// The one fade that Reduce Motion gets.
+    static let fade = Animation.easeInOut(duration: 0.2)
 
-    /// A transaction row being logged slides down from the top and fades in; a deleted one fades.
-    static func rowTransition(reduceMotion: Bool) -> AnyTransition {
-        reduceMotion
-            ? .opacity
-            : .asymmetric(insertion: .move(edge: .top).combined(with: .opacity), removal: .opacity)
+    /// How long a note takes to leave its envelope and the screen.
+    static let flight: TimeInterval = 1
+    /// The editor has to be out of the way before a note may fly.
+    static let editorCloses: Duration = .milliseconds(420)
+    /// Time between two envelopes of a wave.
+    static let wave = 0.055
+
+    static func unlessReduced(_ animation: Animation, _ reduceMotion: Bool) -> Animation {
+        reduceMotion ? fade : animation
     }
 
-    /// New content rises a few points as it fades in; old content only fades.
-    static func stepTransition(reduceMotion: Bool) -> AnyTransition {
-        reduceMotion
-            ? .opacity
-            : .asymmetric(insertion: .opacity.combined(with: .offset(y: 12)), removal: .opacity)
+    /// Pages next to each other: the next one comes from the right, the one before from the left.
+    static func strip(forward: Bool, reduceMotion: Bool) -> AnyTransition {
+        // The margins of the screen belong to the way, or a strip of the old page stays until the end.
+        let margins = Theme.Spacing.gutter * 2
+        let next = AnyTransition.move(edge: .trailing).combined(with: .offset(x: margins))
+        let before = AnyTransition.move(edge: .leading).combined(with: .offset(x: -margins))
+        if reduceMotion { return .opacity }
+        return .asymmetric(insertion: forward ? next : before, removal: forward ? before : next)
+    }
+
+    /// A row that is laid on a card, or taken away from it.
+    static func row(reduceMotion: Bool) -> AnyTransition {
+        reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .top).combined(with: .opacity), removal: .move(edge: .leading).combined(with: .opacity))
     }
 }

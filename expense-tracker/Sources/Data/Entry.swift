@@ -16,6 +16,9 @@ final class Entry {
     var paid = true
     var note = ""
     var seriesID: UUID?
+    /// On the newest row of a series after someone deleted a later one: the series goes on after this
+    /// date, so the deleted row does not come back.
+    var writtenUntil: Date?
     var createdAt = Date.now
 
     var kind: EntryKind {
@@ -42,10 +45,18 @@ final class Entry {
         self.seriesID = repeatRule == .never ? nil : UUID()
     }
 
+    /// The order of every list. Entries of the same moment: the one that was written last is first.
+    static var newestFirst: [SortDescriptor<Entry>] {
+        [SortDescriptor(\.date, order: .reverse), SortDescriptor(\.createdAt, order: .reverse)]
+    }
+
+    /// How a transfer names an account that was deleted later.
+    static let goneAccount = "Deleted account"
+
     /// The name a row shows: the note when there is one, else the category, else the kind.
     var title: String {
         if kind == .transfer {
-            return "\(account?.name ?? "Account") → \(toAccount?.name ?? "Account")"
+            return note.isEmpty ? "\(account?.name ?? Self.goneAccount) → \(toAccount?.name ?? Self.goneAccount)" : note
         }
         if !note.isEmpty { return note }
         return category?.name ?? kind.title

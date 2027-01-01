@@ -33,6 +33,8 @@ final class RevenueCatPurchaseService: PurchaseService {
     func plans() async throws -> [Plan] {
         let offerings = try await Purchases.shared.offerings()
         let packages = offerings.current?.availablePackages ?? []
+        let ids = packages.map(\.storeProduct.productIdentifier)
+        let eligibility = await Purchases.shared.checkTrialOrIntroDiscountEligibility(productIdentifiers: ids)
         return PaywallConfig.plans.compactMap { config in
             guard let package = packages.first(where: { $0.identifier == config.packageID }) else { return nil }
             let product = package.storeProduct
@@ -42,21 +44,23 @@ final class RevenueCatPurchaseService: PurchaseService {
                 displayPrice: product.localizedPriceString,
                 price: product.price,
                 period: config.period,
-                trialDays: product.introductoryDiscount.flatMap(Self.trialDays),
+                // Someone who had the trial before pays from the first day, so the page must not offer it.
+                trialDays: eligibility[product.productIdentifier]?.status == .ineligible
+                    ? nil : product.introductoryDiscount.flatMap(Self.trialDays),
                 currencyCode: product.currencyCode ?? "USD"
             )
         }
     }
 
-    func purchase(_ planID: PlanID) async throws -> Bool {
+    func purchase(_ planID: PlanID) async throws -> PurchaseOutcome {
         let config = PaywallConfig.plans.first { $0.id == planID }
         let offerings = try await Purchases.shared.offerings()
         guard let package = offerings.current?.availablePackages.first(where: { $0.identifier == config?.packageID }) else {
             throw PurchaseError.missingPackage
         }
         let result = try await Purchases.shared.purchase(package: package)
-        if result.userCancelled { return false }
-        return Self.isEntitled(result.customerInfo)
+        if result.userCancelled { return .cancelled }
+        return Self.isEntitled(result.customerInfo) ? .unlocked : .pending
     }
 
     func restore() async throws -> Bool {

@@ -15,7 +15,7 @@ enum CategorySymbols {
         ("pawprint", "pet dog cat"), ("leaf", "garden plants"), ("scissors", "hair beauty salon"),
         ("sparkles", "beauty self care"), ("bolt", "electricity utilities power"), ("drop", "water utilities"),
         ("flame", "heating gas utilities"), ("wrench.and.screwdriver", "repairs maintenance"), ("hammer", "tools diy"),
-        ("beach.umbrella", "vacation holiday beach"), ("bed.double", "hotel stay"), ("baby", "kids baby childcare"),
+        ("beach.umbrella", "vacation holiday beach"), ("bed.double", "hotel stay"), ("stroller", "kids baby childcare"),
         ("figure.2.and.child.holdinghands", "family kids"), ("creditcard", "card debt payment"), ("banknote", "cash money"),
         ("dollarsign", "salary income pay"), ("percent", "investments interest"), ("chart.line.uptrend.xyaxis", "stocks invest"),
         ("laptopcomputer", "freelance work computer"), ("briefcase", "work business"), ("building.columns", "bank tax"),
@@ -25,9 +25,9 @@ enum CategorySymbols {
         ("star", "favorite other"), ("tag", "other misc"), ("ellipsis", "other misc"),
     ]
 
-    static func search(_ query: String) -> [String] {
+    static func search(_ query: String) -> [(symbol: String, words: String)] {
         let trimmed = query.trimmingCharacters(in: .whitespaces).lowercased()
-        guard !trimmed.isEmpty else { return all.map(\.symbol) }
-        return all.filter { $0.words.contains(trimmed) || $0.symbol.contains(trimmed) }.map(\.symbol)
+        guard !trimmed.isEmpty else { return all }
+        return all.filter { $0.words.contains(trimmed) }
     }
 }

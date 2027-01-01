@@ -2,17 +2,22 @@ import StoreKit
 import SwiftData
 import SwiftUI
 
-/// New and Edit Transaction: kind pills, the amount large in the middle, then Category, Date, Account
-/// (or From/To for a transfer), Repeating, Paid and Notes. Editing adds Delete.
+/// Writes or changes an entry: the amount large at the top, then the envelope it comes out of, then
+/// the details. The chosen envelope shows at once what will be left in it.
 struct EntryEditor: View {
-    let entry: Entry?
-    let initialKind: EntryKind
+    let sheet: EntrySheet
+    /// The page under the editor shows the envelopes, so a note may fly out of one after Save.
+    var notesFly = false
 
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(sort: \Account.order) private var accounts: [Account]
+    @Query(sort: \Category.order) private var categories: [Category]
+    @Query private var entries: [Entry]
+    @Query private var moves: [EnvelopeMove]
 
     @State private var kind = EntryKind.expense
     @State private var amountText = ""
@@ -23,245 +28,185 @@ struct EntryEditor: View {
     @State private var repeatRule = RepeatRule.never
     @State private var paid = true
     @State private var note = ""
-    @State private var open: OpenRow?
     @State private var picksCategory = false
-    @State private var addsAccount = false
-    @State private var showsPaywall = false
+    @State private var newAccount: AccountSlot?
+    @State private var locked: PremiumFeature?
     @State private var confirmsDelete = false
     @State private var loaded = false
-    @State private var picksDate = false
-    @FocusState private var amountFocused: Bool
-    @ScaledMetric(relativeTo: .largeTitle) private var amountSize = Theme.Size.entryAmount
+    /// The new entry once it is saved; the envelopes must not count it twice while the editor closes.
+    @State private var written: Entry?
+    @FocusState private var typing: Bool
+    @FocusState private var writing: Bool
 
-    private enum OpenRow { case account, fromAccount, toAccount, repeating }
+    private enum AccountSlot: Identifiable {
+        case from, to
+        var id: Self { self }
+    }
 
+    private var entry: Entry? { sheet.entry }
     private var amount: Double { Money.parse(amountText) ?? 0 }
 
-    private var canSave: Bool {
-        guard amount > 0, account != nil else { return false }
-        if kind == .transfer { return toAccount != nil && toAccount?.id != account?.id }
-        return category != nil
+    /// What is still missing, said under the amount, or nil when the entry can be saved.
+    private var missing: String? {
+        if amount <= 0 { return "Type an amount." }
+        if account == nil { return "Choose an account." }
+        if kind == .transfer {
+            if accounts.count < 2 { return "A transfer needs two accounts. Add one below." }
+            if toAccount == nil || toAccount?.id == account?.id { return "Choose two different accounts." }
+        }
+        return nil
     }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 0) {
-                    HStack(spacing: Theme.Spacing.xs) {
-                        ForEach(EntryKind.allCases) { option in
-                            KindPill(kind: option, isSelected: kind == option) { select(option) }
-                        }
-                    }
-                    .padding(.top, Theme.Spacing.xs)
-
-                    amountInput
-                        .padding(.vertical, Theme.Spacing.xl)
-
-                    if kind != .transfer {
-                        categoryRow
-                    }
-                    dateRow
-                    if kind == .transfer {
-                        accountRow(title: "From account", row: .fromAccount, selection: $account)
-                        accountRow(title: "To account", row: .toAccount, selection: $toAccount)
-                    } else {
-                        accountRow(title: "Account", row: .account, selection: $account)
-                    }
-                    repeatRow
-                    paidRow
-                    TextField("Notes", text: $note, axis: .vertical)
-                        .font(Theme.Typeface.body)
-                        .foregroundStyle(Theme.ink)
-                        .lineLimit(1...4)
-                        .frame(minHeight: Theme.Size.row)
-
+                VStack(spacing: Theme.Spacing.xl) {
+                    KindSwitch(options: EntryKind.allCases, selection: $kind) { $0.title }
+                    BigAmountField(label: "Amount", text: $amountText, focus: $typing)
+                    if kind == .expense { strip }
+                    details
                     if entry != nil {
-                        Button("Delete", role: .destructive) { confirmsDelete = true }
-                            .buttonStyle(.outline)
-                            .padding(.top, Theme.Spacing.xxl)
+                        QuietButton(title: "Delete this entry", color: Theme.over) { confirmsDelete = true }
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
+                .padding(.top, Theme.Spacing.xs)
                 .padding(.bottom, Theme.Spacing.xxl)
             }
-            .scrollDismissesKeyboard(.interactively)
-            .sheetBar(entry == nil ? "New transaction" : "Edit transaction", canSave: canSave, save: save) { dismiss() }
+            .scrollIndicators(.hidden)
+            .scrollDismissesKeyboard(.immediately)
+            .sheetBar(entry == nil ? "New entry" : "Change entry", canSave: missing == nil, save: save) { dismiss() }
             .sheet(isPresented: $picksCategory) {
                 CategoryPicker(kind: kind == .income ? .income : .expense) { category = $0 }
             }
-            .sheet(isPresented: $addsAccount) {
-                AccountEditor(account: nil) { account = $0 }
+            .sheet(item: $newAccount) { slot in
+                AccountEditor(account: nil) { new in
+                    if slot == .from { account = new } else { toAccount = new }
+                }
             }
-            .sheet(isPresented: $showsPaywall) {
-                PaywallView { showsPaywall = false }
-            }
-            .alert("Delete this transaction?", isPresented: $confirmsDelete) {
-                Button("Cancel", role: .cancel) {}
-                Button("Delete", role: .destructive, action: delete)
-            } message: {
-                Text(entry?.seriesID == nil ? "This can't be undone." : "Only this occurrence is deleted. Earlier ones stay, and the series stops repeating.")
-            }
+            .pricePage($locked)
+            .deleteEntryAlert(entry, isPresented: $confirmsDelete) { dismiss() }
         }
         .onAppear(perform: load)
-        .sensoryFeedback(.selection, trigger: kind) { _, _ in model.haptics }
-        .sensoryFeedback(.warning, trigger: confirmsDelete) { _, new in new && model.haptics }
+        .onChange(of: kind) { _, new in settle(new) }
     }
 
-    private var amountPrompt: String { model.decimals ? "0.00" : "0" }
-
-    private var amountInput: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 2) {
-            Text(Money.symbol(model.currency))
-                .font(.system(size: amountSize * 0.7, weight: .light))
-                .foregroundStyle(Theme.secondary)
-            // A hidden copy of the text sizes the field, so the symbol hugs whatever is typed
-            // instead of keeping the prompt's width.
-            Text(amountText.isEmpty ? amountPrompt : amountText)
-                .font(.system(size: amountSize, weight: .regular).monospacedDigit())
-                .hidden()
-                .overlay {
-                    TextField("Amount", text: $amountText, prompt: Text(amountPrompt).foregroundStyle(Theme.muted))
-                        .font(.system(size: amountSize, weight: .regular).monospacedDigit())
-                        .foregroundStyle(Theme.ink)
-                        .keyboardType(model.decimals ? .decimalPad : .numberPad)
-                        .focused($amountFocused)
-                        .multilineTextAlignment(.center)
-                }
+    @ViewBuilder private var strip: some View {
+        let period = Period.containing(date, frequency: model.frequency, rules: model.rules)
+        let board = Board(categories: categories, entries: entries, moves: moves, period: period, rules: model.rules, options: model.boardOptions)
+        if !board.envelopes.isEmpty {
+            EnvelopeStrip(envelopes: board.envelopes, selection: $category, amount: amount, alreadySpent: spentBefore(in: period))
+                .padding(.vertical, -Theme.Spacing.xs)
         }
-        .frame(maxWidth: .infinity)
-        .contentShape(.rect)
-        .onTapGesture { amountFocused = true }
     }
 
-    private var categoryRow: some View {
-        Button { picksCategory = true } label: {
-            FormRow(title: "Category") {
-                HStack(spacing: Theme.Spacing.xs) {
-                    if let category {
-                        CategoryDisc(symbol: category.symbol, colorIndex: category.colorIndex, size: 24)
-                    }
-                    RowValue(text: category?.name ?? "Choose", isPlaceholder: category == nil)
-                }
-            }
-        }
-        .buttonStyle(PressStyle())
+    private func spentBefore(in period: Period) -> (category: UUID, amount: Double)? {
+        guard let entry = entry ?? written, entry.kind == .expense, let id = entry.category?.id, period.contains(entry.date) else { return nil }
+        return (id, entry.amount)
     }
 
-    /// Date opens the system calendar in a floating card over the form, not a sheet.
-    private var dateRow: some View {
-        Button {
-            amountFocused = false
-            picksDate = true
-        } label: {
-            FormRow(title: "Date") {
-                RowValue(text: date.formatted(.dateTime.month(.abbreviated).day().year()))
-            }
-        }
-        .buttonStyle(PressStyle())
-        .popover(isPresented: $picksDate, arrowEdge: .top) {
-            DatePicker("Date", selection: $date, displayedComponents: .date)
-                .datePickerStyle(.graphical)
-                .labelsHidden()
-                .tint(Theme.accent)
-                .padding(Theme.Spacing.sm)
-                .frame(width: 320)
-                .presentationCompactAdaptation(.popover)
-        }
-        .onChange(of: date) { picksDate = false }
-    }
-
-    /// An account row shows the chosen account and opens to a row of chips, with New at the end.
-    private func accountRow(title: String, row: OpenRow, selection: Binding<Account?>) -> some View {
+    private var details: some View {
         VStack(spacing: 0) {
-            Button { toggle(row) } label: {
-                FormRow(title: title) {
-                    RowValue(text: selection.wrappedValue?.name ?? "Choose", isOpen: open == row,
-                             isPlaceholder: selection.wrappedValue == nil)
-                }
-            }
-            .buttonStyle(PressStyle())
-            if open == row {
-                ChipRow {
-                    ForEach(accounts) { option in
-                        Chip(title: option.name, isSelected: selection.wrappedValue?.id == option.id) {
-                            selection.wrappedValue = option
-                            withAnimation(Motion.quick) { open = nil }
+            if kind != .transfer {
+                Button { picksCategory = true } label: {
+                    Row(title: "Category") {
+                        HStack(spacing: Theme.Spacing.xs) {
+                            if let category {
+                                CategoryDisc(symbol: category.symbol, colorIndex: category.colorIndex, size: 24)
+                            }
+                            RowValue(text: category?.name ?? "None", symbol: "chevron.right")
                         }
                     }
-                    Chip(title: "New", symbol: "plus", isSelected: false, action: newAccount)
                 }
-                .padding(.vertical, Theme.Spacing.sm)
-                HairlineRule()
+                .buttonStyle(PressStyle())
+                RowRule()
             }
-        }
-    }
-
-    private var repeatRow: some View {
-        VStack(spacing: 0) {
-            Button { toggle(.repeating) } label: {
-                FormRow(title: "Repeating") {
-                    RowValue(text: repeatRule == .never ? "No" : repeatRule.title, isOpen: open == .repeating)
+            accountRow(kind == .transfer ? "From" : "Account", slot: .from, selection: $account)
+            RowRule()
+            if kind == .transfer {
+                accountRow("To", slot: .to, selection: $toAccount)
+                RowRule()
+            }
+            Row(title: "Date") {
+                DatePicker("Date", selection: $date, displayedComponents: .date)
+                    .labelsHidden()
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            }
+            RowRule()
+            Menu {
+                Picker("Repeats", selection: ruleChoice) {
+                    ForEach(RepeatRule.allCases) { Text($0.title).tag($0) }
                 }
-            }
-            .buttonStyle(PressStyle())
-            if open == .repeating {
-                ChipRow {
-                    ForEach(RepeatRule.allCases) { rule in
-                        Chip(title: rule.title, isSelected: repeatRule == rule) { chooseRepeat(rule) }
+            } label: {
+                Row(title: "Repeats") {
+                    HStack(spacing: Theme.Spacing.xs) {
+                        if !model.entitled, !FreeTier.repeatingTransactions {
+                            Image(systemName: "lock.fill").font(.caption).accessibilityLabel("Premium")
+                        }
+                        RowValue(text: repeatRule.title)
                     }
                 }
-                .padding(.vertical, Theme.Spacing.sm)
-                HairlineRule()
             }
+            RowRule()
+            Toggle("Paid", isOn: $paid)
+                .font(Theme.Typeface.body)
+                .foregroundStyle(Theme.ink)
+                .tint(Theme.accent)
+                .frame(minHeight: Theme.Size.row)
+            RowRule()
+            TextField("Note", text: $note, prompt: Text("Note").foregroundStyle(Theme.secondary), axis: .vertical)
+                .font(Theme.Typeface.body)
+                .foregroundStyle(Theme.ink)
+                .lineLimit(1...4)
+                .focused($writing)
+                .frame(minHeight: Theme.Size.row)
+        }
+        .rowsCard()
+    }
+
+    private func accountRow(_ title: String, slot: AccountSlot, selection: Binding<Account?>) -> some View {
+        Menu {
+            Picker(title, selection: selection) {
+                ForEach(accounts) { Text($0.name).tag(Optional($0)) }
+            }
+            Button("New account", systemImage: "plus") {
+                if model.canAddAccount(count: accounts.count) { newAccount = slot } else { locked = .accounts }
+            }
+        } label: {
+            Row(title: title) { RowValue(text: selection.wrappedValue?.name ?? "Choose") }
         }
     }
 
-    private var paidRow: some View {
-        Button { paid.toggle() } label: {
-            FormRow(title: "Paid") {
-                CheckCircle(isOn: paid, color: Theme.ink.opacity(0.7))
-            }
-        }
-        .buttonStyle(PressStyle())
-        .accessibilityValue(paid ? "Paid" : "Not paid")
+    private var ruleChoice: Binding<RepeatRule> {
+        Binding(get: { repeatRule }, set: { rule in
+            if rule == .never || model.entitled || FreeTier.repeatingTransactions { repeatRule = rule } else { locked = .repeating }
+        })
     }
 
-    private func select(_ option: EntryKind) {
-        guard option != kind else { return }
-        kind = option
-        if let category, category.kind != (option == .income ? .income : .expense) {
-            self.category = nil
-        }
-        if option == .transfer, toAccount == nil {
+    /// A category of the other kind does not stay; a transfer gets a second account.
+    private func settle(_ kind: EntryKind) {
+        if let category, category.kind != (kind == .income ? .income : .expense) { self.category = nil }
+        if kind == .transfer, toAccount == nil || toAccount?.id == account?.id {
             toAccount = accounts.first { $0.id != account?.id }
         }
     }
 
-    private func toggle(_ row: OpenRow) {
-        amountFocused = false
-        withAnimation(Motion.quick) { open = open == row ? nil : row }
+    private var usualAccount: Account? {
+        accounts.first { $0.id.uuidString == model.defaultAccountID } ?? accounts.first
     }
 
-    private func chooseRepeat(_ rule: RepeatRule) {
-        if rule != .never, !model.entitled, !FreeTier.repeatingTransactions {
-            showsPaywall = true
-            return
-        }
-        repeatRule = rule
-    }
-
-    private func newAccount() {
-        if accounts.count >= FreeTier.accountLimit, !model.entitled {
-            showsPaywall = true
-        } else {
-            addsAccount = true
-        }
+    private func startEmpty() {
+        paid = model.paidByDefault
+        account = usualAccount
+        settle(kind)
+        typing = true
     }
 
     private func load() {
         guard !loaded else { return }
         loaded = true
-        if let entry {
+        switch sheet {
+        case .edit(let entry):
             kind = entry.kind
             amountText = Money.editable(entry.amount, decimals: true)
             category = entry.category
@@ -271,51 +216,53 @@ struct EntryEditor: View {
             repeatRule = entry.repeatRule
             paid = entry.paid
             note = entry.note
-        } else {
-            kind = initialKind
-            paid = model.paidByDefault
-            account = accounts.first { $0.id.uuidString == model.defaultAccountID } ?? accounts.first
-            if kind == .transfer { toAccount = accounts.first { $0.id != account?.id } }
-            amountFocused = true
+        case .new(let kind, let category):
+            self.kind = kind
+            self.category = category
+            startEmpty()
+        case .transfer(let other):
+            kind = .transfer
+            // Into that account, unless it is the one that money usually leaves.
+            if other.id != usualAccount?.id { toAccount = other }
+            startEmpty()
         }
     }
 
     private func save() {
-        let target: Entry
+        guard missing == nil else { return }
+        let saved: Entry
         if let entry {
-            target = entry
-            if entry.repeatRule != .never, repeatRule == .never {
-                LedgerStore.stopRepeating(entry, in: context)
-            } else if entry.seriesID == nil, repeatRule != .never {
-                entry.seriesID = UUID()
-            }
+            saved = entry
+            LedgerStore.setRule(repeatRule, of: entry, in: context)
         } else {
-            target = Entry(kind: kind, amount: amount, date: date, category: nil, account: nil, repeatRule: repeatRule)
-            context.insert(target)
+            saved = Entry(kind: kind, amount: amount, date: date, category: nil, account: nil, repeatRule: repeatRule)
+            context.insert(saved)
+            written = saved
             model.savedCount += 1
         }
-        target.kind = kind
-        target.amount = amount
-        target.date = date
-        target.category = kind == .transfer ? nil : category
-        target.account = account
-        target.toAccount = kind == .transfer ? toAccount : nil
-        target.repeatRule = repeatRule
-        target.paid = paid
-        target.note = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        saved.kind = kind
+        saved.amount = amount
+        saved.date = date
+        saved.category = kind == .transfer ? nil : category
+        saved.account = account
+        saved.toAccount = kind == .transfer ? toAccount : nil
+        saved.paid = paid
+        saved.note = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        if entry == nil { launchNote() }
         try? context.save()
         LedgerStore.catchUpRepeats(context, paidByDefault: model.paidByDefault)
         if entry == nil, model.savedCount == 3 { requestReview() }
-        model.loggedTick += 1
         dismiss()
     }
 
-    private func delete() {
-        if let entry {
-            LedgerStore.stopRepeating(entry, in: context)
-            context.delete(entry)
-            try? context.save()
+    /// Tells the page under this sheet that a note left one of its envelopes.
+    private func launchNote() {
+        guard notesFly, kind == .expense, let category, category.limit != nil, model.period().contains(date) else { return }
+        let flight = NoteFlight(categoryID: category.id)
+        model.flight = flight
+        Task {
+            try? await Task.sleep(for: .seconds(2))
+            if model.flight == flight { model.flight = nil }
         }
-        dismiss()
     }
 }
