@@ -1,31 +1,30 @@
 import Foundation
 
-/// Checks a challenge day by day against the logged drinks.
+/// Checks a challenge day by day against the drinks in the book.
 enum ChallengeJudge {
-    /// `drinksByDay` and `goalByDay` are keyed by `DayKey`; `fallbackGoal` covers days with no recorded goal.
-    static func state(challenge: Challenge, start: String, today: String = DayKey.key(),
-                      drinksByDay: [String: [Drink]], goalByDay: [String: Int], fallbackGoal: Int) -> ChallengeState {
-        let total = ChallengeCatalog.days
+    static func state(challenge: Challenge, start: String, today: String, book: DayBook) -> ChallengeState {
+        let last = DayKey.adding(ChallengeCatalog.days - 1, to: start)
         var day = start
-        var index = 1
-        while day < today, index <= total {
-            if !isKept(day, challenge: challenge, drinksByDay: drinksByDay, goalByDay: goalByDay, fallbackGoal: fallbackGoal) {
-                return .missed(day: day)
+        while day <= last {
+            let kept = isKept(day, challenge: challenge, today: today, book: book)
+            if day >= today {
+                if kept, day == last { return .finished }
+                return .running(day: number(of: day, from: start), todayDone: kept)
             }
-            if index == total { return .finished }
+            if !kept { return .missed(day: day) }
             day = DayKey.adding(1, to: day)
-            index += 1
         }
-        let todayDone = isKept(today, challenge: challenge, drinksByDay: drinksByDay, goalByDay: goalByDay, fallbackGoal: fallbackGoal)
-        if index >= total, todayDone { return .finished }
-        return .running(day: index, todayDone: todayDone)
+        return .finished
     }
 
-    static func isKept(_ day: String, challenge: Challenge, drinksByDay: [String: [Drink]],
-                       goalByDay: [String: Int], fallbackGoal: Int) -> Bool {
-        let drinks = drinksByDay[day] ?? []
-        let goal = goalByDay[day] ?? fallbackGoal
-        let hydration = drinks.reduce(0) { $0 + $1.hydrationMl }
-        return hydration >= goal && challenge.rule.isKept(by: drinks)
+    /// A day counts when its glass was full and the rule was kept.
+    static func isKept(_ day: String, challenge: Challenge, today: String, book: DayBook) -> Bool {
+        let intake = book.day(day, today: today)
+        return intake.isComplete && challenge.rule.isKept(by: intake.drinks)
+    }
+
+    private static func number(of day: String, from start: String) -> Int {
+        let days = Calendar.current.dateComponents([.day], from: DayKey.date(for: start), to: DayKey.date(for: day)).day ?? 0
+        return days + 1
     }
 }

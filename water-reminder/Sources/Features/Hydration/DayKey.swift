@@ -17,6 +17,12 @@ enum DayKey {
         return calendar.date(from: parts) ?? calendar.startOfDay(for: .now)
     }
 
+    /// The clock time of `moment`, on the day `key`.
+    static func time(_ moment: Date, on key: String) -> Date {
+        let parts = calendar.dateComponents([.hour, .minute], from: moment)
+        return calendar.date(bySettingHour: parts.hour ?? 12, minute: parts.minute ?? 0, second: 0, of: date(for: key)) ?? date(for: key)
+    }
+
     static func adding(_ days: Int, to key: String) -> String {
         let date = calendar.date(byAdding: .day, value: days, to: date(for: key)) ?? .now
         return self.key(for: date)

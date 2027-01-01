@@ -11,7 +11,7 @@ enum SampleData {
         ("water", 300), ("coffee", 200), ("water", 500), ("green-tea", 250), ("juice", 250),
         ("water", 350), ("milk", 200), ("water", 500), ("smoothie", 300), ("water", 250),
     ]
-    /// Share of the goal reached on each past day, newest first, so History looks lived in.
+    /// Share of the goal reached on each past day, newest first, so Days looks lived in.
     private static let pastRatios = [
         1.08, 0.72, 1.02, 1.15, 0.9, 1.05, 1.0, 0.55, 1.1, 1.0,
         0.95, 1.2, 0.8, 1.0, 1.04, 0.6, 1.0, 1.1, 0.98, 1.0,

@@ -22,10 +22,10 @@ enum ChallengeRule: Sendable {
     /// The rule in one line, for the challenge page and the day check.
     var summary: String {
         switch self {
-        case .noSugar: "No juice, soda, lemonade or other sugary drinks."
-        case .noCaffeine: "No coffee, black tea, latte, soda or energy drinks."
-        case .noAlcohol: "No beer, wine or other alcohol."
-        case .earlyStart(let hour): "Log your first drink before \(ReminderSchedule.hourText(hour))."
+        case .noSugar: "A full glass each day, with no juice, soda, lemonade or other sugary drinks."
+        case .noCaffeine: "A full glass each day, with no coffee, black tea, latte, soda or energy drinks."
+        case .noAlcohol: "A full glass each day, with no beer, wine or other alcohol."
+        case .earlyStart(let hour): "A full glass each day, with the first drink before \(ReminderSchedule.hourText(hour))."
         }
     }
 }

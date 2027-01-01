@@ -7,6 +7,11 @@ extension Color {
             UIColor(rgb: traits.userInterfaceStyle == .dark ? dark : light)
         })
     }
+
+    /// One colour for light and dark, as 0xRRGGBB.
+    init(hex: UInt32) {
+        self.init(uiColor: UIColor(rgb: hex))
+    }
 }
 
 private extension UIColor {

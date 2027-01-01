@@ -1,6 +1,6 @@
 import Foundation
 
-struct PlanConfig: Sendable {
+struct PlanConfig: Identifiable, Sendable {
     let id: PlanID
     /// RevenueCat package identifier inside the default offering.
     let packageID: String

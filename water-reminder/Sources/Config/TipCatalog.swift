@@ -1,6 +1,6 @@
 import Foundation
 
-/// Every tip, and the three a day Home offers. Copy is general wellness information, not medical advice.
+/// Every tip, and the three a day that come in the bottle. Copy is general wellness information, not medical advice.
 enum TipCatalog {
     static let perDay = 3
 

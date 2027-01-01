@@ -15,12 +15,4 @@ enum VolumeUnit: String, CaseIterable, Identifiable {
         case .oz: "US fluid ounces"
         }
     }
-
-    /// The step of the amount sheet's minus and plus buttons, in this unit.
-    var step: Int {
-        switch self {
-        case .ml: 50
-        case .oz: 2
-        }
-    }
 }

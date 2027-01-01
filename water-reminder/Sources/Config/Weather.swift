@@ -8,15 +8,23 @@ enum Weather: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .hot: "Hot"
         case .warm: "Warm"
-        case .temperate: "Temperate"
+        case .temperate: "Mild"
         case .cold: "Cold"
+        }
+    }
+    var note: String {
+        switch self {
+        case .hot: "You sweat when you sit still"
+        case .warm: "T-shirt weather"
+        case .temperate: "A light jacket"
+        case .cold: "Coat and gloves"
         }
     }
     var symbol: String {
         switch self {
-        case .hot: "sun.max"
-        case .warm: "sun.min"
-        case .temperate: "cloud.sun"
+        case .hot: "sun.max.fill"
+        case .warm: "sun.min.fill"
+        case .temperate: "cloud.sun.fill"
         case .cold: "snowflake"
         }
     }

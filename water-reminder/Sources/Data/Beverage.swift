@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-/// A drink the person can log, shown in Home's carousel when `enabled`. Seeded from `BeverageCatalog`.
+/// A drink the person can log, one of the cups on Today when `enabled`. Seeded from `BeverageCatalog`.
 @Model
 final class Beverage {
     @Attribute(.unique) var id: String

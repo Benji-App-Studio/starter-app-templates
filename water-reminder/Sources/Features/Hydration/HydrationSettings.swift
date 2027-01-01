@@ -6,7 +6,7 @@ import Observation
 final class HydrationSettings {
     var unit: VolumeUnit { didSet { defaults.set(unit.rawValue, forKey: Keys.unit) } }
     var weightUnit: WeightUnit { didSet { defaults.set(weightUnit.rawValue, forKey: Keys.weightUnit) } }
-    /// A goal typed with Custom goal; nil means the quiz's recommendation.
+    /// The person's own number; nil means the one worked out from the answers.
     var customGoalMl: Int? { didSet { defaults.set(customGoalMl, forKey: Keys.customGoal) } }
     var remindersEnabled: Bool { didSet { defaults.set(remindersEnabled, forKey: Keys.reminders) } }
     /// Smart reminders skip a slot when a drink was logged within one interval before it.
@@ -17,9 +17,19 @@ final class HydrationSettings {
     var reminderInterval: Int { didSet { defaults.set(reminderInterval, forKey: Keys.interval) } }
     /// Weekdays reminders fire on, 1 = Sunday … 7 = Saturday.
     var reminderDays: Set<Int> { didSet { defaults.set(Array(reminderDays), forKey: Keys.days) } }
-    /// The ripple, confetti and character motion. Off keeps everything still.
+    /// The moving water. Off keeps everything still.
     var animations: Bool { didSet { defaults.set(animations, forKey: Keys.animations) } }
     var haptics: Bool { didSet { defaults.set(haptics, forKey: Keys.haptics) } }
+
+    /// The same two times as dates, for the time pickers.
+    var startTime: Date {
+        get { ReminderSchedule.date(reminderStart) }
+        set { reminderStart = ReminderSchedule.minutes(of: newValue) }
+    }
+    var endTime: Date {
+        get { ReminderSchedule.date(reminderEnd) }
+        set { reminderEnd = ReminderSchedule.minutes(of: newValue) }
+    }
 
     private let defaults: UserDefaults
 
@@ -38,7 +48,7 @@ final class HydrationSettings {
         haptics = defaults.object(forKey: Keys.haptics) as? Bool ?? true
     }
 
-    /// The goal in force: a custom value, else the quiz's recommendation.
+    /// The goal in force: the person's own number, else the one from the answers.
     func goalMl(answers: [String: String]) -> Int {
         customGoalMl ?? GoalMath.recommendedGoalMl(GoalAnswers(answers))
     }

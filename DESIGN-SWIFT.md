@@ -156,15 +156,16 @@ Each row describes one template as it ships.
 - **Tempo**: `.smooth` 0.15–0.35 s, the loader 1.6 s a line, the wheel a 3.2 s ease-out; no overshoot. Reduce Motion lands the wheel at once and turns slides into fades.
 
 ### Sipwell — water reminder (`water-reminder`, target `Sipwell`)
-- **World**: a bright pool-side morning with a cast of round, soft 3D animal friends (Pip the otter first) who fill up with what you drink. **Character**: cheerful, bouncy in spirit, never noisy.
-- **Type**: SF Rounded throughout; heavy uppercase labels on capsule buttons (GET STARTED, DONE, + WATER); big rounded numerals for amounts.
-- **Palette**: white page `#FFFFFF`, navy ink `#13253F`, secondary `#5D6B80`, sky accent `#2F8FF2` (accent ink for small text), coral `#F2675A` streaks, mint `#1FAE8C` goals met; every drink has its own colour. The goal quiz page is deep water `#2D7FE0` with pale drifting shapes. Dark: `#0D1522`, surface `#172234`, accent `#5AA9FF`. Navy capsule buttons (pale in dark).
-- **Surfaces**: the page carries the character and the carousel with no cards; sheets with 32 pt corners for adding a drink, the collection, challenges and tips; Settings and History are rounded grouped cards on the page.
-- **Navigation**: no tab bar. One Home screen in a `NavigationStack`: streak badge → History, slider button → Settings; everything else is a sheet (add drink, collection, challenge, tip story, paywall, celebrate).
-- **Signature**: the character is the progress bar — its silhouette fills from the bottom with the day's drinks as stacked colour bands (by hydration), with one gentle ripple; at the goal it turns full colour with confetti and a SHARE MY WIN card. A new character is collected each day the goal is met; ten-day challenges win four more.
-- **Onboarding**: intro carousel, units card, a real first sip that fills the character, smart reminders warm-up with a sample notification, the goal quiz on the blue page (sex, weight wheel, activity, weather in one walking sheet, then a summary of cards, Custom goal, DONE), and a plan loader with a chasing dot ring.
-- **Paywall**: soft, X to close: trophy art, a rotating check line, "Unlock every sip!", Lifetime and yearly cards (struck price, SAVE 40%), a 7-day free-trial switch, "Free until …" and a trial-end reminder. Pro features bring it back.
-- **Tempo**: `.smooth` 0.18–0.9 s, no overshoot; steps fade and rise 12 pt; drinks rise over 0.9 s; ambient loops stop with Animations off or Reduce Motion.
+- **World**: your phone is the glass. The whole screen is one glass, and every drink you log is poured in from the top until the water reaches the line. **Character**: fresh, playful, never pushy.
+- **Idea**: one body of water from the first page to the last. It is never swapped; it only changes its level: it rises with each answer, runs out for the plan, takes the first drink, stands under the prices, and becomes Today.
+- **Type**: SF Expanded (bold, heavy) for titles and numbers; SF for the rest.
+- **Palette**: the accent is the colour of the water, darkened until white text on it reads. Accent `#12A5D8`, air `#EAF5F8`, cards white, ink `#0B2A38`, secondary `#49646F`, coral `#CF3F27` only for the swim ring, the hour mark and the days in a row. Dark: air `#07151E`, accent `#4CC3F0`. Every drink has its own colour. Text turns white where the water covers it.
+- **Surfaces**: rounded cards with a 20 pt gutter; white buttons on water, blue ones on cards; sheets with 34 pt corners and a Close button that stays.
+- **Navigation**: a floating bar — Today, Days, Friends, Me. Between Today and the others the water rises over the screen, the page changes under it, and the water runs down again. Days, Friends and Me slide.
+- **Signature**: the water. It splashes where a drink lands or a finger touches, a friend in a swim ring rides the waves, and a bottle with a letter drifts in once a day. Water, ring, bottle and cups are drawn in code; the friends are pictures.
+- **Onboarding**: eleven pages over the same water. Seven questions change the goal, the reminder hours or the hour mark; the plan shows its sum; then a real first drink and the reminders.
+- **Paywall**: soft (X), under the surface: the name of the thing that was tapped, four lines, two plans, and the day of the first payment.
+- **Tempo**: a drink lands after 0.42 s and the water calms down in about 3 s; pages change in about 0.5 s. Reduce Motion or "Moving water" off: still water, no stream, short cross-fades.
 
 ### Setlog — workout log (`workout-log`, target `Setlog`)
 - **World**: an evening gym that plays like a friendly game. Every lift earns a rank from Stone to Legend, quests pay out coins and XP, and Kip, a red panda in a sweatband, guides you through a long, personal onboarding. **Character**: cheerful, competitive, never preachy.

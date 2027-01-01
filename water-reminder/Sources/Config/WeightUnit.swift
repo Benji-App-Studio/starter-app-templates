@@ -4,4 +4,5 @@ import Foundation
 enum WeightUnit: String, CaseIterable, Identifiable, Sendable {
     case kg, lbs
     var id: String { rawValue }
+    var title: String { self == .kg ? "Kilograms" : "Pounds" }
 }

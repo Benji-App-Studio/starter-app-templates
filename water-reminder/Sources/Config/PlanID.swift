@@ -3,8 +3,6 @@ import Foundation
 enum PlanID: String, CaseIterable, Sendable {
     /// One payment, no renewal.
     case lifetime
-    /// Yearly with a free trial: offered when the trial switch is on.
+    /// Yearly, with the free trial that is set on the product.
     case yearlyTrial
-    /// The same yearly price with no trial: offered when the trial switch is off.
-    case yearly
 }

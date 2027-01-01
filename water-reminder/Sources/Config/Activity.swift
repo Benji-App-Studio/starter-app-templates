@@ -1,14 +1,22 @@
 import Foundation
 
-/// How active the person is on a usual day.
+/// How much the person moves on a usual day.
 enum Activity: String, CaseIterable, Identifiable, Sendable {
     case low, medium, high
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .low: "Low activity"
-        case .medium: "Medium activity"
-        case .high: "High activity"
+        case .low: "I sit most of the day"
+        case .medium: "I walk or stand a lot"
+        case .high: "Sport or hard work"
+        }
+    }
+    /// For a narrow place.
+    var short: String {
+        switch self {
+        case .low: "Mostly sitting"
+        case .medium: "Walking, standing"
+        case .high: "Sport, hard work"
         }
     }
     var symbol: String {

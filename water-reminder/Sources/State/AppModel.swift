@@ -1,7 +1,7 @@
 import Observation
 import SwiftUI
 
-/// The small persisted state the root view routes on, plus the goal quiz answers.
+/// The small persisted state the root view routes on, plus the answers of the first start.
 /// Feature data never goes here; drinks live in SwiftData and characters in `Rewards`.
 @Observable
 final class AppModel {
@@ -11,7 +11,7 @@ final class AppModel {
 
     var onboardingDone: Bool { didSet { defaults.set(onboardingDone, forKey: Keys.onboardingDone) } }
     /// Set when the onboarding paywall is closed with X. The paywall is soft: it shows once after
-    /// onboarding, then again only from Settings or a Pro feature.
+    /// onboarding, then again only from Me or a Pro feature.
     var paywallSeen: Bool { didSet { defaults.set(paywallSeen, forKey: Keys.paywallSeen) } }
     var answers: [String: String] { didSet { defaults.set(answers, forKey: Keys.answers) } }
     /// Last known entitlement. Refreshed by `PurchaseStore`.
@@ -39,7 +39,7 @@ final class AppModel {
         appearance = Appearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
     }
 
-    /// Back to first launch. Used by the development row in Settings.
+    /// Back to first launch. Used by the development row in Me.
     func reset() {
         answers = [:]
         entitled = false

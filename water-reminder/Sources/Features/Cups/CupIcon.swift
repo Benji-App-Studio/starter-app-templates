@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A small flat cup in a drink's colour: Home's carousel, lists and History rows.
+/// A small flat cup in a drink's colour: the cups on Today, lists and the rows in Days.
 struct CupIcon: View {
     let style: CupStyle
     let color: UInt32

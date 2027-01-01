@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 /// The playful side of the app, kept in UserDefaults: characters collected, the active one, the
-/// running challenge and the tips already read. Drinks live in SwiftData.
+/// running challenge and the letters already read. Drinks live in SwiftData.
 @Observable
 final class Rewards {
     private(set) var collected: [String] { didSet { defaults.set(collected, forKey: Keys.collected) } }
@@ -13,7 +13,7 @@ final class Rewards {
     private(set) var challengeStart: String? { didSet { defaults.set(challengeStart, forKey: Keys.challengeStart) } }
     private(set) var finishedChallenges: [String] { didSet { defaults.set(finishedChallenges, forKey: Keys.finished) } }
     private(set) var readTips: [String] { didSet { defaults.set(readTips, forKey: Keys.readTips) } }
-    /// The last day the goal celebration played, so it plays once a day.
+    /// The last day the message of the full glass was closed.
     var celebratedDay: String? { didSet { defaults.set(celebratedDay, forKey: Keys.celebrated) } }
     var askedForRating: Bool { didSet { defaults.set(askedForRating, forKey: Keys.rating) } }
 
@@ -48,6 +48,9 @@ final class Rewards {
         goalMet && lastCollectDay != today && nextDaily != nil
     }
 
+    /// The four free friends are here and the rest need Pro.
+    func needsPro(isPro: Bool) -> Bool { !isPro && dailyCollectedCount >= CritterCatalog.freeDailyCount && nextDaily != nil }
+
     /// Collects the next daily character and makes it the active one.
     @discardableResult
     func collectNext(today: String) -> Critter? {
@@ -59,20 +62,17 @@ final class Rewards {
     }
 
     var dailyCollectedCount: Int { CritterCatalog.daily.filter { collected.contains($0.id) }.count }
-    var challengeCollectedCount: Int { CritterCatalog.challenge.filter { collected.contains($0.id) }.count }
 
     // MARK: Challenges
 
     func start(_ challenge: Challenge, today: String) {
         challengeID = challenge.id
         challengeStart = today
-        activeCritterID = challenge.critterID
     }
 
     func giveUpChallenge() {
         challengeID = nil
         challengeStart = nil
-        if !collected.contains(activeCritterID) { activeCritterID = CritterCatalog.starterID }
     }
 
     func finishChallenge() {

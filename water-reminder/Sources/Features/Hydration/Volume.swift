@@ -5,8 +5,6 @@ enum Volume {
     static let mlPerOz = 29.5735
     /// The standard glass used in copy ("about 9 glasses a day") and the empty state's button.
     static let glassMl = 250
-    /// How far past the goal a day must go before it is called "over" in words.
-    static let overNoticeMl = 50
 
     static func toOz(_ ml: Int) -> Double {
         Double(ml) / mlPerOz
@@ -16,12 +14,17 @@ enum Volume {
         Int((oz * mlPerOz).rounded())
     }
 
-    /// The millilitres for a number typed in `unit`.
-    static func ml(from value: Int, in unit: VolumeUnit) -> Int {
+    /// The millilitres for an amount in `unit`.
+    static func ml(from value: Double, in unit: VolumeUnit) -> Int {
         switch unit {
-        case .ml: value
-        case .oz: fromOz(Double(value))
+        case .ml: Int(value.rounded())
+        case .oz: fromOz(value)
         }
+    }
+
+    /// The amount in `unit`, not rounded.
+    static func exact(_ ml: Int, in unit: VolumeUnit) -> Double {
+        unit == .ml ? Double(ml) : toOz(ml)
     }
 
     /// The number shown for an amount in `unit`, without the unit.

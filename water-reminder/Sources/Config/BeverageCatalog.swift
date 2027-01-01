@@ -4,9 +4,10 @@ import Foundation
 /// shipped, because logged drinks remember them.
 enum BeverageCatalog {
     static let waterID = "water"
+    static let waterColor: UInt32 = 0x2F9BF0
 
     static let seeds: [BeverageSeed] = [
-        BeverageSeed(id: waterID, name: "Water", sizeMl: 250, hydration: 100, cup: .glass, color: 0x2F9BF0, enabled: true, free: true),
+        BeverageSeed(id: waterID, name: "Water", sizeMl: 250, hydration: 100, cup: .glass, color: waterColor, enabled: true, free: true),
         BeverageSeed(id: "green-tea", name: "Green tea", sizeMl: 250, hydration: 90, caffeineMg: 25, cup: .mug, color: 0x5DBB46, enabled: true, free: true),
         BeverageSeed(id: "coffee", name: "Coffee", sizeMl: 200, hydration: 60, caffeineMg: 95, cup: .takeaway, color: 0x7B4A2E, enabled: true, free: true),
         BeverageSeed(id: "juice", name: "Juice", sizeMl: 250, hydration: 80, sugary: true, cup: .bottle, color: 0xF5A623, enabled: true, free: true),
@@ -33,6 +34,4 @@ enum BeverageCatalog {
         0x2F9BF0, 0x6EC3F2, 0x2FB5BE, 0x5DBB46, 0xA7BE3C, 0xE8CC3A, 0xF5A623,
         0xE0483C, 0xEC6F9A, 0x9B7BD4, 0x7B4A2E, 0xC89F78, 0xB9C6DA,
     ]
-    static let hydrationChoices = Array(stride(from: 0, through: 100, by: 5))
-    static let caffeineChoices = [0, 3, 10, 25, 34, 47, 60, 75, 80, 95, 120, 150, 200]
 }

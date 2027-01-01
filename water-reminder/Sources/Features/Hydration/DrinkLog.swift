@@ -2,27 +2,27 @@ import Foundation
 import Observation
 import SwiftData
 
-/// Every change to the drinks goes through here: logging from the add sheet, editing or removing a
-/// drink in History. A change that cannot be saved is rolled back and described in `failure`.
+/// Every change to the drinks goes through here: logging, changing or removing one.
+/// A change that cannot be saved is rolled back and described in `failure`.
 @Observable
 final class DrinkLog {
-    /// When the last drink was logged; Home's character ripples from this moment.
-    private(set) var lastPour: Date?
     var failure: Notice?
 
-    /// Logs `amountMl` of `beverage` today and records today's goal with it.
-    func pour(_ amountMl: Int, of beverage: Beverage, goalMl: Int, context: ModelContext) {
-        let day = DayKey.key()
-        context.insert(Drink(day: day, amountMl: amountMl, beverage: beverage))
+    /// Logs `amountMl` of `beverage` and writes down the goal of that day. Gives back the drink, so it can be taken back.
+    @discardableResult
+    func pour(_ amountMl: Int, of beverage: Beverage, on day: String = DayKey.key(), at date: Date = .now,
+              goalMl: Int, context: ModelContext) -> Drink? {
+        let drink = Drink(day: day, amountMl: amountMl, loggedAt: date, beverage: beverage)
+        context.insert(drink)
         Self.record(goalMl: goalMl, on: day, context: context)
-        guard save(context, failure: Failures.pour) else { return }
-        lastPour = .now
+        return save(context, failure: Failures.pour) ? drink : nil
     }
 
-    func update(_ drink: Drink, amountMl: Int, context: ModelContext) {
+    func update(_ drink: Drink, amountMl: Int, loggedAt: Date, context: ModelContext) {
         let ratio = Double(amountMl) / Double(max(drink.amountMl, 1))
         drink.caffeineMg = Int((Double(drink.caffeineMg) * ratio).rounded())
         drink.amountMl = amountMl
+        drink.loggedAt = loggedAt
         _ = save(context, failure: Failures.edit)
     }
 
@@ -31,15 +31,16 @@ final class DrinkLog {
         _ = save(context, failure: Failures.remove)
     }
 
-    /// Removes every drink and every recorded goal. Settings asks first.
-    func deleteAll(context: ModelContext) {
+    /// Removes every drink and every recorded goal. False when that could not be saved. Me asks first.
+    @discardableResult
+    func deleteAll(context: ModelContext) -> Bool {
         for drink in (try? context.fetch(FetchDescriptor<Drink>())) ?? [] {
             context.delete(drink)
         }
         for goal in (try? context.fetch(FetchDescriptor<DayGoal>())) ?? [] {
             context.delete(goal)
         }
-        _ = save(context, failure: Failures.deleteAll)
+        return save(context, failure: Failures.deleteAll)
     }
 
     /// Remembers which goal applied on `day`, replacing an earlier value.

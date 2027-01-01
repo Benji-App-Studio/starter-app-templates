@@ -1,7 +1,7 @@
 import Observation
 import SwiftUI
 
-/// The paywall and Settings talk to this; it talks to the `PurchaseService` and keeps
+/// The plans page and Me talk to this; it talks to the `PurchaseService` and keeps
 /// `AppModel.entitled` current so the root view can route.
 @Observable
 final class PurchaseStore {
