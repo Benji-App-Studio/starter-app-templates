@@ -2,9 +2,12 @@ import Foundation
 
 /// Every preset, by category. Icon names match `HabitIcons` in the asset catalog.
 enum HabitPresets {
+    /// Every preset once.
+    static let all: [HabitPreset] = starters + health + sports + life + time + quit
+
     static func presets(_ category: HabitCategory) -> [HabitPreset] {
         switch category {
-        case .popular: popular
+        case .starters: starters
         case .health: health
         case .sports: sports
         case .life: life
@@ -24,7 +27,7 @@ enum HabitPresets {
         "habit-nocoffee", "habit-nosmoking", "habit-noalcohol", "habit-nosugar",
     ]
 
-    static let popular: [HabitPreset] = [
+    static let starters: [HabitPreset] = [
         HabitPreset(name: "Drink water", icon: "habit-water", color: .sky, goal: 8, unit: "glasses"),
         HabitPreset(name: "Eat fruit", icon: "habit-apple", color: .coral, goal: 2, unit: "pieces"),
         HabitPreset(name: "Read", icon: "habit-book", color: .butter, goal: 20, unit: "pages", time: .evening),

@@ -1,14 +1,14 @@
 import Foundation
 
-/// The tabs on the New Habit screen.
+/// The groups on the New Habit page.
 enum HabitCategory: String, CaseIterable, Identifiable {
-    case popular, health, sports, life, time, quit
+    case starters, health, sports, life, time, quit
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
-        case .popular: "Popular"
+        case .starters: "First ones"
         case .health: "Health"
         case .sports: "Sports"
         case .life: "Life"
@@ -17,27 +17,15 @@ enum HabitCategory: String, CaseIterable, Identifiable {
         }
     }
 
-    /// The line under the selected category's name.
+    /// The line under the chosen group's name.
     var subtitle: String {
         switch self {
-        case .popular: "What most people start with"
-        case .health: "Small things your body thanks you for"
+        case .starters: "Easy to start, easy to count"
+        case .health: "Food, sleep and care"
         case .sports: "Move a little every day"
-        case .life: "Habits that make the day feel better"
-        case .time: "Make the most of your hours"
-        case .quit: "Stay under a limit; under it counts as done"
-        }
-    }
-
-    /// The SF Symbol in the category's circle.
-    var symbol: String {
-        switch self {
-        case .popular: "flame.fill"
-        case .health: "heart.fill"
-        case .sports: "figure.run"
-        case .life: "house.fill"
-        case .time: "clock.fill"
-        case .quit: "nosign"
+        case .life: "Home, money and people"
+        case .time: "Learning and making"
+        case .quit: "Stay at or under a number, and the day prints itself"
         }
     }
 }

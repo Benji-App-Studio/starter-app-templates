@@ -46,17 +46,20 @@ final class PurchaseStore {
         }
     }
 
-    /// Returns an error message to show, or nil when it worked or the person cancelled.
-    func purchase(_ planID: PlanID) async -> String? {
+    /// Returns what to tell the person, or nil when it worked or they cancelled.
+    func purchase(_ planID: PlanID) async -> Notice? {
         isWorking = true
         defer { isWorking = false }
         do {
-            if try await service.purchase(planID) {
-                model?.entitled = true
+            switch try await service.purchase(planID) {
+            case .unlocked: model?.entitled = true
+            case .cancelled: break
+            case .pending:
+                return Notice(title: "Not active yet", message: "The App Store has not confirmed your subscription. If someone has to approve it, it unlocks after that. You can also try Restore in a moment.", tone: .warning)
             }
             return nil
         } catch {
-            return "\(error.localizedDescription) Check that you are online and signed in to the App Store, then try again."
+            return Notice(title: "Purchase failed", message: "The purchase did not go through. \(error.localizedDescription)", tone: .failure)
         }
     }
 

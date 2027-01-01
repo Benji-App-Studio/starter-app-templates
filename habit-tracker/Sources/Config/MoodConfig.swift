@@ -10,6 +10,4 @@ enum MoodConfig {
         "Family", "Friends", "Work", "School", "Health", "Sleep",
         "Exercise", "Food", "Weather", "Money", "Hobbies", "Love",
     ]
-    static let prompt = "How are you feeling?"
-    static let reasonPrompt = "What made you feel this way?"
 }

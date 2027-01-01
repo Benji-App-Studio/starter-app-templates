@@ -1,157 +1,148 @@
 # Daily Dots
 
-A native SwiftUI habit tracker with a soft pastel look: a card per habit on Home, a big ring to log
-each one, stats, weekly to yearly reports, a mood smiley that floats over every tab, and a "race your
-past self" Group tab. Everything stays on the phone in SwiftData; there is no account. iOS 26,
-Swift 6, SwiftUI only.
+A native SwiftUI habit tracker where your days print a picture. Each habit is a print on a small press, made of hundreds of ink dots.
+Every day you do the habit, one day of ink goes on the paper. Twenty days make one finished print, and it goes on your wall. A day you
+miss takes nothing away: the sheet waits. Dot, a round drop of ink, rolls over the paper and leaves the dots behind. Everything stays on
+the phone in SwiftData; there is no account. iOS 26, Swift 6, SwiftUI only, light and dark.
 
-The flow: a 15-step onboarding with a short quiz, a soft paywall after it, then five icon tabs and a
-floating mood button. All art, copy and colours were made for this template.
+The flow: ten short pages in which one sheet stays on the press and every answer changes it, a soft paywall, then four tabs.
+All art, copy and colours were made for this template.
 
 ## Features
 
-- **Home**: an "All ⌄" filter pill (All, Unmet, Now, Morning, Afternoon, Evening), "Today" in the
-  middle and a mood face that opens the mood history. Under it, the last seven days as dashed circles
-  (a pink ring when every habit was met, a sparkle on today; tap a day to log it). Then a pastel card
-  per habit due that day: icon, name, a "3/8 glasses" pill and a flame with the streak; the trailing
-  button adds one (counted habits) or checks it off, and the card deepens once met. Long-press for
-  Skip today, Hide and Archive. Hidden habits fold away at the bottom. Empty: a rocket in a pink
-  circle and, on first run, a bubble pointing at the + tab.
-- **Habit page**: a page tinted in the habit's colour, the big ring with the icon, today's value and
-  "/8 glasses", − and + either side; reset, Add (type an amount) and the check; Memo (a note per
-  day and every earlier note) and Stat (month calendar, current and best streak, 30-day rate, total,
-  a year of dots). The ⋯ menu edits, skips, hides, archives or deletes.
-- **New habit**: a "Custom Habit" pill, category chips (Popular, Health, Sports, Life, Time, Quit)
-  and the presets as pastel rows; any choice opens the editor filled in.
-- **Editor**: icon (40 pastel icons), name and description, eight colours, Build or Quit, goal or
-  daily allowance and unit, repeat days, time of day, reminder, memo prompt, and whether it races in
-  Group.
-- **Stats**: Overall or one habit, picked from a strip of habit icons. Overall shows today's ring,
-  best streak, perfect days, a month of all habits and the last eight weeks as bars.
-- **Group** (local): every habit you add races its own past: rows for this week, last week and the
-  best week, each with a character, a bar and the days met.
-- **Report**: Weekly (a habits × days grid, the best day with a medal, then Met %, Best day, Total
-  done, Best streak), Monthly (a card per habit with a mini calendar) and Yearly (a row per habit
-  with a year of dots).
-- **Me**: a pink header with the crowned avatar, editable name, plan badge and the Settings gear;
-  cards for the week's moods, a mood-based stress meter, a daily quote, and links to Settings and
-  the Habit Manager.
-- **Moods**: the floating smiley opens six faces, then the chosen face large with feeling and impact
-  chips and a note. The Moods page has a Week/Month line, a donut of mood share and every record.
-- **Habit Manager**: drag to reorder, swipe to hide or archive, restore or delete archived habits.
-- **Settings**: Pro banner, Habit Manager, reminders, theme, restore, manage subscription, contact,
-  terms, privacy, version, delete all data; in debug builds "Load sample data", "Reset purchases
-  (mock)" and "Reset app".
-- **Reminders** with UserNotifications, per habit, on its days, at its time, always behind the app's
-  own pre-prompt.
-- Light and dark, Dynamic Type, VoiceOver labels, Reduce Motion fallbacks everywhere.
+- **Today**: the week as dots that fill with the day (tap a day to log it), a filter for the part of the day, and a tile per habit that is
+  due: the print so far, "14/20", the amount, and a round button that adds one or finishes the day. Dot rolls the new ink on; taking a
+  day back lifts it off. Hold a tile for Skip, Edit and Hide. Under the tiles: how today feels, habits that are not due, hidden ones.
+- **A finished print** comes forward, gets its number and goes to the Wall, and a new sheet with other inks starts. Share it as a picture.
+- **Habit page**: the sheet grows out of its tile. Log the amount with − and +, on a keypad or at once; skip; write a memo; see the month,
+  twelve months, the numbers and the earlier prints. The menu edits, hides, archives or deletes.
+- **New habit**: habits for the person's goals first, then six groups and an own one. **Editor**: 40 pictures, eight inks, Build or Quit, the
+  goal or the most a day, a unit, weekdays, part of the day, a reminder, a memo prompt. The sheet on top shows every choice.
+- **Wall**: every finished print, newest first, each with its day.
+- **Progress**: one habit or all, as week, month or year, where the size of a dot says how much was done; the last eight weeks; and a
+  habit's week against its last and its best one.
+- **You**: name, plan, the goals from the first run, a strip of moods, and Settings. **Moods**: six faces with reasons and a note, a list
+  of all of them, and a line over the week or month.
+- **Reminders** per habit, on its days, at its time, never for a day that is already done. The app explains them before iOS asks.
+- **Settings**: reminders, theme, subscription, restore, rate, contact, terms, privacy, version, delete all data, and in debug builds
+  sample data and a full reset. The habit manager reorders, archives and restores.
+- Dynamic Type up to the largest size, VoiceOver, Reduce Motion.
 
 ### Free and Pro
 
-The paywall is soft: closing it opens the app. Free keeps up to 3 active habits
-(`PaywallConfig.freeHabitLimit`) and the weekly report. Pro unlocks unlimited habits, quit habits,
-Monthly and Yearly reports, Group and the mood chart and donut. Any Pro tap sets
-`AppModel.paywallRequest`, and `RootView` shows the paywall as a sheet. Inside a sheet or cover, such as the
-habit editor, use `.localPaywall(isPresented:)`, since RootView's sheet cannot show over it.
+The paywall is soft: the X opens the app. Free holds three habits (`PaywallConfig.freeHabitLimit`), all prints, one habit's month and
+twelve months, and the week on Progress. Pro adds more habits, habits to stop, the month and year of all habits, the week against the best week, and the line of the moods.
+Each lock opens the price page with its own title (`ProFeature`), so a person always sees what they asked for.
 
-## Screens and onboarding
+The template has two mock plans (`Sources/Config/PaywallConfig.swift`): $29.99 a year with 7 free days, and $2.99 a week. Set the real
+prices in App Store Connect.
 
-Onboarding (`Sources/Config/OnboardingConfig.swift`), fifteen steps on a pink wash, back chevron on
-every step, a five-part bar and Skip during the quiz, one pinned pill button:
+## Screens
 
-1. Welcome: illustration, laurels, confetti dots, "Start Now".
-2–5. Features, each with a live mockup that changes every 2.2 s: record progress, review weekly to
-   yearly, keep pace with a rival, enjoy the journey.
-6–10. Quiz (answers saved in `AppModel.answers` by question id): `struggles` (multi),
-   `procrastinate`, `act`, `why` (multi), `drive` (multi).
-11. The habit curve, drawn once over 7, 21, 66 and 67+ days.
-12–14. Three yes-steps with a character each.
-15. "I promise I will": five lines that check in turn, then the paywall.
+First run → price page → app, in `RootView` by `AppModel.stage`. Tabs: Today · Wall · Progress · You. Habit pages, prints, moods and settings are
+pushed; New habit covers the screen; a new mood, the editor of a habit and the price page come as sheets.
 
-Paywall (`Features/Paywall/CustomPaywall.swift`): close X, hero art, three neutral proof lines, two
-plan cards (Yearly with Popular tag, trial, struck-through year of weekly and per-week price; Weekly),
-Premium Features with a check per line, Restore / Terms / Privacy, and a pinned "Start Free Trial"
-with "No payment now. Cancel anytime." No countdowns, no invented ratings.
+The first run (`Sources/Config/OnboardingStep.swift`), ten pages:
+
+1. Welcome: Dot prints a heart. 2. Try it: print three days yourself.
+3. What do you want more of? It picks the habits of the next page, and the first group in New habit.
+4. Which habit goes first? 5. On which days? 6. When does it fit best?
+7. What usually stops you? "I start too big" halves the first goal; the others say what the app does about it.
+8. Pick your ink. 9. The finished print and the day it can be done. 10. The reminder, before iOS asks.
+
+The sheet of the first run hangs on the price page between two other prints, and is the first tile when the app opens.
 
 ## Design
 
-- **Palette** (`Theme/Theme.swift`): warm cream `#FFF8F5`, ink `#2B2024`, rose-coral accent
-  `#D9475A` (`#FF8A92` in dark, with ink text on it), pink wash `#FFE4E4`. Dark is plum `#16121A`
-  with surfaces `#221C26`. Habits take one of eight pastels (`Theme/HabitColor.swift`): a tint before
-  they are met, a deeper fill once met, a solid for rings, calendars and grids.
-- **Type**: Bricolage Grotesque for titles and numbers, SF Rounded for everything else, scaled with
-  Dynamic Type.
-- **Surfaces**: rounded 20 pt cards, a faint warm shadow, full-width pastel habit rows, capsule
-  buttons. The wash gradient sits behind onboarding, the paywall, the Me header and habit pages.
-- **Art**: the round "dot" character (nine poses), six mood faces, 40 pastel habit icons, a flame,
-  a sparkle and five illustrations, all generated for this template (`Assets.xcassets`: `HabitIcons`,
-  `Moods`, `Mascot`).
-- **Motion** (`Theme/Motion.swift`): one smooth family, no bounce; the onboarding curve and feature
-  mockups are the only sequenced moments. Reduce Motion turns movement into fades or nothing.
+- **World**: a small print shop. Warm newsprint, sheets of lighter paper with almost square corners, one dark outline ink and eight bright
+  inks. In the dark the paper turns deep blue and the outline turns to paper.
+- **One rule**: the size of a dot says how much. It holds for the week, the month, the year and the button on a tile.
+- **Type**: Bricolage Grotesque for titles, names and numbers, SF for the rest; both scale with Dynamic Type.
+- **Prints** are made in code: an icon is read as two inks and drawn as dots in a SwiftUI canvas. Each new sheet takes another
+  second ink and another layout (`PrintLayout`), so no two prints of a habit look the same.
+- **Motion**: ink, paper and Dot. Words come on behind a roller's edge, sheets move from place to place, Dot rolls along the tab bar.
+  Each has a quiet form with Reduce Motion.
 
 ## Set up in five minutes
 
-1. **Open it.** Double-click `DailyDots.xcodeproj` (Xcode 26 or later), pick an iPhone simulator,
-   press Run. No RevenueCat key is needed: the paywall uses a built-in mock purchase. In Settings ›
-   Development there is "Load sample data" and "Reset app".
-2. **Make it yours.** Fill in `Config/App.xcconfig` (name, bundle id, team, support email, Terms and
+1. **Open it.** Double-click `DailyDots.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press Run. Xcode fetches RevenueCat
+   the first time. No key is needed: the paywall uses a built-in mock purchase. In Settings › Development (debug builds) there is "Load
+   sample data" and "Reset app".
+2. **Make it yours.** Fill in `Config/App.xcconfig`, the only setup file (name, bundle id, version, team, support email, Terms and
    Privacy links, accent colours), or run:
    ```bash
-   scripts/rebrand.sh --name "Tiny Wins" --bundle com.you.tinywins --accent "#0EA5E9" --accent-dark "#7DD3FC" --email you@tinywins.app
+   scripts/rebrand.sh --name "Tiny Wins" --bundle com.you.tinywins --accent "#C2410C" --accent-dark "#FDBA74" --email you@tinywins.app
    ```
-   Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` with your icon.
-3. **Connect RevenueCat.** Create a weekly and a yearly subscription in App Store Connect (the yearly
-   one with a 7-day trial), a `pro` entitlement and a default offering with `$rc_weekly` and
-   `$rc_annual`. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` and paste your
-   public iOS key. Set `PaywallConfig.style` to `.revenueCat` for the dashboard paywall.
-4. **Change the words.** Onboarding, presets, moods, quotes and paywall copy are in `Sources/Config/`.
-5. **Hand the rest to your AI tool.** "Read README.md and AGENTS.md. Rewrite the copy in
-   Sources/Config for <who the app is for>, keeping the question ids and plan ids. Finish with
-   scripts/check.sh passing with zero warnings."
+   Text on the accent is white in light and near-black in dark, so keep 4.5:1. Replace `icon.png` and `icon-dark.png` in
+   `Sources/Resources/Assets.xcassets/AppIcon.appiconset` (1024×1024, no text).
+3. **Connect your accounts.** Follow [SETUP.md](SETUP.md): it uses Superwall for the paywall.
+   Only if you prefer RevenueCat: create a weekly and a yearly subscription in App Store Connect (the yearly one with a 7-day trial), a
+   `pro` entitlement and a default offering with `$rc_weekly` and `$rc_annual`. Copy `Config/Secrets.example.xcconfig` to
+   `Config/Secrets.xcconfig` and paste your public iOS key. `PaywallConfig.style = .revenueCat` shows the dashboard paywall.
+4. **Change the words.** The first run, goals, habits, moods and paywall copy are in `Sources/Config/`.
+5. **Hand the rest to your AI tool.** Use the prompt below.
+
+### Prompt for your AI coding tool
+
+> Rebrand this habit tracker as `<App Name>`. Read README.md, AGENTS.md and, if present, ../DESIGN-SWIFT.md first.
+> 1. Fill in `Config/App.xcconfig` or run `scripts/rebrand.sh`. Text on the accent must stay 4.5:1.
+> 2. Rewrite the copy in `Sources/Config` for <who the app is for>. Keep the raw values of `OnboardingStep`, `Goal` and `Obstacle`, the plan ids and the package ids.
+> 3. Change the habits in `HabitPresets.swift`. Each needs an icon of `HabitIcons`; a new icon is a flat picture with a clear outline, because it is turned into dots.
+> 4. Replace Dot only with a character that can roll: it is drawn in `Sources/Features/Dot`.
+> 5. Finish with `scripts/check.sh` passing with zero warnings. No TODOs, placeholder text or unused code.
+
+## Connect your own accounts
+
+[SETUP.md](SETUP.md) takes you and your AI coding tool from the practice paywall to your own app, step by step: App Store Connect products,
+the same paywall made real in Superwall, your own Supabase database, and Mixpanel events for the onboarding and the main actions.
+
+- [`setup/superwall-prompt.md`](setup/superwall-prompt.md) builds this app's paywall in the Superwall editor
+- [`setup/supabase.sql`](setup/supabase.sql) makes this app's tables
+- [`setup/paywall/`](setup/paywall) has pictures of the paywall to compare with
 
 ## Ship it
 
-1. Join the Apple Developer Program and set your team in Signing & Capabilities.
+1. Join the Apple Developer Program, then set `APP_TEAM_ID` and `APP_BUNDLE_ID` in `Config/App.xcconfig`.
 2. Create the app and the two subscriptions in App Store Connect with the same bundle id.
 3. Product › Archive, then Distribute App.
-4. Fill in the listing (include the Terms URL from `Config/App.xcconfig`), test the paywall with a
-   Sandbox tester and submit.
+4. Fill in the listing (screenshots: load the sample data in a debug build; the Terms link, same as `TERMS_URL`), test the paywall with
+   a Sandbox tester and submit. The app asks only for notifications.
 
 ## Folder map
 
 ```
-project.yml                XcodeGen spec
+project.yml, DailyDots.xcodeproj  XcodeGen spec and the generated project
+SETUP.md, setup/           the guide for your accounts, the tables, the Superwall prompt, pictures of the paywall
 Config/                    App.xcconfig (the one setup file), Secrets.example.xcconfig
 Sources/
   DailyDotsApp.swift       entry, model container (Habit, Completion, MoodEntry)
-  RootView.swift           onboarding → paywall → app, paywall sheet for Pro taps
-  Shell/                   MainView, TabBar, AppTab, MoodButton
-  Config/                  AppConfig, OnboardingConfig and its step types, PaywallConfig, HabitPresets,
-                           MoodConfig, Quotes
+  RootView.swift           first run → price page → app, and the price page for locked things
+  Shell/                   MainView, TabBar with Dot, the routes
+  Config/                  first run, goals, habits, moods, paywall, plans and Pro features
   State/                   AppModel, Appearance
   Purchases/               PurchaseService, mock, RevenueCat, PurchaseStore
-  Theme/                   Theme, HabitColor, Motion, PrimaryButton, card style, press style, Notice
-  Shared/                  Chip, FlowLayout, ProgressBar, ScreenHeader, CircleIconButton, HabitIconTile
+  Theme/                   Theme, HabitColor (the inks), Motion, buttons, cards, the roller's edge
+  Shared/                  chips, headers, the dots of a month and a year
   Data/                    Habit, Completion, MoodEntry (SwiftData), HabitActions, SampleData
   Features/
-    Habits/                DayMath, StreakMath and value types (Foundation only)
-    Home/  HabitPage/  NewHabit/  Editor/  Stats/  Group/  Report/  Me/  Mood/  Settings/
-    Onboarding/  Paywall/  Reminders/
+    Print/                 the print: dots, layouts, the press, sharing, and how a sheet moves between pages
+    Dot/                   the mascot, drawn in code
+    Habits/                days, weekdays, streaks and rates (Foundation only)
+    Today/  HabitPage/  Editor/  NewHabit/  Wall/  Progress/  You/  Mood/
+    Onboarding/  Paywall/  Reminders/  Settings/
   Resources/               Assets, Fonts, Info.plist
 scripts/check.sh           type-check every Swift file for iOS
 scripts/rebrand.sh         fills in Config/App.xcconfig
 ```
 
-Data: `Habit` (name, icon, colour, Build or Quit, goal, unit, days, time of day, reminder, flags for
-memo, hidden, archived and Group, order), `Completion` (day key, value, skipped, memo) and
-`MoodEntry` (date, mood, feelings, impacts, note). Streaks, tallies and best weeks are computed in
-`Features/Habits/StreakMath.swift`; a skipped day neither counts nor breaks a streak.
+Data: `Habit` (name, icon, ink, Build or Quit, goal, unit, weekdays and the weekdays before each change, part of the day, reminder, flags,
+order), `Completion` (day, value, skipped, goal of that day, memo) and `MoodEntry` (date, mood, feelings, impacts, note). Prints are never
+stored: `InkMath` counts them from the days. Part of a goal prints part of a day.
 
-## Checks
+## Checks and notes
 
 ```bash
 scripts/check.sh
 ```
 
-`scripts/check.sh` passes with zero warnings; it skips the RevenueCat files, which Xcode compiles once
-the package resolves.
+It passes with zero warnings and skips the RevenueCat files, which Xcode compiles once the package resolves.

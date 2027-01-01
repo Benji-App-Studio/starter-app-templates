@@ -1,62 +1,94 @@
 import SwiftData
 import SwiftUI
-import UIKit
 
-/// The app after onboarding: one tab at a time and the icon-only tab bar, which steps aside while a
-/// habit page is open. Tapping Home while it is selected adds a habit, as its pink + shows.
+/// The app after the first run. The four tabs lie next to each other like one long strip of paper;
+/// Dot rolls along the bar and the strip moves with it. Each tab keeps its place and its pages.
 struct MainView: View {
     @Environment(AppModel.self) private var model
-    @Query(filter: #Predicate<Habit> { !$0.isArchived }) private var active: [Habit]
-    @State private var tab: AppTab = .home
-    @State private var addingHabit = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// The tab bar and smiley step aside while typing, as a system tab bar does.
+    @Query(filter: #Predicate<Habit> { !$0.isArchived }) private var active: [Habit]
+    @State private var tab: AppTab = .today
+    @State private var visited: Set<AppTab> = [.today]
+    @State private var paths = TabPaths()
+    @State private var addingHabit = false
+    /// The bar steps aside while someone types, as a system tab bar does.
     @State private var keyboardUp = false
 
+    private var barHidden: Bool { keyboardUp || !paths[tab].isEmpty }
+
     var body: some View {
-        VStack(spacing: 0) {
-            ZStack {
-                switch tab {
-                case .home: HomeView(addHabit: addHabit)
-                case .stats: StatsView()
-                case .group: GroupView()
-                case .report: ReportView()
-                case .me: MeView()
+        ZStack(alignment: .bottom) {
+            ForEach(AppTab.allCases) { item in
+                if visited.contains(item) {
+                    page(item)
+                        .modifier(Strip(away: item.rawValue - tab.rawValue))
+                        .allowsHitTesting(item == tab)
+                        .accessibilityHidden(item != tab || model.finished != nil)
                 }
             }
-            .frame(maxHeight: .infinity)
-            if !keyboardUp && !(tab == .home && model.pageOpen) {
+            if !barHidden {
+                // Rows go under this edge before they reach the bar.
+                LinearGradient(colors: [Theme.background.opacity(0), Theme.background], startPoint: .top, endPoint: .center)
+                    .frame(height: 130)
+                    .ignoresSafeArea(edges: .bottom)
+                    .allowsHitTesting(false)
                 TabBar(selection: tab, select: select)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .accessibilityHidden(model.finished != nil)
+                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .offset(y: 40)))
+            }
+            if let finished = model.finished {
+                FinishedView(print: finished)
+                    .id(finished.id)
             }
         }
-        .animation(Motion.unlessReduced(Motion.step, reduceMotion), value: model.pageOpen)
-        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
-            keyboardUp = true
-        }
-        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
-            keyboardUp = false
-        }
-        .fullScreenCover(isPresented: $addingHabit) {
-            NewHabitView()
+        .ignoresSafeArea(.keyboard, edges: .bottom)
+        .animation(Motion.unlessReduced(Motion.step, reduceMotion), value: barHidden)
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardUp = true }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardUp = false }
+        .onChange(of: model.dataGeneration) { paths = TabPaths() }
+        .fullScreenCover(isPresented: $addingHabit) { NewHabitView() }
+        .sheet(isPresented: Binding(isPresented: model.memoAsk != nil && model.finished == nil) { model.memoAsk = nil }) {
+            if let ask = model.memoAsk { MemoSheet(ask: ask) }
         }
         .sensoryFeedback(.selection, trigger: tab)
     }
 
-    private func select(_ next: AppTab) {
-        if next == .home, tab == .home {
-            addHabit()
-        } else {
-            tab = next
+    @ViewBuilder
+    private func page(_ item: AppTab) -> some View {
+        switch item {
+        case .today: TodayView(path: $paths[item], addHabit: addHabit)
+        case .wall: WallView(path: $paths[item], openToday: { select(.today) })
+        case .progress: ProgressPage(path: $paths[item])
+        case .you: YouView(path: $paths[item])
         }
     }
 
+    private func select(_ next: AppTab) {
+        visited.insert(next)
+        withAnimation(Motion.unlessReduced(Motion.roll, reduceMotion)) { tab = next }
+    }
+
     private func addHabit() {
-        model.tipDone = true
         if model.canAddHabit(activeCount: active.count) {
             addingHabit = true
         } else {
-            model.paywallRequest = true
+            model.paywallRequest = .moreHabits
+        }
+    }
+}
+
+/// Puts a tab as many screens to the side as it is away from the open one.
+private struct Strip: ViewModifier {
+    let away: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        if reduceMotion {
+            content.opacity(away == 0 ? 1 : 0)
+        } else {
+            content.visualEffect { [away] view, proxy in
+                view.offset(x: CGFloat(away) * proxy.size.width)
+            }
         }
     }
 }

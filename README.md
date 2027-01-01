@@ -13,7 +13,7 @@ and motion, so the thirty do not read as one template recoloured. `DESIGN-SWIFT.
 | App | Niche | What makes it feel good |
 |---|---|---|
 | [Tallyo](expense-tracker) | Budget and expense tracker | A serif "left today" number over a month runway; a ledger-page onboarding; a built-in keypad |
-| [Daily Dots](habit-tracker) | Habit tracker | Press and hold a habit tile to fill its ring; a year grid per habit |
+| [Daily Dots](habit-tracker) | Habit tracker | Every habit is a print made of ink dots: a done day rolls one day of ink on the paper, twenty days make a print for your wall, and a missed day takes nothing away; Dot, a drop of ink, does the printing |
 | [BiteCount](calorie-counter) | Calorie counter | A nutrition-label look; a calories-left ring with macro rings that move on every log |
 | [Lean Hours](fasting-timer) | Intermittent fasting timer | Night-sky, dark-first; hold to start a fast; the ring turns gold at the goal |
 | [Sipwell](water-reminder) | Water reminder | A glass with a living water surface that rises as you pour; cups one tap from any tab |

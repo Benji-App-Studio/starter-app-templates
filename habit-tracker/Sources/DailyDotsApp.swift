@@ -12,7 +12,7 @@ struct DailyDotsApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            RootView(stage: model.stage)
                 .environment(model)
                 .environment(store)
                 .task { await store.start(model: model) }

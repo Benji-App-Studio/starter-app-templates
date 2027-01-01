@@ -1,35 +1,28 @@
 import SwiftUI
 
-/// What a reminder looks like, drawn as a card: the smiley, the habit's name, the
-/// line every reminder carries and the time it arrives. It shows exactly what the app will send.
+/// What a reminder looks like: the name of the habit, the line every reminder has, and its time.
 struct ReminderPreview: View {
     let habitName: String
     let time: String
 
     var body: some View {
         HStack(alignment: .top, spacing: Theme.Spacing.sm) {
-            Image("dot-smile")
-                .resizable()
-                .scaledToFit()
-                .frame(width: Theme.Size.habitIcon, height: Theme.Size.habitIcon)
-                .padding(Theme.Spacing.xxs)
-                .background(Theme.sunken, in: .rect(cornerRadius: Theme.Radius.small))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+            DotView(size: 44)
+            VStack(alignment: .leading, spacing: 2) {
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
-                        title
+                        title.lineLimit(1)
                         Spacer(minLength: 0)
-                        timeLabel
+                        clock
                     }
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
+                    VStack(alignment: .leading, spacing: 2) {
                         title
-                        timeLabel
+                        clock
                     }
                 }
                 Text(ReminderScheduler.body)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -41,15 +34,14 @@ struct ReminderPreview: View {
 
     private var title: some View {
         Text(habitName)
-            .font(Theme.Typeface.label)
+            .font(Theme.Typeface.bodyStrong)
             .foregroundStyle(Theme.ink)
-            .lineLimit(2)
     }
 
-    private var timeLabel: some View {
+    private var clock: some View {
         Text(time)
             .font(Theme.Typeface.caption)
-            .foregroundStyle(Theme.muted)
+            .foregroundStyle(Theme.secondary)
             .monospacedDigit()
             .lineLimit(1)
     }

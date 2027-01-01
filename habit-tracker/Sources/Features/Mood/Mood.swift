@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// How the day felt, picked from the floating smiley. Six faces, best first.
+/// How the day felt. Six faces, best first.
 nonisolated enum Mood: Int, CaseIterable, Identifiable, Sendable {
     case great, good, calm, tired, sad, angry
 
@@ -20,7 +20,7 @@ nonisolated enum Mood: Int, CaseIterable, Identifiable, Sendable {
     /// The face in `Moods` in the asset catalog.
     var asset: String { "mood-\(String(describing: self))" }
 
-    /// 0 (low) … 1 (high), for the mood chart and the meter.
+    /// 0 (low) … 1 (high), for the line on the mood page.
     var score: Double {
         switch self {
         case .great: 1
@@ -32,7 +32,7 @@ nonisolated enum Mood: Int, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// How much this mood weighs on the stress meter, 0 … 1.
+    /// How heavy this mood makes the week, 0 … 1.
     var strain: Double {
         switch self {
         case .great: 0.05
@@ -44,14 +44,14 @@ nonisolated enum Mood: Int, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    @MainActor var color: Color {
+    var ink: HabitColor {
         switch self {
-        case .great: HabitColor.butter.solid
-        case .good: HabitColor.mint.solid
-        case .calm: HabitColor.sky.solid
-        case .tired: HabitColor.lavender.solid
-        case .sad: HabitColor.teal.solid
-        case .angry: HabitColor.coral.solid
+        case .great: .butter
+        case .good: .mint
+        case .calm: .sky
+        case .tired: .lavender
+        case .sad: .teal
+        case .angry: .coral
         }
     }
 }

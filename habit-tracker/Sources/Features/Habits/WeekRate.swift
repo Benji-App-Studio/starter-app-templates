@@ -1,10 +1,10 @@
 import Foundation
 
 nonisolated struct WeekRate: Identifiable, Sendable {
-    /// The Monday that starts the week.
-    let start: Date
-    /// Done ÷ scheduled for the week, or nil when nothing was scheduled.
+    /// The day that starts the week.
+    let start: Day
+    /// Done ÷ due for the week, or nil when nothing was due.
     let rate: Double?
 
-    var id: Date { start }
+    var id: Day { start }
 }

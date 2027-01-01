@@ -5,6 +5,9 @@ nonisolated struct ClockTime: Codable, Hashable, Sendable {
     var hour: Int
     var minute: Int
 
+    /// What a reminder starts with before someone picks a time.
+    static let usual = ClockTime(hour: 9, minute: 0)
+
     init(hour: Int, minute: Int) {
         self.hour = hour
         self.minute = minute

@@ -37,7 +37,7 @@ struct ReminderPromptSheet: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .id(mode)
-                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
+                .transition(Motion.words(reduceMotion: reduceMotion))
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.section)
@@ -48,12 +48,7 @@ struct ReminderPromptSheet: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: Theme.Spacing.xs) {
                 PrimaryButton(title: primaryTitle, isLoading: isAsking, action: primary)
-                Button("Not now") { dismiss() }
-                    .font(Theme.Typeface.button)
-                    .foregroundStyle(Theme.secondary)
-                    .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
-                    .contentShape(.rect)
-                    .buttonStyle(PressStyle())
+                QuietButton(title: "Not now") { dismiss() }
                     .disabled(isAsking)
             }
             .padding(.horizontal, Theme.Spacing.gutter)
@@ -63,7 +58,7 @@ struct ReminderPromptSheet: View {
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
         .presentationBackground(Theme.background)
-        .animation(Motion.step, value: mode)
+        .animation(Motion.unlessReduced(Motion.step, reduceMotion), value: mode)
         .onChange(of: scenePhase) { _, phase in
             if phase == .active, mode == .denied {
                 Task { await recheck() }
@@ -73,7 +68,7 @@ struct ReminderPromptSheet: View {
 
     private var title: String {
         switch mode {
-        case .ask: "A nudge at the right time"
+        case .ask: "Shall Dot remind you?"
         case .denied: "Notifications are off"
         }
     }
@@ -81,7 +76,7 @@ struct ReminderPromptSheet: View {
     private var message: String {
         switch mode {
         case .ask:
-            "One reminder per habit, on the days it is due, at its own time. Nothing else is sent. You can turn them off in Settings any time."
+            "Each habit asks at its own time, only on the days it is due, and not when it is already done. Nothing else is sent."
         case .denied:
             "\(AppConfig.name) is not allowed to send notifications, so reminders cannot reach you. In iOS Settings, open Notifications and turn on Allow Notifications, then come back."
         }
@@ -99,7 +94,7 @@ struct ReminderPromptSheet: View {
         if let habit = habits.first(where: { $0.reminder != nil }), let reminder = habit.reminder {
             return (habit.name, reminder.formatted)
         }
-        return (habits.first?.name ?? "Drink water", ClockTime(hour: 9, minute: 0).formatted)
+        return (habits.first?.name ?? "Drink water", ClockTime.usual.formatted)
     }
 
     private func primary() {
@@ -119,7 +114,7 @@ struct ReminderPromptSheet: View {
         isAsking = true
         defer { isAsking = false }
         if await ReminderScheduler.requestPermission() {
-            await ReminderSetup.enable(model: model, context: context)
+            ReminderSetup.enable(model: model, context: context)
             dismiss()
         } else {
             mode = .denied
@@ -129,7 +124,7 @@ struct ReminderPromptSheet: View {
     /// Back from iOS Settings: if notifications are allowed now, finish the job.
     private func recheck() async {
         guard await ReminderScheduler.access() == .allowed else { return }
-        await ReminderSetup.enable(model: model, context: context)
+        ReminderSetup.enable(model: model, context: context)
         dismiss()
     }
 }

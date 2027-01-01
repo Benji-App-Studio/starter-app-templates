@@ -119,15 +119,16 @@ Each row describes one template as it ships.
 - **Tempo**: `.smooth` 0.3–0.45 s, no bounce; numbers count with `numericText`; Reduce Motion = plain fades.
 
 ### Daily Dots — habit tracker (`habit-tracker`, target `DailyDots`)
-- **World**: a soft pastel planner with a round "dot" companion; every habit is a coloured card you fill in. **Character**: gentle, cheerful, encouraging.
-- **Type**: Bricolage Grotesque (titles and numbers, semibold/bold); SF Rounded for body, labels and captions.
-- **Palette**: cream `#FFF8F5`, ink `#2B2024`, secondary `#76666C`, rose-coral accent `#D9475A`, pink wash `#FFE4E4`, streak orange `#E8873A`. Dark: plum `#16121A` / `#221C26`, accent `#FF8A92` with ink text on it. Eight habit pastels (coral, butter, mint, sky, lavender, peach, rose, teal), each a tint (not met), a fill (met) and a solid (rings, calendars, grids).
-- **Surfaces**: full-width pastel habit rows with 20 pt corners; white rounded cards with a faint warm shadow for stats and Me; capsule buttons; a pink wash gradient behind onboarding, the paywall, the Me header and habit pages (tinted by the habit's colour).
-- **Navigation**: custom five-icon tab bar without labels — Home, Stats, Group, Report, Me; the selected Home icon becomes a pink + that adds a habit. A floating smiley above the bar (bottom right) logs a mood. Habit pages are pushed; New Habit is a full-screen cover; mood logging and the Pro paywall are sheets.
-- **Signature**: the habit page's big ring with the habit icon, today's value and −/+ steppers; the Home week strip of dashed day circles (pink ring when every habit was met, sparkle on today); Group races each habit against its own last and best week.
-- **Onboarding**: fifteen steps — welcome with laurels, four feature steps with live mockups, a five-question quiz with a five-part bar and Skip, the habit curve drawn once, three yes-steps with the dot character, and a five-line promise that checks in turn.
-- **Paywall**: soft (close X) — hero art, three neutral proof lines, two plan cards side by side (Yearly with Popular, trial and per-week price), a Premium Features card, pinned "Start Free Trial".
-- **Tempo**: soft, smooth 0.2–0.45 s, no bounce; the curve draws over 1.2 s and feature mockups change every 2.2 s.
+- **World**: a small print shop; every habit is a two-ink print made of dots, one day of ink at a time. **Character**: warm, graphic, patient.
+- **Idea**: twenty done days make one finished print for the wall. A missed day takes nothing away. The size of a dot says how much, in every chart.
+- **Type**: Bricolage Grotesque (titles, names, numbers, semibold/bold); SF for the rest.
+- **Palette**: newsprint `#F1EADB`, paper `#FCF9F0`, outline ink `#20223F`, accent red `#D63C2C`; eight print inks (red, yellow, green, blue, violet, orange, pink, teal) that stay the same in the dark. Dark: `#13121D` / `#211F31`, the outline turns to paper `#FAF0DE`, accent `#FF7D68` with near-black text.
+- **Surfaces**: sheets with almost square corners (8 pt) for prints; rounded cards (18 pt) with a 20 pt gutter for rows; capsule main button.
+- **Navigation**: a floating bar with names — Today, Wall, Progress, You — on which Dot rolls to the chosen tab. Habit pages grow out of their tile.
+- **Signature**: Dot, a round drop of ink, rolls over a tile and the day's dots stay behind; the finished print flies to the Wall and a new sheet with other inks comes in. Prints and Dot are drawn in code, from 40 icons.
+- **Onboarding**: ten pages with one sheet on the press; three trial days to print yourself; every answer changes the sheet or the first habit.
+- **Paywall**: soft (X) — the person's own print between two others, the name of the thing that was tapped, two plans, five lines, and price, trial and renewal above the button.
+- **Tempo**: a roll takes 0.85 s, pages 0.38 s, words come on behind a roller's edge; sheets move from page to page. Reduce Motion: no roll, short cross-fades.
 
 ### BiteCount — calorie counter (`calorie-counter`, target `BiteCount`)
 - **World**: a friendly food coach. **Character**: warm, encouraging, clear.

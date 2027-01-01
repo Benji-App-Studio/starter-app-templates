@@ -15,6 +15,12 @@ struct HabitDraft {
     var showsMemo = false
     var inGroup = false
 
+    /// The sheet this habit will start with. `id` decides its second ink, so a habit that is being
+    /// edited keeps the one it has.
+    func sheet(id: UUID, number: Int = 0) -> PrintSheet {
+        PrintSheet(icon: icon, ink: color, number: number, habitID: id)
+    }
+
     init() {}
 
     init(preset: HabitPreset) {
@@ -46,24 +52,26 @@ struct HabitDraft {
         !name.trimmingCharacters(in: .whitespaces).isEmpty && !days.isEmpty
     }
 
-    func apply(to habit: Habit) {
+    func apply(to habit: Habit, today: Day) {
         habit.name = name.trimmingCharacters(in: .whitespaces)
         habit.icon = icon
         habit.color = color
-        habit.note = note
+        habit.note = note.trimmingCharacters(in: .whitespacesAndNewlines)
         habit.kind = kind
         habit.goal = kind == .build ? max(1, goal) : max(0, goal)
         habit.unit = unit.trimmingCharacters(in: .whitespaces)
-        habit.daySet = days
+        habit.setDays(days, today: today)
         habit.time = time
         habit.reminder = reminder
         habit.showsMemo = showsMemo
         habit.inGroup = inGroup
     }
 
-    func makeHabit() -> Habit {
-        let habit = Habit(name: name, icon: icon, color: color)
-        apply(to: habit)
+    /// `id` is the one the editor drew the sheet with, so the habit gets the inks that were shown.
+    func makeHabit(id: UUID) -> Habit {
+        let habit = Habit(name: name, icon: icon, color: color, days: days)
+        habit.id = id
+        apply(to: habit, today: .today)
         return habit
     }
 }

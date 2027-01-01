@@ -1,8 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Creating or editing a habit: icon and name, color, Build or Quit, the goal, the days, the time of
-/// day, a reminder, the memo prompt and the Group race. Quit habits are Pro.
+/// Making or changing a habit. The sheet at the top shows what every choice does to the print.
 struct HabitEditorView: View {
     private let habit: Habit?
     private let onSave: () -> Void
@@ -10,270 +9,256 @@ struct HabitEditorView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    @State private var draft: HabitDraft
-    @State private var pickingIcon = false
-    @State private var reminderPrompt: ReminderPromptMode?
-    @State private var kind: HabitKind
-    @State private var remindOn: Bool
-    @State private var reminderTime: Date
-    @State private var showsPaywall = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var draft: HabitDraft
+    /// Decides the second ink of a habit that does not exist yet.
+    @State private var sheetID = UUID()
+    @State private var isPickingIcon = false
+    @State private var reminderPrompt: ReminderPromptMode?
+    @State private var locked: ProFeature?
+    @State private var reminderTime: Date
+    @FocusState private var focus: Field?
+
+    private enum Field { case name, note, goal, unit }
 
     init(preset: HabitPreset?, onSave: @escaping () -> Void) {
         habit = nil
         self.onSave = onSave
-        let draft = preset.map(HabitDraft.init(preset:)) ?? HabitDraft()
-        _draft = State(initialValue: draft)
-        _kind = State(initialValue: draft.kind)
-        _remindOn = State(initialValue: false)
-        _reminderTime = State(initialValue: ClockTime(hour: 9, minute: 0).date())
+        _draft = State(initialValue: preset.map(HabitDraft.init(preset:)) ?? HabitDraft())
+        _reminderTime = State(initialValue: (preset?.time ?? .anytime).clock.date())
     }
 
     init(habit: Habit) {
         self.habit = habit
         onSave = {}
-        let draft = HabitDraft(habit: habit)
-        _draft = State(initialValue: draft)
-        _kind = State(initialValue: draft.kind)
-        _remindOn = State(initialValue: draft.reminder != nil)
-        _reminderTime = State(initialValue: (draft.reminder ?? ClockTime(hour: 9, minute: 0)).date())
+        _draft = State(initialValue: HabitDraft(habit: habit))
+        _sheetID = State(initialValue: habit.id)
+        _reminderTime = State(initialValue: (habit.reminder ?? habit.time.clock).date())
     }
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.md) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                 identity
-                colors
+                EditorInks(selection: $draft.color)
                 goal
-                schedule
+                EditorDays(draft: $draft, isNew: habit == nil)
                 extras
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.vertical, Theme.Spacing.md)
+            .padding(.top, Theme.Spacing.xs)
+            .padding(.bottom, Theme.Spacing.xl)
         }
+        .scrollIndicators(.hidden)
         .scrollDismissesKeyboard(.interactively)
-        // Toggles, steppers and the date picker take the habit's color, as the page it opens will.
-        .tint(draft.color.solid)
-        .background {
-            LinearGradient(colors: [draft.color.tint, Theme.background], startPoint: .top, endPoint: .center)
-                .ignoresSafeArea()
-        }
-        .animation(Motion.unlessReduced(Motion.quick, reduceMotion), value: draft.goal)
-        .animation(Motion.quick, value: draft.color)
+        .background(Theme.background)
         .sensoryFeedback(.selection, trigger: draft.color)
         .sensoryFeedback(.selection, trigger: draft.icon)
-        .sensoryFeedback(.selection, trigger: kind)
-        .sensoryFeedback(.selection, trigger: draft.time)
-        .sensoryFeedback(trigger: draft.goal) { old, new in new > old ? .increase : .decrease }
-        .navigationTitle(habit == nil ? "New Habit" : "Edit Habit")
+        .sensoryFeedback(.selection, trigger: draft.kind)
+        .navigationTitle(habit == nil ? "New habit" : "Edit habit")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if habit != nil {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { dismiss() }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+            }
+            if focus == .goal {
+                ToolbarItem(placement: .keyboard) {
+                    Button("Done") { focus = nil }.frame(maxWidth: .infinity, alignment: .trailing)
                 }
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            PrimaryButton(title: "Save", isEnabled: draft.isValid, color: draft.color.solid, action: save)
+            PrimaryButton(title: "Save", isEnabled: draft.isValid, action: save)
                 .padding(.horizontal, Theme.Spacing.gutter)
                 .padding(.vertical, Theme.Spacing.sm)
                 .background(Theme.background)
         }
-        .sheet(isPresented: $pickingIcon) {
-            IconPicker(selection: $draft.icon, color: draft.color)
+        .presentationBackground(Theme.background)
+        .sheet(isPresented: $isPickingIcon) { IconPicker(selection: $draft.icon, ink: draft.color) }
+        .sheet(item: $reminderPrompt) { ReminderPromptSheet(mode: $0) }
+        .localPaywall($locked)
+        .onChange(of: reminderTime) { _, time in
+            if draft.reminder != nil { draft.reminder = ClockTime(date: time) }
         }
-        .sheet(item: $reminderPrompt) { mode in
-            ReminderPromptSheet(mode: mode)
-        }
-        .localPaywall(isPresented: $showsPaywall)
+    }
+
+    /// The number of the sheet that is on the press, so editing does not show another picture.
+    private var sheetNumber: Int {
+        habit.map { InkMath.finished(InkMath.total($0.record(today: model.today), through: model.today)) } ?? 0
     }
 
     private var identity: some View {
-        HStack(spacing: Theme.Spacing.md) {
-            Button { pickingIcon = true } label: {
-                Image(draft.icon)
-                    .resizable()
-                    .scaledToFit()
-                    .padding(Theme.Spacing.sm)
-                    .frame(width: Theme.Size.habitIconLarge + Theme.Spacing.md, height: Theme.Size.habitIconLarge + Theme.Spacing.md)
-                    .background(draft.color.tint, in: .rect(cornerRadius: Theme.Radius.control))
+        VStack(spacing: Theme.Spacing.md) {
+            Button { isPickingIcon = true } label: {
+                PressView(sheet: draft.sheet(id: sheetID, number: sheetNumber), days: Double(PrintSheet.length))
+                    .padding(Theme.Size.margin)
+                    .sheetOfPaper()
+                    .frame(width: 168, height: 168)
+                    .overlay(alignment: .bottomTrailing) {
+                        Image(systemName: "pencil")
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundStyle(Theme.paper)
+                            .frame(width: 34, height: 34)
+                            .background(Theme.ink, in: .circle)
+                            .offset(x: 8, y: 8)
+                    }
             }
             .buttonStyle(PressStyle())
-            .accessibilityLabel("Change icon")
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                TextField("Habit name", text: $draft.name)
+            .accessibilityLabel("Change picture")
+            VStack(spacing: 0) {
+                TextField("Name", text: $draft.name)
                     .font(Theme.Typeface.heading)
+                    .focused($focus, equals: .name)
                     .submitLabel(.done)
-                Divider()
-                TextField("Description (optional)", text: $draft.note)
-                    .font(Theme.Typeface.callout)
+                    .frame(minHeight: 50)
+                Theme.hairline.frame(height: 1)
+                TextField("Why, or how (optional)", text: $draft.note, axis: .vertical)
+                    .font(Theme.Typeface.body)
+                    .lineLimit(1...4)
+                    .focused($focus, equals: .note)
+                    .padding(.vertical, Theme.Spacing.sm)
             }
+            .padding(.horizontal, Theme.Spacing.md)
+            .background(Theme.paper, in: .rect(cornerRadius: Theme.Radius.card))
         }
-        .card()
-    }
-
-    private var colors: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            Text("Color").font(Theme.Typeface.bodyStrong).foregroundStyle(Theme.ink)
-            HStack(spacing: 0) {
-                ForEach(HabitColor.allCases) { color in
-                    Button { draft.color = color } label: {
-                        Circle()
-                            .fill(color.fill)
-                            .frame(width: Theme.Size.swatch, height: Theme.Size.swatch)
-                            .overlay {
-                                if draft.color == color {
-                                    Circle().stroke(color.solid, lineWidth: Theme.Line.selection)
-                                        .padding(-Theme.Spacing.xxs)
-                                }
-                            }
-                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
-                            .contentShape(.rect)
-                    }
-                    .buttonStyle(PressStyle())
-                    .accessibilityLabel(color.name)
-                    .accessibilityAddTraits(draft.color == color ? .isSelected : [])
-                }
-            }
-        }
-        .card()
+        .frame(maxWidth: .infinity)
     }
 
     private var goal: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            Picker("Type", selection: $kind) {
-                ForEach(HabitKind.allCases) { Text($0.title).tag($0) }
-            }
-            .pickerStyle(.segmented)
-            .onChange(of: kind) { _, new in setKind(new) }
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Stepper(value: $draft.goal, in: (draft.kind == .build ? 1 : 0)...100_000) {
-                    HStack {
-                        Text(draft.kind.goalLabel).font(Theme.Typeface.bodyStrong).foregroundStyle(Theme.ink)
-                        Spacer()
-                        Text(draft.goal, format: .number).font(Theme.Typeface.bodyStrong).monospacedDigit()
-                            .foregroundStyle(draft.color.solid)
-                            .contentTransition(.numericText(value: Double(draft.goal)))
+        EditorSection(title: "How much", footer: goalHint) {
+            VStack(spacing: 0) {
+                HStack(spacing: Theme.Spacing.xs) {
+                    ForEach(HabitKind.allCases) { kind in
+                        Button { setKind(kind) } label: {
+                            HStack(spacing: 5) {
+                                Text(kind.title)
+                                if kind == .quit, !model.entitled { Image(systemName: "lock.fill").font(.system(size: 11, weight: .bold)) }
+                            }
+                            .font(Theme.Typeface.label)
+                            .foregroundStyle(draft.kind == kind ? Theme.paper : Theme.ink)
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
+                            .background(draft.kind == kind ? Theme.ink : Theme.sunken, in: .capsule)
+                            .contentShape(.capsule)
+                        }
+                        .buttonStyle(PressStyle())
+                        .accessibilityAddTraits(draft.kind == kind ? .isSelected : [])
                     }
                 }
-                Text(goalHint)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.streak)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .contentTransition(.numericText(value: Double(draft.goal)))
+                .padding(.vertical, Theme.Spacing.sm)
+                amount
+                Theme.hairline.frame(height: 1)
+                HStack {
+                    Text("Counted in")
+                    TextField("glasses, min, times", text: $draft.unit)
+                        .multilineTextAlignment(.trailing)
+                        .focused($focus, equals: .unit)
+                        .submitLabel(.done)
+                        .textInputAutocapitalization(.never)
+                }
+                .frame(minHeight: 54)
             }
-            HStack {
-                Text("Unit").font(Theme.Typeface.bodyStrong).foregroundStyle(Theme.ink)
-                TextField("times, glasses, min", text: $draft.unit)
-                    .multilineTextAlignment(.trailing)
-                    .font(Theme.Typeface.body)
-            }
-            .frame(minHeight: Theme.Size.tapTarget)
         }
-        .card()
     }
 
-    private var schedule: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            Text("Repeat").font(Theme.Typeface.bodyStrong).foregroundStyle(Theme.ink)
-            HStack(spacing: Theme.Spacing.xxs) {
-                ForEach(Weekdays.weekOrder, id: \.self) { day in
-                    let on = draft.days.contains(day)
-                    Button {
-                        if on { draft.days.remove(day) } else { draft.days.insert(day) }
-                    } label: {
-                        Text(Weekdays.letter(day))
-                            .font(Theme.Typeface.captionStrong)
-                            .foregroundStyle(on ? Theme.onAccent : draft.color.solid.opacity(0.7))
-                            .frame(width: Theme.Size.dayCircle + Theme.Spacing.xxs, height: Theme.Size.dayCircle + Theme.Spacing.xxs)
-                            .background(on ? draft.color.solid : draft.color.tint, in: .circle)
-                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
-                            .contentShape(.rect)
-                    }
-                    .buttonStyle(PressStyle())
-                    .accessibilityLabel(Weekdays.full(day))
-                    .accessibilityAddTraits(on ? .isSelected : [])
-                }
-            }
-            Text(draft.days.isEmpty ? "Pick at least one day" : Weekdays.describe(draft.days))
-                .font(Theme.Typeface.caption)
-                .foregroundStyle(draft.days.isEmpty ? Theme.danger : Theme.secondary)
-            Divider()
-            Text("Time of day").font(Theme.Typeface.bodyStrong).foregroundStyle(Theme.ink)
-            HStack(spacing: Theme.Spacing.xs) {
-                ForEach(TimeOfDay.allCases) { time in
-                    let on = draft.time == time
-                    Button { draft.time = time } label: {
-                        Text(time.title)
-                            .font(Theme.Typeface.captionStrong)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                            .foregroundStyle(on ? Theme.onAccent : draft.color.solid.opacity(0.7))
-                            .padding(.horizontal, Theme.Spacing.xs)
-                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget - Theme.Spacing.sm)
-                            .background(on ? draft.color.solid : draft.color.tint, in: .capsule)
-                            .frame(minHeight: Theme.Size.tapTarget)
-                            .contentShape(.rect)
-                    }
-                    .buttonStyle(PressStyle())
-                    .accessibilityAddTraits(on ? .isSelected : [])
-                }
-            }
-            .animation(Motion.quick, value: draft.time)
+    private var amount: some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            Text(draft.kind.goalLabel)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            stepper("minus", label: "Less", by: -1)
+            TextField("Goal", value: $draft.goal, format: .number.grouping(.never))
+                .font(Theme.Typeface.numeral)
+                .monospacedDigit()
+                .multilineTextAlignment(.center)
+                .keyboardType(.numberPad)
+                .focused($focus, equals: .goal)
+                .frame(minWidth: 52, maxWidth: 96)
+                .fixedSize(horizontal: true, vertical: false)
+                .onChange(of: draft.goal) { _, new in draft.goal = min(max(new, lowest), 100_000) }
+            stepper("plus", label: "More", by: 1)
         }
-        .card()
+        .frame(minHeight: 58)
+    }
+
+    private var lowest: Int { draft.kind == .build ? 1 : 0 }
+
+    private func stepper(_ symbol: String, label: String, by delta: Int) -> some View {
+        Button {
+            focus = nil
+            draft.goal = min(max(draft.goal + delta, lowest), 100_000)
+        } label: {
+            Image(systemName: symbol)
+                .font(.system(size: 16, weight: .bold))
+                .frame(width: Theme.Size.tapTarget, height: Theme.Size.tapTarget)
+                .background(Theme.sunken, in: .circle)
+        }
+        .buttonStyle(PressStyle(depth: 0.88))
+        .buttonRepeatBehavior(.enabled)
+        .disabled(delta < 0 && draft.goal <= lowest)
+        .accessibilityLabel(label)
     }
 
     private var extras: some View {
-        VStack(spacing: Theme.Spacing.sm) {
-            Toggle("Reminder", isOn: $remindOn)
-                .onChange(of: remindOn) { _, on in setReminder(on) }
-            if remindOn {
-                DatePicker("Time", selection: $reminderTime, displayedComponents: .hourAndMinute)
-                    .onChange(of: reminderTime) { _, time in draft.reminder = ClockTime(date: time) }
+        EditorSection(title: "More") {
+            VStack(spacing: 0) {
+                Toggle("Reminder", isOn: remindsBinding)
+                    .frame(minHeight: 54)
+                if draft.reminder != nil {
+                    DatePicker("Time", selection: $reminderTime, displayedComponents: .hourAndMinute)
+                        .frame(minHeight: 54)
+                        .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                }
+                Theme.hairline.frame(height: 1)
+                Toggle("Ask for a memo when done", isOn: $draft.showsMemo)
+                    .frame(minHeight: 54)
+                Theme.hairline.frame(height: 1)
+                Toggle("Compare with my own weeks", isOn: $draft.inGroup)
+                    .frame(minHeight: 54)
             }
-            Divider()
-            Toggle("Ask for a memo when done", isOn: $draft.showsMemo)
-            Divider()
-            Toggle("Race my past self in Group", isOn: $draft.inGroup)
+            .animation(Motion.unlessReduced(Motion.step, reduceMotion), value: draft.reminder != nil)
         }
-        .font(Theme.Typeface.bodyStrong)
-        .foregroundStyle(Theme.ink)
-        .card()
     }
 
-    /// The orange line under the goal, spelling out what counts as done.
+    private var remindsBinding: Binding<Bool> {
+        Binding(
+            isOn: draft.reminder != nil,
+            set: { on in
+                draft.reminder = on ? ClockTime(date: reminderTime) : nil
+                guard on, !model.remindersEnabled else { return }
+                Task { reminderPrompt = await ReminderSetup.begin(model: model, context: context) }
+            }
+        )
+    }
+
+    /// What counts as done, in a sentence.
     private var goalHint: String {
         let unit = draft.unit.trimmingCharacters(in: .whitespaces)
-        let amount = unit.isEmpty ? "\(draft.goal)" : "\(draft.goal) \(unit)"
-        let days = draft.days.count == 7 ? "each day" : "on each chosen day"
-        return draft.kind == .build ? "*Complete \(amount) \(days)" : "*Don't exceed \(amount) \(days)"
+        let amount = unit.isEmpty ? draft.goal.formatted() : "\(draft.goal.formatted()) \(unit)"
+        if draft.kind == .quit {
+            return draft.goal == 0 ? "A day without any is a day of ink." : "A day with at most \(amount) is a day of ink."
+        }
+        return draft.goal == 1 && unit.isEmpty ? "Once is a full day of ink." : "\(amount) is a full day of ink. Less prints a part."
     }
 
-    private func setKind(_ new: HabitKind) {
-        if new == .quit, draft.kind != .quit, !model.entitled {
-            kind = draft.kind
-            showsPaywall = true
+    private func setKind(_ kind: HabitKind) {
+        guard kind != draft.kind else { return }
+        if kind == .quit, !model.entitled {
+            locked = .quitHabits
             return
         }
-        draft.kind = new
-        if new == .quit { draft.goal = min(draft.goal, 1) }
-    }
-
-    private func setReminder(_ on: Bool) {
-        draft.reminder = on ? ClockTime(date: reminderTime) : nil
-        guard on, !model.remindersEnabled else { return }
-        Task { reminderPrompt = await ReminderSetup.begin(model: model, context: context) }
+        withAnimation(Motion.quick) {
+            draft.kind = kind
+            draft.goal = kind == .quit ? min(draft.goal, 1) : max(draft.goal, 1)
+        }
     }
 
     private func save() {
+        focus = nil
         if let habit {
-            draft.apply(to: habit)
-            HabitActions.save(habit, remindersEnabled: model.remindersEnabled, in: context)
+            draft.apply(to: habit, today: model.today)
+            HabitActions.save(context)
             dismiss()
         } else {
-            HabitActions.insert(draft.makeHabit(), remindersEnabled: model.remindersEnabled, in: context)
+            HabitActions.insert(draft.makeHabit(id: sheetID), in: context)
             onSave()
         }
     }

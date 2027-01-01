@@ -1,52 +1,46 @@
 import SwiftUI
 
-/// Daily Dots moves softly: one smooth (critically damped) family, mostly 0.2 to 0.35 s, with nothing
-/// overshooting. Every view that animates checks Reduce Motion and falls back to a fade or no motion.
+/// Daily Dots moves like a print shop: things roll, sheets slide over sheets, and words come on with
+/// the edge of a roller. Nothing pops and nothing bounces twice. Each movement has a quiet form for
+/// Reduce Motion: a short cross-fade, or the end state at once.
 enum Motion {
-    /// Root changes: onboarding to paywall to app.
-    static let screen = Animation.smooth(duration: 0.3)
-    /// Content changing in place: the next onboarding step, a card turning done.
-    static let step = Animation.smooth(duration: 0.28)
-    /// Selection and press feedback.
+    /// A control answering a finger.
     static let quick = Animation.smooth(duration: 0.2)
-    /// Rings, bars, charts and meters filling to a value, including the one fill-in on first appear.
-    static let fill = Animation.smooth(duration: 0.35)
-    /// The one exception to the short range: the onboarding happiness curve drawing itself once.
-    static let draw = Animation.smooth(duration: 1.2)
-    /// The feature mockups in onboarding change every this long.
-    static let mockupInterval = Duration.seconds(2.2)
-    /// The onboarding promises appear one after another this far apart.
-    static let staggerInterval = Duration.milliseconds(350)
-    /// The coach-mark carousel and plan carousel snap.
-    static let page = Animation.spring(duration: 0.35, bounce: 0)
-    /// The empty-state illustration breathes this slowly while idle.
-    static let breathe = Animation.smooth(duration: 3.2).repeatForever(autoreverses: true)
-    /// How much the idle illustration grows at the top of a breath.
-    static let breatheScale: CGFloat = 1.03
+    /// Something changing its place or size on a page.
+    static let step = Animation.smooth(duration: 0.38)
+    /// A sheet of paper sliding in or out.
+    static let sheet = Animation.spring(duration: 0.55, bounce: 0.12)
+    /// Words coming on behind the roller's edge.
+    static let words = Animation.easeOut(duration: 0.5)
+    /// Dot rolling along the tab bar.
+    static let roll = Animation.spring(duration: 0.45, bounce: 0.18)
+    /// The one fade that Reduce Motion gets.
+    static let fade = Animation.easeInOut(duration: 0.2)
 
-    /// The streak flame's one celebration when the streak goes up: a quick swell and settle.
-    static let pulsePeak: CGFloat = 1.18
-    static let pulseUp: TimeInterval = 0.12
-    static let pulseDown: TimeInterval = 0.18
+    /// How long Dot takes to roll over a sheet.
+    static let pass: TimeInterval = 0.85
+    /// How long ink takes to lift off again.
+    static let lift: TimeInterval = 0.4
 
-    /// How small the Home tab icon starts as it turns into + (or back).
-    static let morphScale: CGFloat = 0.8
-
-    /// How far new content rises as it fades in.
-    static let rise: CGFloat = 10
-
-    /// New content rises a few points as it fades in; old content only fades.
-    static func stepTransition(reduceMotion: Bool) -> AnyTransition {
-        reduceMotion
-            ? .opacity
-            : .asymmetric(
-                insertion: .opacity.combined(with: .offset(y: rise)),
-                removal: .opacity
-            )
+    static func unlessReduced(_ animation: Animation, _ reduceMotion: Bool) -> Animation {
+        reduceMotion ? fade : animation
     }
 
-    /// An animation, or none when Reduce Motion is on.
-    static func unlessReduced(_ animation: Animation, _ reduceMotion: Bool) -> Animation? {
-        reduceMotion ? nil : animation
+    /// New words come on from the left behind a soft edge; the old ones go the same way first.
+    static func words(reduceMotion: Bool) -> AnyTransition {
+        reduceMotion ? .opacity : .asymmetric(
+            insertion: .modifier(active: InkEdge(shown: 0), identity: InkEdge(shown: 1)).animation(words.delay(0.16)),
+            removal: .modifier(active: InkEdge(shown: 0, leaving: true), identity: InkEdge(shown: 1, leaving: true)).animation(.easeIn(duration: 0.18))
+        )
+    }
+
+    /// Pages of paper next to each other: the next one comes from the right, the one before from the left.
+    static func strip(forward: Bool, reduceMotion: Bool) -> AnyTransition {
+        // The margins of the screen belong to the way, or a strip of the old page stays until the end.
+        let margins = Theme.Spacing.gutter * 2
+        let next = AnyTransition.move(edge: .trailing).combined(with: .offset(x: margins))
+        let before = AnyTransition.move(edge: .leading).combined(with: .offset(x: -margins))
+        if reduceMotion { return .opacity }
+        return .asymmetric(insertion: forward ? next : before, removal: forward ? before : next)
     }
 }

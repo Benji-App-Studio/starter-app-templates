@@ -1,108 +1,89 @@
 import SwiftUI
 
-/// Picking a habit to add: a row of round category icons with the chosen one's name and line, the
-/// presets as white rows, and a floating Custom Habit pill. Any choice opens the editor filled in.
+/// Picking a habit to add: what fits the person's goals first, then every group, or an own one. Each
+/// choice opens the editor filled in.
 struct NewHabitView: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    @State private var category: HabitCategory = .popular
-    @State private var path: [HabitPreset] = []
-    @State private var custom = false
-    @State private var seeded = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Nil shows the habits for the person's goals.
+    @State private var category: HabitCategory?
+    @State private var path: [Choice] = []
+
+    private enum Choice: Hashable {
+        case preset(HabitPreset), own
+    }
+
+    private var goals: [Goal] { Goal.chosen(in: model.answers) }
+
+    private var presets: [HabitPreset] {
+        category.map(HabitPresets.presets) ?? goals.flatMap(\.presets)
+    }
+
+    private var message: String {
+        category?.subtitle ?? "For what you want more of. Change that on You."
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
             ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    categoryHeader
-                        .padding(.bottom, Theme.Spacing.xs)
-
-                    if let goal = OnboardingInsights.goals(model.answers).first {
-                        Label("Picked for your goal: \(goal)", systemImage: "target")
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.secondary)
-                    }
-
-                    ForEach(HabitPresets.presets(category)) { preset in
-                        NavigationLink(value: preset) { PresetRow(preset: preset) }
-                            .buttonStyle(PressStyle())
-                            .transition(.opacity)
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    groups
+                    Text(message)
+                        .font(Theme.Typeface.callout)
+                        .foregroundStyle(Theme.secondary)
+                    ZStack(alignment: .top) {
+                        VStack(spacing: Theme.Spacing.xs) {
+                            ForEach(presets) { preset in
+                                Button { path.append(.preset(preset)) } label: { PresetRow(preset: preset) }
+                                    .buttonStyle(PressStyle())
+                            }
+                        }
+                        .id(category)
+                        .transition(Motion.words(reduceMotion: reduceMotion))
                     }
                 }
                 .padding(.horizontal, Theme.Spacing.gutter)
-                // Room for the floating Custom Habit pill.
-                .padding(.bottom, Theme.Size.primaryButton + Theme.Spacing.section)
-                .animation(reduceMotion ? nil : Motion.step, value: category)
+                .padding(.bottom, Theme.Spacing.lg)
             }
             .scrollIndicators(.hidden)
-            .overlay(alignment: .bottom) {
-                Button { custom = true } label: {
-                    Label("Custom Habit", systemImage: "plus")
-                        .font(Theme.Typeface.button)
-                        .foregroundStyle(Theme.onAccent)
-                        .padding(.horizontal, Theme.Spacing.xl)
-                        .frame(minHeight: Theme.Size.tapTarget + Theme.Spacing.xxs)
-                        .background(Theme.accent, in: .capsule)
-                        .shadow(color: Theme.accent.opacity(0.35), radius: 10, y: 4)
-                }
-                .buttonStyle(PressStyle())
-                .padding(.bottom, Theme.Spacing.md)
-            }
             .background(Theme.background)
-            .onAppear {
-                guard !seeded else { return }
-                seeded = true
-                category = OnboardingInsights.category(model.answers)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                PrimaryButton(title: "Make my own") { path.append(.own) }
+                    .padding(.horizontal, Theme.Spacing.gutter)
+                    .padding(.vertical, Theme.Spacing.sm)
+                    .background(Theme.background)
             }
-            .navigationTitle("New Habit")
+            .navigationTitle("New habit")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Close", systemImage: "xmark") { dismiss() }
+                ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { dismiss() }.tint(Theme.ink) }
+            }
+            .navigationDestination(for: Choice.self) { choice in
+                switch choice {
+                case .preset(let preset): HabitEditorView(preset: preset) { dismiss() }
+                case .own: HabitEditorView(preset: nil) { dismiss() }
                 }
             }
-            .navigationDestination(for: HabitPreset.self) { preset in
-                HabitEditorView(preset: preset, onSave: { dismiss() })
-            }
-            .navigationDestination(isPresented: $custom) {
-                HabitEditorView(preset: nil, onSave: { dismiss() })
-            }
         }
+        .onAppear { if goals.isEmpty { category = .starters } }
+        .sensoryFeedback(.selection, trigger: category)
     }
 
-    /// Six round category icons, the chosen one filled rose, with its name and a line underneath.
-    private var categoryHeader: some View {
-        VStack(spacing: Theme.Spacing.sm) {
-            HStack(spacing: 0) {
+    private var groups: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: Theme.Spacing.xs) {
+                if !goals.isEmpty { Chip(title: "For you", isSelected: category == nil) { choose(nil) } }
                 ForEach(HabitCategory.allCases) { item in
-                    let on = category == item
-                    Button { category = item } label: {
-                        Image(systemName: item.symbol)
-                            .font(.system(size: Theme.Size.categoryIcon * 0.42, weight: .semibold))
-                            .foregroundStyle(on ? Theme.onAccent : Theme.accent)
-                            .frame(width: Theme.Size.categoryIcon, height: Theme.Size.categoryIcon)
-                            .background(on ? Theme.accent : .clear, in: .circle)
-                            .frame(maxWidth: .infinity, minHeight: Theme.Size.tapTarget)
-                            .contentShape(.rect)
-                    }
-                    .buttonStyle(PressStyle())
-                    .accessibilityLabel(item.title)
-                    .accessibilityAddTraits(on ? .isSelected : [])
+                    Chip(title: item.title, isSelected: category == item) { choose(item) }
                 }
             }
-            VStack(spacing: Theme.Spacing.xxs) {
-                Text(category.title)
-                    .font(Theme.Typeface.heading)
-                    .foregroundStyle(Theme.ink)
-                Text(category.subtitle)
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
-            }
-            .frame(maxWidth: .infinity)
-            .contentTransition(.opacity)
         }
-        .padding(.top, Theme.Spacing.xs)
-        .sensoryFeedback(.selection, trigger: category)
+        .scrollIndicators(.hidden)
+        .scrollClipDisabled()
+    }
+
+    private func choose(_ next: HabitCategory?) {
+        withAnimation(Motion.unlessReduced(Motion.step, reduceMotion)) { category = next }
     }
 }

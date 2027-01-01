@@ -1,100 +1,78 @@
+import SwiftData
 import SwiftUI
 
-/// The sheet behind Add on the habit page: the amount typed so far in the habit's color with its
-/// unit, over a keypad on the habit's tint. AC clears, ⌫ deletes, the tall ✓ adds the amount.
+/// Typing an exact amount, for goals that nobody counts one by one.
 struct AmountKeypad: View {
     let habit: Habit
-    let add: (Int) -> Void
+    let day: Day
 
+    @Environment(AppModel.self) private var model
+    @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    @State private var digits = ""
+    /// Empty shows the amount that is there, and the first key replaces it.
+    @State private var typed = ""
 
-    /// Amounts stop at six digits; nobody logs a million glasses.
-    private let maxDigits = 6
-    private var amount: Int { Int(digits) ?? 0 }
+    private var value: Int { Int(typed) ?? habit.value(on: day) }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xxs) {
-                Text(amount, format: .number)
-                    .font(Theme.Typeface.numeral)
+        VStack(spacing: Theme.Spacing.md) {
+            VStack(spacing: 0) {
+                Text(value, format: .number)
+                    .font(Theme.Typeface.poster)
                     .monospacedDigit()
-                    .foregroundStyle(habit.color.solid)
-                    .contentTransition(.numericText(value: Double(amount)))
-                    .animation(Motion.quick, value: amount)
-                if !habit.unit.isEmpty {
-                    Text(habit.unit)
-                        .font(Theme.Typeface.bodyStrong)
-                        .foregroundStyle(Theme.muted)
-                }
+                    .foregroundStyle(typed.isEmpty ? Theme.secondary : Theme.ink)
+                    .contentTransition(.numericText(value: Double(value)))
+                Text("of \(habit.goal.formatted()) \(habit.unit)")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
             }
-            .frame(maxWidth: .infinity, minHeight: Theme.Size.keypadDisplay)
-            .background(Theme.surface)
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("Amount to add")
-
-            HStack(spacing: Theme.Spacing.sm) {
-                Grid(horizontalSpacing: Theme.Spacing.sm, verticalSpacing: Theme.Spacing.sm) {
-                    GridRow { digit("1"); digit("2"); digit("3") }
-                    GridRow { digit("4"); digit("5"); digit("6") }
-                    GridRow { digit("7"); digit("8"); digit("9") }
-                    GridRow {
-                        digit("0").gridCellColumns(2)
-                        digit("00")
-                    }
+            Grid(horizontalSpacing: Theme.Spacing.xs, verticalSpacing: Theme.Spacing.xs) {
+                ForEach([[1, 2, 3], [4, 5, 6], [7, 8, 9]], id: \.self) { row in
+                    GridRow { ForEach(row, id: \.self) { digit($0) } }
                 }
-                VStack(spacing: Theme.Spacing.sm) {
-                    key(label: Text("AC"), accessibility: "Clear") { digits = "" }
-                    key(label: Image(systemName: "delete.left"), accessibility: "Delete") {
-                        if !digits.isEmpty { digits.removeLast() }
-                    }
-                    confirm
+                GridRow {
+                    key(label: "All of it") { Text("All").font(Theme.Typeface.button) } action: { typed = String(habit.goal) }
+                    digit(0)
+                    key(label: "Delete") { Image(systemName: "delete.left").font(Theme.Typeface.button) } action: { typed = typed.count > 1 ? String(typed.dropLast()) : "0" }
                 }
-                .frame(width: Theme.Size.keypadSide)
             }
-            .padding(Theme.Spacing.md)
-            .frame(maxHeight: .infinity, alignment: .top)
-            .background(habit.color.tint)
+            PrimaryButton(title: "Save") {
+                let value = value
+                dismiss()
+                Task {
+                    // The sheet of paper is free again before Dot rolls.
+                    try? await Task.sleep(for: .milliseconds(350))
+                    HabitLog.set(value, for: habit, on: day, model: model, in: context)
+                }
+            }
         }
-        .presentationDetents([.height(Theme.Size.keypadSheet)])
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .padding(.horizontal, Theme.Spacing.gutter)
+        .padding(.top, Theme.Spacing.xl)
+        .padding(.bottom, Theme.Spacing.xs)
+        .animation(Motion.quick, value: typed)
+        .sensoryFeedback(.selection, trigger: typed)
+        .presentationDetents([.height(440)])
         .presentationDragIndicator(.visible)
-        .presentationCornerRadius(Theme.Radius.card)
-        .sensoryFeedback(.selection, trigger: digits)
+        .presentationBackground(Theme.background)
     }
 
-    private func digit(_ value: String) -> some View {
-        key(label: Text(value), accessibility: value) {
-            guard digits.count + value.count <= maxDigits, !(digits.isEmpty && value.hasPrefix("0")) else { return }
-            digits += value
+    private func digit(_ number: Int) -> some View {
+        key(label: number.formatted()) { Text(number, format: .number).font(Theme.Typeface.keypad) } action: {
+            let next = typed == "0" ? "" : typed
+            if next.count < 6 { typed = next + String(number) }
         }
     }
 
-    private func key(label: some View, accessibility: String, action: @escaping () -> Void) -> some View {
+    private func key(label: String, @ViewBuilder face: () -> some View, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            label
-                .font(Theme.Typeface.keypad)
+            face()
                 .foregroundStyle(Theme.ink)
                 .frame(maxWidth: .infinity, minHeight: Theme.Size.keypadKey)
-                .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+                .background(Theme.paper, in: .rect(cornerRadius: Theme.Radius.control))
         }
         .buttonStyle(PressStyle())
-        .accessibilityLabel(accessibility)
-    }
-
-    /// The tall key spanning the last two rows on the right.
-    private var confirm: some View {
-        Button {
-            if amount > 0 { add(amount) }
-            dismiss()
-        } label: {
-            Image(systemName: "checkmark")
-                .font(Theme.Typeface.keypad.weight(.bold))
-                .foregroundStyle(amount > 0 ? Theme.onAccent : habit.color.solid)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(amount > 0 ? habit.color.solid : Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
-                .animation(Motion.quick, value: amount > 0)
-        }
-        .buttonStyle(PressStyle())
-        .accessibilityLabel(amount > 0 ? "Add \(amount)" : "Close")
+        .accessibilityLabel(label)
     }
 }

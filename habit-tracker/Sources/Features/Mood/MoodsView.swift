@@ -1,188 +1,148 @@
-import Charts
 import SwiftData
 import SwiftUI
 
-/// Mood history: a Week or Month line, a donut of how often each mood came up, and every record.
-/// The chart and donut are Pro; records are free.
+/// Every mood: the line over a week or a month and how often each one came by (Pro), then the list.
 struct MoodsView: View {
-    /// Shown as a sheet from Home, it needs its own close button.
-    var closable = false
-
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(sort: \MoodEntry.date, order: .reverse) private var moods: [MoodEntry]
     @State private var range: MoodChartRange = .week
-    @State private var logging = false
-    @State private var showsPaywall = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// 0 to 1 as the mood line draws in from the left.
-    @State private var drawn = 0.0
+    @State private var logging: Mood?
 
-    private var recent: [MoodEntry] {
-        moods.filter { DayMath.daysBetween($0.date, .now) < range.days }
-    }
+    private var recent: [MoodEntry] { moods.filter { model.today - Day($0.date) < range.days } }
 
-    /// The line shows one point a day, the latest mood logged that day, oldest first.
+    /// The line has one point a day: the last mood of that day, oldest first.
     private var daily: [MoodEntry] {
-        var seen = Set<String>()
-        return recent.filter { seen.insert(DayMath.dayKey($0.date)).inserted }.reversed()
+        var seen = Set<Day>()
+        return recent.filter { seen.insert(Day($0.date)).inserted }.reversed()
     }
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.md) {
+            LazyVStack(alignment: .leading, spacing: Theme.Spacing.md) {
                 if moods.isEmpty {
-                    ContentUnavailableView("No moods yet", image: "dot-think", description: Text("Tap the smiley to log how you feel."))
-                        .padding(.top, Theme.Spacing.section)
+                    empty
+                } else if model.entitled {
+                    ranges
+                    MoodLine(moods: daily, range: range).id(range)
+                    counts
                 } else {
-                    chartCard
-                    donutCard
-                    records
+                    locked
                 }
+                if !moods.isEmpty { records }
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.bottom, Theme.Size.moodButton + Theme.Spacing.xxl)
+            .padding(.bottom, Theme.Spacing.section)
         }
         .scrollIndicators(.hidden)
         .background(Theme.background)
-        .animation(Motion.unlessReduced(Motion.step, reduceMotion), value: moods.count)
-        .fillIn(.moods, progress: $drawn)
-        .onChange(of: range) {
-            guard !reduceMotion else { return }
-            drawn = 0
-            withAnimation(Motion.fill) { drawn = 1 }
-        }
-        .sensoryFeedback(.selection, trigger: range)
         .navigationTitle("Moods")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
-        .overlay(alignment: .bottomTrailing) {
-            CircleIconButton(symbol: "plus", label: "Log mood", filled: true, size: Theme.Size.moodButton - Theme.Spacing.xs) { logging = true }
-                .padding(Theme.Spacing.gutter)
-        }
-        .sheet(isPresented: $logging) { MoodPickerSheet() }
-        .localPaywall(isPresented: $showsPaywall)
         .toolbar {
-            if closable {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Close", systemImage: "xmark") { dismiss() }
-                }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Log a mood", systemImage: "plus") { logging = .good }
             }
         }
+        .sheet(item: $logging) { MoodPickerSheet(mood: $0) }
+        .sensoryFeedback(.selection, trigger: range)
     }
 
-    private var chartCard: some View {
+    private var empty: some View {
+        VStack(spacing: Theme.Spacing.md) {
+            DotView(mood: .curious, size: 120)
+            Text("No moods yet")
+                .font(Theme.Typeface.title)
+                .foregroundStyle(Theme.ink)
+            Text("Tap a face at the end of Today. It takes two taps.")
+                .font(Theme.Typeface.callout)
+                .foregroundStyle(Theme.secondary)
+            PrimaryButton(title: "Log a mood") { logging = .good }
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(.top, Theme.Spacing.section)
+    }
+
+    private var locked: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            Picker("Range", selection: $range) {
-                ForEach(MoodChartRange.allCases) { Text($0.title).tag($0) }
-            }
-            .pickerStyle(.segmented)
-            Chart(daily) { entry in
-                LineMark(x: .value("Day", entry.date, unit: .day), y: .value("Mood", entry.mood.score))
-                    .interpolationMethod(.monotone)
-                    .foregroundStyle(Theme.accent)
-                    .accessibilityHidden(true)
-                PointMark(x: .value("Day", entry.date, unit: .day), y: .value("Mood", entry.mood.score))
-                    .foregroundStyle(entry.mood.color)
-                    .accessibilityLabel(entry.date.formatted(date: .abbreviated, time: .omitted))
-                    .accessibilityValue(entry.mood.title)
-            }
-            .chartYScale(domain: 0...1)
-            .chartYAxis {
-                AxisMarks(values: [0, 0.5, 1]) { value in
-                    AxisGridLine()
-                    AxisValueLabel { Text(value.as(Double.self).map { $0 >= 1 ? "Great" : ($0 > 0 ? "Calm" : "Angry") } ?? "") }
-                }
-            }
-            .frame(height: Theme.Size.chartHeight)
-            // The line draws in left to right once, and again when the range changes.
-            .mask(alignment: .leading) {
-                GeometryReader { proxy in
-                    Rectangle().frame(width: proxy.size.width * (model.entitled ? drawn : 1))
-                }
-            }
-            .blur(radius: model.entitled ? 0 : 6)
-            // VoiceOver reads nothing under the lock either.
-            .accessibilityHidden(!model.entitled)
-            .overlay { if !model.entitled { unlock } }
+            Text("Your moods as a line")
+                .font(Theme.Typeface.heading)
+                .foregroundStyle(Theme.ink)
+            Text("See how a week or a month moved, and which moods came by most.")
+                .font(Theme.Typeface.callout)
+                .foregroundStyle(Theme.secondary)
+            ProButton(title: "Open with Pro") { model.paywallRequest = .moodChart }
         }
         .card()
     }
 
-    private var donutCard: some View {
-        let counts = Mood.allCases.map { mood in (mood, recent.filter { $0.mood == mood }.count) }.filter { $0.1 > 0 }
-        return HStack(spacing: Theme.Spacing.lg) {
-            Chart(counts, id: \.0) { item in
-                SectorMark(angle: .value("Count", item.1), innerRadius: .ratio(0.6), angularInset: 2)
-                    .foregroundStyle(item.0.color)
-                    .accessibilityLabel(item.0.title)
-                    .accessibilityValue("\(item.1)")
-            }
-            .frame(width: Theme.Size.donut, height: Theme.Size.donut)
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                ForEach(counts, id: \.0) { item in
-                    HStack(spacing: Theme.Spacing.xs) {
-                        Image(item.0.asset).resizable().frame(width: Theme.Spacing.lg, height: Theme.Spacing.lg)
-                        Text(item.0.title).font(Theme.Typeface.caption).foregroundStyle(Theme.ink)
-                        Spacer()
-                        Text("\(item.1)").font(Theme.Typeface.captionStrong).monospacedDigit().foregroundStyle(Theme.secondary)
-                    }
-                }
+    private var ranges: some View {
+        HStack(spacing: Theme.Spacing.xs) {
+            ForEach(MoodChartRange.allCases) { item in
+                Chip(title: item.title, isSelected: range == item) { range = item }
             }
         }
-        .blur(radius: model.entitled ? 0 : 6)
-        .accessibilityHidden(!model.entitled)
-        .overlay { if !model.entitled { unlock } }
-        .card()
     }
 
-    private var unlock: some View {
-        Button { showsPaywall = true } label: {
-            Label("Unlock with Pro", systemImage: "lock.fill")
-                .font(Theme.Typeface.label)
-                .foregroundStyle(Theme.onAccent)
-                .padding(.horizontal, Theme.Spacing.md)
-                .frame(minHeight: Theme.Size.tapTarget)
-                .background(Theme.accent, in: .capsule)
-        }
-        .buttonStyle(PressStyle())
-    }
-
-    private var records: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            Text("Mood Records").font(Theme.Typeface.heading).foregroundStyle(Theme.ink)
-            ForEach(moods) { entry in
-                HStack(spacing: Theme.Spacing.sm) {
-                    Image(entry.mood.asset).resizable().scaledToFit()
-                        .frame(width: Theme.Size.moodFace, height: Theme.Size.moodFace)
-                    VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                        Text(entry.mood.title).font(Theme.Typeface.bodyStrong).foregroundStyle(Theme.ink)
-                        Text(entry.date.formatted(date: .abbreviated, time: .shortened))
-                            .font(Theme.Typeface.caption).foregroundStyle(Theme.secondary)
-                    }
-                    Spacer(minLength: 0)
-                    let tags = entry.feelings + entry.impacts
-                    if let tag = tags.first {
-                        // The first reason, and how many more were picked.
-                        Text(tags.count > 1 ? "\(tag) +\(tags.count - 1)" : tag)
+    private var counts: some View {
+        let counts = Mood.allCases.map { mood in (mood: mood, count: recent.filter { $0.mood == mood }.count) }.filter { $0.count > 0 }
+        let most = counts.map(\.count).max() ?? 1
+        return VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+            Text("How often")
+                .font(Theme.Typeface.heading)
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+            if counts.isEmpty {
+                Text("No moods in this time.")
+                    .font(Theme.Typeface.callout)
+                    .foregroundStyle(Theme.secondary)
+            }
+            HStack(alignment: .bottom, spacing: 0) {
+                ForEach(counts, id: \.mood) { item in
+                    VStack(spacing: 6) {
+                        LevelDot(level: Double(item.count) / Double(most), ink: item.mood.ink.ink, size: 46)
+                            .overlay {
+                                Text(item.count, format: .number)
+                                    .font(Theme.Typeface.captionStrong)
+                                    .foregroundStyle(item.count * 3 > most ? item.mood.ink.onInk : Theme.ink)
+                            }
+                        Text(item.mood.title)
                             .font(Theme.Typeface.micro)
-                            .foregroundStyle(Theme.accent)
-                            .padding(.horizontal, Theme.Spacing.xs)
-                            .padding(.vertical, Theme.Spacing.xxs)
-                            .background(Theme.accentTint, in: .capsule)
+                            .foregroundStyle(Theme.secondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
                     }
+                    .frame(maxWidth: .infinity)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(item.mood.title)
+                    .accessibilityValue(item.count == 1 ? "1 time" : "\(item.count) times")
                 }
-                .card(padding: Theme.Spacing.sm)
-                .transition(Motion.stepTransition(reduceMotion: reduceMotion))
-                .contextMenu {
-                    Button("Delete", systemImage: "trash", role: .destructive) {
-                        context.delete(entry)
-                        try? context.save()
-                    }
+            }
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        }
+        .card()
+    }
+
+    @ViewBuilder
+    private var records: some View {
+        Text("All moods")
+            .font(Theme.Typeface.heading)
+            .foregroundStyle(Theme.ink)
+            .accessibilityAddTraits(.isHeader)
+            .padding(.top, Theme.Spacing.xs)
+        LazyVStack(spacing: 0) {
+            ForEach(moods) { entry in
+                MoodRecord(entry: entry) {
+                    withAnimation(Motion.unlessReduced(Motion.step, reduceMotion)) { HabitActions.delete(entry, in: context) }
                 }
-                .accessibilityElement(children: .combine)
+                .overlay(alignment: .top) {
+                    if entry.id != moods.first?.id { Theme.hairline.frame(height: 1) }
+                }
             }
         }
+        .padding(.horizontal, Theme.Spacing.md)
+        .background(Theme.paper, in: .rect(cornerRadius: Theme.Radius.card))
     }
 }

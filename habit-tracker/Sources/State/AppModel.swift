@@ -2,7 +2,7 @@ import Observation
 import SwiftUI
 
 /// The small persisted state the root view routes on, plus onboarding answers, the profile name and
-/// first-run flags. Habits, check-ins and moods never go here; they live in SwiftData.
+/// first-run flags. Habits, logs and moods never go here; they live in SwiftData.
 @Observable
 final class AppModel {
     enum Stage: Hashable {
@@ -17,28 +17,30 @@ final class AppModel {
     /// The paywall after onboarding is soft: once closed, the app opens and Pro features ask again.
     var paywallSeen: Bool { didSet { defaults.set(paywallSeen, forKey: Keys.paywallSeen) } }
     var appearance: Appearance { didSet { defaults.set(appearance.rawValue, forKey: Keys.appearance) } }
-    /// Habit reminders are scheduled only while this is on. Turned on through `ReminderSetup`.
+    /// Reminders are planned only while this is on. Turned on through `ReminderSetup`.
     var remindersEnabled: Bool { didSet { defaults.set(remindersEnabled, forKey: Keys.remindersEnabled) } }
-    /// The name on the Me tab.
+    /// The name on the You tab.
     var profileName: String { didSet { defaults.set(profileName, forKey: Keys.profileName) } }
-    /// Set once the Home tip pointing at + has been dismissed or a habit was added.
+    /// Set once the first day was printed: the hint on the first tile goes away.
     var tipDone: Bool { didSet { defaults.set(tipDone, forKey: Keys.tipDone) } }
-    /// Set once the Home coach marks have been read or dismissed.
-    var coachDone: Bool { didSet { defaults.set(coachDone, forKey: Keys.coachDone) } }
-    /// Kept for `ReminderSetup`: a deliberate "off" retires the reminder nudge.
-    var reminderNudgeDismissed: Bool { didSet { defaults.set(reminderNudgeDismissed, forKey: Keys.reminderNudgeDismissed) } }
 
-    /// Set by any screen that hits a Pro limit; RootView shows the paywall as a sheet. Not persisted.
-    var paywallRequest = false
-    /// Bumped before data is deleted in bulk, so open habit screens close first. Not persisted.
+    /// The day the app believes it is. Renewed on every return and at midnight, so no screen keeps
+    /// yesterday. Not persisted.
+    private(set) var today = Day.today
+    /// Set by any screen that hits a Pro limit; RootView shows the price page for it. Not persisted.
+    var paywallRequest: ProFeature?
+    /// Raised before data is deleted in bulk, so open habit pages close first. Not persisted.
     var dataGeneration = 0
-    /// Bumped when a mood is saved. The picker closes in the same moment, so RootView plays its
-    /// success haptic. Not persisted.
-    var moodsLogged = 0
-    /// True while a habit page is pushed over Home; the tab bar steps aside.
-    var pageOpen = false
-    /// Screens whose chart has already filled in this launch. Not persisted, not observed.
-    @ObservationIgnored var filledIn: Set<FillInScreen> = []
+    /// A sheet that just got its last ink. Not persisted.
+    var finished: FinishedSheet?
+    /// The habit whose sheet stays in place while it is logged, and how many prints it had before.
+    private var hold: (habit: UUID, finished: Int)?
+    /// Raised when everything due today is done: Dot jumps. Not persisted.
+    var cheers = 0
+    /// A habit that asks for a few words now that its day is done. Not persisted.
+    var memoAsk: MemoAsk?
+    /// Where sheets stand on the screen, so one can move from page to page. Not persisted.
+    @ObservationIgnored var places = SheetPlaces()
 
     var stage: Stage {
         if !onboardingDone { return .onboarding }
@@ -57,36 +59,47 @@ final class AppModel {
         remindersEnabled = defaults.bool(forKey: Keys.remindersEnabled)
         profileName = defaults.string(forKey: Keys.profileName) ?? ""
         tipDone = defaults.bool(forKey: Keys.tipDone)
-        coachDone = defaults.bool(forKey: Keys.coachDone)
-        reminderNudgeDismissed = defaults.bool(forKey: Keys.reminderNudgeDismissed)
     }
 
-    /// True when the free tier allows one more active habit.
+    /// Looks at the clock again. Returns true when a new day has begun.
+    @discardableResult
+    func renewToday() -> Bool {
+        let now = Day.today
+        guard now != today else { return false }
+        today = now
+        return true
+    }
+
+    func hold(_ habit: UUID, finished: Int) { hold = (habit, finished) }
+
+    func letGo() { hold = nil }
+
+    /// The number of prints to go on showing for a habit, or nil for what it really has.
+    func held(_ habit: UUID) -> Int? { hold?.habit == habit ? hold?.finished : nil }
+
+    /// True when the free plan allows one more active habit.
     func canAddHabit(activeCount: Int) -> Bool {
         entitled || activeCount < PaywallConfig.freeHabitLimit
     }
 
-    /// Opens the paywall sheet unless already entitled. Returns true when the feature may proceed.
-    func requirePro() -> Bool {
-        if entitled { return true }
-        paywallRequest = true
-        return false
+    /// Forgets the person: name, answers and the price page for a next one. Theme and plan stay.
+    func forgetPerson() {
+        answers = [:]
+        profileName = ""
+        remindersEnabled = false
+        tipDone = false
     }
 
     /// Back to first launch. Used by "Reset app" in Settings.
     func reset() {
-        answers = [:]
+        forgetPerson()
         entitled = false
         paywallSeen = false
-        remindersEnabled = false
-        profileName = ""
-        tipDone = false
-        coachDone = false
-        reminderNudgeDismissed = false
+        appearance = .system
         onboardingDone = false
     }
 
-    private enum Keys {
+    enum Keys {
         static let onboardingDone = "app.onboardingDone"
         static let answers = "app.answers"
         static let entitled = "app.entitled"
@@ -95,7 +108,5 @@ final class AppModel {
         static let remindersEnabled = "app.remindersEnabled"
         static let profileName = "app.profileName"
         static let tipDone = "app.tipDone"
-        static let coachDone = "app.coachDone"
-        static let reminderNudgeDismissed = "app.reminderNudgeDismissed"
     }
 }

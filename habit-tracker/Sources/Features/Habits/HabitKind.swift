@@ -16,8 +16,8 @@ nonisolated enum HabitKind: String, CaseIterable, Identifiable, Sendable {
     /// The goal field's label in the editor.
     var goalLabel: String {
         switch self {
-        case .build: "Goal value"
-        case .quit: "Allowance"
+        case .build: "Goal a day"
+        case .quit: "At most a day"
         }
     }
 

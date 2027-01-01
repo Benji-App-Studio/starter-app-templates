@@ -1,71 +1,55 @@
 import SwiftData
 import SwiftUI
 
-/// Every habit in one list: drag to reorder, swipe to archive or hide; archived habits below, ready to
-/// restore or delete with a swipe or a long press.
+/// Every habit in one list: drag to change the order, tap to edit, swipe to hide or archive. Archived
+/// habits are below, with their days and prints, to bring back or delete.
 struct HabitManagerView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     @Query(filter: #Predicate<Habit> { !$0.isArchived }, sort: \Habit.sortOrder) private var active: [Habit]
     @Query(filter: #Predicate<Habit> { $0.isArchived }, sort: \Habit.name) private var archived: [Habit]
-    @Query(filter: #Predicate<Habit> { !$0.isArchived }) private var activeAll: [Habit]
     @State private var editing: Habit?
     /// An archived habit waiting for its delete to be confirmed.
     @State private var deleting: Habit?
-    /// Counts restores, each one a light tap.
-    @State private var restores = 0
+    /// Counts the habits brought back, each one a light tap.
+    @State private var restored = 0
 
     var body: some View {
         List {
-            Section("Active") {
+            Section {
                 ForEach(active) { habit in
                     row(habit)
-                        .swipeActions {
-                            Button("Archive", systemImage: "archivebox") {
-                                HabitActions.setArchived(true, for: habit, remindersEnabled: model.remindersEnabled, in: context)
-                            }
-                            .tint(Theme.secondary)
-                            Button(habit.isHidden ? "Unhide" : "Hide", systemImage: habit.isHidden ? "eye" : "eye.slash") {
-                                HabitActions.setHidden(!habit.isHidden, for: habit, in: context)
-                            }
-                            .tint(Theme.streak)
-                        }
+                        .swipeActions { activeActions(habit) }
+                        .contextMenu { activeActions(habit) }
                 }
                 .onMove(perform: move)
+            } header: {
+                header("On Today")
             }
             if !archived.isEmpty {
-                Section("Archived") {
+                Section {
                     ForEach(archived) { habit in
                         row(habit)
-                            .swipeActions {
-                                Button("Delete", systemImage: "trash", role: .destructive) { deleting = habit }
-                                Button("Restore", systemImage: "arrow.uturn.backward") { restore(habit) }
-                                    .tint(Theme.success)
-                            }
-                            // The same two actions on a long press, for anyone who does not swipe.
-                            .contextMenu {
-                                Button("Restore", systemImage: "arrow.uturn.backward") { restore(habit) }
-                                Button("Delete", systemImage: "trash", role: .destructive) { deleting = habit }
-                            }
+                            .swipeActions { archivedActions(habit) }
+                            .contextMenu { archivedActions(habit) }
                     }
+                } header: {
+                    header("Archived")
                 }
             }
         }
-        .overlay {
-            if active.isEmpty && archived.isEmpty {
-                ContentUnavailableView("No habits", systemImage: "list.bullet", description: Text("Habits you add on Home show up here."))
-            }
-        }
-        .scrollContentBackground(.hidden)
-        // A little room under the last row.
+        .listStyle(.insetGrouped)
+        .contentMargins(.horizontal, Theme.Spacing.gutter, for: .scrollContent)
         .contentMargins(.bottom, Theme.Spacing.xl, for: .scrollContent)
+        .scrollContentBackground(.hidden)
         .background(Theme.background)
-        .navigationTitle("Habit Manager")
+        .overlay { if active.isEmpty && archived.isEmpty { empty } }
+        .navigationTitle("All habits")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
-        .toolbar { EditButton() }
+        .toolbar { if active.count > 1 { EditButton() } }
         .sensoryFeedback(.warning, trigger: deleting) { _, new in new != nil }
-        .sensoryFeedback(.impact(weight: .light), trigger: restores)
+        .sensoryFeedback(.impact(weight: .light), trigger: restored)
         // The habit rides in `presenting`, because the dismissal clears `deleting` before the button runs.
         .confirmationDialog(
             "Delete \(deleting?.name ?? "habit")?",
@@ -76,25 +60,58 @@ struct HabitManagerView: View {
             Button("Delete", role: .destructive) { HabitActions.delete(habit, in: context) }
             Button("Cancel", role: .cancel) {}
         } message: { _ in
-            Text("Its history goes too. This cannot be undone.")
+            Text("Its days, memos and prints go too. This cannot be undone.")
         }
         .sheet(item: $editing) { habit in
             NavigationStack { HabitEditorView(habit: habit) }
         }
     }
 
+    private var empty: some View {
+        VStack(spacing: Theme.Spacing.sm) {
+            DotView(mood: .curious, size: 110)
+            Text("No habits yet")
+                .font(Theme.Typeface.title)
+                .foregroundStyle(Theme.ink)
+            Text("Add one with the plus on Today.")
+                .font(Theme.Typeface.callout)
+                .foregroundStyle(Theme.secondary)
+        }
+    }
+
+    private func header(_ title: String) -> some View {
+        Text(title)
+            .font(Theme.Typeface.name)
+            .foregroundStyle(Theme.ink)
+            .textCase(nil)
+            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: Theme.Spacing.xs, trailing: 0))
+    }
+
     private func row(_ habit: Habit) -> some View {
         Button { editing = habit } label: {
-            HStack(spacing: Theme.Spacing.sm) {
-                HabitIconTile(icon: habit.icon, color: habit.color)
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    Text(habit.name).font(Theme.Typeface.body).foregroundStyle(Theme.ink)
-                    Text(Weekdays.describe(habit.daySet) + (habit.isHidden ? " · Hidden" : ""))
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.secondary)
-                }
-            }
+            HabitRow(habit: habit, detail: Weekdays.describe(habit.daySet) + (habit.isHidden ? ", hidden" : ""))
         }
+        .listRowBackground(Theme.paper)
+        .listRowInsets(EdgeInsets(top: 4, leading: Theme.Spacing.md, bottom: 4, trailing: Theme.Spacing.md))
+    }
+
+    @ViewBuilder
+    private func activeActions(_ habit: Habit) -> some View {
+        Button("Archive", systemImage: "archivebox") {
+            HabitActions.setArchived(true, for: habit, today: model.today, in: context)
+        }
+        .tint(Theme.secondary)
+        Button(habit.isHidden ? "Show" : "Hide", systemImage: habit.isHidden ? "eye" : "eye.slash") {
+            HabitActions.setHidden(!habit.isHidden, for: habit, in: context)
+        }
+        .tint(HabitColor.sky.ink)
+    }
+
+    @ViewBuilder
+    private func archivedActions(_ habit: Habit) -> some View {
+        Button("Delete", systemImage: "trash", role: .destructive) { deleting = habit }
+        Button("Bring back", systemImage: "arrow.uturn.backward") { restore(habit) }
+            .tint(Theme.success)
     }
 
     private func move(from source: IndexSet, to destination: Int) {
@@ -104,11 +121,11 @@ struct HabitManagerView: View {
     }
 
     private func restore(_ habit: Habit) {
-        guard model.canAddHabit(activeCount: activeAll.count) else {
-            model.paywallRequest = true
+        guard model.canAddHabit(activeCount: active.count) else {
+            model.paywallRequest = .moreHabits
             return
         }
-        HabitActions.setArchived(false, for: habit, remindersEnabled: model.remindersEnabled, in: context)
-        restores += 1
+        HabitActions.setArchived(false, for: habit, today: model.today, in: context)
+        restored += 1
     }
 }

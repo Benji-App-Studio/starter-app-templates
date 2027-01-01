@@ -7,7 +7,7 @@ final class Habit {
     /// Stable id, also used for the habit's notification identifiers.
     var id: UUID
     var name: String
-    /// Asset name of its pastel icon, e.g. "habit-water" (see `HabitIcons`).
+    /// Asset name of its icon, e.g. "habit-water" (see `HabitIcons`).
     var icon: String
     /// A `HabitColor` raw value.
     var colorIndex: Int
@@ -21,17 +21,19 @@ final class Habit {
     var unit: String = ""
     /// Weekdays the habit is due, 0 = Sunday … 6 = Saturday, sorted.
     var days: [Int]
-    /// `TimeOfDay` raw value, for the Home time filter.
+    /// The weekdays before each change, as `HabitSchedule.text`.
+    var pastDays: String = ""
+    /// `TimeOfDay` raw value, for the filter on Today.
     var timeRaw: String = TimeOfDay.anytime.rawValue
     var reminderHour: Int?
     var reminderMinute: Int?
-    /// Ask for a memo after the habit is done.
+    /// Ask for a memo when the day is done.
     var showsMemo: Bool = false
-    /// Kept on Home under "Hidden habits".
+    /// Kept on Today under "Hidden".
     var isHidden: Bool = false
     /// Not shown anywhere but the Habit Manager; can be restored.
     var isArchived: Bool = false
-    /// Raced against its own past weeks on the Group tab.
+    /// Shown in Progress under "Against your own weeks".
     var inGroup: Bool = false
     var sortOrder: Int = 0
     /// Days before this one do not count against the streak.
@@ -57,7 +59,7 @@ final class Habit {
         self.icon = icon
         colorIndex = color.rawValue
         kindRaw = kind.rawValue
-        self.goal = max(1, goal)
+        self.goal = max(kind == .build ? 1 : 0, goal)
         self.unit = unit
         self.days = days.sorted()
         timeRaw = time.rawValue
@@ -98,49 +100,97 @@ final class Habit {
         }
     }
 
-    func completion(on date: Date) -> Completion? {
-        let key = DayMath.dayKey(date)
+    var schedule: HabitSchedule {
+        HabitSchedule(days: daySet, text: pastDays)
+    }
+
+    /// Gives the habit other weekdays from today on; the days before keep the old ones.
+    func setDays(_ new: Set<Int>, today: Day) {
+        var schedule = schedule
+        schedule.change(to: new, today: today)
+        pastDays = schedule.text
+        daySet = new
+    }
+
+    func completion(on day: Day) -> Completion? {
+        let key = day.key
         return completions.first { $0.day == key }
     }
 
-    func value(on date: Date) -> Int {
-        completion(on: date)?.value ?? 0
+    func value(on day: Day) -> Int {
+        completion(on: day)?.value ?? 0
     }
 
-    func isSkipped(on date: Date) -> Bool {
-        completion(on: date)?.skipped ?? false
+    func isSkipped(on day: Day) -> Bool {
+        completion(on: day)?.skipped ?? false
     }
 
-    func isMet(on date: Date) -> Bool {
-        guard let entry = completion(on: date), !entry.skipped else { return false }
-        return kind.isMet(value: entry.value, goal: goal(for: entry))
+    func isMet(on day: Day) -> Bool {
+        guard let entry = completion(on: day), !entry.skipped else { return false }
+        return kind.isMet(value: entry.value, goal: goal(for: entry, today: .today))
     }
 
     /// Past days keep the goal they were logged with; today follows the current goal.
-    func goal(for entry: Completion) -> Int {
-        entry.day < DayMath.dayKey(.now) ? entry.goal ?? goal : goal
+    private func goal(for entry: Completion, today: Day) -> Int {
+        entry.day < today.key ? entry.goal ?? goal : goal
     }
 
-    /// "1400/2000 ml", or "0/1" for a plain count.
-    func progressText(on date: Date) -> String {
-        let base = "\(value(on: date))/\(goal)"
+    /// "4 of 8 glasses", or "4 of 8" for a plain count.
+    func progressText(on day: Day) -> String {
+        if kind == .quit, completion(on: day) == nil {
+            return goal == 0 ? "None so far?" : "At most \(goal.formatted()) \(unit)"
+        }
+        if kind == .quit, !isMet(on: day) { return "Over" }
+        if goal == 1, unit.isEmpty, value(on: day) == 0 { return "Not done yet" }
+        let base = "\(value(on: day).formatted()) of \(goal.formatted())"
         return unit.isEmpty ? base : "\(base) \(unit)"
     }
 
-    /// A plain copy for the streak maths.
-    var record: HabitRecord {
-        HabitRecord(
-            id: id,
-            days: daySet,
-            createdDay: DayMath.startOfDay(createdAt),
-            done: Set(completions.filter { !$0.skipped && kind.isMet(value: $0.value, goal: goal(for: $0)) }.map(\.day)),
-            skipped: Set(completions.filter(\.skipped).map(\.day)),
-            values: Dictionary(completions.map { ($0.day, $0.value) }, uniquingKeysWith: max)
-        )
+    /// A plain copy for the maths. A day of a quit habit that is over and has no log was kept: there was
+    /// nothing to write down. Today waits until the person says so, or until it is over.
+    func record(today: Day) -> HabitRecord {
+        let todayKey = today.key
+        var (done, skipped) = (Set<Day>(), Set<Day>())
+        var share: [Day: Double] = [:]
+        var logged = Set<Day>()
+        for entry in completions {
+            guard let day = Day(key: entry.day) else { continue }
+            logged.insert(day)
+            if entry.skipped {
+                skipped.insert(day)
+                continue
+            }
+            let goal = entry.day < todayKey ? entry.goal ?? goal : goal
+            if kind.isMet(value: entry.value, goal: goal) {
+                done.insert(day)
+                share[day] = 1
+            } else if kind == .build, entry.value > 0 {
+                share[day] = Double(entry.value) / Double(max(goal, 1))
+            }
+        }
+        var schedule = schedule
+        if isArchived { schedule.days = [] }
+        let created = Day(createdAt)
+        if kind == .quit, created < today {
+            for day in (max(created.number, today.number - StreakMath.maxLookbackDays)..<today.number).map(Day.init(number:))
+            where schedule.isDue(day) && !logged.contains(day) {
+                done.insert(day)
+                share[day] = 1
+            }
+        }
+        return HabitRecord(id: id, schedule: schedule, created: created, done: done, skipped: skipped, share: share)
+    }
+
+    /// The sheet with this number, 0 for the first.
+    func sheet(_ number: Int) -> PrintSheet {
+        PrintSheet(icon: icon, ink: color, number: number, habitID: id)
     }
 
     /// What the reminder scheduler needs, safe to hand to async code.
-    var reminderPlan: ReminderPlan {
-        ReminderPlan(habitID: id, name: name, days: daySet, time: isArchived ? nil : reminder)
+    func reminderPlan(today: Day) -> ReminderPlan {
+        ReminderPlan(
+            habitID: id, name: name, days: daySet, time: isArchived ? nil : reminder,
+            isSettledToday: isMet(on: today) || isSkipped(on: today)
+        )
     }
 }

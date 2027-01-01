@@ -1,64 +1,51 @@
 import SwiftUI
 
-/// One plan in the carousel. The yearly card carries the Popular tag, its trial, the struck-through
-/// cost of a year of weekly, and the per-week price.
+/// One plan: its name, its free days, its price, and what that is a week.
 struct PlanCard: View {
     let plan: Plan
-    let weekly: Plan?
     let isSelected: Bool
     let select: () -> Void
 
-    private var strikePrice: String? {
-        guard plan.id == .yearly, let weekly, weekly.price > 0 else { return nil }
-        return (weekly.price * 52).formatted(.currency(code: weekly.currencyCode).precision(.fractionLength(2)))
-    }
-
     var body: some View {
         Button(action: select) {
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                HStack(spacing: Theme.Spacing.xxs) {
+            HStack(spacing: Theme.Spacing.sm) {
+                ZStack {
+                    Circle().strokeBorder(isSelected ? Theme.accent : Theme.ghost, lineWidth: 2)
+                    Circle().fill(Theme.accent).padding(5).scaleEffect(isSelected ? 1 : 0.01)
+                }
+                .frame(width: 24, height: 24)
+                .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 1) {
                     Text(plan.title)
-                        .font(Theme.Typeface.heading)
+                        .font(Theme.Typeface.name)
                         .foregroundStyle(Theme.ink)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                    if plan.id == .yearly {
-                        Text("Popular")
-                            .font(Theme.Typeface.micro)
-                            .foregroundStyle(Theme.onAccent)
-                            .padding(.horizontal, Theme.Spacing.xs - 2)
-                            .padding(.vertical, 2)
-                            .background(Theme.gold, in: .capsule)
-                            .fixedSize()
+                    if let days = plan.trialDays {
+                        Text("\(days) days free")
+                            .font(Theme.Typeface.captionStrong)
+                            .foregroundStyle(Theme.accent)
                     }
                 }
-                if let days = plan.trialDays {
-                    Text("\(days)-day free trial")
-                        .font(Theme.Typeface.captionStrong)
-                        .foregroundStyle(Theme.accent)
+                Spacer(minLength: Theme.Spacing.xs)
+                VStack(alignment: .trailing, spacing: 1) {
+                    Text("\(plan.displayPrice) a \(plan.period)")
+                        .font(Theme.Typeface.name)
+                        .foregroundStyle(Theme.ink)
+                    if plan.id == .yearly {
+                        Text("\(plan.displayPricePerWeek) a week")
+                            .font(Theme.Typeface.caption)
+                            .foregroundStyle(Theme.secondary)
+                    }
                 }
-                Spacer(minLength: 0)
-                if let strikePrice {
-                    Text(strikePrice)
-                        .font(Theme.Typeface.caption)
-                        .strikethrough()
-                        .foregroundStyle(Theme.muted)
-                }
-                Text(plan.displayPrice)
-                    .font(Theme.Typeface.numeralSmall)
-                    .foregroundStyle(Theme.accent)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                Text(plan.id == .weekly ? "per week" : "\(plan.displayPricePerWeek) / week")
-                    .font(Theme.Typeface.caption)
-                    .foregroundStyle(Theme.secondary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                .multilineTextAlignment(.trailing)
             }
-            .padding(Theme.Spacing.md)
-            .frame(maxWidth: .infinity, minHeight: Theme.Size.planCardHeight, alignment: .leading)
-            .background(isSelected ? Theme.accentTint : Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
-            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card).stroke(isSelected ? Theme.accent : Theme.hairline, lineWidth: isSelected ? Theme.Line.selection : Theme.Line.hairline))
+            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.sm)
+            .frame(maxWidth: .infinity, minHeight: 64)
+            .background(Theme.paper, in: .rect(cornerRadius: Theme.Radius.card))
+            .overlay {
+                RoundedRectangle(cornerRadius: Theme.Radius.card)
+                    .strokeBorder(isSelected ? Theme.accent : .clear, lineWidth: Theme.Line.selection)
+            }
             .contentShape(.rect)
         }
         .buttonStyle(PressStyle())

@@ -1,6 +1,6 @@
 import Foundation
 
-/// When in the day a habit belongs, for the Home time filter and the editor's time range.
+/// When in the day a habit belongs, for the filter on Today and the editor's time range.
 nonisolated enum TimeOfDay: String, CaseIterable, Identifiable, Sendable {
     case anytime, morning, afternoon, evening
 
@@ -15,12 +15,13 @@ nonisolated enum TimeOfDay: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// The part of the day `date` falls in. Anytime habits show in every part.
-    static func current(_ date: Date = .now) -> TimeOfDay {
-        switch DayMath.calendar.component(.hour, from: date) {
-        case 5..<12: .morning
-        case 12..<18: .afternoon
-        default: .evening
+    /// A time in this part of the day, for a first reminder.
+    var clock: ClockTime {
+        switch self {
+        case .anytime: .usual
+        case .morning: ClockTime(hour: 8, minute: 0)
+        case .afternoon: ClockTime(hour: 14, minute: 0)
+        case .evening: ClockTime(hour: 20, minute: 0)
         }
     }
 }

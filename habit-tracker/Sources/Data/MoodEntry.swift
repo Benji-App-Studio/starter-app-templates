@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-/// One mood check-in from the floating smiley: how it felt, and why.
+/// One mood: how a moment felt, and why.
 @Model
 final class MoodEntry {
     var id: UUID
@@ -25,9 +25,5 @@ final class MoodEntry {
 
     var mood: Mood {
         Mood(rawValue: moodRaw) ?? .calm
-    }
-
-    var day: String {
-        DayMath.dayKey(date)
     }
 }

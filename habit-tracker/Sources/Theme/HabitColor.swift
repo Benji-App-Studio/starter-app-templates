@@ -1,42 +1,59 @@
 import SwiftUI
 
-/// The eight pastel colors a habit can take. A card sits on `tint`, turns `fill` once done, and its
-/// gauge, calendar and grid marks use `solid`. Dark mode keeps the hue as a glow on the plum surface.
+/// The eight inks a habit can be printed in. The raw values are stored with each habit.
 nonisolated enum HabitColor: Int, CaseIterable, Identifiable, Sendable {
     case coral, butter, mint, sky, lavender, peach, rose, teal
 
     var id: Int { rawValue }
 
-    private var hex: (tint: UInt32, fill: UInt32, solid: UInt32) {
+    /// The ink as 0xRRGGBB. It is the same on light and on dark paper.
+    var hex: UInt32 {
         switch self {
-        case .coral: (0xFFE6E0, 0xFFC2B6, 0xEF7660)
-        case .butter: (0xFFF4D4, 0xFFE39A, 0xDDA21E)
-        case .mint: (0xE0F6E8, 0xB2E8C6, 0x3FAE6E)
-        case .sky: (0xDFF0FC, 0xB4DBF6, 0x3E96D6)
-        case .lavender: (0xEEE7FB, 0xD3C3F5, 0x8A6DDB)
-        case .peach: (0xFFEBDA, 0xFFCFA6, 0xE58D3C)
-        case .rose: (0xFCE3ED, 0xF6BCD3, 0xD9608F)
-        case .teal: (0xDBF4F2, 0xA6E2DC, 0x2A9F94)
+        case .coral: 0xEE483A
+        case .butter: 0xFFC400
+        case .mint: 0x009A62
+        case .sky: 0x0E7AD1
+        case .lavender: 0x8364D0
+        case .peach: 0xFF702C
+        case .rose: 0xFF5682
+        case .teal: 0x008C90
         }
     }
 
-    /// The card background before the habit is done.
-    @MainActor var tint: Color { Color(light: hex.tint, dark: hex.solid, darkOpacity: 0.16) }
-    /// The card background once the habit is done for the day.
-    @MainActor var fill: Color { Color(light: hex.fill, dark: hex.solid, darkOpacity: 0.42) }
-    /// Rings, calendar marks, grid squares and icons in charts.
-    @MainActor var solid: Color { Color(light: hex.solid, dark: hex.solid) }
+    @MainActor var ink: Color { Color(light: hex, dark: hex) }
+
+    /// Glyphs and numbers on a full dot of this ink.
+    @MainActor var onInk: Color {
+        switch self {
+        case .butter, .peach, .rose: Color(light: 0x20223F, dark: 0x20223F)
+        default: Color(light: 0xFFFFFF, dark: 0xFFFFFF)
+        }
+    }
 
     var name: String {
         switch self {
-        case .coral: "Coral"
-        case .butter: "Butter"
-        case .mint: "Mint"
-        case .sky: "Sky"
-        case .lavender: "Lavender"
-        case .peach: "Peach"
-        case .rose: "Rose"
+        case .coral: "Red"
+        case .butter: "Yellow"
+        case .mint: "Green"
+        case .sky: "Blue"
+        case .lavender: "Violet"
+        case .peach: "Orange"
+        case .rose: "Pink"
         case .teal: "Teal"
+        }
+    }
+
+    /// The inks that stand well behind this one, one after the other on new sheets.
+    var grounds: [HabitColor] {
+        switch self {
+        case .coral: [.butter, .teal, .sky, .rose]
+        case .butter: [.lavender, .coral, .teal, .sky]
+        case .mint: [.butter, .rose, .lavender, .peach]
+        case .sky: [.butter, .rose, .peach, .coral]
+        case .lavender: [.peach, .butter, .mint, .rose]
+        case .peach: [.teal, .lavender, .sky, .butter]
+        case .rose: [.butter, .sky, .teal, .lavender]
+        case .teal: [.rose, .butter, .peach, .lavender]
         }
     }
 
