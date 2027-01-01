@@ -9,6 +9,8 @@ Work in this order:
 
 All sizes are in points on a screen 402 wide and 874 high. Let the page stretch to other widths; keep the side margin of 20.
 
+The app sends the words that change as user attributes. If the editor does not list them yet, add them as text for the preview: `user.dog_name` with the value `Biscuit`.
+
 ## Products
 
 Add four products, in this order, with these names. Use the store's own products; if one is missing, stop and tell me.

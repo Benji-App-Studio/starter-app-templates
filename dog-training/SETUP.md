@@ -11,7 +11,8 @@ This guide turns the copy into your own app. It is written for you and for your 
 | [4. Mixpanel](#4-mixpanel-your-events) | Where people stop in the onboarding, and who pays | A Mixpanel account |
 | [5. Last check](#5-last-check) | Proof that it works on your phone | Your iPhone |
 
-Do the steps in this order. Steps 3 and 4 also work on their own, so you can start with them while Apple checks your account.
+Do the steps in this order: the code of each step uses the code of the step before. While Apple checks your account you can already make the other
+accounts and the tables. A service without a key is off, so the app also works when you stop after any step.
 
 **Give this to your agent:**
 
@@ -90,7 +91,7 @@ SUPABASE_KEY = sb_publishable_your_key
 *service role* may not: never put one in this project or in a chat.
 
 The app reads them through two files. Make these two changes, then run `xcodegen generate` (`brew install xcodegen` the first time).
-Connecting only one service? Leave out the lines of the others.
+They prepare all three services at once; the ones without a key stay off.
 
 **Change `Config/App.xcconfig`**
 
@@ -159,6 +160,39 @@ Connecting only one service? Leave out the lines of the others.
 +        SupabaseKey: $(SUPABASE_KEY)
          SupportEmail: $(SUPPORT_EMAIL)
          TermsURL: $(TERMS_URL)
+```
+
+`Analytics.swift` is the file for Mixpanel. It comes now because the paywall reports to it. Without a token it sends nothing.
+
+**New file `Sources/Services/Analytics.swift`**
+
+```swift
+import Foundation
+import Mixpanel
+
+/// The only file that talks to Mixpanel. Without a token nothing is sent, so the app runs as before.
+enum Analytics {
+    /// Made at the first event, so it is ready however early that event comes.
+    private static let mixpanel: MixpanelInstance? = {
+        let token = (Bundle.main.object(forInfoDictionaryKey: "MixpanelToken") as? String ?? "").trimmingCharacters(in: .whitespaces)
+        guard !token.isEmpty else { return nil }
+        // A project in the EU or India also needs its server: MixpanelOptions(token: token, serverURL: "https://api-eu.mixpanel.com")
+        let instance = Mixpanel.initialize(options: MixpanelOptions(token: token, trackAutomaticEvents: false))
+        #if DEBUG
+        instance.registerSuperProperties(["debug": true])
+        #endif
+        return instance
+    }()
+
+    static func track(_ event: String, _ properties: [String: any MixpanelType] = [:]) {
+        mixpanel?.track(event: event, properties: properties)
+    }
+
+    /// The Supabase user id. Never a name or an email.
+    static func identify(_ userID: UUID) {
+        mixpanel?.identify(distinctId: userID.uuidString.lowercased())
+    }
+}
 ```
 
 **New file `Sources/Purchases/SuperwallPurchaseService.swift`**
@@ -335,7 +369,7 @@ struct SuperwallPlans: View {
              .onChange(of: model.presentedPaywall) { _, next in
 ```
 
-Delete `Sources/Purchases/RevenueCatPurchaseService.swift`. `SuperwallPurchaseService` also sends the paywall's events to Mixpanel: until you do step 4, take out `handleSuperwallEvent`.
+Delete `Sources/Purchases/RevenueCatPurchaseService.swift`. 
 
 **Check:** the app builds, and after the onboarding your Superwall paywall shows, with the dog's name in the headline.
 
@@ -594,36 +628,7 @@ After step 14 come the paywall and then the reminder page.
 
 ### The code
 
-**New file `Sources/Services/Analytics.swift`**
-
-```swift
-import Foundation
-import Mixpanel
-
-/// The only file that talks to Mixpanel. Without a token nothing is sent, so the app runs as before.
-enum Analytics {
-    /// Made at the first event, so it is ready however early that event comes.
-    private static let mixpanel: MixpanelInstance? = {
-        let token = (Bundle.main.object(forInfoDictionaryKey: "MixpanelToken") as? String ?? "").trimmingCharacters(in: .whitespaces)
-        guard !token.isEmpty else { return nil }
-        // A project in the EU or India also needs its server: MixpanelOptions(token: token, serverURL: "https://api-eu.mixpanel.com")
-        let instance = Mixpanel.initialize(options: MixpanelOptions(token: token, trackAutomaticEvents: false))
-        #if DEBUG
-        instance.registerSuperProperties(["debug": true])
-        #endif
-        return instance
-    }()
-
-    static func track(_ event: String, _ properties: [String: any MixpanelType] = [:]) {
-        mixpanel?.track(event: event, properties: properties)
-    }
-
-    /// The Supabase user id. Never a name or an email.
-    static func identify(_ userID: UUID) {
-        mixpanel?.identify(distinctId: userID.uuidString.lowercased())
-    }
-}
-```
+`Analytics.swift` is there since step 2. Now add the events.
 
 **Change `Sources/GoodpupApp.swift`**
 
