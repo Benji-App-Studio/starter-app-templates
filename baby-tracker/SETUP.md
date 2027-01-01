@@ -18,7 +18,9 @@ accounts and the tables. A service without a key is off, so the app also works w
 
 > Read `SETUP.md` and `AGENTS.md`. Do step 1 with me, then wait. Before you create, publish or change anything in one of my
 > accounts, show me what it will be and wait for my yes. Never ask me for a password or a secret key in the chat: tell me
-> where to paste it. After each step run `scripts/check.sh` or build in Xcode, and tell me what you could not test.
+> where to paste it. After each step build the app, in Xcode or with
+> `xcodebuild -scheme Nestling -destination 'generic/platform=iOS Simulator' build`, and tell me what you could not test.
+> `scripts/check.sh` works only until step 2: it does not know the packages that come then.
 
 Files that go with this guide: [`setup/supabase.sql`](setup/supabase.sql) (the tables),
 [`setup/superwall-prompt.md`](setup/superwall-prompt.md) (builds the paywall) and [`setup/paywall/`](setup/paywall) (pictures of it).
@@ -109,8 +111,7 @@ They prepare all three services at once; the ones without a key stay off.
 ```diff
 --- a/Config/App.xcconfig
 +++ b/Config/App.xcconfig
-@@ -21,6 +21,9 @@ ACCENT_LIGHT = 2E5E5A
- ACCENT_DARK = 8CC5BD
+@@ -22,5 +22,8 @@ ACCENT_DARK = 8CC5BD
  
 -// RevenueCat public iOS key. Put it in Secrets.xcconfig (git-ignored, copy Secrets.example.xcconfig).
 -// With no key the app uses a built-in mock purchase, so everything runs out of the box.

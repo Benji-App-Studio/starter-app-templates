@@ -18,7 +18,9 @@ accounts and the tables. A service without a key is off, so the app also works w
 
 > Read `SETUP.md` and `AGENTS.md`. Do step 1 with me, then wait. Before you create, publish or change anything in one of my
 > accounts, show me what it will be and wait for my yes. Never ask me for a password or a secret key in the chat: tell me
-> where to paste it. After each step run `scripts/check.sh` or build in Xcode, and tell me what you could not test.
+> where to paste it. After each step build the app, in Xcode or with
+> `xcodebuild -scheme Goodpup -destination 'generic/platform=iOS Simulator' build`, and tell me what you could not test.
+> `scripts/check.sh` works only until step 2: it does not know the packages that come then.
 
 Files that go with this guide: [`setup/supabase.sql`](setup/supabase.sql) (the tables),
 [`setup/superwall-prompt.md`](setup/superwall-prompt.md) (builds the paywall) and [`setup/paywall/`](setup/paywall) (pictures of it).
@@ -98,8 +100,7 @@ They prepare all three services at once; the ones without a key stay off.
 ```diff
 --- a/Config/App.xcconfig
 +++ b/Config/App.xcconfig
-@@ -19,6 +19,9 @@ ACCENT_LIGHT = C4552B
- ACCENT_DARK = F08A5D
+@@ -20,5 +20,8 @@ ACCENT_DARK = F08A5D
  
 -// RevenueCat public iOS key. Put it in Secrets.xcconfig (git-ignored, copy Secrets.example.xcconfig).
 -// With no key the app uses a built-in mock purchase, so everything runs out of the box.
@@ -501,7 +502,7 @@ nonisolated struct ProfileRow: Encodable, Sendable {
     let from_shelter: Bool
     let birthday: String?
     let known_commands, issues, favorites, seen_stamps: [String]
-    let onboarding_done_at: Date
+    let onboarding_done_at: Date?
     let uses_kilometres: Bool
     let passport_issued_at: Date?
     let reminder_on: Bool
@@ -511,13 +512,14 @@ nonisolated struct ProfileRow: Encodable, Sendable {
 
 extension AppModel {
     /// The dog and the settings. Save it when the onboarding ends, and again when the profile or a setting changes.
-    var profileRow: ProfileRow {
+    /// Only the end of the onboarding gives a date: without one the column is left out, and the first date stays.
+    func profileRow(onboardingDoneAt: Date? = nil) -> ProfileRow {
         let dog = dog
         return ProfileRow(
             dog_name: dog.name, gender: dog.gender, age: dog.age, breed: dog.breed, daily_time: dog.dailyTime, role: dog.role,
             from_shelter: dog.fromShelter, birthday: answer(DogProfile.Key.birthday),
             known_commands: dog.knownCommands.sorted(), issues: dog.issues.sorted(), favorites: favorites.sorted(), seen_stamps: seenStamps.sorted(),
-            onboarding_done_at: .now, uses_kilometres: usesKilometres, passport_issued_at: passportIssued,
+            onboarding_done_at: onboardingDoneAt, uses_kilometres: usesKilometres, passport_issued_at: passportIssued,
             reminder_on: reminder.isOn, reminder_time: "\(reminder.hour):\(reminder.minute)", reminder_weekdays: reminder.weekdays.sorted()
         )
     }
@@ -541,11 +543,23 @@ These two rows are ready. Write the others in the same way, from the table above
 ```diff
 --- a/Sources/Features/Lesson/LessonReader.swift
 +++ b/Sources/Features/Lesson/LessonReader.swift
-@@ -157,4 +157,7 @@ struct LessonReader: View {
+@@ -149,12 +149,18 @@ struct LessonReader: View {
+ 
+     private func complete() {
++        let record: LessonRecord
+         if let existing = records.first(where: { $0.lessonID == lesson.id }) {
+             existing.rating = rating ?? existing.rating
++            record = existing
+         } else {
+-            context.insert(LessonRecord(lessonID: lesson.id, rating: rating))
++            record = LessonRecord(lessonID: lesson.id, rating: rating)
++            context.insert(record)
+             let done = Set(records.map(\.lessonID)).union([lesson.id])
+             finishesCourse = course.lessons.allSatisfy { done.contains($0.id) }
          }
          try? context.save()
 +        Analytics.track("lesson_completed", ["lesson_id": lesson.id, "course_id": course.id, "rating": rating ?? 0])
-+        let row = LessonRecord(lessonID: lesson.id, rating: rating).row
++        let row = record.row
 +        Task { try? await Backend.save(row, in: "lesson_records", key: "user_id,lesson_id") }
          celebrations += 1
          go(.lessonDone)
@@ -673,7 +687,7 @@ After step 14 come the paywall and then the reminder page.
          guard index < steps.count - 1 else {
 +            Analytics.track("onboarding_completed")
              model.onboardingDone = true
-+            let profile = model.profileRow
++            let profile = model.profileRow(onboardingDoneAt: .now)
 +            Task { try? await Backend.save(profile, in: "profiles", key: "user_id") }
              return
          }

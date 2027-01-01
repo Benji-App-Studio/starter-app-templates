@@ -53,6 +53,7 @@ Do not boot simulators from scripts. The owner runs the app.
 - `SETUP.md` is the guide for App Store Connect, Superwall, Supabase and Mixpanel. `setup/` holds the tables, the
   Superwall prompt and the pictures of the paywall. Use them only when the owner asks for it.
 - While you follow it, its steps come before what this file says about RevenueCat, accounts, servers and analytics.
+- From step 2 on, build with Xcode or `xcodebuild`: `scripts/check.sh` does not know the packages that come then.
 - Ask the owner before you create, publish or change anything in one of their accounts. They paste every key themself.
 
 ## Rules
