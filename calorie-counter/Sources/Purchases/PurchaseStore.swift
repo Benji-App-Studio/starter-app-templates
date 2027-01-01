@@ -6,16 +6,21 @@ import SwiftUI
 @Observable
 final class PurchaseStore {
     private(set) var plans: [Plan] = []
-    private(set) var isWorking = false
-    /// True only while a restore runs, so the link says "Restoring…" then and not during a purchase.
+    private(set) var isPurchasing = false
     private(set) var isRestoring = false
-    /// True while plans are being fetched; the paywall shows placeholder rows instead of jumping.
+    /// Either a purchase or a restore is running; both buttons wait.
+    var isWorking: Bool { isPurchasing || isRestoring }
+    /// True while plans are being fetched; the price page shows grey rows instead of jumping.
     private(set) var isLoadingPlans = false
     /// True when the store could not be reached; the paywall offers a retry.
     private(set) var plansFailed = false
 
     private let service: any PurchaseService
     private weak var model: AppModel?
+
+    func plan(_ id: PlanID) -> Plan? {
+        plans.first { $0.id == id }
+    }
 
     init(service: any PurchaseService) {
         self.service = service
@@ -44,28 +49,31 @@ final class PurchaseStore {
         }
     }
 
-    /// Returns an error message to show, or nil when it worked or the person cancelled.
-    func purchase(_ planID: PlanID) async -> String? {
-        isWorking = true
-        defer { isWorking = false }
+    /// Returns what to tell the person, or nil when it worked or they cancelled.
+    func purchase(_ planID: PlanID) async -> Notice? {
+        isPurchasing = true
+        defer { isPurchasing = false }
         do {
-            if try await service.purchase(planID) {
+            switch try await service.purchase(planID) {
+            case .purchased:
                 model?.entitled = true
+                return nil
+            case .cancelled:
+                return nil
+            case .pending:
+                return Notice(title: "Waiting for approval", message: "Your plan opens as soon as the purchase is approved.")
+            case .notActive:
+                return Notice(title: "Payment received", message: "Your plan is not open yet. Try Restore in a moment, or write to \(AppConfig.supportEmail).")
             }
-            return nil
         } catch {
-            return "The purchase did not go through. \(error.localizedDescription) Check your connection and try again, or tap Restore if you already subscribed."
+            return Notice(title: "Purchase failed", message: "The purchase did not go through. \(error.localizedDescription)")
         }
     }
 
     /// Describes the outcome for an alert.
     func restore() async -> Notice {
-        isWorking = true
         isRestoring = true
-        defer {
-            isWorking = false
-            isRestoring = false
-        }
+        defer { isRestoring = false }
         do {
             let active = try await service.restore()
             model?.entitled = active
@@ -75,10 +83,6 @@ final class PurchaseStore {
         } catch {
             return Notice(title: "Restore failed", message: "Check your connection and try again.")
         }
-    }
-
-    func plan(_ id: PlanID) -> Plan? {
-        plans.first { $0.id == id }
     }
 
     func resetMock() {

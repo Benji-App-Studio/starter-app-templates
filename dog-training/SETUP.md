@@ -275,6 +275,7 @@ import SwiftUI
 
 /// The paywall from the Superwall dashboard, in the place of `PlansView`. It closes from the X, after a purchase, and
 /// when the dashboard decides to show no paywall. Without a connection it says so and offers another try.
+/// Without a key Superwall is not there, and the practice page shows as before.
 struct SuperwallPlans: View {
     let placement: String
     let onClose: () -> Void
@@ -284,6 +285,10 @@ struct SuperwallPlans: View {
     @State private var isReady = false
 
     var body: some View {
+        if Superwall.isInitialized { dashboard } else { PlansView(onClose: onClose) }
+    }
+
+    private var dashboard: some View {
         ZStack {
             Theme.background.ignoresSafeArea()
             ProgressView()
@@ -747,6 +752,6 @@ On your iPhone, with a build from Xcode or TestFlight and a [sandbox tester](htt
 - [ ] Your rows are in Supabase. A second phone does not see them.
 - [ ] "Delete" in the app removes the user and the rows in Supabase.
 
-**Then take the practice paywall out.** When all of this works, delete `PlansView.swift`, `PlanTile.swift` and `PaywallLinks.swift`, and the parts of `PurchaseService`, `PurchaseStore`, `MockPurchaseService` and `PaywallConfig` that only they used. The thank-you page in `PlansView` goes with them: if you want to keep it, move it to its own view and show it from `SuperwallPlans` after a purchase.
+**Then take the practice paywall out.** When all of this works, let `SuperwallPlans` show its `dashboard` every time. Then delete `PlansView.swift`, `PlanTile.swift` and `PaywallLinks.swift`, and the parts of `PurchaseService`, `PurchaseStore`, `MockPurchaseService` and `PaywallConfig` that only they used. The thank-you page in `PlansView` goes with them: if you want to keep it, move it to its own view and show it from `SuperwallPlans` after a purchase. From then on the app needs the Superwall key: without it, it stops when the paywall opens.
 
 After that, go on with [release to the App Store](https://github.com/Benji-App-Studio/benji-app-skills/blob/main/skills/benji-launch/references/skill-asc-release.md).

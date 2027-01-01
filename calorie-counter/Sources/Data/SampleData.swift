@@ -1,77 +1,54 @@
 import Foundation
 import SwiftData
 
-/// Twelve believable days ending today, for screenshots and demos (development builds only).
-/// Today stops after lunch so the ring is part way. The same set comes back every time.
+/// Four believable weeks that end today after lunch, for screenshots and demos. Debug builds only. The same
+/// set comes back every time.
 enum SampleData {
-    private static let days = 12
+    private static let days = 28
 
     private static let menus: [Meal: [[String]]] = [
-        .breakfast: [["oatmeal", "banana", "coffee"], ["egg", "egg", "toast", "latte"], ["greek-yogurt", "berries"]],
-        .lunch: [["caesar"], ["sandwich", "apple"], ["burrito"], ["sushi"]],
-        .dinner: [["salmon", "rice", "broccoli"], ["chicken-breast", "sweet-potato", "salad"], ["pasta", "olive-oil"], ["pizza", "pizza", "beer"]],
+        .breakfast: [["oatmeal", "banana", "coffee"], ["egg", "toast", "latte"], ["greek-yogurt", "berries", "granola"]],
+        .lunch: [["caesar"], ["sandwich", "apple"], ["burrito"], ["sushi"], ["lentil-soup", "sourdough"]],
+        .dinner: [["salmon", "rice", "broccoli"], ["chicken-breast", "sweet-potato", "salad"], ["bolognese"], ["pizza", "beer"]],
         .snack: [["almonds"], ["protein-bar"], ["chocolate"], []],
     ]
 
-    /// Replaces every log with the sample days: meals, water, a few activities and weekly weigh-ins.
-    static func load(into context: ModelContext) throws {
+    /// Replaces every log with the sample days.
+    static func load(into context: ModelContext, today: Int) throws {
         try deleteAll(in: context)
-        let today = DayKey.today
-        var stamp = Date.now.addingTimeInterval(-Double(days) * 86_400)
-
-        for offset in stride(from: days - 1, through: 0, by: -1) {
-            let day = DayKey.shift(today, by: -offset)
-            for meal in Meal.allCases {
-                if offset == 0 && (meal == .dinner || meal == .snack) { continue }
-                let options = menus[meal] ?? []
-                guard !options.isEmpty else { continue }
-                let menu = options[(offset * 7 + meal.rawValue.count) % options.count]
-                for food in menu.compactMap(FoodCatalog.food) {
-                    let servings = food.id == "pizza" || food.id == "egg" ? 1 : (offset % 3 == 1 ? 1.5 : 1)
-                    stamp.addTimeInterval(1)
-                    context.insert(FoodLog(
-                        day: day,
-                        meal: meal,
-                        name: food.name,
-                        servings: servings,
-                        calories: Int((Double(food.calories) * servings).rounded()),
-                        protein: food.protein * servings,
-                        carbs: food.carbs * servings,
-                        fat: food.fat * servings,
-                        createdAt: stamp
-                    ))
-                }
-            }
-        }
+        let noon = Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: .now) ?? .now
         for offset in 0..<days {
             let day = DayKey.shift(today, by: -offset)
-            context.insert(WaterLog(day: day, glasses: offset == 0 ? 3 : 4 + offset % 3))
-            if offset % 3 == 1 {
-                context.insert(ActivityLog(day: day, name: offset % 2 == 0 ? "Walking" : "Cycling", minutes: 30 + offset * 2,
-                                           calories: 140 + offset * 10))
+            let date = Calendar.current.date(byAdding: .day, value: -offset, to: noon) ?? noon
+            for (place, meal) in Meal.allCases.enumerated() where offset > 0 || place < 2 {
+                let options = menus[meal] ?? []
+                for (index, food) in options[(offset * 7 + place * 3) % options.count].compactMap(FoodCatalog.food(id:)).enumerated() {
+                    let servings = offset % 3 == 1 && index == 0 ? 1.5 : 1
+                    context.insert(FoodLog(day: day, meal: meal, food: food, servings: servings,
+                                           createdAt: date.addingTimeInterval(Double(place * 3600 + index))))
+                }
+            }
+            context.insert(WaterLog(day: day, glasses: offset == 0 ? 3 : 4 + offset % 4))
+            if offset % 3 == 1, let activity = Activity.all.first(where: { $0.id == (offset % 2 == 0 ? "walking" : "cycling") }) {
+                let minutes = 30 + offset % 4 * 10
+                context.insert(ActivityLog(day: day, name: activity.name, minutes: minutes,
+                                           calories: activity.calories(minutes: minutes, weightKg: 68), createdAt: date))
+            }
+            if offset % 7 == 0 {
+                context.insert(WeightEntry(date: date, kg: 66.2 + Double(offset / 7) * 0.5))
             }
         }
-        for week in 0..<4 {
-            let date = Calendar.current.date(byAdding: .day, value: -week * 4, to: .now) ?? .now
-            context.insert(WeightEntry(date: date, kg: 66.2 + Double(week) * 0.6))
-        }
         try context.save()
     }
 
-    /// Every food, water, activity and weight entry.
+    /// Everything the person logged or saved.
     static func deleteAll(in context: ModelContext) throws {
-        try deleteAllLogs(in: context)
-        try context.delete(model: WaterLog.self)
-        try context.delete(model: ActivityLog.self)
-        try context.delete(model: WeightEntry.self)
-        try context.save()
-    }
-
-    /// Deletes row by row so every `@Query` sees the change.
-    static func deleteAllLogs(in context: ModelContext) throws {
-        for log in try context.fetch(FetchDescriptor<FoodLog>()) {
-            context.delete(log)
-        }
+        // Row by row, so that every open list sees it at once.
+        for log in try context.fetch(FetchDescriptor<FoodLog>()) { context.delete(log) }
+        for water in try context.fetch(FetchDescriptor<WaterLog>()) { context.delete(water) }
+        for activity in try context.fetch(FetchDescriptor<ActivityLog>()) { context.delete(activity) }
+        for weight in try context.fetch(FetchDescriptor<WeightEntry>()) { context.delete(weight) }
+        for food in try context.fetch(FetchDescriptor<SavedFood>()) { context.delete(food) }
         try context.save()
     }
 }

@@ -1,38 +1,33 @@
 import SwiftUI
 
-/// One white card in Settings: a title, an optional line under it, and a thin trailing arrow (or
-/// whatever the row holds instead). Used as the label of buttons, links and menus.
+/// One action in a settings card.
 struct SettingsRow: View {
     let title: String
-    var subtitle: String?
-    var trailing: String? = "arrow.right"
-    var titleColor: Color = Theme.ink
+    let symbol: String
+    var ink = Theme.ink
+    let action: () -> Void
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.sm) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(Theme.Typeface.bodyBold)
-                    .foregroundStyle(titleColor)
-                if let subtitle {
-                    Text(subtitle)
-                        .font(Theme.Typeface.callout)
-                        .foregroundStyle(Theme.muted)
-                }
-            }
-            .multilineTextAlignment(.leading)
-            Spacer(minLength: Theme.Spacing.xs)
-            if let trailing {
-                Image(systemName: trailing)
-                    .font(.body.weight(.light))
-                    .foregroundStyle(Theme.ink)
-                    .accessibilityHidden(true)
-            }
+        Button(action: action) {
+            Label(title, systemImage: symbol)
+                .labelStyle(SettingsLabel(ink: ink))
+                .padding(.horizontal, Theme.Spacing.md)
+                .padding(.vertical, Theme.Spacing.xs)
+                .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                .contentShape(.rect)
         }
-        .padding(.horizontal, Theme.Spacing.md)
-        .padding(.vertical, Theme.Spacing.sm)
-        .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.field))
-        .contentShape(.rect(cornerRadius: Theme.Radius.field))
+        .buttonStyle(.press)
+    }
+}
+
+/// The symbol in the app's color, the words in one column.
+struct SettingsLabel: LabelStyle {
+    var ink = Theme.ink
+
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            configuration.icon.font(Theme.Typeface.strong).foregroundStyle(ink == Theme.ink ? Theme.accentInk : ink).frame(width: 28)
+            configuration.title.font(Theme.Typeface.strong).foregroundStyle(ink).multilineTextAlignment(.leading)
+        }
     }
 }

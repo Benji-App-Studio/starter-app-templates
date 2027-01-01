@@ -1,12 +1,12 @@
 import SwiftUI
 
-/// A decorative illustration from the asset catalog (all made for BiteCount).
-/// Hidden from VoiceOver; the text next to it carries the meaning.
+/// A decorative picture from the asset catalog (all made for BiteCount). Hidden from VoiceOver; the text
+/// next to it carries the meaning.
 struct Art: View {
     let name: String
-    var height: CGFloat?
+    let height: CGFloat
 
-    init(_ name: String, height: CGFloat? = nil) {
+    init(_ name: String, height: CGFloat) {
         self.name = name
         self.height = height
     }

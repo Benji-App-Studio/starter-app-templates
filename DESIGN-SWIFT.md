@@ -131,14 +131,16 @@ Each row describes one template as it ships.
 - **Tempo**: a roll takes 0.85 s, pages 0.38 s, words come on behind a roller's edge; sheets move from page to page. Reduce Motion: no roll, short cross-fades.
 
 ### BiteCount — calorie counter (`calorie-counter`, target `BiteCount`)
-- **World**: a friendly food coach. **Character**: warm, encouraging, clear.
-- **Type**: serif display for titles and the numbers people feel; SF Rounded for everything else; all Dynamic Type.
-- **Palette**: accent coral `#F2665A` (dark `#F47A6E`), ink plum `#2B2340`, cards `#F6F4FA`; header tints blush, sky, peach, mint, lemon, lilac; carbs blue, protein pink, fat amber, fibre green; over target red, always with words.
-- **Art**: Berry (a strawberry mascot) in 12 poses, 16 spot illustrations, plant stages, meal icons; charts, the wheel and confetti are drawn in SwiftUI.
-- **Navigation**: `TabView` — Coach, Journal, Profile.
-- **Onboarding and paywall**: a long quiz (about 90 steps, with prediction updates and plan sheets), a plan page, the paywall with an all-plans sheet, and a spin-the-wheel offer.
-- **Tempo**: `.smooth`, no overshoot; the wheel decelerates over about 4 s (0.6 s under Reduce Motion, confetti off).
-
+- **World**: Berry's kitchen table. A checked cloth with a wavy edge, a white plate and one donut that is as big as the day. Every food takes a bite. **Character**: friendly, plain, never blaming.
+- **Type**: SF Rounded, heavy for titles and every number (monospaced digits). All Dynamic Type; rows stack at accessibility sizes (`TextFitStack`), and only what stands on the plate, in charts and in round buttons is capped.
+- **Palette**: page `#FBF5F3` / `#181019`, white cards / `#281C2A`, dark berry `#3A1832` for words and buttons (light in dark), strawberry accent `#F2665A` / `#F47A6E` (xcconfig) for what is picked and for progress, cloth `#FFE6E0` / `#412A3F`. Sprinkles and bars share their colours: carbs yellow, protein raspberry, fat mint. The plate stays light in both looks. Over the goal is never red.
+- **Surfaces**: white cards with 24 pt corners and a 20 pt gutter, no shadows, hairlines inside; a dark capsule at the foot over a soft page edge; a picked row gets a strawberry border and a bite out of its corner.
+- **Navigation**: the first run is one table (`KitchenView`): only the words below the cloth change. Then a floating bar with Today · Coach · Me and a round + for food. Everything else is a sheet.
+- **Signature**: the donut (`PlateStage`). Three quick bites take the piece that was logged, crumbs fall, Berry walks on along the rim, and the number counts down. Other days slide in on their own plate; while fasting a glass cover stands over it.
+- **Onboarding**: 17 pages in which the donut is made: dough, icing, sprinkles in the macro shares. Every answer is used. The plan page has the calories, the macros and a likely month; then the price, mealtimes, and a first bite on the plate of the day page.
+- **Paywall**: soft. Full prices, what Premium opens, "Not now"; then a welcome price once, without a clock, which stays in the list. Logging is free; lessons, recipes, the week, long fasts and fibre, sugars and salt are Premium.
+- **Care**: young, pregnant or a past eating disorder: no deficit, target, date or fasting.
+- **Art**: Berry, donut, plate, cloth, glass and cover are drawn in code; meals, five plant stages and three spots are original pictures.
 ### Lean Hours — fasting timer (`fasting-timer`, target `LeanHours`)
 - **World**: a friendly fasting and weight coach with an otter mascot, Pip (blue scarf). A full quiz funnel. **Character**: bright, steady, encouraging.
 - **Type**: Sora SemiBold for titles, timers and big numbers; SF Rounded headlines; SF body. All Dynamic Type; side-by-side cards stack at accessibility sizes, and only chrome inside fixed shapes (ring centre, stats pill, charts) and pinned bottom bars are capped (`Theme.denseTypeLimit`), drawn illustrations (onboarding visuals, projection, wheel) at `Theme.illustrationTypeLimit`.

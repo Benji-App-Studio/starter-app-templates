@@ -12,8 +12,6 @@ final class RevenueCatPurchaseService: PurchaseService {
         self.apiKey = apiKey
     }
 
-    var supportsDashboardPaywall: Bool { true }
-
     func configure(onChange: @escaping (Bool) -> Void) {
         #if DEBUG
         Purchases.logLevel = .warn
@@ -33,6 +31,8 @@ final class RevenueCatPurchaseService: PurchaseService {
     func plans() async throws -> [Plan] {
         let offerings = try await Purchases.shared.offerings()
         let packages = offerings.current?.availablePackages ?? []
+        // Someone who had the trial before pays at once, so they are not promised one.
+        let eligibility = await Purchases.shared.checkTrialOrIntroDiscountEligibility(packages: packages)
         return PaywallConfig.plans.compactMap { config in
             guard let package = packages.first(where: { $0.identifier == config.packageID }) else { return nil }
             let product = package.storeProduct
@@ -42,22 +42,26 @@ final class RevenueCatPurchaseService: PurchaseService {
                 displayPrice: product.localizedPriceString,
                 price: product.price,
                 period: config.period,
-                trialDays: product.introductoryDiscount.flatMap(Self.trialDays),
+                trialDays: eligibility[package]?.status.isEligible == true ? Self.trialDays(product.introductoryDiscount) : 0,
                 currencyCode: product.currencyCode ?? "USD",
                 months: config.months
             )
         }
     }
 
-    func purchase(_ planID: PlanID) async throws -> Bool {
+    func purchase(_ planID: PlanID) async throws -> PurchaseOutcome {
         let config = PaywallConfig.plans.first { $0.id == planID }
         let offerings = try await Purchases.shared.offerings()
         guard let package = offerings.current?.availablePackages.first(where: { $0.identifier == config?.packageID }) else {
             throw PurchaseError.missingPackage
         }
-        let result = try await Purchases.shared.purchase(package: package)
-        if result.userCancelled { return false }
-        return Self.isEntitled(result.customerInfo)
+        do {
+            let result = try await Purchases.shared.purchase(package: package)
+            if result.userCancelled { return .cancelled }
+            return Self.isEntitled(result.customerInfo) ? .purchased : .notActive
+        } catch ErrorCode.paymentPendingError {
+            return .pending
+        }
     }
 
     func restore() async throws -> Bool {
@@ -68,16 +72,17 @@ final class RevenueCatPurchaseService: PurchaseService {
         info.entitlements.active[AppConfig.entitlementID] != nil
     }
 
-    private static func trialDays(_ discount: StoreProductDiscount) -> Int? {
-        guard discount.paymentMode == .freeTrial else { return nil }
+    /// Free days in the store's introductory offer, 0 when the offer is paid or missing.
+    private static func trialDays(_ discount: StoreProductDiscount?) -> Int {
+        guard let discount, discount.paymentMode == .freeTrial else { return 0 }
         let period = discount.subscriptionPeriod
-        switch period.unit {
-        case .day: return period.value
-        case .week: return period.value * 7
-        case .month: return period.value * 30
-        case .year: return period.value * 365
-        @unknown default: return nil
+        let unitDays = switch period.unit {
+        case .day: 1
+        case .week: 7
+        case .month: 30
+        case .year: 365
         }
+        return period.value * unitDays * discount.numberOfPeriods
     }
 
     enum PurchaseError: LocalizedError {

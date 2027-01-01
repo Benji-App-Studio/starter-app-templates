@@ -1,31 +1,5 @@
 import Foundation
 
-/// A purchasable plan as the paywall shows it.
-struct Plan: Identifiable, Hashable {
-    let id: PlanID
-    let title: String
-    /// Localized price, e.g. "$39.99".
-    let displayPrice: String
-    let price: Decimal
-    let period: String
-    let trialDays: Int?
-    let currencyCode: String
-    let months: Int
-
-    /// Price per month, so yearly plans compare with the monthly one.
-    var pricePerMonth: Decimal { months > 0 ? price / Decimal(months) : price }
-
-    var displayPricePerMonth: String {
-        pricePerMonth.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
-    }
-
-    /// A stand-in row with the configured shape, shown redacted while real prices load.
-    static func placeholder(for config: PlanConfig) -> Plan {
-        Plan(id: config.id, title: config.title, displayPrice: "$00.00", price: 0,
-             period: config.period, trialDays: nil, currencyCode: "USD", months: config.months)
-    }
-}
-
 /// What a store backend provides. `MockPurchaseService` and `RevenueCatPurchaseService` implement it;
 /// screens only talk to `PurchaseStore`.
 protocol PurchaseService: AnyObject {
@@ -33,12 +7,18 @@ protocol PurchaseService: AnyObject {
     func configure(onChange: @escaping (Bool) -> Void)
     func isEntitled() async throws -> Bool
     func plans() async throws -> [Plan]
-    /// True when the purchase went through, false when the person cancelled.
-    func purchase(_ planID: PlanID) async throws -> Bool
+    func purchase(_ planID: PlanID) async throws -> PurchaseOutcome
     /// The entitlement after restoring.
     func restore() async throws -> Bool
-    /// True when the paywall designed in the RevenueCat dashboard can be shown.
-    var supportsDashboardPaywall: Bool { get }
+}
+
+/// How a purchase ended when the store reported no error.
+enum PurchaseOutcome {
+    case purchased, cancelled
+    /// Someone else has to approve it first (Ask to Buy).
+    case pending
+    /// Paid, but the entitlement did not open: the product is not attached to it in RevenueCat.
+    case notActive
 }
 
 enum PurchaseServiceFactory {

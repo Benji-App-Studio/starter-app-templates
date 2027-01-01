@@ -1,131 +1,132 @@
-import StoreKit
 import SwiftData
 import SwiftUI
 
-/// Settings from the Profile gear: goals and diary, appearance, subscription, help and legal, and
-/// deleting data. Debug builds add sample data and a full reset.
+/// Plan, mealtimes, look, Premium, help and data, each group on its own card.
 struct SettingsView: View {
+    let latestWeight: Double?
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.openURL) private var openURL
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.modelContext) private var context
+    @Environment(\.openURL) private var openURL
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
+    @State private var permission = NotificationPermission.notAsked
     @State private var notice: Notice?
-    @State private var showsManage = false
-    @State private var showsDiary = false
-    @State private var showsUpsell = false
-    @State private var confirmsDelete = false
+    @State private var lock: PremiumLock?
+    @State private var asksDelete = false
 
     var body: some View {
         @Bindable var model = model
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                    header("My profile")
-                    NavigationLink { GoalsView() } label: {
-                        SettingsRow(title: "My goals", subtitle: "\(model.dailyTarget) Cal a day")
-                    }
-                    Button { showsDiary = true } label: {
-                        SettingsRow(title: "Diary settings", subtitle: "Water, fasting and meals")
-                    }
-                    Menu {
-                        Picker("Appearance", selection: $model.appearance) {
-                            ForEach(Appearance.allCases) { Text($0.title).tag($0) }
-                        }
-                    } label: {
-                        SettingsRow(title: "Appearance", subtitle: model.appearance.title, trailing: "chevron.up.chevron.down")
-                    }
-                    header("Subscription")
-                    if model.entitled {
-                        SettingsRow(title: "Premium", subtitle: "Thank you for your support", trailing: "checkmark.seal.fill")
-                    } else {
-                        Button { showsUpsell = true } label: {
-                            SettingsRow(title: "Unlock Premium", subtitle: "Your plan, recipes and coaching", trailing: "lock.fill")
-                        }
-                    }
-                    Button { Task { notice = await store.restore() } } label: {
-                        SettingsRow(title: store.isWorking ? "Restoring…" : "Restore purchase")
-                    }
-                    .disabled(store.isWorking)
-                    Button { showsManage = true } label: { SettingsRow(title: "Manage subscription") }
-                    header("Other")
-                    Button { openURL(AppConfig.contactURL) } label: { SettingsRow(title: "Contact us") }
-                    Button { requestReview() } label: { SettingsRow(title: "Rate \(AppConfig.name)") }
-                    ShareLink(item: "I'm tracking my meals with \(AppConfig.name). Join me!") {
-                        SettingsRow(title: "Invite friends", trailing: "square.and.arrow.up")
-                    }
-                    Button { openURL(AppConfig.termsURL) } label: { SettingsRow(title: "Terms of use") }
-                    Button { openURL(AppConfig.privacyURL) } label: { SettingsRow(title: "Privacy policy") }
-                    Button { confirmsDelete = true } label: {
-                        SettingsRow(title: "Delete all my data", trailing: "trash", titleColor: Theme.over)
-                    }
-                    .padding(.top, Theme.Spacing.md)
-                    #if DEBUG
-                    header("Development")
-                    Button { loadSample() } label: { SettingsRow(title: "Load sample data") }
-                    Button {
-                        try? SampleData.deleteAll(in: context)
-                        store.resetMock()
-                        model.reset()
-                        dismiss()
-                    } label: {
-                        SettingsRow(title: "Reset to first launch", titleColor: Theme.over)
-                    }
-                    #endif
-                    Text("Version \(AppConfig.version) (\(AppConfig.build))")
-                        .font(Theme.Typeface.caption)
-                        .foregroundStyle(Theme.muted)
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, Theme.Spacing.lg)
+        SheetPage(title: "Settings") {
+            group("Plan") {
+                SettingsRow(title: "Change my answers", symbol: "slider.horizontal.3") {
+                    dismiss()
+                    model.changeAnswers(weightKg: latestWeight)
                 }
-                .buttonStyle(PressStyle())
-                .padding(.horizontal, Theme.Spacing.gutter)
-                .padding(.bottom, Theme.Spacing.xl)
+                RowLine()
+                HStack {
+                    Label("Weight in", systemImage: "scalemass.fill").labelStyle(SettingsLabel()).accessibilityHidden(true)
+                    Spacer()
+                    Picker("Weight in", selection: $model.usesPounds) {
+                        Text("kg").tag(false)
+                        Text("lb").tag(true)
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.segmented)
+                    .frame(width: 120)
+                }
+                .padding(.horizontal, Theme.Spacing.md)
+                .frame(minHeight: 56)
             }
-            .background(Theme.card.ignoresSafeArea())
-            .tint(Theme.ink)
-            .navigationTitle("Settings")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            group("Mealtimes") {
+                MealtimeRows(reminders: $model.reminders)
+                if model.reminders.isOn, permission != .granted {
+                    RowLine()
+                    SettingsRow(title: permission == .needsSettings ? "Messages are off in iOS. Open Settings" : "Allow messages", symbol: "bell.badge.fill", action: allow)
+                }
             }
-            .manageSubscriptionsSheet(isPresented: $showsManage)
-            .sheet(isPresented: $showsDiary) { DiarySettingsSheet() }
-            .sheet(isPresented: $showsUpsell) { UpsellSheet() }
-            .confirmationDialog("Delete all your data?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                Button("Delete everything", role: .destructive) { deleteAll() }
-            } message: {
-                Text("Food, water, activity and weight entries are removed from this iPhone. This cannot be undone.")
+            group("Look") {
+                Picker("Look", selection: $model.appearance) {
+                    ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .padding(Theme.Spacing.md)
             }
-            .noticeAlert($notice)
+            group("Premium") {
+                if model.entitled {
+                    SettingsRow(title: "Manage my plan", symbol: "star.fill") { openURL(URL(string: "https://apps.apple.com/account/subscriptions") ?? AppConfig.termsURL) }
+                } else {
+                    SettingsRow(title: "See Premium", symbol: "star.fill") { lock = .general }
+                }
+                RowLine()
+                SettingsRow(title: store.isRestoring ? "Restoring…" : "Restore purchases", symbol: "arrow.clockwise") { Task { notice = await store.restore() } }
+                    .disabled(store.isWorking)
+            }
+            group("Help") {
+                SettingsRow(title: "Write to us", symbol: "envelope.fill") { openURL(AppConfig.contactURL) }
+                RowLine()
+                SettingsRow(title: "Terms of use", symbol: "doc.text.fill") { openURL(AppConfig.termsURL) }
+                RowLine()
+                SettingsRow(title: "Privacy policy", symbol: "hand.raised.fill") { openURL(AppConfig.privacyURL) }
+            }
+            group("Your data") {
+                SettingsRow(title: "Delete everything", symbol: "trash.fill", ink: Theme.alert) { asksDelete = true }
+                #if DEBUG
+                RowLine()
+                SettingsRow(title: "Load sample data (debug)", symbol: "wand.and.stars") { try? SampleData.load(into: context, today: model.today) }
+                RowLine()
+                SettingsRow(title: "End the test plan (debug)", symbol: "star.slash.fill") {
+                    store.resetMock()
+                    model.entitled = false
+                }
+                #endif
+            }
+            Text("Everything you log stays on this iPhone. \(AppConfig.name) \(AppConfig.version) (\(AppConfig.build)). The app counts; it does not give medical advice.")
+                .font(Theme.Typeface.footnote)
+                .foregroundStyle(Theme.muted)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, Theme.Spacing.sm)
+        }
+        // A sheet keeps its last look when it is told "no preference", so System passes on what it is now.
+        .preferredColorScheme(model.appearance.colorScheme ?? systemScheme)
+        .task { permission = await Reminders.currentPermission() }
+        .onChange(of: model.reminders.isOn) { _, isOn in if isOn, permission == .notAsked { allow() } }
+        .noticeAlert($notice)
+        .paywall($lock)
+        .confirmationDialog("Delete everything?", isPresented: $asksDelete, titleVisibility: .visible) {
+            Button("Delete everything", role: .destructive, action: deleteAll)
+        } message: {
+            Text("Your foods, weights, answers, mealtimes and settings are removed from this iPhone. This can't be undone. A subscription goes on until you cancel it in the App Store.")
         }
     }
 
-    private func header(_ title: String) -> some View {
-        Text(title)
-            .font(Theme.Typeface.body)
-            .foregroundStyle(Theme.muted)
-            .padding(.top, Theme.Spacing.lg)
-            .padding(.leading, Theme.Spacing.xxs)
-            .accessibilityAddTraits(.isHeader)
+    private var systemScheme: ColorScheme? {
+        UITraitCollection.current.userInterfaceStyle == .dark ? .dark : .light
+    }
+
+    private func group(_ title: String, @ViewBuilder rows: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            Text(title).font(Theme.Typeface.calloutStrong).foregroundStyle(Theme.body).padding(.leading, Theme.Spacing.xs).accessibilityAddTraits(.isHeader)
+            VStack(spacing: 0, content: rows).card(padding: 0)
+        }
+    }
+
+    private func allow() {
+        Task {
+            if permission == .needsSettings {
+                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            } else {
+                permission = await Reminders.requestPermission()
+                if permission == .denied { permission = .needsSettings }
+            }
+        }
     }
 
     private func deleteAll() {
-        do {
-            try SampleData.deleteAll(in: context)
-            notice = Notice(title: "Data deleted", message: "Your diary is empty again.")
-        } catch {
-            notice = Notice(title: "Could not delete", message: "Try again.")
-        }
-    }
-
-    private func loadSample() {
-        do {
-            try SampleData.load(into: context)
-            notice = Notice(title: "Sample data loaded", message: "Twelve days of meals, water, activities and weigh-ins.")
-        } catch {
-            notice = Notice(title: "Could not load sample data", message: "Try again.")
-        }
+        try? SampleData.deleteAll(in: context)
+        Reminders.cancelAll()
+        dismiss()
+        model.deleteEverything()
     }
 }

@@ -1,9 +1,9 @@
 import Foundation
 
-/// Grams of protein, carbs, fat and fibre.
+/// The day's goals in grams.
 struct Macros: Equatable {
     var protein: Double
     var carbs: Double
     var fat: Double
-    var fiber: Double = 0
+    var fiber: Double
 }

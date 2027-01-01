@@ -1,24 +1,24 @@
 import Foundation
 
-/// How the quiz answers become a daily calorie target: Mifflin-St Jeor resting energy from sex, age,
-/// height and weight, times an activity factor from "active or seated" and workout frequency, plus a
-/// goal adjustment set by the pace. Reads the step ids in `QuizSteps`; change both together.
+/// How the answers become the calories of a day: Mifflin-St Jeor resting energy from sex, age, height and
+/// weight, times an activity factor, plus or minus what the goal and the pace ask for. Reads the question
+/// ids in `QuizSteps`; change both together.
 enum TargetMath {
-    static let minimum = 1200
     static let maximum = 4000
-    static let step = 10
     private static let fallback = 2000
 
-    static func clamp(_ value: Int) -> Int {
-        let stepped = Int((Double(value) / Double(step)).rounded()) * step
-        return min(maximum, max(minimum, stepped))
+    /// The lowest goal the app suggests or accepts: 1,200 for women, 1,500 for men, in between otherwise.
+    static func minimum(_ answers: QuizAnswers) -> Int {
+        switch answers.gender {
+        case "female": 1200
+        case "male": 1500
+        default: 1350
+        }
     }
 
-    /// Calories burned on a typical day.
+    /// Calories used on a normal day.
     static func maintenance(_ answers: QuizAnswers) -> Int {
-        guard let weight = answers.weightKg, let height = answers.heightCm, let age = answers.age else {
-            return fallback
-        }
+        guard let weight = answers.weightKg, let height = answers.heightCm, let age = answers.age else { return fallback }
         let sexTerm: Double = switch answers.gender {
         case "male": 5
         case "female": -161
@@ -35,29 +35,31 @@ enum TargetMath {
         return Int(resting * (base + workouts))
     }
 
-    /// Negative to lose, positive to gain.
+    /// Negative to lose, positive to gain, 0 when the plan keeps the weight.
     static func adjustment(_ answers: QuizAnswers) -> Int {
-        let pace = min(2, max(0, answers.pace))
+        guard !answers.care.keepsWeight else { return 0 }
         return switch answers.goal {
-        case .lose: [-300, -500, -700][pace]
-        case .recomp: [-150, -250, -350][pace]
-        case .muscle: [200, 300, 400][pace]
+        case .lose: [-300, -500, -700][answers.pace]
+        case .recomp: [-150, -250, -350][answers.pace]
+        case .muscle: [200, 300, 400][answers.pace]
         case .healthy: 0
         }
     }
 
     static func suggestedTarget(_ answers: QuizAnswers) -> Int {
-        clamp(maintenance(answers) + adjustment(answers))
+        let exact = Double(maintenance(answers) + adjustment(answers))
+        return min(maximum, max(minimum(answers), Int((exact / 10).rounded()) * 10))
     }
 
-    /// 25 / 45 / 30 split of protein, carbs and fat (4, 4 and 9 kcal per gram), fibre 14 g per 1,000 kcal.
+    /// 25 / 45 / 30 percent of the calories from protein, carbs and fat; 14 g of fibre for each 1,000.
     static func macroTargets(calories: Int) -> Macros {
         let kcal = Double(calories)
-        return Macros(
-            protein: (kcal * 0.25 / 4).rounded(),
-            carbs: (kcal * 0.45 / 4).rounded(),
-            fat: (kcal * 0.3 / 9).rounded(),
-            fiber: (kcal / 1000 * 14).rounded()
-        )
+        return Macros(protein: (kcal * 0.25 / 4).rounded(), carbs: (kcal * 0.45 / 4).rounded(),
+                      fat: (kcal * 0.3 / 9).rounded(), fiber: (kcal / 1000 * 14).rounded())
+    }
+
+    /// The lowest weight that is still healthy for the height (BMI 18.5). The target question stops there.
+    static func lowestHealthyWeight(heightCm: Double) -> Double {
+        18.5 * pow(heightCm / 100, 2)
     }
 }

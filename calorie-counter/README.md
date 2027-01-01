@@ -1,163 +1,155 @@
 # BiteCount
 
-A native SwiftUI calorie counter with a full quiz funnel: a long, friendly quiz that builds a plan,
-a soft paywall, a spin-the-wheel discount with a 10-minute countdown, then a Journal with meals,
-water, fasting, activities and a seed that grows with your streak. The mascot is **Berry**, a
-strawberry. Every illustration was made for BiteCount. Everything is stored on the device.
+A native SwiftUI calorie counter with one idea: your day is a donut. It is as big as your daily calories, every food you log
+takes a bite, and what is left is yours. Berry, a small strawberry, stands on the rim and walks on with each bite. Around it: a food
+list that works offline, water, movement, fasting, weight, short lessons, recipes and a weekly look back. Everything is stored on
+the phone with SwiftData; there is no account and no backend. iOS 26, Swift 6, light and dark.
+
+It opens with a short quiz that builds the plan (and the donut) and a soft price page. Logging is free; Premium adds the coach.
+Every picture was made for this template, and the donut, the plate, the cloth and the water are drawn in code.
 
 ## Why this niche
 
-Food logging is a large category in consumer health. This template sells the plan before the
-app: a long personalised quiz, a sales page and a discount when the person says no.
+Food logging is a large category in consumer health, and most apps in it feel like a spreadsheet. This one gives the same numbers a
+picture that a person understands in one second, and it asks for money only for the parts that teach.
 
-Benchmarks: Health & Fitness median $9.99/mo and about $39.94/yr ([RevenueCat 2026](https://www.revenuecat.com/state-of-subscription-apps-2026/)).
-The mock plans: yearly $83.99, family $119.99 a year, monthly $14.99, and the wheel's yearly offer at
-$20.99 (75% off the yearly price).
+The mock plans (`Sources/Config/PaywallConfig.swift`): $83.99 a year, $14.99 a month, $119.99 a year for a family, and a welcome
+price of $20.99 a year. For comparison, Health & Fitness has a median of $9.99 a month and about $39.94 a year
+([RevenueCat 2026](https://www.revenuecat.com/state-of-subscription-apps-2026/)). Set the real prices in App Store Connect.
 
-## The flow
+## Features
 
-1. **Quiz** (`Features/Onboarding`): 61 data-driven steps, 63 screens with the welcome carousel, in
-   four coloured sections (Profile coral, Environment green, Habits blue, Your needs violet), each
-   with its own progress bar. Question types: single choice that moves on by itself, multi-select
-   with a "none" option, yes/no, pills, name, age → height → weight on one page (cm or ft/in, kg or
-   lb), target weight and pace slider, event date, a yo-yo diet chart, loaders, Berry quotes, four
-   "plan updated" prediction charts, a habit-loop diagram, a science slideshow and the personal
-   program page. Follow-ups are skipped after a "No" (event date, past methods, snack triggers,
-   workout days, invite). Some answers slide up a "Your plan has been updated" sheet.
-2. **Paywall** (`Features/Paywall`): "Begin your BiteCount journey!", a landscape scene drawn in
-   code, yearly (Best value) and family plans, "View all plans" for monthly, Restore | Terms |
-   Privacy. "Not now" goes to the wheel, Back returns to the plan.
-3. **Wheel** (`Features/Offer`): "Get a better deal", spin once (10%), "It's not over yet!", spin
-   again (the gift), confetti. The discount shown is computed from the real offer and yearly
-   prices once they load.
-4. **Offer**: "Congratulations!", a −75% card, a days / hours / min / sec countdown and the monthly
-   and yearly offer price. The 10-minute deadline is stored once, so the offer screen and the
-   Journal's offer card always agree. Closing moves on.
-5. **Welcome**: a notification primer (Later / OK asks iOS), the daily goal reveal with macro rings
-   and a camping scene, two logging tips, then "Let's log your first meal" (Breakfast / Lunch /
-   Dinner, or "I haven't eaten yet today"). A purchase anywhere in steps 1–4 jumps here.
-6. **App**: Coach / Journal / Profile tabs.
+- **Quiz** (17 pages, two of them only when they apply): name, goal, sex, age with height and weight, health, target weight and pace,
+  movement, workouts, way of eating, foods to avoid, the hardest meal, snacks, what belongs on the day page, and what you want to learn. The donut is made
+  on the way: dough, icing, sprinkles. Every answer changes something in the app. The last page shows the calories of a day, the three
+  macros and, when there is a target, the likely month.
+- **Price page** (soft): three plans with the full price and the price a month, what Premium opens, Restore, Terms, Privacy and "Not now".
+  Someone who goes on sees a welcome price once. It has no clock: it stays in the plan list from then on.
+- **Mealtimes**: one short message at the meals you choose. A meal that is in the log already gets none.
+- **First bite**: log one food and see what the app does, on the same plate that the day page has.
+- **Today**: the week as seven small donuts, the big one with Berry, calories left, eaten and burned. Below it the meal that comes next, with "the
+  same as last time" in one tap; the other meals; carbs, protein and fat; fibre, sugars, saturated fat and salt (Premium); fasting; water;
+  movement; and a plant that grows with the days in a row. Swipe or tap a day to go back. "Change this page" takes tiles away.
+- **Adding food**: 194 foods with typical values, search that ignores accents and word order, your last foods, foods you make yourself, and a
+  page for the amount where the donut shows the bite before you take it.
+- **Fasting**: 12 to 20 hours. A glass cover goes over the plate while you fast, and a message comes when the time is over.
+- **Coach**: 24 lessons of two minutes in the order of your answers, your last seven days in words and numbers, and 8 recipes that fit what you eat.
+  4 lessons and 3 recipes are free.
+- **Me**: the goal, weight with a curve and a likely month, and calories over 7 or 28 days.
+- **Settings**: change the answers (and go back without a change), kg or lb, mealtimes, light or dark, Premium, help, delete everything.
 
-## Screens in the app
+### Careful by design
 
-- **Journal**: blush header with the streak and "< Today >" switcher; Eaten · ring (Cal left or
-  over) · Burned; carbs, protein and fat bars; the offer card while its timer runs (dismissible);
-  Breakfast, Lunch, Dinner and Snacks cards with their foods and a "+" (tap a food to change its
-  servings or delete it); Berry's seed with today's
-  three quests (log a meal, drink water, add an activity), growing through five stages with the
-  streak; the fasting card when fasting is on; activities with "Add an activity"; the water
-  challenge (tap glasses, shown in litres, "Bravo!" at the goal); "Customize my diary".
-- **Add food** (sheet): mint header and Search / Quick Add / My foods chips.
-  Search covers the built-in list; My foods is what you logged before; Quick Add takes a name and
-  calories. Food detail has a servings stepper, live calories, macro rings and micronutrients behind
-  "Unlock". A search with no match offers Quick Add with the typed name.
-- **Fasting**: plans 12:12 to 20:4 (17:7 and longer need Premium), a timer sheet with the stage
-  (blood sugar, fat burn, ketosis), a pink progress bar, Started / Goal and an end-early confirm.
-- **Activities**: ten activities with a MET-based estimate from your weight and a duration stepper.
-- **Coach**: without Premium, "Unlock your personalized program" with three paged cards and "Unlock
-  my offer" (the offer while it runs, otherwise the paywall); with Premium, the program itself.
-- **Profile**: mint header with Berry, name, goal and "Cal / d", gear to Settings. Weight: start /
-  current / goal, "Add a weight entry", a chart with a dashed goal line, saved weigh-ins with delete.
-  Nutrition: calories per day against the goal over 7 / 30 / 90 days and a two-ring macro breakdown
-  (inner the goal, outer what you ate).
-- **Settings**: My goals (calorie goal with Recalculate, macro goals), Diary settings, Appearance,
-  subscription status, Unlock Premium, Restore, Manage subscription, Contact, Rate, Invite friends,
-  Terms, Privacy, Delete all my data, version. Debug builds add Load sample data and Reset to first
-  launch.
+Someone who is under 18, pregnant or breastfeeding, or had an eating disorder gets a plan that keeps the weight: no deficit, no target, no date, no
+fasting. Diabetes turns fasting off; high blood pressure puts salt first. A target below a healthy weight is refused. The goal never goes below 1,200
+calories (1,500 for men). Going over the goal is shown without red and without blame.
 
-## Design decisions
+### Not included
 
-- **Character**: a friendly coach. Plum ink on white, soft lavender cards, a coral strawberry accent.
-- **Palette** (`Theme/Theme.swift`): accent `#F2665A` / dark `#F47A6E` (set in
-  `Config/App.xcconfig`), ink `#2B2340`, cards `#F6F4FA`; tints blush, sky, peach, mint, lemon and
-  lilac for headers and cards; carbs blue, protein pink, fat amber, fibre green; over target red,
-  always with words. Dark mode is designed alongside.
-- **Type**: serif display (`.serif`) for titles and the numbers people feel; SF Rounded for
-  everything else. All Dynamic Type.
-- **Art**: transparent cutouts only (Berry in 12 poses, 16 spot illustrations, plant stages, meal
-  icons, glasses, gift and ribbon) plus three recipe photos. Backgrounds, charts, the wheel, the
-  landscape, the camp scene and confetti are drawn in SwiftUI.
-- **Motion** (`Theme/Motion.swift`): `.smooth` everywhere, no overshoot. The wheel decelerates over
-  about 4 s; under Reduce Motion it turns in 0.6 s, confetti is off and steps only fade.
-- **Honesty**: no invented ratings, user counts or testimonials. "Cancel any time" replaces a
-  money-back promise (`PaywallConfig.showsGuarantee`). The account step stores an optional email on
-  the device only, with no password and no third-party sign-in.
+Barcode and photo recognition, Apple Health, accounts, sync, friends and a restaurant database. They are left out, not shown as empty screens.
+
+## Screens
+
+First run (`KitchenView`, one table for all pages): quiz → price → welcome price → mealtimes → first bite → app, by `AppModel.funnel`.
+Tabs: Today · Coach · Me, with a + beside them. Adding food, an entry, a lesson, a recipe, settings and the price page are sheets.
+
+## Design
+
+- **World**: Berry's kitchen table. A checked cloth with a wavy edge, a white plate, one donut, dark berry lines around everything drawn. Quiet white cards below.
+- **Type**: SF Rounded, heavy for titles and numbers.
+- **Palette** (`Theme/Theme.swift`): strawberry `#F2665A` / dark `#F47A6E` for what is picked and for progress (set in `Config/App.xcconfig`), dark berry `#3A1832` for words
+  and buttons, page `#FBF5F3` / `#181019`. Carbs yellow, protein raspberry, fat mint: the colours of the sprinkles.
+- **Motion** (`Theme/Motion.swift`): a log is a bite out of the donut, with crumbs; a day slides in on its own plate; the cloth and the donut move from page to
+  page and are never swapped. No bounce. Reduce Motion puts everything in its place at once.
 
 ## Set up in five minutes
 
-1. **Open it.** Double-click `BiteCount.xcodeproj` (Xcode 26 or later), pick an iPhone simulator,
-   press Run. No key is needed: purchases use a built-in mock.
-2. **Make it yours.** Fill in `Config/App.xcconfig` (name, bundle id, team, support email, Terms,
-   Privacy, accent), or run:
+1. **Open it.** Double-click `BiteCount.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press Run. Xcode fetches RevenueCat the first time. No
+   key is needed: purchases use a built-in mock. In Settings (debug builds) there are "Load sample data" and "End the test plan".
+2. **Make it yours.** Fill in `Config/App.xcconfig`, the only setup file, or run:
    ```bash
-   scripts/rebrand.sh --name "Plate Pal" --bundle com.you.platepal --accent "#F2665A" --email you@platepal.com
+   scripts/rebrand.sh --name "Plate Pal" --bundle com.yourname.platepal --accent "#F2665A" --accent-dark "#F47A6E" --email you@yourapp.com
    ```
-   Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024).
-3. **Connect RevenueCat.** Create yearly, family-yearly, monthly and an offer-yearly subscription in
-   one group. In RevenueCat create the `pro` entitlement and a default offering with packages
-   `$rc_annual`, `family_annual`, `$rc_monthly` and `offer_annual` (ids in
-   `Sources/Config/PaywallConfig.swift`). Copy `Config/Secrets.example.xcconfig` to
-   `Config/Secrets.xcconfig` and paste your public iOS key.
-4. **Change the words.** Every quiz step is one entry in
-   `Sources/Features/Onboarding/Model/QuizSteps.swift`; paywall copy, plans, the wheel discount and
-   the guarantee switch are in `Sources/Config/PaywallConfig.swift`. `TargetMath` reads the answer
-   ids `gender`, `age`, `height`, `weight`, `target`, `goal`, `pace`, `active` and `workouts`.
-5. **Jump around while designing.** Debug builds accept a launch argument that opens any funnel
-   stage with sample answers: `-stage quiz|paywall|wheel|offer|notifications|dailyGoal|firstMeal|app`
-   (Edit Scheme → Arguments).
+   No words stand on the accent, so any strong colour works. Small words in that colour use `Theme.accentInk`: change it too, and keep 4.5:1.
+   Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024, no alpha, no text).
+3. **Connect your accounts.** Follow [SETUP.md](SETUP.md): it uses Superwall for the paywall.
+   Only if you prefer RevenueCat: create a yearly, a monthly, a family and a welcome subscription in one group. In RevenueCat create the `pro`
+   entitlement and a default offering with the packages `$rc_annual`, `$rc_monthly`, `family_annual` and `offer_annual`. Copy
+   `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your public iOS key.
+4. **Change the words.** The quiz is `Sources/Features/Quiz/QuizSteps.swift`, the price page `Sources/Config/PaywallConfig.swift`, the foods
+   `Sources/Data/FoodList.swift` (one line each), lessons and recipes `Sources/Data/Lessons.swift` and `Recipe.swift`.
+5. **Look at one page.** Debug builds take a launch argument (Edit Scheme › Arguments) that opens it with sample answers:
+   `-stage quiz`, `paywall`, `offer`, `notifications`, `firstMeal` or `app`, and `-stage quiz -quizStep target` for one question.
+
+### Prompt for your AI coding tool
+
+> Rebrand this calorie counter as `<App Name>`. Read README.md, AGENTS.md and, if present, ../DESIGN-SWIFT.md first.
+> 1. Fill in `Config/App.xcconfig`, or run `scripts/rebrand.sh`.
+> 2. Rewrite the words of `QuizSteps.swift` for <who the app is for>. Keep the step ids and the option ids: `TargetMath`, `Care` and `QuizAnswers` read them.
+> 3. Add foods to `FoodList.swift` in the same format. Keep the ids and names that are there: the log is matched by name.
+> 4. Rewrite `PaywallConfig.title`, `detail` and `benefits`. Each line must be a real part of the app. Keep the plan ids and package ids.
+> 5. Another character takes Berry's place only with original art: change `Features/Berry/BerryArt.swift`, all poses together.
+> 6. Keep every rule in `Care.swift` and the lowest goals in `TargetMath.swift`. Finish with `scripts/check.sh` passing with zero warnings. No TODOs or unused code.
+
+## Connect your own accounts
+
+[SETUP.md](SETUP.md) takes you and your AI coding tool from the practice paywall to your own app, step by step: App Store Connect products,
+the same paywall made real in Superwall, your own Supabase database, and Mixpanel events for the quiz and the main actions.
+
+- [`setup/superwall-prompt.md`](setup/superwall-prompt.md) builds this app's paywall in the Superwall editor
+- [`setup/supabase.sql`](setup/supabase.sql) makes this app's tables
+- [`setup/paywall/`](setup/paywall) has pictures of the paywall to compare with
 
 ## Ship it
 
-1. Join the [Apple Developer Program](https://developer.apple.com/programs/) ($99/year).
-2. Put your team id in `APP_TEAM_ID` in `Config/App.xcconfig` and let Xcode manage signing.
-3. In [App Store Connect](https://appstoreconnect.apple.com) create the app and the subscriptions,
-   and add your Terms link to the description. Raise `APP_BUILD` for every upload.
-4. Set `Config/Secrets.xcconfig`, then Product → Archive and upload.
-5. Test the paywall and the offer with a Sandbox account in TestFlight, then submit.
+1. Join the [Apple Developer Program](https://developer.apple.com/programs/), then set `APP_TEAM_ID` and `APP_BUNDLE_ID` in `Config/App.xcconfig`.
+2. Create the app in App Store Connect with the same bundle id, and the four subscriptions. Turn on Family Sharing for the family plan.
+3. Product › Archive, then Distribute App to upload the build. Raise `APP_BUILD` for every upload.
+4. Fill in the listing (screenshots: load the sample data in a debug build; privacy policy URL; the terms link). The app asks only for notifications.
+5. Test the price page and the welcome price with a Sandbox tester in TestFlight, then submit.
 
 ## Folder map
 
 ```
-Config/                    App.xcconfig (the one setup file), Secrets.example.xcconfig
+project.yml, BiteCount.xcodeproj  XcodeGen spec and the generated project
+Config/                  App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
 Sources/
-  BiteCountApp.swift       entry, SwiftData container (FoodLog, WaterLog, WeightEntry, ActivityLog)
-  RootView.swift           routes on AppModel.funnel and crossfades
-  Config/                  AppConfig, PaywallConfig, PlanConfig, PlanID
-  State/                   AppModel (funnel, answers, offer deadline, flags), Funnel, QuizAnswers,
-                           Goal, Units, TargetMath, Prediction, Macros, Appearance
-  Data/                    SwiftData models, Food, FoodCatalog, Activity, FastingPlan, Recipe,
-                           DayKey, Totals, SampleData
+  BiteCountApp.swift     entry, model container, environment
+  RootView.swift         the first run, then the app; keeps the day right
+  Config/                AppConfig, PaywallConfig, PlanConfig, PlanID
+  State/                 AppModel, Funnel, QuizAnswers, Goal, Care, TargetMath, Prediction, Macros, Units,
+                         MealReminders, Appearance
+  Data/                  SwiftData: FoodLog, SavedFood, WaterLog, ActivityLog, WeightEntry. FoodList and
+                         FoodCatalog, Recipe, Lessons, WeekReview, DayKey, Meal, Streak, SampleData
+  Purchases/             PurchaseService, mock, RevenueCat, PurchaseStore, Plan
+  Theme/                 colours, type, motion, buttons, cards, sheets, small layouts
   Features/
-    Onboarding/            OnboardingView, QuizStepView, QuizContext; Model/ (steps, sections,
-                           questions, navigator); Steps/ (one view per step kind); Components/
-    Program/               ProgramPage (the sales page, reused on Coach), cards, seal
-    Paywall/               PaywallView, PlanCard, AllPlansSheet, PaywallLinks, LandscapeScene
-    Offer/                 WheelView, DiscountWheel, Wedge, OfferView, countdown, Confetti, OfferMath
-    Welcome/               NotificationPrimer, DailyGoalView, FirstMealView, MacroRing, CampScene
-    Main/                  MainView, AppTab
-    Journal/               JournalView, JournalDay, cards, AddFoodSheet, FoodDetailSheet,
-                           ActivitySheet, FastingSheet, DiarySettingsSheet, Streak
-    Coach/                 CoachView, CoachCard
-    Profile/               ProfileView, header, WeightSection, NutritionSection, WeightEntrySheet
-    Settings/              SettingsView, GoalsView
-    Upsell/                UpsellSheet (offer or paywall), LockBadge
-  Purchases/               PurchaseService, PurchaseStore, mock and RevenueCat services
-  Theme/                   Theme, Motion, buttons, Art, Checkbox, TickLine, Notice
-  Resources/               Assets (46 image sets), Info.plist
-scripts/check.sh           swiftc type-check, zero warnings
-scripts/rebrand.sh         fills in Config/App.xcconfig
+    Table/               cloth, plate, glass cover, and PlateStage: the donut with Berry on its rim
+    Donut/               the donut and its bites, the small one, crumbs
+    Berry/               Berry, drawn in code: poses and moods
+    Kitchen/             the first run on one table, mealtimes, the first bite
+    Quiz/                steps, questions, the pages with fields, the plan
+    Paywall/             price page, welcome price, the sheet behind every lock
+    Main/                tabs and the + button
+    Today/               the day page and its tiles, entry sheet, plant
+    AddFood/             search, amount, own food
+    Fasting/  Coach/  Me/  Settings/  Reminders/
+  Resources/             Assets (icon, meals, plant, three spots), Info.plist
+scripts/check.sh         type-check every Swift file for iOS, no simulator
+scripts/rebrand.sh       fills in Config/App.xcconfig
 ```
 
 ## Checks and notes
 
 ```bash
-scripts/check.sh           # type-checks every Swift file for iOS; passes with zero warnings
-xcodegen generate          # after adding or removing files
+scripts/check.sh                 # swiftc type-check for iOS, zero warnings
+xcodegen generate                # after editing project.yml or adding files
 ```
 
-- The daily target is Mifflin-St Jeor from sex, age, height and weight, times an activity factor
-  from the "active" and "workouts" answers, plus a goal adjustment by pace; rounded to 10 and kept
-  between 1,200 and 4,000. Macros are 25 / 45 / 30 protein / carbs / fat, fibre 14 g per 1,000 kcal.
-- The prediction screens estimate a date from the chosen pace and say results vary; no promise is made.
-- Not included on purpose: App Tracking Transparency, third-party sign-in, barcode scanning, photo
-  recognition and Apple Health sync. They are left out rather than shown as stubs.
+- A full `xcodebuild` for a generic iOS Simulator destination succeeds. RevenueCat files are compiled by Xcode, not by the script.
+- The daily goal is Mifflin-St Jeor times an activity factor, plus or minus what goal and pace ask for, rounded to 10 and kept between the lowest goal and 4,000.
+  Macros are 45 / 25 / 30 percent carbs / protein / fat; fibre is 14 g for each 1,000 calories.
+- The likely month comes from the calories the plan really gives, at 7,700 kcal a kilogram. The app says "around", and never a day.
+- Food values are typical ones, written by hand. Brands and recipes differ, and the app says so.
+- An install of the first version keeps its log, weights, goal and place in the quiz.
+- The app counts; it does not give medical advice.

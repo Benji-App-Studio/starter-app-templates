@@ -1,27 +1,27 @@
 import Foundation
 
-/// Plans, prices and paywall copy. Mock prices apply only without a RevenueCat key; real prices come
-/// from the store. The offer package is the yearly plan with the wheel's discount: create it in
-/// App Store Connect (an introductory or separate product) and add it to the default offering.
+/// Plans, prices and the words of the price page. Mock prices apply only without a RevenueCat key; real
+/// prices come from the store. Create one product for each `packageID` in App Store Connect and add all
+/// of them to the default offering.
 enum PaywallConfig {
-    static let headline = "Begin your"
-    static let headlineSerif = "\(AppConfig.name) journey!"
-    static let plans: [PlanConfig] = [
-        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly plan", period: "year", months: 12,
-                   mockPrice: 83.99, badge: "Best value"),
-        PlanConfig(id: .family, packageID: "family_annual", title: "Family plan", period: "year", months: 12,
-                   mockPrice: 119.99),
-        PlanConfig(id: .monthly, packageID: "$rc_monthly", title: "1 month", period: "month", months: 1,
-                   mockPrice: 14.99, onMainPaywall: false),
-        PlanConfig(id: .offer, packageID: "offer_annual", title: "Yearly plan", period: "year", months: 12,
-                   mockPrice: 20.99, onMainPaywall: false),
+    static let title = "More from Berry"
+    static let detail = "The donut, your meals, water and weight are free. Premium adds the coach."
+
+    /// What Premium opens. Each line is a real part of the app.
+    static let benefits: [(symbol: String, title: String, detail: String)] = [
+        ("book.fill", "\(Lesson.all.count) short lessons", "Hunger, habits, sleep: one a day, two minutes each"),
+        ("fork.knife", "\(Recipe.all.count) recipes", "Steps, amounts, and one tap to log a plate"),
+        ("calendar", "Your week", "What you ate most, your steady days, what to try next"),
+        ("drop.fill", "Fibre, sugars, fat and salt", "For each food and for the whole day"),
     ]
-    static let defaultPlan: PlanID = .yearly
-    /// The discount the wheel lands on. The offer screen computes the real figure from prices when it can.
-    static let wheelDiscount = 75
-    /// Show the "Cancel any time" reassurance before the paywall.
-    static let showsGuarantee = true
-    static let footnote = "Cancel any time in your App Store settings. Payment is charged to your Apple ID."
+
+    static let plans: [PlanConfig] = [
+        PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", months: 12, mockPrice: 83.99),
+        PlanConfig(id: .monthly, packageID: "$rc_monthly", title: "Monthly", period: "month", months: 1, mockPrice: 14.99),
+        PlanConfig(id: .family, packageID: "family_annual", title: "Family, yearly", period: "year", months: 12, mockPrice: 119.99,
+                   detail: "up to 6 people"),
+        PlanConfig(id: .offer, packageID: "offer_annual", title: "Yearly, welcome price", period: "year", months: 12, mockPrice: 20.99),
+    ]
 
     static func config(_ id: PlanID) -> PlanConfig? {
         plans.first { $0.id == id }

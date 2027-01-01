@@ -1,49 +1,47 @@
 import SwiftUI
 
-/// The only place colors, spacing, radii and type are defined. BiteCount reads like a friendly coach:
-/// plum ink on white, soft lavender cards, a coral strawberry accent and one tint per quiz section.
+/// The only place colors, spacing, radii and type are defined. BiteCount is Berry's kitchen table: a
+/// checked cloth, a white plate, dark berry lines around everything drawn, and quiet cards below.
 /// Light and dark are designed together.
 enum Theme {
-    /// Strawberry coral: the calorie ring, the offer and Berry. Set in `Config/App.xcconfig`.
+    /// Strawberry: picked things, progress, Berry's color. Set in `Config/App.xcconfig`.
     static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
-    static let paper = Color(light: 0xFFFFFF, dark: 0x15121C)
-    /// Raised surfaces on paper: sheets, cards on tinted screens.
-    static let surface = Color(light: 0xFFFFFF, dark: 0x211C2A)
-    /// Titles and questions.
-    static let ink = Color(light: 0x2B2340, dark: 0xF4F0F8)
-    /// Body copy and option labels.
-    static let body = Color(light: 0x4A4060, dark: 0xCDC6D9)
-    /// Captions, links, units.
-    static let muted = Color(light: 0x8C85A0, dark: 0x948DA3)
-    /// The primary button fill and the text that sits on it.
-    static let button = Color(light: 0x2B2340, dark: 0xF4F0F8)
-    static let onButton = Color(light: 0xFFFFFF, dark: 0x1A1622)
-    /// Option cards, fields and the back circle.
-    static let card = Color(light: 0xF6F4FA, dark: 0x241F2E)
-    static let cardPressed = Color(light: 0xECE9F2, dark: 0x2E2839)
-    static let hairline = Color(light: 0xE8E5EE, dark: 0x332C3F)
-    static let track = Color(light: 0xEEEBF3, dark: 0x2C2636)
-    static let scrim = Color.black.opacity(0.45)
+    /// Strawberry dark enough for small words.
+    static let accentInk = Color(light: 0xC23A4B, dark: 0xFF9AA0)
+    /// The page under the cards.
+    static let page = Color(light: 0xFBF5F3, dark: 0x181019)
+    static let card = Color(light: 0xFFFFFF, dark: 0x281C2A)
+    /// Fields and quiet tiles that lie on a card.
+    static let inset = Color(light: 0xF7EFEE, dark: 0x362839)
+    static let ink = Color(light: 0x3A1832, dark: 0xFBEFF3)
+    static let body = Color(light: 0x5D4156, dark: 0xDCC9D6)
+    static let muted = Color(light: 0x7D6577, dark: 0xB19DAD)
+    static let button = Color(light: 0x3A1832, dark: 0xFBEFF3)
+    static let onButton = Color(light: 0xFFFFFF, dark: 0x2A1426)
+    static let hairline = Color(light: 0xEFE3E3, dark: 0x3D2D40)
+    static let track = Color(light: 0xF2E7E7, dark: 0x3F2F43)
+    /// A picked answer or plan, behind dark words.
+    static let picked = Color(light: 0xFFE9E5, dark: 0x54303A)
 
-    static let leaf = Color(light: 0x4EAE5E, dark: 0x6FD07D)
-    static let sky = Color(light: 0x5AB4E6, dark: 0x8FD0F5)
-    static let sunny = Color(light: 0xF2B83B, dark: 0xF6CB63)
-    static let tick = Color(light: 0x3FB15A, dark: 0x6FD07D)
-    /// Tinted backgrounds: the Journal header, prediction screens, the sales page.
-    static let blush = Color(light: 0xFCE4DF, dark: 0x35202A)
-    static let skyTint = Color(light: 0xEAF6FD, dark: 0x17232D)
-    static let peach = Color(light: 0xFDEBDC, dark: 0x3A2A22)
-    static let peachDeep = Color(light: 0xF8CC92, dark: 0x6A4A2C)
-    static let mint = Color(light: 0xDDF2EA, dark: 0x1B2E28)
-    static let lemon = Color(light: 0xFFF6D2, dark: 0x332D1A)
-    static let lilac = Color(light: 0xECE6FA, dark: 0x251E36)
+    static let cloth = Color(light: 0xFFE6E0, dark: 0x412A3F)
+    static let clothStripe = Color(light: 0xFFC9BF, dark: 0x6B3A4C).opacity(0.42)
+    static let plate = Color(light: 0xFFFFFF, dark: 0xF6EBEE)
+    static let plateRim = Color(light: 0xEFE1E5, dark: 0xDCC9D2)
+    /// The dark line around everything drawn. The same in both looks: the plate stays light.
+    static let line = Color(hex: 0x4A1F40)
+    /// The line of the water glass, which stands on a card.
+    static let glassLine = Color(light: 0x4A1F40, dark: 0xE9D3DF)
+    /// Words on the plate. The same in both looks.
+    static let plateInk = Color(hex: 0x3A1832)
 
-    static let fat = Color(light: 0xE9A83A, dark: 0xF2C062)
-    static let protein = Color(light: 0xE8708A, dark: 0xF08EA3)
-    static let carbs = Color(light: 0x4FA9DE, dark: 0x83C8F0)
-    static let fiber = Color(light: 0x5DB46C, dark: 0x7FCC8B)
-    /// Over the target. Always paired with words.
-    static let over = Color(light: 0xD2453A, dark: 0xF2766B)
+    static let carbs = Color(light: 0xF0B429, dark: 0xFFD25A)
+    static let protein = Color(light: 0xC2325F, dark: 0xF0759B)
+    static let fat = Color(light: 0x2FA293, dark: 0x5CCDBC)
+    static let fiber = Color(light: 0x6AA84F, dark: 0x93CC78)
+    static let water = Color(light: 0x6FBDF0, dark: 0x7CC6F2)
+    static let leaf = Color(light: 0x3F8F46, dark: 0x8ED08A)
+    /// Delete, and a value that can't be saved.
+    static let alert = Color(light: 0xB3261E, dark: 0xFF9C92)
 
     enum Spacing {
         static let xxs: CGFloat = 4
@@ -58,55 +56,34 @@ enum Theme {
     }
 
     enum Radius {
-        static let chip: CGFloat = 8
-        static let tile: CGFloat = 12
-        static let field: CGFloat = 18
-        static let card: CGFloat = 22
-        static let sheet: CGFloat = 30
-        static let panel: CGFloat = 32
+        static let chip: CGFloat = 10
+        static let tile: CGFloat = 16
+        static let card: CGFloat = 24
+        static let sheet: CGFloat = 32
     }
 
     enum Size {
         static let button: CGFloat = 56
-        static let option: CGFloat = 60
-        /// A one-line answer pill, like gender.
-        static let pill: CGFloat = 40
-        /// The pace slider's thick track and its grip thumb.
-        static let paceTrack: CGFloat = 10
-        static let paceThumb: CGFloat = 30
-        /// The round illustration in a quiz "plan updated" sheet.
-        static let feedbackBadge: CGFloat = 92
+        static let option: CGFloat = 56
         static let target: CGFloat = 44
-        static let checkbox: CGFloat = 20
-        /// The quiz bar's height, and the width of a section that isn't the current one.
-        static let progressBar: CGFloat = 3
-        static let shortSegment: CGFloat = 24
-        static let mealIcon: CGFloat = 40
     }
 
-    /// Serif display for headlines and numbers people should feel; rounded sans for everything else.
+    /// One family, two voices: heavy rounded for titles and numbers, regular rounded for the rest.
     /// Every face scales with Dynamic Type.
     enum Typeface {
-        static let hero = Font.system(.largeTitle, design: .serif)
-        static let display = Font.system(.title, design: .serif)
-        static let displaySmall = Font.system(.title2, design: .serif)
-        static let question = Font.system(.title3, design: .rounded).weight(.medium)
+        static let hero = Font.system(.largeTitle, design: .rounded).weight(.heavy)
+        static let title = Font.system(.title, design: .rounded).weight(.heavy)
+        static let heading = Font.system(.title3, design: .rounded).weight(.heavy)
         static let lead = Font.system(.title3, design: .rounded)
         static let body = Font.system(.body, design: .rounded)
-        static let bodyBold = Font.system(.body, design: .rounded).weight(.semibold)
-        static let headline = Font.system(.headline, design: .rounded)
+        static let strong = Font.system(.body, design: .rounded).weight(.semibold)
         static let callout = Font.system(.callout, design: .rounded)
+        static let calloutStrong = Font.system(.callout, design: .rounded).weight(.semibold)
         static let footnote = Font.system(.footnote, design: .rounded)
-        static let caption = Font.system(.caption, design: .rounded).weight(.medium)
-        /// A typed number in the quiz's body form.
-        static let field = Font.system(.title, design: .rounded)
-        /// A plan's name and price on the paywall.
-        static let planName = Font.system(.title3, design: .rounded).weight(.semibold)
-        /// The quiz section chip.
-        static let chip = Font.system(.subheadline, design: .rounded).weight(.semibold)
-        static let button = Font.system(.headline, design: .rounded)
-        static let number = Font.system(.title, design: .serif).monospacedDigit()
-        static let bigNumber = Font.system(.largeTitle, design: .serif).monospacedDigit()
+        static let caption = Font.system(.caption, design: .rounded).weight(.semibold)
+        static let button = Font.system(.headline, design: .rounded).weight(.bold)
+        static let number = Font.system(.title2, design: .rounded).weight(.heavy).monospacedDigit()
+        static let bigNumber = Font.system(.largeTitle, design: .rounded).weight(.black).monospacedDigit()
     }
 }
 

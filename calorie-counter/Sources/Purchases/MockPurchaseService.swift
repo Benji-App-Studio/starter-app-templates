@@ -7,8 +7,6 @@ final class MockPurchaseService: PurchaseService {
     private let key = "mock.entitled"
     private var onChange: (Bool) -> Void = { _ in }
 
-    var supportsDashboardPaywall: Bool { false }
-
     func configure(onChange: @escaping (Bool) -> Void) {
         self.onChange = onChange
     }
@@ -26,18 +24,18 @@ final class MockPurchaseService: PurchaseService {
                 displayPrice: config.mockPrice.formatted(.currency(code: currency)),
                 price: config.mockPrice,
                 period: config.period,
-                trialDays: nil,
+                trialDays: config.mockTrialDays,
                 currencyCode: currency,
                 months: config.months
             )
         }
     }
 
-    func purchase(_ planID: PlanID) async throws -> Bool {
+    func purchase(_ planID: PlanID) async throws -> PurchaseOutcome {
         try await Task.sleep(for: .milliseconds(800))
         defaults.set(true, forKey: key)
         onChange(true)
-        return true
+        return .purchased
     }
 
     func restore() async throws -> Bool {
