@@ -207,6 +207,29 @@ enum Analytics {
 }
 ```
 
+**New file `Sources/Purchases/ApplePurchases.swift`**
+
+```swift
+import StoreKit
+
+/// What Apple says about this Apple Account, without Superwall between. A file of its own, because StoreKit and
+/// Superwall use the same names for some types.
+enum ApplePurchases {
+    /// Everything this app sells opens all of it, so one purchase that Apple calls current is enough.
+    static func hasPlan() async -> Bool {
+        for await case .verified(let purchase) in StoreKit.Transaction.currentEntitlements where purchase.revocationDate == nil {
+            return true
+        }
+        return false
+    }
+
+    /// Gets the purchases from the App Store again. iOS may ask for the password of the Apple Account.
+    static func askAgain() async throws {
+        try await AppStore.sync()
+    }
+}
+```
+
 **New file `Sources/Purchases/SuperwallPurchaseService.swift`**
 
 ```swift
@@ -232,17 +255,20 @@ final class SuperwallPurchaseService: PurchaseService {
     }
 
     func isEntitled() async throws -> Bool {
+        if await ApplePurchases.hasPlan() { return true }
         for await status in Superwall.shared.$subscriptionStatus.values where status != .unknown {
             return Self.isPro(status)
         }
         return false
     }
 
+    /// Asks Apple, not Superwall. `Superwall.shared.restorePurchases()` shows its own alert when there is nothing to
+    /// restore, and version 4.20.1 can stop the app there. Restore on the Superwall paywall itself is fine.
     func restore() async throws -> Bool {
-        if case .failed(let error) = await Superwall.shared.restorePurchases() {
-            throw error ?? URLError(.unknown)
-        }
-        return Self.isPro(Superwall.shared.subscriptionStatus)
+        if await !ApplePurchases.hasPlan() { try await ApplePurchases.askAgain() }
+        let active = await ApplePurchases.hasPlan()
+        if active { Analytics.track("restore_completed") }
+        return active
     }
 
     func plans() async throws -> [Plan] { [] }

@@ -11,7 +11,9 @@ set_value() {
   # Replaces "KEY = anything" with "KEY = value" in the xcconfig.
   local key="$1" value="$2"
   grep -q "^${key} =" "$config" || { echo "Missing ${key} in ${config}" >&2; exit 1; }
-  sed -i '' "s|^${key} =.*|${key} = ${value}|" "$config"
+  # "&", "|" and "\" mean something to sed; in a name they are only letters.
+  local safe; safe=$(printf '%s' "$value" | sed 's/[&|\\]/\\&/g')
+  sed -i '' "s|^${key} =.*|${key} = ${safe}|" "$config"
   echo "${key} = ${value}"
 }
 
