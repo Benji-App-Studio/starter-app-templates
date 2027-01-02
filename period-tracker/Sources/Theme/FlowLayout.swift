@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Wraps chips onto as many lines as they need, left aligned.
 struct FlowLayout: Layout {
-    var spacing: CGFloat = Theme.Spacing.xs
+    var spacing: CGFloat = 8
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let rows = arrange(width: proposal.width ?? .infinity, subviews: subviews)

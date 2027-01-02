@@ -22,7 +22,7 @@ and motion, so the thirty do not read as one template recoloured. `DESIGN-SWIFT.
 | [Daymood](mood-journal) | Mood journal | Five clay faces, a small plant that grows with the days you show up, a daily routine, twelve tests, a sea that breathes with you, and a year in pixels |
 | [Clearstreak](quit-habit) | Quit smoking / vaping / drinking | A living sky that clears with every smoke-free day, a running counter, money kept, guided breathing for cravings |
 | [Deepflow](focus-timer) | Focus timer | Turn a kitchen-timer dial to set the minutes; it unwinds while you work |
-| [Petalday](period-tracker) | Period tracker | A one-button countdown hero with Posy beside it; a calendar of logged, predicted, fertile and ovulation days; a + tab that opens any day's log |
+| [Petalday](period-tracker) | Period tracker | Every cycle is one flower and every day a petal: a new period lets the old petals fall, and the flower is pressed into your herbarium; Posy shows ten poses |
 | [Nestling](baby-tracker) | Baby tracker | A nest that is the baby's day: every feed, sleep and diaper is woven in at its hour; one-tap sleep, a nursing timer, reminders, Trends, and a page for the parent, fully offline |
 | [Stridely](step-counter) | Step counter | A step ring that fills toward your goal, charts by day, week, month or year, GPS workouts, hexagon award badges and personal challenges, all from the phone's own pedometer or Apple Health, fully offline |
 | [Goodpup](dog-training) | Dog training | Biscuit the puppy walks you through a quiz, then along a sand trail of short lessons and commands; a real clicker, a trainer that fills his bowl with treats, walks on a map, a stamped training passport, a care calendar and calming sounds, fully offline |

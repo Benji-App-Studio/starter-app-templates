@@ -1,170 +1,147 @@
 # Petalday
 
-A native iPhone period tracker: log periods with one button, see the next period, the fertile
-window and ovulation on a calendar, write down symptoms, mood, water, weight and workouts for any
-day, follow guided routines and short reads in Self Care, and read your own cycle history in Mine.
-It tracks periods, trying to conceive, or pregnancy. Everything stays on the device. There is no
-account, nothing is uploaded and there is no HealthKit. Its buddy is Posy, in petal pink.
-SwiftUI, iOS 26, Swift 6.
+A native SwiftUI period tracker in which every cycle is one flower and every day is a petal. Period days are rose, the likely fertile days hold
+gold, and the day of ovulation is the day of full bloom. When a new period starts, the old flower lets its petals go, and it is pressed into your
+herbarium. Posy, a small petal figure, sits beside the pot. Everything stays on the phone in SwiftData; there is no account. iOS 26, Swift 6,
+SwiftUI, light and dark.
+
+The flow: a first start of up to ten short pages on one windowsill, a soft paywall, then four pages.
+All art, copy and colours were made for this template.
 
 ## Features
 
-- A 22-step onboarding: splash, welcome, goal (track my period, try to
-  conceive, track my pregnancy), birth year, "Are your periods regular?", unexpected bleeding, a
-  notification warm-up with a mock reminder, cramps (yes opens pain relief picks), PMS symptoms
-  (multi-select), birth control, "We can help", a "building your plan" loader, ready, home theme
-  (Blossom, Meadow, Dusk), a buddy (four Posys or none), what Today shows, the paywall, then period
-  length, cycle length, the last period on a month grid (one tap fills the usual length) and earlier
-  periods.
-- A soft paywall with a close X: three reviews, two proof points, "7-DAY FREE TRIAL", "First week
-  free, then $39.99/year", "Let's start" with "No payment now", Restore and Terms. Price, period and
-  trial come from the store product. Closing it continues into the app; locked features bring it
-  back as a sheet with a line saying what it unlocks.
-- Tabs: Today, Calendar, a centre + that opens the day editor, Self Care, Mine. Settings opens from
-  the gear on Today and Mine.
-- Today: the fertility chance, the big countdown ("Next period · 10 Days Left", "Period · Day 2",
-  "3 Days Late", "Fertile window in 4 Days" when trying to conceive, "Week 9 · Due Jul 3" when
-  pregnant), the Period starts / Period ends button with Posy beside it, then a carousel (cycle day
-  ring, "My symptoms" for today, the phase card) and the phase bar. The cycle day card opens a sheet
-  that explains the phase and links to a routine.
-- Calendar: month view with logged, predicted, fertile and ovulation days, a legend, the selected
-  day's summary with Edit; Year view with twelve small months; Edit period opens a month-by-month
-  picker to add or remove period days.
-- Day editor (the + tab, or Edit on any day): a week strip to change day, the period toggle and flow,
-  25 symptoms in five groups with a 1–5 strength each, mood, sex life, water glasses, weight and
-  temperature, workouts (filled in by Self Care) and a note. An empty day is not stored.
-- Self Care: Discover and three topics (Period, Symptoms, Better Sleep), four guided routines with a timed player (the first is
-  free), twelve articles with a "Was it helpful?" answer, and the body diary card.
-- Mine: average cycle and period with the last cycles as bars, the next three dates, symptoms of the
-  last 30 days, body stats, and the cycle report (chart, history, insight) with export for Pro.
-- Reminders: period is coming (on the day or a few days before, at the hour you pick), fertile
-  window starts, daily log.
-  Turning one on asks iOS for permission; if it was denied the toggle reverts and a row opens Settings.
-- Settings: my cycle (goal, lengths, regular, birth control), reminders, what Today shows, theme,
-  buddy and appearance, subscription (status, restore, manage), about (contact, rate, terms, privacy,
-  version), delete all data; Load sample data and Reset app in debug builds.
-- SwiftUI, SwiftData, Swift Charts, UserNotifications, Swift 6, iOS 26, RevenueCat. No other packages.
+- **Flower**: as many petals as your cycle has days, open up to today. One sentence says where you are, and the one button that fits the day stands under it: "Period
+  started", "Yes, still on", "It ended", or "Write today". Slide a finger round the flower and each petal says its day. Hold the heart and a new period starts.
+- **Under the flower**: how you are today in one tap, what is usual for *you* on these days from your own last cycles, and a routine and a short read that fit.
+- **A day**: bleeding, feelings, 25 symptoms with a strength, sex life, water, weight, temperature, a note. What you write lies on that day's petal as a drop of dew.
+- **Calendar**: months in one scroll, and the year. Marked, likely, fertile and ovulation days. "Mark" adds or corrects whole periods.
+- **Herbarium**: a pressed flower for each cycle with its true number of petals, averages, your rhythm, weight and temperature, and the page for your doctor.
+- **Care**: four routines with ten poses, and Posy shows each one; one pose is breathing with a flower that opens and closes. Twelve short reads.
+- **Reminders**: before the period, when the fertile days start, and a question in the evening, which is silent on a day you wrote already. With "Quiet words" nobody who sees the phone knows
+  what it is about.
+- **Me**: what the app is for, the cycle, period days, reminders, look (three skies, light or dark), units, Pro, restore, contact, terms, privacy, delete everything, and in
+  debug builds sample days and the first start again.
+- Three goals: a period, a baby (the fertile days come first), or a pregnancy (40 petals, one for each week).
+- Dynamic Type up to the largest sizes, VoiceOver, Reduce Motion.
+
+### Care comes first
+
+- Every date is called *likely* and has room on both sides. The app says that it is never birth control.
+- With the pill or other hormones there are no fertile days and no ovulation. In a pregnancy no period is announced anywhere.
+- Under 16 there is nothing about sex or fertile days in the app.
+- Calm words tell people to talk to a doctor: cycles under 21 days or longer than usual, a period over 8 days, 90 days without one, bleeding in a pregnancy.
+- Only what happened is saved. A period that runs is marked day by day, and when its usual length is over the app asks.
+
+Keep these rules (`CycleBook.swift`, `CycleWords.swift`, `AppModel.isChild`).
+
+### Free and Pro
+
+The paywall is soft: the X opens the app. Free is everything about the cycle: the flower, the calendar, the herbarium, the reminders, writing, the reads, and the routine against
+cramps. Pro adds the other routines and the page for your doctor, as a text to send. Each lock opens the plans with its own title (`PaywallReason`).
+
+The template has two practice plans (`Sources/Config/PaywallConfig.swift`): $39.99 a year with 7 free days, and $2.99 a week. Set the real prices in App Store Connect.
 
 ## Screens
 
-- **Onboarding**: a fixed header with back, progress and Skip (Later on the home steps), one main
-  button pinned at the bottom. Yes/no questions use two large round answers; one tap moves on.
-  Birth year and lengths are wheels. The loader counts up through four stages.
-- **Paywall**: as above. Plans that fail to load show a retry instead of a price.
-- **Today**: the home theme colours the top half. The fertility line is hidden on hormonal birth
-  control or when switched off; ovulation lines follow the Today settings.
-- **Calendar**: Month and Year in a segmented control, swipe or arrows to change month, Today to
-  jump back. Predicted period days are outlined, logged ones filled, fertile days orange, ovulation
-  deepest orange, the selected day violet.
-- **Day editor**: a sheet in sections; Symptoms opens a picker with the
-  groups and a star rating per symptom.
-- **Routine**: the detail page lists the poses; the player shows Posy, the pose name, a countdown,
-  pause and Next, then "Well done" and the day's workout is logged.
-- **Mine**: cards in one scroll; the Pro card shows when not subscribed.
+First start → plans → app, in `RootView` by `AppModel.stage`. Pages: Flower · Calendar · Herbarium · Me. Everything else is a sheet (`AppSheet`), except the plans, which
+slide over the page, and a routine, which fills the screen.
 
-## Design decisions
+The first start (`FirstStep.swift`). A seed lies in the pot, and every answer lets it grow.
 
-- **Palette** (`Theme/Theme.swift`): blush page `#FFF7F8` with white cards, ink `#22161C`, rose accent
-  `#E0567A` for actions, periods and selection, violet `#6F5CC4` for secondary actions and the
-  selected calendar day, indigo `#2E2366` for the countdown. Phases: period rose, follicular grey,
-  fertile orange `#F2A65A`, ovulation `#E0762A`, luteal teal `#3FA79C`. Dark keeps the roles on a
-  plum-black page `#140F16` with rose `#F07C9A`.
-- **Type**: New York (the system serif) for the countdown, the paywall headline and article titles;
-  SF Rounded for everything else. Everything scales with Dynamic Type.
-  Calendar cells, rings and the tab bar plus cap at the first accessibility size; the cycle chart,
-  the Self Care tiles and the illustrations stop at the largest standard size, and Posy steps aside
-  at the accessibility sizes.
-- **Art** (`Resources/Assets.xcassets`): made for this template: Posy in twelve poses, and the app
-  icon.
-- **Predictions** (`Features/Cycle/CycleMath.swift`): pure and local. Average of the last six
-  plausible cycles (15–60 days), falling back to the onboarding lengths; ovulation 14 days before
-  the next period; fertile window five days before to one day after. Pregnancy is dated from the
-  last period (due 280 days on). The app says predictions are estimates, not medical advice or
-  birth control.
-- **Navigation**: `TabView` with the `Tab` API; the + tab opens the day editor and returns to the tab
-  you were on. Each tab has its own `NavigationStack`. Root crossfades between onboarding and the app;
-  the paywall from a locked feature is a sheet.
-- **Motion**: `.smooth` only (`Theme/Motion.swift`), no bounce. Onboarding steps slide and fade,
-  numbers roll, rings and bars fill, calendar months slide. Reduce Motion turns movement into fades.
-  Haptics on selections, period start, saves, the routine and delete.
-- **Free and Pro**: tracking, predictions, the calendar, the day editor, reminders, articles, the
-  first routine and Mine are free. Pro unlocks the other routines and the report export.
+1. Welcome. 2. What shall your flower show? 3. When was your last period? The bud gets these petals. 4. How long is your usual cycle? Only when the dates do not say it.
+5. Is it about the same each time? 6. Do you take the pill or other hormones? 7. What often comes before your period? 8. In which year were you born? It can stay open.
+9. Shall the app remind you? 10. Your flower opens up to today.
+
+In a pregnancy pages 4 to 7 are left out.
+
+## Design
+
+- **One windowsill** (`Sources/Flower`) from the first page to the last: pot, stem, flower and sky are drawn in code. Posy is a see-through clip for each pose.
+- **The number of petals is real.** One petal for each day, or for each week of a pregnancy. Likely things are never drawn as if they had happened.
+- **Not by colour alone**: fertile petals carry grains of pollen, and the words say the day.
+- **Colour**: plum ink on pale pink, rose for the period (the accent of `App.xcconfig`), gold only for the fertile days, leaf green as the second colour. The herbarium is warm paper.
+- **Type**: New York for titles and numbers, like a botany book; the iPhone's font for the rest. Both scale with Dynamic Type.
+- **Motion**: petals unfold, let go and fall, pages slide. Nothing bounces. With Reduce Motion the plant and Posy stand still and things change with a short fade.
 
 ## Set up in five minutes
 
-1. **Open it.** Double-click `Petalday.xcodeproj` (Xcode 26 or later), pick an iPhone simulator,
-   press Run. Xcode fetches RevenueCat the first time. No key is needed: the paywall uses a built-in
-   mock purchase. In Settings (debug builds), "Load sample data" fills five months of periods and
-   logs, and "Reset app" starts over.
-2. **Make it yours.** Open `Config/App.xcconfig`, the only setup file, and fill in the name, bundle
-   id, Apple team id, support email, Terms and Privacy links, and the accent (light and dark). Or run:
+1. **Open it.** Double-click `Petalday.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press Run. Xcode fetches RevenueCat
+   the first time. No key is needed: the paywall uses a built-in practice purchase. At the end of Me (debug builds) there is "Load sample days" and "Start over".
+2. **Make it yours.** Fill in `Config/App.xcconfig`, the only setup file (name, bundle id, version, team, support email, Terms and
+   Privacy links, accent colours), or run:
    ```bash
-   scripts/rebrand.sh --name "Bloomly" --bundle com.you.bloomly --accent "#E0567A" --accent-dark "#F07C9A" --email you@bloomly.app
+   scripts/rebrand.sh --name "Morning Rose" --bundle com.you.morningrose --accent "#C2527F" --accent-dark "#F2A0BE" --email you@morningrose.app
    ```
-   Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024×1024).
-3. **Connect RevenueCat.** In App Store Connect create a yearly auto-renewable subscription with a
-   7-day free introductory offer, and a weekly one if you want it. In RevenueCat create the `pro`
-   entitlement and a default offering with `$rc_annual` (and `$rc_weekly`) packages. Copy
-   `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` (git-ignored) and paste your public
-   iOS key. Set `PaywallConfig.style` to `.revenueCat` if you want the paywall designed in the
-   dashboard.
-4. **Change the words.** Paywall copy, plans and reviews are in `Sources/Config/PaywallConfig.swift`.
-   Symptoms, flow, mood and sex-life options are in `CycleConfig`, routines in `RoutineLibrary`,
-   articles in `ArticleLibrary`. Onboarding questions live in `Features/Onboarding/Steps/`.
-5. **Hand the rest to your AI tool.** Paste this, in the app folder, and fill in the angle brackets:
+   Replace the picture in `Sources/Resources/Assets.xcassets/AppIcon.appiconset` (1024×1024, no transparency).
+3. **Connect your accounts.** Follow [SETUP.md](SETUP.md): it uses Superwall for the paywall.
+   Only if you prefer RevenueCat: create the two subscriptions in App Store Connect, a `pro` entitlement and a default offering with
+   `$rc_annual` and `$rc_weekly`. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` and paste your public iOS key.
+   `PaywallConfig.style = .revenueCat` shows the dashboard paywall. A build for the App Store without a key sells nothing.
+4. **Change the words.** Symptoms, feelings, routines, reads, reminders and plans are in `Sources/Config/`, the questions in `OnboardingView.swift`, the
+   sentences about the cycle in `CycleWords.swift`.
+5. **Hand the rest to your AI tool.** Use the prompt below.
 
-   > Rebrand this period tracker for `<your lane, e.g. perimenopause / teens / athletes>`.
-   > Read AGENTS.md and README.md first (and ../DESIGN-SWIFT.md if it exists).
-   > 1. Rewrite the copy in `Sources/Config/` and `Features/Onboarding/Steps/` for `<lane>`. Keep the
-   >    step order in `OnboardingStep` unless I ask otherwise.
-   > 2. Replace or add articles and routines for `<lane>`. Keep them general and never medical advice.
-   > 3. Adjust symptoms and options in `CycleConfig`. Keep the ids that saved logs use.
-   > 4. Keep Posy, the palette, the tab layout, the prediction rules and the motion unless I say otherwise.
-   > 5. Finish with `scripts/check.sh` passing and no TODOs, placeholder text or unused code.
+### Prompt for your AI coding tool
+
+> Rebrand this period tracker as `<App Name>`. Read README.md, AGENTS.md and, if present, ../DESIGN-SWIFT.md first.
+> 1. Fill in `Config/App.xcconfig` or run `scripts/rebrand.sh`.
+> 2. Rewrite the copy in `Sources/Config` and `Sources/Features/FirstStart` for <who the app is for>. Keep every id: they are saved with the days.
+> 3. Keep the rules of "Care comes first". Make no claim about health, and never call a date certain.
+> 4. Keep one windowsill and one flower, and one petal for each day.
+> 5. A new pose needs its own clip of Posy (`Resources/Motion`), so that the figure shows the real movement.
+> 6. Finish with `scripts/check.sh` passing with zero warnings. No TODOs, placeholder text or unused code.
+
+## Connect your own accounts
+
+[SETUP.md](SETUP.md) takes you and your AI coding tool from the practice paywall to your own app, step by step: App Store Connect products,
+the same paywall made real in Superwall, your own Supabase database, and Mixpanel events. In this app the copy in the database is off until the person turns it on, and
+the events never say anything about a body.
+
+- [`setup/superwall-prompt.md`](setup/superwall-prompt.md) builds this app's paywall in the Superwall editor
+- [`setup/supabase.sql`](setup/supabase.sql) makes this app's tables
+- [`setup/paywall/`](setup/paywall) has pictures of the paywall to compare with
 
 ## Ship it
 
-1. Put your Apple team id in `APP_TEAM_ID` in `Config/App.xcconfig` (or pick it under Signing &
-   Capabilities).
-2. In App Store Connect create the app with the same bundle id, the subscription and the listing
-   (screenshots, description, privacy policy URL). Apple asks for a terms-of-use link in the
-   description for subscription apps; use the same link as `TERMS_URL`. Health apps are reviewed
-   closely: keep the "estimates, not medical advice" wording.
-3. Product › Archive, then upload from the Organizer. Test the paywall with a sandbox tester, then
-   submit for review.
+1. Join the Apple Developer Program, then set `APP_TEAM_ID` and `APP_BUNDLE_ID` in `Config/App.xcconfig`.
+2. Create the app and the subscriptions in App Store Connect with the same bundle id.
+3. Product › Archive, then Distribute App.
+4. Fill in the listing (screenshots: load the sample days in a debug build; the Terms link, same as `TERMS_URL`), test the paywall with
+   a Sandbox tester and submit. Apple reads health apps closely: keep the words "likely" and "estimate", and make no health claims in the listing.
 
 ## Folder map
 
 ```
-project.yml                  XcodeGen spec the .xcodeproj was generated from
-Petalday.xcodeproj           open this
-Config/                      App.xcconfig (the one setup file), Secrets.example.xcconfig (RevenueCat key)
+project.yml, Petalday.xcodeproj    XcodeGen spec and the generated project
+SETUP.md, setup/           the guide for your accounts, the tables, the Superwall prompt, pictures of the paywall
+Config/                    App.xcconfig (the one setup file), Secrets.example.xcconfig
 Sources/
-  PetaldayApp.swift          app entry: SwiftData container and the stores
-  RootView.swift             onboarding → app, crossfaded; the paywall sheet
-  MainView.swift             the tabs, the + tab, reminders rescheduled when inputs change
-  Config/                    AppConfig, PaywallConfig, CycleConfig, RoutineLibrary, ArticleLibrary
-                             and their types
-  State/                     AppModel (routing, answers, settings, tab), Goal, Buddy, HomeTheme,
-                             Appearance, PaywallEntry
-  Purchases/                 PurchaseService protocol, mock, RevenueCat, PurchaseStore
-  Theme/                     Theme (colours, spacing, radii, sizes, type), Motion, buttons, chips, Mascot
-  Data/                      DayLog (SwiftData), LoggedSymptom, DayKey, DayLogs, SampleData
+  App/                     entry, RootView, Navigator, tab bar, sheets, the reasons for the plans
+  Cycle/                   Day (a day on the wall), CycleBook (every prediction), Diary (days and what follows from them), the words, the report
+  Flower/                  the flower and its state, the plant, the sill, the sky
+  Posy/                    the clips of Posy
+  Config/                  symptoms and feelings, routines, reads, reminders, plans
+  Data/                    DayLog (SwiftData), DayLogs and PeriodKeeper (every change), DayStamps (old data), sample days
+  State/                   AppModel (answers and settings), DayClock (what day it is), reminders, units, look
+  Purchases/               PurchaseService, mock, no store, RevenueCat, PurchaseStore
+  Theme/                   Theme, Motion, buttons, notices
+  Parts/                   cards, rows, the frame of a page and of a sheet
   Features/
-    Cycle/                   CycleMath (predictions), phases, status, day info
-    Onboarding/ Paywall/
-    Today/ Calendar/ Log/ SelfCare/ Mine/ Settings/ Notifications/
-    Shared/                  CycleRing, ArticleTile, the period month picker
-  Resources/                 Assets (Posy, app icon), Info.plist
-scripts/check.sh             type-check every Swift file for iOS, no simulator
-scripts/rebrand.sh           fills in Config/App.xcconfig from the command line
+    Flower/  Calendar/  Herbarium/  Me/     the four pages
+    FirstStart/  Plans/  Day/  Care/
+  Resources/               Assets, Motion (Posy's clips), Info.plist
+scripts/check.sh           type-check every Swift file for iOS
+scripts/rebrand.sh         fills in Config/App.xcconfig
 ```
+
+Data: one `DayLog` for each day that has something on it. Cycles, averages and likely days are never saved; `CycleBook` works them out from the days. A day is saved as noon GMT, so
+it never moves with the time zone; `DayStamps` puts the days of an older version right one time. Answers are in `AppModel.answers` by id.
 
 ## Checks and notes
 
-- `scripts/check.sh` passes with no warnings: Swift 6, MainActor default isolation, iOS 26.
-- Data: day logs (period days, symptoms, mood, water, body, workouts, notes) live in SwiftData, one
-  record per day. Answers, settings and flags are in UserDefaults. Delete all data removes every
-  day log, answer and setting, cancels reminders and returns to onboarding; the subscription is
-  kept and the paywall step is skipped. Reset app (debug) does the same and also clears the mock purchase.
-- Not included: accounts and sign-in, partner sharing, Apple Health sync and ads.
+```bash
+scripts/check.sh
+```
+
+It passes with zero warnings and skips the RevenueCat files, which Xcode compiles once the package resolves.
+Not included: a lock with Face ID, Apple Health, a partner view.

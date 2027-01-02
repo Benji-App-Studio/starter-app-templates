@@ -1,154 +1,138 @@
+import Foundation
 import Observation
-import SwiftUI
 
-/// The small persisted state the root view routes on, the onboarding answers, the person's cycle
-/// settings and the app's navigation. Logged days live in SwiftData.
+/// What is kept about the person outside the days: answers, settings and where the app stands. The days are in SwiftData.
 @Observable
 final class AppModel {
-    enum Stage: Hashable {
-        case onboarding, app
-    }
+    enum Stage: Hashable { case onboarding, paywall, app }
 
     var onboardingDone: Bool { didSet { defaults.set(onboardingDone, forKey: Keys.onboardingDone) } }
-    /// Keyed by the onboarding step id. Multi-choice answers are comma separated.
-    var answers: [String: String] { didSet { defaults.set(answers, forKey: Keys.answers) } }
-    /// Last known entitlement. Refreshed by `PurchaseStore`.
+    /// The plans are shown one time after the first start, and can be closed.
+    var paywallDismissed: Bool { didSet { defaults.set(paywallDismissed, forKey: Keys.paywallDismissed) } }
+    private(set) var answers: [String: String] { didSet { defaults.set(answers, forKey: Keys.answers) } }
+    /// Last known state of Pro. Renewed by `PurchaseStore`.
     var entitled: Bool { didSet { defaults.set(entitled, forKey: Keys.entitled) } }
     var appearance: Appearance { didSet { defaults.set(appearance.rawValue, forKey: Keys.appearance) } }
 
     var goal: Goal { didSet { defaults.set(goal.rawValue, forKey: Keys.goal) } }
-    var birthYear: Int { didSet { defaults.set(birthYear, forKey: Keys.birthYear) } }
-    /// Used for predictions until enough periods are logged to average.
+    /// Nil until the person says it.
+    var birthYear: Int? { didSet { defaults.set(birthYear, forKey: Keys.birthYear) } }
+    /// Used until enough periods are written down to take an average.
     var periodLength: Int { didSet { defaults.set(periodLength, forKey: Keys.periodLength) } }
     var cycleLength: Int { didSet { defaults.set(cycleLength, forKey: Keys.cycleLength) } }
+    /// First day of a period that was started with the button and has not ended.
+    var runningStart: Day? { didSet { defaults.set(runningStart?.number, forKey: Keys.runningStart) } }
 
     var homeTheme: HomeTheme { didSet { defaults.set(homeTheme.rawValue, forKey: Keys.homeTheme) } }
-    var buddy: Buddy { didSet { defaults.set(buddy.rawValue, forKey: Keys.buddy) } }
+    var showsPosy: Bool { didSet { defaults.set(showsPosy ? "wave" : "none", forKey: Keys.posy) } }
     var showsFertility: Bool { didSet { defaults.set(showsFertility, forKey: Keys.showsFertility) } }
-    var showsOvulation: Bool { didSet { defaults.set(showsOvulation, forKey: Keys.showsOvulation) } }
+    var isMetric: Bool { didSet { defaults.set(isMetric, forKey: Keys.isMetric) } }
 
     var periodReminder: Bool { didSet { defaults.set(periodReminder, forKey: Keys.periodReminder) } }
-    /// Days before the expected start that the period reminder fires.
+    /// Days before the likely start.
     var periodLeadDays: Int { didSet { defaults.set(periodLeadDays, forKey: Keys.periodLeadDays) } }
     var fertileReminder: Bool { didSet { defaults.set(fertileReminder, forKey: Keys.fertileReminder) } }
     var dailyLogReminder: Bool { didSet { defaults.set(dailyLogReminder, forKey: Keys.dailyLogReminder) } }
     var reminderHour: Int { didSet { defaults.set(reminderHour, forKey: Keys.reminderHour) } }
+    /// The reminders do not say what they are about.
+    var quietReminders: Bool { didSet { defaults.set(quietReminders, forKey: Keys.quietReminders) } }
 
-    /// Navigation inside the app. Not persisted.
-    var tab: AppTab = .today
-    /// A paywall opened from inside the app (a locked routine, the report export).
-    var presentedPaywall: PaywallEntry?
-    /// The day editor opened from the + button, Today or the calendar.
-    var logTarget: LogTarget?
-    var showsSettings = false
+    /// The last day on which the flower was seen. On a later day its new petals unfold.
+    var seenDay: Day? { didSet { defaults.set(seenDay?.number, forKey: Keys.seenDay) } }
 
-    var stage: Stage {
-        onboardingDone ? .app : .onboarding
-    }
-
-    var isPro: Bool { entitled }
+    var stage: Stage { !onboardingDone ? .onboarding : entitled || paywallDismissed ? .app : .paywall }
 
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         onboardingDone = defaults.bool(forKey: Keys.onboardingDone)
+        // Somebody who used the app before this key was there has seen the plans already.
+        paywallDismissed = defaults.object(forKey: Keys.paywallDismissed) as? Bool ?? defaults.bool(forKey: Keys.onboardingDone)
         answers = defaults.dictionary(forKey: Keys.answers) as? [String: String] ?? [:]
         entitled = defaults.bool(forKey: Keys.entitled)
         appearance = Appearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
         goal = Goal(rawValue: defaults.string(forKey: Keys.goal) ?? "") ?? .trackPeriod
-        birthYear = defaults.object(forKey: Keys.birthYear) as? Int ?? Defaults.birthYear
-        periodLength = defaults.object(forKey: Keys.periodLength) as? Int ?? Defaults.periodLength
-        cycleLength = defaults.object(forKey: Keys.cycleLength) as? Int ?? Defaults.cycleLength
+        birthYear = defaults.object(forKey: Keys.birthYear) as? Int
+        periodLength = defaults.object(forKey: Keys.periodLength) as? Int ?? Usual.period
+        cycleLength = defaults.object(forKey: Keys.cycleLength) as? Int ?? Usual.cycle
+        runningStart = (defaults.object(forKey: Keys.runningStart) as? Int).map(Day.init(number:))
         homeTheme = HomeTheme(rawValue: defaults.string(forKey: Keys.homeTheme) ?? "") ?? .blossom
-        buddy = Buddy(rawValue: defaults.string(forKey: Keys.buddy) ?? "") ?? .wave
+        showsPosy = defaults.string(forKey: Keys.posy) != "none"
         showsFertility = defaults.object(forKey: Keys.showsFertility) as? Bool ?? true
-        showsOvulation = defaults.object(forKey: Keys.showsOvulation) as? Bool ?? true
+        isMetric = defaults.object(forKey: Keys.isMetric) as? Bool ?? (Locale.current.measurementSystem != .us)
         periodReminder = defaults.bool(forKey: Keys.periodReminder)
-        periodLeadDays = defaults.object(forKey: Keys.periodLeadDays) as? Int ?? Defaults.periodLeadDays
+        periodLeadDays = defaults.object(forKey: Keys.periodLeadDays) as? Int ?? Usual.leadDays
         fertileReminder = defaults.bool(forKey: Keys.fertileReminder)
         dailyLogReminder = defaults.bool(forKey: Keys.dailyLogReminder)
-        reminderHour = defaults.object(forKey: Keys.reminderHour) as? Int ?? Defaults.reminderHour
+        reminderHour = defaults.object(forKey: Keys.reminderHour) as? Int ?? Usual.reminderHour
+        quietReminders = defaults.object(forKey: Keys.quietReminders) as? Bool ?? true
+        seenDay = (defaults.object(forKey: Keys.seenDay) as? Int).map(Day.init(number:))
     }
 
-    func answer(_ id: String) -> String? {
-        answers[id]
+    // MARK: Answers
+
+    func answer(_ id: String) -> String? { answers[id] }
+    func setAnswer(_ value: String?, for id: String) { answers[id] = value }
+
+    /// Symptom ids that usually come before a period.
+    var usualSymptoms: [String] { (answers[AnswerKey.pms] ?? "").split(separator: ",").map(String.init).filter { $0 != "none" } }
+    var usesHormones: Bool { answers[AnswerKey.birthControl] == "yes" }
+    var isIrregular: Bool { answers[AnswerKey.regular] == "no" }
+
+    /// The age this year, or nil when nobody said it.
+    func age(_ today: Day) -> Int? { birthYear.map { today.parts.year - $0 } }
+    /// Under 16 there are no words about sex or fertile days anywhere.
+    func isChild(_ today: Day) -> Bool { age(today).map { $0 < 16 } ?? false }
+    /// Fertile days are a guess from a natural cycle. With hormones there is nothing to guess.
+    func canShowFertile(_ today: Day) -> Bool { !usesHormones && !isChild(today) && goal != .pregnancy }
+
+    func cycleInput(periodDays: [Day], today: Day) -> CycleBook.Input {
+        CycleBook.Input(periodDays: periodDays, usualPeriod: periodLength, usualCycle: cycleLength, isIrregular: isIrregular,
+                        showsFertile: showsFertility && canShowFertile(today), isPregnant: goal == .pregnancy,
+                        isTeen: age(today).map { $0 < 19 } ?? false, runningStart: runningStart, today: today)
     }
 
-    /// The selected ids of a multi-choice answer.
-    func choices(_ id: String) -> Set<String> {
-        Set((answers[id] ?? "").split(separator: ",").map(String.init))
-    }
+    // MARK: Start over
 
-    func setAnswer(_ value: String?, for id: String) {
-        answers[id] = value
-    }
-
-    /// Symptoms picked on the PMS question, shown on Today around the period.
-    var pmsSymptoms: [String] {
-        CycleConfig.pmsOptions.filter { choices(AnswerKey.pms).contains($0.id) }.map(\.title)
-    }
-
-    /// "Yes" to either cycle question means predictions are shown as a range.
-    var isIrregular: Bool {
-        answer(AnswerKey.regular) == "no" || answer(AnswerKey.unexpected) == "yes"
-    }
-
-    var onBirthControl: Bool { answer(AnswerKey.birthControl) == "yes" }
-
-    /// The fertility line on Today is hidden on birth control or when switched off.
-    var showsFertilityLine: Bool { showsFertility && !onBirthControl && goal != .pregnancy }
-
-    var age: Int {
-        Calendar.current.component(.year, from: .now) - birthYear
-    }
-
-    /// Opens the day editor for a day.
-    func openLog(_ day: Date = .now) {
-        logTarget = LogTarget(day: DayKey.of(day))
-    }
-
-    /// Locked features open the paywall as a sheet.
-    func presentPaywall(_ entry: PaywallEntry = .plans) {
-        guard !entitled else { return }
-        presentedPaywall = entry
-    }
-
-    /// Back to first launch: answers, settings and routing. Delete all data keeps the subscription;
-    /// the development Reset also clears the mock purchase.
-    func reset(keepingSubscription: Bool = false) {
+    /// Back to the first start. A bought subscription stays with the Apple Account.
+    func reset(keepingSubscription: Bool) {
+        let keep = [Keys.appearance, Keys.dayStamps] + (keepingSubscription ? [Keys.entitled] : [])
+        for key in Keys.all where !keep.contains(key) { defaults.removeObject(forKey: key) }
+        let fresh = AppModel(defaults: defaults)
         answers = [:]
-        if !keepingSubscription { entitled = false }
+        entitled = fresh.entitled
         goal = .trackPeriod
-        birthYear = Defaults.birthYear
-        periodLength = Defaults.periodLength
-        cycleLength = Defaults.cycleLength
+        birthYear = nil
+        periodLength = Usual.period
+        cycleLength = Usual.cycle
+        runningStart = nil
         homeTheme = .blossom
-        buddy = .wave
+        showsPosy = true
         showsFertility = true
-        showsOvulation = true
+        isMetric = fresh.isMetric
         periodReminder = false
-        periodLeadDays = Defaults.periodLeadDays
+        periodLeadDays = Usual.leadDays
         fertileReminder = false
         dailyLogReminder = false
-        reminderHour = Defaults.reminderHour
-        tab = .today
-        logTarget = nil
-        presentedPaywall = nil
-        showsSettings = false
+        reminderHour = Usual.reminderHour
+        quietReminders = true
+        seenDay = nil
+        paywallDismissed = false
         onboardingDone = false
     }
 
-    enum Defaults {
-        static let birthYear = 1998
-        static let periodLength = 5
-        static let cycleLength = 28
-        static let periodLeadDays = 2
+    enum Usual {
+        static let period = 5
+        static let cycle = 28
+        static let leadDays = 2
         static let reminderHour = 20
     }
 
-    private enum Keys {
+    /// Names in the store. They stay, so an update keeps everything.
+    enum Keys {
         static let onboardingDone = "app.onboardingDone"
+        static let paywallDismissed = "app.paywallDismissed"
         static let answers = "app.answers"
         static let entitled = "app.entitled"
         static let appearance = "app.appearance"
@@ -156,14 +140,23 @@ final class AppModel {
         static let birthYear = "cycle.birthYear"
         static let periodLength = "cycle.periodLength"
         static let cycleLength = "cycle.cycleLength"
+        static let runningStart = "cycle.runningStart"
         static let homeTheme = "home.theme"
-        static let buddy = "home.buddy"
+        static let posy = "home.buddy"
         static let showsFertility = "home.showsFertility"
         static let showsOvulation = "home.showsOvulation"
+        static let isMetric = "app.isMetric"
         static let periodReminder = "reminder.period"
         static let periodLeadDays = "reminder.periodLeadDays"
         static let fertileReminder = "reminder.fertile"
         static let dailyLogReminder = "reminder.dailyLog"
         static let reminderHour = "reminder.hour"
+        static let quietReminders = "reminder.quiet"
+        static let seenDay = "flower.seenDay"
+        /// The saved days are noon GMT, see `DayStamps`.
+        static let dayStamps = "data.dayStamps"
+        static let all = [onboardingDone, paywallDismissed, answers, entitled, appearance, goal, birthYear, periodLength, cycleLength, runningStart,
+                          homeTheme, posy, showsFertility, showsOvulation, isMetric, periodReminder, periodLeadDays, fertileReminder,
+                          dailyLogReminder, reminderHour, quietReminders, seenDay]
     }
 }

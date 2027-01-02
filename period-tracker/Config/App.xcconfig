@@ -10,11 +10,11 @@ APP_VERSION = 1.0.0
 APP_BUILD = 1
 // Your Apple team id (Xcode › Settings › Accounts, or developer.apple.com › Membership). Leave empty to pick in Xcode.
 APP_TEAM_ID =
-// Where "Contact us", "Terms of use" and "Privacy policy" in Settings and on the paywall go.
+// Where "Contact us", "Terms of use" and "Privacy" on Me and on the paywall go.
 SUPPORT_EMAIL = support@example.com
 TERMS_URL = example.com/terms
 PRIVACY_URL = example.com/privacy
-// Brand accent as hex without "#": buttons, selection, the hero. Light and dark appearance.
+// Brand accent as hex without "#": the petals of a period, the buttons and what is chosen. Light and dark appearance.
 ACCENT_LIGHT = E0567A
 ACCENT_DARK = F07C9A
 

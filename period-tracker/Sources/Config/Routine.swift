@@ -1,19 +1,30 @@
-import SwiftUI
+import Foundation
 
-/// A guided routine: a few timed poses, played one after another.
+/// Three slow poses, one after another.
 struct Routine: Identifiable, Hashable, Sendable {
+    struct Step: Hashable, Sendable {
+        enum Show: Hashable, Sendable {
+            case posy(PosyPose)
+            /// The flower opens and closes with the breath.
+            case breath
+        }
+        let name: String
+        let cue: String
+        let seconds: Int
+        let show: Show
+    }
+
     let id: String
     let title: String
-    let summary: String
-    /// A short line under the summary, e.g. what you need.
+    let text: String
+    /// What you need.
     let note: String
-    let section: String
-    let tint: UInt32
-    let tintDark: UInt32
-    let poses: [RoutinePose]
+    let steps: [Step]
     /// Free routines play without Pro.
     var isFree = false
+    /// The days on which it helps most.
+    let phases: [CycleBook.Phase]
 
-    var minutes: Int { max(1, poses.map(\.seconds).reduce(0, +) / 60) }
-    var color: Color { Color(light: tint, dark: tintDark) }
+    var minutes: Int { max(1, Int((Double(steps.map(\.seconds).reduce(0, +)) / 60).rounded())) }
+    var cover: PosyPose { steps.lazy.compactMap { if case .posy(let pose) = $0.show { pose } else { nil } }.first ?? .welcome }
 }

@@ -1,7 +1,12 @@
 {
   "images" : [
-    { "filename" : "posy-sleep@2x.png", "idiom" : "universal", "scale" : "2x" },
-    { "filename" : "posy-sleep@3x.png", "idiom" : "universal", "scale" : "3x" }
+    {
+      "filename" : "posy-sleep.png",
+      "idiom" : "universal"
+    }
   ],
-  "info" : { "author" : "xcode", "version" : 1 }
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
 }

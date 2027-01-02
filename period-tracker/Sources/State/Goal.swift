@@ -1,33 +1,22 @@
 import Foundation
 
-/// The onboarding goal. It changes what Today leads with: the period countdown, the fertile window,
-/// or the pregnancy week.
+/// What the app is for. It changes what the flower talks about.
 enum Goal: String, CaseIterable, Identifiable, Sendable {
     case trackPeriod, conceive, pregnancy
 
     var id: String { rawValue }
-
     var title: String {
         switch self {
-        case .trackPeriod: "Track my period"
-        case .conceive: "Try to conceive"
-        case .pregnancy: "Track my pregnancy"
+        case .trackPeriod: "My period"
+        case .conceive: "To have a baby"
+        case .pregnancy: "My pregnancy"
         }
     }
-
-    var shortTitle: String {
+    var note: String {
         switch self {
-        case .trackPeriod: "Period"
-        case .conceive: "Conceive"
-        case .pregnancy: "Pregnancy"
-        }
-    }
-
-    var pose: MascotPose {
-        switch self {
-        case .trackPeriod: .calendar
-        case .conceive: .heart
-        case .pregnancy: .gift
+        case .trackPeriod: "When it comes, and how it was"
+        case .conceive: "Your likely fertile days come first"
+        case .pregnancy: "Week by week, from your last period"
         }
     }
 }

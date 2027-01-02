@@ -1,12 +1,10 @@
 import SwiftUI
 
-/// The backdrop behind the Today header, picked in onboarding and in Settings. Each theme keeps the
-/// hero text readable on its own colours, in light and dark.
+/// The sky behind the flower. In the dark look each one is a night.
 enum HomeTheme: String, CaseIterable, Identifiable, Sendable {
     case blossom, meadow, dusk
 
     var id: String { rawValue }
-
     var title: String {
         switch self {
         case .blossom: "Blossom"
@@ -17,37 +15,24 @@ enum HomeTheme: String, CaseIterable, Identifiable, Sendable {
 
     var top: Color {
         switch self {
-        case .blossom: Color(light: 0xFFD9E3, dark: 0x4A2233)
-        case .meadow: Color(light: 0xD7ECFA, dark: 0x1E3346)
-        case .dusk: Color(light: 0x2C2254, dark: 0x1D1638)
+        case .blossom: Color(light: 0xFFD3E0, dark: 0x3A1B2E)
+        case .meadow: Color(light: 0xBFE1F7, dark: 0x132A3E)
+        case .dusk: Color(light: 0xCDC3F6, dark: 0x1C1540)
         }
     }
-
     var bottom: Color {
         switch self {
-        case .blossom: Color(light: 0xFFF7F8, dark: 0x140F16)
-        case .meadow: Color(light: 0xFBF3CF, dark: 0x1E2A1A)
-        case .dusk: Color(light: 0x5B4A9A, dark: 0x332A5C)
+        case .blossom: Color(light: 0xFFF3EC, dark: 0x1E1020)
+        case .meadow: Color(light: 0xFDF6D8, dark: 0x12211F)
+        case .dusk: Color(light: 0xFFDFCF, dark: 0x35214B)
         }
     }
-
-    /// Hero headline colour on this backdrop.
-    var ink: Color {
+    /// Two hills far away, the nearer one last.
+    var hills: (Color, Color) {
         switch self {
-        case .blossom, .meadow: Theme.indigo
-        case .dusk: Color(hex: 0xF4EEFF)
+        case .blossom: (Color(light: 0xF9C3D2, dark: 0x351A31), Color(light: 0xF0AFC4, dark: 0x2B1428))
+        case .meadow: (Color(light: 0xCFE5B4, dark: 0x17332C), Color(light: 0xB3D596, dark: 0x122822))
+        case .dusk: (Color(light: 0xE4BBDD, dark: 0x2C1C4F), Color(light: 0xCDA2D2, dark: 0x221541))
         }
-    }
-
-    /// Smaller lines under the hero.
-    var subInk: Color {
-        switch self {
-        case .blossom, .meadow: Theme.indigo.opacity(0.8)
-        case .dusk: Color(hex: 0xDCD2FA)
-        }
-    }
-
-    var gradient: LinearGradient {
-        LinearGradient(colors: [top, bottom], startPoint: .top, endPoint: .bottom)
     }
 }

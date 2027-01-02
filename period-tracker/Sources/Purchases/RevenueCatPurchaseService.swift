@@ -3,7 +3,7 @@ import Foundation
 import RevenueCat
 
 /// The only file that talks to RevenueCat. Entitlement `pro`, the default offering,
-/// packages `$rc_weekly` and `$rc_annual` (see `PaywallConfig`).
+/// packages `$rc_annual` and `$rc_weekly` (see `PaywallConfig`).
 final class RevenueCatPurchaseService: PurchaseService {
     private let apiKey: String
     private var listener: Task<Void, Never>?
@@ -33,6 +33,8 @@ final class RevenueCatPurchaseService: PurchaseService {
     func plans() async throws -> [Plan] {
         let offerings = try await Purchases.shared.offerings()
         let packages = offerings.current?.availablePackages ?? []
+        // Somebody who had a trial before does not get a second one, so the page must not promise it.
+        let trials = await Purchases.shared.checkTrialOrIntroDiscountEligibility(packages: packages)
         return PaywallConfig.plans.compactMap { config in
             guard let package = packages.first(where: { $0.identifier == config.packageID }) else { return nil }
             let product = package.storeProduct
@@ -42,21 +44,27 @@ final class RevenueCatPurchaseService: PurchaseService {
                 displayPrice: product.localizedPriceString,
                 price: product.price,
                 period: config.period,
-                trialDays: product.introductoryDiscount.flatMap(Self.trialDays),
+                trialDays: trials[package]?.status == .eligible ? product.introductoryDiscount.flatMap(Self.trialDays) : nil,
                 currencyCode: product.currencyCode ?? "USD"
             )
         }
     }
 
-    func purchase(_ planID: PlanID) async throws -> Bool {
+    func purchase(_ planID: PlanID) async throws -> PurchaseOutcome {
         let config = PaywallConfig.plans.first { $0.id == planID }
         let offerings = try await Purchases.shared.offerings()
         guard let package = offerings.current?.availablePackages.first(where: { $0.identifier == config?.packageID }) else {
             throw PurchaseError.missingPackage
         }
-        let result = try await Purchases.shared.purchase(package: package)
-        if result.userCancelled { return false }
-        return Self.isEntitled(result.customerInfo)
+        do {
+            let result = try await Purchases.shared.purchase(package: package)
+            if result.userCancelled { return .cancelled }
+            return Self.isEntitled(result.customerInfo) ? .bought : .paid
+        } catch let error as ErrorCode where error == .paymentPendingError {
+            return .waiting
+        } catch let error as ErrorCode where error == .purchaseCancelledError {
+            return .cancelled
+        }
     }
 
     func restore() async throws -> Bool {

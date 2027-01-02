@@ -228,15 +228,18 @@ Each row describes one template as it ships.
 Each is a new folder built from `base/`, fully offline.
 
 ### Petalday — period tracker (`period-tracker`, target `Petalday`)
-- **World**: a blush-pink, calm cycle diary with a petal buddy (Posy) who sits beside the countdown. **Character**: soft, reassuring, private ("everything stays on this phone").
-- **Type**: New York (system serif, bold) for the countdown, the paywall headline and article titles; SF Rounded for everything else. Calendar cells, rings and the tab plus cap at accessibility1.
-- **Palette**: blush page `#FFF7F8`, white cards, ink `#22161C`, muted `#6E5F67`, rose accent `#E0567A` (actions, periods, selection), violet `#6F5CC4` (secondary actions, selected calendar day), indigo `#2E2366` (countdown). Phases: follicular grey `#B3A6AD`, fertile `#F2A65A`, ovulation `#E0762A`, luteal teal `#3FA79C`. Dark: `#140F16` / `#221A25`, rose `#F07C9A`, violet `#A797F2`. Three home themes tint Today's top half: Blossom (pink), Meadow (sky over butter), Dusk (indigo).
-- **Surfaces**: white rounded cards (24 pt), 16 pt rows, capsule buttons, soft accent washes behind selected chips and rows; the Today hero sits on the home-theme colour with a carousel of cards below.
-- **Navigation**: `Tab` API — Today, Calendar, a centre + (opens the day editor sheet and returns to the previous tab), Self Care, Mine; Settings from a gear on Today and Mine. Routines are pushed; articles (paged, with "Was it helpful?") and the routine player are full-screen covers; the paywall from a locked feature is a sheet with its reason.
-- **Signature**: the hero — fertility chance line, "Next period · 10 Days Left" in big serif, the Period starts / Period ends button with Posy beside it; the calendar's outlined predicted days, filled logged days, orange fertile window and deeper ovulation dot; the one-tap period month picker that fills the usual length.
-- **Onboarding**: 22 steps: splash, welcome, goal, birth year, regularity, unexpected bleeding, notification warm-up, cramps → pain relief, PMS multi-select, birth control, "We can help", a four-stage loader, ready, home theme, buddy, Today display toggles, the paywall, then period length, cycle length, last period and earlier periods. No sign-in or partner steps.
-- **Paywall**: soft (close X) — three reviews, two proof points, "7-DAY FREE TRIAL", "First week free, then $39.99/year", "Let's start" with "No payment now", Restore and Terms. Pro unlocks the other routines and the report export; tracking and predictions stay free.
-- **Tempo**: `.smooth` only, 0.15–0.35 s, no bounce; numbers roll, rings and bars fill, steps slide and fade; Reduce Motion gives fades.
+- **World**: a windowsill with one pot and one flower, and a herbarium of warm paper beside it. Posy, a small petal figure, looks after the flower. **Character**: calm, private, exact; never cute about pain.
+- **Idea**: take the name at its word. A cycle is one flower with as many petals as it has days. Today's petal opens, a new period lets the old ones fall, and the old flower is pressed into the herbarium with its true number of petals.
+- **Type**: New York SemiBold for titles and numbers, like a botany book; SF for the rest.
+- **Palette**: page `#FBF2F6`, card `#FFFFFF`, ink `#3A1530`, secondary `#74536A`. Dark: page `#160E18`, card `#251A29`, ink `#FDEBF3`, secondary `#CFB4C5`. Accent rose `#E0567A` / `#F07C9A` (xcconfig) for the period and, a deeper cut of it, for buttons; gold `#F3B448` only for the fertile days; leaf `#2C7355` / `#8DCFA8`; paper `#F5ECDC` with pencil `#54392B`. Three skies: Blossom, Meadow, Dusk, each with a night.
+- **Surfaces**: rounded 26 pt cards with a 20 pt gutter; sheets with a cross that stays and a title that comes small beside it; paper only in the herbarium and on the plans page.
+- **Navigation**: a floating bar with Flower, Calendar, Herbarium and Me. Pages slide to the side; the plans come up over them.
+- **Signature**: the flower, drawn in code. Slide a finger round it and each petal says its day. Hold its heart: the petals let go one after another and a bud rises with one rose petal. What you write lies on the petal as dew.
+- **Onboarding**: up to ten pages on the same sill. A seed grows with each answer, the bud gets the petals of your last period, and at the end it opens up to today. What the dates say is not asked.
+- **Care**: every date is *likely*. Hormones, under 16 and a pregnancy each take words and days away. Calm words send people to a doctor. Reminders have quiet words.
+- **Paywall**: soft (X): the name of the thing that was tapped, three sheets of the herbarium that turn by themselves with your own flower on the first, two plans, and what Pro adds.
+- **Art**: Posy in twelve see-through clips, the app icon. Flower, plant, sill, sky and paper are drawn in code.
+- **Tempo**: petals unfold in a second and a half, pages slide in half a second. Nothing bounces. Reduce Motion: plant and Posy stand still, short fades.
 
 ### Nestling — baby and postpartum tracker (`baby-tracker`, target `Nestling`)
 - **World**: a warm oat-paper nursery and one hand-drawn nest that is the baby's day. Ink-and-pastel drawings (plum-navy brush outline; butter, coral, sage, sky, lilac and oat fills) for every activity, food, mood and diaper; a chick, a sleeping chick, an egg and a green parent bird live in the bowl. **Character**: calm, practical, kind at 3 am.

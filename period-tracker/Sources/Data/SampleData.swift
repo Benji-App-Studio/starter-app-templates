@@ -1,55 +1,41 @@
 import Foundation
 import SwiftData
 
-/// Five months of plausible logs for App Store screenshots and demos: five periods with slightly
-/// different cycle lengths, symptoms around each period, moods, water, weight and two routines.
-/// Settings shows the row in debug builds only.
+/// Half a year of days for pictures and tests: six periods, what came with them, water, weight and temperature. Me shows the row
+/// in test builds only.
 enum SampleData {
-    /// Days ago each period started, and its length. The latest started 12 days ago.
-    private static let periods: [(daysAgo: Int, length: Int)] = [
-        (12, 5), (41, 5), (69, 6), (99, 5), (127, 4),
-    ]
+    /// Days ago each period started, and its length.
+    private static let periods: [(daysAgo: Int, length: Int)] = [(12, 5), (41, 5), (69, 6), (99, 5), (127, 4), (156, 5)]
 
-    static func load(into context: ModelContext, now: Date = .now) {
+    static func load(into context: ModelContext, today: Day = Day(at: .now)) {
         DayLogs.deleteAll(in: context)
-        let today = DayKey.of(now)
+        func write(_ daysAgo: Int, _ edit: (DayLog) -> Void) { DayLogs.change(today - daysAgo, in: context, edit) }
         for (index, period) in periods.enumerated() {
-            let start = DayKey.add(-period.daysAgo, to: today)
             for offset in 0..<period.length {
-                let log = DayLogs.log(for: DayKey.add(offset, to: start), in: context)
-                log.isPeriod = true
-                log.flow = offset == 0 ? 2 : (offset == 1 ? 3 : (offset >= period.length - 1 ? 1 : 2))
-                if offset == 0 {
-                    log.setLevel(3, for: "cramps")
-                    log.setLevel(2, for: "fatigue")
-                    log.moods = ["tired"]
-                }
-                if offset == 1 {
-                    log.setLevel(2, for: "backache")
-                    log.moods = index % 2 == 0 ? ["emotional"] : ["calm"]
+                write(period.daysAgo - offset) { log in
+                    log.isPeriod = true
+                    log.flow = offset == 0 ? 2 : offset == 1 ? 3 : offset >= period.length - 1 ? 1 : 2
+                    if offset == 0 { log.setLevel(3, for: "cramps"); log.setLevel(2, for: "fatigue"); log.moods = ["tired"] }
+                    if offset == 1 { log.setLevel(2, for: "backache"); log.moods = [index % 2 == 0 ? "emotional" : "calm"] }
                 }
             }
-            // Two days of PMS before each period.
-            for offset in [-2, -1] {
-                let log = DayLogs.log(for: DayKey.add(offset, to: start), in: context)
-                log.setLevel(2, for: "bloating")
-                log.setLevel(index % 2 == 0 ? 2 : 1, for: "tender")
-                log.moods = ["irritable"]
+            for offset in 1...2 {
+                write(period.daysAgo + offset) { log in
+                    log.setLevel(2, for: "bloating")
+                    log.setLevel(index % 2 == 0 ? 2 : 1, for: "tender")
+                    log.moods = ["irritable"]
+                }
             }
+            write(period.daysAgo - 13) { log in if index > 0 { log.setLevel(1, for: "eggwhite"); log.moods = ["energetic"] } }
         }
-        // Daily water, a weigh-in each week and a few notes over the last two weeks.
         for daysAgo in 0...13 {
-            let log = DayLogs.log(for: DayKey.add(-daysAgo, to: today), in: context)
-            log.waterGlasses = daysAgo == 0 ? 4 : 6 + daysAgo % 3
-            if daysAgo % 7 == 0 {
-                log.weightKg = 58.4 - Double(daysAgo) * 0.05
+            write(daysAgo) { log in
+                log.waterGlasses = daysAgo == 0 ? 4 : 6 + daysAgo % 3
+                log.temperatureC = 36.45 + Double(daysAgo % 4) * 0.06
             }
         }
-        let yesterday = DayLogs.log(for: DayKey.add(-1, to: today), in: context)
-        yesterday.moods = ["happy", "energetic"]
-        yesterday.workouts = ["energy-flow"]
-        yesterday.note = "Long walk by the river, felt great."
-        DayLogs.log(for: DayKey.add(-12, to: today), in: context).workouts = ["cramp-relief"]
-        try? context.save()
+        for week in 0..<8 { write(week * 7) { $0.weightKg = 58.4 + Double(week) * 0.15 } }
+        write(1) { $0.moods = ["happy", "energetic"]; $0.workouts = ["energy-flow"]; $0.note = "Long walk by the river, felt great." }
+        write(12) { $0.workouts = ["cramp-relief"] }
     }
 }

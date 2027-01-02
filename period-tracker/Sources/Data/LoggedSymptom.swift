@@ -1,6 +1,6 @@
 import Foundation
 
-/// A symptom on a day with its intensity, 1 (mild) to 4 (severe), shown as four stars.
+/// A symptom on a day and how strong it was, 1 (a little) to 4 (very strong).
 struct LoggedSymptom: Codable, Hashable, Sendable {
     var id: String
     var level: Int

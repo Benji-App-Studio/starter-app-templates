@@ -1,19 +1,16 @@
-import SwiftUI
+import Foundation
 
-/// A short story-style read: a title slide, then fact slides, then "Was it helpful?".
+/// A short read: a title and a few paragraphs.
 struct Article: Identifiable, Hashable, Sendable {
+    enum Art: Hashable, Sendable { case flower, posy(PosyPose) }
+
     let id: String
     let title: String
-    let topic: SelfCareTopic
-    /// The section it sits in on Self Care, e.g. "Period 101".
     let section: String
-    let pose: MascotPose
-    /// Tile colour, 0xRRGGBB for light and dark.
-    let tint: UInt32
-    let tintDark: UInt32
+    let art: Art
+    /// Not shown to people under 16.
+    var isForAdults = false
     let slides: [String]
-    /// Phases it is most useful in; Today shows these first.
-    var phases: [CyclePhase] = []
-
-    var color: Color { Color(light: tint, dark: tintDark) }
+    /// The days on which it helps most.
+    var phases: [CycleBook.Phase] = []
 }
