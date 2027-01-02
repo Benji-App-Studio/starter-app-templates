@@ -46,17 +46,26 @@ final class PurchaseStore {
         }
     }
 
-    /// Returns an error message to show, or nil when it worked or the person cancelled.
-    func purchase(_ planID: PlanID) async -> String? {
+    /// Buys a plan. Returns what to tell the person, or nil when it worked or they cancelled.
+    func purchase(_ planID: PlanID) async -> Notice? {
+        guard !isWorking else { return nil }
         isWorking = true
         defer { isWorking = false }
         do {
-            if try await service.purchase(planID) {
+            switch try await service.purchase(planID) {
+            case .bought:
                 model?.entitled = true
+                return nil
+            case .cancelled:
+                return nil
+            case .waiting:
+                return Notice(title: "Waiting for approval",
+                              message: "The App Store has your request. Pro opens by itself as soon as it is approved.")
+            case .paid:
+                return Notice(title: "Thank you", message: "Your payment went through, but Pro is not open yet. Tap Restore in a minute.")
             }
-            return nil
         } catch {
-            return "The purchase did not go through. \(error.localizedDescription)"
+            return Notice(title: "That did not work", message: "\(error.localizedDescription) If the App Store took a payment, tap Restore.")
         }
     }
 
@@ -68,10 +77,10 @@ final class PurchaseStore {
             let active = try await service.restore()
             model?.entitled = active
             return active
-                ? Notice(title: "Purchases restored", message: "Your subscription is active.")
-                : Notice(title: "Nothing to restore", message: "No active subscription was found for this Apple ID.")
+                ? Notice(title: "Purchases restored", message: "\(AppConfig.name) Pro is yours again.")
+                : Notice(title: "Nothing to restore", message: "This Apple Account has no purchase for \(AppConfig.name).")
         } catch {
-            return Notice(title: "Restore failed", message: "Check your connection and try again.")
+            return Notice(title: "That did not work", message: "Check your connection and try again.")
         }
     }
 

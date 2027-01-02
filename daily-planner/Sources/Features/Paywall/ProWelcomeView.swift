@@ -1,15 +1,11 @@
 import SwiftUI
 
-/// After buying from the onboarding paywall: what is unlocked now, and an optional reminder the
-/// day before the trial turns into a paid year.
+/// After buying from the plans page: what is open now, and for a trial a reminder before it ends.
 struct ProWelcomeView: View {
     @Environment(AppModel.self) private var model
-    @State private var reminder = false
-    @State private var shown = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    private var isTrial: Bool { model.purchasedPlan == .yearly }
-    private var trialDays: Int { PaywallConfig.plans.first { $0.id == .yearly }?.trialDays ?? 3 }
+    @State private var reminder = false
+    @State private var notice: Notice?
 
     var body: some View {
         ScrollView {
@@ -18,71 +14,65 @@ struct ProWelcomeView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(height: 190)
-                    .scaleEffect(shown || reduceMotion ? 1 : 0.9)
-                    .opacity(shown ? 1 : 0)
-                    .accessibilityHidden(true)
+                    .phaseAnimator(reduceMotion ? [0.0] : [0.0, 1.0]) { view, up in
+                        view.offset(y: up * -16)
+                    } animation: { _ in .easeInOut(duration: 0.45) }
                 VStack(spacing: Theme.Spacing.xs) {
-                    HighlightTitle(before: "Welcome to \(AppConfig.name) ", highlight: "Pro", font: Theme.Typeface.title)
-                        .multilineTextAlignment(.center)
-                    Text(isTrial ? "Your free trial ends in \(trialDays) days." : "Everything is unlocked. Thank you.")
-                        .font(Theme.Typeface.callout)
+                    Text("Pro is open")
+                        .font(Theme.Typeface.title)
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(trialDays.map { "Free for \($0) days. Thank you for trying it." } ?? "Thank you.")
+                        .font(Theme.Typeface.body)
                         .foregroundStyle(Theme.secondary)
                 }
-                if isTrial {
+                .multilineTextAlignment(.center)
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                    ForEach(PaywallConfig.features) { feature in FeatureRow(feature: feature) }
+                }
+                .card()
+                if trialDays != nil {
                     Toggle(isOn: $reminder) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Trial reminder").font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
-                            Text(reminder ? "Enabled · we'll remind you the day before" : "A notification the day before it ends")
-                                .font(Theme.Typeface.caption)
-                                .foregroundStyle(Theme.secondary)
-                                .contentTransition(.opacity)
+                            Text("Remind me before it ends").font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
+                            Text("One reminder on the day before.").font(Theme.Typeface.subheadline).foregroundStyle(Theme.secondary)
                         }
                     }
                     .card()
                 }
-                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                    Text("Now unlocked")
-                        .font(Theme.Typeface.caption.weight(.semibold))
-                        .foregroundStyle(Theme.muted)
-                    ForEach(PaywallConfig.features.filter { !$0.free }) { feature in
-                        Label(feature.title, systemImage: feature.symbol)
-                            .font(Theme.Typeface.body)
-                            .foregroundStyle(Theme.ink)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .card()
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.top, Theme.Spacing.section)
         }
+        .scrollBounceBehavior(.basedOnSize)
         .background(Theme.background)
         .safeAreaInset(edge: .bottom) {
-            PrimaryButton(title: "Continue") {
-                model.showsProWelcome = false
+            PrimaryButton(title: "To my line") {
                 model.paywallDismissed = true
+                model.showsProWelcome = false
             }
             .padding(.horizontal, Theme.Spacing.gutter)
             .padding(.vertical, Theme.Spacing.sm)
+            .background(Theme.background)
         }
-        .onAppear {
-            reminder = model.trialReminder
-            withAnimation(Motion.screen) { shown = true }
+        .noticeAlert($notice)
+        .onAppear { reminder = model.trialReminder }
+        .onChange(of: reminder) { _, on in Task { await remind(on) } }
+    }
+
+    private var trialDays: Int? { model.purchased?.trialDays }
+
+    private func remind(_ on: Bool) async {
+        guard on, let trialDays else {
+            model.trialReminder = false
+            return Reminders.cancelTrialReminder()
         }
-        .onChange(of: reminder) { _, on in
-            model.trialReminder = on
-            Task {
-                if on {
-                    if await Reminders.requestPermission() == .granted {
-                        await Reminders.scheduleTrialReminder(trialDays: trialDays)
-                    } else {
-                        reminder = false
-                    }
-                } else {
-                    Reminders.cancelTrialReminder()
-                }
-            }
+        guard await Reminders.requestPermission() == .granted else {
+            reminder = false
+            notice = Notice(title: "Alerts are off", message: "Turn them on for \(AppConfig.name) in the Settings app.")
+            return
         }
-        .sensoryFeedback(.selection, trigger: reminder)
+        model.trialReminder = true
+        await Reminders.scheduleTrialReminder(trialDays: trialDays)
     }
 }

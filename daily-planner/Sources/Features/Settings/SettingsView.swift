@@ -2,124 +2,209 @@ import StoreKit
 import SwiftData
 import SwiftUI
 
-/// The Settings tab: the Pro banner, notifications, customization, advanced, the subscription
-/// rows every template keeps, about, data, and in debug builds Load sample data and Reset app.
+/// Everything that can be set, in rounded groups on one page.
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
     @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
-    @Environment(\.requestReview) private var requestReview
-
+    /// The column of signs grows with the text.
+    @ScaledMetric(relativeTo: .body) private var signWidth = 26.0
     @State private var showsManage = false
     @State private var notice: Notice?
-    @State private var confirmsDelete = false
-    @State private var confirmsReset = false
-    @State private var deletes = 0
-    @State private var loads = 0
+    @State private var asksDelete = false
+    @State private var asksReset = false
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    ProBanner()
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                }
-
-                Section("General") {
-                    NavigationLink { NotificationSettingsView() } label: {
-                        SettingsLabel(title: "Notifications & Alerts", symbol: "bell.fill", color: .coral)
+        @Bindable var model = model
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                pro
+                group("My day") {
+                    DatePicker("I get up", selection: end(.rise), displayedComponents: .hourAndMinute)
+                    Divider()
+                    DatePicker("I go to bed", selection: end(.windDown), displayedComponents: .hourAndMinute)
+                    Divider()
+                    Stepper(value: $model.dayLimit, in: 60...900, step: 30) {
+                        HStack {
+                            Text("A good day holds")
+                            Spacer(minLength: Theme.Spacing.xs)
+                            Text(DurationText.long(model.dayLimit)).foregroundStyle(Theme.secondary).monospacedDigit()
+                        }
                     }
-                    NavigationLink { CustomizationView() } label: {
-                        SettingsLabel(title: "Customization", symbol: "paintpalette.fill", color: .plum)
-                    }
-                    NavigationLink { AdvancedView() } label: {
-                        SettingsLabel(title: "Advanced", symbol: "slider.horizontal.3", color: .teal)
-                    }
-                }
-
-                Section("Subscription") {
-                    Button { Task { notice = await store.restore() } } label: {
-                        SettingsLabel(title: store.isWorking ? "Restoring…" : "Restore purchases",
-                                      symbol: "arrow.clockwise", color: .sage)
-                    }
-                    .disabled(store.isWorking)
-                    Button { showsManage = true } label: {
-                        SettingsLabel(title: "Manage subscription", symbol: "creditcard.fill", color: .indigo)
+                    Divider()
+                    LabeledContent("The week starts on") {
+                        Picker("The week starts on", selection: $model.firstWeekday) {
+                            ForEach([1, 2, 7], id: \.self) { Text(Calendar.current.weekdaySymbols[$0 - 1]).tag($0) }
+                        }
+                        .fixedSize()
                     }
                 }
-
-                Section("Help & Feedback") {
-                    Button { if let url = AppConfig.contactURL { openURL(url) } } label: {
-                        SettingsLabel(title: "Contact us", symbol: "envelope.fill", color: .apricot)
+                alerts
+                group("Look") {
+                    Picker("Look", selection: $model.appearance) {
+                        ForEach(Appearance.allCases) { Text($0.title).tag($0) }
                     }
-                    Button { requestReview() } label: {
-                        SettingsLabel(title: "Rate \(AppConfig.name)", symbol: "star.fill", color: .butter)
-                    }
-                    Button { openURL(AppConfig.termsURL) } label: {
-                        SettingsLabel(title: "Terms of use", symbol: "doc.text.fill", color: .indigo)
-                    }
-                    Button { openURL(AppConfig.privacyURL) } label: {
-                        SettingsLabel(title: "Privacy policy", symbol: "hand.raised.fill", color: .teal)
-                    }
-                    LabeledContent {
-                        Text("\(AppConfig.version) (\(AppConfig.build))").monospacedDigit()
-                    } label: {
-                        SettingsLabel(title: "Version", symbol: "info.circle.fill", color: .sage)
-                    }
+                    .pickerStyle(.segmented)
+                    Divider()
+                    Text("Color of the app").frame(maxWidth: .infinity, alignment: .leading)
+                    ColorDots(selection: $model.themeColor)
                 }
-
-                Section {
-                    Button(role: .destructive) { confirmsDelete = true } label: {
-                        Label("Delete all tasks", systemImage: "trash")
-                            .foregroundStyle(Theme.danger)
-                    }
-                } footer: {
-                    Text("Your plan lives only on this iPhone. No account, no cloud.")
+                group("Purchases") {
+                    row(store.isWorking ? "Looking for purchases…" : "Restore purchases", "arrow.clockwise") { Task { notice = await store.restore() } }
+                        .disabled(store.isWorking)
+                    Divider()
+                    row("Manage subscription", "creditcard") { showsManage = true }
                 }
-
-                #if DEBUG
-                Section("Development") {
-                    Button {
-                        SampleData.load(into: context, wake: model.wakeMinute, bed: model.bedMinute)
-                        TaskActions.save(context)
-                        loads += 1
-                    } label: {
-                        Label("Load sample data", systemImage: "wand.and.stars")
-                    }
-                    Button(role: .destructive) { confirmsReset = true } label: {
-                        Label("Reset onboarding", systemImage: "arrow.counterclockwise")
-                            .foregroundStyle(Theme.danger)
-                    }
+                group("About") {
+                    row("Write to us", "envelope") { if let url = AppConfig.contactURL { openURL(url) } }
+                    Divider()
+                    row("Terms of use", "doc.text") { openURL(AppConfig.termsURL) }
+                    Divider()
+                    row("Privacy", "hand.raised") { openURL(AppConfig.privacyURL) }
+                    Divider()
+                    LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
+                        .frame(minHeight: Theme.Size.target)
                 }
-                #endif
+                group("Data") {
+                    Text("Your plan is only on this iPhone.")
+                        .font(Theme.Typeface.subheadline)
+                        .foregroundStyle(Theme.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Divider()
+                    row("Delete everything", "trash", color: Theme.danger) { asksDelete = true }
+                    #if DEBUG
+                    Divider()
+                    row("Start over (test builds only)", "arrow.counterclockwise", color: Theme.danger) { asksReset = true }
+                    #endif
+                }
             }
             .font(Theme.Typeface.body)
             .foregroundStyle(Theme.ink)
-            .scrollContentBackground(.hidden)
-            .background(Theme.background)
-            .navigationTitle("Settings")
-            .confirmationDialog("Delete all tasks?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                Button("Delete", role: .destructive) {
-                    TaskActions.deleteAll(context: context)
-                    deletes += 1
-                }
-            } message: {
-                Text("Every task, repeat and inbox item is removed from this iPhone. This cannot be undone.")
-            }
-            .confirmationDialog("Reset onboarding?", isPresented: $confirmsReset, titleVisibility: .visible) {
-                Button("Reset", role: .destructive) {
-                    store.resetMock()
-                    model.reset()
-                }
-            } message: {
-                Text("Shows onboarding again and clears the test subscription. Tasks stay.")
-            }
+            .padding(.horizontal, Theme.Spacing.gutter)
+            .padding(.vertical, Theme.Spacing.md)
         }
+        .background(Theme.background)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            HStack {
+                Text("Settings").font(Theme.Typeface.title2).foregroundStyle(Theme.ink).accessibilityAddTraits(.isHeader)
+                Spacer()
+                SheetCloseButton { dismiss() }
+            }
+            .padding(.leading, Theme.Spacing.gutter)
+            .padding(.trailing, Theme.Spacing.sm)
+            .padding(.top, Theme.Spacing.md)
+            .background(Theme.background)
+        }
+        .dynamicTypeSize(...Theme.pageTypeLimit)
+        .tint(model.tint)
+        .preferredColorScheme(model.appearance.colorScheme)
         .manageSubscriptionsSheet(isPresented: $showsManage)
         .noticeAlert($notice)
-        .sensoryFeedback(.warning, trigger: deletes)
-        .sensoryFeedback(.success, trigger: loads)
+        .sheet(item: $model.paywall) { reason in
+            PaywallView(reason: reason, isSheet: true) { model.paywall = nil }
+        }
+        .confirmationDialog("Delete everything?", isPresented: $asksDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) {
+                model.opened = nil
+                TaskActions.deleteAll(context: context)
+                dismiss()
+            }
+        } message: {
+            Text("The line, the basket and the shelf are emptied. This cannot be undone.")
+        }
+        .confirmationDialog("Start over?", isPresented: $asksReset, titleVisibility: .visible) {
+            Button("Start over", role: .destructive) {
+                TaskActions.deleteAll(andEnds: true, context: context)
+                Reminders.cancelTrialReminder()
+                store.resetMock()
+                dismiss()
+                model.reset()
+            }
+        } message: {
+            Text("Everything is deleted and the first page comes back.")
+        }
+    }
+
+    // MARK: Groups
+
+    @ViewBuilder
+    private var pro: some View {
+        if model.entitled {
+            Label("\(AppConfig.name) Pro is open", systemImage: "checkmark.seal.fill")
+                .font(Theme.Typeface.headline)
+                .card()
+        } else {
+            Button { model.showPlans(.settings) } label: {
+                HStack(spacing: Theme.Spacing.sm) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("\(AppConfig.name) Pro").font(Theme.Typeface.headline)
+                        Text("Repeats, your own alerts, all signs").font(Theme.Typeface.subheadline)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.subheadline.weight(.bold))
+                }
+                .foregroundStyle(Theme.onAccent)
+                .multilineTextAlignment(.leading)
+                .padding(Theme.Spacing.md)
+                .background(.tint, in: .rect(cornerRadius: Theme.Radius.card))
+            }
+            .buttonStyle(PressStyle(scale: 0.98))
+        }
+    }
+
+    private var alerts: some View {
+        @Bindable var model = model
+        return group("Alerts") {
+            AlertPermission(isOn: model.alertsEnabled) {
+                Toggle("Remind me", isOn: $model.alertsEnabled)
+            }
+            if model.alertsEnabled {
+                Divider()
+                Text("A new thing reminds me").frame(maxWidth: .infinity, alignment: .leading)
+                FlowLayout {
+                    ForEach(TaskAlert.defaults) { alert in
+                        ChoiceChip(title: alert.title, isSelected: model.defaultAlerts.contains(alert), color: model.tint) {
+                            if let index = model.defaultAlerts.firstIndex(of: alert) {
+                                model.defaultAlerts.remove(at: index)
+                            } else {
+                                model.defaultAlerts.append(alert)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func end(_ anchor: TaskAnchor) -> Binding<Date> {
+        Binding(get: { TimeText.date(anchor == .rise ? model.wakeMinute : model.bedMinute) },
+                set: { DayEnds.set(anchor, clock: PlanDay.minuteOfDay($0), alerts: nil, model: model, context: context) })
+    }
+
+    private func group<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            Text(title)
+                .font(Theme.Typeface.headline)
+                .padding(.leading, Theme.Spacing.xxs)
+                .accessibilityAddTraits(.isHeader)
+            VStack(spacing: Theme.Spacing.xs, content: content)
+                .card()
+        }
+    }
+
+    private func row(_ title: String, _ symbol: String, color: Color = Theme.ink, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: Theme.Spacing.sm) {
+                Image(systemName: symbol).frame(width: signWidth)
+                Text(title).multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(color)
+            .frame(minHeight: Theme.Size.target)
+            .contentShape(.rect)
+        }
+        .buttonStyle(PressStyle(scale: 0.99))
     }
 }

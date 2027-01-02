@@ -1,28 +1,18 @@
 import Foundation
 
-/// Paywall copy and plans: a Free vs Pro table, a yearly plan with a
-/// three-day trial up front, and an All Plans sheet with monthly, yearly and lifetime.
+/// The words and the plans of the paywall.
 enum PaywallConfig {
     static let style: PaywallStyle = .custom
-    static let headline = "Dayline Pro"
+    /// Only what the app really has and really locks.
     static let features: [ProFeature] = [
-        ProFeature(title: "Unlimited tasks", symbol: "infinity", free: true),
-        ProFeature(title: "Inbox and timeline", symbol: "tray.full", free: true),
-        ProFeature(title: "Recurring tasks", symbol: "repeat", free: false),
-        ProFeature(title: "Custom alerts", symbol: "bell.badge", free: false),
-        ProFeature(title: "\(TaskSymbols.all.count)+ task icons", symbol: "square.grid.3x3", free: false),
-    ]
-    /// "How your free trial works".
-    static let trialSteps: [(symbol: String, title: String, text: String)] = [
-        ("lock.open.fill", "Today", "Every Pro feature unlocks."),
-        ("bell.fill", "Day 2", "We remind you the trial is ending, if you ask us to."),
-        ("star.fill", "Day 3", "The yearly plan starts. Cancel any time before."),
+        ProFeature(title: "Repeats", text: "Every day, every week, every month.", symbol: "repeat"),
+        ProFeature(title: "Your own alerts", text: "As many as you like, any time before.", symbol: "bell.badge.fill"),
+        ProFeature(title: "All \(TaskSymbols.all.count) signs", text: "Free has \(TaskSymbols.freeCount) of them.", symbol: "star.square.on.square.fill"),
     ]
     static let plans: [PlanConfig] = [
-        PlanConfig(id: .monthly, packageID: "$rc_monthly", title: "Monthly", period: "month", mockPrice: 4.99),
         PlanConfig(id: .yearly, packageID: "$rc_annual", title: "Yearly", period: "year", mockPrice: 14.99, trialDays: 3),
+        PlanConfig(id: .monthly, packageID: "$rc_monthly", title: "Monthly", period: "month", mockPrice: 4.99),
         PlanConfig(id: .lifetime, packageID: "$rc_lifetime", title: "Lifetime", period: "", mockPrice: 49.99),
     ]
     static let defaultPlan: PlanID = .yearly
-    static let footnote = "Subscriptions renew automatically until cancelled in your App Store settings. Cancel anytime."
 }

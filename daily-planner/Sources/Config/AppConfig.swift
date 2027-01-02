@@ -15,7 +15,7 @@ enum AppConfig {
     /// RevenueCat entitlement identifier that unlocks the app.
     static let entitlementID = "pro"
 
-    /// "Contact us": a mail draft to the support address with the app name as the subject.
+    /// "Write to us": a mail draft to the support address with the app name as the subject.
     static var contactURL: URL? {
         var components = URLComponents()
         components.scheme = "mailto"

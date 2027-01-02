@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Light, dark, or follow the system. Picked under Settings > Customization.
+/// Light, dark, or follow the system. Picked under Settings > Look.
 enum Appearance: String, CaseIterable, Identifiable {
     case system, light, dark
 

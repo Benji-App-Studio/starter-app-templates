@@ -297,46 +297,17 @@ Each is a new folder built from `base/`, fully offline.
 - **Tempo**: `.smooth` 0.12–0.45 s for presses, picks and pages; about 0.95 s when Biscuit walks to the next place, 1.9 s along the trail. Old words leave before new ones come. His bandana sweeps over the screen when the whole app changes, a treat flies into the bowl for each try, stamps come down on the passport, a walk's route draws itself. No breathing, no growing bubbles, no plain fades; short fades under Reduce Motion, where his clips stand still.
 
 ### Dayline — daily planner (`daily-planner`, target `Dayline`)
-- **World**: a calm, colourful day on one line. Tasks sit on a dashed timeline as round icons in their own colour. The free time between them is named ("A window: 2h 15m of potential"). A "now" marker counts down to what's next. To-dos without a time wait in the Inbox. Lumi, a small sun creature with a periwinkle scarf, appears in onboarding and empty states. **Character**: gentle, tidy, encouraging, never busy.
-- **Type**: SF Rounded bold for titles and the month header, with the year or one key word in the app colour (`HighlightTitle`). Body text uses SF. The time column and countdowns use monospaced digits with `.numericText()`. All text supports Dynamic Type. Dense rows (week strip, time column, chips) cap at `Theme.denseTypeLimit`.
-- **Palette**:
-  - Light: background `#F7F6FB`, surface `#FFFFFF`, sunk `#EFEEF6`, ink `#1D1E33`, secondary `#5D5F7A`, muted `#8E90A8`.
-  - Dark: background `#121320`, surface `#1C1D2C`, sunk `#262739`, ink `#EDEDF7`.
-  - Accent: indigo `#4C5FD5` light / `#8C9BF5` dark (xcconfig).
-  - Task colours, light/dark: coral `#EE7768`/`#F4907F`, apricot `#F29A4E`/`#F6AE6D`, butter `#DDAA1F`/`#EDC24A`, sage `#5DAE73`/`#7CC490`, indigo (the accent), teal `#23938F`/`#4CB8B2`, plum `#9A56B5`/`#B57ECB`.
-  - App colour: the user picks one of the task colours, and it tints the whole app.
-  - Night steps: gradient `#23285E` → `#5B66B8`, button `#3A438F`. Dawn steps: `#FFF7EC` → `#FFD9B8`.
-- **Surfaces**:
-  - Cards: 20 pt radius, no shadows. The one exception is the floating + button, which has a soft shadow.
-  - Task rows: a 48 pt icon disc with a dashed connector, the time range above the title, a checklist count, and a completion ring in the task colour. Done tasks fade and strike through.
-  - Sheets: grabber, title in the app colour, one primary button.
-  - Settings rows: rounded icon tiles in the task colours.
-- **Navigation**:
-  - Root stages onboarding → soft paywall → app, persisted in `AppModel`.
-  - Tabs: Inbox · Timeline · Settings, with the + button floating over Inbox and Timeline.
-  - The task card, task sheet, paywall, all-plans, icon picker and duration picker are sheets.
-  - Settings pushes Notifications & Alerts, Customization, Advanced and Subscription.
-- **Signature**: the timeline itself. Gaps are named and offer Add Task, the "now" row counts down, and a quarter-hour time wheel shows the chosen row as a pill in the task colour ("7:45–8:00 AM").
-- **Onboarding**: 11 steps in one shell with a progress bar.
-  - Welcome desk art, then "A Timeline of your day" (a drawn mini timeline), then "Dayline helps you…" with three sticky notes, then "Let's plan your first day".
-  - Wake time on a dawn gradient and bedtime on a night sky. Both use time wheels, with ⁺¹ marking times past midnight.
-  - The first task: suggestions that guess an icon, then time, duration and colour. The colour step offers "Set as default" for the app colour.
-  - A summary, then a notification pre-prompt before the system prompt.
-  - The answers become a real first plan.
-- **Paywall**: soft.
-  - The screen shows a Free vs Pro feature table and a three-step trial timeline, with the 3-day yearly trial selected by default. "All plans" adds monthly and lifetime.
-  - The X opens the app on the free plan.
-  - Locked items (repeat, custom alerts, icons after the first 24) open the paywall as a sheet.
-  - A purchase leads to a Pro welcome with Lumi cheering and an optional trial-ending reminder.
-- **Art**: original illustration in soft gouache and coloured pencil:
-  - Lumi in five poses: plan, wake, sleep, cheer, wave.
-  - The welcome desk, three sticky notes, the Pro rosette, and the app icon (a cream timeline with sun, mint and moon nodes on indigo).
-  - The timeline, rings, connectors and the intro mini timeline are drawn in SwiftUI.
-- **Tempo**:
-  - Durations: `.smooth` only. 0.18 s for presses and selection, 0.3 s for steps, days and checks, 0.35 s for bars, 0.4 s for root changes.
-  - Movement: days and weeks slide in from the side they lie on, timeline rows fade and rise 8 pt, trial steps stagger by 80 ms, and countdowns roll.
-  - Loops: the only one is Lumi's 2.6 s breathe. Under Reduce Motion everything becomes a fade.
-  - Haptics: selection on every pick, wheel row, tab and day. Light impact on add. Success on complete, save, plan and purchase. Warning before deletes and on locked icons.
+- **World**: a washing line in the open air. The day is one rope from getting up to going to bed, each thing hangs on it as a cloth, and birds sit where nothing hangs. Lumi, a small sun with a scarf, walks along the rope at the present minute. **Character**: light, tidy, a little funny, never strict.
+- **Idea**: you see how full a day is before you read a word. What is planned hangs, what is free is empty rope, what is done is folded.
+- **Type**: SF Rounded bold for titles and numbers, SF for the rest. All of it scales; the week strip and drawn objects cap.
+- **Palette**: morning air `#EAF1F5` (dark `#14172B`), cards `#FFFDF8` (dark `#21253F`), ink `#23274A` (dark `#F1EEF8`), accent indigo `#4C5FD5` / `#8C9BF5` (xcconfig). Seven task colours, each with a strong tone, a cloth, a thread and its own weave. The sky behind the line follows the hour (`Theme/Sky.swift`) and steps over the dusk tone on which no words can be read.
+- **Surfaces**: rounded cards (20 pt) with a 20 pt gutter; cloths with a hem and a stitched line; rope, wooden pegs and wheels. No row touches the edge of the screen.
+- **Navigation**: Line · Basket · Folded, with one field above the tabs to add something in a sentence. A thing opens as a page out of its cloth. Editor, month, running late, plans and Settings are sheets.
+- **Signature**: the line itself, and the fold: pegs fly off, the cloth is turned up and stays on the rope as a flat bundle. Running late is a wheel that pulls the rest of the day along.
+- **Onboarding**: five pages that string the first line: the two ends of the day, the size of a good day, the first things, and reminders. Every answer is used at once; progress is small cloths on a rope.
+- **Paywall**: soft (X). Three ropes on which the same cloth appears day after day, the name of the thing that was tapped, three plans side by side, and the trial terms above the button.
+- **Art**: Lumi in four poses, sun and moon as soft pencil pictures; everything else, the icon too, is drawn in code.
+- **Tempo**: cloth drops in 0.34 s and the rope swings back once; a fold takes 1 s; a day is pulled in 0.55 s; a bed sheet is pulled across between first run, plans and app. Reduce Motion: nothing falls, folds or flies, short cross-fades.
 
 ### Recallo — flashcards (`flashcards`, target `Recallo`)
 - **World**: a card table. Decks are printed card boxes with a thumb notch, standing on shelves; the cards that are ready stand out of the top. Each box brings its own bright cover with clay objects, and the study table takes the color of the box. **Character**: encouraging and dry; short sentences, real numbers.

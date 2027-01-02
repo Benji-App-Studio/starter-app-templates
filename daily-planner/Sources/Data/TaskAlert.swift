@@ -6,7 +6,7 @@ enum TaskAlert: Hashable, Codable, Sendable, Identifiable, Comparable {
     case atEnd
     case before(minutes: Int)
 
-    var id: String {
+    nonisolated var id: String {
         switch self {
         case .atStart: "start"
         case .atEnd: "end"
@@ -16,9 +16,10 @@ enum TaskAlert: Hashable, Codable, Sendable, Identifiable, Comparable {
 
     var title: String {
         switch self {
-        case .atStart: "At start of task"
-        case .atEnd: "At end of task"
-        case .before(let minutes): "\(DurationText.short(minutes)) before start"
+        case .atStart: "When it starts"
+        case .atEnd: "When it ends"
+        case .before(1440): "1 day before"
+        case .before(let minutes): "\(DurationText.long(minutes)) before"
         }
     }
 
@@ -41,6 +42,6 @@ enum TaskAlert: Hashable, Codable, Sendable, Identifiable, Comparable {
 
     static func < (lhs: TaskAlert, rhs: TaskAlert) -> Bool { lhs.order < rhs.order }
 
-    /// The three rows every new task starts with; the first is on by default.
+    /// The three times that are free. Any other time is a Pro feature.
     static let defaults: [TaskAlert] = [.atStart, .atEnd, .before(minutes: 5)]
 }

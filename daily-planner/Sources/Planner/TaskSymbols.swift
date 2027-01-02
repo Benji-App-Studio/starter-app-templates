@@ -1,6 +1,6 @@
 import Foundation
 
-/// The icon library for tasks. The first `freeCount` are free; the rest come with Pro.
+/// The signs on the cloths. The first `freeCount` are free; the rest come with Pro.
 enum TaskSymbols {
     static let freeCount = 24
 
@@ -28,9 +28,9 @@ enum TaskSymbols {
         return index < freeCount
     }
 
-    /// A best guess from the title, so a typed task gets a fitting icon before the person picks one.
+    /// A best guess from the name, so a typed thing gets a fitting sign before the person picks one.
     static func guess(for title: String) -> String {
-        let text = title.lowercased()
+        let words = title.lowercased().split { !$0.isLetter }
         let table: [(String, String)] = [
             ("email", "envelope.fill"), ("mail", "envelope.fill"), ("walk", "figure.walk"),
             ("run", "figure.run"), ("gym", "dumbbell.fill"), ("workout", "dumbbell.fill"),
@@ -45,6 +45,7 @@ enum TaskSymbols {
             ("bike", "bicycle"), ("drive", "car.fill"), ("write", "pencil"), ("birthday", "birthday.cake.fill"),
             ("laundry", "washer.fill"), ("pay", "creditcard.fill"), ("bill", "banknote.fill"),
         ]
-        return table.first { text.contains($0.0) }?.1 ?? "checkmark"
+        // The start of a word, so that "run" is not found in "brunch".
+        return table.first { entry in words.contains { $0.hasPrefix(entry.0) } }?.1 ?? "checkmark"
     }
 }

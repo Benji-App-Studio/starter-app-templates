@@ -1,19 +1,19 @@
 import SwiftUI
 
-/// The paywall stage after onboarding: the soft paywall, then the Pro welcome after a purchase.
+/// The plans after the first run, then a welcome for somebody who bought.
 struct PaywallFlow: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
             if model.showsProWelcome && model.entitled {
-                ProWelcomeView()
-                    .transition(.opacity)
+                ProWelcomeView().transition(reduceMotion ? .opacity : .move(edge: .trailing))
             } else {
-                PaywallView(isSheet: false) { model.paywallDismissed = true }
-                    .transition(.opacity)
+                PaywallView(reason: .start, isSheet: false) { model.paywallDismissed = true }
+                    .transition(reduceMotion ? .opacity : .move(edge: .leading))
             }
         }
-        .animation(Motion.screen, value: model.entitled)
+        .animation(reduceMotion ? Motion.still : Motion.pull, value: model.entitled)
     }
 }

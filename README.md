@@ -26,7 +26,7 @@ and motion, so the thirty do not read as one template recoloured. `DESIGN-SWIFT.
 | [Nestling](baby-tracker) | Baby tracker | A nest that is the baby's day: every feed, sleep and diaper is woven in at its hour; one-tap sleep, a nursing timer, reminders, Trends, and a page for the parent, fully offline |
 | [Stridely](step-counter) | Step counter | A step ring that fills toward your goal, charts by day, week, month or year, GPS workouts, hexagon award badges and personal challenges, all from the phone's own pedometer or Apple Health, fully offline |
 | [Goodpup](dog-training) | Dog training | Biscuit the puppy walks you through a quiz, then along a sand trail of short lessons and commands; a real clicker, a trainer that fills his bowl with treats, walks on a map, a stamped training passport, a care calendar and calming sounds, fully offline |
-| [Dayline](daily-planner) | Daily planner | A colourful day timeline with named free time, a "now" countdown, a quarter-hour time wheel, and an Inbox you swipe onto days |
+| [Dayline](daily-planner) | Daily planner | Your day is a washing line: each thing hangs on it as a cloth, birds sit where you are free, and done things are folded onto a shelf; type a thing in one go, turn a wheel when you run late, and a basket for what has no time yet |
 | [Recallo](flashcards) | Flashcards | Decks as printed boxes on shelves: your own cards with pictures and fifteen starter decks we wrote, scheduled with on-device SM-2 spaced repetition. Swipe or tap Not quite / Got it, type the answer, listen, see what comes back this week, CSV in and out, fully offline |
 | [Marigold](affirmations) | Daily affirmations | A full-screen feed of themed cards; topics weighted by a 24-step quiz; themes, alternate icons, reminders and a widget, all offline |
 | [Supple](face-yoga) | Face yoga and skin diary | Mira, a gouache coach, breathes with every rep; pick areas on a face; progress photos stay on the phone |
@@ -59,7 +59,7 @@ the whole app. Each app's README covers the rest:
    support email, Terms and Privacy links, accent colours). Edit it, or run
    `scripts/rebrand.sh --name "Your App" --bundle com.you.yourapp --accent "#RRGGBB"`, then paste the
    AI prompt from the README into Claude Code, Cursor or Codex.
-2. **Connect your accounts**: the fifteen apps with a `SETUP.md` have a full guide for App Store Connect, Superwall, Supabase
+2. **Connect your accounts**: the sixteen apps with a `SETUP.md` have a full guide for App Store Connect, Superwall, Supabase
    and Mixpanel, with the tables and a prompt that builds the same paywall in Superwall. In the other apps, create the products
    and the `pro` entitlement in RevenueCat, copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` and add your public iOS key.
 3. **Ship**: set your team in Signing & Capabilities, archive, upload to App Store Connect and follow

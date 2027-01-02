@@ -1,6 +1,6 @@
 import Foundation
 
-/// The three tabs. The floating "+" sits beside them, not in them.
+/// The three tabs: the line of a day, what waits without a time, and what is done.
 enum AppTab: Hashable {
-    case inbox, timeline, settings
+    case line, basket, folded
 }

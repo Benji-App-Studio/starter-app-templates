@@ -1,129 +1,159 @@
 import SwiftUI
 
-/// The soft paywall: Free vs Pro, how the trial works, and one yearly offer with a three-day
-/// trial up front. "Skip For Now" (or the close button in the sheet) always lets the person past.
+/// The plans. The top says what was tapped; the three rows say what Pro has; the line under the
+/// button says what is paid and when.
 struct PaywallView: View {
+    let reason: PaywallReason
     let isSheet: Bool
     let onClose: () -> Void
 
     @Environment(AppModel.self) private var model
     @Environment(PurchaseStore.self) private var store
-    @State private var showsPlans = false
+    @Environment(\.openURL) private var openURL
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var choice = PaywallConfig.defaultPlan
     @State private var notice: Notice?
 
-    private var yearly: Plan? { store.plans.first { $0.id == .yearly } }
-
     var body: some View {
+        if store.showsDashboardPaywall {
+            DashboardPaywall(onClose: onClose)
+                .onChange(of: model.entitled) { _, entitled in if entitled { onClose() } }
+        } else {
+            page
+        }
+    }
+
+    private var page: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.lg) {
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    HStack(spacing: Theme.Spacing.xs) {
-                        Text("\(AppConfig.name) Pro")
-                        Image(systemName: "star.fill").font(.title3).accessibilityHidden(true)
-                    }
-                    .font(Theme.Typeface.title)
-                    .foregroundStyle(.tint)
-                    HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.xs) {
-                        Text("VS")
-                            .font(Theme.Typeface.title3)
-                            .foregroundStyle(Theme.muted)
-                        Text("\(AppConfig.name) Free")
-                            .font(Theme.Typeface.title)
-                            .foregroundStyle(Theme.ink)
-                    }
-                    .padding(.leading, Theme.Spacing.section)
+            VStack(alignment: .leading, spacing: Theme.Spacing.lg) {
+                // At the largest text the words need the room.
+                if !typeSize.isAccessibilitySize { RepeatingLines() }
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    Text(reason.title)
+                        .font(Theme.Typeface.title)
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(reason.text)
+                        .font(Theme.Typeface.body)
+                        .foregroundStyle(Theme.secondary)
                 }
-                .frame(maxWidth: .infinity, alignment: .center)
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("\(AppConfig.name) Pro versus \(AppConfig.name) Free")
-                .accessibilityAddTraits(.isHeader)
-                FeatureTable()
-                TrialTimeline()
-                VStack(spacing: Theme.Spacing.xs) {
-                    Laurel(text: "Private by design · works offline")
-                    Laurel(text: "No account · no ads")
+                .fixedSize(horizontal: false, vertical: true)
+                plans
+                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                    ForEach(PaywallConfig.features) { feature in FeatureRow(feature: feature) }
                 }
+                .card()
             }
             .padding(.horizontal, Theme.Spacing.gutter)
-            .padding(.top, Theme.Spacing.section)
             .padding(.bottom, Theme.Spacing.md)
         }
         .scrollIndicators(.hidden)
-        .background(Theme.background)
-        .safeAreaInset(edge: .bottom) { bottomBar }
-        .overlay(alignment: .topLeading) {
-            if isSheet {
-                Button(action: onClose) {
-                    Image(systemName: "xmark")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(Theme.secondary)
-                        .frame(width: Theme.Size.target, height: Theme.Size.target)
-                        .background(Theme.sunk, in: .circle)
-                }
-                .buttonStyle(PressStyle())
-                .accessibilityLabel("Close")
-                .padding(Theme.Spacing.md)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            HStack {
+                Spacer()
+                SheetCloseButton(action: onClose)
             }
+            .padding(.horizontal, Theme.Spacing.sm)
+            .padding(.top, isSheet ? Theme.Spacing.sm : 0)
         }
-        .sheet(isPresented: $showsPlans) {
-            AllPlansSheet { plan in buy(plan) }
-        }
+        .safeAreaInset(edge: .bottom, spacing: 0) { bottom }
+        .background(Theme.background)
+        .dynamicTypeSize(...Theme.pageTypeLimit)
         .noticeAlert($notice)
+        // Each time: after a free trial the page must not offer another one.
+        .task { if !store.isLoadingPlans { await store.loadPlans() } }
+        .onChange(of: model.entitled) { _, entitled in if entitled, isSheet { onClose() } }
     }
 
-    private var bottomBar: some View {
+    // MARK: Plans
+
+    @ViewBuilder
+    private var plans: some View {
+        if store.plans.isEmpty && store.plansFailed {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                Text("The App Store does not answer.").font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
+                Button("Try again") { Task { await store.loadPlans() } }
+                    .font(Theme.Typeface.headline)
+                    .frame(minHeight: Theme.Size.target)
+            }
+            .card()
+        } else {
+            let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(spacing: Theme.Spacing.xs))
+                                              : AnyLayout(HStackLayout(spacing: Theme.Spacing.xs))
+            layout {
+                ForEach(store.plans.isEmpty ? PaywallConfig.plans.map(Plan.placeholder) : store.plans) { plan in
+                    PlanTile(plan: plan, isSelected: (chosen?.id ?? choice) == plan.id) { choice = plan.id }
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .redacted(reason: store.plans.isEmpty ? .placeholder : [])
+            .disabled(store.plans.isEmpty)
+            .sensoryFeedback(.selection, trigger: choice)
+        }
+    }
+
+    private var chosen: Plan? { store.plans.first { $0.id == choice } ?? store.plans.first }
+
+    private var bottom: some View {
         VStack(spacing: Theme.Spacing.xs) {
-            offerLine
-                .font(Theme.Typeface.subheadline)
+            Text(terms)
+                .font(Theme.Typeface.caption)
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
-                .redacted(reason: yearly == nil ? .placeholder : [])
-            PrimaryButton(title: "Start your free trial", isWorking: store.isWorking) { buy(.yearly) }
-                .disabled(yearly == nil || store.isWorking)
-            if !isSheet {
-                Button(action: onClose) {
-                    Text("Skip For Now")
-                        .font(Theme.Typeface.headline)
-                        .foregroundStyle(.tint)
-                        .frame(maxWidth: .infinity, minHeight: 48)
-                        .background(.tint.opacity(0.12), in: .rect(cornerRadius: Theme.Radius.control))
-                        .contentShape(.rect)
-                }
-                .buttonStyle(PressStyle())
+                .fixedSize(horizontal: false, vertical: true)
+            PrimaryButton(title: button, isWorking: store.isWorking, action: buy)
+                .disabled(chosen == nil || store.isWorking)
+            HStack(spacing: Theme.Spacing.lg) {
+                link("Restore", action: restore)
+                link("Terms") { openURL(AppConfig.termsURL) }
+                link("Privacy") { openURL(AppConfig.privacyURL) }
             }
-            PaywallLinks(onAllPlans: { showsPlans = true }) {
-                Task { notice = await store.restore() }
-            }
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
         .padding(.horizontal, Theme.Spacing.gutter)
-        .padding(.top, Theme.Spacing.md)
-        .background {
-            UnevenRoundedRectangle(topLeadingRadius: Theme.Radius.sheet, topTrailingRadius: Theme.Radius.sheet)
-                .fill(Theme.surface)
-                .shadow(color: .black.opacity(0.08), radius: 16, y: -4)
-                .ignoresSafeArea(edges: .bottom)
+        .padding(.top, Theme.Spacing.sm)
+        .background(Theme.background)
+    }
+
+    private func link(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(title, action: action)
+            .font(Theme.Typeface.caption.weight(.semibold))
+            .foregroundStyle(Theme.secondary)
+            .frame(minWidth: Theme.Size.target, minHeight: Theme.Size.target)
+            .contentShape(.rect)
+    }
+
+    private var button: String {
+        guard let chosen else { return "Get Pro" }
+        if let days = chosen.trialDays { return "Try \(days) days free" }
+        return chosen.id == .lifetime ? "Buy once" : "Get Pro"
+    }
+
+    private var terms: String {
+        guard let chosen else { return " " }
+        let price = "\(chosen.displayPrice) \(chosen.periodLabel)"
+        if let days = chosen.trialDays {
+            return "\(days) days free, then \(price). Cancel any time in the App Store."
+        }
+        return chosen.id == .lifetime ? "\(chosen.displayPrice), paid one time. It never renews." : "\(price), until you cancel."
+    }
+
+    private func restore() {
+        Task {
+            let result = await store.restore()
+            // With Pro this page closes, and an alert on it would go with it.
+            if model.entitled { model.say("Pro is open again") } else { notice = result }
         }
     }
 
-    /// "Try 3 days for free, then just **$14.99 / year**."
-    private var offerLine: Text {
-        let days = yearly?.trialDays ?? 3
-        let price = yearly?.displayPrice ?? "$14.99"
-        return Text("Try \(days) days for free, then just \(Text("\(price) / year").fontWeight(.bold)).")
-    }
-
-    private func buy(_ plan: PlanID) {
+    private func buy() {
+        guard let chosen else { return }
+        model.purchased = chosen
+        // Only the plans after the first run lead to the welcome page.
+        model.showsProWelcome = !isSheet
         Task {
-            model.purchasedPlan = plan
-            if !isSheet { model.showsProWelcome = true }
-            let error = await store.purchase(plan)
-            if !model.entitled {
-                model.showsProWelcome = false
-                model.purchasedPlan = nil
-            }
-            if let error { notice = Notice(title: "Purchase failed", message: error) }
-            // A sheet paywall closes itself once Pro is unlocked, wherever it was opened from.
-            if isSheet && model.entitled { onClose() }
+            notice = await store.purchase(chosen.id)
+            if !model.entitled { model.showsProWelcome = false }
         }
     }
 }

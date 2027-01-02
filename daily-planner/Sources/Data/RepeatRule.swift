@@ -9,9 +9,11 @@ enum RepeatRule: String, CaseIterable, Identifiable, Codable, Sendable {
     var title: String {
         switch self {
         case .once: "Once"
-        case .daily: "Daily"
-        case .weekly: "Weekly"
-        case .monthly: "Monthly"
+        case .daily: "Every day"
+        case .weekly: "Every week"
+        case .monthly: "Every month"
         }
     }
+
+    var sentence: String { self == .once ? "Once" : "Comes back \(title.lowercased())" }
 }

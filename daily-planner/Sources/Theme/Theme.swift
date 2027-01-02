@@ -6,26 +6,29 @@ import SwiftUI
 enum Theme {
     /// Set in `Config/App.xcconfig` (ACCENT_LIGHT, ACCENT_DARK). The default app color.
     static let accent = Color(light: AppConfig.accentLight, dark: AppConfig.accentDark)
-    static let onAccent = Color.white
-    static let background = Color(light: 0xF7F6FB, dark: 0x121320)
-    static let surface = Color(light: 0xFFFFFF, dark: 0x1C1D2C)
-    /// Chips, fields and segmented tracks sit on this.
-    static let sunk = Color(light: 0xEFEEF6, dark: 0x262739)
-    static let ink = Color(light: 0x1D1E33, dark: 0xEDEDF7)
-    static let secondary = Color(light: 0x5D5F7A, dark: 0xA9ABC4)
-    static let muted = Color(light: 0x8E90A8, dark: 0x75779A)
-    static let hairline = Color(light: 0x1D1E33, dark: 0xEDEDF7).opacity(0.08)
-    static let success = Color(light: 0x2E9E6A, dark: 0x5CC492)
-    static let danger = Color(light: 0xD9483B, dark: 0xF07A6E)
-    static let star = Color(light: 0xE8A317, dark: 0xF2BE4A)
-    /// The bedtime onboarding step: a night sky.
-    static let nightTop = Color(light: 0x23285E, dark: 0x171A44)
-    static let nightBottom = Color(light: 0x5B66B8, dark: 0x343C83)
-    static let nightButton = Color(light: 0x3A438F, dark: 0x5562C4)
-    /// The wake-up onboarding step: a sunrise.
-    static let dawnPink = Color(light: 0xFCE1E3, dark: 0x3A2733)
-    static let dawnTop = Color(light: 0xFFE7D4, dark: 0x3E2C2C)
-    static let dawnBottom = Color(light: 0xFFF0C8, dark: 0x3B3322)
+    /// Words on a button in the app color: white on the strong light tints, dark on the pale dark ones.
+    static let onAccent = Color(light: 0xFFFFFF, dark: 0x14162A)
+    static let rope = Color(light: 0xF6E7CB, dark: 0xCDB994)
+    static let ropeEdge = Color(light: 0xB08F5E, dark: 0x6F5B3C)
+    static let wood = Color(light: 0xE0B478, dark: 0xB88B55)
+    static let woodEdge = Color(light: 0x8F6433, dark: 0x5C3F20)
+    static let steel = Color(light: 0x8C93A6, dark: 0xA7ADBF)
+    static let bird = Color(light: 0x5B76B5, dark: 0x9DB2E6)
+    static let birdWing = Color(light: 0x3F568F, dark: 0x6D84C0)
+    static let birdBelly = Color(light: 0xF4E3CE, dark: 0xE9DCCB)
+    static let clothShadow = Color(light: 0x23315E, dark: 0x000000).opacity(0.18)
+    /// The ground of the pages that are not the line: soft morning air.
+    static let background = Color(light: 0xEAF1F5, dark: 0x14172B)
+    static let surface = Color(light: 0xFFFDF8, dark: 0x21253F)
+    /// Chips and fields sit on this.
+    static let sunk = Color(light: 0xE9EBEF, dark: 0x303554)
+    static let ink = Color(light: 0x23274A, dark: 0xF1EEF8)
+    static let secondary = Color(light: 0x555A7A, dark: 0xB4B6D0)
+    static let muted = Color(light: 0x6C7191, dark: 0x9A9DBB)
+    static let hairline = Color(light: 0x23274A, dark: 0xF1EEF8).opacity(0.1)
+    static let danger = Color(light: 0xB8352A, dark: 0xF58D82)
+    static let linen = Color(light: 0xFFFBF2, dark: 0x3A3F5E)
+    static let linenFold = Color(light: 0xE9DFCF, dark: 0x2D3150)
 
     enum Spacing {
         static let xxs: CGFloat = 4
@@ -43,8 +46,6 @@ enum Theme {
         static let chip: CGFloat = 10
         static let control: CGFloat = 14
         static let card: CGFloat = 20
-        /// The white sheet the day list sits on, and the paywall's bottom bar.
-        static let sheet: CGFloat = 28
     }
 
     enum Size {
@@ -52,18 +53,12 @@ enum Theme {
         static let primaryButton: CGFloat = 54
         /// Minimum hit target.
         static let target: CGFloat = 44
-        /// Width of the task capsule on the timeline.
-        static let capsule: CGFloat = 46
-        /// Timeline points per minute of task duration.
-        static let pointsPerMinute: CGFloat = 1.2
-        /// The time column on the timeline.
-        static let timeColumn: CGFloat = 44
-        /// The add button floating over the tab bar.
-        static let fab: CGFloat = 56
-        /// How far the "+" sits above the bottom edge, clear of the floating tab bar.
-        static let fabLift: CGFloat = 72
-        /// One row of the time wheel.
-        static let wheelRow: CGFloat = 40
+        /// The wheels at the two sides of the line.
+        static let pulley: CGFloat = 9
+        /// What hangs on the line keeps clear of the rope that runs down at the sides.
+        static let ropeInset: CGFloat = 44
+        /// Lumi on the rope.
+        static let walker: CGFloat = 52
     }
 
     enum Typeface {
@@ -76,13 +71,11 @@ enum Theme {
         static let callout = Font.system(.callout)
         static let subheadline = Font.system(.subheadline)
         static let caption = Font.system(.footnote)
-        /// Editor and settings section labels: "When?", "How long?". Quiet, not bold.
-        static let section = Font.system(.title3, design: .rounded)
-        /// The light half of a two-weight intro title: "Welcome to".
-        static let displayLight = Font.system(.largeTitle, design: .rounded, weight: .light)
         static let micro = Font.system(.caption2, weight: .medium)
     }
 
-    /// Dynamic Type cap for chrome inside fixed shapes (week strip, capsules, wheels).
+    /// Upper text size inside fixed shapes: the week, chips, steppers.
     static let denseTypeLimit = DynamicTypeSize.xxxLarge
+    /// Upper text size of a whole page. Set it again on every cover and sheet.
+    static let pageTypeLimit = DynamicTypeSize.accessibility3
 }

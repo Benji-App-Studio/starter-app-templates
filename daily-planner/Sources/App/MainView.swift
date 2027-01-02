@@ -1,50 +1,37 @@
 import SwiftUI
 
-/// The app: Inbox, Timeline and Settings, with the round "+" floating above the tab bar on the
-/// first two. The task sheet and the in-app paywall are presented from here.
+/// The app: the line, the basket and the shelf, with one field above the tabs to add something.
 struct MainView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var showsSettings = false
 
     var body: some View {
         @Bindable var model = model
         TabView(selection: $model.tab) {
-            Tab("Inbox", systemImage: "tray", value: AppTab.inbox) { InboxView() }
-            Tab("Timeline", systemImage: "calendar.day.timeline.left", value: AppTab.timeline) { PlanView() }
-            Tab("Settings", systemImage: "gearshape", value: AppTab.settings) { SettingsView() }
-        }
-        .overlay {
-            ZStack(alignment: .bottomTrailing) {
-                Color.clear.allowsHitTesting(false)
-                if model.tab != .settings {
-                    addButton
-                }
+            Tab("Line", systemImage: "point.topleft.down.to.point.bottomright.curvepath", value: AppTab.line) {
+                LineView { showsSettings = true }.tint(model.tint)
             }
-            .ignoresSafeArea(.keyboard)
+            Tab("Basket", systemImage: "basket", value: AppTab.basket) { BasketView().tint(model.tint) }
+            Tab("Folded", systemImage: "square.stack.3d.up", value: AppTab.folded) { FoldedView().tint(model.tint) }
         }
-        .animation(Motion.quick, value: model.tab)
+        // The glass of the tab bar lies over the morning and the night; ink reads on both.
+        .tint(Theme.ink)
+        .modifier(QuickAddBar(isShown: model.opened == nil))
         .sensoryFeedback(.selection, trigger: model.tab)
-        .sheet(item: $model.editor) { target in
-            TaskEditorView(target: target)
-        }
-        .sheet(isPresented: $model.showsPaywall) {
-            PaywallView(isSheet: true) { model.showsPaywall = false }
-        }
-        .onChange(of: model.entitled) { _, entitled in
-            if entitled { model.showsPaywall = false }
-        }
+        .sheet(item: $model.editor) { target in EditorView(target: target, model: model).tint(model.tint) }
+        .sheet(isPresented: $showsSettings) { SettingsView().tint(model.tint) }
     }
+}
 
-    private var addButton: some View {
-        AddButton {
-            if model.tab == .inbox {
-                model.editor = .new(day: nil, start: nil)
-            } else {
-                model.newTask()
-            }
+/// Puts the field above the tabs. On the page of one thing it goes away; iOS 26.0 cannot do that yet.
+private struct QuickAddBar: ViewModifier {
+    let isShown: Bool
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.1, *) {
+            content.tabViewBottomAccessory(isEnabled: isShown) { QuickAdd() }
+        } else {
+            content.tabViewBottomAccessory { QuickAdd() }
         }
-        .padding(.trailing, Theme.Spacing.gutter)
-        .padding(.bottom, Theme.Size.fabLift)
-        .transition(reduceMotion ? .opacity : .scale(scale: 0.6).combined(with: .opacity))
     }
 }

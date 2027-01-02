@@ -1,9 +1,9 @@
 import Foundation
 
-/// One row of the paywall's Free vs Pro table. Only features Dayline really has and really gates.
+/// One line of "what Pro adds".
 struct ProFeature: Identifiable {
     var id: String { title }
     let title: String
+    let text: String
     let symbol: String
-    let free: Bool
 }

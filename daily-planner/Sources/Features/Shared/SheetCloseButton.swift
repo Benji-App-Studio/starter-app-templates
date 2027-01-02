@@ -15,6 +15,7 @@ struct SheetCloseButton: View {
                 .contentShape(.rect)
         }
         .buttonStyle(PressStyle())
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .accessibilityLabel("Close")
     }
 }

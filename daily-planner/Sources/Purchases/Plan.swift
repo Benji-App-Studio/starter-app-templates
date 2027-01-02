@@ -24,9 +24,9 @@ struct Plan: Identifiable, Hashable {
         pricePerMonth?.formatted(.currency(code: currencyCode).precision(.fractionLength(2)))
     }
 
-    /// "/month", "/year", or "once" for lifetime.
+    /// "a month", "a year", or "once" for lifetime.
     var periodLabel: String {
-        period.isEmpty ? "ONCE" : "/\(period.uppercased())"
+        period.isEmpty ? "once" : "a \(period)"
     }
 
     /// A stand-in tile with the configured shape, shown redacted while real prices load.

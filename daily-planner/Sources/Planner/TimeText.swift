@@ -1,42 +1,39 @@
 import Foundation
 
-/// Clock text for minutes of a planning day, with "+1" for times past midnight.
+/// Clock text for minutes of a planning day. Minutes past 1440 are the next morning.
 nonisolated enum TimeText {
-    static func clock(_ minute: Int, nextDayMark: Bool = true) -> String {
-        let wrapped = ((minute % 1440) + 1440) % 1440
-        let date = PlanDay.date(day: PlanDay.today, minute: wrapped)
-        let text = date.formatted(date: .omitted, time: .shortened)
-        return minute >= 1440 && nextDayMark ? "\(text)⁺¹" : text
+    /// A fixed winter day, so that no clock time is missing on the day summer time starts.
+    private static var plainDay: Date { PlanDay.date(key: "2026-01-15") ?? .now }
+
+    static func clock(_ minute: Int) -> String {
+        date(minute).formatted(date: .omitted, time: .shortened)
     }
 
-    /// "6:00–7:00 AM (1 hr)".
-    static func range(start: Int, duration: Int) -> String {
-        guard duration > 0 else { return clock(start) }
-        return "\(span(start, start + duration)) (\(DurationText.long(duration)))"
+    /// For a time picker: a date that shows `minute` on the clock.
+    static func date(_ minute: Int) -> Date {
+        PlanDay.date(day: plainDay, minute: ((minute % 1440) + 1440) % 1440)
+    }
+
+    /// "Today", "Tomorrow", "Yesterday", or "Sat, Jan 9".
+    static func day(_ date: Date, today: Date) -> String {
+        switch PlanDay.distance(from: today, to: date) {
+        case 0: "Today"
+        case 1: "Tomorrow"
+        case -1: "Yesterday"
+        default: date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+        }
     }
 
     /// "1:00–1:30 PM": the first AM/PM is dropped when both ends share it.
     static func span(_ start: Int, _ end: Int) -> String {
         var first = clock(start)
         let last = clock(end)
-        if start / 720 == end / 720 {
+        if start / 720 == end / 720, start != end {
             let calendar = Calendar.current
             for symbol in [calendar.amSymbol, calendar.pmSymbol] where first.hasSuffix(symbol) && last.hasSuffix(symbol) {
                 first = String(first.dropLast(symbol.count)).trimmingCharacters(in: .whitespaces)
             }
         }
         return "\(first)–\(last)"
-    }
-
-    /// The small hour label in the timeline's left column: "6:00".
-    static func compact(_ minute: Int) -> String {
-        let wrapped = ((minute % 1440) + 1440) % 1440
-        let date = PlanDay.date(day: PlanDay.today, minute: wrapped)
-        return date.formatted(.dateTime.hour(.defaultDigits(amPM: .omitted)).minute())
-    }
-
-    /// "4/21/26".
-    static func shortDate(_ date: Date) -> String {
-        date.formatted(.dateTime.month(.defaultDigits).day().year(.twoDigits))
     }
 }
