@@ -9,7 +9,7 @@ struct SessionPlan: Identifiable, Hashable, Sendable {
     let category: Category
     let summary: String
     let segments: [SessionSegment]
-    /// Routines have fixed parts; single exercises let you pick the length.
+    /// Sets have fixed parts; for a single breath you pick the length.
     let isRoutine: Bool
 
     var seconds: Double { segments.reduce(0) { $0 + $1.seconds } }
@@ -21,6 +21,12 @@ struct SessionPlan: Identifiable, Hashable, Sendable {
                     isRoutine: false)
     }
 
+    /// A few breaths to try one out in the first run.
+    static func tryOut(_ exercise: Exercise) -> SessionPlan {
+        SessionPlan(sourceID: exercise.id, title: exercise.name, category: exercise.category, summary: exercise.summary,
+                    segments: [SessionSegment(exercise: exercise, cycles: exercise.cycle > 10 ? 1 : 2)], isRoutine: false)
+    }
+
     static func routine(_ routine: Routine) -> SessionPlan {
         let segments = routine.parts.compactMap { part in
             Catalog.exercise(part.exerciseID).map { SessionSegment(exercise: $0, minutes: part.minutes) }
@@ -29,9 +35,6 @@ struct SessionPlan: Identifiable, Hashable, Sendable {
                            summary: routine.blurb, segments: segments, isRoutine: true)
     }
 
-    /// The same plan at another length (single exercises only).
-    func with(minutes: Int) -> SessionPlan {
-        guard !isRoutine, let exercise = segments.first?.exercise else { return self }
-        return .exercise(exercise, minutes: minutes)
-    }
+    /// How many breaths it has in all.
+    var breaths: Int { segments.reduce(0) { $0 + $1.cycles } }
 }

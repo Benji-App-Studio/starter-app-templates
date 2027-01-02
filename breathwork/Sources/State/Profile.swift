@@ -28,7 +28,7 @@ final class Profile {
         dailyMinutes = minutes > 0 ? minutes : 3
         feeling = Feeling(rawValue: defaults.integer(forKey: Keys.feeling))
         favorites = defaults.stringArray(forKey: Keys.favorites) ?? []
-        tone = Tone(rawValue: defaults.string(forKey: Keys.tone) ?? "") ?? .chime
+        tone = Tone(rawValue: defaults.string(forKey: Keys.tone) ?? "") ?? .reeds
         soundscape = Soundscape(rawValue: defaults.string(forKey: Keys.soundscape) ?? "") ?? .tide
         vibration = defaults.object(forKey: Keys.vibration) as? Bool ?? true
         voice = defaults.bool(forKey: Keys.voice)
@@ -36,7 +36,7 @@ final class Profile {
         healthOn = defaults.bool(forKey: Keys.healthOn)
     }
 
-    /// The exercise the home Start button plays: the first one for the person's goals.
+    /// What lies on the instrument when nothing else was picked: the first breath for the person's goals.
     var dailyExercise: Exercise {
         Catalog.recommended(for: goals).first ?? Catalog.exercises[0]
     }
@@ -51,14 +51,26 @@ final class Profile {
         }
     }
 
-    /// Back to a fresh install's choices.
-    func reset() {
+    /// Three breaths to go on with: favorites first, then what fits the goals, without `current`.
+    func next(after current: String) -> [Exercise] {
+        let liked = favorites.compactMap { Catalog.exercise($0) }
+        let fitting = Catalog.recommended(for: goals).filter { !liked.contains($0) }
+        return Array((liked + fitting).filter { $0.id != current }.prefix(3))
+    }
+
+    /// Forgets the answers and the favorites. Sound and look stay as they are.
+    func forgetAnswers() {
         goals = []
         dayTime = .morning
         dailyMinutes = 3
         feeling = nil
         favorites = []
-        tone = .chime
+    }
+
+    /// Back to a fresh install's choices.
+    func reset() {
+        forgetAnswers()
+        tone = .reeds
         soundscape = .tide
         vibration = true
         voice = false

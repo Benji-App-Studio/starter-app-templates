@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Synthesizes every sound the app bundles: the breath cues and the two background loops.
+"""Synthesizes every sound the app bundles: the reeds of the concertina, the notes of the book,
+the breath cues and the two background loops.
 
 Nothing is recorded or downloaded. Run it from the template folder:
 
@@ -88,16 +89,6 @@ def bell(notes, length, spacing=0.0):
     return samples
 
 
-def tick(name):
-    """The short blip of the 3-2-1 countdown."""
-    length = 0.16
-    samples = []
-    for i in range(int(length * RATE)):
-        t = i / RATE
-        samples.append(math.sin(TAU * 880 * t) * math.exp(-t * 28) * min(1.0, t / 0.004))
-    write(name, samples)
-
-
 def tide(name, length=24.0, swell=8.0):
     """Filtered noise that rises and falls like slow surf. The ends are crossfaded so it loops."""
     random.seed(7)
@@ -137,11 +128,93 @@ def drift(name, length=24.0):
     write(name, samples, bitrate=80_000)
 
 
+# The reeds: one soft chord while the bellows opens and another while it closes, for each kind of breath.
+# They loop for as long as the bellows moves, so they are stored without loss (AAC would leave a gap).
+REEDS = {
+    "calm": ([174.61, 220.0, 261.63, 329.63], [130.81, 196.0, 261.63, 329.63]),
+    "sleep": ([146.83, 174.61, 220.0], [98.0, 130.81, 164.81, 196.0]),
+    "energize": ([196.0, 246.94, 293.66, 392.0], [146.83, 220.0, 293.66, 369.99]),
+    "focus": ([146.83, 220.0, 293.66], [110.0, 164.81, 220.0]),
+    "relief": ([116.54, 174.61, 233.08, 293.66], [87.31, 130.81, 220.0, 261.63]),
+    "balance": ([98.0, 146.83, 196.0, 246.94], [130.81, 196.0, 261.63, 329.63]),
+}
+REED_RATE = 24_000
+
+
+def reeds(name, notes, length=4.0):
+    """A held chord of paired reeds with a breath of air in it. Every partial completes whole cycles in
+    the loop and the air is filtered around the loop, so the end runs into the start without a seam."""
+    count = int(length * REED_RATE)
+    samples = [0.0] * count
+    for index, hz in enumerate(notes):
+        level = 1.0 if index == 0 else 0.62
+        # The second reed of each note beats at its own slow pace, so the chord shimmers and never pulses.
+        for detune, part in ((0.0, 1.0), ((0.5, -0.75, 0.25, 1.0)[index], 0.26)):
+            for partial in range(1, 9):
+                exact = round((hz * partial + detune) * length) / length
+                strength = level * part * (1.0 if partial % 2 else 0.7) / partial ** 1.75
+                step, phase = TAU * exact / REED_RATE, index * 1.3 + partial * 0.7
+                for i in range(count):
+                    samples[i] += strength * math.sin(step * i + phase)
+    random.seed(11)
+    air = [random.uniform(-1, 1) for _ in range(count)]
+    low = lower = 0.0
+    for turn in range(2):
+        for i in range(count):
+            low += 0.22 * (air[i] - low)
+            lower += 0.03 * (low - lower)
+            if turn == 1:
+                samples[i] += 0.9 * (low - lower)
+    lossless(name, samples)
+
+
+def lossless(name, samples):
+    """Every reed file gets the same loudness, so no kind of breath is louder than another."""
+    power = math.sqrt(sum(s * s for s in samples) / len(samples))
+    gain = min(0.16 / power, 0.7 / max(abs(s) for s in samples))
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, name + ".wav")
+        with wave.open(path, "wb") as f:
+            f.setnchannels(1)
+            f.setsampwidth(2)
+            f.setframerate(REED_RATE)
+            f.writeframes(b"".join(struct.pack("<h", int(s * gain * 32767)) for s in samples))
+        subprocess.run(["afconvert", "-f", "caff", "-d", "alac", path, os.path.join(OUT, name + ".caf")], check=True)
+    print(f"{name}.caf  {len(samples) / REED_RATE:.1f} s")
+
+
+def pluck(hz, length=1.5):
+    """One note of the book: a short reed that opens softly and dies away."""
+    samples = []
+    for i in range(int(length * RATE)):
+        t = i / RATE
+        value = sum(math.sin(TAU * hz * n * t) / n ** 1.9 for n in range(1, 7))
+        samples.append(value * min(1.0, t / 0.02) * math.exp(-t * 2.6) * envelope(t, length, 0.01, 0.2))
+    return samples
+
+
+def punch(name):
+    """A small hole punched in thick card."""
+    random.seed(3)
+    samples, low = [], 0.0
+    for i in range(int(0.12 * RATE)):
+        t = i / RATE
+        low += 0.3 * (random.uniform(-1, 1) - low)
+        samples.append(low * math.exp(-t * 90) + 0.5 * math.sin(TAU * 170 * t) * math.exp(-t * 60))
+    write(name, samples)
+
+
 if __name__ == "__main__":
+    for kind, (opening, closing) in REEDS.items():
+        reeds(f"reed-{kind}-in", opening)
+        reeds(f"reed-{kind}-out", closing)
+    for kind, hz in zip(("sleep", "calm", "relief", "balance", "focus", "energize"),
+                        (261.63, 293.66, 329.63, 392.0, 440.0, 523.25)):
+        write(f"note-{kind}", pluck(hz))
+    punch("punch")
     chime("cue-inhale", [329.63, 493.88], 1.6)
     chime("cue-exhale", [220.0, 329.63], 1.9, attack=0.45)
     write("cue-hold", bell([392.0], 1.4))
     write("cue-finish", bell([392.0, 493.88, 587.33, 783.99], 3.2, spacing=0.22))
-    tick("cue-tick")
     tide("loop-tide")
     drift("loop-drift")

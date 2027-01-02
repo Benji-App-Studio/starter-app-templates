@@ -16,7 +16,4 @@ struct Exercise: Identifiable, Hashable, Sendable {
         phases.map { "\($0.label?.lowercased() ?? $0.kind.short) \(Formats.beat($0.seconds))" }
             .joined(separator: ", ")
     }
-
-    /// Breaths per minute, rounded.
-    var pace: Int { Int((60 / cycle).rounded()) }
 }

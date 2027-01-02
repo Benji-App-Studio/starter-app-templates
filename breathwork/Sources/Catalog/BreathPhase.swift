@@ -2,7 +2,7 @@
 struct BreathPhase: Hashable, Sendable {
     let kind: PhaseKind
     let seconds: Double
-    /// How full the orb is at the end of this phase, 0 (empty) to 1 (full).
+    /// How far the bellows is open at the end of this phase, 0 (closed) to 1 (wide).
     /// Nil keeps the inhale/exhale default: in fills to 1, out empties to 0, holds stay put.
     var reach: Double?
     /// Replaces the phase label, e.g. "Top up" for the second sip of a sigh.

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A list row for an exercise: art thumbnail, name, pattern. Tapping plays; the heart saves.
+/// A breath in a list: its name over its own folded strip. A tap puts it on the instrument.
 struct ExerciseRow: View {
     let exercise: Exercise
     let action: () -> Void
@@ -8,32 +8,21 @@ struct ExerciseRow: View {
     var body: some View {
         HStack(spacing: 0) {
             Button(action: action) {
-                HStack(spacing: Theme.Spacing.sm) {
-                    Image(decorative: exercise.category.art)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 56, height: 56)
-                        .clipShape(.rect(cornerRadius: Theme.Radius.chip))
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(exercise.name)
-                            .font(Theme.Typeface.headline)
-                            .foregroundStyle(Theme.ink)
-                        Text(exercise.patternText)
-                            .font(Theme.Typeface.caption)
-                            .foregroundStyle(Theme.secondary)
-                    }
-                    .multilineTextAlignment(.leading)
-                    Spacer(minLength: 0)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(exercise.name).font(Theme.Typeface.headline).foregroundStyle(Theme.ink)
+                    PatternStrip(exercise: exercise).frame(height: 24)
+                    Text(exercise.patternText.prefix(1).capitalized + exercise.patternText.dropFirst())
+                        .font(Theme.Typeface.caption)
+                        .foregroundStyle(Theme.secondary)
                 }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(.rect)
             }
-            .buttonStyle(PressStyle())
-            .accessibilityElement(children: .combine)
-            .accessibilityHint("Opens the exercise")
-            FavoriteButton(id: exercise.id, tint: Theme.muted)
+            .buttonStyle(PressStyle(scale: 0.98))
+            .accessibilityHint("Puts it on your concertina")
+            FavoriteButton(id: exercise.id, name: exercise.name)
         }
-        .padding(Theme.Spacing.xs)
-        .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.control))
+        .padding(.vertical, Theme.Spacing.xs)
     }
 }

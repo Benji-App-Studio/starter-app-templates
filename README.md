@@ -36,7 +36,7 @@ and motion, so the thirty do not read as one template recoloured. `DESIGN-SWIFT.
 | [Rally](home-workout) | Seven-minute workouts | Bodyweight circuits with a drawn partner (Juno or Remy) who demonstrates and calls out every move; a plan from a 14-step onboarding, streak hearts, optional Apple Health saving, all offline |
 | [Grainbox](retro-camera) | Retro film camera and photo lab | Four drawn cameras: the shutter closes, the print comes out and develops with a hand-tuned film; 12 films, light leaks and print borders from a Core Image colour-cube engine; collages and mixes; prints stay on the phone |
 | [Brightwit](brain-training) | Brain-training mini-games | Six one-minute games (memory, speed, attention, maths, words, logic) with Pip the fox, daily workouts and streaks, self-checks, skill radar and achievements, all offline |
-| [Ebbly](breathwork) | Breathing exercises | Goal-based breaths with an animated orb, cues and haptics; a breath-hold lung test, streaks and a hard trial paywall, all offline |
+| [Ebbly](breathwork) | Breathing exercises | You breathe with a small concertina: it opens, holds and closes with your breath and sounds while it moves; 12 patterns and 4 sets drawn as folded strips, six printed papers; each session punches a hole in a card book that plays your week as a tune; a hard paywall with a free trial, all offline |
 | [Tonic](tuner) | Guitar, bass, ukulele and violin tuner with lessons and chord tools | A dark neon stage with painted instruments; a 4-slide onboarding with an instrument grid and mic prompt; a live needle tuner with on-device pitch detection, 7 instruments and 26 tunings, and in-tune haptics; six guitar courses that listen as you play; metronome, an 84-chord library and a chord memory game; soft paywall with a 3-day trial timeline |
 | [Hushday](migraine-diary) | Migraine and headache diary | A dusk-teal diary with a flat-illustrated character; a quick-step attack log with a pain face and a tappable drawn head; records calendar coloured by pain; Swift Charts reports; a doctor PDF made on the phone; local medication follow-ups; soft paywall with a 7-day trial |
 | [Quire](sketchbook) | Sketchbook | A shelf of journals with painted covers; a PencilKit page with eight tools, palettes, photos under the ink and edge-swipe page turns; daily prompts, workbooks, image and PDF export, all on the phone |
@@ -59,7 +59,7 @@ the whole app. Each app's README covers the rest:
    support email, Terms and Privacy links, accent colours). Edit it, or run
    `scripts/rebrand.sh --name "Your App" --bundle com.you.yourapp --accent "#RRGGBB"`, then paste the
    AI prompt from the README into Claude Code, Cursor or Codex.
-2. **Connect your accounts**: the sixteen apps with a `SETUP.md` have a full guide for App Store Connect, Superwall, Supabase
+2. **Connect your accounts**: the eighteen apps with a `SETUP.md` have a full guide for App Store Connect, Superwall, Supabase
    and Mixpanel, with the tables and a prompt that builds the same paywall in Superwall. In the other apps, create the products
    and the `pro` entitlement in RevenueCat, copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` and add your public iOS key.
 3. **Ship**: set your team in Signing & Capabilities, archive, upload to App Store Connect and follow

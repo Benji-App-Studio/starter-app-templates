@@ -1,7 +1,7 @@
 @MainActor
 extension Reminder {
-    /// The suggested exercise's name, or "Daily breath".
+    /// The breath it suggests, or "Your daily breath".
     var exerciseName: String {
-        exerciseID.flatMap { Catalog.exercise($0) }?.name ?? "Daily breath"
+        exerciseID.flatMap { Catalog.exercise($0) }?.name ?? "Your daily breath"
     }
 }

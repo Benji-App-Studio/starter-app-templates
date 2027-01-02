@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-/// One run of the breath test: how long a single slow breath out lasted.
+/// How long one slow breath out lasted.
 @Model
 final class BreathTest {
     var date: Date
@@ -11,6 +11,4 @@ final class BreathTest {
         self.date = date
         self.seconds = seconds
     }
-
-    var score: Int { BreathScore.score(seconds: seconds) }
 }

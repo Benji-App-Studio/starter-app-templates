@@ -17,7 +17,12 @@ enum Formats {
         value.rounded() == value ? "\(Int(value))" : seconds(value)
     }
 
+    /// "1 day", "6 days".
+    static func count(_ value: Int, _ one: String, _ many: String) -> String {
+        "\(value) \(value == 1 ? one : many)"
+    }
+
     static func minutes(_ value: Int) -> String {
-        value == 1 ? "1 min" : "\(value) min"
+        "\(value) min"
     }
 }

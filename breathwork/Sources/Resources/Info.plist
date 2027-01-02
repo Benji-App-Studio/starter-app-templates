@@ -27,9 +27,9 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Ebbly does not read anything from Apple Health. It only saves mindful minutes when you turn that on.</string>
+	<string>$(APP_DISPLAY_NAME) does not read anything from Apple Health. It only saves mindful minutes when you turn that on.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Ebbly saves each finished breathing session to Apple Health as mindful minutes, only if you turn this on in Profile.</string>
+	<string>$(APP_DISPLAY_NAME) saves each finished breathing session to Apple Health as mindful minutes, only if you turn this on in Settings.</string>
 	<key>PrivacyURL</key>
 	<string>$(PRIVACY_URL)</string>
 	<key>RevenueCatAPIKey</key>

@@ -11,16 +11,6 @@ enum PhaseKind: String, Sendable {
         }
     }
 
-    /// The word the spoken cue says.
-    var spoken: String {
-        switch self {
-        case .inhale: "In"
-        case .hold: "Hold"
-        case .exhale: "Out"
-        case .rest: "Rest"
-        }
-    }
-
     var short: String {
         switch self {
         case .inhale: "in"

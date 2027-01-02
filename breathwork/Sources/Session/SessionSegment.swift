@@ -10,4 +10,9 @@ struct SessionSegment: Hashable, Sendable {
         self.exercise = exercise
         cycles = max(1, Int((Double(minutes * 60) / exercise.cycle).rounded()))
     }
+
+    init(exercise: Exercise, cycles: Int) {
+        self.exercise = exercise
+        self.cycles = cycles
+    }
 }

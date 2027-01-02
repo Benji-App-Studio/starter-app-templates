@@ -12,6 +12,9 @@ final class Reminder {
     var exerciseID: String?
     var isOn: Bool
     var created: Date
+    /// Names the notifications of this reminder. Reminders from before this was saved get theirs when
+    /// they are planned the next time.
+    var uid: String?
 
     init(hour: Int, minute: Int, weekdays: [Int] = Array(1...7), exerciseID: String? = nil, isOn: Bool = true) {
         self.hour = hour
@@ -20,6 +23,7 @@ final class Reminder {
         self.exerciseID = exerciseID
         self.isOn = isOn
         created = .now
+        uid = UUID().uuidString
     }
 
     var time: Date {

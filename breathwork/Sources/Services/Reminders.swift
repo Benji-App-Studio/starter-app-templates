@@ -1,41 +1,55 @@
 import Foundation
 import UserNotifications
 
+enum NotificationPermission { case notAsked, granted, refused }
+
 /// Local notifications only. Nothing leaves the phone.
 enum Reminders {
     private static let prefix = "ebbly.reminder."
+    /// Where a notification keeps the id of its breath.
+    static let breathKey = "breath"
 
-    /// Asks once. Returns whether notifications are allowed.
-    static func requestPermission() async -> Bool {
-        let center = UNUserNotificationCenter.current()
-        let settings = await center.notificationSettings()
-        switch settings.authorizationStatus {
-        case .authorized, .provisional, .ephemeral: return true
-        case .denied: return false
-        default: return (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+    static func permission() async -> NotificationPermission {
+        switch await UNUserNotificationCenter.current().notificationSettings().authorizationStatus {
+        case .authorized, .provisional, .ephemeral: .granted
+        case .notDetermined: .notAsked
+        default: .refused
         }
     }
 
-    /// Replaces every scheduled reminder with the ones that are on.
-    static func schedule(_ reminders: [Reminder]) async {
+    /// Asks iOS, once. After a no it only answers what iOS says.
+    static func requestPermission() async -> NotificationPermission {
+        let now = await permission()
+        guard now == .notAsked else { return now }
+        let yes = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+        return yes ? .granted : .refused
+    }
+
+    /// Makes what iOS has planned the same as the reminders that are on.
+    static func plan(_ reminders: [Reminder]) async {
+        let wanted = reminders.filter(\.isOn).flatMap(requests)
         let center = UNUserNotificationCenter.current()
-        let pending = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
-        center.removePendingNotificationRequests(withIdentifiers: pending)
-        guard await requestPermission() else { return }
-        for (index, reminder) in reminders.enumerated() where reminder.isOn {
-            for weekday in reminder.weekdays {
-                let content = UNMutableNotificationContent()
-                content.title = "Time to breathe"
-                content.body = "\(reminder.exerciseName): a few slow minutes."
-                content.sound = .default
-                var date = DateComponents()
-                date.hour = reminder.hour
-                date.minute = reminder.minute
-                date.weekday = weekday
-                let trigger = UNCalendarNotificationTrigger(dateMatching: date, repeats: true)
-                let request = UNNotificationRequest(identifier: "\(prefix)\(index).\(weekday)", content: content, trigger: trigger)
-                try? await center.add(request)
-            }
+        let names = Set(wanted.map(\.identifier))
+        let old = await center.pendingNotificationRequests().map(\.identifier)
+            .filter { $0.hasPrefix(prefix) && !names.contains($0) }
+        center.removePendingNotificationRequests(withIdentifiers: old)
+        guard await permission() == .granted else { return }
+        for request in wanted { try? await center.add(request) }
+    }
+
+    /// One notification for each weekday. A planned one with the same name is replaced by iOS.
+    private static func requests(for reminder: Reminder) -> [UNNotificationRequest] {
+        let uid = reminder.uid ?? UUID().uuidString
+        if reminder.uid == nil { reminder.uid = uid }
+        return reminder.weekdays.map { weekday in
+            let content = UNMutableNotificationContent()
+            content.title = "Time to breathe"
+            content.body = "\(reminder.exerciseName) is ready for you."
+            if let breath = reminder.exerciseID { content.userInfo = [breathKey: breath] }
+            content.sound = .default
+            let time = DateComponents(hour: reminder.hour, minute: reminder.minute, weekday: weekday)
+            return UNNotificationRequest(identifier: "\(prefix)\(uid).\(weekday)", content: content,
+                                         trigger: UNCalendarNotificationTrigger(dateMatching: time, repeats: true))
         }
     }
 

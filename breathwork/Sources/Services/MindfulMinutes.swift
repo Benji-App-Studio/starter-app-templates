@@ -2,7 +2,7 @@ import Foundation
 import HealthKit
 
 /// Optional: writes finished sessions to Apple Health as mindful minutes.
-/// Only asked for when the person turns it on in Profile; the app works fully without it.
+/// Only asked for when the person turns it on in Settings; the app works fully without it.
 enum MindfulMinutes {
     private static let store = HKHealthStore()
 

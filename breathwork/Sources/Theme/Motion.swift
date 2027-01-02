@@ -1,34 +1,25 @@
 import SwiftUI
 
-/// One easing family for the whole app: `.smooth`, never a bounce. Motion answers an action and
-/// settles. The breathing orb is the single ambient loop, and it is driven by the session clock,
-/// not by an animation curve (see `BreathOrb`).
+/// The tempo of the app. Paper and leather have weight: they move, settle and stay.
 enum Motion {
-    /// Root changes: onboarding to paywall to app.
-    static let screen = Animation.smooth(duration: 0.4)
-    /// Content changing in place, like the next onboarding step.
-    static let step = Animation.smooth(duration: 0.32)
     /// Selection and press feedback.
     static let quick = Animation.smooth(duration: 0.18)
-    /// Rings, bars and charts filling once.
-    static let fill = Animation.smooth(duration: 0.6)
-    /// Lines drawing in (the welcome wave, the onboarding chart).
-    static let draw = Animation.smooth(duration: 1.2)
-    static let pressScale: CGFloat = 0.97
-    /// How far new content rises as it fades in.
-    static let rise: CGFloat = 12
-    /// Lets a sheet finish closing before the root view changes underneath it.
-    static let dismissDelay = Duration.milliseconds(350)
-
-    /// New content rises a few points as it fades in; old content only fades.
-    static func stepTransition(reduceMotion: Bool) -> AnyTransition {
-        reduceMotion
-            ? .opacity
-            : .asymmetric(insertion: .opacity.combined(with: .offset(y: rise)), removal: .opacity)
-    }
-
-    /// The animation to use, or a plain fade-length change under Reduce Motion.
-    static func gated(_ animation: Animation, reduceMotion: Bool) -> Animation {
-        reduceMotion ? .easeOut(duration: 0.2) : animation
-    }
+    /// Content changing in place.
+    static let step = Animation.smooth(duration: 0.34)
+    /// A page folding up flat before the next one unfolds.
+    static let foldAway = Animation.easeIn(duration: 0.2)
+    /// One panel unfolding. The panels of a page follow each other by `foldStagger`.
+    static let unfold = Animation.spring(duration: 0.5, bounce: 0.18)
+    static let foldStagger = 0.06
+    /// New paper running over the folds.
+    static let paper = Animation.smooth(duration: 0.8)
+    /// The bellows drawn over the page, and opened again, with the instrument on its way.
+    static let cover = Animation.easeInOut(duration: 0.36)
+    static let coverTime = Duration.milliseconds(420)
+    static let flight = Animation.smooth(duration: 0.62)
+    static let flightTime = Duration.milliseconds(640)
+    /// Half of a fade when Reduce Motion is on: old out, then new in.
+    static let still = Animation.easeInOut(duration: 0.18)
+    /// The bellows let go by a finger.
+    static let release = Animation.spring(duration: 0.6, bounce: 0.3)
 }

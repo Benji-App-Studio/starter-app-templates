@@ -2,117 +2,122 @@ import Foundation
 import Observation
 import UIKit
 
-/// Runs one session. A single elapsed-time clock is the source of truth: the orb reads it through
-/// `TimelineView`, and the tick loop here reads the same clock to fire sounds, haptic triggers and
-/// the finish. Pausing freezes the clock; nothing else keeps time.
+/// Runs one session. One clock is the source of truth: the page reads it for each picture, and the loop
+/// here reads the same clock for the sound, the haptics and the end. Pausing stops the clock; nothing
+/// else keeps time. It is the clock since the iPhone was started, so a changed time of day does no harm.
 @Observable
 final class PlayerModel {
     enum State: Equatable { case ready, running, paused, finished }
 
-    private(set) var plan: SessionPlan
+    let plan: SessionPlan
     private(set) var state: State = .ready
-    /// Bumps at every new phase; haptics and VoiceOver announcements follow it.
+    /// Goes up at every new phase; haptics, the spoken word and VoiceOver follow it.
     private(set) var phaseChanges = 0
-    /// Bumps once a second during a breath in or out when breath haptics are on.
+    /// Goes up once a second.
     private(set) var pulses = 0
     private(set) var currentPhase: BreathPhase?
     private(set) var startedAt: Date?
+    /// When the clock stood still the last time.
+    private(set) var stoppedAt: Date?
 
     private var accumulated: Double = 0
-    private var resumedAt: Date?
+    private var resumedAt: Double?
     private var lastKey: Int?
-    private var lastPulseSecond = -1
+    private var lastSecond = 0
     private var loop: Task<Void, Never>?
-    private let audio = SessionAudio()
+    private let audio: SessionAudio
     private let profile: Profile
+    private let timeline: BreathTimeline
 
-    init(plan: SessionPlan, profile: Profile) {
+    /// `isQuiet` follows the silent switch of the iPhone: in the first run nobody has asked for sound yet.
+    init(plan: SessionPlan, profile: Profile, isQuiet: Bool = false) {
+        audio = SessionAudio(isQuiet: isQuiet)
         self.plan = plan
         self.profile = profile
+        timeline = BreathTimeline(plan: plan)
     }
 
-    var timeline: BreathTimeline { BreathTimeline(plan: plan) }
+    private static var clock: Double { ProcessInfo.processInfo.systemUptime }
 
-    func elapsed(at date: Date = .now) -> Double {
+    var elapsed: Double {
         guard let resumedAt else { return accumulated }
-        return min(plan.seconds, accumulated + date.timeIntervalSince(resumedAt))
+        return min(plan.seconds, accumulated + Self.clock - resumedAt)
     }
 
-    func remaining(at date: Date = .now) -> Int {
-        Int(ceil(plan.seconds - elapsed(at: date)))
-    }
-
-    /// Only before the session starts.
-    func setMinutes(_ minutes: Int) {
-        guard state == .ready else { return }
-        plan = plan.with(minutes: minutes)
-    }
+    var frame: BreathFrame { timeline.frame(at: elapsed) }
+    var remaining: Int { Int(ceil(plan.seconds - elapsed)) }
 
     func start() {
         guard state == .ready else { return }
         startedAt = .now
-        audio.activate()
+        audio.open()
         audio.startLoop(profile.soundscape)
-        resume()
+        run()
     }
 
     func resume() {
-        resumedAt = .now
+        guard state == .paused else { return }
+        audio.open()
+        audio.resumeLoop()
+        run()
+    }
+
+    private func run() {
+        resumedAt = Self.clock
         state = .running
         UIApplication.shared.isIdleTimerDisabled = true
-        if startedAt != nil { audio.resumeLoop() }
         loop?.cancel()
         loop = Task { [weak self] in
             while !Task.isCancelled {
                 self?.tick()
-                try? await Task.sleep(for: .milliseconds(40))
+                try? await Task.sleep(for: .milliseconds(33))
             }
         }
     }
 
     func pause() {
         guard state == .running else { return }
-        accumulated = elapsed()
+        accumulated = elapsed
         resumedAt = nil
         state = .paused
+        stoppedAt = .now
         loop?.cancel()
-        audio.pauseLoop()
+        audio.pause()
         UIApplication.shared.isIdleTimerDisabled = false
     }
 
-    /// Ends early. The caller decides whether the time counts.
+    /// Ends the session, early or when the page goes away.
     func stop() {
-        if state == .running { pause() }
-        teardown()
+        pause()
+        loop?.cancel()
+        audio.close()
+        UIApplication.shared.isIdleTimerDisabled = false
     }
 
-    /// Restarts the sound bed when the soundscape changes mid-session.
+    /// Follows a change in the sound sheet.
     func soundscapeChanged() {
         guard startedAt != nil else { return }
         audio.startLoop(profile.soundscape)
-        if state == .paused { audio.pauseLoop() }
-    }
-
-    func breaths(at date: Date = .now) -> Int {
-        timeline.frame(at: elapsed(at: date)).breaths
+        if state != .running { audio.pause() }
     }
 
     private func tick() {
-        let frame = timeline.frame(at: elapsed())
+        let frame = frame
         if frame.finished {
             finish()
             return
         }
+        let kind = plan.segments[frame.segment].exercise.category
         if frame.phaseKey != lastKey {
             lastKey = frame.phaseKey
             currentPhase = frame.phase
+            lastSecond = 0
             phaseChanges += 1
-            lastPulseSecond = -1
-            audio.phaseStarted(frame.phase.kind, tone: profile.tone, voice: profile.voice)
+            audio.phaseStarted(frame.phase, tone: profile.tone, voice: profile.voice)
         }
-        let second = Int(frame.progress * frame.phase.seconds)
-        if profile.vibration, frame.phase.kind == .inhale || frame.phase.kind == .exhale, second != lastPulseSecond, second > 0 {
-            lastPulseSecond = second
+        audio.breathe(frame, kind: kind, tone: profile.tone)
+        if profile.vibration, frame.secondsDone != lastSecond {
+            lastSecond = frame.secondsDone
             pulses += 1
         }
     }
@@ -122,17 +127,8 @@ final class PlayerModel {
         resumedAt = nil
         loop?.cancel()
         state = .finished
+        stoppedAt = .now
+        UIApplication.shared.isIdleTimerDisabled = false
         audio.finished(tone: profile.tone)
-        Task { [audio] in
-            try? await Task.sleep(for: .seconds(3))
-            audio.deactivate()
-        }
-        UIApplication.shared.isIdleTimerDisabled = false
-    }
-
-    private func teardown() {
-        loop?.cancel()
-        audio.deactivate()
-        UIApplication.shared.isIdleTimerDisabled = false
     }
 }

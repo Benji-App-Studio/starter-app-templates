@@ -1,6 +1,6 @@
 import Foundation
 
-/// Used when no RevenueCat key is set. Purchases succeed after a short pause and the entitlement is
+/// Used in test builds when no RevenueCat key is set. Purchases succeed after a short pause and the entitlement is
 /// remembered on the device, so the whole app can be built and demoed without store products.
 final class MockPurchaseService: PurchaseService {
     private let defaults = UserDefaults.standard
@@ -32,11 +32,11 @@ final class MockPurchaseService: PurchaseService {
         }
     }
 
-    func purchase(_ planID: PlanID) async throws -> Bool {
+    func purchase(_ planID: PlanID) async throws -> PurchaseOutcome {
         try await Task.sleep(for: .milliseconds(800))
         defaults.set(true, forKey: key)
         onChange(true)
-        return true
+        return .bought
     }
 
     func restore() async throws -> Bool {
@@ -44,7 +44,7 @@ final class MockPurchaseService: PurchaseService {
         return defaults.bool(forKey: key)
     }
 
-    /// Clears the mock subscription. Called by "Reset app" in Settings.
+    /// Clears the practice purchase. Called by "Start over" in Settings.
     func reset() {
         defaults.removeObject(forKey: key)
     }

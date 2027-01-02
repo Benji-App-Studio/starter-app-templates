@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The player's background.
+/// The light in the room while you breathe. The saved names are older than the titles.
 enum Backdrop: String, CaseIterable, Identifiable {
     case dusk, ember, night
 
@@ -8,17 +8,20 @@ enum Backdrop: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .dusk: "Dusk"
-        case .ember: "Ember"
+        case .dusk: "As the app"
+        case .ember: "Lamp"
         case .night: "Night"
         }
     }
 
-    var colors: [Color] {
+    var ground: Color {
         switch self {
-        case .dusk: [Theme.Dusk.top, Theme.Dusk.middle, Theme.Dusk.low]
-        case .ember: [Color(rgb: 0x2A0F2E), Color(rgb: 0x8A2E4E), Color(rgb: 0xE0663F)]
-        case .night: [Color(rgb: 0x05040C), Color(rgb: 0x0E0A24), Color(rgb: 0x1A1236)]
+        case .dusk: Theme.page
+        case .ember: Color(rgb: 0x2B1D14)
+        case .night: Color(rgb: 0x070A09)
         }
     }
+
+    /// Lamp and Night are dark rooms, whatever the look of the app is.
+    var colorScheme: ColorScheme? { self == .dusk ? nil : .dark }
 }

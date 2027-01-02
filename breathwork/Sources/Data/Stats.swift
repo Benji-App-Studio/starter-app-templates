@@ -1,45 +1,27 @@
 import Foundation
 
-/// Totals and streaks worked out from sessions.
+/// Totals and days in a row, worked out from the sessions.
 struct Stats {
     let sessions: [BreathSession]
     var calendar = Calendar.current
 
-    var totalBreaths: Int { sessions.reduce(0) { $0 + $1.breaths } }
-    var totalMinutes: Int { (sessions.reduce(0) { $0 + $1.seconds } + 30) / 60 }
+    var breaths: Int { sessions.reduce(0) { $0 + $1.breaths } }
+    var minutes: Int { (sessions.reduce(0) { $0 + $1.seconds } + 30) / 60 }
 
-    var practiceDays: Set<Date> {
-        Set(sessions.map { calendar.startOfDay(for: $0.date) })
-    }
-
-    /// Days in a row with a session, ending today, or yesterday if today has none yet.
+    /// Days in a row with a session, up to today, or up to yesterday while today has none yet.
     func streak(today: Date = .now) -> Int {
-        let days = practiceDays
-        var day = calendar.startOfDay(for: today)
-        if !days.contains(day) {
-            day = calendar.date(byAdding: .day, value: -1, to: day) ?? day
+        let days = Set(sessions.map { calendar.startOfDay(for: $0.date) })
+        func before(_ day: Date) -> Date {
+            // Where the clock changes at midnight, a day can start at one o'clock.
+            calendar.startOfDay(for: calendar.date(byAdding: .day, value: -1, to: day) ?? .distantPast)
         }
+        var day = calendar.startOfDay(for: today)
+        if !days.contains(day) { day = before(day) }
         var count = 0
         while days.contains(day) {
             count += 1
-            day = calendar.date(byAdding: .day, value: -1, to: day) ?? day
+            day = before(day)
         }
         return count
-    }
-
-    func practiced(on date: Date) -> Bool {
-        practiceDays.contains(calendar.startOfDay(for: date))
-    }
-
-    /// Minutes in the current week (Sunday or Monday start, as the calendar says).
-    func minutesThisWeek(now: Date = .now) -> Int {
-        guard let week = calendar.dateInterval(of: .weekOfYear, for: now) else { return 0 }
-        return (sessions.filter { week.contains($0.date) }.reduce(0) { $0 + $1.seconds } + 30) / 60
-    }
-
-    /// The seven days of the current week, for the home strip.
-    func weekDays(now: Date = .now) -> [Date] {
-        guard let start = calendar.dateInterval(of: .weekOfYear, for: now)?.start else { return [] }
-        return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
     }
 }

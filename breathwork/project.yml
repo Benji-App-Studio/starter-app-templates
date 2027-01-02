@@ -36,8 +36,8 @@ targets:
         AccentLight: $(ACCENT_LIGHT)
         AccentDark: $(ACCENT_DARK)
         ITSAppUsesNonExemptEncryption: false
-        NSHealthUpdateUsageDescription: Ebbly saves each finished breathing session to Apple Health as mindful minutes, only if you turn this on in Profile.
-        NSHealthShareUsageDescription: Ebbly does not read anything from Apple Health. It only saves mindful minutes when you turn that on.
+        NSHealthUpdateUsageDescription: $(APP_DISPLAY_NAME) saves each finished breathing session to Apple Health as mindful minutes, only if you turn this on in Settings.
+        NSHealthShareUsageDescription: $(APP_DISPLAY_NAME) does not read anything from Apple Health. It only saves mindful minutes when you turn that on.
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSceneManifest:

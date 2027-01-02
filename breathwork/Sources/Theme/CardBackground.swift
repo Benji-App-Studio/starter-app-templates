@@ -1,10 +1,12 @@
 import SwiftUI
 
 extension View {
-    /// A rounded surface card on the tab pages.
-    func card(padding: CGFloat = Theme.Spacing.md) -> some View {
+    /// A rounded card on the page. Every group of rows sits in one.
+    func card(padding: CGFloat = Theme.Spacing.md, radius: CGFloat = Theme.Radius.card) -> some View {
         self
             .padding(padding)
-            .background(Theme.surface, in: .rect(cornerRadius: Theme.Radius.card))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.surface, in: .rect(cornerRadius: radius))
+            .overlay(RoundedRectangle(cornerRadius: radius).strokeBorder(Theme.hairline))
     }
 }

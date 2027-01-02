@@ -1,25 +1,26 @@
 import SwiftUI
 
-/// A heart that saves an exercise or routine to Favorites.
+/// The heart beside a breath or a set.
 struct FavoriteButton: View {
     let id: String
-    var tint: Color = .white
+    let name: String
     @Environment(Profile.self) private var profile
 
     var body: some View {
-        let on = profile.isFavorite(id)
+        let isOn = profile.isFavorite(id)
         Button {
-            withAnimation(Motion.quick) { profile.toggleFavorite(id) }
+            profile.toggleFavorite(id)
         } label: {
-            Image(systemName: on ? "heart.fill" : "heart")
+            Image(systemName: isOn ? "heart.fill" : "heart")
                 .font(.body.weight(.semibold))
-                .foregroundStyle(on ? Theme.Dusk.coral : tint)
+                .foregroundStyle(isOn ? Theme.accent : Theme.secondary)
                 .contentTransition(.symbolEffect(.replace))
                 .frame(width: Theme.Size.tap, height: Theme.Size.tap)
                 .contentShape(.rect)
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel(on ? "Remove from favorites" : "Add to favorites")
-        .sensoryFeedback(.selection, trigger: on)
+        .buttonStyle(PressStyle())
+        .sensoryFeedback(.selection, trigger: isOn)
+        .accessibilityLabel("Favorite: \(name)")
+        .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 }

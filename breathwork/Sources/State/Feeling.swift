@@ -1,4 +1,4 @@
-/// The "how do you feel right now?" check-in from onboarding.
+/// The answer to "How do you feel right now?" in the first run. It picks the breath you try next.
 enum Feeling: Int, CaseIterable, Identifiable {
     case tense = 1, restless, okay, calm, great
 
@@ -14,24 +14,15 @@ enum Feeling: Int, CaseIterable, Identifiable {
         }
     }
 
-    /// The glass icon in the asset catalog, used on the check-in rows.
-    var icon: String {
+    var exerciseID: String {
         switch self {
-        case .tense: "icon-bolt"
-        case .restless: "icon-wind"
-        case .okay: "icon-afternoon"
-        case .calm: "icon-leaf"
-        case .great: "icon-sun"
+        case .tense: "double-sigh"
+        case .restless: "calm-down"
+        case .okay: "even-flow"
+        case .calm: "slow-tide"
+        case .great: "rise-and-shine"
         }
     }
 
-    var symbol: String {
-        switch self {
-        case .tense: "bolt.horizontal"
-        case .restless: "tornado"
-        case .okay: "cloud"
-        case .calm: "leaf"
-        case .great: "sun.max"
-        }
-    }
+    var exercise: Exercise { Catalog.exercise(exerciseID) ?? Catalog.exercises[0] }
 }

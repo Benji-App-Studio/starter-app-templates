@@ -17,7 +17,7 @@ struct BreathTimeline {
         let last = plan.segments.last
         let phase = last?.exercise.phases.last ?? .exhale(1)
         return BreathFrame(segment: max(0, plan.segments.count - 1), breaths: breathsBefore,
-                           phaseIndex: 0, phase: phase, progress: 1, phaseRemaining: 0, level: 0, finished: true)
+                           phaseIndex: 0, phase: phase, progress: 1, level: 0, finished: true)
     }
 
     private func frame(in segment: SessionSegment, index: Int, at t: Double, breathsBefore: Int) -> BreathFrame {
@@ -31,17 +31,16 @@ struct BreathTimeline {
                 let eased = 0.5 - 0.5 * cos(Double.pi * progress)
                 let level = levels[i].start + (levels[i].end - levels[i].start) * eased
                 return BreathFrame(segment: index, breaths: breathsBefore + cycle, phaseIndex: i, phase: phase,
-                                   progress: progress, phaseRemaining: Int(ceil(phase.seconds - within)),
-                                   level: level, finished: false)
+                                   progress: progress, level: level, finished: false)
             }
             within -= phase.seconds
         }
         let last = exercise.phases[exercise.phases.count - 1]
         return BreathFrame(segment: index, breaths: breathsBefore + cycle, phaseIndex: exercise.phases.count - 1,
-                           phase: last, progress: 1, phaseRemaining: 0, level: levels.last?.end ?? 0, finished: false)
+                           phase: last, progress: 1, level: levels.last?.end ?? 0, finished: false)
     }
 
-    /// Orb fullness at the start and end of each phase.
+    /// How far the bellows is open at the start and end of each phase.
     static func levels(for phases: [BreathPhase]) -> [(start: Double, end: Double)] {
         var level = 0.0
         return phases.map { phase in
@@ -53,10 +52,5 @@ struct BreathTimeline {
             }
             return (start, level)
         }
-    }
-
-    /// Time at which segment `index` starts.
-    func start(ofSegment index: Int) -> Double {
-        plan.segments.prefix(index).reduce(0) { $0 + $1.seconds }
     }
 }

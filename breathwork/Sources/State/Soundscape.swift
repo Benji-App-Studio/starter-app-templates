@@ -1,4 +1,4 @@
-/// A looping bed of sound under a session. Bundled, made by `scripts/make-audio.py`.
+/// A quiet sound that runs behind a session. Bundled, made by `scripts/make-audio.py`.
 enum Soundscape: String, CaseIterable, Identifiable {
     case tide, drift, off
 
@@ -6,17 +6,9 @@ enum Soundscape: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .tide: "Tide"
-        case .drift: "Drift"
+        case .tide: "Sea"
+        case .drift: "Soft chord"
         case .off: "Off"
-        }
-    }
-
-    var symbol: String {
-        switch self {
-        case .tide: "water.waves"
-        case .drift: "music.note"
-        case .off: "speaker.slash"
         }
     }
 

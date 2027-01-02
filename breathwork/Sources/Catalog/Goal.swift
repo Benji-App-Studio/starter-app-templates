@@ -1,4 +1,4 @@
-/// Why someone breathes with the app. Picked in onboarding and in Profile.
+/// Why someone breathes with the app. Picked in the first run and in Settings.
 enum Goal: String, CaseIterable, Identifiable, Sendable {
     case sleep, stress, mood, energy, health
 
@@ -7,10 +7,10 @@ enum Goal: String, CaseIterable, Identifiable, Sendable {
     var title: String {
         switch self {
         case .sleep: "Better sleep"
-        case .stress: "Less stress or anxiety"
-        case .mood: "A brighter mood"
+        case .stress: "Less stress"
+        case .mood: "A better mood"
         case .energy: "Energy and focus"
-        case .health: "Overall health"
+        case .health: "A calm moment each day"
         }
     }
 
@@ -18,31 +18,10 @@ enum Goal: String, CaseIterable, Identifiable, Sendable {
     var chip: String {
         switch self {
         case .sleep: "Sleep"
-        case .stress: "Ease stress"
-        case .mood: "Lift mood"
+        case .stress: "Stress"
+        case .mood: "Mood"
         case .energy: "Energy"
-        case .health: "Health"
-        }
-    }
-
-    var symbol: String {
-        switch self {
-        case .sleep: "moon.zzz"
-        case .stress: "wind"
-        case .mood: "sun.max"
-        case .energy: "bolt"
-        case .health: "heart"
-        }
-    }
-
-    /// The glass icon in the asset catalog, used on the dusk screens.
-    var icon: String {
-        switch self {
-        case .sleep: "icon-moon"
-        case .stress: "icon-wind"
-        case .mood: "icon-sun"
-        case .energy: "icon-bolt"
-        case .health: "icon-heart"
+        case .health: "Calm moment"
         }
     }
 
