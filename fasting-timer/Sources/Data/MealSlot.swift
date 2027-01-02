@@ -23,13 +23,13 @@ nonisolated enum MealSlot: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// The share of the day's energy target each slot suggests.
-    var share: Double {
-        switch self {
-        case .breakfast: 0.25
-        case .lunch: 0.35
-        case .dinner: 0.3
-        case .snacks: 0.1
+    /// The meal of this hour.
+    static func now(_ date: Date, calendar: Calendar = .current) -> MealSlot {
+        switch calendar.component(.hour, from: date) {
+        case 4..<11: .breakfast
+        case 11..<15: .lunch
+        case 17..<23: .dinner
+        default: .snacks
         }
     }
 }

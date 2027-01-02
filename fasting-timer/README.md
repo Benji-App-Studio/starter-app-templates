@@ -1,145 +1,143 @@
 # Lean Hours
 
-A native SwiftUI intermittent-fasting and weight app: a 67-step onboarding that builds a personal
-plan, a soft paywall with an invite code, a discount wheel and a one-time offer, then five tabs
-(Today, Fast, Meals, Score and a profile tab named after the user). Pip, an otter in a blue scarf,
-guides every step. Everything stays on the phone in SwiftData; there is no account. iOS 26, Swift 6,
-SwiftUI only.
+A native SwiftUI fasting timer in which every fast is a candle. You light it after your last bite. It is exactly as tall as your fast, with
+the time of day beside every few hours, and it burns down while you wait. When it is out, the kitchen opens. Pip, an otter in a blue scarf, sits at
+the table with you. Everything stays on the phone in SwiftData; there is no account. iOS 26, Swift 6, SwiftUI, light and dark.
 
-The colours, copy, mascot and all art were made for this template.
+The flow: ten short pages at one kitchen table, a soft paywall on the same table, then four pages.
+All art, copy and colours were made for this template.
 
 ## Features
 
-- **Onboarding** (`Sources/Config/OnboardingConfig.swift`, 67 steps): goals, gender, birthday,
-  height and weight wheels (cm/kg or ft-in/lb) with a live BMI band, goal weight (defaults to 90%),
-  "achievable" page, name, activity, work schedule, experience with weight loss and with fasting,
-  health notes ("Nothing to add" clears the rest), meals per day, water, eating window (first and
-  last meal), info pages with drawn visuals, section heroes, a notification warm-up with the app's
-  own pre-prompt, the goal date, and a loader that fills four lines. Back on every step and a
-  progress bar.
-- **Paywall flow** (soft; closing it opens the app):
-  1. "Sam, your plan is ready": fast plan, start time, calorie target, water and steps from the
-     answers, plus a projected weight curve to the goal date.
-  2. "Got an invite code?": enter a code (`PaywallConfig.inviteCodes`, default `LEANHOURS` and
-     `FRIEND`) or skip. A wrong code says so under the field.
-  3. "You're in!" for a valid code, then the plans: 12 months, 3 months and 1 month with a per-week
-     price and a "% off" computed against the monthly plan. A code puts the one-time offer first.
-  4. Closing the plans opens the discount wheel. It always lands on the offer, and its prize slice
-     shows the offer's real saving.
-  5. The one-time offer with a two-hour countdown. While it runs, a "YOUR REWARD" card on Today
-     opens it again.
-- **Today**: stars, streak and hours fasted; "Hi, {name}"; the next-fast card (ring, start time,
-  Start fasting) or the running fast; tiles for water, steps, weight and meals; the reward card;
-  "This is your plan for today" (fast, water, meals, ticking themselves off) and daily habits.
-- **Fast**: the stage ring with the time left, the plan pill, Start or End fast (ending early asks),
-  Started and Goal (tap Started to edit), the week as bars and the history. Ending opens a summary
-  with a mood pick. **Fast plan** groups the plans Beginner, Regular and Expert and sets the usual
-  start time.
-- **Meals**: calories left against the daily target, carbs, protein and fat, a card per meal slot
-  with its suggested share, add a meal (manual entry, favourites, re-log a recent meal), meal
-  details (favourite, delete), and recipes with ingredients, steps and "Log this meal".
-- **Score**: a 0–100 gauge for today from fasting, water, steps, meals logged and a weekly weigh-in,
-  with each part's points. Statistics opens from the profile tab.
-- **Profile tab**: Pip avatar, name and plan; level and stars; weight card (lost, to goal, goal,
-  Week / Month / All chart with the goal line, Log weight with wheels); weigh-ins with delete;
-  links to Fast plan, Statistics and Settings.
-- **Settings**: account details (name, gender, birthday, units, height, goal, activity), reminders
-  (fast-end alert, daily start reminder, both behind the pre-prompt), theme, subscription (status,
-  upgrade, restore, redeem an invite code, manage), terms, privacy, rate, contact, version, delete
-  all data; in debug builds "Load sample data" and "Reset app".
-- Light and dark, Dynamic Type (rows and cards stack at accessibility sizes), VoiceOver labels and
-  Reduce Motion fallbacks.
+- **Table**: the candle, how long it burns already, and when it is out. Hold the button and a match lights it; the room goes dark and the flame is the only light.
+  "Blow it out" and Pip blows, the smoke writes the time you reached, and the day comes back. "I ate my last bite earlier" sets a start
+  in the past. Slide a finger over the candle to read its hours; the flame bends away from it.
+- **Cut it**: the scissors cut the candle to another length, from 12 to 23 hours, also while it burns.
+- **Shelf**: each week is a board with a candle for each day, as tall as the hours you fasted and lit when it burned to the end. Days in a row, the
+  longest and the average. Add, change or delete any fast, with undo, and say how it was.
+- **Kitchen**: how long the kitchen is open, the meals of each day with energy and macros when you want them, and four recipes you can log with one tap. A
+  meal while the candle burns asks if it ended your fast.
+- **Water**: a glass beside the button. A tap drinks one; hold it to take one back or change the day.
+- **Me**: length, usual times, reminders, weight with a chart, body, name, units, look, code, restore, contact, terms, privacy, version, delete all data,
+  and in debug builds sample data and the first start again.
+- **Reminders**: one when it is time to light the candle, never on an evening when it burns already, and one when it is out. Both have a button, so you
+  can light it or end the fast without opening the app.
+- **Look**: "With the candle" makes the whole app dark while a candle burns. Or always light, or always dark.
+- Dynamic Type up to the largest size, VoiceOver, Reduce Motion.
 
-### Free and PRO
+### Care comes first
 
-Free keeps the timer, the Beginner and Regular plans, meal logging, the first two recipes, the score
-and the Week weight chart. PRO unlocks the Expert plans, every recipe (`RecipesConfig`, `isFree`)
-and the Month and All weight ranges. Any locked tap plays a warning haptic and calls
-`AppModel.presentPaywall()`; `RootView` shows the plans as a sheet.
+One page asks if something is true that makes long fasts unsafe: pregnancy or nursing, an age under 18, diabetes, an eating disorder, or medicine with food.
+With one of these the candle is 12 hours at most, there is no weight goal, no aim for energy, and no plans page after the first start; "Ask your doctor first" stays on
+the table. A weight goal under the healthy range is not accepted from anybody. Keep these rules (`CareConfig.swift`, `Profile.needsCare`).
+
+### Free and Pro
+
+The paywall is soft: the X opens the app. Free is the timer with candles up to 18 hours, the shelf, water, meals, two recipes and the weight of the last
+week. Pro adds candles of 20 to 23 hours, every recipe, and the weight of a month and of all time. Each lock opens the plans with its own title
+(`PaywallReason`), and closing them goes back to the same page.
+
+The template has three practice plans (`Sources/Config/PaywallConfig.swift`): $79.99 a year, $29.99 for three months, $12.99 a month. A code under Me
+(`LEANHOURS` or `FRIEND`) changes the year to $39.99. Set the real prices in App Store Connect.
+
+## Screens
+
+First start → plans → app, in `RootView` by `AppModel.stage`. Pages: Table · Shelf · Kitchen · Me. The table is always there; the other three slide in
+front of it. Everything else is a sheet (`AppSheet`), except the plans and the cutting, which happen on the table.
+
+The first start (`FirstStep.swift`), ten pages. A candle is made while you answer: it is dipped in the wax once for each answer.
+
+1. Welcome. 2. Your last bite, most evenings. 3. Your first bite. 4. Have you fasted before? These three choose the length of the candle.
+5. Is one of these true for you? See "Care comes first". 6. What else do you want to write down: meals, weight, or nothing?
+7. Your body, only with a yes on page 6. 8. Your name. 9. Your candle, which you can cut. 10. Two reminders, before iOS asks.
 
 ## Design
 
-- **Palette** (`Sources/Theme/Theme.swift`): background `#F5F6FA` (dark `#0E1220`), white surfaces
-  (dark `#181D2E`), ink `#141A2E`, blue accent `#2F5FD0` (`#5B86F2` in dark, set in
-  `Config/App.xcconfig`), apricot `#F59A52` for rewards, offers and the wheel, green for goals,
-  a water blue for water.
-- **Type**: Sora SemiBold for titles and numbers, SF Rounded for headlines and SF for body text, all
-  scaled with Dynamic Type.
-- **Surfaces**: rounded white cards on a soft grey page, capsule buttons, a floating tab bar.
-- **Art**: Pip the otter in seventeen poses (ten general, seven statement scenes), four food
-  plates and 93 small answer pictograms, all art made for this template. Assets: `pip-*`, `plate-*`,
-  `icon-*` and the app icon in `Sources/Resources/Assets.xcassets`. Each answer names its picture in
-  `OnboardingConfig` (`icon:`, `bars:` or `tally:`).
-- **Motion** (`Sources/Theme/Motion.swift`): one smooth family with no overshoot. Screens slide on
-  the step transition, values count up, the gauge and rings fill once, and the wheel spins for 3.2 s.
-  Reduce Motion turns every movement into a fade or a jump. Haptics: selection on choices, success on
-  saves and goals, warning on locked taps, error on a wrong code.
+- **One kitchen table** (`Sources/Candle`) from the first page to the last. Candle, flame, smoke, cloth and plate are drawn in code; Pip is a
+  see-through clip for each pose.
+- **The height is real time.** One hour of wax for each hour of the fast, and the hours beside it are the clock times.
+- **Light**: the room is painted by day. In the evening the light of the flame is laid over it.
+- **Colour**: cool morning blue and warm plum, honey for wax and light, and the accent of `App.xcconfig` for buttons and links.
+- **Type**: Sora for titles and numbers, its light cut for the time; the iPhone's font for the rest. Both scale with Dynamic Type.
+- **Motion**: nothing bounces or breathes. With Reduce Motion the flame and Pip stand still and things change with a short fade.
 
 ## Set up in five minutes
 
-1. **Open it.** Double-click `LeanHours.xcodeproj` (Xcode 26 or later), pick an iPhone simulator,
-   press Run. No RevenueCat key is needed: purchases use a built-in mock. Settings › Development has
-   "Load sample data" and "Reset app".
-2. **Make it yours.** Fill in `Config/App.xcconfig` (name, bundle id, team, support email, Terms and
+1. **Open it.** Double-click `LeanHours.xcodeproj` (Xcode 26 or later), pick an iPhone simulator, press Run. Xcode fetches RevenueCat
+   the first time. No key is needed: the paywall uses a built-in practice purchase. At the end of Me (debug builds) there is "Load
+   sample data" and "First start again".
+2. **Make it yours.** Fill in `Config/App.xcconfig`, the only setup file (name, bundle id, version, team, support email, Terms and
    Privacy links, accent colours), or run:
    ```bash
-   scripts/rebrand.sh --name "Fast Friend" --bundle com.you.fastfriend --accent "#2F6FE0" --accent-dark "#6B93F5" --email you@fastfriend.app
+   scripts/rebrand.sh --name "Night Kitchen" --bundle com.you.nightkitchen --accent "#1F7A5C" --accent-dark "#5FC9A4" --email you@nightkitchen.app
    ```
-   Replace `Sources/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` (1024 x 1024, no alpha).
-3. **Connect RevenueCat.** Create the subscriptions in App Store Connect, a `pro` entitlement and a
-   default offering with `$rc_annual`, `$rc_three_month`, `$rc_monthly` and `offer_annual` (the
-   one-time offer). Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` and paste
-   your public iOS key.
-4. **Change the words.** Onboarding, paywall copy, invite codes, recipes, habits and the
-   notification pre-prompt live in `Sources/Config/`. The fasting plans are `FastingProtocol.all`.
-5. **Hand the rest to your AI tool.** "Read README.md and AGENTS.md. Rewrite the copy in
-   Sources/Config for <who the app is for>, keeping the step ids, answer keys and plan ids. Finish
-   with scripts/check.sh passing with zero warnings."
+   Replace the picture in `Sources/Resources/Assets.xcassets/AppIcon.appiconset` (1024×1024, no transparency).
+3. **Connect your accounts.** Follow [SETUP.md](SETUP.md): it uses Superwall for the paywall.
+   Only if you prefer RevenueCat: create the four subscriptions in App Store Connect, a `pro` entitlement and a default offering with
+   `$rc_annual`, `$rc_three_month`, `$rc_monthly` and `offer_annual`. Copy `Config/Secrets.example.xcconfig` to
+   `Config/Secrets.xcconfig` and paste your public iOS key. `PaywallConfig.style = .revenueCat` shows the dashboard paywall.
+4. **Change the words.** Plans, codes, recipes, reminders and the words of care are in `Sources/Config/`, the questions in
+   `OnboardingView.swift`, the lengths in `FastingProtocol.swift`.
+5. **Hand the rest to your AI tool.** Use the prompt below.
+
+### Prompt for your AI coding tool
+
+> Rebrand this fasting timer as `<App Name>`. Read README.md, AGENTS.md and, if present, ../DESIGN-SWIFT.md first.
+> 1. Fill in `Config/App.xcconfig` or run `scripts/rebrand.sh`.
+> 2. Rewrite the copy in `Sources/Config` and `Sources/Features/FirstStart` for <who the app is for>. Keep the answer ids, the ids of the lengths ("16:8"), the plan ids and the package ids.
+> 3. Keep the question about health and everything that follows from it. Make no claim about health, weight or the body.
+> 4. Keep one table and one candle. A new page lies on the table or slides in front of it.
+> 5. A new recipe needs its own `plate-*` picture, so that the picture is the meal.
+> 6. Finish with `scripts/check.sh` passing with zero warnings. No TODOs, placeholder text or unused code.
+
+## Connect your own accounts
+
+[SETUP.md](SETUP.md) takes you and your AI coding tool from the practice paywall to your own app, step by step: App Store Connect products,
+the same paywall made real in Superwall, your own Supabase database, and Mixpanel events for the first start and the main actions.
+
+- [`setup/superwall-prompt.md`](setup/superwall-prompt.md) builds this app's paywall in the Superwall editor
+- [`setup/supabase.sql`](setup/supabase.sql) makes this app's tables
+- [`setup/paywall/`](setup/paywall) has pictures of the paywall to compare with
 
 ## Ship it
 
-1. Join the Apple Developer Program and set your team in Signing & Capabilities.
+1. Join the Apple Developer Program, then set `APP_TEAM_ID` and `APP_BUNDLE_ID` in `Config/App.xcconfig`.
 2. Create the app and the subscriptions in App Store Connect with the same bundle id.
 3. Product › Archive, then Distribute App.
-4. Fill in the listing (Terms URL from `Config/App.xcconfig`), test the paywall with a Sandbox
-   tester and submit. Keep the listing free of health claims, as the app is.
+4. Fill in the listing (screenshots: load the sample data in a debug build; the Terms link, same as `TERMS_URL`), test the paywall with
+   a Sandbox tester and submit. The app asks only for notifications. Keep the listing free of health claims, as the app is.
 
 ## Folder map
 
 ```
 project.yml, LeanHours.xcodeproj   XcodeGen spec and the generated project
-Config/                            App.xcconfig (the one setup file), Secrets.example.xcconfig
+SETUP.md, setup/           the guide for your accounts, the tables, the Superwall prompt, pictures of the paywall
+Config/                    App.xcconfig (the one setup file), Secrets.example.xcconfig
 Sources/
-  LeanHoursApp.swift               entry: model container, AppModel, preferences, purchases
-  RootView.swift                   onboarding → paywall flow → app, paywall sheet for PRO taps
-  MainView.swift                   the five tabs
-  Config/                          AppConfig, OnboardingConfig and its step types, PaywallConfig,
-                                   PlanConfig, RecipesConfig, HabitsConfig, NotificationsConfig
-  State/                           AppModel, Profile (computed from the answers), BodyMath (BMI,
-                                   calorie target, goal date), Units, AppTab, Appearance
-  Purchases/                       the only code that talks to RevenueCat; mock without a key
-  Theme/                           Theme, Motion, Mascot, PrimaryButton, CheckMark, card and press styles
-  Data/                            Fast, DayLog, MealEntry, WeightEntry (SwiftData), SampleData
+  App/                     entry, RootView (the one table and what lies on it), Navigator, tab bar, sheets, the reasons for the plans
+  Candle/                  the candle and its state, the table, the light, the cloth, the room, Pip
+  Config/                  care, plans and codes, recipes, reminders
+  Data/                    Fast, MealEntry, WeightEntry, DayLog (SwiftData), sample data (debug)
+  State/                   AppModel, Profile (the answers), DayClock (what time it is), units, look
+  Purchases/               PurchaseService, mock, RevenueCat, PurchaseStore
+  Theme/                   Theme, Motion, buttons, notices
+  Parts/                   cards, rows, the dial, the frame of a page and of a sheet, the panel on the table
   Features/
-    Onboarding/  Paywall/  Today/  Fast/  Fasting/  Editor/  Meals/  Score/  Profile/
-    Settings/  Notifications/  Shared/
-  Resources/                       Assets (Pip, plates, icon), Fonts (Sora), Info.plist
-scripts/check.sh                   type-check every Swift file for iOS
-scripts/rebrand.sh                 fills in Config/App.xcconfig
+    Table/  Shelf/  Kitchen/  Me/     the four pages
+    FirstStart/  Plans/  Water/
+    Fasting/               the log, the book (days in a row, average), lengths, times, reminders
+  Resources/               Assets, Motion (Pip's clips), Fonts (Sora), Info.plist
+scripts/check.sh           type-check every Swift file for iOS
+scripts/rebrand.sh         fills in Config/App.xcconfig
 ```
 
-Data: `Fast` (plan, goal hours, start, end; no end means running), `DayLog` (one per day: water,
-steps, habits), `MealEntry` (slot, name, calories, macros, favourite) and `WeightEntry`. Onboarding
-answers are stored by step id in `AppModel.answers`; `Profile` reads them. Keys read outside
-onboarding: `name`, `gender`, `birthday`, `heightCm`, `weightKg`, `targetKg`, `units`, `activity`,
-`level`, `experience`, `water`, `meals`, `eatStart` and `eatEnd` (the end of the eating window is
-when fasts start).
+Data: a `Fast` without an end still burns. It keeps its own length, so a later change of the plan never changes the past. Answers are stored by id in
+`AppModel.answers` and read through `Profile`. `DayLog` holds the water of a day; its `steps` and `habits` come from an older version and are no longer shown.
 
-## Checks
+## Checks and notes
 
 ```bash
-scripts/check.sh                 # type-check of every file for iOS 26; passes with zero warnings
-xcodegen generate                # after adding or removing files
+scripts/check.sh
 ```
 
-Not included: workouts, courses, AI meal scanning, HealthKit step sync, sign-in and user tracking.
+It passes with zero warnings and skips the RevenueCat files, which Xcode compiles once the package resolves.

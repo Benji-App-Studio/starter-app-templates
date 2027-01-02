@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The theme picked in Settings. Lean Hours follows the system until someone picks otherwise.
+/// The look picked in Me. `system` is the look of the phone, and candlelight while a candle burns.
 enum Appearance: String, CaseIterable, Identifiable {
     case system, light, dark
 
@@ -8,9 +8,9 @@ enum Appearance: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .system: "System"
-        case .light: "Light"
-        case .dark: "Dark"
+        case .system: "With the candle"
+        case .light: "Always light"
+        case .dark: "Always dark"
         }
     }
 

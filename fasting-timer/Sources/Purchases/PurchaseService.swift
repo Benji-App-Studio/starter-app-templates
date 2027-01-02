@@ -1,28 +1,22 @@
 import Foundation
 
-/// What a store backend provides. `MockPurchaseService` and `RevenueCatPurchaseService` implement it;
-/// screens only talk to `PurchaseStore`.
+/// What a store backend provides. `MockPurchaseService` and `RevenueCatPurchaseService` implement it; screens only talk
+/// to `PurchaseStore`.
 protocol PurchaseService: AnyObject {
-    /// Called once at launch. `onChange` receives entitlement changes the store pushes later.
+    /// Called once at launch. `onChange` receives changes that the store pushes later.
     func configure(onChange: @escaping (Bool) -> Void)
     func isEntitled() async throws -> Bool
     func plans() async throws -> [Plan]
-    /// True when the purchase went through, false when the person cancelled.
-    func purchase(_ planID: PlanID) async throws -> Bool
-    /// The entitlement after restoring.
+    func purchase(_ planID: PlanID) async throws -> PurchaseResult
+    /// Whether Pro is active after restoring.
     func restore() async throws -> Bool
+    /// True when the page designed in the RevenueCat dashboard can be shown.
+    var supportsDashboardPaywall: Bool { get }
 }
 
-enum PurchaseServiceFactory {
-    /// RevenueCat when a key is set in `Config/Secrets.xcconfig` and the package is linked, the mock otherwise.
-    static func make() -> any PurchaseService {
-        let key = (Bundle.main.object(forInfoDictionaryKey: "RevenueCatAPIKey") as? String ?? "")
-            .trimmingCharacters(in: .whitespaces)
-        #if canImport(RevenueCat)
-        if !key.isEmpty {
-            return RevenueCatPurchaseService(apiKey: key)
-        }
-        #endif
-        return MockPurchaseService()
-    }
+enum PurchaseResult {
+    case active
+    case cancelled
+    /// Somebody else has to approve it first, or the bank has to confirm it.
+    case pending
 }

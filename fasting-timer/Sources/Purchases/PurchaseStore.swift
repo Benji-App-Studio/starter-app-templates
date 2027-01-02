@@ -1,7 +1,7 @@
 import Observation
 import SwiftUI
 
-/// The paywall and Settings talk to this; it talks to the `PurchaseService` and keeps
+/// The plans page and Me talk to this; it talks to the `PurchaseService` and keeps
 /// `AppModel.entitled` current so the root view can route.
 @Observable
 final class PurchaseStore {
@@ -14,6 +14,10 @@ final class PurchaseStore {
 
     private let service: any PurchaseService
     private weak var model: AppModel?
+
+    var showsDashboardPaywall: Bool {
+        service.supportsDashboardPaywall && PaywallConfig.style == .revenueCat
+    }
 
     func plan(_ id: PlanID) -> Plan? {
         plans.first { $0.id == id }
@@ -46,17 +50,19 @@ final class PurchaseStore {
         }
     }
 
-    /// Returns an error message to show, or nil when it worked or the person cancelled.
-    func purchase(_ planID: PlanID) async -> String? {
+    /// What to say after it, or nil when it worked or was cancelled.
+    func purchase(_ planID: PlanID) async -> Notice? {
         isWorking = true
         defer { isWorking = false }
         do {
-            if try await service.purchase(planID) {
-                model?.entitled = true
+            switch try await service.purchase(planID) {
+            case .active: model?.entitled = true
+            case .cancelled: break
+            case .pending: return Notice(title: "Waiting for approval", message: "Pro opens by itself as soon as the purchase is approved. You were not charged yet.")
             }
             return nil
         } catch {
-            return "The purchase did not go through. \(error.localizedDescription)"
+            return Notice(title: "Not finished", message: "The purchase did not finish. Check that you are online and signed in to the App Store, then try again. If you were charged, tap Restore.")
         }
     }
 
@@ -68,14 +74,14 @@ final class PurchaseStore {
             let active = try await service.restore()
             model?.entitled = active
             return active
-                ? Notice(title: "Purchases restored", message: "Your subscription is active.")
-                : Notice(title: "Nothing to restore", message: "No active subscription was found for this Apple ID.")
+                ? Notice(title: "Pro is active", message: "Your subscription is back.")
+                : Notice(title: "Nothing to restore", message: "There is no active subscription for this Apple Account.")
         } catch {
-            return Notice(title: "Restore failed", message: "Check your connection and try again.")
+            return Notice(title: "Not restored", message: "Check your connection and try again.")
         }
     }
 
-    func resetMock() {
+    func resetPractice() {
         (service as? MockPurchaseService)?.reset()
     }
 }

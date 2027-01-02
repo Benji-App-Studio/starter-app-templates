@@ -1,6 +1,6 @@
 import Foundation
 
-/// A recipe on the Meals tab. Locked unless `isFree` or the person has PRO.
+/// A recipe in the kitchen. Locked unless `isFree` or Pro is active.
 struct Recipe: Identifiable, Hashable {
     let id: String
     let title: String

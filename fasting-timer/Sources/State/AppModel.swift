@@ -1,8 +1,7 @@
 import Observation
 import SwiftUI
 
-/// The small persisted state the root view routes on, the onboarding answers and the app's
-/// navigation (tab, paywall sheet). Feature data lives in SwiftData.
+/// The small persisted state the root view routes on, and the answers. Fasts, meals and weights live in SwiftData.
 @Observable
 final class AppModel {
     enum Stage: Hashable {
@@ -10,22 +9,17 @@ final class AppModel {
     }
 
     var onboardingDone: Bool { didSet { defaults.set(onboardingDone, forKey: Keys.onboardingDone) } }
-    /// Keyed by the onboarding step id. Multi-choice answers are comma separated.
+    /// Keyed by `Profile.Key`. Answers with more than one choice are comma separated.
     var answers: [String: String] { didSet { defaults.set(answers, forKey: Keys.answers) } }
     /// Last known entitlement. Refreshed by `PurchaseStore`.
     var entitled: Bool { didSet { defaults.set(entitled, forKey: Keys.entitled) } }
     /// The paywall is soft: once closed it does not come back on launch.
     var paywallDismissed: Bool { didSet { defaults.set(paywallDismissed, forKey: Keys.paywallDismissed) } }
-    /// When the one-time offer shown after the paywall runs out; the reward card on Today counts down to it.
-    var offerDeadline: Date? { didSet { defaults.set(offerDeadline, forKey: Keys.offerDeadline) } }
-    /// An invite code accepted on the "Got an invite code?" step.
+    /// A code that was accepted under "I have a code". It opens the price in `PaywallConfig.offer`.
     var redeemedCode: String? { didSet { defaults.set(redeemedCode, forKey: Keys.redeemedCode) } }
+    /// The big time on the table is what is left, not what has passed.
+    var showsLeft: Bool { didSet { defaults.set(showsLeft, forKey: Keys.showsLeft) } }
     var appearance: Appearance { didSet { defaults.set(appearance.rawValue, forKey: Keys.appearance) } }
-
-    /// Navigation inside the app. Not persisted.
-    var tab: AppTab = .today
-    /// A paywall opened from inside the app (a locked plan, the reward card).
-    var presentedPaywall: PaywallEntry?
 
     var stage: Stage {
         if !onboardingDone { return .onboarding }
@@ -42,43 +36,28 @@ final class AppModel {
         answers = defaults.dictionary(forKey: Keys.answers) as? [String: String] ?? [:]
         entitled = defaults.bool(forKey: Keys.entitled)
         paywallDismissed = defaults.bool(forKey: Keys.paywallDismissed)
-        offerDeadline = defaults.object(forKey: Keys.offerDeadline) as? Date
         redeemedCode = defaults.string(forKey: Keys.redeemedCode)
+        showsLeft = defaults.bool(forKey: Keys.showsLeft)
         appearance = Appearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
     }
 
-    func answer(_ id: String) -> String? {
-        answers[id]
+    func setAnswer(_ value: String?, for key: String) {
+        answers[key] = value
     }
 
-    /// The selected ids of a multi-choice answer.
-    func choices(_ id: String) -> Set<String> {
-        Set((answers[id] ?? "").split(separator: ",").map(String.init))
-    }
-
-    func setAnswer(_ value: String?, for id: String) {
-        answers[id] = value
-    }
-
-    /// Locked features open the plans; the reward card opens the offer while it runs.
-    func presentPaywall(_ entry: PaywallEntry = .plans) {
-        guard !entitled else { return }
-        presentedPaywall = entry
-    }
-
-    var offerIsLive: Bool {
-        guard !entitled, let offerDeadline else { return false }
-        return offerDeadline > .now
-    }
-
-    /// Back to first launch. Used by the development row in Settings.
-    func reset() {
+    /// Everything the person told the app, and the look. What was bought belongs to the App Store account and stays.
+    func forget() {
         answers = [:]
-        entitled = false
-        paywallDismissed = false
-        offerDeadline = nil
         redeemedCode = nil
-        tab = .today
+        appearance = .system
+        showsLeft = false
+        defaults.removeObject(forKey: Keys.oldOffer)
+    }
+
+    /// Back to first launch.
+    func reset() {
+        forget()
+        paywallDismissed = false
         onboardingDone = false
     }
 
@@ -87,7 +66,9 @@ final class AppModel {
         static let answers = "app.answers"
         static let entitled = "app.entitled"
         static let paywallDismissed = "app.paywallDismissed"
-        static let offerDeadline = "app.offerDeadline"
+        /// A clock that an older version ran for its offer.
+        static let oldOffer = "app.offerDeadline"
+        static let showsLeft = "table.showsLeft"
         static let redeemedCode = "app.redeemedCode"
         static let appearance = "app.appearance"
     }

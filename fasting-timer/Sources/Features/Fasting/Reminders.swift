@@ -1,64 +1,80 @@
 import Foundation
 import UserNotifications
 
-/// The two notifications: an alert the moment the running fast reaches its goal, and a daily nudge
-/// at the usual start time. Both are off until switched on. iOS is asked for permission only from
-/// the app's own pre-prompt (`NotificationPrompt`), never cold and never at first launch.
+/// The only code that talks to UserNotifications. One reminder when the candle is out, and one at the usual start for
+/// each of the next days, but never for an evening on which the candle burns already. The plan is made again with every
+/// change. The question of iOS comes only after a tap in the app.
 enum Reminders {
-    private static let goalID = "fast-goal"
-    private static let startID = "fast-start-reminder"
     private static var center: UNUserNotificationCenter { .current() }
+    private static let goalID = "fast-goal"
+    private static let startPrefix = "fast-start."
+    /// The repeating reminder of an older version. It also rang while a fast was running.
+    private static let oldStartID = "fast-start-reminder"
+    private static let daysAhead = 14
+    static let startCategory = "fast.start"
+    static let goalCategory = "fast.goal"
+    static let lightAction = "fast.light"
+    static let endAction = "fast.end"
 
-    /// Reads the current state without asking.
-    static func currentPermission() async -> NotificationPermission {
+    static func access() async -> NotificationAccess {
         switch await center.notificationSettings().authorizationStatus {
-        case .authorized, .provisional, .ephemeral: .granted
-        case .denied: .needsSettings
+        case .authorized, .provisional, .ephemeral: .allowed
+        case .denied: .denied
         default: .notAsked
         }
     }
 
-    /// Shows the system prompt if iOS can still ask; otherwise reports where things stand.
-    /// Only the pre-prompt's "Allow notifications" button calls this.
-    static func requestPermission() async -> NotificationPermission {
-        let current = await currentPermission()
-        guard current == .notAsked else { return current }
-        let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
-        return granted ? .granted : .denied
+    static func requestPermission() async -> Bool {
+        (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
-    /// One alert at the moment the running fast reaches its goal. Replaces any earlier one.
-    static func scheduleGoal(at date: Date, goalHours: Int) async {
-        cancelGoal()
-        let interval = date.timeIntervalSinceNow
-        guard interval > 1 else { return }
+    static func registerActions() {
+        let light = UNNotificationAction(identifier: lightAction, title: ReminderConfig.lightAction)
+        let end = UNNotificationAction(identifier: endAction, title: ReminderConfig.endAction)
+        center.setNotificationCategories([
+            UNNotificationCategory(identifier: startCategory, actions: [light], intentIdentifiers: []),
+            UNNotificationCategory(identifier: goalCategory, actions: [end], intentIdentifiers: []),
+        ])
+    }
+
+    /// `goal` is when the burning candle is out, `goalHours` its length.
+    static func sync(_ state: ReminderState, goal: Date?, goalHours: Int, now: Date = .now) async {
+        let old = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(startPrefix) }
+        center.removePendingNotificationRequests(withIdentifiers: old + [goalID, oldStartID])
+        guard await access() == .allowed, !Task.isCancelled else { return }
+        if state.atGoal, let goal, goal > now {
+            await add(goalID, at: goal, title: ReminderConfig.goalTitle, body: ReminderConfig.goalBody(hours: goalHours), category: goalCategory)
+        }
+        guard state.atStart else { return }
+        for (index, date) in startDates(state, goal: goal, now: now).enumerated() {
+            guard !Task.isCancelled else { return }
+            let end = FastFormat.time(date.addingTimeInterval(Double(state.hours) * 3600))
+            await add("\(startPrefix)\(index)", at: date, title: ReminderConfig.startTitle, body: ReminderConfig.startBody(hours: state.hours, end: end), category: startCategory)
+        }
+    }
+
+    /// The next evenings that need a reminder. While a candle burns, the ones before it is out are left away.
+    static func startDates(_ state: ReminderState, goal: Date?, now: Date, calendar: Calendar = .current) -> [Date] {
+        (0..<daysAhead).compactMap { offset in
+            guard let day = calendar.date(byAdding: .day, value: offset, to: now),
+                  let date = calendar.date(bySettingHour: state.startHour, minute: state.startMinute, second: 0, of: day),
+                  date > max(now, goal ?? now) else { return nil }
+            return date
+        }
+    }
+
+    static func cancelAll() {
+        center.removeAllPendingNotificationRequests()
+        center.removeAllDeliveredNotifications()
+    }
+
+    private static func add(_ id: String, at date: Date, title: String, body: String, category: String) async {
         let content = UNMutableNotificationContent()
-        content.title = "\(goalHours) hours done"
-        content.body = "Your fast reached its goal. Open \(AppConfig.name) to end it and keep the streak."
+        content.title = title
+        content.body = body
         content.sound = .default
-        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
-        try? await center.add(UNNotificationRequest(identifier: goalID, content: content, trigger: trigger))
-    }
-
-    static func cancelGoal() {
-        center.removePendingNotificationRequests(withIdentifiers: [goalID])
-    }
-
-    /// A daily nudge at the usual start time. Replaces any earlier one.
-    static func scheduleStart(hour: Int, minute: Int) async {
-        cancelStart()
-        let content = UNMutableNotificationContent()
-        content.title = "Time to start your fast"
-        content.body = "Last meal done? Start the timer and the ring takes it from here."
-        content.sound = .default
-        var components = DateComponents()
-        components.hour = hour
-        components.minute = minute
-        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
-        try? await center.add(UNNotificationRequest(identifier: startID, content: content, trigger: trigger))
-    }
-
-    static func cancelStart() {
-        center.removePendingNotificationRequests(withIdentifiers: [startID])
+        content.categoryIdentifier = category
+        let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: date)
+        try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)))
     }
 }

@@ -1,33 +1,24 @@
 import SwiftUI
 
-/// One motion family: `.smooth` with no overshoot, 150–350 ms. Every animation in the app reads a
-/// token here. With Reduce Motion on, movement turns into a crossfade and loops stop.
+/// The tempo of words and cards. Candle, light and table move by their own `Glide`s and are never animated by these.
 enum Motion {
-    /// Root changes (onboarding, paywall, app) and onboarding steps.
-    static let screen = Animation.smooth(duration: 0.35)
-    /// A selection, a toggle, a tab or chip changing state.
-    static let quick = Animation.smooth(duration: 0.2)
-    /// Press feedback on buttons and cards.
-    static let press = Animation.smooth(duration: 0.15)
-    /// A value moving: the ring, a bar, a gauge, a progress line.
-    static let value = Animation.smooth(duration: 0.35)
-    /// The clock digits once a second.
-    static let tick = Animation.smooth(duration: 0.25)
-    /// The offer wheel spin: a long ease-out, the one exception to the 350 ms rule, because it is
-    /// the content itself. Reduce Motion skips straight to the result.
-    static let wheelSpin = Animation.timingCurve(0.15, 0.85, 0.25, 1, duration: 3.2)
-    /// Each line of the "Tailoring your program" loader filling.
-    static let loaderLine: Double = 1.6
-    /// How far new content rises while it fades in.
-    static let rise: CGFloat = 12
-
-    static func stepTransition(reduceMotion: Bool) -> AnyTransition {
-        reduceMotion
-            ? .opacity
-            : .asymmetric(insertion: .opacity.combined(with: .offset(y: rise)), removal: .opacity)
+    static let press = Animation.smooth(duration: 0.16)
+    static let quick = Animation.smooth(duration: 0.28)
+    /// Words that leave are gone before new ones come.
+    static let leave = Animation.easeIn(duration: 0.2)
+    /// Words on the table: the old ones go up and are gone before the new ones come from below.
+    static func words(_ reduceMotion: Bool) -> AnyTransition {
+        reduceMotion ? .opacity : .asymmetric(
+            insertion: .offset(y: 26).combined(with: .opacity).animation(arrive.delay(0.2)),
+            removal: .offset(y: -46).combined(with: .opacity).animation(leave))
     }
 
-    static func animation(_ animation: Animation, reduceMotion: Bool) -> Animation? {
-        reduceMotion ? nil : animation
+    /// Buttons at the foot: down and away, and up again.
+    static func foot(_ reduceMotion: Bool, height: CGFloat) -> AnyTransition {
+        reduceMotion ? .opacity : .asymmetric(insertion: .offset(y: height).animation(slide.delay(0.16)), removal: .offset(y: height).animation(.easeIn(duration: 0.24)))
     }
+
+    static let arrive = Animation.smooth(duration: 0.55)
+    static let slide = Animation.spring(duration: 0.5, bounce: 0.08)
+    static let amount = Animation.smooth(duration: 0.8)
 }

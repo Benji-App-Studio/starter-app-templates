@@ -1,7 +1,7 @@
 import Foundation
 
-/// Calendar arithmetic for streaks, the week chart and the "usual start" time.
-enum FastCalendar {
+/// Calendar arithmetic for days in a row, the shelf and the usual start.
+nonisolated enum FastCalendar {
     /// The local calendar day as a plain integer, so consecutive days differ by one even across
     /// daylight-saving changes. The day's year, month and day are read in the user's calendar and
     /// counted on a fixed UTC calendar, so the number changes at local midnight, never in between.
@@ -10,6 +10,13 @@ enum FastCalendar {
         let noon = DateComponents(year: parts.year, month: parts.month, day: parts.day, hour: 12)
         guard let fixed = utcCalendar.date(from: noon) else { return 0 }
         return Int((fixed.timeIntervalSinceReferenceDate / 86_400).rounded(.down))
+    }
+
+    /// Noon of a day number, in the time zone of the phone.
+    static func date(ofDay number: Int, calendar: Calendar = .current) -> Date {
+        let fixed = Date(timeIntervalSinceReferenceDate: (Double(number) + 0.5) * 86_400)
+        let parts = utcCalendar.dateComponents([.year, .month, .day], from: fixed)
+        return calendar.date(from: DateComponents(year: parts.year, month: parts.month, day: parts.day, hour: 12)) ?? fixed
     }
 
     private static let utcCalendar: Calendar = {

@@ -1,7 +1,7 @@
 import Foundation
 
-/// Sample recipes, one per plate image. The first two are free; the rest open with PRO. Add a
-/// recipe with its own `plate-*` image so the art always matches the title.
+/// The recipes, one for each plate. The first two are free, the others are part of Pro. Add a recipe with its own `plate-*`
+/// picture, so that the picture is always the meal.
 enum RecipesConfig {
     static let recipes: [Recipe] = [
         Recipe(id: "grain-bowl", title: "Salmon grain bowl", image: "plate-bowl", minutes: 25, kilocalories: 520,
@@ -12,7 +12,7 @@ enum RecipesConfig {
         Recipe(id: "green-salad", title: "Crunchy green salad", image: "plate-salad", minutes: 10, kilocalories: 310,
                carbs: 18, protein: 12, fat: 21, slot: .lunch,
                ingredients: ["2 handfuls mixed leaves", "½ cucumber", "40 g feta", "1 tbsp olive oil", "Lemon juice", "A few walnuts"],
-               steps: ["Slice the cucumber.", "Toss leaves, cucumber and walnuts.", "Crumble over the feta.", "Dress with oil and lemon."],
+               steps: ["Slice the cucumber.", "Toss leaves, cucumber and walnuts.", "Crumble the feta over it.", "Dress with oil and lemon."],
                isFree: true),
         Recipe(id: "roast-chicken", title: "Lemon herb chicken", image: "plate-chicken", minutes: 40, kilocalories: 610,
                carbs: 35, protein: 52, fat: 26, slot: .dinner,

@@ -10,7 +10,7 @@ final class Fast {
     var goalHours: Int
     var startedAt: Date
     var endedAt: Date?
-    /// "How do you feel?" from the summary after a fast: 1 (bad) to 5 (great), nil when skipped.
+    /// How it felt: 1 (hard) to 5 (easy), nil when nothing was said.
     var mood: Int?
 
     init(protocolID: String, goalHours: Int, startedAt: Date, endedAt: Date? = nil) {
@@ -34,10 +34,5 @@ final class Fast {
 
     func isGoalReached(at now: Date) -> Bool {
         duration(at: now) >= goalInterval
-    }
-
-    /// 0...1 of the goal (stays at 1 past it).
-    func progress(at now: Date) -> Double {
-        min(duration(at: now) / goalInterval, 1)
     }
 }

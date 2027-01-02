@@ -1,11 +1,13 @@
 import Foundation
 
-/// Used when no RevenueCat key is set. Purchases succeed after a short pause and the entitlement is
-/// remembered on the device, so the whole app can be built and demoed without store products.
+/// The practice purchase, used when no RevenueCat key is set. It succeeds after a short pause and is remembered on the
+/// phone, so the whole app can be built and shown without products in a store.
 final class MockPurchaseService: PurchaseService {
     private let defaults = UserDefaults.standard
     private let key = "mock.entitled"
     private var onChange: (Bool) -> Void = { _ in }
+
+    var supportsDashboardPaywall: Bool { false }
 
     func configure(onChange: @escaping (Bool) -> Void) {
         self.onChange = onChange
@@ -24,17 +26,16 @@ final class MockPurchaseService: PurchaseService {
                 displayPrice: config.mockPrice.formatted(.currency(code: currency)),
                 price: config.mockPrice,
                 months: config.months,
-                badge: config.badge,
                 currencyCode: currency
             )
         }
     }
 
-    func purchase(_ planID: PlanID) async throws -> Bool {
+    func purchase(_ planID: PlanID) async throws -> PurchaseResult {
         try await Task.sleep(for: .milliseconds(800))
         defaults.set(true, forKey: key)
         onChange(true)
-        return true
+        return .active
     }
 
     func restore() async throws -> Bool {
@@ -42,7 +43,7 @@ final class MockPurchaseService: PurchaseService {
         return defaults.bool(forKey: key)
     }
 
-    /// Clears the mock subscription. Called by "Reset app" in Settings.
+    /// Forgets the practice purchase. Called by the development row in Me.
     func reset() {
         defaults.removeObject(forKey: key)
     }

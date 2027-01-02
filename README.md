@@ -15,7 +15,7 @@ and motion, so the thirty do not read as one template recoloured. `DESIGN-SWIFT.
 | [Tallyo](expense-tracker) | Budget and expense tracker | Every budget is a paper envelope: its banknotes show what is left, spending takes one out, and a new month fills them all again |
 | [Daily Dots](habit-tracker) | Habit tracker | Every habit is a print made of ink dots: a done day rolls one day of ink on the paper, twenty days make a print for your wall, and a missed day takes nothing away; Dot, a drop of ink, does the printing |
 | [BiteCount](calorie-counter) | Calorie counter | Your day is a donut: every food takes a bite, and a small strawberry walks along the rim |
-| [Lean Hours](fasting-timer) | Intermittent fasting timer | Night-sky, dark-first; hold to start a fast; the ring turns gold at the goal |
+| [Lean Hours](fasting-timer) | Intermittent fasting timer | Every fast is a candle as tall as its hours: hold to light it, the room goes dark, and when it is out the kitchen opens; Pip the otter sits at the table with you |
 | [Sipwell](water-reminder) | Water reminder | Your phone is the glass: every drink is poured in, the water on the screen rises, and a friend floats on it |
 | [Setlog](workout-log) | Workout log | A gym plan built from your answers, a fast set table with a rest dock, and a rank for every lift |
 | [Nightmix](sleep-sounds) | Sleep sounds | Mix eight real sounds; a slow mesh of coloured light takes the colours of the mix |
@@ -59,7 +59,7 @@ the whole app. Each app's README covers the rest:
    support email, Terms and Privacy links, accent colours). Edit it, or run
    `scripts/rebrand.sh --name "Your App" --bundle com.you.yourapp --accent "#RRGGBB"`, then paste the
    AI prompt from the README into Claude Code, Cursor or Codex.
-2. **Connect your accounts**: the fourteen apps with a `SETUP.md` have a full guide for App Store Connect, Superwall, Supabase
+2. **Connect your accounts**: the fifteen apps with a `SETUP.md` have a full guide for App Store Connect, Superwall, Supabase
    and Mixpanel, with the tables and a prompt that builds the same paywall in Superwall. In the other apps, create the products
    and the `pro` entitlement in RevenueCat, copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` and add your public iOS key.
 3. **Ship**: set your team in Signing & Capabilities, archive, upload to App Store Connect and follow

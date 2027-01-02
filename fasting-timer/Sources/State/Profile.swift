@@ -1,77 +1,72 @@
 import Foundation
 
-/// The person as onboarding described them, read from `AppModel.answers`. Profile edits write the
-/// same answer keys, so onboarding and the app never disagree. Weights and heights are metric inside.
+/// The person as they described themself, read from `AppModel.answers`. What was not answered is nil: the app asks for it
+/// where it is needed, and never makes a number up. Weights and heights are metric inside.
 nonisolated struct Profile: Equatable {
+    /// Empty when no name was given.
     let name: String
-    let gender: String
-    let birthday: Date
-    let heightCm: Double
-    let startWeightKg: Double
-    let targetKg: Double
+    let gender: String?
+    let birthday: Date?
+    let heightCm: Double?
+    let startWeightKg: Double?
+    private let savedTargetKg: Double?
     let usesMetric: Bool
     let activity: String
-    let level: String
-    let experience: String
     /// Minutes after midnight.
     let eatStart: Int
     let eatEnd: Int
     let waterGoalMl: Int
-    let mealsPerDay: Int
-    let goals: Set<String>
-    let isPregnantOrNursing: Bool
+    let keepsMeals: Bool
+    let keepsWeight: Bool
+    private let concerns: Set<String>
+    private let isPregnantOrNursing: Bool
 
     init(answers: [String: String]) {
-        name = answers[Profile.Key.name]?.trimmingCharacters(in: .whitespaces).nilIfEmpty ?? "You"
-        gender = answers[Profile.Key.gender] ?? "female"
-        birthday = answers[Profile.Key.birthday].flatMap(Profile.dateFormatter.date(from:)) ?? Profile.defaultBirthday
-        heightCm = answers[Profile.Key.height].flatMap(Double.init) ?? 168
-        startWeightKg = answers[Profile.Key.weight].flatMap(Double.init) ?? 72
-        targetKg = answers[Profile.Key.target].flatMap(Double.init) ?? 65
-        usesMetric = answers[Profile.Key.units] != "imperial"
-        activity = answers["activity"] ?? "sometimes"
-        level = answers["level"] ?? "beginner"
-        experience = answers["experience"] ?? "curious"
-        eatStart = answers[Profile.Key.eatStart].flatMap(Int.init) ?? 8 * 60
-        eatEnd = answers[Profile.Key.eatEnd].flatMap(Int.init) ?? 20 * 60
+        name = answers[Key.name]?.trimmingCharacters(in: .whitespaces) ?? ""
+        gender = answers[Key.gender]
+        birthday = answers[Key.birthday].flatMap(Profile.date(from:))
+        heightCm = answers[Key.height].flatMap(Double.init)
+        startWeightKg = answers[Key.weight].flatMap(Double.init)
+        savedTargetKg = answers[Key.target].flatMap(Double.init)
+        usesMetric = answers[Key.units].map { $0 != "imperial" } ?? (Locale.current.measurementSystem == .metric)
+        activity = answers[Key.activity] ?? "sometimes"
+        eatStart = answers[Key.eatStart].flatMap(Int.init) ?? 8 * 60
+        eatEnd = answers[Key.eatEnd].flatMap(Int.init) ?? 20 * 60
         waterGoalMl = switch answers["water"] {
         case "few": 1500
-        case "some": 2000
         case "lots": 2500
         default: 2000
         }
-        mealsPerDay = answers["meals"].flatMap(Int.init) ?? 3
-        goals = Set((answers["goals"] ?? "").split(separator: ",").map(String.init))
-        let pregnancy = answers["pregnancy"]
-        isPregnantOrNursing = pregnancy == "pregnant" || pregnancy == "nursing"
+        // An older version asked for everything: who has no answer here keeps both.
+        let keeps = answers[Key.keeps].map { Set($0.split(separator: ",").map(String.init)) }
+        keepsMeals = keeps?.contains("meals") ?? true
+        keepsWeight = keeps?.contains("weight") ?? true
+        concerns = Set((answers[Key.concerns] ?? "").split(separator: ",").map(String.init))
+        isPregnantOrNursing = ["pregnant", "nursing"].contains(answers[Key.pregnancy] ?? "")
     }
 
-    var age: Int {
-        Calendar.current.dateComponents([.year], from: birthday, to: .now).year ?? 30
+    var age: Int? {
+        birthday.flatMap { Calendar.current.dateComponents([.year], from: $0, to: .now).year }
     }
 
-    /// A daily step goal that grows with the activity answer.
-    var stepGoal: Int {
-        switch activity {
-        case "low": 6000
-        case "sometimes": 8000
-        case "most": 10000
-        case "athlete": 12000
-        default: 8000
-        }
+    /// Something was answered that needs a doctor before a long fast.
+    var needsCare: Bool {
+        isPregnantOrNursing || (age ?? 30) < 18 || !concerns.isDisjoint(with: CareConfig.concerns.map(\.id))
     }
 
-    var activityFactor: Double {
-        switch activity {
-        case "low": 1.2
-        case "sometimes": 1.375
-        case "most": 1.55
-        case "athlete": 1.725
-        default: 1.375
-        }
+    var longestHours: Int { needsCare ? CareConfig.longestHours : 23 }
+
+    /// The lowest weight that is still in the healthy range for this height (a body mass index of 18.5).
+    var lowestTargetKg: Double? { heightCm.map { 18.5 * pow($0 / 100, 2) } }
+
+    /// The weight someone wants to reach. Nil with care, and when it is under the healthy range.
+    var targetKg: Double? {
+        guard !needsCare, let savedTargetKg else { return nil }
+        if let lowestTargetKg, savedTargetKg < lowestTargetKg - 0.05 { return nil }
+        return savedTargetKg
     }
 
-    /// The stored answer keys this struct reads. Onboarding and Profile edits write them.
+    /// The stored answer keys this struct reads.
     enum Key {
         static let name = "name"
         static let gender = "gender"
@@ -80,16 +75,24 @@ nonisolated struct Profile: Equatable {
         static let weight = "weightKg"
         static let target = "targetKg"
         static let units = "units"
+        static let activity = "activity"
         static let eatStart = "eatStart"
         static let eatEnd = "eatEnd"
+        static let experience = "experience"
+        static let concerns = "concerns"
+        static let pregnancy = "pregnancy"
+        /// "meals", "weight", both or neither.
+        static let keeps = "keeps"
     }
 
-    static let dateFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "yyyy-MM-dd"
-        return formatter
-    }()
+    static func date(from text: String) -> Date? {
+        let parts = text.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        return Calendar(identifier: .gregorian).date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12))
+    }
 
-    static let defaultBirthday = Calendar.current.date(from: DateComponents(year: 1995, month: 6, day: 15)) ?? .now
+    static func text(from date: Date) -> String {
+        let parts = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 2000, parts.month ?? 1, parts.day ?? 1)
+    }
 }

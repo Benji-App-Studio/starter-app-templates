@@ -12,6 +12,8 @@ final class RevenueCatPurchaseService: PurchaseService {
         self.apiKey = apiKey
     }
 
+    var supportsDashboardPaywall: Bool { true }
+
     func configure(onChange: @escaping (Bool) -> Void) {
         #if DEBUG
         Purchases.logLevel = .warn
@@ -40,21 +42,24 @@ final class RevenueCatPurchaseService: PurchaseService {
                 displayPrice: product.localizedPriceString,
                 price: product.price,
                 months: config.months,
-                badge: config.badge,
                 currencyCode: product.currencyCode ?? "USD"
             )
         }
     }
 
-    func purchase(_ planID: PlanID) async throws -> Bool {
+    func purchase(_ planID: PlanID) async throws -> PurchaseResult {
         let config = (PaywallConfig.plans + [PaywallConfig.offer]).first { $0.id == planID }
         let offerings = try await Purchases.shared.offerings()
         guard let package = offerings.current?.availablePackages.first(where: { $0.identifier == config?.packageID }) else {
             throw PurchaseError.missingPackage
         }
-        let result = try await Purchases.shared.purchase(package: package)
-        if result.userCancelled { return false }
-        return Self.isEntitled(result.customerInfo)
+        do {
+            let result = try await Purchases.shared.purchase(package: package)
+            if result.userCancelled { return .cancelled }
+            return Self.isEntitled(result.customerInfo) ? .active : .pending
+        } catch where (error as? ErrorCode) == .paymentPendingError {
+            return .pending
+        }
     }
 
     func restore() async throws -> Bool {

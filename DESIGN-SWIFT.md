@@ -144,16 +144,18 @@ Each row describes one template as it ships.
 - **Care**: young, pregnant or a past eating disorder: no deficit, target, date or fasting.
 - **Art**: Berry, donut, plate, cloth, glass and cover are drawn in code; meals, five plant stages and three spots are original pictures.
 ### Lean Hours — fasting timer (`fasting-timer`, target `LeanHours`)
-- **World**: a friendly fasting and weight coach with an otter mascot, Pip (blue scarf). A full quiz funnel. **Character**: bright, steady, encouraging.
-- **Type**: Sora SemiBold for titles, timers and big numbers; SF Rounded headlines; SF body. All Dynamic Type; side-by-side cards stack at accessibility sizes, and only chrome inside fixed shapes (ring centre, stats pill, charts) and pinned bottom bars are capped (`Theme.denseTypeLimit`), drawn illustrations (onboarding visuals, projection, wheel) at `Theme.illustrationTypeLimit`.
-- **Palette**: page `#F5F6FA`, surface `#FFFFFF`, ink `#141A2E`, accent blue `#2F5FD0` (xcconfig), accent soft `#E6EDFB`, apricot `#F59A52` for rewards, the wheel and the offer, success `#1F8A5B`, water `#2B8FD6`, star `#D99A0B`, danger `#C2413D`. Dark: `#0E1220` / `#181D2E`, ink `#EEF1FA`, accent `#5B86F2`.
-- **Surfaces**: white 24 pt cards on a soft grey page, no shadows; 60 pt option rows with a ring or square check; 56 pt capsule primary button; floating tab bar; sheets with a title row and a round close button.
-- **Navigation**: root routes onboarding → paywall flow (plan ready → invite code → you're in / plans → wheel → offer) → app; `TabView` Today / Fast / Meals / Score / {name}; Fast plan, Statistics and Settings push from the profile tab; logging, weight, water, steps and summaries are sheets.
-- **Signature**: the stage ring (time left, stage icons around it) on Fast and a small one on Today; the discount wheel that always lands on the offer, its prize slice showing the offer's real saving; the two-hour one-time offer whose deadline drives both the offer screen and Today's "YOUR REWARD" card.
-- **Onboarding**: 67 data-driven steps: goals, body wheels with a live BMI band, goal weight, name, activity, work, experience, health notes, meals, water, eating window, drawn info pages, section heroes, a notification warm-up, the goal date and a four-line loader. Answers feed the plan, the calorie, water and step goals and the fast start time.
-- **Paywall**: soft. Plan ready with a projected curve, invite code (wrong codes said under the field), three plans with per-week prices and computed "% off", then the wheel and the offer. PRO: Expert plans, all recipes, Month and All weight ranges; locked taps open the plans with a warning haptic.
-- **Art**: Cutouts (Pip in ten poses, four food plates) and the app icon; rings, gauge, wheel, charts and visuals drawn in SwiftUI.
-- **Tempo**: `.smooth` 0.15–0.35 s, the loader 1.6 s a line, the wheel a 3.2 s ease-out; no overshoot. Reduce Motion lands the wheel at once and turns slides into fades.
+- **World**: a kitchen table in the evening. After your last bite you light a candle as tall as your fast, and when it is out the kitchen opens. Pip, an otter in a blue scarf, sits with you. **Character**: warm, calm, never strict.
+- **Idea**: a candle clock. One hour of wax for each hour of the fast, with the real clock time beside it. One table from the first page to the last: the candle is dipped while you answer, cut to your length, lit, blown out, and then it stands on the shelf.
+- **Type**: Sora SemiBold for titles and numbers, Sora Light for the time by candlelight; SF for the rest.
+- **Palette**: morning: page `#EEF3F9`, card `#FFFFFF`, ink `#1A2340`, secondary `#55607C`. Candlelight: page `#1B1426`, card `#2A2038`, ink `#FFF3E0`, secondary `#C9B8CE`. Accent scarf blue `#2F5FD0` / `#5B86F2` (xcconfig) for buttons and links; honey `#F3B03C` / `#FFC65C` only for wax, light and what was reached.
+- **Surfaces**: rounded 26 pt cards with a 20 pt gutter; a 34 pt panel that lies on the table for questions, plans and cutting; sheets with a cross that stays and a title that comes small beside it.
+- **Navigation**: a floating bar with Table, Shelf, Kitchen and Me. The table never leaves; the others slide in front of it.
+- **Signature**: the light. A match catches the wick and the dark comes in from the edges, so the app is dark only while a candle burns. Blown out, the smoke writes the hours you reached, and the morning comes up. Candle, flame, smoke, cloth and plate are drawn in code.
+- **Onboarding**: ten pages. Each answer changes the length, the times, the pages of the app or a limit, and dips the candle once more.
+- **Care**: pregnancy, an age under 18, diabetes, an eating disorder or medicine with food: 12 hours at most, no weight goal, no aim for energy, no plans after the first start.
+- **Paywall**: soft (X), on the table: the name of the thing that was tapped, the long candles lit one after another (or two plates), three plans, and what Pro adds.
+- **Art**: Pip in five see-through clips, four plates, the app icon.
+- **Tempo**: words go up in 0.2 s and new ones come in 0.55 s; the dark takes about 2 s, like an evening. Nothing bounces. Reduce Motion: flame and Pip stand still, short fades.
 
 ### Sipwell — water reminder (`water-reminder`, target `Sipwell`)
 - **World**: your phone is the glass. The whole screen is one glass, and every drink you log is poured in from the top until the water reaches the line. **Character**: fresh, playful, never pushy.

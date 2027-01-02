@@ -16,7 +16,11 @@ nonisolated enum Units {
         metric ? value : value / BodyMath.poundsPerKilogram
     }
 
-    static func weightUnit(metric: Bool) -> String { metric ? "kg" : "lb" }
+    /// "1.25 L" or "42 oz".
+    static func water(_ milliliters: Int, metric: Bool) -> String {
+        guard metric else { return "\(Int((Double(milliliters) / 29.5735).rounded())) oz" }
+        return "\((Double(milliliters) / 1000).formatted(.number.precision(.fractionLength(0...2)))) L"
+    }
 
     static func height(_ centimeters: Double, metric: Bool) -> String {
         if metric { return "\(Int(centimeters.rounded())) cm" }
