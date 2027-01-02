@@ -10,7 +10,7 @@ enum ArticleLibrary {
                 "A cycle starts on the first day of bleeding and ends the day before the next period. Anything from 21 to 35 days is common.",
                 "In the first half, estrogen rises and an egg gets ready. Around the middle, the egg is released: that is ovulation.",
                 "After ovulation, progesterone rises. If no pregnancy happens, both hormones drop and the lining sheds as your period.",
-                "Logging a few cycles lets Petalday learn your own rhythm, so the likely dates get closer to yours over time.",
+                "Logging a few cycles lets the app learn your own rhythm, so the likely dates get closer to yours over time.",
             ],
             phases: [.before]
         ),

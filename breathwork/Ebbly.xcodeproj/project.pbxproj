@@ -139,6 +139,7 @@
 		EC2B039A39BA7238943CDD9E /* TicketCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E96620A4E26B7FD5C0E66F0E /* TicketCard.swift */; };
 		ED544216F146413EF211A082 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 580A7BDAA9E92C646E2FC814 /* SampleData.swift */; };
 		EE7A385481DB26FD6B3C3636 /* LongBreathInstrument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 867015ABEBB4996661583975 /* LongBreathInstrument.swift */; };
+		EEDB9A7631B059BEF4EE1772 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0EA028FB5372B6A70C833834 /* PrivacyInfo.xcprivacy */; };
 		EEF455558FB4D5B0D59C1961 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 994D15CDBE2A3F5CDA5DC280 /* PlayerView.swift */; };
 		EEF80DADE16A5D62D93BB009 /* PurchaseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522F8FCEC3AF8EB9C533FFFE /* PurchaseStore.swift */; };
 		F01307F6F85484F2A7103FC5 /* ExerciseRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201F3CA08655829BF9DAF800 /* ExerciseRow.swift */; };
@@ -170,6 +171,7 @@
 		09520C64225FBE0E88CBC31B /* CardBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardBackground.swift; sourceTree = "<group>"; };
 		096C44CC60894BE41B57BD00 /* reed-relief-out.caf */ = {isa = PBXFileReference; path = "reed-relief-out.caf"; sourceTree = "<group>"; };
 		0D6823AD85F5ABB5D418B26B /* PlanConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanConfig.swift; sourceTree = "<group>"; };
+		0EA028FB5372B6A70C833834 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		0F653D57CCC3232019044665 /* FirstRunView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstRunView.swift; sourceTree = "<group>"; };
 		101309BDD3316F772A16C991 /* Formats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formats.swift; sourceTree = "<group>"; };
 		119616C1D24AFD765F40C12C /* cue-exhale.m4a */ = {isa = PBXFileReference; path = "cue-exhale.m4a"; sourceTree = "<group>"; };
@@ -490,6 +492,7 @@
 				57AB661919F0C8D5E98973D1 /* Assets.xcassets */,
 				9BCA5F255F38F9B0C5C0E055 /* Ebbly.entitlements */,
 				B244C921DC062111436C8F8B /* Info.plist */,
+				0EA028FB5372B6A70C833834 /* PrivacyInfo.xcprivacy */,
 				EB12FBC3E5943F2ED729DF97 /* Sounds */,
 			);
 			path = Resources;
@@ -744,6 +747,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BB22257F89A8C7E9AEE51D8C /* Assets.xcassets in Resources */,
+				EEDB9A7631B059BEF4EE1772 /* PrivacyInfo.xcprivacy in Resources */,
 				08BF4D07EC961014DB81A2F3 /* cue-exhale.m4a in Resources */,
 				EC0CC9B7AE82924BA53B276E /* cue-finish.m4a in Resources */,
 				05F4FDB18AC8BF7F52B0E0F5 /* cue-hold.m4a in Resources */,
